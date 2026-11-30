@@ -1,0 +1,9 @@
+{
+  "archive": "<USER_SUPPLIED_SOURCE>/OMA_MiniClassic_Reference_Test_2026-11-30.zip",
+  "archive_sha256": "2b9b7ecf8fd8abf81504c107404e75580645187b61eb346798c15a8f1b14951c",
+  "extracted_to": "work/eight-fixes-miniclassic-20261130/miniclassic-pro-input",
+  "checksum_rows": 62,
+  "checksums_all_match": true,
+  "archive_code_executed": false,
+  "actual_intake_receipt_sha256": "dcc01a977c1a790ff704d596bdada714b1c3c3ffa1a958b0b809c9ac9f58e623"
+}

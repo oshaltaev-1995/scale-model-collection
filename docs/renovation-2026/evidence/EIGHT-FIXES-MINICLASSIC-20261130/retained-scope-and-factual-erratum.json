@@ -1,0 +1,100 @@
+{
+  "retained_primary_ids": [
+    "0ccebd5d-b7c8-495b-93ee-cd4ba6ce0008",
+    "2a3cba94-1c12-42ef-8a14-cf3b3adb0189",
+    "7c858583-73f8-4985-b575-abb3ba6b28fd",
+    "b99af08e-3d93-40b8-8c5f-1b713ffc6e80",
+    "c3b58d01-24a1-4a4a-aab9-abe2fb396e4d",
+    "d9de205e-6f4b-49c9-b8a1-d9707c867b51",
+    "df8edd0a-4cc0-4dc9-baa5-4e61996f9f34",
+    "f22e4be3-c563-46f1-b257-e8aee5245ff5"
+  ],
+  "crew_erratum": {
+    "schema": "A_URAL_CREW_REAR_HANDLE_FACT_ERRATUM_V1",
+    "at_utc": "2026-11-30T12:27:29.384572+00:00",
+    "status": "WITHDRAW_PRIOR_NO_REAR_DOOR_CRITERION_DO_NOT_PUBLISH_SOURCE_R1",
+    "source_original": {
+      "path": "work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0021-MC-angle02-79681cc516cb.native",
+      "sha256": "0664f0b5c0aecf48072d3af4fd7cd4b992cd26b2cb0be1c62a32a597d375ded6"
+    },
+    "existing_ROOT_nearest_neighbour_inspection_crop": {
+      "path": "work/eight-fixes-miniclassic-20261130/qa-inspection-only/Ural-crew-source02-cab-nearest-analysis.png",
+      "sha256": "d5ce4189c66e0d56a435c6dc81aea8851166a798248b841ee9476c619bc028af"
+    },
+    "FULL_viewed_both_by_A": true,
+    "new_image_enhancements_by_A": 0,
+    "corrected_observation": "A silver horizontal rear handle is positively visible beneath the rear crew window, closely resembling the front driver door handle. The prior continuous-fixed-panel/no-rear-entry-handle claim was wrong.",
+    "withdrawn_claim": "Remove unsupported rear-door handle/perimeter because the photographed target has no rear entry door.",
+    "impact": "Source-r1 executed that mistaken removal; it must not be published on that criterion. The old currently public native is untouched; no revert or new generation is needed for this claim. No full fidelity of other features is asserted.",
+    "unselected_actual_result_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MINIGRAD-IMG-URAL4320-CREW-LADDER-source-r1.json",
+      "sha256": "4ae512a8d2d2206ef752a51447cfb477483a5b5ba3ade4050a69074749ecc99d"
+    },
+    "actual_result_sha256": "c5e0ff0488566472d360c7983743dc0800e495c128e626b91063c0426a7cafc3",
+    "prior_proposals_and_receipts_retained_unchanged": true,
+    "ROOT_controls_shared_audit_erratum_adoption_and_publication": true,
+    "actions": {
+      "generation": 0,
+      "HTTP": 0,
+      "UI": 0,
+      "Git": 0,
+      "shared_ledger_mutations": 0
+    }
+  },
+  "blocked": {
+    "MINIGRAD-IMG-URAL4320-CREW-LADDER-source-r1": {
+      "reason": "Audit false positive. Source02 positively has rear handle; do not publish output which removes it.",
+      "original_public_primary_retained": true
+    }
+  },
+  "packet_context": {
+    "schema": "ROOT_EIGHT_FIXES_MINICLASSIC_FINAL_PACKET_CONTEXT_V2",
+    "status": "ROOT_REVIEWED_FINAL_PACKET_CONTEXT",
+    "deferred_scope_status": "USER_DEFERRED_OTHER_AUDIT_NOTES",
+    "deferred_scope_evidence_refs": [
+      {
+        "path": "work/eight-fixes-miniclassic-20261130/root-work-contract.json",
+        "sha256": "14b1a3445d09c6b88f2e97d5a09f37b3675b67bb01e1d904517d6a0e972600e5"
+      },
+      {
+        "path": "work/eight-fixes-miniclassic-20261130/production-mutation-ledger-FINAL-frozen.json",
+        "sha256": "8d5cc56104e493b62c2a15eea1dde568a96b0cea9e94e76573c9735e52138702"
+      }
+    ],
+    "width_decision_refs": [
+      {
+        "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-STUDEBAKER-BM13-ROCKET-source-r2.json",
+        "sha256": "b79679e082d2c19ab8af3cfa0e1f68c62001f8a537e4c4fd7a25d5a04760cd6a"
+      },
+      {
+        "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-ZIS12-LONG-OPEN-PLATFORM-source-r1.json",
+        "sha256": "6f216813c309cec6c69bb66ecbcf0a254fb2ecce350c52ded30474c668c19e4c"
+      },
+      {
+        "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-ZIS32-4X4-OPEN-REAR-SPARE-source-r1.json",
+        "sha256": "948a3ebf6b527f7272a23c1b3fff7bf5b7de8d91f176a1c327cc10ea438a96c1"
+      },
+      {
+        "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-ZIS5V-QUADRUPLE-MAXIM-source-r1.json",
+        "sha256": "27f43e4390e6e6a19b4daff47092d8434e4a30a067e647bba433249b7a9391c8"
+      },
+      {
+        "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-STUDEBAKER-SOFTCAB-AA-GUN-source-r2.json",
+        "sha256": "b07dd6352de712df759919597b7dea15e53adb20cdcc342753314c7c3a38d1b1"
+      },
+      {
+        "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-ZIS8-FIRE-RAISED-PERIMETER-CAGE-source-r3.json",
+        "sha256": "853b42f05dfb8c7c49b10bdf699a318d651e6fd2830dd354d181e8953a641d73"
+      }
+    ],
+    "ROOT_scope_paragraphs": [
+      "Семь исправлений аудита: ЗИЛ-13305А — два банка решётки; КамАЗ-4326 с лестницей — синие маяки; самосвальный Урал Миниграда — короткое ограждение; Урал-55571 Элекона — освобождённый от ошибочного элемента капот; пожарный ЗИЛ-131 Элекона — один маяк с проверкой всех девяти карточек; Кировец-9450 — четыре левых вентиляционных участка и подтверждённое оборудование; ZiU-9 Финоко — верхние повторители при сохранении нижних янтарно-прозрачных элементов возле фар. Последнее уточняет ошибочную первоначальную идею перенести нижние элементы наверх. Два ZiU СОВА/SSM этой правкой не затронуты.",
+      "Переданный архив PRO распакован безопасно: 62/62 контрольных суммы совпали. Все пять тестов прошли доработку встроенным генератором с фактически приложенными исходными фотографиями: городской ЗИС-8, Studebaker US6 U11, ЗИС-22, АК-3 и БЗ-35. АК-3 обслуживает две цветовые карточки. В БЗ-35 убраны элементы, перенесённые с правой стороны, но сохранён положительно подтверждённый на дополнительном фото левый огнетушитель.",
+      "У служебных ЗИС-8 отдельно проверены левая и правая стороны, последовательность окон и дверей, тип крыши и решёток, оборудование на крыше и расположение задней лестницы. Промежуточные варианты с зеркально перенесённым входом, отсутствующим окном, придуманными задними цилиндрами или лестницей на неверном углу удержаны до исправления. Для одного узкого исправления окон использован собственный принятый городской мастер как донор сетки окон; его роль записана отдельно от реальной фотографии.",
+      "Для следующих небольших серий: сначала проверить пересечения по всему сайту и совместимость кузова/поколения/оборудования, не разделяя обычные цвета. Перед каждым вызовом просмотреть фактические фотографии, передать их в referenced_image_paths, сохранить точные аргументы, роли входов и SHA. Затем проверить весь нативный выход, измерить полный силуэт и проверить асимметричное оборудование по сторонам. После независимого сравнения и отдельного решения по пограничному масштабу публиковать и проверять реальные привязки.",
+      "Проценты в промпте не обеспечивают точного масштаба. Фотографии иногда задают генератору слишком тесное кадрирование; собственный стилевой эталон и явные поля помогают, но размер всё равно измеряется после каждого результата. Изменение камеры встроенным генератором также стохастично: у одного Studebaker следующий вариант перескочил с62,50% на79,17%, поэтому выбран ранее проверенный полный силуэт с явной оговоркой. Внешних пиксельных преобразований мастеров не выполнялось.",
+      "Работа выполнялась на проде через Owner UI в Chrome; CLI использовал только анонимные GET для проверки. Предыдущие замечания большого аудита остаются в прежней очереди с отдельной актуализацией статуса этих восьми случаев. Между небольшими партиями и результатами PRO сверять текущие карточки и локальные реестры; будущие большие серии заранее опубликованными не считать."
+    ],
+    "at_utc": "2026-11-30T16:36:47.163082+00:00"
+  }
+}

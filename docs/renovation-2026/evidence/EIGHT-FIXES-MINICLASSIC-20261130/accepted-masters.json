@@ -1,0 +1,2198 @@
+[
+  {
+    "group_id": "ELECON-IMG-URAL55571-DUMP",
+    "version": "source-r1",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/ELECON-IMG-URAL55571-DUMP-source-r1.png",
+      "sha256": "ae0a0aa36e4b5e5a4dda34ffaa1da40046fb14fabc2b383361330dca6759a3d8"
+    },
+    "target_ids": [
+      "4dd2f854-cf28-44c0-b345-5417b17120c9"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/ELECON-IMG-URAL55571-DUMP-source-r1.json",
+      "sha256": "afb083035d9a9dbdef74a11ed836456016aa00b212cc4eefb453cee01e04bc3d"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/ELECON-IMG-URAL55571-DUMP-source-r1.json",
+      "sha256": "94a24d6c83155a317e39652c8dbf782ce37520f51311a94a49f280029d842839"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.73,
+      "border_p95_delta": 5,
+      "corner_patch_spread": 0.52,
+      "background_compliant": true,
+      "subject_bbox": [
+        208,
+        272,
+        1328,
+        840
+      ],
+      "subject_width_ratio": 0.7292,
+      "subject_height_ratio": 0.5547,
+      "margins": [
+        0.1354,
+        0.2656,
+        0.1354,
+        0.1797
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "ROOT_manual_identity_matches": [
+      "Guard leading edge is around the cab-front/upper-windscreen plane with only a modest front-roof projection. Bonnet lies uncovered; previous long awning over bonnet is absent.",
+      "Its guard remains materially longer than the separate MiniGrad rear-roof-only variant; distinct body configuration retained.",
+      "Deep lowered red dump body keeps vertical stiffeners and sloping lower trough; three axles/rear tandem, bonneted Ural cab, round wing main lamps and auxiliary bumper lamps remain.",
+      "Full vehicle remains coherent, nose LEFT/driver LEFT side, all equipment and tyres within frame. No copied photo staging, watermark or toy casting material identified."
+    ],
+    "natural_type_height": "Preserved; literal car height gate not applied to trucks/buses"
+  },
+  {
+    "group_id": "ELECON-IMG-ZIL131-FIRE",
+    "version": "source-r1",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/ELECON-IMG-ZIL131-FIRE-source-r1.png",
+      "sha256": "c6f91cf0750ed99e53bcc1ad331935f18d5a090c91d992ffa784d51b2d55fe76"
+    },
+    "target_ids": [
+      "19c39787-63a0-4275-b565-e6964486b3e2",
+      "14cee651-0bbe-4188-81aa-104edc8ba474",
+      "62eefa81-b025-465a-921a-0732c8ce0939",
+      "81f4fd9c-0689-43f1-badf-11758d136769",
+      "b925ad75-3cce-48f4-a814-971728502e35",
+      "d500250d-8a1e-4902-978f-1473540b1e3c",
+      "dfe70e64-3f93-4515-8441-61dab4c2f8cf",
+      "f1cbb168-994b-4663-86e9-689ff2bedec9",
+      "9fe7b4b6-28d3-4374-9704-7768e50a482c"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/ELECON-IMG-ZIL131-FIRE-source-r1.json",
+      "sha256": "83e2b07be51ce67f73ee8c1ae590cbc1958288e49f432b18ae397ade43a5cc10"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/ELECON-IMG-ZIL131-FIRE-source-r1.json",
+      "sha256": "4e8a700aca18cd3a02927a1d9936016b617445886df5d4e39fb1296173b47781"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.81,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.58,
+      "background_compliant": true,
+      "subject_bbox": [
+        216,
+        224,
+        1312,
+        824
+      ],
+      "subject_width_ratio": 0.7135,
+      "subject_height_ratio": 0.5859,
+      "margins": [
+        0.1406,
+        0.2188,
+        0.1458,
+        0.1953
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "ROOT_manual_identity_matches": [
+      "Exactly one blue roof emergency beacon remains: near/vehicle-LEFT, canvasRIGHT of forward roof monitor. Unsupported far beacon and its base are removed; no patch artifact identified.",
+      "Forward roof monitor/nozzle, upper ladder, longitudinal hose tubes remain, as do extended crew cab with two actual LEFT entry doors/window zones, closed pumper body and three axles.",
+      "Source ZIL bonnet/front architecture with vertical grille slots, round protected wing main lamps, continuous bonnet/cab and rear tandem retained.",
+      "Full vehicle in frame, nose LEFT/driver LEFT side, restrained full-size presentation. No copied source watermark, table/staging or casting texture identified."
+    ],
+    "natural_type_height": "Preserved; literal car height gate not applied to trucks/buses"
+  },
+  {
+    "group_id": "MCC-IMG-AK3-SHARED-PRO-CORRECTED",
+    "version": "source-r2",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-AK3-SHARED-PRO-CORRECTED-source-r2.png",
+      "sha256": "2d3a83aaaf44ead3aa3565cb34d47ed0cb5ea5fd8dc13bab8d5fdbc7f9077070"
+    },
+    "target_ids": [
+      "36e7e507-d476-4218-8904-7a7388424ee6",
+      "27ec1282-77d6-45ec-9946-55372b157e8d"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-AK3-SHARED-PRO-CORRECTED-source-r2.json",
+      "sha256": "0db1f385ac7fd30dc11c355496f73f02ce967964d37c027372665fe7e5257a94"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-AK3-SHARED-PRO-CORRECTED-source-r2.json",
+      "sha256": "c7dd303d2446888f125ea9de3e3e9ec050d1ef64ee00df761399d8807fc61beb"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.62,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.31,
+      "background_compliant": true,
+      "subject_bbox": [
+        200,
+        216,
+        1304,
+        800
+      ],
+      "subject_width_ratio": 0.7188,
+      "subject_height_ratio": 0.5703,
+      "margins": [
+        0.1302,
+        0.2109,
+        0.151,
+        0.2188
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL old/newnative+actualfrontRIGHT/rearLEFTsourcephotos: thinpairedstowedcurvedtip retained, heavyJabsent; fixedfrontblock/cables/boom/cranehouse/rearframe/horizontalspare/jacks/threeaxles match broadgeometry.",
+      "Measuredwidth71.88/naturalheight57.03 cameraonlypullback; no externalpixeltransform.",
+      "Two exactAK3targets sharephysicalequipment; ordinary khaki/fire paint alloweddifference."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-CITY-ZIS8-PRO-OPTIONAL-CORRECTED",
+    "version": "source-r1",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-CITY-ZIS8-PRO-OPTIONAL-CORRECTED-source-r1.png",
+      "sha256": "70c59c29d762b3b8fd051eef298cc00d27421d2a80f0adc21d1c01cf52daa28e"
+    },
+    "target_ids": [
+      "9ff76228-3bd8-4f8c-aa95-188c5ec02cc6",
+      "22f3d885-d47b-4fe4-b3c2-af85fc8307f7"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-CITY-ZIS8-PRO-OPTIONAL-CORRECTED-source-r1.json",
+      "sha256": "a268cd7c342c7a5efb34dca8c9473b345bd87d66f1d2065380056a2ae2438a5c"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-CITY-ZIS8-PRO-OPTIONAL-CORRECTED-source-r1.json",
+      "sha256": "be44254766da92bb5bc90e04d9598c3d64019c8d4f985415f60a6f8ab3fa9add"
+    },
+    "additional_target_adoptions": [
+      {
+        "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-CITY-ZIS8-PRO-OPTIONAL-CORRECTED-additional-route049.json",
+        "sha256": "b0248bf799685a0c4cc93bbbf46ddfea5d5a4a536b8a845c094a04acdbd9436f"
+      }
+    ],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.18,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.39,
+      "background_compliant": true,
+      "subject_bbox": [
+        192,
+        224,
+        1304,
+        800
+      ],
+      "subject_width_ratio": 0.724,
+      "subject_height_ratio": 0.5625,
+      "margins": [
+        0.125,
+        0.2188,
+        0.151,
+        0.2188
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL PROoriginal+3actualphotos incl exactMCC037LEFT and oldnative and newnative: driverdoor plusFOURbroad+ONEnarrow=FIVEaft structuralopenings supported.",
+      "Hardroof/twoaxles/bonnetedcitybody; no addedserviceequipment, restraintfinish andwidth72.40%.",
+      "Explicitnarrowreplacement ONLYcityUUID9ff76228 inPRO-four GO; otherfiveinitialprimaries retained."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-ORION92-ONEAXLE-CARAVAN",
+    "version": "source-r2",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-ORION92-ONEAXLE-CARAVAN-source-r2.png",
+      "sha256": "4ffb70ec0b9bdf4465c4de304945b22b00bfc43af1c5aedcfe1aaa35a358867a"
+    },
+    "target_ids": [
+      "364c0db2-6c32-4d0b-a52f-a63f895cf4c7"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-ORION92-ONEAXLE-CARAVAN-source-r2.json",
+      "sha256": "533281ef2bd85193f25bad24df7363b87fd7dd84b34ff195a7ec577ac22df7f3"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-ORION92-ONEAXLE-CARAVAN-source-r2.json",
+      "sha256": "031f2fa58c93c8e51a07c96184d1b8555a86da884d37a53cf2873bf76585bf9f"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.31,
+      "border_p95_delta": 2,
+      "corner_patch_spread": 0.76,
+      "background_compliant": true,
+      "subject_bbox": [
+        224,
+        224,
+        1280,
+        816
+      ],
+      "subject_width_ratio": 0.6875,
+      "subject_height_ratio": 0.5781,
+      "margins": [
+        0.1458,
+        0.2188,
+        0.1667,
+        0.2031
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL r1/r2+twoactualphotos: ONEroad axle/completefrontdrawbar/coupling/locker/roofhatch; visibleLEFT TWOwindow blankflank, no mirroredentrydoor.",
+      "Width68.75/naturalheight57.81, clean fullsize cream materials."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-STUDEBAKER-BM13-ROCKET",
+    "version": "source-r2",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-STUDEBAKER-BM13-ROCKET-source-r2.png",
+      "sha256": "170ad277ebc7c12a363291d1f5bbc8a980bcfa26109026797b12de9bba996ecf"
+    },
+    "target_ids": [
+      "7d09c41e-dffa-432b-82f8-cccdea918752"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-STUDEBAKER-BM13-ROCKET-source-r2.json",
+      "sha256": "544478b26a1356715c74db1ca1239e16fc7aa5e06702838ffe2d89bc05d41600"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-STUDEBAKER-BM13-ROCKET-source-r2.json",
+      "sha256": "b79679e082d2c19ab8af3cfa0e1f68c62001f8a537e4c4fd7a25d5a04760cd6a"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.08,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.18,
+      "background_compliant": true,
+      "subject_bbox": [
+        296,
+        208,
+        1288,
+        816
+      ],
+      "subject_width_ratio": 0.6458,
+      "subject_height_ratio": 0.5938,
+      "margins": [
+        0.1927,
+        0.2031,
+        0.1615,
+        0.2031
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL r1/r2+actualphoto: THREEaxleStudebaker/protective roofpanel/loadedparallelperforatedrails andtrussmount coherentlyretained, no displaypost.",
+      "Measured64.58width is0.42percentagepoints below advisory65; difference6.4px smallerthan rasterinspection8px gridcell. Wholelauncher balanced/unclipped andnaturalheight59.38; ROOTmanualadvisoryacceptance, not a numericbandPASS."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-STUDEBAKER-SOFTCAB-AA-GUN",
+    "version": "source-r2",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-STUDEBAKER-SOFTCAB-AA-GUN-source-r2.png",
+      "sha256": "1cfa8425172bfc341a8cda6e9ad01268363eee86e2a8e1fd1cedb98ebcc6c5b3"
+    },
+    "target_ids": [
+      "f73d18dd-e0cc-4b9a-bace-9dba5b13971a"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-STUDEBAKER-SOFTCAB-AA-GUN-source-r2.json",
+      "sha256": "b67856a4fd6df0d45269070a4ec4eb3f219a927e4355b40635296831327f5f40"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-STUDEBAKER-SOFTCAB-AA-GUN-source-r2.json",
+      "sha256": "b07dd6352de712df759919597b7dea15e53adb20cdcc342753314c7c3a38d1b1"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.01,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.6,
+      "background_compliant": true,
+      "subject_bbox": [
+        280,
+        240,
+        1240,
+        776
+      ],
+      "subject_width_ratio": 0.625,
+      "subject_height_ratio": 0.5234,
+      "margins": [
+        0.1823,
+        0.2344,
+        0.1927,
+        0.2422
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL chosen native and actual LEFT photograph: soft canvas cab, three-axle chassis and single rearward gun/muzzle all complete.",
+      "Natural tall gun silhouette and coherent body/camera retained; source-r3 oversized79.17% successor is explicitly not selected."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-STUDEBAKER-SOFTCAB-HIGH-OPEN-BED",
+    "version": "source-r1",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-STUDEBAKER-SOFTCAB-HIGH-OPEN-BED-source-r1.png",
+      "sha256": "8e3a27fc881be1d5d28c5fefd9ec27b72529755d154757f4f2eebedcf312749a"
+    },
+    "target_ids": [
+      "a191186e-5473-4278-a88f-e6981c601fa9"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-STUDEBAKER-SOFTCAB-HIGH-OPEN-BED-source-r1.json",
+      "sha256": "50cc21f1f83b9cfe8194c3724a411776718c32523472691650a007e31a06aba4"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-STUDEBAKER-SOFTCAB-HIGH-OPEN-BED-source-r1.json",
+      "sha256": "aa07e02ad6c32a5617635704ce04e0102c3d229f7d2f06860cf9731289961110"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.69,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.89,
+      "background_compliant": true,
+      "subject_bbox": [
+        224,
+        272,
+        1304,
+        816
+      ],
+      "subject_width_ratio": 0.7031,
+      "subject_height_ratio": 0.5312,
+      "margins": [
+        0.1458,
+        0.2656,
+        0.151,
+        0.2031
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT individually FULL exactnewnative andallactualgeometryphoto inputs.",
+      "THREEaxles, canvascab/sidecurtains, splitwindscreen anduncoveredhighrailwoodbed matchtwoactualphotos; nocanopy/nogun.",
+      "Width70.31/naturalheight53.12."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-STUDEBAKER-STEELCAB-AA-GUN",
+    "version": "source-r2",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-STUDEBAKER-STEELCAB-AA-GUN-source-r2.png",
+      "sha256": "375da023f322569a9cd22a02c40975e66f9deaa6ba219e80502b52cbd0fd19c3"
+    },
+    "target_ids": [
+      "7572047b-edf7-4f0b-89f6-a09d04e7f73d"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-STUDEBAKER-STEELCAB-AA-GUN-source-r2.json",
+      "sha256": "4e556bb60ed1b48c92104c38974982c86444f4d2f5da34a5b5a1def1f6d7b007"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-STUDEBAKER-STEELCAB-AA-GUN-source-r2.json",
+      "sha256": "86a4ab2b68f292653720fce97e58c7b58e559a0464e1f5b27f280a09610aa198"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.89,
+      "border_p95_delta": 5,
+      "corner_patch_spread": 0.14,
+      "background_compliant": true,
+      "subject_bbox": [
+        264,
+        224,
+        1280,
+        792
+      ],
+      "subject_width_ratio": 0.6615,
+      "subject_height_ratio": 0.5547,
+      "margins": [
+        0.1719,
+        0.2188,
+        0.1667,
+        0.2266
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL r1/r2+twoactualphotos: THREEaxles/steelcab/hingedwindscreen/ONErearwardcannon/circularmount/seats/handwheel/ammunition equipment match.",
+      "Width66.15/naturalheight55.47; no extrabarrels/crew/scene."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-STUDEBAKER-STEELCAB-CARGO-CANVAS",
+    "version": "source-r1",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-STUDEBAKER-STEELCAB-CARGO-CANVAS-source-r1.png",
+      "sha256": "d4b259cb6b81a9d1fa4786616a7415442ff2409dd551880d0f40aa015882c988"
+    },
+    "target_ids": [
+      "2dd590d6-22fc-4e78-a144-7392db6a7898"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-STUDEBAKER-STEELCAB-CARGO-CANVAS-source-r1.json",
+      "sha256": "86d2703be2d85d295d4e910d50b7c2bce08d2a8507c1a5758cb4e3e1df819c7a"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-STUDEBAKER-STEELCAB-CARGO-CANVAS-source-r1.json",
+      "sha256": "713d1eb3198457ee03b9ff3f027086cb2bf4021ae1fcdb790d7b48b4c9f732f5"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.94,
+      "border_p95_delta": 5,
+      "corner_patch_spread": 0.35,
+      "background_compliant": true,
+      "subject_bbox": [
+        240,
+        216,
+        1288,
+        808
+      ],
+      "subject_width_ratio": 0.6823,
+      "subject_height_ratio": 0.5781,
+      "margins": [
+        0.1562,
+        0.2109,
+        0.1615,
+        0.2109
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT individually FULL exactnewnative andallactualgeometryphoto inputs.",
+      "THREEaxles/steelcab/hingedwindscreen/opaque cargo canopy match actualfront and rearphotos. Rearhoop entrance/openrollededge retained; no packagebag/base/supportcopy.",
+      "Width68.23/naturalheight57.81; fullsilhouette insidebalancedcanvas."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-STUDEBAKER-STEELCAB-HIGH-OPEN-BED",
+    "version": "source-r1",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-STUDEBAKER-STEELCAB-HIGH-OPEN-BED-source-r1.png",
+      "sha256": "534186e2350bf4af96af3f15bb5d6ea1d6b99721eb471510dcad6a7281651130"
+    },
+    "target_ids": [
+      "29ad7cee-caca-48c9-be48-d8c73bf105aa"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-STUDEBAKER-STEELCAB-HIGH-OPEN-BED-source-r1.json",
+      "sha256": "3dd96b3f07e7186351a7d348edd3b7fbe0884cefa4b10972f9f0d90d2398e76a"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-STUDEBAKER-STEELCAB-HIGH-OPEN-BED-source-r1.json",
+      "sha256": "f506c365ea6e13b87394cccc682bf9cfe64cc1509efb5ca328af45b11b1fda25"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.18,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.43,
+      "background_compliant": true,
+      "subject_bbox": [
+        208,
+        272,
+        1328,
+        760
+      ],
+      "subject_width_ratio": 0.7292,
+      "subject_height_ratio": 0.4766,
+      "margins": [
+        0.1354,
+        0.2656,
+        0.1354,
+        0.2578
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT individually FULL exactnewnative andallactualgeometryphoto inputs.",
+      "THREEaxles/steelcab/hingedwindscreen/uncovered HIGHrailbed FOURstructuralrailopenings matchsingleactualLEFTphoto.",
+      "Width72.92/naturalLOWtruckheight47.66; mildsourceweatheredfinish pertains explicitlyweatheredcard and restrainedfullsize materials, not technicalbandPASS."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-STUDEBAKER-THREEAXLE-BUS",
+    "version": "source-r2",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-STUDEBAKER-THREEAXLE-BUS-source-r2.png",
+      "sha256": "4741366cd1b69ac9d75020e943a50114891d5ae973038c5bb8720ac286a3d6ea"
+    },
+    "target_ids": [
+      "64468447-b3a0-4690-ac38-e7fbd6776cdf"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-STUDEBAKER-THREEAXLE-BUS-source-r2.json",
+      "sha256": "78c0eb87040e9863e2227dc88a87108a7e6dd554ccad47336c22f1f508bb3362"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-STUDEBAKER-THREEAXLE-BUS-source-r2.json",
+      "sha256": "0943f9ae6f06d487cebe6f17b8762da71e78a1aeb61a71f0962784b35d453e54"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 4.83,
+      "border_p95_delta": 6,
+      "corner_patch_spread": 0.53,
+      "background_compliant": true,
+      "subject_bbox": [
+        208,
+        272,
+        1320,
+        824
+      ],
+      "subject_width_ratio": 0.724,
+      "subject_height_ratio": 0.5391,
+      "margins": [
+        0.1354,
+        0.2656,
+        0.1406,
+        0.1953
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL native and actual LEFT source: four paired LEFT salon window sections plus driver door, three axles and roof header retained.",
+      "Excess artificial heavy rust/patina cleaned without changing the photographed bus body or ordinary panel seams."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-STUDEBAKER-TWOAXLE-PARM-BOX",
+    "version": "source-r1",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-STUDEBAKER-TWOAXLE-PARM-BOX-source-r1.png",
+      "sha256": "e9ab9cc89c5a351267f1e87af8eac2cbbc54572d025c65461b53e974dfa25210"
+    },
+    "target_ids": [
+      "4bd18b5c-1f6f-4658-b5ef-514408bc56da"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-STUDEBAKER-TWOAXLE-PARM-BOX-source-r1.json",
+      "sha256": "1ceecaab9d61d8495eec7838f657b5331a8a1e7bc1fd2f5920f33721726af93a"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-STUDEBAKER-TWOAXLE-PARM-BOX-source-r1.json",
+      "sha256": "d5d5b34e9774b0572543a975c73dd619feeb30d327b652b6e67eb0895b17c302"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.84,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.23,
+      "background_compliant": true,
+      "subject_bbox": [
+        272,
+        192,
+        1272,
+        864
+      ],
+      "subject_width_ratio": 0.651,
+      "subject_height_ratio": 0.6562,
+      "margins": [
+        0.1771,
+        0.1875,
+        0.1719,
+        0.1562
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT individually FULL exactnewnative andallactualgeometryphoto inputs.",
+      "ExactlyTWOaxles/source-positive, TWOclear LEFTworkshopwindows, overcabbox projection/LEFTforwardextinguisher match exactphoto. No rear-tandem based on obsolete reasonstring.",
+      "Width65.10/naturalTALLboxheight65.62 retained; genuineproportions takepriorityovercarheightguidance."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-STUDEBAKER-TWOAXLE-STEELCAB-OPEN",
+    "version": "source-r2",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-STUDEBAKER-TWOAXLE-STEELCAB-OPEN-source-r2.png",
+      "sha256": "7a3aa018c5f3ed51c584b403b823bf3c32d94ef7360099ce8ac566f2b9984f41"
+    },
+    "target_ids": [
+      "944aba97-ec56-4db1-a379-3274393d1216"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-STUDEBAKER-TWOAXLE-STEELCAB-OPEN-source-r2.json",
+      "sha256": "acc3609a15859d232de9c89e3bb45d80456ddab9e7ef1f4acc11f1c4dfe01744"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-STUDEBAKER-TWOAXLE-STEELCAB-OPEN-source-r2.json",
+      "sha256": "ccf8f0ea7fa4e106c13b2feb23c34c639018a07a25a4dcf6a010cb563edba4bf"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.83,
+      "border_p95_delta": 5,
+      "corner_patch_spread": 0.66,
+      "background_compliant": true,
+      "subject_bbox": [
+        272,
+        296,
+        1272,
+        728
+      ],
+      "subject_width_ratio": 0.651,
+      "subject_height_ratio": 0.4219,
+      "margins": [
+        0.1771,
+        0.2891,
+        0.1719,
+        0.2891
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL r1/r2+twoactualphotos: exactlyTWOaxles, steelcab/outwardopenedwindscreen, openwoodenbed/behindcabspare andLEFT extinguisher match.",
+      "Width65.10; naturalLOWtruckheight42.19 deliberatelyretained. Mild weatheredfinish reflects explicitlyweatheredcard; no base/support/packingtube copied."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-STUDEBAKER-U3-SOFTCAB-CANVAS",
+    "version": "source-r1",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-STUDEBAKER-U3-SOFTCAB-CANVAS-source-r1.png",
+      "sha256": "1989871c9f0e63129607949fea2b1f24491a640d08b5094be13b2dd96486ad48"
+    },
+    "target_ids": [
+      "f39690e7-ee47-4105-bef8-26deef1737d5"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-STUDEBAKER-U3-SOFTCAB-CANVAS-source-r1.json",
+      "sha256": "585d06ee649b25e9d7c142fb6375ef396cc9ab7ee686b1f2f93c55aba5e6974a"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-STUDEBAKER-U3-SOFTCAB-CANVAS-source-r1.json",
+      "sha256": "d0763f484511837e47cae258cb5a077e57895b4f3bcfb325a3f70f49d8ffecf9"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.99,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.58,
+      "background_compliant": true,
+      "subject_bbox": [
+        232,
+        200,
+        1296,
+        840
+      ],
+      "subject_width_ratio": 0.6927,
+      "subject_height_ratio": 0.625,
+      "margins": [
+        0.151,
+        0.1953,
+        0.1562,
+        0.1797
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT individually FULL exactnewnative andallactualgeometryphoto inputs.",
+      "THREEaxles, actualopenstrap/canvascab andOPAQUEcargocanopy withrearclosedpatch matchtwoactualphotos. Rectangularfabricpatchesnotinventedwindows.",
+      "Width69.27/naturalTALLcanopyheight62.50retained; actualsourcebodyregistrationisverifiedmarking, not inventedcatalogueindex."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-US6-BZ35-PRO-CORRECTED",
+    "version": "source-r2",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-US6-BZ35-PRO-CORRECTED-source-r2.png",
+      "sha256": "f2b127de7f9e849a118b19969428aa8251916de7b95d2c648afc2534924d6de6"
+    },
+    "target_ids": [
+      "a9834644-1434-44e4-85ab-97b2752c61a4"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-US6-BZ35-PRO-CORRECTED-source-r2.json",
+      "sha256": "621bf298b139cb77d8616d29f4f298ec8000050af58583efe37499982237f657"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-US6-BZ35-PRO-CORRECTED-source-r2.json",
+      "sha256": "cc2ded007d1b5fc1c322755296cd4d0e987b88830040201115dae692d88aa2c6"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.69,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.25,
+      "background_compliant": true,
+      "subject_bbox": [
+        224,
+        200,
+        1304,
+        784
+      ],
+      "subject_width_ratio": 0.7031,
+      "subject_height_ratio": 0.5703,
+      "margins": [
+        0.1458,
+        0.1953,
+        0.151,
+        0.2344
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL r1/r2+threeactualphotos: positiveLEFT extinguisher retained, LEFTorangehandledtools absent; cab/openwindscreen/spare/tankovercabinets/searchlight/rails/THREEaxles/ОГНЕОПАСНО coherent.",
+      "Width70.31/naturalheight57.03; roundwingfittings function not claimed; no unseen-side certification."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-US6-U11-DUMP-PRO-CORRECTED",
+    "version": "source-r1",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-US6-U11-DUMP-PRO-CORRECTED-source-r1.png",
+      "sha256": "f99f2744c8400ace00add38cb8a3c60a835659d4415cd61627c6769dcf62adc8"
+    },
+    "target_ids": [
+      "936776fe-336e-40e5-a35a-f79e0453686c"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-US6-U11-DUMP-PRO-CORRECTED-source-r1.json",
+      "sha256": "4c06a33c1b3d8a68957fee2619d13f406be0eafe204457c47bea95fb3f176a7d"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-US6-U11-DUMP-PRO-CORRECTED-source-r1.json",
+      "sha256": "95655c950dc6ae883342b08b78679e9dfae474721e5e52680a244d523311c701"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.46,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.91,
+      "background_compliant": true,
+      "subject_bbox": [
+        264,
+        256,
+        1264,
+        824
+      ],
+      "subject_width_ratio": 0.651,
+      "subject_height_ratio": 0.5547,
+      "margins": [
+        0.1719,
+        0.25,
+        0.1771,
+        0.1953
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL actualPRO original + actual frontLEFT/RIGHT sourcephotos and newnative; THREEaxles, openstrap/canvascab/splitwindscreen retained.",
+      "Shortempty lowered4paneldump, forwardshield/liftingears, guardedheadlamps/plainbumper supported.",
+      "Nativewidth65.10% inband, naturalheight; no pixeltransform; one exactemptytarget."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-ZIS12-LONG-OPEN-PLATFORM",
+    "version": "source-r1",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-ZIS12-LONG-OPEN-PLATFORM-source-r1.png",
+      "sha256": "b641df280486e951d723d982a9d92feb5dddf4e0294afb6224afbe62828c2274"
+    },
+    "target_ids": [
+      "0a75b961-55c2-43c7-9ccf-b0b68b562328"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-ZIS12-LONG-OPEN-PLATFORM-source-r1.json",
+      "sha256": "07bce418be43c60a52f976e056de633e6b1fd7c09a5784ef9acf2ed42ace73d6"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-ZIS12-LONG-OPEN-PLATFORM-source-r1.json",
+      "sha256": "6f216813c309cec6c69bb66ecbcf0a254fb2ecce350c52ded30474c668c19e4c"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.1,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.82,
+      "background_compliant": true,
+      "subject_bbox": [
+        208,
+        248,
+        1352,
+        824
+      ],
+      "subject_width_ratio": 0.7448,
+      "subject_height_ratio": 0.5625,
+      "margins": [
+        0.1354,
+        0.2422,
+        0.1198,
+        0.1953
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL: rounded front fenders and two axles correspond to the actual source photograph; the long open platform and proportions are retained.",
+      "The single front-RIGHT photograph supports broad body identity; exact wheelbase metrology and unseen LEFT fittings are not certified."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-ZIS22-HALFTRACK-PRO-CORRECTED",
+    "version": "source-r2",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-ZIS22-HALFTRACK-PRO-CORRECTED-source-r2.png",
+      "sha256": "5906fa16dd126408b6df3b2422ecedae2bc7c72aada54982f4c30e231f83bd9c"
+    },
+    "target_ids": [
+      "9f18cda0-b2df-4186-bd12-d88d6cdaab40"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-ZIS22-HALFTRACK-PRO-CORRECTED-source-r2.json",
+      "sha256": "e4289cba20e5da86e781496f8b7f471f68c27bba8c953f8ed5e8bc503f876985"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-ZIS22-HALFTRACK-PRO-CORRECTED-source-r2.json",
+      "sha256": "b36f8b8a2ced562cf3072ea0f9459ef9126cb9b684fb8a6ffceee6b7311e5368"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.77,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.55,
+      "background_compliant": true,
+      "subject_bbox": [
+        256,
+        216,
+        1296,
+        832
+      ],
+      "subject_width_ratio": 0.6771,
+      "subject_height_ratio": 0.6016,
+      "margins": [
+        0.1667,
+        0.2109,
+        0.1562,
+        0.1875
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL old/newnative andthreeactualsourcephotos: prewarcab/twofronttyres/twocompacttrackloops/ribbedroundedguardbosses/coveredplatform/LEFTshovel+cylinder retained.",
+      "Cleanrestrainedpaint, sourcewood/clothstructure retainedwithoutgoldpatina; measuredwidth67.71/naturalheight60.16.",
+      "One exactemptyMiniClassic target; unknownhiddenrunninggear notcertified."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-ZIS32-4X4-OPEN-REAR-SPARE",
+    "version": "source-r1",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-ZIS32-4X4-OPEN-REAR-SPARE-source-r1.png",
+      "sha256": "69778248fa2fb622c02e56dd2ae2019b3a7474140e3f673d65e469d56b8c9f44"
+    },
+    "target_ids": [
+      "520e68e2-c12b-4c98-93fd-564a66858b4e"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-ZIS32-4X4-OPEN-REAR-SPARE-source-r1.json",
+      "sha256": "9d0910b9bb9022bd61369e2512a77ae2fb81c37e02639227dde4eda2d49c218b"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-ZIS32-4X4-OPEN-REAR-SPARE-source-r1.json",
+      "sha256": "948a3ebf6b527f7272a23c1b3fff7bf5b7de8d91f176a1c327cc10ea438a96c1"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.42,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.4,
+      "background_compliant": true,
+      "subject_bbox": [
+        224,
+        264,
+        1352,
+        808
+      ],
+      "subject_width_ratio": 0.7344,
+      "subject_height_ratio": 0.5312,
+      "margins": [
+        0.1458,
+        0.2578,
+        0.1198,
+        0.2109
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL actual two photographs/native: raised driven front-axle housing and stance match this4x4 body.",
+      "Under-rear spare wheel, open bed and photographed LEFT extinguisher are retained."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-ZIS5-FLAK-ROUNDED-FENDERS",
+    "version": "source-r2",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-ZIS5-FLAK-ROUNDED-FENDERS-source-r2.png",
+      "sha256": "4a36d9e15101e5e8ef4bb5b3edb935b15eaef9c609fda5437a55214a458f8af7"
+    },
+    "target_ids": [
+      "df0c4e28-2c94-4d52-a282-e82e78d6b46c"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-ZIS5-FLAK-ROUNDED-FENDERS-source-r2.json",
+      "sha256": "36736fdcf3f6e3e18c77884a42334e974c589ebafb1ae1b0afe0a899b97ebcd1"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-ZIS5-FLAK-ROUNDED-FENDERS-source-r2.json",
+      "sha256": "b2c8f20e413cc3cb577eb7042c0f005438c23ce11b9fd89064165daebef2bf49"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.41,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.38,
+      "background_compliant": true,
+      "subject_bbox": [
+        224,
+        264,
+        1320,
+        816
+      ],
+      "subject_width_ratio": 0.7135,
+      "subject_height_ratio": 0.5391,
+      "margins": [
+        0.1458,
+        0.2578,
+        0.1406,
+        0.2031
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL exact r2 native and actual source photographs: two-axle rounded-fender truck carries the proper shielded Flak mount.",
+      "LEFT shovel/extinguisher/spare and actual white fender stripes/windscreen triangle retained; full barrel visible at71.35% width."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-ZIS5-TWOAXLE-GLAZED-PARM",
+    "version": "source-r1",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-ZIS5-TWOAXLE-GLAZED-PARM-source-r1.png",
+      "sha256": "60ed27bf4e984fc3933511077fd7da8e08dddfd440025e62a175f4d8dadc1f6a"
+    },
+    "target_ids": [
+      "6a8cf7da-ee19-4775-9c43-52c5ddc87c5b"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-ZIS5-TWOAXLE-GLAZED-PARM-source-r1.json",
+      "sha256": "420e9bbae09546b2209b77debfa909cd6415814aa1394c912b390c3b0760c1b3"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-ZIS5-TWOAXLE-GLAZED-PARM-source-r1.json",
+      "sha256": "170c97a6ae7d2d5e64e25a5ce3397fc11ae58c8a152bbf5b78488415915acaec"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.62,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.88,
+      "background_compliant": true,
+      "subject_bbox": [
+        192,
+        216,
+        1312,
+        824
+      ],
+      "subject_width_ratio": 0.7292,
+      "subject_height_ratio": 0.5938,
+      "margins": [
+        0.125,
+        0.2109,
+        0.1458,
+        0.1953
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT individually FULL exactnewnative andallactualgeometryphoto inputs.",
+      "TWOaxles/TWOclearLEFTworkshopwindows/overcabbox/LEFTextinguisher+shovel andunderbodyspare matchtwoactualLEFTphotos. No miniaturedisplaypost transferred.",
+      "Width72.92/naturalheight59.38; no opaque-shutter substitution."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-ZIS5V-CLOSED-FIRE-BOX",
+    "version": "source-r2",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-ZIS5V-CLOSED-FIRE-BOX-source-r2.png",
+      "sha256": "7b2326fd7d21ce15dfce2ab166a3f27bbdde6ad24f2fb8fd4051a7aab805b575"
+    },
+    "target_ids": [
+      "bb162bc9-256f-48f1-ab62-91b1f5d9fd2b"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-ZIS5V-CLOSED-FIRE-BOX-source-r2.json",
+      "sha256": "bd777d219ed6571dbdeca15883be5e163dffa9cf62deba823d78f6cca8965bbd"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-ZIS5V-CLOSED-FIRE-BOX-source-r2.json",
+      "sha256": "5f4e7814731669a4e1c387841b4fa9448ad783e597cc21cda93668e51fe79dcb"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.15,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.7,
+      "background_compliant": true,
+      "subject_bbox": [
+        216,
+        232,
+        1312,
+        840
+      ],
+      "subject_width_ratio": 0.7135,
+      "subject_height_ratio": 0.5938,
+      "margins": [
+        0.1406,
+        0.2266,
+        0.1458,
+        0.1797
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL native and both source photos: incorrect LEFT midwall handle removed, continuous ribbed box side restored.",
+      "Genuine rear lock and corner ladder/roof lights preserved; rear lock may be occluded in frontLEFT view."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-ZIS5V-DOUBLECAB-TRAINING",
+    "version": "source-r2",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-ZIS5V-DOUBLECAB-TRAINING-source-r2.png",
+      "sha256": "2978a0b39a4f5deb5e224d736f75432862f8d7fdd84a3b8ce4c5ae19bdb5d6e2"
+    },
+    "target_ids": [
+      "5236215a-135f-4fcd-9da9-9b1e259608f4"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-ZIS5V-DOUBLECAB-TRAINING-source-r2.json",
+      "sha256": "9bde572b6b60afc37999319ba3bffc1b6817403213a9d0e88037be528571962f"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-ZIS5V-DOUBLECAB-TRAINING-source-r2.json",
+      "sha256": "c606df6708dad4f1f6ba0723dc5fc38d4c53a07aa157a0ae32436bc81589f603"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.51,
+      "border_p95_delta": 2,
+      "corner_patch_spread": 0.93,
+      "background_compliant": true,
+      "subject_bbox": [
+        232,
+        288,
+        1328,
+        776
+      ],
+      "subject_width_ratio": 0.7135,
+      "subject_height_ratio": 0.4766,
+      "margins": [
+        0.151,
+        0.2812,
+        0.1354,
+        0.2422
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL exact r2 native and actual photos: two LEFT cab doors and short open bed with under-rear spare match.",
+      "LEFT extinguisher/black roof/training marks retained; minor inherited source-supported dusty finish remains. Natural low truck height47.66% is not stretched."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-ZIS5V-QUADRUPLE-MAXIM",
+    "version": "source-r1",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-ZIS5V-QUADRUPLE-MAXIM-source-r1.png",
+      "sha256": "024c2c7321e5b2734de9d019b1807e4b1aaf3bc99c74af5ec68ebb946e2320e9"
+    },
+    "target_ids": [
+      "4e6ec7d2-4f27-46be-a9ef-9842052751b3"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-ZIS5V-QUADRUPLE-MAXIM-source-r1.json",
+      "sha256": "e20597bfc987aaf9c74cfda4d663937a375844218f1bcd573730beaa33b70cbb"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-ZIS5V-QUADRUPLE-MAXIM-source-r1.json",
+      "sha256": "27f43e4390e6e6a19b4daff47092d8434e4a30a067e647bba433249b7a9391c8"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.94,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.34,
+      "background_compliant": true,
+      "subject_bbox": [
+        216,
+        224,
+        1352,
+        848
+      ],
+      "subject_width_ratio": 0.7396,
+      "subject_height_ratio": 0.6094,
+      "margins": [
+        0.1406,
+        0.2188,
+        0.1198,
+        0.1719
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL native plus both source photographs: four distinct Maxim muzzle/barrel units and the common pedestal/ammunition equipment are visible.",
+      "Two-axle angular-fender truck and source-supported LEFT shovel match the actual variant."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-ZIS5V-SINGLE-DSHK-TRIPOD",
+    "version": "source-r1",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-ZIS5V-SINGLE-DSHK-TRIPOD-source-r1.png",
+      "sha256": "f8a4c42cd7bb2495de61f18d5496971e494cb49e3b6590ab142092c52e261f75"
+    },
+    "target_ids": [
+      "f74daec0-ccc9-4b75-bb11-e00e1efc4fc9"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-ZIS5V-SINGLE-DSHK-TRIPOD-source-r1.json",
+      "sha256": "8ed4e94e77451c3d1b69930aa8afefc84e3be6b664a81a95def708ec25c183c2"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-ZIS5V-SINGLE-DSHK-TRIPOD-source-r1.json",
+      "sha256": "aa09740c849ee57ea04db7e935c4202614497cf812f4d47c8179112b61553d24"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.8,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.61,
+      "background_compliant": true,
+      "subject_bbox": [
+        216,
+        200,
+        1328,
+        856
+      ],
+      "subject_width_ratio": 0.724,
+      "subject_height_ratio": 0.6406,
+      "margins": [
+        0.1406,
+        0.1953,
+        0.1354,
+        0.1641
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL native and both actual sources: one DShK on tripod, canvas/bed and two-axle angular-fender body agree.",
+      "The exposed round front axle/crossmember is source-supported, not a confirmed invented solid bumper; bounded A review a56605d9 corroborates this. Fine axle metrology not certified."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-ZIS6-BM13-ROCKET",
+    "version": "source-r2",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-ZIS6-BM13-ROCKET-source-r2.png",
+      "sha256": "5861f4a63f969f667dfb45dcdc331264206509bdd4514bee24d2dbef618a5c19"
+    },
+    "target_ids": [
+      "1174996d-211c-4f5b-845e-74aee5b6089b"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-ZIS6-BM13-ROCKET-source-r2.json",
+      "sha256": "4220f32561ef6a2597bd6a58408542d3adf3c21ef77d6af2d7f5da2bf611045c"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-ZIS6-BM13-ROCKET-source-r2.json",
+      "sha256": "e49061b5c6685754da92b4562de2b7c20c4b430356ad7aed7a28c55255be86df"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.71,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.79,
+      "background_compliant": true,
+      "subject_bbox": [
+        248,
+        240,
+        1312,
+        768
+      ],
+      "subject_width_ratio": 0.6927,
+      "subject_height_ratio": 0.5156,
+      "margins": [
+        0.1615,
+        0.2344,
+        0.1458,
+        0.25
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL corrected native and both source photographs: central retail display post/floor foot removed.",
+      "Three-axle chassis, launcher rails/truss, cab and actual rear stabilizers retained."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-ZIS6-THREEAXLE-GLAZED-PARM",
+    "version": "source-r1",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-ZIS6-THREEAXLE-GLAZED-PARM-source-r1.png",
+      "sha256": "4a798d0dd9e42139d64dbcd7a8d088ea341decdb54ef1610393eff8c295fd321"
+    },
+    "target_ids": [
+      "c9bcbce5-ff43-46c7-82ea-7b78bf8dc8ee"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-ZIS6-THREEAXLE-GLAZED-PARM-source-r1.json",
+      "sha256": "4cf7edc3cc264fc9ff48460dd4e233bece2cc5a73eee22a155234ef267d18640"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-ZIS6-THREEAXLE-GLAZED-PARM-source-r1.json",
+      "sha256": "b575abdc69768a1542926023e00430f0444f727a8e534db7e4d63a2d89b0d629"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 4.51,
+      "border_p95_delta": 5,
+      "corner_patch_spread": 0.23,
+      "background_compliant": true,
+      "subject_bbox": [
+        216,
+        216,
+        1288,
+        832
+      ],
+      "subject_width_ratio": 0.6979,
+      "subject_height_ratio": 0.6016,
+      "margins": [
+        0.1406,
+        0.2109,
+        0.1615,
+        0.1875
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT individually FULL exactnewnative andallactualgeometryphoto inputs.",
+      "THREEaxles/TWOclearLEFTwindows/overcabprojection/LEFTextinguisher+diagonalshovel andactualTILTEDunderbodyspare matchtwoactualLEFTphotos. No miniaturedisplaypost transferred.",
+      "Width69.79/naturalheight60.16; no twoaxleworkshopsubstitution."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-ZIS8-EMERGENCY-LOW-LADDER-SUPPORTS",
+    "version": "source-r4",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-ZIS8-EMERGENCY-LOW-LADDER-SUPPORTS-source-r4.png",
+      "sha256": "45e30704c2ab83d7460601fa9c0c33e00b75a442bbfd0b60b88eeea04d72fce9"
+    },
+    "target_ids": [
+      "f9fd45c4-f2cd-41a9-aa96-f2efbb3eb483"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-ZIS8-EMERGENCY-LOW-LADDER-SUPPORTS-source-r4.json",
+      "sha256": "d9917701b3eede8afdcd868cf63a80ea875e4060e109ebff3ac1d7f4a40111ac"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-ZIS8-EMERGENCY-LOW-LADDER-SUPPORTS-source-r4.json",
+      "sha256": "872610bf05896339663bf6a6a9819d9cebea147716db4841b7a6bab0af583199"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 4.14,
+      "border_p95_delta": 5,
+      "corner_patch_spread": 0.66,
+      "background_compliant": true,
+      "subject_bbox": [
+        192,
+        216,
+        1288,
+        824
+      ],
+      "subject_width_ratio": 0.7135,
+      "subject_height_ratio": 0.5938,
+      "margins": [
+        0.125,
+        0.2109,
+        0.1615,
+        0.1953
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL final exact native and actual LEFT03/rearLEFT02: four broad plus one narrow structural aft window bays after the driver, closed LEFT lower panels/no rearentry retained.",
+      "Wrong nearLEFT fullheight access ladder removed; actual FAR RIGHT mounted ladder occluded with only tiny upperrail protrusion. Low yellow horizontal roofladder/supports/spotlight/frontshutters/paint/twoaxles retained. Fine rear hardware/chrome-corner rendering not certified; no coarse defining equipment mismatch identified."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-ZIS8-FERDINAND-DIAGONAL-MESH",
+    "version": "source-r2",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-ZIS8-FERDINAND-DIAGONAL-MESH-source-r2.png",
+      "sha256": "c692a12860f1df19d513a94c6cb5d952703c432418f5cfe1f56a35c20591ea22"
+    },
+    "target_ids": [
+      "8e54373c-9af6-47fb-9230-0fba4aa28c85"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-ZIS8-FERDINAND-DIAGONAL-MESH-source-r2.json",
+      "sha256": "ab896fb7bf42b00cb2abcd7dc303bfb9e153b299edeb746becaeae212a31a2c8"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-ZIS8-FERDINAND-DIAGONAL-MESH-source-r2.json",
+      "sha256": "d5a1293359140416487604890e50ac44e56aebaaa2495aae0f59b36c1725b1ee"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.77,
+      "border_p95_delta": 2,
+      "corner_patch_spread": 0.8,
+      "background_compliant": true,
+      "subject_bbox": [
+        208,
+        280,
+        1320,
+        784
+      ],
+      "subject_width_ratio": 0.724,
+      "subject_height_ratio": 0.4922,
+      "margins": [
+        0.1354,
+        0.2734,
+        0.1406,
+        0.2344
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL exact r2 native and source photos: diagonal rear mesh with mixed opaque/upper-opening sections and clear front retained.",
+      "Two-axle hard-roof bus has no copied figure; readable source registration deliberately excluded. Natural bus height49.22% retained."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-ZIS8-FIRE-RAISED-PERIMETER-CAGE",
+    "version": "source-r3",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-ZIS8-FIRE-RAISED-PERIMETER-CAGE-source-r3.png",
+      "sha256": "f6d29ce109358039c0fb3678a33914e95bd36732de48610e9f665fa6b05814f8"
+    },
+    "target_ids": [
+      "95b2c244-0a4f-4c6d-9b41-83288f8a49b5"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-ZIS8-FIRE-RAISED-PERIMETER-CAGE-source-r3.json",
+      "sha256": "00573a70050acc2467ebf8cbce03c79fe7800e0ba54ba52b75a5b2b3a5aabfe4"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-ZIS8-FIRE-RAISED-PERIMETER-CAGE-source-r3.json",
+      "sha256": "853b42f05dfb8c7c49b10bdf699a318d651e6fd2830dd354d181e8953a641d73"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 4.6,
+      "border_p95_delta": 6,
+      "corner_patch_spread": 1.93,
+      "background_compliant": true,
+      "subject_bbox": [
+        192,
+        192,
+        1328,
+        856
+      ],
+      "subject_width_ratio": 0.7396,
+      "subject_height_ratio": 0.6484,
+      "margins": [
+        0.125,
+        0.1875,
+        0.1354,
+        0.1641
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL exact native plus exact LEFT03 and rearLEFT02: full-height access ladder no longer crosses nearLEFT terminalwindow/body; only true farrear upper protrusions remain.",
+      "Correct four broad+one narrow aft bays, no LEFT rearentry/no invented rear cylinders; genuine raised perimeter cage, horizontal yellow roofladder, spotlight, chrome bumper corner and two axles retained."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-ZIS8-MEDICAL-CANVAS-OPEN-UPPER",
+    "version": "source-r2",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-ZIS8-MEDICAL-CANVAS-OPEN-UPPER-source-r2.png",
+      "sha256": "f2c1c6445a0592ab7a7d40c6cf9e2c724cf91f81291bf1fdadd4d20b82984e2b"
+    },
+    "target_ids": [
+      "a56e16e7-49c6-447f-bdd8-84c1b1e99167"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-ZIS8-MEDICAL-CANVAS-OPEN-UPPER-source-r2.json",
+      "sha256": "53c43f0edd0f925938e79620e50d279358dce0e5d9fcbf93c8a04c8d274e6ea6"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-ZIS8-MEDICAL-CANVAS-OPEN-UPPER-source-r2.json",
+      "sha256": "995d5bc7c1fb4206d88b1895b22d113fa9e35da6ef2e734980c508b4fed6fbd3"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.44,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.62,
+      "background_compliant": true,
+      "subject_bbox": [
+        224,
+        296,
+        1312,
+        760
+      ],
+      "subject_width_ratio": 0.7083,
+      "subject_height_ratio": 0.4531,
+      "margins": [
+        0.1458,
+        0.2891,
+        0.1458,
+        0.2578
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL exact r2 native/source photos: cream scalloped/tied soft canvas roof above open framed upper flank matches.",
+      "Short driver-door upper opening, red cross and two axles retained; no nurse/display base copied. Natural low bus height45.31% retained."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-ZIS8-MEDICAL-HARD-ROOF-OPAQUE-PANES",
+    "version": "source-r1",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-ZIS8-MEDICAL-HARD-ROOF-OPAQUE-PANES-source-r1.png",
+      "sha256": "295f5d0e7fb4f165102015ddfa366cbefb0a9a23d1c1d24fc3bc9e0297e5a03d"
+    },
+    "target_ids": [
+      "775f4c3e-8a1e-4c65-949e-7e8d875034e3"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-ZIS8-MEDICAL-HARD-ROOF-OPAQUE-PANES-source-r1.json",
+      "sha256": "18f1ab3594cbe5feb92b1b1af3c660e3d2a8b58c0732d9b32f29904564862941"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-ZIS8-MEDICAL-HARD-ROOF-OPAQUE-PANES-source-r1.json",
+      "sha256": "a06a74e3e1e01cbbddcdfbe0c68695ab00a78d00c35e9cfb54c5db1228fec6f7"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.14,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.49,
+      "background_compliant": true,
+      "subject_bbox": [
+        224,
+        264,
+        1304,
+        840
+      ],
+      "subject_width_ratio": 0.7031,
+      "subject_height_ratio": 0.5625,
+      "margins": [
+        0.1458,
+        0.2578,
+        0.151,
+        0.1797
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL native and actual two photos: hard roof with mostly opaque five aft panes and photographed partial upper opening retained.",
+      "Clear driver area/red cross/two axles and closed plain lower LEFT body without rear entry match."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-ZIS8-POLICE-SQUARE-GRIDS",
+    "version": "source-r2",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-ZIS8-POLICE-SQUARE-GRIDS-source-r2.png",
+      "sha256": "2f043402b1e99792e641a0a3f8d5a1d759f7357279a06d1beecef5e4a1c353ea"
+    },
+    "target_ids": [
+      "1b98aea1-09a2-4043-b28e-d965daf288ca"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-ZIS8-POLICE-SQUARE-GRIDS-source-r2.json",
+      "sha256": "7ae83ecfee095d861f45f60823dd6d2aad982151ff90cb2b569ba716bae15fa6"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-ZIS8-POLICE-SQUARE-GRIDS-source-r2.json",
+      "sha256": "320180be57be556dc67f1860a2be29310cdf80af8c9032ff5c351ecf92bda1b4"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.35,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.48,
+      "background_compliant": true,
+      "subject_bbox": [
+        240,
+        264,
+        1304,
+        776
+      ],
+      "subject_width_ratio": 0.6927,
+      "subject_height_ratio": 0.5,
+      "margins": [
+        0.1562,
+        0.2578,
+        0.151,
+        0.2422
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL exact r2 native/source photos: white SQUARE rear window grids and clear forward glazing retained.",
+      "Plain hard roof, no invented beacons, closed lower LEFT rear and two-axle bonneted body match."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MCC-IMG-ZIS8-POSTAL-HORIZONTAL-BANDS",
+    "version": "source-r2",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MCC-IMG-ZIS8-POSTAL-HORIZONTAL-BANDS-source-r2.png",
+      "sha256": "cd7d5d37ed7aba4bdf3ea1bb8fa5b470db250f113049f1c26b54e2701eaf25f6"
+    },
+    "target_ids": [
+      "adf42b65-afed-4533-9b7c-b73d7b5fc96a"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MCC-IMG-ZIS8-POSTAL-HORIZONTAL-BANDS-source-r2.json",
+      "sha256": "215b8017c3a987df7188a5c984f60f1d9f46885bc168c16edf8a78837e4d14c6"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MCC-IMG-ZIS8-POSTAL-HORIZONTAL-BANDS-source-r2.json",
+      "sha256": "b2144368d34795c28d636ae136db03ebc3850c04f2ae4afc5b0a6cde0ae91d71"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.41,
+      "border_p95_delta": 2,
+      "corner_patch_spread": 0.56,
+      "background_compliant": true,
+      "subject_bbox": [
+        216,
+        280,
+        1312,
+        768
+      ],
+      "subject_width_ratio": 0.7135,
+      "subject_height_ratio": 0.4766,
+      "margins": [
+        0.1406,
+        0.2734,
+        0.1458,
+        0.25
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "ROOT_manual_identity_matches": [
+      "ROOT FULL exact r2 native/source photos: horizontal white bands and mixed opaque/open upper window sections match postal body.",
+      "Hard roof/source postal marking/two axles and closed lower LEFT body retained; natural height47.66% not stretched."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER",
+    "version": "source-r1",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER-source-r1.png",
+      "sha256": "a3fd2eac5c132ad8fff21d97d50dd38e5ab8dae4659c1bc9e1a0c15f23879e29"
+    },
+    "target_ids": [
+      "cdbaa8d9-1b5f-40d7-a76c-1e8110850c9a"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER-source-r1.json",
+      "sha256": "41bed0007c0749ff751b0c75b38c197b32f4d6f00d7248d3be1fff68f195baf2"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER-source-r1.json",
+      "sha256": "f449b69f7308723a01eea32e649f16b38ee27bb391a5392e668e54680da373ef"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.43,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.51,
+      "background_compliant": true,
+      "subject_bbox": [
+        256,
+        224,
+        1280,
+        808
+      ],
+      "subject_width_ratio": 0.6667,
+      "subject_height_ratio": 0.5703,
+      "margins": [
+        0.1667,
+        0.2188,
+        0.1667,
+        0.2109
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "ROOT_manual_identity_matches": [
+      "Two roof emergency beacon lenses are now blue, in agreement with both exact source views. No amber roof emergency lens remains.",
+      "Two axles only; modern angular Kamaz cab keeps split windscreen and low rectangular bumper main lamps.",
+      "Complete long nested metal ladder remains stowed over cab, rear turntable/open low deck and support structure retained; visible stabilizer posts retracted rather than deployed onto ground.",
+      "Full tyre/equipment margins, nose LEFT/driver LEFT side and restrained clean full-size presentation remain; no photo watermark/staging copied."
+    ],
+    "natural_type_height": "Preserved; literal car height gate not applied to trucks/buses"
+  },
+  {
+    "group_id": "MINIGRAD-IMG-KIROVETS9450-TRACTOR",
+    "version": "source-r2",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MINIGRAD-IMG-KIROVETS9450-TRACTOR-source-r2.png",
+      "sha256": "81ce245dc4a10a74c0f13f41e4664c4a5a400a3dd97a342b532d0438c69c8ee2"
+    },
+    "target_ids": [
+      "94c2dfab-c800-47c6-8c4c-c5ea4b28a429"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MINIGRAD-IMG-KIROVETS9450-TRACTOR-source-r2.json",
+      "sha256": "0624b73dc39180131e9150e60833e8b0396011256fbd365aaa71af5019af464b"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MINIGRAD-IMG-KIROVETS9450-TRACTOR-source-r2.json",
+      "sha256": "f104a36bc7295d47affa303e5af44734f789bb6bfb6dbe187e0dc09cb674a544"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.0,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.49,
+      "background_compliant": true,
+      "subject_bbox": [
+        272,
+        192,
+        1280,
+        816
+      ],
+      "subject_width_ratio": 0.6562,
+      "subject_height_ratio": 0.6094,
+      "margins": [
+        0.1771,
+        0.1875,
+        0.1667,
+        0.2031
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "ROOT_manual_identity_matches": [
+      "Actual SAME MiniGrad LEFT06/07 positively show four broad vents, curved LEFT stack/muffler and greybox+vertical ladder, all present in r2.",
+      "Closed grey face, roof round lamps and four small ROUND physical details in paired red chin mounts agree with exacthead-on08; no functional lamp claim.",
+      "Four equal wheels, articulation, barehitch and camera/natural proportions retained. Finebumper recesses not claimed as prototypeequipment."
+    ],
+    "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+  },
+  {
+    "group_id": "MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP",
+    "version": "source-r1",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP-source-r1.png",
+      "sha256": "708f6753c70e74230ead72ff66ef52bb107ed2d236b18818be4f95fb8bb12940"
+    },
+    "target_ids": [
+      "1efbae53-a269-4ca0-b63a-f6eb02e90e72"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP-source-r1.json",
+      "sha256": "3546a4bcc1219ddadd7403d1f6093c10840fd9fcc9855dc505277fb406e1f050"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP-source-r1.json",
+      "sha256": "c94a7c466860b86f941ba7c1ad835871eca159b3bc2681ec86efa10e5a20174d"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.32,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 1.13,
+      "background_compliant": true,
+      "subject_bbox": [
+        232,
+        280,
+        1304,
+        800
+      ],
+      "subject_width_ratio": 0.6979,
+      "subject_height_ratio": 0.5078,
+      "margins": [
+        0.151,
+        0.2734,
+        0.151,
+        0.2188
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "ROOT_manual_identity_matches": [
+      "Short connected guard now extends over rear portion of the cab roof; its front edge is aft of the upper windscreen/front-roof station, with front roof clear. The previous whole-roof awning is no longer present.",
+      "Two long horizontal side ribs and lowered empty orange dump body remain; not substituted by the vertically stiffened Elecon body.",
+      "Bonneted Ural cab/fascia, round wing main lamps, far-side intake, three axles including rear tandem, all tyres, full body and stance remain coherent.",
+      "Full vehicle has nose LEFT and visible driver LEFT side, restrained full-size finish and clear margins; no photo table, watermark, miniature casting texture, extra objects or clipping identified."
+    ],
+    "natural_type_height": "Preserved; literal car height gate not applied to trucks/buses"
+  },
+  {
+    "group_id": "MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR",
+    "version": "source-r1",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR-source-r1.png",
+      "sha256": "d1ba510bc48667c26452de653e0f355cd535faa9708b9ffe8532d720b522f428"
+    },
+    "target_ids": [
+      "6f6e18b2-fddb-428a-a0cf-e9bc0415e9d0"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR-source-r1.json",
+      "sha256": "2c31a5731bca25ee256879970ed379a7d1d0f54af3c7b04aae846bfb032465d2"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR-source-r1.json",
+      "sha256": "3e491cbad54c528abbd3f03581339177d6247dc377172a33e10330dc4bde618a"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.77,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.59,
+      "background_compliant": true,
+      "subject_bbox": [
+        240,
+        280,
+        1304,
+        808
+      ],
+      "subject_width_ratio": 0.6927,
+      "subject_height_ratio": 0.5156,
+      "margins": [
+        0.1562,
+        0.2734,
+        0.151,
+        0.2109
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "ROOT_manual_identity_matches": [
+      "Grille now has two broad left/right horizontal-intake banks separated by one central vertical spine; the unsupported extra vertical subdivisions are absent.",
+      "Broad continuous windscreen, short angular bonnet/cab, raised dark bonnet scoop, rectangular main lamps low in black bumper with outer amber lamps remain coherent.",
+      "Three axles/rear tandem, exposed tractor frame, fifth-wheel coupling and horizontal spare behind cab remain; no cargo body invented.",
+      "All tyres/body in frame, nose LEFT/driver LEFT side, clean restrained full-size presentation; no copied miniature staging/watermark identified."
+    ],
+    "natural_type_height": "Preserved; literal car height gate not applied to trucks/buses"
+  },
+  {
+    "group_id": "NEXT4-ZIU9",
+    "version": "source-r1",
+    "native": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/masters/NEXT4-ZIU9-source-r1.png",
+      "sha256": "f6f4263a0ef2ca104838d8b8ab6b2543e6c80cc2dcf65b7d511cc5320ebcccc4"
+    },
+    "target_ids": [
+      "4ba3b46a-abab-4e2d-ab6a-9ee7e7386316"
+    ],
+    "actual_receipt": {
+      "path": "work/eight-fixes-miniclassic-20261130/generation/receipts/NEXT4-ZIU9-source-r1.json",
+      "sha256": "32eaa61d3c132c99393900ce53a5af050e4f929002ff24f9e113c902b6e25388"
+    },
+    "ROOT_adoption": {
+      "path": "work/eight-fixes-miniclassic-20261130/root-adoptions/NEXT4-ZIU9-source-r1.json",
+      "sha256": "daf304675dd367cdf4cd71ac54c66d11e5b1cb177740d43ae00b1977ae9201f5"
+    },
+    "additional_target_adoptions": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.9,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.97,
+      "background_compliant": true,
+      "subject_bbox": [
+        232,
+        360,
+        1296,
+        768
+      ],
+      "subject_width_ratio": 0.6927,
+      "subject_height_ratio": 0.3984,
+      "margins": [
+        0.151,
+        0.3516,
+        0.1562,
+        0.25
+      ],
+      "passenger_car_target": "fail",
+      "clipping": "pass",
+      "problems": [
+        "subject scale has excessive whitespace or exceeds the safe canvas area"
+      ]
+    },
+    "ROOT_manual_identity_matches": [
+      "Both original low amber/clear blocks BESIDE the round main headlamps remain; lamps were not moved upward.",
+      "Separate small amber high body-corner repeaters are now present directly below the outer windscreen corners, corroborated by FinPHOTO01 and PHOTO02. These are distinct from above-windscreen routebox/roof marker lights.",
+      "Long low single-body ZiU9 form, split front windscreen, raised destination box, round main lamps and two axles retained.",
+      "Existing driver LEFT longitudinal window sequence, blank rear pillar, roof equipment/poles and full vehicle framing remain visually unchanged relative to own old native; source door-side was not mirrored onto LEFT.",
+      "No copied source staging/watermark, clipping or unwanted geometry expansion identified."
+    ],
+    "natural_type_height": "Preserved; literal car height gate not applied to trucks/buses"
+  }
+]

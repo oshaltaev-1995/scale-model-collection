@@ -1,0 +1,303 @@
+{
+  "schema": "EIGHT_FIXES_MINICLASSIC_ACTUAL_FINAL_PUBLIC_VERIFICATION_V1",
+  "status": "PASS_PUBLIC_SCOPE",
+  "started_at_utc": "2026-11-30T16:34:28.346384+00:00",
+  "completed_at_utc": "2026-11-30T16:37:15.608409+00:00",
+  "total_cards": 4045,
+  "total_primary_images": 1858,
+  "baseline_primary_images": 1824,
+  "new_gap_bindings": 34,
+  "approved_target_bindings": 50,
+  "prior_primary_replacements": 16,
+  "selected_masters": 40,
+  "MiniClassic_core": 40,
+  "MiniClassic_illustrated": 40,
+  "actual_generation_calls": 65,
+  "nonselected_generated_results": 25,
+  "actual_input_modes": {
+    "real_photo_input_events": 127,
+    "own_edit_input_events": 32,
+    "supplied_PRO_input_events": 5,
+    "style_only_input_events": 23,
+    "own_geometry_donor_input_events": 1
+  },
+  "all4045_UUIDs_list_projection_fields_timestamps_preserved_RU_EN": true,
+  "all_unapproved_primaries_preserved": true,
+  "unrelated_old_primary_bindings_preserved": 1808,
+  "target_DETAIL_actual_before_fields_aliases_timestamps_preserved": true,
+  "all4045_DETAIL_comparison_claim": false,
+  "separate_fresh_reference_census_claim": false,
+  "Owner_full_private_editorial_record_claim": false,
+  "old_media_deletion_claim": false,
+  "old_cached_URL_revocation_claim": false,
+  "atomic_database_snapshot_claim": false,
+  "original_identity_scope": "Exact retained local native/copy SHA plus actual visible Owner original SHA; public WebP lossy similarity, no downloaded-original identity claim.",
+  "raster_metrics_are_geometry_acceptance": false,
+  "ROOT_and_independent_visual_adoption_pins_checked": true,
+  "JSON_GET_count": 300,
+  "decoded_WebP_GET_count": 200,
+  "total_successful_GET_count": 500,
+  "transport_recovery_count": 0,
+  "timestamp_changes": [],
+  "authentication_or_cookies": false,
+  "verification_production_mutations": false,
+  "frozen_ledger_sha256": "8d5cc56104e493b62c2a15eea1dde568a96b0cea9e94e76573c9735e52138702",
+  "baseline_sha256": "6f30369be350f4d4880c6cf6e04e334cdb9d8fe45c3e9fe6100d25f8624b537d",
+  "verification_code_sha256": "ebed5cc493cfe8af1342c09164911a8bebe582b2798b46aba1c2f6b41923fd5a",
+  "actual_proof": {
+    "path": "work/eight-fixes-miniclassic-20261130/final-public-verification-actual.json",
+    "sha256": "7de3b4a5f848815b441625e948a5de1512276295e1d8b5a9a492bd5aae351f94"
+  },
+  "counts": {
+    "selected_masters": 40,
+    "bindings": 50,
+    "Mini_selected_masters": 33,
+    "Mini_bindings": 35,
+    "correction_groups": 7,
+    "correction_bindings": 15,
+    "actual_calls": 65,
+    "Mini_calls": 56,
+    "audit_calls": 9
+  },
+  "numeric_advisory_counts": {
+    "pass": 22,
+    "review": 17,
+    "fail": 1
+  },
+  "width_advisories": [
+    {
+      "group_id": "MCC-IMG-STUDEBAKER-BM13-ROCKET",
+      "sha256": "170ad277ebc7c12a363291d1f5bbc8a980bcfa26109026797b12de9bba996ecf",
+      "target_ids": [
+        "7d09c41e-dffa-432b-82f8-cccdea918752"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.08,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.18,
+        "background_compliant": true,
+        "subject_bbox": [
+          296,
+          208,
+          1288,
+          816
+        ],
+        "subject_width_ratio": 0.6458,
+        "subject_height_ratio": 0.5938,
+        "margins": [
+          0.1927,
+          0.2031,
+          0.1615,
+          0.2031
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      },
+      "independent_QA_verdict": "VISIBLE_CONFIGURATION_SUPPORTED_FRAMING_REVIEW_SLIGHTLY_BELOW_WIDTH_BAND_ROOT_DECISION",
+      "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+    },
+    {
+      "group_id": "MCC-IMG-ZIS12-LONG-OPEN-PLATFORM",
+      "sha256": "b641df280486e951d723d982a9d92feb5dddf4e0294afb6224afbe62828c2274",
+      "target_ids": [
+        "0a75b961-55c2-43c7-9ccf-b0b68b562328"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.1,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.82,
+        "background_compliant": true,
+        "subject_bbox": [
+          208,
+          248,
+          1352,
+          824
+        ],
+        "subject_width_ratio": 0.7448,
+        "subject_height_ratio": 0.5625,
+        "margins": [
+          0.1354,
+          0.2422,
+          0.1198,
+          0.1953
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      },
+      "independent_QA_verdict": "HOLD_FRAMING_REVIEW__NO_MAJOR_BODY_MISMATCH_IDENTIFIED_WITH_SOURCE_LIMITS",
+      "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+    },
+    {
+      "group_id": "MCC-IMG-ZIS32-4X4-OPEN-REAR-SPARE",
+      "sha256": "69778248fa2fb622c02e56dd2ae2019b3a7474140e3f673d65e469d56b8c9f44",
+      "target_ids": [
+        "520e68e2-c12b-4c98-93fd-564a66858b4e"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.42,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.4,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          264,
+          1352,
+          808
+        ],
+        "subject_width_ratio": 0.7344,
+        "subject_height_ratio": 0.5312,
+        "margins": [
+          0.1458,
+          0.2578,
+          0.1198,
+          0.2109
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      },
+      "independent_QA_verdict": "HOLD_MINOR_FRAMING_REVIEW__VISIBLE_SOURCE_BODY_MATCH",
+      "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+    },
+    {
+      "group_id": "MCC-IMG-ZIS5V-QUADRUPLE-MAXIM",
+      "sha256": "024c2c7321e5b2734de9d019b1807e4b1aaf3bc99c74af5ec68ebb946e2320e9",
+      "target_ids": [
+        "4e6ec7d2-4f27-46be-a9ef-9842052751b3"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.94,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.34,
+        "background_compliant": true,
+        "subject_bbox": [
+          216,
+          224,
+          1352,
+          848
+        ],
+        "subject_width_ratio": 0.7396,
+        "subject_height_ratio": 0.6094,
+        "margins": [
+          0.1406,
+          0.2188,
+          0.1198,
+          0.1719
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      },
+      "independent_QA_verdict": "HOLD_FRAMING_REVIEW__FOUR_VISIBLE_BARRELS_AND_BODY_MATCH",
+      "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+    },
+    {
+      "group_id": "MCC-IMG-STUDEBAKER-SOFTCAB-AA-GUN",
+      "sha256": "1cfa8425172bfc341a8cda6e9ad01268363eee86e2a8e1fd1cedb98ebcc6c5b3",
+      "target_ids": [
+        "f73d18dd-e0cc-4b9a-bace-9dba5b13971a"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.01,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.6,
+        "background_compliant": true,
+        "subject_bbox": [
+          280,
+          240,
+          1240,
+          776
+        ],
+        "subject_width_ratio": 0.625,
+        "subject_height_ratio": 0.5234,
+        "margins": [
+          0.1823,
+          0.2344,
+          0.1927,
+          0.2422
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      },
+      "independent_QA_verdict": "BODY_CONFIGURATION_SUPPORTED_FRAMING_REVIEW_WIDTH_BELOW_TARGET_ROOT_DECISION",
+      "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+    },
+    {
+      "group_id": "MCC-IMG-ZIS8-FIRE-RAISED-PERIMETER-CAGE",
+      "sha256": "f6d29ce109358039c0fb3678a33914e95bd36732de48610e9f665fa6b05814f8",
+      "target_ids": [
+        "95b2c244-0a4f-4c6d-9b41-83288f8a49b5"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.6,
+        "border_p95_delta": 6,
+        "corner_patch_spread": 1.93,
+        "background_compliant": true,
+        "subject_bbox": [
+          192,
+          192,
+          1328,
+          856
+        ],
+        "subject_width_ratio": 0.7396,
+        "subject_height_ratio": 0.6484,
+        "margins": [
+          0.125,
+          0.1875,
+          0.1354,
+          0.1641
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      },
+      "independent_QA_verdict": "PASS_VISIBLE_CORRECTED_SOURCE_BODY_AND_EQUIPMENT_WITH_ROOT_FRAMING_ADVISORY",
+      "natural_type_height": "Natural truck/bus/tractor height retained; passenger-car height range is advisory only"
+    }
+  ]
+}

@@ -1,0 +1,1047 @@
+{
+  "bindings": {
+    "6f6e18b2-fddb-428a-a0cf-e9bc0415e9d0": {
+      "item_id": "6f6e18b2-fddb-428a-a0cf-e9bc0415e9d0",
+      "media_id": "8544a0d5-f548-5469-b325-ee245a979917",
+      "original_sha256": "d1ba510bc48667c26452de653e0f355cd535faa9708b9ffe8532d720b522f428",
+      "selection_fingerprint": "7c100c9977e87d4e1b70fc942c05fcc03aeb0f12c765c64f5541801cad0219f8",
+      "publication_fingerprint": "7cc71b344279ca0688d2643c063d012fa89ec25e787e2fbb66e2668ed4d449ad",
+      "asset_group_id": "MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round1-actual.json",
+        "sha256": "ae1d1e5b72653eae49479e2db6d225e2c1d5c2b6d8e92b6046598564240b23aa"
+      }
+    },
+    "cdbaa8d9-1b5f-40d7-a76c-1e8110850c9a": {
+      "item_id": "cdbaa8d9-1b5f-40d7-a76c-1e8110850c9a",
+      "media_id": "46d5c3ba-ae7e-5f5a-b806-94af07818324",
+      "original_sha256": "a3fd2eac5c132ad8fff21d97d50dd38e5ab8dae4659c1bc9e1a0c15f23879e29",
+      "selection_fingerprint": "57c8ed20dc47837726a653082a94c0024f7b2e5b25392efed29dde83624694da",
+      "publication_fingerprint": "2718b3021437f2833ad3f30ff25bc8dcab07e1b9647b665c07a55ef045b471ae",
+      "asset_group_id": "MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round1-actual.json",
+        "sha256": "ae1d1e5b72653eae49479e2db6d225e2c1d5c2b6d8e92b6046598564240b23aa"
+      }
+    },
+    "4dd2f854-cf28-44c0-b345-5417b17120c9": {
+      "item_id": "4dd2f854-cf28-44c0-b345-5417b17120c9",
+      "media_id": "7d1d10fb-70e1-5a5d-9233-8126fba8e4f3",
+      "original_sha256": "ae0a0aa36e4b5e5a4dda34ffaa1da40046fb14fabc2b383361330dca6759a3d8",
+      "selection_fingerprint": "c776625590c834f42a0f086ab7d2e4d3dc4fd99def3182ceca506fb7e5f41a9b",
+      "publication_fingerprint": "e7a3684b6ec16840526f295c2e874e38919d2d545c0ed7bd46bc5722ed06d721",
+      "asset_group_id": "ELECON-IMG-URAL55571-DUMP",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round1-actual.json",
+        "sha256": "ae1d1e5b72653eae49479e2db6d225e2c1d5c2b6d8e92b6046598564240b23aa"
+      }
+    },
+    "19c39787-63a0-4275-b565-e6964486b3e2": {
+      "item_id": "19c39787-63a0-4275-b565-e6964486b3e2",
+      "media_id": "38332915-4c3f-56df-805b-5e72c6f3afd5",
+      "original_sha256": "c6f91cf0750ed99e53bcc1ad331935f18d5a090c91d992ffa784d51b2d55fe76",
+      "selection_fingerprint": "f15c7767d61ff34c6d5bdfc16efd303317e5afefb3dd0b05bd5f2d184715f225",
+      "publication_fingerprint": "e853a3a1e6f0401529d504c9747e46612a43a9349a5adcd6a955df958619ef17",
+      "asset_group_id": "ELECON-IMG-ZIL131-FIRE",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round1-actual.json",
+        "sha256": "ae1d1e5b72653eae49479e2db6d225e2c1d5c2b6d8e92b6046598564240b23aa"
+      }
+    },
+    "14cee651-0bbe-4188-81aa-104edc8ba474": {
+      "item_id": "14cee651-0bbe-4188-81aa-104edc8ba474",
+      "media_id": "44881915-2833-5403-9708-105a83e826f8",
+      "original_sha256": "c6f91cf0750ed99e53bcc1ad331935f18d5a090c91d992ffa784d51b2d55fe76",
+      "selection_fingerprint": "cd203e42623aae1a97c0aec2ccd93299f3133c8c40b3fa39a249ffe8f71285cd",
+      "publication_fingerprint": "3349ca1b743ca65e5dcb8b2c7328a6428087d9a2bbe91ae106303cc4a6399e7f",
+      "asset_group_id": "ELECON-IMG-ZIL131-FIRE",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round1-actual.json",
+        "sha256": "ae1d1e5b72653eae49479e2db6d225e2c1d5c2b6d8e92b6046598564240b23aa"
+      }
+    },
+    "62eefa81-b025-465a-921a-0732c8ce0939": {
+      "item_id": "62eefa81-b025-465a-921a-0732c8ce0939",
+      "media_id": "f756bf0e-7d49-5cba-865d-1314ee8cd05a",
+      "original_sha256": "c6f91cf0750ed99e53bcc1ad331935f18d5a090c91d992ffa784d51b2d55fe76",
+      "selection_fingerprint": "3f0fb17da1b1cbe2eded167af8e6a34d86b979bfa98d2355bafe0eca324ffef0",
+      "publication_fingerprint": "6f123f6d4857139e93db984f82a31c4e5f60eb9aab0f443648d8da8d54d724ce",
+      "asset_group_id": "ELECON-IMG-ZIL131-FIRE",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round1-actual.json",
+        "sha256": "ae1d1e5b72653eae49479e2db6d225e2c1d5c2b6d8e92b6046598564240b23aa"
+      }
+    },
+    "81f4fd9c-0689-43f1-badf-11758d136769": {
+      "item_id": "81f4fd9c-0689-43f1-badf-11758d136769",
+      "media_id": "c236f94a-ff5f-5f65-8ef3-fbc4f85709ec",
+      "original_sha256": "c6f91cf0750ed99e53bcc1ad331935f18d5a090c91d992ffa784d51b2d55fe76",
+      "selection_fingerprint": "494716c12590ae3255c4247b79d573bfcbab1cf3aa7461e4bef313413c10f4c8",
+      "publication_fingerprint": "1deb191717442610d4bb800ed7f511a06ed920f5beac54044f94431490f16a51",
+      "asset_group_id": "ELECON-IMG-ZIL131-FIRE",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round1-actual.json",
+        "sha256": "ae1d1e5b72653eae49479e2db6d225e2c1d5c2b6d8e92b6046598564240b23aa"
+      }
+    },
+    "b925ad75-3cce-48f4-a814-971728502e35": {
+      "item_id": "b925ad75-3cce-48f4-a814-971728502e35",
+      "media_id": "89782c3f-4f49-5c7d-943d-116c82529e2b",
+      "original_sha256": "c6f91cf0750ed99e53bcc1ad331935f18d5a090c91d992ffa784d51b2d55fe76",
+      "selection_fingerprint": "3deebe9739a9b8100523b4f67907cde6e23314912723e044bc115201978590e6",
+      "publication_fingerprint": "157f873824dcd47ee6b4dcb6bc379c0b1d4f642f6229532e1be1a0f663a14e38",
+      "asset_group_id": "ELECON-IMG-ZIL131-FIRE",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round1-actual.json",
+        "sha256": "ae1d1e5b72653eae49479e2db6d225e2c1d5c2b6d8e92b6046598564240b23aa"
+      }
+    },
+    "d500250d-8a1e-4902-978f-1473540b1e3c": {
+      "item_id": "d500250d-8a1e-4902-978f-1473540b1e3c",
+      "media_id": "469332af-7bd0-5735-9d3b-007845eebc07",
+      "original_sha256": "c6f91cf0750ed99e53bcc1ad331935f18d5a090c91d992ffa784d51b2d55fe76",
+      "selection_fingerprint": "b45185d0fb0071dc775ff7bc34f5a98b073ebee9430d795d89b8e59740a370c2",
+      "publication_fingerprint": "25cef5da1f284326ff5225b3f521958db05bd2cf12b5dc263838a067830d0ef3",
+      "asset_group_id": "ELECON-IMG-ZIL131-FIRE",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round1-actual.json",
+        "sha256": "ae1d1e5b72653eae49479e2db6d225e2c1d5c2b6d8e92b6046598564240b23aa"
+      }
+    },
+    "dfe70e64-3f93-4515-8441-61dab4c2f8cf": {
+      "item_id": "dfe70e64-3f93-4515-8441-61dab4c2f8cf",
+      "media_id": "2cc79f1c-a562-58a7-8560-213cada9bcec",
+      "original_sha256": "c6f91cf0750ed99e53bcc1ad331935f18d5a090c91d992ffa784d51b2d55fe76",
+      "selection_fingerprint": "4219a7b1d90b796e04a554c9a758a6542bf8ff7b4cd3457e927f8e356a6e9efc",
+      "publication_fingerprint": "9c5c2c19b474fd6fa4540d6b2259b9e979c498fa5ba81703580c3c8fcf046c60",
+      "asset_group_id": "ELECON-IMG-ZIL131-FIRE",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round1-actual.json",
+        "sha256": "ae1d1e5b72653eae49479e2db6d225e2c1d5c2b6d8e92b6046598564240b23aa"
+      }
+    },
+    "f1cbb168-994b-4663-86e9-689ff2bedec9": {
+      "item_id": "f1cbb168-994b-4663-86e9-689ff2bedec9",
+      "media_id": "afe2d009-541d-5d66-9ef3-f7726e86fd53",
+      "original_sha256": "c6f91cf0750ed99e53bcc1ad331935f18d5a090c91d992ffa784d51b2d55fe76",
+      "selection_fingerprint": "33b7ce1af66bb14c78b886d25fd4f047b7afde1d12a0e5ff4152fa96d563c4f5",
+      "publication_fingerprint": "2ee10e61b1e85eb17c2725d5658fa4e7214c7e5652792c22fcde5dfc414564b6",
+      "asset_group_id": "ELECON-IMG-ZIL131-FIRE",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round1-actual.json",
+        "sha256": "ae1d1e5b72653eae49479e2db6d225e2c1d5c2b6d8e92b6046598564240b23aa"
+      }
+    },
+    "9fe7b4b6-28d3-4374-9704-7768e50a482c": {
+      "item_id": "9fe7b4b6-28d3-4374-9704-7768e50a482c",
+      "media_id": "a7e3770f-c28a-5674-9fc9-6b9fac602ea2",
+      "original_sha256": "c6f91cf0750ed99e53bcc1ad331935f18d5a090c91d992ffa784d51b2d55fe76",
+      "selection_fingerprint": "a759c22c08149faf1ec5f20a06d7c049316d71fd42509042b3de4d79dfdec91a",
+      "publication_fingerprint": "24cb6d23962da607b068d7ca956c08793430ddd924d8b7ae154670fea5164047",
+      "asset_group_id": "ELECON-IMG-ZIL131-FIRE",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round1-actual.json",
+        "sha256": "ae1d1e5b72653eae49479e2db6d225e2c1d5c2b6d8e92b6046598564240b23aa"
+      }
+    },
+    "4ba3b46a-abab-4e2d-ab6a-9ee7e7386316": {
+      "item_id": "4ba3b46a-abab-4e2d-ab6a-9ee7e7386316",
+      "media_id": "8e1f693e-b010-5fec-a502-faf83fa9dbc0",
+      "original_sha256": "f6f4263a0ef2ca104838d8b8ab6b2543e6c80cc2dcf65b7d511cc5320ebcccc4",
+      "selection_fingerprint": "989a25d48da5836852df0eff20bbffc9558046380366683ac49da84a1c4e8dc7",
+      "publication_fingerprint": "4155f5102af2556bbec3a6a4795e318abc695a44577381b73f37ccf837ce1276",
+      "asset_group_id": "NEXT4-ZIU9",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round1-actual.json",
+        "sha256": "ae1d1e5b72653eae49479e2db6d225e2c1d5c2b6d8e92b6046598564240b23aa"
+      }
+    },
+    "1efbae53-a269-4ca0-b63a-f6eb02e90e72": {
+      "item_id": "1efbae53-a269-4ca0-b63a-f6eb02e90e72",
+      "media_id": "6523838c-4499-571d-8f6a-b9c880bb0211",
+      "original_sha256": "708f6753c70e74230ead72ff66ef52bb107ed2d236b18818be4f95fb8bb12940",
+      "selection_fingerprint": "ff1abfa29de19b86c7d3d82788760c8bf2cd9e66ad44dd658c26411c61b1d72b",
+      "publication_fingerprint": "7514b8b5af137866df3f44c6bcf0960aea01052843b38b4f35f817e7d99c2152",
+      "asset_group_id": "MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round2-actual.json",
+        "sha256": "432ad83316347acdda4de1e6a03d2ed0454dafdbc300ae8ae6b50ed0a2f639c8"
+      }
+    },
+    "94c2dfab-c800-47c6-8c4c-c5ea4b28a429": {
+      "item_id": "94c2dfab-c800-47c6-8c4c-c5ea4b28a429",
+      "media_id": "427c4029-dad6-53cf-8a09-998d719509fa",
+      "original_sha256": "81ce245dc4a10a74c0f13f41e4664c4a5a400a3dd97a342b532d0438c69c8ee2",
+      "selection_fingerprint": "c0a251351c6aef7880137b74b5022cee3d75432491759b64c5ebba666a894c6d",
+      "publication_fingerprint": "88982f6181f8efaf6f8aeba0bf1d915d35c6d7feb05d7ddd1072f141e702be98",
+      "asset_group_id": "MINIGRAD-IMG-KIROVETS9450-TRACTOR",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round2-actual.json",
+        "sha256": "432ad83316347acdda4de1e6a03d2ed0454dafdbc300ae8ae6b50ed0a2f639c8"
+      }
+    },
+    "9ff76228-3bd8-4f8c-aa95-188c5ec02cc6": {
+      "item_id": "9ff76228-3bd8-4f8c-aa95-188c5ec02cc6",
+      "media_id": "c622528e-8b81-5a3b-a492-7f73400496b4",
+      "original_sha256": "70c59c29d762b3b8fd051eef298cc00d27421d2a80f0adc21d1c01cf52daa28e",
+      "selection_fingerprint": "73e888c1f747eff39b129883320f1b3b521fa8e59d6317fafb518387f75e341a",
+      "publication_fingerprint": "5b62e834c2c8d54e4b21b84fbde08e11564670552eeca44352734c653b4ba0cc",
+      "asset_group_id": "MCC-IMG-CITY-ZIS8-PRO-OPTIONAL-CORRECTED",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round2-actual.json",
+        "sha256": "432ad83316347acdda4de1e6a03d2ed0454dafdbc300ae8ae6b50ed0a2f639c8"
+      }
+    },
+    "936776fe-336e-40e5-a35a-f79e0453686c": {
+      "item_id": "936776fe-336e-40e5-a35a-f79e0453686c",
+      "media_id": "658b54ab-3f12-5387-a3c3-85988fe3cfce",
+      "original_sha256": "f99f2744c8400ace00add38cb8a3c60a835659d4415cd61627c6769dcf62adc8",
+      "selection_fingerprint": "e2052376fd9114d9712fae3e8e3cdd0d85acaa14cde4ded4819664ff0b7acb75",
+      "publication_fingerprint": "4716cdcda4c0784d88efef8b35424c52af6b89f52fa7ac24eb59c21a3473edf9",
+      "asset_group_id": "MCC-IMG-US6-U11-DUMP-PRO-CORRECTED",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round2-actual.json",
+        "sha256": "432ad83316347acdda4de1e6a03d2ed0454dafdbc300ae8ae6b50ed0a2f639c8"
+      }
+    },
+    "36e7e507-d476-4218-8904-7a7388424ee6": {
+      "item_id": "36e7e507-d476-4218-8904-7a7388424ee6",
+      "media_id": "620221e3-d6b3-5135-9348-ec1a31c479d9",
+      "original_sha256": "2d3a83aaaf44ead3aa3565cb34d47ed0cb5ea5fd8dc13bab8d5fdbc7f9077070",
+      "selection_fingerprint": "04fa846426fef9a11469780998474804f647a2e1929047ad290d1b5c8563c3a5",
+      "publication_fingerprint": "613b61a8de849f93d5ea499b24d143756384561cf814f61fad967904ddd42b3a",
+      "asset_group_id": "MCC-IMG-AK3-SHARED-PRO-CORRECTED",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round3-actual.json",
+        "sha256": "77391973aa0439fc802f72d84a3b4fb00a63a32f87cb269c39ba99ea08e1442c"
+      }
+    },
+    "27ec1282-77d6-45ec-9946-55372b157e8d": {
+      "item_id": "27ec1282-77d6-45ec-9946-55372b157e8d",
+      "media_id": "0e250879-1606-5a78-9dd2-f27921e4480c",
+      "original_sha256": "2d3a83aaaf44ead3aa3565cb34d47ed0cb5ea5fd8dc13bab8d5fdbc7f9077070",
+      "selection_fingerprint": "4354e9bcc49d0c6f6ffbe56a3eb98b1d53c2673aafa339feb4c5657c17b52b74",
+      "publication_fingerprint": "7b6f4f8df9ab9c800b37d3b6106b5a24db91a7f649dfa46464f8f4b8cd730453",
+      "asset_group_id": "MCC-IMG-AK3-SHARED-PRO-CORRECTED",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round3-actual.json",
+        "sha256": "77391973aa0439fc802f72d84a3b4fb00a63a32f87cb269c39ba99ea08e1442c"
+      }
+    },
+    "9f18cda0-b2df-4186-bd12-d88d6cdaab40": {
+      "item_id": "9f18cda0-b2df-4186-bd12-d88d6cdaab40",
+      "media_id": "910a996c-c633-5a9a-bba1-754e5b4ed02f",
+      "original_sha256": "5906fa16dd126408b6df3b2422ecedae2bc7c72aada54982f4c30e231f83bd9c",
+      "selection_fingerprint": "c8803c936f334676fe73672c914d29ef909459fab728b36e48168f047e39de59",
+      "publication_fingerprint": "4f75686b4b42802d15399178db8042671daa273ec58f64ed96e6ac529727c32c",
+      "asset_group_id": "MCC-IMG-ZIS22-HALFTRACK-PRO-CORRECTED",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round3-actual.json",
+        "sha256": "77391973aa0439fc802f72d84a3b4fb00a63a32f87cb269c39ba99ea08e1442c"
+      }
+    },
+    "364c0db2-6c32-4d0b-a52f-a63f895cf4c7": {
+      "item_id": "364c0db2-6c32-4d0b-a52f-a63f895cf4c7",
+      "media_id": "e37b1851-c4fc-58f6-bc2c-9b66429ac69b",
+      "original_sha256": "4ffb70ec0b9bdf4465c4de304945b22b00bfc43af1c5aedcfe1aaa35a358867a",
+      "selection_fingerprint": "03745a5b8ba11ac713d1dc34800b41a1341e5a00b8b73c8e442b9db4a8d444f1",
+      "publication_fingerprint": "a146ef9439271669e1f1cc27fa8b5691a930450b8db16ed21081683ff530d2ac",
+      "asset_group_id": "MCC-IMG-ORION92-ONEAXLE-CARAVAN",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round3-actual.json",
+        "sha256": "77391973aa0439fc802f72d84a3b4fb00a63a32f87cb269c39ba99ea08e1442c"
+      }
+    },
+    "944aba97-ec56-4db1-a379-3274393d1216": {
+      "item_id": "944aba97-ec56-4db1-a379-3274393d1216",
+      "media_id": "928e30b1-4c15-512e-a8ad-11738973be0f",
+      "original_sha256": "7a3aa018c5f3ed51c584b403b823bf3c32d94ef7360099ce8ac566f2b9984f41",
+      "selection_fingerprint": "9df24891649abe2dac8bd960b4797fdd9416090f12afae08ef4bd623635322cc",
+      "publication_fingerprint": "bc48000caae4d422183aefca5191dd52103e45230aa37410c594663b3e9f4e15",
+      "asset_group_id": "MCC-IMG-STUDEBAKER-TWOAXLE-STEELCAB-OPEN",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round3-actual.json",
+        "sha256": "77391973aa0439fc802f72d84a3b4fb00a63a32f87cb269c39ba99ea08e1442c"
+      }
+    },
+    "7572047b-edf7-4f0b-89f6-a09d04e7f73d": {
+      "item_id": "7572047b-edf7-4f0b-89f6-a09d04e7f73d",
+      "media_id": "9b0eed71-2e4a-5a75-bbfe-ba67092d0ccc",
+      "original_sha256": "375da023f322569a9cd22a02c40975e66f9deaa6ba219e80502b52cbd0fd19c3",
+      "selection_fingerprint": "1eb66d17f9713c268b621d1f80aecb26526fe04064bc1561c94ae0532c09d8f0",
+      "publication_fingerprint": "a44d3aa79624500520e16bc69814e689ba9c6880f3cec9fce7eb1a86e9f4ed2f",
+      "asset_group_id": "MCC-IMG-STUDEBAKER-STEELCAB-AA-GUN",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round3-actual.json",
+        "sha256": "77391973aa0439fc802f72d84a3b4fb00a63a32f87cb269c39ba99ea08e1442c"
+      }
+    },
+    "7d09c41e-dffa-432b-82f8-cccdea918752": {
+      "item_id": "7d09c41e-dffa-432b-82f8-cccdea918752",
+      "media_id": "bc26c1f4-d589-50f1-9d34-ef44f7b3c4e8",
+      "original_sha256": "170ad277ebc7c12a363291d1f5bbc8a980bcfa26109026797b12de9bba996ecf",
+      "selection_fingerprint": "1b6a34e482ca164778a316e0696ba301121fb42d5b42a82cc57180c7a8c11796",
+      "publication_fingerprint": "b45c9d30eb9b2f8b2316e4cb5de808204f607b4d71c1253abf1979a9ec294287",
+      "asset_group_id": "MCC-IMG-STUDEBAKER-BM13-ROCKET",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round3-actual.json",
+        "sha256": "77391973aa0439fc802f72d84a3b4fb00a63a32f87cb269c39ba99ea08e1442c"
+      }
+    },
+    "a9834644-1434-44e4-85ab-97b2752c61a4": {
+      "item_id": "a9834644-1434-44e4-85ab-97b2752c61a4",
+      "media_id": "71bd6a81-1f1d-527c-86f8-f771e1aa96f1",
+      "original_sha256": "f2b127de7f9e849a118b19969428aa8251916de7b95d2c648afc2534924d6de6",
+      "selection_fingerprint": "50f401d2e490661f506d47925bbde28e2b55808465dcd79507cdeeec8a7cf8d2",
+      "publication_fingerprint": "7d154058931f47069ffdf0157833cf1a7cbc551c3bbfea7fb527d60ee0ce515e",
+      "asset_group_id": "MCC-IMG-US6-BZ35-PRO-CORRECTED",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round3-actual.json",
+        "sha256": "77391973aa0439fc802f72d84a3b4fb00a63a32f87cb269c39ba99ea08e1442c"
+      }
+    },
+    "2dd590d6-22fc-4e78-a144-7392db6a7898": {
+      "item_id": "2dd590d6-22fc-4e78-a144-7392db6a7898",
+      "media_id": "1ace7ad7-eb11-5a9d-b1fd-ffcd5900c45c",
+      "original_sha256": "d4b259cb6b81a9d1fa4786616a7415442ff2409dd551880d0f40aa015882c988",
+      "selection_fingerprint": "f2a71e1320c6e2edbc1eb1e37d373b22bd7318de62ac205b775de1a2d1fac490",
+      "publication_fingerprint": "fc83579c97aa97fea15360a22e814f2910f8516d55fce6cad8dee5a5d405d4de",
+      "asset_group_id": "MCC-IMG-STUDEBAKER-STEELCAB-CARGO-CANVAS",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round3-actual.json",
+        "sha256": "77391973aa0439fc802f72d84a3b4fb00a63a32f87cb269c39ba99ea08e1442c"
+      }
+    },
+    "29ad7cee-caca-48c9-be48-d8c73bf105aa": {
+      "item_id": "29ad7cee-caca-48c9-be48-d8c73bf105aa",
+      "media_id": "972a32c3-8901-57ae-bbd5-b53ee6216d03",
+      "original_sha256": "534186e2350bf4af96af3f15bb5d6ea1d6b99721eb471510dcad6a7281651130",
+      "selection_fingerprint": "07230a114e7274679d0d91481d88fbd9f32e176507230eb95bb24bc3bc5a3457",
+      "publication_fingerprint": "a3a05d69c7b05560d9339601647f951732befc9b5c210e426460e260320d682e",
+      "asset_group_id": "MCC-IMG-STUDEBAKER-STEELCAB-HIGH-OPEN-BED",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round3-actual.json",
+        "sha256": "77391973aa0439fc802f72d84a3b4fb00a63a32f87cb269c39ba99ea08e1442c"
+      }
+    },
+    "4bd18b5c-1f6f-4658-b5ef-514408bc56da": {
+      "item_id": "4bd18b5c-1f6f-4658-b5ef-514408bc56da",
+      "media_id": "154d5421-1131-54a2-b627-45e041065366",
+      "original_sha256": "e9ab9cc89c5a351267f1e87af8eac2cbbc54572d025c65461b53e974dfa25210",
+      "selection_fingerprint": "ca05d862fe0a340a936fbbe68b024f267d4fb2bec3655f32cf85615fa8c18a08",
+      "publication_fingerprint": "f07c1b05e9478e07f52861d7a20fb516c1f10e87977d9d19955020e65f834a3f",
+      "asset_group_id": "MCC-IMG-STUDEBAKER-TWOAXLE-PARM-BOX",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round3-actual.json",
+        "sha256": "77391973aa0439fc802f72d84a3b4fb00a63a32f87cb269c39ba99ea08e1442c"
+      }
+    },
+    "a191186e-5473-4278-a88f-e6981c601fa9": {
+      "item_id": "a191186e-5473-4278-a88f-e6981c601fa9",
+      "media_id": "b08bb161-2245-5dbb-b256-80b0384001a9",
+      "original_sha256": "8e3a27fc881be1d5d28c5fefd9ec27b72529755d154757f4f2eebedcf312749a",
+      "selection_fingerprint": "3746e904d77a8d40b8d00d283e37f014a6cb70acf9504fda1e5c6f914ab096a5",
+      "publication_fingerprint": "8c1cd2bab6dbb466f83763664142d2187b776a33d2ca7fc1beb6112ddf86bfd1",
+      "asset_group_id": "MCC-IMG-STUDEBAKER-SOFTCAB-HIGH-OPEN-BED",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round3-actual.json",
+        "sha256": "77391973aa0439fc802f72d84a3b4fb00a63a32f87cb269c39ba99ea08e1442c"
+      }
+    },
+    "f39690e7-ee47-4105-bef8-26deef1737d5": {
+      "item_id": "f39690e7-ee47-4105-bef8-26deef1737d5",
+      "media_id": "834c24e2-c6ea-563f-9922-5fc1d4adb313",
+      "original_sha256": "1989871c9f0e63129607949fea2b1f24491a640d08b5094be13b2dd96486ad48",
+      "selection_fingerprint": "dd0bbd17c42fec4034c2f836a923f187b784da567d283dbd9bc9f963879aef70",
+      "publication_fingerprint": "3f0d6330b063eb5f38dda0f3dc289faf3cd6e16624fef376c697209b416b223a",
+      "asset_group_id": "MCC-IMG-STUDEBAKER-U3-SOFTCAB-CANVAS",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round3-actual.json",
+        "sha256": "77391973aa0439fc802f72d84a3b4fb00a63a32f87cb269c39ba99ea08e1442c"
+      }
+    },
+    "6a8cf7da-ee19-4775-9c43-52c5ddc87c5b": {
+      "item_id": "6a8cf7da-ee19-4775-9c43-52c5ddc87c5b",
+      "media_id": "69defc8f-3d95-51da-bfc3-ea0d0f4b3882",
+      "original_sha256": "60ed27bf4e984fc3933511077fd7da8e08dddfd440025e62a175f4d8dadc1f6a",
+      "selection_fingerprint": "6e29a5d157af405c382839e9fb05644485b6b95d56667b263983d24edaea6c8d",
+      "publication_fingerprint": "62bcc958de5c80efa9b6fa894cda1f08e1256f77106f70a4007106daea7b6a78",
+      "asset_group_id": "MCC-IMG-ZIS5-TWOAXLE-GLAZED-PARM",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round3-actual.json",
+        "sha256": "77391973aa0439fc802f72d84a3b4fb00a63a32f87cb269c39ba99ea08e1442c"
+      }
+    },
+    "c9bcbce5-ff43-46c7-82ea-7b78bf8dc8ee": {
+      "item_id": "c9bcbce5-ff43-46c7-82ea-7b78bf8dc8ee",
+      "media_id": "4cd25f92-0685-5ac6-a6d3-97a05fb0ac23",
+      "original_sha256": "4a798d0dd9e42139d64dbcd7a8d088ea341decdb54ef1610393eff8c295fd321",
+      "selection_fingerprint": "2af5ff2e72ace0bc38a8547596c19795750d4a9d9ce232c8129ede6c4480f049",
+      "publication_fingerprint": "945b445959fbd08b9d07b1cc1f7e8a7927e892e27b855820044117865a9e2149",
+      "asset_group_id": "MCC-IMG-ZIS6-THREEAXLE-GLAZED-PARM",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round3-actual.json",
+        "sha256": "77391973aa0439fc802f72d84a3b4fb00a63a32f87cb269c39ba99ea08e1442c"
+      }
+    },
+    "22f3d885-d47b-4fe4-b3c2-af85fc8307f7": {
+      "item_id": "22f3d885-d47b-4fe4-b3c2-af85fc8307f7",
+      "media_id": "984cc28b-f42e-59a3-a90f-892e681666ce",
+      "original_sha256": "70c59c29d762b3b8fd051eef298cc00d27421d2a80f0adc21d1c01cf52daa28e",
+      "selection_fingerprint": "361b91b51ab5ba4ce4fa420bc32bb58aecdf2065a1cc718cfe0b73bd592e1359",
+      "publication_fingerprint": "0e235a677f95febbc864140c01148d4e2a6d945bbf8a2d6c57d939d356eb6fd7",
+      "asset_group_id": "MCC-IMG-CITY-ZIS8-PRO-OPTIONAL-CORRECTED",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round3-actual.json",
+        "sha256": "77391973aa0439fc802f72d84a3b4fb00a63a32f87cb269c39ba99ea08e1442c"
+      }
+    },
+    "0a75b961-55c2-43c7-9ccf-b0b68b562328": {
+      "item_id": "0a75b961-55c2-43c7-9ccf-b0b68b562328",
+      "media_id": "5e32c64a-9fb5-5101-bc4c-e09b4eb83586",
+      "original_sha256": "b641df280486e951d723d982a9d92feb5dddf4e0294afb6224afbe62828c2274",
+      "selection_fingerprint": "c76a3aaa2ed30072ecc4162c7b43773400d795871b1bf8ff0c347598025b8860",
+      "publication_fingerprint": "629ed0f99015c5e3301d12cfed45c72ed778bbc78a3bf4eeb35c3eb30c8698fd",
+      "asset_group_id": "MCC-IMG-ZIS12-LONG-OPEN-PLATFORM",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round4a-actual.json",
+        "sha256": "66a35746f2281650d527d54f44fcecf40e7d03f93374fdb179c237d244e95adb"
+      }
+    },
+    "520e68e2-c12b-4c98-93fd-564a66858b4e": {
+      "item_id": "520e68e2-c12b-4c98-93fd-564a66858b4e",
+      "media_id": "9d4138e7-08ef-5190-aeb6-187f2f61a168",
+      "original_sha256": "69778248fa2fb622c02e56dd2ae2019b3a7474140e3f673d65e469d56b8c9f44",
+      "selection_fingerprint": "88ed78f5dd7c6f6cd0d46da11b766c0c4eb1081a41bb1647690c377e85de6152",
+      "publication_fingerprint": "cb76d5307da2006970f13e97288e788e49ef2d2cb49d000da18a1f0def75af56",
+      "asset_group_id": "MCC-IMG-ZIS32-4X4-OPEN-REAR-SPARE",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round4a-actual.json",
+        "sha256": "66a35746f2281650d527d54f44fcecf40e7d03f93374fdb179c237d244e95adb"
+      }
+    },
+    "4e6ec7d2-4f27-46be-a9ef-9842052751b3": {
+      "item_id": "4e6ec7d2-4f27-46be-a9ef-9842052751b3",
+      "media_id": "b3d37431-da41-56e2-9f93-d6ac4ddddc44",
+      "original_sha256": "024c2c7321e5b2734de9d019b1807e4b1aaf3bc99c74af5ec68ebb946e2320e9",
+      "selection_fingerprint": "4cd1ff6805a86e2c0ecf30eabe70e3a48eeda550a2a507ed4defe5dc8826a912",
+      "publication_fingerprint": "e67c90b7d5eab7c9584daa626203bc4eaffa649d5ea9ed6b265a877e0b2fcab0",
+      "asset_group_id": "MCC-IMG-ZIS5V-QUADRUPLE-MAXIM",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round4b-actual.json",
+        "sha256": "fdece6203a593955b8b8175459a4f33de726f932d8fa2648ab9d162e03a757a2"
+      }
+    },
+    "f74daec0-ccc9-4b75-bb11-e00e1efc4fc9": {
+      "item_id": "f74daec0-ccc9-4b75-bb11-e00e1efc4fc9",
+      "media_id": "1d439652-5640-551f-b130-e0305e564b35",
+      "original_sha256": "f8a4c42cd7bb2495de61f18d5496971e494cb49e3b6590ab142092c52e261f75",
+      "selection_fingerprint": "ea979fb3b09599f7be9ef256679ab8df44d28bf6578fe554e4fd21ffb9e79b9e",
+      "publication_fingerprint": "b810d4f688b59b1c9e63a6972352eb288cf0595d4ae72d65893c6c7449d7f155",
+      "asset_group_id": "MCC-IMG-ZIS5V-SINGLE-DSHK-TRIPOD",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round4b-actual.json",
+        "sha256": "fdece6203a593955b8b8175459a4f33de726f932d8fa2648ab9d162e03a757a2"
+      }
+    },
+    "1174996d-211c-4f5b-845e-74aee5b6089b": {
+      "item_id": "1174996d-211c-4f5b-845e-74aee5b6089b",
+      "media_id": "de27e590-cad9-5b5d-8c6a-60f2ce934b0e",
+      "original_sha256": "5861f4a63f969f667dfb45dcdc331264206509bdd4514bee24d2dbef618a5c19",
+      "selection_fingerprint": "be75fe321c91c2c8caac1173c2f9e1d4b15205858490c764ba5a8ebf153ef913",
+      "publication_fingerprint": "d96916069aeb56277e902beac2deb7a565c0b6b48e8893cd225bfe0fc4a9205f",
+      "asset_group_id": "MCC-IMG-ZIS6-BM13-ROCKET",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round4b-actual.json",
+        "sha256": "fdece6203a593955b8b8175459a4f33de726f932d8fa2648ab9d162e03a757a2"
+      }
+    },
+    "bb162bc9-256f-48f1-ab62-91b1f5d9fd2b": {
+      "item_id": "bb162bc9-256f-48f1-ab62-91b1f5d9fd2b",
+      "media_id": "d2c2391e-ffa9-542b-bff8-ca47c69078bc",
+      "original_sha256": "7b2326fd7d21ce15dfce2ab166a3f27bbdde6ad24f2fb8fd4051a7aab805b575",
+      "selection_fingerprint": "362d900889fe878444e3f2da7c53ada664bb1669356ac2ea31b8ba73491e652e",
+      "publication_fingerprint": "4277c371180e6be3160dc45b2fc36b23df1a81b40c3bf1258ef516e53492cb46",
+      "asset_group_id": "MCC-IMG-ZIS5V-CLOSED-FIRE-BOX",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round4b-actual.json",
+        "sha256": "fdece6203a593955b8b8175459a4f33de726f932d8fa2648ab9d162e03a757a2"
+      }
+    },
+    "64468447-b3a0-4690-ac38-e7fbd6776cdf": {
+      "item_id": "64468447-b3a0-4690-ac38-e7fbd6776cdf",
+      "media_id": "408e0c9d-d3e3-5e54-bc15-c4b5c7ec54ba",
+      "original_sha256": "4741366cd1b69ac9d75020e943a50114891d5ae973038c5bb8720ac286a3d6ea",
+      "selection_fingerprint": "3c44cc756d0b316ead53bbe185c8d25f0755d76d66d21d668a61a729582c8213",
+      "publication_fingerprint": "bcbf63269e252505031f0fbac0af839d34af506cb57b9f2c00595123cdf5161d",
+      "asset_group_id": "MCC-IMG-STUDEBAKER-THREEAXLE-BUS",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round4c-actual.json",
+        "sha256": "31b035925b432e91a3028ea51d9f44efa1edbd77ebfccaea3f30ace970196baa"
+      }
+    },
+    "f73d18dd-e0cc-4b9a-bace-9dba5b13971a": {
+      "item_id": "f73d18dd-e0cc-4b9a-bace-9dba5b13971a",
+      "media_id": "7e592d22-e4b7-51d5-ae45-fa81f7b782e6",
+      "original_sha256": "1cfa8425172bfc341a8cda6e9ad01268363eee86e2a8e1fd1cedb98ebcc6c5b3",
+      "selection_fingerprint": "3a412042f3e90ff43fb2b5f519def2ecf486b95e41e91e6425cad23c0305c6aa",
+      "publication_fingerprint": "051acf19cb9b87bb185f941736893d01186686f7edb4d461dabff70ffc16535f",
+      "asset_group_id": "MCC-IMG-STUDEBAKER-SOFTCAB-AA-GUN",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round4c-actual.json",
+        "sha256": "31b035925b432e91a3028ea51d9f44efa1edbd77ebfccaea3f30ace970196baa"
+      }
+    },
+    "df0c4e28-2c94-4d52-a282-e82e78d6b46c": {
+      "item_id": "df0c4e28-2c94-4d52-a282-e82e78d6b46c",
+      "media_id": "7f8f0432-e8ba-58d1-bdac-b1b3a69f0403",
+      "original_sha256": "4a36d9e15101e5e8ef4bb5b3edb935b15eaef9c609fda5437a55214a458f8af7",
+      "selection_fingerprint": "7a30608a23450af656e8e8450f7908f01b305f1b61a3853dd3c85f8134cea3e0",
+      "publication_fingerprint": "ca02184e9ed54d99896c9f8fd62ca09dfd841be4289adf8c779413c79f1dbd60",
+      "asset_group_id": "MCC-IMG-ZIS5-FLAK-ROUNDED-FENDERS",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round4c-actual.json",
+        "sha256": "31b035925b432e91a3028ea51d9f44efa1edbd77ebfccaea3f30ace970196baa"
+      }
+    },
+    "5236215a-135f-4fcd-9da9-9b1e259608f4": {
+      "item_id": "5236215a-135f-4fcd-9da9-9b1e259608f4",
+      "media_id": "56537fd1-6f3d-5eca-9114-cef19e60b70a",
+      "original_sha256": "2978a0b39a4f5deb5e224d736f75432862f8d7fdd84a3b8ce4c5ae19bdb5d6e2",
+      "selection_fingerprint": "e4eeff1fdfcfd486d4f3498fad863e449b6547e0301f2fda77146a784b371cdf",
+      "publication_fingerprint": "67056180e8f7107eb3546bf990f83b6424044f60f09b0cba415e37dc0ba0b79a",
+      "asset_group_id": "MCC-IMG-ZIS5V-DOUBLECAB-TRAINING",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round4c-actual.json",
+        "sha256": "31b035925b432e91a3028ea51d9f44efa1edbd77ebfccaea3f30ace970196baa"
+      }
+    },
+    "775f4c3e-8a1e-4c65-949e-7e8d875034e3": {
+      "item_id": "775f4c3e-8a1e-4c65-949e-7e8d875034e3",
+      "media_id": "7196dd1b-f4a4-5878-82a7-190baa445e14",
+      "original_sha256": "295f5d0e7fb4f165102015ddfa366cbefb0a9a23d1c1d24fc3bc9e0297e5a03d",
+      "selection_fingerprint": "56ed2d9711670c36ce12fbcbde4a69ae39ac27e8231e3a583f5e442a0dfa7751",
+      "publication_fingerprint": "4d7f658994fa90594e85be6fd9df7ca11611ef7fb36c6819873cd1ddee90db45",
+      "asset_group_id": "MCC-IMG-ZIS8-MEDICAL-HARD-ROOF-OPAQUE-PANES",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round4c-actual.json",
+        "sha256": "31b035925b432e91a3028ea51d9f44efa1edbd77ebfccaea3f30ace970196baa"
+      }
+    },
+    "8e54373c-9af6-47fb-9230-0fba4aa28c85": {
+      "item_id": "8e54373c-9af6-47fb-9230-0fba4aa28c85",
+      "media_id": "6cb790f5-705b-5bf8-acd6-ec68b7ee7c77",
+      "original_sha256": "c692a12860f1df19d513a94c6cb5d952703c432418f5cfe1f56a35c20591ea22",
+      "selection_fingerprint": "387aadc845df513767147bcb645927249e95585353e5726703ec51730fec7c72",
+      "publication_fingerprint": "b9e6538d4c8bf49134c5af7e6df5fb10930d743696c3afa7d6492946aa61563e",
+      "asset_group_id": "MCC-IMG-ZIS8-FERDINAND-DIAGONAL-MESH",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round4c-actual.json",
+        "sha256": "31b035925b432e91a3028ea51d9f44efa1edbd77ebfccaea3f30ace970196baa"
+      }
+    },
+    "a56e16e7-49c6-447f-bdd8-84c1b1e99167": {
+      "item_id": "a56e16e7-49c6-447f-bdd8-84c1b1e99167",
+      "media_id": "a67d3800-59c6-5551-b1b6-a2500ff2d8dc",
+      "original_sha256": "f2c1c6445a0592ab7a7d40c6cf9e2c724cf91f81291bf1fdadd4d20b82984e2b",
+      "selection_fingerprint": "a828f84dfb5ff4d2ff0935427f21952fffc2cce163ee52ba61ea999818531f1d",
+      "publication_fingerprint": "46bc39b9236fdb9042c80dc193a02610cef4dd761fa5bbd8cc05f21ceba532ba",
+      "asset_group_id": "MCC-IMG-ZIS8-MEDICAL-CANVAS-OPEN-UPPER",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round4c-actual.json",
+        "sha256": "31b035925b432e91a3028ea51d9f44efa1edbd77ebfccaea3f30ace970196baa"
+      }
+    },
+    "1b98aea1-09a2-4043-b28e-d965daf288ca": {
+      "item_id": "1b98aea1-09a2-4043-b28e-d965daf288ca",
+      "media_id": "37a6a8fe-af68-5acd-be3c-a1e75b845214",
+      "original_sha256": "2f043402b1e99792e641a0a3f8d5a1d759f7357279a06d1beecef5e4a1c353ea",
+      "selection_fingerprint": "fe03ee9cad834a924d366c7300c53a4e9318ec54afb42dad6f20555823676426",
+      "publication_fingerprint": "f7f5244a50955792e06ba2c0239c61270e5f585590b82546f8f5a1dbe4e38e9c",
+      "asset_group_id": "MCC-IMG-ZIS8-POLICE-SQUARE-GRIDS",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round4c-actual.json",
+        "sha256": "31b035925b432e91a3028ea51d9f44efa1edbd77ebfccaea3f30ace970196baa"
+      }
+    },
+    "adf42b65-afed-4533-9b7c-b73d7b5fc96a": {
+      "item_id": "adf42b65-afed-4533-9b7c-b73d7b5fc96a",
+      "media_id": "e0922e8c-3c16-50af-b801-2c45dfbf1480",
+      "original_sha256": "cd7d5d37ed7aba4bdf3ea1bb8fa5b470db250f113049f1c26b54e2701eaf25f6",
+      "selection_fingerprint": "4ef4a75fbd8b67401939376443166334b2d932232822f2330692ddffaa0db64f",
+      "publication_fingerprint": "fdcef131a13ea3cf79d46ba9fb06c1b3891be6e7a48c208dc29ef06471645c49",
+      "asset_group_id": "MCC-IMG-ZIS8-POSTAL-HORIZONTAL-BANDS",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round4c-actual.json",
+        "sha256": "31b035925b432e91a3028ea51d9f44efa1edbd77ebfccaea3f30ace970196baa"
+      }
+    },
+    "95b2c244-0a4f-4c6d-9b41-83288f8a49b5": {
+      "item_id": "95b2c244-0a4f-4c6d-9b41-83288f8a49b5",
+      "media_id": "f2b34742-856d-50ee-9613-c6f64b70a1cb",
+      "original_sha256": "f6d29ce109358039c0fb3678a33914e95bd36732de48610e9f665fa6b05814f8",
+      "selection_fingerprint": "c4e43eb0920cdbd3c7884e8a333fed4076b4b3f659ad6ce67de141eed5473e3c",
+      "publication_fingerprint": "bff127d14cf9bcac81e227b69135687ada4b8d3002ebd13e5abd053b2d7fdc17",
+      "asset_group_id": "MCC-IMG-ZIS8-FIRE-RAISED-PERIMETER-CAGE",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round5-actual.json",
+        "sha256": "6c93af223f2f410ea417613634be9f5865857879041a29a85068d48b8b8e0b97"
+      }
+    },
+    "f9fd45c4-f2cd-41a9-aa96-f2efbb3eb483": {
+      "item_id": "f9fd45c4-f2cd-41a9-aa96-f2efbb3eb483",
+      "media_id": "ee5853d2-a688-5804-b373-1f8e6fbec3fc",
+      "original_sha256": "45e30704c2ab83d7460601fa9c0c33e00b75a442bbfd0b60b88eeea04d72fce9",
+      "selection_fingerprint": "33ef8e1519354f9c6caf61e173a6a19816bd496ebfaa02e0c55b31bf4306c785",
+      "publication_fingerprint": "d41c401e9d139565d2d69059499f606502f9b51e6c63c94f1cd11fdf8d7be840",
+      "asset_group_id": "MCC-IMG-ZIS8-EMERGENCY-LOW-LADDER-SUPPORTS",
+      "terminal_receipt": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round5-actual.json",
+        "sha256": "6c93af223f2f410ea417613634be9f5865857879041a29a85068d48b8b8e0b97"
+      }
+    }
+  },
+  "actual_terminal_receipts": [
+    {
+      "reference": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round1-actual.json",
+        "sha256": "ae1d1e5b72653eae49479e2db6d225e2c1d5c2b6d8e92b6046598564240b23aa"
+      },
+      "actual_visible_Owner_terminal": {
+        "schema": "ACTUAL_OWNER_UI_TERMINAL_RECEIPTS_V1",
+        "observed_at_utc": "2026-11-30T12:57:49.915234+00:00",
+        "source": "mcp__cua_repl visible Owner UI technical terminal, CURRENT_TASK_ACTUAL_OWNER_UI, 2026-11-30; uploaded/published original SHA exactly compared.",
+        "rows": [
+          {
+            "item_id": "6f6e18b2-fddb-428a-a0cf-e9bc0415e9d0",
+            "media_id": "8544a0d5-f548-5469-b325-ee245a979917",
+            "original_sha256": "d1ba510bc48667c26452de653e0f355cd535faa9708b9ffe8532d720b522f428",
+            "selection_fingerprint": "7c100c9977e87d4e1b70fc942c05fcc03aeb0f12c765c64f5541801cad0219f8",
+            "publication_fingerprint": "7cc71b344279ca0688d2643c063d012fa89ec25e787e2fbb66e2668ed4d449ad"
+          },
+          {
+            "item_id": "cdbaa8d9-1b5f-40d7-a76c-1e8110850c9a",
+            "media_id": "46d5c3ba-ae7e-5f5a-b806-94af07818324",
+            "original_sha256": "a3fd2eac5c132ad8fff21d97d50dd38e5ab8dae4659c1bc9e1a0c15f23879e29",
+            "selection_fingerprint": "57c8ed20dc47837726a653082a94c0024f7b2e5b25392efed29dde83624694da",
+            "publication_fingerprint": "2718b3021437f2833ad3f30ff25bc8dcab07e1b9647b665c07a55ef045b471ae"
+          },
+          {
+            "item_id": "4dd2f854-cf28-44c0-b345-5417b17120c9",
+            "media_id": "7d1d10fb-70e1-5a5d-9233-8126fba8e4f3",
+            "original_sha256": "ae0a0aa36e4b5e5a4dda34ffaa1da40046fb14fabc2b383361330dca6759a3d8",
+            "selection_fingerprint": "c776625590c834f42a0f086ab7d2e4d3dc4fd99def3182ceca506fb7e5f41a9b",
+            "publication_fingerprint": "e7a3684b6ec16840526f295c2e874e38919d2d545c0ed7bd46bc5722ed06d721"
+          },
+          {
+            "item_id": "19c39787-63a0-4275-b565-e6964486b3e2",
+            "media_id": "38332915-4c3f-56df-805b-5e72c6f3afd5",
+            "original_sha256": "c6f91cf0750ed99e53bcc1ad331935f18d5a090c91d992ffa784d51b2d55fe76",
+            "selection_fingerprint": "f15c7767d61ff34c6d5bdfc16efd303317e5afefb3dd0b05bd5f2d184715f225",
+            "publication_fingerprint": "e853a3a1e6f0401529d504c9747e46612a43a9349a5adcd6a955df958619ef17"
+          },
+          {
+            "item_id": "14cee651-0bbe-4188-81aa-104edc8ba474",
+            "media_id": "44881915-2833-5403-9708-105a83e826f8",
+            "original_sha256": "c6f91cf0750ed99e53bcc1ad331935f18d5a090c91d992ffa784d51b2d55fe76",
+            "selection_fingerprint": "cd203e42623aae1a97c0aec2ccd93299f3133c8c40b3fa39a249ffe8f71285cd",
+            "publication_fingerprint": "3349ca1b743ca65e5dcb8b2c7328a6428087d9a2bbe91ae106303cc4a6399e7f"
+          },
+          {
+            "item_id": "62eefa81-b025-465a-921a-0732c8ce0939",
+            "media_id": "f756bf0e-7d49-5cba-865d-1314ee8cd05a",
+            "original_sha256": "c6f91cf0750ed99e53bcc1ad331935f18d5a090c91d992ffa784d51b2d55fe76",
+            "selection_fingerprint": "3f0fb17da1b1cbe2eded167af8e6a34d86b979bfa98d2355bafe0eca324ffef0",
+            "publication_fingerprint": "6f123f6d4857139e93db984f82a31c4e5f60eb9aab0f443648d8da8d54d724ce"
+          },
+          {
+            "item_id": "81f4fd9c-0689-43f1-badf-11758d136769",
+            "media_id": "c236f94a-ff5f-5f65-8ef3-fbc4f85709ec",
+            "original_sha256": "c6f91cf0750ed99e53bcc1ad331935f18d5a090c91d992ffa784d51b2d55fe76",
+            "selection_fingerprint": "494716c12590ae3255c4247b79d573bfcbab1cf3aa7461e4bef313413c10f4c8",
+            "publication_fingerprint": "1deb191717442610d4bb800ed7f511a06ed920f5beac54044f94431490f16a51"
+          },
+          {
+            "item_id": "b925ad75-3cce-48f4-a814-971728502e35",
+            "media_id": "89782c3f-4f49-5c7d-943d-116c82529e2b",
+            "original_sha256": "c6f91cf0750ed99e53bcc1ad331935f18d5a090c91d992ffa784d51b2d55fe76",
+            "selection_fingerprint": "3deebe9739a9b8100523b4f67907cde6e23314912723e044bc115201978590e6",
+            "publication_fingerprint": "157f873824dcd47ee6b4dcb6bc379c0b1d4f642f6229532e1be1a0f663a14e38"
+          },
+          {
+            "item_id": "d500250d-8a1e-4902-978f-1473540b1e3c",
+            "media_id": "469332af-7bd0-5735-9d3b-007845eebc07",
+            "original_sha256": "c6f91cf0750ed99e53bcc1ad331935f18d5a090c91d992ffa784d51b2d55fe76",
+            "selection_fingerprint": "b45185d0fb0071dc775ff7bc34f5a98b073ebee9430d795d89b8e59740a370c2",
+            "publication_fingerprint": "25cef5da1f284326ff5225b3f521958db05bd2cf12b5dc263838a067830d0ef3"
+          },
+          {
+            "item_id": "dfe70e64-3f93-4515-8441-61dab4c2f8cf",
+            "media_id": "2cc79f1c-a562-58a7-8560-213cada9bcec",
+            "original_sha256": "c6f91cf0750ed99e53bcc1ad331935f18d5a090c91d992ffa784d51b2d55fe76",
+            "selection_fingerprint": "4219a7b1d90b796e04a554c9a758a6542bf8ff7b4cd3457e927f8e356a6e9efc",
+            "publication_fingerprint": "9c5c2c19b474fd6fa4540d6b2259b9e979c498fa5ba81703580c3c8fcf046c60"
+          },
+          {
+            "item_id": "f1cbb168-994b-4663-86e9-689ff2bedec9",
+            "media_id": "afe2d009-541d-5d66-9ef3-f7726e86fd53",
+            "original_sha256": "c6f91cf0750ed99e53bcc1ad331935f18d5a090c91d992ffa784d51b2d55fe76",
+            "selection_fingerprint": "33b7ce1af66bb14c78b886d25fd4f047b7afde1d12a0e5ff4152fa96d563c4f5",
+            "publication_fingerprint": "2ee10e61b1e85eb17c2725d5658fa4e7214c7e5652792c22fcde5dfc414564b6"
+          },
+          {
+            "item_id": "9fe7b4b6-28d3-4374-9704-7768e50a482c",
+            "media_id": "a7e3770f-c28a-5674-9fc9-6b9fac602ea2",
+            "original_sha256": "c6f91cf0750ed99e53bcc1ad331935f18d5a090c91d992ffa784d51b2d55fe76",
+            "selection_fingerprint": "a759c22c08149faf1ec5f20a06d7c049316d71fd42509042b3de4d79dfdec91a",
+            "publication_fingerprint": "24cb6d23962da607b068d7ca956c08793430ddd924d8b7ae154670fea5164047"
+          },
+          {
+            "item_id": "4ba3b46a-abab-4e2d-ab6a-9ee7e7386316",
+            "media_id": "8e1f693e-b010-5fec-a502-faf83fa9dbc0",
+            "original_sha256": "f6f4263a0ef2ca104838d8b8ab6b2543e6c80cc2dcf65b7d511cc5320ebcccc4",
+            "selection_fingerprint": "989a25d48da5836852df0eff20bbffc9558046380366683ac49da84a1c4e8dc7",
+            "publication_fingerprint": "4155f5102af2556bbec3a6a4795e318abc695a44577381b73f37ccf837ce1276"
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round2-actual.json",
+        "sha256": "432ad83316347acdda4de1e6a03d2ed0454dafdbc300ae8ae6b50ed0a2f639c8"
+      },
+      "actual_visible_Owner_terminal": {
+        "schema": "ACTUAL_OWNER_UI_TERMINAL_RECEIPTS_V1",
+        "observed_at_utc": "2026-11-30T13:25:22.737137+00:00",
+        "source": "mcp__cua_repl visible technical terminal; CURRENT_TASK_ACTUAL_OWNER_UI_ROUND2; each originalSHA compared",
+        "rows": [
+          {
+            "item_id": "1efbae53-a269-4ca0-b63a-f6eb02e90e72",
+            "media_id": "6523838c-4499-571d-8f6a-b9c880bb0211",
+            "original_sha256": "708f6753c70e74230ead72ff66ef52bb107ed2d236b18818be4f95fb8bb12940",
+            "selection_fingerprint": "ff1abfa29de19b86c7d3d82788760c8bf2cd9e66ad44dd658c26411c61b1d72b",
+            "publication_fingerprint": "7514b8b5af137866df3f44c6bcf0960aea01052843b38b4f35f817e7d99c2152"
+          },
+          {
+            "item_id": "94c2dfab-c800-47c6-8c4c-c5ea4b28a429",
+            "media_id": "427c4029-dad6-53cf-8a09-998d719509fa",
+            "original_sha256": "81ce245dc4a10a74c0f13f41e4664c4a5a400a3dd97a342b532d0438c69c8ee2",
+            "selection_fingerprint": "c0a251351c6aef7880137b74b5022cee3d75432491759b64c5ebba666a894c6d",
+            "publication_fingerprint": "88982f6181f8efaf6f8aeba0bf1d915d35c6d7feb05d7ddd1072f141e702be98"
+          },
+          {
+            "item_id": "9ff76228-3bd8-4f8c-aa95-188c5ec02cc6",
+            "media_id": "c622528e-8b81-5a3b-a492-7f73400496b4",
+            "original_sha256": "70c59c29d762b3b8fd051eef298cc00d27421d2a80f0adc21d1c01cf52daa28e",
+            "selection_fingerprint": "73e888c1f747eff39b129883320f1b3b521fa8e59d6317fafb518387f75e341a",
+            "publication_fingerprint": "5b62e834c2c8d54e4b21b84fbde08e11564670552eeca44352734c653b4ba0cc"
+          },
+          {
+            "item_id": "936776fe-336e-40e5-a35a-f79e0453686c",
+            "media_id": "658b54ab-3f12-5387-a3c3-85988fe3cfce",
+            "original_sha256": "f99f2744c8400ace00add38cb8a3c60a835659d4415cd61627c6769dcf62adc8",
+            "selection_fingerprint": "e2052376fd9114d9712fae3e8e3cdd0d85acaa14cde4ded4819664ff0b7acb75",
+            "publication_fingerprint": "4716cdcda4c0784d88efef8b35424c52af6b89f52fa7ac24eb59c21a3473edf9"
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round3-actual.json",
+        "sha256": "77391973aa0439fc802f72d84a3b4fb00a63a32f87cb269c39ba99ea08e1442c"
+      },
+      "actual_visible_Owner_terminal": {
+        "schema": "ACTUAL_OWNER_UI_TERMINAL_RECEIPTS_V1",
+        "observed_at_utc": "2026-11-30T15:13:55.468009+00:00",
+        "source": "mcp__cua_repl actual visible technical terminal; CURRENT_TASK_ACTUAL_OWNER_UI_ROUND3; originalSHA compared for each",
+        "rows": [
+          {
+            "item_id": "36e7e507-d476-4218-8904-7a7388424ee6",
+            "media_id": "620221e3-d6b3-5135-9348-ec1a31c479d9",
+            "original_sha256": "2d3a83aaaf44ead3aa3565cb34d47ed0cb5ea5fd8dc13bab8d5fdbc7f9077070",
+            "selection_fingerprint": "04fa846426fef9a11469780998474804f647a2e1929047ad290d1b5c8563c3a5",
+            "publication_fingerprint": "613b61a8de849f93d5ea499b24d143756384561cf814f61fad967904ddd42b3a"
+          },
+          {
+            "item_id": "27ec1282-77d6-45ec-9946-55372b157e8d",
+            "media_id": "0e250879-1606-5a78-9dd2-f27921e4480c",
+            "original_sha256": "2d3a83aaaf44ead3aa3565cb34d47ed0cb5ea5fd8dc13bab8d5fdbc7f9077070",
+            "selection_fingerprint": "4354e9bcc49d0c6f6ffbe56a3eb98b1d53c2673aafa339feb4c5657c17b52b74",
+            "publication_fingerprint": "7b6f4f8df9ab9c800b37d3b6106b5a24db91a7f649dfa46464f8f4b8cd730453"
+          },
+          {
+            "item_id": "9f18cda0-b2df-4186-bd12-d88d6cdaab40",
+            "media_id": "910a996c-c633-5a9a-bba1-754e5b4ed02f",
+            "original_sha256": "5906fa16dd126408b6df3b2422ecedae2bc7c72aada54982f4c30e231f83bd9c",
+            "selection_fingerprint": "c8803c936f334676fe73672c914d29ef909459fab728b36e48168f047e39de59",
+            "publication_fingerprint": "4f75686b4b42802d15399178db8042671daa273ec58f64ed96e6ac529727c32c"
+          },
+          {
+            "item_id": "364c0db2-6c32-4d0b-a52f-a63f895cf4c7",
+            "media_id": "e37b1851-c4fc-58f6-bc2c-9b66429ac69b",
+            "original_sha256": "4ffb70ec0b9bdf4465c4de304945b22b00bfc43af1c5aedcfe1aaa35a358867a",
+            "selection_fingerprint": "03745a5b8ba11ac713d1dc34800b41a1341e5a00b8b73c8e442b9db4a8d444f1",
+            "publication_fingerprint": "a146ef9439271669e1f1cc27fa8b5691a930450b8db16ed21081683ff530d2ac"
+          },
+          {
+            "item_id": "944aba97-ec56-4db1-a379-3274393d1216",
+            "media_id": "928e30b1-4c15-512e-a8ad-11738973be0f",
+            "original_sha256": "7a3aa018c5f3ed51c584b403b823bf3c32d94ef7360099ce8ac566f2b9984f41",
+            "selection_fingerprint": "9df24891649abe2dac8bd960b4797fdd9416090f12afae08ef4bd623635322cc",
+            "publication_fingerprint": "bc48000caae4d422183aefca5191dd52103e45230aa37410c594663b3e9f4e15"
+          },
+          {
+            "item_id": "7572047b-edf7-4f0b-89f6-a09d04e7f73d",
+            "media_id": "9b0eed71-2e4a-5a75-bbfe-ba67092d0ccc",
+            "original_sha256": "375da023f322569a9cd22a02c40975e66f9deaa6ba219e80502b52cbd0fd19c3",
+            "selection_fingerprint": "1eb66d17f9713c268b621d1f80aecb26526fe04064bc1561c94ae0532c09d8f0",
+            "publication_fingerprint": "a44d3aa79624500520e16bc69814e689ba9c6880f3cec9fce7eb1a86e9f4ed2f"
+          },
+          {
+            "item_id": "7d09c41e-dffa-432b-82f8-cccdea918752",
+            "media_id": "bc26c1f4-d589-50f1-9d34-ef44f7b3c4e8",
+            "original_sha256": "170ad277ebc7c12a363291d1f5bbc8a980bcfa26109026797b12de9bba996ecf",
+            "selection_fingerprint": "1b6a34e482ca164778a316e0696ba301121fb42d5b42a82cc57180c7a8c11796",
+            "publication_fingerprint": "b45c9d30eb9b2f8b2316e4cb5de808204f607b4d71c1253abf1979a9ec294287"
+          },
+          {
+            "item_id": "a9834644-1434-44e4-85ab-97b2752c61a4",
+            "media_id": "71bd6a81-1f1d-527c-86f8-f771e1aa96f1",
+            "original_sha256": "f2b127de7f9e849a118b19969428aa8251916de7b95d2c648afc2534924d6de6",
+            "selection_fingerprint": "50f401d2e490661f506d47925bbde28e2b55808465dcd79507cdeeec8a7cf8d2",
+            "publication_fingerprint": "7d154058931f47069ffdf0157833cf1a7cbc551c3bbfea7fb527d60ee0ce515e"
+          },
+          {
+            "item_id": "2dd590d6-22fc-4e78-a144-7392db6a7898",
+            "media_id": "1ace7ad7-eb11-5a9d-b1fd-ffcd5900c45c",
+            "original_sha256": "d4b259cb6b81a9d1fa4786616a7415442ff2409dd551880d0f40aa015882c988",
+            "selection_fingerprint": "f2a71e1320c6e2edbc1eb1e37d373b22bd7318de62ac205b775de1a2d1fac490",
+            "publication_fingerprint": "fc83579c97aa97fea15360a22e814f2910f8516d55fce6cad8dee5a5d405d4de"
+          },
+          {
+            "item_id": "29ad7cee-caca-48c9-be48-d8c73bf105aa",
+            "media_id": "972a32c3-8901-57ae-bbd5-b53ee6216d03",
+            "original_sha256": "534186e2350bf4af96af3f15bb5d6ea1d6b99721eb471510dcad6a7281651130",
+            "selection_fingerprint": "07230a114e7274679d0d91481d88fbd9f32e176507230eb95bb24bc3bc5a3457",
+            "publication_fingerprint": "a3a05d69c7b05560d9339601647f951732befc9b5c210e426460e260320d682e"
+          },
+          {
+            "item_id": "4bd18b5c-1f6f-4658-b5ef-514408bc56da",
+            "media_id": "154d5421-1131-54a2-b627-45e041065366",
+            "original_sha256": "e9ab9cc89c5a351267f1e87af8eac2cbbc54572d025c65461b53e974dfa25210",
+            "selection_fingerprint": "ca05d862fe0a340a936fbbe68b024f267d4fb2bec3655f32cf85615fa8c18a08",
+            "publication_fingerprint": "f07c1b05e9478e07f52861d7a20fb516c1f10e87977d9d19955020e65f834a3f"
+          },
+          {
+            "item_id": "a191186e-5473-4278-a88f-e6981c601fa9",
+            "media_id": "b08bb161-2245-5dbb-b256-80b0384001a9",
+            "original_sha256": "8e3a27fc881be1d5d28c5fefd9ec27b72529755d154757f4f2eebedcf312749a",
+            "selection_fingerprint": "3746e904d77a8d40b8d00d283e37f014a6cb70acf9504fda1e5c6f914ab096a5",
+            "publication_fingerprint": "8c1cd2bab6dbb466f83763664142d2187b776a33d2ca7fc1beb6112ddf86bfd1"
+          },
+          {
+            "item_id": "f39690e7-ee47-4105-bef8-26deef1737d5",
+            "media_id": "834c24e2-c6ea-563f-9922-5fc1d4adb313",
+            "original_sha256": "1989871c9f0e63129607949fea2b1f24491a640d08b5094be13b2dd96486ad48",
+            "selection_fingerprint": "dd0bbd17c42fec4034c2f836a923f187b784da567d283dbd9bc9f963879aef70",
+            "publication_fingerprint": "3f0d6330b063eb5f38dda0f3dc289faf3cd6e16624fef376c697209b416b223a"
+          },
+          {
+            "item_id": "6a8cf7da-ee19-4775-9c43-52c5ddc87c5b",
+            "media_id": "69defc8f-3d95-51da-bfc3-ea0d0f4b3882",
+            "original_sha256": "60ed27bf4e984fc3933511077fd7da8e08dddfd440025e62a175f4d8dadc1f6a",
+            "selection_fingerprint": "6e29a5d157af405c382839e9fb05644485b6b95d56667b263983d24edaea6c8d",
+            "publication_fingerprint": "62bcc958de5c80efa9b6fa894cda1f08e1256f77106f70a4007106daea7b6a78"
+          },
+          {
+            "item_id": "c9bcbce5-ff43-46c7-82ea-7b78bf8dc8ee",
+            "media_id": "4cd25f92-0685-5ac6-a6d3-97a05fb0ac23",
+            "original_sha256": "4a798d0dd9e42139d64dbcd7a8d088ea341decdb54ef1610393eff8c295fd321",
+            "selection_fingerprint": "2af5ff2e72ace0bc38a8547596c19795750d4a9d9ce232c8129ede6c4480f049",
+            "publication_fingerprint": "945b445959fbd08b9d07b1cc1f7e8a7927e892e27b855820044117865a9e2149"
+          },
+          {
+            "item_id": "22f3d885-d47b-4fe4-b3c2-af85fc8307f7",
+            "media_id": "984cc28b-f42e-59a3-a90f-892e681666ce",
+            "original_sha256": "70c59c29d762b3b8fd051eef298cc00d27421d2a80f0adc21d1c01cf52daa28e",
+            "selection_fingerprint": "361b91b51ab5ba4ce4fa420bc32bb58aecdf2065a1cc718cfe0b73bd592e1359",
+            "publication_fingerprint": "0e235a677f95febbc864140c01148d4e2a6d945bbf8a2d6c57d939d356eb6fd7"
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round4a-actual.json",
+        "sha256": "66a35746f2281650d527d54f44fcecf40e7d03f93374fdb179c237d244e95adb"
+      },
+      "actual_visible_Owner_terminal": {
+        "schema": "ACTUAL_OWNER_UI_TERMINAL_RECEIPTS_V1",
+        "observed_at_utc": "2026-11-30T16:10:41.098286+00:00",
+        "source": "mcp__cua_repl actual visible technical terminal; ROUND4_PARTIAL_COMPACT first2; each original SHA compared",
+        "rows": [
+          {
+            "item_id": "0a75b961-55c2-43c7-9ccf-b0b68b562328",
+            "media_id": "5e32c64a-9fb5-5101-bc4c-e09b4eb83586",
+            "original_sha256": "b641df280486e951d723d982a9d92feb5dddf4e0294afb6224afbe62828c2274",
+            "selection_fingerprint": "c76a3aaa2ed30072ecc4162c7b43773400d795871b1bf8ff0c347598025b8860",
+            "publication_fingerprint": "629ed0f99015c5e3301d12cfed45c72ed778bbc78a3bf4eeb35c3eb30c8698fd"
+          },
+          {
+            "item_id": "520e68e2-c12b-4c98-93fd-564a66858b4e",
+            "media_id": "9d4138e7-08ef-5190-aeb6-187f2f61a168",
+            "original_sha256": "69778248fa2fb622c02e56dd2ae2019b3a7474140e3f673d65e469d56b8c9f44",
+            "selection_fingerprint": "88ed78f5dd7c6f6cd0d46da11b766c0c4eb1081a41bb1647690c377e85de6152",
+            "publication_fingerprint": "cb76d5307da2006970f13e97288e788e49ef2d2cb49d000da18a1f0def75af56"
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round4b-actual.json",
+        "sha256": "fdece6203a593955b8b8175459a4f33de726f932d8fa2648ab9d162e03a757a2"
+      },
+      "actual_visible_Owner_terminal": {
+        "schema": "ACTUAL_OWNER_UI_TERMINAL_RECEIPTS_V1",
+        "observed_at_utc": "2026-11-30T16:18:26.691517+00:00",
+        "source": "mcp__cua_repl visible technical terminal; ROUND4_NEXT4_COMPACT; originalSHA compared",
+        "rows": [
+          {
+            "item_id": "4e6ec7d2-4f27-46be-a9ef-9842052751b3",
+            "media_id": "b3d37431-da41-56e2-9f93-d6ac4ddddc44",
+            "original_sha256": "024c2c7321e5b2734de9d019b1807e4b1aaf3bc99c74af5ec68ebb946e2320e9",
+            "selection_fingerprint": "4cd1ff6805a86e2c0ecf30eabe70e3a48eeda550a2a507ed4defe5dc8826a912",
+            "publication_fingerprint": "e67c90b7d5eab7c9584daa626203bc4eaffa649d5ea9ed6b265a877e0b2fcab0"
+          },
+          {
+            "item_id": "f74daec0-ccc9-4b75-bb11-e00e1efc4fc9",
+            "media_id": "1d439652-5640-551f-b130-e0305e564b35",
+            "original_sha256": "f8a4c42cd7bb2495de61f18d5496971e494cb49e3b6590ab142092c52e261f75",
+            "selection_fingerprint": "ea979fb3b09599f7be9ef256679ab8df44d28bf6578fe554e4fd21ffb9e79b9e",
+            "publication_fingerprint": "b810d4f688b59b1c9e63a6972352eb288cf0595d4ae72d65893c6c7449d7f155"
+          },
+          {
+            "item_id": "1174996d-211c-4f5b-845e-74aee5b6089b",
+            "media_id": "de27e590-cad9-5b5d-8c6a-60f2ce934b0e",
+            "original_sha256": "5861f4a63f969f667dfb45dcdc331264206509bdd4514bee24d2dbef618a5c19",
+            "selection_fingerprint": "be75fe321c91c2c8caac1173c2f9e1d4b15205858490c764ba5a8ebf153ef913",
+            "publication_fingerprint": "d96916069aeb56277e902beac2deb7a565c0b6b48e8893cd225bfe0fc4a9205f"
+          },
+          {
+            "item_id": "bb162bc9-256f-48f1-ab62-91b1f5d9fd2b",
+            "media_id": "d2c2391e-ffa9-542b-bff8-ca47c69078bc",
+            "original_sha256": "7b2326fd7d21ce15dfce2ab166a3f27bbdde6ad24f2fb8fd4051a7aab805b575",
+            "selection_fingerprint": "362d900889fe878444e3f2da7c53ada664bb1669356ac2ea31b8ba73491e652e",
+            "publication_fingerprint": "4277c371180e6be3160dc45b2fc36b23df1a81b40c3bf1258ef516e53492cb46"
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round4c-actual.json",
+        "sha256": "31b035925b432e91a3028ea51d9f44efa1edbd77ebfccaea3f30ace970196baa"
+      },
+      "actual_visible_Owner_terminal": {
+        "schema": "ACTUAL_OWNER_UI_TERMINAL_RECEIPTS_V1",
+        "observed_at_utc": "2026-11-30T16:28:35.355925+00:00",
+        "source": "mcp__cua_repl actual visible technical terminals; ROUND4_LAST9_COMPACT; each originalSHA compared",
+        "rows": [
+          {
+            "item_id": "64468447-b3a0-4690-ac38-e7fbd6776cdf",
+            "media_id": "408e0c9d-d3e3-5e54-bc15-c4b5c7ec54ba",
+            "original_sha256": "4741366cd1b69ac9d75020e943a50114891d5ae973038c5bb8720ac286a3d6ea",
+            "selection_fingerprint": "3c44cc756d0b316ead53bbe185c8d25f0755d76d66d21d668a61a729582c8213",
+            "publication_fingerprint": "bcbf63269e252505031f0fbac0af839d34af506cb57b9f2c00595123cdf5161d"
+          },
+          {
+            "item_id": "f73d18dd-e0cc-4b9a-bace-9dba5b13971a",
+            "media_id": "7e592d22-e4b7-51d5-ae45-fa81f7b782e6",
+            "original_sha256": "1cfa8425172bfc341a8cda6e9ad01268363eee86e2a8e1fd1cedb98ebcc6c5b3",
+            "selection_fingerprint": "3a412042f3e90ff43fb2b5f519def2ecf486b95e41e91e6425cad23c0305c6aa",
+            "publication_fingerprint": "051acf19cb9b87bb185f941736893d01186686f7edb4d461dabff70ffc16535f"
+          },
+          {
+            "item_id": "df0c4e28-2c94-4d52-a282-e82e78d6b46c",
+            "media_id": "7f8f0432-e8ba-58d1-bdac-b1b3a69f0403",
+            "original_sha256": "4a36d9e15101e5e8ef4bb5b3edb935b15eaef9c609fda5437a55214a458f8af7",
+            "selection_fingerprint": "7a30608a23450af656e8e8450f7908f01b305f1b61a3853dd3c85f8134cea3e0",
+            "publication_fingerprint": "ca02184e9ed54d99896c9f8fd62ca09dfd841be4289adf8c779413c79f1dbd60"
+          },
+          {
+            "item_id": "5236215a-135f-4fcd-9da9-9b1e259608f4",
+            "media_id": "56537fd1-6f3d-5eca-9114-cef19e60b70a",
+            "original_sha256": "2978a0b39a4f5deb5e224d736f75432862f8d7fdd84a3b8ce4c5ae19bdb5d6e2",
+            "selection_fingerprint": "e4eeff1fdfcfd486d4f3498fad863e449b6547e0301f2fda77146a784b371cdf",
+            "publication_fingerprint": "67056180e8f7107eb3546bf990f83b6424044f60f09b0cba415e37dc0ba0b79a"
+          },
+          {
+            "item_id": "775f4c3e-8a1e-4c65-949e-7e8d875034e3",
+            "media_id": "7196dd1b-f4a4-5878-82a7-190baa445e14",
+            "original_sha256": "295f5d0e7fb4f165102015ddfa366cbefb0a9a23d1c1d24fc3bc9e0297e5a03d",
+            "selection_fingerprint": "56ed2d9711670c36ce12fbcbde4a69ae39ac27e8231e3a583f5e442a0dfa7751",
+            "publication_fingerprint": "4d7f658994fa90594e85be6fd9df7ca11611ef7fb36c6819873cd1ddee90db45"
+          },
+          {
+            "item_id": "8e54373c-9af6-47fb-9230-0fba4aa28c85",
+            "media_id": "6cb790f5-705b-5bf8-acd6-ec68b7ee7c77",
+            "original_sha256": "c692a12860f1df19d513a94c6cb5d952703c432418f5cfe1f56a35c20591ea22",
+            "selection_fingerprint": "387aadc845df513767147bcb645927249e95585353e5726703ec51730fec7c72",
+            "publication_fingerprint": "b9e6538d4c8bf49134c5af7e6df5fb10930d743696c3afa7d6492946aa61563e"
+          },
+          {
+            "item_id": "a56e16e7-49c6-447f-bdd8-84c1b1e99167",
+            "media_id": "a67d3800-59c6-5551-b1b6-a2500ff2d8dc",
+            "original_sha256": "f2c1c6445a0592ab7a7d40c6cf9e2c724cf91f81291bf1fdadd4d20b82984e2b",
+            "selection_fingerprint": "a828f84dfb5ff4d2ff0935427f21952fffc2cce163ee52ba61ea999818531f1d",
+            "publication_fingerprint": "46bc39b9236fdb9042c80dc193a02610cef4dd761fa5bbd8cc05f21ceba532ba"
+          },
+          {
+            "item_id": "1b98aea1-09a2-4043-b28e-d965daf288ca",
+            "media_id": "37a6a8fe-af68-5acd-be3c-a1e75b845214",
+            "original_sha256": "2f043402b1e99792e641a0a3f8d5a1d759f7357279a06d1beecef5e4a1c353ea",
+            "selection_fingerprint": "fe03ee9cad834a924d366c7300c53a4e9318ec54afb42dad6f20555823676426",
+            "publication_fingerprint": "f7f5244a50955792e06ba2c0239c61270e5f585590b82546f8f5a1dbe4e38e9c"
+          },
+          {
+            "item_id": "adf42b65-afed-4533-9b7c-b73d7b5fc96a",
+            "media_id": "e0922e8c-3c16-50af-b801-2c45dfbf1480",
+            "original_sha256": "cd7d5d37ed7aba4bdf3ea1bb8fa5b470db250f113049f1c26b54e2701eaf25f6",
+            "selection_fingerprint": "4ef4a75fbd8b67401939376443166334b2d932232822f2330692ddffaa0db64f",
+            "publication_fingerprint": "fdcef131a13ea3cf79d46ba9fb06c1b3891be6e7a48c208dc29ef06471645c49"
+          }
+        ]
+      }
+    },
+    {
+      "reference": {
+        "path": "work/eight-fixes-miniclassic-20261130/owner-UI-round5-actual.json",
+        "sha256": "6c93af223f2f410ea417613634be9f5865857879041a29a85068d48b8b8e0b97"
+      },
+      "actual_visible_Owner_terminal": {
+        "schema": "ACTUAL_OWNER_UI_TERMINAL_RECEIPTS_V1",
+        "observed_at_utc": "2026-11-30T16:31:49.011117+00:00",
+        "source": "mcp__cua_repl actual visible technical terminal; ROUND5_FINAL2_COMPACT; each originalSHA compared",
+        "rows": [
+          {
+            "item_id": "95b2c244-0a4f-4c6d-9b41-83288f8a49b5",
+            "media_id": "f2b34742-856d-50ee-9613-c6f64b70a1cb",
+            "original_sha256": "f6d29ce109358039c0fb3678a33914e95bd36732de48610e9f665fa6b05814f8",
+            "selection_fingerprint": "c4e43eb0920cdbd3c7884e8a333fed4076b4b3f659ad6ce67de141eed5473e3c",
+            "publication_fingerprint": "bff127d14cf9bcac81e227b69135687ada4b8d3002ebd13e5abd053b2d7fdc17"
+          },
+          {
+            "item_id": "f9fd45c4-f2cd-41a9-aa96-f2efbb3eb483",
+            "media_id": "ee5853d2-a688-5804-b373-1f8e6fbec3fc",
+            "original_sha256": "45e30704c2ab83d7460601fa9c0c33e00b75a442bbfd0b60b88eeea04d72fce9",
+            "selection_fingerprint": "33ef8e1519354f9c6caf61e173a6a19816bd496ebfaa02e0c55b31bf4306c785",
+            "publication_fingerprint": "d41c401e9d139565d2d69059499f606502f9b51e6c63c94f1cd11fdf8d7be840"
+          }
+        ]
+      }
+    }
+  ]
+}

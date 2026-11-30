@@ -1,0 +1,104 @@
+{
+  "schema": "FACTORY_AUDIT_EIGHT_FINDINGS_FOLLOWUP_DISPOSITION_V1",
+  "at_utc": "2026-11-30T16:39:24.799311+00:00",
+  "initial_immutable_findings": {
+    "path": "docs/renovation-2026/evidence/FACTORY-QUALITY-AUDIT-20261130/confirmed-issues.json",
+    "sha256": "be76f4bbd193446748d91ab79562b1aa57872d62c8fc30cdf2b2e31ed59db85f"
+  },
+  "historical_findings_unchanged": true,
+  "rows": [
+    {
+      "group_id": "MINIGRAD-IMG-URAL4320-CREW-LADDER",
+      "disposition": "WITHDRAWN_FALSE_POSITIVE_ORIGINAL_RETAINED",
+      "original_sha256": "d17cd45cc6968ef10bf99d24ca103141ca957e8eea25344a27dee05faef114ed",
+      "reason": "Exact LEFT source02 positively shows rear door handle. Prior no-rear-door audit criterion withdrawn. Erroneous source-r1 not selected."
+    },
+    {
+      "group_id": "MINIGRAD-IMG-ZIL13305A-THREE-AXLE-TRACTOR",
+      "disposition": "CORRECTED_AND_PUBLISHED",
+      "old_native_sha256": "a5e1341130a9ca56c9f375ed0598f62d518e376af5df125df30efc98da193b9a",
+      "selected_native_sha256": "d1ba510bc48667c26452de653e0f355cd535faa9708b9ffe8532d720b522f428",
+      "target_ids": [
+        "6f6e18b2-fddb-428a-a0cf-e9bc0415e9d0"
+      ],
+      "version": "source-r1"
+    },
+    {
+      "group_id": "MINIGRAD-IMG-KAMAZ4326-TWO-AXLE-LADDER",
+      "disposition": "CORRECTED_AND_PUBLISHED",
+      "old_native_sha256": "a089813975044965b9263693f6b0c88ba43f6a08ae78ceeff71e5a2a67d325d3",
+      "selected_native_sha256": "a3fd2eac5c132ad8fff21d97d50dd38e5ab8dae4659c1bc9e1a0c15f23879e29",
+      "target_ids": [
+        "cdbaa8d9-1b5f-40d7-a76c-1e8110850c9a"
+      ],
+      "version": "source-r1"
+    },
+    {
+      "group_id": "MINIGRAD-IMG-KIROVETS9450-TRACTOR",
+      "disposition": "CORRECTED_AND_PUBLISHED",
+      "old_native_sha256": "30b44a6487aa27a76a41d7506f7dbc8bc7034a2e38531fbb7e35b6a4a000142c",
+      "selected_native_sha256": "81ce245dc4a10a74c0f13f41e4664c4a5a400a3dd97a342b532d0438c69c8ee2",
+      "target_ids": [
+        "94c2dfab-c800-47c6-8c4c-c5ea4b28a429"
+      ],
+      "version": "source-r2"
+    },
+    {
+      "group_id": "MINIGRAD-IMG-URAL4320-HORIZONTAL-RIB-DUMP",
+      "disposition": "CORRECTED_AND_PUBLISHED",
+      "old_native_sha256": "36864ba024be8a329732b9649a5d4e2ef0b66d0fe4fabd5d38d4b4ba40f7fc88",
+      "selected_native_sha256": "708f6753c70e74230ead72ff66ef52bb107ed2d236b18818be4f95fb8bb12940",
+      "target_ids": [
+        "1efbae53-a269-4ca0-b63a-f6eb02e90e72"
+      ],
+      "version": "source-r1"
+    },
+    {
+      "group_id": "ELECON-IMG-URAL55571-DUMP",
+      "disposition": "CORRECTED_AND_PUBLISHED",
+      "old_native_sha256": "2c82331a60755ef6148b5c083aa7262d9de8677f29c56420be35a2ecd9e8fafc",
+      "selected_native_sha256": "ae0a0aa36e4b5e5a4dda34ffaa1da40046fb14fabc2b383361330dca6759a3d8",
+      "target_ids": [
+        "4dd2f854-cf28-44c0-b345-5417b17120c9"
+      ],
+      "version": "source-r1"
+    },
+    {
+      "group_id": "ELECON-IMG-ZIL131-FIRE",
+      "disposition": "CORRECTED_AND_PUBLISHED",
+      "old_native_sha256": "1dc5988e5510a2a43df954367ec100a2326e9fa71778f2d6564ae948904835d7",
+      "selected_native_sha256": "c6f91cf0750ed99e53bcc1ad331935f18d5a090c91d992ffa784d51b2d55fe76",
+      "target_ids": [
+        "19c39787-63a0-4275-b565-e6964486b3e2",
+        "14cee651-0bbe-4188-81aa-104edc8ba474",
+        "62eefa81-b025-465a-921a-0732c8ce0939",
+        "81f4fd9c-0689-43f1-badf-11758d136769",
+        "b925ad75-3cce-48f4-a814-971728502e35",
+        "d500250d-8a1e-4902-978f-1473540b1e3c",
+        "dfe70e64-3f93-4515-8441-61dab4c2f8cf",
+        "f1cbb168-994b-4663-86e9-689ff2bedec9",
+        "9fe7b4b6-28d3-4374-9704-7768e50a482c"
+      ],
+      "version": "source-r1"
+    },
+    {
+      "group_id": "NEXT4-ZIU9",
+      "disposition": "CORRECTED_AND_PUBLISHED",
+      "old_native_sha256": "491d062fac9442b8eb81504e780d422bcb809643a7210b8b67614693f1bf3eff",
+      "selected_native_sha256": "f6f4263a0ef2ca104838d8b8ab6b2543e6c80cc2dcf65b7d511cc5320ebcccc4",
+      "target_ids": [
+        "4ba3b46a-abab-4e2d-ab6a-9ee7e7386316"
+      ],
+      "version": "source-r1"
+    }
+  ],
+  "correction_target_count": 15,
+  "Finoko_ZiU_scope_clarification": "Retain actual lower amber/clear elements beside main lamps; add separate upper corner repeaters. SOVA/SSM two primary bindings retained.",
+  "other_audit_notes": "USER_DEFERRED_UNCHANGED",
+  "all227_full_review_claim": false,
+  "latest_proof": {
+    "path": "work/eight-fixes-miniclassic-20261130/final-public-verification-actual.json",
+    "sha256": "7de3b4a5f848815b441625e948a5de1512276295e1d8b5a9a492bd5aae351f94"
+  },
+  "evidence_packet": "docs/renovation-2026/evidence/EIGHT-FIXES-MINICLASSIC-20261130/manifest.json"
+}

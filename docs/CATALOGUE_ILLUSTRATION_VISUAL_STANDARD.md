@@ -72,6 +72,24 @@ Historical identity remains independent of style conformance. Body, generation, 
 grille, bumpers, trim, wheels/hubcaps, windows, service livery and equipment still require factual
 evidence review. A technically perfect image does not become historically verified automatically.
 
+### Subject identity acceptance
+
+Before accepting a master, record positive feature matches between the actual full reference
+images and the actual full output. Name the defining geometry for that prototype: cab and bonnet
+shape, grille layout, the panel containing each lamp, window/door sequence, stock versus stretched
+body proportions, and visible service equipment. A generic checklist such as “rectangular lamps,
+three axles, angular cab” is insufficient. Uncertain defining features keep the image under review.
+
+Limits on exact casting, paint or hidden mechanisms do not waive visible structural mismatches.
+Canvas, framing, SHA, publication and WebP checks are separate evidence and cannot prove subject
+identity. After an Owner-reported identity failure, compare the corrected output independently
+against the references a second time before publication. Record withdrawal of the affected old
+master's subject approval and its SHA, preserve history, and accept only the reviewed replacement.
+This strengthens factual review without changing the canonical raster/style version or checksum.
+The [MiniGrad correction record](renovation-2026/reports/2026-11-30-MINIGRAD-THREE-CORRECTIONS.md)
+identifies three withdrawn masters and their reviewed replacements; it supersedes their old subject
+approvals while retaining the original evidence.
+
 ## Reusable generation instruction block
 
 The application appends the following versioned block to every active V2, R4 and research-grounded

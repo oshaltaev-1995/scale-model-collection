@@ -1,0 +1,382 @@
+{
+  "old_defects_and_acceptance_failure": {
+    "schema": "MINIGRAD_THREE_PUBLISHED_NATIVE_DEFECTS_INDEPENDENT_FULL_AUDIT_V1",
+    "status": "THREE_CONFIRMED_DEFECTS_REQUIRE_ROOT_CORRECTION_AND_REPLACEMENT",
+    "at_utc": "2026-11-30T07:58:48.872387+00:00",
+    "historical_published_ledger": {
+      "path": "<REPO>/work/minigrad-images-20261129/production-mutation-ledger.json",
+      "sha256": "024f600a7dd45385de58c05522cdcf4c233bf415e2f41198e5af0093223e85ea"
+    },
+    "cases": [
+      {
+        "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+        "target_ids": [
+          "007f4b4b-583c-4c17-83b7-909b5dedefe6"
+        ],
+        "old_published_operations": [
+          {
+            "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+            "item_id": "007f4b4b-583c-4c17-83b7-909b5dedefe6",
+            "media_id": "69399a60-4ccd-5b53-8d70-cf0e3e834aa1",
+            "original_sha256": "889964d3c686279fd6c0d1d3202f18e07a22037e3d6dde60cb16b450b75e577f",
+            "actual_owner_original_sha256": "889964d3c686279fd6c0d1d3202f18e07a22037e3d6dde60cb16b450b75e577f",
+            "actual_owner_original_sha_verified": true,
+            "status": "OWNER_UI_PUBLISHED_SHA_EXACT",
+            "image_kind": "illustration",
+            "granularity": "base_vehicle",
+            "selection_fingerprint": "ced23b3c738fb6cb077b384ee220a4dc047ce57f59c9f08970b14637eeef32af",
+            "publication_fingerprint": "4165f05fd6810cc8e77e5d71d32ba5e1342e1e3b681a001ec28f56ae71113c09",
+            "at_utc": "2026-11-29T21:49:15.888331+00:00",
+            "production_method": "ordinary authenticated Owner UI",
+            "actual_technical_codes_read": true,
+            "card_fields_edited": false
+          }
+        ],
+        "old_selected_native": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX-v2.png",
+          "sha256": "889964d3c686279fd6c0d1d3202f18e07a22037e3d6dde60cb16b450b75e577f",
+          "FULL_individually_viewed": true
+        },
+        "old_ROOT_adoption": {
+          "path": "<REPO>/work/minigrad-images-20261129/root-adoptions/MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX-v2.json",
+          "sha256": "93347cc20346fb944d176521e340f46e0e991111016645fdfa4325456b587a4c"
+        },
+        "user_reference_photos": [
+          {
+            "path": "<HOME>/Desktop/Каталог/исправления/zil_5301_1.jpg",
+            "sha256": "4a75918cb3e8abcbdd80fab306dcc3efec71e78e639421dba76ff799264571d7",
+            "FULL_individually_viewed": true,
+            "role": "FACTS_ONLY_NOT_GENERATION_OR_UPLOAD_PIXELS"
+          }
+        ],
+        "prior_source_photos": [
+          {
+            "path": "<REPO>/work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0031-MC-angle01-1087e88d935c.native",
+            "sha256": "1973928b6789e09bf53b351797e213a34ee4ec32ec16116d76ea4b543895d1d0",
+            "FULL_individually_viewed": true
+          }
+        ],
+        "verdict": "MAJOR_VISIBLE_PROTOTYPE_IDENTITY_OR_PROPORTION_ERRORS_CONFIRMED",
+        "visible_errors": [
+          "Major positive frontal mismatch: selected native places AMBER indicators immediately beside the rectangular MAIN headlights; both the real user photograph and the earlier miniature put amber units LOW in black bumper corners BELOW the main lamps.",
+          "Native substitutes a narrow central box of three broad horizontal black slots and a generic flat upright nose. References show the characteristic sloping/sculpted Bychok bonnet, recessed headlamp wells, narrow horizontal upper intake bars and a separate lower intake group in the coloured fascia above the black bumper.",
+          "These are lamp-position and fascia-structure differences, not colour or minor casting texture."
+        ],
+        "mandatory_correction_features": [
+          "Rebuild the authentic ZIL5301 frontal hierarchy: sloping compact bonnet/sculpted lamp surrounds, rectangular MAINs in the upper fascia; AMBER indicators only in the low black bumper corners.",
+          "Match narrow upper horizontal intake arrangement and distinct lower intake openings in BODY-COLOURED fascia ABOVE bumper. Do not keep the generic three-slot boxed insert or move the lower fascia apertures into black bumper.",
+          "Keep the existing configuration: TWO axles, compact truck cab and separate tall closed hard box behind it. Do not invent a factory year/SKU or change body type; ordinary paint may differ."
+        ],
+        "limits": [
+          "No exact year/factorySKU/lamp internals/hidden mechanics asserted.",
+          "No image transformations, generation, upload or publication performed by this reviewer."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE",
+        "target_ids": [
+          "d446709e-518b-422b-be9c-5ff07445393e"
+        ],
+        "old_published_operations": [
+          {
+            "group_id": "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE",
+            "item_id": "d446709e-518b-422b-be9c-5ff07445393e",
+            "media_id": "232ce4c5-94b6-50e6-a4a9-eb418fe34b97",
+            "original_sha256": "11caf6950cd800ad3a78d597985e4ad55f09ea5a83b4303dec08f9c7c8a6fda8",
+            "actual_owner_original_sha256": "11caf6950cd800ad3a78d597985e4ad55f09ea5a83b4303dec08f9c7c8a6fda8",
+            "actual_owner_original_sha_verified": true,
+            "status": "OWNER_UI_PUBLISHED_SHA_EXACT",
+            "image_kind": "illustration",
+            "granularity": "base_vehicle",
+            "selection_fingerprint": "c1683f763a4c9ada11182be8d5ac9cdfdbdbb099e44ca155ccb5381ba71b52ca",
+            "publication_fingerprint": "ea5d39f6dce6331102d027becc4218251cf5544673ac1190c2159082a0691f73",
+            "at_utc": "2026-11-29T21:12:38.815442+00:00",
+            "production_method": "ordinary authenticated Owner UI",
+            "actual_technical_codes_read": true,
+            "card_fields_edited": false
+          }
+        ],
+        "old_selected_native": {
+          "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/masters/MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE-v2.png",
+          "sha256": "11caf6950cd800ad3a78d597985e4ad55f09ea5a83b4303dec08f9c7c8a6fda8",
+          "FULL_individually_viewed": true
+        },
+        "old_ROOT_adoption": {
+          "path": "<REPO>/work/minigrad-images-20261129/root-adoptions/MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE-v2.json",
+          "sha256": "f53a40848012ebcf48c6fffc376af51fdacfd650b015fe46f6cd3ca1c77f218e"
+        },
+        "user_reference_photos": [
+          {
+            "path": "<HOME>/Desktop/Каталог/исправления/уаз пожар 2.jpg",
+            "sha256": "5a54b103fbfea18d19e8a6bd9e45c58054495840c7343c58e6bf361418ad93d6",
+            "FULL_individually_viewed": true,
+            "role": "FACTS_ONLY_NOT_GENERATION_OR_UPLOAD_PIXELS"
+          },
+          {
+            "path": "<HOME>/Desktop/Каталог/исправления/уаз пожар.jpg",
+            "sha256": "2b5ce2f77b7b45112c7e50b92dcc637cac19dad3b4fc2843b0412e83b83fe988",
+            "FULL_individually_viewed": true,
+            "role": "FACTS_ONLY_NOT_GENERATION_OR_UPLOAD_PIXELS"
+          }
+        ],
+        "prior_source_photos": [
+          {
+            "path": "<REPO>/work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0013-MC-angle01-69c51ea6e92d.native",
+            "sha256": "5a54b103fbfea18d19e8a6bd9e45c58054495840c7343c58e6bf361418ad93d6",
+            "FULL_individually_viewed": true
+          },
+          {
+            "path": "<REPO>/work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0013-MC-angle02-c261cbcce558.native",
+            "sha256": "2b5ce2f77b7b45112c7e50b92dcc637cac19dad3b4fc2843b0412e83b83fe988",
+            "FULL_individually_viewed": true
+          }
+        ],
+        "verdict": "MAJOR_VISIBLE_PROTOTYPE_IDENTITY_OR_PROPORTION_ERRORS_CONFIRMED",
+        "visible_errors": [
+          "Major positive proportion/window mismatch: selected native has an elongated bus-like side and three very large near-equal panoramic salon windows. The actual LEFT source has a small NARROW pane immediately behind the white front door, followed by TWO larger framed/sliding-style window units on a compact stock452 body.",
+          "Native large dark rounded window frames and long uninterrupted wheelbase/body silhouette do not reproduce the reference body/window rhythm. Merely pulling the camera back preserves this wrong vehicle geometry.",
+          "Native lower front opening is a wide low black rounded rectangle. The source shows a more upright perforated trapezoidal grille with oblique sides/bright surround. This is a visible opening/profile difference; metal colour alone is not the gate.",
+          "The two user UAZ files are EXACTLY byte-identical to the original selected source_refs. Required evidence was already available before the old acceptance."
+        ],
+        "mandatory_correction_features": [
+          "Reconstruct compact actual UAZ452 body, wheelbase/overhang silhouette and stock rounded hoodless nose; do not preserve the stretched minibus shell or force numerical metre dimensions from perspective.",
+          "On visible LEFT side, preserve source first NARROW rear-of-driver pane followed by TWO larger framed window units, including source-like narrow sliding/vent subdivisions; no three giant panoramic windows.",
+          "Correct the lower central perforated/trapezoidal grille contour/proportions while retaining round mains and small lower indicators. Do not treat shape differences as casting-only.",
+          "Retain confirmed firefighting configuration: ONE compact horizontal roof vessel, low perimeter rail, ONE forward monitor, ONE blue beacon. Rear ladder belongs on vehicle RIGHT rear door and may be occluded; no LEFT ladder or invented paired side cargo doors."
+        ],
+        "limits": [
+          "No exact year/factorySKU/lamp internals/hidden mechanics asserted.",
+          "No image transformations, generation, upload or publication performed by this reviewer."
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED",
+        "target_ids": [
+          "88a10edd-d43a-46ef-adf5-724c6f14ef1e"
+        ],
+        "old_published_operations": [
+          {
+            "group_id": "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED",
+            "item_id": "88a10edd-d43a-46ef-adf5-724c6f14ef1e",
+            "media_id": "d4abb615-f180-54f7-a9af-7988e6766f35",
+            "original_sha256": "924588da68e8cf94353c050a70098c36653f0bd1ceb7a9ce049c5730b82419f9",
+            "actual_owner_original_sha256": "924588da68e8cf94353c050a70098c36653f0bd1ceb7a9ce049c5730b82419f9",
+            "actual_owner_original_sha_verified": true,
+            "status": "OWNER_UI_PUBLISHED_SHA_EXACT",
+            "image_kind": "illustration",
+            "granularity": "base_vehicle",
+            "selection_fingerprint": "dbd08c71330662a20029c3233bcbdbd344778b4bc2d6c25b37d7ebe99f77e3ee",
+            "publication_fingerprint": "02a25348dc7646bc5d4e1d25f519b50e9b2f7d2291d6e7c343e36430eb3bb7e0",
+            "at_utc": "2026-11-29T21:49:15.886362+00:00",
+            "production_method": "ordinary authenticated Owner UI",
+            "actual_technical_codes_read": true,
+            "card_fields_edited": false
+          }
+        ],
+        "old_selected_native": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED-v2.png",
+          "sha256": "924588da68e8cf94353c050a70098c36653f0bd1ceb7a9ce049c5730b82419f9",
+          "FULL_individually_viewed": true
+        },
+        "old_ROOT_adoption": {
+          "path": "<REPO>/work/minigrad-images-20261129/root-adoptions/MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED-v2.json",
+          "sha256": "532d002886dc4ba1476027eb1fee3722e64e561aedd09209cf1cf2def3412842"
+        },
+        "user_reference_photos": [
+          {
+            "path": "<HOME>/Desktop/Каталог/исправления/урал 6361.jpg",
+            "sha256": "6bdb30dfedef9665e181b5711d6e3083ef62a7204cccb28150624acd92e5bf45",
+            "FULL_individually_viewed": true,
+            "role": "FACTS_ONLY_NOT_GENERATION_OR_UPLOAD_PIXELS"
+          }
+        ],
+        "prior_source_photos": [
+          {
+            "path": "<REPO>/work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0030-MC-angle01-904e1e5c7d27.native",
+            "sha256": "13edcb6b341bcf6c8ed2882ccfb7766079633b29644f7c59eecfbf443ddceb3e",
+            "FULL_individually_viewed": true
+          }
+        ],
+        "verdict": "MAJOR_VISIBLE_PROTOTYPE_IDENTITY_OR_PROPORTION_ERRORS_CONFIRMED",
+        "visible_errors": [
+          "Major positive lamp-position mismatch: native puts rectangular MAIN/amber clusters in the UPPER front fender faces and leaves black bumper apertures unlit. Actual6361 has BODY-COLOURED BLANK upper fender end-caps; lamp clusters are LOW in the black bumper.",
+          "Native uses a tall upright near-square grille and long/high flat generic bonnet front. Reference has a shorter/wider wedge-like SLOPING bonnet and a compact RAKED grille plane with vertical slots, continuous with that sloped front architecture.",
+          "This is not only exact slot count or minor moulding: lamps occupy a different physical panel and the nose/grille plane/silhouette is wrong.",
+          "User Ural photograph is visibly the same photographed model/view as the prior source, including detached mirror pieces lying in front; file SHA differs. It is not counted as a new independent photographic angle."
+        ],
+        "mandatory_correction_features": [
+          "Rebuild the reference short broad sloping bonnet and raked compact front grille, rather than preserving tall upright generic grille/nose.",
+          "Make upper fender fronts solid body-coloured blank panels. Place rectangular MAIN/indicator clusters LOW in black bumper corners, matching reference panel hierarchy.",
+          "Preserve THREE axles/front-single rear-tandem, high slatted OPEN dropside body and spare behind cab. No canvas, different cab generation or detached source-table mirror parts as props.",
+          "Keep fine grille-slot/hinge counts and hidden engine details qualified; match the clearly visible front planes and lamp positions first."
+        ],
+        "limits": [
+          "No exact year/factorySKU/lamp internals/hidden mechanics asserted.",
+          "No image transformations, generation, upload or publication performed by this reviewer."
+        ]
+      }
+    ],
+    "honest_prior_QA_explanation": [
+      "Earlier FULL viewing and technical/public integrity PASS were insufficient semantic checks. Correct cardinality, byte identity, canvas and successful publication do not prove the rendered prototype face or body geometry.",
+      "Bychok and6361 acceptance relied too broadly on named family, cab/body class and axle/equipment checks without a decisive lamp-panel/fascia-plane comparison. The wrong frontal topology cannot be excused as fine casting.",
+      "This reviewer produced UAZv2 by a bounded own-v1 edit focused on removing wrong LEFT ladder/paired doors and adjusting camera. That comparison inherited the wrong elongated own-v1 body and panoramic window rhythm, and did not re-establish complete prototype proportions from the already available miniature photos. The earlier narrow edit-success note must not be treated as overall body correctness.",
+      "This reviewer did not previously perform a separate direct FULL morphology review of the selected Bychok/Ural6361 natives; later proof/report peer covered public data/pins/counts, not every vehicle face. It should not be represented as such a body acceptance.",
+      "Old evidence and receipts remain historical and unchanged. This additive assessment supersedes any implication that these three selected SHAs are semantically correct; user-authorized ROOT replacements require new accepted originals and actual publication evidence."
+    ],
+    "prior_own_UAZ_edit_QA": {
+      "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/qa/MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE-v2.producer-FULL-QA.json",
+      "sha256": "f20ba6d109697ae27757e8f5e3e2ceb05f8be7fe41e2881fcd79eda8919ce4ef"
+    },
+    "new_FULL_view_scope": {
+      "selected_native_frames": 3,
+      "user_reference_files": 4,
+      "additional_old_source_frames": 2,
+      "UAZ_user_files_identical_to_old_source_refs": true
+    },
+    "actions": {
+      "new_image_calls": 0,
+      "pixel_transforms": [],
+      "HTTP": 0,
+      "UI": 0,
+      "production_mutations": 0,
+      "shared_ledger_writes": 0,
+      "Git": 0
+    }
+  },
+  "final_independent_FULL": {
+    "schema": "MINIGRAD_THREE_FINAL_CORRECTION_CANDIDATES_INDEPENDENT_FULL_FEATURE_QA_V1",
+    "status": "ALL3_VISIBLE_CORRECTION_FEATURES_SUPPORTED_ROOT_ADOPTION_AND_UI_PENDING",
+    "at_utc": "2026-11-30T08:08:59.146271+00:00",
+    "cases": [
+      {
+        "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+        "version": "r3",
+        "native": {
+          "path": "<REPO>/work/minigrad-corrections-20261130/masters/MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX-r3.png",
+          "sha256": "3af3110baf6a14dff5056795ac4ad997d145d6865d5b55d17e7a0326879206db"
+        },
+        "review_method": "FULL_INDIVIDUAL_ACTUAL_WORKSPACE_NATIVE_AND_FULL_USER_PHOTOS",
+        "reference_photos": [
+          {
+            "path": "<HOME>/Desktop/Каталог/исправления/zil_5301_1.jpg",
+            "sha256": "4a75918cb3e8abcbdd80fab306dcc3efec71e78e639421dba76ff799264571d7",
+            "role": "FACTUAL_GEOMETRY_ONLY_NOT_CONDITIONING_OR_UPLOAD_PIXELS"
+          }
+        ],
+        "verdict": "NO_REMAINING_MAJOR_VISIBLE_PROTOTYPE_FEATURE_BLOCKER",
+        "mandatory_visible_features_supported": [
+          "Compact/sloping stock Bychok bonnet and broad continuous windshield remain; no opaque centre body divider introduced.",
+          "Rectangular MAIN lamps are in upper coloured fascia, amber indicators LOW in black bumper corners.",
+          "Upper two intake rows and LOWER PAIR are in GREEN fascia; lower pair is ABOVE black bumper. Central black bumper remains solid without duplicate intake holes.",
+          "Two-axle compact cab plus separate tall closed hard box retained; whole subject complete with balanced breathing room."
+        ],
+        "explicit_limits": [
+          "Vertical intake spacing/individual contours are not exact miniature casting. The important coloured-fascia/black-bumper hierarchy is correct.",
+          "Natural tall-box height review is retained; no stretching to passenger-car target or claim that a reviewer independently recomputed numericPASS."
+        ],
+        "ROOT_reported_canonical_ratios": {
+          "subject_width_ratio": 0.6719,
+          "subject_height_ratio": 0.6953,
+          "independently_recomputed_by_this_reviewer": false
+        },
+        "ROOT_acceptance_claim": false,
+        "publication_claim": false
+      },
+      {
+        "group_id": "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE",
+        "version": "r2",
+        "native": {
+          "path": "<REPO>/work/minigrad-corrections-20261130/masters/MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE-r2.png",
+          "sha256": "3f69bd1ca54c08eb3f07b846aeda45c92261a1408ee79d3e601784c4e364be42"
+        },
+        "review_method": "FULL_INDIVIDUAL_ACTUAL_WORKSPACE_NATIVE_AND_FULL_USER_PHOTOS",
+        "reference_photos": [
+          {
+            "path": "<HOME>/Desktop/Каталог/исправления/уаз пожар.jpg",
+            "sha256": "2b5ce2f77b7b45112c7e50b92dcc637cac19dad3b4fc2843b0412e83b83fe988",
+            "role": "FACTUAL_GEOMETRY_ONLY_NOT_CONDITIONING_OR_UPLOAD_PIXELS"
+          },
+          {
+            "path": "<HOME>/Desktop/Каталог/исправления/уаз пожар 2.jpg",
+            "sha256": "5a54b103fbfea18d19e8a6bd9e45c58054495840c7343c58e6bf361418ad93d6",
+            "role": "FACTUAL_GEOMETRY_ONLY_NOT_CONDITIONING_OR_UPLOAD_PIXELS"
+          }
+        ],
+        "verdict": "NO_REMAINING_MAJOR_VISIBLE_PROTOTYPE_FEATURE_BLOCKER",
+        "mandatory_visible_features_supported": [
+          "Source/native individually FULL compared: compact stock452 hoodless body, two axles and coherent short-van wheelbase/overhang silhouette, without old elongated panoramic-minibus shell.",
+          "VisibleLEFT has NARROW pane immediately behind driver door followed by TWO larger framed/divided sliding-style salon windows; original three giant near-equal panoramic bays are absent.",
+          "Bright upright perforated trapezoid grille with sloping sides retained, not old wide low black rounded rectangular mouth. RoundMAINs/small lower indicators correspond.",
+          "One silver horizontal roof vessel, low rail, ONE forward monitor and ONE blue beacon retained. No LEFT ladder or paired tall side cargo-door construction.",
+          "Camera-onlyr2 preserves corrected geometry and gives balanced full equipment silhouette. Natural roof equipment height is not a stretched body."
+        ],
+        "explicit_limits": [
+          "FarRIGHT rear-door ladder may be naturally occluded fromLEFTview; hidden rear doors, mechanical links, precise nozzle hardware and seat detail are not independently proved.",
+          "Exact body dimensions are not measured from different-angle photographs. Numeric roof-height review remains ROOT-qualified."
+        ],
+        "ROOT_reported_canonical_ratios": {
+          "subject_width_ratio": 0.6562,
+          "subject_height_ratio": 0.6562,
+          "independently_recomputed_by_this_reviewer": false
+        },
+        "ROOT_acceptance_claim": false,
+        "publication_claim": false
+      },
+      {
+        "group_id": "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED",
+        "version": "r2",
+        "native": {
+          "path": "<REPO>/work/minigrad-corrections-20261130/masters/MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED-r2.png",
+          "sha256": "0e295702fcdedb7969472230347981c3957905fefee34b0b6455bd15940c1ecc"
+        },
+        "review_method": "FULL_INDIVIDUAL_ACTUAL_WORKSPACE_NATIVE_AND_FULL_USER_PHOTOS",
+        "reference_photos": [
+          {
+            "path": "<HOME>/Desktop/Каталог/исправления/урал 6361.jpg",
+            "sha256": "6bdb30dfedef9665e181b5711d6e3083ef62a7204cccb28150624acd92e5bf45",
+            "role": "FACTUAL_GEOMETRY_ONLY_NOT_CONDITIONING_OR_UPLOAD_PIXELS"
+          }
+        ],
+        "verdict": "NO_REMAINING_MAJOR_VISIBLE_PROTOTYPE_FEATURE_BLOCKER",
+        "mandatory_visible_features_supported": [
+          "Actual miniature andr2 individually FULL compared: commercial pressed bonnet with gentle slope/taper and softened stamped edges now replacesr1 armoured multi-facet wedge.",
+          "Upper fender-front faces are now BLANK body-coloured RECTANGULAR rounded-corner caps rather than triangular slabs or lamp-bearing faces.",
+          "Rectangular MAIN/indicator clusters remain LOW in black bumper. No regression to original upper-fender lamp position.",
+          "Grille is now compact with broad separated vertical openings and moderate rake. The many thin dense ribs/overwide shallow comb ofr1 are removed; seven broad openings are visibly rendered, without asserting an exact source casting integer.",
+          "Three axles/front-single rear-tandem, spare behind cab and high slatted OPEN platform retained. Complete balanced subject; no detached source-table mirror props."
+        ],
+        "explicit_limits": [
+          "Exact grille-slot count, fillet radii, hinges, roof vent details and glazing reflections are not toy-casting metrology.",
+          "Single oblique source does not prove hidden spare-mount side, engine internals or an exact production year. Those limits do not excuse lamp-panel or front-plane errors; the earlier material errors are now visibly corrected."
+        ],
+        "ROOT_reported_canonical_ratios": {
+          "subject_width_ratio": 0.724,
+          "subject_height_ratio": 0.5703,
+          "independently_recomputed_by_this_reviewer": false
+        },
+        "ROOT_acceptance_claim": false,
+        "publication_claim": false
+      }
+    ],
+    "comparison_scope": "Final exactSHAs only; semantic body/frontend/window/equipment review independent of numeric/public-persistence checks. No acceptance inherited merely from canvas PASS or prior erroneous FULL statements.",
+    "source_view_counts": {
+      "final_native_frames": 3,
+      "user_photo_files": 4
+    },
+    "previous_defect_audit": {
+      "path": "<REPO>/work/minigrad-corrections-20261130/peer-audit/three-published-native-defects-and-required-features-independent-FULL-v1.json",
+      "sha256": "f4719d04319586c88eaa7285ad6a0fd92a5333310c688ceeede5ff326896b771"
+    },
+    "remaining_major_visible_blockers": [],
+    "no_earlier_bad_native_authorized_for_replacement": true,
+    "actions": {
+      "new_image_calls": 0,
+      "pixel_transforms": [],
+      "canonical_module_executions": 0,
+      "HTTP": 0,
+      "UI": 0,
+      "shared_ledger_writes": 0,
+      "Git": 0
+    }
+  }
+}

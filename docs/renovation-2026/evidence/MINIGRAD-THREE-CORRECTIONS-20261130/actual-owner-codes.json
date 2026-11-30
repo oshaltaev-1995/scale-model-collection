@@ -1,0 +1,38 @@
+{
+  "schema": "ROOT_ACTUAL_VISIBLE_OWNER_CORRECTION_CODES_V1",
+  "recorded_at_utc": "2026-11-30T08:23:51.356124+00:00",
+  "actual_visible_code_rows": [
+    {
+      "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+      "codes": [
+        "007f4b4b-583c-4c17-83b7-909b5dedefe6",
+        "a2f6bd53-4a2a-5964-8e9b-d696874cb622",
+        "3af3110baf6a14dff5056795ac4ad997d145d6865d5b55d17e7a0326879206db",
+        "d99ccff64ac62d919907f7fb4afb3936cb974f02177743d36cfd6bb766f97885",
+        "72331ab0e71da13dc6f59621d4e50e4e4be13e26c2a2dac9dccea9eb77eeba91"
+      ]
+    },
+    {
+      "group_id": "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE",
+      "codes": [
+        "d446709e-518b-422b-be9c-5ff07445393e",
+        "ad259803-1afe-53b9-9b48-64581210d731",
+        "3f69bd1ca54c08eb3f07b846aeda45c92261a1408ee79d3e601784c4e364be42",
+        "362fe4c0e029b96ee156b72ea1a2c431d311ffaea69c446fbac805fcacebd0df",
+        "53dc5f9f78448347d06072e230b6f40d57b9c8631c4271692f29b2fea79b5dce"
+      ]
+    },
+    {
+      "group_id": "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED",
+      "codes": [
+        "88a10edd-d43a-46ef-adf5-724c6f14ef1e",
+        "661d34b8-04ec-5f38-9d33-3b4b0dfb9056",
+        "0e295702fcdedb7969472230347981c3957905fefee34b0b6455bd15940c1ecc",
+        "29260b4710ff6554675cb8177cb7cea9b32733aef06aec2249cb08a7ed18bc01",
+        "55e00ec14e696599fb37a71879c448fb01ef6b358a6e58b5531a8e62df10749c"
+      ]
+    }
+  ],
+  "method": "ROOT actual live CUA read of terminal Owner UI after ordinary Save and publish for each exact card. UI output printed all five technical codes; saved from that observed result, not derived from planned new IDs.",
+  "unrelated_history_export": false
+}

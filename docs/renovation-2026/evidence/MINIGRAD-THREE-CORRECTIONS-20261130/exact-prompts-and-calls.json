@@ -1,0 +1,412 @@
+[
+  {
+    "group_id": "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE",
+    "version": "r1",
+    "actual_call_count": 1,
+    "selected": false,
+    "output_native_sha256": "6778f2c4e819f4c23936d6faa1e6374a96db4dae6c6937f8e538e513b259537a",
+    "literal_prompt": "Use case: product-mockup. Create a NEW precise full-size catalogue illustration of the original SHORT standard-wheelbase UAZ-452V compact glazed minibus converted into a roof-cylinder fire vehicle. Red body, white front cab doors and WHITE simple front bumper. This MUST be a compact stock loaf-shaped UAZ, not an elongated bus or stretched van: nominal stock body length about4.36m and wheelbase2.30m, stock short rear overhang, two axles and small wheels. Keep broad slightly slanted rounded loaf front with two windshield panes and the original small ROUND main headlights in the outer red front panel. Low central grille is a SMALL silver perforated panel shaped like a shallow trapezoid, upper edge narrower than lower edge; NO big black mesh mouth and no horizontal bar grille. Small amber indicators below the outer round headlamps.\nCritical LEFT side topology, front to rear: one white hinged driver door with its own sloped-top driver window; immediately behind driver door ONE noticeably NARROW vertical rectangular glazed bay; then TWO wider rectangular glazed bays with slim vertical vent-light divisions. These are THREE unequal-width body window bays, NOT three equal wide modern bus windows. Slender painted pillars, correct compact standard roofline and stock metal lower flank; no extra fourth passenger bay, no stretched wheelbase or long blank rear quarter. Do not invent left-side cargo-door seams or ladder. The paired rear doors and single ladder on the RIGHT rear door are naturally mostly hidden from this LEFT-front view.\nRoof equipment matches a compact historic conversion: thin SILVER low perimeter railing/basket; one SILVER unpainted cylindrical tank oriented lengthwise, supported by two curved silver straps, tank length only about half the van roof; one slim SILVER forward-pointing water monitor/nozzle near FRONT of basket, a short black hose/loop from tank toward monitor; one small BLUE beacon near front roof. Do not paint tank red, make a huge tank or add fat modern red cannon valves. Entire nozzle and rail visible. No extra roof equipment, no side ladder.\nView: driver's LEFT-front three-quarter, nose LEFT/rear RIGHT at headlamp height, natural compact proportions, whole subject about69–71percent width, balanced margins. Opaque nativePNG exactly1536x1024; uniform #F3EAD8 ivory, restrained clean full-size museum studio finish, soft contact shadow; no ground texture/gradient/horizon, no text/watermark. Correct short body and window topology take priority over numeric height.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\nCanvas: 1536×1024 pixels exactly, 3:2 landscape; no crop\nViewpoint: front three-quarter at approximately headlamp height; vehicle nose on canvas left, rear on canvas right, driver's longitudinal side visible; never mirror a finished raster\nFraming: one complete vehicle, visually centred; ordinary passenger-car target approximately 69% canvas width and 56% canvas height (65–73% × 51–61% advisory band); never distort proportions to meet a numeric target; preserve all mirrors and service equipment\nBackground: uniform warm museum ivory #F3EAD8; no gradient, vignette, horizon, floor texture, scenery, showroom, road or coloured variation\nLighting: neutral restrained archival studio illumination with one soft realistic contact shadow; no dramatic reflections, cinematic contrast or HDR\nRendering: precise premium museum-catalogue illustration, realistic full-size vehicle proportions, clean paint and consistent restrained detail; never toy-like",
+    "transparent_background": false,
+    "arguments_sha256": "9148884449980a836b031d62368bf0d7285d66fd624aeb0817bca6b081297749",
+    "own_inputs": [],
+    "precall_seal": {
+      "path": "<REPO>/work/minigrad-corrections-20261130/sealed/MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE-r1.json",
+      "sha256": "1434b46c7ec0ff5382ccaf2d67e317424339096f30825c9c5b6fe0429af0a3f9"
+    },
+    "native_file_read": {
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "exif_entries": 0,
+      "xmp": false
+    },
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 4.39,
+      "border_p95_delta": 5,
+      "corner_patch_spread": 0.47,
+      "background_compliant": true,
+      "subject_bbox": [
+        144,
+        112,
+        1384,
+        944
+      ],
+      "subject_width_ratio": 0.8073,
+      "subject_height_ratio": 0.8125,
+      "margins": [
+        0.0938,
+        0.1094,
+        0.099,
+        0.0781
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "pixel_transforms": []
+  },
+  {
+    "group_id": "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE",
+    "version": "r2",
+    "actual_call_count": 1,
+    "selected": true,
+    "output_native_sha256": "3f69bd1ca54c08eb3f07b846aeda45c92261a1408ee79d3e601784c4e364be42",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY supplied immediately preceding own same-group UAZ native. Change ONLY camera distance: complete unchanged compact UAZ and all roof equipment14percent SMALLER, target whole width69–71percent of1536pixelcanvas. Do not elongate body or stretch it. Preserve currentcorrect COMPACT stock4.36m/2.30m proportions, two axles, narrowbodywindow immediatelybehindwhitefrontdoor +two wider dividedbodywindows, compact rear overhang. Preserve trapezoid bright perforated grille, roundheadlamps/lowamberlights, whitebumper, silver half-roof cylinder/two straps/low silver rail/ONE slim silver forward watermonitor/short blackhose/onebluebeacon. No addedleftladder oradditionalwindows. No vehiclegeometry/equipment/colour changes. Genuine naturalheight accepted. Balanced centred fullsubjectwithallmirrors/nozzle/tyres visible. Keep noseLEFT/rearRIGHT driver'sLEFTfrontthreequarter/headlampheight; opaquePNG1536x1024, uniform#F3EAD8 andone subtlecontactshadow, restrainedcleanfullsizemuseum catalogue lighting. No text/watermark/externalpixeltransforms.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\nCanvas: 1536×1024 pixels exactly, 3:2 landscape; no crop\nViewpoint: front three-quarter at approximately headlamp height; vehicle nose on canvas left, rear on canvas right, driver's longitudinal side visible; never mirror a finished raster\nFraming: one complete vehicle, visually centred; ordinary passenger-car target approximately 69% canvas width and 56% canvas height (65–73% × 51–61% advisory band); never distort proportions to meet a numeric target; preserve all mirrors and service equipment\nBackground: uniform warm museum ivory #F3EAD8; no gradient, vignette, horizon, floor texture, scenery, showroom, road or coloured variation\nLighting: neutral restrained archival studio illumination with one soft realistic contact shadow; no dramatic reflections, cinematic contrast or HDR\nRendering: precise premium museum-catalogue illustration, realistic full-size vehicle proportions, clean paint and consistent restrained detail; never toy-like",
+    "transparent_background": false,
+    "arguments_sha256": "82188056e45a86003ffcbe677d2300f09646b9adaf4de4e7b4a57a462262592a",
+    "own_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-corrections-20261130/masters/MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE-r1.png",
+        "sha256": "6778f2c4e819f4c23936d6faa1e6374a96db4dae6c6937f8e538e513b259537a"
+      }
+    ],
+    "precall_seal": {
+      "path": "<REPO>/work/minigrad-corrections-20261130/sealed/MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE-r2.json",
+      "sha256": "913c411088c86783acac718334f25442d65626b4eb2d6e808c3c8258280971f1"
+    },
+    "native_file_read": {
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "exif_entries": 0,
+      "xmp": false
+    },
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.42,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.86,
+      "background_compliant": true,
+      "subject_bbox": [
+        264,
+        184,
+        1272,
+        856
+      ],
+      "subject_width_ratio": 0.6562,
+      "subject_height_ratio": 0.6562,
+      "margins": [
+        0.1719,
+        0.1797,
+        0.1719,
+        0.1641
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "pixel_transforms": []
+  },
+  {
+    "group_id": "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED",
+    "version": "r1",
+    "actual_call_count": 1,
+    "selected": false,
+    "output_native_sha256": "076ebbca5893f0f7f0acec7392b2fd63ad465a3c433d8404b6ee1fd185c900be",
+    "literal_prompt": "Use case: product-mockup. Create a NEW precise catalogue illustration of full-size experimental URAL-6361 THREE-AXLE 6x6 green military flatbed truck with the distinctive early experimental angular SHORT cab and angular broad bonnet, NOT a conventional Ural-4320 or GAZ-3307/3309 face.\nHard fascia geometry: broad LOW polygonal sheet-metal bonnet, sloping downward to the nose, very wide flattened top with a strong folded perimeter crease and angular sloping side shoulders. The FRONT grille is a relatively SHALLOW broad trapezoidal field with slender VERTICAL body-colour ribs, following the sloped bonnet-front face. It ends at about the top of the broad black bumper; do NOT make a huge tall vertical rectangular upright radiator box. Both front mudguard/wing fronts are solid BLANK body-colour angular panels. NO headlamps or amber turn indicators mounted on these wing fronts. The rectangular MAIN HEADLIGHT units sit LOW inside BLACK BUMPER corner recesses, BELOW the blank wings, with tiny adjacent signal lenses. Clearly show this separation: blank green wing-face ABOVE, black bumper containing low main lamp BELOW. The grille/bonnet must read as the unusual early Ural6361 prototype.\nCab: simple short angular two-seat cab, wide upright glazing and a small flat rectangular roof hatch; driver's door has one plain tall rectangular side window, no long extended crew-cab section or invented extra rear quarter window. Large offroad tyres, one front axle plus close rear tandem, spare wheel upright directly behind cab. Empty olive-green open platform, lower steel panel sides with narrow impressed horizontal ribs and THREE upper horizontal slatted rails above; no canopy/dump body. No roof amber beacons. Complete whole truck, realistic full-size proportions; front bonnet and cab not enlarged relative to chassis.\nNose LEFT/rear RIGHT, driver's LEFT front three-quarter view at headlamp height, whole vehicle about69–71percent of1536px canvas width. Opaque nativePNG exactly1536x1024. Uniform #F3EAD8 ivory backdrop with one restrained contact shadow, clean realistic restrained museum-catalogue materials, no gradient/road/scenery, no text/watermark. Correct bonnet/grille/headlight location is mandatory, not a fine-detail exemption.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\nCanvas: 1536×1024 pixels exactly, 3:2 landscape; no crop\nViewpoint: front three-quarter at approximately headlamp height; vehicle nose on canvas left, rear on canvas right, driver's longitudinal side visible; never mirror a finished raster\nFraming: one complete vehicle, visually centred; ordinary passenger-car target approximately 69% canvas width and 56% canvas height (65–73% × 51–61% advisory band); never distort proportions to meet a numeric target; preserve all mirrors and service equipment\nBackground: uniform warm museum ivory #F3EAD8; no gradient, vignette, horizon, floor texture, scenery, showroom, road or coloured variation\nLighting: neutral restrained archival studio illumination with one soft realistic contact shadow; no dramatic reflections, cinematic contrast or HDR\nRendering: precise premium museum-catalogue illustration, realistic full-size vehicle proportions, clean paint and consistent restrained detail; never toy-like",
+    "transparent_background": false,
+    "arguments_sha256": "60fdfe6f63cbabf3f945a54831b765f1145e28230c49555ce81f5d18ec1377ea",
+    "own_inputs": [],
+    "precall_seal": {
+      "path": "<REPO>/work/minigrad-corrections-20261130/sealed/MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED-r1.json",
+      "sha256": "1eea06ac5778adc63d55a42735a499880bd236193dd48970977bbd70479544c0"
+    },
+    "native_file_read": {
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "exif_entries": 0,
+      "xmp": false
+    },
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 5.29,
+      "border_p95_delta": 6,
+      "corner_patch_spread": 0.36,
+      "background_compliant": true,
+      "subject_bbox": [
+        88,
+        208,
+        1440,
+        904
+      ],
+      "subject_width_ratio": 0.8802,
+      "subject_height_ratio": 0.6797,
+      "margins": [
+        0.0573,
+        0.2031,
+        0.0625,
+        0.1172
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "pixel_transforms": []
+  },
+  {
+    "group_id": "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED",
+    "version": "r2",
+    "actual_call_count": 1,
+    "selected": true,
+    "output_native_sha256": "0e295702fcdedb7969472230347981c3957905fefee34b0b6455bd15940c1ecc",
+    "literal_prompt": "Use case: precise-object-edit. Edit ONLY supplied previous own Ural6361 native. Correct the BONNET/FENDER/GRILLE geometry so this is the distinctive commercial stamped-sheetmetal Ural6361 experimental truck, NOT an armouredtruck. REPLACE the exaggerated angulararmour hood/fenders with a broad SHORT gently downwardsloping hood, mostlyflat broadtop with modest softened perimetercrease, gentlyrounded/folded corners and normal pressedsteel side surfaces. REMOVE gianttriangular frontfender slabs and diagonalpolygon facets. Each frontwing must terminate in a BLANK approximately RECTANGULAR bodycolour vertical frontCAP with softlyroundedcorners and shallowpressedborder, immediatelyABOVE its lowbumperheadlight; no lamp inuppercap. The actualbonnetgrille BETWEENcaps should be narrower/morecompact than now, moderatelyRAKEDfrontface with fewer BROADERverticallyelongatedintakeopenings/bodycolouruprights; no densefineradiatorcomb spanningnearlyentiretruckwidth and no enormousuprightclassicUralradiatorbox. Keep the grille framed below broadslopedhood and endingabovebumper. CRITICAL retain rectangularMAINheadlights LOWinsideblackBUMPERcornerrecesses BELOWblankupperfendercaps; nevermove lamps/amber backintoupperwings.\nPreserve correct shortangularcab, simpledoorwindow, two-piecewindshield, roofhatch, ONEfrontaxle+rearTANDEM=THREEaxles, sparebehindcab, emptyhighslattedopensteelplatform and tyreproportions. No extendedcab/no beacons/no canvas. Remove armour-like frontfacets only; no addedaccessories. Also pull camera back: complete whole truck21percent SMALLER, target69–71percentcanvasWIDTH, balancedmargins without stretching/compressingwheelbase. NoseLEFT/rearRIGHT driverLEFTfrontthreequarter/headlampheight. NativeopaquePNG1536x1024, uniform#F3EAD8 ivory/softcontactshadow/cleanfullsizecataloguefinish, no gradient/horizon/text/watermark.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\nCanvas: 1536×1024 pixels exactly, 3:2 landscape; no crop\nViewpoint: front three-quarter at approximately headlamp height; vehicle nose on canvas left, rear on canvas right, driver's longitudinal side visible; never mirror a finished raster\nFraming: one complete vehicle, visually centred; ordinary passenger-car target approximately 69% canvas width and 56% canvas height (65–73% × 51–61% advisory band); never distort proportions to meet a numeric target; preserve all mirrors and service equipment\nBackground: uniform warm museum ivory #F3EAD8; no gradient, vignette, horizon, floor texture, scenery, showroom, road or coloured variation\nLighting: neutral restrained archival studio illumination with one soft realistic contact shadow; no dramatic reflections, cinematic contrast or HDR\nRendering: precise premium museum-catalogue illustration, realistic full-size vehicle proportions, clean paint and consistent restrained detail; never toy-like",
+    "transparent_background": false,
+    "arguments_sha256": "8dada3ddb053ee1c4e9d725107ec95efb12b8ecc085c369beea4ef9a2251fe3a",
+    "own_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-corrections-20261130/masters/MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED-r1.png",
+        "sha256": "076ebbca5893f0f7f0acec7392b2fd63ad465a3c433d8404b6ee1fd185c900be"
+      }
+    ],
+    "precall_seal": {
+      "path": "<REPO>/work/minigrad-corrections-20261130/sealed/MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED-r2.json",
+      "sha256": "ed2ed12bc2c4ab60e57e30a029e5485ebea60e407e56a9c8f5f4b6968db70b64"
+    },
+    "native_file_read": {
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "exif_entries": 0,
+      "xmp": false
+    },
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.05,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.22,
+      "background_compliant": true,
+      "subject_bbox": [
+        224,
+        248,
+        1336,
+        832
+      ],
+      "subject_width_ratio": 0.724,
+      "subject_height_ratio": 0.5703,
+      "margins": [
+        0.1458,
+        0.2422,
+        0.1302,
+        0.1875
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    },
+    "pixel_transforms": []
+  },
+  {
+    "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+    "version": "r1",
+    "actual_call_count": 1,
+    "selected": false,
+    "output_native_sha256": "356a1d176404312703ed556b50e6d8089868a367fbd15ca559ab9de10d9d5203",
+    "literal_prompt": "Use case: product-mockup. Create a NEW accurate museum-catalogue illustration of a real full-size ZIL-5301 Bychok TWO-AXLE short-bonnet delivery truck, green cab and tall separate plain silver-white rectangular closed dry-freight box. Precisely the original ZIL Bychok front, NOT a generic GAZ/Gazelle/Isuzu face.\nHard subject identity: compact cab with ONE continuous wide slightly curved windshield, NO vertical centre windshield mullion; short smooth downward-sloping wide sculpted bonnet with rounded shoulders; broad characteristic body-colour nose. Main headlamps are low wide RECTANGULAR units in separate sculpted recesses at the outer ends of the bonnet-front. BETWEEN them a shallow wide body-colour fascia with TWO narrow horizontal intake rows divided by a thin central vertical web; further BELOW is a separate very low horizontal intake pair. Do NOT use an isolated tall three-slot rectangular grille. Amber forward turn indicators belong DOWN in the BLACK BUMPER corners BELOW the main headlights, not amber blocks beside the headlights. Small amber side markers may sit on side of bonnet. Preserve the short hood/large upright single-piece windscreen relationship, rounded bonnet shoulders, small dark cab mirrors, normal steel truck wheels. Single short two-seat cab, one front and one rear axle, complete empty plain box above cab height, no refrigeration unit, no canvas. No borrowed GAZ-3307 face, no split windshield, no front fender-mounted amber main-light pairs.\nComposition: nose LEFT / rear RIGHT, visible driver's LEFT side, moderate front three-quarter at headlamp height. Camera distance giving whole vehicle about 69–71 percent canvas width. All tyres/bumpers/mirrors/box visible. Realistic full-size clean paint, restrained engineering detail. Opaque native PNG exactly1536x1024, uniform warm ivory #F3EAD8, soft contact shadow, no horizon/gradient/scenery. No readable invented lettering, no watermark. Geometry is the acceptance priority.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\nCanvas: 1536×1024 pixels exactly, 3:2 landscape; no crop\nViewpoint: front three-quarter at approximately headlamp height; vehicle nose on canvas left, rear on canvas right, driver's longitudinal side visible; never mirror a finished raster\nFraming: one complete vehicle, visually centred; ordinary passenger-car target approximately 69% canvas width and 56% canvas height (65–73% × 51–61% advisory band); never distort proportions to meet a numeric target; preserve all mirrors and service equipment\nBackground: uniform warm museum ivory #F3EAD8; no gradient, vignette, horizon, floor texture, scenery, showroom, road or coloured variation\nLighting: neutral restrained archival studio illumination with one soft realistic contact shadow; no dramatic reflections, cinematic contrast or HDR\nRendering: precise premium museum-catalogue illustration, realistic full-size vehicle proportions, clean paint and consistent restrained detail; never toy-like",
+    "transparent_background": false,
+    "arguments_sha256": "50374d7b93814a2f7ab603306e5f9fc6a751267df26928f3db52e5416e00a370",
+    "own_inputs": [],
+    "precall_seal": {
+      "path": "<REPO>/work/minigrad-corrections-20261130/sealed/MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX-r1.json",
+      "sha256": "0cea3153eb210562cbf6286f8b03349af6d6a4feaee9791bd4a5077a1de3cf6b"
+    },
+    "native_file_read": {
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "exif_entries": 0,
+      "xmp": false
+    },
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 5.06,
+      "border_p95_delta": 6,
+      "corner_patch_spread": 0.8,
+      "background_compliant": true,
+      "subject_bbox": [
+        152,
+        104,
+        1384,
+        960
+      ],
+      "subject_width_ratio": 0.8021,
+      "subject_height_ratio": 0.8359,
+      "margins": [
+        0.099,
+        0.1016,
+        0.099,
+        0.0625
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "pixel_transforms": []
+  },
+  {
+    "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+    "version": "r2",
+    "actual_call_count": 1,
+    "selected": false,
+    "output_native_sha256": "28b374323e5722332efa1e031c09b0ffbcf055a24373143aa7642d086c839b51",
+    "literal_prompt": "Use case: precise-object-edit. Edit ONLY this immediately preceding own ZIL5301 same-group native. Keep the correct Bychok rounded sculpted green bonnet, ONE continuous windshield, two upper narrow intake rows, outer rectangular headlamps, LOW amber indicators in black bumper corners, tall plain silver box, TWO axles and genuine proportions. Correct exactly this panel hierarchy: REMOVE/FILL the central two black intake holes currently cut into the BLACK BUMPER. Restore plain solid black central bumper. MOVE that lower pair of horizontal intake slots UP into the very LOW GREEN nose fascia, BELOW the two upper intake rows and ABOVE the black bumper. It must be a separate long low pair in coloured GREEN sheet metal, not part of bumper and not three equal rows of the upper grille. Give the lowest green fascia sufficient narrow vertical height for the long thin slots, as on the original ZIL5301. No duplicate extra openings, no other lamp/glass/body changes.\nAlso change only camera distance: render complete unchanged truck14percent SMALLER, around69percent of total canvas WIDTH, balanced centred position; do not stretch or shorten the truck. Preserve genuine proportions and full mirrors/tyres/box. NativeopaquePNG1536x1024, uniform#F3EAD8, noseLEFT/rearRIGHT driver'sLEFT-frontthreequarter, headlampheight camera, restrained clean museum catalogue light/contactshadow. No text/watermark/externaltransforms.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\nCanvas: 1536×1024 pixels exactly, 3:2 landscape; no crop\nViewpoint: front three-quarter at approximately headlamp height; vehicle nose on canvas left, rear on canvas right, driver's longitudinal side visible; never mirror a finished raster\nFraming: one complete vehicle, visually centred; ordinary passenger-car target approximately 69% canvas width and 56% canvas height (65–73% × 51–61% advisory band); never distort proportions to meet a numeric target; preserve all mirrors and service equipment\nBackground: uniform warm museum ivory #F3EAD8; no gradient, vignette, horizon, floor texture, scenery, showroom, road or coloured variation\nLighting: neutral restrained archival studio illumination with one soft realistic contact shadow; no dramatic reflections, cinematic contrast or HDR\nRendering: precise premium museum-catalogue illustration, realistic full-size vehicle proportions, clean paint and consistent restrained detail; never toy-like",
+    "transparent_background": false,
+    "arguments_sha256": "7d90f432a7bdeb751bb82e0c01f9dd7d515edb9532f550d9b6a0f23c8abd17df",
+    "own_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-corrections-20261130/masters/MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX-r1.png",
+        "sha256": "356a1d176404312703ed556b50e6d8089868a367fbd15ca559ab9de10d9d5203"
+      }
+    ],
+    "precall_seal": {
+      "path": "<REPO>/work/minigrad-corrections-20261130/sealed/MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX-r2.json",
+      "sha256": "0c15718d68c4d96f7f5d03e34733fc17dd0b3d3a552c670ded9cff2cbe75e59f"
+    },
+    "native_file_read": {
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "exif_entries": 0,
+      "xmp": false
+    },
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.98,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.34,
+      "background_compliant": true,
+      "subject_bbox": [
+        288,
+        192,
+        1256,
+        856
+      ],
+      "subject_width_ratio": 0.6302,
+      "subject_height_ratio": 0.6484,
+      "margins": [
+        0.1875,
+        0.1875,
+        0.1823,
+        0.1641
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "pixel_transforms": []
+  },
+  {
+    "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+    "version": "r3",
+    "actual_call_count": 1,
+    "selected": true,
+    "output_native_sha256": "3af3110baf6a14dff5056795ac4ad997d145d6865d5b55d17e7a0326879206db",
+    "literal_prompt": "Use case: precise-object-edit. Use ONLY this immediately previous own same-group ZIL5301 native. Change ONLY camera distance: full complete truck NINE percent LARGER than supplied image, target69percentcanvaswidth (currently63percent). Preserve actual shortBychokcab/bonnet dimensions, tall closedbox, twoaxles, realistic proportions; no cropping orperspectivestretch. Preserve ENTIRE CURRENT CORRECT FASCIA EXACTLY: continuousunsplit windshield, sculptedgreenhood, rectangularoutermainheadlamps, twoUPPERnarrowintakerows andseparatelowPAIRinsideLOWGREENfasciaABOVEbumper; BLACKbumperCENTREsolid/NOholes; amberturnsignalsLOWinblackbumpercorners. Do notmove anylights/intakes orchangebody. Keep allmirrors/bumpers/tyres/boxvisible, balancedcentredframe. OpaquePNGexact1536x1024, uniform#F3EAD8, subtlecontactshadow, restrainedcleanrealisticfullsizemuseum catalogue finish, headlampheight/noseLEFT/rearRIGHT/driverLEFTfrontthreequarter. No text/watermark/newaccessories/externalpixeltransform.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\nCanvas: 1536×1024 pixels exactly, 3:2 landscape; no crop\nViewpoint: front three-quarter at approximately headlamp height; vehicle nose on canvas left, rear on canvas right, driver's longitudinal side visible; never mirror a finished raster\nFraming: one complete vehicle, visually centred; ordinary passenger-car target approximately 69% canvas width and 56% canvas height (65–73% × 51–61% advisory band); never distort proportions to meet a numeric target; preserve all mirrors and service equipment\nBackground: uniform warm museum ivory #F3EAD8; no gradient, vignette, horizon, floor texture, scenery, showroom, road or coloured variation\nLighting: neutral restrained archival studio illumination with one soft realistic contact shadow; no dramatic reflections, cinematic contrast or HDR\nRendering: precise premium museum-catalogue illustration, realistic full-size vehicle proportions, clean paint and consistent restrained detail; never toy-like",
+    "transparent_background": false,
+    "arguments_sha256": "688a7afc242f4cc1812bea2595c81f00c9c403ba6d2eff2ea36df10b0855db36",
+    "own_inputs": [
+      {
+        "path": "<REPO>/work/minigrad-corrections-20261130/masters/MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX-r2.png",
+        "sha256": "28b374323e5722332efa1e031c09b0ffbcf055a24373143aa7642d086c839b51"
+      }
+    ],
+    "precall_seal": {
+      "path": "<REPO>/work/minigrad-corrections-20261130/sealed/MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX-r3.json",
+      "sha256": "af7d3280324fdbcdce7b44f488b9def856dd504ef6512558cf2b16895c653b37"
+    },
+    "native_file_read": {
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "exif_entries": 0,
+      "xmp": false
+    },
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.4,
+      "border_p95_delta": 2,
+      "corner_patch_spread": 0.72,
+      "background_compliant": true,
+      "subject_bbox": [
+        248,
+        160,
+        1280,
+        872
+      ],
+      "subject_width_ratio": 0.6719,
+      "subject_height_ratio": 0.6953,
+      "margins": [
+        0.1615,
+        0.1562,
+        0.1667,
+        0.1484
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "pixel_transforms": []
+  }
+]

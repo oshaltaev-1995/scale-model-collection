@@ -1,0 +1,41 @@
+{
+  "schema": "MINIGRAD_CORRECTION_BOUNDED_PACKET_CHECKSUMS_V1",
+  "at_utc": "2026-11-30T08:28:46.598172+00:00",
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 3596,
+      "sha256": "9d2daf714046921726ab5336a66e798e7dc3eec10b77188fb9a08b54190a07d6"
+    },
+    {
+      "file": "actual-owner-codes.json",
+      "bytes": 1686,
+      "sha256": "bf1de0504b01ec50f7d2cb2c72a2e13ad028a177e948b7499eecb90820c868ef"
+    },
+    {
+      "file": "correction-register.json",
+      "bytes": 27731,
+      "sha256": "e28a5a4b78790285d1cdb9c87ca7e7ec5c201cebac4c73f0a64cb8ee0149b614"
+    },
+    {
+      "file": "defects-and-independent-QA.json",
+      "bytes": 25193,
+      "sha256": "d6f4e7a88c9e433ea3ca7cf4d4cdb60e39ae5750f183de96305c460fb62cd182"
+    },
+    {
+      "file": "exact-prompts-and-calls.json",
+      "bytes": 32027,
+      "sha256": "d1e9ba6821ff32bf6566a7f31b26e05585a32cb1853c820ec51da94ccb01af51"
+    },
+    {
+      "file": "public-body-checks.json",
+      "bytes": 13665,
+      "sha256": "35ac733e381106a8c323ee36b6e61e0a3458f37568ce5fe31b2714052cc95053"
+    },
+    {
+      "file": "verification-summary.json",
+      "bytes": 5022,
+      "sha256": "3cf94ef230ab11baac6ee0cea3da1ee5528021039a01dc76f566e108ffd2b535"
+    }
+  ]
+}

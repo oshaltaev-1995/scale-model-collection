@@ -1,0 +1,528 @@
+{
+  "schema": "MINIGRAD_THREE_CORRECTIONS_REGISTER_V1",
+  "scope": {
+    "schema": "MINIGRAD_THREE_IMAGE_CORRECTION_SCOPE_V1",
+    "at_utc": "2026-11-30T07:56:05.506089+00:00",
+    "authorization": "User explicitly reports failed subject identity and requests corrected new renders and production replacement for these three.",
+    "targets": [
+      {
+        "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+        "target_id": "007f4b4b-583c-4c17-83b7-909b5dedefe6",
+        "old_master": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX-v2.png",
+          "sha256": "889964d3c686279fd6c0d1d3202f18e07a22037e3d6dde60cb16b450b75e577f"
+        },
+        "old_publication": {
+          "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+          "item_id": "007f4b4b-583c-4c17-83b7-909b5dedefe6",
+          "media_id": "69399a60-4ccd-5b53-8d70-cf0e3e834aa1",
+          "original_sha256": "889964d3c686279fd6c0d1d3202f18e07a22037e3d6dde60cb16b450b75e577f",
+          "actual_owner_original_sha256": "889964d3c686279fd6c0d1d3202f18e07a22037e3d6dde60cb16b450b75e577f",
+          "actual_owner_original_sha_verified": true,
+          "status": "OWNER_UI_PUBLISHED_SHA_EXACT",
+          "image_kind": "illustration",
+          "granularity": "base_vehicle",
+          "selection_fingerprint": "ced23b3c738fb6cb077b384ee220a4dc047ce57f59c9f08970b14637eeef32af",
+          "publication_fingerprint": "4165f05fd6810cc8e77e5d71d32ba5e1342e1e3b681a001ec28f56ae71113c09",
+          "at_utc": "2026-11-29T21:49:15.888331+00:00",
+          "production_method": "ordinary authenticated Owner UI",
+          "actual_technical_codes_read": true,
+          "card_fields_edited": false
+        },
+        "user_references": [
+          {
+            "path": "<HOME>/Desktop/Каталог/исправления/zil_5301_1.jpg",
+            "sha256": "4a75918cb3e8abcbdd80fab306dcc3efec71e78e639421dba76ff799264571d7",
+            "ROOT_FULL_viewed": true,
+            "role": "FACTUAL_VISUAL_REVIEW_ONLY_NOT_PIXEL_CONDITIONING"
+          }
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE",
+        "target_id": "d446709e-518b-422b-be9c-5ff07445393e",
+        "old_master": {
+          "path": "<REPO>/work/minigrad-images-20261129/reuse-audit/generation/masters/MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE-v2.png",
+          "sha256": "11caf6950cd800ad3a78d597985e4ad55f09ea5a83b4303dec08f9c7c8a6fda8"
+        },
+        "old_publication": {
+          "group_id": "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE",
+          "item_id": "d446709e-518b-422b-be9c-5ff07445393e",
+          "media_id": "232ce4c5-94b6-50e6-a4a9-eb418fe34b97",
+          "original_sha256": "11caf6950cd800ad3a78d597985e4ad55f09ea5a83b4303dec08f9c7c8a6fda8",
+          "actual_owner_original_sha256": "11caf6950cd800ad3a78d597985e4ad55f09ea5a83b4303dec08f9c7c8a6fda8",
+          "actual_owner_original_sha_verified": true,
+          "status": "OWNER_UI_PUBLISHED_SHA_EXACT",
+          "image_kind": "illustration",
+          "granularity": "base_vehicle",
+          "selection_fingerprint": "c1683f763a4c9ada11182be8d5ac9cdfdbdbb099e44ca155ccb5381ba71b52ca",
+          "publication_fingerprint": "ea5d39f6dce6331102d027becc4218251cf5544673ac1190c2159082a0691f73",
+          "at_utc": "2026-11-29T21:12:38.815442+00:00",
+          "production_method": "ordinary authenticated Owner UI",
+          "actual_technical_codes_read": true,
+          "card_fields_edited": false
+        },
+        "user_references": [
+          {
+            "path": "<HOME>/Desktop/Каталог/исправления/уаз пожар 2.jpg",
+            "sha256": "5a54b103fbfea18d19e8a6bd9e45c58054495840c7343c58e6bf361418ad93d6",
+            "ROOT_FULL_viewed": true,
+            "role": "FACTUAL_VISUAL_REVIEW_ONLY_NOT_PIXEL_CONDITIONING"
+          },
+          {
+            "path": "<HOME>/Desktop/Каталог/исправления/уаз пожар.jpg",
+            "sha256": "2b5ce2f77b7b45112c7e50b92dcc637cac19dad3b4fc2843b0412e83b83fe988",
+            "ROOT_FULL_viewed": true,
+            "role": "FACTUAL_VISUAL_REVIEW_ONLY_NOT_PIXEL_CONDITIONING"
+          }
+        ]
+      },
+      {
+        "group_id": "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED",
+        "target_id": "88a10edd-d43a-46ef-adf5-724c6f14ef1e",
+        "old_master": {
+          "path": "<REPO>/work/minigrad-images-20261129/scope-audit/generation/masters/MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED-v2.png",
+          "sha256": "924588da68e8cf94353c050a70098c36653f0bd1ceb7a9ce049c5730b82419f9"
+        },
+        "old_publication": {
+          "group_id": "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED",
+          "item_id": "88a10edd-d43a-46ef-adf5-724c6f14ef1e",
+          "media_id": "d4abb615-f180-54f7-a9af-7988e6766f35",
+          "original_sha256": "924588da68e8cf94353c050a70098c36653f0bd1ceb7a9ce049c5730b82419f9",
+          "actual_owner_original_sha256": "924588da68e8cf94353c050a70098c36653f0bd1ceb7a9ce049c5730b82419f9",
+          "actual_owner_original_sha_verified": true,
+          "status": "OWNER_UI_PUBLISHED_SHA_EXACT",
+          "image_kind": "illustration",
+          "granularity": "base_vehicle",
+          "selection_fingerprint": "dbd08c71330662a20029c3233bcbdbd344778b4bc2d6c25b37d7ebe99f77e3ee",
+          "publication_fingerprint": "02a25348dc7646bc5d4e1d25f519b50e9b2f7d2291d6e7c343e36430eb3bb7e0",
+          "at_utc": "2026-11-29T21:49:15.886362+00:00",
+          "production_method": "ordinary authenticated Owner UI",
+          "actual_technical_codes_read": true,
+          "card_fields_edited": false
+        },
+        "user_references": [
+          {
+            "path": "<HOME>/Desktop/Каталог/исправления/урал 6361.jpg",
+            "sha256": "6bdb30dfedef9665e181b5711d6e3083ef62a7204cccb28150624acd92e5bf45",
+            "ROOT_FULL_viewed": true,
+            "role": "FACTUAL_VISUAL_REVIEW_ONLY_NOT_PIXEL_CONDITIONING"
+          }
+        ]
+      }
+    ],
+    "publication_method": "ordinary authenticated Owner UI; ROOT only",
+    "allowed_primary_replacements": 3,
+    "other_card_images_protected": true,
+    "card_metadata_edits": 0,
+    "new_cards": 0,
+    "deletions": 0,
+    "deployments": 0,
+    "factory": {
+      "tool": "builtin image_gen only",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "standard_checksum": "b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda",
+      "initial_conditioning_images": 0,
+      "foreign_conditioning_images": 0,
+      "own_correction_inputs": "one immediately preceding own same-group native",
+      "external_pixel_transforms": 0
+    },
+    "acceptance_correction": "Previous visual QA missed structural identity errors despite actual full photographs. Public transport/byte checks do not validate depicted geometry. Each new image must separately pass explicit cab/fascia/window/proportion feature comparison, ROOT FULL plus independent FULL review before publication.",
+    "historical_evidence": "Prior proof/ledgers remain immutable historical observations, not continuing subject-accuracy approval for these three outputs."
+  },
+  "accepted_corrected_assets": {
+    "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX": {
+      "schema": "ROOT_CORRECTED_SUBJECT_AND_STYLE_ADOPTION_V1",
+      "at_utc": "2026-11-30T08:11:15.268584+00:00",
+      "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+      "target_id": "007f4b4b-583c-4c17-83b7-909b5dedefe6",
+      "version": "r3",
+      "native_path": "<REPO>/work/minigrad-corrections-20261130/masters/MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX-r3.png",
+      "sha256": "3af3110baf6a14dff5056795ac4ad997d145d6865d5b55d17e7a0326879206db",
+      "actual_generation_receipt": {
+        "path": "<REPO>/work/minigrad-corrections-20261130/receipts/MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX-r3.json",
+        "sha256": "913417fdae79cffd7701cedbad22923c556e40dfe392d112fffc4b3dd062d439"
+      },
+      "ROOT_FULL_source_and_final_native_viewed": true,
+      "ROOT_visible_feature_comparison_confirmed": [
+        "Compact/sloping stock Bychok bonnet and broad continuous windshield remain; no opaque centre body divider introduced.",
+        "Rectangular MAIN lamps are in upper coloured fascia, amber indicators LOW in black bumper corners.",
+        "Upper two intake rows and LOWER PAIR are in GREEN fascia; lower pair is ABOVE black bumper. Central black bumper remains solid without duplicate intake holes.",
+        "Two-axle compact cab plus separate tall closed hard box retained; whole subject complete with balanced breathing room."
+      ],
+      "independent_FULL_review": {
+        "path": "<REPO>/work/minigrad-corrections-20261130/peer-audit/three-final-candidates-ZILr3-UAZr2-Uralr2-independent-FULL-feature-QA-v1.json",
+        "sha256": "378c712409a05c02656d2cac42edbc39f3ff5a386d50c106b8db9ec9fcbddc43"
+      },
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.4,
+        "border_p95_delta": 2,
+        "corner_patch_spread": 0.72,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          160,
+          1280,
+          872
+        ],
+        "subject_width_ratio": 0.6719,
+        "subject_height_ratio": 0.6953,
+        "margins": [
+          0.1615,
+          0.1562,
+          0.1667,
+          0.1484
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      },
+      "manual_style": {
+        "nose_left": true,
+        "driver_side_front_three_quarter": true,
+        "headlamp_height_camera": true,
+        "complete_vehicle": true,
+        "balanced_frame": true,
+        "restrained_full_size_rendering": true,
+        "uniform_ivory": true
+      },
+      "natural_height_qualification": "Tall closed-box / roof-equipped compact van retains genuine height; literal passenger_car_target review retained, not relabelled numeric pass.",
+      "limits": [
+        "Vertical intake spacing/individual contours are not exact miniature casting. The important coloured-fascia/black-bumper hierarchy is correct.",
+        "Natural tall-box height review is retained; no stretching to passenger-car target or claim that a reviewer independently recomputed numericPASS."
+      ],
+      "publication_kind": "illustration",
+      "granularity": "base_vehicle",
+      "previous_wrong_primary": {
+        "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+        "item_id": "007f4b4b-583c-4c17-83b7-909b5dedefe6",
+        "media_id": "69399a60-4ccd-5b53-8d70-cf0e3e834aa1",
+        "original_sha256": "889964d3c686279fd6c0d1d3202f18e07a22037e3d6dde60cb16b450b75e577f",
+        "actual_owner_original_sha256": "889964d3c686279fd6c0d1d3202f18e07a22037e3d6dde60cb16b450b75e577f",
+        "actual_owner_original_sha_verified": true,
+        "status": "OWNER_UI_PUBLISHED_SHA_EXACT",
+        "image_kind": "illustration",
+        "granularity": "base_vehicle",
+        "selection_fingerprint": "ced23b3c738fb6cb077b384ee220a4dc047ce57f59c9f08970b14637eeef32af",
+        "publication_fingerprint": "4165f05fd6810cc8e77e5d71d32ba5e1342e1e3b681a001ec28f56ae71113c09",
+        "at_utc": "2026-11-29T21:49:15.888331+00:00",
+        "production_method": "ordinary authenticated Owner UI",
+        "actual_technical_codes_read": true,
+        "card_fields_edited": false
+      },
+      "previous_subject_approval_withdrawn": true,
+      "pixel_transforms": [],
+      "root_adoption": {
+        "path": "<REPO>/work/minigrad-corrections-20261130/adoptions/MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX-r3.json",
+        "sha256": "1001bb44d4f6657be76b4eb22b84235fe5da2454eb353f4415ba5c5bf0833ebb"
+      }
+    },
+    "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE": {
+      "schema": "ROOT_CORRECTED_SUBJECT_AND_STYLE_ADOPTION_V1",
+      "at_utc": "2026-11-30T08:11:15.304871+00:00",
+      "group_id": "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE",
+      "target_id": "d446709e-518b-422b-be9c-5ff07445393e",
+      "version": "r2",
+      "native_path": "<REPO>/work/minigrad-corrections-20261130/masters/MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE-r2.png",
+      "sha256": "3f69bd1ca54c08eb3f07b846aeda45c92261a1408ee79d3e601784c4e364be42",
+      "actual_generation_receipt": {
+        "path": "<REPO>/work/minigrad-corrections-20261130/receipts/MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE-r2.json",
+        "sha256": "5a8c490502ef886a56c6ea0c003b01c71bff3e9461c3827f32b5f12796417c36"
+      },
+      "ROOT_FULL_source_and_final_native_viewed": true,
+      "ROOT_visible_feature_comparison_confirmed": [
+        "Source/native individually FULL compared: compact stock452 hoodless body, two axles and coherent short-van wheelbase/overhang silhouette, without old elongated panoramic-minibus shell.",
+        "VisibleLEFT has NARROW pane immediately behind driver door followed by TWO larger framed/divided sliding-style salon windows; original three giant near-equal panoramic bays are absent.",
+        "Bright upright perforated trapezoid grille with sloping sides retained, not old wide low black rounded rectangular mouth. RoundMAINs/small lower indicators correspond.",
+        "One silver horizontal roof vessel, low rail, ONE forward monitor and ONE blue beacon retained. No LEFT ladder or paired tall side cargo-door construction.",
+        "Camera-onlyr2 preserves corrected geometry and gives balanced full equipment silhouette. Natural roof equipment height is not a stretched body."
+      ],
+      "independent_FULL_review": {
+        "path": "<REPO>/work/minigrad-corrections-20261130/peer-audit/three-final-candidates-ZILr3-UAZr2-Uralr2-independent-FULL-feature-QA-v1.json",
+        "sha256": "378c712409a05c02656d2cac42edbc39f3ff5a386d50c106b8db9ec9fcbddc43"
+      },
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.42,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.86,
+        "background_compliant": true,
+        "subject_bbox": [
+          264,
+          184,
+          1272,
+          856
+        ],
+        "subject_width_ratio": 0.6562,
+        "subject_height_ratio": 0.6562,
+        "margins": [
+          0.1719,
+          0.1797,
+          0.1719,
+          0.1641
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      },
+      "manual_style": {
+        "nose_left": true,
+        "driver_side_front_three_quarter": true,
+        "headlamp_height_camera": true,
+        "complete_vehicle": true,
+        "balanced_frame": true,
+        "restrained_full_size_rendering": true,
+        "uniform_ivory": true
+      },
+      "natural_height_qualification": "Tall closed-box / roof-equipped compact van retains genuine height; literal passenger_car_target review retained, not relabelled numeric pass.",
+      "limits": [
+        "FarRIGHT rear-door ladder may be naturally occluded fromLEFTview; hidden rear doors, mechanical links, precise nozzle hardware and seat detail are not independently proved.",
+        "Exact body dimensions are not measured from different-angle photographs. Numeric roof-height review remains ROOT-qualified."
+      ],
+      "publication_kind": "illustration",
+      "granularity": "base_vehicle",
+      "previous_wrong_primary": {
+        "group_id": "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE",
+        "item_id": "d446709e-518b-422b-be9c-5ff07445393e",
+        "media_id": "232ce4c5-94b6-50e6-a4a9-eb418fe34b97",
+        "original_sha256": "11caf6950cd800ad3a78d597985e4ad55f09ea5a83b4303dec08f9c7c8a6fda8",
+        "actual_owner_original_sha256": "11caf6950cd800ad3a78d597985e4ad55f09ea5a83b4303dec08f9c7c8a6fda8",
+        "actual_owner_original_sha_verified": true,
+        "status": "OWNER_UI_PUBLISHED_SHA_EXACT",
+        "image_kind": "illustration",
+        "granularity": "base_vehicle",
+        "selection_fingerprint": "c1683f763a4c9ada11182be8d5ac9cdfdbdbb099e44ca155ccb5381ba71b52ca",
+        "publication_fingerprint": "ea5d39f6dce6331102d027becc4218251cf5544673ac1190c2159082a0691f73",
+        "at_utc": "2026-11-29T21:12:38.815442+00:00",
+        "production_method": "ordinary authenticated Owner UI",
+        "actual_technical_codes_read": true,
+        "card_fields_edited": false
+      },
+      "previous_subject_approval_withdrawn": true,
+      "pixel_transforms": [],
+      "root_adoption": {
+        "path": "<REPO>/work/minigrad-corrections-20261130/adoptions/MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE-r2.json",
+        "sha256": "e2e36e31597cf6325f361c76b48af58765fa3cc9c3c2e18b6fbbb1d6e3c9bf41"
+      }
+    },
+    "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED": {
+      "schema": "ROOT_CORRECTED_SUBJECT_AND_STYLE_ADOPTION_V1",
+      "at_utc": "2026-11-30T08:11:15.340323+00:00",
+      "group_id": "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED",
+      "target_id": "88a10edd-d43a-46ef-adf5-724c6f14ef1e",
+      "version": "r2",
+      "native_path": "<REPO>/work/minigrad-corrections-20261130/masters/MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED-r2.png",
+      "sha256": "0e295702fcdedb7969472230347981c3957905fefee34b0b6455bd15940c1ecc",
+      "actual_generation_receipt": {
+        "path": "<REPO>/work/minigrad-corrections-20261130/receipts/MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED-r2.json",
+        "sha256": "7f69715671c930de62eabfd85f175da8705f90ed8c734a4d487eb7a3adfb33b5"
+      },
+      "ROOT_FULL_source_and_final_native_viewed": true,
+      "ROOT_visible_feature_comparison_confirmed": [
+        "Actual miniature andr2 individually FULL compared: commercial pressed bonnet with gentle slope/taper and softened stamped edges now replacesr1 armoured multi-facet wedge.",
+        "Upper fender-front faces are now BLANK body-coloured RECTANGULAR rounded-corner caps rather than triangular slabs or lamp-bearing faces.",
+        "Rectangular MAIN/indicator clusters remain LOW in black bumper. No regression to original upper-fender lamp position.",
+        "Grille is now compact with broad separated vertical openings and moderate rake. The many thin dense ribs/overwide shallow comb ofr1 are removed; seven broad openings are visibly rendered, without asserting an exact source casting integer.",
+        "Three axles/front-single rear-tandem, spare behind cab and high slatted OPEN platform retained. Complete balanced subject; no detached source-table mirror props."
+      ],
+      "independent_FULL_review": {
+        "path": "<REPO>/work/minigrad-corrections-20261130/peer-audit/three-final-candidates-ZILr3-UAZr2-Uralr2-independent-FULL-feature-QA-v1.json",
+        "sha256": "378c712409a05c02656d2cac42edbc39f3ff5a386d50c106b8db9ec9fcbddc43"
+      },
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.05,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.22,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          248,
+          1336,
+          832
+        ],
+        "subject_width_ratio": 0.724,
+        "subject_height_ratio": 0.5703,
+        "margins": [
+          0.1458,
+          0.2422,
+          0.1302,
+          0.1875
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      },
+      "manual_style": {
+        "nose_left": true,
+        "driver_side_front_three_quarter": true,
+        "headlamp_height_camera": true,
+        "complete_vehicle": true,
+        "balanced_frame": true,
+        "restrained_full_size_rendering": true,
+        "uniform_ivory": true
+      },
+      "natural_height_qualification": null,
+      "limits": [
+        "Exact grille-slot count, fillet radii, hinges, roof vent details and glazing reflections are not toy-casting metrology.",
+        "Single oblique source does not prove hidden spare-mount side, engine internals or an exact production year. Those limits do not excuse lamp-panel or front-plane errors; the earlier material errors are now visibly corrected."
+      ],
+      "publication_kind": "illustration",
+      "granularity": "base_vehicle",
+      "previous_wrong_primary": {
+        "group_id": "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED",
+        "item_id": "88a10edd-d43a-46ef-adf5-724c6f14ef1e",
+        "media_id": "d4abb615-f180-54f7-a9af-7988e6766f35",
+        "original_sha256": "924588da68e8cf94353c050a70098c36653f0bd1ceb7a9ce049c5730b82419f9",
+        "actual_owner_original_sha256": "924588da68e8cf94353c050a70098c36653f0bd1ceb7a9ce049c5730b82419f9",
+        "actual_owner_original_sha_verified": true,
+        "status": "OWNER_UI_PUBLISHED_SHA_EXACT",
+        "image_kind": "illustration",
+        "granularity": "base_vehicle",
+        "selection_fingerprint": "dbd08c71330662a20029c3233bcbdbd344778b4bc2d6c25b37d7ebe99f77e3ee",
+        "publication_fingerprint": "02a25348dc7646bc5d4e1d25f519b50e9b2f7d2291d6e7c343e36430eb3bb7e0",
+        "at_utc": "2026-11-29T21:49:15.886362+00:00",
+        "production_method": "ordinary authenticated Owner UI",
+        "actual_technical_codes_read": true,
+        "card_fields_edited": false
+      },
+      "previous_subject_approval_withdrawn": true,
+      "pixel_transforms": [],
+      "root_adoption": {
+        "path": "<REPO>/work/minigrad-corrections-20261130/adoptions/MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED-r2.json",
+        "sha256": "c4d6d7d38485e40d3287ec70474163498dd611383b08491771df2a827b81d801"
+      }
+    }
+  },
+  "actual_replacements": {
+    "007f4b4b-583c-4c17-83b7-909b5dedefe6": {
+      "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+      "item_id": "007f4b4b-583c-4c17-83b7-909b5dedefe6",
+      "media_id": "a2f6bd53-4a2a-5964-8e9b-d696874cb622",
+      "original_sha256": "3af3110baf6a14dff5056795ac4ad997d145d6865d5b55d17e7a0326879206db",
+      "selection_fingerprint": "d99ccff64ac62d919907f7fb4afb3936cb974f02177743d36cfd6bb766f97885",
+      "publication_fingerprint": "72331ab0e71da13dc6f59621d4e50e4e4be13e26c2a2dac9dccea9eb77eeba91",
+      "actual_Owner_original_SHA_verified": true,
+      "status": "OWNER_UI_REPLACED_AND_PUBLISHED",
+      "image_kind": "illustration",
+      "granularity": "base_vehicle",
+      "production_method": "ordinary authenticated Owner Save and publish",
+      "old_media_id": "69399a60-4ccd-5b53-8d70-cf0e3e834aa1",
+      "old_media_history_retained": true,
+      "actual_visible_codes": {
+        "path": "<REPO>/work/minigrad-corrections-20261130/actual-visible-Owner-terminal-codes.json",
+        "sha256": "bf1de0504b01ec50f7d2cb2c72a2e13ad028a177e948b7499eecb90820c868ef"
+      },
+      "card_fields_edited": false
+    },
+    "d446709e-518b-422b-be9c-5ff07445393e": {
+      "group_id": "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE",
+      "item_id": "d446709e-518b-422b-be9c-5ff07445393e",
+      "media_id": "ad259803-1afe-53b9-9b48-64581210d731",
+      "original_sha256": "3f69bd1ca54c08eb3f07b846aeda45c92261a1408ee79d3e601784c4e364be42",
+      "selection_fingerprint": "362fe4c0e029b96ee156b72ea1a2c431d311ffaea69c446fbac805fcacebd0df",
+      "publication_fingerprint": "53dc5f9f78448347d06072e230b6f40d57b9c8631c4271692f29b2fea79b5dce",
+      "actual_Owner_original_SHA_verified": true,
+      "status": "OWNER_UI_REPLACED_AND_PUBLISHED",
+      "image_kind": "illustration",
+      "granularity": "base_vehicle",
+      "production_method": "ordinary authenticated Owner Save and publish",
+      "old_media_id": "232ce4c5-94b6-50e6-a4a9-eb418fe34b97",
+      "old_media_history_retained": true,
+      "actual_visible_codes": {
+        "path": "<REPO>/work/minigrad-corrections-20261130/actual-visible-Owner-terminal-codes.json",
+        "sha256": "bf1de0504b01ec50f7d2cb2c72a2e13ad028a177e948b7499eecb90820c868ef"
+      },
+      "card_fields_edited": false
+    },
+    "88a10edd-d43a-46ef-adf5-724c6f14ef1e": {
+      "group_id": "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED",
+      "item_id": "88a10edd-d43a-46ef-adf5-724c6f14ef1e",
+      "media_id": "661d34b8-04ec-5f38-9d33-3b4b0dfb9056",
+      "original_sha256": "0e295702fcdedb7969472230347981c3957905fefee34b0b6455bd15940c1ecc",
+      "selection_fingerprint": "29260b4710ff6554675cb8177cb7cea9b32733aef06aec2249cb08a7ed18bc01",
+      "publication_fingerprint": "55e00ec14e696599fb37a71879c448fb01ef6b358a6e58b5531a8e62df10749c",
+      "actual_Owner_original_SHA_verified": true,
+      "status": "OWNER_UI_REPLACED_AND_PUBLISHED",
+      "image_kind": "illustration",
+      "granularity": "base_vehicle",
+      "production_method": "ordinary authenticated Owner Save and publish",
+      "old_media_id": "d4abb615-f180-54f7-a9af-7988e6766f35",
+      "old_media_history_retained": true,
+      "actual_visible_codes": {
+        "path": "<REPO>/work/minigrad-corrections-20261130/actual-visible-Owner-terminal-codes.json",
+        "sha256": "bf1de0504b01ec50f7d2cb2c72a2e13ad028a177e948b7499eecb90820c868ef"
+      },
+      "card_fields_edited": false
+    }
+  },
+  "blocked_or_withdrawn": {
+    "new_intermediate_blocked": [
+      {
+        "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+        "version": "r1",
+        "sha256": "356a1d176404312703ed556b50e6d8089868a367fbd15ca559ab9de10d9d5203",
+        "reason": "Intermediate result; not among exact three ROOT-adopted final natives."
+      },
+      {
+        "group_id": "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE",
+        "version": "r1",
+        "sha256": "6778f2c4e819f4c23936d6faa1e6374a96db4dae6c6937f8e538e513b259537a",
+        "reason": "Intermediate result; not among exact three ROOT-adopted final natives."
+      },
+      {
+        "group_id": "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED",
+        "version": "r1",
+        "sha256": "076ebbca5893f0f7f0acec7392b2fd63ad465a3c433d8404b6ee1fd185c900be",
+        "reason": "Intermediate result; not among exact three ROOT-adopted final natives."
+      },
+      {
+        "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+        "version": "r2",
+        "sha256": "28b374323e5722332efa1e031c09b0ffbcf055a24373143aa7642d086c839b51",
+        "reason": "Intermediate result; not among exact three ROOT-adopted final natives."
+      }
+    ],
+    "withdrawn_prior_assets": [
+      {
+        "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+        "sha256": "889964d3c686279fd6c0d1d3202f18e07a22037e3d6dde60cb16b450b75e577f",
+        "media_id": "69399a60-4ccd-5b53-8d70-cf0e3e834aa1",
+        "reason": "Owner-reported and ROOT/peer-confirmed visible subject geometry mismatch; never reuse old approval."
+      },
+      {
+        "group_id": "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE",
+        "sha256": "11caf6950cd800ad3a78d597985e4ad55f09ea5a83b4303dec08f9c7c8a6fda8",
+        "media_id": "232ce4c5-94b6-50e6-a4a9-eb418fe34b97",
+        "reason": "Owner-reported and ROOT/peer-confirmed visible subject geometry mismatch; never reuse old approval."
+      },
+      {
+        "group_id": "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED",
+        "sha256": "924588da68e8cf94353c050a70098c36653f0bd1ceb7a9ce049c5730b82419f9",
+        "media_id": "d4abb615-f180-54f7-a9af-7988e6766f35",
+        "reason": "Owner-reported and ROOT/peer-confirmed visible subject geometry mismatch; never reuse old approval."
+      }
+    ]
+  }
+}

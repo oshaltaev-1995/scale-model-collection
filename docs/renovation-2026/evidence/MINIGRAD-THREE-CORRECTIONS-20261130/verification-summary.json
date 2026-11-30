@@ -1,0 +1,139 @@
+{
+  "schema": "MINIGRAD_THREE_CORRECTIONS_ACTUAL_FINAL_PUBLIC_V1",
+  "status": "PASS_PUBLIC_SCOPE",
+  "started_at_utc": "2026-11-30T08:25:45.317237+00:00",
+  "completed_at_utc": "2026-11-30T08:26:22.583343+00:00",
+  "total_cards": 4045,
+  "total_primary_images": 1824,
+  "core_cards_with_images": 38,
+  "exact_primary_replacements": 3,
+  "unrelated_primary_bindings_preserved": 1821,
+  "all4045_UUIDs_list_fields_timestamps_preserved_RU_EN": true,
+  "actual3target_DETAIL_fields_aliases_timestamps_preserved_RU_EN": true,
+  "all4045_DETAIL_comparison_claim": false,
+  "three_old_images_not_current_public_primary": true,
+  "old_media_deletion_claim": false,
+  "local_checks": [
+    {
+      "group_id": "MINIGRAD-IMG-ZIL5301-TALL-CLOSED-BOX",
+      "native_sha256": "3af3110baf6a14dff5056795ac4ad997d145d6865d5b55d17e7a0326879206db",
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.4,
+        "border_p95_delta": 2,
+        "corner_patch_spread": 0.72,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          160,
+          1280,
+          872
+        ],
+        "subject_width_ratio": 0.6719,
+        "subject_height_ratio": 0.6953,
+        "margins": [
+          0.1615,
+          0.1562,
+          0.1667,
+          0.1484
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-UAZ452V-ROOF-CYLINDER-FIRE",
+      "native_sha256": "3f69bd1ca54c08eb3f07b846aeda45c92261a1408ee79d3e601784c4e364be42",
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.42,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.86,
+        "background_compliant": true,
+        "subject_bbox": [
+          264,
+          184,
+          1272,
+          856
+        ],
+        "subject_width_ratio": 0.6562,
+        "subject_height_ratio": 0.6562,
+        "margins": [
+          0.1719,
+          0.1797,
+          0.1719,
+          0.1641
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "group_id": "MINIGRAD-IMG-URAL6361-HIGH-SLATTED-FLATBED",
+      "native_sha256": "0e295702fcdedb7969472230347981c3957905fefee34b0b6455bd15940c1ecc",
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.05,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.22,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          248,
+          1336,
+          832
+        ],
+        "subject_width_ratio": 0.724,
+        "subject_height_ratio": 0.5703,
+        "margins": [
+          0.1458,
+          0.2422,
+          0.1302,
+          0.1875
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    }
+  ],
+  "actual_generation_calls": 7,
+  "fresh_initial_calls": 3,
+  "own_corrective_calls": 4,
+  "selected_new_masters": 3,
+  "blocked_new_intermediates": 4,
+  "withdrawn_prior_subject_approvals": 3,
+  "JSON_GET_count": 96,
+  "decoded_WebP_GET_count": 12,
+  "total_successful_GET_count": 108,
+  "transport_recoveries": [],
+  "baseline_sha256": "c1c003ca69254f0a38068a83c8c45d2a6485f24ae47613528abc86fb3afddf25",
+  "frozen_ledger_sha256": "e4f316347435d5df552a47c735c50dea6a414fe15adffa6776e4ffda03f1aff5",
+  "verification_code_sha256": "de27743799b6ee50cddb36e059f51e731e58bf6e4d7e1b5bf15ad14ff45fba1f",
+  "anonymous_helper_sha256": "d581d9f79cab8671f3f6b91e89f87e2dc718e2601c093bf8ee2daa18d2afa11b",
+  "verification_production_mutations": false,
+  "atomic_database_snapshot_claim": false,
+  "original_identity_scope": "Native byte-identical local copies plus ROOT actual visible Owner SHA check; public WebP lossy similarity measured, public original download not claimed.",
+  "full_actual_proof_sha256": "2d782e2e3e14b374ff7bab579310208abb3a38a3a5194325609529ae982fb32e",
+  "full_ignored_proof_path": "<REPO>/work/minigrad-corrections-20261130/final-public-verification-actual.json",
+  "ROOT_FULL_public_RU_detail_images_viewed_after_verification": true,
+  "scope_note": "Bounded extract. The read-only verifier did not mutate production; the three Owner UI replacements preceded it. No public-original byte identity, deleted-media/cached-URL revocation, all-card DETAIL or atomic database claim."
+}

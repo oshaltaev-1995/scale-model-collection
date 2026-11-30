@@ -1,0 +1,2029 @@
+{
+  "schema": "GLOBAL_MULTIMAKER_METADATA_REVIEW_LIST_V1",
+  "source_summary_sha256": "b9d8860c0e1679dcd7d5e23a8d14cc12b890550984f1a8d1b40c90c246ae3413",
+  "clusters": 66,
+  "cards": 170,
+  "prior_slots": 157,
+  "physical_approval": false,
+  "rows": [
+    {
+      "candidate_group_id": "META-CFG-0005",
+      "prototype_key": "gaz3307",
+      "positive_text_features": [
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "1085349b-fb56-4af4-8fcd-3ab42f466d62",
+        "1484dfc6-e9fd-49e5-bb0d-4d1c9c598d86",
+        "26d265d8-f042-4ae2-a576-7d5ff9ba2630",
+        "be89b46d-b8c1-4eda-8c6e-aaacdee93ebf",
+        "e6112829-7a38-4184-a646-94231738c603"
+      ],
+      "prior_conservative_slots": 4,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "1085349b-fb56-4af4-8fcd-3ab42f466d62",
+          "name": "GAZ-3307 flatbed truck",
+          "manufacturer": "Companion"
+        },
+        {
+          "id": "1484dfc6-e9fd-49e5-bb0d-4d1c9c598d86",
+          "name": "GAZ-3307 flatbed truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "26d265d8-f042-4ae2-a576-7d5ff9ba2630",
+          "name": "GAZ-3307 flatbed truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        },
+        {
+          "id": "be89b46d-b8c1-4eda-8c6e-aaacdee93ebf",
+          "name": "GAZ-3307 flatbed truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "e6112829-7a38-4184-a646-94231738c603",
+          "name": "GAZ-3307 Aeroflot flatbed truck",
+          "manufacturer": "Companion"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0006",
+      "prototype_key": "uaz450",
+      "positive_text_features": [],
+      "remaining_ids": [
+        "0d013ebf-de90-4ed5-89d0-88b7745442b9",
+        "67d7b0f1-c6c8-40b4-a458-50f2d0104e5a",
+        "8d96d75c-4b05-464c-9e05-ee1e6921f766",
+        "c7dadc61-c35a-4a98-b835-1098dafeb425",
+        "fb1b8d87-31a9-4a36-a0a9-a6ea3f201071"
+      ],
+      "prior_conservative_slots": 5,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "0d013ebf-de90-4ed5-89d0-88b7745442b9",
+          "name": "UAZ-450 — “Post”, Estonia",
+          "manufacturer": "DiP Models"
+        },
+        {
+          "id": "67d7b0f1-c6c8-40b4-a458-50f2d0104e5a",
+          "name": "UAZ-450 “Books” — Turquoise",
+          "manufacturer": "DiP Models"
+        },
+        {
+          "id": "8d96d75c-4b05-464c-9e05-ee1e6921f766",
+          "name": "UAZ-450 Aeroflot vehicle",
+          "manufacturer": "SarLab"
+        },
+        {
+          "id": "c7dadc61-c35a-4a98-b835-1098dafeb425",
+          "name": "UAZ-450 “Fabrics” — Yellow",
+          "manufacturer": "DiP Models"
+        },
+        {
+          "id": "fb1b8d87-31a9-4a36-a0a9-a6ea3f201071",
+          "name": "UAZ-450, Aviation Advertising — Turquoise / Yellow",
+          "manufacturer": "DiP Models"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0015",
+      "prototype_key": "gaz63",
+      "positive_text_features": [
+        "canvas",
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "29930b32-a76e-43ec-8ba0-fd0f2ccd99bb",
+        "75b0a773-c851-421d-89f2-e7428795407e",
+        "886a0b7a-481c-483d-82d8-d372d0317596",
+        "d9099cbb-4e18-4959-9857-a194019ba86e"
+      ],
+      "prior_conservative_slots": 4,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "29930b32-a76e-43ec-8ba0-fd0f2ccd99bb",
+          "name": "GAZ-63 military canvas-covered flatbed truck, detailed catalogue presentation",
+          "manufacturer": "SarLab"
+        },
+        {
+          "id": "75b0a773-c851-421d-89f2-e7428795407e",
+          "name": "GAZ-63 military canvas-covered flatbed truck",
+          "manufacturer": "SarLab"
+        },
+        {
+          "id": "886a0b7a-481c-483d-82d8-d372d0317596",
+          "name": "GAZ-63 canvas-covered flatbed truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        },
+        {
+          "id": "d9099cbb-4e18-4959-9857-a194019ba86e",
+          "name": "GAZ-63 civilian canvas-covered flatbed truck, weathered finish",
+          "manufacturer": "SarLab"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0020",
+      "prototype_key": "kraz257b1",
+      "positive_text_features": [
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "294e7984-3b19-478d-a83e-ee1ebe15c220",
+        "b1de7688-ebfb-424f-90fd-8b5f977e3642",
+        "b6e82be4-ae66-4824-814a-91019dd3a06f",
+        "bd7081c8-621d-4cc9-b9e9-b89d975eb5a5"
+      ],
+      "prior_conservative_slots": 3,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "294e7984-3b19-478d-a83e-ee1ebe15c220",
+          "name": "KrAZ-257B1 flatbed truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "b1de7688-ebfb-424f-90fd-8b5f977e3642",
+          "name": "KrAZ-257B1 flatbed truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        },
+        {
+          "id": "b6e82be4-ae66-4824-814a-91019dd3a06f",
+          "name": "KrAZ-257B1 flatbed truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "bd7081c8-621d-4cc9-b9e9-b89d975eb5a5",
+          "name": "KrAZ-257B1 flatbed truck",
+          "manufacturer": "Nashi Gruzoviki"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0026",
+      "prototype_key": "tatra815s1",
+      "positive_text_features": [
+        "dump"
+      ],
+      "remaining_ids": [
+        "254b9a5f-e7f1-4388-9638-57145e85667d",
+        "50d90b13-39d0-40df-8ad0-65885c92b807",
+        "5d00545e-3653-407c-b17f-7855d5c3d683",
+        "bd8f736f-f193-4954-83c9-3d257c46d2bb"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "254b9a5f-e7f1-4388-9638-57145e85667d",
+          "name": "Tatra 815S1 dump truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "50d90b13-39d0-40df-8ad0-65885c92b807",
+          "name": "Tatra 815 S1 dump truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        },
+        {
+          "id": "5d00545e-3653-407c-b17f-7855d5c3d683",
+          "name": "Tatra 815S1 dump truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "bd8f736f-f193-4954-83c9-3d257c46d2bb",
+          "name": "Tatra 815S1 dump truck, red",
+          "manufacturer": "Start Scale Models (SSM)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0027",
+      "prototype_key": "uralzis355m",
+      "positive_text_features": [
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "0bce422e-6c90-4c9d-8ea9-2bebd2ccc827",
+        "0da90641-de9d-4626-8ba8-0165a425ab44",
+        "ab2ce14b-3414-4c44-afcf-3956c0b61a0f",
+        "b4781473-f80e-49dc-8caa-57f638b759d6"
+      ],
+      "prior_conservative_slots": 4,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "0bce422e-6c90-4c9d-8ea9-2bebd2ccc827",
+          "name": "UralZIS-355M dropside truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        },
+        {
+          "id": "0da90641-de9d-4626-8ba8-0165a425ab44",
+          "name": "UralZIS-355M flatbed truck, khaki",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "ab2ce14b-3414-4c44-afcf-3956c0b61a0f",
+          "name": "UralZIS-355M military flatbed truck",
+          "manufacturer": "SarLab"
+        },
+        {
+          "id": "b4781473-f80e-49dc-8caa-57f638b759d6",
+          "name": "UralZIS-355M flatbed truck, Moving presentation",
+          "manufacturer": "SarLab"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0028",
+      "prototype_key": "yaaz200",
+      "positive_text_features": [
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "4c8bd042-8134-4ba3-b931-dc8a74bc37a9",
+        "52680293-dc78-4ea7-b8ec-09e070fd9edd",
+        "9b2f8886-1170-49b2-a6d2-eaf10375abe1",
+        "adc3af00-de8a-42bb-9363-c6237f39c17f"
+      ],
+      "prior_conservative_slots": 3,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "4c8bd042-8134-4ba3-b931-dc8a74bc37a9",
+          "name": "YaAZ-200 flatbed truck, green",
+          "manufacturer": "Avtoistoria (AIST)"
+        },
+        {
+          "id": "52680293-dc78-4ea7-b8ec-09e070fd9edd",
+          "name": "YaAZ-200 flatbed truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "9b2f8886-1170-49b2-a6d2-eaf10375abe1",
+          "name": "YaAZ-200 flatbed truck",
+          "manufacturer": "Nashi Gruzoviki"
+        },
+        {
+          "id": "adc3af00-de8a-42bb-9363-c6237f39c17f",
+          "name": "YaAZ-200 flatbed truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0043",
+      "prototype_key": "gaz3309",
+      "positive_text_features": [
+        "canvas",
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "aca2d2a2-3a7c-4d2e-b051-d8e9323616b6",
+        "e4288959-da92-4554-9069-eaaa75cb7ec3",
+        "f2835cc1-c98e-4e7c-8fc0-6221a5f40823"
+      ],
+      "prior_conservative_slots": 3,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "aca2d2a2-3a7c-4d2e-b051-d8e9323616b6",
+          "name": "GAZ-3309 flatbed truck with canvas cover",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "e4288959-da92-4554-9069-eaaa75cb7ec3",
+          "name": "GAZ-3309 canvas-covered flatbed truck, white/beige",
+          "manufacturer": "Avtoistoria (AIST)"
+        },
+        {
+          "id": "f2835cc1-c98e-4e7c-8fc0-6221a5f40823",
+          "name": "GAZ-3309 cargo truck with canvas cover",
+          "manufacturer": "Nashi Gruzoviki"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0044",
+      "prototype_key": "gaz51",
+      "positive_text_features": [
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "23232fd5-b238-4e75-ab9a-ed4b3c459ee7",
+        "ad3d8213-99f6-484b-bc90-83d6b2dbc723",
+        "ca19ae21-0033-4cb1-bedd-46139a254301"
+      ],
+      "prior_conservative_slots": 3,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "23232fd5-b238-4e75-ab9a-ed4b3c459ee7",
+          "name": "GAZ-51 flatbed truck with wood-and-metal cab",
+          "manufacturer": "SarLab"
+        },
+        {
+          "id": "ad3d8213-99f6-484b-bc90-83d6b2dbc723",
+          "name": "GAZ-51 flatbed truck, Haymaking presentation",
+          "manufacturer": "SarLab"
+        },
+        {
+          "id": "ca19ae21-0033-4cb1-bedd-46139a254301",
+          "name": "GAZ-51 flatbed truck with wooden cab",
+          "manufacturer": "Vector Models"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0051",
+      "prototype_key": "kamaz54901",
+      "positive_text_features": [
+        "tractor"
+      ],
+      "remaining_ids": [
+        "1b5844e4-a2fb-4121-9d91-64aebbd86cd4",
+        "8a9a1a4a-b372-4960-9079-bbd453f5c71d",
+        "9b7b4a41-c79c-4fe8-a613-f9b7fffcd296"
+      ],
+      "prior_conservative_slots": 3,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "1b5844e4-a2fb-4121-9d91-64aebbd86cd4",
+          "name": "KamAZ-54901 tractor unit",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "8a9a1a4a-b372-4960-9079-bbd453f5c71d",
+          "name": "KamAZ-54901 tractor unit, white",
+          "manufacturer": "ModelPro"
+        },
+        {
+          "id": "9b7b4a41-c79c-4fe8-a613-f9b7fffcd296",
+          "name": "KamAZ-54901 tractor unit, silver",
+          "manufacturer": "ModelPro"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0052",
+      "prototype_key": "kamaz6460",
+      "positive_text_features": [
+        "tractor"
+      ],
+      "remaining_ids": [
+        "201eec3e-cbb8-474b-a54a-087382ce3a1a",
+        "db51c2cb-a0b4-4925-b9eb-8b4a9d6b79bb",
+        "ef513d99-1142-45f4-8556-bdb6bea6472a"
+      ],
+      "prior_conservative_slots": 3,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "201eec3e-cbb8-474b-a54a-087382ce3a1a",
+          "name": "KamAZ-6460 tractor unit, blue",
+          "manufacturer": "ModelPro"
+        },
+        {
+          "id": "db51c2cb-a0b4-4925-b9eb-8b4a9d6b79bb",
+          "name": "KamAZ-6460 tractor unit",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "ef513d99-1142-45f4-8556-bdb6bea6472a",
+          "name": "KamAZ-6460 tractor unit, dark blue",
+          "manufacturer": "ModelPro"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0055",
+      "prototype_key": "kavz685",
+      "positive_text_features": [],
+      "remaining_ids": [
+        "43457a52-73aa-4ab4-8897-84795f2cba1a",
+        "8695981f-ef0c-4140-8909-3037070a1550",
+        "a3455e89-a636-4e52-869f-4754598b93c5"
+      ],
+      "prior_conservative_slots": 3,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "43457a52-73aa-4ab4-8897-84795f2cba1a",
+          "name": "KAvZ-685 — USSR Ministry of Defence servicebus",
+          "manufacturer": "DiP Models"
+        },
+        {
+          "id": "8695981f-ef0c-4140-8909-3037070a1550",
+          "name": "KAvZ-685",
+          "manufacturer": "MODIMIO"
+        },
+        {
+          "id": "a3455e89-a636-4e52-869f-4754598b93c5",
+          "name": "KAvZ-685",
+          "manufacturer": "MODIMIO"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0058",
+      "prototype_key": "kraz256b1",
+      "positive_text_features": [
+        "dump"
+      ],
+      "remaining_ids": [
+        "210c1423-4e64-48b2-b635-f31a82611f61",
+        "5880b56f-c139-4dc7-bcb0-df09a64a344b",
+        "c63aac9a-1f5a-4045-921a-3c2fa3c8a6a1"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "210c1423-4e64-48b2-b635-f31a82611f61",
+          "name": "KrAZ-256B1 dump truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "5880b56f-c139-4dc7-bcb0-df09a64a344b",
+          "name": "KrAZ-256B1 dump truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        },
+        {
+          "id": "c63aac9a-1f5a-4045-921a-3c2fa3c8a6a1",
+          "name": "KrAZ-256B1 dump truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0065",
+      "prototype_key": "maz200",
+      "positive_text_features": [
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9",
+        "c051fd5f-66c1-4485-a23c-0c4f94606eed",
+        "ffc120ea-be6b-44b9-82d9-ac2689735af7"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9",
+          "name": "MAZ-200 flatbed truck, dark green",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "c051fd5f-66c1-4485-a23c-0c4f94606eed",
+          "name": "MAZ-200 flatbed truck, light blue",
+          "manufacturer": "Kimmeria"
+        },
+        {
+          "id": "ffc120ea-be6b-44b9-82d9-ac2689735af7",
+          "name": "MAZ-200 flatbed truck, grey",
+          "manufacturer": "Start Scale Models (SSM)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0066",
+      "prototype_key": "maz500a",
+      "positive_text_features": [
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "605071b6-75fb-489a-9fea-b054f24ed136",
+        "dab04281-af29-4e76-a103-b78cda67d5a7",
+        "f729a0ea-5ba2-4c03-9bc5-72da6b4ba956"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [
+        "437eb2cf-dfde-4afe-ad96-ef877ce5b2b5"
+      ],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "605071b6-75fb-489a-9fea-b054f24ed136",
+          "name": "MAZ-500A flatbed truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "dab04281-af29-4e76-a103-b78cda67d5a7",
+          "name": "MAZ-500A flatbed truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "f729a0ea-5ba2-4c03-9bc5-72da6b4ba956",
+          "name": "MAZ-500A flatbed truck, orange/light blue",
+          "manufacturer": "ALF"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0068",
+      "prototype_key": "maz5440",
+      "positive_text_features": [
+        "tractor"
+      ],
+      "remaining_ids": [
+        "86ba0b5e-82d7-468c-bb32-55ff4517f745",
+        "930591f2-264d-41de-a77d-a4dacbb068cf",
+        "ad09ea5b-2ad4-45e5-9804-cee08fa80cf2"
+      ],
+      "prior_conservative_slots": 3,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "86ba0b5e-82d7-468c-bb32-55ff4517f745",
+          "name": "MAZ-5440 tractor unit",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "930591f2-264d-41de-a77d-a4dacbb068cf",
+          "name": "MAZ-5440 tractor unit",
+          "manufacturer": "Avtoistoria (AIST)"
+        },
+        {
+          "id": "ad09ea5b-2ad4-45e5-9804-cee08fa80cf2",
+          "name": "MAZ-5440 tractor unit",
+          "manufacturer": "Start Scale Models (SSM)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0069",
+      "prototype_key": "maz5551",
+      "positive_text_features": [
+        "dump"
+      ],
+      "remaining_ids": [
+        "8499ba65-21b4-43df-9f58-9555ed511808",
+        "85fde1c5-cb04-4256-9c51-0638e5929884",
+        "96fbdd91-ea24-4954-a78d-f29a0e2b39bf"
+      ],
+      "prior_conservative_slots": 3,
+      "metadata_primary_donor_candidate_ids": [
+        "e6873326-963b-458f-a6e7-fb7edf2fd70c"
+      ],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "8499ba65-21b4-43df-9f58-9555ed511808",
+          "name": "MAZ-5551 dump truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "85fde1c5-cb04-4256-9c51-0638e5929884",
+          "name": "MAZ-5551 dump truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "96fbdd91-ea24-4954-a78d-f29a0e2b39bf",
+          "name": "MAZ-5551 dump truck",
+          "manufacturer": "Nashi Gruzoviki"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0074",
+      "prototype_key": "paz653",
+      "positive_text_features": [
+        "ambulance_body"
+      ],
+      "remaining_ids": [
+        "13217eac-e842-4e70-9f4a-5b1aba702ee5",
+        "17f83649-aea4-4e5a-a738-6bb3dc877065",
+        "e1160c4f-cf0c-4b61-97d1-274919bbf89f"
+      ],
+      "prior_conservative_slots": 3,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "13217eac-e842-4e70-9f4a-5b1aba702ee5",
+          "name": "PAZ-653 medical aid vehicle",
+          "manufacturer": "SarLab"
+        },
+        {
+          "id": "17f83649-aea4-4e5a-a738-6bb3dc877065",
+          "name": "PAZ-653 ambulance",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "e1160c4f-cf0c-4b61-97d1-274919bbf89f",
+          "name": "PAZ-653 medical vehicle, weathered finish",
+          "manufacturer": "SarLab"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0076",
+      "prototype_key": "pns110zil131",
+      "positive_text_features": [
+        "fire_service"
+      ],
+      "remaining_ids": [
+        "02d22913-46eb-4573-94dd-5ec66ca74cc4",
+        "575959b5-5712-4bb1-8102-9b48e43446eb",
+        "8dfa73cb-4bef-41b1-a2ea-f0e851902d30"
+      ],
+      "prior_conservative_slots": 3,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "02d22913-46eb-4573-94dd-5ec66ca74cc4",
+          "name": "PNS-110 (ZIL-131) fire pumping station, 17 Tver",
+          "manufacturer": "Nashi Gruzoviki"
+        },
+        {
+          "id": "575959b5-5712-4bb1-8102-9b48e43446eb",
+          "name": "ZIL-131 PNS-110 fire-pumping truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        },
+        {
+          "id": "8dfa73cb-4bef-41b1-a2ea-f0e851902d30",
+          "name": "PNS-110 fire pumping station on ZIL-131",
+          "manufacturer": "SarLab"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0081",
+      "prototype_key": "yaaz210",
+      "positive_text_features": [
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "2fb8bf4d-b76f-4f6f-94d8-626bb3920b5a",
+        "6e9bd866-289a-4e41-a877-7ea34c074f38",
+        "751961c2-1cb6-4087-a331-6d67656939a7"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "2fb8bf4d-b76f-4f6f-94d8-626bb3920b5a",
+          "name": "YaAZ-210 flatbed truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "6e9bd866-289a-4e41-a877-7ea34c074f38",
+          "name": "YaAZ-210 flatbed truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "751961c2-1cb6-4087-a331-6d67656939a7",
+          "name": "YaAZ-210 flatbed truck, orange/grey",
+          "manufacturer": "Avtoistoria (AIST)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0082",
+      "prototype_key": "yaaz210e",
+      "positive_text_features": [
+        "dump"
+      ],
+      "remaining_ids": [
+        "4309c260-a289-479d-8c35-f59cbb724a9d",
+        "848645cd-283b-43a3-92d7-97dbfe35951e",
+        "8b6f4da0-e6b3-48dd-9368-169a1d44b546"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "4309c260-a289-479d-8c35-f59cbb724a9d",
+          "name": "YaAZ-210E dump truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "848645cd-283b-43a3-92d7-97dbfe35951e",
+          "name": "YaAZ-210E dump truck, blue",
+          "manufacturer": "Avtoistoria (AIST)"
+        },
+        {
+          "id": "8b6f4da0-e6b3-48dd-9368-169a1d44b546",
+          "name": "YaAZ-210E dump truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0085",
+      "prototype_key": "zil130g",
+      "positive_text_features": [
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "a7ee53be-3981-4641-a668-c25cab842082",
+        "bf55f542-437a-4c48-93b4-097203a13474",
+        "f57e1b32-ba91-420b-b3a7-8a9d0addb8ec"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "a7ee53be-3981-4641-a668-c25cab842082",
+          "name": "ZIL-130G flatbed truck, red",
+          "manufacturer": "ALF"
+        },
+        {
+          "id": "bf55f542-437a-4c48-93b4-097203a13474",
+          "name": "ZIL-130G flatbed truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "f57e1b32-ba91-420b-b3a7-8a9d0addb8ec",
+          "name": "ZIL-130G flatbed truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0086",
+      "prototype_key": "zil130v1",
+      "positive_text_features": [
+        "tractor"
+      ],
+      "remaining_ids": [
+        "193fef1d-065d-4550-aed8-8bb12eca1a1d",
+        "d02c9a16-3db8-48c9-a75a-e25fbbd34503",
+        "e7305d83-32f7-4673-8416-e8e23432b792"
+      ],
+      "prior_conservative_slots": 3,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "193fef1d-065d-4550-aed8-8bb12eca1a1d",
+          "name": "ZIL-130V1 — Tractor,“Avtoexport”",
+          "manufacturer": "DiP Models"
+        },
+        {
+          "id": "d02c9a16-3db8-48c9-a75a-e25fbbd34503",
+          "name": "ZIL-130V1 — Tractor,15th Motor Transport Enterprise",
+          "manufacturer": "DiP Models"
+        },
+        {
+          "id": "e7305d83-32f7-4673-8416-e8e23432b792",
+          "name": "ZIL-130V1 tractor unit",
+          "manufacturer": "Start Scale Models (SSM)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0088",
+      "prototype_key": "zil133gya",
+      "positive_text_features": [
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "c9753f88-f915-4e42-95f5-b5339ed342cd",
+        "caa1a10b-dab7-4bc7-aa0f-9a711584e7e7",
+        "d352f601-177b-46a8-ac5e-a42707e2f9c0"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "c9753f88-f915-4e42-95f5-b5339ed342cd",
+          "name": "ZIL-133GYa flatbed truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "caa1a10b-dab7-4bc7-aa0f-9a711584e7e7",
+          "name": "ZIL-133GYa flatbed, Autoexport, orange",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "d352f601-177b-46a8-ac5e-a42707e2f9c0",
+          "name": "ZIL-133GYa flatbed truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0090",
+      "prototype_key": "zil164a",
+      "positive_text_features": [
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "1ef793c5-91a2-41d4-be14-fa8331220bc0",
+        "70aa0866-d971-4ea1-b992-bf80d0f7e3a9",
+        "c15b3f55-6fbc-4f3a-9ce1-e567369d2686"
+      ],
+      "prior_conservative_slots": 3,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "1ef793c5-91a2-41d4-be14-fa8331220bc0",
+          "name": "ZIL-164A flatbed truck, Moving presentation",
+          "manufacturer": "SarLab"
+        },
+        {
+          "id": "70aa0866-d971-4ea1-b992-bf80d0f7e3a9",
+          "name": "ZIL-164A flatbed truck, Harvest Corn presentation",
+          "manufacturer": "SarLab"
+        },
+        {
+          "id": "c15b3f55-6fbc-4f3a-9ce1-e567369d2686",
+          "name": "ZIL-164A flatbed truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0093",
+      "prototype_key": "zil4331",
+      "positive_text_features": [
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "19fa15c6-9263-4d82-b4e7-11aa3355c99e",
+        "62c69daa-e91c-406d-9cd9-b5f5a565bf99",
+        "c4a71d30-7666-4938-aead-0f554560a155"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "19fa15c6-9263-4d82-b4e7-11aa3355c99e",
+          "name": "ZIL-4331 flatbed truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "62c69daa-e91c-406d-9cd9-b5f5a565bf99",
+          "name": "ZIL-4331 flatbed truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        },
+        {
+          "id": "c4a71d30-7666-4938-aead-0f554560a155",
+          "name": "ZIL-4331 flatbed truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0096",
+      "prototype_key": "zis150",
+      "positive_text_features": [
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "202b647a-3302-425e-a459-e4ad50366f95",
+        "c044b3ec-673a-40e6-adcc-b0dcd12bfe7c",
+        "c1951dc9-6b0b-4bff-956a-6d08d10bbf25"
+      ],
+      "prior_conservative_slots": 3,
+      "metadata_primary_donor_candidate_ids": [
+        "2af46421-c301-4955-90ec-6b8459dc0d52",
+        "41ede761-5406-45bf-a6ad-14123e04519b",
+        "7e846b8c-ebd6-4853-85cd-29e19ae6e6c9"
+      ],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "202b647a-3302-425e-a459-e4ad50366f95",
+          "name": "ZIS-150 flatbed truck",
+          "manufacturer": "Nashi Gruzoviki"
+        },
+        {
+          "id": "c044b3ec-673a-40e6-adcc-b0dcd12bfe7c",
+          "name": "ZIS-150 flatbed truck, Harvest presentation",
+          "manufacturer": "SarLab"
+        },
+        {
+          "id": "c1951dc9-6b0b-4bff-956a-6d08d10bbf25",
+          "name": "ZIS-150 flatbed truck, Moving presentation",
+          "manufacturer": "SarLab"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0097",
+      "prototype_key": "zis151",
+      "positive_text_features": [],
+      "remaining_ids": [
+        "2f068745-58ad-45e6-bf33-877669edba0e",
+        "5594d885-fea6-4b3b-9ff2-e998483a9317",
+        "d494eef7-c12c-4e2c-a541-beeaea1e02a6"
+      ],
+      "prior_conservative_slots": 3,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "2f068745-58ad-45e6-bf33-877669edba0e",
+          "name": "ZIS-151 truck with single rear wheels",
+          "manufacturer": "ALF"
+        },
+        {
+          "id": "5594d885-fea6-4b3b-9ff2-e998483a9317",
+          "name": "ZIS-151 — Technical assistance, Mosstroytrans",
+          "manufacturer": "DiP Models"
+        },
+        {
+          "id": "d494eef7-c12c-4e2c-a541-beeaea1e02a6",
+          "name": "ZIS-151 — Technical assistance, with accessories",
+          "manufacturer": "DiP Models"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0098",
+      "prototype_key": "zise134",
+      "positive_text_features": [
+        "experimental"
+      ],
+      "remaining_ids": [
+        "cbb43e26-aaee-4dfc-843a-3b2382477d43",
+        "e5cdcb43-943c-4532-8528-c4a457f7755c",
+        "eea06850-fabe-4b1f-ab02-f3375e29705e"
+      ],
+      "prior_conservative_slots": 3,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "cbb43e26-aaee-4dfc-843a-3b2382477d43",
+          "name": "ZIS-E134 experimental vehicle",
+          "manufacturer": "Kimmeria"
+        },
+        {
+          "id": "e5cdcb43-943c-4532-8528-c4a457f7755c",
+          "name": "ZIS-E134 experimental all-terrain truck, khaki",
+          "manufacturer": "ModelPro"
+        },
+        {
+          "id": "eea06850-fabe-4b1f-ab02-f3375e29705e",
+          "name": "ZIS-E134 experimental all-terrain truck, weathered finish",
+          "manufacturer": "ModelPro"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0160",
+      "prototype_key": "gaz3307",
+      "positive_text_features": [
+        "bread",
+        "closed_van"
+      ],
+      "remaining_ids": [
+        "653e58df-ee05-41f6-bb96-8cadfbd3fc23",
+        "b9855aa2-1cdd-4d1f-b524-495ec971b626"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "653e58df-ee05-41f6-bb96-8cadfbd3fc23",
+          "name": "GAZ-3307 bread delivery van",
+          "manufacturer": "Companion"
+        },
+        {
+          "id": "b9855aa2-1cdd-4d1f-b524-495ec971b626",
+          "name": "GAZ-3307 bread delivery van",
+          "manufacturer": "Nashi Gruzoviki"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0162",
+      "prototype_key": "gaz33073",
+      "positive_text_features": [],
+      "remaining_ids": [
+        "4f146a60-c53d-4cf9-8ac0-d91ba545d439",
+        "a1450cea-aa23-400b-a58e-139f57327a43"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "4f146a60-c53d-4cf9-8ac0-d91ba545d439",
+          "name": "GAZ-33073 cargo taxi",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "a1450cea-aa23-400b-a58e-139f57327a43",
+          "name": "GAZ-33073 open-bed cargo taxi, yellow",
+          "manufacturer": "Avtoistoria (AIST)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0174",
+      "prototype_key": "gaz53a",
+      "positive_text_features": [
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "0736485d-8d65-408e-9c74-b598d94a9461",
+        "abf02b6b-29f0-46a0-b9fd-a6502fc9cb5a"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "0736485d-8d65-408e-9c74-b598d94a9461",
+          "name": "GAZ-53A flatbed truck",
+          "manufacturer": "Vector Models"
+        },
+        {
+          "id": "abf02b6b-29f0-46a0-b9fd-a6502fc9cb5a",
+          "name": "GAZ-53A flatbed truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0179",
+      "prototype_key": "gaz66",
+      "positive_text_features": [
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "53b00a67-6b4a-4f19-a6e0-b018937eb8f8",
+        "7731bb50-7b78-4c63-b207-ff0726f55815"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [
+        "4df833d8-c60a-481d-ad2a-889e92ee4d9e",
+        "8c339428-1955-454c-8d79-a538be30c49f"
+      ],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "53b00a67-6b4a-4f19-a6e0-b018937eb8f8",
+          "name": "GAZ-66 flatbed truck with airborne forces emblem",
+          "manufacturer": "Nashi Gruzoviki"
+        },
+        {
+          "id": "7731bb50-7b78-4c63-b207-ff0726f55815",
+          "name": "GAZ-66 flatbed truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0196",
+      "prototype_key": "kamaz54112",
+      "positive_text_features": [
+        "tractor"
+      ],
+      "remaining_ids": [
+        "21343857-cc8f-4a56-b249-3a627091b15b",
+        "24cf4ca7-a556-4183-9f3e-35b9a1cf3dc2"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "21343857-cc8f-4a56-b249-3a627091b15b",
+          "name": "KamAZ-54112 tractor unit",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "24cf4ca7-a556-4183-9f3e-35b9a1cf3dc2",
+          "name": "KamAZ-54112 tractor unit",
+          "manufacturer": "Nashi Gruzoviki"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0202",
+      "prototype_key": "kamaz6580168",
+      "positive_text_features": [
+        "dump"
+      ],
+      "remaining_ids": [
+        "1187203c-f967-4e88-b3c7-be354381677b",
+        "6d9e629f-5b68-40a5-898b-0c52827ed3f0"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "1187203c-f967-4e88-b3c7-be354381677b",
+          "name": "KamAZ-65801-68 dump truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        },
+        {
+          "id": "6d9e629f-5b68-40a5-898b-0c52827ed3f0",
+          "name": "KamAZ-65801-68 dump truck, red",
+          "manufacturer": "Start Scale Models (SSM)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0203",
+      "prototype_key": "kamaz6580287s5",
+      "positive_text_features": [
+        "dump"
+      ],
+      "remaining_ids": [
+        "5a854cda-73e5-4af1-a772-4384ce28de03",
+        "9c2b166f-c258-4e28-b679-4b7f3d5382f8"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "5a854cda-73e5-4af1-a772-4384ce28de03",
+          "name": "KamAZ-65802-87 (S5) dump truck, red",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "9c2b166f-c258-4e28-b679-4b7f3d5382f8",
+          "name": "KamAZ-65802-87 (S5) dump truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0204",
+      "prototype_key": "kavz3976",
+      "positive_text_features": [
+        "bus",
+        "emergency_service"
+      ],
+      "remaining_ids": [
+        "539e7636-fb73-487d-93b8-b6390c803ada",
+        "f97d07e3-cb5c-4494-a085-e0dc3878d9dd"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "539e7636-fb73-487d-93b8-b6390c803ada",
+          "name": "KAvZ-3976 emergency-services bus, white",
+          "manufacturer": "Avtoistoria (AIST)"
+        },
+        {
+          "id": "f97d07e3-cb5c-4494-a085-e0dc3878d9dd",
+          "name": "KAvZ-3976 emergency gas service bus",
+          "manufacturer": "Companion"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0207",
+      "prototype_key": "kaz608v",
+      "positive_text_features": [
+        "tractor"
+      ],
+      "remaining_ids": [
+        "6b18d9f4-710f-46ae-a09d-4134484b333f",
+        "e9e94d75-0d21-4029-a32d-6c5e56cd96d6"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "6b18d9f4-710f-46ae-a09d-4134484b333f",
+          "name": "KAZ-608V tractor unit",
+          "manufacturer": "ALF"
+        },
+        {
+          "id": "e9e94d75-0d21-4029-a32d-6c5e56cd96d6",
+          "name": "KAZ-608V tractor unit, orange",
+          "manufacturer": "Avtoistoria (AIST)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0210",
+      "prototype_key": "kazmmz4502",
+      "positive_text_features": [
+        "dump"
+      ],
+      "remaining_ids": [
+        "bae9b4b4-e102-4336-b28f-a33aca6cd409",
+        "fffab97a-9cae-4f2c-8558-a5889ea9b699"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "bae9b4b4-e102-4336-b28f-a33aca6cd409",
+          "name": "KAZ-MMZ-4502 dump truck, blue/grey",
+          "manufacturer": "ALF"
+        },
+        {
+          "id": "fffab97a-9cae-4f2c-8558-a5889ea9b699",
+          "name": "KAZ-MMZ-4502 dump truck, blue/brown",
+          "manufacturer": "Avtoistoria (AIST)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0213",
+      "prototype_key": "koda9tr",
+      "positive_text_features": [],
+      "remaining_ids": [
+        "3db26aef-66ec-4e52-9abd-e0d6d51406d8",
+        "f0d85b1d-9f6e-4c4b-982e-f3925ba32635"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "3db26aef-66ec-4e52-9abd-e0d6d51406d8",
+          "name": "Škoda 9Tr",
+          "manufacturer": "MODIMIO"
+        },
+        {
+          "id": "f0d85b1d-9f6e-4c4b-982e-f3925ba32635",
+          "name": "Skoda 9Tr trolleybus",
+          "manufacturer": "Avtoistoria (AIST)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0218",
+      "prototype_key": "ktg1",
+      "positive_text_features": [],
+      "remaining_ids": [
+        "989b6a18-b66d-4cdb-a47c-d9f50535c580",
+        "9c26d30b-ddbc-438e-9e14-1ba1981f74ff"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "989b6a18-b66d-4cdb-a47c-d9f50535c580",
+          "name": "KTG-1",
+          "manufacturer": "MODIMIO"
+        },
+        {
+          "id": "9c26d30b-ddbc-438e-9e14-1ba1981f74ff",
+          "name": "KTG-1 cargo trolleybus, technical assistance",
+          "manufacturer": "Start Scale Models (SSM)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0229",
+      "prototype_key": "maz200v",
+      "positive_text_features": [
+        "tractor"
+      ],
+      "remaining_ids": [
+        "06a49f8a-7813-43bb-b6c5-fe51f12b373f",
+        "698077d8-4502-4667-9efa-4847d4434cbf"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "06a49f8a-7813-43bb-b6c5-fe51f12b373f",
+          "name": "MAZ-200V tractor unit",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "698077d8-4502-4667-9efa-4847d4434cbf",
+          "name": "MAZ-200V tractor unit",
+          "manufacturer": "Avtoistoria (AIST)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0230",
+      "prototype_key": "maz205",
+      "positive_text_features": [],
+      "remaining_ids": [
+        "24ba5c1d-5c46-42c6-9e39-389aab2fb44d",
+        "d72b61d2-0bc4-4518-928b-5172f4bedb85"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "24ba5c1d-5c46-42c6-9e39-389aab2fb44d",
+          "name": "MAZ-205 railway gravel vignette",
+          "manufacturer": "Kimmeria"
+        },
+        {
+          "id": "d72b61d2-0bc4-4518-928b-5172f4bedb85",
+          "name": "MAZ-205 cement transport truck, grey",
+          "manufacturer": "ModelPro"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0232",
+      "prototype_key": "maz500",
+      "positive_text_features": [
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "2da19ca5-b8d4-49fe-b6b1-a2e769ff98fd",
+        "63f203b3-df6f-4b6e-aa77-2a7e9360a060"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "2da19ca5-b8d4-49fe-b6b1-a2e769ff98fd",
+          "name": "MAZ-500 flatbed truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "63f203b3-df6f-4b6e-aa77-2a7e9360a060",
+          "name": "MAZ-500 flatbed truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0233",
+      "prototype_key": "maz500",
+      "positive_text_features": [],
+      "remaining_ids": [
+        "68c8ebb0-4513-4d99-82e7-d1985036863d",
+        "7c922bd5-3be3-488c-8ff2-e7b66ec5a0de"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "68c8ebb0-4513-4d99-82e7-d1985036863d",
+          "name": "MAZ-500",
+          "manufacturer": "MODIMIO"
+        },
+        {
+          "id": "7c922bd5-3be3-488c-8ff2-e7b66ec5a0de",
+          "name": "MAZ-500 Aeroflot air-conditioning vehicle",
+          "manufacturer": "Kimmeria"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0234",
+      "prototype_key": "maz5335",
+      "positive_text_features": [
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "e1ddad33-7704-4f92-bdf2-3d447559d85e",
+        "ee693001-6951-4f73-974f-d48c2fc22717"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "e1ddad33-7704-4f92-bdf2-3d447559d85e",
+          "name": "MAZ-5335 flatbed truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        },
+        {
+          "id": "ee693001-6951-4f73-974f-d48c2fc22717",
+          "name": "MAZ-5335 flatbed truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0236",
+      "prototype_key": "maz5340",
+      "positive_text_features": [
+        "canvas",
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "5165dd27-787a-4441-a187-b75c466c3dc7",
+        "c728f479-953a-45c6-87c1-d8e1d4a7f83e"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "5165dd27-787a-4441-a187-b75c466c3dc7",
+          "name": "MAZ-5340 flatbed truck with canvas cover",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "c728f479-953a-45c6-87c1-d8e1d4a7f83e",
+          "name": "MAZ-5340 canvas-covered flatbed truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0239",
+      "prototype_key": "maz5550",
+      "positive_text_features": [
+        "dump",
+        "generation:facelift"
+      ],
+      "remaining_ids": [
+        "e065b834-38b1-4d16-b03a-e30decb0cadf",
+        "f1f310b3-3975-4585-8e5e-1c56b8accbf9"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "e065b834-38b1-4d16-b03a-e30decb0cadf",
+          "name": "MAZ-5550 facelift dump truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "f1f310b3-3975-4585-8e5e-1c56b8accbf9",
+          "name": "MAZ-5550 facelift dump truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0240",
+      "prototype_key": "maz5550",
+      "positive_text_features": [
+        "dump"
+      ],
+      "remaining_ids": [
+        "15a9d581-cf9a-43df-9d2b-95216045a59e",
+        "f76af83d-8214-4be5-bdba-b764b44036c9"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "15a9d581-cf9a-43df-9d2b-95216045a59e",
+          "name": "MAZ-5550 dump truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "f76af83d-8214-4be5-bdba-b764b44036c9",
+          "name": "MAZ-5550 dump truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0241",
+      "prototype_key": "maz6312",
+      "positive_text_features": [
+        "canvas",
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "25355927-295c-4178-823a-3426d48975ab",
+        "3ccf04e6-9d13-4018-87d6-a4ce041f2dd6"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "25355927-295c-4178-823a-3426d48975ab",
+          "name": "MAZ-6312 flatbed truck with canvas cover",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "3ccf04e6-9d13-4018-87d6-a4ce041f2dd6",
+          "name": "MAZ-6312 canvas-covered flatbed truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0244",
+      "prototype_key": "maz6430",
+      "positive_text_features": [
+        "tractor"
+      ],
+      "remaining_ids": [
+        "b51f092e-d49e-4b0c-a066-2a2add3dd216",
+        "fccd2b11-5187-4488-b4f2-dc0c4d7b2bd3"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "b51f092e-d49e-4b0c-a066-2a2add3dd216",
+          "name": "MAZ-6430 tractor unit, green",
+          "manufacturer": "Avtoistoria (AIST)"
+        },
+        {
+          "id": "fccd2b11-5187-4488-b4f2-dc0c4d7b2bd3",
+          "name": "MAZ-6430 tractor unit",
+          "manufacturer": "Start Scale Models (SSM)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0245",
+      "prototype_key": "maz6501",
+      "positive_text_features": [
+        "U_shaped_body",
+        "dump"
+      ],
+      "remaining_ids": [
+        "a28b1bc8-ea11-4444-8ffb-29f24a623665",
+        "dc8581de-eb61-4781-a425-405e6ca0fd62"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "a28b1bc8-ea11-4444-8ffb-29f24a623665",
+          "name": "MAZ-6501 dump truck with U-shaped body",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "dc8581de-eb61-4781-a425-405e6ca0fd62",
+          "name": "MAZ-6501 dump truck with U-shaped body, orange",
+          "manufacturer": "Avtoistoria (AIST)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0246",
+      "prototype_key": "maz6501",
+      "positive_text_features": [
+        "dump"
+      ],
+      "remaining_ids": [
+        "0197b050-66cb-4207-81e6-66487e623489",
+        "954aec59-1f08-4394-9b47-3586d1ea5b06"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "0197b050-66cb-4207-81e6-66487e623489",
+          "name": "MAZ-6501 dump truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        },
+        {
+          "id": "954aec59-1f08-4394-9b47-3586d1ea5b06",
+          "name": "MAZ-6501 dump truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0250",
+      "prototype_key": "nami012",
+      "positive_text_features": [],
+      "remaining_ids": [
+        "1183a99d-184e-4eed-a71f-7a4f4b3438a3",
+        "846f56f8-fc1a-4f7b-ba0b-ea9733ef8f98"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "1183a99d-184e-4eed-a71f-7a4f4b3438a3",
+          "name": "NAMI-012 steam truck",
+          "manufacturer": "Nashi Gruzoviki"
+        },
+        {
+          "id": "846f56f8-fc1a-4f7b-ba0b-ea9733ef8f98",
+          "name": "NAMI-012 steam truck, green",
+          "manufacturer": "Kimmeria"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0275",
+      "prototype_key": "tatra815s3",
+      "positive_text_features": [
+        "dump"
+      ],
+      "remaining_ids": [
+        "731ff5d9-0a30-4d80-87b5-29cfa8db87b5",
+        "aec53550-1400-4da6-b6ac-44a6b238aa1d"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "731ff5d9-0a30-4d80-87b5-29cfa8db87b5",
+          "name": "Tatra 815 S3 dump truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        },
+        {
+          "id": "aec53550-1400-4da6-b6ac-44a6b238aa1d",
+          "name": "Tatra 815S3 three-way dump truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0276",
+      "prototype_key": "tatra815v26",
+      "positive_text_features": [
+        "canvas",
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "6931f7f1-ee32-49b9-9c27-b20a5199f323",
+        "6f7df434-4b76-4e1a-be36-59c4ae6c2cc3"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "6931f7f1-ee32-49b9-9c27-b20a5199f323",
+          "name": "Tatra 815 V26 flatbed truck with canvas cover",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "6f7df434-4b76-4e1a-be36-59c4ae6c2cc3",
+          "name": "Tatra 815 V26 canvas-covered truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0286",
+      "prototype_key": "ural375d",
+      "positive_text_features": [
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "5e57c0ca-3c18-49fe-bd47-85c943f4dd22",
+        "7ab610e2-9281-4d4b-9692-943d6b2c78a1"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "5e57c0ca-3c18-49fe-bd47-85c943f4dd22",
+          "name": "Ural-375D flatbed truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "7ab610e2-9281-4d4b-9692-943d6b2c78a1",
+          "name": "Ural-375D flatbed truck",
+          "manufacturer": "Nashi Gruzoviki"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0288",
+      "prototype_key": "ural43200911",
+      "positive_text_features": [
+        "canvas",
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "d17899d1-1410-41ad-b50d-6bc480154f5f",
+        "f7737469-e7d0-4b70-9290-69906098efba"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "d17899d1-1410-41ad-b50d-6bc480154f5f",
+          "name": "Ural-4320-0911 flatbed truck with canvas cover",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "f7737469-e7d0-4b70-9290-69906098efba",
+          "name": "Ural-4320-0911 long-wheelbase canvas-covered flatbed truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0290",
+      "prototype_key": "ural43206",
+      "positive_text_features": [
+        "canvas",
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "3f6fae5b-2129-486f-bb98-79c6d2721355",
+        "da8c90f4-50c8-4ad8-9aed-408fcd88681d"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [
+        "2e151b3f-2e41-4af9-afcb-3f1d49e0667b"
+      ],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "3f6fae5b-2129-486f-bb98-79c6d2721355",
+          "name": "Ural-43206 flatbed truck with canvas cover",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "da8c90f4-50c8-4ad8-9aed-408fcd88681d",
+          "name": "Ural-43206 canvas-covered flatbed truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0303",
+      "prototype_key": "yaaz210d",
+      "positive_text_features": [
+        "tractor"
+      ],
+      "remaining_ids": [
+        "009b3019-4279-4749-80d3-1d19ec174255",
+        "db371c77-54a9-4126-8dbc-5dc47f28d298"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "009b3019-4279-4749-80d3-1d19ec174255",
+          "name": "YaAZ-210D tractor unit",
+          "manufacturer": "Start Scale Models (SSM)"
+        },
+        {
+          "id": "db371c77-54a9-4126-8dbc-5dc47f28d298",
+          "name": "YaAZ-210D tractor unit, grey",
+          "manufacturer": "Avtoistoria (AIST)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0308",
+      "prototype_key": "zil130",
+      "positive_text_features": [],
+      "remaining_ids": [
+        "77ba7299-7bb9-4b12-b103-5f4eb46d7ec5",
+        "dc345d59-03d5-4aa8-8df5-e9d3d7eff3d0"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [
+        "20a3ac86-4e9e-485c-b982-32f8e812c6ef"
+      ],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "77ba7299-7bb9-4b12-b103-5f4eb46d7ec5",
+          "name": "ZIL-130 — “Avtoexport”",
+          "manufacturer": "DiP Models"
+        },
+        {
+          "id": "dc345d59-03d5-4aa8-8df5-e9d3d7eff3d0",
+          "name": "ZIL-130 animal feed carrier",
+          "manufacturer": "Kimmeria"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0320",
+      "prototype_key": "zil138",
+      "positive_text_features": [
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "55ae2950-a068-47d1-86fd-38861dcf7ed3",
+        "dd187ff3-df68-4b30-ad9f-e8e8ab98326a"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "55ae2950-a068-47d1-86fd-38861dcf7ed3",
+          "name": "ZIL-138 LPG-powered flatbed truck",
+          "manufacturer": "Nashi Gruzoviki"
+        },
+        {
+          "id": "dd187ff3-df68-4b30-ad9f-e8e8ab98326a",
+          "name": "ZIL-138 flatbed truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0323",
+      "prototype_key": "zil164",
+      "positive_text_features": [
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "9a79ca72-45a2-444a-8056-371fcc2d7009",
+        "d0996a37-4e6a-4705-9834-f5f08ff5b877"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "9a79ca72-45a2-444a-8056-371fcc2d7009",
+          "name": "ZIL-164 flatbed truck",
+          "manufacturer": "ALF"
+        },
+        {
+          "id": "d0996a37-4e6a-4705-9834-f5f08ff5b877",
+          "name": "ZIL-164 flatbed truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0327",
+      "prototype_key": "zil5301",
+      "positive_text_features": [
+        "flatbed"
+      ],
+      "remaining_ids": [
+        "24a9614c-5301-4628-9ce5-d83ab74aace7",
+        "bc231153-c0e7-4d17-9fc5-7cd7ddb7b51e"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "24a9614c-5301-4628-9ce5-d83ab74aace7",
+          "name": "ZIL-5301 Bychok flatbed truck",
+          "manufacturer": "Avtoistoria (AIST)"
+        },
+        {
+          "id": "bc231153-c0e7-4d17-9fc5-7cd7ddb7b51e",
+          "name": "ZIL-5301 Bychok flatbed truck",
+          "manufacturer": "Nashi Gruzoviki"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0329",
+      "prototype_key": "zilmmz555",
+      "positive_text_features": [
+        "dump"
+      ],
+      "remaining_ids": [
+        "3f5b4c23-63b9-4108-a0c2-89d0c36ac322",
+        "f41dcc01-cf65-4894-a524-d4275fdfafc8"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [
+        "bb47229a-d393-4e91-8f56-0e1e5076ec12"
+      ],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "3f5b4c23-63b9-4108-a0c2-89d0c36ac322",
+          "name": "ZIL-MMZ-555 dump truck, green",
+          "manufacturer": "Avtoistoria (AIST)"
+        },
+        {
+          "id": "f41dcc01-cf65-4894-a524-d4275fdfafc8",
+          "name": "ZIL-MMZ-555 dump truck",
+          "manufacturer": "Start Scale Models (SSM)"
+        }
+      ]
+    },
+    {
+      "candidate_group_id": "META-CFG-0346",
+      "prototype_key": "zis6",
+      "positive_text_features": [],
+      "remaining_ids": [
+        "0c764afb-e79e-4952-81c8-c16feef2e523",
+        "cf1b416e-c4a2-415b-8809-7e1ba53e34da"
+      ],
+      "prior_conservative_slots": 2,
+      "metadata_primary_donor_candidate_ids": [
+        "1174996d-211c-4f5b-845e-74aee5b6089b",
+        "c9bcbce5-ff43-46c7-82ea-7b78bf8dc8ee"
+      ],
+      "physical_compatibility_approved": false,
+      "grade": "METADATA_REVIEW_CANDIDATE_ONLY",
+      "names": [
+        {
+          "id": "0c764afb-e79e-4952-81c8-c16feef2e523",
+          "name": "ZIS-6 sound locator truck",
+          "manufacturer": "LOMO / LOMO-AVM"
+        },
+        {
+          "id": "cf1b416e-c4a2-415b-8809-7e1ba53e34da",
+          "name": "ZIS-6",
+          "manufacturer": "MODIMIO"
+        }
+      ]
+    }
+  ]
+}

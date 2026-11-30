@@ -1,0 +1,38 @@
+{
+  "schema": "WHOLE_SITE_REMAINING_EFFORT_METADATA_ESTIMATE_V1",
+  "at_utc": "2026-11-30T20:21:51.561667+00:00",
+  "baseline": {
+    "path": "work/catalogue-effort-estimate-20261130/fresh-public-snapshot.json",
+    "sha256": "00a4a4cd168efb3fc1bbca0861d25e5bce807ea71541dcad903b0f887efb1f3e",
+    "status": null,
+    "completed_at_utc": "2026-11-30T20:18:02.441944+00:00"
+  },
+  "RU_EN_metadata_grade": "FRESH_EN_CENSUS_PLUS_PRECEDING_RU_PROOF_WITH_EXACT_FRESH_EN_PROJECTION_EQUALITY_NOT_FRESH_RU_GET",
+  "total_cards": 4045,
+  "illustrated_cards": 1858,
+  "missing_cards": 2187,
+  "maker_count_with_gaps": 15,
+  "explicit_planning_carriers": 18,
+  "cards_covered_by_explicit_older_groups": 1981,
+  "uncovered_singleton_fallback": 206,
+  "refreshed_conservative_planning_slots": 2022,
+  "metadata_configuration_review_clusters": 1693,
+  "distinct_exact_normalized_prototype_labels": 1390,
+  "old_shared_groups_with_mixed_metadata_signatures": 26,
+  "cards_with_same_signature_illustrated_candidate": 70,
+  "candidate_clusters_with_same_signature_illustrated_lead": 44,
+  "cards_with_exact_prototype_illustrated_candidate": 204,
+  "confirmed_existing_donors_newly_visual_approved_in_this_audit": 0,
+  "all_missing_groups_visually_resolved": false,
+  "HTTP_calls": 0,
+  "generation_calls": 0,
+  "production_mutations": 0,
+  "limits": [
+    "Not an absolute minimum or generator-call count.",
+    "Explicit historical groups are planning evidence, not fresh visual adoption; cleared UUIDs removed.",
+    "Metadata configuration clusters and exact prototype overlaps require actual body/equipment/glazing/axle/generation review.",
+    "Unmentioned side equipment is unknown, not absent. Ordinary colour/weathering does not itself split a metadata signature.",
+    "Service names remain conservative text flags, so paint-only service variants can still merge after evidence.",
+    "Zero newly confirmed donors means no FULL donor acceptance performed here; not absence of compatible images."
+  ]
+}

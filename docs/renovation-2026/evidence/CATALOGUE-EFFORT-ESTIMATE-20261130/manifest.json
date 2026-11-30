@@ -1,0 +1,47 @@
+{
+  "schema": "CATALOGUE_EFFORT_ESTIMATE_TEXT_MANIFEST_V1",
+  "built_at_utc": "2026-11-30T20:27:17.569223+00:00",
+  "manifest_self_excluded": true,
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 1217,
+      "sha256": "7129514a215535801f989b68f4efa036a3d388024d79659c13d257dd2ff2faf5"
+    },
+    {
+      "name": "dataset-scope.json",
+      "bytes": 34796,
+      "sha256": "d20c816ef53afe5139136b385db0221d7ac78c4c2ccb98c31b575480192cb6b6"
+    },
+    {
+      "name": "effort-estimate.json",
+      "bytes": 2339,
+      "sha256": "ba2583a9e98df388e2cc5ae5fada96ade4e874c9211a3a158d897aa101f30d2a"
+    },
+    {
+      "name": "global-group-candidates.json",
+      "bytes": 64599,
+      "sha256": "cfbd6d52b6505a352f89330529f436b31ea3a8ba11f8d69bbf3081ec30de405c"
+    },
+    {
+      "name": "grouping-summary.json",
+      "bytes": 1994,
+      "sha256": "b9d8860c0e1679dcd7d5e23a8d14cc12b890550984f1a8d1b40c90c246ae3413"
+    },
+    {
+      "name": "manufacturer-coverage.csv",
+      "bytes": 2418,
+      "sha256": "969ea383221ca0469774890629f74377873769cb71ffb4efc0b940f3e45daca6"
+    },
+    {
+      "name": "resource-benchmark.json",
+      "bytes": 2732,
+      "sha256": "6e3e5d2fcbff34d6c2a75ae05a4a57cb90b8519c0a9f45cf78248c1301cdc909"
+    },
+    {
+      "name": "sources-and-capture.json",
+      "bytes": 16822,
+      "sha256": "3a97cb04139a2eed86e75ed027eea95ea8ea57a429cf83e7871677f3133466df"
+    }
+  ]
+}

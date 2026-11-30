@@ -1,0 +1,93 @@
+{
+  "schema": "CATALOGUE_ILLUSTRATION_EFFORT_ESTIMATE_V1",
+  "as_of_utc": "2026-11-30T20:18:02.441944+00:00",
+  "scope": "Current published confirmed records only; no HOLD/new-card expansion or deferred rework budget",
+  "cards": 4045,
+  "illustrated_cards": 1858,
+  "missing_cards": 2187,
+  "illustrated_percent": 45.93,
+  "makers_with_published_cards": 34,
+  "fully_illustrated_makers": 19,
+  "incomplete_makers": 15,
+  "zero_illustration_makers": 1,
+  "new_datasets_plus_Dosug": {
+    "makers": 27,
+    "cards": 2802,
+    "illustrated": 615,
+    "missing": 2187,
+    "fully_illustrated_makers": 12,
+    "incomplete_makers": 15,
+    "illustrated_percent": 21.95
+  },
+  "legacy": {
+    "makers": 7,
+    "cards": 1243,
+    "illustrated": 1243
+  },
+  "provisional_new_master_range": [
+    1600,
+    2000
+  ],
+  "central_new_master_budget": 1700,
+  "planning_call_budget": [
+    3000,
+    4000
+  ],
+  "strict_lower_bound_claim": false,
+  "strict_upper_bound_claim": false,
+  "scenarios": [
+    {
+      "name": "Efficient acceptance / donor reuse",
+      "new_masters": 1600,
+      "assumed_calls_per_master": 1.5,
+      "calls": 2400
+    },
+    {
+      "name": "Working budget",
+      "new_masters": 1700,
+      "assumed_calls_per_master": 1.8,
+      "calls": 3060
+    },
+    {
+      "name": "Correction reserve",
+      "new_masters": 2000,
+      "assumed_calls_per_master": 2.0,
+      "calls": 4000
+    }
+  ],
+  "higher_tail_scenario": {
+    "new_masters": 2000,
+    "assumed_calls_per_master": 2.2,
+    "calls": 4400
+  },
+  "metadata_only": {
+    "old_slots": 2022,
+    "global_configuration_clusters": 1693,
+    "exact_prototype_labels": 1390,
+    "existing_same_config_lead_cards": 70,
+    "existing_same_prototype_lead_cards": 204,
+    "new_visual_approvals": 0,
+    "multimaker_clusters": 66,
+    "multimaker_cards": 170
+  },
+  "not_counted": [
+    "new unverified or HOLD cards",
+    "complete revalidation/rework of previous227-master inventory",
+    "unknown external PRO retries",
+    "monetary per-call cost not exposed by builtin receipts"
+  ],
+  "schedule": {
+    "small_batch_master_count": [
+      25,
+      30
+    ],
+    "indicative_batches": [
+      54,
+      80
+    ],
+    "working_budget_25_master_batches": 68,
+    "calendar_duration_not_established": true
+  },
+  "production_mutations": 0,
+  "new_generation_calls": 0
+}

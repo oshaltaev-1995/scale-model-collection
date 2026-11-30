@@ -1,0 +1,60 @@
+{
+  "schema": "CATALOGUE_EFFORT_BENCHMARK_BRIEF_V1",
+  "detail": {
+    "path": "work/catalogue-effort-estimate-20261130/agent-c/benchmark-summary-v1.json",
+    "sha256": "754bd11a3b0a99cc5fb289cd12c42c7b7125a15b53eea905057cdf4541dfc823"
+  },
+  "actual_builtin": {
+    "all_calls": 65,
+    "selected_masters": 40,
+    "published_bindings": 50,
+    "Mini": [
+      56,
+      33,
+      35
+    ],
+    "audit": [
+      9,
+      7,
+      15
+    ],
+    "order": "calls / selected masters / bindings"
+  },
+  "call_causes": {
+    "first_new_photo_outputs": 28,
+    "first_PRO_seed_corrections": 5,
+    "first_audit_corrections": 8,
+    "repeats_framing_only": 14,
+    "repeats_body_or_surface_only": 7,
+    "repeats_mixed_framing_body_or_text": 3
+  },
+  "PRO_caveat": "5 seeds required8 builtin corrections. One external generation per seed implies >=13/5=2.60 attempts/master for that subgroup and >=61/33=1.85 for all Mini. Actual external retries/cost unknown;56/33=1.70 is Codex-only, not end-to-end.",
+  "observed_difficulty": {
+    "fresh28": [
+      48,
+      28,
+      1.7143
+    ],
+    "fresh_non_ZIS8": [
+      32,
+      21,
+      1.5238
+    ],
+    "special_ZIS8": [
+      16,
+      7,
+      2.2857
+    ],
+    "Mini_group_call_histogram": {
+      "1": 14,
+      "2": 16,
+      "3": 2,
+      "4": 1
+    }
+  },
+  "historical": "481 receipts/227 current new-master rows=2.12;230 original selected rows before3 withdrawals. Different mix/QA/reuse and zero actual external photo conditioning; not a controlled quality/efficiency comparison or227 confirmed defects.",
+  "savings": "14 pure framing retries =25% of Mini56; theoretical maximum14 calls saved if a separately approved deterministic framing stage replaced them. Three mixed calls still need body/text work. No current factory/pixel rule changed.",
+  "planning": "Group compatible prototypes globally before estimating. Preserve one independent whole-model geometry QA; reduce repeated technical/context/protocol work. Conventional complete-photo groups often1–2 attempts, asymmetric service bodies2–4 observed; use1.7–2.0 scenario plus reserve, not guarantee.1600–2000 masters at1.7–2.0 implies2720–4000 calls; higher2.2 case3520–4400. External PRO seeding separate.",
+  "time_and_usage": "Observed first seal to final public proof262.65min (~4h23), including parallel workflow/QA/coordination/UI afterfirstseal. Not all worker consumption or a weeks forecast. No usage/token/cost/duration fields in65 receipts; tool result keys only image_url/output_hint. No private raw history read; quota% cannot be converted into calls or money.",
+  "actions": "Read-only local benchmark; only own ignored output written. No generation/UI/HTTP/Git/shared-ledger change."
+}

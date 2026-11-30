@@ -1,0 +1,821 @@
+{
+  "schema": "READ_ONLY_PUBLISHED_DATASET_AND_MANUFACTURER_SCOPE_V1",
+  "at_utc": "2026-11-30T20:25:02.236948+00:00",
+  "fresh_snapshot": {
+    "path": "work/catalogue-effort-estimate-20261130/fresh-public-snapshot.json",
+    "sha256": "00a4a4cd168efb3fc1bbca0861d25e5bce807ea71541dcad903b0f887efb1f3e"
+  },
+  "scope": "Existing publishedrecords only. No expansionofsourceHOLD, newcards, fullhistoricalcatalogues or deferredqualitycorrections.",
+  "counts": {
+    "whole_site": {
+      "manufacturer_ids": 34,
+      "published_cards": 4045,
+      "with_primary": 1858,
+      "without_primary": 2187,
+      "fully_illustrated_makers": 19,
+      "incomplete_makers": 15,
+      "zero_image_makers": 1
+    },
+    "manufacturer_archive26": {
+      "manufacturer_ids": 26,
+      "published_cards": 2785,
+      "with_primary": 615,
+      "without_primary": 2170,
+      "fully_illustrated_makers": 12,
+      "incomplete_makers": 14,
+      "zero_image_makers": 0
+    },
+    "archive26_plus_derived_Dosug": {
+      "manufacturer_ids": 27,
+      "published_cards": 2802,
+      "with_primary": 615,
+      "without_primary": 2187,
+      "fully_illustrated_makers": 12,
+      "incomplete_makers": 15,
+      "zero_image_makers": 1
+    },
+    "legacy7_outside_research26": {
+      "manufacturer_ids": 7,
+      "published_cards": 1243,
+      "with_primary": 1243,
+      "without_primary": 0,
+      "fully_illustrated_makers": 7,
+      "incomplete_makers": 0,
+      "zero_image_makers": 0
+    }
+  },
+  "datasets26": [
+    {
+      "dataset": "AIST",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/AIST_OMA_VERSTAS_RESEARCH_2026-11-20.zip",
+        "sha256": "2a9bdd4f924a0e8048f2c620371864dde33b837507fa9221c0d2c626ad7fc900"
+      },
+      "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+      "name_ru": "Автоистория (АИСТ)",
+      "name_en": "Avtoistoria (AIST)",
+      "published_cards": 188,
+      "with_primary": 18,
+      "without_primary": 170,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS",
+      "scope_limit": "188 published only; 20 deferred source candidates not imported. A complete roadtrain is distinct from its tractor/trailer components."
+    },
+    {
+      "dataset": "ALF",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/ALF_OMA_VERSTAS_RESEARCH_2026-11-23.zip",
+        "sha256": "198c91a2b0225077c5411ff6e6e384fefa83d422124f26f84d432d7e34889885"
+      },
+      "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+      "name_ru": "ALF",
+      "name_en": "ALF",
+      "published_cards": 69,
+      "with_primary": 1,
+      "without_primary": 68,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS",
+      "scope_limit": "69 published from112 research groups; 42 held hypotheses and1 duplicate do not add image targets."
+    },
+    {
+      "dataset": "CLASSICBUS",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/CLASSICBUS_OMA_VERSTAS_RESEARCH_2026-11-20.zip",
+        "sha256": "556c443e7953e59c6bfac4b67d8f011e5169ba77e9a6c8e9521d660829970569"
+      },
+      "manufacturer_id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+      "name_ru": "Classicbus",
+      "name_en": "Classicbus",
+      "published_cards": 67,
+      "with_primary": 67,
+      "without_primary": 0,
+      "image_coverage": "FULL_FOR_PUBLISHED_CARDS",
+      "scope_limit": "67 published; source112 comparison keys are not112 cards;43 unresolved keys remain outside scope."
+    },
+    {
+      "dataset": "COMPANION",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/COMPANION_OMA_VERSTAS_RESEARCH_2026-11-28.zip",
+        "sha256": "22720d2c492a4e4d15fd8f8c6db850e19d0492880b722b2e5f773670a7b6b3a0"
+      },
+      "manufacturer_id": "0bd0d63e-01fa-410c-99df-693d95d4b06e",
+      "name_ru": "Компаньон",
+      "name_en": "Companion",
+      "published_cards": 73,
+      "with_primary": 5,
+      "without_primary": 68,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS",
+      "scope_limit": "73 published from89 sourcegroups including14 separately accepted executions; do not merge Dosug or SarLab by item-name prefix."
+    },
+    {
+      "dataset": "DIP_MODELS",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/DIP_MODELS_OMA_VERSTAS_RESEARCH_2026-11-19.zip",
+        "sha256": "2ee8813dbec8c444e05575ed76fa06b0ec12d6e7829a112aade808e289b793e4"
+      },
+      "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+      "name_ru": "DiP Models",
+      "name_en": "DiP Models",
+      "published_cards": 225,
+      "with_primary": 19,
+      "without_primary": 206,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS",
+      "scope_limit": "225 published;83 ordinary HOLD and41 excluded related positions remain outside. Three 2027preorder/preproduction ZIM candidates never imported."
+    },
+    {
+      "dataset": "DVIGATEL",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/DVIGATEL_OMA_VERSTAS_RESEARCH_2026-11-24.zip",
+        "sha256": "8aaba2fbbf8319ff81aa776ea3994f3161dd79c8faec647218884fbbdb104bc4"
+      },
+      "manufacturer_id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+      "name_ru": "Двигатель",
+      "name_en": "Dvigatel",
+      "published_cards": 4,
+      "with_primary": 4,
+      "without_primary": 0,
+      "image_coverage": "FULL_FOR_PUBLISHED_CARDS",
+      "scope_limit": "Only4 published models;15 source HOLD/exclusion rows do not expand image scope."
+    },
+    {
+      "dataset": "ELECON_AREK",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/ELECON_AREK_RESEARCH_2026-11-18.zip",
+        "sha256": "ac3cbb399c6b556948b95d168cc98d175c2d4efc7bb9bba3d4cba0dc26b63df5"
+      },
+      "manufacturer_id": "326bba57-9a0b-41dc-b1df-e3e55907bc8f",
+      "name_ru": "Элекон (АРЕК)",
+      "name_en": "Elecon (AREK)",
+      "published_cards": 62,
+      "with_primary": 62,
+      "without_primary": 0,
+      "image_coverage": "FULL_FOR_PUBLISHED_CARDS",
+      "scope_limit": "Only62 approved published cards, not150 observations/35 families or retail conversion/author project corpus."
+    },
+    {
+      "dataset": "ICV_MODELS",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/ICV_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22.zip",
+        "sha256": "e050d37550c3e7303533bea7112f31b63b1229c0a02a58fb7283d3ff5378f696"
+      },
+      "manufacturer_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+      "name_ru": "ICV Models",
+      "name_en": "ICV Models",
+      "published_cards": 88,
+      "with_primary": 2,
+      "without_primary": 86,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS",
+      "scope_limit": "Only88 approved cards;46 HOLD and kits/accessories/ambiguous sets excluded. Not automatically merged with NAP/Ultra."
+    },
+    {
+      "dataset": "IST_MODELS",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/IST_MODELS_OMA_VERSTAS_RESEARCH_2026-11-19.zip",
+        "sha256": "a32b06d62da9920287d1960499bcab2f29677b498b15c6bcbd3e96b92845f0ee"
+      },
+      "manufacturer_id": "36be965d-6008-5df4-9d2c-872123272b57",
+      "name_ru": "IST Models",
+      "name_en": "IST Models",
+      "published_cards": 150,
+      "with_primary": 63,
+      "without_primary": 87,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS",
+      "scope_limit": "150 published1:43 cards;9 manufacturer1:18 positions excluded,40 secondaryHOLD not imported."
+    },
+    {
+      "dataset": "KIMMERIA",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/KIMMERIA_OMA_VERSTAS_RESEARCH_2026-11-23.zip",
+        "sha256": "fc2106102ef6b8b6bdf037c16abf55304d87b7c1aa0e4fab95ec650742dce26b"
+      },
+      "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+      "name_ru": "Киммерия",
+      "name_en": "Kimmeria",
+      "published_cards": 47,
+      "with_primary": 3,
+      "without_primary": 44,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS",
+      "scope_limit": "47 approved from151 hypotheses;104 HOLD do not add targets."
+    },
+    {
+      "dataset": "LOMO_AVM",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/LOMO_AVM_OMA_VERSTAS_RESEARCH_2026-11-19.zip",
+        "sha256": "89fd9b83c3f4e914709aa1e9577e2683de6542150353fd85faf0579eb58da16d"
+      },
+      "manufacturer_id": "82bd4087-1b86-408c-989a-ee4ff9cfbecb",
+      "name_ru": "ЛОМО / ЛОМО-АВМ",
+      "name_en": "LOMO / LOMO-AVM",
+      "published_cards": 96,
+      "with_primary": 9,
+      "without_primary": 87,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS",
+      "scope_limit": "96 approved;4 sourceHOLD and4 excluded road-batch positions not imported. Family rows/colour/alias observations do not add cards."
+    },
+    {
+      "dataset": "MINICLASSIC",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/MINICLASSIC_OMA_VERSTAS_RESEARCH_2026-11-28.zip",
+        "sha256": "08bddfc20fbce21b1fd18eae20bc2aaf20706d71fec9851163804e8dd99b659c"
+      },
+      "manufacturer_id": "c7faf5bf-5a97-448a-86dd-f7e091d804dc",
+      "name_ru": "Миниклассик",
+      "name_en": "MiniClassic",
+      "published_cards": 40,
+      "with_primary": 40,
+      "without_primary": 0,
+      "image_coverage": "FULL_FOR_PUBLISHED_CARDS",
+      "scope_limit": "Exactly40 approved published cards from53 sourcegroups. PRO5archive is reference/testing input, not5additionalcardimports. Otherhypotheses excluded."
+    },
+    {
+      "dataset": "MINIGRAD",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/MINIGRAD_OMA_VERSTAS_RESEARCH_2026-11-23.zip",
+        "sha256": "13b2e273a38c525adf899395c390e028643bcd118e08641cd041c2a8c211e4db"
+      },
+      "manufacturer_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+      "name_ru": "Миниград",
+      "name_en": "MiniGrad",
+      "published_cards": 38,
+      "with_primary": 38,
+      "without_primary": 0,
+      "image_coverage": "FULL_FOR_PUBLISHED_CARDS",
+      "scope_limit": "Exactly38 published from47 sourcegroups;9HOLD plus outside kits/shared MiniGrad-AB mentions not imported."
+    },
+    {
+      "dataset": "MODELPRO",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/MODELPRO_OMA_VERSTAS_RESEARCH_2026-11-22.zip",
+        "sha256": "1f30fbf5778128a08d8e52be50291ccbe5bc55cdd67ec20dcb23daf847ad0773"
+      },
+      "manufacturer_id": "590714d5-2e5b-45be-b2f5-4a65e12bfd8c",
+      "name_ru": "ModelPro",
+      "name_en": "ModelPro",
+      "published_cards": 283,
+      "with_primary": 1,
+      "without_primary": 282,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS",
+      "scope_limit": "283 published from282 accepted sourcehypotheses; one boat split into2 documented presentations.2HOLD and sequence-code gaps not extra cards."
+    },
+    {
+      "dataset": "MODIMIO",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/MODIMIO_VERIFIED_RESEARCH_2026-11-18.zip",
+        "sha256": "be2d1a1ab3791efc7c61af52be5f235ce2d94c2150a3d4265023098fd97ce3f2"
+      },
+      "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+      "name_ru": "MODIMIO",
+      "name_en": "MODIMIO",
+      "published_cards": 232,
+      "with_primary": 29,
+      "without_primary": 203,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS",
+      "scope_limit": "232 published in3series128/85/19. Three futureannouncements129/86/special20 and11reissuecandidates did not create more basecards."
+    },
+    {
+      "dataset": "NASHI_GRUZOVIKI",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/NASHI_GRUZOVIKI_OMA_VERSTAS_RESEARCH_2026-11-20.zip",
+        "sha256": "ff3f56a78b8282976901a497adb917dfef1f8849a95b9e1aa038d5dcb85ec2f0"
+      },
+      "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+      "name_ru": "Наши Грузовики",
+      "name_en": "Nashi Gruzoviki",
+      "published_cards": 45,
+      "with_primary": 6,
+      "without_primary": 39,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS",
+      "scope_limit": "45 published independentmaker cards, not MODIMIO LegendaryTrucks series. TR1029 outside thissource scope."
+    },
+    {
+      "dataset": "OMA_VERSTAS_Elektropribor",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/OMA_VERSTAS_Elektropribor_Research_2026-11-28.zip",
+        "sha256": "0812ce7c70c5db043a39b40aecbd91ddca1beec2e43a4eac0b18d28c6d52c3b4"
+      },
+      "manufacturer_id": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "name_ru": "Электроприбор",
+      "name_en": "Elektropribor",
+      "published_cards": 5,
+      "with_primary": 5,
+      "without_primary": 0,
+      "image_coverage": "FULL_FOR_PUBLISHED_CARDS",
+      "scope_limit": "Exactly5 approved currentcards from10 sourcegroups."
+    },
+    {
+      "dataset": "OMA_VERSTAS_Finoko",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/OMA_VERSTAS_Finoko_Research_2026-11-28.zip",
+        "sha256": "8544787ed0cd848cdf6ebe897d22fba0f9ed3966737b341e252e4cf26e2fe362"
+      },
+      "manufacturer_id": "e7b7a035-61ca-4e09-8903-4f4d6e81bd51",
+      "name_ru": "ФиНоКо",
+      "name_en": "Finoko",
+      "published_cards": 22,
+      "with_primary": 22,
+      "without_primary": 0,
+      "image_coverage": "FULL_FOR_PUBLISHED_CARDS",
+      "scope_limit": "Exactly22 approved currentcards from34 sourcegroups; not allother-source ZiU fascia variants automatically equivalent."
+    },
+    {
+      "dataset": "PROGRESS",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/PROGRESS_OMA_VERSTAS_RESEARCH_2026-11-24.zip",
+        "sha256": "c655fabcace6e0f9573f3f7d6fe4e05cd45b2db5c8f33a2f51dbd107abbbb1db"
+      },
+      "manufacturer_id": "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+      "name_ru": "Прогресс (Москва)",
+      "name_en": "Progress (Moscow)",
+      "published_cards": 2,
+      "with_primary": 2,
+      "without_primary": 0,
+      "image_coverage": "FULL_FOR_PUBLISHED_CARDS",
+      "scope_limit": "2 cards underthismaker.3alreadyexisting remakes retained underSovietRemakes and not duplicated;5additional sourcehypotheses HOLD."
+    },
+    {
+      "dataset": "RUSSKAYA_MINIATYURA",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/RUSSKAYA_MINIATYURA_OMA_VERSTAS_RESEARCH_2026-11-20.zip",
+        "sha256": "41bf346f091202d714775aac5ca742a59f27caab6b88caf3d245a0a0a397a7ff"
+      },
+      "manufacturer_id": "d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+      "name_ru": "Русская миниатюра",
+      "name_en": "Russian Miniature",
+      "published_cards": 9,
+      "with_primary": 9,
+      "without_primary": 0,
+      "image_coverage": "FULL_FOR_PUBLISHED_CARDS",
+      "scope_limit": "9 cards from8 accepted primaryrecords; one UNsource split into2 bodies.4HOLD and supportingobservations not newcards."
+    },
+    {
+      "dataset": "SARLAB",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/SARLAB_OMA_VERSTAS_RESEARCH_2026-11-28.zip",
+        "sha256": "3f1125e54715261d277089a80ec9fae4e3b8eb77d21740164c09b70c1fce9441"
+      },
+      "manufacturer_id": "ee4b3eef-4dd1-42ec-9fa4-ba553d59003e",
+      "name_ru": "СарЛаб",
+      "name_en": "SarLab",
+      "published_cards": 125,
+      "with_primary": 4,
+      "without_primary": 121,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS",
+      "scope_limit": "125 approvedcards from217 sourcegroups;84 currentphysical-source and41 separately accepted historicalcatalogue records. Legacy canonical Compan­ion prefix must not override manufacturer_id."
+    },
+    {
+      "dataset": "SOVA",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/SOVA_OMA_VERSTAS_RESEARCH_2026-11-20.zip",
+        "sha256": "803c524cf52465138e580db51f9e54e7bbc5f20062542d22d0826cd409fa5789"
+      },
+      "manufacturer_id": "06e08179-3f21-4227-85b6-64bb3c590e08",
+      "name_ru": "Советский Автобус (СОВА)",
+      "name_en": "SOVA (Soviet Bus)",
+      "published_cards": 74,
+      "with_primary": 74,
+      "without_primary": 0,
+      "image_coverage": "FULL_FOR_PUBLISHED_CARDS",
+      "scope_limit": "74 distinct publishedcards;6HOLD, sourcepunctuation corrections/supportrows not separatecards. Not merged withClassicbus by shared-tooling hypothesis."
+    },
+    {
+      "dataset": "SOVIET_REMAKES",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/SOVIET_REMAKES_OMA_VERSTAS_RESEARCH_2026-11-19.zip",
+        "sha256": "e7cf1669439d2abe3e6ba50c859d237724088ac2404c11add94c6ebc1a4803b6"
+      },
+      "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+      "name_ru": "Советские ремейки",
+      "name_en": "Soviet Model Remakes",
+      "published_cards": 54,
+      "with_primary": 54,
+      "without_primary": 0,
+      "image_coverage": "FULL_FOR_PUBLISHED_CARDS",
+      "scope_limit": "54 publishedcards undera thematic catalogue andone series; does not assertone historicalmanufacturer."
+    },
+    {
+      "dataset": "SSM",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/SSM_MODELS_OMA_VERSTAS_RESEARCH_2026-11-19.zip",
+        "sha256": "7d4dab91fd1258403a577688ddfd5f72636a7afcd714a089a969196a82db5dac"
+      },
+      "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+      "name_ru": "Start Scale Models (SSM)",
+      "name_en": "Start Scale Models (SSM)",
+      "published_cards": 524,
+      "with_primary": 27,
+      "without_primary": 497,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS",
+      "scope_limit": "524 approved; SSM1024 HOLD and29out-of-scope1:18/tracked/rail positions not imported."
+    },
+    {
+      "dataset": "ULTRA_MODELS",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/ULTRA_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22.zip",
+        "sha256": "99d8b43c72fd84ec52943b8e3fb4fe900e161a8c44cebbd127100f123163f2e5"
+      },
+      "manufacturer_id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+      "name_ru": "Ultra Models",
+      "name_en": "Ultra Models",
+      "published_cards": 27,
+      "with_primary": 27,
+      "without_primary": 0,
+      "image_coverage": "FULL_FOR_PUBLISHED_CARDS",
+      "scope_limit": "27 approved, no residualsourceHOLD; manufacturer distinctfromNAP/ICV."
+    },
+    {
+      "dataset": "VECTOR_MODELS",
+      "archive": {
+        "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Датасеты по производителям/VECTOR_MODELS_OMA_VERSTAS_RESEARCH_2026-11-22.zip",
+        "sha256": "9d34c7c813b0ad2b8f1d2ae1fc4dff8993a89d261cab13d088f312e4595adb5f"
+      },
+      "manufacturer_id": "040596c4-a10c-43c5-82b8-71d4a60ad344",
+      "name_ru": "Vector Models",
+      "name_en": "Vector Models",
+      "published_cards": 236,
+      "with_primary": 24,
+      "without_primary": 212,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS",
+      "scope_limit": "236 approved from325 hypotheses;89HOLD andseparatekitHOLD not additional image targets."
+    }
+  ],
+  "derived_dataset": {
+    "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+    "name_ru": "Досуг",
+    "name_en": "Dosug",
+    "published_cards": 17,
+    "with_primary": 0,
+    "without_primary": 17,
+    "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS",
+    "source": "Dosug section reviewed duringCompanion sourcework;16sourcegroups plus separatelyacceptedCOMP0020car+boat+trailer=17cards.5conditional+5HOLD notpublished. No independentDosugZIP among26.",
+    "report": "docs/renovation-2026/reports/2026-11-28-DOSUG-PRODUCTION-IMPORT.md"
+  },
+  "legacy7": [
+    {
+      "manufacturer_id": "3c2cd934-4486-4b19-9872-a8f2f1eaaadd",
+      "name_ru": "Аргон",
+      "name_en": "Argon",
+      "published_cards": 1,
+      "with_primary": 1,
+      "without_primary": 0,
+      "image_coverage": "FULL_FOR_PUBLISHED_CARDS"
+    },
+    {
+      "manufacturer_id": "a7d1aa6b-a7c5-4cd4-92ad-d41f78c5e778",
+      "name_ru": "Агат",
+      "name_en": "Agat",
+      "published_cards": 9,
+      "with_primary": 9,
+      "without_primary": 0,
+      "image_coverage": "FULL_FOR_PUBLISHED_CARDS"
+    },
+    {
+      "manufacturer_id": "aa2e7ebf-29d3-48ed-840c-447a08c579ba",
+      "name_ru": "ПО «Тантал»",
+      "name_en": "Tantal Production Association",
+      "published_cards": 14,
+      "with_primary": 14,
+      "without_primary": 0,
+      "image_coverage": "FULL_FOR_PUBLISHED_CARDS"
+    },
+    {
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "name_ru": "DeAgostini",
+      "name_en": "DeAgostini",
+      "published_cards": 640,
+      "with_primary": 640,
+      "without_primary": 0,
+      "image_coverage": "FULL_FOR_PUBLISHED_CARDS"
+    },
+    {
+      "manufacturer_id": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+      "name_ru": "Радон",
+      "name_en": "Radon",
+      "published_cards": 29,
+      "with_primary": 29,
+      "without_primary": 0,
+      "image_coverage": "FULL_FOR_PUBLISHED_CARDS"
+    },
+    {
+      "manufacturer_id": "c3cac1d9-86c5-4620-a5a0-d87fc82f6661",
+      "name_ru": "Технопарк",
+      "name_en": "Technopark",
+      "published_cards": 2,
+      "with_primary": 2,
+      "without_primary": 0,
+      "image_coverage": "FULL_FOR_PUBLISHED_CARDS"
+    },
+    {
+      "manufacturer_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+      "name_ru": "Наш Автопром",
+      "name_en": "Nash Avtoprom (NAP)",
+      "published_cards": 548,
+      "with_primary": 548,
+      "without_primary": 0,
+      "image_coverage": "FULL_FOR_PUBLISHED_CARDS"
+    }
+  ],
+  "incomplete_makers_descending_gap": [
+    {
+      "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+      "name_ru": "Start Scale Models (SSM)",
+      "name_en": "Start Scale Models (SSM)",
+      "published_cards": 524,
+      "with_primary": 27,
+      "without_primary": 497,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS"
+    },
+    {
+      "manufacturer_id": "590714d5-2e5b-45be-b2f5-4a65e12bfd8c",
+      "name_ru": "ModelPro",
+      "name_en": "ModelPro",
+      "published_cards": 283,
+      "with_primary": 1,
+      "without_primary": 282,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS"
+    },
+    {
+      "manufacturer_id": "040596c4-a10c-43c5-82b8-71d4a60ad344",
+      "name_ru": "Vector Models",
+      "name_en": "Vector Models",
+      "published_cards": 236,
+      "with_primary": 24,
+      "without_primary": 212,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS"
+    },
+    {
+      "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+      "name_ru": "DiP Models",
+      "name_en": "DiP Models",
+      "published_cards": 225,
+      "with_primary": 19,
+      "without_primary": 206,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS"
+    },
+    {
+      "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+      "name_ru": "MODIMIO",
+      "name_en": "MODIMIO",
+      "published_cards": 232,
+      "with_primary": 29,
+      "without_primary": 203,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS"
+    },
+    {
+      "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+      "name_ru": "Автоистория (АИСТ)",
+      "name_en": "Avtoistoria (AIST)",
+      "published_cards": 188,
+      "with_primary": 18,
+      "without_primary": 170,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS"
+    },
+    {
+      "manufacturer_id": "ee4b3eef-4dd1-42ec-9fa4-ba553d59003e",
+      "name_ru": "СарЛаб",
+      "name_en": "SarLab",
+      "published_cards": 125,
+      "with_primary": 4,
+      "without_primary": 121,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS"
+    },
+    {
+      "manufacturer_id": "36be965d-6008-5df4-9d2c-872123272b57",
+      "name_ru": "IST Models",
+      "name_en": "IST Models",
+      "published_cards": 150,
+      "with_primary": 63,
+      "without_primary": 87,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS"
+    },
+    {
+      "manufacturer_id": "82bd4087-1b86-408c-989a-ee4ff9cfbecb",
+      "name_ru": "ЛОМО / ЛОМО-АВМ",
+      "name_en": "LOMO / LOMO-AVM",
+      "published_cards": 96,
+      "with_primary": 9,
+      "without_primary": 87,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS"
+    },
+    {
+      "manufacturer_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+      "name_ru": "ICV Models",
+      "name_en": "ICV Models",
+      "published_cards": 88,
+      "with_primary": 2,
+      "without_primary": 86,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS"
+    },
+    {
+      "manufacturer_id": "19043478-ff2a-4595-9348-971be67aab60",
+      "name_ru": "ALF",
+      "name_en": "ALF",
+      "published_cards": 69,
+      "with_primary": 1,
+      "without_primary": 68,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS"
+    },
+    {
+      "manufacturer_id": "0bd0d63e-01fa-410c-99df-693d95d4b06e",
+      "name_ru": "Компаньон",
+      "name_en": "Companion",
+      "published_cards": 73,
+      "with_primary": 5,
+      "without_primary": 68,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS"
+    },
+    {
+      "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+      "name_ru": "Киммерия",
+      "name_en": "Kimmeria",
+      "published_cards": 47,
+      "with_primary": 3,
+      "without_primary": 44,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS"
+    },
+    {
+      "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+      "name_ru": "Наши Грузовики",
+      "name_en": "Nashi Gruzoviki",
+      "published_cards": 45,
+      "with_primary": 6,
+      "without_primary": 39,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS"
+    },
+    {
+      "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name_ru": "Досуг",
+      "name_en": "Dosug",
+      "published_cards": 17,
+      "with_primary": 0,
+      "without_primary": 17,
+      "image_coverage": "INCOMPLETE_FOR_PUBLISHED_CARDS"
+    }
+  ],
+  "series14": [
+    {
+      "series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "name_ru": "Автолегенды СССР",
+      "published_cards": 153,
+      "with_primary": 153
+    },
+    {
+      "series_id": "cbc4c49c-28d8-4b74-8c13-aa57633ce4bb",
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "name_ru": "Автолегенды СССР. Грузовики",
+      "published_cards": 55,
+      "with_primary": 55
+    },
+    {
+      "series_id": "e852564d-fb53-4e64-a41c-43e808315426",
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "name_ru": "Автолегенды. Новая эпоха",
+      "published_cards": 39,
+      "with_primary": 39
+    },
+    {
+      "series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "name_ru": "Автомобиль на службе",
+      "published_cards": 80,
+      "with_primary": 80
+    },
+    {
+      "series_id": "2940a219-4f1c-42ab-8fd0-815a42cb4b98",
+      "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+      "name_ru": "Легендарные грузовики СССР",
+      "published_cards": 128,
+      "with_primary": 6
+    },
+    {
+      "series_id": "e259db9a-93eb-4019-95d3-d084618362bd",
+      "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+      "name_ru": "Советские ремейки",
+      "published_cards": 54,
+      "with_primary": 54
+    },
+    {
+      "series_id": "99973169-b81c-4725-b5df-1fae30f020c9",
+      "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+      "name_ru": "Наши автобусы",
+      "published_cards": 85,
+      "with_primary": 23
+    },
+    {
+      "series_id": "b872d0fc-a711-4597-8a95-e192fbdf8525",
+      "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+      "name_ru": "Наши автобусы — спецвыпуски",
+      "published_cards": 19,
+      "with_primary": 0
+    },
+    {
+      "series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "name_ru": "Автолегенды СССР — Лучшее",
+      "published_cards": 148,
+      "with_primary": 148
+    },
+    {
+      "series_id": "56ba47cd-f38e-55f7-9665-6c4697f38e99",
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "name_ru": "Автолегенды СССР. Спецвыпуск «Спорт»",
+      "published_cards": 9,
+      "with_primary": 9
+    },
+    {
+      "series_id": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "name_ru": "Автолегенды СССР — Милиция СССР",
+      "published_cards": 11,
+      "with_primary": 11
+    },
+    {
+      "series_id": "91697757-c5b4-5114-a000-862b113d3a41",
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "name_ru": "Автолегенды СССР и Соцстран",
+      "published_cards": 133,
+      "with_primary": 133
+    },
+    {
+      "series_id": "c3226fef-4772-5210-a351-192f2f7f24b6",
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "name_ru": "Автолегенды СССР. Спецвыпуски",
+      "published_cards": 4,
+      "with_primary": 4
+    },
+    {
+      "series_id": "7244ab28-1462-5965-9302-acdee28e1f7f",
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "name_ru": "Автолегенды СССР. УАЗ на службе",
+      "published_cards": 8,
+      "with_primary": 8
+    }
+  ],
+  "existing_AL_folder4_series": [
+    {
+      "series_id": "56ba47cd-f38e-55f7-9665-6c4697f38e99",
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "name_ru": "Автолегенды СССР. Спецвыпуск «Спорт»",
+      "published_cards": 9,
+      "with_primary": 9
+    },
+    {
+      "series_id": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "name_ru": "Автолегенды СССР — Милиция СССР",
+      "published_cards": 11,
+      "with_primary": 11
+    },
+    {
+      "series_id": "c3226fef-4772-5210-a351-192f2f7f24b6",
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "name_ru": "Автолегенды СССР. Спецвыпуски",
+      "published_cards": 4,
+      "with_primary": 4
+    },
+    {
+      "series_id": "7244ab28-1462-5965-9302-acdee28e1f7f",
+      "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "name_ru": "Автолегенды СССР. УАЗ на службе",
+      "published_cards": 8,
+      "with_primary": 8
+    }
+  ],
+  "manufacturer_lookup_boundary": {
+    "fresh_manufacturers_RU_lookup_rows": 28,
+    "actual_item_manufacturer_ids": 34,
+    "IDs_absent_from_lookup": [
+      "3c2cd934-4486-4b19-9872-a8f2f1eaaadd",
+      "a7d1aa6b-a7c5-4cd4-92ad-d41f78c5e778",
+      "aa2e7ebf-29d3-48ed-840c-447a08c579ba",
+      "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+      "ce100109-0c0e-4379-aa5b-fc12c6130c21"
+    ],
+    "missing6_RU_label_provenance": {
+      "path": "work/eight-fixes-miniclassic-20261130/final-public-verification-actual.json",
+      "sha256": "7de3b4a5f848815b441625e948a5de1512276295e1d8b5a9a492bd5aae351f94",
+      "projection": "global_public_census/items_ru"
+    },
+    "note": "Do not count28shortlist as allsite manufacturers; no claimaboutcauseofAPIlisting omission."
+  },
+  "outer_archive_deduplication": {
+    "path": "<USER_SUPPLIED_SOURCE>/Новые датасеты с лого/Архив.zip",
+    "nested_manufacturer_archives": 19,
+    "byte_identical_to_current_individual_archives": 19,
+    "meaning": "Container/duplicate researchassets andlogos; not another19datasets toadd. Currentfolder has7laterseparatearchives notincontainer."
+  },
+  "old_queue_caveat": "Old image-neededqueues are historicalconservative cardslots, not actualremainingmaster/callcounts. E.g ModelPro283old→282currentgaps, Vector233→212, MODIMIO227→203,AIST177→170. RefreshbyexacttargetUUID/currentprimary first; body/equipment-compatible reuse still needs FULLreview.",
+  "coverage_limits": [
+    "Primarypresence is notindependentfactualqualityreacceptance; deferred227-masterauditnotes remainseparate.",
+    "The26ZIPdatasets areall represented bypublishedmakers; thisdoesnotassertallresearchhypotheses imported orfullhistoricalassortments.",
+    "No numberofphysicalgroups, irreduciblemasters orfuturegeneratorcalls derived from2187blankcards here.",
+    "Currentitemmanufacturer_id used, notsubstring/nameprefix; SarLab125legacyCompanionprefix andElecon/Electropribor keptdistinct."
+  ],
+  "actions": {
+    "HTTP": 0,
+    "generation": 0,
+    "UI": 0,
+    "shared_ledger": 0,
+    "Git": 0,
+    "own_ignored_JSON_written": 1
+  }
+}

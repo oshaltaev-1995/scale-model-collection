@@ -1,0 +1,3562 @@
+{
+  "schema": "NG_FINAL_ROOT_ADOPTIONS39_EXTRA21_CORRECTION_V2",
+  "original_asset_adoptions": [
+    {
+      "asset_group_id": "NG-IMG-1003",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-IMG-1003-reuse-v1.json",
+          "original_sha256": "b1dfd4bd167ce72b570f96bd18c3af0018afdff67f0826df0427090f26c0feda"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_REUSE_NATIVE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T17:20:26.826063+00:00",
+          "group_id": "NG-IMG-1003",
+          "version": "reuse-v1",
+          "native": {
+            "path": "TASK/donor-research/reuse-native-unchanged/NG-TR1003.png",
+            "sha256": "6fbffe537fc6aff7c80aacb57ff3dbe343b94d01cc3f303d2bf081528dae7dda"
+          },
+          "target_ids": [
+            "ccb74551-934d-4258-9f6c-149a3c181aad"
+          ],
+          "prior_generation_receipt": null,
+          "prior_provenance": [
+            {
+              "path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/evidence/publication/03-guest-final-54.json",
+              "sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be"
+            }
+          ],
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1003-reuse-existing-native.json",
+            "sha256": "0a260413755adca8b403f7d93e0b353713155cad16aa1d047851fb59630af33e"
+          },
+          "fresh_source_compatibility": {
+            "path": "TASK/generation/independent-QA/NG-TR1003-reuse-compatibility.json",
+            "sha256": "fed5a3654437a3886d060e86e7aa9366dd88ffa541ff234f69c1e04e6b5bfa32"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "Late white panel grille and rounded bonnet cab, two axles, short curved U-section dump bowl and over-cab front spill guard match. Colour waived; small latch/step differences are illustrative detail.",
+            "ROOT individually FULL viewed exact native and target miniature photo; ordinary colour and tiny casting/livery details ignored at base_vehicle granularity."
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 0.0,
+            "border_p95_delta": 0,
+            "corner_patch_spread": 0.0,
+            "background_compliant": true,
+            "subject_bbox": [
+              216,
+              288,
+              1320,
+              776
+            ],
+            "subject_width_ratio": 0.7188,
+            "subject_height_ratio": 0.4766,
+            "margins": [
+              0.1406,
+              0.2812,
+              0.1406,
+              0.2422
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "ROOT_manual_review_resolution": "ROOT keeps historical accepted native framing with complete safe silhouette. Natural truck height advisory; no pixel transforms. ",
+          "publication_authorized": true
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-IMG-1010",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-IMG-1010-reuse-v1.json",
+          "original_sha256": "951c64d753db3812cf13a60550db3ada3b5cb49ef5f935f08e8823cd244f3b7b"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_REUSE_NATIVE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T17:20:26.922886+00:00",
+          "group_id": "NG-IMG-1010",
+          "version": "reuse-v1",
+          "native": {
+            "path": "TASK/donor-research/reuse-native-unchanged/NG-TR1010.png",
+            "sha256": "874594c05e010fd9b2d6aaec6c719edce83c0db5f01b77d9afca90d108029ea3"
+          },
+          "target_ids": [
+            "202b647a-3302-425e-a459-e4ad50366f95"
+          ],
+          "prior_generation_receipt": null,
+          "prior_provenance": [
+            {
+              "path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/evidence/publication/03-guest-final-54.json",
+              "sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be"
+            }
+          ],
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1010-reuse-existing-native.json",
+            "sha256": "2307ce5c645ba692b7e8321e031396c36f0cc52ea4ba868604f891e091581cb1"
+          },
+          "fresh_source_compatibility": {
+            "path": "TASK/generation/independent-QA/NG-TR1010-reuse-compatibility.json",
+            "sha256": "748ca8775a31da8fff65be42f378decc51388f67d90eb00e6e7b050fb9eb52bb"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "ZIS-150 rounded bonneted split-windscreen cab, two axles and long open plank-sided platform match; no canvas, crane, tanker or other equipment introduced.",
+            "ROOT individually FULL viewed exact native and target miniature photo; ordinary colour and tiny casting/livery details ignored at base_vehicle granularity."
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 0.0,
+            "border_p95_delta": 0,
+            "corner_patch_spread": 0.0,
+            "background_compliant": true,
+            "subject_bbox": [
+              224,
+              288,
+              1312,
+              776
+            ],
+            "subject_width_ratio": 0.7083,
+            "subject_height_ratio": 0.4766,
+            "margins": [
+              0.1458,
+              0.2812,
+              0.1458,
+              0.2422
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "ROOT_manual_review_resolution": "ROOT keeps historical accepted native framing with complete safe silhouette. Natural truck height advisory; no pixel transforms. ",
+          "publication_authorized": true
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-IMG-1021",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-IMG-1021-reuse-v1.json",
+          "original_sha256": "10e0e20494f8f63b4dceeed73b75acfe2a761a0536f55003141daf060f04119d"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_REUSE_NATIVE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T17:20:27.042791+00:00",
+          "group_id": "NG-IMG-1021",
+          "version": "reuse-v1",
+          "native": {
+            "path": "TASK/donor-research/reuse-native-unchanged/NG-TR1021.png",
+            "sha256": "6c910e0012ae2a6611453d56950bb45ef94ebcd790343af345ee3fe3e22f5f2d"
+          },
+          "target_ids": [
+            "b8266638-544c-4b47-8a68-6e783e958812"
+          ],
+          "prior_generation_receipt": null,
+          "prior_provenance": [
+            {
+              "path": "REPO/work/aist-pilot-20261127/gaz3308-existing-original-owner-witness.json",
+              "sha256": "b3640cf96dfaf30a4e61f1d15698004eb1fe85d3b0fe5af814a32961ca9118d7"
+            }
+          ],
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1021-reuse-existing-native.json",
+            "sha256": "8e3ee7fe6663315b59b48efa3787724d5cfe6d501d4a52b7e87cc5776fd5e948"
+          },
+          "fresh_source_compatibility": {
+            "path": "TASK/generation/independent-QA/NG-TR1021-reuse-compatibility.json",
+            "sha256": "13c7649edd9504658da0e0ba7c5f43f8778b169c01cd67ee8ec67645a101f601"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "GAZ-3308 Sadko square bonneted cab with vertical grille, two driven axles/high clearance and covered drop-side platform match; no third axle or other body introduced.",
+            "ROOT individually FULL viewed exact native and target miniature photo; ordinary colour and tiny casting/livery details ignored at base_vehicle granularity."
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 2.87,
+            "border_p95_delta": 4,
+            "corner_patch_spread": 0.78,
+            "background_compliant": true,
+            "subject_bbox": [
+              176,
+              224,
+              1328,
+              776
+            ],
+            "subject_width_ratio": 0.75,
+            "subject_height_ratio": 0.5391,
+            "margins": [
+              0.1146,
+              0.2188,
+              0.1354,
+              0.2422
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "ROOT_manual_review_resolution": "ROOT keeps historical accepted native framing with complete safe silhouette. Natural truck height advisory; no pixel transforms. ",
+          "publication_authorized": true
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-IMG-1025",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-IMG-1025-reuse-v1.json",
+          "original_sha256": "1716c935e4207c4025bb37803f944eab37ae8f666af0bd5571594a17bacb683a"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_REUSE_NATIVE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T17:20:27.192609+00:00",
+          "group_id": "NG-IMG-1025",
+          "version": "reuse-v1",
+          "native": {
+            "path": "TASK/donor-research/reuse-native-unchanged/NG-TR1025.png",
+            "sha256": "e78a8cfddfa7e40b1e583c38e3e1eb5c9ab89aa73bb5d084b4dd54c101f4061a"
+          },
+          "target_ids": [
+            "96fbdd91-ea24-4954-a78d-f29a0e2b39bf"
+          ],
+          "prior_generation_receipt": null,
+          "prior_provenance": [
+            {
+              "path": "REPO/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
+              "sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452"
+            }
+          ],
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1025-reuse-existing-native.json",
+            "sha256": "0b1baba091162bd62db01571a9ea67839c0c1aa29afc9f70a38c82b151ed396e"
+          },
+          "fresh_source_compatibility": {
+            "path": "TASK/generation/independent-QA/NG-TR1025-reuse-compatibility.json",
+            "sha256": "bbe8429732bf72271beb37463f9a0ed7990df1149eb5ee5720239eee4120e76a"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "Early MAZ-5551 forward cab, two axles, short ribbed rectangular dump body and high front spill guard match. NAP-H7030-v3 is selected; later horizontal-grille NAP-H7040 is excluded.",
+            "ROOT individually FULL viewed exact native and target miniature photo; ordinary colour and tiny casting/livery details ignored at base_vehicle granularity."
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 10.36,
+            "border_p95_delta": 12,
+            "corner_patch_spread": 2.31,
+            "background_compliant": true,
+            "subject_bbox": [
+              224,
+              192,
+              1328,
+              848
+            ],
+            "subject_width_ratio": 0.7188,
+            "subject_height_ratio": 0.6406,
+            "margins": [
+              0.1458,
+              0.1875,
+              0.1354,
+              0.1719
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "ROOT_manual_review_resolution": "ROOT keeps historical accepted native framing with complete safe silhouette. Natural truck height advisory; no pixel transforms. Early MAZ-5551 forward cab generation, two axles and ribbed dump body match; breadth of three-section mesh insert and optional roof markers treated as minor execution details at base_vehicle level, not exact miniature reproduction. ",
+          "publication_authorized": true
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-IMG-1030",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-IMG-1030-reuse-v1.json",
+          "original_sha256": "acef61efa0644afc36b3679b727060f1f8d2af62ec10411af3de847b42bc009b"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_REUSE_NATIVE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T17:20:27.293325+00:00",
+          "group_id": "NG-IMG-1030",
+          "version": "reuse-v1",
+          "native": {
+            "path": "TASK/donor-research/reuse-native-unchanged/NG-TR1030.png",
+            "sha256": "35fac599d3d7436b2e7e51fb6ea37da08ccbf71022afd9c8e8238a4fc98503dd"
+          },
+          "target_ids": [
+            "b149f610-964f-4eb9-aa75-eb189efa9bd6"
+          ],
+          "prior_generation_receipt": null,
+          "prior_provenance": [
+            {
+              "path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/evidence/publication/03-guest-final-54.json",
+              "sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be"
+            }
+          ],
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1030-reuse-existing-native.json",
+            "sha256": "246de602d75a6c2bf7224bdbc831e359116e1ae6f2e6a118c23befa7a37f5133"
+          },
+          "fresh_source_compatibility": {
+            "path": "TASK/generation/independent-QA/NG-TR1030-reuse-compatibility.json",
+            "sha256": "440f914479f5ced08ba630e8dbec3a0fd5ddc28ef41fe51c49edbe32d89aeb38"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "GAZ-3307 angular cab with vertical grille, two axles, long skirted firefighting tanker/locker body, rooftop ladder plus horizontal pipe and cannon, and external rear ladder match.",
+            "ROOT individually FULL viewed exact native and target miniature photo; ordinary colour and tiny casting/livery details ignored at base_vehicle granularity."
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 0.0,
+            "border_p95_delta": 0,
+            "corner_patch_spread": 0.0,
+            "background_compliant": true,
+            "subject_bbox": [
+              216,
+              272,
+              1320,
+              784
+            ],
+            "subject_width_ratio": 0.7188,
+            "subject_height_ratio": 0.5,
+            "margins": [
+              0.1406,
+              0.2656,
+              0.1406,
+              0.2344
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "ROOT_manual_review_resolution": "ROOT keeps historical accepted native framing with complete safe silhouette. Natural truck height advisory; no pixel transforms. ",
+          "publication_authorized": true
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1002",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1002-source-r2.json",
+          "original_sha256": "fa7d2a11909856dfa89085649a0f300f27c34667927f116cdeefea54dbf3596c"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T17:20:27.432099+00:00",
+          "group_id": "NG-TR1002",
+          "version": "source-r2",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1002-source-r2.png",
+            "sha256": "bbd983122aa28ae73a5eeb9b1b9e1107c295f24a5e3a0795195f40aa7b17880c"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1002-source-r2.json",
+            "sha256": "74905dae1169fb15165c1010c0b634699e99c8394a4450e9824ae1bde1ff0af4"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1002-source-r2.json",
+            "sha256": "f3c8746a56cc376b3086a3b0bf2289f30076d341f67fb2979682835e1cf09ca8"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "Early vertical-grille GAZ-53, full four-door double-row fire-crew cab and exactly two axles match actual miniature photo.",
+            "Compact red fire tanker/lockers, ladder and suction tubes retained whole; ROOT source and r2 native individually FULL viewed."
+          ],
+          "target_ids": [
+            "62eae4d4-9d3d-49af-8e14-1eda7dc752f2"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 2.86,
+            "border_p95_delta": 4,
+            "corner_patch_spread": 0.23,
+            "background_compliant": true,
+            "subject_bbox": [
+              264,
+              272,
+              1248,
+              760
+            ],
+            "subject_width_ratio": 0.6406,
+            "subject_height_ratio": 0.4766,
+            "margins": [
+              0.1719,
+              0.2656,
+              0.1875,
+              0.2578
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": "ROOT accepts measured64.06% whole width,0.94percentage points (about14px) below advisory65% lower bound. It has safe balanced margins and legible equipment; naturaltruckheight47.66% retained. This is explicit minor presentation acceptance, no factual geometry waiver, no third framing-only stochastic retry."
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1004",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1004-camera-r2.json",
+          "original_sha256": "1a6dfbe099106d4e08c5f035c501bab706b02f3f855a0c681a5809eb328a5013"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T17:39:18.171826+00:00",
+          "group_id": "NG-TR1004",
+          "version": "camera-r2",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1004-camera-r2.png",
+            "sha256": "abf4ea8af333673ec8ffd4b65846987573316999be135c2fd7935795824b643c"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1004-camera-r2.json",
+            "sha256": "7d97c4ac8a637ffab42dc1ed39246b51de7da91882f5abd3f2619f25682b6dd4"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1004-camera-r2.json",
+            "sha256": "170ce986374506d457357b68985153eb8482fad0f162d2398a68b22fa796649c"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "Angular GAZ-3307 cab with correct narrow vertical grille and exactly two axles matches source, replacing incompatible horizontal-grille donor.",
+            "Tall white multi-door bread box, front over-cab wall and black under-body protection retained."
+          ],
+          "target_ids": [
+            "b9855aa2-1cdd-4d1f-b524-495ec971b626"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 3.51,
+            "border_p95_delta": 4,
+            "corner_patch_spread": 0.62,
+            "background_compliant": true,
+            "subject_bbox": [
+              264,
+              264,
+              1264,
+              768
+            ],
+            "subject_width_ratio": 0.651,
+            "subject_height_ratio": 0.4922,
+            "margins": [
+              0.1719,
+              0.2578,
+              0.1771,
+              0.25
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": null
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1005",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1005-camera-r2.json",
+          "original_sha256": "e2140be0fe16477e27274904ced5a90f9d63bd5cf514052bc8815da9c90edd09"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T17:39:18.282421+00:00",
+          "group_id": "NG-TR1005",
+          "version": "camera-r2",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1005-camera-r2.png",
+            "sha256": "264db5b852820a49096526332ef5cdf887f9007d3156bb9ffe26fcc981a92f1e"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1005-camera-r2.json",
+            "sha256": "3ef81ee31538a3f1788454c8abf1a8da35d044ec56c1a4566b663d5a324fc195"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1005-camera-r2.json",
+            "sha256": "9f466f37af5231892715777c3c26889e00d247d7d92a98a8a514527db8d13eab"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "ZIL-131 short rounded bonnet/guarded lights, split windscreen and exactly three axles match actual model.",
+            "Raised vented pumping enclosure, low locker body and long silver side pipe retained whole."
+          ],
+          "target_ids": [
+            "02d22913-46eb-4573-94dd-5ec66ca74cc4"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 2.42,
+            "border_p95_delta": 3,
+            "corner_patch_spread": 1.05,
+            "background_compliant": true,
+            "subject_bbox": [
+              256,
+              256,
+              1288,
+              768
+            ],
+            "subject_width_ratio": 0.6719,
+            "subject_height_ratio": 0.5,
+            "margins": [
+              0.1667,
+              0.25,
+              0.1615,
+              0.25
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": null
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1006",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1006-camera-r2.json",
+          "original_sha256": "58ae8eb3658db6cf6d7800cd81076e04a573ac81b2333fffeb4ba20f1e55acb9"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T17:39:18.376334+00:00",
+          "group_id": "NG-TR1006",
+          "version": "camera-r2",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1006-camera-r2.png",
+            "sha256": "70f800362cd06baab060ca4f9669c31da69fbc21e3250109a1edf123e069c520"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1006-camera-r2.json",
+            "sha256": "c328006c067df3d3857586b6e744e89eddcf060519e6a5346897f50cd5aa0158"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1006-camera-r2.json",
+            "sha256": "95df5f22e948afa62ff74223a6584c612fe3f85c49ad227a58732162af76a981"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "ZIL-130 late white slotted front, rounded bonnet cab and two axles match source.",
+            "Rounded roof-corner blue refrigerator body, forward projecting vented refrigeration housing and tall louvred side door retained."
+          ],
+          "target_ids": [
+            "2ea97a26-06e9-4d09-827d-fe4dee0e2858"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 2.94,
+            "border_p95_delta": 4,
+            "corner_patch_spread": 0.31,
+            "background_compliant": true,
+            "subject_bbox": [
+              256,
+              240,
+              1280,
+              776
+            ],
+            "subject_width_ratio": 0.6667,
+            "subject_height_ratio": 0.5234,
+            "margins": [
+              0.1667,
+              0.2344,
+              0.1667,
+              0.2422
+            ],
+            "passenger_car_target": "pass",
+            "clipping": "pass",
+            "problems": []
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": null
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1009",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1009-camera-r2.json",
+          "original_sha256": "04513cc3a7cf47808b40491f3e59bbbbe085eeea558cbe9f9a5ed3046e9e8617"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T17:39:18.471062+00:00",
+          "group_id": "NG-TR1009",
+          "version": "camera-r2",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1009-camera-r2.png",
+            "sha256": "7248730c1b9623faf5301951839a20de9c95427394e3695fd5f944ecc8702efc"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1009-camera-r2.json",
+            "sha256": "722edc14f4073c21b0723a459f12ee12419ddd4f3bf873ae5f693b23b7ffff6b"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1009-camera-r2.json",
+            "sha256": "f5c993bf109646a84cf7e90f99437ac735b71090995cc57fb9e9c90fc89cbf48"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "Angular old MAZ-200 cab and exactly two axles match actual model, not rounded older OWN donor.",
+            "Large horizontal gas-turbine assembly with engine section directly behind cab and tapered rear casing retained above low red equipment body."
+          ],
+          "target_ids": [
+            "e7da0fe9-8c3f-4af1-8c3d-5672163ee7f1"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 2.7,
+            "border_p95_delta": 3,
+            "corner_patch_spread": 0.38,
+            "background_compliant": true,
+            "subject_bbox": [
+              248,
+              288,
+              1272,
+              728
+            ],
+            "subject_width_ratio": 0.6667,
+            "subject_height_ratio": 0.4297,
+            "margins": [
+              0.1615,
+              0.2812,
+              0.1719,
+              0.2891
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": null
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1011",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1011-frame-natural-r1.json",
+          "original_sha256": "0e368c4f5bb7be6c2b551ffc4990c055821dbef664badd2cdaa5b4c79f038ab5"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T17:49:28.441847+00:00",
+          "group_id": "NG-TR1011",
+          "version": "frame-natural-r1",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1011-frame-natural-r1.png",
+            "sha256": "5be7f728795cd37b70f15ea73092eb51cada185cd59c989dcecffb9dbf9dd312"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1011-frame-natural-r1.json",
+            "sha256": "fd286dafb3871675fdbfc08860d9630d86362ecd7083125f55a04198628ff5dd"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1011-frame-natural-r1.json",
+            "sha256": "3ed4e6c06be1e1a41163831d1504eca7379040122a72e7c5f2b912f2d746171f"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "ZIL-131 guarded-headlamp cab and three axles match actual source.",
+            "Tall smooth heater enclosure with sloping upper edges, white belt and separate behind-cab boxes retained."
+          ],
+          "target_ids": [
+            "4bff744f-badd-4edc-ab80-6e9f6a56b8a8"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 2.69,
+            "border_p95_delta": 3,
+            "corner_patch_spread": 0.39,
+            "background_compliant": true,
+            "subject_bbox": [
+              232,
+              280,
+              1304,
+              784
+            ],
+            "subject_width_ratio": 0.6979,
+            "subject_height_ratio": 0.4922,
+            "margins": [
+              0.151,
+              0.2734,
+              0.151,
+              0.2344
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": null
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1012",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1012-camera-r2.json",
+          "original_sha256": "e9fb2e2e548e806f82fcbba067695869a85f3c369b20c53c84e1b4a4380347a5"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T18:25:34.399449+00:00",
+          "group_id": "NG-TR1012",
+          "version": "camera-r2",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1012-camera-r2.png",
+            "sha256": "e9b9d0791570adf2790e51e8d12e6fc45ebce234da7754f5450c6cea0c777470"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1012-camera-r2.json",
+            "sha256": "0b196f1564a2b577841c3ac7809d31eebc5953b1316cf1ab2f9a55366a49b4fa"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1012-camera-r2.json",
+            "sha256": "4206786240e013755ffa20b9bd10778f68f67e36169dc426207769f30cde50a5"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "KrAZ-258B1 angular long-bonnet cab and three axles match actual photo.",
+            "Open tractor frame, fifth wheel, guarded radiator and behind-cab spare retained."
+          ],
+          "target_ids": [
+            "1e4115d1-2697-43e0-9103-e98a1dd1c6a1"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 2.06,
+            "border_p95_delta": 3,
+            "corner_patch_spread": 0.4,
+            "background_compliant": true,
+            "subject_bbox": [
+              232,
+              256,
+              1304,
+              760
+            ],
+            "subject_width_ratio": 0.6979,
+            "subject_height_ratio": 0.4922,
+            "margins": [
+              0.151,
+              0.25,
+              0.151,
+              0.2578
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": null
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1013",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1013-frame-natural-r1.json",
+          "original_sha256": "b287fec22449710ff0f65993d61e232c58f2e9a2583b1ccbb52e0c6e1e01000c"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T17:39:18.565019+00:00",
+          "group_id": "NG-TR1013",
+          "version": "frame-natural-r1",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1013-frame-natural-r1.png",
+            "sha256": "5623de359367c76823a2b34e3c89432c5d18550d8a6fadc2eb7bff6d922b9982"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1013-frame-natural-r1.json",
+            "sha256": "6daad372852c03d928ebf830bb50778ae3c40c58ef8424108b118f9f7411d5c2"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1013-frame-natural-r1.json",
+            "sha256": "570f4985e4b1ffeb55b83d55c0aafd54b7ab6997df10503ebbc7388b5dd6ac9d"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "Angular YaAZ-200 cab with vertical-board driver-door detail, split windscreen and separate wing headlamps matches source.",
+            "Two axles and long open grey cargo platform with low solid sideboards, no canvas or unrelated equipment."
+          ],
+          "target_ids": [
+            "9b2f8886-1170-49b2-a6d2-eaf10375abe1"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 2.24,
+            "border_p95_delta": 3,
+            "corner_patch_spread": 0.29,
+            "background_compliant": true,
+            "subject_bbox": [
+              200,
+              312,
+              1336,
+              776
+            ],
+            "subject_width_ratio": 0.7396,
+            "subject_height_ratio": 0.4531,
+            "margins": [
+              0.1302,
+              0.3047,
+              0.1302,
+              0.2422
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": "ROOT individually FULL viewed exact native and actual target photo. Width73.96% is0.96percentagepoints above73% advisory, with balanced13.02% endmargins and complete safe subject. Explicit minor presentation acceptance; naturalheight45.31% retained and no anatomy waiver."
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1014",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1014-equipment-r2.json",
+          "original_sha256": "37e41e1e561f1fb2cbf36eb004180410b34a624c7fe3417ac8afc6c5d81200a9"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T18:25:34.510899+00:00",
+          "group_id": "NG-TR1014",
+          "version": "equipment-r2",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1014-equipment-r2.png",
+            "sha256": "ef19b498b2ced582775dff9c0f1df917fd91d26f041616a54410f58415e58f88"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1014-equipment-r2.json",
+            "sha256": "df76c242bc739ad69d1e155686aa5932d7310c2ba69ce3a23f35510c09cfad00"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1014-equipment-r2.json",
+            "sha256": "3619c1f342f88d83af1e61a6c79ea063e3d6eeb60c7958a0cb7334b7f4fc5628"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "NAMI-012 cab-over two-axle chassis and open cargo platform match actual photo.",
+            "Separate narrow fullheight rear X-braced housing column restored next to upper louvre and lower panel; low roof cap retained."
+          ],
+          "target_ids": [
+            "1183a99d-184e-4eed-a71f-7a4f4b3438a3"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 3.6,
+            "border_p95_delta": 4,
+            "corner_patch_spread": 0.62,
+            "background_compliant": true,
+            "subject_bbox": [
+              224,
+              256,
+              1320,
+              808
+            ],
+            "subject_width_ratio": 0.7135,
+            "subject_height_ratio": 0.5391,
+            "margins": [
+              0.1458,
+              0.25,
+              0.1406,
+              0.2109
+            ],
+            "passenger_car_target": "pass",
+            "clipping": "pass",
+            "problems": []
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": "ROOT individually FULL exact equipment-r2 and PHOTO01 viewed. Missing fullheight rear housing division resolved. Source lower-panel detailing low contrast; forward lower brace retained per bounded ROOT GO, not claimed exact miniature tooling."
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1015",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1015-frame-natural-r1.json",
+          "original_sha256": "7d71eb0c808057b4c1d677ed98200c95a3159e770b665e0e6946de7f573ef230"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T17:49:28.545860+00:00",
+          "group_id": "NG-TR1015",
+          "version": "frame-natural-r1",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1015-frame-natural-r1.png",
+            "sha256": "f126786f14d96990a6514931c000061d46bc326b1019d833edc749c0cf61dc4d"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1015-frame-natural-r1.json",
+            "sha256": "388ec103b625ed2fa23558d2c19a65bc6349d38b4a901c54d9fdb920ffb9f874"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1015-frame-natural-r1.json",
+            "sha256": "0b3d51dac11fdea1411bb3663737654973c7ad2724a94e4bded7f0bd67d0450d"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "Road-going GAZ-3309 square cab, vertical grille and exactly two axles match source.",
+            "High pale-blue canvas cover over light drop-side platform and visible air-intake routing retained; no lifted Sadko chassis substituted."
+          ],
+          "target_ids": [
+            "f2835cc1-c98e-4e7c-8fc0-6221a5f40823"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 1.65,
+            "border_p95_delta": 2,
+            "corner_patch_spread": 0.44,
+            "background_compliant": true,
+            "subject_bbox": [
+              224,
+              280,
+              1296,
+              776
+            ],
+            "subject_width_ratio": 0.6979,
+            "subject_height_ratio": 0.4844,
+            "margins": [
+              0.1458,
+              0.2734,
+              0.1562,
+              0.2422
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": null
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1016",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1016-frame-natural-r1.json",
+          "original_sha256": "72c186175794e5563753ac9c7c754e4590802d35c878f1dc8c79e66ea75de25d"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T17:49:28.638795+00:00",
+          "group_id": "NG-TR1016",
+          "version": "frame-natural-r1",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1016-frame-natural-r1.png",
+            "sha256": "879da14077888638a83dd8abf1973f8410b821c97d20504d70595ee1816049a6"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1016-frame-natural-r1.json",
+            "sha256": "e6e831d162d137f630ac88f2520f129909f58743cb4d031c343d138e712d78c1"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1016-frame-natural-r1.json",
+            "sha256": "987a9c6e79ae5de3d7a192609f0900f174e7986d31a6db1e030cf4071e21461c"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "Angular old MAZ-200 bonnet cab and two axles match actual photo, not rounded incompatible donor.",
+            "Olive horizontal cylindrical fuel tank, tall filling neck, side ladder and behind-cab vertical spare match."
+          ],
+          "target_ids": [
+            "75844466-6a03-4c77-9d8e-f566e0126015"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 1.26,
+            "border_p95_delta": 2,
+            "corner_patch_spread": 0.45,
+            "background_compliant": true,
+            "subject_bbox": [
+              224,
+              256,
+              1312,
+              776
+            ],
+            "subject_width_ratio": 0.7083,
+            "subject_height_ratio": 0.5078,
+            "margins": [
+              0.1458,
+              0.25,
+              0.1458,
+              0.2422
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": null
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1017",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1017-frame-natural-r1.json",
+          "original_sha256": "45fda2d4823035d15b4dae4d28ca521d35ac4ba5206c35579dc3dcf136e0c8e7"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T17:49:28.730701+00:00",
+          "group_id": "NG-TR1017",
+          "version": "frame-natural-r1",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1017-frame-natural-r1.png",
+            "sha256": "3fe633a944e606d04d47142241b2de338fc490979a66c7a59fda97d51439846e"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1017-frame-natural-r1.json",
+            "sha256": "8c16870a59c010eabf3cb16ecbc191a679cf083c4c56d66d41ac5060a30208b7"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1017-frame-natural-r1.json",
+            "sha256": "d54183cb894c9a73a5789d3286088a99127dc9dc023c247bda8379cb4e2f118d"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "ZIL-130 late-grille rounded cab and two axles match source.",
+            "Low yellow airfield equipment body has source-specific deep skirts and large rear wheel cut-out, not generic refrigerator box."
+          ],
+          "target_ids": [
+            "12702238-81c0-4a26-af34-c25e148d2aaf"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 4.01,
+            "border_p95_delta": 5,
+            "corner_patch_spread": 0.46,
+            "background_compliant": true,
+            "subject_bbox": [
+              224,
+              320,
+              1320,
+              768
+            ],
+            "subject_width_ratio": 0.7135,
+            "subject_height_ratio": 0.4375,
+            "margins": [
+              0.1458,
+              0.3125,
+              0.1406,
+              0.25
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": null
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1018",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1018-frame-natural-r1.json",
+          "original_sha256": "561ceac34df6240faf6daf39f7bd59bb2c1b1f0462ff24601c322bdf9b1dd232"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T17:49:28.822280+00:00",
+          "group_id": "NG-TR1018",
+          "version": "frame-natural-r1",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1018-frame-natural-r1.png",
+            "sha256": "dbe6480e43d7f1e9ffb48b1587544e214caf03298bc762a50615dabb4c4ef475"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1018-frame-natural-r1.json",
+            "sha256": "c525bbd3b7b99333f5a38eee4f9d389f250f02c32eed7c7233e5c46eccc60b1c"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1018-frame-natural-r1.json",
+            "sha256": "556b9fb283cac3917d432c54d5da7e3c3c43d785332f1bb4a99f24cf43fa6352"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "UralZIS-355M rounded narrow bonnet cab, split glass and two axles match actual source.",
+            "Horizontal cement tank has two separate top filling hatches, long side walkway/rail and rear support framing as photographed."
+          ],
+          "target_ids": [
+            "49ea7774-b6af-4c43-8db5-80e153a4643b"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 2.62,
+            "border_p95_delta": 3,
+            "corner_patch_spread": 0.48,
+            "background_compliant": true,
+            "subject_bbox": [
+              192,
+              272,
+              1344,
+              776
+            ],
+            "subject_width_ratio": 0.75,
+            "subject_height_ratio": 0.4922,
+            "margins": [
+              0.125,
+              0.2656,
+              0.125,
+              0.2422
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": "ROOT individually FULL viewed exact native and actual photo. Width75.00% is a bounded2.00percentagepoints above73% advisory, with full safe silhouette and endmargins12.50%/12.50%. Explicit minor presentation acceptance, natural truck height retained, no geometry waiver."
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1020",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1020-frame-natural-r1.json",
+          "original_sha256": "6f8a75c621fed86c07950f83fd28bda3bc06028ba94f2ef8c6637710363c83bc"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T17:49:28.917312+00:00",
+          "group_id": "NG-TR1020",
+          "version": "frame-natural-r1",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1020-frame-natural-r1.png",
+            "sha256": "537e764bc81f3ac4b9570e4f17a91535ff6d7131dda3e8bf827a35f5a58a9ffe"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1020-frame-natural-r1.json",
+            "sha256": "5282f65e98ec67323940972c12060090ecdd4376422b4c753880ddfa54dc7f2e"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1020-frame-natural-r1.json",
+            "sha256": "73082f883e8225c984148916caef921bb04c3315db5e75de33fb7814d18cbaf2"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "ZIL-131 guarded-headlamp short bonnet and three axles retained.",
+            "32104 separate tall passenger body retains four side window sections, small high front wall window, visible seats and stepped stripe; no medical KUNG substituted."
+          ],
+          "target_ids": [
+            "462d165c-b2a6-4623-a6fc-e63a189e44cf"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 1.7,
+            "border_p95_delta": 2,
+            "corner_patch_spread": 0.78,
+            "background_compliant": true,
+            "subject_bbox": [
+              248,
+              264,
+              1280,
+              768
+            ],
+            "subject_width_ratio": 0.6719,
+            "subject_height_ratio": 0.4922,
+            "margins": [
+              0.1615,
+              0.2578,
+              0.1667,
+              0.25
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": null
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1022",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1022-frame-natural-r1.json",
+          "original_sha256": "8554a77f0756e6e31617d4ccdedf13e72d426072d6b82d24fbeae234b1b9e095"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T17:49:29.030783+00:00",
+          "group_id": "NG-TR1022",
+          "version": "frame-natural-r1",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1022-frame-natural-r1.png",
+            "sha256": "daca9da2c6e902d3c57c8b8e1a40ac6f2f784035be6640a85f365f85f186f9c7"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1022-frame-natural-r1.json",
+            "sha256": "c382b5bfe41be2632c74e34707e1c3701f7162fdfe2315244e438a719cc45b00"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1022-frame-natural-r1.json",
+            "sha256": "184aa3c614fb040dff1c25a31346483012f61ae4878625c827d9b805108d44e9"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "Angular old 205-family bonnet cab with narrow vertical radiator, separate round headlamps and two axles matches source.",
+            "Fire tanker with long red upper suction tube, silver ladder, raised spotlights, round tank top and side lockers retained."
+          ],
+          "target_ids": [
+            "749341a2-fd3d-4b9e-a119-c116a86d05d4"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 2.1,
+            "border_p95_delta": 3,
+            "corner_patch_spread": 0.49,
+            "background_compliant": true,
+            "subject_bbox": [
+              208,
+              264,
+              1360,
+              792
+            ],
+            "subject_width_ratio": 0.75,
+            "subject_height_ratio": 0.5156,
+            "margins": [
+              0.1354,
+              0.2578,
+              0.1146,
+              0.2266
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": "ROOT individually FULL viewed exact native and actual photo. Width75.00% is a bounded2.00percentagepoints above73% advisory, with full safe silhouette and endmargins13.54%/11.46%. Explicit minor presentation acceptance, natural truck height retained, no geometry waiver."
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1023",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1023-frame-natural-r1.json",
+          "original_sha256": "8de2b9cc2349bf8a55956333f7f4546926f71f77130759c7bbcdf86b1aee4b26"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T17:49:29.169878+00:00",
+          "group_id": "NG-TR1023",
+          "version": "frame-natural-r1",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1023-frame-natural-r1.png",
+            "sha256": "a1986eecf0f9465dfc8418ef24f1ea7e10d45adbc3372ef6949b2161f679cbfa"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1023-frame-natural-r1.json",
+            "sha256": "5a67e787ab25fc03aae33d08cc3db2eb21c8c319084daa4c49811dcd6c00966c"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1023-frame-natural-r1.json",
+            "sha256": "4aee18b1f3f4495f544fa08c7d16c6edacd141e5ca8e64cccc424ff19b416a07"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "Ural-43202 cab, smooth-sided bonnet and three axles match actual target.",
+            "Long high solid-sided open cargo platform has vertical uprights and pressed bands; no open upper stake rails or canvas substituted."
+          ],
+          "target_ids": [
+            "2841f606-0d6f-4c8f-b599-b68d0db51c47"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 2.63,
+            "border_p95_delta": 3,
+            "corner_patch_spread": 0.39,
+            "background_compliant": true,
+            "subject_bbox": [
+              200,
+              304,
+              1336,
+              784
+            ],
+            "subject_width_ratio": 0.7396,
+            "subject_height_ratio": 0.4688,
+            "margins": [
+              0.1302,
+              0.2969,
+              0.1302,
+              0.2344
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": "ROOT individually FULL viewed exact native and actual photo. Width73.96% is a bounded0.96percentagepoints above73% advisory, with full safe silhouette and endmargins13.02%/13.02%. Explicit minor presentation acceptance, natural truck height retained, no geometry waiver."
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1024",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1024-frame-natural-r1.json",
+          "original_sha256": "b8123018fceb55c0ebe4bfec5c86eb4b9e70b9da055e56995c0e87a6c1f70927"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T17:49:29.260427+00:00",
+          "group_id": "NG-TR1024",
+          "version": "frame-natural-r1",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1024-frame-natural-r1.png",
+            "sha256": "119483dcc3fc8beb47be7120b4657ad248132c0523a45152282d03c4b794c3d9"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1024-frame-natural-r1.json",
+            "sha256": "fd6b99ddb65f27d49e17084d68933d09552923d2d0aa81c013d6bfd0e7329cb9"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1024-frame-natural-r1.json",
+            "sha256": "5610d8e073d1f10f7f8442aaf52385db57ddb37ed0a88641960b732994e11aa7"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "Angular long-bonnet KrAZ-257B1 cab, split windscreen and three axles match source.",
+            "Long open low-sided platform, vertical spare behind cab, tandem rear axles and cylindrical forward under-platform tank retained."
+          ],
+          "target_ids": [
+            "bd7081c8-621d-4cc9-b9e9-b89d975eb5a5"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 3.61,
+            "border_p95_delta": 4,
+            "corner_patch_spread": 0.2,
+            "background_compliant": true,
+            "subject_bbox": [
+              208,
+              312,
+              1360,
+              736
+            ],
+            "subject_width_ratio": 0.75,
+            "subject_height_ratio": 0.4141,
+            "margins": [
+              0.1354,
+              0.3047,
+              0.1146,
+              0.2812
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": "ROOT individually FULL viewed exact native and actual photo. Width75.00% is a bounded2.00percentagepoints above73% advisory, with full safe silhouette and endmargins13.54%/11.46%. Explicit minor presentation acceptance, natural truck height retained, no geometry waiver."
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1026",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1026-frame-natural-r1.json",
+          "original_sha256": "3abe700863bdfa236518975f892488d67f0676b18926fc01c0fd66f36f9ceebe"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T17:49:29.352891+00:00",
+          "group_id": "NG-TR1026",
+          "version": "frame-natural-r1",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1026-frame-natural-r1.png",
+            "sha256": "c98d406b3d4379ee5750f461516f1ee83b4dae439cf5424d5182978973a0c3fb"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1026-frame-natural-r1.json",
+            "sha256": "79bc4f930c58f04857560c82a33f7795a65a21bfa1aec5c08a987064cfad6fca"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1026-frame-natural-r1.json",
+            "sha256": "62406d545b5a15e698c141a55605e0f30a0f9b5729aeff83d9225b396128184c"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "GAZ-3307-family angular conventional cab, vertical grille and two axles match source.",
+            "Short low blue SAZ-35072 tipper body with inward lower taper and sloping front shield, distinct from high agricultural 3507, retained."
+          ],
+          "target_ids": [
+            "dc2b7858-2cf8-4e96-840d-5b310a3f3bc6"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 3.0,
+            "border_p95_delta": 4,
+            "corner_patch_spread": 0.27,
+            "background_compliant": true,
+            "subject_bbox": [
+              224,
+              352,
+              1312,
+              792
+            ],
+            "subject_width_ratio": 0.7083,
+            "subject_height_ratio": 0.4297,
+            "margins": [
+              0.1458,
+              0.3438,
+              0.1458,
+              0.2266
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": null
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1027",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1027-frame-natural-r1.json",
+          "original_sha256": "220b49d06709bc64e346f3eaf2d852ca9248b023bf35adcbe49d7dc735091587"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T17:49:29.444316+00:00",
+          "group_id": "NG-TR1027",
+          "version": "frame-natural-r1",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1027-frame-natural-r1.png",
+            "sha256": "88447d7704365357780925c0354585994ffd98f9991e9fec041b0c09fbd4eb01"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1027-frame-natural-r1.json",
+            "sha256": "91275d6b1f9f36df2e40e136a976f5e06010313046e6146ff08a72830c354a73"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1027-frame-natural-r1.json",
+            "sha256": "fa82dfd27f9f230c74a7e75be7fdc9c3328b23f3094c7cc6dbbab1a6a77973b8"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "ZIL-157K narrow radiator, guarded headlamps and three axles match source.",
+            "High hose body retains rounded roof corners, two side windows, front wall window, external driver-side front ladder and upper equipment rails."
+          ],
+          "target_ids": [
+            "97ddc930-3854-4f01-8e8f-aba04d26e5ac"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 2.96,
+            "border_p95_delta": 4,
+            "corner_patch_spread": 0.96,
+            "background_compliant": true,
+            "subject_bbox": [
+              240,
+              200,
+              1320,
+              816
+            ],
+            "subject_width_ratio": 0.7031,
+            "subject_height_ratio": 0.6016,
+            "margins": [
+              0.1562,
+              0.1953,
+              0.1406,
+              0.2031
+            ],
+            "passenger_car_target": "pass",
+            "clipping": "pass",
+            "problems": []
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": null
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1031",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1031-camera-r2.json",
+          "original_sha256": "0e2a45c0001f9d3d103a2c7dc6a42b7ff3841bf33ac8b376a5a14bbbb006e915"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T18:25:34.602521+00:00",
+          "group_id": "NG-TR1031",
+          "version": "camera-r2",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1031-camera-r2.png",
+            "sha256": "acc8aa375d99d957fde958959d05fc7ea7f50c382b900a091c1dc3e22ef71f4c"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1031-camera-r2.json",
+            "sha256": "4e8ffece91af15017b4e93a92907b26dcc790cb798e152634c38b1d08ac94e13"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1031-camera-r2.json",
+            "sha256": "a108943344c2f9e579a1dbff9c673b1bb882a6a980758842d5f20cd4a5cad006"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "Ural-4322 angular cab, three axles and separated passenger module match actual photo.",
+            "Five side windows, roof hatches and forward spotlight retained."
+          ],
+          "target_ids": [
+            "d2d081d6-b7b8-49e9-bb80-7969542c85e8"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 1.1,
+            "border_p95_delta": 2,
+            "corner_patch_spread": 0.64,
+            "background_compliant": true,
+            "subject_bbox": [
+              288,
+              312,
+              1248,
+              728
+            ],
+            "subject_width_ratio": 0.625,
+            "subject_height_ratio": 0.4062,
+            "margins": [
+              0.1875,
+              0.3047,
+              0.1875,
+              0.2891
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": "ROOT FULL exact native and actual PHOTO01 viewed. Select camera-r2 width62.50%, natural height40.62%, complete silhouette and18.75% end margins. Explicit2.50percentagepoint below65% advisory acceptance. r1/r3 remain unselected oversized actual attempts; no fourth camera loop and no geometry waiver."
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1032",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1032-frame-natural-r1.json",
+          "original_sha256": "53d4aaffa3fd8818636a9211ba081743ee8ac4b60c83e805fceb63b44485d629"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T17:49:29.535016+00:00",
+          "group_id": "NG-TR1032",
+          "version": "frame-natural-r1",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1032-frame-natural-r1.png",
+            "sha256": "2517beee1e4e37e36aa88cafb41cb8bf9e7a28625cb0e5d2449ef0a10c9393b7"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1032-frame-natural-r1.json",
+            "sha256": "cbde9714011fbde9a68d731898a34ccd9fc663e1eeff26442a29ac6e19bb323d"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1032-frame-natural-r1.json",
+            "sha256": "e817048b0ff081da8826d42579aca5f5d3402b8b4039eb26213c5f8b355401e6"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "Angular ZIL-4331 cab with horizontal-slot white front and two axles matches photo.",
+            "Tall white refrigerator box with compact forward over-cab unit and left visible-end ventilation matches; optional lettering/grille-slot execution treated as base_vehicle illustrative detail."
+          ],
+          "target_ids": [
+            "618263eb-fc5f-47d5-8a38-999c3606d839"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 2.86,
+            "border_p95_delta": 3,
+            "corner_patch_spread": 0.57,
+            "background_compliant": true,
+            "subject_bbox": [
+              232,
+              264,
+              1296,
+              808
+            ],
+            "subject_width_ratio": 0.6927,
+            "subject_height_ratio": 0.5312,
+            "margins": [
+              0.151,
+              0.2578,
+              0.1562,
+              0.2109
+            ],
+            "passenger_car_target": "pass",
+            "clipping": "pass",
+            "problems": []
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": null
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1033",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1033-frame-natural-r1.json",
+          "original_sha256": "ff776b058ce4889eb2f8243a69b011abefe72e748f2038465d4ec5ac9cc6ede9"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T18:25:34.701608+00:00",
+          "group_id": "NG-TR1033",
+          "version": "frame-natural-r1",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1033-frame-natural-r1.png",
+            "sha256": "db4c9a52ca101d2b51bb6b3f64cfb78f223956389dbc9da0016833ac3c0c62d6"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1033-frame-natural-r1.json",
+            "sha256": "0a28289b2a34cd99d69206e904333938259a8b8744ba5469e39526f2164cea16"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1033-frame-natural-r1.json",
+            "sha256": "fda5e87f4b77dab13cf77d2bafefebe6f981c694b5478d7e093f05eb30eb5350"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "ZIL-5301 short low bonnet, rectangular headlamps and two axles match actual photo.",
+            "Blue two-section flatbed with forward hoop and rear loops retained."
+          ],
+          "target_ids": [
+            "bc231153-c0e7-4d17-9fc5-7cd7ddb7b51e"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 2.67,
+            "border_p95_delta": 3,
+            "corner_patch_spread": 0.32,
+            "background_compliant": true,
+            "subject_bbox": [
+              224,
+              288,
+              1328,
+              792
+            ],
+            "subject_width_ratio": 0.7188,
+            "subject_height_ratio": 0.4922,
+            "margins": [
+              0.1458,
+              0.2812,
+              0.1354,
+              0.2266
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": null
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1034",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1034-camera-r2.json",
+          "original_sha256": "2edb94bbb7a4c38dda4e37110ee239f21bca9d0911aed6fe5840a156da939649"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T18:25:34.791317+00:00",
+          "group_id": "NG-TR1034",
+          "version": "camera-r2",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1034-camera-r2.png",
+            "sha256": "c3d7916139e3cedbd8792ce360811d539e02bf9ea391c7e82019ddcbf14278cf"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1034-camera-r2.json",
+            "sha256": "abbd7177d1f10584082e12df926ccf6221c79fb110ac88dc01c808f973006507"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1034-camera-r2.json",
+            "sha256": "99b8f6a317330e4b972ca1a2c35a0c15d9757544444f7ce1447cb9801b10e6df"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "ZIS-151 narrow bonnet cab and three axles match actual photo.",
+            "High open upper stakes, platform and behind-cab spare retained."
+          ],
+          "target_ids": [
+            "5e3a856c-f6d4-4bd6-912b-48015821f1a5"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 2.11,
+            "border_p95_delta": 3,
+            "corner_patch_spread": 0.44,
+            "background_compliant": true,
+            "subject_bbox": [
+              256,
+              328,
+              1272,
+              736
+            ],
+            "subject_width_ratio": 0.6615,
+            "subject_height_ratio": 0.3984,
+            "margins": [
+              0.1667,
+              0.3203,
+              0.1719,
+              0.2812
+            ],
+            "passenger_car_target": "fail",
+            "clipping": "pass",
+            "problems": [
+              "subject scale has excessive whitespace or exceeds the safe canvas area"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": null
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1035",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1035-camera-r2.json",
+          "original_sha256": "081168411de9fb8e3062636bf896b9c698bc89ca57fcc62e0f3887d2352ce88f"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T18:25:34.884950+00:00",
+          "group_id": "NG-TR1035",
+          "version": "camera-r2",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1035-camera-r2.png",
+            "sha256": "641375904d559e96cc866497515d5d9ee025ab6c1e85237a086cc9721a1dd541"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1035-camera-r2.json",
+            "sha256": "9a2871b8762f55411f4768e064c80b17206828fac9e6c8fbc0652aece902ef26"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1035-camera-r2.json",
+            "sha256": "ca9caaeaa599f650d339c3a9d42162d0dbb7e1f0f175667d62a4e0f0afbee98c"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "PMZ-1 ZIS-11 narrow silver radiator cab and two axles match actual photo.",
+            "Side spare, brown open lockers, upper ladders/pipes and rear hose reel retained."
+          ],
+          "target_ids": [
+            "e5d0f275-0ad5-4649-bee1-2f5933050ca2"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 1.13,
+            "border_p95_delta": 2,
+            "corner_patch_spread": 0.67,
+            "background_compliant": true,
+            "subject_bbox": [
+              280,
+              312,
+              1288,
+              728
+            ],
+            "subject_width_ratio": 0.6562,
+            "subject_height_ratio": 0.4062,
+            "margins": [
+              0.1823,
+              0.3047,
+              0.1615,
+              0.2891
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": null
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1036",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1036-camera-r2.json",
+          "original_sha256": "d8a1e790308971bd32a52c7371137463188a8f50057ea216c420a2bc0bdca29e"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T18:25:34.975655+00:00",
+          "group_id": "NG-TR1036",
+          "version": "camera-r2",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1036-camera-r2.png",
+            "sha256": "781661e6478c4dd8a0d90b2418c274fbb24f5b39d5cf8fa5c573a3336cb125f7"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1036-camera-r2.json",
+            "sha256": "70bf0946bc9757b54bb0e2c767ff0b5d35b664515cb69728f572d828503762fb"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1036-camera-r2.json",
+            "sha256": "2523269e60d5535a0c6c56c9a8cc121a76d6e910d4c280e2de664c36db50d8a6"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "PMZ-2 ZIS-5 cab and two axles match actual photos.",
+            "Two distinct parallel upper pipes confirmed in supplementary PHOTO02; tank, ladder, bench and rear reel retained."
+          ],
+          "target_ids": [
+            "dfccf801-0f16-49f4-b9ac-2d082c72eadf"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 2.47,
+            "border_p95_delta": 3,
+            "corner_patch_spread": 0.51,
+            "background_compliant": true,
+            "subject_bbox": [
+              248,
+              272,
+              1304,
+              768
+            ],
+            "subject_width_ratio": 0.6875,
+            "subject_height_ratio": 0.4844,
+            "margins": [
+              0.1615,
+              0.2656,
+              0.151,
+              0.25
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 2,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": "ROOT FULL native, PHOTO01 and supplementary PHOTO02 viewed. PHOTO02 unequivocally confirms TWO upper parallel tubes. Early remove-one instruction revoked before seal/call; actual r2 conditions both real photos. Old uncertainty preserved in historical QA."
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1037",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1037-frame-natural-r1.json",
+          "original_sha256": "78e2bf9daae11ca3446df49b301f58bc749cafa87bb67187071e1221d8dcad37"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T18:25:35.065862+00:00",
+          "group_id": "NG-TR1037",
+          "version": "frame-natural-r1",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1037-frame-natural-r1.png",
+            "sha256": "195f77b05caa94439e80e055f3f2a97c86cc5c7f9748191f0cbe1a1e49e009c2"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1037-frame-natural-r1.json",
+            "sha256": "2fd7a12e5874472e4e168314d92a8a1eb3af0823a2c72a89f3b81bd7480b8077"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1037-frame-natural-r1.json",
+            "sha256": "e9c29c2aa9a0a454c71d19e94d8735f0568386c8bdbd9d33f964ea9f3bb1a34e"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "ZIL-138 rounded cab and two axles match actual photo.",
+            "Open blue cargo body and large red gas cylinder under forward platform retained."
+          ],
+          "target_ids": [
+            "55ae2950-a068-47d1-86fd-38861dcf7ed3"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 2.03,
+            "border_p95_delta": 3,
+            "corner_patch_spread": 0.52,
+            "background_compliant": true,
+            "subject_bbox": [
+              216,
+              296,
+              1368,
+              768
+            ],
+            "subject_width_ratio": 0.75,
+            "subject_height_ratio": 0.4609,
+            "margins": [
+              0.1406,
+              0.2891,
+              0.1094,
+              0.25
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": "ROOT FULL native and actual sources viewed. Complete silhouette and safe end margins; bounded width above73% advisory accepted: 75.00%, +2.00pp. Front slot execution is illustrative base-vehicle detail."
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1038",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1038-geometry-natural-r1.json",
+          "original_sha256": "58b1310d670b5231f54122a67b813d240a6e050ddc67a8624509ca8ab0b5b6f5"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T18:25:35.155449+00:00",
+          "group_id": "NG-TR1038",
+          "version": "geometry-natural-r1",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1038-geometry-natural-r1.png",
+            "sha256": "18829b1da894ffb0e5e1442c7467aa29794cb3c7fbda7b0a034f7174f0a015fa"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1038-geometry-natural-r1.json",
+            "sha256": "d9e614b07ecd96071520e8b2dc323166a55f1cf65c65a9f4d034a7a3ee26e849"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1038-geometry-natural-r1.json",
+            "sha256": "a25ebb295ce17026e8273232e7d14f0fb8b90c7bab9524ee5518afe57f04536a"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "GAZ-66 narrow central grille, low outer headlamps and two axles match actual photo.",
+            "Three roof markers, side compartment and open upper stake platform retained; incompatible donor spare removed."
+          ],
+          "target_ids": [
+            "53b00a67-6b4a-4f19-a6e0-b018937eb8f8"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 4.5,
+            "border_p95_delta": 5,
+            "corner_patch_spread": 0.96,
+            "background_compliant": true,
+            "subject_bbox": [
+              200,
+              248,
+              1336,
+              808
+            ],
+            "subject_width_ratio": 0.7396,
+            "subject_height_ratio": 0.5469,
+            "margins": [
+              0.1302,
+              0.2422,
+              0.1302,
+              0.2109
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": "ROOT FULL native and actual sources viewed. Complete silhouette and safe end margins; bounded width above73% advisory accepted: 73.96%, +0.96pp."
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1039",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1039-frame-natural-r1.json",
+          "original_sha256": "02723e43d389fa13941f531f29bc3e024af6d93cf3e57dd9189accf0713d6634"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T18:25:35.246500+00:00",
+          "group_id": "NG-TR1039",
+          "version": "frame-natural-r1",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1039-frame-natural-r1.png",
+            "sha256": "8ca96b10ab30a218eb7a4811c984def34dca0790898b19406a8c8ed1ac00f5c8"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1039-frame-natural-r1.json",
+            "sha256": "4781e71b404840539efc981056d0c86171bc0db71a313bdac9a9598b63394828"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1039-frame-natural-r1.json",
+            "sha256": "ae196de97c1b489d1147633b41795f76335dd2aea6b57887808dcc8dc74d46e5"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "KamAZ-54112 sleeper cab, three axles and open tractor frame match actual photos.",
+            "Tall rear intake, silver side tank and fifth wheel retained; pale ring-relief front inserts supported by supplementary PHOTO02, functional lamps remain rectangular in bumper."
+          ],
+          "target_ids": [
+            "24cf4ca7-a556-4183-9f3e-35b9a1cf3dc2"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 3.52,
+            "border_p95_delta": 4,
+            "corner_patch_spread": 0.71,
+            "background_compliant": true,
+            "subject_bbox": [
+              200,
+              208,
+              1328,
+              824
+            ],
+            "subject_width_ratio": 0.7344,
+            "subject_height_ratio": 0.6016,
+            "margins": [
+              0.1302,
+              0.2031,
+              0.1354,
+              0.1953
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": "ROOT FULL native and actual sources viewed. Complete silhouette and safe end margins; bounded width above73% advisory accepted: 73.44%, +0.44pp. Supplementary PHOTO02 supports pale ring-relief blanking inserts. Specular treatment is illustrative material variation, not evidence of added functional optics; no precise material certification."
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1040",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1040-frame-natural-r1.json",
+          "original_sha256": "5eb7d3eb7f6e511077cdf3dda4c73bd8629c7962de17e03da4cac60efaa9cff4"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T18:25:35.337423+00:00",
+          "group_id": "NG-TR1040",
+          "version": "frame-natural-r1",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1040-frame-natural-r1.png",
+            "sha256": "ff7e78e9fe8dc22eedf0224c22da9f125a70421c0afd0cd65e04ae841026d233"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1040-frame-natural-r1.json",
+            "sha256": "eedd026389228dfb8f3ae66566bb8fa75b55e7c2958f08dea3742ab2b3f19649"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1040-frame-natural-r1.json",
+            "sha256": "002b9b785d9b2c1a895040afb14af18f339fd5c1bd751e27b3f5c59a496b5d09"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "ZIL-157 cab, guarded headlamps and three axles match actual photo.",
+            "Arched KUNG roof, two paired side windows, small forward window and medical crosses retained."
+          ],
+          "target_ids": [
+            "c834a3cf-2a16-45e8-9706-f303f6a44ed8"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 1.48,
+            "border_p95_delta": 2,
+            "corner_patch_spread": 0.15,
+            "background_compliant": true,
+            "subject_bbox": [
+              216,
+              208,
+              1296,
+              800
+            ],
+            "subject_width_ratio": 0.7031,
+            "subject_height_ratio": 0.5781,
+            "margins": [
+              0.1406,
+              0.2031,
+              0.1562,
+              0.2188
+            ],
+            "passenger_car_target": "pass",
+            "clipping": "pass",
+            "problems": []
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": null
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1041",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1041-frame-natural-r1.json",
+          "original_sha256": "d3648e595f621f462629482e5b560e953e7609df3760b4a1a69a4d2221283998"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T18:25:35.433705+00:00",
+          "group_id": "NG-TR1041",
+          "version": "frame-natural-r1",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1041-frame-natural-r1.png",
+            "sha256": "fdfaabfbf86a9cf799fb12f816a33bcc959623205900670439e1a509f5d88713"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1041-frame-natural-r1.json",
+            "sha256": "18e5f7cb81827cd6e7bbc335beb2c0dd212be0ef94d3e61107572dd8b9723cbc"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1041-frame-natural-r1.json",
+            "sha256": "7e9ca8b1f794bfda0fb5d81021abe560cf4572e47325d4339fac3c18ccfddf3a"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "Ural-375D cab, vented bonnet and three axles match actual photo.",
+            "Upper stake extension has open spaces, distinct from solid Ural-43202 platform."
+          ],
+          "target_ids": [
+            "7ab610e2-9281-4d4b-9692-943d6b2c78a1"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 3.41,
+            "border_p95_delta": 4,
+            "corner_patch_spread": 0.34,
+            "background_compliant": true,
+            "subject_bbox": [
+              232,
+              288,
+              1312,
+              776
+            ],
+            "subject_width_ratio": 0.7031,
+            "subject_height_ratio": 0.4766,
+            "margins": [
+              0.151,
+              0.2812,
+              0.1458,
+              0.2422
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": null
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1042",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1042-frame-natural-r1.json",
+          "original_sha256": "52ebb1ed95e53896e97677cc6f4610e718500b7bd6e3d06e65d6588fbaf54e47"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T18:25:35.526156+00:00",
+          "group_id": "NG-TR1042",
+          "version": "frame-natural-r1",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1042-frame-natural-r1.png",
+            "sha256": "695170b207c2d9b438a43a17d37561c05e10debd2cb3c6f202b0e617fd878d27"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1042-frame-natural-r1.json",
+            "sha256": "094d44f2fe258c199ef85348bbc5031d320a7beaf458288463e28e1f94c94592"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1042-frame-natural-r1.json",
+            "sha256": "0f7dab24856ea8f7073ba4083b6778653443639870289a4d53bc11acff1c53e3"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "GAZ-53 early vertical white grille, rounded cab and two axles match actual photo.",
+            "High agricultural SAZ-3507 body retains horizontal ribs and end locks."
+          ],
+          "target_ids": [
+            "a2b3577d-7eab-47c2-9bf5-3471df660a60"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 3.56,
+            "border_p95_delta": 4,
+            "corner_patch_spread": 0.55,
+            "background_compliant": true,
+            "subject_bbox": [
+              216,
+              296,
+              1320,
+              776
+            ],
+            "subject_width_ratio": 0.7188,
+            "subject_height_ratio": 0.4688,
+            "margins": [
+              0.1406,
+              0.2891,
+              0.1406,
+              0.2422
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": null
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1043",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1043-frame-natural-r1.json",
+          "original_sha256": "ce301cbb52735e4e0c32e78fadb6baaa8da449bc53b656a68bee67a24e0cbcb9"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T18:25:35.616342+00:00",
+          "group_id": "NG-TR1043",
+          "version": "frame-natural-r1",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1043-frame-natural-r1.png",
+            "sha256": "0b242ac0001f0890ceb2d259749ea80074a066a51fa263ed7b23e5a8ebc0a506"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1043-frame-natural-r1.json",
+            "sha256": "7fd59c3ba12fbd455cbe95b096ee8497b5b6e04da0dc44c4f0fcdb3e6c072b08"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1043-frame-natural-r1.json",
+            "sha256": "6573ef14a406cb5dc418b509d8b7ecae7a9e1b43d30f1e2eada35e01efa169de"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "MAZ-5432 sleeper cab, two axles and rectangular bumper lights match actual photo.",
+            "Large mandatory roof spoiler, black visor and exposed fifth wheel retained."
+          ],
+          "target_ids": [
+            "dcc9738f-32db-4786-910e-5e54214b64a9"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 4.07,
+            "border_p95_delta": 5,
+            "corner_patch_spread": 0.24,
+            "background_compliant": true,
+            "subject_bbox": [
+              280,
+              152,
+              1296,
+              864
+            ],
+            "subject_width_ratio": 0.6615,
+            "subject_height_ratio": 0.6953,
+            "margins": [
+              0.1823,
+              0.1484,
+              0.1562,
+              0.1562
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": null
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1044",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1044-detail-r2.json",
+          "original_sha256": "ea8d1c2837ee204dce1c6563aa12c15816177c7b4b0a02df38fe441b7fad2bad"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T18:25:35.707705+00:00",
+          "group_id": "NG-TR1044",
+          "version": "detail-r2",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1044-detail-r2.png",
+            "sha256": "c5adfc30641af8671cc8f6356e396641616834c9c80293c1002cc3c3eb792688"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1044-detail-r2.json",
+            "sha256": "793c6d6b5b1f8d32fbbcc008f5bc8ccc2dd59b5b589bfde4a40fcb45d149bd20"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1044-detail-r2.json",
+            "sha256": "e0997877e59204d6edb2f74f0e80e812183a2f0b39559e786c812f2379d92399"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "AP-3 ZIL-130 powder-fire body and two axles match actual photo.",
+            "Powder tank, over-cab monitor and two blue roof beacons retained; incorrect town lettering removed, red10 retained."
+          ],
+          "target_ids": [
+            "77906e9f-86eb-4642-8d32-a3a91388adac"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 2.24,
+            "border_p95_delta": 3,
+            "corner_patch_spread": 0.4,
+            "background_compliant": true,
+            "subject_bbox": [
+              232,
+              216,
+              1280,
+              816
+            ],
+            "subject_width_ratio": 0.6823,
+            "subject_height_ratio": 0.5859,
+            "margins": [
+              0.151,
+              0.2109,
+              0.1667,
+              0.2031
+            ],
+            "passenger_car_target": "pass",
+            "clipping": "pass",
+            "problems": []
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": null
+        }
+      },
+      "superseding_factual_correction_addenda": [],
+      "effective_identity": null
+    },
+    {
+      "asset_group_id": "NG-TR1045",
+      "original_ROOT_adoption": {
+        "source": {
+          "path": "TASK/root-adoptions/NG-TR1045-frame-natural-r1.json",
+          "original_sha256": "721eeaf4bde707d53a1359d79d72eac026e4960308b44e7b7b53795a90d41820"
+        },
+        "record": {
+          "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+          "at_utc": "2026-12-01T18:25:35.797716+00:00",
+          "group_id": "NG-TR1045",
+          "version": "frame-natural-r1",
+          "native": {
+            "path": "TASK/generation/masters/NG-TR1045-frame-natural-r1.png",
+            "sha256": "9d757a92f6c30cacdf2dd368b99bf4f015c8e92ac337eee882da72ea104deaea"
+          },
+          "receipt": {
+            "path": "TASK/generation/receipts/NG-TR1045-frame-natural-r1.json",
+            "sha256": "b33405db6c7aaeff20ee21944351371e4a7842038586fbd27a23b766f4430323"
+          },
+          "independent_FULL_QA": {
+            "path": "TASK/generation/independent-QA/NG-TR1045-frame-natural-r1.json",
+            "sha256": "ee1e84c3ba23438a11919c26a41a876ab7eba1c478fa941691153dfebb5145a8"
+          },
+          "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+          "manual_identity_matches": [
+            "ZIL-131 chassis with three axles and PSG-160 assembly matches actual photo.",
+            "Large external driver-side cabinet with lower recess and remaining boarded/canvas cargo body retained."
+          ],
+          "target_ids": [
+            "c98b37f3-1159-4ff3-bc22-e61a60f457b7"
+          ],
+          "canonical_metrics": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 3.25,
+            "border_p95_delta": 4,
+            "corner_patch_spread": 0.55,
+            "background_compliant": true,
+            "subject_bbox": [
+              248,
+              256,
+              1288,
+              776
+            ],
+            "subject_width_ratio": 0.6771,
+            "subject_height_ratio": 0.5078,
+            "margins": [
+              0.1615,
+              0.25,
+              0.1615,
+              0.2422
+            ],
+            "passenger_car_target": "review",
+            "clipping": "pass",
+            "problems": [
+              "subject framing is outside the ordinary passenger-car calibration band"
+            ]
+          },
+          "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+          "actual_source_photos_dispatched": 1,
+          "publication_authorized": true,
+          "independent_blockers_at_review": [],
+          "ROOT_manual_review_resolution": null
+        }
+      },
+      "superseding_factual_correction_addenda": [
+        {
+          "source": {
+            "path": "TASK/root-adoptions/NG-TR1045-factual-prose-correction-addendum.json",
+            "original_sha256": "42ad4269a9941f1d9bf6f05942392172ddde252f18ac0d7540a776aa3218e609"
+          },
+          "record": {
+            "schema": "ROOT_FACTUAL_PROSE_CORRECTION_ADDENDUM_V1",
+            "original_root_adoption": {
+              "path": "TASK/root-adoptions/NG-TR1045-frame-natural-r1.json",
+              "sha256": "721eeaf4bde707d53a1359d79d72eac026e4960308b44e7b7b53795a90d41820"
+            },
+            "selected_native_sha256": "9d757a92f6c30cacdf2dd368b99bf4f015c8e92ac337eee882da72ea104deaea",
+            "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+            "correction": "The first manual_identity_matches sentence in original adoption erroneously says ZIL-131,3axles. Correct factual identity is PSG-160 ZIL-130 late-front rounded single cab with exactly TWO axles, as actual PHOTO01, native and independent QA all show. Equipment is a mobile fuel pumping station, not welding equipment. No image, card metadata, source or generation prompt changed.",
+            "actual_source": {
+              "path": "TASK/source-research/photos/NG-TR1045-PHOTO01.jpg",
+              "sha256": "3e76ffdd0cd792096fa47dd17777806c90a1318069e4b50f15183356d1e6b457"
+            }
+          }
+        }
+      ],
+      "effective_identity": "PSG-160 fuel transfer station on late-front ZIL-130, exactly TWO axles; original adoption sentence ZIL-131/three axles is superseded by the pinned addendum."
+    }
+  ],
+  "additional_target_adoptions": [
+    {
+      "source": {
+        "path": "TASK/root-additional-adoptions/3f5b4c23-63b9-4108-a0c2-89d0c36ac322.json",
+        "original_sha256": "899a95cfb661ee3e3261b9453c1c0473a0dde5eddbd8fc6bd0050ae2a2f54cf3"
+      },
+      "record": {
+        "schema": "ROOT_ADDITIONAL_BINDING_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T18:38:01.888652+00:00",
+        "group_id": "NG-IMG-1003",
+        "item_id": "3f5b4c23-63b9-4108-a0c2-89d0c36ac322",
+        "original_root_adoption": {
+          "path": "TASK/root-adoptions/NG-IMG-1003-reuse-v1.json",
+          "sha256": "b1dfd4bd167ce72b570f96bd18c3af0018afdff67f0826df0427090f26c0feda"
+        },
+        "selected_native_sha256": "6fbffe537fc6aff7c80aacb57ff3dbe343b94d01cc3f303d2bf081528dae7dda",
+        "publication_authorized": true,
+        "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+        "independent_compatibility": {
+          "path": "TASK/cross-reuse-review/independent-strong11/3f5b4c23-63b9-4108-a0c2-89d0c36ac322.json",
+          "sha256": "af11eb967e3252b492e12221103d993e78e68724f47df5eaff5670ca6a038236"
+        },
+        "actual_before_detail": {
+          "path": "TASK/cross-reuse-review/actual-before-extra21-RU-EN.json",
+          "sha256": "87653058267105c2db1ee7e052cd76895efb9e66b442db5e8fc25d830249a1bf"
+        },
+        "proposal": {
+          "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+          "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+        },
+        "ROOT_factual_comparison": "FULL actual counterpart has late ZIL130 cab/front panel, two axles, short curved U-section dump bowl and over-cab front spill guard. Same main configuration as unchanged selected native; ordinary colour differs only.",
+        "limits": "Base vehicle illustration: ordinary colour, livery, small trim and miniature tooling may differ; no opposite-side or exactcasting identity claim."
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/root-additional-adoptions/f41dcc01-cf65-4894-a524-d4275fdfafc8.json",
+        "original_sha256": "975383b71d9fe48796f4022db82552fb86368d967b71b25aa8bc47da98280e2a"
+      },
+      "record": {
+        "schema": "ROOT_ADDITIONAL_BINDING_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T18:38:01.890172+00:00",
+        "group_id": "NG-IMG-1003",
+        "item_id": "f41dcc01-cf65-4894-a524-d4275fdfafc8",
+        "original_root_adoption": {
+          "path": "TASK/root-adoptions/NG-IMG-1003-reuse-v1.json",
+          "sha256": "b1dfd4bd167ce72b570f96bd18c3af0018afdff67f0826df0427090f26c0feda"
+        },
+        "selected_native_sha256": "6fbffe537fc6aff7c80aacb57ff3dbe343b94d01cc3f303d2bf081528dae7dda",
+        "publication_authorized": true,
+        "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+        "independent_compatibility": {
+          "path": "TASK/cross-reuse-review/independent-strong11/f41dcc01-cf65-4894-a524-d4275fdfafc8.json",
+          "sha256": "36bb4eae70cc9df38fa55ad8f54447b06e7133147b8ca1fc98cbf07a8655761e"
+        },
+        "actual_before_detail": {
+          "path": "TASK/cross-reuse-review/actual-before-extra21-RU-EN.json",
+          "sha256": "87653058267105c2db1ee7e052cd76895efb9e66b442db5e8fc25d830249a1bf"
+        },
+        "proposal": {
+          "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+          "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+        },
+        "ROOT_factual_comparison": "FULL actual counterpart has late ZIL130 cab/front panel, two axles, short curved U-section dump bowl and over-cab front spill guard. Same main configuration as unchanged selected native; ordinary colour differs only.",
+        "limits": "Base vehicle illustration: ordinary colour, livery, small trim and miniature tooling may differ; no opposite-side or exactcasting identity claim."
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/root-additional-adoptions/6eb463b7-ede1-4c27-8715-445550b72e50.json",
+        "original_sha256": "4dcf9d16f56aca8f9a56dbd869a596e76742880748ed9d9f4b350c0611bee837"
+      },
+      "record": {
+        "schema": "ROOT_ADDITIONAL_BINDING_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T18:38:01.891173+00:00",
+        "group_id": "NG-TR1006",
+        "item_id": "6eb463b7-ede1-4c27-8715-445550b72e50",
+        "original_root_adoption": {
+          "path": "TASK/root-adoptions/NG-TR1006-camera-r2.json",
+          "sha256": "58ae8eb3658db6cf6d7800cd81076e04a573ac81b2333fffeb4ba20f1e55acb9"
+        },
+        "selected_native_sha256": "70f800362cd06baab060ca4f9669c31da69fbc21e3250109a1edf123e069c520",
+        "publication_authorized": true,
+        "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+        "independent_compatibility": {
+          "path": "TASK/cross-reuse-review/independent-strong11/6eb463b7-ede1-4c27-8715-445550b72e50.json",
+          "sha256": "24977391c96978d2fe51b232153a0db696fdd6401deda6d5d6a6817e9b683da5"
+        },
+        "actual_before_detail": {
+          "path": "TASK/cross-reuse-review/actual-before-extra21-RU-EN.json",
+          "sha256": "87653058267105c2db1ee7e052cd76895efb9e66b442db5e8fc25d830249a1bf"
+        },
+        "proposal": {
+          "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+          "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+        },
+        "ROOT_factual_comparison": "FULL actual counterpart has ZIL130 cab, two axles, distinct rounded-top LuMZ refrigerator body, high forward refrigeration housing with front vent and tall louvred side door. Main equipment geometry agrees; silver/blue body colour waived.",
+        "limits": "Base vehicle illustration: ordinary colour, livery, small trim and miniature tooling may differ; no opposite-side or exactcasting identity claim."
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/root-additional-adoptions/4c8bd042-8134-4ba3-b931-dc8a74bc37a9.json",
+        "original_sha256": "9139e46998fff89c8be1e0e2550c0bb68500ecb437488317aa43ef002e8982ce"
+      },
+      "record": {
+        "schema": "ROOT_ADDITIONAL_BINDING_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T18:38:01.891996+00:00",
+        "group_id": "NG-TR1013",
+        "item_id": "4c8bd042-8134-4ba3-b931-dc8a74bc37a9",
+        "original_root_adoption": {
+          "path": "TASK/root-adoptions/NG-TR1013-frame-natural-r1.json",
+          "sha256": "b287fec22449710ff0f65993d61e232c58f2e9a2583b1ccbb52e0c6e1e01000c"
+        },
+        "selected_native_sha256": "5623de359367c76823a2b34e3c89432c5d18550d8a6fadc2eb7bff6d922b9982",
+        "publication_authorized": true,
+        "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+        "independent_compatibility": {
+          "path": "TASK/cross-reuse-review/independent-strong11/4c8bd042-8134-4ba3-b931-dc8a74bc37a9.json",
+          "sha256": "614bf2a2e6ee4e6c9a9159648d01200049681cee438436d071e5625b393b0549"
+        },
+        "actual_before_detail": {
+          "path": "TASK/cross-reuse-review/actual-before-extra21-RU-EN.json",
+          "sha256": "87653058267105c2db1ee7e052cd76895efb9e66b442db5e8fc25d830249a1bf"
+        },
+        "proposal": {
+          "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+          "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+        },
+        "ROOT_factual_comparison": "FULL actual counterpart has angular flat-panel/boarded-door YaAZ200 cab, divided windscreen, narrow radiator with hood ornament, two axles and long low open sideboard platform. No rounded MAZ cab substitution.",
+        "limits": "Base vehicle illustration: ordinary colour, livery, small trim and miniature tooling may differ; no opposite-side or exactcasting identity claim."
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/root-additional-adoptions/52680293-dc78-4ea7-b8ec-09e070fd9edd.json",
+        "original_sha256": "8805141496406477d4afeaa60376ebe2b326b1d144624a659c806f66e37e2454"
+      },
+      "record": {
+        "schema": "ROOT_ADDITIONAL_BINDING_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T18:38:01.892752+00:00",
+        "group_id": "NG-TR1013",
+        "item_id": "52680293-dc78-4ea7-b8ec-09e070fd9edd",
+        "original_root_adoption": {
+          "path": "TASK/root-adoptions/NG-TR1013-frame-natural-r1.json",
+          "sha256": "b287fec22449710ff0f65993d61e232c58f2e9a2583b1ccbb52e0c6e1e01000c"
+        },
+        "selected_native_sha256": "5623de359367c76823a2b34e3c89432c5d18550d8a6fadc2eb7bff6d922b9982",
+        "publication_authorized": true,
+        "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+        "independent_compatibility": {
+          "path": "TASK/cross-reuse-review/independent-strong11/52680293-dc78-4ea7-b8ec-09e070fd9edd.json",
+          "sha256": "0bd84fd80d709f3143ca6adfaa94b2dcae4effd69cace5ab2a834264c747830b"
+        },
+        "actual_before_detail": {
+          "path": "TASK/cross-reuse-review/actual-before-extra21-RU-EN.json",
+          "sha256": "87653058267105c2db1ee7e052cd76895efb9e66b442db5e8fc25d830249a1bf"
+        },
+        "proposal": {
+          "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+          "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+        },
+        "ROOT_factual_comparison": "FULL actual counterpart has angular flat-panel/boarded-door YaAZ200 cab, divided windscreen, narrow radiator with hood ornament, two axles and long low open sideboard platform. No rounded MAZ cab substitution.",
+        "limits": "Base vehicle illustration: ordinary colour, livery, small trim and miniature tooling may differ; no opposite-side or exactcasting identity claim."
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/root-additional-adoptions/adc3af00-de8a-42bb-9363-c6237f39c17f.json",
+        "original_sha256": "593b5f4c89d18a354d03ab8ccda93244c4886278fb9f17bbc90ddede494b296f"
+      },
+      "record": {
+        "schema": "ROOT_ADDITIONAL_BINDING_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T18:38:01.893468+00:00",
+        "group_id": "NG-TR1013",
+        "item_id": "adc3af00-de8a-42bb-9363-c6237f39c17f",
+        "original_root_adoption": {
+          "path": "TASK/root-adoptions/NG-TR1013-frame-natural-r1.json",
+          "sha256": "b287fec22449710ff0f65993d61e232c58f2e9a2583b1ccbb52e0c6e1e01000c"
+        },
+        "selected_native_sha256": "5623de359367c76823a2b34e3c89432c5d18550d8a6fadc2eb7bff6d922b9982",
+        "publication_authorized": true,
+        "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+        "independent_compatibility": {
+          "path": "TASK/cross-reuse-review/independent-strong11/adc3af00-de8a-42bb-9363-c6237f39c17f.json",
+          "sha256": "12ee13b43055782f4ef9624309ff4d4a52470774d70a26941664fa7e31c210a2"
+        },
+        "actual_before_detail": {
+          "path": "TASK/cross-reuse-review/actual-before-extra21-RU-EN.json",
+          "sha256": "87653058267105c2db1ee7e052cd76895efb9e66b442db5e8fc25d830249a1bf"
+        },
+        "proposal": {
+          "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+          "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+        },
+        "ROOT_factual_comparison": "FULL actual counterpart has angular flat-panel/boarded-door YaAZ200 cab, divided windscreen, narrow radiator with hood ornament, two axles and long low open sideboard platform. No rounded MAZ cab substitution.",
+        "limits": "Base vehicle illustration: ordinary colour, livery, small trim and miniature tooling may differ; no opposite-side or exactcasting identity claim."
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/root-additional-adoptions/aca2d2a2-3a7c-4d2e-b051-d8e9323616b6.json",
+        "original_sha256": "cc6fdc8c7b13a6e8c999001ad84caafaae2a1ea4359a6b98a1af4812cb8d3000"
+      },
+      "record": {
+        "schema": "ROOT_ADDITIONAL_BINDING_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T18:38:01.894671+00:00",
+        "group_id": "NG-TR1015",
+        "item_id": "aca2d2a2-3a7c-4d2e-b051-d8e9323616b6",
+        "original_root_adoption": {
+          "path": "TASK/root-adoptions/NG-TR1015-frame-natural-r1.json",
+          "sha256": "7d71eb0c808057b4c1d677ed98200c95a3159e770b665e0e6946de7f573ef230"
+        },
+        "selected_native_sha256": "f126786f14d96990a6514931c000061d46bc326b1019d833edc749c0cf61dc4d",
+        "publication_authorized": true,
+        "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+        "independent_compatibility": {
+          "path": "TASK/cross-reuse-review/independent-strong11/aca2d2a2-3a7c-4d2e-b051-d8e9323616b6.json",
+          "sha256": "7e93a413f0952d325cfa9a317dec1a68ca87a6d9e01de3a8624a0f19a179aff9"
+        },
+        "actual_before_detail": {
+          "path": "TASK/cross-reuse-review/actual-before-extra21-RU-EN.json",
+          "sha256": "87653058267105c2db1ee7e052cd76895efb9e66b442db5e8fc25d830249a1bf"
+        },
+        "proposal": {
+          "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+          "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+        },
+        "ROOT_factual_comparison": "FULL actual counterpart has GAZ3309 angular road cab, vertical grille, visible bonnet-side intake, exactly two road axles and complete high canvas over sideboard platform. White/olive cab and cover colour do not change geometry.",
+        "limits": "Base vehicle illustration: ordinary colour, livery, small trim and miniature tooling may differ; no opposite-side or exactcasting identity claim."
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/root-additional-adoptions/e4288959-da92-4554-9069-eaaa75cb7ec3.json",
+        "original_sha256": "18a2bcd0233283bf0b44c164b6bffaa0d21769f457a58fa6b92c36e2e36fad8a"
+      },
+      "record": {
+        "schema": "ROOT_ADDITIONAL_BINDING_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T18:38:01.895676+00:00",
+        "group_id": "NG-TR1015",
+        "item_id": "e4288959-da92-4554-9069-eaaa75cb7ec3",
+        "original_root_adoption": {
+          "path": "TASK/root-adoptions/NG-TR1015-frame-natural-r1.json",
+          "sha256": "7d71eb0c808057b4c1d677ed98200c95a3159e770b665e0e6946de7f573ef230"
+        },
+        "selected_native_sha256": "f126786f14d96990a6514931c000061d46bc326b1019d833edc749c0cf61dc4d",
+        "publication_authorized": true,
+        "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+        "independent_compatibility": {
+          "path": "TASK/cross-reuse-review/independent-strong11/e4288959-da92-4554-9069-eaaa75cb7ec3.json",
+          "sha256": "51728b781705d3da7981fe406b0c61e35a99735043134fe8a9136aa7055d323a"
+        },
+        "actual_before_detail": {
+          "path": "TASK/cross-reuse-review/actual-before-extra21-RU-EN.json",
+          "sha256": "87653058267105c2db1ee7e052cd76895efb9e66b442db5e8fc25d830249a1bf"
+        },
+        "proposal": {
+          "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+          "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+        },
+        "ROOT_factual_comparison": "FULL actual counterpart has GAZ3309 angular road cab, vertical grille, visible bonnet-side intake, exactly two road axles and complete high canvas over sideboard platform. White/olive cab and cover colour do not change geometry.",
+        "limits": "Base vehicle illustration: ordinary colour, livery, small trim and miniature tooling may differ; no opposite-side or exactcasting identity claim."
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/root-additional-adoptions/49f23779-1382-4410-8de9-24bb4d2ea3b9.json",
+        "original_sha256": "e2e5ddd2c9bdce6d000fb698d34b998019184e59650b56a62202a7196b7e7c48"
+      },
+      "record": {
+        "schema": "ROOT_ADDITIONAL_BINDING_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T18:38:01.897151+00:00",
+        "group_id": "NG-TR1022",
+        "item_id": "49f23779-1382-4410-8de9-24bb4d2ea3b9",
+        "original_root_adoption": {
+          "path": "TASK/root-adoptions/NG-TR1022-frame-natural-r1.json",
+          "sha256": "8554a77f0756e6e31617d4ccdedf13e72d426072d6b82d24fbeae234b1b9e095"
+        },
+        "selected_native_sha256": "daca9da2c6e902d3c57c8b8e1a40ac6f2f784035be6640a85f365f85f186f9c7",
+        "publication_authorized": true,
+        "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+        "independent_compatibility": {
+          "path": "TASK/cross-reuse-review/independent-remaining10/49f23779-1382-4410-8de9-24bb4d2ea3b9.json",
+          "sha256": "108ae2a8d567ed17204dad027e64834609f0510df08fea1ce62c98e77823855f"
+        },
+        "actual_before_detail": {
+          "path": "TASK/cross-reuse-review/actual-before-extra21-RU-EN.json",
+          "sha256": "87653058267105c2db1ee7e052cd76895efb9e66b442db5e8fc25d830249a1bf"
+        },
+        "proposal": {
+          "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+          "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+        },
+        "ROOT_factual_comparison": "Same GAZ63 bonnet cab and two off-road axles; long rounded ATs-30(205)TsA tank, low side lockers around rear wheel, paired rear tall doors, large red longitudinal roof hose, roof ladder, two searchlights and ball fitting. White door/stripe and red ball versus black are finish differences.",
+        "limits": "Base vehicle illustration: ordinary colour, livery, small trim and miniature tooling may differ; no opposite-side or exactcasting identity claim."
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/root-additional-adoptions/e6ad6029-9dc6-42e7-b914-c0f4ceee3207.json",
+        "original_sha256": "37d62859ac163340be980f451940ee019850d945431ea0fb8d0542775d8824a6"
+      },
+      "record": {
+        "schema": "ROOT_ADDITIONAL_BINDING_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T18:38:01.898133+00:00",
+        "group_id": "NG-TR1022",
+        "item_id": "e6ad6029-9dc6-42e7-b914-c0f4ceee3207",
+        "original_root_adoption": {
+          "path": "TASK/root-adoptions/NG-TR1022-frame-natural-r1.json",
+          "sha256": "8554a77f0756e6e31617d4ccdedf13e72d426072d6b82d24fbeae234b1b9e095"
+        },
+        "selected_native_sha256": "daca9da2c6e902d3c57c8b8e1a40ac6f2f784035be6640a85f365f85f186f9c7",
+        "publication_authorized": true,
+        "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+        "independent_compatibility": {
+          "path": "TASK/cross-reuse-review/independent-remaining10/e6ad6029-9dc6-42e7-b914-c0f4ceee3207.json",
+          "sha256": "b65873ed7b1437085ce843804e36af911ae4b65f20dc7c542141c31debead3fc"
+        },
+        "actual_before_detail": {
+          "path": "TASK/cross-reuse-review/actual-before-extra21-RU-EN.json",
+          "sha256": "87653058267105c2db1ee7e052cd76895efb9e66b442db5e8fc25d830249a1bf"
+        },
+        "proposal": {
+          "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+          "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+        },
+        "ROOT_factual_comparison": "Same GAZ63 bonnet cab and two off-road axles; long rounded ATs-30(205)TsA tank, low side lockers around rear wheel, paired rear tall doors, large red longitudinal roof hose, roof ladder, two searchlights and ball fitting. Main apparatus layout agrees.",
+        "limits": "Base vehicle illustration: ordinary colour, livery, small trim and miniature tooling may differ; no opposite-side or exactcasting identity claim."
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/root-additional-adoptions/294e7984-3b19-478d-a83e-ee1ebe15c220.json",
+        "original_sha256": "5b1a341536d0cdd42211c54768c1adae20c24c8f4a1481a12e328b03e1d96ad0"
+      },
+      "record": {
+        "schema": "ROOT_ADDITIONAL_BINDING_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T18:38:01.898835+00:00",
+        "group_id": "NG-TR1024",
+        "item_id": "294e7984-3b19-478d-a83e-ee1ebe15c220",
+        "original_root_adoption": {
+          "path": "TASK/root-adoptions/NG-TR1024-frame-natural-r1.json",
+          "sha256": "b8123018fceb55c0ebe4bfec5c86eb4b9e70b9da055e56995c0e87a6c1f70927"
+        },
+        "selected_native_sha256": "119483dcc3fc8beb47be7120b4657ad248132c0523a45152282d03c4b794c3d9",
+        "publication_authorized": true,
+        "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+        "independent_compatibility": {
+          "path": "TASK/cross-reuse-review/independent-strong11/294e7984-3b19-478d-a83e-ee1ebe15c220.json",
+          "sha256": "c237b028c400a988212f1d60d6e0ff2b60fec34167afd0a1aa11daea21e03ca8"
+        },
+        "actual_before_detail": {
+          "path": "TASK/cross-reuse-review/actual-before-extra21-RU-EN.json",
+          "sha256": "87653058267105c2db1ee7e052cd76895efb9e66b442db5e8fc25d830249a1bf"
+        },
+        "proposal": {
+          "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+          "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+        },
+        "ROOT_factual_comparison": "FULL actual counterpart has angular KrAZ257B1 cab/long vented bonnet, split windscreen, three axles, long open low-sided platform, vertical spare behind cab and cylindrical side tank. No short tractor or round-cab substitution.",
+        "limits": "Base vehicle illustration: ordinary colour, livery, small trim and miniature tooling may differ; no opposite-side or exactcasting identity claim."
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/root-additional-adoptions/b1de7688-ebfb-424f-90fd-8b5f977e3642.json",
+        "original_sha256": "4a848103b252a4997e23cef1554f67a9739309d5370b9bb6e65fb80e0d1859cc"
+      },
+      "record": {
+        "schema": "ROOT_ADDITIONAL_BINDING_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T18:38:01.899572+00:00",
+        "group_id": "NG-TR1024",
+        "item_id": "b1de7688-ebfb-424f-90fd-8b5f977e3642",
+        "original_root_adoption": {
+          "path": "TASK/root-adoptions/NG-TR1024-frame-natural-r1.json",
+          "sha256": "b8123018fceb55c0ebe4bfec5c86eb4b9e70b9da055e56995c0e87a6c1f70927"
+        },
+        "selected_native_sha256": "119483dcc3fc8beb47be7120b4657ad248132c0523a45152282d03c4b794c3d9",
+        "publication_authorized": true,
+        "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+        "independent_compatibility": {
+          "path": "TASK/cross-reuse-review/independent-strong11/b1de7688-ebfb-424f-90fd-8b5f977e3642.json",
+          "sha256": "ddb2202f562218309522272e7b57be28c2c0d612205049c2f32ef569d0239ba9"
+        },
+        "actual_before_detail": {
+          "path": "TASK/cross-reuse-review/actual-before-extra21-RU-EN.json",
+          "sha256": "87653058267105c2db1ee7e052cd76895efb9e66b442db5e8fc25d830249a1bf"
+        },
+        "proposal": {
+          "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+          "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+        },
+        "ROOT_factual_comparison": "FULL actual counterpart has angular KrAZ257B1 cab/long vented bonnet, split windscreen, three axles, long open low-sided platform, vertical spare behind cab and cylindrical side tank. No short tractor or round-cab substitution.",
+        "limits": "Base vehicle illustration: ordinary colour, livery, small trim and miniature tooling may differ; no opposite-side or exactcasting identity claim."
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/root-additional-adoptions/b6e82be4-ae66-4824-814a-91019dd3a06f.json",
+        "original_sha256": "0cb9ddefab01dc2536fa996fa1c7351d7468082ea8da7116924121e4b5124635"
+      },
+      "record": {
+        "schema": "ROOT_ADDITIONAL_BINDING_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T18:38:01.900281+00:00",
+        "group_id": "NG-TR1024",
+        "item_id": "b6e82be4-ae66-4824-814a-91019dd3a06f",
+        "original_root_adoption": {
+          "path": "TASK/root-adoptions/NG-TR1024-frame-natural-r1.json",
+          "sha256": "b8123018fceb55c0ebe4bfec5c86eb4b9e70b9da055e56995c0e87a6c1f70927"
+        },
+        "selected_native_sha256": "119483dcc3fc8beb47be7120b4657ad248132c0523a45152282d03c4b794c3d9",
+        "publication_authorized": true,
+        "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+        "independent_compatibility": {
+          "path": "TASK/cross-reuse-review/independent-strong11/b6e82be4-ae66-4824-814a-91019dd3a06f.json",
+          "sha256": "43d2a8471325499bb8262af81a6f635ba2a66781ccf476dc21f1e3622ea3bec1"
+        },
+        "actual_before_detail": {
+          "path": "TASK/cross-reuse-review/actual-before-extra21-RU-EN.json",
+          "sha256": "87653058267105c2db1ee7e052cd76895efb9e66b442db5e8fc25d830249a1bf"
+        },
+        "proposal": {
+          "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+          "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+        },
+        "ROOT_factual_comparison": "FULL actual counterpart has angular KrAZ257B1 cab/long vented bonnet, split windscreen, three axles, long open low-sided platform, vertical spare behind cab and cylindrical side tank. No short tractor or round-cab substitution.",
+        "limits": "Base vehicle illustration: ordinary colour, livery, small trim and miniature tooling may differ; no opposite-side or exactcasting identity claim."
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/root-additional-adoptions/2de62f55-7919-4fb3-8102-7659da9556c2.json",
+        "original_sha256": "081ff182b9d513b19bb6981dec7fb166dbbf4ab70e4e0a282e4198399a33b185"
+      },
+      "record": {
+        "schema": "ROOT_ADDITIONAL_BINDING_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T18:38:01.901225+00:00",
+        "group_id": "NG-TR1027",
+        "item_id": "2de62f55-7919-4fb3-8102-7659da9556c2",
+        "original_root_adoption": {
+          "path": "TASK/root-adoptions/NG-TR1027-frame-natural-r1.json",
+          "sha256": "220b49d06709bc64e346f3eaf2d852ca9248b023bf35adcbe49d7dc735091587"
+        },
+        "selected_native_sha256": "88447d7704365357780925c0354585994ffd98f9991e9fec041b0c09fbd4eb01",
+        "publication_authorized": true,
+        "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+        "independent_compatibility": {
+          "path": "TASK/cross-reuse-review/independent-remaining10/2de62f55-7919-4fb3-8102-7659da9556c2.json",
+          "sha256": "727251f570a0a74f89a402e6b5c5bbe469692d3526457975254eb02379a6d36a"
+        },
+        "actual_before_detail": {
+          "path": "TASK/cross-reuse-review/actual-before-extra21-RU-EN.json",
+          "sha256": "87653058267105c2db1ee7e052cd76895efb9e66b442db5e8fc25d830249a1bf"
+        },
+        "proposal": {
+          "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+          "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+        },
+        "ROOT_factual_comparison": "Same rounded ZIL157 cab with guarded headlamps, three axles, tall rounded-roof AR-2 body with two side windows, high front window and front-side ladder, roof rails/straps. Main body and equipment placement agrees; livery is ignored.",
+        "limits": "Base vehicle illustration: ordinary colour, livery, small trim and miniature tooling may differ; no opposite-side or exactcasting identity claim."
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/root-additional-adoptions/24a9614c-5301-4628-9ce5-d83ab74aace7.json",
+        "original_sha256": "f197adf2d612632da47db0fe06d6f8a5ca8c34b86d02cb0f191d259f52370b73"
+      },
+      "record": {
+        "schema": "ROOT_ADDITIONAL_BINDING_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T18:38:01.901975+00:00",
+        "group_id": "NG-TR1033",
+        "item_id": "24a9614c-5301-4628-9ce5-d83ab74aace7",
+        "original_root_adoption": {
+          "path": "TASK/root-adoptions/NG-TR1033-frame-natural-r1.json",
+          "sha256": "ff776b058ce4889eb2f8243a69b011abefe72e748f2038465d4ec5ac9cc6ede9"
+        },
+        "selected_native_sha256": "db4c9a52ca101d2b51bb6b3f64cfb78f223956389dbc9da0016833ac3c0c62d6",
+        "publication_authorized": true,
+        "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+        "independent_compatibility": {
+          "path": "TASK/cross-reuse-review/independent-remaining10/24a9614c-5301-4628-9ce5-d83ab74aace7.json",
+          "sha256": "da2986b77326fb1be37cabb998c838acf765f455f94b55ec162973e1b70cf7d6"
+        },
+        "actual_before_detail": {
+          "path": "TASK/cross-reuse-review/actual-before-extra21-RU-EN.json",
+          "sha256": "87653058267105c2db1ee7e052cd76895efb9e66b442db5e8fc25d830249a1bf"
+        },
+        "proposal": {
+          "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+          "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+        },
+        "ROOT_factual_comparison": "Same ZIL5301 Bychok bonnet cab and two road axles; open two-section sideboard body with central post, raised front frame behind cab, side underrun rails and rear spare. No canvas or box substitution. Colour and roof marker finish differ.",
+        "limits": "Base vehicle illustration: ordinary colour, livery, small trim and miniature tooling may differ; no opposite-side or exactcasting identity claim."
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/root-additional-adoptions/501a947a-876d-4a09-8159-940be8ec8330.json",
+        "original_sha256": "7e84aee7b3fe2450d10d20ebdbc7029cc87edd5fba5fd3860074059947603379"
+      },
+      "record": {
+        "schema": "ROOT_ADDITIONAL_BINDING_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T18:38:01.902666+00:00",
+        "group_id": "NG-TR1034",
+        "item_id": "501a947a-876d-4a09-8159-940be8ec8330",
+        "original_root_adoption": {
+          "path": "TASK/root-adoptions/NG-TR1034-camera-r2.json",
+          "sha256": "2edb94bbb7a4c38dda4e37110ee239f21bca9d0911aed6fe5840a156da939649"
+        },
+        "selected_native_sha256": "c3d7916139e3cedbd8792ce360811d539e02bf9ea391c7e82019ddcbf14278cf",
+        "publication_authorized": true,
+        "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+        "independent_compatibility": {
+          "path": "TASK/cross-reuse-review/independent-remaining10/501a947a-876d-4a09-8159-940be8ec8330.json",
+          "sha256": "8d72fb1cf917157f29a7a8bf833b87292d17acf1dc3fa0474a7283713fb11779"
+        },
+        "actual_before_detail": {
+          "path": "TASK/cross-reuse-review/actual-before-extra21-RU-EN.json",
+          "sha256": "87653058267105c2db1ee7e052cd76895efb9e66b442db5e8fc25d830249a1bf"
+        },
+        "proposal": {
+          "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+          "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+        },
+        "ROOT_factual_comparison": "Same rounded ZIS151 cab with split windscreen and headlamp guards, three axles, vertical spare behind cab, low solid sideboards with tall slatted extensions and side tank. Main platform and equipment layout agrees.",
+        "limits": "Base vehicle illustration: ordinary colour, livery, small trim and miniature tooling may differ; no opposite-side or exactcasting identity claim."
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/root-additional-adoptions/dbc45031-0271-4e19-a30b-aacdf20cef25.json",
+        "original_sha256": "320e7e5057104824d405ae41cf46ff87b6da43bc8ac56d5efcc0f373524d7ee3"
+      },
+      "record": {
+        "schema": "ROOT_ADDITIONAL_BINDING_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T18:38:01.903648+00:00",
+        "group_id": "NG-TR1034",
+        "item_id": "dbc45031-0271-4e19-a30b-aacdf20cef25",
+        "original_root_adoption": {
+          "path": "TASK/root-adoptions/NG-TR1034-camera-r2.json",
+          "sha256": "2edb94bbb7a4c38dda4e37110ee239f21bca9d0911aed6fe5840a156da939649"
+        },
+        "selected_native_sha256": "c3d7916139e3cedbd8792ce360811d539e02bf9ea391c7e82019ddcbf14278cf",
+        "publication_authorized": true,
+        "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+        "independent_compatibility": {
+          "path": "TASK/cross-reuse-review/independent-remaining10/dbc45031-0271-4e19-a30b-aacdf20cef25.json",
+          "sha256": "90df45c83023575f04b564a4971e7a96f678161aa65715485863dc703dae6abb"
+        },
+        "actual_before_detail": {
+          "path": "TASK/cross-reuse-review/actual-before-extra21-RU-EN.json",
+          "sha256": "87653058267105c2db1ee7e052cd76895efb9e66b442db5e8fc25d830249a1bf"
+        },
+        "proposal": {
+          "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+          "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+        },
+        "ROOT_factual_comparison": "Same rounded ZIS151 cab with split windscreen and headlamp guards, three axles, vertical spare behind cab, low solid sideboards with tall slatted extensions and side tank. Green/brown versus olive is finish only.",
+        "limits": "Base vehicle illustration: ordinary colour, livery, small trim and miniature tooling may differ; no opposite-side or exactcasting identity claim."
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/root-additional-adoptions/59b927f8-bf82-49fc-a6bd-b7e199221feb.json",
+        "original_sha256": "24ea5665ccdbc016a308c45bdd1b903d20f89f8eac5a1a64d5ab1d7eaac40321"
+      },
+      "record": {
+        "schema": "ROOT_ADDITIONAL_BINDING_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T18:38:01.904729+00:00",
+        "group_id": "NG-TR1037",
+        "item_id": "59b927f8-bf82-49fc-a6bd-b7e199221feb",
+        "original_root_adoption": {
+          "path": "TASK/root-adoptions/NG-TR1037-frame-natural-r1.json",
+          "sha256": "78e2bf9daae11ca3446df49b301f58bc749cafa87bb67187071e1221d8dcad37"
+        },
+        "selected_native_sha256": "195f77b05caa94439e80e055f3f2a97c86cc5c7f9748191f0cbe1a1e49e009c2",
+        "publication_authorized": true,
+        "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+        "independent_compatibility": {
+          "path": "TASK/cross-reuse-review/independent-remaining10/59b927f8-bf82-49fc-a6bd-b7e199221feb.json",
+          "sha256": "8e4bb58209044b79d1f3de1b0ed9b6e9f10438e404c06ec98ffa1f35699aecbc"
+        },
+        "actual_before_detail": {
+          "path": "TASK/cross-reuse-review/actual-before-extra21-RU-EN.json",
+          "sha256": "87653058267105c2db1ee7e052cd76895efb9e66b442db5e8fc25d830249a1bf"
+        },
+        "proposal": {
+          "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+          "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+        },
+        "ROOT_factual_comparison": "Same ZIL138 bonnet cab and two road axles, low open platform with three-panel horizontal sideboards and distinctive large red cylindrical gas tank under left front of platform. Same main equipment and body; wheel/trim finish differs.",
+        "limits": "Base vehicle illustration: ordinary colour, livery, small trim and miniature tooling may differ; no opposite-side or exactcasting identity claim."
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/root-additional-adoptions/dd187ff3-df68-4b30-ad9f-e8e8ab98326a.json",
+        "original_sha256": "416e67bc6c96b34f1c66c12b48ff1af5e2243eb2248a0b24e112c91c8a374a91"
+      },
+      "record": {
+        "schema": "ROOT_ADDITIONAL_BINDING_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T18:38:01.905400+00:00",
+        "group_id": "NG-TR1037",
+        "item_id": "dd187ff3-df68-4b30-ad9f-e8e8ab98326a",
+        "original_root_adoption": {
+          "path": "TASK/root-adoptions/NG-TR1037-frame-natural-r1.json",
+          "sha256": "78e2bf9daae11ca3446df49b301f58bc749cafa87bb67187071e1221d8dcad37"
+        },
+        "selected_native_sha256": "195f77b05caa94439e80e055f3f2a97c86cc5c7f9748191f0cbe1a1e49e009c2",
+        "publication_authorized": true,
+        "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+        "independent_compatibility": {
+          "path": "TASK/cross-reuse-review/independent-remaining10/dd187ff3-df68-4b30-ad9f-e8e8ab98326a.json",
+          "sha256": "19f8c591f95d1a07ad2e6af233a1a7280847a1bc719ad6d52a41d6e999a1fdad"
+        },
+        "actual_before_detail": {
+          "path": "TASK/cross-reuse-review/actual-before-extra21-RU-EN.json",
+          "sha256": "87653058267105c2db1ee7e052cd76895efb9e66b442db5e8fc25d830249a1bf"
+        },
+        "proposal": {
+          "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+          "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+        },
+        "ROOT_factual_comparison": "Same ZIL138 bonnet cab and two road axles, low open platform with three-panel horizontal sideboards and distinctive red cylindrical gas tank under left front of platform. Main body/equipment layout agrees.",
+        "limits": "Base vehicle illustration: ordinary colour, livery, small trim and miniature tooling may differ; no opposite-side or exactcasting identity claim."
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/root-additional-adoptions/7731bb50-7b78-4c63-b207-ff0726f55815.json",
+        "original_sha256": "36a899e39725b7b2f215177188d935d8b919b1ade33449c7f3678acfc0577006"
+      },
+      "record": {
+        "schema": "ROOT_ADDITIONAL_BINDING_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T18:38:01.906489+00:00",
+        "group_id": "NG-TR1038",
+        "item_id": "7731bb50-7b78-4c63-b207-ff0726f55815",
+        "original_root_adoption": {
+          "path": "TASK/root-adoptions/NG-TR1038-geometry-natural-r1.json",
+          "sha256": "58b1310d670b5231f54122a67b813d240a6e050ddc67a8624509ca8ab0b5b6f5"
+        },
+        "selected_native_sha256": "18829b1da894ffb0e5e1442c7467aa29794cb3c7fbda7b0a034f7174f0a015fa",
+        "publication_authorized": true,
+        "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+        "independent_compatibility": {
+          "path": "TASK/cross-reuse-review/independent-remaining10/7731bb50-7b78-4c63-b207-ff0726f55815.json",
+          "sha256": "81a4e05f95978249ccd973fc4d234695b91fb6c0e6132eb0bed480cd17befd5e"
+        },
+        "actual_before_detail": {
+          "path": "TASK/cross-reuse-review/actual-before-extra21-RU-EN.json",
+          "sha256": "87653058267105c2db1ee7e052cd76895efb9e66b442db5e8fc25d830249a1bf"
+        },
+        "proposal": {
+          "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+          "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+        },
+        "ROOT_factual_comparison": "Same GAZ66 cabover face with low round headlamps and upper small lamps, roof markers and side searchlight, two axles, four-section tall slatted open platform, front-left box behind cab and side tank. Beige versus olive finish is ignored.",
+        "limits": "Base vehicle illustration: ordinary colour, livery, small trim and miniature tooling may differ; no opposite-side or exactcasting identity claim."
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/root-additional-adoptions/21343857-cc8f-4a56-b249-3a627091b15b.json",
+        "original_sha256": "0de5bdf1bbf98cca39229f6f01449c6392146b841f76879835e8027c30de0750"
+      },
+      "record": {
+        "schema": "ROOT_ADDITIONAL_BINDING_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T18:38:01.907305+00:00",
+        "group_id": "NG-TR1039",
+        "item_id": "21343857-cc8f-4a56-b249-3a627091b15b",
+        "original_root_adoption": {
+          "path": "TASK/root-adoptions/NG-TR1039-frame-natural-r1.json",
+          "sha256": "02723e43d389fa13941f531f29bc3e024af6d93cf3e57dd9189accf0713d6634"
+        },
+        "selected_native_sha256": "8ca96b10ab30a218eb7a4811c984def34dca0790898b19406a8c8ed1ac00f5c8",
+        "publication_authorized": true,
+        "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+        "independent_compatibility": {
+          "path": "TASK/cross-reuse-review/independent-remaining10/21343857-cc8f-4a56-b249-3a627091b15b.json",
+          "sha256": "5533396eb5f57437a52669c870a6b4ea58aa00f02fc60d97c05ef65615ec51db"
+        },
+        "actual_before_detail": {
+          "path": "TASK/cross-reuse-review/actual-before-extra21-RU-EN.json",
+          "sha256": "87653058267105c2db1ee7e052cd76895efb9e66b442db5e8fc25d830249a1bf"
+        },
+        "proposal": {
+          "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+          "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+        },
+        "ROOT_factual_comparison": "Same first-generation KamAZ54112 cab with sleeping extension and raised rear intake, three axles, bare tractor frame/fifth wheel and side tank. No cargo body or trailer. White/blue and tank finish differ.",
+        "limits": "Base vehicle illustration: ordinary colour, livery, small trim and miniature tooling may differ; no opposite-side or exactcasting identity claim."
+      }
+    }
+  ],
+  "correction1045": [
+    {
+      "asset_group_id": "NG-TR1045",
+      "source": {
+        "path": "TASK/root-adoptions/NG-TR1045-factual-prose-correction-addendum.json",
+        "original_sha256": "42ad4269a9941f1d9bf6f05942392172ddde252f18ac0d7540a776aa3218e609"
+      },
+      "record": {
+        "schema": "ROOT_FACTUAL_PROSE_CORRECTION_ADDENDUM_V1",
+        "original_root_adoption": {
+          "path": "TASK/root-adoptions/NG-TR1045-frame-natural-r1.json",
+          "sha256": "721eeaf4bde707d53a1359d79d72eac026e4960308b44e7b7b53795a90d41820"
+        },
+        "selected_native_sha256": "9d757a92f6c30cacdf2dd368b99bf4f015c8e92ac337eee882da72ea104deaea",
+        "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+        "correction": "The first manual_identity_matches sentence in original adoption erroneously says ZIL-131,3axles. Correct factual identity is PSG-160 ZIL-130 late-front rounded single cab with exactly TWO axles, as actual PHOTO01, native and independent QA all show. Equipment is a mobile fuel pumping station, not welding equipment. No image, card metadata, source or generation prompt changed.",
+        "actual_source": {
+          "path": "TASK/source-research/photos/NG-TR1045-PHOTO01.jpg",
+          "sha256": "3e76ffdd0cd792096fa47dd17777806c90a1318069e4b50f15183356d1e6b457"
+        }
+      }
+    }
+  ],
+  "history_preserved": true,
+  "factual_correction_is_not_pixel_edit": true
+}

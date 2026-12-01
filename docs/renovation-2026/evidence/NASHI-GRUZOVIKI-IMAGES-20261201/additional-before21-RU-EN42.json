@@ -1,0 +1,2111 @@
+{
+  "schema": "NG_FINAL_EXTRA21_BEFORE42_V2",
+  "source": {
+    "path": "TASK/cross-reuse-review/actual-before-extra21-RU-EN.json",
+    "original_sha256": "87653058267105c2db1ee7e052cd76895efb9e66b442db5e8fc25d830249a1bf"
+  },
+  "record": {
+    "schema": "NG_EXTRA21_FRESH_ACTUAL_BEFORE_DETAIL_RU_EN_V1",
+    "status": "PASS_ALL21_EMPTY_AND_METADATA_IDENTICAL_TO_GLOBAL_BASELINE",
+    "started_at_utc": "2026-12-01T18:26:25.121693+00:00",
+    "completed_at_utc": "2026-12-01T18:26:32.283441+00:00",
+    "production_mutations": false,
+    "authentication_or_cookies": false,
+    "http_workers": 2,
+    "http_method": "GET",
+    "target_count": 21,
+    "locales": [
+      "ru",
+      "en"
+    ],
+    "actual_detail_rows": [
+      {
+        "item_id": "3f5b4c23-63b9-4108-a0c2-89d0c36ac322",
+        "locale": "ru",
+        "projection": {
+          "id": "3f5b4c23-63b9-4108-a0c2-89d0c36ac322",
+          "name": "ЗИЛ-ММЗ-555, самосвал, зелёный",
+          "article_number": null,
+          "issue_number": null,
+          "prototype_model": "ZIL-MMZ-555",
+          "prototype_production_years": null,
+          "colour_name": "зелёный",
+          "release_date": null,
+          "created_at": "2026-11-27T15:28:21.985176Z",
+          "updated_at": "2026-11-27T15:28:23.042659Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+          "manufacturer_name": "Автоистория (АИСТ)",
+          "aliases": [],
+          "brand": {
+            "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+            "name": "ЗИЛ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "3f5b4c23-63b9-4108-a0c2-89d0c36ac322",
+        "locale": "en",
+        "projection": {
+          "id": "3f5b4c23-63b9-4108-a0c2-89d0c36ac322",
+          "name": "ZIL-MMZ-555 dump truck, green",
+          "article_number": null,
+          "issue_number": null,
+          "prototype_model": "ZIL-MMZ-555",
+          "prototype_production_years": null,
+          "colour_name": "зелёный",
+          "release_date": null,
+          "created_at": "2026-11-27T15:28:21.985176Z",
+          "updated_at": "2026-11-27T15:28:23.042659Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+          "manufacturer_name": "Avtoistoria (AIST)",
+          "aliases": [],
+          "brand": {
+            "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+            "name": "ЗИЛ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "f41dcc01-cf65-4894-a524-d4275fdfafc8",
+        "locale": "ru",
+        "projection": {
+          "id": "f41dcc01-cf65-4894-a524-d4275fdfafc8",
+          "name": "ЗИЛ-ММЗ-555, самосвал",
+          "article_number": "SSM1040",
+          "issue_number": null,
+          "prototype_model": "ZIL-MMZ-555",
+          "prototype_production_years": null,
+          "colour_name": "Blue",
+          "release_date": null,
+          "created_at": "2026-11-27T08:26:20.078276Z",
+          "updated_at": "2026-11-27T08:26:21.595159Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+            "name": "ЗИЛ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "f41dcc01-cf65-4894-a524-d4275fdfafc8",
+        "locale": "en",
+        "projection": {
+          "id": "f41dcc01-cf65-4894-a524-d4275fdfafc8",
+          "name": "ZIL-MMZ-555 dump truck",
+          "article_number": "SSM1040",
+          "issue_number": null,
+          "prototype_model": "ZIL-MMZ-555",
+          "prototype_production_years": null,
+          "colour_name": "Blue",
+          "release_date": null,
+          "created_at": "2026-11-27T08:26:20.078276Z",
+          "updated_at": "2026-11-27T08:26:21.595159Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+            "name": "ЗИЛ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "6eb463b7-ede1-4c27-8715-445550b72e50",
+        "locale": "ru",
+        "projection": {
+          "id": "6eb463b7-ede1-4c27-8715-445550b72e50",
+          "name": "ЗИЛ-130 ЛуМЗ-890Б, авторефрижератор",
+          "article_number": "SSM1019",
+          "issue_number": null,
+          "prototype_model": "ZIL-130 LuMZ-890B",
+          "prototype_production_years": null,
+          "colour_name": "Blue / Silver",
+          "release_date": null,
+          "created_at": "2026-11-27T08:21:34.205478Z",
+          "updated_at": "2026-11-27T08:21:35.736157Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+            "name": "ЗИЛ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "6eb463b7-ede1-4c27-8715-445550b72e50",
+        "locale": "en",
+        "projection": {
+          "id": "6eb463b7-ede1-4c27-8715-445550b72e50",
+          "name": "ZIL-130 LuMZ-890B refrigerated truck",
+          "article_number": "SSM1019",
+          "issue_number": null,
+          "prototype_model": "ZIL-130 LuMZ-890B",
+          "prototype_production_years": null,
+          "colour_name": "Blue / Silver",
+          "release_date": null,
+          "created_at": "2026-11-27T08:21:34.205478Z",
+          "updated_at": "2026-11-27T08:21:35.736157Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+            "name": "ЗИЛ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "4c8bd042-8134-4ba3-b931-dc8a74bc37a9",
+        "locale": "ru",
+        "projection": {
+          "id": "4c8bd042-8134-4ba3-b931-dc8a74bc37a9",
+          "name": "ЯАЗ-200, бортовой грузовик, зелёный",
+          "article_number": null,
+          "issue_number": null,
+          "prototype_model": "YaAZ-200",
+          "prototype_production_years": null,
+          "colour_name": "зелёный",
+          "release_date": null,
+          "created_at": "2026-11-27T15:27:32.771032Z",
+          "updated_at": "2026-11-27T15:27:33.855887Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+          "manufacturer_name": "Автоистория (АИСТ)",
+          "aliases": [],
+          "brand": {
+            "id": "2a09b5c3-8b99-46e6-88a8-20b6c85d2b75",
+            "name": "ЯАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "4c8bd042-8134-4ba3-b931-dc8a74bc37a9",
+        "locale": "en",
+        "projection": {
+          "id": "4c8bd042-8134-4ba3-b931-dc8a74bc37a9",
+          "name": "YaAZ-200 flatbed truck, green",
+          "article_number": null,
+          "issue_number": null,
+          "prototype_model": "YaAZ-200",
+          "prototype_production_years": null,
+          "colour_name": "зелёный",
+          "release_date": null,
+          "created_at": "2026-11-27T15:27:32.771032Z",
+          "updated_at": "2026-11-27T15:27:33.855887Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+          "manufacturer_name": "Avtoistoria (AIST)",
+          "aliases": [],
+          "brand": {
+            "id": "2a09b5c3-8b99-46e6-88a8-20b6c85d2b75",
+            "name": "ЯАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "52680293-dc78-4ea7-b8ec-09e070fd9edd",
+        "locale": "ru",
+        "projection": {
+          "id": "52680293-dc78-4ea7-b8ec-09e070fd9edd",
+          "name": "ЯАЗ-200, бортовой грузовик",
+          "article_number": "SSM1022",
+          "issue_number": null,
+          "prototype_model": "YaAZ-200",
+          "prototype_production_years": null,
+          "colour_name": "Green",
+          "release_date": null,
+          "created_at": "2026-11-27T08:21:48.286544Z",
+          "updated_at": "2026-11-27T08:21:49.823319Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "2a09b5c3-8b99-46e6-88a8-20b6c85d2b75",
+            "name": "ЯАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "52680293-dc78-4ea7-b8ec-09e070fd9edd",
+        "locale": "en",
+        "projection": {
+          "id": "52680293-dc78-4ea7-b8ec-09e070fd9edd",
+          "name": "YaAZ-200 flatbed truck",
+          "article_number": "SSM1022",
+          "issue_number": null,
+          "prototype_model": "YaAZ-200",
+          "prototype_production_years": null,
+          "colour_name": "Green",
+          "release_date": null,
+          "created_at": "2026-11-27T08:21:48.286544Z",
+          "updated_at": "2026-11-27T08:21:49.823319Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "2a09b5c3-8b99-46e6-88a8-20b6c85d2b75",
+            "name": "ЯАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "adc3af00-de8a-42bb-9363-c6237f39c17f",
+        "locale": "ru",
+        "projection": {
+          "id": "adc3af00-de8a-42bb-9363-c6237f39c17f",
+          "name": "ЯАЗ-200, бортовой грузовик",
+          "article_number": "SSM1023",
+          "issue_number": null,
+          "prototype_model": "YaAZ-200",
+          "prototype_production_years": null,
+          "colour_name": "Khaki",
+          "release_date": null,
+          "created_at": "2026-11-27T08:21:52.957005Z",
+          "updated_at": "2026-11-27T08:21:54.443832Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "2a09b5c3-8b99-46e6-88a8-20b6c85d2b75",
+            "name": "ЯАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "adc3af00-de8a-42bb-9363-c6237f39c17f",
+        "locale": "en",
+        "projection": {
+          "id": "adc3af00-de8a-42bb-9363-c6237f39c17f",
+          "name": "YaAZ-200 flatbed truck",
+          "article_number": "SSM1023",
+          "issue_number": null,
+          "prototype_model": "YaAZ-200",
+          "prototype_production_years": null,
+          "colour_name": "Khaki",
+          "release_date": null,
+          "created_at": "2026-11-27T08:21:52.957005Z",
+          "updated_at": "2026-11-27T08:21:54.443832Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "2a09b5c3-8b99-46e6-88a8-20b6c85d2b75",
+            "name": "ЯАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "aca2d2a2-3a7c-4d2e-b051-d8e9323616b6",
+        "locale": "ru",
+        "projection": {
+          "id": "aca2d2a2-3a7c-4d2e-b051-d8e9323616b6",
+          "name": "ГАЗ-3309, бортовой грузовик с тентом",
+          "article_number": "SSM1153",
+          "issue_number": null,
+          "prototype_model": "GAZ-3309",
+          "prototype_production_years": null,
+          "colour_name": "Khaki",
+          "release_date": null,
+          "created_at": "2026-11-27T08:59:01.055416Z",
+          "updated_at": "2026-11-27T08:59:02.578808Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+            "name": "ГАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "aca2d2a2-3a7c-4d2e-b051-d8e9323616b6",
+        "locale": "en",
+        "projection": {
+          "id": "aca2d2a2-3a7c-4d2e-b051-d8e9323616b6",
+          "name": "GAZ-3309 flatbed truck with canvas cover",
+          "article_number": "SSM1153",
+          "issue_number": null,
+          "prototype_model": "GAZ-3309",
+          "prototype_production_years": null,
+          "colour_name": "Khaki",
+          "release_date": null,
+          "created_at": "2026-11-27T08:59:01.055416Z",
+          "updated_at": "2026-11-27T08:59:02.578808Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+            "name": "ГАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "e4288959-da92-4554-9069-eaaa75cb7ec3",
+        "locale": "ru",
+        "projection": {
+          "id": "e4288959-da92-4554-9069-eaaa75cb7ec3",
+          "name": "ГАЗ-3309, бортовой грузовик с тентом, белый/бежевый",
+          "article_number": null,
+          "issue_number": null,
+          "prototype_model": "GAZ-3309",
+          "prototype_production_years": null,
+          "colour_name": "белый/бежевый",
+          "release_date": null,
+          "created_at": "2026-11-27T15:20:06.713512Z",
+          "updated_at": "2026-11-27T15:20:08.117614Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+          "manufacturer_name": "Автоистория (АИСТ)",
+          "aliases": [],
+          "brand": {
+            "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+            "name": "ГАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "e4288959-da92-4554-9069-eaaa75cb7ec3",
+        "locale": "en",
+        "projection": {
+          "id": "e4288959-da92-4554-9069-eaaa75cb7ec3",
+          "name": "GAZ-3309 canvas-covered flatbed truck, white/beige",
+          "article_number": null,
+          "issue_number": null,
+          "prototype_model": "GAZ-3309",
+          "prototype_production_years": null,
+          "colour_name": "белый/бежевый",
+          "release_date": null,
+          "created_at": "2026-11-27T15:20:06.713512Z",
+          "updated_at": "2026-11-27T15:20:08.117614Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+          "manufacturer_name": "Avtoistoria (AIST)",
+          "aliases": [],
+          "brand": {
+            "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+            "name": "ГАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "49f23779-1382-4410-8de9-24bb4d2ea3b9",
+        "locale": "ru",
+        "projection": {
+          "id": "49f23779-1382-4410-8de9-24bb4d2ea3b9",
+          "name": "МАЗ-205 АЦ-30, пожарная автоцистерна, Тумботино",
+          "article_number": "SSM1133",
+          "issue_number": null,
+          "prototype_model": "MAZ-205 ATs-30",
+          "prototype_production_years": null,
+          "colour_name": "Red / White",
+          "release_date": null,
+          "created_at": "2026-11-27T08:56:13.604707Z",
+          "updated_at": "2026-11-27T08:56:15.134480Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+            "name": "МАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "49f23779-1382-4410-8de9-24bb4d2ea3b9",
+        "locale": "en",
+        "projection": {
+          "id": "49f23779-1382-4410-8de9-24bb4d2ea3b9",
+          "name": "MAZ-205 ATs-30 fire tanker, Tumbotino",
+          "article_number": "SSM1133",
+          "issue_number": null,
+          "prototype_model": "MAZ-205 ATs-30",
+          "prototype_production_years": null,
+          "colour_name": "Red / White",
+          "release_date": null,
+          "created_at": "2026-11-27T08:56:13.604707Z",
+          "updated_at": "2026-11-27T08:56:15.134480Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+            "name": "МАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "e6ad6029-9dc6-42e7-b914-c0f4ceee3207",
+        "locale": "ru",
+        "projection": {
+          "id": "e6ad6029-9dc6-42e7-b914-c0f4ceee3207",
+          "name": "МАЗ-205 АЦ-30, пожарная автоцистерна",
+          "article_number": "SSM1132",
+          "issue_number": null,
+          "prototype_model": "MAZ-205 ATs-30",
+          "prototype_production_years": null,
+          "colour_name": "Red",
+          "release_date": null,
+          "created_at": "2026-11-27T08:56:08.843706Z",
+          "updated_at": "2026-11-27T08:56:10.394501Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+            "name": "МАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "e6ad6029-9dc6-42e7-b914-c0f4ceee3207",
+        "locale": "en",
+        "projection": {
+          "id": "e6ad6029-9dc6-42e7-b914-c0f4ceee3207",
+          "name": "MAZ-205 ATs-30 fire tanker",
+          "article_number": "SSM1132",
+          "issue_number": null,
+          "prototype_model": "MAZ-205 ATs-30",
+          "prototype_production_years": null,
+          "colour_name": "Red",
+          "release_date": null,
+          "created_at": "2026-11-27T08:56:08.843706Z",
+          "updated_at": "2026-11-27T08:56:10.394501Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+            "name": "МАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "294e7984-3b19-478d-a83e-ee1ebe15c220",
+        "locale": "ru",
+        "projection": {
+          "id": "294e7984-3b19-478d-a83e-ee1ebe15c220",
+          "name": "КрАЗ-257Б1, бортовой грузовик",
+          "article_number": "SSM1070",
+          "issue_number": null,
+          "prototype_model": "KrAZ-257B1",
+          "prototype_production_years": null,
+          "colour_name": "Khaki",
+          "release_date": null,
+          "created_at": "2026-11-27T08:42:57.891821Z",
+          "updated_at": "2026-11-27T08:42:59.506029Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "ae05f3a7-24a3-4445-805e-40f606f5bce9",
+            "name": "КрАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "294e7984-3b19-478d-a83e-ee1ebe15c220",
+        "locale": "en",
+        "projection": {
+          "id": "294e7984-3b19-478d-a83e-ee1ebe15c220",
+          "name": "KrAZ-257B1 flatbed truck",
+          "article_number": "SSM1070",
+          "issue_number": null,
+          "prototype_model": "KrAZ-257B1",
+          "prototype_production_years": null,
+          "colour_name": "Khaki",
+          "release_date": null,
+          "created_at": "2026-11-27T08:42:57.891821Z",
+          "updated_at": "2026-11-27T08:42:59.506029Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "ae05f3a7-24a3-4445-805e-40f606f5bce9",
+            "name": "КрАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "b1de7688-ebfb-424f-90fd-8b5f977e3642",
+        "locale": "ru",
+        "projection": {
+          "id": "b1de7688-ebfb-424f-90fd-8b5f977e3642",
+          "name": "КрАЗ-257Б1, бортовой грузовик",
+          "article_number": null,
+          "issue_number": null,
+          "prototype_model": "KrAZ-257B1",
+          "prototype_production_years": null,
+          "colour_name": null,
+          "release_date": null,
+          "created_at": "2026-11-27T15:19:33.798643Z",
+          "updated_at": "2026-11-27T15:19:35.255259Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+          "manufacturer_name": "Автоистория (АИСТ)",
+          "aliases": [],
+          "brand": {
+            "id": "ae05f3a7-24a3-4445-805e-40f606f5bce9",
+            "name": "КрАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "b1de7688-ebfb-424f-90fd-8b5f977e3642",
+        "locale": "en",
+        "projection": {
+          "id": "b1de7688-ebfb-424f-90fd-8b5f977e3642",
+          "name": "KrAZ-257B1 flatbed truck",
+          "article_number": null,
+          "issue_number": null,
+          "prototype_model": "KrAZ-257B1",
+          "prototype_production_years": null,
+          "colour_name": null,
+          "release_date": null,
+          "created_at": "2026-11-27T15:19:33.798643Z",
+          "updated_at": "2026-11-27T15:19:35.255259Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+          "manufacturer_name": "Avtoistoria (AIST)",
+          "aliases": [],
+          "brand": {
+            "id": "ae05f3a7-24a3-4445-805e-40f606f5bce9",
+            "name": "КрАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "b6e82be4-ae66-4824-814a-91019dd3a06f",
+        "locale": "ru",
+        "projection": {
+          "id": "b6e82be4-ae66-4824-814a-91019dd3a06f",
+          "name": "КрАЗ-257Б1, бортовой грузовик",
+          "article_number": "SSM1071",
+          "issue_number": null,
+          "prototype_model": "KrAZ-257B1",
+          "prototype_production_years": null,
+          "colour_name": "Beige / Orange",
+          "release_date": null,
+          "created_at": "2026-11-27T08:43:02.691571Z",
+          "updated_at": "2026-11-27T08:43:04.314233Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "ae05f3a7-24a3-4445-805e-40f606f5bce9",
+            "name": "КрАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "b6e82be4-ae66-4824-814a-91019dd3a06f",
+        "locale": "en",
+        "projection": {
+          "id": "b6e82be4-ae66-4824-814a-91019dd3a06f",
+          "name": "KrAZ-257B1 flatbed truck",
+          "article_number": "SSM1071",
+          "issue_number": null,
+          "prototype_model": "KrAZ-257B1",
+          "prototype_production_years": null,
+          "colour_name": "Beige / Orange",
+          "release_date": null,
+          "created_at": "2026-11-27T08:43:02.691571Z",
+          "updated_at": "2026-11-27T08:43:04.314233Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "ae05f3a7-24a3-4445-805e-40f606f5bce9",
+            "name": "КрАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "2de62f55-7919-4fb3-8102-7659da9556c2",
+        "locale": "ru",
+        "projection": {
+          "id": "2de62f55-7919-4fb3-8102-7659da9556c2",
+          "name": "ЗИЛ-157К АР-2, пожарный рукавный автомобиль",
+          "article_number": "SSM1064",
+          "issue_number": null,
+          "prototype_model": "ZIL-157K AR-2",
+          "prototype_production_years": null,
+          "colour_name": "Red / White",
+          "release_date": null,
+          "created_at": "2026-11-27T08:28:46.211535Z",
+          "updated_at": "2026-11-27T08:28:47.740480Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+            "name": "ЗИЛ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "2de62f55-7919-4fb3-8102-7659da9556c2",
+        "locale": "en",
+        "projection": {
+          "id": "2de62f55-7919-4fb3-8102-7659da9556c2",
+          "name": "ZIL-157K AR-2 fire hose truck",
+          "article_number": "SSM1064",
+          "issue_number": null,
+          "prototype_model": "ZIL-157K AR-2",
+          "prototype_production_years": null,
+          "colour_name": "Red / White",
+          "release_date": null,
+          "created_at": "2026-11-27T08:28:46.211535Z",
+          "updated_at": "2026-11-27T08:28:47.740480Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+            "name": "ЗИЛ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "24a9614c-5301-4628-9ce5-d83ab74aace7",
+        "locale": "ru",
+        "projection": {
+          "id": "24a9614c-5301-4628-9ce5-d83ab74aace7",
+          "name": "ЗИЛ-5301 «Бычок», бортовой грузовик",
+          "article_number": null,
+          "issue_number": null,
+          "prototype_model": "ZIL-5301",
+          "prototype_production_years": null,
+          "colour_name": null,
+          "release_date": null,
+          "created_at": "2026-11-27T15:18:53.182618Z",
+          "updated_at": "2026-11-27T15:18:54.253486Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+          "manufacturer_name": "Автоистория (АИСТ)",
+          "aliases": [],
+          "brand": {
+            "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+            "name": "ЗИЛ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "24a9614c-5301-4628-9ce5-d83ab74aace7",
+        "locale": "en",
+        "projection": {
+          "id": "24a9614c-5301-4628-9ce5-d83ab74aace7",
+          "name": "ZIL-5301 Bychok flatbed truck",
+          "article_number": null,
+          "issue_number": null,
+          "prototype_model": "ZIL-5301",
+          "prototype_production_years": null,
+          "colour_name": null,
+          "release_date": null,
+          "created_at": "2026-11-27T15:18:53.182618Z",
+          "updated_at": "2026-11-27T15:18:54.253486Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+          "manufacturer_name": "Avtoistoria (AIST)",
+          "aliases": [],
+          "brand": {
+            "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+            "name": "ЗИЛ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "501a947a-876d-4a09-8159-940be8ec8330",
+        "locale": "ru",
+        "projection": {
+          "id": "501a947a-876d-4a09-8159-940be8ec8330",
+          "name": "ЗИС-151, бортовой грузовик",
+          "article_number": "SSM1015",
+          "issue_number": null,
+          "prototype_model": "ZIS-151",
+          "prototype_production_years": null,
+          "colour_name": "Dark green",
+          "release_date": null,
+          "created_at": "2026-11-27T08:21:03.099499Z",
+          "updated_at": "2026-11-27T08:21:04.666123Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+            "name": "ЗИС"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "501a947a-876d-4a09-8159-940be8ec8330",
+        "locale": "en",
+        "projection": {
+          "id": "501a947a-876d-4a09-8159-940be8ec8330",
+          "name": "ZIS-151 flatbed truck",
+          "article_number": "SSM1015",
+          "issue_number": null,
+          "prototype_model": "ZIS-151",
+          "prototype_production_years": null,
+          "colour_name": "Dark green",
+          "release_date": null,
+          "created_at": "2026-11-27T08:21:03.099499Z",
+          "updated_at": "2026-11-27T08:21:04.666123Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+            "name": "ЗИС"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "dbc45031-0271-4e19-a30b-aacdf20cef25",
+        "locale": "ru",
+        "projection": {
+          "id": "dbc45031-0271-4e19-a30b-aacdf20cef25",
+          "name": "ЗИС-151, бортовой грузовик",
+          "article_number": null,
+          "issue_number": null,
+          "prototype_model": "ZIS-151",
+          "prototype_production_years": null,
+          "colour_name": null,
+          "release_date": null,
+          "created_at": "2026-11-27T15:27:54.309062Z",
+          "updated_at": "2026-11-27T15:27:54.972328Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+          "manufacturer_name": "Автоистория (АИСТ)",
+          "aliases": [],
+          "brand": {
+            "id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+            "name": "ЗИС"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "dbc45031-0271-4e19-a30b-aacdf20cef25",
+        "locale": "en",
+        "projection": {
+          "id": "dbc45031-0271-4e19-a30b-aacdf20cef25",
+          "name": "ZIS-151 dropside truck",
+          "article_number": null,
+          "issue_number": null,
+          "prototype_model": "ZIS-151",
+          "prototype_production_years": null,
+          "colour_name": null,
+          "release_date": null,
+          "created_at": "2026-11-27T15:27:54.309062Z",
+          "updated_at": "2026-11-27T15:27:54.972328Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+          "manufacturer_name": "Avtoistoria (AIST)",
+          "aliases": [],
+          "brand": {
+            "id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+            "name": "ЗИС"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "59b927f8-bf82-49fc-a6bd-b7e199221feb",
+        "locale": "ru",
+        "projection": {
+          "id": "59b927f8-bf82-49fc-a6bd-b7e199221feb",
+          "name": "ЗИЛ-138 «Автоэкспорт» — красный / синий",
+          "article_number": null,
+          "issue_number": null,
+          "prototype_model": "ZIL-138",
+          "prototype_production_years": null,
+          "colour_name": "Red / Blue",
+          "release_date": null,
+          "created_at": "2026-11-27T07:41:48.100667Z",
+          "updated_at": "2026-11-27T07:41:49.425121Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+          "manufacturer_name": "DiP Models",
+          "aliases": [],
+          "brand": {
+            "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+            "name": "ЗИЛ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "59b927f8-bf82-49fc-a6bd-b7e199221feb",
+        "locale": "en",
+        "projection": {
+          "id": "59b927f8-bf82-49fc-a6bd-b7e199221feb",
+          "name": "ZIL-138 “Autoexport” — Red / Blue",
+          "article_number": null,
+          "issue_number": null,
+          "prototype_model": "ZIL-138",
+          "prototype_production_years": null,
+          "colour_name": "Red / Blue",
+          "release_date": null,
+          "created_at": "2026-11-27T07:41:48.100667Z",
+          "updated_at": "2026-11-27T07:41:49.425121Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+          "manufacturer_name": "DiP Models",
+          "aliases": [],
+          "brand": {
+            "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+            "name": "ЗИЛ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "dd187ff3-df68-4b30-ad9f-e8e8ab98326a",
+        "locale": "ru",
+        "projection": {
+          "id": "dd187ff3-df68-4b30-ad9f-e8e8ab98326a",
+          "name": "ЗИЛ-138, бортовой грузовик",
+          "article_number": "SSM1043",
+          "issue_number": null,
+          "prototype_model": "ZIL-138",
+          "prototype_production_years": null,
+          "colour_name": "Red / Blue",
+          "release_date": null,
+          "created_at": "2026-11-27T08:26:34.299206Z",
+          "updated_at": "2026-11-27T08:26:35.774130Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+            "name": "ЗИЛ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "dd187ff3-df68-4b30-ad9f-e8e8ab98326a",
+        "locale": "en",
+        "projection": {
+          "id": "dd187ff3-df68-4b30-ad9f-e8e8ab98326a",
+          "name": "ZIL-138 flatbed truck",
+          "article_number": "SSM1043",
+          "issue_number": null,
+          "prototype_model": "ZIL-138",
+          "prototype_production_years": null,
+          "colour_name": "Red / Blue",
+          "release_date": null,
+          "created_at": "2026-11-27T08:26:34.299206Z",
+          "updated_at": "2026-11-27T08:26:35.774130Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+            "name": "ЗИЛ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "7731bb50-7b78-4c63-b207-ff0726f55815",
+        "locale": "ru",
+        "projection": {
+          "id": "7731bb50-7b78-4c63-b207-ff0726f55815",
+          "name": "ГАЗ-66, бортовой грузовик",
+          "article_number": "SSM1186",
+          "issue_number": null,
+          "prototype_model": "GAZ-66",
+          "prototype_production_years": null,
+          "colour_name": "Beige",
+          "release_date": null,
+          "created_at": "2026-11-27T09:13:36.443584Z",
+          "updated_at": "2026-11-27T09:13:38.215587Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+            "name": "ГАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "7731bb50-7b78-4c63-b207-ff0726f55815",
+        "locale": "en",
+        "projection": {
+          "id": "7731bb50-7b78-4c63-b207-ff0726f55815",
+          "name": "GAZ-66 flatbed truck",
+          "article_number": "SSM1186",
+          "issue_number": null,
+          "prototype_model": "GAZ-66",
+          "prototype_production_years": null,
+          "colour_name": "Beige",
+          "release_date": null,
+          "created_at": "2026-11-27T09:13:36.443584Z",
+          "updated_at": "2026-11-27T09:13:38.215587Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+            "name": "ГАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "21343857-cc8f-4a56-b249-3a627091b15b",
+        "locale": "ru",
+        "projection": {
+          "id": "21343857-cc8f-4a56-b249-3a627091b15b",
+          "name": "КамАЗ-54112, седельный тягач",
+          "article_number": "SSM1278",
+          "issue_number": null,
+          "prototype_model": "KamAZ-54112",
+          "prototype_production_years": null,
+          "colour_name": "White",
+          "release_date": null,
+          "created_at": "2026-11-27T08:54:42.429344Z",
+          "updated_at": "2026-11-27T08:54:43.392812Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "b8d7b73b-06a5-4a94-838b-1fe5232ed9c3",
+            "name": "КамАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      },
+      {
+        "item_id": "21343857-cc8f-4a56-b249-3a627091b15b",
+        "locale": "en",
+        "projection": {
+          "id": "21343857-cc8f-4a56-b249-3a627091b15b",
+          "name": "KamAZ-54112 tractor unit",
+          "article_number": "SSM1278",
+          "issue_number": null,
+          "prototype_model": "KamAZ-54112",
+          "prototype_production_years": null,
+          "colour_name": "White",
+          "release_date": null,
+          "created_at": "2026-11-27T08:54:42.429344Z",
+          "updated_at": "2026-11-27T08:54:43.392812Z",
+          "merged_into_id": null,
+          "merged_at": null,
+          "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "manufacturer_name": "Start Scale Models (SSM)",
+          "aliases": [],
+          "brand": {
+            "id": "b8d7b73b-06a5-4a94-838b-1fe5232ed9c3",
+            "name": "КамАЗ"
+          },
+          "scale": {
+            "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+            "denominator": 43,
+            "display_name": "1:43"
+          },
+          "series": null,
+          "primary_image": null
+        }
+      }
+    ],
+    "checks": [
+      {
+        "item_id": "3f5b4c23-63b9-4108-a0c2-89d0c36ac322",
+        "locale": "ru",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "3f5b4c23-63b9-4108-a0c2-89d0c36ac322",
+        "locale": "en",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "f41dcc01-cf65-4894-a524-d4275fdfafc8",
+        "locale": "ru",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "f41dcc01-cf65-4894-a524-d4275fdfafc8",
+        "locale": "en",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "6eb463b7-ede1-4c27-8715-445550b72e50",
+        "locale": "ru",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "6eb463b7-ede1-4c27-8715-445550b72e50",
+        "locale": "en",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "4c8bd042-8134-4ba3-b931-dc8a74bc37a9",
+        "locale": "ru",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "4c8bd042-8134-4ba3-b931-dc8a74bc37a9",
+        "locale": "en",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "52680293-dc78-4ea7-b8ec-09e070fd9edd",
+        "locale": "ru",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "52680293-dc78-4ea7-b8ec-09e070fd9edd",
+        "locale": "en",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "adc3af00-de8a-42bb-9363-c6237f39c17f",
+        "locale": "ru",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "adc3af00-de8a-42bb-9363-c6237f39c17f",
+        "locale": "en",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "aca2d2a2-3a7c-4d2e-b051-d8e9323616b6",
+        "locale": "ru",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "aca2d2a2-3a7c-4d2e-b051-d8e9323616b6",
+        "locale": "en",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "e4288959-da92-4554-9069-eaaa75cb7ec3",
+        "locale": "ru",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "e4288959-da92-4554-9069-eaaa75cb7ec3",
+        "locale": "en",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "49f23779-1382-4410-8de9-24bb4d2ea3b9",
+        "locale": "ru",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "49f23779-1382-4410-8de9-24bb4d2ea3b9",
+        "locale": "en",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "e6ad6029-9dc6-42e7-b914-c0f4ceee3207",
+        "locale": "ru",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "e6ad6029-9dc6-42e7-b914-c0f4ceee3207",
+        "locale": "en",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "294e7984-3b19-478d-a83e-ee1ebe15c220",
+        "locale": "ru",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "294e7984-3b19-478d-a83e-ee1ebe15c220",
+        "locale": "en",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "b1de7688-ebfb-424f-90fd-8b5f977e3642",
+        "locale": "ru",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "b1de7688-ebfb-424f-90fd-8b5f977e3642",
+        "locale": "en",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "b6e82be4-ae66-4824-814a-91019dd3a06f",
+        "locale": "ru",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "b6e82be4-ae66-4824-814a-91019dd3a06f",
+        "locale": "en",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "2de62f55-7919-4fb3-8102-7659da9556c2",
+        "locale": "ru",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "2de62f55-7919-4fb3-8102-7659da9556c2",
+        "locale": "en",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "24a9614c-5301-4628-9ce5-d83ab74aace7",
+        "locale": "ru",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "24a9614c-5301-4628-9ce5-d83ab74aace7",
+        "locale": "en",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "501a947a-876d-4a09-8159-940be8ec8330",
+        "locale": "ru",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "501a947a-876d-4a09-8159-940be8ec8330",
+        "locale": "en",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "dbc45031-0271-4e19-a30b-aacdf20cef25",
+        "locale": "ru",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "dbc45031-0271-4e19-a30b-aacdf20cef25",
+        "locale": "en",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "59b927f8-bf82-49fc-a6bd-b7e199221feb",
+        "locale": "ru",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "59b927f8-bf82-49fc-a6bd-b7e199221feb",
+        "locale": "en",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "dd187ff3-df68-4b30-ad9f-e8e8ab98326a",
+        "locale": "ru",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "dd187ff3-df68-4b30-ad9f-e8e8ab98326a",
+        "locale": "en",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "7731bb50-7b78-4c63-b207-ff0726f55815",
+        "locale": "ru",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "7731bb50-7b78-4c63-b207-ff0726f55815",
+        "locale": "en",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "21343857-cc8f-4a56-b249-3a627091b15b",
+        "locale": "ru",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      },
+      {
+        "item_id": "21343857-cc8f-4a56-b249-3a627091b15b",
+        "locale": "en",
+        "empty": true,
+        "metadata_and_primary_reference_equal_global_baseline": true,
+        "normalized_fields": []
+      }
+    ],
+    "request_receipts": [
+      {
+        "label": "Catalogue /items/3f5b4c23-63b9-4108-a0c2-89d0c36ac322",
+        "locale": "ru",
+        "at_utc": "2026-12-01T18:26:25.464252+00:00",
+        "status": 200,
+        "bytes": 1519,
+        "content_type": "application/json",
+        "sha256": "5b30c84ceead1d457a45e347343fcd05442a77e7252ce36f0cbaa2898838295d",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/3f5b4c23-63b9-4108-a0c2-89d0c36ac322",
+        "locale": "en",
+        "at_utc": "2026-12-01T18:26:25.470260+00:00",
+        "status": 200,
+        "bytes": 1311,
+        "content_type": "application/json",
+        "sha256": "19280f9c34d879c99c9ee45378f766d6866bd616fc7cbbea6aa0b49908cb4ff1",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/f41dcc01-cf65-4894-a524-d4275fdfafc8",
+        "locale": "ru",
+        "at_utc": "2026-12-01T18:26:25.745228+00:00",
+        "status": 200,
+        "bytes": 1383,
+        "content_type": "application/json",
+        "sha256": "fbf5b069cdd4973abc4ee64183762b02099cc0d9efce1fce4a659c7b669df7b6",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/f41dcc01-cf65-4894-a524-d4275fdfafc8",
+        "locale": "en",
+        "at_utc": "2026-12-01T18:26:25.731856+00:00",
+        "status": 200,
+        "bytes": 1250,
+        "content_type": "application/json",
+        "sha256": "7f24952365c3774ca69eb85ee9127ac0109e8c7beb6b51e88f8fff4a9ff8a1ee",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/6eb463b7-ede1-4c27-8715-445550b72e50",
+        "locale": "ru",
+        "at_utc": "2026-12-01T18:26:25.963728+00:00",
+        "status": 200,
+        "bytes": 1422,
+        "content_type": "application/json",
+        "sha256": "135a8f507ba34d178259e1620132c27b5189ae91628fe101913921c7b0d85035",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/6eb463b7-ede1-4c27-8715-445550b72e50",
+        "locale": "en",
+        "at_utc": "2026-12-01T18:26:25.978225+00:00",
+        "status": 200,
+        "bytes": 1279,
+        "content_type": "application/json",
+        "sha256": "380e752dbe85a23e957164c1a2490461b123ed553eec76ef29609d327aec732b",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/4c8bd042-8134-4ba3-b931-dc8a74bc37a9",
+        "locale": "ru",
+        "at_utc": "2026-12-01T18:26:26.211400+00:00",
+        "status": 200,
+        "bytes": 1526,
+        "content_type": "application/json",
+        "sha256": "a690164d08160481494759866f2e111d956d9506d9a068b0e79b798247a6ea8c",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/4c8bd042-8134-4ba3-b931-dc8a74bc37a9",
+        "locale": "en",
+        "at_utc": "2026-12-01T18:26:26.225040+00:00",
+        "status": 200,
+        "bytes": 1308,
+        "content_type": "application/json",
+        "sha256": "0db21b2721f725ea9fb98888a6eae8d8b45021348b9da45c1423c62280fa153b",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/52680293-dc78-4ea7-b8ec-09e070fd9edd",
+        "locale": "ru",
+        "at_utc": "2026-12-01T18:26:26.571687+00:00",
+        "status": 200,
+        "bytes": 1391,
+        "content_type": "application/json",
+        "sha256": "8391929e1364b36607d4e39d411a2b926cb4bf8b0844fba97907d40ac265a87d",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/52680293-dc78-4ea7-b8ec-09e070fd9edd",
+        "locale": "en",
+        "at_utc": "2026-12-01T18:26:26.565293+00:00",
+        "status": 200,
+        "bytes": 1248,
+        "content_type": "application/json",
+        "sha256": "9b52ac1ea98a8a337e6d226a6031f9d10ad8e7ae9226928b16a779c4294466b2",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/adc3af00-de8a-42bb-9363-c6237f39c17f",
+        "locale": "ru",
+        "at_utc": "2026-12-01T18:26:26.992463+00:00",
+        "status": 200,
+        "bytes": 1391,
+        "content_type": "application/json",
+        "sha256": "2586dc7676aaff9c735525721a6f088f8703a84de755e639e50bbd0a1499b115",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/adc3af00-de8a-42bb-9363-c6237f39c17f",
+        "locale": "en",
+        "at_utc": "2026-12-01T18:26:27.329643+00:00",
+        "status": 200,
+        "bytes": 1248,
+        "content_type": "application/json",
+        "sha256": "58b2df425dcaccfec31739d34765b11c547f9d160b804084b330e8f810fd9470",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/aca2d2a2-3a7c-4d2e-b051-d8e9323616b6",
+        "locale": "ru",
+        "at_utc": "2026-12-01T18:26:27.574860+00:00",
+        "status": 200,
+        "bytes": 1408,
+        "content_type": "application/json",
+        "sha256": "a2fd981d38044caba118664d56e04167ce2b6a709c30dccb11705b3f6dd44778",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/aca2d2a2-3a7c-4d2e-b051-d8e9323616b6",
+        "locale": "en",
+        "at_utc": "2026-12-01T18:26:28.005410+00:00",
+        "status": 200,
+        "bytes": 1266,
+        "content_type": "application/json",
+        "sha256": "cf43b20c17a6ef279eaeb47de1145daa5428105781d2848f47a56a2d49ee3d25",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/e4288959-da92-4554-9069-eaaa75cb7ec3",
+        "locale": "ru",
+        "at_utc": "2026-12-01T18:26:28.317916+00:00",
+        "status": 200,
+        "bytes": 1565,
+        "content_type": "application/json",
+        "sha256": "7716f1bde60d1a1e45df68d16a743354d25329a30a324c88658184e60928f32f",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/e4288959-da92-4554-9069-eaaa75cb7ec3",
+        "locale": "en",
+        "at_utc": "2026-12-01T18:26:28.535806+00:00",
+        "status": 200,
+        "bytes": 1340,
+        "content_type": "application/json",
+        "sha256": "cc9d446127b95ee9d8671a8c185cc05fb8bd274e48aa82d84f8e99921f72c94b",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/49f23779-1382-4410-8de9-24bb4d2ea3b9",
+        "locale": "ru",
+        "at_utc": "2026-12-01T18:26:28.805849+00:00",
+        "status": 200,
+        "bytes": 1439,
+        "content_type": "application/json",
+        "sha256": "c3c75d1da5127994402289143fd69653d1034371def7be63ac2492e64b1e21a4",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/49f23779-1382-4410-8de9-24bb4d2ea3b9",
+        "locale": "en",
+        "at_utc": "2026-12-01T18:26:28.929830+00:00",
+        "status": 200,
+        "bytes": 1275,
+        "content_type": "application/json",
+        "sha256": "71e64fcfdc082bcbd1de1505ce7f6ebc15c6861309ad5beb35e369619a31450c",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/e6ad6029-9dc6-42e7-b914-c0f4ceee3207",
+        "locale": "ru",
+        "at_utc": "2026-12-01T18:26:29.169175+00:00",
+        "status": 200,
+        "bytes": 1411,
+        "content_type": "application/json",
+        "sha256": "bc059d324e709e5f3f17bff7a1950142f53a7f9601f5ce0fef830886f3ffe686",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/e6ad6029-9dc6-42e7-b914-c0f4ceee3207",
+        "locale": "en",
+        "at_utc": "2026-12-01T18:26:29.297381+00:00",
+        "status": 200,
+        "bytes": 1256,
+        "content_type": "application/json",
+        "sha256": "a8b3e4ecb4a06352f285cb2b289862c84a7c9dcc05afa266c2be7a75280472a4",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/294e7984-3b19-478d-a83e-ee1ebe15c220",
+        "locale": "ru",
+        "at_utc": "2026-12-01T18:26:29.527157+00:00",
+        "status": 200,
+        "bytes": 1400,
+        "content_type": "application/json",
+        "sha256": "7f282115c09e7dec8fa803e9e8b3e7e291fd22fb7ab123f18146ebec053cbd6e",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/294e7984-3b19-478d-a83e-ee1ebe15c220",
+        "locale": "en",
+        "at_utc": "2026-12-01T18:26:29.658344+00:00",
+        "status": 200,
+        "bytes": 1254,
+        "content_type": "application/json",
+        "sha256": "2ae49b3e59dc02ee566d200f3e556de9319691fe50554ec1521c5e851d6d0a93",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/b1de7688-ebfb-424f-90fd-8b5f977e3642",
+        "locale": "ru",
+        "at_utc": "2026-12-01T18:26:29.776214+00:00",
+        "status": 200,
+        "bytes": 1507,
+        "content_type": "application/json",
+        "sha256": "94dda7aa7312b558924164aff2a21237bae2f627694f1ce8576e3cc6cd3dbeb1",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/b1de7688-ebfb-424f-90fd-8b5f977e3642",
+        "locale": "en",
+        "at_utc": "2026-12-01T18:26:29.916205+00:00",
+        "status": 200,
+        "bytes": 1295,
+        "content_type": "application/json",
+        "sha256": "ef0722d08ba518b1663ca8c4e76796fee3b2cd729cad075bcba475425d1a1983",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/b6e82be4-ae66-4824-814a-91019dd3a06f",
+        "locale": "ru",
+        "at_utc": "2026-12-01T18:26:30.042739+00:00",
+        "status": 200,
+        "bytes": 1409,
+        "content_type": "application/json",
+        "sha256": "e6d98475145eb9a1d1f96b6dd9275399b322dac9c6aa7ec6d611cc90b820bbb9",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/b6e82be4-ae66-4824-814a-91019dd3a06f",
+        "locale": "en",
+        "at_utc": "2026-12-01T18:26:30.189022+00:00",
+        "status": 200,
+        "bytes": 1263,
+        "content_type": "application/json",
+        "sha256": "f09a1929252348402f27f9bc02d9cf5b2bdfe5724f2bf000ede8f7726c1fff5b",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/2de62f55-7919-4fb3-8102-7659da9556c2",
+        "locale": "ru",
+        "at_utc": "2026-12-01T18:26:30.321090+00:00",
+        "status": 200,
+        "bytes": 1432,
+        "content_type": "application/json",
+        "sha256": "7246b9c97177c2aa858c1b55be90658d12a68fba162a712048662107740571b2",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/2de62f55-7919-4fb3-8102-7659da9556c2",
+        "locale": "en",
+        "at_utc": "2026-12-01T18:26:30.450976+00:00",
+        "status": 200,
+        "bytes": 1266,
+        "content_type": "application/json",
+        "sha256": "45e1e82abc9a62f8e8fcabac64aecff91b2d0a514bb7b9151319926febf61c9d",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/24a9614c-5301-4628-9ce5-d83ab74aace7",
+        "locale": "ru",
+        "at_utc": "2026-12-01T18:26:30.574158+00:00",
+        "status": 200,
+        "bytes": 1514,
+        "content_type": "application/json",
+        "sha256": "2901bd4a32d884b95ab0b1e59c050703c92c478f777448c6a29bb61c22228404",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/24a9614c-5301-4628-9ce5-d83ab74aace7",
+        "locale": "en",
+        "at_utc": "2026-12-01T18:26:30.702390+00:00",
+        "status": 200,
+        "bytes": 1296,
+        "content_type": "application/json",
+        "sha256": "63361ef71e3ca0629753562429faa291e55c098e493e6ecb797a9d1960bc39fe",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/501a947a-876d-4a09-8159-940be8ec8330",
+        "locale": "ru",
+        "at_utc": "2026-12-01T18:26:30.849739+00:00",
+        "status": 200,
+        "bytes": 1395,
+        "content_type": "application/json",
+        "sha256": "ee601ed36fbcf81290828c537bfe15cd2ad94854039f435953916e42dbf9db46",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/501a947a-876d-4a09-8159-940be8ec8330",
+        "locale": "en",
+        "at_utc": "2026-12-01T18:26:30.956805+00:00",
+        "status": 200,
+        "bytes": 1251,
+        "content_type": "application/json",
+        "sha256": "2d61398193c80daef8c3209e97094ff0a145989e6e21d1c439ac2a9bf2a2b4ce",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/dbc45031-0271-4e19-a30b-aacdf20cef25",
+        "locale": "ru",
+        "at_utc": "2026-12-01T18:26:31.112980+00:00",
+        "status": 200,
+        "bytes": 1497,
+        "content_type": "application/json",
+        "sha256": "bb9c36735a1ca8b98e0e97a248ad2d381804e5247c620f1451317026ac8ed5be",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/dbc45031-0271-4e19-a30b-aacdf20cef25",
+        "locale": "en",
+        "at_utc": "2026-12-01T18:26:31.213746+00:00",
+        "status": 200,
+        "bytes": 1288,
+        "content_type": "application/json",
+        "sha256": "a4679d1f7168facab17e51200c8707d176d64dbed01bf7f961b1cf1c751c5473",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/59b927f8-bf82-49fc-a6bd-b7e199221feb",
+        "locale": "ru",
+        "at_utc": "2026-12-01T18:26:31.370418+00:00",
+        "status": 200,
+        "bytes": 1408,
+        "content_type": "application/json",
+        "sha256": "d1c48ad5f92c349344f4fcce5b91b657edd3011d88054eabf0c9e3dd7fede0d7",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/59b927f8-bf82-49fc-a6bd-b7e199221feb",
+        "locale": "en",
+        "at_utc": "2026-12-01T18:26:31.489725+00:00",
+        "status": 200,
+        "bytes": 1263,
+        "content_type": "application/json",
+        "sha256": "7a634c4cf75e29d9ca3f3959431d0e6e1c0c75acf689d6c7640ec94baa9d688a",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/dd187ff3-df68-4b30-ad9f-e8e8ab98326a",
+        "locale": "ru",
+        "at_utc": "2026-12-01T18:26:31.631288+00:00",
+        "status": 200,
+        "bytes": 1395,
+        "content_type": "application/json",
+        "sha256": "10444fff0583a787f56c0da09cdf503c9f961471b2da1b7d25f629fce47018f7",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/dd187ff3-df68-4b30-ad9f-e8e8ab98326a",
+        "locale": "en",
+        "at_utc": "2026-12-01T18:26:31.759829+00:00",
+        "status": 200,
+        "bytes": 1251,
+        "content_type": "application/json",
+        "sha256": "537c6e9f5e663f3e26a797f3cf1b6f38714928a31ed6614e334d94abf3cec258",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/7731bb50-7b78-4c63-b207-ff0726f55815",
+        "locale": "ru",
+        "at_utc": "2026-12-01T18:26:31.899424+00:00",
+        "status": 200,
+        "bytes": 1388,
+        "content_type": "application/json",
+        "sha256": "f9706570dc9e9334b7b26886f61f93f31dd1c00150678e3c20780bf7db140861",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/7731bb50-7b78-4c63-b207-ff0726f55815",
+        "locale": "en",
+        "at_utc": "2026-12-01T18:26:32.025304+00:00",
+        "status": 200,
+        "bytes": 1244,
+        "content_type": "application/json",
+        "sha256": "acc88f29b67d7bca67c5f284f6680942b5421c44416d1a72009257511786c059",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/21343857-cc8f-4a56-b249-3a627091b15b",
+        "locale": "ru",
+        "at_utc": "2026-12-01T18:26:32.154852+00:00",
+        "status": 200,
+        "bytes": 1400,
+        "content_type": "application/json",
+        "sha256": "9fc3d886563f5c165a4c8bfd597c15fc9b0e05ff3bb77fc20f622c565e4dbf53",
+        "authenticated": false
+      },
+      {
+        "label": "Catalogue /items/21343857-cc8f-4a56-b249-3a627091b15b",
+        "locale": "en",
+        "at_utc": "2026-12-01T18:26:32.282881+00:00",
+        "status": 200,
+        "bytes": 1257,
+        "content_type": "application/json",
+        "sha256": "ae4bc2dfe6081ed1cbdeaebad86ac0fbc909c2a5599a14da05bf22109392ec8f",
+        "authenticated": false
+      }
+    ],
+    "transport_recoveries": [],
+    "provenance": {
+      "capture_script": {
+        "path": "TASK/source-research/capture-extra21-before-readonly.py",
+        "sha256": "aba2a3873fadde715a0ffeb3c2183e4150bfc213d8e54d75c24204807b4e52e1"
+      },
+      "reviewed_anonymous_GET_helper": {
+        "path": "REPO/work/five-new-datasets-20261128/companion-review/verification-draft/verify-final-five-actual-v2.py",
+        "sha256": "d581d9f79cab8671f3f6b91e89f87e2dc718e2601c093bf8ee2daa18d2afa11b"
+      },
+      "strong21_current_proposal": {
+        "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+        "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+      },
+      "global_baseline": {
+        "path": "TASK/prepublication-public-baseline-actual.json",
+        "sha256": "22d580e62984349bfb0d68b2a3e43759b5b941c5b5d6cff2e947987d3f42bb9e"
+      },
+      "projection": "Reviewed helper projection; signed media URLs omitted.",
+      "comparison": "All public projected metadata and primary reference compared exactly; only native/gallery image dimensions eligible for normalization. No dimensions normalized for the empty targets."
+    },
+    "limitations": [
+      "Anonymous public DTO fields only; hidden Owner fields are not claimed.",
+      "Sequential fresh GETs are not an atomic database snapshot. ROOT individual adoption and fresh UI review remain separate."
+    ]
+  }
+}

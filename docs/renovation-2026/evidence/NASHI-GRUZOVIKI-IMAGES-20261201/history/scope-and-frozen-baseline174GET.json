@@ -1,0 +1,5033 @@
+{
+  "schema": "NG_TEXT_DRAFT_SCOPE_BASELINE_V1",
+  "status": "FROZEN_BEFORE_STATE_ONLY_NOT_FINAL_PUBLIC_VERIFICATION",
+  "source_baseline": {
+    "path": "TASK/prepublication-public-baseline-actual.json",
+    "original_sha256": "22d580e62984349bfb0d68b2a3e43759b5b941c5b5d6cff2e947987d3f42bb9e"
+  },
+  "root_contract": {
+    "source": {
+      "path": "TASK/root-work-contract.json",
+      "original_sha256": "4d1be889a2a191c470b36349c9496558978997c645564f1bd7c76b4b24a8bc19"
+    },
+    "record": {
+      "schema": "NASHI_GRUZOVIKI45_IMAGE_ONLY_SCOPE_V1",
+      "at_utc": "2026-12-01T17:07:51.591160+00:00",
+      "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+      "manufacturer_target_ids": [
+        "02d22913-46eb-4573-94dd-5ec66ca74cc4",
+        "1183a99d-184e-4eed-a71f-7a4f4b3438a3",
+        "12702238-81c0-4a26-af34-c25e148d2aaf",
+        "1e4115d1-2697-43e0-9103-e98a1dd1c6a1",
+        "202b647a-3302-425e-a459-e4ad50366f95",
+        "24cf4ca7-a556-4183-9f3e-35b9a1cf3dc2",
+        "2841f606-0d6f-4c8f-b599-b68d0db51c47",
+        "2ea97a26-06e9-4d09-827d-fe4dee0e2858",
+        "462d165c-b2a6-4623-a6fc-e63a189e44cf",
+        "4636a37f-cb2d-48db-9523-227c37c23ffc",
+        "49ea7774-b6af-4c43-8db5-80e153a4643b",
+        "4bff744f-badd-4edc-ab80-6e9f6a56b8a8",
+        "53b00a67-6b4a-4f19-a6e0-b018937eb8f8",
+        "55ae2950-a068-47d1-86fd-38861dcf7ed3",
+        "5e3a856c-f6d4-4bd6-912b-48015821f1a5",
+        "618263eb-fc5f-47d5-8a38-999c3606d839",
+        "62eae4d4-9d3d-49af-8e14-1eda7dc752f2",
+        "749341a2-fd3d-4b9e-a119-c116a86d05d4",
+        "75844466-6a03-4c77-9d8e-f566e0126015",
+        "77906e9f-86eb-4642-8d32-a3a91388adac",
+        "77994bfc-967a-4d6e-a529-bbf34e441654",
+        "7ab610e2-9281-4d4b-9692-943d6b2c78a1",
+        "96fbdd91-ea24-4954-a78d-f29a0e2b39bf",
+        "97ddc930-3854-4f01-8e8f-aba04d26e5ac",
+        "9b2f8886-1170-49b2-a6d2-eaf10375abe1",
+        "9e1d5f08-a888-428c-8e40-d85c10c84cd3",
+        "a2b3577d-7eab-47c2-9bf5-3471df660a60",
+        "a78c80c8-773c-433a-bdad-0d9e91afcc0c",
+        "b149f610-964f-4eb9-aa75-eb189efa9bd6",
+        "b8266638-544c-4b47-8a68-6e783e958812",
+        "b9855aa2-1cdd-4d1f-b524-495ec971b626",
+        "baad8f36-2df2-4e99-a23f-df758e1663aa",
+        "bc231153-c0e7-4d17-9fc5-7cd7ddb7b51e",
+        "bd7081c8-621d-4cc9-b9e9-b89d975eb5a5",
+        "c834a3cf-2a16-45e8-9706-f303f6a44ed8",
+        "c98b37f3-1159-4ff3-bc22-e61a60f457b7",
+        "ccb74551-934d-4258-9f6c-149a3c181aad",
+        "d2d081d6-b7b8-49e9-bb80-7969542c85e8",
+        "dc2b7858-2cf8-4e96-840d-5b310a3f3bc6",
+        "dcc9738f-32db-4786-910e-5e54214b64a9",
+        "dfccf801-0f16-49f4-b9ac-2d082c72eadf",
+        "e5d0f275-0ad5-4649-bee1-2f5933050ca2",
+        "e7da0fe9-8c3f-4af1-8c3d-5672163ee7f1",
+        "f2835cc1-c98e-4e7c-8fc0-6221a5f40823",
+        "f81ca1a9-4074-44c9-a0be-2f7fa81652e9"
+      ],
+      "target_ids": [
+        "02d22913-46eb-4573-94dd-5ec66ca74cc4",
+        "1183a99d-184e-4eed-a71f-7a4f4b3438a3",
+        "12702238-81c0-4a26-af34-c25e148d2aaf",
+        "1e4115d1-2697-43e0-9103-e98a1dd1c6a1",
+        "202b647a-3302-425e-a459-e4ad50366f95",
+        "24cf4ca7-a556-4183-9f3e-35b9a1cf3dc2",
+        "2841f606-0d6f-4c8f-b599-b68d0db51c47",
+        "2ea97a26-06e9-4d09-827d-fe4dee0e2858",
+        "462d165c-b2a6-4623-a6fc-e63a189e44cf",
+        "49ea7774-b6af-4c43-8db5-80e153a4643b",
+        "4bff744f-badd-4edc-ab80-6e9f6a56b8a8",
+        "53b00a67-6b4a-4f19-a6e0-b018937eb8f8",
+        "55ae2950-a068-47d1-86fd-38861dcf7ed3",
+        "5e3a856c-f6d4-4bd6-912b-48015821f1a5",
+        "618263eb-fc5f-47d5-8a38-999c3606d839",
+        "62eae4d4-9d3d-49af-8e14-1eda7dc752f2",
+        "749341a2-fd3d-4b9e-a119-c116a86d05d4",
+        "75844466-6a03-4c77-9d8e-f566e0126015",
+        "77906e9f-86eb-4642-8d32-a3a91388adac",
+        "7ab610e2-9281-4d4b-9692-943d6b2c78a1",
+        "96fbdd91-ea24-4954-a78d-f29a0e2b39bf",
+        "97ddc930-3854-4f01-8e8f-aba04d26e5ac",
+        "9b2f8886-1170-49b2-a6d2-eaf10375abe1",
+        "a2b3577d-7eab-47c2-9bf5-3471df660a60",
+        "b149f610-964f-4eb9-aa75-eb189efa9bd6",
+        "b8266638-544c-4b47-8a68-6e783e958812",
+        "b9855aa2-1cdd-4d1f-b524-495ec971b626",
+        "bc231153-c0e7-4d17-9fc5-7cd7ddb7b51e",
+        "bd7081c8-621d-4cc9-b9e9-b89d975eb5a5",
+        "c834a3cf-2a16-45e8-9706-f303f6a44ed8",
+        "c98b37f3-1159-4ff3-bc22-e61a60f457b7",
+        "ccb74551-934d-4258-9f6c-149a3c181aad",
+        "d2d081d6-b7b8-49e9-bb80-7969542c85e8",
+        "dc2b7858-2cf8-4e96-840d-5b310a3f3bc6",
+        "dcc9738f-32db-4786-910e-5e54214b64a9",
+        "dfccf801-0f16-49f4-b9ac-2d082c72eadf",
+        "e5d0f275-0ad5-4649-bee1-2f5933050ca2",
+        "e7da0fe9-8c3f-4af1-8c3d-5672163ee7f1",
+        "f2835cc1-c98e-4e7c-8fc0-6221a5f40823"
+      ],
+      "preserve_existing_image_ids": [
+        "4636a37f-cb2d-48db-9523-227c37c23ffc",
+        "77994bfc-967a-4d6e-a529-bbf34e441654",
+        "9e1d5f08-a888-428c-8e40-d85c10c84cd3",
+        "a78c80c8-773c-433a-bdad-0d9e91afcc0c",
+        "baad8f36-2df2-4e99-a23f-df758e1663aa",
+        "f81ca1a9-4074-44c9-a0be-2f7fa81652e9"
+      ],
+      "card_metadata_edits": 0,
+      "new_card_creations": 0,
+      "deletions": 0,
+      "deployments": 0,
+      "source_snapshot": {
+        "path": "REPO/docs/renovation-2026/evidence/NASHI-GRUZOVIKI-PILOT-20261128/cards45-factual-and-actual-snapshot.json",
+        "sha256": "97d6c5fe640dc1698416677d0098119b5bf00156a9a8fc6b91582ecf3d38e9a1"
+      },
+      "reuse_ordinary_colour_ignored": true,
+      "configuration_and_equipment_boundaries": true,
+      "additional_cross_binding_requires_ROOT_individual_compatibility_and_actual_before_DETAIL": true,
+      "canonical_visual_block_checksum": "b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda"
+    }
+  },
+  "manufacturer_not_MODIMIO_series": true,
+  "counts": {
+    "global_RU": 4045,
+    "global_EN": 4045,
+    "primary_images_RU": 1876,
+    "NG_cards": 45,
+    "existing_image_cards": 6,
+    "missing_image_targets": 39,
+    "requests": 174,
+    "details_RU_EN": 90
+  },
+  "baseline_status": "PASS_PUBLIC_SCOPE_BEFORE_MUTATION",
+  "at_utc": "2026-12-01T17:07:51.592606+00:00",
+  "request_receipts": [
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:26.868151+00:00",
+      "status": 200,
+      "bytes": 166896,
+      "content_type": "application/json",
+      "sha256": "c3acf68497a22a2a648363cf2930c3528c370637d7b122743ff5a5cfbac3ea2f",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:27.638345+00:00",
+      "status": 200,
+      "bytes": 233534,
+      "content_type": "application/json",
+      "sha256": "c2149b914d65acfe7fbf390d3a536773328c067d65c5de22636350662a27f0fa",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:28.396448+00:00",
+      "status": 200,
+      "bytes": 238503,
+      "content_type": "application/json",
+      "sha256": "685a502078ec7ecc45983ab60ecd5318b58d1f89fb5d3afef46bb409bdd56f9f",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:29.157265+00:00",
+      "status": 200,
+      "bytes": 233461,
+      "content_type": "application/json",
+      "sha256": "61843fec128d8dfd045d7ed305e9e048958635f2775182af1d26984f086dfff2",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:29.897992+00:00",
+      "status": 200,
+      "bytes": 236038,
+      "content_type": "application/json",
+      "sha256": "42ebe91cf8b7fbc9b7069db481213213b845e007a584e0ec81c46eb1dd5cf89b",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:30.599930+00:00",
+      "status": 200,
+      "bytes": 232458,
+      "content_type": "application/json",
+      "sha256": "498a68327d0be3ed62d5c36dc6db2b63360a1c92739bbbb465535e658d99a79d",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:31.320883+00:00",
+      "status": 200,
+      "bytes": 234018,
+      "content_type": "application/json",
+      "sha256": "62afed319cbaf74914e22f494610073520b80f17c37fb7733d37d01559e4d24d",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:32.038323+00:00",
+      "status": 200,
+      "bytes": 216787,
+      "content_type": "application/json",
+      "sha256": "257a5edc3f26bcc282a441a412e228c1a75cd330885ff1ea30e88713d616313c",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:33.298700+00:00",
+      "status": 200,
+      "bytes": 147502,
+      "content_type": "application/json",
+      "sha256": "648b90508d2632958d7681dc44334839478f6ac6d22d313ce0c61ff839c4752e",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:33.878612+00:00",
+      "status": 200,
+      "bytes": 145085,
+      "content_type": "application/json",
+      "sha256": "46c868f45486489636326ecb13776ce53e02d0f434e3347f6b151069cf29b128",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:34.504446+00:00",
+      "status": 200,
+      "bytes": 142369,
+      "content_type": "application/json",
+      "sha256": "d0f554e452594ba1a87970b41eebd3607d5690d4a24e7476911896c634542e71",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:35.080163+00:00",
+      "status": 200,
+      "bytes": 180464,
+      "content_type": "application/json",
+      "sha256": "a8613c375d7c2e7472fe636689a6f378676040c54c2a20f79eabbc6e5319ae37",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:35.701246+00:00",
+      "status": 200,
+      "bytes": 143574,
+      "content_type": "application/json",
+      "sha256": "50df657229c2e2f811012547292e2d1b7f5b07b576a9a132d3a3104a7bc80e24",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:36.214182+00:00",
+      "status": 200,
+      "bytes": 134449,
+      "content_type": "application/json",
+      "sha256": "e9cc5267b5414abd658d60cc67d995c38ba0d84ac153c095429afe237f76965e",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:36.711679+00:00",
+      "status": 200,
+      "bytes": 133135,
+      "content_type": "application/json",
+      "sha256": "89c8d9d5494ff971309de8145ee84f7df1173f998835b490e14360327f76b1bc",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:37.253960+00:00",
+      "status": 200,
+      "bytes": 193784,
+      "content_type": "application/json",
+      "sha256": "4614a1d72fdc6a6f7e4ad88d474db81116a4ac7db14f5148540e35a0af6c8462",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:37.857720+00:00",
+      "status": 200,
+      "bytes": 219787,
+      "content_type": "application/json",
+      "sha256": "81fa3ba7ceede9639e4b6095ac5cc5928f79434df2e66e1eb2a469ff778ddd61",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:38.466647+00:00",
+      "status": 200,
+      "bytes": 179457,
+      "content_type": "application/json",
+      "sha256": "917975ae3011798ad623effa5060acb88bd82bd62240db3e714ca1bd9fbf62d1",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:39.068947+00:00",
+      "status": 200,
+      "bytes": 152935,
+      "content_type": "application/json",
+      "sha256": "f42675cb69e0c057eebcca73e0fc51590dc5c3745476db95f0aaae670e131d8b",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:39.635872+00:00",
+      "status": 200,
+      "bytes": 144010,
+      "content_type": "application/json",
+      "sha256": "0696456206194bfc54efdbab73a7b7ba79cbf5b5c227144bdd470460dc37361e",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:40.223160+00:00",
+      "status": 200,
+      "bytes": 143027,
+      "content_type": "application/json",
+      "sha256": "1faf53f895ae9f73de8f636efced39a51cc4a23ecec4bd4588da82e8e7337d1f",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:40.784652+00:00",
+      "status": 200,
+      "bytes": 143108,
+      "content_type": "application/json",
+      "sha256": "df8ab525acfbf629dcb94ac4834157e0b86624660b1f8880a734b69b077ce533",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:41.355641+00:00",
+      "status": 200,
+      "bytes": 160951,
+      "content_type": "application/json",
+      "sha256": "00f7bd3e7c33cd0b1d03e430b52296f21b864018df9cb1bf45b69b76faded520",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:41.952015+00:00",
+      "status": 200,
+      "bytes": 141665,
+      "content_type": "application/json",
+      "sha256": "b8558cfd0da399fb0d5d2da99b45004906c265fea580751d0d7f874b135e5a8c",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:42.550884+00:00",
+      "status": 200,
+      "bytes": 153078,
+      "content_type": "application/json",
+      "sha256": "3c4159469fe4df0a7630f0fbc153881ee807b8f48cbeb1a9a945bc0cb332c64c",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:43.187616+00:00",
+      "status": 200,
+      "bytes": 149858,
+      "content_type": "application/json",
+      "sha256": "76058c704205750dcabc8d49ccdfb716c504e464f98dc743c459902fec4f4fc1",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:43.830409+00:00",
+      "status": 200,
+      "bytes": 160102,
+      "content_type": "application/json",
+      "sha256": "d1f13360b7a823d11e436ef924f2c7fe7594405826d5cfd2d3da466ca4cba11e",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:44.465944+00:00",
+      "status": 200,
+      "bytes": 165377,
+      "content_type": "application/json",
+      "sha256": "9d0764930052a31c6fbc779572c90084ba8be0d02ad6bb9ea0084fd50efe528e",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:45.120906+00:00",
+      "status": 200,
+      "bytes": 134979,
+      "content_type": "application/json",
+      "sha256": "0cb786322f4052b58a0f243e5d4d96601156104f27fbec125e57c0b622ff6a83",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:45.779551+00:00",
+      "status": 200,
+      "bytes": 173502,
+      "content_type": "application/json",
+      "sha256": "f5e7ca27c5dff7ed15274c9180af2acdf8345769fbd74c63300921247957624b",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:46.525276+00:00",
+      "status": 200,
+      "bytes": 199374,
+      "content_type": "application/json",
+      "sha256": "8609987acff286599c571b037e7b1733166319ed6e20ae6649d98a6d8706d1b1",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:47.273857+00:00",
+      "status": 200,
+      "bytes": 192691,
+      "content_type": "application/json",
+      "sha256": "3c4c0d4932c1f5a1836ed0dfc2c07c16c4a699aa5569fea0c58e5588166884df",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:48.601741+00:00",
+      "status": 200,
+      "bytes": 193050,
+      "content_type": "application/json",
+      "sha256": "af188dc1920278fd8f0d2c5472066013890a3bd0ff87eaeddaea28fe7cd572fc",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:49.334185+00:00",
+      "status": 200,
+      "bytes": 191622,
+      "content_type": "application/json",
+      "sha256": "8318c73cbd64b7f26cfd32d2cd6aed3fdc28c02365fefad718a2f63d4954a56c",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:50.101228+00:00",
+      "status": 200,
+      "bytes": 191468,
+      "content_type": "application/json",
+      "sha256": "a2a4478989fa1bd4c46c8d2b636e9735d9b4c8e0425d2ea981a4207949aec620",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:51.007151+00:00",
+      "status": 200,
+      "bytes": 192661,
+      "content_type": "application/json",
+      "sha256": "4482743aac13fd8c8cfedce31092448039032c848663709a16f5c546fb724c6e",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:51.966915+00:00",
+      "status": 200,
+      "bytes": 182469,
+      "content_type": "application/json",
+      "sha256": "3ecbe9fc05673bf7222abafb9d09d80e70a5085aaa89bb9697cfc54234464e17",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:52.729480+00:00",
+      "status": 200,
+      "bytes": 128280,
+      "content_type": "application/json",
+      "sha256": "e4255671487e293f6d7fc1ade1c201d2fc4e38521c743761e40abae43f4b8c4c",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:53.609616+00:00",
+      "status": 200,
+      "bytes": 243336,
+      "content_type": "application/json",
+      "sha256": "48256f15a83e4b7da0627bd931ecbe7da81979703e7245b87d4523d3d0443f59",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:54.437849+00:00",
+      "status": 200,
+      "bytes": 220110,
+      "content_type": "application/json",
+      "sha256": "464bef2c6a4b0bd4ab8f7d5d3a94a24887e2a39d07806b04e52d50edeeddbcb6",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:55.163857+00:00",
+      "status": 200,
+      "bytes": 101472,
+      "content_type": "application/json",
+      "sha256": "af23369fdf80fdff55a4d50e63d99bbc8bb7900e3fbce6a281a6bff3c0427a66",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:05:55.773927+00:00",
+      "status": 200,
+      "bytes": 166896,
+      "content_type": "application/json",
+      "sha256": "de188982881da5e8b903d8cd634bbc6f91f045edc167cb0f02fe1e97ae3232ce",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:26.856084+00:00",
+      "status": 200,
+      "bytes": 146787,
+      "content_type": "application/json",
+      "sha256": "7112b4024d7ee1945373f9fba01cfc902c57155b4c31ce7480218a308757bf02",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:27.554683+00:00",
+      "status": 200,
+      "bytes": 224952,
+      "content_type": "application/json",
+      "sha256": "bec7988ee1d3b4e3c8fac9959768411fb8e8a421f71f3b6d6a423a3b14db973c",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:28.244384+00:00",
+      "status": 200,
+      "bytes": 236351,
+      "content_type": "application/json",
+      "sha256": "dd33c3d000d7270090c010a5205444bb45e6a4d21add2df389093e4b81fcd061",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:28.905417+00:00",
+      "status": 200,
+      "bytes": 230589,
+      "content_type": "application/json",
+      "sha256": "6738a6da7bb52ac3a3ab225774c931a6018f3259988f51b57462914fe6593582",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:29.703623+00:00",
+      "status": 200,
+      "bytes": 234171,
+      "content_type": "application/json",
+      "sha256": "b8226e92e13c4e5e988f93b049edf537c1d6d334446d04c963d881a3cf657e42",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:30.439543+00:00",
+      "status": 200,
+      "bytes": 232648,
+      "content_type": "application/json",
+      "sha256": "e002998870b2b0b2c368374cf575993d7c377ea996a407a692c5a35842cc9b74",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:31.104564+00:00",
+      "status": 200,
+      "bytes": 234030,
+      "content_type": "application/json",
+      "sha256": "0a2b6c206c4d7c3dfb7af00be0061c67e3ab83b95469e19a882896456a5cf89e",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:31.834995+00:00",
+      "status": 200,
+      "bytes": 210386,
+      "content_type": "application/json",
+      "sha256": "78f99d97dee3375b046bce311038296d937a4363196a3614e9cfcb4dfeeb3632",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:32.426853+00:00",
+      "status": 200,
+      "bytes": 133516,
+      "content_type": "application/json",
+      "sha256": "0e41bb42930493f9a1d3d49b88b3ec5129fbaaebc95c31bb78a90ea96250c62c",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:33.037500+00:00",
+      "status": 200,
+      "bytes": 131472,
+      "content_type": "application/json",
+      "sha256": "5f07f46a059a42b9196f0e49147e7a5e72bda725e19c623ba674ecb2a4a6dac3",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:33.664574+00:00",
+      "status": 200,
+      "bytes": 127383,
+      "content_type": "application/json",
+      "sha256": "5a6612a9584ead554581e4647e819cb52e4ab02704877310036863fa5d60a9b0",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:34.312553+00:00",
+      "status": 200,
+      "bytes": 164031,
+      "content_type": "application/json",
+      "sha256": "d6e19aa51d2cb5c2a34d659b9ec4083c30c77424c6643f06679e04cd28686641",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:34.855362+00:00",
+      "status": 200,
+      "bytes": 128068,
+      "content_type": "application/json",
+      "sha256": "bd92eaa0ecbf7fad92af989c31d89b456654401ae4ac75142de67997e2c00381",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:35.414383+00:00",
+      "status": 200,
+      "bytes": 118153,
+      "content_type": "application/json",
+      "sha256": "9f8493061268202ba1ffb49fc932763eb9d19d556f86cff7a8ea2358181eb867",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:35.930726+00:00",
+      "status": 200,
+      "bytes": 119848,
+      "content_type": "application/json",
+      "sha256": "899ff53e7e3a54e59c6e9e2bffeb2cbf0f7b114bead3bfc30d01c89b5e3a08dd",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:36.506711+00:00",
+      "status": 200,
+      "bytes": 169016,
+      "content_type": "application/json",
+      "sha256": "d32df2ea0e9373da07c1eba700fcba618a99728b8502e037328b3855690fe668",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:37.098315+00:00",
+      "status": 200,
+      "bytes": 191574,
+      "content_type": "application/json",
+      "sha256": "5080b51111fc37019d6a334b72fadc6bbc496899acdbbcdb90b17004654431b8",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:37.661829+00:00",
+      "status": 200,
+      "bytes": 157754,
+      "content_type": "application/json",
+      "sha256": "9183fb00e95c0e7cb7756bc0299027276a6789b2231ce1cb6db4ba7a529322e1",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:38.239011+00:00",
+      "status": 200,
+      "bytes": 137643,
+      "content_type": "application/json",
+      "sha256": "4a235217a11c1538203baeba729b14040daacd4bf4e2a346c21674dd47e136f6",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:38.867508+00:00",
+      "status": 200,
+      "bytes": 128808,
+      "content_type": "application/json",
+      "sha256": "f9e381e7708f03b27533e33a9f6a3f5361e80b385175b54727a9b8bb81d1f3ef",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:39.455342+00:00",
+      "status": 200,
+      "bytes": 128041,
+      "content_type": "application/json",
+      "sha256": "dd62d264aa179f834618d7233b7c3ab0ddb8cc8a44104e449bbf8bfca4baeae4",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:40.022683+00:00",
+      "status": 200,
+      "bytes": 127990,
+      "content_type": "application/json",
+      "sha256": "342f8408cd6850c26827354fdef1096880e4205b2e1dc9d4bb90d05fd037983e",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:40.621281+00:00",
+      "status": 200,
+      "bytes": 144001,
+      "content_type": "application/json",
+      "sha256": "e0ad94ec8d604e1a490d5be0c2a883ca38a3c8ab01905bcc2fefac018f392eca",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:41.211747+00:00",
+      "status": 200,
+      "bytes": 126688,
+      "content_type": "application/json",
+      "sha256": "9483c69ff704d0e57184119d759358a1a0e40a249ab5d24190ea19310eaee437",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:41.844772+00:00",
+      "status": 200,
+      "bytes": 131495,
+      "content_type": "application/json",
+      "sha256": "7f4ad2dc9bf8fd006654a4db36734b005069e36d4fa86e71b7f042f618756d58",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:42.471787+00:00",
+      "status": 200,
+      "bytes": 130748,
+      "content_type": "application/json",
+      "sha256": "79ab4f46abfcfc98b514cc50a0df54f3fe59c4073c3b0caef3a245d4648af423",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:43.155662+00:00",
+      "status": 200,
+      "bytes": 137763,
+      "content_type": "application/json",
+      "sha256": "0fbae85593e60a3a8fd13e65f53f13f13127065ba798ec736f6fae1360641144",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:43.796209+00:00",
+      "status": 200,
+      "bytes": 153101,
+      "content_type": "application/json",
+      "sha256": "b152b2f71dd98a0021b7ffca56f1f45f311d0ab0d7f295dd265faa56e8df1d43",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:44.423561+00:00",
+      "status": 200,
+      "bytes": 122109,
+      "content_type": "application/json",
+      "sha256": "e9a50c08ba86a8a072481a9792e38d31d08af38511646dadf324c2e80e715c21",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:45.111914+00:00",
+      "status": 200,
+      "bytes": 152491,
+      "content_type": "application/json",
+      "sha256": "636ecfb0e1692705bb1aa5b9ddd4e80325017e9efc9ac0bbb6de0a5504f3364a",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:45.883771+00:00",
+      "status": 200,
+      "bytes": 192112,
+      "content_type": "application/json",
+      "sha256": "1a6797019c5c2048d1b9964d111b013d0cfc5778852a847835a2f285a60ec279",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:46.648874+00:00",
+      "status": 200,
+      "bytes": 192835,
+      "content_type": "application/json",
+      "sha256": "e9ac866b7c12b7d3e80f715086c16e05393105031861c59fa2ccf4e4cd94d91d",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:47.438272+00:00",
+      "status": 200,
+      "bytes": 193632,
+      "content_type": "application/json",
+      "sha256": "b8f3e76d88d36dafe3ea94f1dbc35bb68c55b01b43bc3916fe4bdb68c7004233",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:48.767827+00:00",
+      "status": 200,
+      "bytes": 192032,
+      "content_type": "application/json",
+      "sha256": "e3abc69a34f40ae51923eacfc06647e1a2dae8b50bd1e5e3369ee01797512f19",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:49.488749+00:00",
+      "status": 200,
+      "bytes": 192048,
+      "content_type": "application/json",
+      "sha256": "5a2fe22ad77f03c94a496b7c4e529ca6df502232704b625c7d97c333a3a6d237",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:50.266762+00:00",
+      "status": 200,
+      "bytes": 193035,
+      "content_type": "application/json",
+      "sha256": "01942513328b049b038edb689a474642789581c12d3279b7710714f1f8593489",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:51.015561+00:00",
+      "status": 200,
+      "bytes": 167945,
+      "content_type": "application/json",
+      "sha256": "43fe9c05415ff5ef93b1f6154c02e561f5533a3607811ac787961f835f68eb1d",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:51.984913+00:00",
+      "status": 200,
+      "bytes": 116799,
+      "content_type": "application/json",
+      "sha256": "b302c38009a2d4fccc026587fbaf07637b2a67665c8c006f316f944eb0b4ba61",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:52.865374+00:00",
+      "status": 200,
+      "bytes": 213848,
+      "content_type": "application/json",
+      "sha256": "be767168b52f6823687e0982b86c97d53d7643df4d5a7846047fb7fefe1e5f67",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:53.694376+00:00",
+      "status": 200,
+      "bytes": 196321,
+      "content_type": "application/json",
+      "sha256": "e8c678845d52ecddff1fd4df9a433013bf08aefa2504faf438aab1355b987f34",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:54.427294+00:00",
+      "status": 200,
+      "bytes": 91300,
+      "content_type": "application/json",
+      "sha256": "d7e409b3a589b5e3a78761de982a607b6403bd31bccaf5d42ed73fb1bb1fa20d",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:05:54.972881+00:00",
+      "status": 200,
+      "bytes": 146787,
+      "content_type": "application/json",
+      "sha256": "8833166019ca2b8c2a7d64dcb32af9abce4e88d257e2fc14c04cfcf4c477f894",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/f81ca1a9-4074-44c9-a0be-2f7fa81652e9",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:11.295393+00:00",
+      "status": 200,
+      "bytes": 2453,
+      "content_type": "application/json",
+      "sha256": "8136ea7e6809b663b1109a9409623cfc3a25fdc9c7faffa07c55057c288e9131",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/f81ca1a9-4074-44c9-a0be-2f7fa81652e9",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:11.295698+00:00",
+      "status": 200,
+      "bytes": 2144,
+      "content_type": "application/json",
+      "sha256": "bf124a75b330aa5e53b4d0a176329748981c8a3aa2c838c243c1828b0955f758",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/62eae4d4-9d3d-49af-8e14-1eda7dc752f2",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:11.553668+00:00",
+      "status": 200,
+      "bytes": 1616,
+      "content_type": "application/json",
+      "sha256": "0538e833ba7209bb502f761ad3167b95cc3b019a2892a5f5098282614f3630c6",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/62eae4d4-9d3d-49af-8e14-1eda7dc752f2",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:11.546239+00:00",
+      "status": 200,
+      "bytes": 1330,
+      "content_type": "application/json",
+      "sha256": "9ea1368932b3c4f50c301b31167693f89aa91c18980e619e182d5981adc8100f",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/ccb74551-934d-4258-9f6c-149a3c181aad",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:11.801503+00:00",
+      "status": 200,
+      "bytes": 1601,
+      "content_type": "application/json",
+      "sha256": "d9f2c00bfbf5056728ca48244b27a58810312032963a52e956286952172f7be4",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/ccb74551-934d-4258-9f6c-149a3c181aad",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:11.814323+00:00",
+      "status": 200,
+      "bytes": 1327,
+      "content_type": "application/json",
+      "sha256": "c6c8b373b2e3471fc8c5721254000fb299b2c70ac559ed5fc0296e57d399156a",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/b9855aa2-1cdd-4d1f-b524-495ec971b626",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:12.060795+00:00",
+      "status": 200,
+      "bytes": 1564,
+      "content_type": "application/json",
+      "sha256": "3224f9b53115e8fce27d059f6b453fdafc311b6aee43768693ef4f96b0f8db4a",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/b9855aa2-1cdd-4d1f-b524-495ec971b626",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:12.075641+00:00",
+      "status": 200,
+      "bytes": 1312,
+      "content_type": "application/json",
+      "sha256": "3868a803a4d3da19d60c51b7ffbe815e49cda183ae449167eb914b7fe9158036",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/02d22913-46eb-4573-94dd-5ec66ca74cc4",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:12.275322+00:00",
+      "status": 200,
+      "bytes": 1624,
+      "content_type": "application/json",
+      "sha256": "b885a4f733a2c164e14b55c49483520354e050167185ca7748fe44165406a7ae",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/02d22913-46eb-4573-94dd-5ec66ca74cc4",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:12.327434+00:00",
+      "status": 200,
+      "bytes": 1341,
+      "content_type": "application/json",
+      "sha256": "5a2437a4f4a7ec01fb78becd34d4250bcfd95fa4b087d0cdfb153e5d4bf819e2",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/2ea97a26-06e9-4d09-827d-fe4dee0e2858",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:12.566934+00:00",
+      "status": 200,
+      "bytes": 1588,
+      "content_type": "application/json",
+      "sha256": "71516c5ba8eae9f5dd3f17843a68965e44ed8fdda63a48ab287723ab519f4d22",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/2ea97a26-06e9-4d09-827d-fe4dee0e2858",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:12.635689+00:00",
+      "status": 200,
+      "bytes": 1332,
+      "content_type": "application/json",
+      "sha256": "59bf40cd29f6cf5776e81e9af14f7868e015f346b4e5069e2b9f802a15e7ac0a",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/baad8f36-2df2-4e99-a23f-df758e1663aa",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:12.998844+00:00",
+      "status": 200,
+      "bytes": 2393,
+      "content_type": "application/json",
+      "sha256": "2b0fb27667d16f42b07e784686202da0e6bdd075a06673ac529b56508626450f",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/baad8f36-2df2-4e99-a23f-df758e1663aa",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:12.998497+00:00",
+      "status": 200,
+      "bytes": 2124,
+      "content_type": "application/json",
+      "sha256": "7ee2554acc89d288c998c11005af45fc6112bf5ebd5e00de5e9c77c3c231e83c",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/77994bfc-967a-4d6e-a529-bbf34e441654",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:13.344034+00:00",
+      "status": 200,
+      "bytes": 2405,
+      "content_type": "application/json",
+      "sha256": "c8a98df5334f5cacd9b2fb9928cc5bbcde169ccb0e89efb5be171bd3f43f313f",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/77994bfc-967a-4d6e-a529-bbf34e441654",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:13.348453+00:00",
+      "status": 200,
+      "bytes": 2118,
+      "content_type": "application/json",
+      "sha256": "bc6826d4fe055223d18e63f7eb243ed1d00bab9f1a24c257788e7aaebf3b769c",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/e7da0fe9-8c3f-4af1-8c3d-5672163ee7f1",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:13.666308+00:00",
+      "status": 200,
+      "bytes": 1625,
+      "content_type": "application/json",
+      "sha256": "c1ff23ea4737ef97c5c59aeea69c3a8288462b827b612e0654ea62c2a9d7e2a8",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/e7da0fe9-8c3f-4af1-8c3d-5672163ee7f1",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:13.651779+00:00",
+      "status": 200,
+      "bytes": 1334,
+      "content_type": "application/json",
+      "sha256": "a23758c4abeeaf8877e21f1159ccbc14ea93ebb68c52a9ec5b3202f9482cc5a7",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/202b647a-3302-425e-a459-e4ad50366f95",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:13.997676+00:00",
+      "status": 200,
+      "bytes": 1568,
+      "content_type": "application/json",
+      "sha256": "9b52e5e1b1c92fe958977022a5b48e659de80783c919a7bcc7c655fdf41a4035",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/202b647a-3302-425e-a459-e4ad50366f95",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:14.012150+00:00",
+      "status": 200,
+      "bytes": 1305,
+      "content_type": "application/json",
+      "sha256": "adabeff95801f3acd036f58c31539fb41dc0889f88efd0d20f91005d5a2dd659",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/4bff744f-badd-4edc-ab80-6e9f6a56b8a8",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:14.322760+00:00",
+      "status": 200,
+      "bytes": 1621,
+      "content_type": "application/json",
+      "sha256": "b2e780d119e2e992d74e0d07407f35a0646d68ba6c3a1fcd98a41a25c5392b95",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/4bff744f-badd-4edc-ab80-6e9f6a56b8a8",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:14.342446+00:00",
+      "status": 200,
+      "bytes": 1336,
+      "content_type": "application/json",
+      "sha256": "ed84f74ac73d63530977c35612d42408ad7a1ebb269ed7da1ed4a00662b2a94e",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/1e4115d1-2697-43e0-9103-e98a1dd1c6a1",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:14.664885+00:00",
+      "status": 200,
+      "bytes": 1574,
+      "content_type": "application/json",
+      "sha256": "dc912b7980cfe6f22cc1759ddeef59a14aa93c92636ee87869ef5e9fcffc97cd",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/1e4115d1-2697-43e0-9103-e98a1dd1c6a1",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:14.683401+00:00",
+      "status": 200,
+      "bytes": 1312,
+      "content_type": "application/json",
+      "sha256": "ff808efe03512802b9d34a1290806e4094f172d1c35509a62cbb9b2b347a29de",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/9b2f8886-1170-49b2-a6d2-eaf10375abe1",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:14.924636+00:00",
+      "status": 200,
+      "bytes": 1569,
+      "content_type": "application/json",
+      "sha256": "227ca9cff6aff75986257df3aaa6a3adfa1b3ac2c660d33b6fa4da3c15921cb8",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/9b2f8886-1170-49b2-a6d2-eaf10375abe1",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:14.937219+00:00",
+      "status": 200,
+      "bytes": 1307,
+      "content_type": "application/json",
+      "sha256": "ca73ed7203c6738893c07eb80b8b32da96aba07cf5eaf50176db3db66dbbe4c3",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/1183a99d-184e-4eed-a71f-7a4f4b3438a3",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:15.247065+00:00",
+      "status": 200,
+      "bytes": 1592,
+      "content_type": "application/json",
+      "sha256": "f71b264f02acdc747a1ec2a478b8d3c6ce58baf3444e5e19d9e891a9ca95fe17",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/1183a99d-184e-4eed-a71f-7a4f4b3438a3",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:15.255429+00:00",
+      "status": 200,
+      "bytes": 1307,
+      "content_type": "application/json",
+      "sha256": "b801ffd01063ddc69d2e78da40573b8268749a4a8866095b2aec8bab4f3b9897",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/f2835cc1-c98e-4e7c-8fc0-6221a5f40823",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:15.494963+00:00",
+      "status": 200,
+      "bytes": 1586,
+      "content_type": "application/json",
+      "sha256": "a2685f9be8a82322d3973e0049281eff8a8513e0bd26a5b57dcfb6a97b594f00",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/f2835cc1-c98e-4e7c-8fc0-6221a5f40823",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:15.509504+00:00",
+      "status": 200,
+      "bytes": 1323,
+      "content_type": "application/json",
+      "sha256": "a99714ed0a3975eef42b35f7b83d3d174113c4baaf453ec87f373d60942a447c",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/75844466-6a03-4c77-9d8e-f566e0126015",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:15.784339+00:00",
+      "status": 200,
+      "bytes": 1604,
+      "content_type": "application/json",
+      "sha256": "614bc438e0acfb4ad796014ce0dacfd90788cb74e13e751962c4a9b959f351f3",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/75844466-6a03-4c77-9d8e-f566e0126015",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:15.786616+00:00",
+      "status": 200,
+      "bytes": 1328,
+      "content_type": "application/json",
+      "sha256": "0125d276987dd4cd81300535ffac35ae6126d8731b2a0996528f323f71d97237",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/12702238-81c0-4a26-af34-c25e148d2aaf",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:16.063097+00:00",
+      "status": 200,
+      "bytes": 1621,
+      "content_type": "application/json",
+      "sha256": "20371fbbc804e56c0b4945311a5552df64c384d2bb3b17ca236fed2dab478bf9",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/12702238-81c0-4a26-af34-c25e148d2aaf",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:16.049683+00:00",
+      "status": 200,
+      "bytes": 1333,
+      "content_type": "application/json",
+      "sha256": "1d068e104246a954c4a633e20417770a00821f005f926de430e7a6ea0ace5a41",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/49ea7774-b6af-4c43-8db5-80e153a4643b",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:16.305419+00:00",
+      "status": 200,
+      "bytes": 1560,
+      "content_type": "application/json",
+      "sha256": "228d76e6cc47987a95e4a865b37aeb15f67c5b3ac2b6533410c7d31120bbd0d7",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/49ea7774-b6af-4c43-8db5-80e153a4643b",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:16.311427+00:00",
+      "status": 200,
+      "bytes": 1293,
+      "content_type": "application/json",
+      "sha256": "26f8a3d9e4c3d9fb2ea6a919d954c6c94884eb3e30d799eafb66bedc79bfdc53",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/a78c80c8-773c-433a-bdad-0d9e91afcc0c",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:16.594392+00:00",
+      "status": 200,
+      "bytes": 2426,
+      "content_type": "application/json",
+      "sha256": "fc3a14694d6f29e1269e4c67853ce8202db204dfaf19b58034b1619b066dfba4",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/a78c80c8-773c-433a-bdad-0d9e91afcc0c",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:16.614845+00:00",
+      "status": 200,
+      "bytes": 2109,
+      "content_type": "application/json",
+      "sha256": "25f4a606f0bb9f9c086fee38bfbbd3f9e917aa99d1312d26add1de13d83c289d",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/462d165c-b2a6-4623-a6fc-e63a189e44cf",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:16.866286+00:00",
+      "status": 200,
+      "bytes": 1582,
+      "content_type": "application/json",
+      "sha256": "dfbcd2f5379fb71e7f07a2f0230988b28a65d49692689a0ef19668ad891351cc",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/462d165c-b2a6-4623-a6fc-e63a189e44cf",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:16.879882+00:00",
+      "status": 200,
+      "bytes": 1330,
+      "content_type": "application/json",
+      "sha256": "4931fba581c3251e8ed000550a77b8257a78e47686068a1060c690a1af797bd0",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/b8266638-544c-4b47-8a68-6e783e958812",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:17.120474+00:00",
+      "status": 200,
+      "bytes": 1601,
+      "content_type": "application/json",
+      "sha256": "ee8450e93bba251b14bd1fb17e542a70da8e45eb284c0aaee75ab8e676c3b313",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/b8266638-544c-4b47-8a68-6e783e958812",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:17.136852+00:00",
+      "status": 200,
+      "bytes": 1329,
+      "content_type": "application/json",
+      "sha256": "9d8487fcea525abe32584ac4d40b005d879bcee15503bfbe2113c66a93f21bfd",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/749341a2-fd3d-4b9e-a119-c116a86d05d4",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:17.376374+00:00",
+      "status": 200,
+      "bytes": 1615,
+      "content_type": "application/json",
+      "sha256": "40d6efa549412ff0f973a3a2aaf89c6365388c347409d016fdb9771d643a0e28",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/749341a2-fd3d-4b9e-a119-c116a86d05d4",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:17.387577+00:00",
+      "status": 200,
+      "bytes": 1328,
+      "content_type": "application/json",
+      "sha256": "1a254e8cd52ce401372b295e8dc6073d36d236ab9dfaa6dc52acaf453ba42d9c",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/2841f606-0d6f-4c8f-b599-b68d0db51c47",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:17.646181+00:00",
+      "status": 200,
+      "bytes": 1577,
+      "content_type": "application/json",
+      "sha256": "190a350c43a9cf6161f5b2730ee8c8a3a285ea0880708d0d286b597ef2ad2931",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/2841f606-0d6f-4c8f-b599-b68d0db51c47",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:17.637634+00:00",
+      "status": 200,
+      "bytes": 1313,
+      "content_type": "application/json",
+      "sha256": "7f98a6fb82d4d149da48f8394395bc31238c8858a517e5eba5bee6a44676b43c",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/bd7081c8-621d-4cc9-b9e9-b89d975eb5a5",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:17.943356+00:00",
+      "status": 200,
+      "bytes": 1578,
+      "content_type": "application/json",
+      "sha256": "4b5d4dcc8e4e7a689e387dd3d9c1a66e1aa1d2b0a72b49eac08939ddf384daaf",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/bd7081c8-621d-4cc9-b9e9-b89d975eb5a5",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:17.922633+00:00",
+      "status": 200,
+      "bytes": 1313,
+      "content_type": "application/json",
+      "sha256": "43c95eebdbaf71863c93dbd79666bebced254fad64eb73d5473fc70d55b62ad1",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/96fbdd91-ea24-4954-a78d-f29a0e2b39bf",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:18.174241+00:00",
+      "status": 200,
+      "bytes": 1553,
+      "content_type": "application/json",
+      "sha256": "a1e7bfb7af7b9331d88bbf5bc61830e9df2278ffc5c35a38c4b5b2825bc09243",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/96fbdd91-ea24-4954-a78d-f29a0e2b39bf",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:18.191259+00:00",
+      "status": 200,
+      "bytes": 1304,
+      "content_type": "application/json",
+      "sha256": "a976fc25838867df54602b6829e18c7bbf3739abac7cef20653942d20955b8c2",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/dc2b7858-2cf8-4e96-840d-5b310a3f3bc6",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:18.447978+00:00",
+      "status": 200,
+      "bytes": 1573,
+      "content_type": "application/json",
+      "sha256": "9f9a9459436061e1664aa5e1f9a31cdf4d59a248fd7dc2a77e6ee7b6df3d1ab4",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/dc2b7858-2cf8-4e96-840d-5b310a3f3bc6",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:18.460429+00:00",
+      "status": 200,
+      "bytes": 1321,
+      "content_type": "application/json",
+      "sha256": "4cba5ddd1f6cf398c20b988dcbeef9cdd43f7591fb731c74b30b2eaa04b47762",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/97ddc930-3854-4f01-8e8f-aba04d26e5ac",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:18.708921+00:00",
+      "status": 200,
+      "bytes": 1627,
+      "content_type": "application/json",
+      "sha256": "3ccd938002b2a3d8ce81b02e3c13827ede647358a9ac2ffbbd35e7d684314333",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/97ddc930-3854-4f01-8e8f-aba04d26e5ac",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:18.710638+00:00",
+      "status": 200,
+      "bytes": 1335,
+      "content_type": "application/json",
+      "sha256": "3887159a5da60e59f9b6eae3801bcf01578ec13b1035ba14ebb4f6b17161ad4d",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/9e1d5f08-a888-428c-8e40-d85c10c84cd3",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:18.991927+00:00",
+      "status": 200,
+      "bytes": 2339,
+      "content_type": "application/json",
+      "sha256": "852f5a212e91f22fc7a2cdbb1a21c6635d3e5083e586b2f0e75d39fa273913dd",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/9e1d5f08-a888-428c-8e40-d85c10c84cd3",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:18.987086+00:00",
+      "status": 200,
+      "bytes": 2080,
+      "content_type": "application/json",
+      "sha256": "22cb9a627f7af7b0e67e2f5df12bd44785462f16d5d81a79b8f4e999ae1ccba1",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/b149f610-964f-4eb9-aa75-eb189efa9bd6",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:19.252556+00:00",
+      "status": 200,
+      "bytes": 1623,
+      "content_type": "application/json",
+      "sha256": "29f8d09a93d008392cc184e2214feccd18a47d0d286d3f5aa0ac0850599753fe",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/b149f610-964f-4eb9-aa75-eb189efa9bd6",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:19.262492+00:00",
+      "status": 200,
+      "bytes": 1338,
+      "content_type": "application/json",
+      "sha256": "db8bab98773a5af5d0e40737ea536e0ae3edf2750dd61a7a0d41e6d2ccd77fee",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/d2d081d6-b7b8-49e9-bb80-7969542c85e8",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:19.525657+00:00",
+      "status": 200,
+      "bytes": 1582,
+      "content_type": "application/json",
+      "sha256": "e099330f0ca9119437d93fbd0ab77c25a6c63ca623de6316a9a7bd4338615080",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/d2d081d6-b7b8-49e9-bb80-7969542c85e8",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:19.507783+00:00",
+      "status": 200,
+      "bytes": 1315,
+      "content_type": "application/json",
+      "sha256": "67593028bc8ae57ab3c8239def4c7496f1711dfd440ebbe73f136c9282726f3e",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/618263eb-fc5f-47d5-8a38-999c3606d839",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:19.758767+00:00",
+      "status": 200,
+      "bytes": 1578,
+      "content_type": "application/json",
+      "sha256": "0b7228580b6231b690db7059b5c5ab66147e1b6766b3409fdac63ea582d2ec1b",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/618263eb-fc5f-47d5-8a38-999c3606d839",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:19.779828+00:00",
+      "status": 200,
+      "bytes": 1327,
+      "content_type": "application/json",
+      "sha256": "6cdcd46477593be6756dc348fadfa64c4bae41e6c5e0b5d0eb5d97d0beddb72d",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/bc231153-c0e7-4d17-9fc5-7cd7ddb7b51e",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:20.011891+00:00",
+      "status": 200,
+      "bytes": 1585,
+      "content_type": "application/json",
+      "sha256": "34ce55b865829f57bcf16fd7aeea6c92e95d3b79bbadbb816558ae34ea441c14",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/bc231153-c0e7-4d17-9fc5-7cd7ddb7b51e",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:20.024129+00:00",
+      "status": 200,
+      "bytes": 1314,
+      "content_type": "application/json",
+      "sha256": "06a585ca8a7e11a906404e1c9d04d6654d5347d36438e3af98b21019172c5a94",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/5e3a856c-f6d4-4bd6-912b-48015821f1a5",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:20.244376+00:00",
+      "status": 200,
+      "bytes": 1586,
+      "content_type": "application/json",
+      "sha256": "bb78cbe521994b82a704eea22bfea2f5c15445eada101f39efb5a502b882d657",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/5e3a856c-f6d4-4bd6-912b-48015821f1a5",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:20.271047+00:00",
+      "status": 200,
+      "bytes": 1310,
+      "content_type": "application/json",
+      "sha256": "35047147f51a82d02bf4c36db7e6919574b9d3cf447efb73a97a06ec3de51efc",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/e5d0f275-0ad5-4649-bee1-2f5933050ca2",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:20.481596+00:00",
+      "status": 200,
+      "bytes": 1587,
+      "content_type": "application/json",
+      "sha256": "82eadefcf19d9a0c0e284e13dc739def64be85c07b97e506cb6d90d3a8d52521",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/e5d0f275-0ad5-4649-bee1-2f5933050ca2",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:20.516644+00:00",
+      "status": 200,
+      "bytes": 1323,
+      "content_type": "application/json",
+      "sha256": "c14f3aa1e4ada1b85169351d25a21b2be16e7a8847046ed2667c0a9e655b4594",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/dfccf801-0f16-49f4-b9ac-2d082c72eadf",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:20.732726+00:00",
+      "status": 200,
+      "bytes": 1591,
+      "content_type": "application/json",
+      "sha256": "957577a8f51eb824974763a4021f6b21fdf5cf9e354fb2795ab9b490c742d0c2",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/dfccf801-0f16-49f4-b9ac-2d082c72eadf",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:20.759468+00:00",
+      "status": 200,
+      "bytes": 1315,
+      "content_type": "application/json",
+      "sha256": "e69c92bdb8f213a135cd89ce919a7acd30d3dc17f5dd2a04660176a2214a2da7",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/55ae2950-a068-47d1-86fd-38861dcf7ed3",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:20.976333+00:00",
+      "status": 200,
+      "bytes": 1595,
+      "content_type": "application/json",
+      "sha256": "80e513e7807abefc02c0841da6254a2dd5c509b430cd1cfffaa49eadf3612e43",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/55ae2950-a068-47d1-86fd-38861dcf7ed3",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:21.005586+00:00",
+      "status": 200,
+      "bytes": 1317,
+      "content_type": "application/json",
+      "sha256": "8036d47e167fe1e45b3d7f07e180db45bcb3cd36e074b05cec30a50123e7b391",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/53b00a67-6b4a-4f19-a6e0-b018937eb8f8",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:21.243911+00:00",
+      "status": 200,
+      "bytes": 1593,
+      "content_type": "application/json",
+      "sha256": "8bcec3f1fedfa576073b2dd60898fb40700af17c061f7a39a1d5e53d28da7af2",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/53b00a67-6b4a-4f19-a6e0-b018937eb8f8",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:21.270646+00:00",
+      "status": 200,
+      "bytes": 1331,
+      "content_type": "application/json",
+      "sha256": "62c53e6f527a9d5a01cbcdd321306687bf56e4cdebf2cc3daae1ef441723ec2e",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/24cf4ca7-a556-4183-9f3e-35b9a1cf3dc2",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:21.501250+00:00",
+      "status": 200,
+      "bytes": 1578,
+      "content_type": "application/json",
+      "sha256": "04f4b8cb817370fef1e9dc42cce9a40490dbb43f0d6f98122c28fc2a9ff7e73d",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/24cf4ca7-a556-4183-9f3e-35b9a1cf3dc2",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:21.528432+00:00",
+      "status": 200,
+      "bytes": 1316,
+      "content_type": "application/json",
+      "sha256": "85019fbdc1060de2eb5384c451511718048334b4aa50f4c496d8c91f59a2415c",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/c834a3cf-2a16-45e8-9706-f303f6a44ed8",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:21.741631+00:00",
+      "status": 200,
+      "bytes": 1633,
+      "content_type": "application/json",
+      "sha256": "0ea057732476c1cc30b9a919dc1aedcac55a75e28538b8da7eaec5e6a3994f9d",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/c834a3cf-2a16-45e8-9706-f303f6a44ed8",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:21.774721+00:00",
+      "status": 200,
+      "bytes": 1343,
+      "content_type": "application/json",
+      "sha256": "ca96cd828d11032629a057ff2209198130b2c6c31c9f7f9dbc7246c850eb6c3f",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/7ab610e2-9281-4d4b-9692-943d6b2c78a1",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:21.989884+00:00",
+      "status": 200,
+      "bytes": 1576,
+      "content_type": "application/json",
+      "sha256": "d167f474ffbe53113f3befd39f710ccabcadbb104ec39bd3818eb55f272c79fe",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/7ab610e2-9281-4d4b-9692-943d6b2c78a1",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:22.010343+00:00",
+      "status": 200,
+      "bytes": 1311,
+      "content_type": "application/json",
+      "sha256": "4ca520781a72345f1e8e35cee6bd83f67e8cc5020fce6842aad868d916659dd7",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/a2b3577d-7eab-47c2-9bf5-3471df660a60",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:22.255828+00:00",
+      "status": 200,
+      "bytes": 1633,
+      "content_type": "application/json",
+      "sha256": "5092f0d7233ca8ef7ae7ed80590468502cb339cbf75b8014bae809f22f2c8275",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/a2b3577d-7eab-47c2-9bf5-3471df660a60",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:22.260498+00:00",
+      "status": 200,
+      "bytes": 1350,
+      "content_type": "application/json",
+      "sha256": "a81afb830339efe7f1e4695b4d8f5f403c1f9b645e33024dbf432b9ccc2691e1",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/dcc9738f-32db-4786-910e-5e54214b64a9",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:22.515742+00:00",
+      "status": 200,
+      "bytes": 1590,
+      "content_type": "application/json",
+      "sha256": "d80db11266042d7c06c85afe5372a5185ace0e1b0dd857552b95161a7a8bb94e",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/dcc9738f-32db-4786-910e-5e54214b64a9",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:22.522156+00:00",
+      "status": 200,
+      "bytes": 1326,
+      "content_type": "application/json",
+      "sha256": "cc3d949492d3ad47b6b79a422cb2ec56591c443230424218421160ca002892ea",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/77906e9f-86eb-4642-8d32-a3a91388adac",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:22.822752+00:00",
+      "status": 200,
+      "bytes": 1646,
+      "content_type": "application/json",
+      "sha256": "d115b58e09ea11f092989854256353d3eff734bf12b5df3336049532deeb4163",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/77906e9f-86eb-4642-8d32-a3a91388adac",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:22.813851+00:00",
+      "status": 200,
+      "bytes": 1340,
+      "content_type": "application/json",
+      "sha256": "4d003eaa703fc242e101a25456a94ec74d5a3a3309e0ae50788841f7dd4563f2",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/c98b37f3-1159-4ff3-bc22-e61a60f457b7",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:23.050964+00:00",
+      "status": 200,
+      "bytes": 1618,
+      "content_type": "application/json",
+      "sha256": "a2ba70f7d6695a71ba427064bff8814866bff41f8f0c0f8a222f566ed697536b",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/c98b37f3-1159-4ff3-bc22-e61a60f457b7",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:23.064606+00:00",
+      "status": 200,
+      "bytes": 1332,
+      "content_type": "application/json",
+      "sha256": "a79206ba6209364646698eb26db017d6fa4d02e31e23c65fe6a77d47bd2ef290",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/4636a37f-cb2d-48db-9523-227c37c23ffc",
+      "locale": "ru",
+      "at_utc": "2026-12-01T17:06:23.326181+00:00",
+      "status": 200,
+      "bytes": 2379,
+      "content_type": "application/json",
+      "sha256": "caa960d3b352f2029f59f1cdd745e8ae61cca66cdd30e535bed5271eb6f1449b",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/4636a37f-cb2d-48db-9523-227c37c23ffc",
+      "locale": "en",
+      "at_utc": "2026-12-01T17:06:23.354033+00:00",
+      "status": 200,
+      "bytes": 2092,
+      "content_type": "application/json",
+      "sha256": "1fc2ad38f76ebd908459ce93a0b24eaa8f3918cb382d0d7e0c59780e21b6f186",
+      "authenticated": false
+    }
+  ],
+  "actual_NG_detail_projections_RU_EN": [
+    {
+      "candidate_id": "NG-TR1001",
+      "item_id": "f81ca1a9-4074-44c9-a0be-2f7fa81652e9",
+      "locale": "ru",
+      "projection": {
+        "id": "f81ca1a9-4074-44c9-a0be-2f7fa81652e9",
+        "name": "Урал-4320, армейский бортовой грузовик с тентом",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ural-4320",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:24:59.104456Z",
+        "updated_at": "2026-11-28T05:24:59.939187Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "218ba0a0-66bf-4210-aa16-826b8dec14d7",
+          "name": "Урал"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": {
+          "media_id": "9fe5929e-d8a3-52f7-94cb-69b440f13d95",
+          "media_type": "image/webp",
+          "width": 1536,
+          "height": 1024,
+          "view_type": null,
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "Наши Грузовики Урал-4320, армейский бортовой грузовик с тентом",
+          "attribution_required": false,
+          "public_attribution": null
+        }
+      }
+    },
+    {
+      "candidate_id": "NG-TR1001",
+      "item_id": "f81ca1a9-4074-44c9-a0be-2f7fa81652e9",
+      "locale": "en",
+      "projection": {
+        "id": "f81ca1a9-4074-44c9-a0be-2f7fa81652e9",
+        "name": "Ural-4320 military cargo truck with canvas cover",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ural-4320",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:24:59.104456Z",
+        "updated_at": "2026-11-28T05:24:59.939187Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "218ba0a0-66bf-4210-aa16-826b8dec14d7",
+          "name": "Урал"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": {
+          "media_id": "9fe5929e-d8a3-52f7-94cb-69b440f13d95",
+          "media_type": "image/webp",
+          "width": 1536,
+          "height": 1024,
+          "view_type": null,
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "Наши Грузовики Ural-4320 military cargo truck with canvas cover",
+          "attribution_required": false,
+          "public_attribution": null
+        }
+      }
+    },
+    {
+      "candidate_id": "NG-TR1002",
+      "item_id": "62eae4d4-9d3d-49af-8e14-1eda7dc752f2",
+      "locale": "ru",
+      "projection": {
+        "id": "62eae4d4-9d3d-49af-8e14-1eda7dc752f2",
+        "name": "АЦ-30 (ГАЗ-53), пожарная автоцистерна «18 Кологрив»",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AC-30 (GAZ-53)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:03.282273Z",
+        "updated_at": "2026-11-28T05:25:04.310975Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1002",
+      "item_id": "62eae4d4-9d3d-49af-8e14-1eda7dc752f2",
+      "locale": "en",
+      "projection": {
+        "id": "62eae4d4-9d3d-49af-8e14-1eda7dc752f2",
+        "name": "AC-30 (GAZ-53) fire tanker, 18 Kologriv",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AC-30 (GAZ-53)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:03.282273Z",
+        "updated_at": "2026-11-28T05:25:04.310975Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1003",
+      "item_id": "ccb74551-934d-4258-9f6c-149a3c181aad",
+      "locale": "ru",
+      "projection": {
+        "id": "ccb74551-934d-4258-9f6c-149a3c181aad",
+        "name": "ЗИЛ-ММЗ-555, самосвал с поздней облицовкой",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-MMZ-555",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:07.723480Z",
+        "updated_at": "2026-11-28T05:25:08.618113Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1003",
+      "item_id": "ccb74551-934d-4258-9f6c-149a3c181aad",
+      "locale": "en",
+      "projection": {
+        "id": "ccb74551-934d-4258-9f6c-149a3c181aad",
+        "name": "ZIL-MMZ-555 dump truck with late grille",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-MMZ-555",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:07.723480Z",
+        "updated_at": "2026-11-28T05:25:08.618113Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1004",
+      "item_id": "b9855aa2-1cdd-4d1f-b524-495ec971b626",
+      "locale": "ru",
+      "projection": {
+        "id": "b9855aa2-1cdd-4d1f-b524-495ec971b626",
+        "name": "ГАЗ-3307, хлебный фургон",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-3307",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:18.300877Z",
+        "updated_at": "2026-11-28T05:25:19.283722Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1004",
+      "item_id": "b9855aa2-1cdd-4d1f-b524-495ec971b626",
+      "locale": "en",
+      "projection": {
+        "id": "b9855aa2-1cdd-4d1f-b524-495ec971b626",
+        "name": "GAZ-3307 bread delivery van",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-3307",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:18.300877Z",
+        "updated_at": "2026-11-28T05:25:19.283722Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1005",
+      "item_id": "02d22913-46eb-4573-94dd-5ec66ca74cc4",
+      "locale": "ru",
+      "projection": {
+        "id": "02d22913-46eb-4573-94dd-5ec66ca74cc4",
+        "name": "ПНС-110 (ЗИЛ-131), пожарная насосная станция «17 Тверь»",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "PNS-110 (ZIL-131)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:22.687697Z",
+        "updated_at": "2026-11-28T05:25:23.559324Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1005",
+      "item_id": "02d22913-46eb-4573-94dd-5ec66ca74cc4",
+      "locale": "en",
+      "projection": {
+        "id": "02d22913-46eb-4573-94dd-5ec66ca74cc4",
+        "name": "PNS-110 (ZIL-131) fire pumping station, 17 Tver",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "PNS-110 (ZIL-131)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:22.687697Z",
+        "updated_at": "2026-11-28T05:25:23.559324Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1006",
+      "item_id": "2ea97a26-06e9-4d09-827d-fe4dee0e2858",
+      "locale": "ru",
+      "projection": {
+        "id": "2ea97a26-06e9-4d09-827d-fe4dee0e2858",
+        "name": "ЛУМЗ-890Б (ЗИЛ-130), рефрижератор",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LuMZ-890B (ZIL-130)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:26.721985Z",
+        "updated_at": "2026-11-28T05:25:27.745505Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1006",
+      "item_id": "2ea97a26-06e9-4d09-827d-fe4dee0e2858",
+      "locale": "en",
+      "projection": {
+        "id": "2ea97a26-06e9-4d09-827d-fe4dee0e2858",
+        "name": "LuMZ-890B (ZIL-130) refrigerated van",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "LuMZ-890B (ZIL-130)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:26.721985Z",
+        "updated_at": "2026-11-28T05:25:27.745505Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1007",
+      "item_id": "baad8f36-2df2-4e99-a23f-df758e1663aa",
+      "locale": "ru",
+      "projection": {
+        "id": "baad8f36-2df2-4e99-a23f-df758e1663aa",
+        "name": "Г6-ОТА-4,2 (ГАЗ-3307), молоковоз",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "G6-OTA-4.2 (GAZ-3307)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:30.691371Z",
+        "updated_at": "2026-11-28T05:25:31.565932Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": {
+          "media_id": "b1f45f8f-44ea-5e2b-963d-3bb0d75ec622",
+          "media_type": "image/webp",
+          "width": 1536,
+          "height": 1024,
+          "view_type": null,
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "Наши Грузовики Г6-ОТА-4,2 (ГАЗ-3307), молоковоз",
+          "attribution_required": false,
+          "public_attribution": null
+        }
+      }
+    },
+    {
+      "candidate_id": "NG-TR1007",
+      "item_id": "baad8f36-2df2-4e99-a23f-df758e1663aa",
+      "locale": "en",
+      "projection": {
+        "id": "baad8f36-2df2-4e99-a23f-df758e1663aa",
+        "name": "G6-OTA-4.2 (GAZ-3307) milk tanker",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "G6-OTA-4.2 (GAZ-3307)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:30.691371Z",
+        "updated_at": "2026-11-28T05:25:31.565932Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": {
+          "media_id": "b1f45f8f-44ea-5e2b-963d-3bb0d75ec622",
+          "media_type": "image/webp",
+          "width": 1536,
+          "height": 1024,
+          "view_type": null,
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "Наши Грузовики G6-OTA-4.2 (GAZ-3307) milk tanker",
+          "attribution_required": false,
+          "public_attribution": null
+        }
+      }
+    },
+    {
+      "candidate_id": "NG-TR1008",
+      "item_id": "77994bfc-967a-4d6e-a529-bbf34e441654",
+      "locale": "ru",
+      "projection": {
+        "id": "77994bfc-967a-4d6e-a529-bbf34e441654",
+        "name": "ЗИЛ-131, бортовой грузовик с тентом",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-131",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:34.596404Z",
+        "updated_at": "2026-11-28T05:25:35.500118Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": {
+          "media_id": "f042440f-32eb-54c5-b51b-8edf05c0c896",
+          "media_type": "image/webp",
+          "width": 1536,
+          "height": 1024,
+          "view_type": null,
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "Наши Грузовики ЗИЛ-131, бортовой грузовик с тентом",
+          "attribution_required": false,
+          "public_attribution": null
+        }
+      }
+    },
+    {
+      "candidate_id": "NG-TR1008",
+      "item_id": "77994bfc-967a-4d6e-a529-bbf34e441654",
+      "locale": "en",
+      "projection": {
+        "id": "77994bfc-967a-4d6e-a529-bbf34e441654",
+        "name": "ZIL-131 cargo truck with canvas cover",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-131",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:34.596404Z",
+        "updated_at": "2026-11-28T05:25:35.500118Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": {
+          "media_id": "f042440f-32eb-54c5-b51b-8edf05c0c896",
+          "media_type": "image/webp",
+          "width": 1536,
+          "height": 1024,
+          "view_type": null,
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "Наши Грузовики ZIL-131 cargo truck with canvas cover",
+          "attribution_required": false,
+          "public_attribution": null
+        }
+      }
+    },
+    {
+      "candidate_id": "NG-TR1009",
+      "item_id": "e7da0fe9-8c3f-4af1-8c3d-5672163ee7f1",
+      "locale": "ru",
+      "projection": {
+        "id": "e7da0fe9-8c3f-4af1-8c3d-5672163ee7f1",
+        "name": "АГВТ-200, пожарный автомобиль газоводяного тушения",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AGVT-200 (MAZ-200)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:38.540549Z",
+        "updated_at": "2026-11-28T05:25:39.464995Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+          "name": "МАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1009",
+      "item_id": "e7da0fe9-8c3f-4af1-8c3d-5672163ee7f1",
+      "locale": "en",
+      "projection": {
+        "id": "e7da0fe9-8c3f-4af1-8c3d-5672163ee7f1",
+        "name": "AGVT-200 gas-water firefighting vehicle",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AGVT-200 (MAZ-200)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:38.540549Z",
+        "updated_at": "2026-11-28T05:25:39.464995Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+          "name": "МАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1010",
+      "item_id": "202b647a-3302-425e-a459-e4ad50366f95",
+      "locale": "ru",
+      "projection": {
+        "id": "202b647a-3302-425e-a459-e4ad50366f95",
+        "name": "ЗИС-150, бортовой грузовик",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-150",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:46.281769Z",
+        "updated_at": "2026-11-28T05:25:47.169569Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+          "name": "ЗИС"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1010",
+      "item_id": "202b647a-3302-425e-a459-e4ad50366f95",
+      "locale": "en",
+      "projection": {
+        "id": "202b647a-3302-425e-a459-e4ad50366f95",
+        "name": "ZIS-150 flatbed truck",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-150",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:46.281769Z",
+        "updated_at": "2026-11-28T05:25:47.169569Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+          "name": "ЗИС"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1011",
+      "item_id": "4bff744f-badd-4edc-ab80-6e9f6a56b8a8",
+      "locale": "ru",
+      "projection": {
+        "id": "4bff744f-badd-4edc-ab80-6e9f6a56b8a8",
+        "name": "УМП-350 (ЗИЛ-131), моторный подогреватель «83 Москва»",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UMP-350 (ZIL-131)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:50.391059Z",
+        "updated_at": "2026-11-28T05:25:51.292593Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1011",
+      "item_id": "4bff744f-badd-4edc-ab80-6e9f6a56b8a8",
+      "locale": "en",
+      "projection": {
+        "id": "4bff744f-badd-4edc-ab80-6e9f6a56b8a8",
+        "name": "UMP-350 (ZIL-131) engine heater, 83 Moscow",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UMP-350 (ZIL-131)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:50.391059Z",
+        "updated_at": "2026-11-28T05:25:51.292593Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1012",
+      "item_id": "1e4115d1-2697-43e0-9103-e98a1dd1c6a1",
+      "locale": "ru",
+      "projection": {
+        "id": "1e4115d1-2697-43e0-9103-e98a1dd1c6a1",
+        "name": "КрАЗ-258Б1, седельный тягач",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KrAZ-258B1",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:54.770570Z",
+        "updated_at": "2026-11-28T05:25:55.636670Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "ae05f3a7-24a3-4445-805e-40f606f5bce9",
+          "name": "КрАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1012",
+      "item_id": "1e4115d1-2697-43e0-9103-e98a1dd1c6a1",
+      "locale": "en",
+      "projection": {
+        "id": "1e4115d1-2697-43e0-9103-e98a1dd1c6a1",
+        "name": "KrAZ-258B1 tractor unit",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KrAZ-258B1",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:54.770570Z",
+        "updated_at": "2026-11-28T05:25:55.636670Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "ae05f3a7-24a3-4445-805e-40f606f5bce9",
+          "name": "КрАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1013",
+      "item_id": "9b2f8886-1170-49b2-a6d2-eaf10375abe1",
+      "locale": "ru",
+      "projection": {
+        "id": "9b2f8886-1170-49b2-a6d2-eaf10375abe1",
+        "name": "ЯАЗ-200, бортовой грузовик",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "YaAZ-200",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:58.963482Z",
+        "updated_at": "2026-11-28T05:25:59.818648Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "2a09b5c3-8b99-46e6-88a8-20b6c85d2b75",
+          "name": "ЯАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1013",
+      "item_id": "9b2f8886-1170-49b2-a6d2-eaf10375abe1",
+      "locale": "en",
+      "projection": {
+        "id": "9b2f8886-1170-49b2-a6d2-eaf10375abe1",
+        "name": "YaAZ-200 flatbed truck",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "YaAZ-200",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:25:58.963482Z",
+        "updated_at": "2026-11-28T05:25:59.818648Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "2a09b5c3-8b99-46e6-88a8-20b6c85d2b75",
+          "name": "ЯАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1014",
+      "item_id": "1183a99d-184e-4eed-a71f-7a4f4b3438a3",
+      "locale": "ru",
+      "projection": {
+        "id": "1183a99d-184e-4eed-a71f-7a4f4b3438a3",
+        "name": "НАМИ-012, паровой грузовой автомобиль",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "NAMI-012",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:26:03.003812Z",
+        "updated_at": "2026-11-28T05:26:03.894790Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "dd2a335f-964a-46a5-a6b9-7dcb9b710e58",
+          "name": "НАМИ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1014",
+      "item_id": "1183a99d-184e-4eed-a71f-7a4f4b3438a3",
+      "locale": "en",
+      "projection": {
+        "id": "1183a99d-184e-4eed-a71f-7a4f4b3438a3",
+        "name": "NAMI-012 steam truck",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "NAMI-012",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:26:03.003812Z",
+        "updated_at": "2026-11-28T05:26:03.894790Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "dd2a335f-964a-46a5-a6b9-7dcb9b710e58",
+          "name": "НАМИ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1015",
+      "item_id": "f2835cc1-c98e-4e7c-8fc0-6221a5f40823",
+      "locale": "ru",
+      "projection": {
+        "id": "f2835cc1-c98e-4e7c-8fc0-6221a5f40823",
+        "name": "ГАЗ-3309, бортовой грузовик с тентом",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-3309",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:26:07.922499Z",
+        "updated_at": "2026-11-28T05:26:08.881949Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1015",
+      "item_id": "f2835cc1-c98e-4e7c-8fc0-6221a5f40823",
+      "locale": "en",
+      "projection": {
+        "id": "f2835cc1-c98e-4e7c-8fc0-6221a5f40823",
+        "name": "GAZ-3309 cargo truck with canvas cover",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-3309",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:26:07.922499Z",
+        "updated_at": "2026-11-28T05:26:08.881949Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1016",
+      "item_id": "75844466-6a03-4c77-9d8e-f566e0126015",
+      "locale": "ru",
+      "projection": {
+        "id": "75844466-6a03-4c77-9d8e-f566e0126015",
+        "name": "АЦ-8-200, топливная автоцистерна «Огнеопасно»",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AC-8-200",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:26:17.519668Z",
+        "updated_at": "2026-11-28T05:26:18.347757Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+          "name": "МАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1016",
+      "item_id": "75844466-6a03-4c77-9d8e-f566e0126015",
+      "locale": "en",
+      "projection": {
+        "id": "75844466-6a03-4c77-9d8e-f566e0126015",
+        "name": "AC-8-200 fuel tanker with Flammable marking",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AC-8-200",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:26:17.519668Z",
+        "updated_at": "2026-11-28T05:26:18.347757Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+          "name": "МАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1017",
+      "item_id": "12702238-81c0-4a26-af34-c25e148d2aaf",
+      "locale": "ru",
+      "projection": {
+        "id": "12702238-81c0-4a26-af34-c25e148d2aaf",
+        "name": "АС-161 (ЗИЛ-130), специальный аэродромный автомобиль",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AS-161 (ZIL-130)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:26:21.449960Z",
+        "updated_at": "2026-11-28T05:26:22.504954Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1017",
+      "item_id": "12702238-81c0-4a26-af34-c25e148d2aaf",
+      "locale": "en",
+      "projection": {
+        "id": "12702238-81c0-4a26-af34-c25e148d2aaf",
+        "name": "AS-161 (ZIL-130) airport service vehicle",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AS-161 (ZIL-130)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:26:21.449960Z",
+        "updated_at": "2026-11-28T05:26:22.504954Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1018",
+      "item_id": "49ea7774-b6af-4c43-8db5-80e153a4643b",
+      "locale": "ru",
+      "projection": {
+        "id": "49ea7774-b6af-4c43-8db5-80e153a4643b",
+        "name": "АЦПТ-2,2 (УралЗИС-355М), автоцистерна «Цемент»",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ACPT-2.2 (UralZIS-355M)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:26:25.269812Z",
+        "updated_at": "2026-11-28T05:26:26.150672Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": null,
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1018",
+      "item_id": "49ea7774-b6af-4c43-8db5-80e153a4643b",
+      "locale": "en",
+      "projection": {
+        "id": "49ea7774-b6af-4c43-8db5-80e153a4643b",
+        "name": "ACPT-2.2 (UralZIS-355M) tanker with Cement marking",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ACPT-2.2 (UralZIS-355M)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:26:25.269812Z",
+        "updated_at": "2026-11-28T05:26:26.150672Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": null,
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1019",
+      "item_id": "a78c80c8-773c-433a-bdad-0d9e91afcc0c",
+      "locale": "ru",
+      "projection": {
+        "id": "a78c80c8-773c-433a-bdad-0d9e91afcc0c",
+        "name": "КамАЗ-5320, бортовой грузовик без тента",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KamAZ-5320",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:26:29.182515Z",
+        "updated_at": "2026-11-28T05:26:30.148181Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "b8d7b73b-06a5-4a94-838b-1fe5232ed9c3",
+          "name": "КамАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": {
+          "media_id": "701e837e-093d-5f33-a0a5-40001051d8b1",
+          "media_type": "image/webp",
+          "width": 1536,
+          "height": 1024,
+          "view_type": null,
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "Наши Грузовики КамАЗ-5320, бортовой грузовик без тента",
+          "attribution_required": false,
+          "public_attribution": null
+        }
+      }
+    },
+    {
+      "candidate_id": "NG-TR1019",
+      "item_id": "a78c80c8-773c-433a-bdad-0d9e91afcc0c",
+      "locale": "en",
+      "projection": {
+        "id": "a78c80c8-773c-433a-bdad-0d9e91afcc0c",
+        "name": "KamAZ-5320 open flatbed truck",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KamAZ-5320",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:26:29.182515Z",
+        "updated_at": "2026-11-28T05:26:30.148181Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "b8d7b73b-06a5-4a94-838b-1fe5232ed9c3",
+          "name": "КамАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": {
+          "media_id": "701e837e-093d-5f33-a0a5-40001051d8b1",
+          "media_type": "image/webp",
+          "width": 1536,
+          "height": 1024,
+          "view_type": null,
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "Наши Грузовики KamAZ-5320 open flatbed truck",
+          "attribution_required": false,
+          "public_attribution": null
+        }
+      }
+    },
+    {
+      "candidate_id": "NG-TR1020",
+      "item_id": "462d165c-b2a6-4623-a6fc-e63a189e44cf",
+      "locale": "ru",
+      "projection": {
+        "id": "462d165c-b2a6-4623-a6fc-e63a189e44cf",
+        "name": "ЗИЛ-131 с вахтовым кузовом 32104",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "32104 (ZIL-131)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:26:33.344075Z",
+        "updated_at": "2026-11-28T05:26:34.237622Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1020",
+      "item_id": "462d165c-b2a6-4623-a6fc-e63a189e44cf",
+      "locale": "en",
+      "projection": {
+        "id": "462d165c-b2a6-4623-a6fc-e63a189e44cf",
+        "name": "ZIL-131 truck with 32104 crew bus body",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "32104 (ZIL-131)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:26:33.344075Z",
+        "updated_at": "2026-11-28T05:26:34.237622Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1021",
+      "item_id": "b8266638-544c-4b47-8a68-6e783e958812",
+      "locale": "ru",
+      "projection": {
+        "id": "b8266638-544c-4b47-8a68-6e783e958812",
+        "name": "ГАЗ-3308 «Садко», бортовой грузовик с тентом",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-3308",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:26:37.569842Z",
+        "updated_at": "2026-11-28T05:26:38.468985Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1021",
+      "item_id": "b8266638-544c-4b47-8a68-6e783e958812",
+      "locale": "en",
+      "projection": {
+        "id": "b8266638-544c-4b47-8a68-6e783e958812",
+        "name": "GAZ-3308 Sadko cargo truck with canvas cover",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-3308",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:26:37.569842Z",
+        "updated_at": "2026-11-28T05:26:38.468985Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1022",
+      "item_id": "749341a2-fd3d-4b9e-a119-c116a86d05d4",
+      "locale": "ru",
+      "projection": {
+        "id": "749341a2-fd3d-4b9e-a119-c116a86d05d4",
+        "name": "АЦ-30 (205), пожарная автоцистерна «21 Магнитогорск»",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AC-30 (205)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:26:47.998937Z",
+        "updated_at": "2026-11-28T05:26:49.029018Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+          "name": "МАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1022",
+      "item_id": "749341a2-fd3d-4b9e-a119-c116a86d05d4",
+      "locale": "en",
+      "projection": {
+        "id": "749341a2-fd3d-4b9e-a119-c116a86d05d4",
+        "name": "AC-30 (205) fire tanker, 21 Magnitogorsk",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AC-30 (205)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:26:47.998937Z",
+        "updated_at": "2026-11-28T05:26:49.029018Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+          "name": "МАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1023",
+      "item_id": "2841f606-0d6f-4c8f-b599-b68d0db51c47",
+      "locale": "ru",
+      "projection": {
+        "id": "2841f606-0d6f-4c8f-b599-b68d0db51c47",
+        "name": "Урал-43202, бортовой грузовик",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ural-43202",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:26:52.122303Z",
+        "updated_at": "2026-11-28T05:26:53.017442Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "218ba0a0-66bf-4210-aa16-826b8dec14d7",
+          "name": "Урал"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1023",
+      "item_id": "2841f606-0d6f-4c8f-b599-b68d0db51c47",
+      "locale": "en",
+      "projection": {
+        "id": "2841f606-0d6f-4c8f-b599-b68d0db51c47",
+        "name": "Ural-43202 flatbed truck",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ural-43202",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:26:52.122303Z",
+        "updated_at": "2026-11-28T05:26:53.017442Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "218ba0a0-66bf-4210-aa16-826b8dec14d7",
+          "name": "Урал"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1024",
+      "item_id": "bd7081c8-621d-4cc9-b9e9-b89d975eb5a5",
+      "locale": "ru",
+      "projection": {
+        "id": "bd7081c8-621d-4cc9-b9e9-b89d975eb5a5",
+        "name": "КрАЗ-257Б1, бортовой грузовик",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KrAZ-257B1",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:26:56.122989Z",
+        "updated_at": "2026-11-28T05:26:57.005508Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "ae05f3a7-24a3-4445-805e-40f606f5bce9",
+          "name": "КрАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1024",
+      "item_id": "bd7081c8-621d-4cc9-b9e9-b89d975eb5a5",
+      "locale": "en",
+      "projection": {
+        "id": "bd7081c8-621d-4cc9-b9e9-b89d975eb5a5",
+        "name": "KrAZ-257B1 flatbed truck",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KrAZ-257B1",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:26:56.122989Z",
+        "updated_at": "2026-11-28T05:26:57.005508Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "ae05f3a7-24a3-4445-805e-40f606f5bce9",
+          "name": "КрАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1025",
+      "item_id": "96fbdd91-ea24-4954-a78d-f29a0e2b39bf",
+      "locale": "ru",
+      "projection": {
+        "id": "96fbdd91-ea24-4954-a78d-f29a0e2b39bf",
+        "name": "МАЗ-5551, самосвал",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-5551",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:27:00.206801Z",
+        "updated_at": "2026-11-28T05:27:01.315496Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+          "name": "МАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1025",
+      "item_id": "96fbdd91-ea24-4954-a78d-f29a0e2b39bf",
+      "locale": "en",
+      "projection": {
+        "id": "96fbdd91-ea24-4954-a78d-f29a0e2b39bf",
+        "name": "MAZ-5551 dump truck",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-5551",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:27:00.206801Z",
+        "updated_at": "2026-11-28T05:27:01.315496Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+          "name": "МАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1026",
+      "item_id": "dc2b7858-2cf8-4e96-840d-5b310a3f3bc6",
+      "locale": "ru",
+      "projection": {
+        "id": "dc2b7858-2cf8-4e96-840d-5b310a3f3bc6",
+        "name": "ГАЗ-САЗ-35072, самосвал",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-SAZ-35072",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:01.363300Z",
+        "updated_at": "2026-11-28T05:28:02.299833Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "950d2f24-cc71-47d3-9033-4f0162b390ec",
+          "name": "ГАЗ-САЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1026",
+      "item_id": "dc2b7858-2cf8-4e96-840d-5b310a3f3bc6",
+      "locale": "en",
+      "projection": {
+        "id": "dc2b7858-2cf8-4e96-840d-5b310a3f3bc6",
+        "name": "GAZ-SAZ-35072 dump truck",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-SAZ-35072",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:01.363300Z",
+        "updated_at": "2026-11-28T05:28:02.299833Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "950d2f24-cc71-47d3-9033-4f0162b390ec",
+          "name": "ГАЗ-САЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1027",
+      "item_id": "97ddc930-3854-4f01-8e8f-aba04d26e5ac",
+      "locale": "ru",
+      "projection": {
+        "id": "97ddc930-3854-4f01-8e8f-aba04d26e5ac",
+        "name": "АР-2 (ЗИЛ-157К), пожарный рукавный автомобиль «Городец»",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AR-2 (ZIL-157K)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:05.480924Z",
+        "updated_at": "2026-11-28T05:28:06.325008Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1027",
+      "item_id": "97ddc930-3854-4f01-8e8f-aba04d26e5ac",
+      "locale": "en",
+      "projection": {
+        "id": "97ddc930-3854-4f01-8e8f-aba04d26e5ac",
+        "name": "AR-2 (ZIL-157K) fire hose vehicle, Gorodets",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AR-2 (ZIL-157K)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:05.480924Z",
+        "updated_at": "2026-11-28T05:28:06.325008Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1028",
+      "item_id": "9e1d5f08-a888-428c-8e40-d85c10c84cd3",
+      "locale": "ru",
+      "projection": {
+        "id": "9e1d5f08-a888-428c-8e40-d85c10c84cd3",
+        "name": "МАЗ-205, самосвал",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-205",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:09.232650Z",
+        "updated_at": "2026-11-28T05:28:10.146856Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+          "name": "МАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": {
+          "media_id": "395328e7-30fa-5797-8c3f-3fc2a4e81642",
+          "media_type": "image/webp",
+          "width": 1536,
+          "height": 1024,
+          "view_type": null,
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "Наши Грузовики МАЗ-205, самосвал",
+          "attribution_required": false,
+          "public_attribution": null
+        }
+      }
+    },
+    {
+      "candidate_id": "NG-TR1028",
+      "item_id": "9e1d5f08-a888-428c-8e40-d85c10c84cd3",
+      "locale": "en",
+      "projection": {
+        "id": "9e1d5f08-a888-428c-8e40-d85c10c84cd3",
+        "name": "MAZ-205 dump truck",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-205",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:09.232650Z",
+        "updated_at": "2026-11-28T05:28:10.146856Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+          "name": "МАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": {
+          "media_id": "395328e7-30fa-5797-8c3f-3fc2a4e81642",
+          "media_type": "image/webp",
+          "width": 1536,
+          "height": 1024,
+          "view_type": null,
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "Наши Грузовики MAZ-205 dump truck",
+          "attribution_required": false,
+          "public_attribution": null
+        }
+      }
+    },
+    {
+      "candidate_id": "NG-TR1030",
+      "item_id": "b149f610-964f-4eb9-aa75-eb189efa9bd6",
+      "locale": "ru",
+      "projection": {
+        "id": "b149f610-964f-4eb9-aa75-eb189efa9bd6",
+        "name": "АЦ-30 (ГАЗ-3307), пожарная автоцистерна «276 Мищерский»",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AC-30 (GAZ-3307)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:13.065959Z",
+        "updated_at": "2026-11-28T05:28:13.886938Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1030",
+      "item_id": "b149f610-964f-4eb9-aa75-eb189efa9bd6",
+      "locale": "en",
+      "projection": {
+        "id": "b149f610-964f-4eb9-aa75-eb189efa9bd6",
+        "name": "AC-30 (GAZ-3307) fire tanker, 276 Mishchersky",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AC-30 (GAZ-3307)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:13.065959Z",
+        "updated_at": "2026-11-28T05:28:13.886938Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1031",
+      "item_id": "d2d081d6-b7b8-49e9-bb80-7969542c85e8",
+      "locale": "ru",
+      "projection": {
+        "id": "d2d081d6-b7b8-49e9-bb80-7969542c85e8",
+        "name": "Урал-4322, вахтовый автобус",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ural-4322 crew bus",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:16.981577Z",
+        "updated_at": "2026-11-28T05:28:17.837474Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "218ba0a0-66bf-4210-aa16-826b8dec14d7",
+          "name": "Урал"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1031",
+      "item_id": "d2d081d6-b7b8-49e9-bb80-7969542c85e8",
+      "locale": "en",
+      "projection": {
+        "id": "d2d081d6-b7b8-49e9-bb80-7969542c85e8",
+        "name": "Ural-4322 crew bus",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ural-4322 crew bus",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:16.981577Z",
+        "updated_at": "2026-11-28T05:28:17.837474Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "218ba0a0-66bf-4210-aa16-826b8dec14d7",
+          "name": "Урал"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1032",
+      "item_id": "618263eb-fc5f-47d5-8a38-999c3606d839",
+      "locale": "ru",
+      "projection": {
+        "id": "618263eb-fc5f-47d5-8a38-999c3606d839",
+        "name": "ЗИЛ-4331, рефрижератор",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-4331 refrigerated van",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:20.745048Z",
+        "updated_at": "2026-11-28T05:28:21.711652Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1032",
+      "item_id": "618263eb-fc5f-47d5-8a38-999c3606d839",
+      "locale": "en",
+      "projection": {
+        "id": "618263eb-fc5f-47d5-8a38-999c3606d839",
+        "name": "ZIL-4331 refrigerated van",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-4331 refrigerated van",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:20.745048Z",
+        "updated_at": "2026-11-28T05:28:21.711652Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1033",
+      "item_id": "bc231153-c0e7-4d17-9fc5-7cd7ddb7b51e",
+      "locale": "ru",
+      "projection": {
+        "id": "bc231153-c0e7-4d17-9fc5-7cd7ddb7b51e",
+        "name": "ЗИЛ-5301 «Бычок», бортовой грузовик",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-5301",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:28.751449Z",
+        "updated_at": "2026-11-28T05:28:29.940212Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1033",
+      "item_id": "bc231153-c0e7-4d17-9fc5-7cd7ddb7b51e",
+      "locale": "en",
+      "projection": {
+        "id": "bc231153-c0e7-4d17-9fc5-7cd7ddb7b51e",
+        "name": "ZIL-5301 Bychok flatbed truck",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-5301",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:28.751449Z",
+        "updated_at": "2026-11-28T05:28:29.940212Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1034",
+      "item_id": "5e3a856c-f6d4-4bd6-912b-48015821f1a5",
+      "locale": "ru",
+      "projection": {
+        "id": "5e3a856c-f6d4-4bd6-912b-48015821f1a5",
+        "name": "ЗИС-151, бортовой грузовик без тента",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-151",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:32.882019Z",
+        "updated_at": "2026-11-28T05:28:33.754588Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+          "name": "ЗИС"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1034",
+      "item_id": "5e3a856c-f6d4-4bd6-912b-48015821f1a5",
+      "locale": "en",
+      "projection": {
+        "id": "5e3a856c-f6d4-4bd6-912b-48015821f1a5",
+        "name": "ZIS-151 open flatbed truck",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIS-151",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:32.882019Z",
+        "updated_at": "2026-11-28T05:28:33.754588Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+          "name": "ЗИС"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1035",
+      "item_id": "e5d0f275-0ad5-4649-bee1-2f5933050ca2",
+      "locale": "ru",
+      "projection": {
+        "id": "e5d0f275-0ad5-4649-bee1-2f5933050ca2",
+        "name": "ПМЗ-1 (ЗИС-11), пожарный автонасос",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "PMZ-1 (ZIS-11)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:36.760880Z",
+        "updated_at": "2026-11-28T05:28:37.712944Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+          "name": "ЗИС"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1035",
+      "item_id": "e5d0f275-0ad5-4649-bee1-2f5933050ca2",
+      "locale": "en",
+      "projection": {
+        "id": "e5d0f275-0ad5-4649-bee1-2f5933050ca2",
+        "name": "PMZ-1 (ZIS-11) fire pump vehicle",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "PMZ-1 (ZIS-11)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:36.760880Z",
+        "updated_at": "2026-11-28T05:28:37.712944Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+          "name": "ЗИС"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1036",
+      "item_id": "dfccf801-0f16-49f4-b9ac-2d082c72eadf",
+      "locale": "ru",
+      "projection": {
+        "id": "dfccf801-0f16-49f4-b9ac-2d082c72eadf",
+        "name": "ПМЗ-2 (ЗИС-5), пожарная автоцистерна",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "PMZ-2 (ZIS-5)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:40.730097Z",
+        "updated_at": "2026-11-28T05:28:41.680833Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+          "name": "ЗИС"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1036",
+      "item_id": "dfccf801-0f16-49f4-b9ac-2d082c72eadf",
+      "locale": "en",
+      "projection": {
+        "id": "dfccf801-0f16-49f4-b9ac-2d082c72eadf",
+        "name": "PMZ-2 (ZIS-5) fire tanker",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "PMZ-2 (ZIS-5)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:40.730097Z",
+        "updated_at": "2026-11-28T05:28:41.680833Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "0bb7f614-8492-44f7-b2b6-8333dabc3438",
+          "name": "ЗИС"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1037",
+      "item_id": "55ae2950-a068-47d1-86fd-38861dcf7ed3",
+      "locale": "ru",
+      "projection": {
+        "id": "55ae2950-a068-47d1-86fd-38861dcf7ed3",
+        "name": "ЗИЛ-138, газобаллонный бортовой грузовик",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-138",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:44.626654Z",
+        "updated_at": "2026-11-28T05:28:45.472383Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1037",
+      "item_id": "55ae2950-a068-47d1-86fd-38861dcf7ed3",
+      "locale": "en",
+      "projection": {
+        "id": "55ae2950-a068-47d1-86fd-38861dcf7ed3",
+        "name": "ZIL-138 LPG-powered flatbed truck",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-138",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:44.626654Z",
+        "updated_at": "2026-11-28T05:28:45.472383Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1038",
+      "item_id": "53b00a67-6b4a-4f19-a6e0-b018937eb8f8",
+      "locale": "ru",
+      "projection": {
+        "id": "53b00a67-6b4a-4f19-a6e0-b018937eb8f8",
+        "name": "ГАЗ-66, бортовой грузовик с эмблемой ВДВ",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-66",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:48.598525Z",
+        "updated_at": "2026-11-28T05:28:49.418523Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1038",
+      "item_id": "53b00a67-6b4a-4f19-a6e0-b018937eb8f8",
+      "locale": "en",
+      "projection": {
+        "id": "53b00a67-6b4a-4f19-a6e0-b018937eb8f8",
+        "name": "GAZ-66 flatbed truck with airborne forces emblem",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-66",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:48.598525Z",
+        "updated_at": "2026-11-28T05:28:49.418523Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1039",
+      "item_id": "24cf4ca7-a556-4183-9f3e-35b9a1cf3dc2",
+      "locale": "ru",
+      "projection": {
+        "id": "24cf4ca7-a556-4183-9f3e-35b9a1cf3dc2",
+        "name": "КамАЗ-54112, седельный тягач",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KamAZ-54112",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:58.281783Z",
+        "updated_at": "2026-11-28T05:28:59.153048Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "b8d7b73b-06a5-4a94-838b-1fe5232ed9c3",
+          "name": "КамАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1039",
+      "item_id": "24cf4ca7-a556-4183-9f3e-35b9a1cf3dc2",
+      "locale": "en",
+      "projection": {
+        "id": "24cf4ca7-a556-4183-9f3e-35b9a1cf3dc2",
+        "name": "KamAZ-54112 tractor unit",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "KamAZ-54112",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:28:58.281783Z",
+        "updated_at": "2026-11-28T05:28:59.153048Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "b8d7b73b-06a5-4a94-838b-1fe5232ed9c3",
+          "name": "КамАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1040",
+      "item_id": "c834a3cf-2a16-45e8-9706-f303f6a44ed8",
+      "locale": "ru",
+      "projection": {
+        "id": "c834a3cf-2a16-45e8-9706-f303f6a44ed8",
+        "name": "ЗИЛ-157, фургон КУНГ-1М с медицинскими обозначениями",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-157 with KUNG-1M body",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:29:03.368412Z",
+        "updated_at": "2026-11-28T05:29:04.224331Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1040",
+      "item_id": "c834a3cf-2a16-45e8-9706-f303f6a44ed8",
+      "locale": "en",
+      "projection": {
+        "id": "c834a3cf-2a16-45e8-9706-f303f6a44ed8",
+        "name": "ZIL-157 KUNG-1M van with medical markings",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-157 with KUNG-1M body",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:29:03.368412Z",
+        "updated_at": "2026-11-28T05:29:04.224331Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1041",
+      "item_id": "7ab610e2-9281-4d4b-9692-943d6b2c78a1",
+      "locale": "ru",
+      "projection": {
+        "id": "7ab610e2-9281-4d4b-9692-943d6b2c78a1",
+        "name": "Урал-375Д, бортовой грузовик",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ural-375D",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:29:07.380044Z",
+        "updated_at": "2026-11-28T05:29:08.239218Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "218ba0a0-66bf-4210-aa16-826b8dec14d7",
+          "name": "Урал"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1041",
+      "item_id": "7ab610e2-9281-4d4b-9692-943d6b2c78a1",
+      "locale": "en",
+      "projection": {
+        "id": "7ab610e2-9281-4d4b-9692-943d6b2c78a1",
+        "name": "Ural-375D flatbed truck",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Ural-375D",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:29:07.380044Z",
+        "updated_at": "2026-11-28T05:29:08.239218Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "218ba0a0-66bf-4210-aa16-826b8dec14d7",
+          "name": "Урал"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1042",
+      "item_id": "a2b3577d-7eab-47c2-9bf5-3471df660a60",
+      "locale": "ru",
+      "projection": {
+        "id": "a2b3577d-7eab-47c2-9bf5-3471df660a60",
+        "name": "ГАЗ-САЗ-3507 (ГАЗ-53), сельскохозяйственный самосвал",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-SAZ-3507 (GAZ-53)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:29:11.357656Z",
+        "updated_at": "2026-11-28T05:29:12.294274Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "950d2f24-cc71-47d3-9033-4f0162b390ec",
+          "name": "ГАЗ-САЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1042",
+      "item_id": "a2b3577d-7eab-47c2-9bf5-3471df660a60",
+      "locale": "en",
+      "projection": {
+        "id": "a2b3577d-7eab-47c2-9bf5-3471df660a60",
+        "name": "GAZ-SAZ-3507 (GAZ-53) agricultural dump truck",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-SAZ-3507 (GAZ-53)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:29:11.357656Z",
+        "updated_at": "2026-11-28T05:29:12.294274Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "950d2f24-cc71-47d3-9033-4f0162b390ec",
+          "name": "ГАЗ-САЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1043",
+      "item_id": "dcc9738f-32db-4786-910e-5e54214b64a9",
+      "locale": "ru",
+      "projection": {
+        "id": "dcc9738f-32db-4786-910e-5e54214b64a9",
+        "name": "МАЗ-5432, седельный тягач со спойлером",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-5432",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:29:15.310557Z",
+        "updated_at": "2026-11-28T05:29:16.217005Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+          "name": "МАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1043",
+      "item_id": "dcc9738f-32db-4786-910e-5e54214b64a9",
+      "locale": "en",
+      "projection": {
+        "id": "dcc9738f-32db-4786-910e-5e54214b64a9",
+        "name": "MAZ-5432 tractor unit with roof deflector",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-5432",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:29:15.310557Z",
+        "updated_at": "2026-11-28T05:29:16.217005Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+          "name": "МАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1044",
+      "item_id": "77906e9f-86eb-4642-8d32-a3a91388adac",
+      "locale": "ru",
+      "projection": {
+        "id": "77906e9f-86eb-4642-8d32-a3a91388adac",
+        "name": "АП-3 (ЗИЛ-130), пожарный автомобиль порошкового тушения «10 Туапсе»",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AP-3 (ZIL-130)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:29:19.236199Z",
+        "updated_at": "2026-11-28T05:29:20.067318Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1044",
+      "item_id": "77906e9f-86eb-4642-8d32-a3a91388adac",
+      "locale": "en",
+      "projection": {
+        "id": "77906e9f-86eb-4642-8d32-a3a91388adac",
+        "name": "AP-3 (ZIL-130) dry powder fire vehicle, 10 Tuapse",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "AP-3 (ZIL-130)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:29:19.236199Z",
+        "updated_at": "2026-11-28T05:29:20.067318Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1045",
+      "item_id": "c98b37f3-1159-4ff3-bc22-e61a60f457b7",
+      "locale": "ru",
+      "projection": {
+        "id": "c98b37f3-1159-4ff3-bc22-e61a60f457b7",
+        "name": "ПСГ-160 (ЗИЛ-130), перекачивающая станция горючего",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "PSG-160 (ZIL-130)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:29:34.198804Z",
+        "updated_at": "2026-11-28T05:29:35.051183Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1045",
+      "item_id": "c98b37f3-1159-4ff3-bc22-e61a60f457b7",
+      "locale": "en",
+      "projection": {
+        "id": "c98b37f3-1159-4ff3-bc22-e61a60f457b7",
+        "name": "PSG-160 (ZIL-130) fuel pumping station",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "PSG-160 (ZIL-130)",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:29:34.198804Z",
+        "updated_at": "2026-11-28T05:29:35.051183Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+          "name": "ЗИЛ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "candidate_id": "NG-TR1046",
+      "item_id": "4636a37f-cb2d-48db-9523-227c37c23ffc",
+      "locale": "ru",
+      "projection": {
+        "id": "4636a37f-cb2d-48db-9523-227c37c23ffc",
+        "name": "ГАЗ-53-12, бортовой грузовик",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-53-12",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:29:38.162646Z",
+        "updated_at": "2026-11-28T05:29:39.040943Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Наши Грузовики",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": {
+          "media_id": "8c41887f-2897-531d-95a6-918f7808a6ee",
+          "media_type": "image/webp",
+          "width": 1536,
+          "height": 1024,
+          "view_type": null,
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "Наши Грузовики ГАЗ-53-12, бортовой грузовик",
+          "attribution_required": false,
+          "public_attribution": null
+        }
+      }
+    },
+    {
+      "candidate_id": "NG-TR1046",
+      "item_id": "4636a37f-cb2d-48db-9523-227c37c23ffc",
+      "locale": "en",
+      "projection": {
+        "id": "4636a37f-cb2d-48db-9523-227c37c23ffc",
+        "name": "GAZ-53-12 flatbed truck",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-53-12",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T05:29:38.162646Z",
+        "updated_at": "2026-11-28T05:29:39.040943Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+        "manufacturer_name": "Nashi Gruzoviki",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": {
+          "media_id": "8c41887f-2897-531d-95a6-918f7808a6ee",
+          "media_type": "image/webp",
+          "width": 1536,
+          "height": 1024,
+          "view_type": null,
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "Наши Грузовики GAZ-53-12 flatbed truck",
+          "attribution_required": false,
+          "public_attribution": null
+        }
+      }
+    }
+  ],
+  "existing_image_ids": [
+    "4636a37f-cb2d-48db-9523-227c37c23ffc",
+    "77994bfc-967a-4d6e-a529-bbf34e441654",
+    "9e1d5f08-a888-428c-8e40-d85c10c84cd3",
+    "a78c80c8-773c-433a-bdad-0d9e91afcc0c",
+    "baad8f36-2df2-4e99-a23f-df758e1663aa",
+    "f81ca1a9-4074-44c9-a0be-2f7fa81652e9"
+  ],
+  "missing_image_ids": [
+    "02d22913-46eb-4573-94dd-5ec66ca74cc4",
+    "1183a99d-184e-4eed-a71f-7a4f4b3438a3",
+    "12702238-81c0-4a26-af34-c25e148d2aaf",
+    "1e4115d1-2697-43e0-9103-e98a1dd1c6a1",
+    "202b647a-3302-425e-a459-e4ad50366f95",
+    "24cf4ca7-a556-4183-9f3e-35b9a1cf3dc2",
+    "2841f606-0d6f-4c8f-b599-b68d0db51c47",
+    "2ea97a26-06e9-4d09-827d-fe4dee0e2858",
+    "462d165c-b2a6-4623-a6fc-e63a189e44cf",
+    "49ea7774-b6af-4c43-8db5-80e153a4643b",
+    "4bff744f-badd-4edc-ab80-6e9f6a56b8a8",
+    "53b00a67-6b4a-4f19-a6e0-b018937eb8f8",
+    "55ae2950-a068-47d1-86fd-38861dcf7ed3",
+    "5e3a856c-f6d4-4bd6-912b-48015821f1a5",
+    "618263eb-fc5f-47d5-8a38-999c3606d839",
+    "62eae4d4-9d3d-49af-8e14-1eda7dc752f2",
+    "749341a2-fd3d-4b9e-a119-c116a86d05d4",
+    "75844466-6a03-4c77-9d8e-f566e0126015",
+    "77906e9f-86eb-4642-8d32-a3a91388adac",
+    "7ab610e2-9281-4d4b-9692-943d6b2c78a1",
+    "96fbdd91-ea24-4954-a78d-f29a0e2b39bf",
+    "97ddc930-3854-4f01-8e8f-aba04d26e5ac",
+    "9b2f8886-1170-49b2-a6d2-eaf10375abe1",
+    "a2b3577d-7eab-47c2-9bf5-3471df660a60",
+    "b149f610-964f-4eb9-aa75-eb189efa9bd6",
+    "b8266638-544c-4b47-8a68-6e783e958812",
+    "b9855aa2-1cdd-4d1f-b524-495ec971b626",
+    "bc231153-c0e7-4d17-9fc5-7cd7ddb7b51e",
+    "bd7081c8-621d-4cc9-b9e9-b89d975eb5a5",
+    "c834a3cf-2a16-45e8-9706-f303f6a44ed8",
+    "c98b37f3-1159-4ff3-bc22-e61a60f457b7",
+    "ccb74551-934d-4258-9f6c-149a3c181aad",
+    "d2d081d6-b7b8-49e9-bb80-7969542c85e8",
+    "dc2b7858-2cf8-4e96-840d-5b310a3f3bc6",
+    "dcc9738f-32db-4786-910e-5e54214b64a9",
+    "dfccf801-0f16-49f4-b9ac-2d082c72eadf",
+    "e5d0f275-0ad5-4649-bee1-2f5933050ca2",
+    "e7da0fe9-8c3f-4af1-8c3d-5672163ee7f1",
+    "f2835cc1-c98e-4e7c-8fc0-6221a5f40823"
+  ],
+  "authentication_or_cookies": false,
+  "transport_recoveries": [],
+  "full_global_census_not_copied": true,
+  "final_public_scope_status": "PENDING_ROOT_FINAL_VERIFIER"
+}

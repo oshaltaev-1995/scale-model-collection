@@ -1,0 +1,1883 @@
+{
+  "source": {
+    "path": "TASK/cross-reuse-review/finite34-FULL-factual-compatibility-v1.json",
+    "original_sha256": "64e5b23dd0a00e8290f6f5df007561cd49dff9d4a6c5bc086f03f7995c876363"
+  },
+  "record": {
+    "schema": "NG_CROSS_REUSE_FINITE34_FULL_FACTUAL_REVIEW_V1",
+    "created_utc": "2026-12-01T18:09:57.748387+00:00",
+    "status": "READ_ONLY_PROPOSALS_ROOT_FRESH_DETAIL_AND_PAIR_ADOPTION_REQUIRED",
+    "scope": "Exactly34 extra EMPTY semantic candidates from globalmapv3; not an exhaustive catalogue compatibility census",
+    "source_global_map": {
+      "path": "TASK/donor-research/global-empty-compatibility-map-v3-root-decisions.json",
+      "sha256": "ccb1b6958cae5d9244853a8674613d3031ffb7f403f016fef0fafaec62f08e1b"
+    },
+    "counts": {
+      "candidates": 34,
+      "strong_configuration_proposals": 21,
+      "HOLD": 13,
+      "candidates_with_actual_cached_photos_FULL_reviewed": 33,
+      "observed_photo_bytes_FULL_reviewed": 35,
+      "candidates_without_configuration_photos": 1
+    },
+    "method": "Bounded exact-ID ledger crosswalk, saved source-capture receipts with observed URLs, byte SHA verification, actual FULL source and selected original PNG view. At most2 observed photographs per candidate; no contact sheet used to substitute FULL. Colour/ordinary finish ignored; body/cab/equipment variations held.",
+    "caveats": [
+      "STRONG is a compatibility proposal, not publication authority. Fresh root target detail must still prove EMPTY and public state before any write.",
+      "A root adoption of NG master applies to its original NG target only; each extra pair needs separate root factual adoption.",
+      "A few selected late generated masters lack root adoption at packaging; geometry proposal cannot authorize their use before root adoption.",
+      "Historical SarLab is HOLD for absent observed geometry; this bounded pass does not claim that photographs do not exist elsewhere."
+    ],
+    "anonymous_HTTP_calls": 0,
+    "generation_calls": 0,
+    "production_mutations": 0,
+    "ledger_writes": 0,
+    "git_writes": 0,
+    "rows": [
+      {
+        "extra_item_id": "3f5b4c23-63b9-4108-a0c2-89d0c36ac322",
+        "extra_candidate_id": "AIST-C-F8E3CE25972B",
+        "extra_manufacturer": "Автоистория (АИСТ)",
+        "extra_name_ru": "ЗИЛ-ММЗ-555, самосвал, зелёный",
+        "NG_group_id": "NG-TR1003",
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "decision_code": "CAB_BODY_EQUIPMENT_MATCH",
+        "cab_body_equipment_FULL_finding": "FULL actual counterpart has late ZIL130 cab/front panel, two axles, short curved U-section dump bowl and over-cab front spill guard. Same main configuration as unchanged selected native; ordinary colour differs only.",
+        "selected_native": {
+          "path": "TASK/donor-research/reuse-native-unchanged/NG-TR1003.png",
+          "sha256": "6fbffe537fc6aff7c80aacb57ff3dbe343b94d01cc3f303d2bf081528dae7dda",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [
+          {
+            "path": "TASK/root-adoptions/NG-IMG-1003-reuse-v1.json",
+            "sha256": "b1dfd4bd167ce72b570f96bd18c3af0018afdff67f0826df0427090f26c0feda",
+            "publication_authorized_for_NG_target_only": true
+          }
+        ],
+        "selected_native_root_status": "ADOPTED_FOR_NG_ONLY",
+        "source_product_or_listing_url": "https://ritmonexx.ru/product/zil-mmz-555-samosval-pozdnyaya-oblicovka-radiatora-zelyonyy-1979-god-15374",
+        "factual_photos": [
+          {
+            "path": "REPO/work/aist-pilot-20261127/normal-product-evidence/0c0dc06dabd098d8-selected-1.native",
+            "sha256": "8b399df702827a35b1ba02ac57f12ac1c5e801def1f7f2abbe01afc1ac2fb124",
+            "url": "https://ritmonexx.ru/images/cache/main/800x600/zil-mmz-555-samosval-pozdnyaya-oblicovka-radiatora-zelyonyy-1979-god-15374.jpg?9e96b30b2d4d08ee11931af308bd3a5d",
+            "bytes": 46832,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/aist-pilot-20261127/normal108-photo-analysis-index.json",
+            "sha256": "2e63c10df5e1cda3099337dbf29489c579c7846787c6e9e30936b3e63cfaa342",
+            "candidate_id": "AIST-C-F8E3CE25972B"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/aist-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "f9b203338f95ae2b8afec7022bc3046d599e73b5d9236ae248b60dc9c19c6323",
+            "pointer": "/new_items/95",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "f41dcc01-cf65-4894-a524-d4275fdfafc8",
+        "extra_candidate_id": "SSM1040",
+        "extra_manufacturer": "Start Scale Models (SSM)",
+        "extra_name_ru": "ЗИЛ-ММЗ-555, самосвал",
+        "NG_group_id": "NG-TR1003",
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "decision_code": "CAB_BODY_EQUIPMENT_MATCH",
+        "cab_body_equipment_FULL_finding": "FULL actual counterpart has late ZIL130 cab/front panel, two axles, short curved U-section dump bowl and over-cab front spill guard. Same main configuration as unchanged selected native; ordinary colour differs only.",
+        "selected_native": {
+          "path": "TASK/donor-research/reuse-native-unchanged/NG-TR1003.png",
+          "sha256": "6fbffe537fc6aff7c80aacb57ff3dbe343b94d01cc3f303d2bf081528dae7dda",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [
+          {
+            "path": "TASK/root-adoptions/NG-IMG-1003-reuse-v1.json",
+            "sha256": "b1dfd4bd167ce72b570f96bd18c3af0018afdff67f0826df0427090f26c0feda",
+            "publication_authorized_for_NG_target_only": true
+          }
+        ],
+        "selected_native_root_status": "ADOPTED_FOR_NG_ONLY",
+        "source_product_or_listing_url": "https://startscalemodels.eu/models/ssm1040-zil-%d0%bc%d0%bcz-555-dumper-truck-blue-1979/",
+        "factual_photos": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1040.jpg",
+            "sha256": "7343e3289e59162326040a62e95e2601f3cb989d41c94f110fe986f66476f052",
+            "url": "https://startscalemodels.eu/wp-content/uploads/2016/02/10401.jpeg",
+            "bytes": 59970,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "article": "SSM1040"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+            "pointer": "/new_items/36",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "653e58df-ee05-41f6-bb96-8cadfbd3fc23",
+        "extra_candidate_id": "COMP-0052",
+        "extra_manufacturer": "Компаньон",
+        "extra_name_ru": "ГАЗ-3307, фургон «Хлеб»",
+        "NG_group_id": "NG-TR1004",
+        "decision": "HOLD",
+        "decision_code": "BODY_GEOMETRY_DIFFERENT",
+        "cab_body_equipment_FULL_finding": "Actual Companion bread box has a rounded upper roof, low integral side skirt and rear wheel cut-out. Selected NG1004 native has a taller rectangular box raised above chassis with a separate rear fender. Bonnet cab identity alone is insufficient.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1004-camera-r2.png",
+          "sha256": "abf4ea8af333673ec8ffd4b65846987573316999be135c2fd7935795824b643c",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [
+          {
+            "path": "TASK/root-adoptions/NG-TR1004-camera-r2.json",
+            "sha256": "1a6dfbe099106d4e08c5f035c501bab706b02f3f855a0c681a5809eb328a5013",
+            "publication_authorized_for_NG_target_only": true
+          }
+        ],
+        "selected_native_root_status": "ADOPTED_FOR_NG_ONLY",
+        "source_product_or_listing_url": "https://dtf.ru/collection/74594-zametki-o-masshtabnyh-modelyah-kompanon-i-dip-models",
+        "factual_photos": [
+          {
+            "path": "REPO/work/five-new-datasets-20261128/companion-review/last-focused-photos/DTF-FIG07-PHOTO01.native",
+            "sha256": "962f8bfeb6c62576462cc8292808d80a7fc18e206d96fa79adc7bd722f44e5f1",
+            "url": "https://leonardo.osnova.io/c27c6a36-1f67-8673-d264-b1ae35c32841/-/scale_crop/748x560/",
+            "bytes": 55105,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/five-new-datasets-20261128/companion-review/source89-finite-factual-review-v2.json",
+            "sha256": "280b0050f80fedd3bddc902f4e8f4756334132156055d20b1dbe2fd95d9c8b75",
+            "candidate_id": "COMP-0052"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/five-new-datasets-20261128/production-mutation-ledger.json",
+            "sha256": "9e54047350cd6e8cbc2995a70a2dac53650e3b9326049d7fee954b99082a8d41",
+            "pointer": "/items/COMP-0052",
+            "uuid_field": "item_id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "575959b5-5712-4bb1-8102-9b48e43446eb",
+        "extra_candidate_id": "AIST-C-02BD1810C975",
+        "extra_manufacturer": "Автоистория (АИСТ)",
+        "extra_name_ru": "ПНС-110 на ЗИЛ-131",
+        "NG_group_id": "NG-TR1005",
+        "decision": "HOLD",
+        "decision_code": "APPARATUS_PANELS_AND_CAB_EQUIPMENT_DIFFER",
+        "cab_body_equipment_FULL_finding": "Same general two-tier PNS110 body, but actual AIST upper enclosure has smooth panel faces and cab roof marker cluster; selected NG1005 has multiple louvred panel groups and a blue cab beacon. No ordinary-colour waiver resolves apparatus/roof-equipment differences.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1005-camera-r2.png",
+          "sha256": "264db5b852820a49096526332ef5cdf887f9007d3156bb9ffe26fcc981a92f1e",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [
+          {
+            "path": "TASK/root-adoptions/NG-TR1005-camera-r2.json",
+            "sha256": "e2140be0fe16477e27274904ced5a90f9d63bd5cf514052bc8815da9c90edd09",
+            "publication_authorized_for_NG_target_only": true
+          }
+        ],
+        "selected_native_root_status": "ADOPTED_FOR_NG_ONLY",
+        "source_product_or_listing_url": "https://ritmonexx.ru/product/pns-110-131-mchs-28998",
+        "factual_photos": [
+          {
+            "path": "REPO/work/aist-pilot-20261127/hold-research/source-photos-facts-only/AIST-C-02BD1810C975.jpg",
+            "sha256": "37570c10cf21e5046766865fa873cc2aa60c78990f899d9bd7dfa9e72b1eb573",
+            "url": "https://ritmonexx.ru/images/cache/main/800x600/pns-110-131-mchs-28998.jpg?ebf4286a13ad8176f76c0d767cfd8fc7",
+            "bytes": 37335,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/aist-pilot-20261127/hold-research/own103-individual-factual-capture.json",
+            "sha256": "caf9aceb3653d49074f906ede3c7615f338adde54b5c0f925e6e931d5400496d",
+            "candidate_id": "AIST-C-02BD1810C975"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/aist-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "f9b203338f95ae2b8afec7022bc3046d599e73b5d9236ae248b60dc9c19c6323",
+            "pointer": "/new_items/166",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "8dfa73cb-4bef-41b1-a2ea-f0e851902d30",
+        "extra_candidate_id": "SAR-0050",
+        "extra_manufacturer": "СарЛаб",
+        "extra_name_ru": "ПНС-110 на ЗИЛ-131, пожарная насосная станция",
+        "NG_group_id": "NG-TR1005",
+        "decision": "HOLD",
+        "decision_code": "NO_OBSERVED_CONFIGURATION_PHOTO",
+        "cab_body_equipment_FULL_finding": "Bounded cached primary review proves historical SarLab SL061 label PNS110 on ZIL131, but explicitly reports no physical photo. It does not prove panel plan, roof equipment or cabinet geometry; names alone cannot authorize reuse.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1005-camera-r2.png",
+          "sha256": "264db5b852820a49096526332ef5cdf887f9007d3156bb9ffe26fcc981a92f1e",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [
+          {
+            "path": "TASK/root-adoptions/NG-TR1005-camera-r2.json",
+            "sha256": "e2140be0fe16477e27274904ced5a90f9d63bd5cf514052bc8815da9c90edd09",
+            "publication_authorized_for_NG_target_only": true
+          }
+        ],
+        "selected_native_root_status": "ADOPTED_FOR_NG_ONLY",
+        "source_product_or_listing_url": "https://www.modelcarsheritage.ru/model/sarlab-sarlabminimodels-rus-.php",
+        "factual_photos": [],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/five-new-datasets-20261128/sarlab-review/historical41-reference-card-proposal-v2.json",
+            "sha256": "49a0fe857a6dc1423bfc2b23e47ba9d054440a54510f9e0268f616b12d6c7ab3",
+            "candidate_id": "SAR-0050"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/five-new-datasets-20261128/production-mutation-ledger.json",
+            "sha256": "9e54047350cd6e8cbc2995a70a2dac53650e3b9326049d7fee954b99082a8d41",
+            "pointer": "/items/SAR-0050",
+            "uuid_field": "item_id"
+          }
+        ],
+        "source_photo_FULL_reviewed": false,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "fdf11694-166a-47d3-b3ea-e1f33bc460a0",
+        "extra_candidate_id": "LOMO-031",
+        "extra_manufacturer": "ЛОМО / ЛОМО-АВМ",
+        "extra_name_ru": "ЗИЛ-131 ПНС-110, пожарная насосная станция",
+        "NG_group_id": "NG-TR1005",
+        "decision": "HOLD",
+        "decision_code": "APPARATUS_GEOMETRY_DIFFERENT",
+        "cab_body_equipment_FULL_finding": "Actual LOMO has full-height rectangular side apparatus body with silver roller shutters, roof trays/rails and roof spare. Selected NG1005 has separate elevated pump enclosure above low lockers, without that roof tray/spare assembly.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1005-camera-r2.png",
+          "sha256": "264db5b852820a49096526332ef5cdf887f9007d3156bb9ffe26fcc981a92f1e",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [
+          {
+            "path": "TASK/root-adoptions/NG-TR1005-camera-r2.json",
+            "sha256": "e2140be0fe16477e27274904ced5a90f9d63bd5cf514052bc8815da9c90edd09",
+            "publication_authorized_for_NG_target_only": true
+          }
+        ],
+        "selected_native_root_status": "ADOPTED_FOR_NG_ONLY",
+        "source_product_or_listing_url": "https://ritmonexx.ru/product/pns-110-pozharnaya-nasosnaya-stanciya-na-baze-zil-131-15059",
+        "factual_photos": [
+          {
+            "path": "REPO/work/lomo-avm-pilot-20261127/product-evidence/ritmonexx-1d0a484d20790b69-photo-1.native",
+            "sha256": "a09b435e8e14dadfb62cf9d0e56b9f93c25982cb2e7a23229f7fe44a996f6a74",
+            "url": "https://ritmonexx.ru/images/cache/main/800x600/pns-110-pozharnaya-nasosnaya-stanciya-na-baze-zil-131-15059.JPG?dc9e18b556e53aba0d2792fb6339a8aa",
+            "bytes": 51948,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/lomo-avm-pilot-20261127/normal84-verified-selected-photos.json",
+            "sha256": "ae534cb6f0d5b8f43e7f851ae0e0048a2819a1abe28baa1ed04c7b5778212cc0",
+            "record_id": "LOMO-031"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/lomo-avm-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "29fccb6054b9c10ab534803a7f7f1f293aa19494d8cdc47d400a765ca0754780",
+            "pointer": "/new_items/31",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "6eb463b7-ede1-4c27-8715-445550b72e50",
+        "extra_candidate_id": "SSM1019",
+        "extra_manufacturer": "Start Scale Models (SSM)",
+        "extra_name_ru": "ЗИЛ-130 ЛуМЗ-890Б, авторефрижератор",
+        "NG_group_id": "NG-TR1006",
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "decision_code": "CAB_BODY_EQUIPMENT_MATCH",
+        "cab_body_equipment_FULL_finding": "FULL actual counterpart has ZIL130 cab, two axles, distinct rounded-top LuMZ refrigerator body, high forward refrigeration housing with front vent and tall louvred side door. Main equipment geometry agrees; silver/blue body colour waived.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1006-camera-r2.png",
+          "sha256": "70f800362cd06baab060ca4f9669c31da69fbc21e3250109a1edf123e069c520",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [
+          {
+            "path": "TASK/root-adoptions/NG-TR1006-camera-r2.json",
+            "sha256": "58ae8eb3658db6cf6d7800cd81076e04a573ac81b2333fffeb4ba20f1e55acb9",
+            "publication_authorized_for_NG_target_only": true
+          }
+        ],
+        "selected_native_root_status": "ADOPTED_FOR_NG_ONLY",
+        "source_product_or_listing_url": "https://startscalemodels.eu/models/ssm1019-refrigerator-truck-lumz-890b-zil-130/",
+        "factual_photos": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1019-official-photo.jpeg",
+            "sha256": "2cc5588d44f2b33ddbb080c196f8da51b8080838909982bec173b36b5cf4a9ad",
+            "url": "https://startscalemodels.eu/wp-content/uploads/2016/01/10191.jpeg",
+            "bytes": 62100,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "article": "SSM1019"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+            "pointer": "/new_items/18",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "4c8bd042-8134-4ba3-b931-dc8a74bc37a9",
+        "extra_candidate_id": "AIST-C-91C5BCFCFB33",
+        "extra_manufacturer": "Автоистория (АИСТ)",
+        "extra_name_ru": "ЯАЗ-200, бортовой грузовик, зелёный",
+        "NG_group_id": "NG-TR1013",
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "decision_code": "CAB_BODY_EQUIPMENT_MATCH",
+        "cab_body_equipment_FULL_finding": "FULL actual counterpart has angular flat-panel/boarded-door YaAZ200 cab, divided windscreen, narrow radiator with hood ornament, two axles and long low open sideboard platform. No rounded MAZ cab substitution.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1013-frame-natural-r1.png",
+          "sha256": "5623de359367c76823a2b34e3c89432c5d18550d8a6fadc2eb7bff6d922b9982",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [
+          {
+            "path": "TASK/root-adoptions/NG-TR1013-frame-natural-r1.json",
+            "sha256": "b287fec22449710ff0f65993d61e232c58f2e9a2583b1ccbb52e0c6e1e01000c",
+            "publication_authorized_for_NG_target_only": true
+          }
+        ],
+        "selected_native_root_status": "ADOPTED_FOR_NG_ONLY",
+        "source_product_or_listing_url": "https://ritmonexx.ru/product/yaaz-200-bortovoy-zelyonyy-27831",
+        "factual_photos": [
+          {
+            "path": "REPO/work/aist-pilot-20261127/normal-product-evidence/894076e9eaa43bf2-selected-1.native",
+            "sha256": "4e8b98380d6dab835bb310e7f08976cf983682b7c48cbc34326e88d93c171e83",
+            "url": "https://ritmonexx.ru/images/cache/main/800x600/yaaz-200-bortovoy-zelyonyy-27831.jpg?c2fa634847aacebbf1a4e3372751a665",
+            "bytes": 29150,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/aist-pilot-20261127/normal108-photo-analysis-index.json",
+            "sha256": "2e63c10df5e1cda3099337dbf29489c579c7846787c6e9e30936b3e63cfaa342",
+            "candidate_id": "AIST-C-91C5BCFCFB33"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/aist-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "f9b203338f95ae2b8afec7022bc3046d599e73b5d9236ae248b60dc9c19c6323",
+            "pointer": "/new_items/86",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "52680293-dc78-4ea7-b8ec-09e070fd9edd",
+        "extra_candidate_id": "SSM1022",
+        "extra_manufacturer": "Start Scale Models (SSM)",
+        "extra_name_ru": "ЯАЗ-200, бортовой грузовик",
+        "NG_group_id": "NG-TR1013",
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "decision_code": "CAB_BODY_EQUIPMENT_MATCH",
+        "cab_body_equipment_FULL_finding": "FULL actual counterpart has angular flat-panel/boarded-door YaAZ200 cab, divided windscreen, narrow radiator with hood ornament, two axles and long low open sideboard platform. No rounded MAZ cab substitution.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1013-frame-natural-r1.png",
+          "sha256": "5623de359367c76823a2b34e3c89432c5d18550d8a6fadc2eb7bff6d922b9982",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [
+          {
+            "path": "TASK/root-adoptions/NG-TR1013-frame-natural-r1.json",
+            "sha256": "b287fec22449710ff0f65993d61e232c58f2e9a2583b1ccbb52e0c6e1e01000c",
+            "publication_authorized_for_NG_target_only": true
+          }
+        ],
+        "selected_native_root_status": "ADOPTED_FOR_NG_ONLY",
+        "source_product_or_listing_url": "https://startscalemodels.eu/models/ssm1022-yaaz-200-flatbed-truck-green/",
+        "factual_photos": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1022.jpg",
+            "sha256": "c4569d10d5f1992644e9a8f381cd41fbe0b3bc0818f1aed104346aa4885b5378",
+            "url": "https://startscalemodels.eu/wp-content/uploads/2016/02/10221.jpeg",
+            "bytes": 75134,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "article": "SSM1022"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+            "pointer": "/new_items/21",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "adc3af00-de8a-42bb-9363-c6237f39c17f",
+        "extra_candidate_id": "SSM1023",
+        "extra_manufacturer": "Start Scale Models (SSM)",
+        "extra_name_ru": "ЯАЗ-200, бортовой грузовик",
+        "NG_group_id": "NG-TR1013",
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "decision_code": "CAB_BODY_EQUIPMENT_MATCH",
+        "cab_body_equipment_FULL_finding": "FULL actual counterpart has angular flat-panel/boarded-door YaAZ200 cab, divided windscreen, narrow radiator with hood ornament, two axles and long low open sideboard platform. No rounded MAZ cab substitution.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1013-frame-natural-r1.png",
+          "sha256": "5623de359367c76823a2b34e3c89432c5d18550d8a6fadc2eb7bff6d922b9982",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [
+          {
+            "path": "TASK/root-adoptions/NG-TR1013-frame-natural-r1.json",
+            "sha256": "b287fec22449710ff0f65993d61e232c58f2e9a2583b1ccbb52e0c6e1e01000c",
+            "publication_authorized_for_NG_target_only": true
+          }
+        ],
+        "selected_native_root_status": "ADOPTED_FOR_NG_ONLY",
+        "source_product_or_listing_url": "https://startscalemodels.eu/models/ssm1023-yaaz-200-flatbed-truck-khaki/",
+        "factual_photos": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1023.jpg",
+            "sha256": "c0a912a92fe4358c885d8930b42d5ac8e0ab110511d88ee226da91b7b2e5616b",
+            "url": "https://startscalemodels.eu/wp-content/uploads/2016/02/10231.jpeg",
+            "bytes": 84442,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "article": "SSM1023"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+            "pointer": "/new_items/22",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "55f7d689-927e-4337-9d0f-64aef0425791",
+        "extra_candidate_id": "SSM1188",
+        "extra_manufacturer": "Start Scale Models (SSM)",
+        "extra_name_ru": "НАМИ-012, паровой бортовой грузовик",
+        "NG_group_id": "NG-TR1014",
+        "decision": "HOLD",
+        "decision_code": "STEAM_HOUSING_AND_HEADLAMP_GUARDS_DIFFER",
+        "cab_body_equipment_FULL_finding": "Actual SSM NAMI has guarded headlamps and side housing with large louvred/plain panel plan plus narrow rear X-braced strip. Corrected NG1014 has unguarded lamps and one upper louvre plus large lower X panel. Need an explicit factual-detail decision, not a name-only transfer.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1014-geometry-natural-r1.png",
+          "sha256": "b5e7236269afba678a819f99ee4c3cc72f900cd56f008cc53705d0ebf0f9a267",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [],
+        "selected_native_root_status": "PENDING_ROOT_NATIVE_ADOPTION",
+        "source_product_or_listing_url": "https://startscalemodels.eu/models/ssm1188-nami-012-steam-powered-flatbed-truck-1949/",
+        "factual_photos": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1188-official-photo.jpeg",
+            "sha256": "21e81b7afd9fbc801b4ef7618b71f745ed46f295210f285f96cc1b83fb774ed0",
+            "url": "https://startscalemodels.eu/wp-content/uploads/2016/02/11881.jpeg",
+            "bytes": 95027,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "article": "SSM1188"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+            "pointer": "/new_items/163",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "846f56f8-fc1a-4f7b-ba0b-ea9733ef8f98",
+        "extra_candidate_id": "KIM-C0052",
+        "extra_manufacturer": "Киммерия",
+        "extra_name_ru": "НАМИ-012, паровой грузовик, зелёный",
+        "NG_group_id": "NG-TR1014",
+        "decision": "HOLD",
+        "decision_code": "STEAM_HOUSING_AND_HEADLAMP_GUARDS_DIFFER",
+        "cab_body_equipment_FULL_finding": "Actual Kimmeria NAMI has guarded headlamps, two horizontal louvre groups and narrow vertical rear X-braced housing strip. Corrected NG1014 has unguarded lamps and different one-louvre/large-X housing plan.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1014-geometry-natural-r1.png",
+          "sha256": "b5e7236269afba678a819f99ee4c3cc72f900cd56f008cc53705d0ebf0f9a267",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [],
+        "selected_native_root_status": "PENDING_ROOT_NATIVE_ADOPTION",
+        "source_product_or_listing_url": "https://model-car.ru/catalog/builders/kimmeria/nami_012_parovoy_gruzovik_na_shassi_yaaz_200/",
+        "factual_photos": [
+          {
+            "path": "REPO/work/kimmeriya-pilot-20261127/normal-source-facts-only/KIM-C0052-9e03aed607f5.native",
+            "sha256": "e62de37390138450f7040376be03e0633683b6675fd3c146f0822799da801c80",
+            "url": "https://model-car.ru/upload/iblock/f33/f33825a1b6217cb073838317dd1c8726.jpg",
+            "bytes": 113006,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/kimmeriya-pilot-20261127/source151-final-factual-review.json",
+            "sha256": "b484717b941b460fcb42eb0696998e4ebc0d768f2db91febd1d6673773153874",
+            "candidate_id": "KIM-C0052"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/kimmeriya-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "afbf5d4aa0ae0f7c65cc20f934f70a3e18204528d5a68a87621567d75d898b6a",
+            "pointer": "/items/1",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "aca2d2a2-3a7c-4d2e-b051-d8e9323616b6",
+        "extra_candidate_id": "SSM1153",
+        "extra_manufacturer": "Start Scale Models (SSM)",
+        "extra_name_ru": "ГАЗ-3309, бортовой грузовик с тентом",
+        "NG_group_id": "NG-TR1015",
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "decision_code": "CAB_BODY_EQUIPMENT_MATCH",
+        "cab_body_equipment_FULL_finding": "FULL actual counterpart has GAZ3309 angular road cab, vertical grille, visible bonnet-side intake, exactly two road axles and complete high canvas over sideboard platform. White/olive cab and cover colour do not change geometry.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1015-frame-natural-r1.png",
+          "sha256": "f126786f14d96990a6514931c000061d46bc326b1019d833edc749c0cf61dc4d",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [
+          {
+            "path": "TASK/root-adoptions/NG-TR1015-frame-natural-r1.json",
+            "sha256": "7d71eb0c808057b4c1d677ed98200c95a3159e770b665e0e6946de7f573ef230",
+            "publication_authorized_for_NG_target_only": true
+          }
+        ],
+        "selected_native_root_status": "ADOPTED_FOR_NG_ONLY",
+        "source_product_or_listing_url": "https://startscalemodels.eu/models/ssm1153-gaz-3309-flatbed-truck-with-tent/",
+        "factual_photos": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1153-official-photo.jpeg",
+            "sha256": "bd730fd47087b9fc542aac77c2f55fa8bf6908af24baca7a05d1f7608b9c2345",
+            "url": "https://startscalemodels.eu/wp-content/uploads/2016/02/11531.jpeg",
+            "bytes": 77805,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "article": "SSM1153"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+            "pointer": "/new_items/130",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "e4288959-da92-4554-9069-eaaa75cb7ec3",
+        "extra_candidate_id": "AIST-C-2AF43A42548D",
+        "extra_manufacturer": "Автоистория (АИСТ)",
+        "extra_name_ru": "ГАЗ-3309, бортовой грузовик с тентом, белый/бежевый",
+        "NG_group_id": "NG-TR1015",
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "decision_code": "CAB_BODY_EQUIPMENT_MATCH",
+        "cab_body_equipment_FULL_finding": "FULL actual counterpart has GAZ3309 angular road cab, vertical grille, visible bonnet-side intake, exactly two road axles and complete high canvas over sideboard platform. White/olive cab and cover colour do not change geometry.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1015-frame-natural-r1.png",
+          "sha256": "f126786f14d96990a6514931c000061d46bc326b1019d833edc749c0cf61dc4d",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [
+          {
+            "path": "TASK/root-adoptions/NG-TR1015-frame-natural-r1.json",
+            "sha256": "7d71eb0c808057b4c1d677ed98200c95a3159e770b665e0e6946de7f573ef230",
+            "publication_authorized_for_NG_target_only": true
+          }
+        ],
+        "selected_native_root_status": "ADOPTED_FOR_NG_ONLY",
+        "source_product_or_listing_url": "https://ritmonexx.ru/product/gorkiy-3309-dvig-d-2457-diesel-turbo-s-tentom-belyy-bezhevyy-23717",
+        "factual_photos": [
+          {
+            "path": "REPO/work/aist-pilot-20261127/normal-product-evidence/8900f8827788e126-selected-1.native",
+            "sha256": "be42e07841fb262d768a3b317fe3b9a2cb89b6b1bab282747cef2c6de0aa3a5b",
+            "url": "https://ritmonexx.ru/images/cache/main/800x600/gorkiy-3309-dvig-d-2457-diesel-turbo-s-tentom-belyy-bezhevyy-23717.jpg?0b53a1f4b6801b603e578321b204dc8f",
+            "bytes": 32294,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/aist-pilot-20261127/normal108-photo-analysis-index.json",
+            "sha256": "2e63c10df5e1cda3099337dbf29489c579c7846787c6e9e30936b3e63cfaa342",
+            "candidate_id": "AIST-C-2AF43A42548D"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/aist-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "f9b203338f95ae2b8afec7022bc3046d599e73b5d9236ae248b60dc9c19c6323",
+            "pointer": "/new_items/29",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "49f23779-1382-4410-8de9-24bb4d2ea3b9",
+        "extra_candidate_id": "SSM1133",
+        "extra_manufacturer": "Start Scale Models (SSM)",
+        "extra_name_ru": "МАЗ-205 АЦ-30, пожарная автоцистерна, Тумботино",
+        "NG_group_id": "NG-TR1022",
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "decision_code": "CAB_BODY_EQUIPMENT_MATCH",
+        "cab_body_equipment_FULL_finding": "Same GAZ63 bonnet cab and two off-road axles; long rounded ATs-30(205)TsA tank, low side lockers around rear wheel, paired rear tall doors, large red longitudinal roof hose, roof ladder, two searchlights and ball fitting. White door/stripe and red ball versus black are finish differences.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1022-frame-natural-r1.png",
+          "sha256": "daca9da2c6e902d3c57c8b8e1a40ac6f2f784035be6640a85f365f85f186f9c7",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [
+          {
+            "path": "TASK/root-adoptions/NG-TR1022-frame-natural-r1.json",
+            "sha256": "8554a77f0756e6e31617d4ccdedf13e72d426072d6b82d24fbeae234b1b9e095",
+            "publication_authorized_for_NG_target_only": true
+          }
+        ],
+        "selected_native_root_status": "ADOPTED_FOR_NG_ONLY",
+        "source_product_or_listing_url": "https://startscalemodels.eu/models/ssm1133-fire-engine-ac30-tumbotino/",
+        "factual_photos": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1133-official-photo.jpeg",
+            "sha256": "6170a9d5ce5c3f4318ab978872f91396864ea5780c731ebd73a1b28573647e93",
+            "url": "https://startscalemodels.eu/wp-content/uploads/2016/01/11331.jpeg",
+            "bytes": 84192,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "article": "SSM1133"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+            "pointer": "/new_items/113",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "e6ad6029-9dc6-42e7-b914-c0f4ceee3207",
+        "extra_candidate_id": "SSM1132",
+        "extra_manufacturer": "Start Scale Models (SSM)",
+        "extra_name_ru": "МАЗ-205 АЦ-30, пожарная автоцистерна",
+        "NG_group_id": "NG-TR1022",
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "decision_code": "CAB_BODY_EQUIPMENT_MATCH",
+        "cab_body_equipment_FULL_finding": "Same GAZ63 bonnet cab and two off-road axles; long rounded ATs-30(205)TsA tank, low side lockers around rear wheel, paired rear tall doors, large red longitudinal roof hose, roof ladder, two searchlights and ball fitting. Main apparatus layout agrees.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1022-frame-natural-r1.png",
+          "sha256": "daca9da2c6e902d3c57c8b8e1a40ac6f2f784035be6640a85f365f85f186f9c7",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [
+          {
+            "path": "TASK/root-adoptions/NG-TR1022-frame-natural-r1.json",
+            "sha256": "8554a77f0756e6e31617d4ccdedf13e72d426072d6b82d24fbeae234b1b9e095",
+            "publication_authorized_for_NG_target_only": true
+          }
+        ],
+        "selected_native_root_status": "ADOPTED_FOR_NG_ONLY",
+        "source_product_or_listing_url": "https://startscalemodels.eu/models/ssm1132-fire-engine-ac-30-maz-205/",
+        "factual_photos": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1132-official-photo.jpeg",
+            "sha256": "0e6c98a9dff298c9aed91ecdb63ecbda7d93d7d881a2e47508f436de116f3a57",
+            "url": "https://startscalemodels.eu/wp-content/uploads/2016/01/11321.jpeg",
+            "bytes": 131420,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "article": "SSM1132"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+            "pointer": "/new_items/112",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "294e7984-3b19-478d-a83e-ee1ebe15c220",
+        "extra_candidate_id": "SSM1070",
+        "extra_manufacturer": "Start Scale Models (SSM)",
+        "extra_name_ru": "КрАЗ-257Б1, бортовой грузовик",
+        "NG_group_id": "NG-TR1024",
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "decision_code": "CAB_BODY_EQUIPMENT_MATCH",
+        "cab_body_equipment_FULL_finding": "FULL actual counterpart has angular KrAZ257B1 cab/long vented bonnet, split windscreen, three axles, long open low-sided platform, vertical spare behind cab and cylindrical side tank. No short tractor or round-cab substitution.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1024-frame-natural-r1.png",
+          "sha256": "119483dcc3fc8beb47be7120b4657ad248132c0523a45152282d03c4b794c3d9",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [
+          {
+            "path": "TASK/root-adoptions/NG-TR1024-frame-natural-r1.json",
+            "sha256": "b8123018fceb55c0ebe4bfec5c86eb4b9e70b9da055e56995c0e87a6c1f70927",
+            "publication_authorized_for_NG_target_only": true
+          }
+        ],
+        "selected_native_root_status": "ADOPTED_FOR_NG_ONLY",
+        "source_product_or_listing_url": "https://startscalemodels.eu/models/ssm1070-kraz-257b1-flatbed-truck-khaki/",
+        "factual_photos": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1070.jpg",
+            "sha256": "a07d0725efddc20c935fb98875e7e21097ca84ca0aebd7e169e69e1abf3aa8b7",
+            "url": "https://startscalemodels.eu/wp-content/uploads/2016/02/10701.jpeg",
+            "bytes": 64283,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "article": "SSM1070"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+            "pointer": "/new_items/61",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "b1de7688-ebfb-424f-90fd-8b5f977e3642",
+        "extra_candidate_id": "AIST-C-D4CFDCFDD85D",
+        "extra_manufacturer": "Автоистория (АИСТ)",
+        "extra_name_ru": "КрАЗ-257Б1, бортовой грузовик",
+        "NG_group_id": "NG-TR1024",
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "decision_code": "CAB_BODY_EQUIPMENT_MATCH",
+        "cab_body_equipment_FULL_finding": "FULL actual counterpart has angular KrAZ257B1 cab/long vented bonnet, split windscreen, three axles, long open low-sided platform, vertical spare behind cab and cylindrical side tank. No short tractor or round-cab substitution.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1024-frame-natural-r1.png",
+          "sha256": "119483dcc3fc8beb47be7120b4657ad248132c0523a45152282d03c4b794c3d9",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [
+          {
+            "path": "TASK/root-adoptions/NG-TR1024-frame-natural-r1.json",
+            "sha256": "b8123018fceb55c0ebe4bfec5c86eb4b9e70b9da055e56995c0e87a6c1f70927",
+            "publication_authorized_for_NG_target_only": true
+          }
+        ],
+        "selected_native_root_status": "ADOPTED_FOR_NG_ONLY",
+        "source_product_or_listing_url": "https://ritmonexx.ru/product/kraz-257-b1-bortovoy-bezhevyyseryy-21618",
+        "factual_photos": [
+          {
+            "path": "REPO/work/aist-pilot-20261127/normal-product-evidence/abaf8a783dcd1134-selected-1.native",
+            "sha256": "02b0874c208c85771fb3ff6cf7c0bcef38366abe191c210697c7ea8a282d8dec",
+            "url": "https://ritmonexx.ru/images/cache/main/800x600/kraz-257-b1-bortovoy-bezhevyyseryy-21618.jpg?82ee361d35204902ef0582e31ec4111b",
+            "bytes": 34835,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/aist-pilot-20261127/normal108-photo-analysis-index.json",
+            "sha256": "2e63c10df5e1cda3099337dbf29489c579c7846787c6e9e30936b3e63cfaa342",
+            "candidate_id": "AIST-C-D4CFDCFDD85D"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/aist-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "f9b203338f95ae2b8afec7022bc3046d599e73b5d9236ae248b60dc9c19c6323",
+            "pointer": "/new_items/23",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "b6e82be4-ae66-4824-814a-91019dd3a06f",
+        "extra_candidate_id": "SSM1071",
+        "extra_manufacturer": "Start Scale Models (SSM)",
+        "extra_name_ru": "КрАЗ-257Б1, бортовой грузовик",
+        "NG_group_id": "NG-TR1024",
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "decision_code": "CAB_BODY_EQUIPMENT_MATCH",
+        "cab_body_equipment_FULL_finding": "FULL actual counterpart has angular KrAZ257B1 cab/long vented bonnet, split windscreen, three axles, long open low-sided platform, vertical spare behind cab and cylindrical side tank. No short tractor or round-cab substitution.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1024-frame-natural-r1.png",
+          "sha256": "119483dcc3fc8beb47be7120b4657ad248132c0523a45152282d03c4b794c3d9",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [
+          {
+            "path": "TASK/root-adoptions/NG-TR1024-frame-natural-r1.json",
+            "sha256": "b8123018fceb55c0ebe4bfec5c86eb4b9e70b9da055e56995c0e87a6c1f70927",
+            "publication_authorized_for_NG_target_only": true
+          }
+        ],
+        "selected_native_root_status": "ADOPTED_FOR_NG_ONLY",
+        "source_product_or_listing_url": "https://startscalemodels.eu/models/ssm1071-kraz-257b1-flatbed-truck-beige-orange/",
+        "factual_photos": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1071.jpg",
+            "sha256": "be144650fdc29d8eb2510cc2b4fcee84186e5d8683f3af1217b6f6a382a44b9e",
+            "url": "https://startscalemodels.eu/wp-content/uploads/2016/02/10711.jpeg",
+            "bytes": 72230,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "article": "SSM1071"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+            "pointer": "/new_items/62",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "dacd8e66-74c9-4806-9d8c-598b9779ab30",
+        "extra_candidate_id": "MODIMIO/TRUCK-MAIN/114",
+        "extra_manufacturer": "MODIMIO",
+        "extra_name_ru": "КрАЗ-257Б1",
+        "NG_group_id": "NG-TR1024",
+        "decision": "HOLD",
+        "decision_code": "PACKAGING_OBSCURES_MODEL_CONFIGURATION",
+        "cab_body_equipment_FULL_finding": "Two observed publisher photos exhausted: one has actual model inside reflective/opaque packaging and cover, the other is a magazine-cover illustration. KrAZ257B1 identity is supported, but exposed actual miniature body/equipment cannot be verified against selected native.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1024-frame-natural-r1.png",
+          "sha256": "119483dcc3fc8beb47be7120b4657ad248132c0523a45152282d03c4b794c3d9",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [
+          {
+            "path": "TASK/root-adoptions/NG-TR1024-frame-natural-r1.json",
+            "sha256": "b8123018fceb55c0ebe4bfec5c86eb4b9e70b9da055e56995c0e87a6c1f70927",
+            "publication_authorized_for_NG_target_only": true
+          }
+        ],
+        "selected_native_root_status": "ADOPTED_FOR_NG_ONLY",
+        "source_product_or_listing_url": "https://gruzoviki.modimio.ru/",
+        "factual_photos": [
+          {
+            "path": "REPO/work/modimio-pilot-20261127/source-photo-facts-only/LG114-official-model.native",
+            "sha256": "7397626d5ebc8b539b4e231f11f3d3ac3c9f42272f49c3239ea2b1f0ffcd47dc",
+            "url": "https://gruzoviki.modimio.ru/upload/icms/images/574x430/catalog_gallery/catalog_gallery_496959_1762933491.jpg?732c0783139cbfb98f1431ef6ba20852",
+            "bytes": 31179,
+            "FULL_viewed_this_pass": true
+          },
+          {
+            "path": "REPO/work/modimio-pilot-20261127/source-photo-facts-only/LG114-official-first.native",
+            "sha256": "ff355245a157b5ab477b75ee285402024cd8fba8616a7524863b34acc85f25e9",
+            "url": "https://gruzoviki.modimio.ru/upload/icms/images/574x430/catalog_gallery/catalog_gallery_488533_1759231349.jpg?d855a649e6f4c08a1390abe337dd89e4",
+            "bytes": 27318,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/modimio-pilot-20261127/official-model-photo-index.json",
+            "sha256": "61240df08d88c0d8a1b9b046d0aa6c5a98c291da9595cdbb7b0bd9b291ee2c38",
+            "candidate_id": "MODIMIO/TRUCK-MAIN/114"
+          },
+          {
+            "path": "REPO/work/modimio-pilot-20261127/official-physical-first-photo-index.json",
+            "sha256": "238587770bb63b8a12c5c9f8d8008cc0dea97b09638920ddded30b3622ec5510",
+            "issue_key": "LG114"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/modimio-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "62a3e921b7e5c06ef13c523eef70db2e19ae84726adc04bb3e6ed68e6c0c553b",
+            "pointer": "/new_items/121",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "8499ba65-21b4-43df-9f58-9555ed511808",
+        "extra_candidate_id": "SSM1166",
+        "extra_manufacturer": "Start Scale Models (SSM)",
+        "extra_name_ru": "МАЗ-5551, самосвал",
+        "NG_group_id": "NG-TR1025",
+        "decision": "HOLD",
+        "decision_code": "EARLY_MAZ_FRONT_DETAIL_DECISION_REQUIRED",
+        "cab_body_equipment_FULL_finding": "Early MAZ cab and dump body agree generally. Actual SSM shows round lamps at the front-panel edges and roof marker cluster; selected reused NG1025 has broad mesh-panel face and rectangular bumper lamps/no visible marker cluster. ROOT NG base-vehicle detail waiver is not automatically a factual cross-binding decision for this SSM.",
+        "selected_native": {
+          "path": "TASK/donor-research/reuse-native-unchanged/NG-TR1025.png",
+          "sha256": "e78a8cfddfa7e40b1e583c38e3e1eb5c9ab89aa73bb5d084b4dd54c101f4061a",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [
+          {
+            "path": "TASK/root-adoptions/NG-IMG-1025-reuse-v1.json",
+            "sha256": "1716c935e4207c4025bb37803f944eab37ae8f666af0bd5571594a17bacb683a",
+            "publication_authorized_for_NG_target_only": true
+          }
+        ],
+        "selected_native_root_status": "ADOPTED_FOR_NG_ONLY",
+        "source_product_or_listing_url": "https://startscalemodels.eu/models/ssm1166-maz-5551-dumper-truck-yellow-blue/",
+        "factual_photos": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1166-official-photo.jpeg",
+            "sha256": "e29579220c22c94d11af423b5c30643a940a0e79713781bc52b4e89fce884e41",
+            "url": "https://startscalemodels.eu/wp-content/uploads/2016/01/11661.jpeg",
+            "bytes": 81596,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "article": "SSM1166"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+            "pointer": "/new_items/142",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "85fde1c5-cb04-4256-9c51-0638e5929884",
+        "extra_candidate_id": "SSM1167",
+        "extra_manufacturer": "Start Scale Models (SSM)",
+        "extra_name_ru": "МАЗ-5551, самосвал",
+        "NG_group_id": "NG-TR1025",
+        "decision": "HOLD",
+        "decision_code": "CAB_GENERATION_DIFFERENT",
+        "cab_body_equipment_FULL_finding": "Actual SSM1167 uses later MAZ cab with large central horizontal grille. Selected NG1025 is the earlier cab/front-panel generation. Dump bowl alone does not establish compatibility.",
+        "selected_native": {
+          "path": "TASK/donor-research/reuse-native-unchanged/NG-TR1025.png",
+          "sha256": "e78a8cfddfa7e40b1e583c38e3e1eb5c9ab89aa73bb5d084b4dd54c101f4061a",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [
+          {
+            "path": "TASK/root-adoptions/NG-IMG-1025-reuse-v1.json",
+            "sha256": "1716c935e4207c4025bb37803f944eab37ae8f666af0bd5571594a17bacb683a",
+            "publication_authorized_for_NG_target_only": true
+          }
+        ],
+        "selected_native_root_status": "ADOPTED_FOR_NG_ONLY",
+        "source_product_or_listing_url": "https://startscalemodels.eu/models/ssm1167-maz-5551-dumper-truck-white-yellow/",
+        "factual_photos": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1167-official-photo.jpeg",
+            "sha256": "864e9a61efbe7926e72fc3fa40eb677b27024f7665535f40e588257a2d473883",
+            "url": "https://startscalemodels.eu/wp-content/uploads/2016/02/11671.jpeg",
+            "bytes": 77891,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "article": "SSM1167"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+            "pointer": "/new_items/143",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "2de62f55-7919-4fb3-8102-7659da9556c2",
+        "extra_candidate_id": "SSM1064",
+        "extra_manufacturer": "Start Scale Models (SSM)",
+        "extra_name_ru": "ЗИЛ-157К АР-2, пожарный рукавный автомобиль",
+        "NG_group_id": "NG-TR1027",
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "decision_code": "CAB_BODY_EQUIPMENT_MATCH",
+        "cab_body_equipment_FULL_finding": "Same rounded ZIL157 cab with guarded headlamps, three axles, tall rounded-roof AR-2 body with two side windows, high front window and front-side ladder, roof rails/straps. Main body and equipment placement agrees; livery is ignored.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1027-frame-natural-r1.png",
+          "sha256": "88447d7704365357780925c0354585994ffd98f9991e9fec041b0c09fbd4eb01",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [
+          {
+            "path": "TASK/root-adoptions/NG-TR1027-frame-natural-r1.json",
+            "sha256": "220b49d06709bc64e346f3eaf2d852ca9248b023bf35adcbe49d7dc735091587",
+            "publication_authorized_for_NG_target_only": true
+          }
+        ],
+        "selected_native_root_status": "ADOPTED_FOR_NG_ONLY",
+        "source_product_or_listing_url": "https://startscalemodels.eu/models/ssm1064-firehose-truck-ar-2-zil-157k/",
+        "factual_photos": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1064-official-photo.jpeg",
+            "sha256": "bd34958c151b141d93a567ff96fdc5c862e522ead1145860c28a35b9f60e6b52",
+            "url": "https://startscalemodels.eu/wp-content/uploads/2016/01/10641.jpeg",
+            "bytes": 82387,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "article": "SSM1064"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+            "pointer": "/new_items/56",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "fc169b9d-2a94-481c-b442-c433432491c4",
+        "extra_candidate_id": "ALF-C0070",
+        "extra_manufacturer": "ALF",
+        "extra_name_ru": "ЗИЛ-157 АР-2, рукавный автомобиль, красный",
+        "NG_group_id": "NG-TR1027",
+        "decision": "HOLD",
+        "decision_code": "CAB_EQUIPMENT_AND_BODY_WINDOWS_DIFFER",
+        "cab_body_equipment_FULL_finding": "Two actual ALF angles show narrow rectangular side windows, simplified roof treatment and visibly asymmetric headlamp protection. Selected NG1027 has larger near-square body windows, repeated external roof hoops/straps and both headlamp cages. Same AR2 label is insufficient.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1027-frame-natural-r1.png",
+          "sha256": "88447d7704365357780925c0354585994ffd98f9991e9fec041b0c09fbd4eb01",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [
+          {
+            "path": "TASK/root-adoptions/NG-TR1027-frame-natural-r1.json",
+            "sha256": "220b49d06709bc64e346f3eaf2d852ca9248b023bf35adcbe49d7dc735091587",
+            "publication_authorized_for_NG_target_only": true
+          }
+        ],
+        "selected_native_root_status": "ADOPTED_FOR_NG_ONLY",
+        "source_product_or_listing_url": "https://modellux.kiev.ua/products/zil-157-ar2-alf-143",
+        "factual_photos": [
+          {
+            "path": "REPO/work/alf-pilot-20261127/normal-focused-addendum/ALF-C0070-ALF-S0046-01.native",
+            "sha256": "206daaa5b6d68d76da1245832bc451c3463be765d5ebe4e3e90942e69e6d2991",
+            "url": "https://modellux.kiev.ua/files/products/dsc04346_9.jpg.1024x768w.webp",
+            "bytes": 35642,
+            "FULL_viewed_this_pass": true
+          },
+          {
+            "path": "REPO/work/alf-pilot-20261127/normal-focused-addendum/ALF-C0070-ALF-S0046-02.native",
+            "sha256": "61091b82a3538944bf03bc648d2eb2c17f6ad3a705f2225c023e6ebf0c305752",
+            "url": "https://modellux.kiev.ua/files/products/dsc04347_5.jpg.1024x768w.webp",
+            "bytes": 40100,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/alf-pilot-20261127/normal-focused-addendum/source-photos-receipt.json",
+            "sha256": "9f7011580fc4b7ffbd9e3ead087d52e6493bca15cc9687d8286bb2b847595bed",
+            "candidate_id": "ALF-C0070"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/alf-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "715354e8ab4dcc0dcc48a8265f66e537d8795c7a97ed2726aae99bf0dd7f3869",
+            "pointer": "/items/39",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "24a9614c-5301-4628-9ce5-d83ab74aace7",
+        "extra_candidate_id": "AIST-C-65DC836F840D",
+        "extra_manufacturer": "Автоистория (АИСТ)",
+        "extra_name_ru": "ЗИЛ-5301 «Бычок», бортовой грузовик",
+        "NG_group_id": "NG-TR1033",
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "decision_code": "CAB_BODY_EQUIPMENT_MATCH",
+        "cab_body_equipment_FULL_finding": "Same ZIL5301 Bychok bonnet cab and two road axles; open two-section sideboard body with central post, raised front frame behind cab, side underrun rails and rear spare. No canvas or box substitution. Colour and roof marker finish differ.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1033-frame-natural-r1.png",
+          "sha256": "db4c9a52ca101d2b51bb6b3f64cfb78f223956389dbc9da0016833ac3c0c62d6",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [],
+        "selected_native_root_status": "PENDING_ROOT_NATIVE_ADOPTION",
+        "source_product_or_listing_url": "https://ritmonexx.ru/product/zil-5301-bychok-goluboyseryy-17975",
+        "factual_photos": [
+          {
+            "path": "REPO/work/aist-pilot-20261127/normal-product-evidence/ca4146d2992f75dc-selected-1.native",
+            "sha256": "d31bd60682a0a94b8d29242daeca614e1703a10b7bdd51c67f6994fb8ebd4726",
+            "url": "https://ritmonexx.ru/images/cache/main/800x600/zil-5301-bychok-goluboyseryy-17975.jpg?5c1237f74eb97352a589042dde67a6e8",
+            "bytes": 41900,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/aist-pilot-20261127/normal124-root-consolidation-field-review.json",
+            "sha256": "e9df6702a41c1d11089bd4be785c5ee4ff2e37f0f519feb095a59f522a31e396",
+            "candidate_id": "AIST-C-65DC836F840D"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/aist-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "f9b203338f95ae2b8afec7022bc3046d599e73b5d9236ae248b60dc9c19c6323",
+            "pointer": "/new_items/19",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "501a947a-876d-4a09-8159-940be8ec8330",
+        "extra_candidate_id": "SSM1015",
+        "extra_manufacturer": "Start Scale Models (SSM)",
+        "extra_name_ru": "ЗИС-151, бортовой грузовик",
+        "NG_group_id": "NG-TR1034",
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "decision_code": "CAB_BODY_EQUIPMENT_MATCH",
+        "cab_body_equipment_FULL_finding": "Same rounded ZIS151 cab with split windscreen and headlamp guards, three axles, vertical spare behind cab, low solid sideboards with tall slatted extensions and side tank. Main platform and equipment layout agrees.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1034-camera-r2.png",
+          "sha256": "c3d7916139e3cedbd8792ce360811d539e02bf9ea391c7e82019ddcbf14278cf",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [],
+        "selected_native_root_status": "PENDING_ROOT_NATIVE_ADOPTION",
+        "source_product_or_listing_url": "https://startscalemodels.eu/models/ssm1015-zis-151-flatbed-truck-dark-green/",
+        "factual_photos": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1015.jpg",
+            "sha256": "c42fb90b8bb70bcb4bec67b060e4f0db5a8a0bd588ed0201ed9684f5ca0ebb32",
+            "url": "https://startscalemodels.eu/wp-content/uploads/2016/02/10151.jpeg",
+            "bytes": 60357,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "article": "SSM1015"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+            "pointer": "/new_items/14",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "dbc45031-0271-4e19-a30b-aacdf20cef25",
+        "extra_candidate_id": "AIST-C-2E7E48A243F9",
+        "extra_manufacturer": "Автоистория (АИСТ)",
+        "extra_name_ru": "ЗИС-151, бортовой грузовик",
+        "NG_group_id": "NG-TR1034",
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "decision_code": "CAB_BODY_EQUIPMENT_MATCH",
+        "cab_body_equipment_FULL_finding": "Same rounded ZIS151 cab with split windscreen and headlamp guards, three axles, vertical spare behind cab, low solid sideboards with tall slatted extensions and side tank. Green/brown versus olive is finish only.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1034-camera-r2.png",
+          "sha256": "c3d7916139e3cedbd8792ce360811d539e02bf9ea391c7e82019ddcbf14278cf",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [],
+        "selected_native_root_status": "PENDING_ROOT_NATIVE_ADOPTION",
+        "source_product_or_listing_url": "https://ritmonexx.ru/product/zis-151-bortovoy-zelyonyykorichnevyy-25786",
+        "factual_photos": [
+          {
+            "path": "REPO/work/aist-pilot-20261127/hold-research/source-photos-facts-only/AIST-C-2E7E48A243F9.jpg",
+            "sha256": "08c3913f2da03e71f97b20eace7bcdc8772346c2c2ecc2f6926d5e6db2694a9f",
+            "url": "https://ritmonexx.ru/images/cache/main/800x600/zis-151-bortovoy-zelyonyykorichnevyy-25786.jpg?44cc0619cdc9eef6aaa6658f9088819c",
+            "bytes": 32655,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/aist-pilot-20261127/hold-research/own103-individual-factual-capture.json",
+            "sha256": "caf9aceb3653d49074f906ede3c7615f338adde54b5c0f925e6e931d5400496d",
+            "candidate_id": "AIST-C-2E7E48A243F9"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/aist-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "f9b203338f95ae2b8afec7022bc3046d599e73b5d9236ae248b60dc9c19c6323",
+            "pointer": "/new_items/99",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "61dbd7d2-2acb-448b-81d2-6f45e586c68c",
+        "extra_candidate_id": "LOMO-004",
+        "extra_manufacturer": "ЛОМО / ЛОМО-АВМ",
+        "extra_name_ru": "ПМЗ-2, пожарная автоцистерна",
+        "NG_group_id": "NG-TR1036",
+        "decision": "HOLD",
+        "decision_code": "FIRE_EQUIPMENT_LAYOUT_DIFFERENT",
+        "cab_body_equipment_FULL_finding": "Actual LOMO PMZ2 has vertical spare beside cab and a long low running-board locker; selected NG1036 has exposed bench/circular tank arrangement and prominent rear hose reel. Required equipment arrangement does not agree.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1036-frame-natural-r1.png",
+          "sha256": "9a5a835bcae7c4c184b989185c5cc4ff81a028d72e4fea2df88d568e8a6972c6",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [],
+        "selected_native_root_status": "PENDING_ROOT_NATIVE_ADOPTION",
+        "source_product_or_listing_url": "https://ritmonexx.ru/product/pmz-2-pozharnaya-avtocisterna-9977",
+        "factual_photos": [
+          {
+            "path": "REPO/work/lomo-avm-pilot-20261127/product-evidence/ritmonexx-834d6a3ba0e3f901-photo-1.native",
+            "sha256": "daf900dc78a4e6b9ce8292abfb5c25c342ebac1a3abf1de8e29b5c8762ed617b",
+            "url": "https://ritmonexx.ru/images/cache/main/800x600/pmz-2-pozharnaya-avtocisterna-9977.jpg?73dc87a70bc3d6f310306be0ae81564c",
+            "bytes": 40116,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/lomo-avm-pilot-20261127/normal84-verified-selected-photos.json",
+            "sha256": "ae534cb6f0d5b8f43e7f851ae0e0048a2819a1abe28baa1ed04c7b5778212cc0",
+            "record_id": "LOMO-004"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/lomo-avm-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "29fccb6054b9c10ab534803a7f7f1f293aa19494d8cdc47d400a765ca0754780",
+            "pointer": "/new_items/4",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "59b927f8-bf82-49fc-a6bd-b7e199221feb",
+        "extra_candidate_id": "DIP-113004",
+        "extra_manufacturer": "DiP Models",
+        "extra_name_ru": "ЗИЛ-138 «Автоэкспорт» — красный / синий",
+        "NG_group_id": "NG-TR1037",
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "decision_code": "CAB_BODY_EQUIPMENT_MATCH",
+        "cab_body_equipment_FULL_finding": "Same ZIL138 bonnet cab and two road axles, low open platform with three-panel horizontal sideboards and distinctive large red cylindrical gas tank under left front of platform. Same main equipment and body; wheel/trim finish differs.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1037-frame-natural-r1.png",
+          "sha256": "195f77b05caa94439e80e055f3f2a97c86cc5c7f9748191f0cbe1a1e49e009c2",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [],
+        "selected_native_root_status": "PENDING_ROOT_NATIVE_ADOPTION",
+        "source_product_or_listing_url": "https://model-car.ru/catalog/builders/dip_models/zil_138_avtoeksport_1977_g/",
+        "factual_photos": [
+          {
+            "path": "REPO/work/dip-models-pilot-20261127/old-page-fallback-facts-only/113004-gallery1.png",
+            "sha256": "6f5f6625a56c3d8c96ed72a69ccc430a5224aca39adbfcd26eecd3a38453d656",
+            "url": "https://model-car.ru/upload/resize_cache/iblock/b5f/1020_721_11ff741f1e017fa45fab4d99c0a98eb9e/hbxxy2yaep0ehjg4lsacprc0zsv0r1uv.png",
+            "bytes": 457804,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/dip-models-pilot-20261127/old-page-fallback-current-product-captures.json",
+            "sha256": "31ea7be688ed6e55f185fd905c2989e0ddb8a84daa6fc11eb1274067eab2f689",
+            "candidate_id": "DIP-113004"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/dip-models-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "b46139406dea47b1f4d90a66f7af3b18d7f137bb1c6cf89c4282cc63d6dc539c",
+            "pointer": "/new_items/214",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "dd187ff3-df68-4b30-ad9f-e8e8ab98326a",
+        "extra_candidate_id": "SSM1043",
+        "extra_manufacturer": "Start Scale Models (SSM)",
+        "extra_name_ru": "ЗИЛ-138, бортовой грузовик",
+        "NG_group_id": "NG-TR1037",
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "decision_code": "CAB_BODY_EQUIPMENT_MATCH",
+        "cab_body_equipment_FULL_finding": "Same ZIL138 bonnet cab and two road axles, low open platform with three-panel horizontal sideboards and distinctive red cylindrical gas tank under left front of platform. Main body/equipment layout agrees.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1037-frame-natural-r1.png",
+          "sha256": "195f77b05caa94439e80e055f3f2a97c86cc5c7f9748191f0cbe1a1e49e009c2",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [],
+        "selected_native_root_status": "PENDING_ROOT_NATIVE_ADOPTION",
+        "source_product_or_listing_url": "https://startscalemodels.eu/models/ssm1043-zil-138-flatbed-truck/",
+        "factual_photos": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1043.jpg",
+            "sha256": "2ca7173265a16470b0cc47e0c589dc083a2153c438af13f09acb4429468a9496",
+            "url": "https://startscalemodels.eu/wp-content/uploads/2016/01/10431.jpeg",
+            "bytes": 65998,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "article": "SSM1043"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+            "pointer": "/new_items/39",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "7731bb50-7b78-4c63-b207-ff0726f55815",
+        "extra_candidate_id": "SSM1186",
+        "extra_manufacturer": "Start Scale Models (SSM)",
+        "extra_name_ru": "ГАЗ-66, бортовой грузовик",
+        "NG_group_id": "NG-TR1038",
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "decision_code": "CAB_BODY_EQUIPMENT_MATCH",
+        "cab_body_equipment_FULL_finding": "Same GAZ66 cabover face with low round headlamps and upper small lamps, roof markers and side searchlight, two axles, four-section tall slatted open platform, front-left box behind cab and side tank. Beige versus olive finish is ignored.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1038-geometry-natural-r1.png",
+          "sha256": "18829b1da894ffb0e5e1442c7467aa29794cb3c7fbda7b0a034f7174f0a015fa",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [],
+        "selected_native_root_status": "PENDING_ROOT_NATIVE_ADOPTION",
+        "source_product_or_listing_url": "https://startscalemodels.eu/models/ssm1186-gaz-66-flatbed-truck-beige/",
+        "factual_photos": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1186.jpg",
+            "sha256": "f73fa2053904aa8703348050b2298997f840f5675cc0e12b507bf9b6d55b6349",
+            "url": "https://startscalemodels.eu/wp-content/uploads/2016/10/11861.jpeg",
+            "bytes": 186982,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "article": "SSM1186"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+            "pointer": "/new_items/161",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "21343857-cc8f-4a56-b249-3a627091b15b",
+        "extra_candidate_id": "SSM1278",
+        "extra_manufacturer": "Start Scale Models (SSM)",
+        "extra_name_ru": "КамАЗ-54112, седельный тягач",
+        "NG_group_id": "NG-TR1039",
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "decision_code": "CAB_BODY_EQUIPMENT_MATCH",
+        "cab_body_equipment_FULL_finding": "Same first-generation KamAZ54112 cab with sleeping extension and raised rear intake, three axles, bare tractor frame/fifth wheel and side tank. No cargo body or trailer. White/blue and tank finish differ.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1039-frame-natural-r1.png",
+          "sha256": "8ca96b10ab30a218eb7a4811c984def34dca0790898b19406a8c8ed1ac00f5c8",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [],
+        "selected_native_root_status": "PENDING_ROOT_NATIVE_ADOPTION",
+        "source_product_or_listing_url": "https://startscalemodels.eu/models/ssm1278-kamaz-54112-tractor-truck-white/",
+        "factual_photos": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1278-official-photo.jpg",
+            "sha256": "91e7c3e488ea144b144be02877339bfe3db3332b4a52d907837ed3578e5efc8b",
+            "url": "https://startscalemodels.eu/wp-content/uploads/2018/03/12781.jpg",
+            "bytes": 167358,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "article": "SSM1278"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+            "pointer": "/new_items/251",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "5e57c0ca-3c18-49fe-bd47-85c943f4dd22",
+        "extra_candidate_id": "SSM1055",
+        "extra_manufacturer": "Start Scale Models (SSM)",
+        "extra_name_ru": "Урал-375Д, бортовой грузовик",
+        "NG_group_id": "NG-TR1041",
+        "decision": "HOLD",
+        "decision_code": "TECH_AID_EQUIPMENT_UNRESOLVED",
+        "cab_body_equipment_FULL_finding": "Actual SSM is technical-aid Ural375D with large forward searchlight, spare and extra front-of-platform fittings. Selected NG1041 is an ordinary military open platform with visible fire extinguisher; opposite-side placement/extra apparatus is not established by the available two views. Do not ignore equipment as livery.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1041-frame-natural-r1.png",
+          "sha256": "fdfaabfbf86a9cf799fb12f816a33bcc959623205900670439e1a509f5d88713",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [],
+        "selected_native_root_status": "PENDING_ROOT_NATIVE_ADOPTION",
+        "source_product_or_listing_url": "https://startscalemodels.eu/models/ssm1055-ural-375d-flatbed-truck-khaki/",
+        "factual_photos": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1055-official-photo.jpeg",
+            "sha256": "b577b4b07e1a00137346ad78eac8be03bd996e65be3f6d281d12e53131e57046",
+            "url": "https://startscalemodels.eu/wp-content/uploads/2016/01/10551.jpeg",
+            "bytes": 92473,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "article": "SSM1055"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+            "pointer": "/new_items/48",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      },
+      {
+        "extra_item_id": "e0b942b0-5040-4ebe-af3c-c4898ae93713",
+        "extra_candidate_id": "SSM1339",
+        "extra_manufacturer": "Start Scale Models (SSM)",
+        "extra_name_ru": "ГАЗ-53 САЗ-3507, самосвал",
+        "NG_group_id": "NG-TR1042",
+        "decision": "HOLD",
+        "decision_code": "CAB_FRONT_AND_DUMP_BODY_DETAIL_DIFFER",
+        "cab_body_equipment_FULL_finding": "Actual SSM GAZ-SAZ3507 has later/plain upper front panel and distinctly ribbed dump sideboard layout. Selected NG1042 shows upper horizontal grille slots and a different sideboard/hinge plan. Cab and body details require separate decision.",
+        "selected_native": {
+          "path": "TASK/generation/masters/NG-TR1042-frame-natural-r1.png",
+          "sha256": "695170b207c2d9b438a43a17d37561c05e10debd2cb3c6f202b0e617fd878d27",
+          "FULL_viewed_by_producer_this_or_original_native_review": true,
+          "native_original_no_transform": true
+        },
+        "root_NG_native_adoptions_at_packaging": [],
+        "selected_native_root_status": "PENDING_ROOT_NATIVE_ADOPTION",
+        "source_product_or_listing_url": "https://startscalemodels.eu/models/ssm1339-saz-3507-gaz-53-dump-truck-blue-brown/",
+        "factual_photos": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1339-official-photo.jpeg",
+            "sha256": "09ef8d727e351383fc4e3c96244dce24fdc1d74a038f3aff9e5dc95d374c1371",
+            "url": "https://startscalemodels.eu/wp-content/uploads/2018/09/13391.jpeg",
+            "bytes": 236940,
+            "FULL_viewed_this_pass": true
+          }
+        ],
+        "factual_source_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "article": "SSM1339"
+          }
+        ],
+        "identity_ledger_refs": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+            "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+            "pointer": "/new_items/307",
+            "uuid_field": "id"
+          }
+        ],
+        "source_photo_FULL_reviewed": true,
+        "ordinary_colour_ignored": true,
+        "target_was_empty_start_snapshot": true,
+        "ROOT_fresh_before_DETAIL_required": true,
+        "ROOT_per_pair_factual_adoption_required": true,
+        "foreign_photos_facts_only_not_upload_assets": true,
+        "production_mutations": 0
+      }
+    ]
+  },
+  "snapshot_status": "HISTORICAL_FINITE34_REVIEW_AGAINST_EXACT_PINNED_MASTERS",
+  "later_native_change_note": "NG-TR1014 equipment-r2 was generated and adopted after this finite34 review. The two1014 HOLD rows refer to their pinned geometry-natural-r1, have not been re-reviewed against equipment-r2, and confer no new pair authority. Current strong21 v2 excludes1014 and remains unchanged."
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "NG_FINAL_HISTORY_TEXT_INDEX_V2",
+  "source_prior_packet": {
+    "path": "TASK/evidence-draft/text-fact-bundle47-v1/manifest.json",
+    "original_sha256": "09f422bd39b51be6124891e0e4945dc2c1f4fc068cad9098fe094b06e271aeb4"
+  },
+  "history_files": [
+    {
+      "copied_path": "history/scope-and-frozen-baseline174GET.json",
+      "prior_text_source": {
+        "path": "TASK/evidence-draft/text-fact-bundle47-v1/scope-and-frozen-baseline174GET.json",
+        "original_sha256": "7e70faad280a76a971e1d127acee9d78156a0ce74631179e40ad324631c80d7c"
+      }
+    },
+    {
+      "copied_path": "history/actual-generation47-and-inputs.json",
+      "prior_text_source": {
+        "path": "TASK/evidence-draft/text-fact-bundle47-v1/actual-generation47-and-inputs.json",
+        "original_sha256": "3f8930770e49e080f46a42a02b483a1f6100362dac5c1a55485d646aad174610"
+      }
+    },
+    {
+      "copied_path": "history/exact-prompts-and-normalized-arguments47.json",
+      "prior_text_source": {
+        "path": "TASK/evidence-draft/text-fact-bundle47-v1/exact-prompts-and-normalized-arguments47.json",
+        "original_sha256": "6b2331975334b2abbef23c25776ff5297ac45c8f7829f06fab108ab06319a081"
+      }
+    },
+    {
+      "copied_path": "history/source-facts39-and-supplemental.json",
+      "prior_text_source": {
+        "path": "TASK/evidence-draft/text-fact-bundle47-v1/source-facts39-and-supplemental.json",
+        "original_sha256": "922988692d3a6d41ae1e00cfacd51deb0d2fd4f04ed4e33cd609afd0043633a6"
+      }
+    },
+    {
+      "copied_path": "history/producer-and-independent-sourceFULL-QA47.json",
+      "prior_text_source": {
+        "path": "TASK/evidence-draft/text-fact-bundle47-v1/producer-and-independent-sourceFULL-QA47.json",
+        "original_sha256": "06504988079712567490d90c85a0a2fc00297b1326d436eeb18288d594e3a313"
+      }
+    },
+    {
+      "copied_path": "history/reuse-five-native-provenance.json",
+      "prior_text_source": {
+        "path": "TASK/evidence-draft/text-fact-bundle47-v1/reuse-five-native-provenance.json",
+        "original_sha256": "096c30c16663286b31b76a9dbb0d1c509eb6525a327416fd7ad607792ed5b541"
+      }
+    },
+    {
+      "copied_path": "history/revocations29plus1-and-generationSTOP.json",
+      "prior_text_source": {
+        "path": "TASK/evidence-draft/text-fact-bundle47-v1/revocations29plus1-and-generationSTOP.json",
+        "original_sha256": "27a254f57951278c4a4f0ba45c67be2c7330aa5c69589542f66713bb018d1123"
+      }
+    },
+    {
+      "copied_path": "history/cross-finite34-FULL-factual-compatibility-v1.json",
+      "prior_text_source": {
+        "path": "TASK/evidence-draft/text-fact-bundle47-v1/cross-finite34-FULL-factual-compatibility-v1.json",
+        "original_sha256": "4314a22340ddc5729d6f008274f793408f26cc8bdd0b0022dd9ed0b1bb5d62b2"
+      }
+    },
+    {
+      "copied_path": "history/cross-strong21-FULL-pair-proposals-v2-current1034.json",
+      "prior_text_source": {
+        "path": "TASK/evidence-draft/text-fact-bundle47-v1/cross-strong21-FULL-pair-proposals-v2-current1034.json",
+        "original_sha256": "e66a270b0a25d824b08cf31883ac79478aa6d812d19a8d0e5b880d54c43c1dec"
+      }
+    },
+    {
+      "copied_path": "history/cross-independent-FULL21.json",
+      "prior_text_source": {
+        "path": "TASK/evidence-draft/text-fact-bundle47-v1/cross-independent-FULL21.json",
+        "original_sha256": "0f54cf35abd3ee13c77d44644aff46f2fd6a9708018f22c61139d53132815ca5"
+      }
+    }
+  ],
+  "interpretation": "History preserves original prompts, source/QA/adoption chronology and original SHA values. Historical PENDING/PROPOSAL wording belongs to those snapshots; current completion and correction1045 are governed by final documents in this packet. No new generation authority."
+}

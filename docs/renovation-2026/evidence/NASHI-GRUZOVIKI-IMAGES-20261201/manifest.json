@@ -1,0 +1,471 @@
+{
+  "schema": "NG_FINAL60_TEXT_MANIFEST_V2",
+  "created_utc": "2026-12-01T18:50:35.255842+00:00",
+  "status": "PASS_ANONYMOUS_PUBLIC_AND_PINNED_LOCAL_SCOPE",
+  "frozen_ledger_sha256": "e89e7c4aa4a5438c93790bcd847785a732210f5169cb097e90b1cb49fce7d40c",
+  "actual_public_proof": {
+    "path": "TASK/final-public-verification-actual.json",
+    "original_sha256": "eba60592cc4c83c17fd9ac1dfe755be3fda87f7d6a7439ab4aa4815fd2702b71"
+  },
+  "prior_packet": {
+    "path": "TASK/evidence-draft/text-fact-bundle47-v1/manifest.json",
+    "original_sha256": "09f422bd39b51be6124891e0e4945dc2c1f4fc068cad9098fe094b06e271aeb4"
+  },
+  "derived_files": [
+    {
+      "path": "README.md",
+      "sha256": "e97f3f798386ef088536a2fa3717b2e150fca9249132deeba69767360c4d62fd",
+      "bytes": 1693
+    },
+    {
+      "path": "ROOT-adoptions39-additional21-correction1045.json",
+      "sha256": "05cf1ba8a3d01d790b152dd618f6329c9d03a29f0229b2b186c47f4e09a71110",
+      "bytes": 164041
+    },
+    {
+      "path": "actual-completion-summary.json",
+      "sha256": "221b104b3bfcaee6dbc55ad05b54182b476038f261428a87a103aa0bcaa9d2c4",
+      "bytes": 4301
+    },
+    {
+      "path": "actual-ownerUI60.json",
+      "sha256": "563b42bc57b7702c73f88bb46f07771cfc2489dca35f565254826a7d0e2c033c",
+      "bytes": 29736
+    },
+    {
+      "path": "additional-before21-RU-EN42.json",
+      "sha256": "94c751034f8b94eb5d15be83977c42e485200a8075d5805a4433e8c78368df07",
+      "bytes": 75540
+    },
+    {
+      "path": "final-public-verification-proof.json",
+      "sha256": "b32a48360c66599ddf2648895d04266ed1449a61066d6e56ff11e04c9bfcdf33",
+      "bytes": 443802
+    },
+    {
+      "path": "frozen-production-ledger60.json",
+      "sha256": "bc3465f2a1f7aef256fd0c776f348b68c41f30f31eff44f17f9604f255d2c07c",
+      "bytes": 97430
+    },
+    {
+      "path": "history-index.json",
+      "sha256": "49e571ff9bbb619ee4f6e8a9d429f9294c42f9b77310619069a39e9cbbf08f44",
+      "bytes": 3758
+    },
+    {
+      "path": "history/actual-generation47-and-inputs.json",
+      "sha256": "3f8930770e49e080f46a42a02b483a1f6100362dac5c1a55485d646aad174610",
+      "bytes": 248087
+    },
+    {
+      "path": "history/cross-finite34-FULL-factual-compatibility-v1.json",
+      "sha256": "4314a22340ddc5729d6f008274f793408f26cc8bdd0b0022dd9ed0b1bb5d62b2",
+      "bytes": 98393
+    },
+    {
+      "path": "history/cross-independent-FULL21.json",
+      "sha256": "0f54cf35abd3ee13c77d44644aff46f2fd6a9708018f22c61139d53132815ca5",
+      "bytes": 105298
+    },
+    {
+      "path": "history/cross-strong21-FULL-pair-proposals-v2-current1034.json",
+      "sha256": "e66a270b0a25d824b08cf31883ac79478aa6d812d19a8d0e5b880d54c43c1dec",
+      "bytes": 61507
+    },
+    {
+      "path": "history/exact-prompts-and-normalized-arguments47.json",
+      "sha256": "6b2331975334b2abbef23c25776ff5297ac45c8f7829f06fab108ab06319a081",
+      "bytes": 137907
+    },
+    {
+      "path": "history/producer-and-independent-sourceFULL-QA47.json",
+      "sha256": "06504988079712567490d90c85a0a2fc00297b1326d436eeb18288d594e3a313",
+      "bytes": 399415
+    },
+    {
+      "path": "history/reuse-five-native-provenance.json",
+      "sha256": "096c30c16663286b31b76a9dbb0d1c509eb6525a327416fd7ad607792ed5b541",
+      "bytes": 50545
+    },
+    {
+      "path": "history/revocations29plus1-and-generationSTOP.json",
+      "sha256": "27a254f57951278c4a4f0ba45c67be2c7330aa5c69589542f66713bb018d1123",
+      "bytes": 55829
+    },
+    {
+      "path": "history/scope-and-frozen-baseline174GET.json",
+      "sha256": "7e70faad280a76a971e1d127acee9d78156a0ce74631179e40ad324631c80d7c",
+      "bytes": 173111
+    },
+    {
+      "path": "history/source-facts39-and-supplemental.json",
+      "sha256": "922988692d3a6d41ae1e00cfacd51deb0d2fd4f04ed4e33cd609afd0043633a6",
+      "bytes": 125989
+    },
+    {
+      "path": "resource-benchmark-actual.json",
+      "sha256": "cc903d50d8728e040c87af973fa716f68f4c91d1bccc070d79315494cf52589a",
+      "bytes": 1224
+    },
+    {
+      "path": "selected39-assets-bound60.json",
+      "sha256": "1e4b84b8d843f1f63d4946a70b11b005d904f5a46a1cf0b9b3fc6ccc3f64fdb5",
+      "bytes": 74648
+    }
+  ],
+  "original_text_source_pins": [
+    {
+      "path": "TASK/cross-reuse-review/actual-before-extra21-RU-EN.json",
+      "original_sha256": "87653058267105c2db1ee7e052cd76895efb9e66b442db5e8fc25d830249a1bf"
+    },
+    {
+      "path": "TASK/evidence-draft/text-fact-bundle47-v1/README.md",
+      "original_sha256": "c04b26d7e8ad5a3af3f90a892f56536c2802589f8db1eabef9d36a557aa47e24"
+    },
+    {
+      "path": "TASK/evidence-draft/text-fact-bundle47-v1/actual-generation47-and-inputs.json",
+      "original_sha256": "3f8930770e49e080f46a42a02b483a1f6100362dac5c1a55485d646aad174610"
+    },
+    {
+      "path": "TASK/evidence-draft/text-fact-bundle47-v1/cross-finite34-FULL-factual-compatibility-v1.json",
+      "original_sha256": "4314a22340ddc5729d6f008274f793408f26cc8bdd0b0022dd9ed0b1bb5d62b2"
+    },
+    {
+      "path": "TASK/evidence-draft/text-fact-bundle47-v1/cross-independent-FULL21.json",
+      "original_sha256": "0f54cf35abd3ee13c77d44644aff46f2fd6a9708018f22c61139d53132815ca5"
+    },
+    {
+      "path": "TASK/evidence-draft/text-fact-bundle47-v1/cross-strong21-FULL-pair-proposals-v2-current1034.json",
+      "original_sha256": "e66a270b0a25d824b08cf31883ac79478aa6d812d19a8d0e5b880d54c43c1dec"
+    },
+    {
+      "path": "TASK/evidence-draft/text-fact-bundle47-v1/exact-prompts-and-normalized-arguments47.json",
+      "original_sha256": "6b2331975334b2abbef23c25776ff5297ac45c8f7829f06fab108ab06319a081"
+    },
+    {
+      "path": "TASK/evidence-draft/text-fact-bundle47-v1/manifest.json",
+      "original_sha256": "09f422bd39b51be6124891e0e4945dc2c1f4fc068cad9098fe094b06e271aeb4"
+    },
+    {
+      "path": "TASK/evidence-draft/text-fact-bundle47-v1/producer-and-independent-sourceFULL-QA47.json",
+      "original_sha256": "06504988079712567490d90c85a0a2fc00297b1326d436eeb18288d594e3a313"
+    },
+    {
+      "path": "TASK/evidence-draft/text-fact-bundle47-v1/report-DRAFT.md",
+      "original_sha256": "5e9ad3aa57286dc1c79f055f08dda46c4d587b3942eae121865c30a76d6de838"
+    },
+    {
+      "path": "TASK/evidence-draft/text-fact-bundle47-v1/reuse-five-native-provenance.json",
+      "original_sha256": "096c30c16663286b31b76a9dbb0d1c509eb6525a327416fd7ad607792ed5b541"
+    },
+    {
+      "path": "TASK/evidence-draft/text-fact-bundle47-v1/revocations29plus1-and-generationSTOP.json",
+      "original_sha256": "27a254f57951278c4a4f0ba45c67be2c7330aa5c69589542f66713bb018d1123"
+    },
+    {
+      "path": "TASK/evidence-draft/text-fact-bundle47-v1/scope-and-frozen-baseline174GET.json",
+      "original_sha256": "7e70faad280a76a971e1d127acee9d78156a0ce74631179e40ad324631c80d7c"
+    },
+    {
+      "path": "TASK/evidence-draft/text-fact-bundle47-v1/selection39-and-actualUI11-DRAFT.json",
+      "original_sha256": "4f6b9dfceffa35e479166a4fc37f6c2d30ff152278a68b7788aea3eaa09f5e97"
+    },
+    {
+      "path": "TASK/evidence-draft/text-fact-bundle47-v1/source-facts39-and-supplemental.json",
+      "original_sha256": "922988692d3a6d41ae1e00cfacd51deb0d2fd4f04ed4e33cd609afd0043633a6"
+    },
+    {
+      "path": "TASK/final-public-verification-actual.json",
+      "original_sha256": "eba60592cc4c83c17fd9ac1dfe755be3fda87f7d6a7439ab4aa4815fd2702b71"
+    },
+    {
+      "path": "TASK/owner-ui-terminal-extra21-actual.json",
+      "original_sha256": "5ce00dc86bc321ff796f003059d2000d0cfeb0d527ec6a1bca6994df66be0ab7"
+    },
+    {
+      "path": "TASK/owner-ui-terminal-final28-actual.json",
+      "original_sha256": "ce2de5fdfc0a18ce901cc5d21e68c4f657f744fba85aa2444b0ad1cb2956abd7"
+    },
+    {
+      "path": "TASK/owner-ui-terminal-first6-actual.json",
+      "original_sha256": "e80c02854a8eac20b4089fa584f494890cd7a2789aac8ef27b47a66d237b4021"
+    },
+    {
+      "path": "TASK/owner-ui-terminal-next5-actual.json",
+      "original_sha256": "33805c7253429fc119ec81264f9cfaa2d55ce0340670d6f9a7770e2b89fc5cf4"
+    },
+    {
+      "path": "TASK/prepublication-public-baseline-actual.json",
+      "original_sha256": "22d580e62984349bfb0d68b2a3e43759b5b941c5b5d6cff2e947987d3f42bb9e"
+    },
+    {
+      "path": "TASK/production-mutation-ledger.json",
+      "original_sha256": "e89e7c4aa4a5438c93790bcd847785a732210f5169cb097e90b1cb49fce7d40c"
+    },
+    {
+      "path": "TASK/resource-benchmark-actual.json",
+      "original_sha256": "2e3770bec046de0c56a15a0619d9d30a9136c71b4df19b0c7ff065c22580b222"
+    },
+    {
+      "path": "TASK/root-additional-adoptions/21343857-cc8f-4a56-b249-3a627091b15b.json",
+      "original_sha256": "0de5bdf1bbf98cca39229f6f01449c6392146b841f76879835e8027c30de0750"
+    },
+    {
+      "path": "TASK/root-additional-adoptions/24a9614c-5301-4628-9ce5-d83ab74aace7.json",
+      "original_sha256": "f197adf2d612632da47db0fe06d6f8a5ca8c34b86d02cb0f191d259f52370b73"
+    },
+    {
+      "path": "TASK/root-additional-adoptions/294e7984-3b19-478d-a83e-ee1ebe15c220.json",
+      "original_sha256": "5b1a341536d0cdd42211c54768c1adae20c24c8f4a1481a12e328b03e1d96ad0"
+    },
+    {
+      "path": "TASK/root-additional-adoptions/2de62f55-7919-4fb3-8102-7659da9556c2.json",
+      "original_sha256": "081ff182b9d513b19bb6981dec7fb166dbbf4ab70e4e0a282e4198399a33b185"
+    },
+    {
+      "path": "TASK/root-additional-adoptions/3f5b4c23-63b9-4108-a0c2-89d0c36ac322.json",
+      "original_sha256": "899a95cfb661ee3e3261b9453c1c0473a0dde5eddbd8fc6bd0050ae2a2f54cf3"
+    },
+    {
+      "path": "TASK/root-additional-adoptions/49f23779-1382-4410-8de9-24bb4d2ea3b9.json",
+      "original_sha256": "e2e5ddd2c9bdce6d000fb698d34b998019184e59650b56a62202a7196b7e7c48"
+    },
+    {
+      "path": "TASK/root-additional-adoptions/4c8bd042-8134-4ba3-b931-dc8a74bc37a9.json",
+      "original_sha256": "9139e46998fff89c8be1e0e2550c0bb68500ecb437488317aa43ef002e8982ce"
+    },
+    {
+      "path": "TASK/root-additional-adoptions/501a947a-876d-4a09-8159-940be8ec8330.json",
+      "original_sha256": "7e84aee7b3fe2450d10d20ebdbc7029cc87edd5fba5fd3860074059947603379"
+    },
+    {
+      "path": "TASK/root-additional-adoptions/52680293-dc78-4ea7-b8ec-09e070fd9edd.json",
+      "original_sha256": "8805141496406477d4afeaa60376ebe2b326b1d144624a659c806f66e37e2454"
+    },
+    {
+      "path": "TASK/root-additional-adoptions/59b927f8-bf82-49fc-a6bd-b7e199221feb.json",
+      "original_sha256": "24ea5665ccdbc016a308c45bdd1b903d20f89f8eac5a1a64d5ab1d7eaac40321"
+    },
+    {
+      "path": "TASK/root-additional-adoptions/6eb463b7-ede1-4c27-8715-445550b72e50.json",
+      "original_sha256": "4dcf9d16f56aca8f9a56dbd869a596e76742880748ed9d9f4b350c0611bee837"
+    },
+    {
+      "path": "TASK/root-additional-adoptions/7731bb50-7b78-4c63-b207-ff0726f55815.json",
+      "original_sha256": "36a899e39725b7b2f215177188d935d8b919b1ade33449c7f3678acfc0577006"
+    },
+    {
+      "path": "TASK/root-additional-adoptions/aca2d2a2-3a7c-4d2e-b051-d8e9323616b6.json",
+      "original_sha256": "cc6fdc8c7b13a6e8c999001ad84caafaae2a1ea4359a6b98a1af4812cb8d3000"
+    },
+    {
+      "path": "TASK/root-additional-adoptions/adc3af00-de8a-42bb-9363-c6237f39c17f.json",
+      "original_sha256": "593b5f4c89d18a354d03ab8ccda93244c4886278fb9f17bbc90ddede494b296f"
+    },
+    {
+      "path": "TASK/root-additional-adoptions/b1de7688-ebfb-424f-90fd-8b5f977e3642.json",
+      "original_sha256": "4a848103b252a4997e23cef1554f67a9739309d5370b9bb6e65fb80e0d1859cc"
+    },
+    {
+      "path": "TASK/root-additional-adoptions/b6e82be4-ae66-4824-814a-91019dd3a06f.json",
+      "original_sha256": "0cb9ddefab01dc2536fa996fa1c7351d7468082ea8da7116924121e4b5124635"
+    },
+    {
+      "path": "TASK/root-additional-adoptions/dbc45031-0271-4e19-a30b-aacdf20cef25.json",
+      "original_sha256": "320e7e5057104824d405ae41cf46ff87b6da43bc8ac56d5efcc0f373524d7ee3"
+    },
+    {
+      "path": "TASK/root-additional-adoptions/dd187ff3-df68-4b30-ad9f-e8e8ab98326a.json",
+      "original_sha256": "416e67bc6c96b34f1c66c12b48ff1af5e2243eb2248a0b24e112c91c8a374a91"
+    },
+    {
+      "path": "TASK/root-additional-adoptions/e4288959-da92-4554-9069-eaaa75cb7ec3.json",
+      "original_sha256": "18a2bcd0233283bf0b44c164b6bffaa0d21769f457a58fa6b92c36e2e36fad8a"
+    },
+    {
+      "path": "TASK/root-additional-adoptions/e6ad6029-9dc6-42e7-b914-c0f4ceee3207.json",
+      "original_sha256": "37d62859ac163340be980f451940ee019850d945431ea0fb8d0542775d8824a6"
+    },
+    {
+      "path": "TASK/root-additional-adoptions/f41dcc01-cf65-4894-a524-d4275fdfafc8.json",
+      "original_sha256": "975383b71d9fe48796f4022db82552fb86368d967b71b25aa8bc47da98280e2a"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-IMG-1003-reuse-v1.json",
+      "original_sha256": "b1dfd4bd167ce72b570f96bd18c3af0018afdff67f0826df0427090f26c0feda"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-IMG-1010-reuse-v1.json",
+      "original_sha256": "951c64d753db3812cf13a60550db3ada3b5cb49ef5f935f08e8823cd244f3b7b"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-IMG-1021-reuse-v1.json",
+      "original_sha256": "10e0e20494f8f63b4dceeed73b75acfe2a761a0536f55003141daf060f04119d"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-IMG-1025-reuse-v1.json",
+      "original_sha256": "1716c935e4207c4025bb37803f944eab37ae8f666af0bd5571594a17bacb683a"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-IMG-1030-reuse-v1.json",
+      "original_sha256": "acef61efa0644afc36b3679b727060f1f8d2af62ec10411af3de847b42bc009b"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1002-source-r2.json",
+      "original_sha256": "fa7d2a11909856dfa89085649a0f300f27c34667927f116cdeefea54dbf3596c"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1004-camera-r2.json",
+      "original_sha256": "1a6dfbe099106d4e08c5f035c501bab706b02f3f855a0c681a5809eb328a5013"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1005-camera-r2.json",
+      "original_sha256": "e2140be0fe16477e27274904ced5a90f9d63bd5cf514052bc8815da9c90edd09"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1006-camera-r2.json",
+      "original_sha256": "58ae8eb3658db6cf6d7800cd81076e04a573ac81b2333fffeb4ba20f1e55acb9"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1009-camera-r2.json",
+      "original_sha256": "04513cc3a7cf47808b40491f3e59bbbbe085eeea558cbe9f9a5ed3046e9e8617"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1011-frame-natural-r1.json",
+      "original_sha256": "0e368c4f5bb7be6c2b551ffc4990c055821dbef664badd2cdaa5b4c79f038ab5"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1012-camera-r2.json",
+      "original_sha256": "e9fb2e2e548e806f82fcbba067695869a85f3c369b20c53c84e1b4a4380347a5"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1013-frame-natural-r1.json",
+      "original_sha256": "b287fec22449710ff0f65993d61e232c58f2e9a2583b1ccbb52e0c6e1e01000c"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1014-equipment-r2.json",
+      "original_sha256": "37e41e1e561f1fb2cbf36eb004180410b34a624c7fe3417ac8afc6c5d81200a9"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1015-frame-natural-r1.json",
+      "original_sha256": "7d71eb0c808057b4c1d677ed98200c95a3159e770b665e0e6946de7f573ef230"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1016-frame-natural-r1.json",
+      "original_sha256": "72c186175794e5563753ac9c7c754e4590802d35c878f1dc8c79e66ea75de25d"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1017-frame-natural-r1.json",
+      "original_sha256": "45fda2d4823035d15b4dae4d28ca521d35ac4ba5206c35579dc3dcf136e0c8e7"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1018-frame-natural-r1.json",
+      "original_sha256": "561ceac34df6240faf6daf39f7bd59bb2c1b1f0462ff24601c322bdf9b1dd232"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1020-frame-natural-r1.json",
+      "original_sha256": "6f8a75c621fed86c07950f83fd28bda3bc06028ba94f2ef8c6637710363c83bc"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1022-frame-natural-r1.json",
+      "original_sha256": "8554a77f0756e6e31617d4ccdedf13e72d426072d6b82d24fbeae234b1b9e095"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1023-frame-natural-r1.json",
+      "original_sha256": "8de2b9cc2349bf8a55956333f7f4546926f71f77130759c7bbcdf86b1aee4b26"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1024-frame-natural-r1.json",
+      "original_sha256": "b8123018fceb55c0ebe4bfec5c86eb4b9e70b9da055e56995c0e87a6c1f70927"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1026-frame-natural-r1.json",
+      "original_sha256": "3abe700863bdfa236518975f892488d67f0676b18926fc01c0fd66f36f9ceebe"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1027-frame-natural-r1.json",
+      "original_sha256": "220b49d06709bc64e346f3eaf2d852ca9248b023bf35adcbe49d7dc735091587"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1031-camera-r2.json",
+      "original_sha256": "0e2a45c0001f9d3d103a2c7dc6a42b7ff3841bf33ac8b376a5a14bbbb006e915"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1032-frame-natural-r1.json",
+      "original_sha256": "53d4aaffa3fd8818636a9211ba081743ee8ac4b60c83e805fceb63b44485d629"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1033-frame-natural-r1.json",
+      "original_sha256": "ff776b058ce4889eb2f8243a69b011abefe72e748f2038465d4ec5ac9cc6ede9"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1034-camera-r2.json",
+      "original_sha256": "2edb94bbb7a4c38dda4e37110ee239f21bca9d0911aed6fe5840a156da939649"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1035-camera-r2.json",
+      "original_sha256": "081168411de9fb8e3062636bf896b9c698bc89ca57fcc62e0f3887d2352ce88f"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1036-camera-r2.json",
+      "original_sha256": "d8a1e790308971bd32a52c7371137463188a8f50057ea216c420a2bc0bdca29e"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1037-frame-natural-r1.json",
+      "original_sha256": "78e2bf9daae11ca3446df49b301f58bc749cafa87bb67187071e1221d8dcad37"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1038-geometry-natural-r1.json",
+      "original_sha256": "58b1310d670b5231f54122a67b813d240a6e050ddc67a8624509ca8ab0b5b6f5"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1039-frame-natural-r1.json",
+      "original_sha256": "02723e43d389fa13941f531f29bc3e024af6d93cf3e57dd9189accf0713d6634"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1040-frame-natural-r1.json",
+      "original_sha256": "5eb7d3eb7f6e511077cdf3dda4c73bd8629c7962de17e03da4cac60efaa9cff4"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1041-frame-natural-r1.json",
+      "original_sha256": "d3648e595f621f462629482e5b560e953e7609df3760b4a1a69a4d2221283998"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1042-frame-natural-r1.json",
+      "original_sha256": "52ebb1ed95e53896e97677cc6f4610e718500b7bd6e3d06e65d6588fbaf54e47"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1043-frame-natural-r1.json",
+      "original_sha256": "ce301cbb52735e4e0c32e78fadb6baaa8da449bc53b656a68bee67a24e0cbcb9"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1044-detail-r2.json",
+      "original_sha256": "ea8d1c2837ee204dce1c6563aa12c15816177c7b4b0a02df38fe441b7fad2bad"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1045-factual-prose-correction-addendum.json",
+      "original_sha256": "42ad4269a9941f1d9bf6f05942392172ddde252f18ac0d7540a776aa3218e609"
+    },
+    {
+      "path": "TASK/root-adoptions/NG-TR1045-frame-natural-r1.json",
+      "original_sha256": "721eeaf4bde707d53a1359d79d72eac026e4960308b44e7b7b53795a90d41820"
+    }
+  ],
+  "network_calls": 0,
+  "generation_calls": 0,
+  "production_ledger_writes": 0,
+  "tracked_or_Git_writes": 0,
+  "limitations": [
+    "Anonymous DTO projections only; hidden Owner fields are not publicly reverified.",
+    "Unrelated primary references/metadata are compared exactly; their image bodies were not captured in baseline and are not byte-verified.",
+    "Original SHA and five UI values are pinned literal Owner UI witnesses, not anonymous original downloads; publication fingerprints are not recomputed from private server state.",
+    "MAE compares decoded WebP to selected native, with LANCZOS gallery reference; it does not prove pixel-exact original identity.",
+    "Natural vehicle/assembly height and ROOT-adopted minor width deviations remain manual advisory judgments; no invented raster hard-pass.",
+    "Sequential fresh GETs are not an atomic database snapshot."
+  ],
+  "omitted_local_non_deliverables": [
+    "build-final-text60.py",
+    "report-DRAFT.md"
+  ],
+  "authoritative_report_after_curation": "../../reports/2026-12-01-NASHI-GRUZOVIKI-ILLUSTRATIONS.md"
+}

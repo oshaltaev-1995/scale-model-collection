@@ -1,0 +1,29 @@
+{
+  "schema": "NG_FINAL_RESOURCE_OBSERVATIONS_NORMALIZED_V2",
+  "source": {
+    "path": "TASK/resource-benchmark-actual.json",
+    "original_sha256": "2e3770bec046de0c56a15a0619d9d30a9136c71b4df19b0c7ff065c22580b222"
+  },
+  "record": {
+    "schema": "NG_RESOURCE_OBSERVATIONS_V1",
+    "builtin_generation_calls": 47,
+    "selected_new_masters": 34,
+    "unselected_current_results": 13,
+    "selected_reused_native_masters": 5,
+    "new_master_bindings": 53,
+    "old_master_bindings": 7,
+    "total_new_bindings": 60,
+    "calls_per_selected_new_master": 1.3823529411764706,
+    "account_week_used_percent_start_observed_earlier_in_task": 92,
+    "account_week_used_percent_latest": 97,
+    "account_week_remaining_percent_latest": 3,
+    "reset_at_epoch": 1796440924,
+    "reset_Helsinki": "2026-12-05 05:22",
+    "cost_per_call_or_tokens_supplied_by_tool": false,
+    "limitations": [
+      "Percentages are rounded whole-account observations, not attributable task cost; other chats may share the same limit.",
+      "No API calls or paid fallback used."
+    ]
+  },
+  "interpretation": "Rounded whole-account observations, not attributable task cost; no cost per call or token data supplied. No API or paid fallback."
+}

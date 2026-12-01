@@ -1,0 +1,94 @@
+{
+  "schema": "NG_FINAL_FACTUAL_COMPLETION_SUMMARY_V2",
+  "status": "PASS_ANONYMOUS_PUBLIC_AND_PINNED_LOCAL_SCOPE",
+  "frozen_ledger": {
+    "path": "TASK/production-mutation-ledger.json",
+    "original_sha256": "e89e7c4aa4a5438c93790bcd847785a732210f5169cb097e90b1cb49fce7d40c"
+  },
+  "actual_public_proof": {
+    "path": "TASK/final-public-verification-actual.json",
+    "original_sha256": "eba60592cc4c83c17fd9ac1dfe755be3fda87f7d6a7439ab4aa4815fd2702b71"
+  },
+  "proof_finished_at_utc": "2026-12-01T18:49:13.058092+00:00",
+  "counts": {
+    "manufacturer_cards": 45,
+    "manufacturer_primary_before": 6,
+    "manufacturer_primary_after": 45,
+    "original_empty_targets_completed": 39,
+    "additional_empty_targets_completed": 21,
+    "published_target_total": 60,
+    "selected_native_masters": 39,
+    "generated_selected": 34,
+    "unchanged_native_reuse": 5,
+    "actual_generation_calls": 47,
+    "real_photo_dispatches": 48,
+    "retained_unselected_results": 13,
+    "frozen_before_GETs": 174,
+    "additional_before_DETAIL_GETs": 42,
+    "final_JSON_GETs": 336,
+    "fresh_card_and_image_locale_checks": 120,
+    "protected_existing_NG_locale_checks": 12,
+    "site_cards_per_locale": 4045,
+    "global_primary_before": 1876,
+    "global_primary_after": 1936,
+    "remaining_NG_without_primary": 0
+  },
+  "target_metadata_exact_all": true,
+  "max_actual_MAE_RGB_0_255": {
+    "gallery": 1.779329,
+    "detail": 1.489604
+  },
+  "permitted_MAE_RGB_0_255": 4.0,
+  "classification": {
+    "content_kind": "prototype_illustration",
+    "prototype_granularity": "base_vehicle"
+  },
+  "mutation_scope": {
+    "card_metadata_edits": 0,
+    "new_card_creations": 0,
+    "deletions": 0,
+    "deployments": 0
+  },
+  "factual_correction1045": {
+    "asset_group_id": "NG-TR1045",
+    "source": {
+      "path": "TASK/root-adoptions/NG-TR1045-factual-prose-correction-addendum.json",
+      "original_sha256": "42ad4269a9941f1d9bf6f05942392172ddde252f18ac0d7540a776aa3218e609"
+    },
+    "record": {
+      "schema": "ROOT_FACTUAL_PROSE_CORRECTION_ADDENDUM_V1",
+      "original_root_adoption": {
+        "path": "TASK/root-adoptions/NG-TR1045-frame-natural-r1.json",
+        "sha256": "721eeaf4bde707d53a1359d79d72eac026e4960308b44e7b7b53795a90d41820"
+      },
+      "selected_native_sha256": "9d757a92f6c30cacdf2dd368b99bf4f015c8e92ac337eee882da72ea104deaea",
+      "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+      "correction": "The first manual_identity_matches sentence in original adoption erroneously says ZIL-131,3axles. Correct factual identity is PSG-160 ZIL-130 late-front rounded single cab with exactly TWO axles, as actual PHOTO01, native and independent QA all show. Equipment is a mobile fuel pumping station, not welding equipment. No image, card metadata, source or generation prompt changed.",
+      "actual_source": {
+        "path": "TASK/source-research/photos/NG-TR1045-PHOTO01.jpg",
+        "sha256": "3e76ffdd0cd792096fa47dd17777806c90a1318069e4b50f15183356d1e6b457"
+      }
+    }
+  },
+  "resource_observations": {
+    "source": {
+      "path": "TASK/resource-benchmark-actual.json",
+      "original_sha256": "2e3770bec046de0c56a15a0619d9d30a9136c71b4df19b0c7ff065c22580b222"
+    },
+    "calls_per_selected_new_master": 1.3823529411764706,
+    "new_master_bindings": 53,
+    "old_master_bindings": 7,
+    "whole_account_week_start_percent": 92,
+    "whole_account_week_latest_percent": 97,
+    "whole_account_week_remaining_percent": 3,
+    "attributable_task_cost": null
+  },
+  "limitations": [
+    "Anonymous DTO projections only; hidden Owner fields are not publicly reverified.",
+    "Unrelated primary references/metadata are compared exactly; their image bodies were not captured in baseline and are not byte-verified.",
+    "Original SHA and five UI values are pinned literal Owner UI witnesses, not anonymous original downloads; publication fingerprints are not recomputed from private server state.",
+    "MAE compares decoded WebP to selected native, with LANCZOS gallery reference; it does not prove pixel-exact original identity.",
+    "Natural vehicle/assembly height and ROOT-adopted minor width deviations remain manual advisory judgments; no invented raster hard-pass.",
+    "Sequential fresh GETs are not an atomic database snapshot."
+  ]
+}

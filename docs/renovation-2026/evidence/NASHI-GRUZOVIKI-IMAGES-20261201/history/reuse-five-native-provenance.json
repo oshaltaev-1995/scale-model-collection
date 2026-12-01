@@ -1,0 +1,1002 @@
+{
+  "schema": "NG_TEXT_REUSE5_FULL_PROVENANCE_V1",
+  "rows": [
+    {
+      "selection": {
+        "candidate_id": "NG-TR1003",
+        "type": "REUSE_UNCHANGED_NATIVE",
+        "version": "reuse-v1",
+        "target_ids": [
+          "ccb74551-934d-4258-9f6c-149a3c181aad"
+        ],
+        "native": {
+          "path": "TASK/donor-research/reuse-native-unchanged/NG-TR1003.png",
+          "sha256": "6fbffe537fc6aff7c80aacb57ff3dbe343b94d01cc3f303d2bf081528dae7dda"
+        },
+        "root_adoption": {
+          "source": {
+            "path": "TASK/root-adoptions/NG-IMG-1003-reuse-v1.json",
+            "original_sha256": "b1dfd4bd167ce72b570f96bd18c3af0018afdff67f0826df0427090f26c0feda"
+          },
+          "record": {
+            "schema": "ROOT_INDIVIDUAL_REUSE_NATIVE_FULL_ADOPTION_V1",
+            "at_utc": "2026-12-01T17:20:26.826063+00:00",
+            "group_id": "NG-IMG-1003",
+            "version": "reuse-v1",
+            "native": {
+              "path": "TASK/donor-research/reuse-native-unchanged/NG-TR1003.png",
+              "sha256": "6fbffe537fc6aff7c80aacb57ff3dbe343b94d01cc3f303d2bf081528dae7dda"
+            },
+            "target_ids": [
+              "ccb74551-934d-4258-9f6c-149a3c181aad"
+            ],
+            "prior_generation_receipt": null,
+            "prior_provenance": [
+              {
+                "path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/evidence/publication/03-guest-final-54.json",
+                "sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be"
+              }
+            ],
+            "independent_FULL_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1003-reuse-existing-native.json",
+              "sha256": "0a260413755adca8b403f7d93e0b353713155cad16aa1d047851fb59630af33e"
+            },
+            "fresh_source_compatibility": {
+              "path": "TASK/generation/independent-QA/NG-TR1003-reuse-compatibility.json",
+              "sha256": "fed5a3654437a3886d060e86e7aa9366dd88ffa541ff234f69c1e04e6b5bfa32"
+            },
+            "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+            "manual_identity_matches": [
+              "Late white panel grille and rounded bonnet cab, two axles, short curved U-section dump bowl and over-cab front spill guard match. Colour waived; small latch/step differences are illustrative detail.",
+              "ROOT individually FULL viewed exact native and target miniature photo; ordinary colour and tiny casting/livery details ignored at base_vehicle granularity."
+            ],
+            "canonical_metrics": {
+              "standard_version": "catalogue-illustration-visual-standard-v2",
+              "width": 1536,
+              "height": 1024,
+              "exact_canvas": true,
+              "opaque_canvas": true,
+              "border_mean_delta": 0.0,
+              "border_p95_delta": 0,
+              "corner_patch_spread": 0.0,
+              "background_compliant": true,
+              "subject_bbox": [
+                216,
+                288,
+                1320,
+                776
+              ],
+              "subject_width_ratio": 0.7188,
+              "subject_height_ratio": 0.4766,
+              "margins": [
+                0.1406,
+                0.2812,
+                0.1406,
+                0.2422
+              ],
+              "passenger_car_target": "review",
+              "clipping": "pass",
+              "problems": [
+                "subject framing is outside the ordinary passenger-car calibration band"
+              ]
+            },
+            "ROOT_manual_review_resolution": "ROOT keeps historical accepted native framing with complete safe silhouette. Natural truck height advisory; no pixel transforms. ",
+            "publication_authorized": true
+          }
+        },
+        "selection_status": "ROOT_ADOPTED",
+        "actual_UI_terminal_rows": [
+          {
+            "item_id": "ccb74551-934d-4258-9f6c-149a3c181aad",
+            "media_id": "6d99cb1e-50f1-518f-8118-127aab556b0d",
+            "original_sha256": "6fbffe537fc6aff7c80aacb57ff3dbe343b94d01cc3f303d2bf081528dae7dda",
+            "selection_fingerprint": "312c67ca1411c3503c019aa9a1aa227227eb9823dc4c0c72a0c0b29744729b9b",
+            "publication_fingerprint": "803ec3e14e779ec9699a02b30771dd78388e5c52bd75f4f67871c6fd787c102f",
+            "source_receipt": {
+              "path": "TASK/owner-ui-terminal-first6-actual.json",
+              "original_sha256": "e80c02854a8eac20b4089fa584f494890cd7a2789aac8ef27b47a66d237b4021"
+            }
+          }
+        ],
+        "source_facts_candidate_id": "NG-TR1003"
+      },
+      "native_provenance_and_geometry": {
+        "candidate_id": "NG-TR1003",
+        "group_id": "NG-IMG-1003",
+        "target_actual_uuid": "ccb74551-934d-4258-9f6c-149a3c181aad",
+        "target_name_ru": "ЗИЛ-ММЗ-555, самосвал с поздней облицовкой",
+        "target_primary_image_at_capture": null,
+        "proposal_status": "DIRECT_REUSE_QUALIFIED",
+        "source_item_id": "6d0792bb-979d-4375-bf2d-3793aa628e75",
+        "source_media_id": "58c4463e-a1d6-5fc9-9426-40331cd952d5",
+        "source_title": "ЗиЛ-ММЗ-555",
+        "source_manufacturer": "DeAgostini",
+        "source_original_path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/1-20/masters/issue-09-v0-356b240807eb.png",
+        "upload_copy_unchanged_path": "TASK/donor-research/reuse-native-unchanged/NG-TR1003.png",
+        "source_original_sha256": "6fbffe537fc6aff7c80aacb57ff3dbe343b94d01cc3f303d2bf081528dae7dda",
+        "native_technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "EXIF_present": false,
+          "XMP_present": false
+        },
+        "source_current_public_primary": {
+          "media_id": "58c4463e-a1d6-5fc9-9426-40331cd952d5",
+          "media_type": "image/webp",
+          "width": 960,
+          "height": 640,
+          "view_type": null,
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "exact_modification",
+          "alt_text": "DeAgostini ЗиЛ-ММЗ-555",
+          "attribution_required": false,
+          "public_attribution": null
+        },
+        "literal_native_provenance": {
+          "path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/evidence/publication/03-guest-final-54.json",
+          "sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
+          "pointer": "/rows/8/publication",
+          "literal_fields": {
+            "item_id": "6d0792bb-979d-4375-bf2d-3793aa628e75",
+            "published_event_media_id": "58c4463e-a1d6-5fc9-9426-40331cd952d5",
+            "master_sha256": "6fbffe537fc6aff7c80aacb57ff3dbe343b94d01cc3f303d2bf081528dae7dda",
+            "event_type": "published",
+            "quick_status": "published",
+            "processing_status": "approved",
+            "prototype_granularity": "exact_modification"
+          }
+        },
+        "target_factual_reference": {
+          "path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1003-PHOTO01.native",
+          "sha256": "746e7f79f90f1ffb01ecb28823fa94580b26ffb745ca76f5f490d6c6c0c2dc04",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_ASSET"
+        },
+        "agent_personally_FULL_native_and_target_viewed": true,
+        "full_view_method": "functions.view_image actual original native file and factual PHOTO01 at native resolution in this task",
+        "geometry_finding": "Late white panel grille and rounded bonnet cab, two axles, short curved U-section dump bowl and over-cab front spill guard match. Colour waived; small latch/step differences are illustrative detail.",
+        "limits_requiring_root_decision": "",
+        "granularity": "base_vehicle",
+        "root_adoption_required": true,
+        "generation_calls": 0,
+        "pixel_transforms": [],
+        "no_mirror_upscale_crop_or_transcode": true
+      },
+      "ROOT_selection_facts": {
+        "gid": "NG-IMG-1003",
+        "version": "reuse-v1",
+        "native_path": "TASK/donor-research/reuse-native-unchanged/NG-TR1003.png",
+        "target_ids": [
+          "ccb74551-934d-4258-9f6c-149a3c181aad"
+        ],
+        "prior_provenance": [
+          {
+            "path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/evidence/publication/03-guest-final-54.json",
+            "sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be"
+          }
+        ],
+        "independent_FULL_QA": {
+          "path": "TASK/generation/independent-QA/NG-TR1003-reuse-existing-native.json",
+          "sha256": "0a260413755adca8b403f7d93e0b353713155cad16aa1d047851fb59630af33e"
+        },
+        "fresh_source_compatibility": {
+          "path": "TASK/generation/independent-QA/NG-TR1003-reuse-compatibility.json",
+          "sha256": "fed5a3654437a3886d060e86e7aa9366dd88ffa541ff234f69c1e04e6b5bfa32"
+        },
+        "root_full_viewed": true,
+        "facts": [
+          "Late white panel grille and rounded bonnet cab, two axles, short curved U-section dump bowl and over-cab front spill guard match. Colour waived; small latch/step differences are illustrative detail.",
+          "ROOT individually FULL viewed exact native and target miniature photo; ordinary colour and tiny casting/livery details ignored at base_vehicle granularity."
+        ],
+        "manual_review_resolution": "ROOT keeps historical accepted native framing with complete safe silhouette. Natural truck height advisory; no pixel transforms. "
+      }
+    },
+    {
+      "selection": {
+        "candidate_id": "NG-TR1010",
+        "type": "REUSE_UNCHANGED_NATIVE",
+        "version": "reuse-v1",
+        "target_ids": [
+          "202b647a-3302-425e-a459-e4ad50366f95"
+        ],
+        "native": {
+          "path": "TASK/donor-research/reuse-native-unchanged/NG-TR1010.png",
+          "sha256": "874594c05e010fd9b2d6aaec6c719edce83c0db5f01b77d9afca90d108029ea3"
+        },
+        "root_adoption": {
+          "source": {
+            "path": "TASK/root-adoptions/NG-IMG-1010-reuse-v1.json",
+            "original_sha256": "951c64d753db3812cf13a60550db3ada3b5cb49ef5f935f08e8823cd244f3b7b"
+          },
+          "record": {
+            "schema": "ROOT_INDIVIDUAL_REUSE_NATIVE_FULL_ADOPTION_V1",
+            "at_utc": "2026-12-01T17:20:26.922886+00:00",
+            "group_id": "NG-IMG-1010",
+            "version": "reuse-v1",
+            "native": {
+              "path": "TASK/donor-research/reuse-native-unchanged/NG-TR1010.png",
+              "sha256": "874594c05e010fd9b2d6aaec6c719edce83c0db5f01b77d9afca90d108029ea3"
+            },
+            "target_ids": [
+              "202b647a-3302-425e-a459-e4ad50366f95"
+            ],
+            "prior_generation_receipt": null,
+            "prior_provenance": [
+              {
+                "path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/evidence/publication/03-guest-final-54.json",
+                "sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be"
+              }
+            ],
+            "independent_FULL_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1010-reuse-existing-native.json",
+              "sha256": "2307ce5c645ba692b7e8321e031396c36f0cc52ea4ba868604f891e091581cb1"
+            },
+            "fresh_source_compatibility": {
+              "path": "TASK/generation/independent-QA/NG-TR1010-reuse-compatibility.json",
+              "sha256": "748ca8775a31da8fff65be42f378decc51388f67d90eb00e6e7b050fb9eb52bb"
+            },
+            "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+            "manual_identity_matches": [
+              "ZIS-150 rounded bonneted split-windscreen cab, two axles and long open plank-sided platform match; no canvas, crane, tanker or other equipment introduced.",
+              "ROOT individually FULL viewed exact native and target miniature photo; ordinary colour and tiny casting/livery details ignored at base_vehicle granularity."
+            ],
+            "canonical_metrics": {
+              "standard_version": "catalogue-illustration-visual-standard-v2",
+              "width": 1536,
+              "height": 1024,
+              "exact_canvas": true,
+              "opaque_canvas": true,
+              "border_mean_delta": 0.0,
+              "border_p95_delta": 0,
+              "corner_patch_spread": 0.0,
+              "background_compliant": true,
+              "subject_bbox": [
+                224,
+                288,
+                1312,
+                776
+              ],
+              "subject_width_ratio": 0.7083,
+              "subject_height_ratio": 0.4766,
+              "margins": [
+                0.1458,
+                0.2812,
+                0.1458,
+                0.2422
+              ],
+              "passenger_car_target": "review",
+              "clipping": "pass",
+              "problems": [
+                "subject framing is outside the ordinary passenger-car calibration band"
+              ]
+            },
+            "ROOT_manual_review_resolution": "ROOT keeps historical accepted native framing with complete safe silhouette. Natural truck height advisory; no pixel transforms. ",
+            "publication_authorized": true
+          }
+        },
+        "selection_status": "ROOT_ADOPTED",
+        "actual_UI_terminal_rows": [
+          {
+            "item_id": "202b647a-3302-425e-a459-e4ad50366f95",
+            "media_id": "838bc5ef-6ef5-54a0-9073-c936fa167ece",
+            "original_sha256": "874594c05e010fd9b2d6aaec6c719edce83c0db5f01b77d9afca90d108029ea3",
+            "selection_fingerprint": "f6f7a0467c501a1af4b19f1d742ef26321e5c28ef42c53bf319198c75c870819",
+            "publication_fingerprint": "e141eca1b64a20c84b2b859c87997184601016215c4001846e4a949bfccf4f5c",
+            "source_receipt": {
+              "path": "TASK/owner-ui-terminal-first6-actual.json",
+              "original_sha256": "e80c02854a8eac20b4089fa584f494890cd7a2789aac8ef27b47a66d237b4021"
+            }
+          }
+        ],
+        "source_facts_candidate_id": "NG-TR1010"
+      },
+      "native_provenance_and_geometry": {
+        "candidate_id": "NG-TR1010",
+        "group_id": "NG-IMG-1010",
+        "target_actual_uuid": "202b647a-3302-425e-a459-e4ad50366f95",
+        "target_name_ru": "ЗИС-150, бортовой грузовик",
+        "target_primary_image_at_capture": null,
+        "proposal_status": "DIRECT_REUSE_QUALIFIED",
+        "source_item_id": "a7a49928-0dac-4704-9e67-23be9c612a68",
+        "source_media_id": "d01d2297-380a-55fb-87a0-4079ed66c3d6",
+        "source_title": "ЗиС-150, бортовой",
+        "source_manufacturer": "DeAgostini",
+        "source_original_path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/1-20/masters/issue-16-v2-96f05a629a42.png",
+        "upload_copy_unchanged_path": "TASK/donor-research/reuse-native-unchanged/NG-TR1010.png",
+        "source_original_sha256": "874594c05e010fd9b2d6aaec6c719edce83c0db5f01b77d9afca90d108029ea3",
+        "native_technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "EXIF_present": false,
+          "XMP_present": false
+        },
+        "source_current_public_primary": {
+          "media_id": "d01d2297-380a-55fb-87a0-4079ed66c3d6",
+          "media_type": "image/webp",
+          "width": 960,
+          "height": 640,
+          "view_type": null,
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "exact_modification",
+          "alt_text": "DeAgostini ЗиС-150, бортовой",
+          "attribution_required": false,
+          "public_attribution": null
+        },
+        "literal_native_provenance": {
+          "path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/evidence/publication/03-guest-final-54.json",
+          "sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
+          "pointer": "/rows/15/publication",
+          "literal_fields": {
+            "item_id": "a7a49928-0dac-4704-9e67-23be9c612a68",
+            "published_event_media_id": "d01d2297-380a-55fb-87a0-4079ed66c3d6",
+            "master_sha256": "874594c05e010fd9b2d6aaec6c719edce83c0db5f01b77d9afca90d108029ea3",
+            "event_type": "published",
+            "quick_status": "published",
+            "processing_status": "approved",
+            "prototype_granularity": "exact_modification"
+          }
+        },
+        "target_factual_reference": {
+          "path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1010-PHOTO01.native",
+          "sha256": "c515551fe1a2ac5fee14334afcac109d1a7b34cd7c78638da296f6dbd3583827",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_ASSET"
+        },
+        "agent_personally_FULL_native_and_target_viewed": true,
+        "full_view_method": "functions.view_image actual original native file and factual PHOTO01 at native resolution in this task",
+        "geometry_finding": "ZIS-150 rounded bonneted split-windscreen cab, two axles and long open plank-sided platform match; no canvas, crane, tanker or other equipment introduced.",
+        "limits_requiring_root_decision": "",
+        "granularity": "base_vehicle",
+        "root_adoption_required": true,
+        "generation_calls": 0,
+        "pixel_transforms": [],
+        "no_mirror_upscale_crop_or_transcode": true
+      },
+      "ROOT_selection_facts": {
+        "gid": "NG-IMG-1010",
+        "version": "reuse-v1",
+        "native_path": "TASK/donor-research/reuse-native-unchanged/NG-TR1010.png",
+        "target_ids": [
+          "202b647a-3302-425e-a459-e4ad50366f95"
+        ],
+        "prior_provenance": [
+          {
+            "path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/evidence/publication/03-guest-final-54.json",
+            "sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be"
+          }
+        ],
+        "independent_FULL_QA": {
+          "path": "TASK/generation/independent-QA/NG-TR1010-reuse-existing-native.json",
+          "sha256": "2307ce5c645ba692b7e8321e031396c36f0cc52ea4ba868604f891e091581cb1"
+        },
+        "fresh_source_compatibility": {
+          "path": "TASK/generation/independent-QA/NG-TR1010-reuse-compatibility.json",
+          "sha256": "748ca8775a31da8fff65be42f378decc51388f67d90eb00e6e7b050fb9eb52bb"
+        },
+        "root_full_viewed": true,
+        "facts": [
+          "ZIS-150 rounded bonneted split-windscreen cab, two axles and long open plank-sided platform match; no canvas, crane, tanker or other equipment introduced.",
+          "ROOT individually FULL viewed exact native and target miniature photo; ordinary colour and tiny casting/livery details ignored at base_vehicle granularity."
+        ],
+        "manual_review_resolution": "ROOT keeps historical accepted native framing with complete safe silhouette. Natural truck height advisory; no pixel transforms. "
+      }
+    },
+    {
+      "selection": {
+        "candidate_id": "NG-TR1021",
+        "type": "REUSE_UNCHANGED_NATIVE",
+        "version": "reuse-v1",
+        "target_ids": [
+          "b8266638-544c-4b47-8a68-6e783e958812"
+        ],
+        "native": {
+          "path": "TASK/donor-research/reuse-native-unchanged/NG-TR1021.png",
+          "sha256": "6c910e0012ae2a6611453d56950bb45ef94ebcd790343af345ee3fe3e22f5f2d"
+        },
+        "root_adoption": {
+          "source": {
+            "path": "TASK/root-adoptions/NG-IMG-1021-reuse-v1.json",
+            "original_sha256": "10e0e20494f8f63b4dceeed73b75acfe2a761a0536f55003141daf060f04119d"
+          },
+          "record": {
+            "schema": "ROOT_INDIVIDUAL_REUSE_NATIVE_FULL_ADOPTION_V1",
+            "at_utc": "2026-12-01T17:20:27.042791+00:00",
+            "group_id": "NG-IMG-1021",
+            "version": "reuse-v1",
+            "native": {
+              "path": "TASK/donor-research/reuse-native-unchanged/NG-TR1021.png",
+              "sha256": "6c910e0012ae2a6611453d56950bb45ef94ebcd790343af345ee3fe3e22f5f2d"
+            },
+            "target_ids": [
+              "b8266638-544c-4b47-8a68-6e783e958812"
+            ],
+            "prior_generation_receipt": null,
+            "prior_provenance": [
+              {
+                "path": "REPO/work/aist-pilot-20261127/gaz3308-existing-original-owner-witness.json",
+                "sha256": "b3640cf96dfaf30a4e61f1d15698004eb1fe85d3b0fe5af814a32961ca9118d7"
+              }
+            ],
+            "independent_FULL_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1021-reuse-existing-native.json",
+              "sha256": "8e3ee7fe6663315b59b48efa3787724d5cfe6d501d4a52b7e87cc5776fd5e948"
+            },
+            "fresh_source_compatibility": {
+              "path": "TASK/generation/independent-QA/NG-TR1021-reuse-compatibility.json",
+              "sha256": "13c7649edd9504658da0e0ba7c5f43f8778b169c01cd67ee8ec67645a101f601"
+            },
+            "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+            "manual_identity_matches": [
+              "GAZ-3308 Sadko square bonneted cab with vertical grille, two driven axles/high clearance and covered drop-side platform match; no third axle or other body introduced.",
+              "ROOT individually FULL viewed exact native and target miniature photo; ordinary colour and tiny casting/livery details ignored at base_vehicle granularity."
+            ],
+            "canonical_metrics": {
+              "standard_version": "catalogue-illustration-visual-standard-v2",
+              "width": 1536,
+              "height": 1024,
+              "exact_canvas": true,
+              "opaque_canvas": true,
+              "border_mean_delta": 2.87,
+              "border_p95_delta": 4,
+              "corner_patch_spread": 0.78,
+              "background_compliant": true,
+              "subject_bbox": [
+                176,
+                224,
+                1328,
+                776
+              ],
+              "subject_width_ratio": 0.75,
+              "subject_height_ratio": 0.5391,
+              "margins": [
+                0.1146,
+                0.2188,
+                0.1354,
+                0.2422
+              ],
+              "passenger_car_target": "review",
+              "clipping": "pass",
+              "problems": [
+                "subject framing is outside the ordinary passenger-car calibration band"
+              ]
+            },
+            "ROOT_manual_review_resolution": "ROOT keeps historical accepted native framing with complete safe silhouette. Natural truck height advisory; no pixel transforms. ",
+            "publication_authorized": true
+          }
+        },
+        "selection_status": "ROOT_ADOPTED",
+        "actual_UI_terminal_rows": [
+          {
+            "item_id": "b8266638-544c-4b47-8a68-6e783e958812",
+            "media_id": "706a09e6-2a9f-58c4-bdf7-0e3fb2c3994e",
+            "original_sha256": "6c910e0012ae2a6611453d56950bb45ef94ebcd790343af345ee3fe3e22f5f2d",
+            "selection_fingerprint": "037d4139829631dd2560e93ba62a82f9674231065a25ceaa7a2c197de2b1937c",
+            "publication_fingerprint": "9eb660bd4ce5a8c627c5f85abf6becf141b06398fb3913e027cbb32ca943c76e",
+            "source_receipt": {
+              "path": "TASK/owner-ui-terminal-first6-actual.json",
+              "original_sha256": "e80c02854a8eac20b4089fa584f494890cd7a2789aac8ef27b47a66d237b4021"
+            }
+          }
+        ],
+        "source_facts_candidate_id": "NG-TR1021"
+      },
+      "native_provenance_and_geometry": {
+        "candidate_id": "NG-TR1021",
+        "group_id": "NG-IMG-1021",
+        "target_actual_uuid": "b8266638-544c-4b47-8a68-6e783e958812",
+        "target_name_ru": "ГАЗ-3308 «Садко», бортовой грузовик с тентом",
+        "target_primary_image_at_capture": null,
+        "proposal_status": "DIRECT_REUSE_QUALIFIED",
+        "source_item_id": "3945536a-9b89-4b39-85e3-a2ca48e2f370",
+        "source_media_id": "c565ee03-35f5-514f-87c8-7a61e7b12e7c",
+        "source_title": "ГАЗ-3308 Садко",
+        "source_manufacturer": "DeAgostini",
+        "source_original_path": "REPO/backend/work/p0-legacy-repair/wave-04/final/resolved-gaz-3308-sadko-2bfd2216f4.png",
+        "upload_copy_unchanged_path": "TASK/donor-research/reuse-native-unchanged/NG-TR1021.png",
+        "source_original_sha256": "6c910e0012ae2a6611453d56950bb45ef94ebcd790343af345ee3fe3e22f5f2d",
+        "native_technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "EXIF_present": false,
+          "XMP_present": false
+        },
+        "source_current_public_primary": {
+          "media_id": "c565ee03-35f5-514f-87c8-7a61e7b12e7c",
+          "media_type": "image/webp",
+          "width": 960,
+          "height": 640,
+          "view_type": "general",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "DeAgostini ГАЗ-3308 Садко",
+          "attribution_required": false,
+          "public_attribution": null
+        },
+        "literal_native_provenance": {
+          "path": "REPO/work/aist-pilot-20261127/gaz3308-existing-original-owner-witness.json",
+          "sha256": "b3640cf96dfaf30a4e61f1d15698004eb1fe85d3b0fe5af814a32961ca9118d7",
+          "pointer": "",
+          "literal_fields": {
+            "source_item_id": "3945536a-9b89-4b39-85e3-a2ca48e2f370",
+            "source_media_id": "c565ee03-35f5-514f-87c8-7a61e7b12e7c",
+            "original_sha256": "6c910e0012ae2a6611453d56950bb45ef94ebcd790343af345ee3fe3e22f5f2d",
+            "generated_rights_visible": true,
+            "current_selected_candidate_approved": true,
+            "old_source_mutated": false
+          }
+        },
+        "target_factual_reference": {
+          "path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1021-PHOTO01.native",
+          "sha256": "ba6368c553f851f997f7e0bda382be95f9deab313097fce42efd0383cf0350a7",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_ASSET"
+        },
+        "agent_personally_FULL_native_and_target_viewed": true,
+        "full_view_method": "functions.view_image actual original native file and factual PHOTO01 at native resolution in this task",
+        "geometry_finding": "GAZ-3308 Sadko square bonneted cab with vertical grille, two driven axles/high clearance and covered drop-side platform match; no third axle or other body introduced.",
+        "limits_requiring_root_decision": "",
+        "granularity": "base_vehicle",
+        "root_adoption_required": true,
+        "generation_calls": 0,
+        "pixel_transforms": [],
+        "no_mirror_upscale_crop_or_transcode": true
+      },
+      "ROOT_selection_facts": {
+        "gid": "NG-IMG-1021",
+        "version": "reuse-v1",
+        "native_path": "TASK/donor-research/reuse-native-unchanged/NG-TR1021.png",
+        "target_ids": [
+          "b8266638-544c-4b47-8a68-6e783e958812"
+        ],
+        "prior_provenance": [
+          {
+            "path": "REPO/work/aist-pilot-20261127/gaz3308-existing-original-owner-witness.json",
+            "sha256": "b3640cf96dfaf30a4e61f1d15698004eb1fe85d3b0fe5af814a32961ca9118d7"
+          }
+        ],
+        "independent_FULL_QA": {
+          "path": "TASK/generation/independent-QA/NG-TR1021-reuse-existing-native.json",
+          "sha256": "8e3ee7fe6663315b59b48efa3787724d5cfe6d501d4a52b7e87cc5776fd5e948"
+        },
+        "fresh_source_compatibility": {
+          "path": "TASK/generation/independent-QA/NG-TR1021-reuse-compatibility.json",
+          "sha256": "13c7649edd9504658da0e0ba7c5f43f8778b169c01cd67ee8ec67645a101f601"
+        },
+        "root_full_viewed": true,
+        "facts": [
+          "GAZ-3308 Sadko square bonneted cab with vertical grille, two driven axles/high clearance and covered drop-side platform match; no third axle or other body introduced.",
+          "ROOT individually FULL viewed exact native and target miniature photo; ordinary colour and tiny casting/livery details ignored at base_vehicle granularity."
+        ],
+        "manual_review_resolution": "ROOT keeps historical accepted native framing with complete safe silhouette. Natural truck height advisory; no pixel transforms. "
+      }
+    },
+    {
+      "selection": {
+        "candidate_id": "NG-TR1025",
+        "type": "REUSE_UNCHANGED_NATIVE",
+        "version": "reuse-v1",
+        "target_ids": [
+          "96fbdd91-ea24-4954-a78d-f29a0e2b39bf"
+        ],
+        "native": {
+          "path": "TASK/donor-research/reuse-native-unchanged/NG-TR1025.png",
+          "sha256": "e78a8cfddfa7e40b1e583c38e3e1eb5c9ab89aa73bb5d084b4dd54c101f4061a"
+        },
+        "root_adoption": {
+          "source": {
+            "path": "TASK/root-adoptions/NG-IMG-1025-reuse-v1.json",
+            "original_sha256": "1716c935e4207c4025bb37803f944eab37ae8f666af0bd5571594a17bacb683a"
+          },
+          "record": {
+            "schema": "ROOT_INDIVIDUAL_REUSE_NATIVE_FULL_ADOPTION_V1",
+            "at_utc": "2026-12-01T17:20:27.192609+00:00",
+            "group_id": "NG-IMG-1025",
+            "version": "reuse-v1",
+            "native": {
+              "path": "TASK/donor-research/reuse-native-unchanged/NG-TR1025.png",
+              "sha256": "e78a8cfddfa7e40b1e583c38e3e1eb5c9ab89aa73bb5d084b4dd54c101f4061a"
+            },
+            "target_ids": [
+              "96fbdd91-ea24-4954-a78d-f29a0e2b39bf"
+            ],
+            "prior_generation_receipt": null,
+            "prior_provenance": [
+              {
+                "path": "REPO/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
+                "sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452"
+              }
+            ],
+            "independent_FULL_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1025-reuse-existing-native.json",
+              "sha256": "0b1baba091162bd62db01571a9ea67839c0c1aa29afc9f70a38c82b151ed396e"
+            },
+            "fresh_source_compatibility": {
+              "path": "TASK/generation/independent-QA/NG-TR1025-reuse-compatibility.json",
+              "sha256": "bbe8429732bf72271beb37463f9a0ed7990df1149eb5ee5720239eee4120e76a"
+            },
+            "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+            "manual_identity_matches": [
+              "Early MAZ-5551 forward cab, two axles, short ribbed rectangular dump body and high front spill guard match. NAP-H7030-v3 is selected; later horizontal-grille NAP-H7040 is excluded.",
+              "ROOT individually FULL viewed exact native and target miniature photo; ordinary colour and tiny casting/livery details ignored at base_vehicle granularity."
+            ],
+            "canonical_metrics": {
+              "standard_version": "catalogue-illustration-visual-standard-v2",
+              "width": 1536,
+              "height": 1024,
+              "exact_canvas": true,
+              "opaque_canvas": true,
+              "border_mean_delta": 10.36,
+              "border_p95_delta": 12,
+              "corner_patch_spread": 2.31,
+              "background_compliant": true,
+              "subject_bbox": [
+                224,
+                192,
+                1328,
+                848
+              ],
+              "subject_width_ratio": 0.7188,
+              "subject_height_ratio": 0.6406,
+              "margins": [
+                0.1458,
+                0.1875,
+                0.1354,
+                0.1719
+              ],
+              "passenger_car_target": "review",
+              "clipping": "pass",
+              "problems": [
+                "subject framing is outside the ordinary passenger-car calibration band"
+              ]
+            },
+            "ROOT_manual_review_resolution": "ROOT keeps historical accepted native framing with complete safe silhouette. Natural truck height advisory; no pixel transforms. Early MAZ-5551 forward cab generation, two axles and ribbed dump body match; breadth of three-section mesh insert and optional roof markers treated as minor execution details at base_vehicle level, not exact miniature reproduction. ",
+            "publication_authorized": true
+          }
+        },
+        "selection_status": "ROOT_ADOPTED",
+        "actual_UI_terminal_rows": [
+          {
+            "item_id": "96fbdd91-ea24-4954-a78d-f29a0e2b39bf",
+            "media_id": "b81979ef-023c-5dc5-a657-d210a5e32166",
+            "original_sha256": "e78a8cfddfa7e40b1e583c38e3e1eb5c9ab89aa73bb5d084b4dd54c101f4061a",
+            "selection_fingerprint": "6fd1518041a79c92f10df6b03f32da157fa12eadde0afd86dc7fbcd4363d6f4b",
+            "publication_fingerprint": "15b3657972cf908e475b65c2f3264f06a4a6702168e33e14fe06659696e3f062",
+            "source_receipt": {
+              "path": "TASK/owner-ui-terminal-first6-actual.json",
+              "original_sha256": "e80c02854a8eac20b4089fa584f494890cd7a2789aac8ef27b47a66d237b4021"
+            }
+          }
+        ],
+        "source_facts_candidate_id": "NG-TR1025"
+      },
+      "native_provenance_and_geometry": {
+        "candidate_id": "NG-TR1025",
+        "group_id": "NG-IMG-1025",
+        "target_actual_uuid": "96fbdd91-ea24-4954-a78d-f29a0e2b39bf",
+        "target_name_ru": "МАЗ-5551, самосвал",
+        "target_primary_image_at_capture": null,
+        "proposal_status": "ROOT_DECISION_REQUIRED_MINOR_DETAILS",
+        "source_item_id": "2307b7c7-c51a-4e60-a346-d8f8172bf2f7",
+        "source_media_id": "817934ef-a129-5f2f-b6dc-3b7d13460a93",
+        "source_title": "МАЗ-5551 самосвал - красный/синий",
+        "source_manufacturer": "Наш Автопром",
+        "source_original_path": "REPO/artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap401-450/masters/NAP-H7030-v3.png",
+        "upload_copy_unchanged_path": "TASK/donor-research/reuse-native-unchanged/NG-TR1025.png",
+        "source_original_sha256": "e78a8cfddfa7e40b1e583c38e3e1eb5c9ab89aa73bb5d084b4dd54c101f4061a",
+        "native_technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "EXIF_present": false,
+          "XMP_present": false
+        },
+        "source_current_public_primary": {
+          "media_id": "817934ef-a129-5f2f-b6dc-3b7d13460a93",
+          "media_type": "image/webp",
+          "width": 960,
+          "height": 640,
+          "view_type": null,
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "exact_modification",
+          "alt_text": "Наш Автопром МАЗ-5551 самосвал - красный/синий",
+          "attribution_required": false,
+          "public_attribution": null
+        },
+        "literal_native_provenance": {
+          "path": "REPO/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
+          "sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452",
+          "pointer": "/rows/299/media/1",
+          "literal_fields": {
+            "id": "817934ef-a129-5f2f-b6dc-3b7d13460a93",
+            "width": 1536,
+            "height": 1024,
+            "sha256": "e78a8cfddfa7e40b1e583c38e3e1eb5c9ab89aa73bb5d084b4dd54c101f4061a",
+            "hidden_at": null,
+            "content_kind": "prototype_illustration",
+            "rights_basis": "generated",
+            "withdrawn_at": null,
+            "original_target": "2307b7c7-c51a-4e60-a346-d8f8172bf2f7",
+            "rights_confirmed": true,
+            "processing_status": "approved",
+            "objects_deleted_at": null,
+            "original_registered": true
+          }
+        },
+        "target_factual_reference": {
+          "path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1025-PHOTO01.native",
+          "sha256": "cbc8808b5054b4e1c38de7ed0128049adbca68e1ece06ecbb59986cc961d7768",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_ASSET"
+        },
+        "agent_personally_FULL_native_and_target_viewed": true,
+        "full_view_method": "functions.view_image actual original native file and factual PHOTO01 at native resolution in this task",
+        "geometry_finding": "Early MAZ-5551 forward cab, two axles, short ribbed rectangular dump body and high front spill guard match. NAP-H7030-v3 is selected; later horizontal-grille NAP-H7040 is excluded.",
+        "limits_requiring_root_decision": "Target black front insert has narrower separate central/side openings; native early insert is a broad three-section mesh. Roof marker and mudguard details also differ. Root must explicitly accept minor front-panel detail, otherwise generate.",
+        "granularity": "base_vehicle",
+        "root_adoption_required": true,
+        "generation_calls": 0,
+        "pixel_transforms": [],
+        "no_mirror_upscale_crop_or_transcode": true
+      },
+      "ROOT_selection_facts": {
+        "gid": "NG-IMG-1025",
+        "version": "reuse-v1",
+        "native_path": "TASK/donor-research/reuse-native-unchanged/NG-TR1025.png",
+        "target_ids": [
+          "96fbdd91-ea24-4954-a78d-f29a0e2b39bf"
+        ],
+        "prior_provenance": [
+          {
+            "path": "REPO/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/ownnap-inventory/final-after-all12-v1/all-nap-inventory-before.json",
+            "sha256": "03c5ae124370fcd384e371abf489f78f7d8145b143d6a4007abb34ee8fff4452"
+          }
+        ],
+        "independent_FULL_QA": {
+          "path": "TASK/generation/independent-QA/NG-TR1025-reuse-existing-native.json",
+          "sha256": "0b1baba091162bd62db01571a9ea67839c0c1aa29afc9f70a38c82b151ed396e"
+        },
+        "fresh_source_compatibility": {
+          "path": "TASK/generation/independent-QA/NG-TR1025-reuse-compatibility.json",
+          "sha256": "bbe8429732bf72271beb37463f9a0ed7990df1149eb5ee5720239eee4120e76a"
+        },
+        "root_full_viewed": true,
+        "facts": [
+          "Early MAZ-5551 forward cab, two axles, short ribbed rectangular dump body and high front spill guard match. NAP-H7030-v3 is selected; later horizontal-grille NAP-H7040 is excluded.",
+          "ROOT individually FULL viewed exact native and target miniature photo; ordinary colour and tiny casting/livery details ignored at base_vehicle granularity."
+        ],
+        "manual_review_resolution": "ROOT keeps historical accepted native framing with complete safe silhouette. Natural truck height advisory; no pixel transforms. Early MAZ-5551 forward cab generation, two axles and ribbed dump body match; breadth of three-section mesh insert and optional roof markers treated as minor execution details at base_vehicle level, not exact miniature reproduction. "
+      }
+    },
+    {
+      "selection": {
+        "candidate_id": "NG-TR1030",
+        "type": "REUSE_UNCHANGED_NATIVE",
+        "version": "reuse-v1",
+        "target_ids": [
+          "b149f610-964f-4eb9-aa75-eb189efa9bd6"
+        ],
+        "native": {
+          "path": "TASK/donor-research/reuse-native-unchanged/NG-TR1030.png",
+          "sha256": "35fac599d3d7436b2e7e51fb6ea37da08ccbf71022afd9c8e8238a4fc98503dd"
+        },
+        "root_adoption": {
+          "source": {
+            "path": "TASK/root-adoptions/NG-IMG-1030-reuse-v1.json",
+            "original_sha256": "acef61efa0644afc36b3679b727060f1f8d2af62ec10411af3de847b42bc009b"
+          },
+          "record": {
+            "schema": "ROOT_INDIVIDUAL_REUSE_NATIVE_FULL_ADOPTION_V1",
+            "at_utc": "2026-12-01T17:20:27.293325+00:00",
+            "group_id": "NG-IMG-1030",
+            "version": "reuse-v1",
+            "native": {
+              "path": "TASK/donor-research/reuse-native-unchanged/NG-TR1030.png",
+              "sha256": "35fac599d3d7436b2e7e51fb6ea37da08ccbf71022afd9c8e8238a4fc98503dd"
+            },
+            "target_ids": [
+              "b149f610-964f-4eb9-aa75-eb189efa9bd6"
+            ],
+            "prior_generation_receipt": null,
+            "prior_provenance": [
+              {
+                "path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/evidence/publication/03-guest-final-54.json",
+                "sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be"
+              }
+            ],
+            "independent_FULL_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1030-reuse-existing-native.json",
+              "sha256": "246de602d75a6c2bf7224bdbc831e359116e1ae6f2e6a118c23befa7a37f5133"
+            },
+            "fresh_source_compatibility": {
+              "path": "TASK/generation/independent-QA/NG-TR1030-reuse-compatibility.json",
+              "sha256": "440f914479f5ced08ba630e8dbec3a0fd5ddc28ef41fe51c49edbe32d89aeb38"
+            },
+            "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+            "manual_identity_matches": [
+              "GAZ-3307 angular cab with vertical grille, two axles, long skirted firefighting tanker/locker body, rooftop ladder plus horizontal pipe and cannon, and external rear ladder match.",
+              "ROOT individually FULL viewed exact native and target miniature photo; ordinary colour and tiny casting/livery details ignored at base_vehicle granularity."
+            ],
+            "canonical_metrics": {
+              "standard_version": "catalogue-illustration-visual-standard-v2",
+              "width": 1536,
+              "height": 1024,
+              "exact_canvas": true,
+              "opaque_canvas": true,
+              "border_mean_delta": 0.0,
+              "border_p95_delta": 0,
+              "corner_patch_spread": 0.0,
+              "background_compliant": true,
+              "subject_bbox": [
+                216,
+                272,
+                1320,
+                784
+              ],
+              "subject_width_ratio": 0.7188,
+              "subject_height_ratio": 0.5,
+              "margins": [
+                0.1406,
+                0.2656,
+                0.1406,
+                0.2344
+              ],
+              "passenger_car_target": "review",
+              "clipping": "pass",
+              "problems": [
+                "subject framing is outside the ordinary passenger-car calibration band"
+              ]
+            },
+            "ROOT_manual_review_resolution": "ROOT keeps historical accepted native framing with complete safe silhouette. Natural truck height advisory; no pixel transforms. ",
+            "publication_authorized": true
+          }
+        },
+        "selection_status": "ROOT_ADOPTED",
+        "actual_UI_terminal_rows": [
+          {
+            "item_id": "b149f610-964f-4eb9-aa75-eb189efa9bd6",
+            "media_id": "ec83adf5-4be6-5f58-9ec2-acdaf5d58634",
+            "original_sha256": "35fac599d3d7436b2e7e51fb6ea37da08ccbf71022afd9c8e8238a4fc98503dd",
+            "selection_fingerprint": "1a645273d77059b45b12b98603fdb454d9e3f955471230ec5e8ecff852ffd3c0",
+            "publication_fingerprint": "49a033f0623a2c6a0d560df1f9ca368b0fc2b998cb56ac381594b0259dc6bf7a",
+            "source_receipt": {
+              "path": "TASK/owner-ui-terminal-first6-actual.json",
+              "original_sha256": "e80c02854a8eac20b4089fa584f494890cd7a2789aac8ef27b47a66d237b4021"
+            }
+          }
+        ],
+        "source_facts_candidate_id": "NG-TR1030"
+      },
+      "native_provenance_and_geometry": {
+        "candidate_id": "NG-TR1030",
+        "group_id": "NG-IMG-1030",
+        "target_actual_uuid": "b149f610-964f-4eb9-aa75-eb189efa9bd6",
+        "target_name_ru": "АЦ-30 (ГАЗ-3307), пожарная автоцистерна «276 Мищерский»",
+        "target_primary_image_at_capture": null,
+        "proposal_status": "DIRECT_REUSE_QUALIFIED",
+        "source_item_id": "e03e7044-1fd9-4618-8259-ceed937decb8",
+        "source_media_id": "4b780b85-0b9e-53e8-839f-e3e5c82e6524",
+        "source_title": "АЦ-30 (ГАЗ-3307) 226",
+        "source_manufacturer": "DeAgostini",
+        "source_original_path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/masters-middle/35-master-v1.png",
+        "upload_copy_unchanged_path": "TASK/donor-research/reuse-native-unchanged/NG-TR1030.png",
+        "source_original_sha256": "35fac599d3d7436b2e7e51fb6ea37da08ccbf71022afd9c8e8238a4fc98503dd",
+        "native_technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "opaque": true,
+          "EXIF_present": false,
+          "XMP_present": false
+        },
+        "source_current_public_primary": {
+          "media_id": "4b780b85-0b9e-53e8-839f-e3e5c82e6524",
+          "media_type": "image/webp",
+          "width": 960,
+          "height": 640,
+          "view_type": null,
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "exact_modification",
+          "alt_text": "DeAgostini АЦ-30 (ГАЗ-3307) 226",
+          "attribution_required": false,
+          "public_attribution": null
+        },
+        "literal_native_provenance": {
+          "path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/evidence/publication/03-guest-final-54.json",
+          "sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be",
+          "pointer": "/rows/34/publication",
+          "literal_fields": {
+            "item_id": "e03e7044-1fd9-4618-8259-ceed937decb8",
+            "published_event_media_id": "4b780b85-0b9e-53e8-839f-e3e5c82e6524",
+            "master_sha256": "35fac599d3d7436b2e7e51fb6ea37da08ccbf71022afd9c8e8238a4fc98503dd",
+            "event_type": "published",
+            "quick_status": "published",
+            "processing_status": "approved",
+            "prototype_granularity": "exact_modification"
+          }
+        },
+        "target_factual_reference": {
+          "path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1030-PHOTO01.native",
+          "sha256": "d0908d3f3674a1992db43d9e6078b4a24b0fc7be93c3cafe4079789ee4017c6f",
+          "pixel_role": "FACTS_ONLY_NOT_UPLOAD_ASSET"
+        },
+        "agent_personally_FULL_native_and_target_viewed": true,
+        "full_view_method": "functions.view_image actual original native file and factual PHOTO01 at native resolution in this task",
+        "geometry_finding": "GAZ-3307 angular cab with vertical grille, two axles, long skirted firefighting tanker/locker body, rooftop ladder plus horizontal pipe and cannon, and external rear ladder match.",
+        "limits_requiring_root_decision": "Tiny upper locker latch layout differs; base_vehicle illustration does not promise miniature casting/decals.",
+        "granularity": "base_vehicle",
+        "root_adoption_required": true,
+        "generation_calls": 0,
+        "pixel_transforms": [],
+        "no_mirror_upscale_crop_or_transcode": true
+      },
+      "ROOT_selection_facts": {
+        "gid": "NG-IMG-1030",
+        "version": "reuse-v1",
+        "native_path": "TASK/donor-research/reuse-native-unchanged/NG-TR1030.png",
+        "target_ids": [
+          "b149f610-964f-4eb9-aa75-eb189efa9bd6"
+        ],
+        "prior_provenance": [
+          {
+            "path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/evidence/publication/03-guest-final-54.json",
+            "sha256": "a170023c2de58f65e8741ee02d08959751639a5b8ed1a3419aa7d50b0135c3be"
+          }
+        ],
+        "independent_FULL_QA": {
+          "path": "TASK/generation/independent-QA/NG-TR1030-reuse-existing-native.json",
+          "sha256": "246de602d75a6c2bf7224bdbc831e359116e1ae6f2e6a118c23befa7a37f5133"
+        },
+        "fresh_source_compatibility": {
+          "path": "TASK/generation/independent-QA/NG-TR1030-reuse-compatibility.json",
+          "sha256": "440f914479f5ced08ba630e8dbec3a0fd5ddc28ef41fe51c49edbe32d89aeb38"
+        },
+        "root_full_viewed": true,
+        "facts": [
+          "GAZ-3307 angular cab with vertical grille, two axles, long skirted firefighting tanker/locker body, rooftop ladder plus horizontal pipe and cannon, and external rear ladder match.",
+          "ROOT individually FULL viewed exact native and target miniature photo; ordinary colour and tiny casting/livery details ignored at base_vehicle granularity."
+        ],
+        "manual_review_resolution": "ROOT keeps historical accepted native framing with complete safe silhouette. Natural truck height advisory; no pixel transforms. "
+      }
+    }
+  ],
+  "selection_source": {
+    "path": "TASK/root-selection-reuse-five.json",
+    "original_sha256": "c76a81f960edb7c2cfe447b39ca6f7677e509fdfcbb0c22f80043ca6a32fa7a9"
+  },
+  "excluded_unchanged_two": [
+    {
+      "candidate_id": "NG-TR1014",
+      "native_original_sha256": "e0b979b1546f64484a7f2fb9048128cd0a93cfaac6faac2cce833c045bb01946",
+      "geometry_finding": "Unique NAMI-012 forward angular cab, two axles, steam-equipment housing immediately behind cab and open cargo platform match.",
+      "limits": "Native has split louvre panels and taller roof chimney; target has one upper louvre and X-braced lower panels/smaller cap. Root must decide whether these equipment-panel details are acceptable for base_vehicle.",
+      "disposition": "UNCHANGED_NATIVE_NOT_SELECTED; CORRECTIVE_GENERATION_IN_ACTUAL47"
+    },
+    {
+      "candidate_id": "NG-TR1038",
+      "native_original_sha256": "0ba729c7375a747895b5c2856656ec746b576c34c7ad5cc79ca91f7262c38446",
+      "geometry_finding": "GAZ-66 forward cab, two axles and high open military platform with upper open horizontal stake rails match. Canvas/tank/crew bus are absent.",
+      "limits": "Native front grille width/headlamp placement and visible spare-wheel position differ from target detail; target has VDV emblem and roof markers absent native. Root must decide whether this cab execution is acceptable; no assumption of acceptance.",
+      "disposition": "UNCHANGED_NATIVE_NOT_SELECTED; CORRECTIVE_GENERATION_IN_ACTUAL47"
+    }
+  ],
+  "public_WebP_is_not_native_original": true,
+  "mirror_upscale_crop_transcode": false
+}

@@ -1,0 +1,1189 @@
+{
+  "schema": "NG_TEXT_REVOCATIONS_STOP_V1",
+  "revocations": [
+    {
+      "source": {
+        "path": "TASK/root-revocation-main-unstarted29.json",
+        "original_sha256": "93a2e90452b46fe443881d39a8d1c56c8245c51bffb69437b4c7e839e9e84e9a"
+      },
+      "record": {
+        "schema": "ROOT_UNSTARTED_GENERATION_GRANTS_REVOKED_V1",
+        "at_utc": "2026-12-01T17:27:27.483931+00:00",
+        "reason": "Firstfourmainoutputs oversize79.17–87.5 despitegeometrycorrect; unstartedgrantrows revoked pending frame-first layout test.",
+        "grants": [
+          {
+            "path": "TASK/root-GO-specials14-source-r1.json",
+            "sha256": "d3783b330839074f3e010ca7f9d059584163aa8e8dbccefff2acfb7db4d4b416"
+          },
+          {
+            "path": "TASK/root-GO-nonspecial17-source-r1.json",
+            "sha256": "21f68c0de0b2c9358c0cc3a1fc7dc6b9a25b10984ab51c6874e41bcaebb6119f"
+          },
+          {
+            "path": "TASK/root-GO-additional-two-geometry-r1.json",
+            "sha256": "7dd4cd8e2270259371abe3751b15633b72b81e7c5e15ddc7265b85d721202cca"
+          }
+        ],
+        "actual_completed_group_versions": [
+          "NG-TR1004-source-r1",
+          "NG-TR1005-source-r1",
+          "NG-TR1006-source-r1",
+          "NG-TR1009-source-r1"
+        ],
+        "inflight_after_STOP": 0,
+        "sealed_not_called": 0,
+        "unstarted_rows_revoked": 29,
+        "worker_stop_witnesses": [
+          {
+            "path": "TASK/source-research/specials14-stop-state.json",
+            "sha256": "360b706876792d743f0d2e28b4b03979a3aca34892ad59d152754c1164c13fe0"
+          },
+          {
+            "path": "TASK/donor-research/ROOT-stop-after-two-actual-status.json",
+            "sha256": "ecacae6ea2d510c3a32b659bf8a42b7e839dca2fb62634ce120c7824328e393d"
+          }
+        ]
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/root-revocation-1036-remove-pipe.json",
+        "original_sha256": "181d3d29128c10cd49cce7d68e346e6c4cf996eec830fe7ea16a6a99cab7a93f"
+      },
+      "record": {
+        "schema": "ROOT_UNSTARTED_SINGLE_ROW_REVOKED_V1",
+        "at_utc": "2026-12-01T17:56:30.403654+00:00",
+        "prior_GO": {
+          "path": "TASK/root-GO-late-five-bounded-corrections.json",
+          "sha256": "b5938d5a074327beba567b0f416b331052bd9654eb3e7e15074c3f14dc705b3d"
+        },
+        "revoked_group_id": "NG-TR1036",
+        "revoked_version": "geometry-camera-r2",
+        "seals_or_calls_on_revoked_row": 0,
+        "reason": "Supplemental actualPHOTO02 independently and ROOTFULL proves TWO pipes. Prior conditional remove-one instruction withdrawn before anyseal/call. Otherfourindependentrowsremauthorized.",
+        "factual_addendum": {
+          "path": "TASK/source-research/supplemental-1036/two-upper-tubes-factual-addendum.json",
+          "sha256": "e5c8181fd43d2c1ab1ea41e6f8b839d8874309e4432bd9a47deecfbf06a8e67d"
+        },
+        "independent_resolution": {
+          "path": "TASK/generation/independent-QA/NG-TR1036-frame-natural-r1-supplemental-resolution.json",
+          "sha256": "467f9a9519ae7b1647f92690ce673c5352bfe213776d6f9ba1776fc0ee1e6815"
+        }
+      }
+    }
+  ],
+  "revoked_unstarted_rows_total": 30,
+  "revoked_unstarted_seals_or_calls": 0,
+  "actual47_calls_retained": 47,
+  "no_extra_generation_authority": "Original STOP46 was superseded only by one finite NAMI1014 equipment-r2 authorization. Final47 is pinned to actual receipts and producer STOP witness; no extra calls are authorized.",
+  "prior_STOP_witnesses": [
+    {
+      "source": {
+        "path": "TASK/source-research/specials14-stop-state.json",
+        "original_sha256": "360b706876792d743f0d2e28b4b03979a3aca34892ad59d152754c1164c13fe0"
+      },
+      "record": {
+        "schema": "NG_SPECIALS14_ROOT_STOP_STATE_V1",
+        "status": "ROOT_STOP_RECEIVED_UNSTARTED_AUTHORIZATION_REVOKED",
+        "GO": {
+          "path": "TASK/root-GO-specials14-source-r1.json",
+          "sha256": "d3783b330839074f3e010ca7f9d059584163aa8e8dbccefff2acfb7db4d4b416"
+        },
+        "started": 2,
+        "finished_and_persisted": 2,
+        "unstarted": 12,
+        "sealed_not_called": 0,
+        "additional_or_retry_calls": 0,
+        "notes": [
+          "ROOT STOP arrived at boundary after1009 had already been in flight and was completed/persisted.",
+          "No additional seal or call after STOP.",
+          "Existing seal, arguments, GO and receipt files remain unchanged."
+        ],
+        "rows": [
+          {
+            "group_id": "NG-TR1005",
+            "version": "source-r1",
+            "sealed": true,
+            "actual_result_persisted": true,
+            "seal": {
+              "path": "TASK/generation/sealed/NG-TR1005-source-r1.json",
+              "sha256": "9214540d61abc4e04bc8bb082803825916a5a566dbaa6afc9d0fd4178373bb0e"
+            },
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1005-source-r1.json",
+              "sha256": "20c375befd2b723389f906f45e818ab6c122b858e64760feb2fc1608d154fc55"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1005-source-r1.json",
+              "sha256": "630e73ca27abc55203a0504f6ff16c46555cd2e8fe39de3350a31c473280cbab"
+            }
+          },
+          {
+            "group_id": "NG-TR1009",
+            "version": "source-r1",
+            "sealed": true,
+            "actual_result_persisted": true,
+            "seal": {
+              "path": "TASK/generation/sealed/NG-TR1009-source-r1.json",
+              "sha256": "506538818ca3e9a7a7ef39b493ddbf084576bc3d8286833e27ed0a0255c425e4"
+            },
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1009-source-r1.json",
+              "sha256": "0481c4fbc0ed8780d72a533da75b7f66780cca3a401c4d49634cdc18c46c62d5"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1009-source-r1.json",
+              "sha256": "0def86085a03834e07751c7177ad805ad04f629c13613d1a9be652417c4d1780"
+            }
+          },
+          {
+            "group_id": "NG-TR1011",
+            "version": "source-r1",
+            "sealed": false,
+            "actual_result_persisted": false,
+            "seal": null,
+            "receipt": null,
+            "producer_QA": null
+          },
+          {
+            "group_id": "NG-TR1016",
+            "version": "source-r1",
+            "sealed": false,
+            "actual_result_persisted": false,
+            "seal": null,
+            "receipt": null,
+            "producer_QA": null
+          },
+          {
+            "group_id": "NG-TR1017",
+            "version": "source-r1",
+            "sealed": false,
+            "actual_result_persisted": false,
+            "seal": null,
+            "receipt": null,
+            "producer_QA": null
+          },
+          {
+            "group_id": "NG-TR1020",
+            "version": "source-r1",
+            "sealed": false,
+            "actual_result_persisted": false,
+            "seal": null,
+            "receipt": null,
+            "producer_QA": null
+          },
+          {
+            "group_id": "NG-TR1022",
+            "version": "source-r1",
+            "sealed": false,
+            "actual_result_persisted": false,
+            "seal": null,
+            "receipt": null,
+            "producer_QA": null
+          },
+          {
+            "group_id": "NG-TR1027",
+            "version": "source-r1",
+            "sealed": false,
+            "actual_result_persisted": false,
+            "seal": null,
+            "receipt": null,
+            "producer_QA": null
+          },
+          {
+            "group_id": "NG-TR1031",
+            "version": "source-r1",
+            "sealed": false,
+            "actual_result_persisted": false,
+            "seal": null,
+            "receipt": null,
+            "producer_QA": null
+          },
+          {
+            "group_id": "NG-TR1035",
+            "version": "source-r1",
+            "sealed": false,
+            "actual_result_persisted": false,
+            "seal": null,
+            "receipt": null,
+            "producer_QA": null
+          },
+          {
+            "group_id": "NG-TR1036",
+            "version": "source-r1",
+            "sealed": false,
+            "actual_result_persisted": false,
+            "seal": null,
+            "receipt": null,
+            "producer_QA": null
+          },
+          {
+            "group_id": "NG-TR1040",
+            "version": "source-r1",
+            "sealed": false,
+            "actual_result_persisted": false,
+            "seal": null,
+            "receipt": null,
+            "producer_QA": null
+          },
+          {
+            "group_id": "NG-TR1044",
+            "version": "source-r1",
+            "sealed": false,
+            "actual_result_persisted": false,
+            "seal": null,
+            "receipt": null,
+            "producer_QA": null
+          },
+          {
+            "group_id": "NG-TR1045",
+            "version": "source-r1",
+            "sealed": false,
+            "actual_result_persisted": false,
+            "seal": null,
+            "receipt": null,
+            "producer_QA": null
+          }
+        ]
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/donor-research/ROOT-stop-after-two-actual-status.json",
+        "original_sha256": "ecacae6ea2d510c3a32b659bf8a42b7e839dca2fb62634ce120c7824328e393d"
+      },
+      "record": {
+        "schema": "NG_PRODUCER_STOPPED_ACTUAL_CALL_STATUS_V1",
+        "ROOT_STOP_obeyed": true,
+        "inflight": [],
+        "actual_calls_started_and_finished": [
+          {
+            "group_id": "NG-TR1004",
+            "version": "source-r1",
+            "receipt_path": "work/nashi-gruzoviki-images-20261201/generation/receipts/NG-TR1004-source-r1.json",
+            "receipt_sha256": "f323d02597123025cb960f3033946e2c9396b5cc2c330b2b390d6b1526d3b754"
+          },
+          {
+            "group_id": "NG-TR1006",
+            "version": "source-r1",
+            "receipt_path": "work/nashi-gruzoviki-images-20261201/generation/receipts/NG-TR1006-source-r1.json",
+            "receipt_sha256": "c69fa8b7b4aada5e0b7c9bb5b52c6e45df73ee8c31e9071f98ad582c97f02269"
+          }
+        ],
+        "sealed_not_called": [],
+        "main17_unstarted": [
+          "NG-TR1012",
+          "NG-TR1013",
+          "NG-TR1015",
+          "NG-TR1018",
+          "NG-TR1023",
+          "NG-TR1024",
+          "NG-TR1026",
+          "NG-TR1032",
+          "NG-TR1033",
+          "NG-TR1034",
+          "NG-TR1037",
+          "NG-TR1039",
+          "NG-TR1041",
+          "NG-TR1042",
+          "NG-TR1043"
+        ],
+        "additional2_unstarted": [
+          "NG-TR1014",
+          "NG-TR1038"
+        ],
+        "unstarted_GO_revoked": true,
+        "new_calls_allowed": false,
+        "automatic_retries": 0
+      }
+    }
+  ],
+  "final_producer_STOP_witnesses": [
+    {
+      "source": {
+        "path": "TASK/evidence-draft/producer-ng-match-finalSTOP19.json",
+        "original_sha256": "7bc5e5a57f78bec244950beddaa71b7cbe409f3f7042b4f777996f2d9341fc6c"
+      },
+      "record": {
+        "schema": "NG_MATCH_FINITE19_FINAL_STOP_WITNESS_V1",
+        "at_utc": "2026-12-01T18:23:20.669955+00:00",
+        "producer_role": "ng_match",
+        "actual_started_and_finished": 19,
+        "inflight": 0,
+        "sealed_not_called": 0,
+        "remaining_calls_authorized": 0,
+        "automatic_retries": 0,
+        "status": "STOP_GENERATION_READ_ONLY_EVIDENCE_AND_MATCHING_ONLY",
+        "receipts": [
+          {
+            "path": "TASK/generation/receipts/NG-TR1004-source-r1.json",
+            "original_sha256": "f323d02597123025cb960f3033946e2c9396b5cc2c330b2b390d6b1526d3b754",
+            "native_sha256": "aaf4bd95a40b69a08ea0c3147c3e5a1e0cf5b2b38c5b57c57405c2e59cedeaba"
+          },
+          {
+            "path": "TASK/generation/receipts/NG-TR1006-source-r1.json",
+            "original_sha256": "c69fa8b7b4aada5e0b7c9bb5b52c6e45df73ee8c31e9071f98ad582c97f02269",
+            "native_sha256": "5e078c671b042217826142736f0608bfc384d9a1463533329d9cb6f898ea7bd4"
+          },
+          {
+            "path": "TASK/generation/receipts/NG-TR1012-frame-first-r1.json",
+            "original_sha256": "657b7823aa787e0a510c516aad5666f7d84fedee623e65dfac5ade3edde46a36",
+            "native_sha256": "72b0a78d24a902de929f05016e28a41a91f13d9d9d8bf56e7567d5f852397199"
+          },
+          {
+            "path": "TASK/generation/receipts/NG-TR1013-frame-natural-r1.json",
+            "original_sha256": "6daad372852c03d928ebf830bb50778ae3c40c58ef8424108b118f9f7411d5c2",
+            "native_sha256": "5623de359367c76823a2b34e3c89432c5d18550d8a6fadc2eb7bff6d922b9982"
+          },
+          {
+            "path": "TASK/generation/receipts/NG-TR1015-frame-natural-r1.json",
+            "original_sha256": "388ec103b625ed2fa23558d2c19a65bc6349d38b4a901c54d9fdb920ffb9f874",
+            "native_sha256": "f126786f14d96990a6514931c000061d46bc326b1019d833edc749c0cf61dc4d"
+          },
+          {
+            "path": "TASK/generation/receipts/NG-TR1018-frame-natural-r1.json",
+            "original_sha256": "c525bbd3b7b99333f5a38eee4f9d389f250f02c32eed7c7233e5c46eccc60b1c",
+            "native_sha256": "dbe6480e43d7f1e9ffb48b1587544e214caf03298bc762a50615dabb4c4ef475"
+          },
+          {
+            "path": "TASK/generation/receipts/NG-TR1023-frame-natural-r1.json",
+            "original_sha256": "5a67e787ab25fc03aae33d08cc3db2eb21c8c319084daa4c49811dcd6c00966c",
+            "native_sha256": "a1986eecf0f9465dfc8418ef24f1ea7e10d45adbc3372ef6949b2161f679cbfa"
+          },
+          {
+            "path": "TASK/generation/receipts/NG-TR1024-frame-natural-r1.json",
+            "original_sha256": "fd6b99ddb65f27d49e17084d68933d09552923d2d0aa81c013d6bfd0e7329cb9",
+            "native_sha256": "119483dcc3fc8beb47be7120b4657ad248132c0523a45152282d03c4b794c3d9"
+          },
+          {
+            "path": "TASK/generation/receipts/NG-TR1026-frame-natural-r1.json",
+            "original_sha256": "79bc4f930c58f04857560c82a33f7795a65a21bfa1aec5c08a987064cfad6fca",
+            "native_sha256": "c98d406b3d4379ee5750f461516f1ee83b4dae439cf5424d5182978973a0c3fb"
+          },
+          {
+            "path": "TASK/generation/receipts/NG-TR1032-frame-natural-r1.json",
+            "original_sha256": "cbde9714011fbde9a68d731898a34ccd9fc663e1eeff26442a29ac6e19bb323d",
+            "native_sha256": "2517beee1e4e37e36aa88cafb41cb8bf9e7a28625cb0e5d2449ef0a10c9393b7"
+          },
+          {
+            "path": "TASK/generation/receipts/NG-TR1033-frame-natural-r1.json",
+            "original_sha256": "0a28289b2a34cd99d69206e904333938259a8b8744ba5469e39526f2164cea16",
+            "native_sha256": "db4c9a52ca101d2b51bb6b3f64cfb78f223956389dbc9da0016833ac3c0c62d6"
+          },
+          {
+            "path": "TASK/generation/receipts/NG-TR1034-frame-natural-r1.json",
+            "original_sha256": "cc7d714777ef1efb3f58a3a2c2cf51675d078e3ce72f646a15a9030b4d3d2255",
+            "native_sha256": "537c74937345d21c03ddc37942dedd6b65767d62f8675bddc458cf0ff70222be"
+          },
+          {
+            "path": "TASK/generation/receipts/NG-TR1037-frame-natural-r1.json",
+            "original_sha256": "2fd7a12e5874472e4e168314d92a8a1eb3af0823a2c72a89f3b81bd7480b8077",
+            "native_sha256": "195f77b05caa94439e80e055f3f2a97c86cc5c7f9748191f0cbe1a1e49e009c2"
+          },
+          {
+            "path": "TASK/generation/receipts/NG-TR1039-frame-natural-r1.json",
+            "original_sha256": "4781e71b404840539efc981056d0c86171bc0db71a313bdac9a9598b63394828",
+            "native_sha256": "8ca96b10ab30a218eb7a4811c984def34dca0790898b19406a8c8ed1ac00f5c8"
+          },
+          {
+            "path": "TASK/generation/receipts/NG-TR1041-frame-natural-r1.json",
+            "original_sha256": "18e5f7cb81827cd6e7bbc335beb2c0dd212be0ef94d3e61107572dd8b9723cbc",
+            "native_sha256": "fdfaabfbf86a9cf799fb12f816a33bcc959623205900670439e1a509f5d88713"
+          },
+          {
+            "path": "TASK/generation/receipts/NG-TR1042-frame-natural-r1.json",
+            "original_sha256": "094d44f2fe258c199ef85348bbc5031d320a7beaf458288463e28e1f94c94592",
+            "native_sha256": "695170b207c2d9b438a43a17d37561c05e10debd2cb3c6f202b0e617fd878d27"
+          },
+          {
+            "path": "TASK/generation/receipts/NG-TR1043-frame-natural-r1.json",
+            "original_sha256": "7fd59c3ba12fbd455cbe95b096ee8497b5b6e04da0dc44c4f0fcdb3e6c072b08",
+            "native_sha256": "0b242ac0001f0890ceb2d259749ea80074a066a51fa263ed7b23e5a8ebc0a506"
+          },
+          {
+            "path": "TASK/generation/receipts/NG-TR1014-geometry-natural-r1.json",
+            "original_sha256": "8c30cd96ad6dd42c49f350f851ea39050142f9f8341d8d323c8f1dd4cb4c4db6",
+            "native_sha256": "b5e7236269afba678a819f99ee4c3cc72f900cd56f008cc53705d0ebf0f9a267"
+          },
+          {
+            "path": "TASK/generation/receipts/NG-TR1038-geometry-natural-r1.json",
+            "original_sha256": "d9e614b07ecd96071520e8b2dc323166a55f1cf65c65a9f4d034a7a3ee26e849",
+            "native_sha256": "18829b1da894ffb0e5e1442c7467aa29794cb3c7fbda7b0a034f7174f0a015fa"
+          }
+        ],
+        "later_one_NAMI_correction": "ROOT assigned the47th operation to ng_sources; no further generation authority for ng_match."
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/source-research/producer-STOP-final47-v2.json",
+        "original_sha256": "4ced77310eadac64293b25e05ccdc8818879a4512401c5f7e926c607c0bb6ddf"
+      },
+      "record": {
+        "schema": "NG_SOURCES_ACTUAL_PRODUCER_STOP_WITNESS_V2",
+        "producer": "/root/ng_sources",
+        "recorded_at_utc": "2026-12-01T18:24:15.598082+00:00",
+        "status": "STOPPED_NO_INFLIGHT_OR_UNCONSUMED_GENERATION_AUTHORITY",
+        "producer_statement": "I have stopped all built-in generation work. This is the actual producing agent STOP witness, covering28 total actual attempts, including both control1002 calls. No further generation will be started without a new explicit finite ROOT GO.",
+        "last_finite_GO_consumed": {
+          "path": "TASK/root-GO-one-nami-panel-equipment-r2.json",
+          "sha256": "eb6456799796fd005f4c962a71fa2110ff2769046d505762bbd1d96f8112b6cf"
+        },
+        "last_actual_receipt": {
+          "path": "TASK/generation/receipts/NG-TR1014-equipment-r2.json",
+          "sha256": "df76c242bc739ad69d1e155686aa5932d7310c2ba69ce3a23f35510c09cfad00"
+        },
+        "actual_calls_produced_by_this_agent": 28,
+        "actual_calls_reported_global_by_ROOT": 47,
+        "global_count_authority": "ROOT message authorized NAMI as actual46→47; this witness does not substitute for the global inventory.",
+        "started": 28,
+        "finished_and_persisted": 28,
+        "in_flight": 0,
+        "sealed_not_called": 0,
+        "automatic_retries": 0,
+        "unapproved_extra_calls": 0,
+        "API_fallback_calls": 0,
+        "pixel_transforms": 0,
+        "last_equipment_correction_independent_QA": {
+          "path": "TASK/generation/independent-QA/NG-TR1014-equipment-r2.json",
+          "sha256": "3619c1f342f88d83af1e61a6c79ea063e3d6eeb60c7958a0cb7334b7f4fc5628"
+        },
+        "old_grants_revoked_and_not_remaining_authority": true,
+        "revoked1036_remove_pipe_never_sealed_or_called": true,
+        "quality_and_final_adoption": "Per-attempt QA and literal metrics are preserved. This STOP is not an acceptance waiver; only ROOT adopts final assets.",
+        "prior_audits": [
+          {
+            "path": "TASK/source-research/producer-final-local-audit.json",
+            "sha256": "3cdb588959584fd2f30d1c6fc28c76e1559300e8951d9d06d7f50221d1a311d6"
+          },
+          {
+            "path": "TASK/source-research/producer-camera-r3-audit-addendum.json",
+            "sha256": "c50290fa926a5c6d3ab1850e8924fa112adcdaca39ddd19f3e68480eb0acd3c1"
+          }
+        ],
+        "source_map39": {
+          "path": "TASK/source-research/source-map39.json",
+          "sha256": "8020e8f0edccd39b08a52db4fdf3ffd0a958c493e7ac31d3b41ea61f92d4cc7f"
+        },
+        "cross_initial11": {
+          "path": "TASK/cross-reuse-review/independent-strong11/index.json",
+          "sha256": "47b1fca284ed95d13328ca667b50d360093577fcc2420c6524d1043a9766cd9b"
+        },
+        "cross_remaining10": {
+          "path": "TASK/cross-reuse-review/independent-remaining10/index.json",
+          "sha256": "83b871f782f8801a8c2bf39a1ff4d56b92284a0352420c36df77520ed6124bcf"
+        },
+        "rows": [
+          {
+            "group_id": "NG-TR1002",
+            "version": "source-r1",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1002-source-r1.json",
+              "sha256": "deafa3162f1d426f944b9c35330a0a5bfa57af002a7bd87213b4bcd5902ddfe0"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-eba6567e-2075-4d19-9b96-b9fd06076ee3.png",
+              "sha256": "8745db0e4dae19029a0b249d6c28ece231b11ddd7bd1fac01e715b60c30435ac"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1002-source-r1.png",
+              "sha256": "8745db0e4dae19029a0b249d6c28ece231b11ddd7bd1fac01e715b60c30435ac"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1002-source-r1.json",
+              "sha256": "9c2a3d05f6dd0942ea18c3b424a5bfb366cce78f2503b31e1f97daa286b51fbe"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1002-source-r1.json",
+              "sha256": "83b55fc22b7b96339625da93865c08fba1204a685c5b5454249be0a502069d66"
+            }
+          },
+          {
+            "group_id": "NG-TR1002",
+            "version": "source-r2",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1002-source-r2.json",
+              "sha256": "74905dae1169fb15165c1010c0b634699e99c8394a4450e9824ae1bde1ff0af4"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-36f4c87c-6287-4cb7-a177-d8c58e280848.png",
+              "sha256": "bbd983122aa28ae73a5eeb9b1b9e1107c295f24a5e3a0795195f40aa7b17880c"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1002-source-r2.png",
+              "sha256": "bbd983122aa28ae73a5eeb9b1b9e1107c295f24a5e3a0795195f40aa7b17880c"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1002-source-r2.json",
+              "sha256": "923b158c303053f0a5e7e47b98733e7d5312e3b24a027d982de206f84246786b"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1002-source-r2.json",
+              "sha256": "f3c8746a56cc376b3086a3b0bf2289f30076d341f67fb2979682835e1cf09ca8"
+            }
+          },
+          {
+            "group_id": "NG-TR1005",
+            "version": "source-r1",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1005-source-r1.json",
+              "sha256": "20c375befd2b723389f906f45e818ab6c122b858e64760feb2fc1608d154fc55"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-29ee66af-ceca-48cd-a8eb-0ba24c47dc72.png",
+              "sha256": "44f6cb6bf0417b71a3e99af77f20f59bdf9166a3608d5a6cd9719c57059c1960"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1005-source-r1.png",
+              "sha256": "44f6cb6bf0417b71a3e99af77f20f59bdf9166a3608d5a6cd9719c57059c1960"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1005-source-r1.json",
+              "sha256": "630e73ca27abc55203a0504f6ff16c46555cd2e8fe39de3350a31c473280cbab"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1005-source-r1.json",
+              "sha256": "4a1726368775bfb76b2a3878f2cfb39dfc9a21c2952a579cc47b4f8e223da07a"
+            }
+          },
+          {
+            "group_id": "NG-TR1009",
+            "version": "source-r1",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1009-source-r1.json",
+              "sha256": "0481c4fbc0ed8780d72a533da75b7f66780cca3a401c4d49634cdc18c46c62d5"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-aad79297-45a1-4ca8-b352-51c40dcbb869.png",
+              "sha256": "167204ffc5fbbc717880779a450975d89859f5ebea1102c2c55dc05aa6baba79"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1009-source-r1.png",
+              "sha256": "167204ffc5fbbc717880779a450975d89859f5ebea1102c2c55dc05aa6baba79"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1009-source-r1.json",
+              "sha256": "0def86085a03834e07751c7177ad805ad04f629c13613d1a9be652417c4d1780"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1009-source-r1.json",
+              "sha256": "0c0529ee474d274f52a93f42adae30c2a43713c9efb4b0fb185f802d90bbd040"
+            }
+          },
+          {
+            "group_id": "NG-TR1004",
+            "version": "camera-r2",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1004-camera-r2.json",
+              "sha256": "7d97c4ac8a637ffab42dc1ed39246b51de7da91882f5abd3f2619f25682b6dd4"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-7909b0cb-6113-4bde-922b-d0732aea2fd1.png",
+              "sha256": "abf4ea8af333673ec8ffd4b65846987573316999be135c2fd7935795824b643c"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1004-camera-r2.png",
+              "sha256": "abf4ea8af333673ec8ffd4b65846987573316999be135c2fd7935795824b643c"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1004-camera-r2.json",
+              "sha256": "366bcda960752c4633b1c4197b9d07fdaa08b4ad6fab11f30ac9a33fba9458f7"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1004-camera-r2.json",
+              "sha256": "170ce986374506d457357b68985153eb8482fad0f162d2398a68b22fa796649c"
+            }
+          },
+          {
+            "group_id": "NG-TR1005",
+            "version": "camera-r2",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1005-camera-r2.json",
+              "sha256": "3ef81ee31538a3f1788454c8abf1a8da35d044ec56c1a4566b663d5a324fc195"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-beaa5833-2d05-4651-b3dc-9c16732df7dd.png",
+              "sha256": "264db5b852820a49096526332ef5cdf887f9007d3156bb9ffe26fcc981a92f1e"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1005-camera-r2.png",
+              "sha256": "264db5b852820a49096526332ef5cdf887f9007d3156bb9ffe26fcc981a92f1e"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1005-camera-r2.json",
+              "sha256": "455713ff612044832b9141f515f6906220bef0b68ce472200064cfd7a4f88caf"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1005-camera-r2.json",
+              "sha256": "9f466f37af5231892715777c3c26889e00d247d7d92a98a8a514527db8d13eab"
+            }
+          },
+          {
+            "group_id": "NG-TR1006",
+            "version": "camera-r2",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1006-camera-r2.json",
+              "sha256": "c328006c067df3d3857586b6e744e89eddcf060519e6a5346897f50cd5aa0158"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-5457974b-d345-486e-a881-cefc89e739ab.png",
+              "sha256": "70f800362cd06baab060ca4f9669c31da69fbc21e3250109a1edf123e069c520"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1006-camera-r2.png",
+              "sha256": "70f800362cd06baab060ca4f9669c31da69fbc21e3250109a1edf123e069c520"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1006-camera-r2.json",
+              "sha256": "f63de5178502e8e048c2920f2be82a22f3319c4554778e5b3be088afd9ffdf79"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1006-camera-r2.json",
+              "sha256": "95df5f22e948afa62ff74223a6584c612fe3f85c49ad227a58732162af76a981"
+            }
+          },
+          {
+            "group_id": "NG-TR1009",
+            "version": "camera-r2",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1009-camera-r2.json",
+              "sha256": "722edc14f4073c21b0723a459f12ee12419ddd4f3bf873ae5f693b23b7ffff6b"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-3cd695ee-a363-4574-9d3c-56802d427f91.png",
+              "sha256": "7248730c1b9623faf5301951839a20de9c95427394e3695fd5f944ecc8702efc"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1009-camera-r2.png",
+              "sha256": "7248730c1b9623faf5301951839a20de9c95427394e3695fd5f944ecc8702efc"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1009-camera-r2.json",
+              "sha256": "2bb04ee5f9b0f68f95504d85718471a8febbffafe4b86b5f49cec1724dd740be"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1009-camera-r2.json",
+              "sha256": "f5c993bf109646a84cf7e90f99437ac735b71090995cc57fb9e9c90fc89cbf48"
+            }
+          },
+          {
+            "group_id": "NG-TR1011",
+            "version": "frame-natural-r1",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1011-frame-natural-r1.json",
+              "sha256": "fd286dafb3871675fdbfc08860d9630d86362ecd7083125f55a04198628ff5dd"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-0b304202-e9d4-43f7-9bfd-daa955784c07.png",
+              "sha256": "5be7f728795cd37b70f15ea73092eb51cada185cd59c989dcecffb9dbf9dd312"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1011-frame-natural-r1.png",
+              "sha256": "5be7f728795cd37b70f15ea73092eb51cada185cd59c989dcecffb9dbf9dd312"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1011-frame-natural-r1.json",
+              "sha256": "0141a6392c854fd091a919ca0f56d7460912c3e318be32dd3324c0fdf0719c80"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1011-frame-natural-r1.json",
+              "sha256": "3ed4e6c06be1e1a41163831d1504eca7379040122a72e7c5f2b912f2d746171f"
+            }
+          },
+          {
+            "group_id": "NG-TR1016",
+            "version": "frame-natural-r1",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1016-frame-natural-r1.json",
+              "sha256": "e6e831d162d137f630ac88f2520f129909f58743cb4d031c343d138e712d78c1"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-659a7052-1725-4954-bba5-c732a344695c.png",
+              "sha256": "879da14077888638a83dd8abf1973f8410b821c97d20504d70595ee1816049a6"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1016-frame-natural-r1.png",
+              "sha256": "879da14077888638a83dd8abf1973f8410b821c97d20504d70595ee1816049a6"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1016-frame-natural-r1.json",
+              "sha256": "303c51428bfea79e1b121bbe9563750f6e28879b66f0318dc0b42ce476438b8d"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1016-frame-natural-r1.json",
+              "sha256": "987a9c6e79ae5de3d7a192609f0900f174e7986d31a6db1e030cf4071e21461c"
+            }
+          },
+          {
+            "group_id": "NG-TR1017",
+            "version": "frame-natural-r1",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1017-frame-natural-r1.json",
+              "sha256": "8c16870a59c010eabf3cb16ecbc191a679cf083c4c56d66d41ac5060a30208b7"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-bbbbbf70-6d75-4285-88bf-6ebae48992ab.png",
+              "sha256": "3fe633a944e606d04d47142241b2de338fc490979a66c7a59fda97d51439846e"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1017-frame-natural-r1.png",
+              "sha256": "3fe633a944e606d04d47142241b2de338fc490979a66c7a59fda97d51439846e"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1017-frame-natural-r1.json",
+              "sha256": "0f4c8039f6697f154d14f3d7c8bb4a7b02a623f7dbe531d922565c3ebe4c5248"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1017-frame-natural-r1.json",
+              "sha256": "d54183cb894c9a73a5789d3286088a99127dc9dc023c247bda8379cb4e2f118d"
+            }
+          },
+          {
+            "group_id": "NG-TR1020",
+            "version": "frame-natural-r1",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1020-frame-natural-r1.json",
+              "sha256": "5282f65e98ec67323940972c12060090ecdd4376422b4c753880ddfa54dc7f2e"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-68326288-188c-4916-b40c-6e9f0a945dc2.png",
+              "sha256": "537e764bc81f3ac4b9570e4f17a91535ff6d7131dda3e8bf827a35f5a58a9ffe"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1020-frame-natural-r1.png",
+              "sha256": "537e764bc81f3ac4b9570e4f17a91535ff6d7131dda3e8bf827a35f5a58a9ffe"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1020-frame-natural-r1.json",
+              "sha256": "c904a73ec45caf020dd5967e3cbf907ec0376f250b7adfb331bb5fb5626cfc55"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1020-frame-natural-r1.json",
+              "sha256": "73082f883e8225c984148916caef921bb04c3315db5e75de33fb7814d18cbaf2"
+            }
+          },
+          {
+            "group_id": "NG-TR1022",
+            "version": "frame-natural-r1",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1022-frame-natural-r1.json",
+              "sha256": "c382b5bfe41be2632c74e34707e1c3701f7162fdfe2315244e438a719cc45b00"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-31ce114b-27b6-48b0-8be7-db3b8c926068.png",
+              "sha256": "daca9da2c6e902d3c57c8b8e1a40ac6f2f784035be6640a85f365f85f186f9c7"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1022-frame-natural-r1.png",
+              "sha256": "daca9da2c6e902d3c57c8b8e1a40ac6f2f784035be6640a85f365f85f186f9c7"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1022-frame-natural-r1.json",
+              "sha256": "6c39fd7f00269b34f7c53aa83d5c44df963f2e951891108a01493db41ecc114d"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1022-frame-natural-r1.json",
+              "sha256": "184aa3c614fb040dff1c25a31346483012f61ae4878625c827d9b805108d44e9"
+            }
+          },
+          {
+            "group_id": "NG-TR1027",
+            "version": "frame-natural-r1",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1027-frame-natural-r1.json",
+              "sha256": "91275d6b1f9f36df2e40e136a976f5e06010313046e6146ff08a72830c354a73"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-085ba864-036e-4f6a-9e22-d695668b6552.png",
+              "sha256": "88447d7704365357780925c0354585994ffd98f9991e9fec041b0c09fbd4eb01"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1027-frame-natural-r1.png",
+              "sha256": "88447d7704365357780925c0354585994ffd98f9991e9fec041b0c09fbd4eb01"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1027-frame-natural-r1.json",
+              "sha256": "ae2bfbea9fb8f6c724b6e27d812a70209a5cee78260e5ab24136ac2820c711f0"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1027-frame-natural-r1.json",
+              "sha256": "fa82dfd27f9f230c74a7e75be7fdc9c3328b23f3094c7cc6dbbab1a6a77973b8"
+            }
+          },
+          {
+            "group_id": "NG-TR1031",
+            "version": "frame-natural-r1",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1031-frame-natural-r1.json",
+              "sha256": "1a4ba7a5a945c51d3c26dd09f8daa8030bc8a41093ae2d0c5ff03bd97972791e"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-1493774e-9db6-4345-aa80-a04f2f3761bf.png",
+              "sha256": "f749c068adf84443bcf5872b3afe5a7b525832a73da8344023635ca87723f879"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1031-frame-natural-r1.png",
+              "sha256": "f749c068adf84443bcf5872b3afe5a7b525832a73da8344023635ca87723f879"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1031-frame-natural-r1.json",
+              "sha256": "150d55270be9fe22eb55606c1edb09f895971c59b90579e028192c01e99c996d"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1031-frame-natural-r1.json",
+              "sha256": "dc4cad1d9ede59ec7aafb576d07586705cc8ddf86ab28afe9da405942b5030fe"
+            }
+          },
+          {
+            "group_id": "NG-TR1035",
+            "version": "frame-natural-r1",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1035-frame-natural-r1.json",
+              "sha256": "c4d9c4a52b27c8b7dbd9b0aadbfdc946de8fee6b455dcdca5d3fc0e6f300565c"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-bbfb9348-c1d5-437b-abf7-423673b1882d.png",
+              "sha256": "bda2521c52ebe12125608187860234377ef6a3bd3fd9293a9329a1569ccfadf1"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1035-frame-natural-r1.png",
+              "sha256": "bda2521c52ebe12125608187860234377ef6a3bd3fd9293a9329a1569ccfadf1"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1035-frame-natural-r1.json",
+              "sha256": "2669a68b199ece0dbb00e37c0669eb31b6ca71dfe6c7176bce2bac90f1255833"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1035-frame-natural-r1.json",
+              "sha256": "19d6cf005de0d20e2198eafec4badacbf59e5c6eaace772715218b40a8d8692d"
+            }
+          },
+          {
+            "group_id": "NG-TR1036",
+            "version": "frame-natural-r1",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1036-frame-natural-r1.json",
+              "sha256": "35d16a5441e9505c7957f8fc0f19a34c4a996688af646057be616e01988207d8"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-496716c8-e4bc-4597-9a33-243896a30246.png",
+              "sha256": "9a5a835bcae7c4c184b989185c5cc4ff81a028d72e4fea2df88d568e8a6972c6"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1036-frame-natural-r1.png",
+              "sha256": "9a5a835bcae7c4c184b989185c5cc4ff81a028d72e4fea2df88d568e8a6972c6"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1036-frame-natural-r1.json",
+              "sha256": "20a7dc613c5298a310611d584f05f3138853d062e17c55bbc4845f59d0be22a0"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1036-frame-natural-r1.json",
+              "sha256": "6aded6b9e9612f01308e29c552ac305680e7f03d1039753e38b3f54cfe01bf4e"
+            }
+          },
+          {
+            "group_id": "NG-TR1040",
+            "version": "frame-natural-r1",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1040-frame-natural-r1.json",
+              "sha256": "eedd026389228dfb8f3ae66566bb8fa75b55e7c2958f08dea3742ab2b3f19649"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-9965b58e-7faf-40c2-83f3-d7e061278817.png",
+              "sha256": "ff7e78e9fe8dc22eedf0224c22da9f125a70421c0afd0cd65e04ae841026d233"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1040-frame-natural-r1.png",
+              "sha256": "ff7e78e9fe8dc22eedf0224c22da9f125a70421c0afd0cd65e04ae841026d233"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1040-frame-natural-r1.json",
+              "sha256": "f272a03160f459e13f48a0f62f441dd6b88282cd42f60fe4ed0d5cf7cd37bf99"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1040-frame-natural-r1.json",
+              "sha256": "002b9b785d9b2c1a895040afb14af18f339fd5c1bd751e27b3f5c59a496b5d09"
+            }
+          },
+          {
+            "group_id": "NG-TR1044",
+            "version": "frame-natural-r1",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1044-frame-natural-r1.json",
+              "sha256": "233c0c0b050d7aab9e7b3c5fae9ecbb408b5c17941384fe01ba0e5de599a7f78"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-4d2e1217-f6a1-46c9-8de0-456ad6b7f96d.png",
+              "sha256": "cf2422ecbd7884030de0d1b9628f8be709725c840facea8a14788eee1fd8ab39"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1044-frame-natural-r1.png",
+              "sha256": "cf2422ecbd7884030de0d1b9628f8be709725c840facea8a14788eee1fd8ab39"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1044-frame-natural-r1.json",
+              "sha256": "fe5ad32e939da5999fbea13b316fa521bc0a070291456a9e378518cfcea813dd"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1044-frame-natural-r1.json",
+              "sha256": "b3ddf2b3e230db9aafc9395b3537269a29efab69605ca47259011abea8802f52"
+            }
+          },
+          {
+            "group_id": "NG-TR1045",
+            "version": "frame-natural-r1",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1045-frame-natural-r1.json",
+              "sha256": "b33405db6c7aaeff20ee21944351371e4a7842038586fbd27a23b766f4430323"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-26346451-647b-4d16-b840-f61fc45b292e.png",
+              "sha256": "9d757a92f6c30cacdf2dd368b99bf4f015c8e92ac337eee882da72ea104deaea"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1045-frame-natural-r1.png",
+              "sha256": "9d757a92f6c30cacdf2dd368b99bf4f015c8e92ac337eee882da72ea104deaea"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1045-frame-natural-r1.json",
+              "sha256": "40ab55295c52f6f475b7f10511c0d28d2babed708a17b6085c29521ed91d8034"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1045-frame-natural-r1.json",
+              "sha256": "ee1e84c3ba23438a11919c26a41a876ab7eba1c478fa941691153dfebb5145a8"
+            }
+          },
+          {
+            "group_id": "NG-TR1012",
+            "version": "camera-r2",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1012-camera-r2.json",
+              "sha256": "0b196f1564a2b577841c3ac7809d31eebc5953b1316cf1ab2f9a55366a49b4fa"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-da40c485-de43-404a-9212-7e0f32e0b564.png",
+              "sha256": "e9b9d0791570adf2790e51e8d12e6fc45ebce234da7754f5450c6cea0c777470"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1012-camera-r2.png",
+              "sha256": "e9b9d0791570adf2790e51e8d12e6fc45ebce234da7754f5450c6cea0c777470"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1012-camera-r2.json",
+              "sha256": "4f07e4f9bdf972bad91cc529607273a5d8ee93bd6b634aea6ea353fecfec6bb0"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1012-camera-r2.json",
+              "sha256": "4206786240e013755ffa20b9bd10778f68f67e36169dc426207769f30cde50a5"
+            }
+          },
+          {
+            "group_id": "NG-TR1031",
+            "version": "camera-r2",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1031-camera-r2.json",
+              "sha256": "4e8ffece91af15017b4e93a92907b26dcc790cb798e152634c38b1d08ac94e13"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-3a1bd3f9-23b0-4abf-b010-5a29d5a70674.png",
+              "sha256": "acc8aa375d99d957fde958959d05fc7ea7f50c382b900a091c1dc3e22ef71f4c"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1031-camera-r2.png",
+              "sha256": "acc8aa375d99d957fde958959d05fc7ea7f50c382b900a091c1dc3e22ef71f4c"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1031-camera-r2.json",
+              "sha256": "e4dd8d25c9c7fd6044f797e33f7739e7d26bba0c8147d460415ef7e50c57fc5e"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1031-camera-r2.json",
+              "sha256": "a108943344c2f9e579a1dbff9c673b1bb882a6a980758842d5f20cd4a5cad006"
+            }
+          },
+          {
+            "group_id": "NG-TR1034",
+            "version": "camera-r2",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1034-camera-r2.json",
+              "sha256": "abbd7177d1f10584082e12df926ccf6221c79fb110ac88dc01c808f973006507"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-23fa85be-721f-4260-b0be-5981b69fa68e.png",
+              "sha256": "c3d7916139e3cedbd8792ce360811d539e02bf9ea391c7e82019ddcbf14278cf"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1034-camera-r2.png",
+              "sha256": "c3d7916139e3cedbd8792ce360811d539e02bf9ea391c7e82019ddcbf14278cf"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1034-camera-r2.json",
+              "sha256": "d0174d64090c13f2b3103b4a7b7c9685b4e678c734749267f4da7a2b183f56f9"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1034-camera-r2.json",
+              "sha256": "99b8f6a317330e4b972ca1a2c35a0c15d9757544444f7ce1447cb9801b10e6df"
+            }
+          },
+          {
+            "group_id": "NG-TR1035",
+            "version": "camera-r2",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1035-camera-r2.json",
+              "sha256": "9a2871b8762f55411f4768e064c80b17206828fac9e6c8fbc0652aece902ef26"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-ead296fe-a6a2-4f41-94b1-f7c0a2258a8e.png",
+              "sha256": "641375904d559e96cc866497515d5d9ee025ab6c1e85237a086cc9721a1dd541"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1035-camera-r2.png",
+              "sha256": "641375904d559e96cc866497515d5d9ee025ab6c1e85237a086cc9721a1dd541"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1035-camera-r2.json",
+              "sha256": "9cf80e6d1140341420cbb6fd4c0ee8099b739ac80db4eb8fe65ab3444ca63102"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1035-camera-r2.json",
+              "sha256": "ca9caaeaa599f650d339c3a9d42162d0dbb7e1f0f175667d62a4e0f0afbee98c"
+            }
+          },
+          {
+            "group_id": "NG-TR1044",
+            "version": "detail-r2",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1044-detail-r2.json",
+              "sha256": "793c6d6b5b1f8d32fbbcc008f5bc8ccc2dd59b5b589bfde4a40fcb45d149bd20"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-93d2b059-0627-4d48-912c-a85b216f59f7.png",
+              "sha256": "c5adfc30641af8671cc8f6356e396641616834c9c80293c1002cc3c3eb792688"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1044-detail-r2.png",
+              "sha256": "c5adfc30641af8671cc8f6356e396641616834c9c80293c1002cc3c3eb792688"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1044-detail-r2.json",
+              "sha256": "296445620016c818187737753bee7de6072bad196b922d234a3531bb18ee191a"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1044-detail-r2.json",
+              "sha256": "e0997877e59204d6edb2f74f0e80e812183a2f0b39559e786c812f2379d92399"
+            }
+          },
+          {
+            "group_id": "NG-TR1036",
+            "version": "camera-r2",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1036-camera-r2.json",
+              "sha256": "70bf0946bc9757b54bb0e2c767ff0b5d35b664515cb69728f572d828503762fb"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-fa49403f-d0d7-4c66-9963-50591918ded5.png",
+              "sha256": "781661e6478c4dd8a0d90b2418c274fbb24f5b39d5cf8fa5c573a3336cb125f7"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1036-camera-r2.png",
+              "sha256": "781661e6478c4dd8a0d90b2418c274fbb24f5b39d5cf8fa5c573a3336cb125f7"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1036-camera-r2.json",
+              "sha256": "8aed71aeb733180634e93e00f09d77a84d7a68b0aff3342695a22db8bbe30d2c"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1036-camera-r2.json",
+              "sha256": "2523269e60d5535a0c6c56c9a8cc121a76d6e910d4c280e2de664c36db50d8a6"
+            }
+          },
+          {
+            "group_id": "NG-TR1031",
+            "version": "camera-r3",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1031-camera-r3.json",
+              "sha256": "a8d2d51beac7ce7fd96cc8ed3812a920150d4e9c51bddd1cecfd239683240bfa"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-4b420154-6cea-4ebc-83a3-c2e0cf1e1a6c.png",
+              "sha256": "aec80f3f8075f5baec919c0ad09e096fcb133572ffe0092201685c794bebe389"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1031-camera-r3.png",
+              "sha256": "aec80f3f8075f5baec919c0ad09e096fcb133572ffe0092201685c794bebe389"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1031-camera-r3.json",
+              "sha256": "3626021b6b99297effb8db80bf136c9a8cbc7b2e89eee50444f5814f3d0776c5"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1031-camera-r3.json",
+              "sha256": "15852ff9df0ae4af5d178f0d23630e148992e3ba554bd2bd0b4a2b48c532fb4e"
+            }
+          },
+          {
+            "group_id": "NG-TR1014",
+            "version": "equipment-r2",
+            "actual_calls": 1,
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1014-equipment-r2.json",
+              "sha256": "df76c242bc739ad69d1e155686aa5932d7310c2ba69ce3a23f35510c09cfad00"
+            },
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-85ccce1d-5566-4ee3-b50e-ec7076d4559b.png",
+              "sha256": "ef19b498b2ced582775dff9c0f1df917fd91d26f041616a54410f58415e58f88"
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1014-equipment-r2.png",
+              "sha256": "ef19b498b2ced582775dff9c0f1df917fd91d26f041616a54410f58415e58f88"
+            },
+            "producer_QA": {
+              "path": "TASK/generation/producer-QA/NG-TR1014-equipment-r2.json",
+              "sha256": "6302b80744f7a0e225d6f84b255d6b69b700da98a38113217ed6c06e4d7fed84"
+            },
+            "independent_QA": {
+              "path": "TASK/generation/independent-QA/NG-TR1014-equipment-r2.json",
+              "sha256": "3619c1f342f88d83af1e61a6c79ea063e3d6eeb60c7958a0cb7334b7f4fc5628"
+            }
+          }
+        ],
+        "supersedes_wording_only": {
+          "path": "TASK/source-research/producer-STOP-final47.json",
+          "sha256": "2a211378e4eb5a3ee7e1e3151b0e9015e587c5782962c79d8194b348b74943c3",
+          "correction": "28 total includes the2control1002 attempts; no count or receipt pins changed."
+        }
+      }
+    }
+  ],
+  "independent_reviewer_generation_calls": 0,
+  "inventory_zero_unreceipted_seals": [],
+  "inventory_zero_unreceipted_masters": []
+}

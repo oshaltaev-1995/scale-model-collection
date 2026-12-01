@@ -1,0 +1,1770 @@
+{
+  "schema": "NG_TEXT_SOURCE_FACTS39_SUPPLEMENTAL_V1",
+  "source_map": {
+    "path": "TASK/source-research/source-map39.json",
+    "original_sha256": "8020e8f0edccd39b08a52db4fdf3ffd0a958c493e7ac31d3b41ea61f92d4cc7f"
+  },
+  "authority_note": "Current explicit user permission allows selected third-party photographs as factual generator inputs; historical source indices remain unchanged. No production upload asset rights are claimed.",
+  "source_records": [
+    {
+      "candidate_id": "NG-TR1002",
+      "actual_item_id": "62eae4d4-9d3d-49af-8e14-1eda7dc752f2",
+      "display_name_ru": "АЦ-30 (ГАЗ-53), пожарная автоцистерна «18 Кологрив»",
+      "prototype_model": "AC-30 (GAZ-53)",
+      "individual_product_url": "https://ritmonexx.ru/product/nashi-gruzoviki-2-pozharnaya-cisterna-ac-30-53-40897",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/nashi-gruzoviki-2-pozharnaya-cisterna-ac-30-53-40897.jpg?9bdde16ad3d0a9b48f1d2f41573d548c",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1002-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1002-PHOTO01.jpg",
+          "sha256": "3f86e072df3376a46d4a7a4be988e483e3a65928da0ad403ba6d2fa9ded674f9",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Круглые фары по краям вертикальной решётки; два синих маяка на крыше.",
+        "На передней двери белая маркировка «18 КОЛОГРИВ»."
+      ],
+      "geometry_concerns_ru": [
+        "Сохранить удлинённую двухрядную кабину; обычная короткая кабина ГАЗ-53 не соответствует источнику."
+      ],
+      "cab_observation_ru": "Капотная кабина ГАЗ-53 с удлинённым двухрядным пассажирским отсеком и двумя боковыми дверями.",
+      "body_chassis_observation_ru": "Двухосная пожарная цистерна с закрытыми боковыми отсеками и длинными трубами/лестницами на крыше.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1003",
+      "actual_item_id": "ccb74551-934d-4258-9f6c-149a3c181aad",
+      "display_name_ru": "ЗИЛ-ММЗ-555, самосвал с поздней облицовкой",
+      "prototype_model": "ZIL-MMZ-555",
+      "individual_product_url": "https://ritmonexx.ru/product/nashi-gruzoviki-3-samosval-zil-mmz-555-pozdnyaya-oblicovka-41251",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/nashi-gruzoviki-3-samosval-zil-mmz-555-pozdnyaya-oblicovka-41251.jpg?f8028215f5a7afe00a6bb254ed6a6826",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1003-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1003-PHOTO01.jpg",
+          "sha256": "746e7f79f90f1ffb01ecb28823fa94580b26ffb745ca76f5f490d6c6c0c2dc04",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Бирюзовая кабина; серый самосвальный кузов.",
+        "Кузов открыт сверху и установлен горизонтально, без груза."
+      ],
+      "geometry_concerns_ru": [
+        "Короткий выгнутый самосвальный кузов и поздняя облицовка должны сохраниться; не заменять прямоугольной длинной платформой."
+      ],
+      "cab_observation_ru": "Округлая капотная кабина ЗИЛ-130; поздняя белая облицовка с горизонтальными щелями и круглыми фарами.",
+      "body_chassis_observation_ru": "Короткий двухосный самосвал с серым кузовом: плавно выгнутые борта, высокий передний щит над крышей кабины.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1004",
+      "actual_item_id": "b9855aa2-1cdd-4d1f-b524-495ec971b626",
+      "display_name_ru": "ГАЗ-3307, хлебный фургон",
+      "prototype_model": "GAZ-3307",
+      "individual_product_url": "https://ritmonexx.ru/product/nashi-gruzoviki-4-furgon-dlya-perevozki-hleba-3307-41448",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/nashi-gruzoviki-4-furgon-dlya-perevozki-hleba-3307-41448.jpg?ebfb92518c78c9abb16bf766151360dd",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1004-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1004-PHOTO01.jpg",
+          "sha256": "b6502849f1e506e7748a297358d90ec5fa9e3bbdd4829b5cebb56cd556351ccc",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Голубая кабина; надпись «ХЛЕБ» и силуэт хлеба на боковине.",
+        "Высокий фургон заметно выше кабины; под ним видна чёрная боковая защита."
+      ],
+      "geometry_concerns_ru": [],
+      "cab_observation_ru": "Прямоугольная капотная кабина ГАЗ-3307; крупная вертикальная прямоугольная решётка, круглые фары в крыльях.",
+      "body_chassis_observation_ru": "Двухосный высокий белый прямоугольный хлебный фургон; видны вертикальные разъёмы боковых дверей.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1005",
+      "actual_item_id": "02d22913-46eb-4573-94dd-5ec66ca74cc4",
+      "display_name_ru": "ПНС-110 (ЗИЛ-131), пожарная насосная станция «17 Тверь»",
+      "prototype_model": "PNS-110 (ZIL-131)",
+      "individual_product_url": "https://ritmonexx.ru/product/nashi-gruzoviki-5-pns-110-zil-131-41773",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/nashi-gruzoviki-5-pns-110-zil-131-41773.jpg?07f92ecbd9bc06a9021087fee576a176",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1005-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1005-PHOTO01.jpg",
+          "sha256": "621e22ec0fb3a1a69f420b8ea7550ee174130564a7bc756206b839ccba644372",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "На двери «17 ТВЕРЬ»; передний бампер белый, диски колёс красные.",
+        "На боковине верхней установки видны вентиляционные жалюзи и длинная горизонтальная металлическая труба."
+      ],
+      "geometry_concerns_ru": [
+        "Насосная станция имеет отдельный высокий прямоугольный агрегат над нижними отсеками; не превращать её в гладкий фургон УМП-350."
+      ],
+      "cab_observation_ru": "Короткая капотная кабина ЗИЛ-131 с разделённым лобовым стеклом, решёткой фар и белой дверью.",
+      "body_chassis_observation_ru": "Трёхосное шасси; длинный низкий пожарный кузов с высоким прямоугольным насосным оборудованием сверху.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1006",
+      "actual_item_id": "2ea97a26-06e9-4d09-827d-fe4dee0e2858",
+      "display_name_ru": "ЛУМЗ-890Б (ЗИЛ-130), рефрижератор",
+      "prototype_model": "LuMZ-890B (ZIL-130)",
+      "individual_product_url": "https://ritmonexx.ru/product/nashi-gruzoviki-6-refrizherator-lumz-890b-130-66646",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/nashi-gruzoviki-6-refrizherator-lumz-890b-130-66646.jpg?d8582ad9f2da12d0e442f38fa79ae147",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1006-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1006-PHOTO01.jpg",
+          "sha256": "78ee0b56d4da1fff06ccdd9c81c18ce1396edfb78eb50fb35da928ca7841b178",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "На передней стенке над кабиной видна прямоугольная решётка холодильной установки.",
+        "На боковине есть высокая узкая вентиляционная дверь/секция и белая горизонтальная полоса внизу."
+      ],
+      "geometry_concerns_ru": [
+        "Кузов ЛУМЗ имеет скруглённый верх и сложный передний холодильный отсек; прямоугольный универсальный рефрижератор ЗИЛ-4331 не соответствует."
+      ],
+      "cab_observation_ru": "Округлая короткая капотная кабина ЗИЛ-130 с белой поздней облицовкой и круглыми фарами.",
+      "body_chassis_observation_ru": "Двухосный синий холодильный кузов ЛУМЗ с округлёнными верхними углами; передний холодильный отсек выступает над кабиной.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1009",
+      "actual_item_id": "e7da0fe9-8c3f-4af1-8c3d-5672163ee7f1",
+      "display_name_ru": "АГВТ-200, пожарный автомобиль газоводяного тушения",
+      "prototype_model": "AGVT-200 (MAZ-200)",
+      "individual_product_url": "https://ritmonexx.ru/product/nashi-gruzoviki-9-pozharnyy-avtomobil-agvt-200-66916",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/nashi-gruzoviki-9-pozharnyy-avtomobil-agvt-200-66916.jpg?3ae46bf5911e147e134bb0f9c85413de",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1009-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1009-PHOTO01.jpg",
+          "sha256": "59a32eba22f21393691d19b7273afb122c6f91abbb1b32a82e6a733944aab26b",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "У турбины сложная круглая часть сразу за кабиной и длинный ребристый сужающийся кожух, направленный к корме.",
+        "Кабина и нижние боковые отсеки красные; серебристый агрегат держится на отдельной опоре."
+      ],
+      "geometry_concerns_ru": [
+        "Главная форма — одна крупная горизонтальная газотурбинная установка; не подменять обычной цистерной, лестницей или ракетной установкой.",
+        "Направление агрегата подтверждено фото: сложная входная/моторная часть спереди за кабиной, длинный сужающийся кожух уходит назад."
+      ],
+      "cab_observation_ru": "Старая угловатая капотная кабина с двумя прямыми половинами лобового стекла; узкая высокая вертикальная решётка, отдельные круглые фары.",
+      "body_chassis_observation_ru": "Двухосная пожарная машина с длинной низкой платформой и крупным серебристым газотурбинным агрегатом сверху.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1010",
+      "actual_item_id": "202b647a-3302-425e-a459-e4ad50366f95",
+      "display_name_ru": "ЗИС-150, бортовой грузовик",
+      "prototype_model": "ZIS-150",
+      "individual_product_url": "https://unomag.ru/tr1010-zis-150-bortovoy-bezhevyy-korichnevyy",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://unomag.ru/image/cache/data/products/wm/0c0/10f/1a0/0c010f1a01322fadf41d85a4f5c6fca0-1020x765.jpg",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1010-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1010-PHOTO01.jpg",
+          "sha256": "c515551fe1a2ac5fee14334afcac109d1a7b34cd7c78638da296f6dbd3583827",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Кабина жёлтая; бампер и ходовая чёрные.",
+        "На бортах несколько горизонтальных досок/панелей и вертикальные стойки; тента нет."
+      ],
+      "geometry_concerns_ru": [],
+      "cab_observation_ru": "Округлая капотная кабина ЗИС-150; разделённое лобовое стекло, горизонтальные планки узкой решётки, отдельные круглые фары на крыльях.",
+      "body_chassis_observation_ru": "Двухосный бортовой грузовик с открытой прямоугольной платформой и невысокими бордовыми бортами.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1011",
+      "actual_item_id": "4bff744f-badd-4edc-ab80-6e9f6a56b8a8",
+      "display_name_ru": "УМП-350 (ЗИЛ-131), моторный подогреватель «83 Москва»",
+      "prototype_model": "UMP-350 (ZIL-131)",
+      "individual_product_url": "https://ritmonexx.ru/product/ump-350-131-pozharnyy-67324",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/ump-350-131-pozharnyy-67324.jpg?331dc626a0d3cd8c479fa30f3914720b",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1011-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1011-PHOTO01.jpg",
+          "sha256": "9b30ca08f2443be1db592b9ffa43e053f295a5aa347f23eb1527e6ff03f099cf",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Белая горизонтальная полоса проходит вдоль боковины агрегата.",
+        "Между кабиной и агрегатом видны отдельные прямоугольные ящики; верхний агрегат выше кабины."
+      ],
+      "geometry_concerns_ru": [
+        "Гладкий высокий кузов подогревателя и его скошенный верх отличают УМП-350 от низкой насосной станции ПНС-110."
+      ],
+      "cab_observation_ru": "Короткая капотная кабина ЗИЛ-131; белая дверь с «83 МОСКВА», красные капот и крыша.",
+      "body_chassis_observation_ru": "Трёхосный моторный подогреватель: высокий закрытый прямоугольный красный агрегат со скошенными верхними гранями на заднем шасси.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1012",
+      "actual_item_id": "1e4115d1-2697-43e0-9103-e98a1dd1c6a1",
+      "display_name_ru": "КрАЗ-258Б1, седельный тягач",
+      "prototype_model": "KrAZ-258B1",
+      "individual_product_url": "https://ritmonexx.ru/product/sedelnyy-tyagach-kraz-258b1-67325",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/sedelnyy-tyagach-kraz-258b1-67325.jpg?6499ab5405f87fe8ab6ced4f1e22b467",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1012-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1012-PHOTO01.jpg",
+          "sha256": "782356c5c941871b67390b0352052a52d4e44654009fbf4c95bf5d685a7c5b7a",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Кабина охристо-жёлтая, рама и бак тёмные.",
+        "Высокая узкая решётка радиатора с защитными вертикальными прутьями; задняя тележка состоит из двух осей."
+      ],
+      "geometry_concerns_ru": [
+        "Оставить открытое седельное шасси; не добавлять бортовой кузов КрАЗ-257Б1."
+      ],
+      "cab_observation_ru": "Высокая угловатая капотная кабина КрАЗ с раздельным лобовым стеклом, длинным капотом и вертикальными жалюзи сбоку.",
+      "body_chassis_observation_ru": "Трёхосный седельный тягач без прицепа и грузового кузова; открытая рама и седло над задней тележкой.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1013",
+      "actual_item_id": "9b2f8886-1170-49b2-a6d2-eaf10375abe1",
+      "display_name_ru": "ЯАЗ-200, бортовой грузовик",
+      "prototype_model": "YaAZ-200",
+      "individual_product_url": "https://ritmonexx.ru/product/yaaz-200-bortovoy-67326",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/yaaz-200-bortovoy-67326.jpg?8a1cd97206fb5240198bf26ec490d22c",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1013-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1013-PHOTO01.jpg",
+          "sha256": "39eb5e4b56e5f319333e6fe0e579b1ac943e5a7d053cf0be0e8fd0e55134b842",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Кабина жёлтая; отдельные круглые фары на крыльях.",
+        "На передней кромке капота видна маленькая фигурка/эмблема; на боковине капота горизонтальные щели."
+      ],
+      "geometry_concerns_ru": [],
+      "cab_observation_ru": "Угловатая капотная кабина ЯАЗ-200 с вертикальной обшивкой дверей, узким радиатором и раздельным лобовым стеклом.",
+      "body_chassis_observation_ru": "Двухосный бортовой грузовик с длинной открытой серой платформой и невысокими сплошными бортами.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1014",
+      "actual_item_id": "1183a99d-184e-4eed-a71f-7a4f4b3438a3",
+      "display_name_ru": "НАМИ-012, паровой грузовой автомобиль",
+      "prototype_model": "NAMI-012",
+      "individual_product_url": "https://ritmonexx.ru/product/parovoy-gruzovoy-avtomobil-nami-012-67327",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/parovoy-gruzovoy-avtomobil-nami-012-67327.jpg?4d73762daa328c93c7660f8fa7bb088c",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1014-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1014-PHOTO01.jpg",
+          "sha256": "48eb6cc7f2e91914b29c82f9ef706fa7c0a1f8ef557f4836e4ebb79bd5e2b259",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "За водительской дверью находится крупная вентиляционная секция и панель с диагональными рёбрами; на крыше маленький тёмный выход.",
+        "Вся машина тёмно-зелёная; спереди серебристая вертикальная полоса и красная небольшая табличка."
+      ],
+      "geometry_concerns_ru": [
+        "Уникальная длинная бескапотная кабина с машинным отсеком; не добавлять обычный капот ЯАЗ/ЗИС.",
+        "Грузовая платформа начинается существенно позади водительской двери; не укорачивать машинный блок ради обычных пропорций."
+      ],
+      "cab_observation_ru": "Бескапотная плосконосая высокая кабина НАМИ-012: два наклонных передних стекла и круглая фара с каждой стороны передка.",
+      "body_chassis_observation_ru": "Двухосный паровой грузовой автомобиль с очень длинным кабинным/машинным блоком перед открытой бортовой платформой.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1015",
+      "actual_item_id": "f2835cc1-c98e-4e7c-8fc0-6221a5f40823",
+      "display_name_ru": "ГАЗ-3309, бортовой грузовик с тентом",
+      "prototype_model": "GAZ-3309",
+      "individual_product_url": "https://mm93.ru/avto-gruzovie-otechestvennie/gaz_gr/gorkij-3309-bortovoj-s-tentom-hakiseryj-143.html",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://mm93.ru/image/cache/data/products/13502-600x400.jpg",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1015-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1015-PHOTO01.jpg",
+          "sha256": "da1e1247efb1437b35cda7e910e5f9685fbf28271d892efbc0bcd41a4d84a163",
+          "dimensions": [
+            600,
+            400
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Кабина тёмно-оливковая; боковина тента имеет выраженные вертикальные складки.",
+        "Тент выше крыши кабины и спускается до верхнего края бортов."
+      ],
+      "geometry_concerns_ru": [
+        "Сохранить двухосную дорожную посадку ГАЗ-3309; не подменять приподнятым внедорожным ГАЗ-3308.",
+        "Сохранённое основное фото 600×400; пригодно для общей формы, мелкие детали не домысливать."
+      ],
+      "cab_observation_ru": "Прямоугольная капотная кабина ГАЗ-3309 с большой прямоугольной вертикальной решёткой и круглыми фарами.",
+      "body_chassis_observation_ru": "Двухосный бортовой грузовик со светлыми бортами и высоким светло-голубым тентом.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1016",
+      "actual_item_id": "75844466-6a03-4c77-9d8e-f566e0126015",
+      "display_name_ru": "АЦ-8-200, топливная автоцистерна «Огнеопасно»",
+      "prototype_model": "AC-8-200",
+      "individual_product_url": "https://ritmonexx.ru/product/avtocisterna-ac-8-200-68186",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/avtocisterna-ac-8-200-68186.jpg?10be562b4bc3cc51ee46d83faacbe9c3",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1016-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1016-PHOTO01.jpg",
+          "sha256": "a4f03d260b65c3f1a4a84aa3a091d9c3603570c7429b1b8c2ee3218dc95f037f",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "На левой боковине цистерны лестница поднимается к горловине.",
+        "Оливковая окраска; белая надпись «ОГНЕОПАСНО»; между кабиной и цистерной вертикально стоит запасное колесо."
+      ],
+      "geometry_concerns_ru": [
+        "Не добавлять третью ось и не превращать топливную цистерну в пожарный кузов с боковыми шкафами."
+      ],
+      "cab_observation_ru": "Угловатая капотная кабина с длинным капотом, вертикальной решёткой, отдельными круглыми фарами и раздельным лобовым стеклом.",
+      "body_chassis_observation_ru": "Двухосная топливная цистерна: длинный горизонтальный цилиндр с округлённым задним торцом и одним высоким горловинным блоком.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1017",
+      "actual_item_id": "12702238-81c0-4a26-af34-c25e148d2aaf",
+      "display_name_ru": "АС-161 (ЗИЛ-130), специальный аэродромный автомобиль",
+      "prototype_model": "AS-161 (ZIL-130)",
+      "individual_product_url": "https://ritmonexx.ru/product/avtomobil-specialnyy-as-161-130-68187",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/avtomobil-specialnyy-as-161-130-68187.jpg?c747761e2ff32f2846df0280e7092aad",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1017-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1017-PHOTO01.jpg",
+          "sha256": "2acf9bc432d1676fb51228a9662b8e5476eb4eb0f06ed4ba5761ca26379b9088",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "На боковине оборудования синяя надпись «АЭРОПОРТ».",
+        "Оливковая кабина, красно-белый полосатый бампер; задний кожух имеет простой плоский верх и крупную арку колеса."
+      ],
+      "geometry_concerns_ru": [
+        "Сохранить низкий цельный жёлтый аппаратный кузов без окон и без выступающей турбины/цистерны."
+      ],
+      "cab_observation_ru": "Округлая капотная кабина ЗИЛ-130 с тёмной поздней облицовкой; на двери номер73.",
+      "body_chassis_observation_ru": "Двухосный аэродромный автомобиль с длинным жёлтым прямоугольным оборудованием вместо бортовой платформы.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1018",
+      "actual_item_id": "49ea7774-b6af-4c43-8db5-80e153a4643b",
+      "display_name_ru": "АЦПТ-2,2 (УралЗИС-355М), автоцистерна «Цемент»",
+      "prototype_model": "ACPT-2.2 (UralZIS-355M)",
+      "individual_product_url": "https://ritmonexx.ru/product/avtocisterna-acpt-22-355m-68188",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/avtocisterna-acpt-22-355m-68188.jpg?7790ffeb85f6abbc6cbb7c49f39c3d00",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1018-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1018-PHOTO01.jpg",
+          "sha256": "ba82753c10e17b29e7ff3accec8d25b9138473d8c17dbff6cbe877c5a231f175",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Кабина ярко-голубая; на цистерне белая надпись «ЦЕМЕНТ».",
+        "Серая боковая площадка проходит вдоль цистерны; на ходовой чёрный бак под кабиной/кузовом."
+      ],
+      "geometry_concerns_ru": [
+        "Сохранить два верхних люка и узкую кабину УралЗИС; обычный молоковоз на ГАЗ-3307 не соответствует."
+      ],
+      "cab_observation_ru": "Округлая капотная кабина УралЗИС-355М; узкая вертикальная решётка, круглые фары в крыльях и разделённое лобовое стекло.",
+      "body_chassis_observation_ru": "Двухосная серая горизонтальная цилиндрическая цистерна, два больших верхних люка и длинное боковое ограждение.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1020",
+      "actual_item_id": "462d165c-b2a6-4623-a6fc-e63a189e44cf",
+      "display_name_ru": "ЗИЛ-131 с вахтовым кузовом 32104",
+      "prototype_model": "32104 (ZIL-131)",
+      "individual_product_url": "https://ritmonexx.ru/product/vahtovyy-avtobus-32104-zil-131-68190",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/vahtovyy-avtobus-32104-zil-131-68190.jpg?1d02aa1166c2f19ac9fbe898433e37cd",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1020-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1020-PHOTO01.jpg",
+          "sha256": "12d00e32d491f34504eb82482bc15bea16c84a7bdc9c16c2d79307a6f7fb71cc",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "На видимой боковине четыре крупные оконные секции; внутри видны спинки сидений.",
+        "На боковине «ВАХТА» и белая полоса со ступенькой; передняя стенка кузова имеет маленькое окно над кабиной."
+      ],
+      "geometry_concerns_ru": [
+        "Пассажирский кузов имеет крупное остекление и прямую крышу; не заменять глухим КУНГ или кузовом Урал-4322."
+      ],
+      "cab_observation_ru": "Короткая капотная кабина ЗИЛ-131 с защитными решётками фар, тёмно-оливковая.",
+      "body_chassis_observation_ru": "Трёхосное шасси с высоким отдельным пассажирским вахтовым кузовом 32104, прямоугольным и зелёным.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1021",
+      "actual_item_id": "b8266638-544c-4b47-8a68-6e783e958812",
+      "display_name_ru": "ГАЗ-3308 «Садко», бортовой грузовик с тентом",
+      "prototype_model": "GAZ-3308",
+      "individual_product_url": "https://ritmonexx.ru/product/3308-69107",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/3308-69107.jpg?6e56d9afc6e34eb4b7167daf9a018916",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1021-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1021-PHOTO01.jpg",
+          "sha256": "ba6368c553f851f997f7e0bda382be95f9deab313097fce42efd0383cf0350a7",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Крупные шины с глубоким рисунком, заметный просвет под передним мостом.",
+        "На передней части тента рядом с кабиной маленькая жёлтая табличка «ЛЮДИ»."
+      ],
+      "geometry_concerns_ru": [
+        "Не подменять дорожным ГАЗ-3309: сохранить высокий передний мост, просвет и внедорожные колёса."
+      ],
+      "cab_observation_ru": "Капотная кабина ГАЗ-3308 с прямоугольной вертикальной решёткой; высокая внедорожная посадка.",
+      "body_chassis_observation_ru": "Двухосный бортовой грузовик с коричневым высоким тентом и оливковыми бортами.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1022",
+      "actual_item_id": "749341a2-fd3d-4b9e-a119-c116a86d05d4",
+      "display_name_ru": "АЦ-30 (205), пожарная автоцистерна «21 Магнитогорск»",
+      "prototype_model": "AC-30 (205)",
+      "individual_product_url": "https://unomag.ru/tr1022-avtocisterna-ac-30-205-krasnyy",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://unomag.ru/image/cache/data/products/wm/83d/ace/a24/83dacea2413a2332adfeeb40fc70a0b2-1020x765.jpg",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1022-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1022-PHOTO01.jpg",
+          "sha256": "78672c04ccec819c6652835dc61af9e53d793ef04570b9f0cadb0dccc5dbc998",
+          "dimensions": [
+            1000,
+            750
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "На двери «21 МАГНИТОГОРСК»; белые ободы колёс и белый передний бампер.",
+        "Серебристая лестница лежит над кабиной; большие вынесенные прожекторы на передней части кабины/кузова."
+      ],
+      "geometry_concerns_ru": [
+        "Старая двухосная кабина и верхняя длинная труба обязательны; не заменять пожарной ГАЗ-53/ЗИЛ-130."
+      ],
+      "cab_observation_ru": "Угловатая капотная кабина старого типа с раздельным лобовым стеклом, узким вертикальным радиатором и отдельными круглыми фарами.",
+      "body_chassis_observation_ru": "Двухосная пожарная автоцистерна с боковыми шкафами, верхней округлой цистерной и длинной красной трубой на крыше.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1023",
+      "actual_item_id": "2841f606-0d6f-4c8f-b599-b68d0db51c47",
+      "display_name_ru": "Урал-43202, бортовой грузовик",
+      "prototype_model": "Ural-43202",
+      "individual_product_url": "https://ritmonexx.ru/product/43202-69110",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/43202-69110.jpg?6e56d9afc6e34eb4b7167daf9a018916",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1023-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1023-PHOTO01.jpg",
+          "sha256": "051d2cc2db79fc582c0a3dfd97877f37981c084c98ff88091415763dbeb292f5",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Вся машина оливковая; колёса крупные с внедорожным рисунком.",
+        "Высокий борт имеет несколько вертикальных стоек и горизонтальные штампованные/дощатые полосы."
+      ],
+      "geometry_concerns_ru": [
+        "Сплошные высокие борта и характерный капот отличаются от решётчатых надставных бортов Урал-375Д."
+      ],
+      "cab_observation_ru": "Капотная кабина Урал-43202 с раздельным лобовым стеклом, вертикальной решёткой и длинным гладким боком капота.",
+      "body_chassis_observation_ru": "Трёхосный бортовой грузовик с длинной высокой открытой платформой; борта сплошные панельные, тента нет.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1024",
+      "actual_item_id": "bd7081c8-621d-4cc9-b9e9-b89d975eb5a5",
+      "display_name_ru": "КрАЗ-257Б1, бортовой грузовик",
+      "prototype_model": "KrAZ-257B1",
+      "individual_product_url": "https://ritmonexx.ru/product/kraz-257b1-69138",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/kraz-257b1-69138.jpg?550f188cd6ee4514157d6fc7958260bb",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1024-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1024-PHOTO01.jpg",
+          "sha256": "b20f16470e1dcb431285bfd8b045c7d92ab8323b05c0e7091e0825910da118cb",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Кабина жёлто-охристая; за ней вертикально стоит запасное колесо.",
+        "Невысокие зелёные борта имеют горизонтальные панели и несколько вертикальных стоек; большой цилиндрический бак под передней частью платформы."
+      ],
+      "geometry_concerns_ru": [
+        "Это длинный бортовой грузовик, не короткая рама седельного КрАЗ-258Б1."
+      ],
+      "cab_observation_ru": "Угловатая капотная кабина КрАЗ с длинным капотом, раздельным лобовым стеклом и вертикальными щелями по бокам капота.",
+      "body_chassis_observation_ru": "Трёхосный бортовой грузовик с длинной открытой зелёной платформой, задней двухосной тележкой.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1025",
+      "actual_item_id": "96fbdd91-ea24-4954-a78d-f29a0e2b39bf",
+      "display_name_ru": "МАЗ-5551, самосвал",
+      "prototype_model": "MAZ-5551",
+      "individual_product_url": "https://ritmonexx.ru/product/maz-5551-69257",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/maz-5551-69257.jpg?bf5af68e5b2d1590e665730b65faed6b",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1025-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1025-PHOTO01.jpg",
+          "sha256": "cbc8808b5054b4e1c38de7ed0128049adbca68e1ece06ecbb59986cc961d7768",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Кабина белая; шасси и крылья тёмные.",
+        "Самосвальный кузов горизонтальный, открытый сверху, боковины с крупными горизонтальными рёбрами."
+      ],
+      "geometry_concerns_ru": [
+        "Сохранить короткую двухосную базу и высокую бескапотную кабину; не добавлять третью ось."
+      ],
+      "cab_observation_ru": "Бескапотная высокая кабина МАЗ с широким лобовым стеклом и чёрной прямоугольной нижней облицовкой.",
+      "body_chassis_observation_ru": "Короткий двухосный самосвал с оранжевым прямоугольным кузовом; высокий передний защитный щит с округлым верхом.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1026",
+      "actual_item_id": "dc2b7858-2cf8-4e96-840d-5b310a3f3bc6",
+      "display_name_ru": "ГАЗ-САЗ-35072, самосвал",
+      "prototype_model": "GAZ-SAZ-35072",
+      "individual_product_url": "https://ritmonexx.ru/product/gruzovik-35072-69313",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/gruzovik-35072-69313.jpg?50d36cdffa24e52f3bf697d7ff3706dd",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1026-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1026-PHOTO01.jpg",
+          "sha256": "8bb0237e8a0f062a9041502b2be61dad51110b50315a5caf5630c6f91765385d",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Жёлтая тонкая полоса проходит по кабине и боковине кузова.",
+        "Колёсные диски белые; кузов открыт и опущен, его боковина слегка сужается вниз."
+      ],
+      "geometry_concerns_ru": [
+        "Невысокий синий кузов и прямоугольная кабина ГАЗ-3307 отличаются от сельскохозяйственного ГАЗ-САЗ-3507 на ГАЗ-53."
+      ],
+      "cab_observation_ru": "Капотная кабина семейства ГАЗ-3307, белая; чёрная вертикальная решётка, круглые фары.",
+      "body_chassis_observation_ru": "Двухосный дорожный самосвал с синим невысоким кузовом и наклонным передним щитом.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1027",
+      "actual_item_id": "97ddc930-3854-4f01-8e8f-aba04d26e5ac",
+      "display_name_ru": "АР-2 (ЗИЛ-157К), пожарный рукавный автомобиль «Городец»",
+      "prototype_model": "AR-2 (ZIL-157K)",
+      "individual_product_url": "https://ritmonexx.ru/product/ar-2-157k-69575",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/ar-2-157k-69575.jpg?d4867afa221b42fc515f51a1ee4557cb",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1027-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1027-PHOTO01.jpg",
+          "sha256": "844b0bc2ae37af14adfa609a4598fdf77291253449d0bbcc7360c805dfcd9677",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "На двери «66 ГОРОДЕЦ»; на кузове широкая белая горизонтальная полоса.",
+        "На видимой боковине фургона два небольших квадратных окна; дополнительное маленькое окно спереди над кабиной."
+      ],
+      "geometry_concerns_ru": [
+        "Сохранить высокий рукавный фургон, небольшие окна и боковую лестницу; медицинский КУНГ с арочной крышей и другая короткая цистерна не соответствуют."
+      ],
+      "cab_observation_ru": "Округлая капотная кабина ЗИЛ-157К с узким вертикальным радиатором, защитой фар и белой дверью.",
+      "body_chassis_observation_ru": "Трёхосный пожарный рукавный автомобиль с высоким красным закрытым фургоном, округлёнными верхними углами и боковой лестницей за кабиной.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1030",
+      "actual_item_id": "b149f610-964f-4eb9-aa75-eb189efa9bd6",
+      "display_name_ru": "АЦ-30 (ГАЗ-3307), пожарная автоцистерна «276 Мищерский»",
+      "prototype_model": "AC-30 (GAZ-3307)",
+      "individual_product_url": "https://mm93.ru/avto-gruzovie-otechestvennie/gaz_gr/ac-30-gorkij-3307-pozharnyj-krasnyjbelyj-143.html",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://mm93.ru/image/cache/data/products/7256-600x400.jpg",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1030-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1030-PHOTO01.jpg",
+          "sha256": "d0908d3f3674a1992db43d9e6078b4a24b0fc7be93c3cafe4079789ee4017c6f",
+          "dimensions": [
+            600,
+            400
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "На двери номер276; по кузову идёт широкая белая полоса с «ТЕЛЕФОН01».",
+        "На крыше длинная серебристая лестница/трубы и небольшой красный лафетный ствол; один синий маяк на кабине."
+      ],
+      "geometry_concerns_ru": [
+        "Сохранить короткую однорядную кабину, отличную от удлинённой АЦ-30 на ГАЗ-53.",
+        "Сохранённое основное фото 600×400; мелкую надпись населённого пункта не реконструировать по пикселям."
+      ],
+      "cab_observation_ru": "Короткая капотная кабина ГАЗ-3307 с прямоугольной решёткой, красная с белой дверью.",
+      "body_chassis_observation_ru": "Двухосная пожарная машина с длинным красным прямоугольным цистерновым кузовом, наружной задней лестницей и оборудованием на крыше.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1031",
+      "actual_item_id": "d2d081d6-b7b8-49e9-bb80-7969542c85e8",
+      "display_name_ru": "Урал-4322, вахтовый автобус",
+      "prototype_model": "Ural-4322 crew bus",
+      "individual_product_url": "https://ritmonexx.ru/product/vahtovyy-avtobus-4322-70382",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/vahtovyy-avtobus-4322-70382.jpg?8fc5de001c9a23b16dab415648ade6c5",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1031-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1031-PHOTO01.jpg",
+          "sha256": "0dc593ef15066266c5105ac81e87b9ff45437579b4cb2f569b2c730aaedeba2d",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Кабина и кузов ярко-оранжевые, на кузове две белые горизонтальные полосы.",
+        "На передней боковой секции кузова жёлтая табличка1; задняя двухосная тележка с внедорожными шинами."
+      ],
+      "geometry_concerns_ru": [
+        "Не переносить округлую кабину обычного Урал-375/4320: здесь угловатый капот и крупная ячеистая решётка.",
+        "Сохранить пассажирский кузов с крупными окнами, а не глухой фургон."
+      ],
+      "cab_observation_ru": "Угловатая капотная кабина Урал-4322: плоские панели капота, прямоугольная решётка с крупными ячейками, разделённое лобовое стекло.",
+      "body_chassis_observation_ru": "Трёхосный вахтовый автобус с отдельным высоким пассажирским кузовом и крупными прямоугольными боковыми окнами.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1032",
+      "actual_item_id": "618263eb-fc5f-47d5-8a38-999c3606d839",
+      "display_name_ru": "ЗИЛ-4331, рефрижератор",
+      "prototype_model": "ZIL-4331 refrigerated van",
+      "individual_product_url": "https://ritmonexx.ru/product/zil-4331-70658",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/zil-4331-70658.jpg?f1a902dcc118efc9f0c6dc8cdb1e16bb",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1032-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1032-PHOTO01.jpg",
+          "sha256": "a48ef3d810887054e379133c248cde5f37c6ebe4a6e9e7bef3f0bb693bbc6865",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Кабина бирюзовая; на боковине кузова надпись «термос» и чёрно-бирюзовые диагональные полосы.",
+        "Передний холодильный блок имеет чёрную прямоугольную решётку на левом торце."
+      ],
+      "geometry_concerns_ru": [
+        "Коробчатый кузов и подвешенный передний холодильный блок отличаются от скруглённого ЛУМЗ-890Б."
+      ],
+      "cab_observation_ru": "Угловатая капотная кабина ЗИЛ-4331 с плоским носом и белой решёткой из горизонтальных прорезей.",
+      "body_chassis_observation_ru": "Двухосный высокий белый прямоугольный рефрижератор с отдельным холодильным блоком, нависающим над кабиной.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1033",
+      "actual_item_id": "bc231153-c0e7-4d17-9fc5-7cd7ddb7b51e",
+      "display_name_ru": "ЗИЛ-5301 «Бычок», бортовой грузовик",
+      "prototype_model": "ZIL-5301",
+      "individual_product_url": "https://ritmonexx.ru/product/zil-5301-71246",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/zil-5301-71246.jpg?bac47ce64e1b6eff490a8f1ddb04051b",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1033-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1033-PHOTO01.jpg",
+          "sha256": "a9007c0bb17334da0b92fb528f29ed8ea3fbf2b5dbbf69dd6318f19e0e86c5b8",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Кабина белая; чёрный массивный бампер.",
+        "За кабиной синяя дуга передней стенки платформы; на бортах две крупные секции, на задней части два выступающих петлевых крепления."
+      ],
+      "geometry_concerns_ru": [
+        "Сохранить компактную низкую кабину и короткий покатый капот Бычка; не заменять ЗИЛ-130/4331."
+      ],
+      "cab_observation_ru": "Короткая капотная кабина ЗИЛ-5301 «Бычок» с покатым коротким капотом и прямоугольными фарами.",
+      "body_chassis_observation_ru": "Двухосный небольшой бортовой грузовик с синей открытой платформой и невысокими панельными бортами.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1034",
+      "actual_item_id": "5e3a856c-f6d4-4bd6-912b-48015821f1a5",
+      "display_name_ru": "ЗИС-151, бортовой грузовик без тента",
+      "prototype_model": "ZIS-151",
+      "individual_product_url": "https://ritmonexx.ru/product/zis-151-71634",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/zis-151-71634.jpg?4af040ead942e3656d3599b7e23d1355",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1034-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1034-PHOTO01.jpg",
+          "sha256": "9f258ee213b28ed8a424ede15a1a52336291fed89c737130116c4d40fe9a181f",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Тёмно-оливковая окраска; за кабиной стоит запасное колесо.",
+        "В верхних боковых надставках видны горизонтальные планки с просветами, тента нет."
+      ],
+      "geometry_concerns_ru": [
+        "Сохранить именно ЗИС-151 и открытые надставные борта; образец «Катюша» разрешён только как стиль, его пусковую установку не переносить.",
+        "Спаренность задних шин не выводить только из этого бокового ракурса; базовое фото подтверждает три оси."
+      ],
+      "cab_observation_ru": "Округлая капотная кабина ЗИС-151 с узкой вертикальной решёткой, защитными решётками фар и раздельным лобовым стеклом.",
+      "body_chassis_observation_ru": "Трёхосный открытый бортовой грузовик со сплошной нижней частью и высокими решётчатыми надставными бортами.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1035",
+      "actual_item_id": "e5d0f275-0ad5-4649-bee1-2f5933050ca2",
+      "display_name_ru": "ПМЗ-1 (ЗИС-11), пожарный автонасос",
+      "prototype_model": "PMZ-1 (ZIS-11)",
+      "individual_product_url": "https://ritmonexx.ru/product/pmz-1-zis-11-69939",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/pmz-1-zis-11-69939.jpg?8c287ee30f4022599f43f541a93f0ac1",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1035-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1035-PHOTO01.jpg",
+          "sha256": "e799dfbe7ad0a967bf8f7095180af2bb4e8afd2b9f1fc988f671ed5f98a67366",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Крупное запасное колесо висит сбоку сразу за водительской дверью.",
+        "Над бортом лежит серебристая цилиндрическая катушка/бак; задняя красная катушка выходит за корму; белые ободки колёс."
+      ],
+      "geometry_concerns_ru": [
+        "Открытый аппаратный кузов, боковое запасное колесо и задняя катушка обязательны; не подменять закрытой цистерной ПМЗ-2.",
+        "Сохранить длинную двухосную раму и пожарные лестницы на стойках."
+      ],
+      "cab_observation_ru": "Старая капотная кабина ЗИС-11 с плоским раздельным лобовым стеклом и серебристой узкой решёткой радиатора.",
+      "body_chassis_observation_ru": "Двухосный пожарный автонасос с открытым коричневатым бортовым оборудованием, лестницами сверху и катушкой сзади.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1036",
+      "actual_item_id": "dfccf801-0f16-49f4-b9ac-2d082c72eadf",
+      "display_name_ru": "ПМЗ-2 (ЗИС-5), пожарная автоцистерна",
+      "prototype_model": "PMZ-2 (ZIS-5)",
+      "individual_product_url": "https://ritmonexx.ru/product/pmz-2-zis-5-69546",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/pmz-2-zis-5-69546.jpg?0508e59c61387cc139ae13737d0b68dd",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1036-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1036-PHOTO01.jpg",
+          "sha256": "97718e48f5976ebd26e6a72b7fd8dd58f70e58ad2d7b832597331c4672f36819",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "За кабиной видна открытая площадка со скамьёй/бортом; на корме красная наружная катушка.",
+        "Нет большого бокового запасного колеса на водительской двери; колёса чёрные."
+      ],
+      "geometry_concerns_ru": [
+        "Красная отдельная цистерна и открытая площадка отличают ПМЗ-2 от коричневого открытого автонасоса ПМЗ-1.",
+        "Задняя катушка выступает за кузов; не обрезать её и не подменять запасным колесом."
+      ],
+      "cab_observation_ru": "Старая капотная кабина ЗИС-5 с плоским раздельным лобовым стеклом, узким вертикальным радиатором и чёрными крыльями.",
+      "body_chassis_observation_ru": "Двухосная пожарная автоцистерна: отдельная красная округлая цистерна и боковые ящики за открытой площадкой, лестницы/трубы на верхних стойках.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1037",
+      "actual_item_id": "55ae2950-a068-47d1-86fd-38861dcf7ed3",
+      "display_name_ru": "ЗИЛ-138, газобаллонный бортовой грузовик",
+      "prototype_model": "ZIL-138",
+      "individual_product_url": "https://ritmonexx.ru/product/zil-138-71957",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/zil-138-71957.jpg?2c60e8a98c50430e67ce33ddd4aeba64",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1037-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1037-PHOTO01.jpg",
+          "sha256": "943ccc70259a590b97ae55d618f9f1ed78afaa5b9af28bc7600a3a076f962064",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Кабина красная, платформа синяя, диски колёс белые.",
+        "Газовый баллон размещён вдоль видимой боковины между кабиной и задним колесом."
+      ],
+      "geometry_concerns_ru": [
+        "Не потерять крупный боковой газовый баллон — это конструктивное отличие от обычного бортового ЗИЛ-130."
+      ],
+      "cab_observation_ru": "Округлая капотная кабина ЗИЛ-138 семейства ЗИЛ-130 с белой поздней облицовкой и круглыми фарами.",
+      "body_chassis_observation_ru": "Двухосный открытый бортовой грузовик; под передней частью синей платформы виден крупный красный горизонтальный газовый баллон.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1038",
+      "actual_item_id": "53b00a67-6b4a-4f19-a6e0-b018937eb8f8",
+      "display_name_ru": "ГАЗ-66, бортовой грузовик с эмблемой ВДВ",
+      "prototype_model": "GAZ-66",
+      "individual_product_url": "https://ritmonexx.ru/product/gorkiy-66-4h4-72069",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/gorkiy-66-4h4-72069.jpg?cf7adfce2c1a4eeaca322e06f6035a33",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1038-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1038-PHOTO01.jpg",
+          "sha256": "c2f87e2f2821f982771305408ba1aac77c033faff43cdb87760b3bd884b08dba",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Оливковая окраска, на двери белая эмблема ВДВ.",
+        "Крупные внедорожные колёса; верхние надставки кузова с заметными просветами, тента нет."
+      ],
+      "geometry_concerns_ru": [
+        "Сохранить бескапотную компоновку и открытый высокий решётчатый кузов; не добавлять тент."
+      ],
+      "cab_observation_ru": "Бескапотная высокая кабина ГАЗ-66 с плоским передком, двумя лобовыми стёклами и вертикальной решёткой.",
+      "body_chassis_observation_ru": "Двухосный внедорожный открытый бортовой грузовик с высокими решётчатыми надставными бортами.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1039",
+      "actual_item_id": "24cf4ca7-a556-4183-9f3e-35b9a1cf3dc2",
+      "display_name_ru": "КамАЗ-54112, седельный тягач",
+      "prototype_model": "KamAZ-54112",
+      "individual_product_url": "https://ritmonexx.ru/product/kamaz-54112-72277",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/kamaz-54112-72277.jpg?cba1332aa43568eee96c5f1edc301540",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1039-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1039-PHOTO01.jpg",
+          "sha256": "5cbaa56632e14e522025e4a4ba5191646dfbaf7595d390b8092fea3b9adc60e2",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Кабина бирюзовая, передняя нижняя решётка белая.",
+        "Большой серебристый прямоугольный топливный бак под боковиной рамы; длинный открытый задний участок шасси."
+      ],
+      "geometry_concerns_ru": [
+        "Сохранить удлинённую спальную кабину и три оси; не превращать в короткокабинный бортовой КамАЗ-5320."
+      ],
+      "cab_observation_ru": "Бескапотная кабина КамАЗ с задним спальным удлинением и высоким чёрным воздухозаборником за крышей.",
+      "body_chassis_observation_ru": "Трёхосный седельный тягач без прицепа; открытое седло над задней двухосной тележкой.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1040",
+      "actual_item_id": "c834a3cf-2a16-45e8-9706-f303f6a44ed8",
+      "display_name_ru": "ЗИЛ-157, фургон КУНГ-1М с медицинскими обозначениями",
+      "prototype_model": "ZIL-157 with KUNG-1M body",
+      "individual_product_url": "https://ritmonexx.ru/product/zil-157-kung-1m-72631",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/zil-157-kung-1m-72631.jpg?107cb19c49cc56eeb8d61d07454e7e6d",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1040-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1040-PHOTO01.jpg",
+          "sha256": "d30382841020141d440cb3cc27a654af0cd63df557d4ab030202f9e5eea81d3a",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Красные кресты в белых кругах на передней стенке и боковине фургона.",
+        "На видимой боковине две группы маленьких окон; передняя стенка фургона выступает значительно выше кабины."
+      ],
+      "geometry_concerns_ru": [
+        "Сохранить арочную, а не плоскую крышу КУНГ-1М и малые окна; не заменить пассажирским вахтовым кузовом."
+      ],
+      "cab_observation_ru": "Округлая капотная кабина ЗИЛ-157 с узким вертикальным радиатором и защитными решётками фар.",
+      "body_chassis_observation_ru": "Трёхосный высокий медицинский фургон КУНГ-1М с выраженно арочной крышей и небольшими горизонтальными окнами.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1041",
+      "actual_item_id": "7ab610e2-9281-4d4b-9692-943d6b2c78a1",
+      "display_name_ru": "Урал-375Д, бортовой грузовик",
+      "prototype_model": "Ural-375D",
+      "individual_product_url": "https://ritmonexx.ru/product/gruzovik-375d-72901",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/gruzovik-375d-72901.jpg?ae85fa3563bc3feb02dd2148510b2dbe",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1041-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1041-PHOTO01.jpg",
+          "sha256": "348664a984047676e22a79dd050e3f51e8ca93d1322fd26dcd449ce1d8c9e94e",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Оливковая окраска; переднее левое окно кабины открыто/выделено рамкой, круглые зеркала на длинных кронштейнах.",
+        "Крупные шины с глубоким рисунком; в верхних надставках кузова видны многочисленные горизонтальные планки с просветами."
+      ],
+      "geometry_concerns_ru": [
+        "Решётчатые верхние борта и форма капота Урал-375Д отличаются от сплошных высоких бортов Урал-43202."
+      ],
+      "cab_observation_ru": "Капотная кабина Урал-375Д с раздельным лобовым стеклом, высокой вертикальной решёткой и вентиляционными щелями сбоку капота.",
+      "body_chassis_observation_ru": "Трёхосный открытый бортовой грузовик со сплошной нижней частью и высокими решётчатыми надставками.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1042",
+      "actual_item_id": "a2b3577d-7eab-47c2-9bf5-3471df660a60",
+      "display_name_ru": "ГАЗ-САЗ-3507 (ГАЗ-53), сельскохозяйственный самосвал",
+      "prototype_model": "GAZ-SAZ-3507 (GAZ-53)",
+      "individual_product_url": "https://ritmonexx.ru/product/saz-3507-53-73083",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/saz-3507-53-73083.jpg?b023a508dfc47b9c12c6cfbce79badc9",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1042-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1042-PHOTO01.jpg",
+          "sha256": "60d8dfefca9805112111edab24862621405688688c5f25aee91cff60a10735ae",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Кабина голубая; кузов открыт и установлен горизонтально.",
+        "Кузов широкий, с прямыми боковинами и наружными запорами/петлями у переднего и заднего края."
+      ],
+      "geometry_concerns_ru": [
+        "Сохранить старую округлую кабину ГАЗ-53 и высокий прямоугольный сельскохозяйственный кузов; ГАЗ-САЗ-35072 имеет другую кабину и кузов."
+      ],
+      "cab_observation_ru": "Округлая капотная кабина ГАЗ-53 с белой облицовкой и узкими вертикальными прорезями между круглыми фарами.",
+      "body_chassis_observation_ru": "Двухосный сельскохозяйственный самосвал с высоким светло-зелёным прямоугольным кузовом и длинными горизонтальными рёбрами.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1043",
+      "actual_item_id": "dcc9738f-32db-4786-910e-5e54214b64a9",
+      "display_name_ru": "МАЗ-5432, седельный тягач со спойлером",
+      "prototype_model": "MAZ-5432",
+      "individual_product_url": "https://ritmonexx.ru/product/maz-5432-73494",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/maz-5432-73494.jpg?756ea8616f2b9aa9442242fa4576db7b",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1043-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1043-PHOTO01.jpg",
+          "sha256": "b7fbf102f72648b21c69b5f7116431981bd273620adafb4573be2aa05b0b8d5e",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Бирюзовая кабина; спойлер поднимается над крышей и откинут назад.",
+        "Под рамой крупный тёмный топливный бак; чёрная нижняя решётка и бампер с прямоугольными фарами."
+      ],
+      "geometry_concerns_ru": [
+        "Спойлер — часть целевой комплектации и должен остаться; не заменять трёхосным тягачом без спойлера."
+      ],
+      "cab_observation_ru": "Высокая бескапотная кабина МАЗ со спальным отсеком, широким лобовым стеклом, чёрным козырьком и крупным бирюзовым спойлером на крыше.",
+      "body_chassis_observation_ru": "Двухосный седельный тягач без прицепа, седло за кабиной, один задний мост.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1044",
+      "actual_item_id": "77906e9f-86eb-4642-8d32-a3a91388adac",
+      "display_name_ru": "АП-3 (ЗИЛ-130), пожарный автомобиль порошкового тушения «10 Туапсе»",
+      "prototype_model": "AP-3 (ZIL-130)",
+      "individual_product_url": "https://ritmonexx.ru/product/ap-3-130-73880",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/ap-3-130-73880.jpg?8e01e596ba22d5a802d255e1ab47e481",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1044-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1044-PHOTO01.jpg",
+          "sha256": "546c8f06e412711c35bfebdfe76cd722e9639615e9354bd205803cefae5045a1",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "На двери «10 ТУАПСЕ»; широкая белая полоса на боковых шкафах.",
+        "Ствол на высокой красной поворотной опоре расположен на крыше кабины и направлен вперёд; серебристый длинный раструб."
+      ],
+      "geometry_concerns_ru": [
+        "Не потерять высокий лафетный ствол и округлую верхнюю часть резервуара; обычная пожарная цистерна не совпадает."
+      ],
+      "cab_observation_ru": "Округлая капотная кабина ЗИЛ-130 с поздней красной облицовкой, белой дверью и двумя синими маяками на крыше.",
+      "body_chassis_observation_ru": "Двухосный пожарный автомобиль порошкового тушения: округлый резервуар над низкими боковыми шкафами и крупный лафетный ствол над кабиной.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    },
+    {
+      "candidate_id": "NG-TR1045",
+      "actual_item_id": "c98b37f3-1159-4ff3-bc22-e61a60f457b7",
+      "display_name_ru": "ПСГ-160 (ЗИЛ-130), перекачивающая станция горючего",
+      "prototype_model": "PSG-160 (ZIL-130)",
+      "individual_product_url": "https://ritmonexx.ru/product/psg-160-130-74147",
+      "prototype_production_years": null,
+      "years_basis": "Historical source snapshot has no confirmed year range; no year inference.",
+      "factual_photos": [
+        {
+          "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/psg-160-130-74147.jpg?fe9ca06e8920f114be885392ab5dbf13",
+          "original_path": "REPO/work/nashi-gruzoviki-pilot-20261128/source-facts-only/NG-TR1045-PHOTO01.native",
+          "copy_path": "TASK/source-research/photos/NG-TR1045-PHOTO01.jpg",
+          "sha256": "3e76ffdd0cd792096fa47dd17777806c90a1318069e4b50f15183356d1e6b457",
+          "dimensions": [
+            800,
+            600
+          ],
+          "detected_format": "JPEG",
+          "mode": "RGB",
+          "selected_class": "ACTUAL_MINIATURE_PHOTOGRAPH",
+          "byte_identical_verified": true,
+          "visual_full_review": "FULL_IMAGE_PERSONALLY_VIEWED_2026-12-01"
+        }
+      ],
+      "visual_facts_ru": [
+        "Кабина и борта оливковые; тент светло-серый/зеленоватый, с округлёнными верхними углами.",
+        "Шкаф закрывает переднюю часть видимой боковины кузова; в нижней части шкафа выемка/доступ к агрегату, задняя часть кузова обычная бортовая."
+      ],
+      "geometry_concerns_ru": [
+        "Обязателен большой боковой аппаратный шкаф сразу за кабиной: обычный тентованный ЗИЛ-130 не соответствует ПСГ-160.",
+        "Оборудование под тентом не видно; не домысливать внутреннюю насосную схему."
+      ],
+      "cab_observation_ru": "Округлая капотная кабина ЗИЛ-130 с тёмной поздней облицовкой и отдельным большим передним прожектором.",
+      "body_chassis_observation_ru": "Двухосная перекачивающая станция: бортовой кузов с высоким светлым тентом, но сразу за кабиной виден крупный наружный прямоугольный аппаратный шкаф.",
+      "fact_basis": "Full individual actual-miniature photograph(s) viewed locally on 2026-12-01; identity from same exact product snapshot. No neighbouring-index inference.",
+      "full_visual_review_completed": true,
+      "generation_target": true,
+      "source_role": "FACTUAL_CONFIGURATION_REFERENCE_CURRENT_USER_AUTHORIZATION",
+      "not_upload_asset": true,
+      "generation_recipe_note": "Preserve confirmed cab, axle count, body and equipment. Canonical illustration:1536×1024 PNG, opaque #F3EAD8, nose left, driver-side front three-quarter, complete vehicle, ~69% width (65–73% advisory), natural vehicle height."
+    }
+  ],
+  "supplemental_records": [
+    {
+      "source": {
+        "path": "TASK/source-research/supplemental-1036/two-upper-tubes-factual-addendum.json",
+        "original_sha256": "e5c8181fd43d2c1ab1ea41e6f8b839d8874309e4432bd9a47deecfbf06a8e67d"
+      },
+      "record": {
+        "schema": "NG_TR1036_SUPPLEMENTAL_UPPER_TUBE_COUNT_FACTUAL_ADDENDUM_V1",
+        "recorded_at_utc": "2026-12-01T17:54:21.932745+00:00",
+        "status": "NEW_SOURCE_ANGLE_RESOLVES_PREVIOUSLY_UNESTABLISHED_SECOND_TUBE",
+        "candidate_id": "NG-TR1036",
+        "source_product_url": "https://ritmonexx.ru/product/pmz-2-zis-5-69546",
+        "URL_selection_basis": "Exact URLs already observed in original per-product gallery index, not guessed adjacent product indices. Anonymous public image GETs; no cookies or authenticated access.",
+        "photos": [
+          {
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/pmz-2-zis-5-69546-2.jpg?ead3bce2b9b19b0f7e1e5479bc2bf6d5",
+            "path": "TASK/source-research/supplemental-1036/NG-TR1036-observed-gallery-PHOTO02.jpg",
+            "sha256": "3797dcc7ea33c65a63ceea679cf58b6a92c905bec794cfe2bd307eed659a6964",
+            "dimensions": [
+              800,
+              600
+            ],
+            "format": "JPEG",
+            "gallery_index_1based": 2,
+            "URL_basis": "Exact observed source gallery URL in historical per-product detail index; not guessed.",
+            "FULL_viewed": true,
+            "classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "pixel_transforms": []
+          },
+          {
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/pmz-2-zis-5-69546-4.jpg?ead3bce2b9b19b0f7e1e5479bc2bf6d5",
+            "path": "TASK/source-research/supplemental-1036/NG-TR1036-observed-gallery-PHOTO04.jpg",
+            "sha256": "ddc5eb6eef9d244fe82aab077cb3ce0fbbd7d83bc5117a57ef337bcef35dc867",
+            "dimensions": [
+              800,
+              600
+            ],
+            "format": "JPEG",
+            "gallery_index_1based": 4,
+            "URL_basis": "Exact observed source gallery URL in historical per-product detail index; not guessed.",
+            "FULL_viewed": true,
+            "classification": "ACTUAL_MINIATURE_PHOTOGRAPH",
+            "pixel_transforms": []
+          }
+        ],
+        "observation_PHOTO02": "Opposite front three-quarter actual-miniature view shows two spatially separate red capped forward tips on two parallel dark upper tubes above the wooden ladder. Both can be individually distinguished at the upper front end of the assembly.",
+        "observation_PHOTO04": "Rear three-quarter view confirms the same upper tube/wooden ladder arrangement and unchanged PMZ-2 body.",
+        "conclusion": "Two upper dark tubes are supported by new exact-item photographic evidence. The earlier warning was uncertainty from the single PH01 angle, not evidence that the miniature had only one tube. Do not remove the second solely on that earlier uncertainty.",
+        "native_being_assessed": {
+          "path": "TASK/generation/masters/NG-TR1036-frame-natural-r1.png",
+          "sha256": "9a5a835bcae7c4c184b989185c5cc4ff81a028d72e4fea2df88d568e8a6972c6",
+          "FULL_viewed": true,
+          "two_upper_tubes_count_now_supported": true
+        },
+        "earlier_producer_QA_preserved": {
+          "path": "TASK/generation/producer-QA/NG-TR1036-frame-natural-r1.json",
+          "sha256": "20a7dc613c5298a310611d584f05f3138853d062e17c55bbc4845f59d0be22a0"
+        },
+        "earlier_QA_rewrite": false,
+        "historical_source_map_rewrite": false,
+        "generation_calls_for_this_research": 0,
+        "independent_FULL_recheck_requested": true,
+        "remaining_native_issue": "Framing width0.7604 still requires ROOT individual decision or camera-only correction."
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/source-research/supplemental-1039/supplemental-photo-receipts.json",
+        "original_sha256": "90db7e4835933005ffad2a35c6b25a0a2e4dcbefc20d0dfaa66f18097c54e84d"
+      },
+      "record": {
+        "product_url": "https://ritmonexx.ru/product/kamaz-54112-72277",
+        "retrieved_at_utc": "2026-12-01T18:04:36.952241+00:00",
+        "rows": [
+          {
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/kamaz-54112-72277-2.jpg?cba1332aa43568eee96c5f1edc301540",
+            "path": "TASK/source-research/supplemental-1039/NG-TR1039-observed-gallery-PHOTO02.jpg",
+            "sha256": "71db49c604dcb0c3c67c71a28f751cbdba2754fed54c975af6367e7a6a7a6086",
+            "dimensions": [
+              800,
+              600
+            ],
+            "format": "JPEG",
+            "gallery_index_1based": 2,
+            "URL_basis": "Exact observed source gallery URL in historical per-product detail index; not guessed."
+          },
+          {
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/kamaz-54112-72277-5.jpg?cba1332aa43568eee96c5f1edc301540",
+            "path": "TASK/source-research/supplemental-1039/NG-TR1039-observed-gallery-PHOTO05.jpg",
+            "sha256": "7ba224d62a2b3c0154a6f9d14e139371a6333bfd6088325d7ad9b99aea93f32d",
+            "dimensions": [
+              800,
+              600
+            ],
+            "format": "JPEG",
+            "gallery_index_1based": 5,
+            "URL_basis": "Exact observed source gallery URL in historical per-product detail index; not guessed."
+          }
+        ],
+        "pixel_transforms": [],
+        "production_mutations": 0,
+        "generation_calls": 0
+      }
+    },
+    {
+      "source": {
+        "path": "TASK/source-research/supplemental-1039/front-panel-focused-comparison.json",
+        "original_sha256": "882faf44fd9dce084703c903040cebb3da405e53b44a619d51d3cb5fd630fcde"
+      },
+      "record": {
+        "schema": "NG_TR1039_FOCUSED_FRONT_PANEL_SOURCE_ADDENDUM_V1",
+        "source_product_url": "https://ritmonexx.ru/product/kamaz-54112-72277",
+        "actual_source": {
+          "url": "https://ritmonexx.ru/images/cache/additional/800x600/kamaz-54112-72277-2.jpg?cba1332aa43568eee96c5f1edc301540",
+          "path": "TASK/source-research/supplemental-1039/NG-TR1039-observed-gallery-PHOTO02.jpg",
+          "sha256": "71db49c604dcb0c3c67c71a28f751cbdba2754fed54c975af6367e7a6a7a6086",
+          "dimensions": [
+            800,
+            600
+          ],
+          "format": "JPEG",
+          "gallery_index_1based": 2,
+          "URL_basis": "Exact observed source gallery URL in historical per-product detail index; not guessed.",
+          "FULL_viewed": true
+        },
+        "selected_master": {
+          "path": "TASK/generation/masters/NG-TR1039-frame-natural-r1.png",
+          "sha256": "8ca96b10ab30a218eb7a4811c984def34dca0790898b19406a8c8ed1ac00f5c8",
+          "FULL_viewed": true
+        },
+        "observations": [
+          "Actual PHOTO02 shows white/light-grey round raised inserts on both sides of the white horizontal grille; functional rectangular lamps remain in the black bumper.",
+          "Selected native has the same white/light-grey circular inserts without dark lamp bezels or emitted light; surface relief/highlights are stronger in illustration.",
+          "A confident addition of separate headlamps on the white grille panel is not established by this comparison. Material/transparency cannot be conclusively measured from an800×600 product photograph."
+        ],
+        "blockers": [],
+        "automatic_blocker_set": false,
+        "limits": [
+          "PHOTO05 was retrieved from an exact observed gallery URL but is an engine close-up and supplies no front-light evidence.",
+          "This is a focused factual observation, not ROOT final acceptance or an authorization to generate/edit."
+        ],
+        "source_receipt": {
+          "path": "TASK/source-research/supplemental-1039/supplemental-photo-receipts.json",
+          "sha256": "90db7e4835933005ffad2a35c6b25a0a2e4dcbefc20d0dfaa66f18097c54e84d"
+        },
+        "generation_calls": 0,
+        "pixel_transforms": []
+      }
+    }
+  ],
+  "source_roles": {
+    "REAL_SOURCE_PHOTO_EXACT_CONFIGURATION": "Foreign actual-miniature photograph, factual geometry and equipment reference explicitly authorized for selected generation input; never uploaded as catalogue asset.",
+    "OWN_STYLE_ANCHOR_PRESENTATION_ONLY": "Own native presentation style only; identity comes from exact target photo.",
+    "OWN_EDIT_TEMPLATE_REPLACE_WHOLE_SUBJECT_KEEP_FRAME": "Own accepted canvas/framing; entire subject replacement from target actual photo.",
+    "OWN_CANDIDATE_GEOMETRY_EDIT_TARGET": "Own generated candidate, geometry corrected from actual target photo.",
+    "OWN_EDIT_TARGET_CAMERA_ONLY": "Own generated vehicle retained; bounded camera/framing adjustment only, actual photo still supplied."
+  },
+  "factory_article_or_year_inference": false
+}

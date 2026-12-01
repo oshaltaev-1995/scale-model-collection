@@ -1,0 +1,1709 @@
+{
+  "schema": "NG_TEXT_CROSS21_INDEPENDENT_FULL_V1",
+  "status": "COMPATIBILITY_REVIEW_NOT_PRODUCTION_AUTHORITY",
+  "stages": [
+    {
+      "index_source": {
+        "path": "TASK/cross-reuse-review/independent-strong11/index.json",
+        "original_sha256": "47b1fca284ed95d13328ca667b50d360093577fcc2420c6524d1043a9766cd9b"
+      },
+      "index": {
+        "schema": "NG_STRONG11_INDEPENDENT_FRESH_COMPATIBILITY_INDEX_V1",
+        "status": "COMPLETE11_BASE_VEHICLE_COMPATIBLE_PENDING_ROOT",
+        "proposal": {
+          "path": "TASK/cross-reuse-review/strong11-initial-FULL-proposals.json",
+          "sha256": "bf46cd685c4f69b6406a0e690c37f641c71c2e5c37d6b1e7bd381ab5b07e384b"
+        },
+        "reviewer": "/root/ng_sources",
+        "source_photos_individually_FULL_viewed": 11,
+        "distinct_original_natives_individually_FULL_viewed": 5,
+        "distinct_workspace_masters_individually_FULL_viewed": 5,
+        "all11_exact_UUID_ledger_links_independently_verified": true,
+        "compatible": 11,
+        "blocked": 0,
+        "generation_calls": 0,
+        "production_mutations": 0,
+        "rows": [
+          {
+            "target_uuid": "3f5b4c23-63b9-4108-a0c2-89d0c36ac322",
+            "extra_candidate_id": "AIST-C-F8E3CE25972B",
+            "NG_group_id": "NG-TR1003",
+            "compatible_whole_assembly": true,
+            "compatibility": {
+              "path": "TASK/cross-reuse-review/independent-strong11/3f5b4c23-63b9-4108-a0c2-89d0c36ac322.json",
+              "sha256": "af11eb967e3252b492e12221103d993e78e68724f47df5eaff5670ca6a038236"
+            }
+          },
+          {
+            "target_uuid": "f41dcc01-cf65-4894-a524-d4275fdfafc8",
+            "extra_candidate_id": "SSM1040",
+            "NG_group_id": "NG-TR1003",
+            "compatible_whole_assembly": true,
+            "compatibility": {
+              "path": "TASK/cross-reuse-review/independent-strong11/f41dcc01-cf65-4894-a524-d4275fdfafc8.json",
+              "sha256": "36bb4eae70cc9df38fa55ad8f54447b06e7133147b8ca1fc98cbf07a8655761e"
+            }
+          },
+          {
+            "target_uuid": "6eb463b7-ede1-4c27-8715-445550b72e50",
+            "extra_candidate_id": "SSM1019",
+            "NG_group_id": "NG-TR1006",
+            "compatible_whole_assembly": true,
+            "compatibility": {
+              "path": "TASK/cross-reuse-review/independent-strong11/6eb463b7-ede1-4c27-8715-445550b72e50.json",
+              "sha256": "24977391c96978d2fe51b232153a0db696fdd6401deda6d5d6a6817e9b683da5"
+            }
+          },
+          {
+            "target_uuid": "4c8bd042-8134-4ba3-b931-dc8a74bc37a9",
+            "extra_candidate_id": "AIST-C-91C5BCFCFB33",
+            "NG_group_id": "NG-TR1013",
+            "compatible_whole_assembly": true,
+            "compatibility": {
+              "path": "TASK/cross-reuse-review/independent-strong11/4c8bd042-8134-4ba3-b931-dc8a74bc37a9.json",
+              "sha256": "614bf2a2e6ee4e6c9a9159648d01200049681cee438436d071e5625b393b0549"
+            }
+          },
+          {
+            "target_uuid": "52680293-dc78-4ea7-b8ec-09e070fd9edd",
+            "extra_candidate_id": "SSM1022",
+            "NG_group_id": "NG-TR1013",
+            "compatible_whole_assembly": true,
+            "compatibility": {
+              "path": "TASK/cross-reuse-review/independent-strong11/52680293-dc78-4ea7-b8ec-09e070fd9edd.json",
+              "sha256": "0bd84fd80d709f3143ca6adfaa94b2dcae4effd69cace5ab2a834264c747830b"
+            }
+          },
+          {
+            "target_uuid": "adc3af00-de8a-42bb-9363-c6237f39c17f",
+            "extra_candidate_id": "SSM1023",
+            "NG_group_id": "NG-TR1013",
+            "compatible_whole_assembly": true,
+            "compatibility": {
+              "path": "TASK/cross-reuse-review/independent-strong11/adc3af00-de8a-42bb-9363-c6237f39c17f.json",
+              "sha256": "12ee13b43055782f4ef9624309ff4d4a52470774d70a26941664fa7e31c210a2"
+            }
+          },
+          {
+            "target_uuid": "aca2d2a2-3a7c-4d2e-b051-d8e9323616b6",
+            "extra_candidate_id": "SSM1153",
+            "NG_group_id": "NG-TR1015",
+            "compatible_whole_assembly": true,
+            "compatibility": {
+              "path": "TASK/cross-reuse-review/independent-strong11/aca2d2a2-3a7c-4d2e-b051-d8e9323616b6.json",
+              "sha256": "7e93a413f0952d325cfa9a317dec1a68ca87a6d9e01de3a8624a0f19a179aff9"
+            }
+          },
+          {
+            "target_uuid": "e4288959-da92-4554-9069-eaaa75cb7ec3",
+            "extra_candidate_id": "AIST-C-2AF43A42548D",
+            "NG_group_id": "NG-TR1015",
+            "compatible_whole_assembly": true,
+            "compatibility": {
+              "path": "TASK/cross-reuse-review/independent-strong11/e4288959-da92-4554-9069-eaaa75cb7ec3.json",
+              "sha256": "51728b781705d3da7981fe406b0c61e35a99735043134fe8a9136aa7055d323a"
+            }
+          },
+          {
+            "target_uuid": "294e7984-3b19-478d-a83e-ee1ebe15c220",
+            "extra_candidate_id": "SSM1070",
+            "NG_group_id": "NG-TR1024",
+            "compatible_whole_assembly": true,
+            "compatibility": {
+              "path": "TASK/cross-reuse-review/independent-strong11/294e7984-3b19-478d-a83e-ee1ebe15c220.json",
+              "sha256": "c237b028c400a988212f1d60d6e0ff2b60fec34167afd0a1aa11daea21e03ca8"
+            }
+          },
+          {
+            "target_uuid": "b1de7688-ebfb-424f-90fd-8b5f977e3642",
+            "extra_candidate_id": "AIST-C-D4CFDCFDD85D",
+            "NG_group_id": "NG-TR1024",
+            "compatible_whole_assembly": true,
+            "compatibility": {
+              "path": "TASK/cross-reuse-review/independent-strong11/b1de7688-ebfb-424f-90fd-8b5f977e3642.json",
+              "sha256": "ddb2202f562218309522272e7b57be28c2c0d612205049c2f32ef569d0239ba9"
+            }
+          },
+          {
+            "target_uuid": "b6e82be4-ae66-4824-814a-91019dd3a06f",
+            "extra_candidate_id": "SSM1071",
+            "NG_group_id": "NG-TR1024",
+            "compatible_whole_assembly": true,
+            "compatibility": {
+              "path": "TASK/cross-reuse-review/independent-strong11/b6e82be4-ae66-4824-814a-91019dd3a06f.json",
+              "sha256": "43d2a8471325499bb8262af81a6f635ba2a66781ccf476dc21f1e3622ea3bec1"
+            }
+          }
+        ]
+      },
+      "individual_pair_reviews": [
+        {
+          "source": {
+            "path": "TASK/cross-reuse-review/independent-strong11/294e7984-3b19-478d-a83e-ee1ebe15c220.json",
+            "original_sha256": "c237b028c400a988212f1d60d6e0ff2b60fec34167afd0a1aa11daea21e03ca8"
+          },
+          "record": {
+            "schema": "FRESH_EXTRA_TARGET_WHOLE_ASSEMBLY_COMPATIBILITY_V1",
+            "target_uuid": "294e7984-3b19-478d-a83e-ee1ebe15c220",
+            "compatible_whole_assembly": true,
+            "blockers": [],
+            "native": {
+              "path": "GENERATED/01a23290-9f03-7fd3-b644-eb6e62bd8d7c/exec-eca55ae7-1664-49f6-9e9f-1df414159dc1.png",
+              "sha256": "119483dcc3fc8beb47be7120b4657ad248132c0523a45152282d03c4b794c3d9",
+              "FULL_viewed": true
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1024-frame-natural-r1.png",
+              "sha256": "119483dcc3fc8beb47be7120b4657ad248132c0523a45152282d03c4b794c3d9",
+              "FULL_viewed": true,
+              "byte_identical_to_native_independently_verified": true
+            },
+            "actual_source": {
+              "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1070.jpg",
+              "sha256": "a07d0725efddc20c935fb98875e7e21097ca84ca0aebd7e169e69e1abf3aa8b7",
+              "FULL_viewed": true
+            },
+            "facts": [
+              "Angular KrAZ-257B1 cab has long vented bonnet, flat divided windscreen and tall narrow guarded radiator, matching the exact counterpart.",
+              "Exactly three axles, tandem rear bogie and long open low-sided cargo platform agree.",
+              "Vertical spare behind cab, cylindrical driver-side tank and forward platform/chassis equipment agree; no short tractor chassis or trailer is substituted."
+            ],
+            "limits": [
+              "Compatibility is base_vehicle whole assembly only; ordinary colour is ignored, exact miniature colour/livery/edition is not certified.",
+              "Only the actually visible sides of the exact source photograph establish facts; no hidden engine/drivetrain, year range or neighbouring product is inferred.",
+              "No source photograph is an upload asset. No new generation, pixel transform, UI, production, shared ledger or Git write was performed.",
+              "ROOT fresh before DETAIL for this exact UUID and individual final adoption remain required.",
+              "Cab/body/tank colours, small service markings, marker-lamp lens execution and platform latch detail are not certified as exact miniature livery/tooling."
+            ],
+            "matching_scope": "base_vehicle",
+            "ordinary_colour_ignored": true,
+            "selected_NG_group_id": "NG-TR1024",
+            "extra_candidate_id": "SSM1070",
+            "extra_name_ru": "КрАЗ-257Б1, бортовой грузовик",
+            "source_product_url": "https://startscalemodels.eu/models/ssm1070-kraz-257b1-flatbed-truck-khaki/",
+            "source_image_url": "https://startscalemodels.eu/wp-content/uploads/2016/02/10701.jpeg",
+            "proposal": {
+              "path": "TASK/cross-reuse-review/strong11-initial-FULL-proposals.json",
+              "sha256": "bf46cd685c4f69b6406a0e690c37f641c71c2e5c37d6b1e7bd381ab5b07e384b"
+            },
+            "ROOT_existing_NG_adoption": {
+              "path": "TASK/root-adoptions/NG-TR1024-frame-natural-r1.json",
+              "sha256": "b8123018fceb55c0ebe4bfec5c86eb4b9e70b9da055e56995c0e87a6c1f70927"
+            },
+            "identity_ledger_refs": [
+              {
+                "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+                "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+                "pointer": "/new_items/61",
+                "uuid_field": "id",
+                "UUID_mapping_independently_verified": true
+              }
+            ],
+            "reviewer": "/root/ng_sources",
+            "reviewed_at_utc": "2026-12-01T18:08:17.892452+00:00",
+            "status": "FRESH_EXTRA_COMPATIBLE_BASE_VEHICLE_PENDING_ROOT_EMPTY_DETAIL_AND_ADOPTION"
+          }
+        },
+        {
+          "source": {
+            "path": "TASK/cross-reuse-review/independent-strong11/3f5b4c23-63b9-4108-a0c2-89d0c36ac322.json",
+            "original_sha256": "af11eb967e3252b492e12221103d993e78e68724f47df5eaff5670ca6a038236"
+          },
+          "record": {
+            "schema": "FRESH_EXTRA_TARGET_WHOLE_ASSEMBLY_COMPATIBILITY_V1",
+            "target_uuid": "3f5b4c23-63b9-4108-a0c2-89d0c36ac322",
+            "compatible_whole_assembly": true,
+            "blockers": [],
+            "native": {
+              "path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/1-20/masters/issue-09-v0-356b240807eb.png",
+              "sha256": "6fbffe537fc6aff7c80aacb57ff3dbe343b94d01cc3f303d2bf081528dae7dda",
+              "FULL_viewed": true
+            },
+            "workspace_master": {
+              "path": "TASK/donor-research/reuse-native-unchanged/NG-TR1003.png",
+              "sha256": "6fbffe537fc6aff7c80aacb57ff3dbe343b94d01cc3f303d2bf081528dae7dda",
+              "FULL_viewed": true,
+              "byte_identical_to_native_independently_verified": true
+            },
+            "actual_source": {
+              "path": "REPO/work/aist-pilot-20261127/normal-product-evidence/0c0dc06dabd098d8-selected-1.native",
+              "sha256": "8b399df702827a35b1ba02ac57f12ac1c5e801def1f7f2abbe01afc1ac2fb124",
+              "FULL_viewed": true
+            },
+            "facts": [
+              "Rounded short ZIL-130-family bonnet cab, late slotted front panel and lower round headlamps agree.",
+              "Exactly two axles and short rear dump bowl with curved U-section sides, upward-curving tail and high over-cab spill guard agree.",
+              "No long flatbed, additional axle or unrelated body equipment is introduced."
+            ],
+            "limits": [
+              "Compatibility is base_vehicle whole assembly only; ordinary colour is ignored, exact miniature colour/livery/edition is not certified.",
+              "Only the actually visible sides of the exact source photograph establish facts; no hidden engine/drivetrain, year range or neighbouring product is inferred.",
+              "No source photograph is an upload asset. No new generation, pixel transform, UI, production, shared ledger or Git write was performed.",
+              "ROOT fresh before DETAIL for this exact UUID and individual final adoption remain required.",
+              "Small front position-lamp shape, mirror/step and bowl latch execution are illustrative detail; this does not certify an exact die-cast revision. The slotted late cab face, headlamp placement and dump-body mechanism/class match."
+            ],
+            "matching_scope": "base_vehicle",
+            "ordinary_colour_ignored": true,
+            "selected_NG_group_id": "NG-TR1003",
+            "extra_candidate_id": "AIST-C-F8E3CE25972B",
+            "extra_name_ru": "ЗИЛ-ММЗ-555, самосвал, зелёный",
+            "source_product_url": "https://ritmonexx.ru/product/zil-mmz-555-samosval-pozdnyaya-oblicovka-radiatora-zelyonyy-1979-god-15374",
+            "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/zil-mmz-555-samosval-pozdnyaya-oblicovka-radiatora-zelyonyy-1979-god-15374.jpg?9e96b30b2d4d08ee11931af308bd3a5d",
+            "proposal": {
+              "path": "TASK/cross-reuse-review/strong11-initial-FULL-proposals.json",
+              "sha256": "bf46cd685c4f69b6406a0e690c37f641c71c2e5c37d6b1e7bd381ab5b07e384b"
+            },
+            "ROOT_existing_NG_adoption": {
+              "path": "TASK/root-adoptions/NG-IMG-1003-reuse-v1.json",
+              "sha256": "b1dfd4bd167ce72b570f96bd18c3af0018afdff67f0826df0427090f26c0feda"
+            },
+            "identity_ledger_refs": [
+              {
+                "path": "REPO/work/aist-pilot-20261127/production-mutation-ledger.json",
+                "sha256": "f9b203338f95ae2b8afec7022bc3046d599e73b5d9236ae248b60dc9c19c6323",
+                "pointer": "/new_items/95",
+                "uuid_field": "id",
+                "UUID_mapping_independently_verified": true
+              }
+            ],
+            "reviewer": "/root/ng_sources",
+            "reviewed_at_utc": "2026-12-01T18:08:17.841724+00:00",
+            "status": "FRESH_EXTRA_COMPATIBLE_BASE_VEHICLE_PENDING_ROOT_EMPTY_DETAIL_AND_ADOPTION"
+          }
+        },
+        {
+          "source": {
+            "path": "TASK/cross-reuse-review/independent-strong11/4c8bd042-8134-4ba3-b931-dc8a74bc37a9.json",
+            "original_sha256": "614bf2a2e6ee4e6c9a9159648d01200049681cee438436d071e5625b393b0549"
+          },
+          "record": {
+            "schema": "FRESH_EXTRA_TARGET_WHOLE_ASSEMBLY_COMPATIBILITY_V1",
+            "target_uuid": "4c8bd042-8134-4ba3-b931-dc8a74bc37a9",
+            "compatible_whole_assembly": true,
+            "blockers": [],
+            "native": {
+              "path": "GENERATED/01a23290-9f03-7fd3-b644-eb6e62bd8d7c/exec-6534f2d6-3077-4509-adf3-ae2a4be7fcc5.png",
+              "sha256": "5623de359367c76823a2b34e3c89432c5d18550d8a6fadc2eb7bff6d922b9982",
+              "FULL_viewed": true
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1013-frame-natural-r1.png",
+              "sha256": "5623de359367c76823a2b34e3c89432c5d18550d8a6fadc2eb7bff6d922b9982",
+              "FULL_viewed": true,
+              "byte_identical_to_native_independently_verified": true
+            },
+            "actual_source": {
+              "path": "REPO/work/aist-pilot-20261127/normal-product-evidence/894076e9eaa43bf2-selected-1.native",
+              "sha256": "4e8b98380d6dab835bb310e7f08976cf983682b7c48cbc34326e88d93c171e83",
+              "FULL_viewed": true
+            },
+            "facts": [
+              "Angular YaAZ-200 cab retains flat divided windscreen, vertically boarded/fluted driver-door lower panel, narrow radiator with horizontal bars and hood ornament, separate wing headlamps.",
+              "Exactly two axles and long open flatbed with low solid sideboards agree.",
+              "No rounded MAZ-type cab, canvas cover or added service equipment is substituted."
+            ],
+            "limits": [
+              "Compatibility is base_vehicle whole assembly only; ordinary colour is ignored, exact miniature colour/livery/edition is not certified.",
+              "Only the actually visible sides of the exact source photograph establish facts; no hidden engine/drivetrain, year range or neighbouring product is inferred.",
+              "No source photograph is an upload asset. No new generation, pixel transform, UI, production, shared ledger or Git write was performed.",
+              "ROOT fresh before DETAIL for this exact UUID and individual final adoption remain required.",
+              "Colour, sideboard lettering/registration marks, fine grille slat count and small latch detail are not certified as exact miniature livery/tooling."
+            ],
+            "matching_scope": "base_vehicle",
+            "ordinary_colour_ignored": true,
+            "selected_NG_group_id": "NG-TR1013",
+            "extra_candidate_id": "AIST-C-91C5BCFCFB33",
+            "extra_name_ru": "ЯАЗ-200, бортовой грузовик, зелёный",
+            "source_product_url": "https://ritmonexx.ru/product/yaaz-200-bortovoy-zelyonyy-27831",
+            "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/yaaz-200-bortovoy-zelyonyy-27831.jpg?c2fa634847aacebbf1a4e3372751a665",
+            "proposal": {
+              "path": "TASK/cross-reuse-review/strong11-initial-FULL-proposals.json",
+              "sha256": "bf46cd685c4f69b6406a0e690c37f641c71c2e5c37d6b1e7bd381ab5b07e384b"
+            },
+            "ROOT_existing_NG_adoption": {
+              "path": "TASK/root-adoptions/NG-TR1013-frame-natural-r1.json",
+              "sha256": "b287fec22449710ff0f65993d61e232c58f2e9a2583b1ccbb52e0c6e1e01000c"
+            },
+            "identity_ledger_refs": [
+              {
+                "path": "REPO/work/aist-pilot-20261127/production-mutation-ledger.json",
+                "sha256": "f9b203338f95ae2b8afec7022bc3046d599e73b5d9236ae248b60dc9c19c6323",
+                "pointer": "/new_items/86",
+                "uuid_field": "id",
+                "UUID_mapping_independently_verified": true
+              }
+            ],
+            "reviewer": "/root/ng_sources",
+            "reviewed_at_utc": "2026-12-01T18:08:17.856754+00:00",
+            "status": "FRESH_EXTRA_COMPATIBLE_BASE_VEHICLE_PENDING_ROOT_EMPTY_DETAIL_AND_ADOPTION"
+          }
+        },
+        {
+          "source": {
+            "path": "TASK/cross-reuse-review/independent-strong11/52680293-dc78-4ea7-b8ec-09e070fd9edd.json",
+            "original_sha256": "0bd84fd80d709f3143ca6adfaa94b2dcae4effd69cace5ab2a834264c747830b"
+          },
+          "record": {
+            "schema": "FRESH_EXTRA_TARGET_WHOLE_ASSEMBLY_COMPATIBILITY_V1",
+            "target_uuid": "52680293-dc78-4ea7-b8ec-09e070fd9edd",
+            "compatible_whole_assembly": true,
+            "blockers": [],
+            "native": {
+              "path": "GENERATED/01a23290-9f03-7fd3-b644-eb6e62bd8d7c/exec-6534f2d6-3077-4509-adf3-ae2a4be7fcc5.png",
+              "sha256": "5623de359367c76823a2b34e3c89432c5d18550d8a6fadc2eb7bff6d922b9982",
+              "FULL_viewed": true
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1013-frame-natural-r1.png",
+              "sha256": "5623de359367c76823a2b34e3c89432c5d18550d8a6fadc2eb7bff6d922b9982",
+              "FULL_viewed": true,
+              "byte_identical_to_native_independently_verified": true
+            },
+            "actual_source": {
+              "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1022.jpg",
+              "sha256": "c4569d10d5f1992644e9a8f381cd41fbe0b3bc0818f1aed104346aa4885b5378",
+              "FULL_viewed": true
+            },
+            "facts": [
+              "Angular YaAZ-200 cab retains flat divided windscreen, vertically boarded/fluted driver-door lower panel, narrow radiator with horizontal bars and hood ornament, separate wing headlamps.",
+              "Exactly two axles and long open flatbed with low solid sideboards agree.",
+              "No rounded MAZ-type cab, canvas cover or added service equipment is substituted."
+            ],
+            "limits": [
+              "Compatibility is base_vehicle whole assembly only; ordinary colour is ignored, exact miniature colour/livery/edition is not certified.",
+              "Only the actually visible sides of the exact source photograph establish facts; no hidden engine/drivetrain, year range or neighbouring product is inferred.",
+              "No source photograph is an upload asset. No new generation, pixel transform, UI, production, shared ledger or Git write was performed.",
+              "ROOT fresh before DETAIL for this exact UUID and individual final adoption remain required.",
+              "Colour, sideboard lettering/registration marks, fine grille slat count and small latch detail are not certified as exact miniature livery/tooling."
+            ],
+            "matching_scope": "base_vehicle",
+            "ordinary_colour_ignored": true,
+            "selected_NG_group_id": "NG-TR1013",
+            "extra_candidate_id": "SSM1022",
+            "extra_name_ru": "ЯАЗ-200, бортовой грузовик",
+            "source_product_url": "https://startscalemodels.eu/models/ssm1022-yaaz-200-flatbed-truck-green/",
+            "source_image_url": "https://startscalemodels.eu/wp-content/uploads/2016/02/10221.jpeg",
+            "proposal": {
+              "path": "TASK/cross-reuse-review/strong11-initial-FULL-proposals.json",
+              "sha256": "bf46cd685c4f69b6406a0e690c37f641c71c2e5c37d6b1e7bd381ab5b07e384b"
+            },
+            "ROOT_existing_NG_adoption": {
+              "path": "TASK/root-adoptions/NG-TR1013-frame-natural-r1.json",
+              "sha256": "b287fec22449710ff0f65993d61e232c58f2e9a2583b1ccbb52e0c6e1e01000c"
+            },
+            "identity_ledger_refs": [
+              {
+                "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+                "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+                "pointer": "/new_items/21",
+                "uuid_field": "id",
+                "UUID_mapping_independently_verified": true
+              }
+            ],
+            "reviewer": "/root/ng_sources",
+            "reviewed_at_utc": "2026-12-01T18:08:17.859940+00:00",
+            "status": "FRESH_EXTRA_COMPATIBLE_BASE_VEHICLE_PENDING_ROOT_EMPTY_DETAIL_AND_ADOPTION"
+          }
+        },
+        {
+          "source": {
+            "path": "TASK/cross-reuse-review/independent-strong11/6eb463b7-ede1-4c27-8715-445550b72e50.json",
+            "original_sha256": "24977391c96978d2fe51b232153a0db696fdd6401deda6d5d6a6817e9b683da5"
+          },
+          "record": {
+            "schema": "FRESH_EXTRA_TARGET_WHOLE_ASSEMBLY_COMPATIBILITY_V1",
+            "target_uuid": "6eb463b7-ede1-4c27-8715-445550b72e50",
+            "compatible_whole_assembly": true,
+            "blockers": [],
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-5457974b-d345-486e-a881-cefc89e739ab.png",
+              "sha256": "70f800362cd06baab060ca4f9669c31da69fbc21e3250109a1edf123e069c520",
+              "FULL_viewed": true
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1006-camera-r2.png",
+              "sha256": "70f800362cd06baab060ca4f9669c31da69fbc21e3250109a1edf123e069c520",
+              "FULL_viewed": true,
+              "byte_identical_to_native_independently_verified": true
+            },
+            "actual_source": {
+              "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1019-official-photo.jpeg",
+              "sha256": "2cc5588d44f2b33ddbb080c196f8da51b8080838909982bec173b36b5cf4a9ad",
+              "FULL_viewed": true
+            },
+            "facts": [
+              "Rounded short ZIL-130 cab with slotted front panel and exactly two axles agree.",
+              "Distinctive LuMZ-890B body has rounded/chamfered upper roof corners, a high forward refrigeration housing above cab with rectangular front vent and a tall narrow louvred side service door.",
+              "Both source and selected illustration show the same refrigerated-body equipment class; silver versus blue body paint and the illustrated stripe are ordinary finish differences."
+            ],
+            "limits": [
+              "Compatibility is base_vehicle whole assembly only; ordinary colour is ignored, exact miniature colour/livery/edition is not certified.",
+              "Only the actually visible sides of the exact source photograph establish facts; no hidden engine/drivetrain, year range or neighbouring product is inferred.",
+              "No source photograph is an upload asset. No new generation, pixel transform, UI, production, shared ledger or Git write was performed.",
+              "ROOT fresh before DETAIL for this exact UUID and individual final adoption remain required.",
+              "Fine louvre count, seams, surface finish and refrigerator roof-edge radius are not certified as die-cast tooling identity."
+            ],
+            "matching_scope": "base_vehicle",
+            "ordinary_colour_ignored": true,
+            "selected_NG_group_id": "NG-TR1006",
+            "extra_candidate_id": "SSM1019",
+            "extra_name_ru": "ЗИЛ-130 ЛуМЗ-890Б, авторефрижератор",
+            "source_product_url": "https://startscalemodels.eu/models/ssm1019-refrigerator-truck-lumz-890b-zil-130/",
+            "source_image_url": "https://startscalemodels.eu/wp-content/uploads/2016/01/10191.jpeg",
+            "proposal": {
+              "path": "TASK/cross-reuse-review/strong11-initial-FULL-proposals.json",
+              "sha256": "bf46cd685c4f69b6406a0e690c37f641c71c2e5c37d6b1e7bd381ab5b07e384b"
+            },
+            "ROOT_existing_NG_adoption": {
+              "path": "TASK/root-adoptions/NG-TR1006-camera-r2.json",
+              "sha256": "58ae8eb3658db6cf6d7800cd81076e04a573ac81b2333fffeb4ba20f1e55acb9"
+            },
+            "identity_ledger_refs": [
+              {
+                "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+                "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+                "pointer": "/new_items/18",
+                "uuid_field": "id",
+                "UUID_mapping_independently_verified": true
+              }
+            ],
+            "reviewer": "/root/ng_sources",
+            "reviewed_at_utc": "2026-12-01T18:08:17.851687+00:00",
+            "status": "FRESH_EXTRA_COMPATIBLE_BASE_VEHICLE_PENDING_ROOT_EMPTY_DETAIL_AND_ADOPTION"
+          }
+        },
+        {
+          "source": {
+            "path": "TASK/cross-reuse-review/independent-strong11/aca2d2a2-3a7c-4d2e-b051-d8e9323616b6.json",
+            "original_sha256": "7e93a413f0952d325cfa9a317dec1a68ca87a6d9e01de3a8624a0f19a179aff9"
+          },
+          "record": {
+            "schema": "FRESH_EXTRA_TARGET_WHOLE_ASSEMBLY_COMPATIBILITY_V1",
+            "target_uuid": "aca2d2a2-3a7c-4d2e-b051-d8e9323616b6",
+            "compatible_whole_assembly": true,
+            "blockers": [],
+            "native": {
+              "path": "GENERATED/01a23290-9f03-7fd3-b644-eb6e62bd8d7c/exec-e7cd8935-1b28-45e5-93db-965f3b7da760.png",
+              "sha256": "f126786f14d96990a6514931c000061d46bc326b1019d833edc749c0cf61dc4d",
+              "FULL_viewed": true
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1015-frame-natural-r1.png",
+              "sha256": "f126786f14d96990a6514931c000061d46bc326b1019d833edc749c0cf61dc4d",
+              "FULL_viewed": true,
+              "byte_identical_to_native_independently_verified": true
+            },
+            "actual_source": {
+              "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1153-official-photo.jpeg",
+              "sha256": "bd730fd47087b9fc542aac77c2f55fa8bf6908af24baca7a05d1f7608b9c2345",
+              "FULL_viewed": true
+            },
+            "facts": [
+              "Angular GAZ-3309 road-going bonnet cab, large vertical grille, round wing headlights and visible driver-side diesel air-intake routing agree.",
+              "Exactly two road-going axles, ordinary road tyres/ride height and high full canvas over a drop-side cargo platform agree.",
+              "No lifted four-wheel-drive Sadko chassis or uncovered cargo bed is substituted."
+            ],
+            "limits": [
+              "Compatibility is base_vehicle whole assembly only; ordinary colour is ignored, exact miniature colour/livery/edition is not certified.",
+              "Only the actually visible sides of the exact source photograph establish facts; no hidden engine/drivetrain, year range or neighbouring product is inferred.",
+              "No source photograph is an upload asset. No new generation, pixel transform, UI, production, shared ledger or Git write was performed.",
+              "ROOT fresh before DETAIL for this exact UUID and individual final adoption remain required.",
+              "Canvas folds, paint colours, minor under-body box/step detail and engine lettering are not certified as exact miniature finish/tooling."
+            ],
+            "matching_scope": "base_vehicle",
+            "ordinary_colour_ignored": true,
+            "selected_NG_group_id": "NG-TR1015",
+            "extra_candidate_id": "SSM1153",
+            "extra_name_ru": "ГАЗ-3309, бортовой грузовик с тентом",
+            "source_product_url": "https://startscalemodels.eu/models/ssm1153-gaz-3309-flatbed-truck-with-tent/",
+            "source_image_url": "https://startscalemodels.eu/wp-content/uploads/2016/02/11531.jpeg",
+            "proposal": {
+              "path": "TASK/cross-reuse-review/strong11-initial-FULL-proposals.json",
+              "sha256": "bf46cd685c4f69b6406a0e690c37f641c71c2e5c37d6b1e7bd381ab5b07e384b"
+            },
+            "ROOT_existing_NG_adoption": {
+              "path": "TASK/root-adoptions/NG-TR1015-frame-natural-r1.json",
+              "sha256": "7d71eb0c808057b4c1d677ed98200c95a3159e770b665e0e6946de7f573ef230"
+            },
+            "identity_ledger_refs": [
+              {
+                "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+                "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+                "pointer": "/new_items/130",
+                "uuid_field": "id",
+                "UUID_mapping_independently_verified": true
+              }
+            ],
+            "reviewer": "/root/ng_sources",
+            "reviewed_at_utc": "2026-12-01T18:08:17.878108+00:00",
+            "status": "FRESH_EXTRA_COMPATIBLE_BASE_VEHICLE_PENDING_ROOT_EMPTY_DETAIL_AND_ADOPTION"
+          }
+        },
+        {
+          "source": {
+            "path": "TASK/cross-reuse-review/independent-strong11/adc3af00-de8a-42bb-9363-c6237f39c17f.json",
+            "original_sha256": "12ee13b43055782f4ef9624309ff4d4a52470774d70a26941664fa7e31c210a2"
+          },
+          "record": {
+            "schema": "FRESH_EXTRA_TARGET_WHOLE_ASSEMBLY_COMPATIBILITY_V1",
+            "target_uuid": "adc3af00-de8a-42bb-9363-c6237f39c17f",
+            "compatible_whole_assembly": true,
+            "blockers": [],
+            "native": {
+              "path": "GENERATED/01a23290-9f03-7fd3-b644-eb6e62bd8d7c/exec-6534f2d6-3077-4509-adf3-ae2a4be7fcc5.png",
+              "sha256": "5623de359367c76823a2b34e3c89432c5d18550d8a6fadc2eb7bff6d922b9982",
+              "FULL_viewed": true
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1013-frame-natural-r1.png",
+              "sha256": "5623de359367c76823a2b34e3c89432c5d18550d8a6fadc2eb7bff6d922b9982",
+              "FULL_viewed": true,
+              "byte_identical_to_native_independently_verified": true
+            },
+            "actual_source": {
+              "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1023.jpg",
+              "sha256": "c0a912a92fe4358c885d8930b42d5ac8e0ab110511d88ee226da91b7b2e5616b",
+              "FULL_viewed": true
+            },
+            "facts": [
+              "Angular YaAZ-200 cab retains flat divided windscreen, vertically boarded/fluted driver-door lower panel, narrow radiator with horizontal bars and hood ornament, separate wing headlamps.",
+              "Exactly two axles and long open flatbed with low solid sideboards agree.",
+              "No rounded MAZ-type cab, canvas cover or added service equipment is substituted."
+            ],
+            "limits": [
+              "Compatibility is base_vehicle whole assembly only; ordinary colour is ignored, exact miniature colour/livery/edition is not certified.",
+              "Only the actually visible sides of the exact source photograph establish facts; no hidden engine/drivetrain, year range or neighbouring product is inferred.",
+              "No source photograph is an upload asset. No new generation, pixel transform, UI, production, shared ledger or Git write was performed.",
+              "ROOT fresh before DETAIL for this exact UUID and individual final adoption remain required.",
+              "Colour, sideboard lettering/registration marks, fine grille slat count and small latch detail are not certified as exact miniature livery/tooling."
+            ],
+            "matching_scope": "base_vehicle",
+            "ordinary_colour_ignored": true,
+            "selected_NG_group_id": "NG-TR1013",
+            "extra_candidate_id": "SSM1023",
+            "extra_name_ru": "ЯАЗ-200, бортовой грузовик",
+            "source_product_url": "https://startscalemodels.eu/models/ssm1023-yaaz-200-flatbed-truck-khaki/",
+            "source_image_url": "https://startscalemodels.eu/wp-content/uploads/2016/02/10231.jpeg",
+            "proposal": {
+              "path": "TASK/cross-reuse-review/strong11-initial-FULL-proposals.json",
+              "sha256": "bf46cd685c4f69b6406a0e690c37f641c71c2e5c37d6b1e7bd381ab5b07e384b"
+            },
+            "ROOT_existing_NG_adoption": {
+              "path": "TASK/root-adoptions/NG-TR1013-frame-natural-r1.json",
+              "sha256": "b287fec22449710ff0f65993d61e232c58f2e9a2583b1ccbb52e0c6e1e01000c"
+            },
+            "identity_ledger_refs": [
+              {
+                "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+                "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+                "pointer": "/new_items/22",
+                "uuid_field": "id",
+                "UUID_mapping_independently_verified": true
+              }
+            ],
+            "reviewer": "/root/ng_sources",
+            "reviewed_at_utc": "2026-12-01T18:08:17.863169+00:00",
+            "status": "FRESH_EXTRA_COMPATIBLE_BASE_VEHICLE_PENDING_ROOT_EMPTY_DETAIL_AND_ADOPTION"
+          }
+        },
+        {
+          "source": {
+            "path": "TASK/cross-reuse-review/independent-strong11/b1de7688-ebfb-424f-90fd-8b5f977e3642.json",
+            "original_sha256": "ddb2202f562218309522272e7b57be28c2c0d612205049c2f32ef569d0239ba9"
+          },
+          "record": {
+            "schema": "FRESH_EXTRA_TARGET_WHOLE_ASSEMBLY_COMPATIBILITY_V1",
+            "target_uuid": "b1de7688-ebfb-424f-90fd-8b5f977e3642",
+            "compatible_whole_assembly": true,
+            "blockers": [],
+            "native": {
+              "path": "GENERATED/01a23290-9f03-7fd3-b644-eb6e62bd8d7c/exec-eca55ae7-1664-49f6-9e9f-1df414159dc1.png",
+              "sha256": "119483dcc3fc8beb47be7120b4657ad248132c0523a45152282d03c4b794c3d9",
+              "FULL_viewed": true
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1024-frame-natural-r1.png",
+              "sha256": "119483dcc3fc8beb47be7120b4657ad248132c0523a45152282d03c4b794c3d9",
+              "FULL_viewed": true,
+              "byte_identical_to_native_independently_verified": true
+            },
+            "actual_source": {
+              "path": "REPO/work/aist-pilot-20261127/normal-product-evidence/abaf8a783dcd1134-selected-1.native",
+              "sha256": "02b0874c208c85771fb3ff6cf7c0bcef38366abe191c210697c7ea8a282d8dec",
+              "FULL_viewed": true
+            },
+            "facts": [
+              "Angular KrAZ-257B1 cab has long vented bonnet, flat divided windscreen and tall narrow guarded radiator, matching the exact counterpart.",
+              "Exactly three axles, tandem rear bogie and long open low-sided cargo platform agree.",
+              "Vertical spare behind cab, cylindrical driver-side tank and forward platform/chassis equipment agree; no short tractor chassis or trailer is substituted."
+            ],
+            "limits": [
+              "Compatibility is base_vehicle whole assembly only; ordinary colour is ignored, exact miniature colour/livery/edition is not certified.",
+              "Only the actually visible sides of the exact source photograph establish facts; no hidden engine/drivetrain, year range or neighbouring product is inferred.",
+              "No source photograph is an upload asset. No new generation, pixel transform, UI, production, shared ledger or Git write was performed.",
+              "ROOT fresh before DETAIL for this exact UUID and individual final adoption remain required.",
+              "Cab/body/tank colours, small service markings, marker-lamp lens execution and platform latch detail are not certified as exact miniature livery/tooling."
+            ],
+            "matching_scope": "base_vehicle",
+            "ordinary_colour_ignored": true,
+            "selected_NG_group_id": "NG-TR1024",
+            "extra_candidate_id": "AIST-C-D4CFDCFDD85D",
+            "extra_name_ru": "КрАЗ-257Б1, бортовой грузовик",
+            "source_product_url": "https://ritmonexx.ru/product/kraz-257-b1-bortovoy-bezhevyyseryy-21618",
+            "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/kraz-257-b1-bortovoy-bezhevyyseryy-21618.jpg?82ee361d35204902ef0582e31ec4111b",
+            "proposal": {
+              "path": "TASK/cross-reuse-review/strong11-initial-FULL-proposals.json",
+              "sha256": "bf46cd685c4f69b6406a0e690c37f641c71c2e5c37d6b1e7bd381ab5b07e384b"
+            },
+            "ROOT_existing_NG_adoption": {
+              "path": "TASK/root-adoptions/NG-TR1024-frame-natural-r1.json",
+              "sha256": "b8123018fceb55c0ebe4bfec5c86eb4b9e70b9da055e56995c0e87a6c1f70927"
+            },
+            "identity_ledger_refs": [
+              {
+                "path": "REPO/work/aist-pilot-20261127/production-mutation-ledger.json",
+                "sha256": "f9b203338f95ae2b8afec7022bc3046d599e73b5d9236ae248b60dc9c19c6323",
+                "pointer": "/new_items/23",
+                "uuid_field": "id",
+                "UUID_mapping_independently_verified": true
+              }
+            ],
+            "reviewer": "/root/ng_sources",
+            "reviewed_at_utc": "2026-12-01T18:08:17.895870+00:00",
+            "status": "FRESH_EXTRA_COMPATIBLE_BASE_VEHICLE_PENDING_ROOT_EMPTY_DETAIL_AND_ADOPTION"
+          }
+        },
+        {
+          "source": {
+            "path": "TASK/cross-reuse-review/independent-strong11/b6e82be4-ae66-4824-814a-91019dd3a06f.json",
+            "original_sha256": "43d2a8471325499bb8262af81a6f635ba2a66781ccf476dc21f1e3622ea3bec1"
+          },
+          "record": {
+            "schema": "FRESH_EXTRA_TARGET_WHOLE_ASSEMBLY_COMPATIBILITY_V1",
+            "target_uuid": "b6e82be4-ae66-4824-814a-91019dd3a06f",
+            "compatible_whole_assembly": true,
+            "blockers": [],
+            "native": {
+              "path": "GENERATED/01a23290-9f03-7fd3-b644-eb6e62bd8d7c/exec-eca55ae7-1664-49f6-9e9f-1df414159dc1.png",
+              "sha256": "119483dcc3fc8beb47be7120b4657ad248132c0523a45152282d03c4b794c3d9",
+              "FULL_viewed": true
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1024-frame-natural-r1.png",
+              "sha256": "119483dcc3fc8beb47be7120b4657ad248132c0523a45152282d03c4b794c3d9",
+              "FULL_viewed": true,
+              "byte_identical_to_native_independently_verified": true
+            },
+            "actual_source": {
+              "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1071.jpg",
+              "sha256": "be144650fdc29d8eb2510cc2b4fcee84186e5d8683f3af1217b6f6a382a44b9e",
+              "FULL_viewed": true
+            },
+            "facts": [
+              "Angular KrAZ-257B1 cab has long vented bonnet, flat divided windscreen and tall narrow guarded radiator, matching the exact counterpart.",
+              "Exactly three axles, tandem rear bogie and long open low-sided cargo platform agree.",
+              "Vertical spare behind cab, cylindrical driver-side tank and forward platform/chassis equipment agree; no short tractor chassis or trailer is substituted."
+            ],
+            "limits": [
+              "Compatibility is base_vehicle whole assembly only; ordinary colour is ignored, exact miniature colour/livery/edition is not certified.",
+              "Only the actually visible sides of the exact source photograph establish facts; no hidden engine/drivetrain, year range or neighbouring product is inferred.",
+              "No source photograph is an upload asset. No new generation, pixel transform, UI, production, shared ledger or Git write was performed.",
+              "ROOT fresh before DETAIL for this exact UUID and individual final adoption remain required.",
+              "Cab/body/tank colours, small service markings, marker-lamp lens execution and platform latch detail are not certified as exact miniature livery/tooling."
+            ],
+            "matching_scope": "base_vehicle",
+            "ordinary_colour_ignored": true,
+            "selected_NG_group_id": "NG-TR1024",
+            "extra_candidate_id": "SSM1071",
+            "extra_name_ru": "КрАЗ-257Б1, бортовой грузовик",
+            "source_product_url": "https://startscalemodels.eu/models/ssm1071-kraz-257b1-flatbed-truck-beige-orange/",
+            "source_image_url": "https://startscalemodels.eu/wp-content/uploads/2016/02/10711.jpeg",
+            "proposal": {
+              "path": "TASK/cross-reuse-review/strong11-initial-FULL-proposals.json",
+              "sha256": "bf46cd685c4f69b6406a0e690c37f641c71c2e5c37d6b1e7bd381ab5b07e384b"
+            },
+            "ROOT_existing_NG_adoption": {
+              "path": "TASK/root-adoptions/NG-TR1024-frame-natural-r1.json",
+              "sha256": "b8123018fceb55c0ebe4bfec5c86eb4b9e70b9da055e56995c0e87a6c1f70927"
+            },
+            "identity_ledger_refs": [
+              {
+                "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+                "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+                "pointer": "/new_items/62",
+                "uuid_field": "id",
+                "UUID_mapping_independently_verified": true
+              }
+            ],
+            "reviewer": "/root/ng_sources",
+            "reviewed_at_utc": "2026-12-01T18:08:17.899227+00:00",
+            "status": "FRESH_EXTRA_COMPATIBLE_BASE_VEHICLE_PENDING_ROOT_EMPTY_DETAIL_AND_ADOPTION"
+          }
+        },
+        {
+          "source": {
+            "path": "TASK/cross-reuse-review/independent-strong11/e4288959-da92-4554-9069-eaaa75cb7ec3.json",
+            "original_sha256": "51728b781705d3da7981fe406b0c61e35a99735043134fe8a9136aa7055d323a"
+          },
+          "record": {
+            "schema": "FRESH_EXTRA_TARGET_WHOLE_ASSEMBLY_COMPATIBILITY_V1",
+            "target_uuid": "e4288959-da92-4554-9069-eaaa75cb7ec3",
+            "compatible_whole_assembly": true,
+            "blockers": [],
+            "native": {
+              "path": "GENERATED/01a23290-9f03-7fd3-b644-eb6e62bd8d7c/exec-e7cd8935-1b28-45e5-93db-965f3b7da760.png",
+              "sha256": "f126786f14d96990a6514931c000061d46bc326b1019d833edc749c0cf61dc4d",
+              "FULL_viewed": true
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1015-frame-natural-r1.png",
+              "sha256": "f126786f14d96990a6514931c000061d46bc326b1019d833edc749c0cf61dc4d",
+              "FULL_viewed": true,
+              "byte_identical_to_native_independently_verified": true
+            },
+            "actual_source": {
+              "path": "REPO/work/aist-pilot-20261127/normal-product-evidence/8900f8827788e126-selected-1.native",
+              "sha256": "be42e07841fb262d768a3b317fe3b9a2cb89b6b1bab282747cef2c6de0aa3a5b",
+              "FULL_viewed": true
+            },
+            "facts": [
+              "Angular GAZ-3309 road-going bonnet cab, large vertical grille, round wing headlights and visible driver-side diesel air-intake routing agree.",
+              "Exactly two road-going axles, ordinary road tyres/ride height and high full canvas over a drop-side cargo platform agree.",
+              "No lifted four-wheel-drive Sadko chassis or uncovered cargo bed is substituted."
+            ],
+            "limits": [
+              "Compatibility is base_vehicle whole assembly only; ordinary colour is ignored, exact miniature colour/livery/edition is not certified.",
+              "Only the actually visible sides of the exact source photograph establish facts; no hidden engine/drivetrain, year range or neighbouring product is inferred.",
+              "No source photograph is an upload asset. No new generation, pixel transform, UI, production, shared ledger or Git write was performed.",
+              "ROOT fresh before DETAIL for this exact UUID and individual final adoption remain required.",
+              "Canvas folds, paint colours, minor under-body box/step detail and engine lettering are not certified as exact miniature finish/tooling."
+            ],
+            "matching_scope": "base_vehicle",
+            "ordinary_colour_ignored": true,
+            "selected_NG_group_id": "NG-TR1015",
+            "extra_candidate_id": "AIST-C-2AF43A42548D",
+            "extra_name_ru": "ГАЗ-3309, бортовой грузовик с тентом, белый/бежевый",
+            "source_product_url": "https://ritmonexx.ru/product/gorkiy-3309-dvig-d-2457-diesel-turbo-s-tentom-belyy-bezhevyy-23717",
+            "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/gorkiy-3309-dvig-d-2457-diesel-turbo-s-tentom-belyy-bezhevyy-23717.jpg?0b53a1f4b6801b603e578321b204dc8f",
+            "proposal": {
+              "path": "TASK/cross-reuse-review/strong11-initial-FULL-proposals.json",
+              "sha256": "bf46cd685c4f69b6406a0e690c37f641c71c2e5c37d6b1e7bd381ab5b07e384b"
+            },
+            "ROOT_existing_NG_adoption": {
+              "path": "TASK/root-adoptions/NG-TR1015-frame-natural-r1.json",
+              "sha256": "7d71eb0c808057b4c1d677ed98200c95a3159e770b665e0e6946de7f573ef230"
+            },
+            "identity_ledger_refs": [
+              {
+                "path": "REPO/work/aist-pilot-20261127/production-mutation-ledger.json",
+                "sha256": "f9b203338f95ae2b8afec7022bc3046d599e73b5d9236ae248b60dc9c19c6323",
+                "pointer": "/new_items/29",
+                "uuid_field": "id",
+                "UUID_mapping_independently_verified": true
+              }
+            ],
+            "reviewer": "/root/ng_sources",
+            "reviewed_at_utc": "2026-12-01T18:08:17.886529+00:00",
+            "status": "FRESH_EXTRA_COMPATIBLE_BASE_VEHICLE_PENDING_ROOT_EMPTY_DETAIL_AND_ADOPTION"
+          }
+        },
+        {
+          "source": {
+            "path": "TASK/cross-reuse-review/independent-strong11/f41dcc01-cf65-4894-a524-d4275fdfafc8.json",
+            "original_sha256": "36bb4eae70cc9df38fa55ad8f54447b06e7133147b8ca1fc98cbf07a8655761e"
+          },
+          "record": {
+            "schema": "FRESH_EXTRA_TARGET_WHOLE_ASSEMBLY_COMPATIBILITY_V1",
+            "target_uuid": "f41dcc01-cf65-4894-a524-d4275fdfafc8",
+            "compatible_whole_assembly": true,
+            "blockers": [],
+            "native": {
+              "path": "REPO/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/1-20/masters/issue-09-v0-356b240807eb.png",
+              "sha256": "6fbffe537fc6aff7c80aacb57ff3dbe343b94d01cc3f303d2bf081528dae7dda",
+              "FULL_viewed": true
+            },
+            "workspace_master": {
+              "path": "TASK/donor-research/reuse-native-unchanged/NG-TR1003.png",
+              "sha256": "6fbffe537fc6aff7c80aacb57ff3dbe343b94d01cc3f303d2bf081528dae7dda",
+              "FULL_viewed": true,
+              "byte_identical_to_native_independently_verified": true
+            },
+            "actual_source": {
+              "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1040.jpg",
+              "sha256": "7343e3289e59162326040a62e95e2601f3cb989d41c94f110fe986f66476f052",
+              "FULL_viewed": true
+            },
+            "facts": [
+              "Rounded short ZIL-130-family bonnet cab, late slotted front panel and lower round headlamps agree.",
+              "Exactly two axles and short rear dump bowl with curved U-section sides, upward-curving tail and high over-cab spill guard agree.",
+              "No long flatbed, additional axle or unrelated body equipment is introduced."
+            ],
+            "limits": [
+              "Compatibility is base_vehicle whole assembly only; ordinary colour is ignored, exact miniature colour/livery/edition is not certified.",
+              "Only the actually visible sides of the exact source photograph establish facts; no hidden engine/drivetrain, year range or neighbouring product is inferred.",
+              "No source photograph is an upload asset. No new generation, pixel transform, UI, production, shared ledger or Git write was performed.",
+              "ROOT fresh before DETAIL for this exact UUID and individual final adoption remain required.",
+              "Small front position-lamp shape, mirror/step and bowl latch execution are illustrative detail; this does not certify an exact die-cast revision. The slotted late cab face, headlamp placement and dump-body mechanism/class match."
+            ],
+            "matching_scope": "base_vehicle",
+            "ordinary_colour_ignored": true,
+            "selected_NG_group_id": "NG-TR1003",
+            "extra_candidate_id": "SSM1040",
+            "extra_name_ru": "ЗИЛ-ММЗ-555, самосвал",
+            "source_product_url": "https://startscalemodels.eu/models/ssm1040-zil-%d0%bc%d0%bcz-555-dumper-truck-blue-1979/",
+            "source_image_url": "https://startscalemodels.eu/wp-content/uploads/2016/02/10401.jpeg",
+            "proposal": {
+              "path": "TASK/cross-reuse-review/strong11-initial-FULL-proposals.json",
+              "sha256": "bf46cd685c4f69b6406a0e690c37f641c71c2e5c37d6b1e7bd381ab5b07e384b"
+            },
+            "ROOT_existing_NG_adoption": {
+              "path": "TASK/root-adoptions/NG-IMG-1003-reuse-v1.json",
+              "sha256": "b1dfd4bd167ce72b570f96bd18c3af0018afdff67f0826df0427090f26c0feda"
+            },
+            "identity_ledger_refs": [
+              {
+                "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+                "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+                "pointer": "/new_items/36",
+                "uuid_field": "id",
+                "UUID_mapping_independently_verified": true
+              }
+            ],
+            "reviewer": "/root/ng_sources",
+            "reviewed_at_utc": "2026-12-01T18:08:17.846084+00:00",
+            "status": "FRESH_EXTRA_COMPATIBLE_BASE_VEHICLE_PENDING_ROOT_EMPTY_DETAIL_AND_ADOPTION"
+          }
+        }
+      ]
+    },
+    {
+      "index_source": {
+        "path": "TASK/cross-reuse-review/independent-remaining10/index.json",
+        "original_sha256": "83b871f782f8801a8c2bf39a1ff4d56b92284a0352420c36df77520ed6124bcf"
+      },
+      "index": {
+        "schema": "NG_REMAINING10_INDEPENDENT_FRESH_COMPATIBILITY_INDEX_V1",
+        "status": "COMPLETE10_BASE_VEHICLE_COMPATIBLE_PENDING_ROOT",
+        "proposal": {
+          "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+          "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+        },
+        "preserved_initial11_index": {
+          "path": "TASK/cross-reuse-review/independent-strong11/index.json",
+          "sha256": "47b1fca284ed95d13328ca667b50d360093577fcc2420c6524d1043a9766cd9b"
+        },
+        "reviewer": "/root/ng_sources",
+        "source_photos_individually_FULL_viewed": 10,
+        "distinct_original_natives_individually_FULL_viewed": 7,
+        "distinct_workspace_masters_individually_FULL_viewed": 7,
+        "all10_exact_UUID_ledger_links_independently_verified": true,
+        "compatible": 10,
+        "blocked": 0,
+        "generation_calls": 0,
+        "production_mutations": 0,
+        "rows": [
+          {
+            "target_uuid": "49f23779-1382-4410-8de9-24bb4d2ea3b9",
+            "extra_candidate_id": "SSM1133",
+            "NG_group_id": "NG-TR1022",
+            "compatible_whole_assembly": true,
+            "compatibility": {
+              "path": "TASK/cross-reuse-review/independent-remaining10/49f23779-1382-4410-8de9-24bb4d2ea3b9.json",
+              "sha256": "108ae2a8d567ed17204dad027e64834609f0510df08fea1ce62c98e77823855f"
+            }
+          },
+          {
+            "target_uuid": "e6ad6029-9dc6-42e7-b914-c0f4ceee3207",
+            "extra_candidate_id": "SSM1132",
+            "NG_group_id": "NG-TR1022",
+            "compatible_whole_assembly": true,
+            "compatibility": {
+              "path": "TASK/cross-reuse-review/independent-remaining10/e6ad6029-9dc6-42e7-b914-c0f4ceee3207.json",
+              "sha256": "b65873ed7b1437085ce843804e36af911ae4b65f20dc7c542141c31debead3fc"
+            }
+          },
+          {
+            "target_uuid": "2de62f55-7919-4fb3-8102-7659da9556c2",
+            "extra_candidate_id": "SSM1064",
+            "NG_group_id": "NG-TR1027",
+            "compatible_whole_assembly": true,
+            "compatibility": {
+              "path": "TASK/cross-reuse-review/independent-remaining10/2de62f55-7919-4fb3-8102-7659da9556c2.json",
+              "sha256": "727251f570a0a74f89a402e6b5c5bbe469692d3526457975254eb02379a6d36a"
+            }
+          },
+          {
+            "target_uuid": "24a9614c-5301-4628-9ce5-d83ab74aace7",
+            "extra_candidate_id": "AIST-C-65DC836F840D",
+            "NG_group_id": "NG-TR1033",
+            "compatible_whole_assembly": true,
+            "compatibility": {
+              "path": "TASK/cross-reuse-review/independent-remaining10/24a9614c-5301-4628-9ce5-d83ab74aace7.json",
+              "sha256": "da2986b77326fb1be37cabb998c838acf765f455f94b55ec162973e1b70cf7d6"
+            }
+          },
+          {
+            "target_uuid": "501a947a-876d-4a09-8159-940be8ec8330",
+            "extra_candidate_id": "SSM1015",
+            "NG_group_id": "NG-TR1034",
+            "compatible_whole_assembly": true,
+            "compatibility": {
+              "path": "TASK/cross-reuse-review/independent-remaining10/501a947a-876d-4a09-8159-940be8ec8330.json",
+              "sha256": "8d72fb1cf917157f29a7a8bf833b87292d17acf1dc3fa0474a7283713fb11779"
+            }
+          },
+          {
+            "target_uuid": "dbc45031-0271-4e19-a30b-aacdf20cef25",
+            "extra_candidate_id": "AIST-C-2E7E48A243F9",
+            "NG_group_id": "NG-TR1034",
+            "compatible_whole_assembly": true,
+            "compatibility": {
+              "path": "TASK/cross-reuse-review/independent-remaining10/dbc45031-0271-4e19-a30b-aacdf20cef25.json",
+              "sha256": "90df45c83023575f04b564a4971e7a96f678161aa65715485863dc703dae6abb"
+            }
+          },
+          {
+            "target_uuid": "59b927f8-bf82-49fc-a6bd-b7e199221feb",
+            "extra_candidate_id": "DIP-113004",
+            "NG_group_id": "NG-TR1037",
+            "compatible_whole_assembly": true,
+            "compatibility": {
+              "path": "TASK/cross-reuse-review/independent-remaining10/59b927f8-bf82-49fc-a6bd-b7e199221feb.json",
+              "sha256": "8e4bb58209044b79d1f3de1b0ed9b6e9f10438e404c06ec98ffa1f35699aecbc"
+            }
+          },
+          {
+            "target_uuid": "dd187ff3-df68-4b30-ad9f-e8e8ab98326a",
+            "extra_candidate_id": "SSM1043",
+            "NG_group_id": "NG-TR1037",
+            "compatible_whole_assembly": true,
+            "compatibility": {
+              "path": "TASK/cross-reuse-review/independent-remaining10/dd187ff3-df68-4b30-ad9f-e8e8ab98326a.json",
+              "sha256": "19f8c591f95d1a07ad2e6af233a1a7280847a1bc719ad6d52a41d6e999a1fdad"
+            }
+          },
+          {
+            "target_uuid": "7731bb50-7b78-4c63-b207-ff0726f55815",
+            "extra_candidate_id": "SSM1186",
+            "NG_group_id": "NG-TR1038",
+            "compatible_whole_assembly": true,
+            "compatibility": {
+              "path": "TASK/cross-reuse-review/independent-remaining10/7731bb50-7b78-4c63-b207-ff0726f55815.json",
+              "sha256": "81a4e05f95978249ccd973fc4d234695b91fb6c0e6132eb0bed480cd17befd5e"
+            }
+          },
+          {
+            "target_uuid": "21343857-cc8f-4a56-b249-3a627091b15b",
+            "extra_candidate_id": "SSM1278",
+            "NG_group_id": "NG-TR1039",
+            "compatible_whole_assembly": true,
+            "compatibility": {
+              "path": "TASK/cross-reuse-review/independent-remaining10/21343857-cc8f-4a56-b249-3a627091b15b.json",
+              "sha256": "5533396eb5f57437a52669c870a6b4ea58aa00f02fc60d97c05ef65615ec51db"
+            }
+          }
+        ]
+      },
+      "individual_pair_reviews": [
+        {
+          "source": {
+            "path": "TASK/cross-reuse-review/independent-remaining10/21343857-cc8f-4a56-b249-3a627091b15b.json",
+            "original_sha256": "5533396eb5f57437a52669c870a6b4ea58aa00f02fc60d97c05ef65615ec51db"
+          },
+          "record": {
+            "schema": "FRESH_EXTRA_TARGET_WHOLE_ASSEMBLY_COMPATIBILITY_V1",
+            "target_uuid": "21343857-cc8f-4a56-b249-3a627091b15b",
+            "compatible_whole_assembly": true,
+            "blockers": [],
+            "native": {
+              "path": "GENERATED/01a23290-9f03-7fd3-b644-eb6e62bd8d7c/exec-073a44b7-6490-4c0e-824e-a688b7dea2e3.png",
+              "sha256": "8ca96b10ab30a218eb7a4811c984def34dca0790898b19406a8c8ed1ac00f5c8",
+              "FULL_viewed": true
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1039-frame-natural-r1.png",
+              "sha256": "8ca96b10ab30a218eb7a4811c984def34dca0790898b19406a8c8ed1ac00f5c8",
+              "FULL_viewed": true,
+              "byte_identical_to_native_independently_verified": true
+            },
+            "actual_source": {
+              "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1278-official-photo.jpg",
+              "sha256": "91e7c3e488ea144b144be02877339bfe3db3332b4a52d907837ed3578e5efc8b",
+              "FULL_viewed": true
+            },
+            "facts": [
+              "First-generation KamAZ-54112 cab has the sleeping extension behind the door, divided windscreen, ribbed rear cab side, three roof markers and raised rear intake; all are visible in source and selected native.",
+              "Exactly three axles, tandem rear bogie, exposed tractor chassis, fifth-wheel coupling and driver-side tank agree; neither has a cargo body or trailer.",
+              "The round light-coloured front grille-panel inserts and separate lighting in the black bumper occupy the corresponding positions. The source does not establish that the rounded highlights in the native are added functional headlamps."
+            ],
+            "limits": [
+              "Compatibility is base_vehicle whole assembly only; ordinary colour is ignored, exact miniature colour/livery/edition is not certified.",
+              "Only the actually visible sides of the exact source photograph establish facts; no hidden engine/drivetrain, year range or neighbouring product is inferred.",
+              "No source photograph is an upload asset. No new generation, pixel transform, UI, production, shared ledger or Git write was performed for this compatibility review.",
+              "ROOT fresh before DETAIL for this exact UUID, final NG native adoption and individual final extra-target adoption remain required.",
+              "White versus turquoise cab, black versus silver tank and intake finish are ordinary colour differences. Fine front-insert material/transparency and small bumper-light lens execution are not conclusively measured from the product photograph."
+            ],
+            "matching_scope": "base_vehicle",
+            "ordinary_colour_ignored": true,
+            "selected_NG_group_id": "NG-TR1039",
+            "extra_candidate_id": "SSM1278",
+            "extra_name_ru": "КамАЗ-54112, седельный тягач",
+            "source_product_url": "https://startscalemodels.eu/models/ssm1278-kamaz-54112-tractor-truck-white/",
+            "source_image_url": "https://startscalemodels.eu/wp-content/uploads/2018/03/12781.jpg",
+            "proposal": {
+              "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+              "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+            },
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1039-frame-natural-r1.json",
+              "sha256": "4781e71b404840539efc981056d0c86171bc0db71a313bdac9a9598b63394828"
+            },
+            "identity_ledger_refs": [
+              {
+                "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+                "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+                "pointer": "/new_items/251",
+                "uuid_field": "id",
+                "UUID_mapping_independently_verified": true
+              }
+            ],
+            "ROOT_NG_native_adoptions_at_proposal_packaging": [],
+            "reviewer": "/root/ng_sources",
+            "reviewed_at_utc": "2026-12-01T18:21:02.239827+00:00",
+            "status": "FRESH_EXTRA_COMPATIBLE_BASE_VEHICLE_PENDING_ROOT_EMPTY_DETAIL_AND_ADOPTION"
+          }
+        },
+        {
+          "source": {
+            "path": "TASK/cross-reuse-review/independent-remaining10/24a9614c-5301-4628-9ce5-d83ab74aace7.json",
+            "original_sha256": "da2986b77326fb1be37cabb998c838acf765f455f94b55ec162973e1b70cf7d6"
+          },
+          "record": {
+            "schema": "FRESH_EXTRA_TARGET_WHOLE_ASSEMBLY_COMPATIBILITY_V1",
+            "target_uuid": "24a9614c-5301-4628-9ce5-d83ab74aace7",
+            "compatible_whole_assembly": true,
+            "blockers": [],
+            "native": {
+              "path": "GENERATED/01a23290-9f03-7fd3-b644-eb6e62bd8d7c/exec-6088a8c4-05fe-46dd-a7c1-736239d2a0e6.png",
+              "sha256": "db4c9a52ca101d2b51bb6b3f64cfb78f223956389dbc9da0016833ac3c0c62d6",
+              "FULL_viewed": true
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1033-frame-natural-r1.png",
+              "sha256": "db4c9a52ca101d2b51bb6b3f64cfb78f223956389dbc9da0016833ac3c0c62d6",
+              "FULL_viewed": true,
+              "byte_identical_to_native_independently_verified": true
+            },
+            "actual_source": {
+              "path": "REPO/work/aist-pilot-20261127/normal-product-evidence/ca4146d2992f75dc-selected-1.native",
+              "sha256": "d31bd60682a0a94b8d29242daeca614e1703a10b7bdd51c67f6994fb8ebd4726",
+              "FULL_viewed": true
+            },
+            "facts": [
+              "Compact angular ZIL-5301-family cab with short sloping bonnet, low rectangular headlamps, driver-side diesel intake and exactly two road axles agree.",
+              "The open low platform has two main sideboard bays with a centre upright, forward frame, lower side rails and the spare under the rear body; the same short cargo assembly is visible in both.",
+              "Blue/white paint allocation changes, but no closed body, long platform or special service equipment is substituted."
+            ],
+            "limits": [
+              "Compatibility is base_vehicle whole assembly only; ordinary colour is ignored, exact miniature colour/livery/edition is not certified.",
+              "Only the actually visible sides of the exact source photograph establish facts; no hidden engine/drivetrain, year range or neighbouring product is inferred.",
+              "No source photograph is an upload asset. No new generation, pixel transform, UI, production, shared ledger or Git write was performed for this compatibility review.",
+              "ROOT fresh before DETAIL for this exact UUID, final NG native adoption and individual final extra-target adoption remain required.",
+              "Small roof marker/vent fittings and platform latch execution are simplified illustrative detail; no exact miniature tooling revision or paint allocation is certified."
+            ],
+            "matching_scope": "base_vehicle",
+            "ordinary_colour_ignored": true,
+            "selected_NG_group_id": "NG-TR1033",
+            "extra_candidate_id": "AIST-C-65DC836F840D",
+            "extra_name_ru": "ЗИЛ-5301 «Бычок», бортовой грузовик",
+            "source_product_url": "https://ritmonexx.ru/product/zil-5301-bychok-goluboyseryy-17975",
+            "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/zil-5301-bychok-goluboyseryy-17975.jpg?5c1237f74eb97352a589042dde67a6e8",
+            "proposal": {
+              "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+              "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+            },
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1033-frame-natural-r1.json",
+              "sha256": "0a28289b2a34cd99d69206e904333938259a8b8744ba5469e39526f2164cea16"
+            },
+            "identity_ledger_refs": [
+              {
+                "path": "REPO/work/aist-pilot-20261127/production-mutation-ledger.json",
+                "sha256": "f9b203338f95ae2b8afec7022bc3046d599e73b5d9236ae248b60dc9c19c6323",
+                "pointer": "/new_items/19",
+                "uuid_field": "id",
+                "UUID_mapping_independently_verified": true
+              }
+            ],
+            "ROOT_NG_native_adoptions_at_proposal_packaging": [],
+            "reviewer": "/root/ng_sources",
+            "reviewed_at_utc": "2026-12-01T18:21:02.210721+00:00",
+            "status": "FRESH_EXTRA_COMPATIBLE_BASE_VEHICLE_PENDING_ROOT_EMPTY_DETAIL_AND_ADOPTION"
+          }
+        },
+        {
+          "source": {
+            "path": "TASK/cross-reuse-review/independent-remaining10/2de62f55-7919-4fb3-8102-7659da9556c2.json",
+            "original_sha256": "727251f570a0a74f89a402e6b5c5bbe469692d3526457975254eb02379a6d36a"
+          },
+          "record": {
+            "schema": "FRESH_EXTRA_TARGET_WHOLE_ASSEMBLY_COMPATIBILITY_V1",
+            "target_uuid": "2de62f55-7919-4fb3-8102-7659da9556c2",
+            "compatible_whole_assembly": true,
+            "blockers": [],
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-085ba864-036e-4f6a-9e22-d695668b6552.png",
+              "sha256": "88447d7704365357780925c0354585994ffd98f9991e9fec041b0c09fbd4eb01",
+              "FULL_viewed": true
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1027-frame-natural-r1.png",
+              "sha256": "88447d7704365357780925c0354585994ffd98f9991e9fec041b0c09fbd4eb01",
+              "FULL_viewed": true,
+              "byte_identical_to_native_independently_verified": true
+            },
+            "actual_source": {
+              "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1064-official-photo.jpeg",
+              "sha256": "bd34958c151b141d93a567ff96fdc5c862e522ead1145860c28a35b9f60e6b52",
+              "FULL_viewed": true
+            },
+            "facts": [
+              "Rounded long ZIL-157-family bonnet, headlamp guards, divided flat windscreen and exactly three axles agree.",
+              "The tall red hose-van body has a rounded roof, two small driver-side windows and a front body window; the external ladder at the forward driver-side edge, upper rails and roof equipment agree.",
+              "No plain cargo van is substituted: the visible external ladder and hose-vehicle upper fittings are retained."
+            ],
+            "limits": [
+              "Compatibility is base_vehicle whole assembly only; ordinary colour is ignored, exact miniature colour/livery/edition is not certified.",
+              "Only the actually visible sides of the exact source photograph establish facts; no hidden engine/drivetrain, year range or neighbouring product is inferred.",
+              "No source photograph is an upload asset. No new generation, pixel transform, UI, production, shared ledger or Git write was performed for this compatibility review.",
+              "ROOT fresh before DETAIL for this exact UUID, final NG native adoption and individual final extra-target adoption remain required.",
+              "Service place/numeral, wheel paint, lettering, fine ladder-rung count and roof-strap detail are not certified as the exact miniature edition."
+            ],
+            "matching_scope": "base_vehicle",
+            "ordinary_colour_ignored": true,
+            "selected_NG_group_id": "NG-TR1027",
+            "extra_candidate_id": "SSM1064",
+            "extra_name_ru": "ЗИЛ-157К АР-2, пожарный рукавный автомобиль",
+            "source_product_url": "https://startscalemodels.eu/models/ssm1064-firehose-truck-ar-2-zil-157k/",
+            "source_image_url": "https://startscalemodels.eu/wp-content/uploads/2016/01/10641.jpeg",
+            "proposal": {
+              "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+              "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+            },
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1027-frame-natural-r1.json",
+              "sha256": "91275d6b1f9f36df2e40e136a976f5e06010313046e6146ff08a72830c354a73"
+            },
+            "identity_ledger_refs": [
+              {
+                "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+                "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+                "pointer": "/new_items/56",
+                "uuid_field": "id",
+                "UUID_mapping_independently_verified": true
+              }
+            ],
+            "ROOT_NG_native_adoptions_at_proposal_packaging": [
+              {
+                "path": "TASK/root-adoptions/NG-TR1027-frame-natural-r1.json",
+                "sha256": "220b49d06709bc64e346f3eaf2d852ca9248b023bf35adcbe49d7dc735091587",
+                "publication_authorized_for_NG_target_only": true
+              }
+            ],
+            "reviewer": "/root/ng_sources",
+            "reviewed_at_utc": "2026-12-01T18:21:02.204426+00:00",
+            "status": "FRESH_EXTRA_COMPATIBLE_BASE_VEHICLE_PENDING_ROOT_EMPTY_DETAIL_AND_ADOPTION"
+          }
+        },
+        {
+          "source": {
+            "path": "TASK/cross-reuse-review/independent-remaining10/49f23779-1382-4410-8de9-24bb4d2ea3b9.json",
+            "original_sha256": "108ae2a8d567ed17204dad027e64834609f0510df08fea1ce62c98e77823855f"
+          },
+          "record": {
+            "schema": "FRESH_EXTRA_TARGET_WHOLE_ASSEMBLY_COMPATIBILITY_V1",
+            "target_uuid": "49f23779-1382-4410-8de9-24bb4d2ea3b9",
+            "compatible_whole_assembly": true,
+            "blockers": [],
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-31ce114b-27b6-48b0-8be7-db3b8c926068.png",
+              "sha256": "daca9da2c6e902d3c57c8b8e1a40ac6f2f784035be6640a85f365f85f186f9c7",
+              "FULL_viewed": true
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1022-frame-natural-r1.png",
+              "sha256": "daca9da2c6e902d3c57c8b8e1a40ac6f2f784035be6640a85f365f85f186f9c7",
+              "FULL_viewed": true,
+              "byte_identical_to_native_independently_verified": true
+            },
+            "actual_source": {
+              "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1133-official-photo.jpeg",
+              "sha256": "6170a9d5ce5c3f4318ab978872f91396864ea5780c731ebd73a1b28573647e93",
+              "FULL_viewed": true
+            },
+            "facts": [
+              "The actual counterpart and native share the old angular bonnet cab with flat divided windscreen, tall narrow radiator and separate wing-mounted lamps, exactly two axles and the full fire-apparatus assembly.",
+              "The elongated rounded tank body, low side lockers, paired tall rear cabinet doors, long upper hose/ladder fittings and forward roof searchlights agree in the visible arrangement.",
+              "Cab prototype identity is not inferred from product names: this decision compares the actual photographed cab and apparatus geometry. Service locality/numeral and wheel/bumper finish differ and do not establish another body assembly."
+            ],
+            "limits": [
+              "Compatibility is base_vehicle whole assembly only; ordinary colour is ignored, exact miniature colour/livery/edition is not certified.",
+              "Only the actually visible sides of the exact source photograph establish facts; no hidden engine/drivetrain, year range or neighbouring product is inferred.",
+              "No source photograph is an upload asset. No new generation, pixel transform, UI, production, shared ledger or Git write was performed for this compatibility review.",
+              "ROOT fresh before DETAIL for this exact UUID, final NG native adoption and individual final extra-target adoption remain required.",
+              "The two counterpart service liveries, place names/numerals and wheel/bumper colours are not an exact service-replica claim. Tiny hose fittings, lamp bezels and cabinet seams are not certified as die-cast tooling identity."
+            ],
+            "matching_scope": "base_vehicle",
+            "ordinary_colour_ignored": true,
+            "selected_NG_group_id": "NG-TR1022",
+            "extra_candidate_id": "SSM1133",
+            "extra_name_ru": "МАЗ-205 АЦ-30, пожарная автоцистерна, Тумботино",
+            "source_product_url": "https://startscalemodels.eu/models/ssm1133-fire-engine-ac30-tumbotino/",
+            "source_image_url": "https://startscalemodels.eu/wp-content/uploads/2016/01/11331.jpeg",
+            "proposal": {
+              "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+              "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+            },
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1022-frame-natural-r1.json",
+              "sha256": "c382b5bfe41be2632c74e34707e1c3701f7162fdfe2315244e438a719cc45b00"
+            },
+            "identity_ledger_refs": [
+              {
+                "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+                "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+                "pointer": "/new_items/113",
+                "uuid_field": "id",
+                "UUID_mapping_independently_verified": true
+              }
+            ],
+            "ROOT_NG_native_adoptions_at_proposal_packaging": [
+              {
+                "path": "TASK/root-adoptions/NG-TR1022-frame-natural-r1.json",
+                "sha256": "8554a77f0756e6e31617d4ccdedf13e72d426072d6b82d24fbeae234b1b9e095",
+                "publication_authorized_for_NG_target_only": true
+              }
+            ],
+            "reviewer": "/root/ng_sources",
+            "reviewed_at_utc": "2026-12-01T18:21:02.193573+00:00",
+            "status": "FRESH_EXTRA_COMPATIBLE_BASE_VEHICLE_PENDING_ROOT_EMPTY_DETAIL_AND_ADOPTION"
+          }
+        },
+        {
+          "source": {
+            "path": "TASK/cross-reuse-review/independent-remaining10/501a947a-876d-4a09-8159-940be8ec8330.json",
+            "original_sha256": "8d72fb1cf917157f29a7a8bf833b87292d17acf1dc3fa0474a7283713fb11779"
+          },
+          "record": {
+            "schema": "FRESH_EXTRA_TARGET_WHOLE_ASSEMBLY_COMPATIBILITY_V1",
+            "target_uuid": "501a947a-876d-4a09-8159-940be8ec8330",
+            "compatible_whole_assembly": true,
+            "blockers": [],
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-23fa85be-721f-4260-b0be-5981b69fa68e.png",
+              "sha256": "c3d7916139e3cedbd8792ce360811d539e02bf9ea391c7e82019ddcbf14278cf",
+              "FULL_viewed": true
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1034-camera-r2.png",
+              "sha256": "c3d7916139e3cedbd8792ce360811d539e02bf9ea391c7e82019ddcbf14278cf",
+              "FULL_viewed": true,
+              "byte_identical_to_native_independently_verified": true
+            },
+            "actual_source": {
+              "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1015.jpg",
+              "sha256": "c42fb90b8bb70bcb4bec67b060e4f0db5a8a0bd588ed0201ed9684f5ca0ebb32",
+              "FULL_viewed": true
+            },
+            "facts": [
+              "The selected FINAL camera-r2 native, not the held first framing, has the rounded ZIS-151-family bonnet cab, flat split windscreen, protected wing headlights and exactly three axles.",
+              "The vertical spare behind the cab, low solid lower sideboards with tall slatted upper extensions, open cargo platform and visible side tank agree with the exact source photograph.",
+              "Both counterpart photographs support this cargo-body assembly; their green/brown paint allocation is treated as ordinary colour only."
+            ],
+            "limits": [
+              "Compatibility is base_vehicle whole assembly only; ordinary colour is ignored, exact miniature colour/livery/edition is not certified.",
+              "Only the actually visible sides of the exact source photograph establish facts; no hidden engine/drivetrain, year range or neighbouring product is inferred.",
+              "No source photograph is an upload asset. No new generation, pixel transform, UI, production, shared ledger or Git write was performed for this compatibility review.",
+              "ROOT fresh before DETAIL for this exact UUID, final NG native adoption and individual final extra-target adoption remain required.",
+              "Only the visible wheel positions and external assembly are established; hidden wheel pairing, engine, year range and factory revision are not inferred. Fine slat/latch detail is not tooling identity."
+            ],
+            "matching_scope": "base_vehicle",
+            "ordinary_colour_ignored": true,
+            "selected_NG_group_id": "NG-TR1034",
+            "extra_candidate_id": "SSM1015",
+            "extra_name_ru": "ЗИС-151, бортовой грузовик",
+            "source_product_url": "https://startscalemodels.eu/models/ssm1015-zis-151-flatbed-truck-dark-green/",
+            "source_image_url": "https://startscalemodels.eu/wp-content/uploads/2016/02/10151.jpeg",
+            "proposal": {
+              "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+              "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+            },
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1034-camera-r2.json",
+              "sha256": "abbd7177d1f10584082e12df926ccf6221c79fb110ac88dc01c808f973006507"
+            },
+            "identity_ledger_refs": [
+              {
+                "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+                "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+                "pointer": "/new_items/14",
+                "uuid_field": "id",
+                "UUID_mapping_independently_verified": true
+              }
+            ],
+            "ROOT_NG_native_adoptions_at_proposal_packaging": [],
+            "reviewer": "/root/ng_sources",
+            "reviewed_at_utc": "2026-12-01T18:21:02.215805+00:00",
+            "status": "FRESH_EXTRA_COMPATIBLE_BASE_VEHICLE_PENDING_ROOT_EMPTY_DETAIL_AND_ADOPTION"
+          }
+        },
+        {
+          "source": {
+            "path": "TASK/cross-reuse-review/independent-remaining10/59b927f8-bf82-49fc-a6bd-b7e199221feb.json",
+            "original_sha256": "8e4bb58209044b79d1f3de1b0ed9b6e9f10438e404c06ec98ffa1f35699aecbc"
+          },
+          "record": {
+            "schema": "FRESH_EXTRA_TARGET_WHOLE_ASSEMBLY_COMPATIBILITY_V1",
+            "target_uuid": "59b927f8-bf82-49fc-a6bd-b7e199221feb",
+            "compatible_whole_assembly": true,
+            "blockers": [],
+            "native": {
+              "path": "GENERATED/01a23290-9f03-7fd3-b644-eb6e62bd8d7c/exec-163fdc90-5c4e-4a39-9f5a-190b1226b272.png",
+              "sha256": "195f77b05caa94439e80e055f3f2a97c86cc5c7f9748191f0cbe1a1e49e009c2",
+              "FULL_viewed": true
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1037-frame-natural-r1.png",
+              "sha256": "195f77b05caa94439e80e055f3f2a97c86cc5c7f9748191f0cbe1a1e49e009c2",
+              "FULL_viewed": true,
+              "byte_identical_to_native_independently_verified": true
+            },
+            "actual_source": {
+              "path": "REPO/work/dip-models-pilot-20261127/old-page-fallback-facts-only/113004-gallery1.png",
+              "sha256": "6f5f6625a56c3d8c96ed72a69ccc430a5224aca39adbfcd26eecd3a38453d656",
+              "FULL_viewed": true
+            },
+            "facts": [
+              "Rounded ZIL-138-family bonnet cab, horizontal slotted white front panel and exactly two road axles agree with the exact counterpart photo.",
+              "The open low platform has three sideboard bays; the distinctive large red cylindrical gas vessel under the driver-side front of the platform is present in both source and selected native.",
+              "Cab, platform and gas equipment form the same visible whole assembly; the native does not replace the gas vessel with an ordinary rectangular fuel tank."
+            ],
+            "limits": [
+              "Compatibility is base_vehicle whole assembly only; ordinary colour is ignored, exact miniature colour/livery/edition is not certified.",
+              "Only the actually visible sides of the exact source photograph establish facts; no hidden engine/drivetrain, year range or neighbouring product is inferred.",
+              "No source photograph is an upload asset. No new generation, pixel transform, UI, production, shared ledger or Git write was performed for this compatibility review.",
+              "ROOT fresh before DETAIL for this exact UUID, final NG native adoption and individual final extra-target adoption remain required.",
+              "Tank end-cap/valve detail, mirror finish, wheel hubs and wood-grain/latch execution vary in the illustration; this is not an exact die-cast edition claim."
+            ],
+            "matching_scope": "base_vehicle",
+            "ordinary_colour_ignored": true,
+            "selected_NG_group_id": "NG-TR1037",
+            "extra_candidate_id": "DIP-113004",
+            "extra_name_ru": "ЗИЛ-138 «Автоэкспорт» — красный / синий",
+            "source_product_url": "https://model-car.ru/catalog/builders/dip_models/zil_138_avtoeksport_1977_g/",
+            "source_image_url": "https://model-car.ru/upload/resize_cache/iblock/b5f/1020_721_11ff741f1e017fa45fab4d99c0a98eb9e/hbxxy2yaep0ehjg4lsacprc0zsv0r1uv.png",
+            "proposal": {
+              "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+              "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+            },
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1037-frame-natural-r1.json",
+              "sha256": "2fd7a12e5874472e4e168314d92a8a1eb3af0823a2c72a89f3b81bd7480b8077"
+            },
+            "identity_ledger_refs": [
+              {
+                "path": "REPO/work/dip-models-pilot-20261127/production-mutation-ledger.json",
+                "sha256": "b46139406dea47b1f4d90a66f7af3b18d7f137bb1c6cf89c4282cc63d6dc539c",
+                "pointer": "/new_items/214",
+                "uuid_field": "id",
+                "UUID_mapping_independently_verified": true
+              }
+            ],
+            "ROOT_NG_native_adoptions_at_proposal_packaging": [],
+            "reviewer": "/root/ng_sources",
+            "reviewed_at_utc": "2026-12-01T18:21:02.225077+00:00",
+            "status": "FRESH_EXTRA_COMPATIBLE_BASE_VEHICLE_PENDING_ROOT_EMPTY_DETAIL_AND_ADOPTION"
+          }
+        },
+        {
+          "source": {
+            "path": "TASK/cross-reuse-review/independent-remaining10/7731bb50-7b78-4c63-b207-ff0726f55815.json",
+            "original_sha256": "81a4e05f95978249ccd973fc4d234695b91fb6c0e6132eb0bed480cd17befd5e"
+          },
+          "record": {
+            "schema": "FRESH_EXTRA_TARGET_WHOLE_ASSEMBLY_COMPATIBILITY_V1",
+            "target_uuid": "7731bb50-7b78-4c63-b207-ff0726f55815",
+            "compatible_whole_assembly": true,
+            "blockers": [],
+            "native": {
+              "path": "GENERATED/01a23290-9f03-7fd3-b644-eb6e62bd8d7c/exec-88163a1a-a141-45bd-986c-9681a04a3e0b.png",
+              "sha256": "18829b1da894ffb0e5e1442c7467aa29794cb3c7fbda7b0a034f7174f0a015fa",
+              "FULL_viewed": true
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1038-geometry-natural-r1.png",
+              "sha256": "18829b1da894ffb0e5e1442c7467aa29794cb3c7fbda7b0a034f7174f0a015fa",
+              "FULL_viewed": true,
+              "byte_identical_to_native_independently_verified": true
+            },
+            "actual_source": {
+              "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1186.jpg",
+              "sha256": "f73fa2053904aa8703348050b2298997f840f5675cc0e12b507bf9b6d55b6349",
+              "FULL_viewed": true
+            },
+            "facts": [
+              "GAZ-66 cab-over face, flat split windscreen, two large low round headlamps with separate small upper lamps, three roof markers and side searchlight agree.",
+              "Exactly two axles, tall open slatted platform divided into four side bays, the tall box directly behind the driver door, side tank and visible exhaust routing agree.",
+              "The counterpart is beige and the selected illustration olive with a door emblem; those are finish/livery differences within this same visible cargo assembly."
+            ],
+            "limits": [
+              "Compatibility is base_vehicle whole assembly only; ordinary colour is ignored, exact miniature colour/livery/edition is not certified.",
+              "Only the actually visible sides of the exact source photograph establish facts; no hidden engine/drivetrain, year range or neighbouring product is inferred.",
+              "No source photograph is an upload asset. No new generation, pixel transform, UI, production, shared ledger or Git write was performed for this compatibility review.",
+              "ROOT fresh before DETAIL for this exact UUID, final NG native adoption and individual final extra-target adoption remain required.",
+              "Fine sideboard hooks versus small fastener marks and tiny lamp lens execution are illustrative detail; no exact miniature tooling revision or military service marking is certified."
+            ],
+            "matching_scope": "base_vehicle",
+            "ordinary_colour_ignored": true,
+            "selected_NG_group_id": "NG-TR1038",
+            "extra_candidate_id": "SSM1186",
+            "extra_name_ru": "ГАЗ-66, бортовой грузовик",
+            "source_product_url": "https://startscalemodels.eu/models/ssm1186-gaz-66-flatbed-truck-beige/",
+            "source_image_url": "https://startscalemodels.eu/wp-content/uploads/2016/10/11861.jpeg",
+            "proposal": {
+              "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+              "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+            },
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1038-geometry-natural-r1.json",
+              "sha256": "d9e614b07ecd96071520e8b2dc323166a55f1cf65c65a9f4d034a7a3ee26e849"
+            },
+            "identity_ledger_refs": [
+              {
+                "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+                "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+                "pointer": "/new_items/161",
+                "uuid_field": "id",
+                "UUID_mapping_independently_verified": true
+              }
+            ],
+            "ROOT_NG_native_adoptions_at_proposal_packaging": [],
+            "reviewer": "/root/ng_sources",
+            "reviewed_at_utc": "2026-12-01T18:21:02.234392+00:00",
+            "status": "FRESH_EXTRA_COMPATIBLE_BASE_VEHICLE_PENDING_ROOT_EMPTY_DETAIL_AND_ADOPTION"
+          }
+        },
+        {
+          "source": {
+            "path": "TASK/cross-reuse-review/independent-remaining10/dbc45031-0271-4e19-a30b-aacdf20cef25.json",
+            "original_sha256": "90df45c83023575f04b564a4971e7a96f678161aa65715485863dc703dae6abb"
+          },
+          "record": {
+            "schema": "FRESH_EXTRA_TARGET_WHOLE_ASSEMBLY_COMPATIBILITY_V1",
+            "target_uuid": "dbc45031-0271-4e19-a30b-aacdf20cef25",
+            "compatible_whole_assembly": true,
+            "blockers": [],
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-23fa85be-721f-4260-b0be-5981b69fa68e.png",
+              "sha256": "c3d7916139e3cedbd8792ce360811d539e02bf9ea391c7e82019ddcbf14278cf",
+              "FULL_viewed": true
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1034-camera-r2.png",
+              "sha256": "c3d7916139e3cedbd8792ce360811d539e02bf9ea391c7e82019ddcbf14278cf",
+              "FULL_viewed": true,
+              "byte_identical_to_native_independently_verified": true
+            },
+            "actual_source": {
+              "path": "REPO/work/aist-pilot-20261127/hold-research/source-photos-facts-only/AIST-C-2E7E48A243F9.jpg",
+              "sha256": "08c3913f2da03e71f97b20eace7bcdc8772346c2c2ecc2f6926d5e6db2694a9f",
+              "FULL_viewed": true
+            },
+            "facts": [
+              "The selected FINAL camera-r2 native, not the held first framing, has the rounded ZIS-151-family bonnet cab, flat split windscreen, protected wing headlights and exactly three axles.",
+              "The vertical spare behind the cab, low solid lower sideboards with tall slatted upper extensions, open cargo platform and visible side tank agree with the exact source photograph.",
+              "Both counterpart photographs support this cargo-body assembly; their green/brown paint allocation is treated as ordinary colour only."
+            ],
+            "limits": [
+              "Compatibility is base_vehicle whole assembly only; ordinary colour is ignored, exact miniature colour/livery/edition is not certified.",
+              "Only the actually visible sides of the exact source photograph establish facts; no hidden engine/drivetrain, year range or neighbouring product is inferred.",
+              "No source photograph is an upload asset. No new generation, pixel transform, UI, production, shared ledger or Git write was performed for this compatibility review.",
+              "ROOT fresh before DETAIL for this exact UUID, final NG native adoption and individual final extra-target adoption remain required.",
+              "Only the visible wheel positions and external assembly are established; hidden wheel pairing, engine, year range and factory revision are not inferred. Fine slat/latch detail is not tooling identity."
+            ],
+            "matching_scope": "base_vehicle",
+            "ordinary_colour_ignored": true,
+            "selected_NG_group_id": "NG-TR1034",
+            "extra_candidate_id": "AIST-C-2E7E48A243F9",
+            "extra_name_ru": "ЗИС-151, бортовой грузовик",
+            "source_product_url": "https://ritmonexx.ru/product/zis-151-bortovoy-zelyonyykorichnevyy-25786",
+            "source_image_url": "https://ritmonexx.ru/images/cache/main/800x600/zis-151-bortovoy-zelyonyykorichnevyy-25786.jpg?44cc0619cdc9eef6aaa6658f9088819c",
+            "proposal": {
+              "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+              "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+            },
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1034-camera-r2.json",
+              "sha256": "abbd7177d1f10584082e12df926ccf6221c79fb110ac88dc01c808f973006507"
+            },
+            "identity_ledger_refs": [
+              {
+                "path": "REPO/work/aist-pilot-20261127/production-mutation-ledger.json",
+                "sha256": "f9b203338f95ae2b8afec7022bc3046d599e73b5d9236ae248b60dc9c19c6323",
+                "pointer": "/new_items/99",
+                "uuid_field": "id",
+                "UUID_mapping_independently_verified": true
+              }
+            ],
+            "ROOT_NG_native_adoptions_at_proposal_packaging": [],
+            "reviewer": "/root/ng_sources",
+            "reviewed_at_utc": "2026-12-01T18:21:02.219353+00:00",
+            "status": "FRESH_EXTRA_COMPATIBLE_BASE_VEHICLE_PENDING_ROOT_EMPTY_DETAIL_AND_ADOPTION"
+          }
+        },
+        {
+          "source": {
+            "path": "TASK/cross-reuse-review/independent-remaining10/dd187ff3-df68-4b30-ad9f-e8e8ab98326a.json",
+            "original_sha256": "19f8c591f95d1a07ad2e6af233a1a7280847a1bc719ad6d52a41d6e999a1fdad"
+          },
+          "record": {
+            "schema": "FRESH_EXTRA_TARGET_WHOLE_ASSEMBLY_COMPATIBILITY_V1",
+            "target_uuid": "dd187ff3-df68-4b30-ad9f-e8e8ab98326a",
+            "compatible_whole_assembly": true,
+            "blockers": [],
+            "native": {
+              "path": "GENERATED/01a23290-9f03-7fd3-b644-eb6e62bd8d7c/exec-163fdc90-5c4e-4a39-9f5a-190b1226b272.png",
+              "sha256": "195f77b05caa94439e80e055f3f2a97c86cc5c7f9748191f0cbe1a1e49e009c2",
+              "FULL_viewed": true
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1037-frame-natural-r1.png",
+              "sha256": "195f77b05caa94439e80e055f3f2a97c86cc5c7f9748191f0cbe1a1e49e009c2",
+              "FULL_viewed": true,
+              "byte_identical_to_native_independently_verified": true
+            },
+            "actual_source": {
+              "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/media-priority-SSM1043.jpg",
+              "sha256": "2ca7173265a16470b0cc47e0c589dc083a2153c438af13f09acb4429468a9496",
+              "FULL_viewed": true
+            },
+            "facts": [
+              "Rounded ZIL-138-family bonnet cab, horizontal slotted white front panel and exactly two road axles agree with the exact counterpart photo.",
+              "The open low platform has three sideboard bays; the distinctive large red cylindrical gas vessel under the driver-side front of the platform is present in both source and selected native.",
+              "Cab, platform and gas equipment form the same visible whole assembly; the native does not replace the gas vessel with an ordinary rectangular fuel tank."
+            ],
+            "limits": [
+              "Compatibility is base_vehicle whole assembly only; ordinary colour is ignored, exact miniature colour/livery/edition is not certified.",
+              "Only the actually visible sides of the exact source photograph establish facts; no hidden engine/drivetrain, year range or neighbouring product is inferred.",
+              "No source photograph is an upload asset. No new generation, pixel transform, UI, production, shared ledger or Git write was performed for this compatibility review.",
+              "ROOT fresh before DETAIL for this exact UUID, final NG native adoption and individual final extra-target adoption remain required.",
+              "Tank end-cap/valve detail, mirror finish, wheel hubs and wood-grain/latch execution vary in the illustration; this is not an exact die-cast edition claim."
+            ],
+            "matching_scope": "base_vehicle",
+            "ordinary_colour_ignored": true,
+            "selected_NG_group_id": "NG-TR1037",
+            "extra_candidate_id": "SSM1043",
+            "extra_name_ru": "ЗИЛ-138, бортовой грузовик",
+            "source_product_url": "https://startscalemodels.eu/models/ssm1043-zil-138-flatbed-truck/",
+            "source_image_url": "https://startscalemodels.eu/wp-content/uploads/2016/01/10431.jpeg",
+            "proposal": {
+              "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+              "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+            },
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1037-frame-natural-r1.json",
+              "sha256": "2fd7a12e5874472e4e168314d92a8a1eb3af0823a2c72a89f3b81bd7480b8077"
+            },
+            "identity_ledger_refs": [
+              {
+                "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+                "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+                "pointer": "/new_items/39",
+                "uuid_field": "id",
+                "UUID_mapping_independently_verified": true
+              }
+            ],
+            "ROOT_NG_native_adoptions_at_proposal_packaging": [],
+            "reviewer": "/root/ng_sources",
+            "reviewed_at_utc": "2026-12-01T18:21:02.228358+00:00",
+            "status": "FRESH_EXTRA_COMPATIBLE_BASE_VEHICLE_PENDING_ROOT_EMPTY_DETAIL_AND_ADOPTION"
+          }
+        },
+        {
+          "source": {
+            "path": "TASK/cross-reuse-review/independent-remaining10/e6ad6029-9dc6-42e7-b914-c0f4ceee3207.json",
+            "original_sha256": "b65873ed7b1437085ce843804e36af911ae4b65f20dc7c542141c31debead3fc"
+          },
+          "record": {
+            "schema": "FRESH_EXTRA_TARGET_WHOLE_ASSEMBLY_COMPATIBILITY_V1",
+            "target_uuid": "e6ad6029-9dc6-42e7-b914-c0f4ceee3207",
+            "compatible_whole_assembly": true,
+            "blockers": [],
+            "native": {
+              "path": "GENERATED/01a23290-e1a1-7092-8eeb-859ae1f1be35/exec-31ce114b-27b6-48b0-8be7-db3b8c926068.png",
+              "sha256": "daca9da2c6e902d3c57c8b8e1a40ac6f2f784035be6640a85f365f85f186f9c7",
+              "FULL_viewed": true
+            },
+            "workspace_master": {
+              "path": "TASK/generation/masters/NG-TR1022-frame-natural-r1.png",
+              "sha256": "daca9da2c6e902d3c57c8b8e1a40ac6f2f784035be6640a85f365f85f186f9c7",
+              "FULL_viewed": true,
+              "byte_identical_to_native_independently_verified": true
+            },
+            "actual_source": {
+              "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1132-official-photo.jpeg",
+              "sha256": "0e6c98a9dff298c9aed91ecdb63ecbda7d93d7d881a2e47508f436de116f3a57",
+              "FULL_viewed": true
+            },
+            "facts": [
+              "The actual counterpart and native share the old angular bonnet cab with flat divided windscreen, tall narrow radiator and separate wing-mounted lamps, exactly two axles and the full fire-apparatus assembly.",
+              "The elongated rounded tank body, low side lockers, paired tall rear cabinet doors, long upper hose/ladder fittings and forward roof searchlights agree in the visible arrangement.",
+              "Cab prototype identity is not inferred from product names: this decision compares the actual photographed cab and apparatus geometry. Service locality/numeral and wheel/bumper finish differ and do not establish another body assembly."
+            ],
+            "limits": [
+              "Compatibility is base_vehicle whole assembly only; ordinary colour is ignored, exact miniature colour/livery/edition is not certified.",
+              "Only the actually visible sides of the exact source photograph establish facts; no hidden engine/drivetrain, year range or neighbouring product is inferred.",
+              "No source photograph is an upload asset. No new generation, pixel transform, UI, production, shared ledger or Git write was performed for this compatibility review.",
+              "ROOT fresh before DETAIL for this exact UUID, final NG native adoption and individual final extra-target adoption remain required.",
+              "The two counterpart service liveries, place names/numerals and wheel/bumper colours are not an exact service-replica claim. Tiny hose fittings, lamp bezels and cabinet seams are not certified as die-cast tooling identity."
+            ],
+            "matching_scope": "base_vehicle",
+            "ordinary_colour_ignored": true,
+            "selected_NG_group_id": "NG-TR1022",
+            "extra_candidate_id": "SSM1132",
+            "extra_name_ru": "МАЗ-205 АЦ-30, пожарная автоцистерна",
+            "source_product_url": "https://startscalemodels.eu/models/ssm1132-fire-engine-ac-30-maz-205/",
+            "source_image_url": "https://startscalemodels.eu/wp-content/uploads/2016/01/11321.jpeg",
+            "proposal": {
+              "path": "TASK/cross-reuse-review/strong21-FULL-pair-proposals-v2-current1034.json",
+              "sha256": "f147b3bcf03b9143cd5bfe7b989caa6f232d6c470da63a1e74622e59169074b2"
+            },
+            "receipt": {
+              "path": "TASK/generation/receipts/NG-TR1022-frame-natural-r1.json",
+              "sha256": "c382b5bfe41be2632c74e34707e1c3701f7162fdfe2315244e438a719cc45b00"
+            },
+            "identity_ledger_refs": [
+              {
+                "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+                "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+                "pointer": "/new_items/112",
+                "uuid_field": "id",
+                "UUID_mapping_independently_verified": true
+              }
+            ],
+            "ROOT_NG_native_adoptions_at_proposal_packaging": [
+              {
+                "path": "TASK/root-adoptions/NG-TR1022-frame-natural-r1.json",
+                "sha256": "8554a77f0756e6e31617d4ccdedf13e72d426072d6b82d24fbeae234b1b9e095",
+                "publication_authorized_for_NG_target_only": true
+              }
+            ],
+            "reviewer": "/root/ng_sources",
+            "reviewed_at_utc": "2026-12-01T18:21:02.197482+00:00",
+            "status": "FRESH_EXTRA_COMPATIBLE_BASE_VEHICLE_PENDING_ROOT_EMPTY_DETAIL_AND_ADOPTION"
+          }
+        }
+      ]
+    }
+  ]
+}

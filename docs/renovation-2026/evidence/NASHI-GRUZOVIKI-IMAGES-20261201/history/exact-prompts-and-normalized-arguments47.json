@@ -1,0 +1,997 @@
+{
+  "schema": "NG_TEXT_EXACT47_ARGUMENTS_V1",
+  "original_hashes_preserved": true,
+  "normalization": "TASK/ = current work root; REPO/ = repository root; GENERATED/ = local generator originals root. Exact original prompt text is not rewritten. Referenced path labels only are normalized.",
+  "rows": [
+    {
+      "group_id": "NG-TR1002",
+      "version": "source-r1",
+      "original_arguments": {
+        "path": "TASK/source-research/generation-arguments/NG-TR1002-source-r1.json",
+        "original_sha256": "e3ea1a8a7f34453129820f591c2a9fa432d9aa6a773e96b4eb9d170157b2a756"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1002-source-r1.json",
+        "original_sha256": "f419ac95ed2e3151e5094dd96bdfe78f9697fc9a6054add24cbeec7176b5aa46"
+      },
+      "prompt_text_sha256_UTF8": "77ebc7495bfa984ba7a69f17963e41251d5ea0d77309c1b50e8138a64cfc23a6",
+      "prompt": "Use case: product-mockup\nAsset type: museum catalogue prototype illustration\nInput image 1: REAL_SOURCE_PHOTO, the actual miniature of the exact target configuration. Use it as factual reference for cab, chassis, axle count, body and equipment; render a full-size working vehicle rather than a scale model.\nInput image 2: OWN_STYLE_ANCHOR, collection-owned illustration. Use its museum illustration finish, camera, subdued lighting and presentation only; none of its truck geometry or rocket equipment belongs to this subject.\nSubject and critical features: AC-30 fire tanker on early GAZ-53. Preserve the early front panel with narrow vertical grille and round headlights; the full four-door double-row fire-crew cab; exactly two axles; a compact red rear tank/equipment body with side lockers; twin blue beacons and the long roof ladder and suction tubes. Match the source overall length; do not elongate the equipment body.\nComposition: one complete vehicle at approximately 69% canvas width; preserve natural truck and equipment height without stretching or squashing. Passenger-car height targets in the standard below are advisory and do not determine truck height.\nConstraints: opaque 1536×1024 PNG, uniform #F3EAD8, nose left with driver side visible, full wheels/mirrors/equipment inside canvas. No display base, model packaging, reflections copied from the source photo, watermark or added decoration. Small service lettering is optional; do not invent identifying numbers or lettering.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\nCanvas: 1536×1024 pixels exactly, 3:2 landscape; no crop\nViewpoint: front three-quarter at approximately headlamp height; vehicle nose on canvas left, rear on canvas right, driver's longitudinal side visible; never mirror a finished raster\nFraming: one complete vehicle, visually centred; ordinary passenger-car target approximately 69% canvas width and 56% canvas height (65–73% × 51–61% advisory band); never distort proportions to meet a numeric target; preserve all mirrors and service equipment\nBackground: uniform warm museum ivory #F3EAD8; no gradient, vignette, horizon, floor texture, scenery, showroom, road or coloured variation\nLighting: neutral restrained archival studio illumination with one soft realistic contact shadow; no dramatic reflections, cinematic contrast or HDR\nRendering: precise premium museum-catalogue illustration, realistic full-size vehicle proportions, clean paint and consistent restrained detail; never toy-like",
+      "referenced_image_paths_normalized": [
+        "TASK/source-research/photos/NG-TR1002-PHOTO01.jpg",
+        "REPO/artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1002",
+      "version": "source-r2",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1002-source-r2.json",
+        "original_sha256": "9a8d6aa750f8c28e55348570e92caf5f496898e871d63429f1c049e2778cadb7"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1002-source-r2.json",
+        "original_sha256": "9c461b1bae01330ea8aebb7e8519b8a770d663ade63788960ac040fce686b936"
+      },
+      "prompt_text_sha256_UTF8": "5a747de4ed88dc215dfabf1668aeffabae79128a5f68db3af273db1118dbaeb2",
+      "prompt": "Use case: precise-object-edit\nInput image 1 is the OWN exact edit target. Input image 2 is the real miniature source, factual geometry only. Preserve the truck in image 1: the early vertical-grille GAZ-53 face, complete four-door crew cab, exactly two axles, compact tank/locker body, wheels, beacons, ladders and roof tubing, same colours and exact driver-side front three-quarter orientation.\nChange ONLY overall camera framing. Pull the camera back by approximately 1.19 times so the ENTIRE truck including mirrors, roof tubes and bumpers occupies about 69% (approximately 1056 pixels) of the 1536-pixel canvas width, rather than the present 81.77%. Target full-subject left/right extents approximately x=240 and x=1296, visually centred, safe warm ivory space on all sides. Retain its natural aspect/proportions and natural truck height; do not elongate or squash any component and do not redesign details. Uniform warm #F3EAD8, same restrained contact shadow. Native opaque PNG1536x1024. No crop, no extra objects, no copied source reflections or watermarks.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\nCanvas: 1536×1024 pixels exactly, 3:2 landscape; no crop\nViewpoint: front three-quarter at approximately headlamp height; vehicle nose on canvas left, rear on canvas right, driver's longitudinal side visible; never mirror a finished raster\nFraming: one complete vehicle, visually centred; ordinary passenger-car target approximately 69% canvas width and 56% canvas height (65–73% × 51–61% advisory band); never distort proportions to meet a numeric target; preserve all mirrors and service equipment\nBackground: uniform warm museum ivory #F3EAD8; no gradient, vignette, horizon, floor texture, scenery, showroom, road or coloured variation\nLighting: neutral restrained archival studio illumination with one soft realistic contact shadow; no dramatic reflections, cinematic contrast or HDR\nRendering: precise premium museum-catalogue illustration, realistic full-size vehicle proportions, clean paint and consistent restrained detail; never toy-like",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r1.png",
+        "TASK/source-research/photos/NG-TR1002-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1004",
+      "version": "camera-r2",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1004-camera-r2.json",
+        "original_sha256": "9710d48368f47c4090bf03b6b6998cc0d6392651b2bec4e609734ac5ffeff9f9"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1004-camera-r2.json",
+        "original_sha256": "e6374384380f7fedc25e150391b93ec7c98a2919225dd15165b25658cf75d190"
+      },
+      "prompt_text_sha256_UTF8": "de3c77fffd8c087a99abc26768640a37e76ced5aa707727dbee8d9709d49a58b",
+      "prompt": "Use case: precise-object-edit. Image1 is our ACTUAL truck EDIT TARGET. Image2 is its real factual source photograph.\nMake ONLY this bounded camera correction. Move camera back so the ENTIRE vehicle including mirrors, bumpers and all roof/service equipment becomes approximately0.8547times its CURRENT projected width AND height, uniformly about its centre. Current full subject occupies80.73% canvaswidth; corrected result should occupy about69%, with balanced blank end margins. Do not separately enlarge any cab/body/equipment and do not stretch or squash. Same driverLEFT front-three-quarter camera, noseLEFT, complete wheels and all equipment. Preserve current correct geometry/paint/finish and every factual feature from image2; no added or removed parts.\nCorrect existing identity to KEEP unchanged: GAZ-3307 bread delivery van. Preserve the angular conventional cab, prominent narrow vertical-bar grille and round headlights in the front wings; exactly two road-going axles; a tall white rectangular bread box with multiple narrow side-door seams, above cab height; the black under-body side protection. Source light-blue cab and restrained ХЛЕБ bread marking may be retained. Do not substitute a newer horizontal-grid grille.\nNative opaque PNG1536x1024. Reset ALL empty background to visually uniform flat #F3EAD8, no vignette/gradient/inset/horizon; restrained contact shadows only. Preserve natural truck height after uniform reduction, no passenger-car height target. No toy damage/watermark/box. No external pixel transform or mirroring.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1004-source-r1.png",
+        "TASK/source-research/photos/NG-TR1004-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1004",
+      "version": "source-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1004-source-r1-main-frame.json",
+        "original_sha256": "06374ef18e1d76c4930a947f60d89145041938aebba33208f35ebecd327791e9"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1004-source-r1.json",
+        "original_sha256": "145bc4dcf7136615634ef9bfec6063ce7f7c709ec2a18067663fc9ed7afcde45"
+      },
+      "prompt_text_sha256_UTF8": "bdda0888d71c91dbb030c81d72e527666c133ec101a450bc3c0bbfecdda79d32",
+      "prompt": "Use case: product-mockup\nAsset type: museum catalogue prototype illustration\nInput image 1: the REAL photograph of this exact miniature configuration. It controls the vehicle identity, cab, body, axles and all equipment. Render realistic full-size vehicle proportions using these visual facts.\nInput image 2: OWN accepted OMA VERSTAS illustration. Use its archival illustration finish, warm blank background, restrained lighting and breathing room ONLY. Do not copy any of that fire trucks cab, tanker, ladders, lights or chassis into this subject.\nSubject and essential visible features: GAZ-3307 bread delivery van. Preserve the angular conventional cab, prominent narrow vertical-bar grille and round headlights in the front wings; exactly two road-going axles; a tall white rectangular bread box with multiple narrow side-door seams, above cab height; the black under-body side protection. Source light-blue cab and restrained ХЛЕБ bread marking may be retained. Do not substitute a newer horizontal-grid grille.\nComposition: complete subject in driver-side front three-quarter view, noseLEFT. About69% of total canvas width, full silhouette including mirrors/equipment approximately x240..1296. All wheels and equipment inside frame. Preserve natural truck proportions and height; do not stretch to passenger-car height.\nConstraints: native opaque PNG1536x1024, uniform #F3EAD8. Restrained soft contact shadow only, no floor reflection, display base, packaging, photo watermark, dramatic contrast or scenery. Small markings may be simplified; do not invent identifying text. Do not copy source photographs pixel for pixel.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\nCanvas: 1536×1024 pixels exactly, 3:2 landscape; no crop\nViewpoint: front three-quarter at approximately headlamp height; vehicle nose on canvas left, rear on canvas right, driver's longitudinal side visible; never mirror a finished raster\nFraming: one complete vehicle, visually centred; ordinary passenger-car target approximately 69% canvas width and 56% canvas height (65–73% × 51–61% advisory band); never distort proportions to meet a numeric target; preserve all mirrors and service equipment\nBackground: uniform warm museum ivory #F3EAD8; no gradient, vignette, horizon, floor texture, scenery, showroom, road or coloured variation\nLighting: neutral restrained archival studio illumination with one soft realistic contact shadow; no dramatic reflections, cinematic contrast or HDR\nRendering: precise premium museum-catalogue illustration, realistic full-size vehicle proportions, clean paint and consistent restrained detail; never toy-like",
+      "referenced_image_paths_normalized": [
+        "TASK/source-research/photos/NG-TR1004-PHOTO01.jpg",
+        "TASK/generation/masters/NG-TR1002-source-r2.png"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1005",
+      "version": "camera-r2",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1005-camera-r2.json",
+        "original_sha256": "f5607443e0a8d07ad1b11c6ad31502d2c151ec42e73f25da6ac64a417b6e737d"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1005-camera-r2.json",
+        "original_sha256": "e11f848967a8b3a9981889f4583bbd40ee042267fd056dcdd9c13c865e83ba79"
+      },
+      "prompt_text_sha256_UTF8": "54736a57d209fb8a66331260fa972afd35ea49e2aca787b7968be212b4fc9fa4",
+      "prompt": "Use case: precise-object-edit. Image1 is our ACTUAL truck EDIT TARGET. Image2 is its real factual source photograph.\nMake ONLY this bounded camera correction. Move camera back so the ENTIRE vehicle including mirrors, bumpers and all roof/service equipment becomes approximately0.8177times its CURRENT projected width AND height, uniformly about its centre. Current full subject occupies84.38% canvaswidth; corrected result should occupy about69%, with balanced blank end margins. Do not separately enlarge any cab/body/equipment and do not stretch or squash. Same driverLEFT front-three-quarter camera, noseLEFT, complete wheels and all equipment. Preserve current correct geometry/paint/finish and every factual feature from image2; no added or removed parts.\nCorrect existing identity to KEEP unchanged: PNS-110 fire pumping station on ZIL-131. Preserve the short rounded bonnet cab with split windscreen and guarded headlights; exactly three axles; a long low rear locker body carrying a separate tall rectangular pump enclosure with ventilation louvers; the long silver horizontal side pipe. Red fire-service body, white cab doors and white front bumper. Do not turn the pump assembly into an ordinary smooth box van.\nNative opaque PNG1536x1024. Reset ALL empty background to visually uniform flat #F3EAD8, no vignette/gradient/inset/horizon; restrained contact shadows only. Preserve natural truck height after uniform reduction, no passenger-car height target. No toy damage/watermark/box. No external pixel transform or mirroring.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1005-source-r1.png",
+        "TASK/source-research/photos/NG-TR1005-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1005",
+      "version": "source-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1005-source-r1-main-frame.json",
+        "original_sha256": "6dd91e6c0effd8580be8791943069db010d2e6008f53c5e271ed8bb39e6cc6a9"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1005-source-r1.json",
+        "original_sha256": "9214540d61abc4e04bc8bb082803825916a5a566dbaa6afc9d0fd4178373bb0e"
+      },
+      "prompt_text_sha256_UTF8": "b9832225cc160e08d17f41f4c10943f33f1867bdec8532a36988903182f94799",
+      "prompt": "Use case: product-mockup\nAsset type: museum catalogue prototype illustration\nInput image 1: the REAL photograph of this exact miniature configuration. It controls the vehicle identity, cab, body, axles and all equipment. Render realistic full-size vehicle proportions using these visual facts.\nInput image 2: OWN accepted OMA VERSTAS illustration. Use its archival illustration finish, warm blank background, restrained lighting and breathing room ONLY. Do not copy any of that fire trucks cab, tanker, ladders, lights or chassis into this subject.\nSubject and essential visible features: PNS-110 fire pumping station on ZIL-131. Preserve the short rounded bonnet cab with split windscreen and guarded headlights; exactly three axles; a long low rear locker body carrying a separate tall rectangular pump enclosure with ventilation louvers; the long silver horizontal side pipe. Red fire-service body, white cab doors and white front bumper. Do not turn the pump assembly into an ordinary smooth box van.\nComposition: complete subject in driver-side front three-quarter view, noseLEFT. About69% of total canvas width, full silhouette including mirrors/equipment approximately x240..1296. All wheels and equipment inside frame. Preserve natural truck proportions and height; do not stretch to passenger-car height.\nConstraints: native opaque PNG1536x1024, uniform #F3EAD8. Restrained soft contact shadow only, no floor reflection, display base, packaging, photo watermark, dramatic contrast or scenery. Small markings may be simplified; do not invent identifying text. Do not copy source photographs pixel for pixel.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\nCanvas: 1536×1024 pixels exactly, 3:2 landscape; no crop\nViewpoint: front three-quarter at approximately headlamp height; vehicle nose on canvas left, rear on canvas right, driver's longitudinal side visible; never mirror a finished raster\nFraming: one complete vehicle, visually centred; ordinary passenger-car target approximately 69% canvas width and 56% canvas height (65–73% × 51–61% advisory band); never distort proportions to meet a numeric target; preserve all mirrors and service equipment\nBackground: uniform warm museum ivory #F3EAD8; no gradient, vignette, horizon, floor texture, scenery, showroom, road or coloured variation\nLighting: neutral restrained archival studio illumination with one soft realistic contact shadow; no dramatic reflections, cinematic contrast or HDR\nRendering: precise premium museum-catalogue illustration, realistic full-size vehicle proportions, clean paint and consistent restrained detail; never toy-like",
+      "referenced_image_paths_normalized": [
+        "TASK/source-research/photos/NG-TR1005-PHOTO01.jpg",
+        "TASK/generation/masters/NG-TR1002-source-r2.png"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1006",
+      "version": "camera-r2",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1006-camera-r2.json",
+        "original_sha256": "82a215c9f671ae24c0e7b721382bf4ecfdbc8947231fea01dc7ed23778182cc4"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1006-camera-r2.json",
+        "original_sha256": "fb8071ea103797ac71caddafe2070da7204428fa47a34dc0a520fb430f681097"
+      },
+      "prompt_text_sha256_UTF8": "91d1bc1ba095eb82937f95afcf124ac87348cc0e0a4aba5412e15bc99f67f5a8",
+      "prompt": "Use case: precise-object-edit. Image1 is our ACTUAL truck EDIT TARGET. Image2 is its real factual source photograph.\nMake ONLY this bounded camera correction. Move camera back so the ENTIRE vehicle including mirrors, bumpers and all roof/service equipment becomes approximately0.8715times its CURRENT projected width AND height, uniformly about its centre. Current full subject occupies79.17% canvaswidth; corrected result should occupy about69%, with balanced blank end margins. Do not separately enlarge any cab/body/equipment and do not stretch or squash. Same driverLEFT front-three-quarter camera, noseLEFT, complete wheels and all equipment. Preserve current correct geometry/paint/finish and every factual feature from image2; no added or removed parts.\nCorrect existing identity to KEEP unchanged: LuMZ-890B refrigerated van on ZIL-130. Preserve the short rounded ZIL cab with late white slotted front panel and round headlights; exactly two axles. Preserve the distinctive blue refrigerator body with rounded upper roof corners, a tall prominent forward refrigerator housing projecting above the cab, its frontal rectangular vent and tall narrow side louvred door/section, plus low white horizontal stripe. Do not use a generic square box or ZIL-4331 cab.\nNative opaque PNG1536x1024. Reset ALL empty background to visually uniform flat #F3EAD8, no vignette/gradient/inset/horizon; restrained contact shadows only. Preserve natural truck height after uniform reduction, no passenger-car height target. No toy damage/watermark/box. No external pixel transform or mirroring.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1006-source-r1.png",
+        "TASK/source-research/photos/NG-TR1006-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1006",
+      "version": "source-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1006-source-r1-main-frame.json",
+        "original_sha256": "dabcdcecbdee909b5496ffe9b8deee50efc3f5b4a3fa4860cf4979d60f7e0f8d"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1006-source-r1.json",
+        "original_sha256": "6a4038fa6736a35522fd2b3f0b4ea4925ab55d0eb9a124e6f48e229c0e93d107"
+      },
+      "prompt_text_sha256_UTF8": "8bb6d51cd7f40b5f918fa9a32069265ff93f30f34f94c04f0fc0f8bee1121750",
+      "prompt": "Use case: product-mockup\nAsset type: museum catalogue prototype illustration\nInput image 1: the REAL photograph of this exact miniature configuration. It controls the vehicle identity, cab, body, axles and all equipment. Render realistic full-size vehicle proportions using these visual facts.\nInput image 2: OWN accepted OMA VERSTAS illustration. Use its archival illustration finish, warm blank background, restrained lighting and breathing room ONLY. Do not copy any of that fire trucks cab, tanker, ladders, lights or chassis into this subject.\nSubject and essential visible features: LuMZ-890B refrigerated van on ZIL-130. Preserve the short rounded ZIL cab with late white slotted front panel and round headlights; exactly two axles. Preserve the distinctive blue refrigerator body with rounded upper roof corners, a tall prominent forward refrigerator housing projecting above the cab, its frontal rectangular vent and tall narrow side louvred door/section, plus low white horizontal stripe. Do not use a generic square box or ZIL-4331 cab.\nComposition: complete subject in driver-side front three-quarter view, noseLEFT. About69% of total canvas width, full silhouette including mirrors/equipment approximately x240..1296. All wheels and equipment inside frame. Preserve natural truck proportions and height; do not stretch to passenger-car height.\nConstraints: native opaque PNG1536x1024, uniform #F3EAD8. Restrained soft contact shadow only, no floor reflection, display base, packaging, photo watermark, dramatic contrast or scenery. Small markings may be simplified; do not invent identifying text. Do not copy source photographs pixel for pixel.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\nCanvas: 1536×1024 pixels exactly, 3:2 landscape; no crop\nViewpoint: front three-quarter at approximately headlamp height; vehicle nose on canvas left, rear on canvas right, driver's longitudinal side visible; never mirror a finished raster\nFraming: one complete vehicle, visually centred; ordinary passenger-car target approximately 69% canvas width and 56% canvas height (65–73% × 51–61% advisory band); never distort proportions to meet a numeric target; preserve all mirrors and service equipment\nBackground: uniform warm museum ivory #F3EAD8; no gradient, vignette, horizon, floor texture, scenery, showroom, road or coloured variation\nLighting: neutral restrained archival studio illumination with one soft realistic contact shadow; no dramatic reflections, cinematic contrast or HDR\nRendering: precise premium museum-catalogue illustration, realistic full-size vehicle proportions, clean paint and consistent restrained detail; never toy-like",
+      "referenced_image_paths_normalized": [
+        "TASK/source-research/photos/NG-TR1006-PHOTO01.jpg",
+        "TASK/generation/masters/NG-TR1002-source-r2.png"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1009",
+      "version": "camera-r2",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1009-camera-r2.json",
+        "original_sha256": "72962993a668cba0b686eb72d250141f22dca05262bb0bcef71337408580bd99"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1009-camera-r2.json",
+        "original_sha256": "b8f4e571b03190df37801d88bb0d5e49bde3178651aa207d317b4e0adb7fceba"
+      },
+      "prompt_text_sha256_UTF8": "240d4f95951f0004ca362fb33291317813f206e774afce93fe10ab8cf53445b3",
+      "prompt": "Use case: precise-object-edit. Image1 is our ACTUAL truck EDIT TARGET. Image2 is its real factual source photograph.\nMake ONLY this bounded camera correction. Move camera back so the ENTIRE vehicle including mirrors, bumpers and all roof/service equipment becomes approximately0.7886times its CURRENT projected width AND height, uniformly about its centre. Current full subject occupies87.50% canvaswidth; corrected result should occupy about69%, with balanced blank end margins. Do not separately enlarge any cab/body/equipment and do not stretch or squash. Same driverLEFT front-three-quarter camera, noseLEFT, complete wheels and all equipment. Preserve current correct geometry/paint/finish and every factual feature from image2; no added or removed parts.\nCorrect existing identity to KEEP unchanged: AGVT-200 gas-water fire appliance. Preserve the old angular bonnet cab with split flat windscreen and tall narrow vertical radiator; exactly two axles; a long low red equipment platform; one massive horizontal metallic gas-turbine assembly mounted above it, with its complex circular engine section immediately behind the cab and the long ribbed tapered casing extending toward the rear. This turbine silhouette is essential; do not replace it with a water tank or rocket launcher.\nNative opaque PNG1536x1024. Reset ALL empty background to visually uniform flat #F3EAD8, no vignette/gradient/inset/horizon; restrained contact shadows only. Preserve natural truck height after uniform reduction, no passenger-car height target. No toy damage/watermark/box. No external pixel transform or mirroring.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1009-source-r1.png",
+        "TASK/source-research/photos/NG-TR1009-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1009",
+      "version": "source-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1009-source-r1-main-frame.json",
+        "original_sha256": "0da9fe5a5ade6e890c510e6db7ba8ba157ad9981611fb4bf07a344fbe66700cc"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1009-source-r1.json",
+        "original_sha256": "506538818ca3e9a7a7ef39b493ddbf084576bc3d8286833e27ed0a0255c425e4"
+      },
+      "prompt_text_sha256_UTF8": "4035387c1cca156bf0f068dbfb511609ffe4769093fb882002cb25bfc8a5ca4c",
+      "prompt": "Use case: product-mockup\nAsset type: museum catalogue prototype illustration\nInput image 1: the REAL photograph of this exact miniature configuration. It controls the vehicle identity, cab, body, axles and all equipment. Render realistic full-size vehicle proportions using these visual facts.\nInput image 2: OWN accepted OMA VERSTAS illustration. Use its archival illustration finish, warm blank background, restrained lighting and breathing room ONLY. Do not copy any of that fire trucks cab, tanker, ladders, lights or chassis into this subject.\nSubject and essential visible features: AGVT-200 gas-water fire appliance. Preserve the old angular bonnet cab with split flat windscreen and tall narrow vertical radiator; exactly two axles; a long low red equipment platform; one massive horizontal metallic gas-turbine assembly mounted above it, with its complex circular engine section immediately behind the cab and the long ribbed tapered casing extending toward the rear. This turbine silhouette is essential; do not replace it with a water tank or rocket launcher.\nComposition: complete subject in driver-side front three-quarter view, noseLEFT. About69% of total canvas width, full silhouette including mirrors/equipment approximately x240..1296. All wheels and equipment inside frame. Preserve natural truck proportions and height; do not stretch to passenger-car height.\nConstraints: native opaque PNG1536x1024, uniform #F3EAD8. Restrained soft contact shadow only, no floor reflection, display base, packaging, photo watermark, dramatic contrast or scenery. Small markings may be simplified; do not invent identifying text. Do not copy source photographs pixel for pixel.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\nCanvas: 1536×1024 pixels exactly, 3:2 landscape; no crop\nViewpoint: front three-quarter at approximately headlamp height; vehicle nose on canvas left, rear on canvas right, driver's longitudinal side visible; never mirror a finished raster\nFraming: one complete vehicle, visually centred; ordinary passenger-car target approximately 69% canvas width and 56% canvas height (65–73% × 51–61% advisory band); never distort proportions to meet a numeric target; preserve all mirrors and service equipment\nBackground: uniform warm museum ivory #F3EAD8; no gradient, vignette, horizon, floor texture, scenery, showroom, road or coloured variation\nLighting: neutral restrained archival studio illumination with one soft realistic contact shadow; no dramatic reflections, cinematic contrast or HDR\nRendering: precise premium museum-catalogue illustration, realistic full-size vehicle proportions, clean paint and consistent restrained detail; never toy-like",
+      "referenced_image_paths_normalized": [
+        "TASK/source-research/photos/NG-TR1009-PHOTO01.jpg",
+        "TASK/generation/masters/NG-TR1002-source-r2.png"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1011",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1011-frame-natural-r1.json",
+        "original_sha256": "8cfb6a1a7b6fd7f87b50cc23f56882e9d6ef455a1f41b5e07e37ef343c14fc6e"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1011-frame-natural-r1.json",
+        "original_sha256": "bc6377c3c667d048febd28b6636bdedf786002c005fa53baad13b4e56c4cf404"
+      },
+      "prompt_text_sha256_UTF8": "3364bf393faf1e825d0e11300e2a59175a4961e26b2f5a5f33e7c65b8d2a098e",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: UMP-350 motor heater on ZIL-131. Preserve the short rounded bonnet cab with split windscreen and guarded headlights; exactly three axles; a tall smooth rectangular red heater body with sloping upper edges and one white horizontal stripe; separate small equipment boxes in the gap behind the cab. The heater enclosure rises above the cab. Do not substitute the low PNS-110 pumping body.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1011-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1012",
+      "version": "camera-r2",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1012-camera-r2.json",
+        "original_sha256": "2615f9329c75264449f6890298dda420829667973ee6cfa72b73158c68d7b884"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1012-camera-r2.json",
+        "original_sha256": "19cec1ee86303e5b92dcd24c8402c337467aef06c2a8dde71d0176d3514f8bef"
+      },
+      "prompt_text_sha256_UTF8": "7534080ffbe6a65e5ac40079082a9320e6b081f7a93d54bf8158cccab5a27882",
+      "prompt": "Use case: precise-object-edit. Image1 is our actual KrAZtractor EDITTARGET; image2 is its real factual source.\nChange ONLY camera framing: ENTIRE vehicle including mirrors, bumpers andfifthwheel becomes0.9013times its CURRENT projected width AND height, uniformly aboutcentre. Currentwidth76.56%; resultabout69% of1536width, balancedblankends. Keep correct angularKrAZcab, tallnarrowguardedradiator, longventedbonnet,3axles, openrearframe/fifthwheel, yellowpaint andactualsideequipment. NOtrailer/cargobody/newspare/lamps. Same driverLEFTfrontthreequarter,noseLEFT, headlampheight. Preservephysicalproportions andnaturalheight.\nNativeopaquePNG1536x1024, uniform #F3EAD8, neutralarchivalfinish, onesoftcontactshadowonly;no vignette/gradient/horizon/scenery/watermark/reflection, noexternalpixeltransforms/mirror/crop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1012-frame-first-r1.png",
+        "TASK/source-research/photos/NG-TR1012-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1012",
+      "version": "frame-first-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1012-frame-first-r1.json",
+        "original_sha256": "039c9deabe83633a98c18607033d89dc0e8b419ef2dddfe0c646f74a84851dba"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1012-frame-first-r1.json",
+        "original_sha256": "639d6a59e6b69056a5440fba5d1a772c15022d974b50d3806307ee48781b31b3"
+      },
+      "prompt_text_sha256_UTF8": "2ec00ffb2a108d3013366f869578f6cb1e1c72aed534e0e41f1a96dae5884ba4",
+      "prompt": "Use case: precise-object-edit\nEDIT IMAGE1 AS THE CANVAS/TEMPLATE. Replace its ENTIRE firetruck subject with the different truck shown in image2. The firetruck itself must disappear completely. Preserve image1s pulled-back camera, full-object composition and warm blank margins; the replacement full subject must occupy approximately the same width, near69% of this1536x1024canvas. Do not zoom in. Do not inherit the tight photo framing from image2.\nImage2 is the real photograph and the factual authority for the replacement vehicles geometry, cab, axes, equipment and paint. Render it as a full-size working vehicle in the clean museum illustration finish of image1.\nReplacement subject: KrAZ-258B1 three-axle tractor unit without any trailer or cargo body. Preserve the tall angular conventional cab, long bonnet with vertical side vents, narrow tall vertically guarded radiator, split windscreen, dark fuel tank and open frame leading to the fifth wheel above the two rear axles. Source cab is ochre yellow. Keep the spare wheel/equipment only where shown; do not invent extra bumper lamps or a cargo platform.\nKeep the WHOLE replacement vehicle and all mirrors/equipment inside a centred horizontal span aboutx240..1296. Its height must follow natural truck proportions, never stretched. Driver-side front three-quarter, noseleft, rear right. Opaque native PNG1536x1024, uniform #F3EAD8, soft contact shadow only. No package/base/watermark/reflection. Do not transfer any firetruck body, ladder, beacon or chassis from image1.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\nCanvas: 1536×1024 pixels exactly, 3:2 landscape; no crop\nViewpoint: front three-quarter at approximately headlamp height; vehicle nose on canvas left, rear on canvas right, driver's longitudinal side visible; never mirror a finished raster\nFraming: one complete vehicle, visually centred; ordinary passenger-car target approximately 69% canvas width and 56% canvas height (65–73% × 51–61% advisory band); never distort proportions to meet a numeric target; preserve all mirrors and service equipment\nBackground: uniform warm museum ivory #F3EAD8; no gradient, vignette, horizon, floor texture, scenery, showroom, road or coloured variation\nLighting: neutral restrained archival studio illumination with one soft realistic contact shadow; no dramatic reflections, cinematic contrast or HDR\nRendering: precise premium museum-catalogue illustration, realistic full-size vehicle proportions, clean paint and consistent restrained detail; never toy-like",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1012-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1013",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1013-frame-natural-r1.json",
+        "original_sha256": "a83bd092355a73b515870d9ff5f996cf2fd9ba52d65c32b1defb674a3eefb4f4"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1013-frame-natural-r1.json",
+        "original_sha256": "2707a3f702d7ffbd68cfddb79814ecafc669770edd2c5d833926a98285483b82"
+      },
+      "prompt_text_sha256_UTF8": "e4c11a1e1b37269430291766b4cb6034c82011cf84df88cf3d1e8f6fcb626494",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle in Image2, which is the REAL factual source. Keep Image1s pulled-back full-object framing and generous balanced warm blank margins. Do not copy the close photograph framing from Image2. None of the old firetruck anatomy/equipment must remain.\nReplacement subject: YaAZ-200 two-axle open cargo truck. Preserve the angular old bonneted cab with flat-panel door and vertical door-board detail, narrow vertical radiator, split windscreen, separate round headlamps on the wings, small hood emblem, and horizontal bonnet-side vents. Preserve the long open grey cargo platform with low solid sideboards, yellow cab. Do not replace the angular wooden-style cab with a later rounded MAZ cab.\nThe full replacement subject including mirrors, bumpers and all equipment must occupy approximately69% of the1536pixelcanvaswidth (about1060pixels). Centre it horizontally, with approximately238pixels of blank margin at EACH end. Preserve the actual vehicles natural proportions; height follows its physical width-to-height ratio and is NOT independently targeted. Driver-side front three-quarter at headlampheight, noseLEFT, rearRIGHT, completeuncutwheels.\nNative opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections/HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint, restraineddetails, never toy-like. No photograph watermark/packaging/base/text invention. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1013-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1014",
+      "version": "equipment-r2",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1014-equipment-r2.json",
+        "original_sha256": "40ba1f1ccc0cbd9100aa73c0e6cc9e667e88c7bedec2e2bb1aa37a60ad27ade0"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1014-equipment-r2.json",
+        "original_sha256": "7eafed915f94cfb1c5706ee97d8cad5efdbdb933b271219ce30bf3211ea12002"
+      },
+      "prompt_text_sha256_UTF8": "245e7101add78261e38884dc30b07cb409fab6fbec29f45c83f6788173ce7cf3",
+      "prompt": "Use case: precise-object-edit. Image1 is our actual OWN NAMI-012 illustration EDITTARGET. Image2 is the real target miniature, showing the DRIVER-SIDE equipment-box panel pattern immediately behind the cab.\nChange ONLY this visible SIDE PANEL LAYOUT of the steam-equipment housing between the driver door and cargo platform. In image2 there is a NARROW FULL-HEIGHT VERTICAL COLUMN of X-braced metal panels at the REAR edge of this housing, immediately beside the cargo platform. It runs beside BOTH the upper louvre and lower panel. Add that source-supported rear column (aboutonequarter-to-onethirdofhousingwidth), with its stacked diagonal X-bracing as visible in image2. The ONE upper horizontal louvre bank and ONE lower X-braced panel remain in the forward larger part (abouttwo-thirds) of this housing; they must not span the entire width as in image1. Match the panel divisions in image2; do not add a second louvre bank.\nPreserve the unique angular forward cab, low roof cap, exactlytwoaxles, open plank cargo platform, body dimensions, paint, wheels, pose, complete framing and current subject scale71.35%. Do not lengthen or shorten the cab/housing/platform, just correct the existing housing side-panel divisions.\nOpaque native PNG1536x1024 uniform #F3EAD8, same museumfinish and softcontactshadow. No scenery/newmarkings/watermark/base. Noexternalpixeltransform,mirror,crop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1014-geometry-natural-r1.png",
+        "TASK/source-research/photos/NG-TR1014-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1014",
+      "version": "geometry-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1014-geometry-natural-r1.json",
+        "original_sha256": "647476141fed5678b284575cb3c345d719cfffe692e5b085a1197c28e08faa26"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1014-geometry-natural-r1.json",
+        "original_sha256": "5551b13be57e23160c3ef9b046026a3d03fe974c96a3d4dd9331dcf9533717ab"
+      },
+      "prompt_text_sha256_UTF8": "eaa176532f27c129cee31ed006ca636ed4c2fb4d487e0ab20e3abb6951203398",
+      "prompt": "Use case: precise-object-edit\nAsset type: museum catalogue prototype illustration\nInput image 1: OWN_CANDIDATE_EDIT_TARGET. Correct only its geometry/equipment as requested below and use the accepted control framing; preserve correct full-size vehicle body, paint, catalogue finish and complete uncut assembly.\nInput image 2: REAL_SOURCE_PHOTO_EXACT_CONFIGURATION, actual miniature. It is the factual authority for cab, body, axle count, equipment placement and visible panels/windows. Do not copy its toy finish, watermark, photographic background or reflection.\nInput image 3: OWN_ACCEPTED_CONTROL_FRAME_STYLE_ONLY, ROOT accepted NG-TR1002-source-r2. Use only its balanced pulled-back camera, ivory padding, restrained lighting and contact shadow; none of its fire truck anatomy.\nRequired correction: Correct NAMI-012 steam truck anatomy to actual photo. Keep its unique angular forward cab, exactly two axles and open cargo platform. Replace the equipment housing behind the cab with ONE upper horizontal louvre panel and X-braced lower/front-side paneling as source shows; remove the invented second stacked louvre bank. Replace the tall chimney with the small low dark roof cap shown in the source. Preserve actual side proportions and the source-specific housing/platform lengths. Render a working full-size vehicle, not toy.\n\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "REPO/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/1-20/masters/issue-20-v3-e28acb11c027.png",
+        "TASK/source-research/photos/NG-TR1014-PHOTO01.jpg",
+        "TASK/generation/masters/NG-TR1002-source-r2.png"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1015",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1015-frame-natural-r1.json",
+        "original_sha256": "644303ca04d6939b6f2d907670385f8c00360bc7862a9af55cfacb49d324072f"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1015-frame-natural-r1.json",
+        "original_sha256": "ddb30c13ee8721f09cd6d987a19cf0ae42d43f0e44eb294b0c508156c1974932"
+      },
+      "prompt_text_sha256_UTF8": "85deff4342d0f1ecf9dff9cd73c51eecaad6411b5009158bbc0f06702ed1d468",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: GAZ-3309 two-axle road-going cargo truck with canvas cover. Preserve the square conventional cab and tall vertical rectangular grille with round wing headlights, dark olive cab, light sideboards, and the high pale-blue canvas above cab height with vertical folds down to the sideboard tops. Keep road-going ride height and exactly two axles; this is not lifted off-road GAZ-3308. Fine details hidden in the 600×400 factual photo must remain restrained.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1015-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1016",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1016-frame-natural-r1.json",
+        "original_sha256": "18b12a525ee2ac0860dafbc5b21663be602564b827ae7597dd5f94f0806a0e0e"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1016-frame-natural-r1.json",
+        "original_sha256": "01a1cd3437ae9cf89bc9de536b5642cc9b156676ef91c63f6b4a5c5b7b99d49c"
+      },
+      "prompt_text_sha256_UTF8": "19302fd045c0edba9c7e5e9341da6ec0c1fc617252b5661b7324db461f9c363d",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: AC-8-200 fuel tanker. Preserve the old angular bonnet cab with split flat windscreen, long bonnet and narrow vertical radiator; exactly two axles; a long olive horizontal cylindrical tank with rounded rear end; one tall top filling-neck block with the visible side ladder leading up to it; a vertical spare wheel immediately behind the cab. No third axle and no fire-engine side lockers.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1016-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1017",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1017-frame-natural-r1.json",
+        "original_sha256": "d79d3087176bcde00800b1ba34317bf8c3a12272ff19a45ab5d5673330b4ab11"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1017-frame-natural-r1.json",
+        "original_sha256": "d53ee1d34e6bc1fb1799608a44141860bf52e5bd328ea71fc6d5725cc08b9e5d"
+      },
+      "prompt_text_sha256_UTF8": "29ac88f7ec6a8e894c002b25dc3e8d515a1593c4716cbc24ade76c5b228d4506",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: AS-161 special airfield vehicle on ZIL-130. Preserve the rounded bonnet cab with late grille and round headlights; exactly two axles; a long low yellow equipment enclosure with flat top, deep lower skirts and a large rear-wheel cut-out; its sloping/skirted rear lower outline. Olive cab, yellow body and red-white striped front bumper. Do not substitute a simple rectangular refrigerator van or a gas turbine.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1017-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1018",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1018-frame-natural-r1.json",
+        "original_sha256": "bc070afc5302382cf24b4d7496a8649cd2419471957bc0b0ccb592e5dc6c74f9"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1018-frame-natural-r1.json",
+        "original_sha256": "eb4e65e388a7d8b7658005cbc87cf4c2775efc34fa6c4b97229204b969b52604"
+      },
+      "prompt_text_sha256_UTF8": "bc8159c5a3872d8baef700899223b81efd33a59841a04a88bcb3c1b75d613946",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: ACPT-2.2 horizontal tanker on UralZIS-355M. Preserve the rounded narrow bonneted cab, split windscreen, narrow vertical grille, round headlights in wings, exactly two axles; a grey horizontal cylindrical tank with exactly two prominent large upper filling hatches and a long low side walkway/guard rail. Source cab is bright light blue; restrained white ЦЕМЕНТ marking may remain. Do not substitute GAZ-3307 cab or a single-hatch fuel tanker.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1018-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1020",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1020-frame-natural-r1.json",
+        "original_sha256": "a93bfea55ce90c9b25dae75e00df43cb769aa8f1a0cf0559e6d5fd174b441b50"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1020-frame-natural-r1.json",
+        "original_sha256": "d54d4ae4e7ebfcdb4e7204412da579925ddfda397f2ab8a24dcdf9d50974257e"
+      },
+      "prompt_text_sha256_UTF8": "ced2e1fc21b694754c29484a28bb4e35a2cbc9197f12d70e387dc7c150d58f4f",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: ZIL-131 with 32104 worker-transport body. Preserve the short bonnet ZIL cab with guarded headlights; exactly three axles; a separate tall green passenger box with flat roof and four large side-window sections; the small front wall window above the cab and visible rows of seat backs. Olive cab, brighter green passenger body and simple white stepped side stripe. Do not substitute an arched medical KUNG or a canvas cargo bed.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1020-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1022",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1022-frame-natural-r1.json",
+        "original_sha256": "decdb176322124cf87dc1a4403d7a52f2b6d44c348ff6eb0e5918ee7e52910b2"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1022-frame-natural-r1.json",
+        "original_sha256": "829fa85dad6978bd46adde1bb5f6d9fb7e243f81fba6381c7b0ea62a0aeeaf1f"
+      },
+      "prompt_text_sha256_UTF8": "e5e49c446db7731fa170695f924f66b2f6f46c8624d5c03198b4f824935ab7ee",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: AC-30 (205) fire tanker. Preserve the old angular bonnet cab with split flat windscreen, a tall narrow vertical radiator and separately mounted round headlights; exactly two axles; the red fire tanker and side-locker body; a long red suction tube and silver ladder above the body and cab, with raised spotlights. White wheel rims and white front bumper. Keep the compact old truck proportions.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1022-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1023",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1023-frame-natural-r1.json",
+        "original_sha256": "02990d504bd8a809ec96e797452fe53f1236bb22a6729184f73325b063dcccef"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1023-frame-natural-r1.json",
+        "original_sha256": "cbfe5042080d22c442a56383c3918ffd13e69a7b02dc39f17b5853eb4d58f4dc"
+      },
+      "prompt_text_sha256_UTF8": "fae803ca630c2891dc5802bf9403439671a8f263d0947f97b6a5e487574d9e46",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: Ural-43202 three-axle open cargo truck. Preserve the conventional Ural cab, split windscreen, vertical grille and long smooth-sided bonnet. Preserve the long high open platform with solid panel sideboards, several vertical uprights and horizontal pressed/planked bands, no canvas. All olive with substantial off-road tyres. Do not replace the solid tall sideboards with low boards or open upper stake rails of Ural-375D.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1023-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1024",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1024-frame-natural-r1.json",
+        "original_sha256": "9079e117a1c9c2e8c38976e4e72beca6189825c89be7085d60c9b085e9635227"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1024-frame-natural-r1.json",
+        "original_sha256": "5eae5a0bc9ea6a92dd02dde98a37589c52247ab5d324c988d08028a0359e728e"
+      },
+      "prompt_text_sha256_UTF8": "8533fa117ae4e39d65e7aa7e3b42d2f4e1c7769ae3771eeb6068681594ddade3",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: KrAZ-257B1 three-axle long cargo truck. Preserve the angular bonneted cab, long bonnet with vertical side vents, split windscreen and yellow-ochre paint. Preserve a long open green sideboard platform with low horizontal-panel sides, vertical uprights, tandem rear axles, a vertical spare immediately behind the cab and large cylindrical tank beneath the forward platform. This must remain a long flatbed, not a short KrAZ-258 tractor.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1024-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1026",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1026-frame-natural-r1.json",
+        "original_sha256": "7319e22b522eedc748cb7a9d3604d3b82999ec14f78cef321fd19272ac08a98d"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1026-frame-natural-r1.json",
+        "original_sha256": "f68b17071b4f3dca04d7ce491de44606c02e379b95a39eafc3c7d3acd343cad7"
+      },
+      "prompt_text_sha256_UTF8": "b79218f0e661186b5a0a115a73835d7ec8fd0f359614c003d1917fec09936ed5",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: GAZ-SAZ-35072 two-axle road-going tipper. Preserve the rectangular GAZ-3307-family white bonneted cab, black narrow vertical grille and round headlights; a short low blue open dump body, lowered horizontally, tapering slightly inward at the bottom, with a sloping front shield; white wheel discs and the thin yellow service stripe visible on source. Do not replace with the older rounded GAZ-53 cab or tall agricultural SAZ-3507 body.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1026-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1027",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1027-frame-natural-r1.json",
+        "original_sha256": "6d2b74253564d7090d010637e840642bd043b37a9dbb4e730bf9d06b12dd5a4b"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1027-frame-natural-r1.json",
+        "original_sha256": "904b5e13bcf7b34c61315dd9c315aa3a7c508b28c5fe5f30bab042299b3d01b1"
+      },
+      "prompt_text_sha256_UTF8": "5ba04e88bf01b8603adb8c286376ecb42ce4cc9bbcc3c5a658f6946d99f8ec86",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: AR-2 hose fire appliance on ZIL-157K. Preserve the rounded bonnet cab with tall narrow vertical radiator and guarded headlights; exactly three axles; a high red hose van with rounded roof corners and two small square side windows; the external vertical driver-side ladder immediately behind the cab and the roof hose/equipment rails; a broad white side stripe and white cab door. No arched medical KUNG roof and no large passenger windows.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1027-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1031",
+      "version": "camera-r2",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1031-camera-r2.json",
+        "original_sha256": "5a5781aff33726b4ef516c647e3da004213cfdc03328447a9065e194f3edea37"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1031-camera-r2.json",
+        "original_sha256": "044750446ff6e939ade2a0f8fab60dc2774b6caab12c6860e1405bee9c82968d"
+      },
+      "prompt_text_sha256_UTF8": "434f3f40431b108a6f0f74ecf21542b6238bc53e735498d2c5184d461e867d4a",
+      "prompt": "Use case: precise-object-edit. Image1 is our actual OWN truck edit target; Image2 is its real factual source.\nMove camera back so ENTIRE vehicle including mirrors, roof pipes, ladders, reelhose and all equipment becomes0.9074times its CURRENT projected width AND height, uniformly aboutcentre. Currentwidth76.04%; correctedresultabout69%, balancedblankends. Do not separately enlarge parts, stretch or squash. Preserve naturaltruckheight, same driverLEFTfrontthreequarter headlampheight, noseLEFT.\nPreserve all other correct source-vehicle identity, cab, axes, body and equipment as currentlyrendered. Opaque native PNG1536x1024. Uniform #F3EAD8, no gradient/vignette/horizon/scenery; neutralrestrainedmuseumfinish, onesoftcontactshadowonly. No watermark/packaging/newidentifiers. Noexternalpixeltransform, mirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1031-frame-natural-r1.png",
+        "TASK/source-research/photos/NG-TR1031-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1031",
+      "version": "camera-r3",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1031-camera-r3.json",
+        "original_sha256": "3567650e4a5ff1d05a43170bbda06dd89df91b57e1c5a46deea623cb425c2c0d"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1031-camera-r3.json",
+        "original_sha256": "d2516b19dc63af1d6093dd42cdf5cd78266c17d86a8ca7e6241abcca94fa887c"
+      },
+      "prompt_text_sha256_UTF8": "4c967b2420552f193f08cc7a10e5eaf09d1758220a61de6207de746bb76a4d3b",
+      "prompt": "Use case: precise-object-edit. Image1 is our actual OWN bus edit target, image2 its real factual source.\nMake ONLY a SMALL camera/framing adjustment. Enlarge the ENTIRE currentbus uniformly by1.10times its present projected WIDTH AND HEIGHT aboutitscentre. Currentfullwidth960pixels (62.5%); desiredwidth1056pixels (68.75%) on1536widecanvas, about240pixelblankmargin eachend. Do not zoom anyfurther. Preserveexactcurrent angularUral4322cab,3axles,5sidewindowsections, roofhatches,spotlight, tyres, body andstripe. No added/removed/redesignedparts; same natural proportions and driverLEFTfrontthreequarterpose/noseLEFT.\nOpaque native PNG1536x1024. Uniform #F3EAD8, onesoftcontactshadowonly, neutralrestrainedmuseumfinish. No gradient/vignette/horizon/scenery/newmarkings/watermark/base. Noexternalpixeltransform,mirror,crop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1031-camera-r2.png",
+        "TASK/source-research/photos/NG-TR1031-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1031",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1031-frame-natural-r1.json",
+        "original_sha256": "f86176b4d91a2dad14720831ec1376e4f8b23a9243328943fba3d827e649592a"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1031-frame-natural-r1.json",
+        "original_sha256": "11d76fafaf4f32b097702ae96f497ba3049baa3587678424dd211806d14cfb5d"
+      },
+      "prompt_text_sha256_UTF8": "d7887643c43699a0687629d079650f70bb5abd5c3c826252f0611d63a15f2502",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: Ural-4322 worker-transport bus. Preserve the distinctive angular bonnet and cab with flat side panels, split windscreen and a large square-cell front grille; exactly three axles; a separate high passenger body with large rectangular windows and flat roof; large off-road tyres. Orange cab and bus body with two restrained white side stripes. Do not replace the angular experimental Ural cab with an ordinary rounded Ural-4320 cab.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1031-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1032",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1032-frame-natural-r1.json",
+        "original_sha256": "44362a7d1853a58eb5e61f393c808aa8ea1dad12f43e51018c7c9980d0c0c5a6"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1032-frame-natural-r1.json",
+        "original_sha256": "ce6d3b1243ab71453c67f2428894fca81caa2ffa6715126cc065a33270a6cea7"
+      },
+      "prompt_text_sha256_UTF8": "6ed0e5bbf810af2990d6a33cfc780685fef7c6207496d1dfd3c2a1e216e3aa71",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: ZIL-4331 two-axle refrigerated van. Preserve the angular bonneted cab, flat nose and white panel of horizontal grille slots, turquoise cab, tall white rectangular refrigerated box, and the separate compact refrigerator unit projecting forward over the cab. Match the unit size and black grille on its visible left end to the factual source; do not enlarge it into a full-width modern unit. Preserve restrained black/turquoise diagonal box stripes and source thermos lettering only if legible. Do not substitute rounded LuMZ body.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1032-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1033",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1033-frame-natural-r1.json",
+        "original_sha256": "fae4726a31e7e4bacde824b4dc0fc9d47b2299399a5b8c5dbc89d91d4fd43fde"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1033-frame-natural-r1.json",
+        "original_sha256": "83a378bd048fa2a085360f85e140e6a3d7e13e5ec6429db185dcfeeedc56a3a1"
+      },
+      "prompt_text_sha256_UTF8": "7eb727533ea7396b4e47b8606da383875ac7f2dac37433406777290da6b3eac3",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: ZIL-5301 Bychok compact two-axle open cargo truck. Preserve the short low conventional cab, very short sloping bonnet, rectangular headlamps, white cab and substantial black bumper. Preserve the low blue open platform with two large sideboard sections, a blue front-wall hoop behind cab and two raised rear tie loops. No canvas or closed van body; do not use a larger ZIL-130/4331 cab.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1033-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1034",
+      "version": "camera-r2",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1034-camera-r2.json",
+        "original_sha256": "ad4a796a2fd7a38e6afd530b9da57ebb32c4076009e7b524f958617ee7b403ef"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1034-camera-r2.json",
+        "original_sha256": "b84885035a4336ebfb5bec5cc84b670939cae7309934e089536b7f34b97c4088"
+      },
+      "prompt_text_sha256_UTF8": "cd75f2319dd53da15510bdd676e97638cbd3701408d12a3f665f1365fb35f5f1",
+      "prompt": "Use case: precise-object-edit. Image1 is our actual OWN truck edit target; Image2 is its real factual source.\nMove camera back so ENTIRE vehicle including mirrors, roof pipes, ladders, reelhose and all equipment becomes0.8892times its CURRENT projected width AND height, uniformly aboutcentre. Currentwidth77.60%; correctedresultabout69%, balancedblankends. Do not separately enlarge parts, stretch or squash. Preserve naturaltruckheight, same driverLEFTfrontthreequarter headlampheight, noseLEFT.\nPreserve all other correct source-vehicle identity, cab, axes, body and equipment as currentlyrendered. Opaque native PNG1536x1024. Uniform #F3EAD8, no gradient/vignette/horizon/scenery; neutralrestrainedmuseumfinish, onesoftcontactshadowonly. No watermark/packaging/newidentifiers. Noexternalpixeltransform, mirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1034-frame-natural-r1.png",
+        "TASK/source-research/photos/NG-TR1034-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1034",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1034-frame-natural-r1.json",
+        "original_sha256": "1e6449a3e78ccc9ba9398defaa0460641b5d3c4d342dea7bffa3091ed1b7f3bf"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1034-frame-natural-r1.json",
+        "original_sha256": "49114ac73a487d82154c20b0ff13614521495e5d79a1cb5dcd979c0b988916ea"
+      },
+      "prompt_text_sha256_UTF8": "7b6b31129dd830418211bf4f4a3f5c6f1ba0c44463e54f7b7c2d14546422cd17",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: ZIS-151 three-axle open cargo truck. Preserve the rounded conventional cab, narrow vertical grille, guarded headlamps and split windscreen; olive finish and spare immediately behind cab. Preserve the cargo platform with solid lower sideboards and tall open upper horizontal stake rails with visible gaps. No canvas and no rocket launcher. The supplied Katyusha illustration is presentation-only; never transfer its launcher. Rear tyre pairing not visible in source must not be exaggerated or asserted.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1034-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1035",
+      "version": "camera-r2",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1035-camera-r2.json",
+        "original_sha256": "a026ad076a3c0b1f6c0bdff70d0a4999bba95d9d3c1849caac5d85697d92bcd1"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1035-camera-r2.json",
+        "original_sha256": "b2d93e89192b51d5b9233a447c72cc8782efaee6226dc7421ee9965bb0de60ed"
+      },
+      "prompt_text_sha256_UTF8": "a51fdd2c8d634f7c34bc415e91ca51f9cedf29b2df7196da4aaa771e22c02c60",
+      "prompt": "Use case: precise-object-edit. Image1 is our actual OWN truck edit target; Image2 is its real factual source.\nMove camera back so ENTIRE vehicle including mirrors, roof pipes, ladders, reelhose and all equipment becomes0.8952times its CURRENT projected width AND height, uniformly aboutcentre. Currentwidth77.08%; correctedresultabout69%, balancedblankends. Do not separately enlarge parts, stretch or squash. Preserve naturaltruckheight, same driverLEFTfrontthreequarter headlampheight, noseLEFT.\nPreserve all other correct source-vehicle identity, cab, axes, body and equipment as currentlyrendered. Opaque native PNG1536x1024. Uniform #F3EAD8, no gradient/vignette/horizon/scenery; neutralrestrainedmuseumfinish, onesoftcontactshadowonly. No watermark/packaging/newidentifiers. Noexternalpixeltransform, mirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1035-frame-natural-r1.png",
+        "TASK/source-research/photos/NG-TR1035-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1035",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1035-frame-natural-r1.json",
+        "original_sha256": "4306d20d945cace480dbe82cca703ca8d2e3de0a8b9c634bf68aa28b619683cc"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1035-frame-natural-r1.json",
+        "original_sha256": "de31e84c461efd843f0caab8aa2e7e32be0f25a00e035561f64cc3f27f15a3aa"
+      },
+      "prompt_text_sha256_UTF8": "06a0e76c5becd87e32b5273bf29b4774a13466c1e23c607e92106bd830b79a4f",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: PMZ-1 fire pump on ZIS-11. Preserve the old flat-windscreen bonnet cab with narrow silver radiator; exactly two axles and the long chassis; the open tan/brown equipment body with raised ladders on top; the large spare wheel immediately beside/behind the driver door, and the external red hose reel projecting behind the rear. Red cab and chassis, white wheel-rim rings. Do not replace this open pump body with the PMZ-2 tank.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1035-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1036",
+      "version": "camera-r2",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1036-camera-r2-confirmed-two-pipes.json",
+        "original_sha256": "a7f52b024e02f8c640d825e42e883a8a49ce0267faea88efae8e16fd87b2f8af"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1036-camera-r2.json",
+        "original_sha256": "10ce42071cbc54188520745c699e484079765477d6090f861dbdbb65ac76ce9c"
+      },
+      "prompt_text_sha256_UTF8": "643fd908e0009b27e70798141696ddb9717f4217f1e7bbcdabc81066c9f9450c",
+      "prompt": "Use case: precise-object-edit. Image1 is our actual PMZ2 EDITTARGET. Image2 is an additional real source view unequivocally confirming TWO parallelblackupperpipes with TWO redfrontendcaps. Image3 is originalsourcefrontleftphoto.\nChange ONLY camera: ENTIRE vehicle including bothblackpipes,woodladder,mirror,headlamps,andrearhosereel becomes0.9074times CURRENT projected width AND height, uniformly aboutcentre. Currentwidth76.04%; resultabout69%, balancedblankends. Preserve BOTH black upper pipes EXACTLY as currentimage, the woodenladder beneath, supportposts,redroundedtank/sidelockers,shortwoodbench/openplatform, rearhosereel,redZIS5cab/blackfrontwings/twoaxles. Same driverLEFTfrontthreequarter,noseLEFT, headlampheight; naturalproportions no stretch. Do NOT remove a pipe; twoareconfirmedbyImage2.\nNativeopaquePNG1536x1024 uniform #F3EAD8, onesoftcontactshadowonly, neutralrestrainedmuseumfinish. No gradient/vignette/horizon/scenery/newmarkings/watermark/base. Noexternalpixeltransform,mirror,crop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1036-frame-natural-r1.png",
+        "TASK/source-research/supplemental-1036/NG-TR1036-observed-gallery-PHOTO02.jpg",
+        "TASK/source-research/photos/NG-TR1036-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1036",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1036-frame-natural-r1.json",
+        "original_sha256": "d43d7aff138668fe8e035a70c583db740216ae261d61d9c767b36f34b8d5f666"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1036-frame-natural-r1.json",
+        "original_sha256": "6379a851a4fddce2ec13a331dbb4056517af8e14c80ae5cbe363bf50dc1928a7"
+      },
+      "prompt_text_sha256_UTF8": "a71c8ae6780f5609496e5ad0c92604a6752f8b52ace6621bbc519bd54a21561e",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: PMZ-2 fire tanker on ZIS-5. Preserve the old flat-windscreen bonnet cab with narrow vertical radiator and black separate front wings; exactly two axles; the separate rounded red tank over the rear chassis with small side lockers; a short open platform directly behind the cab, raised ladder/long tube supports and the external red hose reel projecting at the rear. No large spare wheel beside the driver door and no long open wooden equipment body of PMZ-1.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1036-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1037",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1037-frame-natural-r1.json",
+        "original_sha256": "29e963a5da554f4230ae4eb77dd49b7203e0e75903505c1f840133605f7b7785"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1037-frame-natural-r1.json",
+        "original_sha256": "51222268f85f4d47d96378544b2bb99bef72d7464c4557192d8af6d614e0fd49"
+      },
+      "prompt_text_sha256_UTF8": "2e0c1dc2288fa21f65db618eff5d4fcea3cefde999fab460ddf0137f0295c20a",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: ZIL-138 gas-fuelled two-axle open cargo truck, ZIL-130 family. Preserve the rounded bonneted cab with late white slotted front panel and round headlights, red cab, blue low open plank-sided platform and white wheel discs. The large single red horizontal gas cylinder beneath the visible forward platform, between cab and rear wheel, is essential equipment and must remain visible. Do not replace with an ordinary ZIL-130 without the gas cylinder.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1037-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1038",
+      "version": "geometry-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1038-geometry-natural-r1.json",
+        "original_sha256": "6589d806ec77bf3c3bd63e3ac446b750570a986b76ea06e37ea867228b8f7327"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1038-geometry-natural-r1.json",
+        "original_sha256": "bc13641013c70bedf1b4009c16051d50b0b67029079dc91dc4f990062a5e3ce5"
+      },
+      "prompt_text_sha256_UTF8": "f98f0507d58615831d68a575dbd557b56277809139d92d22895479b74854a94f",
+      "prompt": "Use case: precise-object-edit\nAsset type: museum catalogue prototype illustration\nInput image 1: OWN_CANDIDATE_EDIT_TARGET. Correct only its geometry/equipment as requested below and use the accepted control framing; preserve correct full-size vehicle body, paint, catalogue finish and complete uncut assembly.\nInput image 2: REAL_SOURCE_PHOTO_EXACT_CONFIGURATION, actual miniature. It is the factual authority for cab, body, axle count, equipment placement and visible panels/windows. Do not copy its toy finish, watermark, photographic background or reflection.\nInput image 3: OWN_ACCEPTED_CONTROL_FRAME_STYLE_ONLY, ROOT accepted NG-TR1002-source-r2. Use only its balanced pulled-back camera, ivory padding, restrained lighting and contact shadow; none of its fire truck anatomy.\nRequired correction: Correct GAZ-66 open military truck anatomy to actual photo. Keep exactly two axles, forward cab and the high open platform with solid low sideboards plus open horizontal upper stake rails. Correct front cab grille width and headlamp layout to the actual photo: narrow central vertical grille, headlamps low near the lower outer front-panel corners, small markers above. Correct the near-side space immediately behind the cab to the source box/compartment arrangement; remove the prominent exposed near-side spare wheel from the own candidate if it is not shown in that source location. Preserve actual roof markers and restrained VDV door emblem. No canvas, tanker, bus or winch invented.\n\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "REPO/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/tail/masters/40-master-v1.png",
+        "TASK/source-research/photos/NG-TR1038-PHOTO01.jpg",
+        "TASK/generation/masters/NG-TR1002-source-r2.png"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1039",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1039-frame-natural-r1.json",
+        "original_sha256": "94a0125c3a305f48e53260e829d19a0337f083206fcbf0ecdc24ad9864a0c179"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1039-frame-natural-r1.json",
+        "original_sha256": "a7538820c5bda9f7ff915166750e4dcb06cce23b1c82a8c7c52034b7f4d1fb9c"
+      },
+      "prompt_text_sha256_UTF8": "56a331251abdc5c0eda5106a3e87b85713cbb919fbd2942446da3322e7705f9f",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: KamAZ-54112 three-axle tractor unit without trailer. Preserve the forward-control cab with its rear sleeper extension and tall black air intake rising behind the roof, turquoise cab and white lower front grille. Preserve the rectangular headlights in the low black bumper as on factual source rather than inventing round headlamps in the grille; large silver rectangular side fuel tank, long exposed rear chassis and fifth wheel above tandem rear axles. Do not use the short day cab or a cargo body.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1039-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1040",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1040-frame-natural-r1.json",
+        "original_sha256": "f83b03742bb8e05ac2b50bde02de916cf8a76fade92627ad43fb8868cdb12008"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1040-frame-natural-r1.json",
+        "original_sha256": "44d46b30b4f93300b367501b88f62e0aeb01100d323146fc3f001e8fcd8d63c5"
+      },
+      "prompt_text_sha256_UTF8": "bc83457716343e67d817b84665dfdf8b0682779c2d724a2e393f06735fe411c0",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: ZIL-157 medical KUNG-1M van. Preserve the rounded bonnet cab with split windscreen, narrow vertical radiator and guarded headlights; exactly three axles; a tall olive KUNG body with a clearly arched roof; two groups of small horizontal side windows; red crosses in white roundels on the front and side body panels. Keep the medical box considerably higher than the cab; do not use a flat-roof passenger bus body.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1040-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1041",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1041-frame-natural-r1.json",
+        "original_sha256": "af26d95145142b87b11707eaf1fcd47f747e8006e05528231ad3e97271edb58b"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1041-frame-natural-r1.json",
+        "original_sha256": "6a80f270ca3e53d676d457a51851d45eedc3cf055f907b0d49ce5f9fa0747e84"
+      },
+      "prompt_text_sha256_UTF8": "f62144ed8f678f66a80820c6d7ef4ead28f93b481379fba3c9a3d002099e756d",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: Ural-375D three-axle open cargo truck. Preserve the conventional cab, split windscreen, tall vertical grille and bonnet-side ventilation slots; olive paint, round mirrors on long arms and deep-tread large tyres. Preserve the solid lower cargo sides topped by tall open upper stake extensions with many horizontal rails and visible gaps. No canvas. Do not replace the open stake upper body with the solid high sideboards of Ural-43202.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1041-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1042",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1042-frame-natural-r1.json",
+        "original_sha256": "7ff67a29af8c9d30f51ed9e39ce5ee6238c3a506937f94e85ada7aea607d48fa"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1042-frame-natural-r1.json",
+        "original_sha256": "92d31f4d55901a3bdfc502e37dc327650bf01667d50317f57e44578b91ad7cce"
+      },
+      "prompt_text_sha256_UTF8": "a9bb1cf6cdc171041b7a19bbcde7b1fc270cea510c1b65d53989d315b63a4b93",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: GAZ-SAZ-3507 agricultural two-axle tipper on GAZ-53. Preserve the older rounded bonneted cab, light-blue paint, white grille panel with narrow vertical slits between round headlamps. Preserve a tall pale-green rectangular agricultural dump body with straight wide sides, long horizontal ribs and visible end hinges/locks; body empty and lowered horizontally. Do not use a GAZ-3307 cab or low blue SAZ-35072 body.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1042-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1043",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1043-frame-natural-r1.json",
+        "original_sha256": "a5189737baef2edbef0145a28eb6d1dd275592ec7c68cf3d8c5dd284e9c7d2f3"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1043-frame-natural-r1.json",
+        "original_sha256": "b672baef05ffed10daecc1cb21f1f64d1586e200cbed8163aae7d2ff82f83e27"
+      },
+      "prompt_text_sha256_UTF8": "be607f2f7ec777ea0a3235cf414539b3d7b391008577d8183aec6ef81fe17693",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: MAZ-5432 two-axle tractor unit without trailer. Preserve the tall forward-control sleeper cab, broad windscreen, black sun visor and the large turquoise aerodynamic roof spoiler leaning rearward above the cab. Preserve turquoise cab, dark lower grille and black bumper with rectangular headlamps, dark side fuel tank, one single rear axle and exposed fifth wheel behind cab. Roof spoiler is mandatory; do not use a three-axle chassis or a cab without spoiler.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1043-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1044",
+      "version": "detail-r2",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1044-detail-r2.json",
+        "original_sha256": "27403a187e537c44dfa6339cfd89cc601302c2011039cf0a2b114194f3dc4d4a"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1044-detail-r2.json",
+        "original_sha256": "89d6dbfe5178aabb5c76512d5886fe522267196f07d6896630c30ea798e60c53"
+      },
+      "prompt_text_sha256_UTF8": "390080420514735b027139079270f28da7b05ab90fcd965c6654d112161a831b",
+      "prompt": "Use case: precise-object-edit. Image1 is our actual OWN truck edit target; Image2 is its real factual source.\nChange ONLY the wrong place-name on the WHITE DRIVER DOOR. REMOVE the red word ТУЛА beneath the number10 entirely, restoring clean plain white paint there with NO town-name line. Keep the existing red number10. The real source says ТУАПСЕ; do not invent another locality. Do not change any other marking, colour, geometry, equipment, proportions, position, camera or subject scale (current68.23% width is alreadycorrect).\nPreserve all other correct source-vehicle identity, cab, axes, body and equipment as currentlyrendered. Opaque native PNG1536x1024. Uniform #F3EAD8, no gradient/vignette/horizon/scenery; neutralrestrainedmuseumfinish, onesoftcontactshadowonly. No watermark/packaging/newidentifiers. Noexternalpixeltransform, mirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1044-frame-natural-r1.png",
+        "TASK/source-research/photos/NG-TR1044-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1044",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1044-frame-natural-r1.json",
+        "original_sha256": "fd853f806dbe125a7750d1398f250dd1e2ad8f8db64f78119fe9564ec022f868"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1044-frame-natural-r1.json",
+        "original_sha256": "5cc4f09d9386c9819a750fd9a89a2fbecf75d96fdb0db216d1966acb07db59e1"
+      },
+      "prompt_text_sha256_UTF8": "d1e049d457f2fca3a020b93ef7b56044c654f94f1af1d8c70aa8249a4a4dfa5d",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: AP-3 powder fire appliance on ZIL-130. Preserve the rounded bonnet cab and late front grille with round headlights; exactly two axles; a large rounded red powder tank rising above the low side-locker body; the high red swivelling monitor above the cab with a long metallic nozzle pointing forward; two blue roof beacons. Red body, white doors and simple white side stripe. The monitor and curved tank are essential.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1044-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    },
+    {
+      "group_id": "NG-TR1045",
+      "version": "frame-natural-r1",
+      "original_arguments": {
+        "path": "TASK/arguments/NG-TR1045-frame-natural-r1.json",
+        "original_sha256": "a267e0bcb901fc72a700930161e37d68bda1096b4efdf986d7ff0160ffed14e7"
+      },
+      "original_preseal": {
+        "path": "TASK/generation/sealed/NG-TR1045-frame-natural-r1.json",
+        "original_sha256": "ad1a688ff75d7d1609259ef4b0b372c401d615be275f221c0399a1924c460187"
+      },
+      "prompt_text_sha256_UTF8": "f4a00c40c2857ea71aa119e0d6bec004df71ec691f5d1ac0745ea89c242a1098",
+      "prompt": "Use case: precise-object-edit. Image1 is our OWN layout/rendering template. Replace its ENTIRE firetruck with the different vehicle shown in Image2, the REAL factual source. Keep Image1s pulled-back full-object composition and generous balanced warm blank margins; do not inherit tight photograph framing. None of the old firetruck anatomy/equipment must remain.\nReplacement subject and mandatory configuration: PSG-160 fuel transfer station on ZIL-130. Preserve the rounded bonnet cab with late grille and round headlights; exactly two axles; an olive drop-side cargo body with a tall pale canvas cover; the large external rectangular equipment cabinet immediately behind the cab on the visible driver side, with a lower access recess; the rear part of the body retains ordinary boarded sides. The large cabinet is essential; do not render an ordinary canvas cargo truck or invent unseen pumps under the canvas.\nThe FULL subject including mirrors, bumpers and all equipment must occupy approximately69% of1536canvaswidth (about1060pixels), with balanced blank end margins about238pixels each. NEVER zoom in to fill the canvas. Natural truck proportions; height follows physical proportions, no separate height target. Driver-side front three-quarter at headlampheight, noseLEFT rearRIGHT. Native opaque PNG1536x1024. Uniform warm museum ivory #F3EAD8, no gradient/vignette/horizon/floor/scenery. Neutral restrained archival studio light, one soft contactshadow only, no dramatic reflections or HDR. Precise premium museum-catalogue illustration with realistic full-size vehicle proportions, cleanpaint and restraineddetails, never toy-like. No photograph watermark/packaging/displaybase, no invented identifiers. Nevermirror orcrop.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\n",
+      "referenced_image_paths_normalized": [
+        "TASK/generation/masters/NG-TR1002-source-r2.png",
+        "TASK/source-research/photos/NG-TR1045-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "num_last_images_to_include": null,
+      "normalization_note": "Prompt text is byte-for-byte unchanged Unicode/UTF8 content. Only image path labels are normalized; normalized derivative JSON is not claimed to have the original arguments SHA."
+    }
+  ]
+}

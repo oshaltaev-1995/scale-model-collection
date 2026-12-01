@@ -1,0 +1,89 @@
+{
+  "schema": "DOSUG_FINAL_TEXT_ONLY_EVIDENCE_MANIFEST_V1",
+  "at_utc": "2026-12-01T15:58:16.047309+00:00",
+  "status": "ACTUAL_OWNER_UI18_AND_PUBLIC_RU_EN_PASS",
+  "selected_masters": 17,
+  "Dosug_bindings": 17,
+  "additional_Companion_bindings": 1,
+  "actual_builtin_calls": 22,
+  "original_actual_public_proof_sha256": "3d8685839e84e1790709fc15666b8a1c5b3dc0deedeba9663be1624525b322e2",
+  "frozen_original_ledger_sha256": "d20f5181a7ef6953c8e878a2e7e4ebcc7dfea4ec942013265349a3ca696d5452",
+  "original_actual_UI_sha256": "18127dc157f63cf5f6f30a3b36d47b0e89d10698d5a78c35bdd62e52b8030d30",
+  "original_actual_all22_independent_audit_sha256": "b03aa2825478ea5487aceb940c2594631619b9e30699061325971a42ad699e17",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "f726cd0b04111044f7ed58d65ae6aca340ca2152a00386876ef7672c2a256e7f",
+      "bytes": 2856
+    },
+    {
+      "path": "actual-before-detail18-RU-EN.json",
+      "sha256": "b4c4429c65679b974a269c7576c247392acb6dc342174d5b665b16bb7524a81c",
+      "bytes": 40427
+    },
+    {
+      "path": "actual-calls22.json",
+      "sha256": "a975fc77c45613e377631b5d92b098ad869b61116d7cc7f10e18c72979742743",
+      "bytes": 57763
+    },
+    {
+      "path": "actual-inputs-index.json",
+      "sha256": "553c792541c951331f48e20f88162b158ab7bc13876e5fa074b10d19286790e5",
+      "bytes": 24284
+    },
+    {
+      "path": "bindings18.json",
+      "sha256": "d673a22a2cb5adcd50a66a6cceb7e8646c5c4210c9cc8708dbdfa219f0fc2724",
+      "bytes": 23504
+    },
+    {
+      "path": "canonical-block-and-advisories.json",
+      "sha256": "0d4cc053ba64952ad5193095c7155fd293c6ad54c5754929838df56537ed580d",
+      "bytes": 4432
+    },
+    {
+      "path": "final-public-verification-summary.json",
+      "sha256": "f57f93e590ea19017e424098ac968b6482b214c829b2316d7539779a430c3374",
+      "bytes": 53420
+    },
+    {
+      "path": "frozen-ledger-projection.json",
+      "sha256": "45c71eae205253f662e26f586443078a52d93b1ae0d850597dbff43211de30cf",
+      "bytes": 35041
+    },
+    {
+      "path": "independent-FULL-QA17.json",
+      "sha256": "a94970f07f54476126dc0e5b4dcc7ee50bdb4bb984b75596adc4294e61f85673",
+      "bytes": 61376
+    },
+    {
+      "path": "independent-all22-local-chain-actual.json",
+      "sha256": "2f4d3637a203d64e5903372bccac1bf08ea28e5c0af405619c1f8bec9d07fcc8",
+      "bytes": 74669
+    },
+    {
+      "path": "owner-ui-terminal-actual18.json",
+      "sha256": "18127dc157f63cf5f6f30a3b36d47b0e89d10698d5a78c35bdd62e52b8030d30",
+      "bytes": 7855
+    },
+    {
+      "path": "prompt-projections22.json",
+      "sha256": "c238791c0619657aab05fd8f8f43039344b43e82809d898185911bb1f021f53a",
+      "bytes": 64889
+    },
+    {
+      "path": "root-adoptions17-and-extra.json",
+      "sha256": "a4214de2fe342162dbbe2daeb64743d3c600bd4fc5420b2efb816800e85b6534",
+      "bytes": 52197
+    },
+    {
+      "path": "selected-final-master-map17.json",
+      "sha256": "c7dafa54d19f8821188bef1aa97aff0e44de0b145bc3f8e83399d55f1f78de92",
+      "bytes": 64416
+    }
+  ],
+  "binary_payloads_copied": 0,
+  "signed_urls_copied": 0,
+  "raw_global_census_copied": 0,
+  "local_paths_prefix_normalized": true
+}

@@ -1,0 +1,1112 @@
+{
+  "rows": [
+    {
+      "group_id": "DOS-426-DACHA",
+      "original_record": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-426-DACHA-source-r2.json",
+        "sha256": "f33ddab7133c34bfb208d0fec032c238049c91c97ea49db1fb9acbfd0e21f6d3"
+      },
+      "record": {
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r2.png",
+          "sha256": "84d6157b63c1b18c9536b322a8c01c924ea27af85077da979022349e9cf52a69",
+          "FULL_viewed": true
+        },
+        "verdict": "PASS_SOURCE_SPECIFIC_AND_PRESENTATION",
+        "blockers": [],
+        "actual_source_inputs_reviewed": [
+          {
+            "path": "work/dosug-pilot-20261128/source-photos-facts-only/L01-PHOTO01.native",
+            "sha256": "ff37349081f63cfc0b03deeb3926464adfc57c80b85b6e16e6e7ca2229664905",
+            "FULL_viewed": true
+          },
+          {
+            "path": "work/dosug-images-20261201/source-research/photos/F02-POST622236-PHOTO02.jpg",
+            "sha256": "374df2e576b9dee4dacc2804bec16ba1f51d970e187f909048f11275d5bf8b50",
+            "FULL_viewed": true
+          }
+        ],
+        "positive_matches": [
+          "Long estate body distinct from sedan; two visible side doors and long rear cargo glazing.",
+          "Source-specific wide bright chrome front fascia and rectangular overall lamp housings.",
+          "Long boat upright on low black roof carrier, green lower hull and pale mostly enclosed deck with narrow cockpit; bow toward front/LEFT.",
+          "Boat now spans roughly three quarters of vehicle length with front overhang and stern near rear roof edge; r1 short-boat concern resolved visually.",
+          "Caravan sloping front, tall pale upper shell, dark lower shell, one visible large rounded-rectangle side window, ribbed roof and single hatch.",
+          "Two close caravan axles/near-side wheels; visible coupling/drawbar; complete train and natural low height.",
+          "Broad balanced margins, no clipping, LEFT nose and no packaging/watermarks."
+        ],
+        "limits": [
+          "Width68.23% and natural height36.72% are producer receipt measurements, visually corroborated here; no claim that ordinary passenger-car height calibration applies to this train.",
+          "Apparent boat/car ratios are qualitative because source/output views differ; no exact orthographic dimensions established.",
+          "Opposite unseen caravan side and fine lamp internals are not separately established."
+        ]
+      }
+    },
+    {
+      "group_id": "DOS-21213",
+      "original_record": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-21213-source-r1.json",
+        "sha256": "6eef41100cf61e76a25818fc2aa5566b232866913558dfb7260586b09ab60f7d"
+      },
+      "record": {
+        "schema": "DOSUG_INDEPENDENT_FULL_VISUAL_QA_V1",
+        "reviewer": "/root/dosug_review7",
+        "group_id": "DOS-21213",
+        "version": "source-r1",
+        "reviewed_at_utc": "2026-12-01T15:22:29.828043+00:00",
+        "native": {
+          "path": "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-2354f0ab-d9c2-4819-90e7-3783516889af.png",
+          "sha256": "6b1d023514206acbaac70b97f4e823e930b4f9bcee8075775e8b0c4752dea5ef",
+          "FULL_viewed": true
+        },
+        "workspace_master": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-21213-source-r1.png",
+          "byte_identical_to_native_independently_verified": true
+        },
+        "actual_source_pins": [
+          {
+            "path": "work/dosug-images-20261201/source-research/photos/A06-PHOTO02.jpg",
+            "sha256": "3c7bddb511e2a44d15d35af6fd24efd142ed20f5e1dc9849babe9132ad9731b3",
+            "FULL_viewed": true
+          }
+        ],
+        "basis": "Personally inspected each complete native output and each complete actual source photograph individually; source geometry assessed visually, not inferred from hashes or framing metrics.",
+        "independently_verified": true,
+        "source_geometry_verdict": "PASS_NO_COARSE_FACTUAL_MISMATCH_FOUND",
+        "verdict": "PASS_SOURCE_AND_PRESENTATION",
+        "blockers": [],
+        "positive_matches": [
+          "Closed three-door Niva body has a complete solid roof and separate rear side glazing, matching the actual specimen.",
+          "Tall tubular front protection guard, side step and upright external rear spare are all present.",
+          "One long front door on the shown side and two vehicle axles are preserved."
+        ],
+        "limits": [
+          "The source is principally a high left-side view; exact hidden front-tube intersections and far-side mounting cannot be proved from it."
+        ],
+        "file_read_independent": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "opaque": true
+        },
+        "presentation": {
+          "orientation_visual": "front-left three-quarter, nose left",
+          "full_subject_unclipped_visual": true,
+          "background_visual": "Warm near-ivory background, no horizon or scenic elements; slight native tonal variation, not an exact flat RGB fill.",
+          "framing_metrics_from_receipt_not_geometry_proof": {
+            "width_percent": 66.15,
+            "height_percent": 53.91,
+            "advisory_width_band_percent": [
+              65,
+              73
+            ]
+          },
+          "specific_framing_observation": "Complete nose-left front-left subject, including front guard and rear spare, has balanced generous end margins; natural passenger-car height without cropping."
+        },
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-21213-source-r1.json",
+          "sha256": "1e382a7e37eed955616e6fdb2232ae59cb4ae02dec7ea857402cb5f04020bf21"
+        }
+      }
+    },
+    {
+      "group_id": "DOS-2329",
+      "original_record": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-2329-source-r1.json",
+        "sha256": "a14b1903b8a4696b0fd7e9068c42ef1b10b138baa9c7476cbf5724d08e19199b"
+      },
+      "record": {
+        "schema": "DOSUG_INDEPENDENT_FULL_VISUAL_QA_V1",
+        "reviewer": "/root/dosug_review7",
+        "group_id": "DOS-2329",
+        "version": "source-r1",
+        "reviewed_at_utc": "2026-12-01T15:22:29.860121+00:00",
+        "native": {
+          "path": "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-3574caeb-2e42-46fd-b4fa-47eb0295db57.png",
+          "sha256": "dac63e9b469ecbbb21d0388319e865107b50a98f5fc8aa7fd3b3b61cff41cf55",
+          "FULL_viewed": true
+        },
+        "workspace_master": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-2329-source-r1.png",
+          "byte_identical_to_native_independently_verified": true
+        },
+        "actual_source_pins": [
+          {
+            "path": "work/dosug-images-20261201/source-research/photos/A01-PHOTO01.jpg",
+            "sha256": "05c793abb92712a8e12cbafd144abb83fd1cc2d09bc5926c389fa940a0c3f60d",
+            "FULL_viewed": true
+          }
+        ],
+        "basis": "Personally inspected each complete native output and each complete actual source photograph individually; source geometry assessed visually, not inferred from hashes or framing metrics.",
+        "independently_verified": true,
+        "source_geometry_verdict": "PASS_NO_COARSE_FACTUAL_MISMATCH_FOUND",
+        "verdict": "PASS_SOURCE_AND_PRESENTATION",
+        "blockers": [],
+        "positive_matches": [
+          "Short closed front cabin is followed by an open integral rear cargo bed; bed sides retain the rear Niva wheel arches.",
+          "Black hoop directly behind the cabin and diagonal braces into the empty bed match the actual conversion.",
+          "The shown side has one front door; no extra rear passenger door, cargo canopy, external spare or front guard was added."
+        ],
+        "limits": [
+          "The source does not establish hidden rear-lamp layout or precise tailgate hardware; no claim is made for those details.",
+          "The hoop side rungs are interpreted as external tube structure, not an additional glazed rear passenger cabin."
+        ],
+        "file_read_independent": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "opaque": true
+        },
+        "presentation": {
+          "orientation_visual": "front-left three-quarter, nose left",
+          "full_subject_unclipped_visual": true,
+          "background_visual": "Warm near-ivory background, no horizon or scenic elements; slight native tonal variation, not an exact flat RGB fill.",
+          "framing_metrics_from_receipt_not_geometry_proof": {
+            "width_percent": 68.75,
+            "height_percent": 55.47,
+            "advisory_width_band_percent": [
+              65,
+              73
+            ]
+          },
+          "specific_framing_observation": "Nose-left front-left view keeps the hoop, bed, both axles and bumpers complete, with broad balanced end margins and a natural compact pickup silhouette."
+        },
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-2329-source-r1.json",
+          "sha256": "3ec405ef50461ff55050d9298f093492822f8e0e8be1dd7bc76bd2e40a898852"
+        }
+      }
+    },
+    {
+      "group_id": "DOS-BIZON",
+      "original_record": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-BIZON-source-r1.json",
+        "sha256": "cea18d239c99b6207a03e0aba2a88c4b68a881521fa4bb401c51f9e92bde7d04"
+      },
+      "record": {
+        "schema": "DOSUG_INDEPENDENT_FULL_VISUAL_QA_V1",
+        "reviewer": "/root/dosug_review7",
+        "group_id": "DOS-BIZON",
+        "version": "source-r1",
+        "reviewed_at_utc": "2026-12-01T15:22:29.891940+00:00",
+        "native": {
+          "path": "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-52107613-b302-4909-8535-624f6b19f451.png",
+          "sha256": "c5972c6500631592fe25f0a7c69f7da56fe2b6134a94003f0562af6a10c4e184",
+          "FULL_viewed": true
+        },
+        "workspace_master": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-BIZON-source-r1.png",
+          "byte_identical_to_native_independently_verified": true
+        },
+        "actual_source_pins": [
+          {
+            "path": "work/dosug-images-20261201/source-research/photos/A02-PHOTO02.jpg",
+            "sha256": "be531edc8b32a348f79438955f267062912d6352cc85ee9aa42c510faf0e0501",
+            "FULL_viewed": true
+          }
+        ],
+        "basis": "Personally inspected each complete native output and each complete actual source photograph individually; source geometry assessed visually, not inferred from hashes or framing metrics.",
+        "independently_verified": true,
+        "source_geometry_verdict": "PASS_NO_COARSE_FACTUAL_MISMATCH_FOUND",
+        "verdict": "PASS_SOURCE_PRESENTATION_MINOR_ADVISORY",
+        "blockers": [],
+        "positive_matches": [
+          "Single short solid-roof Niva cab is followed by a separate smooth metal-sided platform with an inset rectangular side outline.",
+          "The platform projects beyond the cab width and has a straight wheel-clear lower side, with the rear wheel and exposed chassis below rather than an integral wheel arch.",
+          "Two tall silver headboard edges immediately behind the cabin and the side step match the specimen configuration."
+        ],
+        "limits": [
+          "The actual source is a side view, so its hidden grille face and exact opposite-side headboard mounts are not established.",
+          "Total width is outside the 65–73% advisory band; a geometry PASS does not make the reported 74.48% a numerical framing PASS."
+        ],
+        "file_read_independent": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "opaque": true
+        },
+        "presentation": {
+          "orientation_visual": "front-left three-quarter, nose left",
+          "full_subject_unclipped_visual": true,
+          "background_visual": "Warm near-ivory background, no horizon or scenic elements; slight native tonal variation, not an exact flat RGB fill.",
+          "framing_metrics_from_receipt_not_geometry_proof": {
+            "width_percent": 74.48,
+            "height_percent": 50.78,
+            "advisory_width_band_percent": [
+              65,
+              73
+            ]
+          },
+          "specific_framing_observation": "Complete nose-left front-left vehicle, smooth bed and two elevated headboard edges are unclipped; end margins remain visible but the truck is mildly larger than the advisory calibration.",
+          "follow_up": "Root may accept this minor 74.48% width advisory; no body-geometry correction indicated."
+        },
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-BIZON-source-r1.json",
+          "sha256": "b48bab593bf84064c666761ae6e83afb6e2452796b1e57070480199b9ff24aa6"
+        }
+      }
+    },
+    {
+      "group_id": "DOS-BIZON-FLAT",
+      "original_record": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-BIZON-FLAT-source-r1.json",
+        "sha256": "0f1d3b396d4a3ed991df59a6ab48d5f5caaada78229e4e420912bf66643e972c"
+      },
+      "record": {
+        "schema": "DOSUG_INDEPENDENT_FULL_VISUAL_QA_V1",
+        "reviewer": "/root/dosug_review7",
+        "group_id": "DOS-BIZON-FLAT",
+        "version": "source-r1",
+        "reviewed_at_utc": "2026-12-01T15:22:29.924613+00:00",
+        "native": {
+          "path": "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-f932dbe0-5412-400c-84e4-929be19cf26e.png",
+          "sha256": "c63f5c617a9592e1577a55552d6e4ccf62ed026c413569d622844fe243356b3d",
+          "FULL_viewed": true
+        },
+        "workspace_master": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-BIZON-FLAT-source-r1.png",
+          "byte_identical_to_native_independently_verified": true
+        },
+        "actual_source_pins": [
+          {
+            "path": "work/dosug-images-20261201/source-research/photos/A05-PHOTO02.jpg",
+            "sha256": "e26363d219c86866cd491a4f09e2f1a3d9811a345f8110643a1e4c1de0ca4bef",
+            "FULL_viewed": true
+          }
+        ],
+        "basis": "Personally inspected each complete native output and each complete actual source photograph individually; source geometry assessed visually, not inferred from hashes or framing metrics.",
+        "independently_verified": true,
+        "source_geometry_verdict": "PASS_NO_COARSE_FACTUAL_MISMATCH_FOUND",
+        "verdict": "PASS_SOURCE_AND_PRESENTATION",
+        "blockers": [],
+        "positive_matches": [
+          "Short solid-roof Niva cab carries a separate wider ribbed/slatted platform rather than the smooth metal Bizon bed.",
+          "Horizontal side boards, vertical stanchions, black ribbed cargo floor and tall open headboard behind the cab are preserved.",
+          "The multi-tube front guard with two projecting vertical plates, side step and exposed rear wheel below the straight bed side match the actual specimen."
+        ],
+        "limits": [
+          "Far-side platform hinges and exact hidden tailgate fittings are not established by this photograph."
+        ],
+        "file_read_independent": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "opaque": true
+        },
+        "presentation": {
+          "orientation_visual": "front-left three-quarter, nose left",
+          "full_subject_unclipped_visual": true,
+          "background_visual": "Warm near-ivory background, no horizon or scenic elements; slight native tonal variation, not an exact flat RGB fill.",
+          "framing_metrics_from_receipt_not_geometry_proof": {
+            "width_percent": 72.4,
+            "height_percent": 54.69,
+            "advisory_width_band_percent": [
+              65,
+              73
+            ]
+          },
+          "specific_framing_observation": "Nose-left front-left composition keeps the front guard, cab, tall headboard and full platform complete; generous end space remains at a reported 72.40% total width, near the upper advisory edge."
+        },
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-BIZON-FLAT-source-r1.json",
+          "sha256": "6f08698975c97a1179ce0915a7b9e9e1e1220fecca2cc603a271522d1c12ed8b"
+        }
+      }
+    },
+    {
+      "group_id": "DOS-CABRIO",
+      "original_record": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-CABRIO-source-r1.json",
+        "sha256": "4aa7a409bd1f9e247da760c436fe1d44a677834f00cc3f140d7a7caa0dc8e6c9"
+      },
+      "record": {
+        "schema": "DOSUG_INDEPENDENT_FULL_VISUAL_QA_V1",
+        "reviewer": "/root/dosug_review7",
+        "group_id": "DOS-CABRIO",
+        "version": "source-r1",
+        "reviewed_at_utc": "2026-12-01T15:22:29.956435+00:00",
+        "native": {
+          "path": "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-dd9bfbcf-fc18-4ea0-94b0-392b00f281ff.png",
+          "sha256": "3e99361ded134a6a542f95a9483eb800980ad651e1f20aae34dff8a755428866",
+          "FULL_viewed": true
+        },
+        "workspace_master": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-CABRIO-source-r1.png",
+          "byte_identical_to_native_independently_verified": true
+        },
+        "actual_source_pins": [
+          {
+            "path": "work/dosug-images-20261201/source-research/photos/A04-PHOTO02.jpg",
+            "sha256": "a5e00218526e1ac796e33e357908c7555464446454b228dab60cd14f76710e75",
+            "FULL_viewed": true
+          }
+        ],
+        "basis": "Personally inspected each complete native output and each complete actual source photograph individually; source geometry assessed visually, not inferred from hashes or framing metrics.",
+        "independently_verified": true,
+        "source_geometry_verdict": "PASS_NO_COARSE_FACTUAL_MISMATCH_FOUND",
+        "verdict": "PASS_SOURCE_AND_PRESENTATION",
+        "blockers": [],
+        "positive_matches": [
+          "Full-height doors and window frames remain in place while the front roof panel is removed, leaving a rectangular open roof.",
+          "Rear roof and rear side glazing are absent and the rear bench is exposed, matching the open conversion.",
+          "External upright rear spare and side steps are present; the silhouette remains distinct from the low-cut open-door conversion."
+        ],
+        "limits": [
+          "Unseen spare-wheel mounting hardware and hidden rear lamp details are not proved by the supplied source."
+        ],
+        "file_read_independent": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "opaque": true
+        },
+        "presentation": {
+          "orientation_visual": "front-left three-quarter, nose left",
+          "full_subject_unclipped_visual": true,
+          "background_visual": "Warm near-ivory background, no horizon or scenic elements; slight native tonal variation, not an exact flat RGB fill.",
+          "framing_metrics_from_receipt_not_geometry_proof": {
+            "width_percent": 69.27,
+            "height_percent": 58.59,
+            "advisory_width_band_percent": [
+              65,
+              73
+            ]
+          },
+          "specific_framing_observation": "Complete nose-left front-left view shows the open roof frames and rear spare clearly, with balanced broad end margins and an undistorted tall open-body profile."
+        },
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-CABRIO-source-r1.json",
+          "sha256": "c43ad5300f2c528ad3d354597b1b92700a59312615e981584d27ec561076cff5"
+        }
+      }
+    },
+    {
+      "group_id": "DOS-CABRIO-FILM",
+      "original_record": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-CABRIO-FILM-source-r1.json",
+        "sha256": "3d110902e9eae4de0ab22f1ff582462cb3a4c8817b1df62cd7c4fe52bd8d6bba"
+      },
+      "record": {
+        "schema": "DOSUG_INDEPENDENT_FULL_VISUAL_QA_V1",
+        "reviewer": "/root/dosug_review7",
+        "group_id": "DOS-CABRIO-FILM",
+        "version": "source-r1",
+        "reviewed_at_utc": "2026-12-01T15:22:29.989230+00:00",
+        "native": {
+          "path": "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-3924f6b5-7efe-41e9-84d8-e023062940da.png",
+          "sha256": "995a9adb47ced4227b70c466d78ddb3303e06fa66c57a9dcd4fefdbe411e0988",
+          "FULL_viewed": true
+        },
+        "workspace_master": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-CABRIO-FILM-source-r1.png",
+          "byte_identical_to_native_independently_verified": true
+        },
+        "actual_source_pins": [
+          {
+            "path": "work/dosug-images-20261201/source-research/photos/A03-PHOTO01.jpg",
+            "sha256": "01e09edbdbbfc8ff2b8d423c026cdab53c4c700770058e28019b7c33bcd14c0d",
+            "FULL_viewed": true
+          }
+        ],
+        "basis": "Personally inspected each complete native output and each complete actual source photograph individually; source geometry assessed visually, not inferred from hashes or framing metrics.",
+        "independently_verified": true,
+        "source_geometry_verdict": "PASS_NO_COARSE_FACTUAL_MISMATCH_FOUND",
+        "verdict": "PASS_SOURCE_AND_PRESENTATION",
+        "blockers": [],
+        "positive_matches": [
+          "Side openings are cut down to sill height, with no full-height door leaves or glazed door frames, as on the actual specimen.",
+          "Retained windscreen, raised rectangular transverse roll structure and connecting upper rail are consistent with the photographed conversion.",
+          "Front seats and rear bench are exposed; the rear body is open, with external rear spare and side step."
+        ],
+        "limits": [
+          "Film attribution is outside image identity and is not asserted.",
+          "The source establishes the visible open structure, not hidden seat mounts or far-side spare-wheel hardware."
+        ],
+        "file_read_independent": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "opaque": true
+        },
+        "presentation": {
+          "orientation_visual": "front-left three-quarter, nose left",
+          "full_subject_unclipped_visual": true,
+          "background_visual": "Warm near-ivory background, no horizon or scenic elements; slight native tonal variation, not an exact flat RGB fill.",
+          "framing_metrics_from_receipt_not_geometry_proof": {
+            "width_percent": 70.31,
+            "height_percent": 55.47,
+            "advisory_width_band_percent": [
+              65,
+              73
+            ]
+          },
+          "specific_framing_observation": "Complete nose-left front-left view leaves the low side opening, exposed seats, high roll structure and rear spare unobscured; natural height and generous end margins remain."
+        },
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-CABRIO-FILM-source-r1.json",
+          "sha256": "6a5a5ce4aa4000a7d86bf82f9f3e52529e771637fbd9a5e594143fd65e8a13ec"
+        }
+      }
+    },
+    {
+      "group_id": "DOS-2102-DACHA",
+      "original_record": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-2102-DACHA-source-r1.json",
+        "sha256": "7bfcc95b553121fe07cfa32eaa873158838a9c44890a601ca3ccb94dc6342f71"
+      },
+      "record": {
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-2102-DACHA-source-r1.png",
+          "sha256": "1c18277c7ed466cfbcc4145365cb18d3f664011d714cadf89639aba90b896d68",
+          "FULL_viewed": true
+        },
+        "verdict": "PASS_SOURCE_SPECIFIC_AND_PRESENTATION",
+        "blockers": [],
+        "actual_source_pins": [
+          {
+            "path": "work/dosug-images-20261201/source-research/photos/L02-PHOTO01.webp",
+            "sha256": "de8e646133fe5482c83d7606d56bb15cfa344c9e728658a3b34075e6a521b076",
+            "FULL_viewed": true
+          }
+        ],
+        "own_body_donor_pins": [
+          {
+            "path": "artifacts/catalogue-recovery-v2r4-saratov-cohort/candidates/A11-vaz-2102-v2r4-normalization-candidate-1.png",
+            "sha256": "950d1438bba5c199d11cbe306bdb0fac2b1e2f75813e7139eb3646364ee47342",
+            "FULL_viewed": true
+          }
+        ],
+        "shared_accessory_source_pin": {
+          "path": "work/dosug-images-20261201/source-research/photos/F02-POST622236-PHOTO02.jpg",
+          "sha256": "374df2e576b9dee4dacc2804bec16ba1f51d970e187f909048f11275d5bf8b50",
+          "FULL_viewed": true
+        },
+        "accepted_composition_anchor_pin": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r2.png",
+          "sha256": "84d6157b63c1b18c9536b322a8c01c924ea27af85077da979022349e9cf52a69",
+          "FULL_viewed": true
+        },
+        "positive_matches": [
+          "VAZ2102 estate: long roof, two visible side doors and separate rear cargo glazing; round headlights and chrome grille/bumper match the own Saratov donor and actual model.",
+          "Boat is long relative to car roof, upright longitudinally on low black carrier, pointed bow toward FRONT/LEFT, green lower hull and pale mostly enclosed deck with a narrow elongated cockpit.",
+          "Tall pale-upper/dark-lower caravan has sloped/chamfered front, one large visible rounded-rectangle side window, roof ribs and one hatch.",
+          "Two close caravan axles/two visible near-side wheels; visible towbar joins rear of correct car to front of caravan; shared ground plane and complete coupled train.",
+          "LEFT nose, front-left three-quarter, balanced blank end margins; complete body/wheels/boat/trailer, no clipping, box, watermark or added readable text."
+        ],
+        "numerical_observations": {
+          "subject_width_ratio": 0.6823,
+          "subject_height_ratio": 0.375,
+          "background_compliant": true,
+          "clipping": "pass",
+          "exact_canvas": true,
+          "opaque_canvas": true
+        },
+        "limits": [
+          "Long coupled train assessed at its natural low height; ordinary passenger-car height calibration is not applied and no such height PASS is claimed.",
+          "Apparent boat/car lengths assessed visually across differing photo angles; no exact orthographic dimensions established.",
+          "Opposite unseen caravan side and fine hidden chassis details not established. Ordinary colours are not variant identity."
+        ],
+        "receipt_pin": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-2102-DACHA-source-r1.json",
+          "sha256": "ca4f950f5ba06d656abe0490534dd162e00590c283c233537af1d85a5f3a4074"
+        },
+        "review_note": "This reviewer independently viewed each listed workspace native FULL. Each target actual source, shared accessory source, composition anchor and own body donor was personally FULL viewed in this task before this verdict."
+      }
+    },
+    {
+      "group_id": "DOS-2105-DACHA",
+      "original_record": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-2105-DACHA-source-r1.json",
+        "sha256": "0d04a84c912e2d2880619e0888b43cb2ff1aa12a4a4a5fb0cc1a0df77e8de36b"
+      },
+      "record": {
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-2105-DACHA-source-r1.png",
+          "sha256": "dcf888d303da2644c761ffa0dde7e714046310f20d67d20d84129246fd524c23",
+          "FULL_viewed": true
+        },
+        "verdict": "PASS_SOURCE_SPECIFIC_AND_PRESENTATION",
+        "blockers": [],
+        "actual_source_pins": [
+          {
+            "path": "work/dosug-images-20261201/source-research/photos/L07-PHOTO02.webp",
+            "sha256": "fe381805847d38ddec64f6b4cb5520cdd4576c321c707fd02c6a3a38f711bf9a",
+            "FULL_viewed": true
+          }
+        ],
+        "own_body_donor_pins": [
+          {
+            "path": "artifacts/catalogue-illustration-factory/r4-audit/approved/135-c117c1f5-05e4-52f6-85d3-f6cb61f80f5c.png",
+            "sha256": "5ec8ea128c85de6a512b721ee7a29a692089a4d5e2c92bc6145721fad99cc37f",
+            "FULL_viewed": true
+          }
+        ],
+        "shared_accessory_source_pin": {
+          "path": "work/dosug-images-20261201/source-research/photos/F02-POST622236-PHOTO02.jpg",
+          "sha256": "374df2e576b9dee4dacc2804bec16ba1f51d970e187f909048f11275d5bf8b50",
+          "FULL_viewed": true
+        },
+        "accepted_composition_anchor_pin": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r2.png",
+          "sha256": "84d6157b63c1b18c9536b322a8c01c924ea27af85077da979022349e9cf52a69",
+          "FULL_viewed": true
+        },
+        "positive_matches": [
+          "VAZ2105 sedan: two visible side doors, separate boot, rectangular lamps, dark grille and black/chrome bumper; no estate rear glazing.",
+          "Boat is long relative to car roof, upright longitudinally on low black carrier, pointed bow toward FRONT/LEFT, green lower hull and pale mostly enclosed deck with a narrow elongated cockpit.",
+          "Tall pale-upper/dark-lower caravan has sloped/chamfered front, one large visible rounded-rectangle side window, roof ribs and one hatch.",
+          "Two close caravan axles/two visible near-side wheels; visible towbar joins rear of correct car to front of caravan; shared ground plane and complete coupled train.",
+          "LEFT nose, front-left three-quarter, balanced blank end margins; complete body/wheels/boat/trailer, no clipping, box, watermark or added readable text."
+        ],
+        "numerical_observations": {
+          "subject_width_ratio": 0.7031,
+          "subject_height_ratio": 0.3828,
+          "background_compliant": true,
+          "clipping": "pass",
+          "exact_canvas": true,
+          "opaque_canvas": true
+        },
+        "limits": [
+          "Long coupled train assessed at its natural low height; ordinary passenger-car height calibration is not applied and no such height PASS is claimed.",
+          "Apparent boat/car lengths assessed visually across differing photo angles; no exact orthographic dimensions established.",
+          "Opposite unseen caravan side and fine hidden chassis details not established. Ordinary colours are not variant identity."
+        ],
+        "receipt_pin": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-2105-DACHA-source-r1.json",
+          "sha256": "85a087cf67b550e0f06ca24fb514efe0f941b1881a1fdbccd6bc4f5540a00fae"
+        },
+        "review_note": "This reviewer independently viewed each listed workspace native FULL. Each target actual source, shared accessory source, composition anchor and own body donor was personally FULL viewed in this task before this verdict."
+      }
+    },
+    {
+      "group_id": "DOS-2108-DACHA",
+      "original_record": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-2108-DACHA-source-r1.json",
+        "sha256": "9b55ea66aa4e9f157404b9c61eb78479cd310e9598942fd8a4a9466225be6b3c"
+      },
+      "record": {
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-2108-DACHA-source-r1.png",
+          "sha256": "45043e70d36816ce0eea6925b148932ce710533ad7dc0b5b27637eba83cf14d8",
+          "FULL_viewed": true
+        },
+        "verdict": "PASS_SOURCE_SPECIFIC_AND_PRESENTATION",
+        "blockers": [],
+        "actual_source_pins": [
+          {
+            "path": "work/dosug-images-20261201/source-research/photos/L05-PHOTO01.webp",
+            "sha256": "c178a9d73e64ecd5419658b88aebd13db41835bded22a918003ba5f65ceeceb5",
+            "FULL_viewed": true
+          }
+        ],
+        "own_body_donor_pins": [
+          {
+            "path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/vaz-2108-early-scoop-grille-candidate-2-normalized.png",
+            "sha256": "c876a106934e331eeec67cfe8ac6fb8d75be3601fa364d25e1595b5f12116b6e",
+            "FULL_viewed": true
+          }
+        ],
+        "shared_accessory_source_pin": {
+          "path": "work/dosug-images-20261201/source-research/photos/F02-POST622236-PHOTO02.jpg",
+          "sha256": "374df2e576b9dee4dacc2804bec16ba1f51d970e187f909048f11275d5bf8b50",
+          "FULL_viewed": true
+        },
+        "accepted_composition_anchor_pin": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r2.png",
+          "sha256": "84d6157b63c1b18c9536b322a8c01c924ea27af85077da979022349e9cf52a69",
+          "FULL_viewed": true
+        },
+        "positive_matches": [
+          "VAZ2108 three-door hatchback: exactly one long LEFT side door, large triangular/sloping rear side glass, short sloping hatch tail; rectangular lamps, early small-slot front panel and black bumpers retain own early2108 anatomy.",
+          "Boat is long relative to car roof, upright longitudinally on low black carrier, pointed bow toward FRONT/LEFT, green lower hull and pale mostly enclosed deck with a narrow elongated cockpit.",
+          "Tall pale-upper/dark-lower caravan has sloped/chamfered front, one large visible rounded-rectangle side window, roof ribs and one hatch.",
+          "Two close caravan axles/two visible near-side wheels; visible towbar joins rear of correct car to front of caravan; shared ground plane and complete coupled train.",
+          "LEFT nose, front-left three-quarter, balanced blank end margins; complete body/wheels/boat/trailer, no clipping, box, watermark or added readable text."
+        ],
+        "numerical_observations": {
+          "subject_width_ratio": 0.6927,
+          "subject_height_ratio": 0.375,
+          "background_compliant": true,
+          "clipping": "pass",
+          "exact_canvas": true,
+          "opaque_canvas": true
+        },
+        "limits": [
+          "Long coupled train assessed at its natural low height; ordinary passenger-car height calibration is not applied and no such height PASS is claimed.",
+          "Apparent boat/car lengths assessed visually across differing photo angles; no exact orthographic dimensions established.",
+          "Opposite unseen caravan side and fine hidden chassis details not established. Ordinary colours are not variant identity."
+        ],
+        "receipt_pin": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-2108-DACHA-source-r1.json",
+          "sha256": "5c51a03ccb1785072aa267f265cd16b2db560f147b95bfb1a71a0b387b8c50db"
+        },
+        "review_note": "This reviewer independently viewed each listed workspace native FULL. Each target actual source, shared accessory source, composition anchor and own body donor was personally FULL viewed in this task before this verdict."
+      }
+    },
+    {
+      "group_id": "DOS-24-ESTATE-DACHA",
+      "original_record": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-24-ESTATE-DACHA-source-r1.json",
+        "sha256": "8f3eaec2519d9aa0f6fb48fd75c4eb6a6c749f23a2100f1c97d7f159086157f2"
+      },
+      "record": {
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-24-ESTATE-DACHA-source-r1.png",
+          "sha256": "f23f0a6c9fd3fdb4bef71a0b3d3038f988bd706e6d6112a402e1a97bd88616ff",
+          "FULL_viewed": true
+        },
+        "verdict": "PASS_SOURCE_SPECIFIC_AND_PRESENTATION",
+        "blockers": [],
+        "actual_source_pins": [
+          {
+            "path": "work/dosug-images-20261201/source-research/photos/L10-PHOTO02.webp",
+            "sha256": "5fae816d0e8e73c2be4039ca77976560066095a6ab2633f056fe34c64464d551",
+            "FULL_viewed": true
+          }
+        ],
+        "own_body_donor_pins": [
+          {
+            "path": "artifacts/catalogue-recovery-v2r4-correction/candidates/A13-gaz-24-02-normalized-v1.png",
+            "sha256": "0f679886927fc25c8166cf866c85057d285a122705599b426117285714c01c50",
+            "FULL_viewed": true
+          }
+        ],
+        "shared_accessory_source_pin": {
+          "path": "work/dosug-images-20261201/source-research/photos/F02-POST622236-PHOTO02.jpg",
+          "sha256": "374df2e576b9dee4dacc2804bec16ba1f51d970e187f909048f11275d5bf8b50",
+          "FULL_viewed": true
+        },
+        "accepted_composition_anchor_pin": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r2.png",
+          "sha256": "84d6157b63c1b18c9536b322a8c01c924ea27af85077da979022349e9cf52a69",
+          "FULL_viewed": true
+        },
+        "positive_matches": [
+          "GAZ24 estate: four side doors, long roof and rear cargo glazing/tail; round headlights and broad vertical chrome grille; remains physically distinct from the separate sedan.",
+          "Boat is long relative to car roof, upright longitudinally on low black carrier, pointed bow toward FRONT/LEFT, green lower hull and pale mostly enclosed deck with a narrow elongated cockpit.",
+          "Tall pale-upper/dark-lower caravan has sloped/chamfered front, one large visible rounded-rectangle side window, roof ribs and one hatch.",
+          "Two close caravan axles/two visible near-side wheels; visible towbar joins rear of correct car to front of caravan; shared ground plane and complete coupled train.",
+          "LEFT nose, front-left three-quarter, balanced blank end margins; complete body/wheels/boat/trailer, no clipping, box, watermark or added readable text."
+        ],
+        "numerical_observations": {
+          "subject_width_ratio": 0.7031,
+          "subject_height_ratio": 0.375,
+          "background_compliant": true,
+          "clipping": "pass",
+          "exact_canvas": true,
+          "opaque_canvas": true
+        },
+        "limits": [
+          "Long coupled train assessed at its natural low height; ordinary passenger-car height calibration is not applied and no such height PASS is claimed.",
+          "Apparent boat/car lengths assessed visually across differing photo angles; no exact orthographic dimensions established.",
+          "Opposite unseen caravan side and fine hidden chassis details not established. Ordinary colours are not variant identity."
+        ],
+        "receipt_pin": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-24-ESTATE-DACHA-source-r1.json",
+          "sha256": "21a7a24ee25f2ae3ad4aa639b4d00b5f670e3108a055a8678fe0041185849319"
+        },
+        "review_note": "This reviewer independently viewed each listed workspace native FULL. Each target actual source, shared accessory source, composition anchor and own body donor was personally FULL viewed in this task before this verdict."
+      }
+    },
+    {
+      "group_id": "DOS-2141-DACHA",
+      "original_record": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-2141-DACHA-source-r1.json",
+        "sha256": "1b697c23e1b687159651aca4b35c4485ebaf1ced376a1c9d362faa3f5828ba08"
+      },
+      "record": {
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-2141-DACHA-source-r1.png",
+          "sha256": "49896964d8618effd3ee04084d73f65e69d954a88ee8e1526e6178dce9719827",
+          "FULL_viewed": true
+        },
+        "verdict": "PASS_SOURCE_SPECIFIC_AND_PRESENTATION",
+        "blockers": [],
+        "actual_source_pins": [
+          {
+            "path": "work/dosug-images-20261201/source-research/photos/PRODUCT-022-PHOTO01.jpg",
+            "sha256": "092f91c390991109695f8d877ab199f7aa3af6a61fe06f98aae3914905cc981a",
+            "FULL_viewed": true
+          },
+          {
+            "path": "work/dosug-images-20261201/source-research/photos/PRODUCT-022-PHOTO03.jpg",
+            "sha256": "f4c3891e1d6931417048a327260a4d236f623f2c9091793217db4bd6d431bb80",
+            "FULL_viewed": true
+          }
+        ],
+        "own_body_donor_pins": [
+          {
+            "path": "artifacts/catalogue-illustration-factory/r4-audit/approved/170-4ea03002-c71b-5516-86a6-e2a60e59aecc.png",
+            "sha256": "d396e3fb71230dcebc2a1a7f96803537e6d78499723a8c2bc498a98292bc8282",
+            "FULL_viewed": true
+          }
+        ],
+        "shared_accessory_source_pin": {
+          "path": "work/dosug-images-20261201/source-research/photos/F02-POST622236-PHOTO02.jpg",
+          "sha256": "374df2e576b9dee4dacc2804bec16ba1f51d970e187f909048f11275d5bf8b50",
+          "FULL_viewed": true
+        },
+        "accepted_composition_anchor_pin": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r2.png",
+          "sha256": "84d6157b63c1b18c9536b322a8c01c924ea27af85077da979022349e9cf52a69",
+          "FULL_viewed": true
+        },
+        "positive_matches": [
+          "Moskvich2141 five-door hatchback: two LEFT side doors and handles plus sloping rear hatch/quarter glass, rectangular lamps and dark grille/bumper; no trunk or three-door substitution.",
+          "Boat is long relative to car roof, upright longitudinally on low black carrier, pointed bow toward FRONT/LEFT, green lower hull and pale mostly enclosed deck with a narrow elongated cockpit.",
+          "Tall pale-upper/dark-lower caravan has sloped/chamfered front, one large visible rounded-rectangle side window, roof ribs and one hatch.",
+          "Two close caravan axles/two visible near-side wheels; visible towbar joins rear of correct car to front of caravan; shared ground plane and complete coupled train.",
+          "LEFT nose, front-left three-quarter, balanced blank end margins; complete body/wheels/boat/trailer, no clipping, box, watermark or added readable text."
+        ],
+        "numerical_observations": {
+          "subject_width_ratio": 0.7083,
+          "subject_height_ratio": 0.3828,
+          "background_compliant": true,
+          "clipping": "pass",
+          "exact_canvas": true,
+          "opaque_canvas": true
+        },
+        "limits": [
+          "Long coupled train assessed at its natural low height; ordinary passenger-car height calibration is not applied and no such height PASS is claimed.",
+          "Apparent boat/car lengths assessed visually across differing photo angles; no exact orthographic dimensions established.",
+          "Opposite unseen caravan side and fine hidden chassis details not established. Ordinary colours are not variant identity."
+        ],
+        "receipt_pin": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-2141-DACHA-source-r1.json",
+          "sha256": "d8d2ce6e43080d66ef09be023c4e75a5edaac6b91cd742136f2b3ed46a32dc00"
+        },
+        "review_note": "This reviewer independently viewed each listed workspace native FULL. Each target actual source, shared accessory source, composition anchor and own body donor was personally FULL viewed in this task before this verdict."
+      }
+    },
+    {
+      "group_id": "DOS-IZH-DACHA",
+      "original_record": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-IZH-DACHA-source-r1.json",
+        "sha256": "e93019ebc85e41d6859f63611a6348a2e6dba6be70ff33254e2a0e33a57996cc"
+      },
+      "record": {
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-IZH-DACHA-source-r1.png",
+          "sha256": "f815844983c5f178e42bbe940b464c4baf58187da59de3ba268767bfface9939",
+          "FULL_viewed": true
+        },
+        "verdict": "PASS_SOURCE_SPECIFIC_AND_PRESENTATION",
+        "blockers": [],
+        "actual_source_pins": [
+          {
+            "path": "work/dosug-images-20261201/source-research/photos/L04-PHOTO01.webp",
+            "sha256": "dbea1b9c60a4f052bcb8912624cb949e4a7075d108ca5d2209f8f940fb3d71af",
+            "FULL_viewed": true
+          }
+        ],
+        "own_body_donor_pins": [
+          {
+            "path": "artifacts/catalogue-recovery-v2r4-correction/normalized/A12-izh-2125-kombi-v2r4-candidate-1-normalized.png",
+            "sha256": "bf919f50f403892bb13fb80368be2c61957b7a7632603f60187b86346fe36c92",
+            "FULL_viewed": true
+          }
+        ],
+        "shared_accessory_source_pin": {
+          "path": "work/dosug-images-20261201/source-research/photos/F02-POST622236-PHOTO02.jpg",
+          "sha256": "374df2e576b9dee4dacc2804bec16ba1f51d970e187f909048f11275d5bf8b50",
+          "FULL_viewed": true
+        },
+        "accepted_composition_anchor_pin": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r2.png",
+          "sha256": "84d6157b63c1b18c9536b322a8c01c924ea27af85077da979022349e9cf52a69",
+          "FULL_viewed": true
+        },
+        "positive_matches": [
+          "IZh Kombi five-door fastback: two LEFT side doors, sloping rear with angular triangular quarter glazing; correct own IZh front/grille/bumpers, no estate tail.",
+          "Boat is long relative to car roof, upright longitudinally on low black carrier, pointed bow toward FRONT/LEFT, green lower hull and pale mostly enclosed deck with a narrow elongated cockpit.",
+          "Tall pale-upper/dark-lower caravan has sloped/chamfered front, one large visible rounded-rectangle side window, roof ribs and one hatch.",
+          "Two close caravan axles/two visible near-side wheels; visible towbar joins rear of correct car to front of caravan; shared ground plane and complete coupled train.",
+          "LEFT nose, front-left three-quarter, balanced blank end margins; complete body/wheels/boat/trailer, no clipping, box, watermark or added readable text."
+        ],
+        "numerical_observations": {
+          "subject_width_ratio": 0.6875,
+          "subject_height_ratio": 0.375,
+          "background_compliant": true,
+          "clipping": "pass",
+          "exact_canvas": true,
+          "opaque_canvas": true
+        },
+        "limits": [
+          "Long coupled train assessed at its natural low height; ordinary passenger-car height calibration is not applied and no such height PASS is claimed.",
+          "Apparent boat/car lengths assessed visually across differing photo angles; no exact orthographic dimensions established.",
+          "Opposite unseen caravan side and fine hidden chassis details not established. Ordinary colours are not variant identity."
+        ],
+        "receipt_pin": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-IZH-DACHA-source-r1.json",
+          "sha256": "467c549ffff98fe251abdd0365340dec75f09de854b4d9fa3da8ba112cd58628"
+        },
+        "review_note": "This reviewer independently viewed each listed workspace native FULL. Each target actual source, shared accessory source, composition anchor and own body donor was personally FULL viewed in this task before this verdict."
+      }
+    },
+    {
+      "group_id": "DOS-MAZ509A",
+      "original_record": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-MAZ509A-source-r2.json",
+        "sha256": "0c411027215c7a4c585278212ce939aa78439acdb2ec1698189f4a6734f44e79"
+      },
+      "record": {
+        "schema": "DOSUG_INDEPENDENT_FULL_VISUAL_QA_V1",
+        "reviewer": "/root/dosug_review7",
+        "group_id": "DOS-MAZ509A",
+        "version": "source-r2",
+        "reviewed_at_utc": "2026-12-01T15:30:58.645960+00:00",
+        "native": {
+          "path": "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-a9fffe9d-712a-4218-9894-5b91381fa7af.png",
+          "sha256": "ad1c85ad6ec5de492cae773987ee35bda699779ceb629d9d61bd38e0b25004d3",
+          "FULL_viewed": true
+        },
+        "workspace_master": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-MAZ509A-source-r2.png",
+          "byte_identical_to_native_independently_verified": true
+        },
+        "actual_source_pins": [
+          {
+            "path": "work/dosug-images-20261201/source-research/photos/F02-POST416895-PHOTO02.jpg",
+            "sha256": "889c99826e3d8e31c1cacd15a0d4c340e456a32f7ec21eb1d854c81e40adaa96",
+            "FULL_viewed": true,
+            "re_viewed_for_r2": true
+          },
+          {
+            "path": "work/dosug-images-20261201/source-research/photos/F02-POST416895-PHOTO01.jpg",
+            "sha256": "ae5ed1bd6dd7dcb4f9b391975e61c07ee099ee9bf15ab6566b360d8284b52dd1",
+            "FULL_viewed": true,
+            "re_viewed_for_r2": true
+          }
+        ],
+        "previous_native": {
+          "path": "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-398f0559-5648-4987-aa82-8e33bc4498de.png",
+          "sha256": "d60ec41ed87451264fc14e12f9c7de6304e7d077c50004d08fd9ff4ee862c110",
+          "FULL_viewed": true,
+          "re_viewed_for_r2": true
+        },
+        "basis": "Personally inspected complete exact r2 native, complete r1 native and both complete actual source photographs individually. Geometry is assessed visually, not inferred from hashes or framing metrics.",
+        "independently_verified": true,
+        "source_geometry_verdict": "PASS_NO_COARSE_FACTUAL_MISMATCH_FOUND",
+        "camera_only_scope_visual": "The same whole vehicle configuration and equipment are preserved. The evident change is a smaller centred composition; no coarse anatomical addition, loss or distortion is visible. Pixel-identical scaled geometry is not claimed.",
+        "verdict": "PASS_SOURCE_PRESENTATION_MINOR_ADVISORY",
+        "blockers": [],
+        "positive_matches": [
+          "Two-axle cab-over tractor and separate two-axle logging dolly remain intact, matching both actual source configuration and r1.",
+          "Long narrow extended connecting pole, one logging bunk per unit and four upright stakes total are preserved; the combination remains empty with no logs.",
+          "Twin windscreen, round cab headlamps, black rectangular grille and round lower bumper lamps remain consistent with the actual front photograph.",
+          "Rear cab guard/headboard with upright spare remains present; wheel layout, open chassis and separated dolly have not become a flatbed or box trailer.",
+          "Nose-left front-left perspective and natural long low proportions are retained without visible stretch or clipping."
+        ],
+        "file_read_independent": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "opaque": true
+        },
+        "presentation": {
+          "orientation_visual": "front-left three-quarter, nose left",
+          "full_subject_unclipped_visual": true,
+          "background_visual": "Warm near-ivory field without horizon or scenic elements, with slight native tonal variation rather than an exact flat RGB fill.",
+          "framing_metrics_from_receipt_not_geometry_proof": {
+            "width_percent": 64.58,
+            "height_percent": 37.5,
+            "left_margin_percent": 17.19,
+            "right_margin_percent": 18.23,
+            "advisory_width_band_percent": [
+              65,
+              73
+            ],
+            "requested_approx_width_percent": 69
+          },
+          "specific_framing_observation": "Complete extended combination is centred with broad balanced end margins. The cab, guard, all stakes, connecting pole and all wheels are complete. It now reads slightly smaller than the advisory lower limit rather than oversized; natural height is retained.",
+          "r1_to_r2_reported_metric_ratio": {
+            "width": 0.8104,
+            "height": 0.8136
+          },
+          "follow_up": "Root may accept the minor 0.42 percentage-point shortfall below the 65% advisory floor. Do not mark the reported 64.58% as a numerical band PASS. No anatomical correction is indicated, and no further generation is initiated by this reviewer."
+        },
+        "limits": [
+          "The native output is not exactly the requested 0.87 relative camera scale or approximately 69% width; receipt metrics imply about 0.81 relative width and height versus r1.",
+          "The visible evidence supports preservation of coarse vehicle anatomy and equipment, not pixel-exact preservation of every mechanical detail.",
+          "Hidden brake lines, bunk joints and spare mounting are not established by the actual source views."
+        ],
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-MAZ509A-source-r2.json",
+          "sha256": "7728c271ae95ed647f9cea7a5eaeddb8904110c4cbe28537b96eab93d2437aeb"
+        }
+      }
+    },
+    {
+      "group_id": "DOS-3102-DACHA",
+      "original_record": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-3102-DACHA-source-r2.json",
+        "sha256": "b9fdd559f30c04b8b79dff15512ce5f060a2537b646efbf81d7800c4d874de51"
+      },
+      "record": {
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-3102-DACHA-source-r2.png",
+          "sha256": "975a9f2b965209afec9de9ce4c65ef250661700d7ae6eaa9885d80728a934721",
+          "FULL_viewed": true
+        },
+        "verdict": "PASS_SOURCE_SPECIFIC_AND_PRESENTATION",
+        "blockers": [],
+        "actual_source_pins": [
+          {
+            "path": "work/dosug-images-20261201/source-research/photos/L06-PHOTO02.webp",
+            "sha256": "f63a613da6130a8ade4e38084961d8c1e953b4d86608ae54e1e37ae501e2bacd",
+            "FULL_viewed": true
+          }
+        ],
+        "positive_matches": [
+          "Both unsubstantiated hanging yellow lamps and their brackets below front bumper are removed.",
+          "Genuine front main headlights, amber indicators, tall vertical grille and photographed black bumper overriders are retained.",
+          "GAZ3102 sedan anatomy, two LEFT doors and separate boot retained; no body swap.",
+          "Boat length/deck/small cockpit, low rack, tandem caravan with one visible side window, roof hatch/ribs and complete towbar retained.",
+          "Entire LEFT-facing train remains complete with balanced margins, natural low height and ground contact."
+        ],
+        "numerical_observations": {
+          "subject_width_ratio": 0.7031,
+          "subject_height_ratio": 0.3672,
+          "background_compliant": true,
+          "clipping": "pass",
+          "exact_canvas": true,
+          "opaque_canvas": true
+        },
+        "resolved_predecessor_QA": {
+          "path": "work/dosug-images-20261201/generation/independent-QA/DOS-3102-DACHA-source-r1.json",
+          "sha256": "f1564cade94ad466a1a76763347c9fd2b5b8b5b744a4b6ddfd3f81caec5aa992",
+          "previous_native_sha256": "0702c6ebc126021131263b5faa1a3e86c491aa534a2715d028b35f612a0824c4"
+        },
+        "receipt_pin": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-3102-DACHA-source-r2.json",
+          "sha256": "333ad86468b2ff33dbdc4ec6055a79b8836912cd875e64920e2a4af87f770d2f"
+        },
+        "limits": [
+          "Natural long-train height is an observation only; ordinary passenger-car height calibration is not applied.",
+          "Local repair was reviewed against actual L06 and predecessor body/accessories; no unseen-side geometry claimed."
+        ]
+      }
+    },
+    {
+      "group_id": "DOS-427-DACHA",
+      "original_record": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-427-DACHA-source-r2.json",
+        "sha256": "d760922f19696f0d3f889ad87d93b2e4592093291076f730a6ed2e7d45893375"
+      },
+      "record": {
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-427-DACHA-source-r2.png",
+          "sha256": "b0325f8aa0688c0a6cd8ff04dee66e4edf2e0842b5ea930cabb1bac20733466e",
+          "FULL_viewed": true
+        },
+        "verdict": "PASS_SOURCE_SPECIFIC_AND_PRESENTATION",
+        "blockers": [],
+        "actual_source_pins": [
+          {
+            "path": "work/dosug-images-20261201/source-research/photos/L08-PHOTO02.webp",
+            "sha256": "22444069e5d77480992387bb4b4c4dc05d087bdb2293b2ca7f96c2be913875ec",
+            "FULL_viewed": true
+          }
+        ],
+        "positive_matches": [
+          "Two-bar grille is replaced by dense thin multirow horizontal chrome bars and intervening dark narrow recesses, matching actual L08 and own A4 structure.",
+          "The front remains distinct from426 bright fine-rib fascia; rectangular main lamps, amber indicators, chrome bumper and common426/427 wagon body are retained.",
+          "Boat remains long, upright on low rack with pale mostly enclosed deck and narrow cockpit, bow FRONT/LEFT.",
+          "Caravan retains two close axles/two visible wheels, one large side window, ribbed roof, single hatch and connected towbar.",
+          "Whole LEFT-facing coupled train, natural low height and broad balanced margins retained; no clipping or packaging/watermarks/added text."
+        ],
+        "numerical_observations": {
+          "subject_width_ratio": 0.6823,
+          "subject_height_ratio": 0.3672,
+          "background_compliant": true,
+          "clipping": "pass",
+          "exact_canvas": true,
+          "opaque_canvas": true
+        },
+        "resolved_predecessor_QA": {
+          "path": "work/dosug-images-20261201/generation/independent-QA/DOS-427-DACHA-source-r1.json",
+          "sha256": "d8030260e7d16e1cd865fc11176a2dc18f7653c2c716bd32b257b25f560043e4",
+          "previous_native_sha256": "3cd08a124bb061b879294b01b5b3e0fb33946a22484ca47d9fa3597397744db4"
+        },
+        "receipt_pin": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-427-DACHA-source-r2.json",
+          "sha256": "f03a9ae75ebae803bb348c4f95a9ba503e5e5f9d55745aced986a025d2c1028a"
+        },
+        "limits": [
+          "Natural long-train height is an observation only; ordinary passenger-car height calibration is not applied.",
+          "Local repair was reviewed against actual source and predecessor body/accessories; no unseen-side geometry claimed."
+        ]
+      }
+    },
+    {
+      "group_id": "DOS-24-SEDAN-DACHA",
+      "original_record": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-24-SEDAN-DACHA-source-r2.json",
+        "sha256": "9ef0fc4d26f2bc862454f4b144e64c3a9ae7b6bca485aca498c08f56b563d16c"
+      },
+      "record": {
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-24-SEDAN-DACHA-source-r2.png",
+          "sha256": "1821dd308911ff91040761d94ae062d019f8da6f907815504227269f148867c6",
+          "FULL_viewed": true
+        },
+        "verdict": "PASS_SOURCE_SPECIFIC_AND_PRESENTATION",
+        "blockers": [],
+        "actual_source_pins": [
+          {
+            "path": "work/dosug-images-20261201/source-research/photos/F02-POST622236-PHOTO03.jpg",
+            "sha256": "7d22dc1018bf2310dd80c28312605d35101a1fbf23d0a71a97cd273e725e2d6b",
+            "FULL_viewed": true
+          },
+          {
+            "path": "work/dosug-images-20261201/source-research/photos/F02-POST622236-PHOTO02.jpg",
+            "sha256": "374df2e576b9dee4dacc2804bec16ba1f51d970e187f909048f11275d5bf8b50",
+            "FULL_viewed": true
+          }
+        ],
+        "positive_matches": [
+          "Two unsubstantiated rectangular auxiliary lamps in body-coloured strip between main grille/headlamps and bumper are removed; the strip is clean body colour as same-specimen frontal PHOTO03.",
+          "Genuine amber corner indicators, main round headlights, original grille, bumper and sedan boot/body are retained; no turn signal was mistaken for auxiliary equipment.",
+          "Boat remains long, upright on low rack with pale mostly enclosed deck and narrow cockpit, bow FRONT/LEFT.",
+          "Caravan retains two close axles/two visible wheels, one large side window, ribbed roof, single hatch and connected towbar.",
+          "Whole LEFT-facing coupled train, natural low height and broad balanced margins retained; no clipping or packaging/watermarks/added text."
+        ],
+        "numerical_observations": {
+          "subject_width_ratio": 0.7083,
+          "subject_height_ratio": 0.375,
+          "background_compliant": true,
+          "clipping": "pass",
+          "exact_canvas": true,
+          "opaque_canvas": true
+        },
+        "resolved_predecessor_QA": {
+          "path": "work/dosug-images-20261201/generation/independent-QA/DOS-24-SEDAN-DACHA-source-r1.json",
+          "sha256": "bd3e911bed6727939ac526f06910343272c858f448610607cf6bee11e4e9531c",
+          "previous_native_sha256": "5eb9131e8b29f3a8aa9a6c6d9111d5b22a74a803cf18c42828800df515a8c351"
+        },
+        "receipt_pin": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-24-SEDAN-DACHA-source-r2.json",
+          "sha256": "8197c9a314981ed57c2712c58c41c08486215ed53bffc6ca863d93e6c14a0426"
+        },
+        "limits": [
+          "Natural long-train height is an observation only; ordinary passenger-car height calibration is not applied.",
+          "Local repair was reviewed against actual source and predecessor body/accessories; no unseen-side geometry claimed."
+        ]
+      }
+    }
+  ]
+}

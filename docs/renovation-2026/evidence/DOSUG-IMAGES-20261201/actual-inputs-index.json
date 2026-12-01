@@ -1,0 +1,684 @@
+{
+  "schema": "DOSUG_DRAFT_ACTUAL_INPUTS_DEDUPLICATED_V1",
+  "source_map": {
+    "path": "work/dosug-images-20261201/source-research/source-map17.json",
+    "sha256": "e1e41d14d4bdefcb81b26557e1838e7cfc772064fffbab77d4477a3d30e0ca57"
+  },
+  "own_donor_research": {
+    "path": "work/dosug-images-20261201/donor-research/native-map-v1.json",
+    "sha256": "27b44d2c2d7140cbe17ec6c16fd478329ab8ea8609733186b842326492d7edc7"
+  },
+  "unique_input_byte_bodies": 40,
+  "inputs": [
+    {
+      "sha256": "01e09edbdbbfc8ff2b8d423c026cdab53c4c700770058e28019b7c33bcd14c0d",
+      "paths": [
+        "work/dosug-images-20261201/source-research/photos/A03-PHOTO01.jpg"
+      ],
+      "roles": [
+        "OWNER_AUTHORIZED_REAL_SOURCE_PHOTO_GEOMETRY"
+      ],
+      "used_in_calls": [
+        "DOS-CABRIO-FILM-source-r1"
+      ],
+      "kind": "actual_source_photo",
+      "photo_id": "A03-PHOTO01",
+      "source_page_urls": [
+        "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_4kh4_kabriolet_iz_k_f_chtoby_vyzhit_masterskaya_dosug_na_baze_agat_tantal_radon_1/"
+      ]
+    },
+    {
+      "sha256": "05c793abb92712a8e12cbafd144abb83fd1cc2d09bc5926c389fa940a0c3f60d",
+      "paths": [
+        "work/dosug-images-20261201/source-research/photos/A01-PHOTO01.jpg"
+      ],
+      "roles": [
+        "OWNER_AUTHORIZED_REAL_SOURCE_PHOTO_GEOMETRY"
+      ],
+      "used_in_calls": [
+        "DOS-2329-source-r1"
+      ],
+      "kind": "actual_source_photo",
+      "photo_id": "A01-PHOTO01",
+      "source_page_urls": [
+        "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_2329_medved_pikap_4kh4_masterskaya_dosug_na_baze_agat_tantal_radon_1_43/"
+      ]
+    },
+    {
+      "sha256": "092f91c390991109695f8d877ab199f7aa3af6a61fe06f98aae3914905cc981a",
+      "paths": [
+        "work/five-new-datasets-20261128/companion-review/source-photos-facts-only/PRODUCT-022-PHOTO01.native",
+        "work/dosug-images-20261201/source-research/photos/PRODUCT-022-PHOTO01.jpg"
+      ],
+      "roles": [
+        "OWNER_AUTHORIZED_REAL_SOURCE_PHOTO_GEOMETRY"
+      ],
+      "used_in_calls": [
+        "DOS-2141-DACHA-source-r1"
+      ],
+      "kind": "actual_source_photo",
+      "photo_id": "PRODUCT-022-PHOTO01",
+      "source_page_urls": [
+        "https://model-car.ru/catalog/builders/companion/moskvich_2141_with_a_trailer_dacha/"
+      ]
+    },
+    {
+      "sha256": "22444069e5d77480992387bb4b4c4dc05d087bdb2293b2ca7f96c2be913875ec",
+      "paths": [
+        "work/dosug-pilot-20261128/source-photos-facts-only/L08-PHOTO02.native",
+        "work/dosug-images-20261201/source-research/photos/L08-PHOTO02.webp"
+      ],
+      "roles": [
+        "OWNER_AUTHORIZED_REAL_SOURCE_PHOTO_GEOMETRY"
+      ],
+      "used_in_calls": [
+        "DOS-427-DACHA-source-r1",
+        "DOS-427-DACHA-source-r2"
+      ],
+      "kind": "actual_source_photo",
+      "photo_id": "L08-PHOTO02",
+      "source_page_urls": [
+        "https://modellux.kiev.ua/en/products/moskvich-427-s-pritsepom-dacha-firma-dosug-143"
+      ]
+    },
+    {
+      "sha256": "374df2e576b9dee4dacc2804bec16ba1f51d970e187f909048f11275d5bf8b50",
+      "paths": [
+        "work/dosug-pilot-20261128/source-photos-facts-only/F02-POST622236-PHOTO02.native",
+        "work/dosug-images-20261201/source-research/photos/F02-POST622236-PHOTO02.jpg",
+        "work/dosug-images-20261201/reference-inputs/DOSUG-boat-and-tandem-camper.jpg"
+      ],
+      "roles": [
+        "OWNER_AUTHORIZED_REAL_SOURCE_PHOTO_GEOMETRY"
+      ],
+      "used_in_calls": [
+        "DOS-24-SEDAN-DACHA-source-r1",
+        "DOS-24-SEDAN-DACHA-source-r2",
+        "DOS-426-DACHA-source-r1",
+        "DOS-426-DACHA-source-r2"
+      ],
+      "kind": "actual_source_photo",
+      "photo_id": "F02-POST622236-PHOTO02",
+      "source_page_urls": [
+        "https://www.scaleforum.ru/showthread.php?page=2&t=9122"
+      ]
+    },
+    {
+      "sha256": "3c7bddb511e2a44d15d35af6fd24efd142ed20f5e1dc9849babe9132ad9731b3",
+      "paths": [
+        "work/dosug-images-20261201/source-research/photos/A06-PHOTO02.jpg"
+      ],
+      "roles": [
+        "OWNER_AUTHORIZED_REAL_SOURCE_PHOTO_GEOMETRY"
+      ],
+      "used_in_calls": [
+        "DOS-21213-source-r1"
+      ],
+      "kind": "actual_source_photo",
+      "photo_id": "A06-PHOTO02",
+      "source_page_urls": [
+        "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_21213_lada_niva_4kh4_1994_masterskaya_dosug_na_baze_agat_tantal_radon_1_43/"
+      ]
+    },
+    {
+      "sha256": "5fae816d0e8e73c2be4039ca77976560066095a6ab2633f056fe34c64464d551",
+      "paths": [
+        "work/dosug-pilot-20261128/source-photos-facts-only/L10-PHOTO02.native",
+        "work/dosug-images-20261201/source-research/photos/L10-PHOTO02.webp"
+      ],
+      "roles": [
+        "OWNER_AUTHORIZED_REAL_SOURCE_PHOTO_GEOMETRY"
+      ],
+      "used_in_calls": [
+        "DOS-24-ESTATE-DACHA-source-r1"
+      ],
+      "kind": "actual_source_photo",
+      "photo_id": "L10-PHOTO02",
+      "source_page_urls": [
+        "https://modellux.kiev.ua/en/products/gaz-24-volga-s-pritsepom-dacha-firma-dosug-143"
+      ]
+    },
+    {
+      "sha256": "7d22dc1018bf2310dd80c28312605d35101a1fbf23d0a71a97cd273e725e2d6b",
+      "paths": [
+        "work/dosug-images-20261201/source-research/photos/F02-POST622236-PHOTO03.jpg"
+      ],
+      "roles": [
+        "OWNER_AUTHORIZED_REAL_SOURCE_PHOTO_GEOMETRY"
+      ],
+      "used_in_calls": [
+        "DOS-24-SEDAN-DACHA-source-r2"
+      ],
+      "kind": "actual_source_photo",
+      "photo_id": "F02-POST622236-PHOTO03",
+      "source_page_urls": [
+        "https://www.scaleforum.ru/showthread.php?page=2&t=9122"
+      ],
+      "observed_capture": {
+        "file": {
+          "path": "work/dosug-pilot-20261128/factual-photo-capture-receipt.json",
+          "sha256": "d83bfce9f6edb1572dfba80a1bd27b3c7bf05846f057805337a9fc4c0632828c"
+        },
+        "json_pointer": "/rows/85",
+        "photo_id": "F02-POST622236-PHOTO03",
+        "post_id": "622236",
+        "HTTP_status": 200,
+        "bytes": 1942971,
+        "format": "JPEG",
+        "dimensions": [
+          1640,
+          1230
+        ],
+        "sha256": "7d22dc1018bf2310dd80c28312605d35101a1fbf23d0a71a97cd273e725e2d6b"
+      },
+      "provenance_note": "Exact original capture row and current dispatched byte copy verified. Historical pending/facts-only labels remain unchanged in original capture; current authorized conditioning use and subsequent FULL QA are recorded separately."
+    },
+    {
+      "sha256": "889c99826e3d8e31c1cacd15a0d4c340e456a32f7ec21eb1d854c81e40adaa96",
+      "paths": [
+        "work/dosug-images-20261201/source-research/photos/F02-POST416895-PHOTO02.jpg"
+      ],
+      "roles": [
+        "OWNER_AUTHORIZED_REAL_SOURCE_PHOTO_GEOMETRY"
+      ],
+      "used_in_calls": [
+        "DOS-MAZ509A-source-r1",
+        "DOS-MAZ509A-source-r2"
+      ],
+      "kind": "actual_source_photo",
+      "photo_id": "F02-POST416895-PHOTO02",
+      "source_page_urls": [
+        "https://www.scaleforum.ru/showthread.php?page=2&t=9122"
+      ]
+    },
+    {
+      "sha256": "9536f26042527d89cb0af9b2a82387c26a5144336f4912b6f8548ad1fd05c402",
+      "paths": [
+        "work/dosug-pilot-20261128/source-photos-facts-only/L01-PHOTO02.native",
+        "work/dosug-images-20261201/reference-inputs/DOS426-front.webp"
+      ],
+      "roles": [
+        "OWNER_AUTHORIZED_REAL_SOURCE_PHOTO_GEOMETRY"
+      ],
+      "used_in_calls": [
+        "DOS-426-DACHA-source-r1"
+      ],
+      "kind": "actual_source_photo",
+      "photo_id": "DOS426-front",
+      "provenance_note": "Exact input bytes verified; additional frontal frame source capture linkage awaits ROOT/source addendum. No attachment URL inferred."
+    },
+    {
+      "sha256": "a5e00218526e1ac796e33e357908c7555464446454b228dab60cd14f76710e75",
+      "paths": [
+        "work/dosug-images-20261201/source-research/photos/A04-PHOTO02.jpg"
+      ],
+      "roles": [
+        "OWNER_AUTHORIZED_REAL_SOURCE_PHOTO_GEOMETRY"
+      ],
+      "used_in_calls": [
+        "DOS-CABRIO-source-r1"
+      ],
+      "kind": "actual_source_photo",
+      "photo_id": "A04-PHOTO02",
+      "source_page_urls": [
+        "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_4kh4_kabriolet_masterskaya_dosug_na_baze_agat_tantal_radon_1_43/"
+      ]
+    },
+    {
+      "sha256": "ae5ed1bd6dd7dcb4f9b391975e61c07ee099ee9bf15ab6566b360d8284b52dd1",
+      "paths": [
+        "work/dosug-images-20261201/source-research/photos/F02-POST416895-PHOTO01.jpg"
+      ],
+      "roles": [
+        "OWNER_AUTHORIZED_REAL_SOURCE_PHOTO_GEOMETRY"
+      ],
+      "used_in_calls": [
+        "DOS-MAZ509A-source-r1",
+        "DOS-MAZ509A-source-r2"
+      ],
+      "kind": "actual_source_photo",
+      "photo_id": "F02-POST416895-PHOTO01",
+      "source_page_urls": [
+        "https://www.scaleforum.ru/showthread.php?page=2&t=9122"
+      ]
+    },
+    {
+      "sha256": "be531edc8b32a348f79438955f267062912d6352cc85ee9aa42c510faf0e0501",
+      "paths": [
+        "work/dosug-images-20261201/source-research/photos/A02-PHOTO02.jpg"
+      ],
+      "roles": [
+        "OWNER_AUTHORIZED_REAL_SOURCE_PHOTO_GEOMETRY"
+      ],
+      "used_in_calls": [
+        "DOS-BIZON-source-r1"
+      ],
+      "kind": "actual_source_photo",
+      "photo_id": "A02-PHOTO02",
+      "source_page_urls": [
+        "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_4kh4_bizon_1994_masterskaya_dosug_na_baze_agat_tantal_radon_1_43/"
+      ]
+    },
+    {
+      "sha256": "c178a9d73e64ecd5419658b88aebd13db41835bded22a918003ba5f65ceeceb5",
+      "paths": [
+        "work/dosug-pilot-20261128/source-photos-facts-only/L05-PHOTO01.native",
+        "work/dosug-images-20261201/source-research/photos/L05-PHOTO01.webp"
+      ],
+      "roles": [
+        "OWNER_AUTHORIZED_REAL_SOURCE_PHOTO_GEOMETRY"
+      ],
+      "used_in_calls": [
+        "DOS-2108-DACHA-source-r1"
+      ],
+      "kind": "actual_source_photo",
+      "photo_id": "L05-PHOTO01",
+      "source_page_urls": [
+        "https://modellux.kiev.ua/en/products/vaz-2108-s-pritsepom-dacha-firma-dosug-143"
+      ]
+    },
+    {
+      "sha256": "dbea1b9c60a4f052bcb8912624cb949e4a7075d108ca5d2209f8f940fb3d71af",
+      "paths": [
+        "work/dosug-pilot-20261128/source-photos-facts-only/L04-PHOTO01.native",
+        "work/dosug-images-20261201/source-research/photos/L04-PHOTO01.webp"
+      ],
+      "roles": [
+        "OWNER_AUTHORIZED_REAL_SOURCE_PHOTO_GEOMETRY"
+      ],
+      "used_in_calls": [
+        "DOS-IZH-DACHA-source-r1"
+      ],
+      "kind": "actual_source_photo",
+      "photo_id": "L04-PHOTO01",
+      "source_page_urls": [
+        "https://modellux.kiev.ua/en/products/izh-1500-kombi-pritsepom-dacha-firma-dosug-143"
+      ]
+    },
+    {
+      "sha256": "de8e646133fe5482c83d7606d56bb15cfa344c9e728658a3b34075e6a521b076",
+      "paths": [
+        "work/dosug-pilot-20261128/source-photos-facts-only/L02-PHOTO01.native",
+        "work/dosug-images-20261201/source-research/photos/L02-PHOTO01.webp"
+      ],
+      "roles": [
+        "OWNER_AUTHORIZED_REAL_SOURCE_PHOTO_GEOMETRY"
+      ],
+      "used_in_calls": [
+        "DOS-2102-DACHA-source-r1"
+      ],
+      "kind": "actual_source_photo",
+      "photo_id": "L02-PHOTO01",
+      "source_page_urls": [
+        "https://modellux.kiev.ua/products/vaz-2102-zelenyj-s-pritsepom-dacha-firma-dosug-143"
+      ]
+    },
+    {
+      "sha256": "e26363d219c86866cd491a4f09e2f1a3d9811a345f8110643a1e4c1de0ca4bef",
+      "paths": [
+        "work/dosug-images-20261201/source-research/photos/A05-PHOTO02.jpg"
+      ],
+      "roles": [
+        "OWNER_AUTHORIZED_REAL_SOURCE_PHOTO_GEOMETRY"
+      ],
+      "used_in_calls": [
+        "DOS-BIZON-FLAT-source-r1"
+      ],
+      "kind": "actual_source_photo",
+      "photo_id": "A05-PHOTO02",
+      "source_page_urls": [
+        "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/vaz_2121_lada_niva_bizon_4kh4_bortovoy_masterskaya_dosug_na_baze_agat_tantal_radon_1_43_raritet/"
+      ]
+    },
+    {
+      "sha256": "f4c3891e1d6931417048a327260a4d236f623f2c9091793217db4bd6d431bb80",
+      "paths": [
+        "work/five-new-datasets-20261128/companion-review/source-photos-facts-only/PRODUCT-022-PHOTO03.native",
+        "work/dosug-images-20261201/source-research/photos/PRODUCT-022-PHOTO03.jpg"
+      ],
+      "roles": [
+        "OWNER_AUTHORIZED_REAL_SOURCE_PHOTO_GEOMETRY"
+      ],
+      "used_in_calls": [
+        "DOS-2141-DACHA-source-r1"
+      ],
+      "kind": "actual_source_photo",
+      "photo_id": "PRODUCT-022-PHOTO03",
+      "source_page_urls": [
+        "https://model-car.ru/catalog/builders/companion/moskvich_2141_with_a_trailer_dacha/"
+      ]
+    },
+    {
+      "sha256": "f63a613da6130a8ade4e38084961d8c1e953b4d86608ae54e1e37ae501e2bacd",
+      "paths": [
+        "work/dosug-pilot-20261128/source-photos-facts-only/L06-PHOTO02.native",
+        "work/dosug-images-20261201/source-research/photos/L06-PHOTO02.webp"
+      ],
+      "roles": [
+        "OWNER_AUTHORIZED_REAL_SOURCE_PHOTO_GEOMETRY"
+      ],
+      "used_in_calls": [
+        "DOS-3102-DACHA-source-r1",
+        "DOS-3102-DACHA-source-r2"
+      ],
+      "kind": "actual_source_photo",
+      "photo_id": "L06-PHOTO02",
+      "source_page_urls": [
+        "https://modellux.kiev.ua/en/products/gaz-3102-volga-s-pritsepom-dacha-firma-dosug-143"
+      ]
+    },
+    {
+      "sha256": "fe381805847d38ddec64f6b4cb5520cdd4576c321c707fd02c6a3a38f711bf9a",
+      "paths": [
+        "work/dosug-pilot-20261128/source-photos-facts-only/L07-PHOTO02.native",
+        "work/dosug-images-20261201/source-research/photos/L07-PHOTO02.webp"
+      ],
+      "roles": [
+        "OWNER_AUTHORIZED_REAL_SOURCE_PHOTO_GEOMETRY"
+      ],
+      "used_in_calls": [
+        "DOS-2105-DACHA-source-r1"
+      ],
+      "kind": "actual_source_photo",
+      "photo_id": "L07-PHOTO02",
+      "source_page_urls": [
+        "https://modellux.kiev.ua/en/products/vaz-2105-s-pritsepom-dacha-firma-dosug-143"
+      ]
+    },
+    {
+      "sha256": "ff37349081f63cfc0b03deeb3926464adfc57c80b85b6e16e6e7ca2229664905",
+      "paths": [
+        "work/dosug-pilot-20261128/source-photos-facts-only/L01-PHOTO01.native",
+        "work/dosug-images-20261201/reference-inputs/DOS426-full-train.webp"
+      ],
+      "roles": [
+        "OWNER_AUTHORIZED_REAL_SOURCE_PHOTO_GEOMETRY"
+      ],
+      "used_in_calls": [
+        "DOS-426-DACHA-source-r2"
+      ],
+      "kind": "actual_source_photo",
+      "photo_id": "L01-PHOTO01",
+      "source_page_urls": [
+        "https://modellux.kiev.ua/en/products/moskvich-426-s-pritsepom-dacha-firma-dosug-143",
+        "https://modellux.kiev.ua/en/products/moskvich-426-seryj-s-pritsepom-dacha-firma-dosug-143",
+        "https://modellux.kiev.ua/en/products/moskvich-426-zelenyj-s-pritsepom-dacha-firma-dosug-143"
+      ]
+    },
+    {
+      "sha256": "0702c6ebc126021131263b5faa1a3e86c491aa534a2715d028b35f612a0824c4",
+      "paths": [
+        "work/dosug-images-20261201/generation/masters/DOS-3102-DACHA-source-r1.png"
+      ],
+      "roles": [
+        "OWN_NATIVE_EDIT_TARGET_STYLE_CAMERA"
+      ],
+      "used_in_calls": [
+        "DOS-3102-DACHA-source-r2"
+      ],
+      "kind": "own_illustration_or_prior_native"
+    },
+    {
+      "sha256": "0f679886927fc25c8166cf866c85057d285a122705599b426117285714c01c50",
+      "paths": [
+        "artifacts/catalogue-recovery-v2r4-correction/candidates/A13-gaz-24-02-normalized-v1.png"
+      ],
+      "roles": [
+        "OWN_SARATOV_TARGET_BODY_OR_FASCIA_DONOR"
+      ],
+      "used_in_calls": [
+        "DOS-24-ESTATE-DACHA-source-r1"
+      ],
+      "kind": "own_illustration_or_prior_native"
+    },
+    {
+      "sha256": "3cd08a124bb061b879294b01b5b3e0fb33946a22484ca47d9fa3597397744db4",
+      "paths": [
+        "work/dosug-images-20261201/generation/masters/DOS-427-DACHA-source-r1.png"
+      ],
+      "roles": [
+        "OWN_NATIVE_EDIT_TARGET_STYLE_CAMERA"
+      ],
+      "used_in_calls": [
+        "DOS-427-DACHA-source-r2"
+      ],
+      "kind": "own_illustration_or_prior_native"
+    },
+    {
+      "sha256": "40bcc6e718a391117ae8adf19771655d88ceaa9e85924644fce4143840c23763",
+      "paths": [
+        "artifacts/catalogue-recovery-v2r4-saratov-cohort/candidates/A20-vaz-2121-v2r4-normalization-candidate-1.png"
+      ],
+      "roles": [
+        "OWN_BASE_FRONT_CHASSIS_STYLE_ONLY"
+      ],
+      "used_in_calls": [
+        "DOS-BIZON-FLAT-source-r1",
+        "DOS-BIZON-source-r1",
+        "DOS-CABRIO-FILM-source-r1",
+        "DOS-CABRIO-source-r1"
+      ],
+      "kind": "own_illustration_or_prior_native"
+    },
+    {
+      "sha256": "5eb9131e8b29f3a8aa9a6c6d9111d5b22a74a803cf18c42828800df515a8c351",
+      "paths": [
+        "work/dosug-images-20261201/generation/masters/DOS-24-SEDAN-DACHA-source-r1.png"
+      ],
+      "roles": [
+        "OWN_NATIVE_EDIT_TARGET_STYLE_CAMERA"
+      ],
+      "used_in_calls": [
+        "DOS-24-SEDAN-DACHA-source-r2"
+      ],
+      "kind": "own_illustration_or_prior_native"
+    },
+    {
+      "sha256": "5ec8ea128c85de6a512b721ee7a29a692089a4d5e2c92bc6145721fad99cc37f",
+      "paths": [
+        "artifacts/catalogue-illustration-factory/r4-audit/approved/135-c117c1f5-05e4-52f6-85d3-f6cb61f80f5c.png"
+      ],
+      "roles": [
+        "OWN_SARATOV_TARGET_BODY_OR_FASCIA_DONOR"
+      ],
+      "used_in_calls": [
+        "DOS-2105-DACHA-source-r1"
+      ],
+      "kind": "own_illustration_or_prior_native"
+    },
+    {
+      "sha256": "64388c073af396cc316a7dc28a4597348fc9010f39613e8c6d28f8dfbabcb863",
+      "paths": [
+        "artifacts/catalogue-recovery-v2r4-saratov-cohort/candidates/vaz-21213-v2r4-normalization-candidate-1.png"
+      ],
+      "roles": [
+        "OWN_BASE_FRONT_CHASSIS_STYLE_ONLY"
+      ],
+      "used_in_calls": [
+        "DOS-21213-source-r1",
+        "DOS-2329-source-r1"
+      ],
+      "kind": "own_illustration_or_prior_native"
+    },
+    {
+      "sha256": "7807106754f9fbf14ed4a56b3a70327533041b757ad25ababde3f5e93c0fa94c",
+      "paths": [
+        "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r1.png"
+      ],
+      "roles": [
+        "OWN_NATIVE_EDIT_TARGET_STYLE_CAMERA"
+      ],
+      "used_in_calls": [
+        "DOS-426-DACHA-source-r2"
+      ],
+      "kind": "own_illustration_or_prior_native"
+    },
+    {
+      "sha256": "84d6157b63c1b18c9536b322a8c01c924ea27af85077da979022349e9cf52a69",
+      "paths": [
+        "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r2.png"
+      ],
+      "roles": [
+        "OWN_ACCEPTED_EDIT_TARGET_STYLE_FRAME_ACCESSORIES"
+      ],
+      "used_in_calls": [
+        "DOS-2102-DACHA-source-r1",
+        "DOS-2105-DACHA-source-r1",
+        "DOS-2108-DACHA-source-r1",
+        "DOS-2141-DACHA-source-r1",
+        "DOS-24-ESTATE-DACHA-source-r1",
+        "DOS-24-SEDAN-DACHA-source-r1",
+        "DOS-3102-DACHA-source-r1",
+        "DOS-427-DACHA-source-r1",
+        "DOS-IZH-DACHA-source-r1"
+      ],
+      "kind": "own_illustration_or_prior_native"
+    },
+    {
+      "sha256": "950d1438bba5c199d11cbe306bdb0fac2b1e2f75813e7139eb3646364ee47342",
+      "paths": [
+        "artifacts/catalogue-recovery-v2r4-saratov-cohort/candidates/A11-vaz-2102-v2r4-normalization-candidate-1.png"
+      ],
+      "roles": [
+        "OWN_SARATOV_TARGET_BODY_OR_FASCIA_DONOR"
+      ],
+      "used_in_calls": [
+        "DOS-2102-DACHA-source-r1"
+      ],
+      "kind": "own_illustration_or_prior_native"
+    },
+    {
+      "sha256": "b24fd4d75a5c1c119045e2ebde2bca64a553c585d031fe5e56ff1b21677b612b",
+      "paths": [
+        "artifacts/catalogue-illustration-factory/r4-audit/approved/148-4d2e285a-0335-5a4b-ba3c-5ed1a74fa69d.png"
+      ],
+      "roles": [
+        "OWN_SARATOV_TARGET_BODY_OR_FASCIA_DONOR"
+      ],
+      "used_in_calls": [
+        "DOS-3102-DACHA-source-r1"
+      ],
+      "kind": "own_illustration_or_prior_native"
+    },
+    {
+      "sha256": "bf919f50f403892bb13fb80368be2c61957b7a7632603f60187b86346fe36c92",
+      "paths": [
+        "artifacts/catalogue-recovery-v2r4-correction/normalized/A12-izh-2125-kombi-v2r4-candidate-1-normalized.png"
+      ],
+      "roles": [
+        "OWN_SARATOV_TARGET_BODY_OR_FASCIA_DONOR"
+      ],
+      "used_in_calls": [
+        "DOS-IZH-DACHA-source-r1"
+      ],
+      "kind": "own_illustration_or_prior_native"
+    },
+    {
+      "sha256": "c876a106934e331eeec67cfe8ac6fb8d75be3601fa364d25e1595b5f12116b6e",
+      "paths": [
+        "artifacts/catalogue-recovery-v2r4-wave2/normalized/vaz-2108-early-scoop-grille-candidate-2-normalized.png"
+      ],
+      "roles": [
+        "OWN_SARATOV_TARGET_BODY_OR_FASCIA_DONOR"
+      ],
+      "used_in_calls": [
+        "DOS-2108-DACHA-source-r1"
+      ],
+      "kind": "own_illustration_or_prior_native"
+    },
+    {
+      "sha256": "d396e3fb71230dcebc2a1a7f96803537e6d78499723a8c2bc498a98292bc8282",
+      "paths": [
+        "artifacts/catalogue-illustration-factory/r4-audit/approved/170-4ea03002-c71b-5516-86a6-e2a60e59aecc.png"
+      ],
+      "roles": [
+        "OWN_SARATOV_TARGET_BODY_OR_FASCIA_DONOR"
+      ],
+      "used_in_calls": [
+        "DOS-2141-DACHA-source-r1"
+      ],
+      "kind": "own_illustration_or_prior_native"
+    },
+    {
+      "sha256": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+      "paths": [
+        "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+      ],
+      "roles": [
+        "OWN_ACCEPTED_PRESENTATION_ONLY_STYLE_AND_EMPTY_MARGINS_NOT_VEHICLE_ANATOMY"
+      ],
+      "used_in_calls": [
+        "DOS-21213-source-r1",
+        "DOS-2329-source-r1",
+        "DOS-BIZON-FLAT-source-r1",
+        "DOS-BIZON-source-r1",
+        "DOS-CABRIO-FILM-source-r1",
+        "DOS-CABRIO-source-r1",
+        "DOS-MAZ509A-source-r1"
+      ],
+      "kind": "own_illustration_or_prior_native"
+    },
+    {
+      "sha256": "d60ec41ed87451264fc14e12f9c7de6304e7d077c50004d08fd9ff4ee862c110",
+      "paths": [
+        "work/dosug-images-20261201/generation/masters/DOS-MAZ509A-source-r1.png"
+      ],
+      "roles": [
+        "OWN_NATIVE_EDIT_TARGET_STYLE_CAMERA"
+      ],
+      "used_in_calls": [
+        "DOS-MAZ509A-source-r2"
+      ],
+      "kind": "own_illustration_or_prior_native"
+    },
+    {
+      "sha256": "d7b0d21998df07702f5f1eb1a5125fb1d66ffd33d63531674ad1370733388838",
+      "paths": [
+        "artifacts/catalogue-recovery-v2r4-correction/normalized/A4-moskvich-427-v2r4-candidate-1-normalized.png"
+      ],
+      "roles": [
+        "OWN_SARATOV_BASE_BODY_AND_STYLE_DONOR",
+        "OWN_SARATOV_TARGET_BODY_OR_FASCIA_DONOR",
+        "OWN_SARATOV_EXACT_427_FASCIA_GEOMETRY_DONOR"
+      ],
+      "used_in_calls": [
+        "DOS-426-DACHA-source-r1",
+        "DOS-427-DACHA-source-r1",
+        "DOS-427-DACHA-source-r2"
+      ],
+      "kind": "own_illustration_or_prior_native"
+    },
+    {
+      "sha256": "ef22a645b13c70096218dd437c292415e94c155f3191ebe4f6991474f2e1dbc0",
+      "paths": [
+        "work/wave-x/final/maz-509a-h715.png"
+      ],
+      "roles": [
+        "OWN_BASE_FRONT_CHASSIS_STYLE_ONLY"
+      ],
+      "used_in_calls": [
+        "DOS-MAZ509A-source-r1"
+      ],
+      "kind": "own_illustration_or_prior_native"
+    },
+    {
+      "sha256": "fc38ce8b42a15d0449193a8164b882a3b384ab84ffd476dbe79ddc28042fb378",
+      "paths": [
+        "artifacts/catalogue-illustration-factory/r4-audit/approved/146-034a552b-91f6-52e5-a86d-7acc59413f6b.png"
+      ],
+      "roles": [
+        "OWN_SARATOV_TARGET_BODY_OR_FASCIA_DONOR"
+      ],
+      "used_in_calls": [
+        "DOS-24-SEDAN-DACHA-source-r1"
+      ],
+      "kind": "own_illustration_or_prior_native"
+    }
+  ],
+  "limits": [
+    "Photo source pixels are conditioning references only, not publication outputs.",
+    "An OWN style/presentation donor role does not authorize its vehicle anatomy for a different subject.",
+    "No signed storage URL, raw census, account identifier or image byte payload is copied into this draft."
+  ],
+  "curation_note": "Text projection with local path prefixes normalized. Referenced SHA values identify original immutable local files; this document has its own manifest SHA. Draft-generation evidence is not substituted for actual final UI/public proof."
+}

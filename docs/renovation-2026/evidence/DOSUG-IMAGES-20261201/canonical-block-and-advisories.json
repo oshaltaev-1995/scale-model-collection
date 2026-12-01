@@ -1,0 +1,69 @@
+{
+  "schema": "DOSUG_DRAFT_CANONICAL_BLOCK_AND_ADVISORIES_V1",
+  "runtime_authority": {
+    "path": "backend/src/scale_model_collection/catalogue_illustration_visual_standard.py",
+    "sha256": "e219b06dd364957a93bb0e1a30bcb6e3982359ea73d4c8688ed7230111bf0939"
+  },
+  "contract": {
+    "background": "#F3EAD8",
+    "canvas": [
+      1536,
+      1024
+    ],
+    "card_calibration": {
+      "height_ratio": 0.56,
+      "width_ratio": 0.78
+    },
+    "master_format": "png",
+    "orientation": "front_three_quarter_nose_left_driver_side_visible",
+    "passenger_car_canvas_height_ratio": [
+      0.51,
+      0.61
+    ],
+    "passenger_car_canvas_width_ratio": [
+      0.65,
+      0.73
+    ],
+    "publication_derivative_format": "webp",
+    "version": "catalogue-illustration-visual-standard-v2"
+  },
+  "contract_checksum": "b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda",
+  "generation_instruction_block": "Canonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda\nCanvas: 1536×1024 pixels exactly, 3:2 landscape; no crop\nViewpoint: front three-quarter at approximately headlamp height; vehicle nose on canvas left, rear on canvas right, driver's longitudinal side visible; never mirror a finished raster\nFraming: one complete vehicle, visually centred; ordinary passenger-car target approximately 69% canvas width and 56% canvas height (65–73% × 51–61% advisory band); never distort proportions to meet a numeric target; preserve all mirrors and service equipment\nBackground: uniform warm museum ivory #F3EAD8; no gradient, vignette, horizon, floor texture, scenery, showroom, road or coloured variation\nLighting: neutral restrained archival studio illumination with one soft realistic contact shadow; no dramatic reflections, cinematic contrast or HDR\nRendering: precise premium museum-catalogue illustration, realistic full-size vehicle proportions, clean paint and consistent restrained detail; never toy-like",
+  "task_specific_interpretation": "Whole coupled train approximately69% TOTAL width, advisory65–73%; natural height for camping/logging equipment and Niva conversions, no distortion to passenger-car-height band. Numeric passenger_car_target observations are retained literally, not relabelled.",
+  "selected17_all_canvas_opaque_background_and_clipping_checks_pass": true,
+  "advisory_exceptions": [
+    {
+      "group_id": "DOS-MAZ509A",
+      "selected_version": "source-r2",
+      "width_percent": 64.58,
+      "advisory_band_percent": [
+        65,
+        73
+      ],
+      "literal_numeric_band_pass": false,
+      "ROOT_adoption": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-MAZ509A-source-r2.json",
+        "sha256": "6479fae628bf75f3167106c0d4babcdc347d059dadf216b29da48da9a5994625"
+      },
+      "ROOT_record_status": "FORMAL_ROOT_RECORD_PRESENT_NOT_UI_OR_PUBLIC_PROOF",
+      "ROOT_manual_resolution": "ROOT individually FULL viewed native r2, previous r1 and both actual model photos. Width 64.58% is 0.42 percentage points (about 6.4 px) below the advisory 65% band. Full deployed logger remains legible with safe margins; natural assembly height 37.50% retained. Explicitly accepted minor presentation deviation without another stochastic framing retry; no factual or geometry waiver."
+    },
+    {
+      "group_id": "DOS-BIZON",
+      "selected_version": "source-r1",
+      "width_percent": 74.48,
+      "advisory_band_percent": [
+        65,
+        73
+      ],
+      "literal_numeric_band_pass": false,
+      "ROOT_adoption": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-BIZON-source-r1.json",
+        "sha256": "13454b986f277e5dea13af8baed02169a761ab2559f2372d4217b1977ab08b3e"
+      },
+      "ROOT_record_status": "FORMAL_ROOT_RECORD_PRESENT_NOT_UI_OR_PUBLIC_PROOF",
+      "ROOT_manual_resolution": "ROOT accepts74.48% totalwidth as a bounded1.48percentage-point excess above advisory65–73, withbalanced12.5/13.0%endmargins and correctcompletebody. No clipping/extremeoversize orgeometrymismatch waived; numericobservation remains literal."
+    }
+  ],
+  "curation_note": "Text projection with local path prefixes normalized. Referenced SHA values identify original immutable local files; this document has its own manifest SHA. Draft-generation evidence is not substituted for actual final UI/public proof."
+}

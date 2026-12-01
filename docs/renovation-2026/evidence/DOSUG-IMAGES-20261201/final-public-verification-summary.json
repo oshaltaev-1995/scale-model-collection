@@ -1,0 +1,1608 @@
+{
+  "schema": "DOSUG17_PLUS_COMPANION_ACTUAL_PUBLIC_VERIFICATION_SUMMARY_V1",
+  "status": "PASS_ANONYMOUS_PUBLIC_AND_PINNED_LOCAL_SCOPE",
+  "started_at_utc": "2026-12-01T15:52:00.911790+00:00",
+  "finished_at_utc": "2026-12-01T15:53:18.418276+00:00",
+  "original_actual_proof": {
+    "path": "work/dosug-images-20261201/final-public-verification-actual.json",
+    "sha256": "3d8685839e84e1790709fc15666b8a1c5b3dc0deedeba9663be1624525b322e2"
+  },
+  "frozen_mutation_ledger": {
+    "path": "work/dosug-images-20261201/production-mutation-ledger.json",
+    "sha256": "d20f5181a7ef6953c8e878a2e7e4ebcc7dfea4ec942013265349a3ca696d5452"
+  },
+  "original_before_baseline": {
+    "path": "work/dosug-images-20261201/prepublication-public-baseline-actual.json",
+    "sha256": "a81129434c1fe90a0e408cf75790dfc0cf4d9435bf37b684b46945b02a44631e"
+  },
+  "verifier": {
+    "path": "work/dosug-images-20261201/verify-final-images-readonly.py",
+    "sha256": "64058d19e0ec039b0639a27a4c2488a02e21bca19c617072b78a0fd33068aae2"
+  },
+  "items_each_locale_before": 4045,
+  "items_each_locale_after": 4045,
+  "primary_images_each_locale_before": 1858,
+  "primary_images_each_locale_after": 1876,
+  "Dosug_cards": 17,
+  "Dosug_with_image_before": 0,
+  "Dosug_with_image_after": 17,
+  "additional_Companion_bindings": 1,
+  "selected_masters": 17,
+  "actual_builtin_calls": 22,
+  "public_JSON_GET_count": 156,
+  "actual_WebP_body_GET_count": 72,
+  "transport_recoveries": [],
+  "max_gallery_MAE_RGB_0_255": 1.340135,
+  "max_detail_MAE_RGB_0_255": 1.223551,
+  "max_allowed_MAE": 4.0,
+  "public_expected_classification": {
+    "content_kind": "prototype_illustration",
+    "prototype_granularity": "base_vehicle"
+  },
+  "census_projection_sha256": {
+    "ru": "d57af8a92a3ed2149113997e5a2cbc383af77dc928685e9b9a1472d2d71a561e",
+    "en": "53b2ce1c059e43e247683b0550d51695d309dbab4c201ffa8c8b7846654f04e1"
+  },
+  "detail_and_image_checks": [
+    {
+      "item_id": "0262c18e-8574-479a-b2dc-346b0f1886fa",
+      "locale": "ru",
+      "media_id": "9a680cbf-3d63-556b-b436-39b81f564c37",
+      "selected_native_sha256": "c5972c6500631592fe25f0a7c69f7da56fe2b6134a94003f0562af6a10c4e184",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 0262c18e-8574-479a-b2dc-346b0f1886fa",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:52:34.127386+00:00",
+        "status": 200,
+        "bytes": 27562,
+        "content_type": "image/webp",
+        "sha256": "cdab9befabf84e2b5314b7a9f34b9634f7ffd29793102b0467250316dfec5b48",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.328203,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 0262c18e-8574-479a-b2dc-346b0f1886fa",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:52:35.166277+00:00",
+        "status": 200,
+        "bytes": 57560,
+        "content_type": "image/webp",
+        "sha256": "e40c8f376527a47200a320ab190d47fb003719ed52b61d71b42a26f69e355e1e",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.186367,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "0262c18e-8574-479a-b2dc-346b0f1886fa",
+      "locale": "en",
+      "media_id": "9a680cbf-3d63-556b-b436-39b81f564c37",
+      "selected_native_sha256": "c5972c6500631592fe25f0a7c69f7da56fe2b6134a94003f0562af6a10c4e184",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 0262c18e-8574-479a-b2dc-346b0f1886fa",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:52:34.476867+00:00",
+        "status": 200,
+        "bytes": 27562,
+        "content_type": "image/webp",
+        "sha256": "cdab9befabf84e2b5314b7a9f34b9634f7ffd29793102b0467250316dfec5b48",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.328203,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 0262c18e-8574-479a-b2dc-346b0f1886fa",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:52:35.399677+00:00",
+        "status": 200,
+        "bytes": 57560,
+        "content_type": "image/webp",
+        "sha256": "e40c8f376527a47200a320ab190d47fb003719ed52b61d71b42a26f69e355e1e",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.186367,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "054e036f-e4db-4dd8-a57d-3a02065bafaa",
+      "locale": "ru",
+      "media_id": "22c9deb1-7489-51c4-bbd2-9c872902ba47",
+      "selected_native_sha256": "dcf888d303da2644c761ffa0dde7e714046310f20d67d20d84129246fd524c23",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 054e036f-e4db-4dd8-a57d-3a02065bafaa",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:52:36.088505+00:00",
+        "status": 200,
+        "bytes": 18988,
+        "content_type": "image/webp",
+        "sha256": "7221c0ee530fa8e498b2bb284472e088de03781b483c70a9e50befbc35c5541a",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.004751,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 054e036f-e4db-4dd8-a57d-3a02065bafaa",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:52:36.973951+00:00",
+        "status": 200,
+        "bytes": 39806,
+        "content_type": "image/webp",
+        "sha256": "3860f7c69eea94b90ce6319a5b738754b753343125a985e17616880fb096a680",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 0.891723,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "054e036f-e4db-4dd8-a57d-3a02065bafaa",
+      "locale": "en",
+      "media_id": "22c9deb1-7489-51c4-bbd2-9c872902ba47",
+      "selected_native_sha256": "dcf888d303da2644c761ffa0dde7e714046310f20d67d20d84129246fd524c23",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 054e036f-e4db-4dd8-a57d-3a02065bafaa",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:52:36.862234+00:00",
+        "status": 200,
+        "bytes": 18988,
+        "content_type": "image/webp",
+        "sha256": "7221c0ee530fa8e498b2bb284472e088de03781b483c70a9e50befbc35c5541a",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.004751,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 054e036f-e4db-4dd8-a57d-3a02065bafaa",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:52:37.698930+00:00",
+        "status": 200,
+        "bytes": 39806,
+        "content_type": "image/webp",
+        "sha256": "3860f7c69eea94b90ce6319a5b738754b753343125a985e17616880fb096a680",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 0.891723,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "06c3ddf5-f34f-49fa-bdfe-41e36942f074",
+      "locale": "ru",
+      "media_id": "b02ed6d5-2bbb-50e4-8683-8ecc3da8b866",
+      "selected_native_sha256": "45043e70d36816ce0eea6925b148932ce710533ad7dc0b5b27637eba83cf14d8",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 06c3ddf5-f34f-49fa-bdfe-41e36942f074",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:52:37.909662+00:00",
+        "status": 200,
+        "bytes": 17976,
+        "content_type": "image/webp",
+        "sha256": "95b0a032f4af7761f95f2064628d49454402527b35d0c845d774eb78dbdfd10e",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.054553,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 06c3ddf5-f34f-49fa-bdfe-41e36942f074",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:52:39.210002+00:00",
+        "status": 200,
+        "bytes": 36920,
+        "content_type": "image/webp",
+        "sha256": "72c44422d991b37b8588ead125486c10d7c3a7da90bb6182df7d4bee7b3e83ad",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 0.92793,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "06c3ddf5-f34f-49fa-bdfe-41e36942f074",
+      "locale": "en",
+      "media_id": "b02ed6d5-2bbb-50e4-8683-8ecc3da8b866",
+      "selected_native_sha256": "45043e70d36816ce0eea6925b148932ce710533ad7dc0b5b27637eba83cf14d8",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 06c3ddf5-f34f-49fa-bdfe-41e36942f074",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:52:38.648626+00:00",
+        "status": 200,
+        "bytes": 17976,
+        "content_type": "image/webp",
+        "sha256": "95b0a032f4af7761f95f2064628d49454402527b35d0c845d774eb78dbdfd10e",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.054553,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 06c3ddf5-f34f-49fa-bdfe-41e36942f074",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:52:39.589813+00:00",
+        "status": 200,
+        "bytes": 36920,
+        "content_type": "image/webp",
+        "sha256": "72c44422d991b37b8588ead125486c10d7c3a7da90bb6182df7d4bee7b3e83ad",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 0.92793,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "0713e7a5-7996-4cf9-a6b4-8a536a72b64b",
+      "locale": "ru",
+      "media_id": "7a97b653-1188-538c-a285-9384c6a84d91",
+      "selected_native_sha256": "45043e70d36816ce0eea6925b148932ce710533ad7dc0b5b27637eba83cf14d8",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 0713e7a5-7996-4cf9-a6b4-8a536a72b64b",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:52:39.997084+00:00",
+        "status": 200,
+        "bytes": 17976,
+        "content_type": "image/webp",
+        "sha256": "95b0a032f4af7761f95f2064628d49454402527b35d0c845d774eb78dbdfd10e",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.054553,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 0713e7a5-7996-4cf9-a6b4-8a536a72b64b",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:52:40.893676+00:00",
+        "status": 200,
+        "bytes": 36920,
+        "content_type": "image/webp",
+        "sha256": "72c44422d991b37b8588ead125486c10d7c3a7da90bb6182df7d4bee7b3e83ad",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 0.92793,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "0713e7a5-7996-4cf9-a6b4-8a536a72b64b",
+      "locale": "en",
+      "media_id": "7a97b653-1188-538c-a285-9384c6a84d91",
+      "selected_native_sha256": "45043e70d36816ce0eea6925b148932ce710533ad7dc0b5b27637eba83cf14d8",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 0713e7a5-7996-4cf9-a6b4-8a536a72b64b",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:52:40.359140+00:00",
+        "status": 200,
+        "bytes": 17976,
+        "content_type": "image/webp",
+        "sha256": "95b0a032f4af7761f95f2064628d49454402527b35d0c845d774eb78dbdfd10e",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.054553,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 0713e7a5-7996-4cf9-a6b4-8a536a72b64b",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:52:41.343939+00:00",
+        "status": 200,
+        "bytes": 36920,
+        "content_type": "image/webp",
+        "sha256": "72c44422d991b37b8588ead125486c10d7c3a7da90bb6182df7d4bee7b3e83ad",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 0.92793,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "1bcd2bd8-b3aa-44df-aa90-52dde20bbcb1",
+      "locale": "ru",
+      "media_id": "fd81b8b5-1c59-5821-a46b-31cdf5bda0d2",
+      "selected_native_sha256": "84d6157b63c1b18c9536b322a8c01c924ea27af85077da979022349e9cf52a69",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 1bcd2bd8-b3aa-44df-aa90-52dde20bbcb1",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:52:41.848385+00:00",
+        "status": 200,
+        "bytes": 20754,
+        "content_type": "image/webp",
+        "sha256": "3572a6c071c539790a98b08b6c5a4ddc3706fb4e1f2c688cc042f2b453319885",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.150456,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 1bcd2bd8-b3aa-44df-aa90-52dde20bbcb1",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:52:42.806209+00:00",
+        "status": 200,
+        "bytes": 42916,
+        "content_type": "image/webp",
+        "sha256": "27d0a02ecdf318ee6bdc924a30a2d51238a4583d7c17151ba4c5ee4935289097",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.055223,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "1bcd2bd8-b3aa-44df-aa90-52dde20bbcb1",
+      "locale": "en",
+      "media_id": "fd81b8b5-1c59-5821-a46b-31cdf5bda0d2",
+      "selected_native_sha256": "84d6157b63c1b18c9536b322a8c01c924ea27af85077da979022349e9cf52a69",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 1bcd2bd8-b3aa-44df-aa90-52dde20bbcb1",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:52:42.232985+00:00",
+        "status": 200,
+        "bytes": 20754,
+        "content_type": "image/webp",
+        "sha256": "3572a6c071c539790a98b08b6c5a4ddc3706fb4e1f2c688cc042f2b453319885",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.150456,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 1bcd2bd8-b3aa-44df-aa90-52dde20bbcb1",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:52:43.114391+00:00",
+        "status": 200,
+        "bytes": 42916,
+        "content_type": "image/webp",
+        "sha256": "27d0a02ecdf318ee6bdc924a30a2d51238a4583d7c17151ba4c5ee4935289097",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.055223,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "3120cdfa-04f9-43d5-b5a4-aea0c8d70f87",
+      "locale": "ru",
+      "media_id": "c04abea1-e63f-578a-b134-634fa3b7fdfd",
+      "selected_native_sha256": "ad1c85ad6ec5de492cae773987ee35bda699779ceb629d9d61bd38e0b25004d3",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 3120cdfa-04f9-43d5-b5a4-aea0c8d70f87",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:52:43.610069+00:00",
+        "status": 200,
+        "bytes": 22736,
+        "content_type": "image/webp",
+        "sha256": "01ebabf7f74bf09a20fcd0d7459b92587c7ffb45420711645e03e5026e0f0127",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.035812,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 3120cdfa-04f9-43d5-b5a4-aea0c8d70f87",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:52:44.468260+00:00",
+        "status": 200,
+        "bytes": 47388,
+        "content_type": "image/webp",
+        "sha256": "af56dd985b08c5dd1ab966e1fc0c9058d885e1be0e67fe90071a8ca208f8a47e",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 0.926123,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "3120cdfa-04f9-43d5-b5a4-aea0c8d70f87",
+      "locale": "en",
+      "media_id": "c04abea1-e63f-578a-b134-634fa3b7fdfd",
+      "selected_native_sha256": "ad1c85ad6ec5de492cae773987ee35bda699779ceb629d9d61bd38e0b25004d3",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 3120cdfa-04f9-43d5-b5a4-aea0c8d70f87",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:52:44.158271+00:00",
+        "status": 200,
+        "bytes": 22736,
+        "content_type": "image/webp",
+        "sha256": "01ebabf7f74bf09a20fcd0d7459b92587c7ffb45420711645e03e5026e0f0127",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.035812,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 3120cdfa-04f9-43d5-b5a4-aea0c8d70f87",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:52:45.062088+00:00",
+        "status": 200,
+        "bytes": 47388,
+        "content_type": "image/webp",
+        "sha256": "af56dd985b08c5dd1ab966e1fc0c9058d885e1be0e67fe90071a8ca208f8a47e",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 0.926123,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "3f375183-510c-4dc6-8726-5693b43f470d",
+      "locale": "ru",
+      "media_id": "b3a72f01-06b6-5b4a-8f9d-f41b5ac98659",
+      "selected_native_sha256": "49896964d8618effd3ee04084d73f65e69d954a88ee8e1526e6178dce9719827",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 3f375183-510c-4dc6-8726-5693b43f470d",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:52:45.426325+00:00",
+        "status": 200,
+        "bytes": 19366,
+        "content_type": "image/webp",
+        "sha256": "0bcc7defec490f41ecb64eba01c354176efa7d8add533470e8a634868fadb5e1",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.186152,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 3f375183-510c-4dc6-8726-5693b43f470d",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:52:46.332975+00:00",
+        "status": 200,
+        "bytes": 40402,
+        "content_type": "image/webp",
+        "sha256": "6e74387241b1587c3d43edd371cc10287dfadda38becc56c1ee56116c3139325",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.069818,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "3f375183-510c-4dc6-8726-5693b43f470d",
+      "locale": "en",
+      "media_id": "b3a72f01-06b6-5b4a-8f9d-f41b5ac98659",
+      "selected_native_sha256": "49896964d8618effd3ee04084d73f65e69d954a88ee8e1526e6178dce9719827",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 3f375183-510c-4dc6-8726-5693b43f470d",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:52:46.041101+00:00",
+        "status": 200,
+        "bytes": 19366,
+        "content_type": "image/webp",
+        "sha256": "0bcc7defec490f41ecb64eba01c354176efa7d8add533470e8a634868fadb5e1",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.186152,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 3f375183-510c-4dc6-8726-5693b43f470d",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:52:47.297653+00:00",
+        "status": 200,
+        "bytes": 40402,
+        "content_type": "image/webp",
+        "sha256": "6e74387241b1587c3d43edd371cc10287dfadda38becc56c1ee56116c3139325",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.069818,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "470beaa8-c3b4-43cb-8086-5806618cbd64",
+      "locale": "ru",
+      "media_id": "7cc39625-9b5c-5cd9-ba82-cb55f4a8e161",
+      "selected_native_sha256": "995a9adb47ced4227b70c466d78ddb3303e06fa66c57a9dcd4fefdbe411e0988",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 470beaa8-c3b4-43cb-8086-5806618cbd64",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:52:47.292116+00:00",
+        "status": 200,
+        "bytes": 32146,
+        "content_type": "image/webp",
+        "sha256": "c98a10b1509d507a7749608ce2077a0c1bacaeb2ce9280ee5fe52aa070a7f3ef",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.340135,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 470beaa8-c3b4-43cb-8086-5806618cbd64",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:52:48.299119+00:00",
+        "status": 200,
+        "bytes": 70490,
+        "content_type": "image/webp",
+        "sha256": "7d1d0346d347eb6457695bde289c24e6652bd337462a0ee73c1ce13f005c35bc",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.223551,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "470beaa8-c3b4-43cb-8086-5806618cbd64",
+      "locale": "en",
+      "media_id": "7cc39625-9b5c-5cd9-ba82-cb55f4a8e161",
+      "selected_native_sha256": "995a9adb47ced4227b70c466d78ddb3303e06fa66c57a9dcd4fefdbe411e0988",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 470beaa8-c3b4-43cb-8086-5806618cbd64",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:52:48.181863+00:00",
+        "status": 200,
+        "bytes": 32146,
+        "content_type": "image/webp",
+        "sha256": "c98a10b1509d507a7749608ce2077a0c1bacaeb2ce9280ee5fe52aa070a7f3ef",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.340135,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 470beaa8-c3b4-43cb-8086-5806618cbd64",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:52:49.184675+00:00",
+        "status": 200,
+        "bytes": 70490,
+        "content_type": "image/webp",
+        "sha256": "7d1d0346d347eb6457695bde289c24e6652bd337462a0ee73c1ce13f005c35bc",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.223551,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "4c8e29c7-d364-49b3-9a5e-85029f057fe8",
+      "locale": "ru",
+      "media_id": "5919e53c-03fd-5350-baac-39cb6a5cbe76",
+      "selected_native_sha256": "1821dd308911ff91040761d94ae062d019f8da6f907815504227269f148867c6",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 4c8e29c7-d364-49b3-9a5e-85029f057fe8",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:52:49.157850+00:00",
+        "status": 200,
+        "bytes": 20708,
+        "content_type": "image/webp",
+        "sha256": "5ec48e635fc343c5b8415555deffc20b73a7a51c65d59a48be816384d48db841",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.0282,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 4c8e29c7-d364-49b3-9a5e-85029f057fe8",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:52:50.408239+00:00",
+        "status": 200,
+        "bytes": 42996,
+        "content_type": "image/webp",
+        "sha256": "39e4c3eeda1b59bdfc6b3c68a2d56301b447be1746462d5ec02a07c7517ce28f",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 0.893713,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "4c8e29c7-d364-49b3-9a5e-85029f057fe8",
+      "locale": "en",
+      "media_id": "5919e53c-03fd-5350-baac-39cb6a5cbe76",
+      "selected_native_sha256": "1821dd308911ff91040761d94ae062d019f8da6f907815504227269f148867c6",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 4c8e29c7-d364-49b3-9a5e-85029f057fe8",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:52:50.565970+00:00",
+        "status": 200,
+        "bytes": 20708,
+        "content_type": "image/webp",
+        "sha256": "5ec48e635fc343c5b8415555deffc20b73a7a51c65d59a48be816384d48db841",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.0282,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 4c8e29c7-d364-49b3-9a5e-85029f057fe8",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:52:51.452047+00:00",
+        "status": 200,
+        "bytes": 42996,
+        "content_type": "image/webp",
+        "sha256": "39e4c3eeda1b59bdfc6b3c68a2d56301b447be1746462d5ec02a07c7517ce28f",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 0.893713,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "4dbab85b-ad1c-4097-849b-9021edfb8e97",
+      "locale": "ru",
+      "media_id": "44e8a3e4-fd41-59d9-b770-0374521b4568",
+      "selected_native_sha256": "975a9f2b965209afec9de9ce4c65ef250661700d7ae6eaa9885d80728a934721",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 4dbab85b-ad1c-4097-849b-9021edfb8e97",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:52:51.311065+00:00",
+        "status": 200,
+        "bytes": 19512,
+        "content_type": "image/webp",
+        "sha256": "2819b111177a8aa804245c5c6df9c46ee9109f011471130809df7aeff7b8ae21",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.04251,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 4dbab85b-ad1c-4097-849b-9021edfb8e97",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:52:52.158868+00:00",
+        "status": 200,
+        "bytes": 40668,
+        "content_type": "image/webp",
+        "sha256": "6f1550d961ac3548c94afe6d0ed635d45a272591a68a0f2e8c016fea2abd7df7",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 0.953858,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "4dbab85b-ad1c-4097-849b-9021edfb8e97",
+      "locale": "en",
+      "media_id": "44e8a3e4-fd41-59d9-b770-0374521b4568",
+      "selected_native_sha256": "975a9f2b965209afec9de9ce4c65ef250661700d7ae6eaa9885d80728a934721",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 4dbab85b-ad1c-4097-849b-9021edfb8e97",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:52:52.209996+00:00",
+        "status": 200,
+        "bytes": 19512,
+        "content_type": "image/webp",
+        "sha256": "2819b111177a8aa804245c5c6df9c46ee9109f011471130809df7aeff7b8ae21",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.04251,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 4dbab85b-ad1c-4097-849b-9021edfb8e97",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:52:53.055350+00:00",
+        "status": 200,
+        "bytes": 40668,
+        "content_type": "image/webp",
+        "sha256": "6f1550d961ac3548c94afe6d0ed635d45a272591a68a0f2e8c016fea2abd7df7",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 0.953858,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "504b5cb2-fa17-42a2-8201-7f43c92673a5",
+      "locale": "ru",
+      "media_id": "33d95b3d-cc8a-55b9-9ba6-f9299c84f4e0",
+      "selected_native_sha256": "6b1d023514206acbaac70b97f4e823e930b4f9bcee8075775e8b0c4752dea5ef",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 504b5cb2-fa17-42a2-8201-7f43c92673a5",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:52:52.990359+00:00",
+        "status": 200,
+        "bytes": 30936,
+        "content_type": "image/webp",
+        "sha256": "9d8f883f802dd6a12d206950605f7e005ca2bfe8a001ddb9a2b8f9823dab4257",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.284625,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 504b5cb2-fa17-42a2-8201-7f43c92673a5",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:52:58.061691+00:00",
+        "status": 200,
+        "bytes": 64802,
+        "content_type": "image/webp",
+        "sha256": "edc9e6ac37f3bfa2e5b61c496132e3d6b7a58586d05b6d2e248f7857186e9b4d",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.164097,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "504b5cb2-fa17-42a2-8201-7f43c92673a5",
+      "locale": "en",
+      "media_id": "33d95b3d-cc8a-55b9-9ba6-f9299c84f4e0",
+      "selected_native_sha256": "6b1d023514206acbaac70b97f4e823e930b4f9bcee8075775e8b0c4752dea5ef",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 504b5cb2-fa17-42a2-8201-7f43c92673a5",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:52:58.057437+00:00",
+        "status": 200,
+        "bytes": 30936,
+        "content_type": "image/webp",
+        "sha256": "9d8f883f802dd6a12d206950605f7e005ca2bfe8a001ddb9a2b8f9823dab4257",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.284625,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 504b5cb2-fa17-42a2-8201-7f43c92673a5",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:53:02.310997+00:00",
+        "status": 200,
+        "bytes": 64802,
+        "content_type": "image/webp",
+        "sha256": "edc9e6ac37f3bfa2e5b61c496132e3d6b7a58586d05b6d2e248f7857186e9b4d",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.164097,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "5c8f81a7-af90-47e4-a6db-285d74921340",
+      "locale": "ru",
+      "media_id": "3d0e5cab-e004-5b0d-a56c-bbea896c89eb",
+      "selected_native_sha256": "c63f5c617a9592e1577a55552d6e4ccf62ed026c413569d622844fe243356b3d",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 5c8f81a7-af90-47e4-a6db-285d74921340",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:53:02.258201+00:00",
+        "status": 200,
+        "bytes": 31810,
+        "content_type": "image/webp",
+        "sha256": "7173e12c129514019076f871f557a597c24ecf82b451beba8ee99d2188eda1dc",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.328845,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 5c8f81a7-af90-47e4-a6db-285d74921340",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:53:03.450740+00:00",
+        "status": 200,
+        "bytes": 66652,
+        "content_type": "image/webp",
+        "sha256": "6354a5c8307c9fff9a02991e570899ee25777dec173e1261ad3edf1d1df4cf7c",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.16451,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "5c8f81a7-af90-47e4-a6db-285d74921340",
+      "locale": "en",
+      "media_id": "3d0e5cab-e004-5b0d-a56c-bbea896c89eb",
+      "selected_native_sha256": "c63f5c617a9592e1577a55552d6e4ccf62ed026c413569d622844fe243356b3d",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 5c8f81a7-af90-47e4-a6db-285d74921340",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:53:03.311112+00:00",
+        "status": 200,
+        "bytes": 31810,
+        "content_type": "image/webp",
+        "sha256": "7173e12c129514019076f871f557a597c24ecf82b451beba8ee99d2188eda1dc",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.328845,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 5c8f81a7-af90-47e4-a6db-285d74921340",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:53:04.298339+00:00",
+        "status": 200,
+        "bytes": 66652,
+        "content_type": "image/webp",
+        "sha256": "6354a5c8307c9fff9a02991e570899ee25777dec173e1261ad3edf1d1df4cf7c",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.16451,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "74ffb7e0-ed86-4c84-b66c-602f7064548b",
+      "locale": "ru",
+      "media_id": "fbfbd2b9-458e-50ee-bb07-f2c8d14ccbb1",
+      "selected_native_sha256": "f815844983c5f178e42bbe940b464c4baf58187da59de3ba268767bfface9939",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 74ffb7e0-ed86-4c84-b66c-602f7064548b",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:53:04.233178+00:00",
+        "status": 200,
+        "bytes": 21204,
+        "content_type": "image/webp",
+        "sha256": "cb3b7376b185493c5800b26026f0dd84bdf3e1d3639723493485963e31457527",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.265305,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 74ffb7e0-ed86-4c84-b66c-602f7064548b",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:53:05.381280+00:00",
+        "status": 200,
+        "bytes": 44154,
+        "content_type": "image/webp",
+        "sha256": "eb09bf8e168536a595c318f394095a9d31441f58579a41099424fa28220fa75e",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.110405,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "74ffb7e0-ed86-4c84-b66c-602f7064548b",
+      "locale": "en",
+      "media_id": "fbfbd2b9-458e-50ee-bb07-f2c8d14ccbb1",
+      "selected_native_sha256": "f815844983c5f178e42bbe940b464c4baf58187da59de3ba268767bfface9939",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 74ffb7e0-ed86-4c84-b66c-602f7064548b",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:53:05.365279+00:00",
+        "status": 200,
+        "bytes": 21204,
+        "content_type": "image/webp",
+        "sha256": "cb3b7376b185493c5800b26026f0dd84bdf3e1d3639723493485963e31457527",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.265305,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 74ffb7e0-ed86-4c84-b66c-602f7064548b",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:53:06.345936+00:00",
+        "status": 200,
+        "bytes": 44154,
+        "content_type": "image/webp",
+        "sha256": "eb09bf8e168536a595c318f394095a9d31441f58579a41099424fa28220fa75e",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.110405,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "7dd2763a-a89b-462e-9882-2ac675242cc4",
+      "locale": "ru",
+      "media_id": "51c07d32-2c1e-57e7-ba36-18170a9d7050",
+      "selected_native_sha256": "b0325f8aa0688c0a6cd8ff04dee66e4edf2e0842b5ea930cabb1bac20733466e",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 7dd2763a-a89b-462e-9882-2ac675242cc4",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:53:06.292551+00:00",
+        "status": 200,
+        "bytes": 19382,
+        "content_type": "image/webp",
+        "sha256": "f1b047c04da3ae9bc311c3be39eff04ef80638adba446d81b999abd253085fce",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 0.925654,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 7dd2763a-a89b-462e-9882-2ac675242cc4",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:53:08.292695+00:00",
+        "status": 200,
+        "bytes": 39272,
+        "content_type": "image/webp",
+        "sha256": "24a1075ebaad913bb1bd7618c844a2b2ecca83d7d14bc8c47acbdf7a037bda41",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 0.840025,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "7dd2763a-a89b-462e-9882-2ac675242cc4",
+      "locale": "en",
+      "media_id": "51c07d32-2c1e-57e7-ba36-18170a9d7050",
+      "selected_native_sha256": "b0325f8aa0688c0a6cd8ff04dee66e4edf2e0842b5ea930cabb1bac20733466e",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 7dd2763a-a89b-462e-9882-2ac675242cc4",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:53:09.167446+00:00",
+        "status": 200,
+        "bytes": 19382,
+        "content_type": "image/webp",
+        "sha256": "f1b047c04da3ae9bc311c3be39eff04ef80638adba446d81b999abd253085fce",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 0.925654,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 7dd2763a-a89b-462e-9882-2ac675242cc4",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:53:10.195950+00:00",
+        "status": 200,
+        "bytes": 39272,
+        "content_type": "image/webp",
+        "sha256": "24a1075ebaad913bb1bd7618c844a2b2ecca83d7d14bc8c47acbdf7a037bda41",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 0.840025,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "82b63784-9f11-4481-b18a-d10343a243f8",
+      "locale": "ru",
+      "media_id": "cbec3d05-6fa9-55f3-8b52-699da310ece8",
+      "selected_native_sha256": "f23f0a6c9fd3fdb4bef71a0b3d3038f988bd706e6d6112a402e1a97bd88616ff",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 82b63784-9f11-4481-b18a-d10343a243f8",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:53:09.149780+00:00",
+        "status": 200,
+        "bytes": 20432,
+        "content_type": "image/webp",
+        "sha256": "d59edc31b07884f6d47c2e7914131e7d7a3741cb8f164369912733b77290bd26",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 0.967193,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 82b63784-9f11-4481-b18a-d10343a243f8",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:53:10.120700+00:00",
+        "status": 200,
+        "bytes": 42324,
+        "content_type": "image/webp",
+        "sha256": "d1388ee034a37ca15ab18cebc2fde0b69aa5f68b6bcd83913e7995ef5f8bd201",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 0.910537,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "82b63784-9f11-4481-b18a-d10343a243f8",
+      "locale": "en",
+      "media_id": "cbec3d05-6fa9-55f3-8b52-699da310ece8",
+      "selected_native_sha256": "f23f0a6c9fd3fdb4bef71a0b3d3038f988bd706e6d6112a402e1a97bd88616ff",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 82b63784-9f11-4481-b18a-d10343a243f8",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:53:11.136603+00:00",
+        "status": 200,
+        "bytes": 20432,
+        "content_type": "image/webp",
+        "sha256": "d59edc31b07884f6d47c2e7914131e7d7a3741cb8f164369912733b77290bd26",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 0.967193,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 82b63784-9f11-4481-b18a-d10343a243f8",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:53:12.019019+00:00",
+        "status": 200,
+        "bytes": 42324,
+        "content_type": "image/webp",
+        "sha256": "d1388ee034a37ca15ab18cebc2fde0b69aa5f68b6bcd83913e7995ef5f8bd201",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 0.910537,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "9aa125c5-e5f7-4b1f-8eed-b881179fadad",
+      "locale": "ru",
+      "media_id": "3045aace-0f0a-5cab-ae7f-093b199ba9b8",
+      "selected_native_sha256": "3e99361ded134a6a542f95a9483eb800980ad651e1f20aae34dff8a755428866",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 9aa125c5-e5f7-4b1f-8eed-b881179fadad",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:53:11.172424+00:00",
+        "status": 200,
+        "bytes": 32210,
+        "content_type": "image/webp",
+        "sha256": "cb58a1655f4871a873653fbda65c4975742746d9ee5cfc4cf61d20e9ca4d05eb",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.18438,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 9aa125c5-e5f7-4b1f-8eed-b881179fadad",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:53:12.118917+00:00",
+        "status": 200,
+        "bytes": 69134,
+        "content_type": "image/webp",
+        "sha256": "205912ca30ca6bab7b48b835b6f0d02aa51d970844352ca645249aea3470bb59",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.079849,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "9aa125c5-e5f7-4b1f-8eed-b881179fadad",
+      "locale": "en",
+      "media_id": "3045aace-0f0a-5cab-ae7f-093b199ba9b8",
+      "selected_native_sha256": "3e99361ded134a6a542f95a9483eb800980ad651e1f20aae34dff8a755428866",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP 9aa125c5-e5f7-4b1f-8eed-b881179fadad",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:53:12.918278+00:00",
+        "status": 200,
+        "bytes": 32210,
+        "content_type": "image/webp",
+        "sha256": "cb58a1655f4871a873653fbda65c4975742746d9ee5cfc4cf61d20e9ca4d05eb",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.18438,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP 9aa125c5-e5f7-4b1f-8eed-b881179fadad",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:53:14.175741+00:00",
+        "status": 200,
+        "bytes": 69134,
+        "content_type": "image/webp",
+        "sha256": "205912ca30ca6bab7b48b835b6f0d02aa51d970844352ca645249aea3470bb59",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.079849,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "ca06e89b-4275-4d60-bf43-b8a3557a9be0",
+      "locale": "ru",
+      "media_id": "89d8e78e-59bd-5fe2-b582-d259158c39d9",
+      "selected_native_sha256": "dac63e9b469ecbbb21d0388319e865107b50a98f5fc8aa7fd3b3b61cff41cf55",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP ca06e89b-4275-4d60-bf43-b8a3557a9be0",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:53:12.959894+00:00",
+        "status": 200,
+        "bytes": 27194,
+        "content_type": "image/webp",
+        "sha256": "bfcd0955135428a58762f85864cb17de259053de0e70e31f513c7156a527473d",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.193433,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP ca06e89b-4275-4d60-bf43-b8a3557a9be0",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:53:14.090984+00:00",
+        "status": 200,
+        "bytes": 56576,
+        "content_type": "image/webp",
+        "sha256": "897cab0d69e220c084a66faa60884f1fdb91ebf836a2bdf3e13d08e0e2f6eaa4",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.092415,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "ca06e89b-4275-4d60-bf43-b8a3557a9be0",
+      "locale": "en",
+      "media_id": "89d8e78e-59bd-5fe2-b582-d259158c39d9",
+      "selected_native_sha256": "dac63e9b469ecbbb21d0388319e865107b50a98f5fc8aa7fd3b3b61cff41cf55",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP ca06e89b-4275-4d60-bf43-b8a3557a9be0",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:53:15.133982+00:00",
+        "status": 200,
+        "bytes": 27194,
+        "content_type": "image/webp",
+        "sha256": "bfcd0955135428a58762f85864cb17de259053de0e70e31f513c7156a527473d",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.193433,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP ca06e89b-4275-4d60-bf43-b8a3557a9be0",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:53:16.058971+00:00",
+        "status": 200,
+        "bytes": 56576,
+        "content_type": "image/webp",
+        "sha256": "897cab0d69e220c084a66faa60884f1fdb91ebf836a2bdf3e13d08e0e2f6eaa4",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.092415,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "fc613f94-3f87-4f36-b673-613dd7e63bfa",
+      "locale": "ru",
+      "media_id": "d5974bad-ea09-5965-9b5a-fc1729ceb22c",
+      "selected_native_sha256": "1c18277c7ed466cfbcc4145365cb18d3f664011d714cadf89639aba90b896d68",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP fc613f94-3f87-4f36-b673-613dd7e63bfa",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:53:15.262514+00:00",
+        "status": 200,
+        "bytes": 22594,
+        "content_type": "image/webp",
+        "sha256": "d0882e1ff0026fce1ed4db71d11cd4f36fd2335403431bfdad63567983126619",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.300991,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP fc613f94-3f87-4f36-b673-613dd7e63bfa",
+        "locale": "ru",
+        "at_utc": "2026-12-01T15:53:16.197743+00:00",
+        "status": 200,
+        "bytes": 47092,
+        "content_type": "image/webp",
+        "sha256": "34eb447bb8d1ab1adb23da52218133b28943f00d5c10f64157254031610af339",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.143828,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "fc613f94-3f87-4f36-b673-613dd7e63bfa",
+      "locale": "en",
+      "media_id": "d5974bad-ea09-5965-9b5a-fc1729ceb22c",
+      "selected_native_sha256": "1c18277c7ed466cfbcc4145365cb18d3f664011d714cadf89639aba90b896d68",
+      "metadata_exact": true,
+      "gallery": {
+        "label": "Gallery WebP fc613f94-3f87-4f36-b673-613dd7e63bfa",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:53:16.951485+00:00",
+        "status": 200,
+        "bytes": 22594,
+        "content_type": "image/webp",
+        "sha256": "d0882e1ff0026fce1ed4db71d11cd4f36fd2335403431bfdad63567983126619",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          960,
+          640
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.300991,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Detail WebP fc613f94-3f87-4f36-b673-613dd7e63bfa",
+        "locale": "en",
+        "at_utc": "2026-12-01T15:53:18.105631+00:00",
+        "status": 200,
+        "bytes": 47092,
+        "content_type": "image/webp",
+        "sha256": "34eb447bb8d1ab1adb23da52218133b28943f00d5c10f64157254031610af339",
+        "authenticated": false,
+        "decoded_format": "WEBP",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "MAE_RGB_0_255": 1.143828,
+        "no_EXIF_XMP": true
+      }
+    }
+  ],
+  "card_metadata_edits": 0,
+  "new_card_creations": 0,
+  "deletions": 0,
+  "deployments": 0,
+  "limitations": [
+    "Anonymous DTO projections only; hidden Owner fields are not publicly reverified.",
+    "Unrelated primary references/metadata are compared exactly; their image bodies were not captured in baseline and are not byte-verified.",
+    "Original SHA and five UI values are pinned literal Owner UI witnesses, not anonymous original downloads; publication fingerprints are not recomputed from private server state.",
+    "MAE compares decoded WebP to selected native, with LANCZOS gallery reference; it does not prove pixel-exact original identity.",
+    "Natural train height and ROOT-adopted minor width deviations remain manual advisory judgments; no invented raster hard-pass.",
+    "Sequential fresh GETs are not an atomic database snapshot."
+  ]
+}

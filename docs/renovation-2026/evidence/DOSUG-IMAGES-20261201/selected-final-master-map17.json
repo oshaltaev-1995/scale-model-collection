@@ -1,0 +1,1501 @@
+{
+  "schema": "DOSUG_FINAL_SELECTED_MASTER_MAP17_V1",
+  "status": "FINAL_SELECTED_MASTERS_BOUND_BY_ACTUAL_UI_AND_VERIFIED_PUBLICLY",
+  "snapshot_at_utc": "2026-12-01T15:53:18.418276+00:00",
+  "scope_contract": {
+    "path": "work/dosug-images-20261201/root-work-contract.json",
+    "sha256": "0b2bd0e861c3598c6d1326866ea6a6c1689ab36a8ac41a83532f5ad4ba17e5cb"
+  },
+  "accepted_card_fields": {
+    "path": "docs/renovation-2026/evidence/DOSUG-PILOT-20261128/accepted-fields17.json",
+    "sha256": "7258c891fbabf9f9ccc1877f01bf1a45db77b0d69889e0a718a76a72090d45a7"
+  },
+  "selected_final_count": 17,
+  "root_adoption_records_present": 17,
+  "canonical": {
+    "path": "work/dosug-images-20261201/evidence-draft/canonical-block-and-advisories.json",
+    "sha256": "81db894bb158b2a29445442e9a48998d79b4383acb6e731ca04cc65f4ecabff8"
+  },
+  "actual_calls": {
+    "path": "work/dosug-images-20261201/evidence-draft/actual-calls22.json",
+    "sha256": "8581be794f0222a9e2d45d753cfcbd9051ebb5add6e6baeeb2d04d1f4242b4d1"
+  },
+  "actual_inputs": {
+    "path": "work/dosug-images-20261201/evidence-draft/actual-inputs-index.json",
+    "sha256": "7f8d2b504d77a641265b0a76009af4e57d8fa276a4dc244601e4d2222678d3d2"
+  },
+  "rows": [
+    {
+      "candidate_id": "DOS-2102-dacha",
+      "item_id": "fc613f94-3f87-4f36-b673-613dd7e63bfa",
+      "name_ru": "ВАЗ-2102 с лодкой на крыше и двухосным прицепом-дачей",
+      "group_id": "DOS-2102-DACHA",
+      "selected_version": "source-r1",
+      "selection_basis": "ROOT individually adopted native after producer and independent FULL review; exact selected original confirmed by actual Owner UI receipt and anonymous derivative readback.",
+      "native": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-2102-DACHA-source-r1.png",
+        "sha256": "1c18277c7ed466cfbcc4145365cb18d3f664011d714cadf89639aba90b896d68",
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "EXIF_entries": 0,
+        "XMP": false,
+        "byte_identical_to_tool_native_verified": true
+      },
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.37,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.97,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          344,
+          1304,
+          728
+        ],
+        "subject_width_ratio": 0.6823,
+        "subject_height_ratio": 0.375,
+        "margins": [
+          0.1667,
+          0.3359,
+          0.151,
+          0.2891
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      },
+      "direct_actual_call": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-2102-DACHA-source-r1.json",
+        "sha256": "ca4f950f5ba06d656abe0490534dd162e00590c283c233537af1d85a5f3a4074"
+      },
+      "producer_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/producer-QA/DOS-2102-DACHA-source-r1.json",
+        "sha256": "4ab5129e43cb2bbe730ff6c58a7089a0b4bde00fdb6fc75a3b2d472b1b74954e"
+      },
+      "producer_verdict": "PASS_PENDING_INDEPENDENT_AND_ROOT",
+      "independent_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-2102-DACHA-source-r1.json",
+        "sha256": "7bfcc95b553121fe07cfa32eaa873158838a9c44890a601ca3ccb94dc6342f71"
+      },
+      "independent_verdict": "PASS_SOURCE_SPECIFIC_AND_PRESENTATION",
+      "independent_blockers": [],
+      "ROOT_adoption": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-2102-DACHA-source-r1.json",
+        "sha256": "a48d8b3761a032f27f059ee382f4730f190c95b8b508bb194f1c1205bdd207f7"
+      },
+      "ROOT_adoption_record_status": "FORMAL_ROOT_RECORD_PRESENT_NOT_UI_OR_PUBLIC_PROOF",
+      "ROOT_manual_review_resolution": null,
+      "UI_and_public_verification": "PASS_SEPARATE_ACTUAL_UI_AND_ANONYMOUS_PUBLIC_EVIDENCE",
+      "direct_call_id": "DOS-2102-DACHA-source-r1",
+      "own_prior_conditioning_call_ancestry": [
+        "DOS-426-DACHA-source-r1",
+        "DOS-426-DACHA-source-r2"
+      ],
+      "actual_bindings": [
+        {
+          "item_id": "fc613f94-3f87-4f36-b673-613dd7e63bfa",
+          "media_id": "d5974bad-ea09-5965-9b5a-fc1729ceb22c",
+          "original_sha256": "1c18277c7ed466cfbcc4145365cb18d3f664011d714cadf89639aba90b896d68",
+          "selection_fingerprint": "a911eaa4d7204455b37eab1b21ce278e46ddd9d3eb4172c83af682bae21ed77b",
+          "publication_fingerprint": "811a785b20c9a01e54566862481ca93df2638ea64ed97b1de08fa52bbf93d0a0"
+        }
+      ]
+    },
+    {
+      "candidate_id": "DOS-2105-dacha",
+      "item_id": "054e036f-e4db-4dd8-a57d-3a02065bafaa",
+      "name_ru": "ВАЗ-2105 с лодкой на крыше и двухосным прицепом-дачей",
+      "group_id": "DOS-2105-DACHA",
+      "selected_version": "source-r1",
+      "selection_basis": "ROOT individually adopted native after producer and independent FULL review; exact selected original confirmed by actual Owner UI receipt and anonymous derivative readback.",
+      "native": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-2105-DACHA-source-r1.png",
+        "sha256": "dcf888d303da2644c761ffa0dde7e714046310f20d67d20d84129246fd524c23",
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "EXIF_entries": 0,
+        "XMP": false,
+        "byte_identical_to_tool_native_verified": true
+      },
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.99,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.7,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          344,
+          1304,
+          736
+        ],
+        "subject_width_ratio": 0.7031,
+        "subject_height_ratio": 0.3828,
+        "margins": [
+          0.1458,
+          0.3359,
+          0.151,
+          0.2812
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      },
+      "direct_actual_call": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-2105-DACHA-source-r1.json",
+        "sha256": "85a087cf67b550e0f06ca24fb514efe0f941b1881a1fdbccd6bc4f5540a00fae"
+      },
+      "producer_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/producer-QA/DOS-2105-DACHA-source-r1.json",
+        "sha256": "87ed64a2744d13a9c144f55c21da7fff270b0ed93f33d2197778dc41ecb1f707"
+      },
+      "producer_verdict": "PASS_PENDING_INDEPENDENT_AND_ROOT",
+      "independent_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-2105-DACHA-source-r1.json",
+        "sha256": "0d04a84c912e2d2880619e0888b43cb2ff1aa12a4a4a5fb0cc1a0df77e8de36b"
+      },
+      "independent_verdict": "PASS_SOURCE_SPECIFIC_AND_PRESENTATION",
+      "independent_blockers": [],
+      "ROOT_adoption": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-2105-DACHA-source-r1.json",
+        "sha256": "e299b45c703d2eeed2b13cc17ba020d826634ca597d8102874615749ee152e5a"
+      },
+      "ROOT_adoption_record_status": "FORMAL_ROOT_RECORD_PRESENT_NOT_UI_OR_PUBLIC_PROOF",
+      "ROOT_manual_review_resolution": null,
+      "UI_and_public_verification": "PASS_SEPARATE_ACTUAL_UI_AND_ANONYMOUS_PUBLIC_EVIDENCE",
+      "direct_call_id": "DOS-2105-DACHA-source-r1",
+      "own_prior_conditioning_call_ancestry": [
+        "DOS-426-DACHA-source-r1",
+        "DOS-426-DACHA-source-r2"
+      ],
+      "actual_bindings": [
+        {
+          "item_id": "054e036f-e4db-4dd8-a57d-3a02065bafaa",
+          "media_id": "22c9deb1-7489-51c4-bbd2-9c872902ba47",
+          "original_sha256": "dcf888d303da2644c761ffa0dde7e714046310f20d67d20d84129246fd524c23",
+          "selection_fingerprint": "096010783524b3c5fdb1add47ffecc1c683a7d6df032d0a0b0333cb1ff645382",
+          "publication_fingerprint": "7f74bc06e24ac43c78f3b9c7b99d34a724933d2b0098edcb94a096584f153422"
+        }
+      ]
+    },
+    {
+      "candidate_id": "DOS-2108-09-dacha",
+      "item_id": "0713e7a5-7996-4cf9-a6b4-8a536a72b64b",
+      "name_ru": "ВАЗ-2108 с лодкой на крыше и двухосным прицепом-дачей",
+      "group_id": "DOS-2108-DACHA",
+      "selected_version": "source-r1",
+      "selection_basis": "ROOT individually adopted native after producer and independent FULL review; exact selected original confirmed by actual Owner UI receipt and anonymous derivative readback.",
+      "native": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-2108-DACHA-source-r1.png",
+        "sha256": "45043e70d36816ce0eea6925b148932ce710533ad7dc0b5b27637eba83cf14d8",
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "EXIF_entries": 0,
+        "XMP": false,
+        "byte_identical_to_tool_native_verified": true
+      },
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.53,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.74,
+        "background_compliant": true,
+        "subject_bbox": [
+          240,
+          344,
+          1304,
+          728
+        ],
+        "subject_width_ratio": 0.6927,
+        "subject_height_ratio": 0.375,
+        "margins": [
+          0.1562,
+          0.3359,
+          0.151,
+          0.2891
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      },
+      "direct_actual_call": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-2108-DACHA-source-r1.json",
+        "sha256": "5c51a03ccb1785072aa267f265cd16b2db560f147b95bfb1a71a0b387b8c50db"
+      },
+      "producer_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/producer-QA/DOS-2108-DACHA-source-r1.json",
+        "sha256": "0bba97f83c524c6c91d650c95892d7d5b5fbc5402809ba2ab179e78f351b00db"
+      },
+      "producer_verdict": "PASS_PENDING_INDEPENDENT_AND_ROOT",
+      "independent_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-2108-DACHA-source-r1.json",
+        "sha256": "9b55ea66aa4e9f157404b9c61eb78479cd310e9598942fd8a4a9466225be6b3c"
+      },
+      "independent_verdict": "PASS_SOURCE_SPECIFIC_AND_PRESENTATION",
+      "independent_blockers": [],
+      "ROOT_adoption": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-2108-DACHA-source-r1.json",
+        "sha256": "3027b00bbd3f0ae75fcc28ced0b75c0e0e2d2d261bc3e18e1949397177e6761f"
+      },
+      "ROOT_adoption_record_status": "FORMAL_ROOT_RECORD_PRESENT_NOT_UI_OR_PUBLIC_PROOF",
+      "ROOT_manual_review_resolution": null,
+      "UI_and_public_verification": "PASS_SEPARATE_ACTUAL_UI_AND_ANONYMOUS_PUBLIC_EVIDENCE",
+      "direct_call_id": "DOS-2108-DACHA-source-r1",
+      "own_prior_conditioning_call_ancestry": [
+        "DOS-426-DACHA-source-r1",
+        "DOS-426-DACHA-source-r2"
+      ],
+      "actual_bindings": [
+        {
+          "item_id": "0713e7a5-7996-4cf9-a6b4-8a536a72b64b",
+          "media_id": "7a97b653-1188-538c-a285-9384c6a84d91",
+          "original_sha256": "45043e70d36816ce0eea6925b148932ce710533ad7dc0b5b27637eba83cf14d8",
+          "selection_fingerprint": "1197601a6f8cdfdec3e23ef19d808504ab66bb391a30d496236211b0137300aa",
+          "publication_fingerprint": "06348d612a9bcada1d3e8fc6e41eb46c50c496938c0b4ad7dbfb48e05999a3b0"
+        },
+        {
+          "item_id": "06c3ddf5-f34f-49fa-bdfe-41e36942f074",
+          "media_id": "b02ed6d5-2bbb-50e4-8683-8ecc3da8b866",
+          "original_sha256": "45043e70d36816ce0eea6925b148932ce710533ad7dc0b5b27637eba83cf14d8",
+          "selection_fingerprint": "d5f17b81a3903524e7b5abd08b75b6793b2bd7698a9267b086848d6ae44b8759",
+          "publication_fingerprint": "39d2a2995dfdf8e2dde86ce0990f6ae41cc2b1314bc6404534bbc86f83032bdf"
+        }
+      ]
+    },
+    {
+      "candidate_id": "DOS-21213",
+      "item_id": "504b5cb2-fa17-42a2-8201-7f43c92673a5",
+      "name_ru": "ВАЗ-21213 «Нива», конверсия с защитной дугой и наружным запасным колесом",
+      "group_id": "DOS-21213",
+      "selected_version": "source-r1",
+      "selection_basis": "ROOT individually adopted native after producer and independent FULL review; exact selected original confirmed by actual Owner UI receipt and anonymous derivative readback.",
+      "native": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-21213-source-r1.png",
+        "sha256": "6b1d023514206acbaac70b97f4e823e930b4f9bcee8075775e8b0c4752dea5ef",
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "EXIF_entries": 0,
+        "XMP": false,
+        "byte_identical_to_tool_native_verified": true
+      },
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.91,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.29,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          264,
+          1272,
+          816
+        ],
+        "subject_width_ratio": 0.6615,
+        "subject_height_ratio": 0.5391,
+        "margins": [
+          0.1667,
+          0.2578,
+          0.1719,
+          0.2031
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      },
+      "direct_actual_call": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-21213-source-r1.json",
+        "sha256": "1e382a7e37eed955616e6fdb2232ae59cb4ae02dec7ea857402cb5f04020bf21"
+      },
+      "producer_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/producer-QA/DOS-21213-source-r1.json",
+        "sha256": "212777910f5389647ba89d6cb538933426c3d9a45b62cd25fde77cf4425742bd"
+      },
+      "producer_verdict": "PASS_SOURCE_AND_PRESENTATION",
+      "independent_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-21213-source-r1.json",
+        "sha256": "6eef41100cf61e76a25818fc2aa5566b232866913558dfb7260586b09ab60f7d"
+      },
+      "independent_verdict": "PASS_SOURCE_AND_PRESENTATION",
+      "independent_blockers": [],
+      "ROOT_adoption": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-21213-source-r1.json",
+        "sha256": "22474277c17dd12285681600cf62a3aadfa25df65240532888f7c29088b33ba2"
+      },
+      "ROOT_adoption_record_status": "FORMAL_ROOT_RECORD_PRESENT_NOT_UI_OR_PUBLIC_PROOF",
+      "ROOT_manual_review_resolution": null,
+      "UI_and_public_verification": "PASS_SEPARATE_ACTUAL_UI_AND_ANONYMOUS_PUBLIC_EVIDENCE",
+      "direct_call_id": "DOS-21213-source-r1",
+      "own_prior_conditioning_call_ancestry": [],
+      "actual_bindings": [
+        {
+          "item_id": "504b5cb2-fa17-42a2-8201-7f43c92673a5",
+          "media_id": "33d95b3d-cc8a-55b9-9ba6-f9299c84f4e0",
+          "original_sha256": "6b1d023514206acbaac70b97f4e823e930b4f9bcee8075775e8b0c4752dea5ef",
+          "selection_fingerprint": "62989e6c5f73038753d50c5b1872ead393ab625f0ffa42aeeda3fc83ba945ff9",
+          "publication_fingerprint": "bba4644ed77f5a90b483745a2b591fa2c08d164f7aeb0ccddeacfd46acba73fd"
+        }
+      ]
+    },
+    {
+      "candidate_id": "DOS-2329",
+      "item_id": "ca06e89b-4275-4d60-bf43-b8a3557a9be0",
+      "name_ru": "ВАЗ-2329 «Медведь», пикап",
+      "group_id": "DOS-2329",
+      "selected_version": "source-r1",
+      "selection_basis": "ROOT individually adopted native after producer and independent FULL review; exact selected original confirmed by actual Owner UI receipt and anonymous derivative readback.",
+      "native": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-2329-source-r1.png",
+        "sha256": "dac63e9b469ecbbb21d0388319e865107b50a98f5fc8aa7fd3b3b61cff41cf55",
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "EXIF_entries": 0,
+        "XMP": false,
+        "byte_identical_to_tool_native_verified": true
+      },
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.51,
+        "border_p95_delta": 2,
+        "corner_patch_spread": 0.49,
+        "background_compliant": true,
+        "subject_bbox": [
+          240,
+          264,
+          1296,
+          832
+        ],
+        "subject_width_ratio": 0.6875,
+        "subject_height_ratio": 0.5547,
+        "margins": [
+          0.1562,
+          0.2578,
+          0.1562,
+          0.1875
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      },
+      "direct_actual_call": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-2329-source-r1.json",
+        "sha256": "3ec405ef50461ff55050d9298f093492822f8e0e8be1dd7bc76bd2e40a898852"
+      },
+      "producer_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/producer-QA/DOS-2329-source-r1.json",
+        "sha256": "be3ac4fd7a68738204293438b98e49c2607227d91240f0e4a3424677327fa7af"
+      },
+      "producer_verdict": "PASS_SOURCE_AND_PRESENTATION",
+      "independent_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-2329-source-r1.json",
+        "sha256": "a14b1903b8a4696b0fd7e9068c42ef1b10b138baa9c7476cbf5724d08e19199b"
+      },
+      "independent_verdict": "PASS_SOURCE_AND_PRESENTATION",
+      "independent_blockers": [],
+      "ROOT_adoption": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-2329-source-r1.json",
+        "sha256": "7398d43b4466600f7b265f65bd3ca71882266a3afa6a0fddb94e6157b9a3db08"
+      },
+      "ROOT_adoption_record_status": "FORMAL_ROOT_RECORD_PRESENT_NOT_UI_OR_PUBLIC_PROOF",
+      "ROOT_manual_review_resolution": null,
+      "UI_and_public_verification": "PASS_SEPARATE_ACTUAL_UI_AND_ANONYMOUS_PUBLIC_EVIDENCE",
+      "direct_call_id": "DOS-2329-source-r1",
+      "own_prior_conditioning_call_ancestry": [],
+      "actual_bindings": [
+        {
+          "item_id": "ca06e89b-4275-4d60-bf43-b8a3557a9be0",
+          "media_id": "89d8e78e-59bd-5fe2-b582-d259158c39d9",
+          "original_sha256": "dac63e9b469ecbbb21d0388319e865107b50a98f5fc8aa7fd3b3b61cff41cf55",
+          "selection_fingerprint": "9260d1e41780bf0f8490f5c3be02afcebf5ee131fa212b6f67d56269b0b59314",
+          "publication_fingerprint": "fab69ddc2015319a6ba8e2d26afe5534fe5ac8caea9ef8fdec6b569b6f1267f5"
+        }
+      ]
+    },
+    {
+      "candidate_id": "DOS-24-dacha",
+      "item_id": "82b63784-9f11-4481-b18a-d10343a243f8",
+      "name_ru": "ГАЗ-24 «Волга», универсал с лодкой на крыше и двухосным прицепом-дачей",
+      "group_id": "DOS-24-ESTATE-DACHA",
+      "selected_version": "source-r1",
+      "selection_basis": "ROOT individually adopted native after producer and independent FULL review; exact selected original confirmed by actual Owner UI receipt and anonymous derivative readback.",
+      "native": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-24-ESTATE-DACHA-source-r1.png",
+        "sha256": "f23f0a6c9fd3fdb4bef71a0b3d3038f988bd706e6d6112a402e1a97bd88616ff",
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "EXIF_entries": 0,
+        "XMP": false,
+        "byte_identical_to_tool_native_verified": true
+      },
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.43,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.37,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          344,
+          1304,
+          728
+        ],
+        "subject_width_ratio": 0.7031,
+        "subject_height_ratio": 0.375,
+        "margins": [
+          0.1458,
+          0.3359,
+          0.151,
+          0.2891
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      },
+      "direct_actual_call": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-24-ESTATE-DACHA-source-r1.json",
+        "sha256": "21a7a24ee25f2ae3ad4aa639b4d00b5f670e3108a055a8678fe0041185849319"
+      },
+      "producer_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/producer-QA/DOS-24-ESTATE-DACHA-source-r1.json",
+        "sha256": "5da538e28a4360978b624428cdb3eca53d9bec9f2886ffa284fe8a9b52246d34"
+      },
+      "producer_verdict": "PASS_PENDING_INDEPENDENT_AND_ROOT",
+      "independent_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-24-ESTATE-DACHA-source-r1.json",
+        "sha256": "8f3eaec2519d9aa0f6fb48fd75c4eb6a6c749f23a2100f1c97d7f159086157f2"
+      },
+      "independent_verdict": "PASS_SOURCE_SPECIFIC_AND_PRESENTATION",
+      "independent_blockers": [],
+      "ROOT_adoption": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-24-ESTATE-DACHA-source-r1.json",
+        "sha256": "7a9327b4b3526c79353af78939158043cf5c42adecfbdddf97d4cfa3188f333f"
+      },
+      "ROOT_adoption_record_status": "FORMAL_ROOT_RECORD_PRESENT_NOT_UI_OR_PUBLIC_PROOF",
+      "ROOT_manual_review_resolution": null,
+      "UI_and_public_verification": "PASS_SEPARATE_ACTUAL_UI_AND_ANONYMOUS_PUBLIC_EVIDENCE",
+      "direct_call_id": "DOS-24-ESTATE-DACHA-source-r1",
+      "own_prior_conditioning_call_ancestry": [
+        "DOS-426-DACHA-source-r1",
+        "DOS-426-DACHA-source-r2"
+      ],
+      "actual_bindings": [
+        {
+          "item_id": "82b63784-9f11-4481-b18a-d10343a243f8",
+          "media_id": "cbec3d05-6fa9-55f3-8b52-699da310ece8",
+          "original_sha256": "f23f0a6c9fd3fdb4bef71a0b3d3038f988bd706e6d6112a402e1a97bd88616ff",
+          "selection_fingerprint": "eba9005dd6fd7e6cde90c967da6067a222d5e6e78f032b6820f7f9df7e50716f",
+          "publication_fingerprint": "d2d0123e0de46d4be96c9f321d2c06949bf7cc66ec54a11d84c5102d25d9a496"
+        }
+      ]
+    },
+    {
+      "candidate_id": "DOS-3102-dacha",
+      "item_id": "4dbab85b-ad1c-4097-849b-9021edfb8e97",
+      "name_ru": "ГАЗ-3102 «Волга» с лодкой на крыше и двухосным прицепом-дачей",
+      "group_id": "DOS-3102-DACHA",
+      "selected_version": "source-r2",
+      "selection_basis": "ROOT individually adopted native after producer and independent FULL review; exact selected original confirmed by actual Owner UI receipt and anonymous derivative readback.",
+      "native": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-3102-DACHA-source-r2.png",
+        "sha256": "975a9f2b965209afec9de9ce4c65ef250661700d7ae6eaa9885d80728a934721",
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "EXIF_entries": 0,
+        "XMP": false,
+        "byte_identical_to_tool_native_verified": true
+      },
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.19,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.56,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          344,
+          1304,
+          720
+        ],
+        "subject_width_ratio": 0.7031,
+        "subject_height_ratio": 0.3672,
+        "margins": [
+          0.1458,
+          0.3359,
+          0.151,
+          0.2969
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      },
+      "direct_actual_call": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-3102-DACHA-source-r2.json",
+        "sha256": "333ad86468b2ff33dbdc4ec6055a79b8836912cd875e64920e2a4af87f770d2f"
+      },
+      "producer_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/producer-QA/DOS-3102-DACHA-source-r2.json",
+        "sha256": "7ca18135562c3a6ad52837c6dc50cfbc5bd32c4bd53c6b2251a19c0e7141405b"
+      },
+      "producer_verdict": "PASS_PENDING_INDEPENDENT_AND_ROOT_FULL",
+      "independent_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-3102-DACHA-source-r2.json",
+        "sha256": "b9fdd559f30c04b8b79dff15512ce5f060a2537b646efbf81d7800c4d874de51"
+      },
+      "independent_verdict": "PASS_SOURCE_SPECIFIC_AND_PRESENTATION",
+      "independent_blockers": [],
+      "ROOT_adoption": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-3102-DACHA-source-r2.json",
+        "sha256": "3e6530a982d35e6fb3ee2864f0bde2041ff0d4976ae9a6e96d183aa43b147816"
+      },
+      "ROOT_adoption_record_status": "FORMAL_ROOT_RECORD_PRESENT_NOT_UI_OR_PUBLIC_PROOF",
+      "ROOT_manual_review_resolution": null,
+      "UI_and_public_verification": "PASS_SEPARATE_ACTUAL_UI_AND_ANONYMOUS_PUBLIC_EVIDENCE",
+      "direct_call_id": "DOS-3102-DACHA-source-r2",
+      "own_prior_conditioning_call_ancestry": [
+        "DOS-3102-DACHA-source-r1",
+        "DOS-426-DACHA-source-r1",
+        "DOS-426-DACHA-source-r2"
+      ],
+      "actual_bindings": [
+        {
+          "item_id": "4dbab85b-ad1c-4097-849b-9021edfb8e97",
+          "media_id": "44e8a3e4-fd41-59d9-b770-0374521b4568",
+          "original_sha256": "975a9f2b965209afec9de9ce4c65ef250661700d7ae6eaa9885d80728a934721",
+          "selection_fingerprint": "0393a3690c784a2e62320952917d16f3f392cf611b75b9b97c642f1436c88eae",
+          "publication_fingerprint": "7d82920f6fbbdd7010d3a69a8263e3a041bb04feac0e746a0aa9508fc77a17fd"
+        }
+      ]
+    },
+    {
+      "candidate_id": "DOS-426-dacha",
+      "item_id": "1bcd2bd8-b3aa-44df-aa90-52dde20bbcb1",
+      "name_ru": "Москвич-426 с лодкой на крыше и двухосным прицепом-дачей",
+      "group_id": "DOS-426-DACHA",
+      "selected_version": "source-r2",
+      "selection_basis": "ROOT individually adopted native after producer and independent FULL review; exact selected original confirmed by actual Owner UI receipt and anonymous derivative readback.",
+      "native": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r2.png",
+        "sha256": "84d6157b63c1b18c9536b322a8c01c924ea27af85077da979022349e9cf52a69",
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "EXIF_entries": 0,
+        "XMP": false,
+        "byte_identical_to_tool_native_verified": true
+      },
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.5,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.35,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          344,
+          1304,
+          720
+        ],
+        "subject_width_ratio": 0.6823,
+        "subject_height_ratio": 0.3672,
+        "margins": [
+          0.1667,
+          0.3359,
+          0.151,
+          0.2969
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      },
+      "direct_actual_call": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-426-DACHA-source-r2.json",
+        "sha256": "0e8c01d3806154d40f7b50f591e44963d3d99cb7a7388748a013584ad98bf247"
+      },
+      "producer_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/producer-QA/DOS-426-DACHA-source-r2.json",
+        "sha256": "1eab1388b59182f26009ba58b4cfdbc7a90fab13734b368472c77322cf2a1532"
+      },
+      "producer_verdict": "PRODUCER_PASS_PENDING_INDEPENDENT_AND_ROOT_FULL",
+      "independent_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-426-DACHA-source-r2.json",
+        "sha256": "f33ddab7133c34bfb208d0fec032c238049c91c97ea49db1fb9acbfd0e21f6d3"
+      },
+      "independent_verdict": "PASS_SOURCE_SPECIFIC_AND_PRESENTATION",
+      "independent_blockers": [],
+      "ROOT_adoption": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-426-DACHA-source-r2.json",
+        "sha256": "44be3819a5348c2eb8d51ab49376e3d6a6b229cba96f10863bf89f15cf2a4f7f"
+      },
+      "ROOT_adoption_record_status": "FORMAL_ROOT_RECORD_PRESENT_NOT_UI_OR_PUBLIC_PROOF",
+      "ROOT_manual_review_resolution": null,
+      "UI_and_public_verification": "PASS_SEPARATE_ACTUAL_UI_AND_ANONYMOUS_PUBLIC_EVIDENCE",
+      "direct_call_id": "DOS-426-DACHA-source-r2",
+      "own_prior_conditioning_call_ancestry": [
+        "DOS-426-DACHA-source-r1"
+      ],
+      "actual_bindings": [
+        {
+          "item_id": "1bcd2bd8-b3aa-44df-aa90-52dde20bbcb1",
+          "media_id": "fd81b8b5-1c59-5821-a46b-31cdf5bda0d2",
+          "original_sha256": "84d6157b63c1b18c9536b322a8c01c924ea27af85077da979022349e9cf52a69",
+          "selection_fingerprint": "2ee87448e91ca21a7e7860d4ded545e2bf29b3b41375bdd26add6e75d811c7ea",
+          "publication_fingerprint": "f5609882ec13fba4d0bc5ed7bcb8d6df7419e0c4eda4e4d654547cbe869b9fa4"
+        }
+      ]
+    },
+    {
+      "candidate_id": "DOS-427-dacha",
+      "item_id": "7dd2763a-a89b-462e-9882-2ac675242cc4",
+      "name_ru": "Москвич-427 с лодкой на крыше и двухосным прицепом-дачей",
+      "group_id": "DOS-427-DACHA",
+      "selected_version": "source-r2",
+      "selection_basis": "ROOT individually adopted native after producer and independent FULL review; exact selected original confirmed by actual Owner UI receipt and anonymous derivative readback.",
+      "native": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-427-DACHA-source-r2.png",
+        "sha256": "b0325f8aa0688c0a6cd8ff04dee66e4edf2e0842b5ea930cabb1bac20733466e",
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "EXIF_entries": 0,
+        "XMP": false,
+        "byte_identical_to_tool_native_verified": true
+      },
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.59,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.52,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          344,
+          1304,
+          720
+        ],
+        "subject_width_ratio": 0.6823,
+        "subject_height_ratio": 0.3672,
+        "margins": [
+          0.1667,
+          0.3359,
+          0.151,
+          0.2969
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      },
+      "direct_actual_call": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-427-DACHA-source-r2.json",
+        "sha256": "f03a9ae75ebae803bb348c4f95a9ba503e5e5f9d55745aced986a025d2c1028a"
+      },
+      "producer_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/producer-QA/DOS-427-DACHA-source-r2.json",
+        "sha256": "0061bbb042692d64aaaa6d4a1d1fa3436dc8020bf05189e81d6990768f191c1e"
+      },
+      "producer_verdict": "PASS_PENDING_INDEPENDENT_AND_ROOT_FULL",
+      "independent_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-427-DACHA-source-r2.json",
+        "sha256": "d760922f19696f0d3f889ad87d93b2e4592093291076f730a6ed2e7d45893375"
+      },
+      "independent_verdict": "PASS_SOURCE_SPECIFIC_AND_PRESENTATION",
+      "independent_blockers": [],
+      "ROOT_adoption": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-427-DACHA-source-r2.json",
+        "sha256": "45b9e9d97a0aee0c58edc9edb09e2ba857477d82e4e3b0aeda31fbb1949e4e3c"
+      },
+      "ROOT_adoption_record_status": "FORMAL_ROOT_RECORD_PRESENT_NOT_UI_OR_PUBLIC_PROOF",
+      "ROOT_manual_review_resolution": null,
+      "UI_and_public_verification": "PASS_SEPARATE_ACTUAL_UI_AND_ANONYMOUS_PUBLIC_EVIDENCE",
+      "direct_call_id": "DOS-427-DACHA-source-r2",
+      "own_prior_conditioning_call_ancestry": [
+        "DOS-426-DACHA-source-r1",
+        "DOS-426-DACHA-source-r2",
+        "DOS-427-DACHA-source-r1"
+      ],
+      "actual_bindings": [
+        {
+          "item_id": "7dd2763a-a89b-462e-9882-2ac675242cc4",
+          "media_id": "51c07d32-2c1e-57e7-ba36-18170a9d7050",
+          "original_sha256": "b0325f8aa0688c0a6cd8ff04dee66e4edf2e0842b5ea930cabb1bac20733466e",
+          "selection_fingerprint": "296cf5d86b4d924f663aaad67408c78be28aa63998b80eb727a92fe3e6d73905",
+          "publication_fingerprint": "ceaa03f8097fb338d1d409a47d1d7bd44b1a6e5a131e6cacbf7e78c7a962c956"
+        }
+      ]
+    },
+    {
+      "candidate_id": "DOS-DERIVED-2141-DACHA",
+      "item_id": "3f375183-510c-4dc6-8726-5693b43f470d",
+      "name_ru": "Москвич-2141 с лодкой на крыше и двухосным прицепом-дачей",
+      "group_id": "DOS-2141-DACHA",
+      "selected_version": "source-r1",
+      "selection_basis": "ROOT individually adopted native after producer and independent FULL review; exact selected original confirmed by actual Owner UI receipt and anonymous derivative readback.",
+      "native": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-2141-DACHA-source-r1.png",
+        "sha256": "49896964d8618effd3ee04084d73f65e69d954a88ee8e1526e6178dce9719827",
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "EXIF_entries": 0,
+        "XMP": false,
+        "byte_identical_to_tool_native_verified": true
+      },
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.23,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.4,
+        "background_compliant": true,
+        "subject_bbox": [
+          216,
+          344,
+          1304,
+          736
+        ],
+        "subject_width_ratio": 0.7083,
+        "subject_height_ratio": 0.3828,
+        "margins": [
+          0.1406,
+          0.3359,
+          0.151,
+          0.2812
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      },
+      "direct_actual_call": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-2141-DACHA-source-r1.json",
+        "sha256": "d8d2ce6e43080d66ef09be023c4e75a5edaac6b91cd742136f2b3ed46a32dc00"
+      },
+      "producer_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/producer-QA/DOS-2141-DACHA-source-r1.json",
+        "sha256": "c07706dfcbf098a65280007d807627cf9f5449d39ff2b405a8e68e9fc0b29476"
+      },
+      "producer_verdict": "PASS_PENDING_INDEPENDENT_AND_ROOT",
+      "independent_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-2141-DACHA-source-r1.json",
+        "sha256": "1b697c23e1b687159651aca4b35c4485ebaf1ced376a1c9d362faa3f5828ba08"
+      },
+      "independent_verdict": "PASS_SOURCE_SPECIFIC_AND_PRESENTATION",
+      "independent_blockers": [],
+      "ROOT_adoption": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-2141-DACHA-source-r1.json",
+        "sha256": "a8ad6ae8af695a2c7e9897aff6f213be1593fd376aaefdc4efe8893aa8f7f50b"
+      },
+      "ROOT_adoption_record_status": "FORMAL_ROOT_RECORD_PRESENT_NOT_UI_OR_PUBLIC_PROOF",
+      "ROOT_manual_review_resolution": null,
+      "UI_and_public_verification": "PASS_SEPARATE_ACTUAL_UI_AND_ANONYMOUS_PUBLIC_EVIDENCE",
+      "direct_call_id": "DOS-2141-DACHA-source-r1",
+      "own_prior_conditioning_call_ancestry": [
+        "DOS-426-DACHA-source-r1",
+        "DOS-426-DACHA-source-r2"
+      ],
+      "actual_bindings": [
+        {
+          "item_id": "3f375183-510c-4dc6-8726-5693b43f470d",
+          "media_id": "b3a72f01-06b6-5b4a-8f9d-f41b5ac98659",
+          "original_sha256": "49896964d8618effd3ee04084d73f65e69d954a88ee8e1526e6178dce9719827",
+          "selection_fingerprint": "b38686c39c67b1574707b30f301a571afdc16e956235d7b58cc8903fa1df7c99",
+          "publication_fingerprint": "1e43f5e241569824b0ec2abca1709c1a4957e7282e02a0e268dbcd7106e1bfd6"
+        }
+      ]
+    },
+    {
+      "candidate_id": "DOS-bizon",
+      "item_id": "0262c18e-8574-479a-b2dc-346b0f1886fa",
+      "name_ru": "«Нива», конверсия «Бизон» с металлической бортовой платформой",
+      "group_id": "DOS-BIZON",
+      "selected_version": "source-r1",
+      "selection_basis": "ROOT individually adopted native after producer and independent FULL review; exact selected original confirmed by actual Owner UI receipt and anonymous derivative readback.",
+      "native": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-BIZON-source-r1.png",
+        "sha256": "c5972c6500631592fe25f0a7c69f7da56fe2b6134a94003f0562af6a10c4e184",
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "EXIF_entries": 0,
+        "XMP": false,
+        "byte_identical_to_tool_native_verified": true
+      },
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.97,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.46,
+        "background_compliant": true,
+        "subject_bbox": [
+          192,
+          288,
+          1336,
+          808
+        ],
+        "subject_width_ratio": 0.7448,
+        "subject_height_ratio": 0.5078,
+        "margins": [
+          0.125,
+          0.2812,
+          0.1302,
+          0.2109
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      },
+      "direct_actual_call": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-BIZON-source-r1.json",
+        "sha256": "b48bab593bf84064c666761ae6e83afb6e2452796b1e57070480199b9ff24aa6"
+      },
+      "producer_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/producer-QA/DOS-BIZON-source-r1.json",
+        "sha256": "b227671ba51649bcafed199e09ffa7007088115cfcaa43635691e4ce9cd0bef8"
+      },
+      "producer_verdict": "SOURCE_PASS_PRESENTATION_REVIEW",
+      "independent_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-BIZON-source-r1.json",
+        "sha256": "cea18d239c99b6207a03e0aba2a88c4b68a881521fa4bb401c51f9e92bde7d04"
+      },
+      "independent_verdict": "PASS_SOURCE_PRESENTATION_MINOR_ADVISORY",
+      "independent_blockers": [],
+      "ROOT_adoption": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-BIZON-source-r1.json",
+        "sha256": "13454b986f277e5dea13af8baed02169a761ab2559f2372d4217b1977ab08b3e"
+      },
+      "ROOT_adoption_record_status": "FORMAL_ROOT_RECORD_PRESENT_NOT_UI_OR_PUBLIC_PROOF",
+      "ROOT_manual_review_resolution": "ROOT accepts74.48% totalwidth as a bounded1.48percentage-point excess above advisory65–73, withbalanced12.5/13.0%endmargins and correctcompletebody. No clipping/extremeoversize orgeometrymismatch waived; numericobservation remains literal.",
+      "UI_and_public_verification": "PASS_SEPARATE_ACTUAL_UI_AND_ANONYMOUS_PUBLIC_EVIDENCE",
+      "direct_call_id": "DOS-BIZON-source-r1",
+      "own_prior_conditioning_call_ancestry": [],
+      "actual_bindings": [
+        {
+          "item_id": "0262c18e-8574-479a-b2dc-346b0f1886fa",
+          "media_id": "9a680cbf-3d63-556b-b436-39b81f564c37",
+          "original_sha256": "c5972c6500631592fe25f0a7c69f7da56fe2b6134a94003f0562af6a10c4e184",
+          "selection_fingerprint": "0568c1660a48d1c8c88e172f50832815386239b180289b97a80f5772fc0c432e",
+          "publication_fingerprint": "3ae49b6421edf5927a2e931f6132edc75c1c8aa7774a76d1b237de82bcead1fd"
+        }
+      ]
+    },
+    {
+      "candidate_id": "DOS-bizon-flat",
+      "item_id": "5c8f81a7-af90-47e4-a6db-285d74921340",
+      "name_ru": "«Нива», конверсия «Бизон» с отдельной ребристой бортовой платформой",
+      "group_id": "DOS-BIZON-FLAT",
+      "selected_version": "source-r1",
+      "selection_basis": "ROOT individually adopted native after producer and independent FULL review; exact selected original confirmed by actual Owner UI receipt and anonymous derivative readback.",
+      "native": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-BIZON-FLAT-source-r1.png",
+        "sha256": "c63f5c617a9592e1577a55552d6e4ccf62ed026c413569d622844fe243356b3d",
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "EXIF_entries": 0,
+        "XMP": false,
+        "byte_identical_to_tool_native_verified": true
+      },
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.29,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.29,
+        "background_compliant": true,
+        "subject_bbox": [
+          216,
+          288,
+          1328,
+          848
+        ],
+        "subject_width_ratio": 0.724,
+        "subject_height_ratio": 0.5469,
+        "margins": [
+          0.1406,
+          0.2812,
+          0.1354,
+          0.1719
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      },
+      "direct_actual_call": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-BIZON-FLAT-source-r1.json",
+        "sha256": "6f08698975c97a1179ce0915a7b9e9e1e1220fecca2cc603a271522d1c12ed8b"
+      },
+      "producer_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/producer-QA/DOS-BIZON-FLAT-source-r1.json",
+        "sha256": "7cb1018e2bf3d8945e1b40279d3fe4f6fd769e43293599dbf3f930ae62e400ee"
+      },
+      "producer_verdict": "PASS_SOURCE_AND_PRESENTATION",
+      "independent_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-BIZON-FLAT-source-r1.json",
+        "sha256": "0f1d3b396d4a3ed991df59a6ab48d5f5caaada78229e4e420912bf66643e972c"
+      },
+      "independent_verdict": "PASS_SOURCE_AND_PRESENTATION",
+      "independent_blockers": [],
+      "ROOT_adoption": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-BIZON-FLAT-source-r1.json",
+        "sha256": "3a3831c203929a556c5e97147ca672963ceeeba83f45e705df3b50e7fc616574"
+      },
+      "ROOT_adoption_record_status": "FORMAL_ROOT_RECORD_PRESENT_NOT_UI_OR_PUBLIC_PROOF",
+      "ROOT_manual_review_resolution": null,
+      "UI_and_public_verification": "PASS_SEPARATE_ACTUAL_UI_AND_ANONYMOUS_PUBLIC_EVIDENCE",
+      "direct_call_id": "DOS-BIZON-FLAT-source-r1",
+      "own_prior_conditioning_call_ancestry": [],
+      "actual_bindings": [
+        {
+          "item_id": "5c8f81a7-af90-47e4-a6db-285d74921340",
+          "media_id": "3d0e5cab-e004-5b0d-a56c-bbea896c89eb",
+          "original_sha256": "c63f5c617a9592e1577a55552d6e4ccf62ed026c413569d622844fe243356b3d",
+          "selection_fingerprint": "4d0848ebf9505b32d2fe3f0056e726c46cdcdee16312d77f782086b48203ffee",
+          "publication_fingerprint": "2f049935abd72be521c2a3b17254500a68b58c179a1afbf612a13e37b30a709c"
+        }
+      ]
+    },
+    {
+      "candidate_id": "DOS-cabrio",
+      "item_id": "9aa125c5-e5f7-4b1f-8eed-b881179fadad",
+      "name_ru": "ВАЗ-2121 «Нива», кабриолет с сохранёнными рамками дверей",
+      "group_id": "DOS-CABRIO",
+      "selected_version": "source-r1",
+      "selection_basis": "ROOT individually adopted native after producer and independent FULL review; exact selected original confirmed by actual Owner UI receipt and anonymous derivative readback.",
+      "native": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-CABRIO-source-r1.png",
+        "sha256": "3e99361ded134a6a542f95a9483eb800980ad651e1f20aae34dff8a755428866",
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "EXIF_entries": 0,
+        "XMP": false,
+        "byte_identical_to_tool_native_verified": true
+      },
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.38,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.14,
+        "background_compliant": true,
+        "subject_bbox": [
+          232,
+          256,
+          1296,
+          856
+        ],
+        "subject_width_ratio": 0.6927,
+        "subject_height_ratio": 0.5859,
+        "margins": [
+          0.151,
+          0.25,
+          0.1562,
+          0.1641
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      },
+      "direct_actual_call": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-CABRIO-source-r1.json",
+        "sha256": "c43ad5300f2c528ad3d354597b1b92700a59312615e981584d27ec561076cff5"
+      },
+      "producer_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/producer-QA/DOS-CABRIO-source-r1.json",
+        "sha256": "5d47d24fb34da0e9e918bc76494570d713e0b33e3c292149754be3b1067d07cd"
+      },
+      "producer_verdict": "PASS_SOURCE_AND_PRESENTATION",
+      "independent_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-CABRIO-source-r1.json",
+        "sha256": "4aa7a409bd1f9e247da760c436fe1d44a677834f00cc3f140d7a7caa0dc8e6c9"
+      },
+      "independent_verdict": "PASS_SOURCE_AND_PRESENTATION",
+      "independent_blockers": [],
+      "ROOT_adoption": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-CABRIO-source-r1.json",
+        "sha256": "dc55a2b2517b757c871f4d3242191c15820b785c90b4d7aa924a5cfdff5ec927"
+      },
+      "ROOT_adoption_record_status": "FORMAL_ROOT_RECORD_PRESENT_NOT_UI_OR_PUBLIC_PROOF",
+      "ROOT_manual_review_resolution": null,
+      "UI_and_public_verification": "PASS_SEPARATE_ACTUAL_UI_AND_ANONYMOUS_PUBLIC_EVIDENCE",
+      "direct_call_id": "DOS-CABRIO-source-r1",
+      "own_prior_conditioning_call_ancestry": [],
+      "actual_bindings": [
+        {
+          "item_id": "9aa125c5-e5f7-4b1f-8eed-b881179fadad",
+          "media_id": "3045aace-0f0a-5cab-ae7f-093b199ba9b8",
+          "original_sha256": "3e99361ded134a6a542f95a9483eb800980ad651e1f20aae34dff8a755428866",
+          "selection_fingerprint": "9da45ac88e8cb3477de24edd40c8576599cb54c49d31dffa792073744add161d",
+          "publication_fingerprint": "c0ba3d82d99997f96cdbad6508c75deee0e27a1bdf5556b7ea52d7bb95d264bb"
+        }
+      ]
+    },
+    {
+      "candidate_id": "DOS-cabrio-film",
+      "item_id": "470beaa8-c3b4-43cb-8086-5806618cbd64",
+      "name_ru": "ВАЗ-2121 «Нива», открытая конверсия с низкими дверями",
+      "group_id": "DOS-CABRIO-FILM",
+      "selected_version": "source-r1",
+      "selection_basis": "ROOT individually adopted native after producer and independent FULL review; exact selected original confirmed by actual Owner UI receipt and anonymous derivative readback.",
+      "native": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-CABRIO-FILM-source-r1.png",
+        "sha256": "995a9adb47ced4227b70c466d78ddb3303e06fa66c57a9dcd4fefdbe411e0988",
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "EXIF_entries": 0,
+        "XMP": false,
+        "byte_identical_to_tool_native_verified": true
+      },
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.64,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.48,
+        "background_compliant": true,
+        "subject_bbox": [
+          192,
+          240,
+          1272,
+          808
+        ],
+        "subject_width_ratio": 0.7031,
+        "subject_height_ratio": 0.5547,
+        "margins": [
+          0.125,
+          0.2344,
+          0.1719,
+          0.2109
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      },
+      "direct_actual_call": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-CABRIO-FILM-source-r1.json",
+        "sha256": "6a5a5ce4aa4000a7d86bf82f9f3e52529e771637fbd9a5e594143fd65e8a13ec"
+      },
+      "producer_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/producer-QA/DOS-CABRIO-FILM-source-r1.json",
+        "sha256": "e2de809a47daeb6c657cabe50817e6153ae45ec2ca1a21b6824d8076b8a0cc0b"
+      },
+      "producer_verdict": "PASS_SOURCE_AND_PRESENTATION",
+      "independent_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-CABRIO-FILM-source-r1.json",
+        "sha256": "3d110902e9eae4de0ab22f1ff582462cb3a4c8817b1df62cd7c4fe52bd8d6bba"
+      },
+      "independent_verdict": "PASS_SOURCE_AND_PRESENTATION",
+      "independent_blockers": [],
+      "ROOT_adoption": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-CABRIO-FILM-source-r1.json",
+        "sha256": "d2237dedf923d73fd66e4bf83dd035864a94fd78f8065c1cf668e1f7a26d84d6"
+      },
+      "ROOT_adoption_record_status": "FORMAL_ROOT_RECORD_PRESENT_NOT_UI_OR_PUBLIC_PROOF",
+      "ROOT_manual_review_resolution": null,
+      "UI_and_public_verification": "PASS_SEPARATE_ACTUAL_UI_AND_ANONYMOUS_PUBLIC_EVIDENCE",
+      "direct_call_id": "DOS-CABRIO-FILM-source-r1",
+      "own_prior_conditioning_call_ancestry": [],
+      "actual_bindings": [
+        {
+          "item_id": "470beaa8-c3b4-43cb-8086-5806618cbd64",
+          "media_id": "7cc39625-9b5c-5cd9-ba82-cb55f4a8e161",
+          "original_sha256": "995a9adb47ced4227b70c466d78ddb3303e06fa66c57a9dcd4fefdbe411e0988",
+          "selection_fingerprint": "ffa3420199e8a01972a04891e9a3630354aaa0c27be8521c7f689081eb48e56d",
+          "publication_fingerprint": "7a737301dd8a0600b5a0efc7d0511a42ff577f3c44700691c06154fbb95b4ff4"
+        }
+      ]
+    },
+    {
+      "candidate_id": "DOS-izh-dacha",
+      "item_id": "74ffb7e0-ed86-4c84-b66c-602f7064548b",
+      "name_ru": "ИЖ-1500 «Комби» с лодкой на крыше и двухосным прицепом-дачей",
+      "group_id": "DOS-IZH-DACHA",
+      "selected_version": "source-r1",
+      "selection_basis": "ROOT individually adopted native after producer and independent FULL review; exact selected original confirmed by actual Owner UI receipt and anonymous derivative readback.",
+      "native": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-IZH-DACHA-source-r1.png",
+        "sha256": "f815844983c5f178e42bbe940b464c4baf58187da59de3ba268767bfface9939",
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "EXIF_entries": 0,
+        "XMP": false,
+        "byte_identical_to_tool_native_verified": true
+      },
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.23,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.29,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          344,
+          1304,
+          728
+        ],
+        "subject_width_ratio": 0.6875,
+        "subject_height_ratio": 0.375,
+        "margins": [
+          0.1615,
+          0.3359,
+          0.151,
+          0.2891
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      },
+      "direct_actual_call": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-IZH-DACHA-source-r1.json",
+        "sha256": "467c549ffff98fe251abdd0365340dec75f09de854b4d9fa3da8ba112cd58628"
+      },
+      "producer_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/producer-QA/DOS-IZH-DACHA-source-r1.json",
+        "sha256": "1677775e391ced7c7088591f64efc024096730a81f358dee539f3d9ba3fa9e8a"
+      },
+      "producer_verdict": "PASS_PENDING_INDEPENDENT_AND_ROOT",
+      "independent_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-IZH-DACHA-source-r1.json",
+        "sha256": "e93019ebc85e41d6859f63611a6348a2e6dba6be70ff33254e2a0e33a57996cc"
+      },
+      "independent_verdict": "PASS_SOURCE_SPECIFIC_AND_PRESENTATION",
+      "independent_blockers": [],
+      "ROOT_adoption": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-IZH-DACHA-source-r1.json",
+        "sha256": "fdcdb70092027b3e52d0c64bf4ede1a25e07b6aba6e9131408acf0945860100c"
+      },
+      "ROOT_adoption_record_status": "FORMAL_ROOT_RECORD_PRESENT_NOT_UI_OR_PUBLIC_PROOF",
+      "ROOT_manual_review_resolution": null,
+      "UI_and_public_verification": "PASS_SEPARATE_ACTUAL_UI_AND_ANONYMOUS_PUBLIC_EVIDENCE",
+      "direct_call_id": "DOS-IZH-DACHA-source-r1",
+      "own_prior_conditioning_call_ancestry": [
+        "DOS-426-DACHA-source-r1",
+        "DOS-426-DACHA-source-r2"
+      ],
+      "actual_bindings": [
+        {
+          "item_id": "74ffb7e0-ed86-4c84-b66c-602f7064548b",
+          "media_id": "fbfbd2b9-458e-50ee-bb07-f2c8d14ccbb1",
+          "original_sha256": "f815844983c5f178e42bbe940b464c4baf58187da59de3ba268767bfface9939",
+          "selection_fingerprint": "9d6654b0323dbf28038be18a0253c498fc73c8afd46fafe0299ff32535cacffc",
+          "publication_fingerprint": "388e3b7688e0b221966fa0430df0517a45ea2c514c217acdc4a52f93bdf2394a"
+        }
+      ]
+    },
+    {
+      "candidate_id": "DOS-maz509a",
+      "item_id": "3120cdfa-04f9-43d5-b5a4-aea0c8d70f87",
+      "name_ru": "МАЗ-509А, лесовоз с двухосным прицепом-роспуском",
+      "group_id": "DOS-MAZ509A",
+      "selected_version": "source-r2",
+      "selection_basis": "ROOT individually adopted native after producer and independent FULL review; exact selected original confirmed by actual Owner UI receipt and anonymous derivative readback.",
+      "native": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-MAZ509A-source-r2.png",
+        "sha256": "ad1c85ad6ec5de492cae773987ee35bda699779ceb629d9d61bd38e0b25004d3",
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "EXIF_entries": 0,
+        "XMP": false,
+        "byte_identical_to_tool_native_verified": true
+      },
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.27,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.27,
+        "background_compliant": true,
+        "subject_bbox": [
+          264,
+          344,
+          1256,
+          728
+        ],
+        "subject_width_ratio": 0.6458,
+        "subject_height_ratio": 0.375,
+        "margins": [
+          0.1719,
+          0.3359,
+          0.1823,
+          0.2891
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      },
+      "direct_actual_call": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-MAZ509A-source-r2.json",
+        "sha256": "7728c271ae95ed647f9cea7a5eaeddb8904110c4cbe28537b96eab93d2437aeb"
+      },
+      "producer_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/producer-QA/DOS-MAZ509A-source-r2.json",
+        "sha256": "ce39c7e75f30b940ade625ba2e2d6dcc8973805c3f098fce104abac2ab13cfad"
+      },
+      "producer_verdict": "PASS_SOURCE_WITH_BORDERLINE_FRAMING_REVIEW",
+      "independent_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-MAZ509A-source-r2.json",
+        "sha256": "0c411027215c7a4c585278212ce939aa78439acdb2ec1698189f4a6734f44e79"
+      },
+      "independent_verdict": "PASS_SOURCE_PRESENTATION_MINOR_ADVISORY",
+      "independent_blockers": [],
+      "ROOT_adoption": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-MAZ509A-source-r2.json",
+        "sha256": "6479fae628bf75f3167106c0d4babcdc347d059dadf216b29da48da9a5994625"
+      },
+      "ROOT_adoption_record_status": "FORMAL_ROOT_RECORD_PRESENT_NOT_UI_OR_PUBLIC_PROOF",
+      "ROOT_manual_review_resolution": "ROOT individually FULL viewed native r2, previous r1 and both actual model photos. Width 64.58% is 0.42 percentage points (about 6.4 px) below the advisory 65% band. Full deployed logger remains legible with safe margins; natural assembly height 37.50% retained. Explicitly accepted minor presentation deviation without another stochastic framing retry; no factual or geometry waiver.",
+      "UI_and_public_verification": "PASS_SEPARATE_ACTUAL_UI_AND_ANONYMOUS_PUBLIC_EVIDENCE",
+      "direct_call_id": "DOS-MAZ509A-source-r2",
+      "own_prior_conditioning_call_ancestry": [
+        "DOS-MAZ509A-source-r1"
+      ],
+      "actual_bindings": [
+        {
+          "item_id": "3120cdfa-04f9-43d5-b5a4-aea0c8d70f87",
+          "media_id": "c04abea1-e63f-578a-b134-634fa3b7fdfd",
+          "original_sha256": "ad1c85ad6ec5de492cae773987ee35bda699779ceb629d9d61bd38e0b25004d3",
+          "selection_fingerprint": "d6df058988d978f0a054de86f55641af9dfb8fad21bec6235e6734d74243c189",
+          "publication_fingerprint": "b381d909d22deead9034c11be184aaede3c11c583a4ac9b2410c55ad0a533af5"
+        }
+      ]
+    },
+    {
+      "candidate_id": "DOS-volga-unidentified",
+      "item_id": "4c8e29c7-d364-49b3-9a5e-85029f057fe8",
+      "name_ru": "ГАЗ-24 «Волга», седан с лодкой на крыше и двухосным прицепом-дачей",
+      "group_id": "DOS-24-SEDAN-DACHA",
+      "selected_version": "source-r2",
+      "selection_basis": "ROOT individually adopted native after producer and independent FULL review; exact selected original confirmed by actual Owner UI receipt and anonymous derivative readback.",
+      "native": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-24-SEDAN-DACHA-source-r2.png",
+        "sha256": "1821dd308911ff91040761d94ae062d019f8da6f907815504227269f148867c6",
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true,
+        "EXIF_entries": 0,
+        "XMP": false,
+        "byte_identical_to_tool_native_verified": true
+      },
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.97,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.89,
+        "background_compliant": true,
+        "subject_bbox": [
+          216,
+          352,
+          1304,
+          736
+        ],
+        "subject_width_ratio": 0.7083,
+        "subject_height_ratio": 0.375,
+        "margins": [
+          0.1406,
+          0.3438,
+          0.151,
+          0.2812
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      },
+      "direct_actual_call": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-24-SEDAN-DACHA-source-r2.json",
+        "sha256": "8197c9a314981ed57c2712c58c41c08486215ed53bffc6ca863d93e6c14a0426"
+      },
+      "producer_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/producer-QA/DOS-24-SEDAN-DACHA-source-r2.json",
+        "sha256": "c60568d4432eaa26672dd9f87b3734a45610b3873df90d0ca9a0e6e2acc455bd"
+      },
+      "producer_verdict": "PASS_PENDING_INDEPENDENT_AND_ROOT_FULL",
+      "independent_FULL_QA": {
+        "path": "work/dosug-images-20261201/generation/independent-QA/DOS-24-SEDAN-DACHA-source-r2.json",
+        "sha256": "9ef0fc4d26f2bc862454f4b144e64c3a9ae7b6bca485aca498c08f56b563d16c"
+      },
+      "independent_verdict": "PASS_SOURCE_SPECIFIC_AND_PRESENTATION",
+      "independent_blockers": [],
+      "ROOT_adoption": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-24-SEDAN-DACHA-source-r2.json",
+        "sha256": "8e8aecf20b492d0d486dce085ef4b380aa0c08c4264e03cd4bd4802f9e89ee5d"
+      },
+      "ROOT_adoption_record_status": "FORMAL_ROOT_RECORD_PRESENT_NOT_UI_OR_PUBLIC_PROOF",
+      "ROOT_manual_review_resolution": null,
+      "UI_and_public_verification": "PASS_SEPARATE_ACTUAL_UI_AND_ANONYMOUS_PUBLIC_EVIDENCE",
+      "direct_call_id": "DOS-24-SEDAN-DACHA-source-r2",
+      "own_prior_conditioning_call_ancestry": [
+        "DOS-24-SEDAN-DACHA-source-r1",
+        "DOS-426-DACHA-source-r1",
+        "DOS-426-DACHA-source-r2"
+      ],
+      "actual_bindings": [
+        {
+          "item_id": "4c8e29c7-d364-49b3-9a5e-85029f057fe8",
+          "media_id": "5919e53c-03fd-5350-baac-39cb6a5cbe76",
+          "original_sha256": "1821dd308911ff91040761d94ae062d019f8da6f907815504227269f148867c6",
+          "selection_fingerprint": "5b9ada6a0f2b2f22b7c58702f171191acdc02f0574d6e5f6ba6beeadbc4a4783",
+          "publication_fingerprint": "7afd3b455d8825e770ec8ceeb148fe081c970c20e85c1eb03066212e589c6024"
+        }
+      ]
+    }
+  ],
+  "target_binding_count": 18,
+  "bindings": {
+    "path": "work/dosug-images-20261201/evidence-draft/bindings18.json",
+    "sha256": "3320b0593e966fa22109ad55ae9a0edc147c15cab2696b34488a2626436a213c"
+  },
+  "final_public_proof": {
+    "path": "work/dosug-images-20261201/final-public-verification-actual.json",
+    "sha256": "3d8685839e84e1790709fc15666b8a1c5b3dc0deedeba9663be1624525b322e2"
+  },
+  "frozen_mutation_ledger": {
+    "path": "work/dosug-images-20261201/production-mutation-ledger.json",
+    "sha256": "d20f5181a7ef6953c8e878a2e7e4ebcc7dfea4ec942013265349a3ca696d5452"
+  }
+}

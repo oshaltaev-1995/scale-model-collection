@@ -1,0 +1,1213 @@
+{
+  "master_adoptions": [
+    {
+      "original_record": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-426-DACHA-source-r2.json",
+        "sha256": "44be3819a5348c2eb8d51ab49376e3d6a6b229cba96f10863bf89f15cf2a4f7f"
+      },
+      "record": {
+        "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T15:18:14.913495+00:00",
+        "group_id": "DOS-426-DACHA",
+        "version": "source-r2",
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r2.png",
+          "sha256": "84d6157b63c1b18c9536b322a8c01c924ea27af85077da979022349e9cf52a69"
+        },
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-426-DACHA-source-r2.json",
+          "sha256": "0e8c01d3806154d40f7b50f591e44963d3d99cb7a7388748a013584ad98bf247"
+        },
+        "independent_FULL_QA": {
+          "path": "work/dosug-images-20261201/generation/independent-QA/DOS-426-DACHA-source-r2.json",
+          "sha256": "f33ddab7133c34bfb208d0fec032c238049c91c97ea49db1fb9acbfd0e21f6d3"
+        },
+        "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+        "manual_identity_matches": [
+          "ROOT FULL newnative/exact426front+wholetrain+accessoryphotos: chrome426fascia, sharedfive-door estate, two close caravanaxles, singleLEFTwindow/roofribs/hatch/towbar match.",
+          "Boat longgreenhull/whitecloseddeck/smallcockpit correctly spans roof with bowFRONT; wholetrain68.23% width and natural36.72% height, no mirroring/clipping."
+        ],
+        "target_ids": [
+          "1bcd2bd8-b3aa-44df-aa90-52dde20bbcb1"
+        ],
+        "canonical_metrics": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 3.5,
+          "border_p95_delta": 4,
+          "corner_patch_spread": 0.35,
+          "background_compliant": true,
+          "subject_bbox": [
+            256,
+            344,
+            1304,
+            720
+          ],
+          "subject_width_ratio": 0.6823,
+          "subject_height_ratio": 0.3672,
+          "margins": [
+            0.1667,
+            0.3359,
+            0.151,
+            0.2969
+          ],
+          "passenger_car_target": "fail",
+          "clipping": "pass",
+          "problems": [
+            "subject scale has excessive whitespace or exceeds the safe canvas area"
+          ]
+        },
+        "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+        "actual_source_photos_dispatched": 2,
+        "publication_authorized": true,
+        "independent_blockers_at_review": [],
+        "ROOT_manual_review_resolution": null
+      }
+    },
+    {
+      "original_record": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-21213-source-r1.json",
+        "sha256": "22474277c17dd12285681600cf62a3aadfa25df65240532888f7c29088b33ba2"
+      },
+      "record": {
+        "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T15:24:08.873451+00:00",
+        "group_id": "DOS-21213",
+        "version": "source-r1",
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-21213-source-r1.png",
+          "sha256": "6b1d023514206acbaac70b97f4e823e930b4f9bcee8075775e8b0c4752dea5ef"
+        },
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-21213-source-r1.json",
+          "sha256": "1e382a7e37eed955616e6fdb2232ae59cb4ae02dec7ea857402cb5f04020bf21"
+        },
+        "independent_FULL_QA": {
+          "path": "work/dosug-images-20261201/generation/independent-QA/DOS-21213-source-r1.json",
+          "sha256": "6eef41100cf61e76a25818fc2aa5566b232866913558dfb7260586b09ab60f7d"
+        },
+        "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+        "manual_identity_matches": [
+          "ROOT FULL actualA06 and newnative: closedshortNiva/fullroof/rearsideglazing and upright externalrearspare retained.",
+          "Source tallfronttubularguard and side step retained;66.15% completewidth, naturalproportions."
+        ],
+        "target_ids": [
+          "504b5cb2-fa17-42a2-8201-7f43c92673a5"
+        ],
+        "canonical_metrics": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 2.91,
+          "border_p95_delta": 4,
+          "corner_patch_spread": 0.29,
+          "background_compliant": true,
+          "subject_bbox": [
+            256,
+            264,
+            1272,
+            816
+          ],
+          "subject_width_ratio": 0.6615,
+          "subject_height_ratio": 0.5391,
+          "margins": [
+            0.1667,
+            0.2578,
+            0.1719,
+            0.2031
+          ],
+          "passenger_car_target": "pass",
+          "clipping": "pass",
+          "problems": []
+        },
+        "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+        "actual_source_photos_dispatched": 1,
+        "publication_authorized": true,
+        "independent_blockers_at_review": [],
+        "ROOT_manual_review_resolution": null
+      }
+    },
+    {
+      "original_record": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-2329-source-r1.json",
+        "sha256": "7398d43b4466600f7b265f65bd3ca71882266a3afa6a0fddb94e6157b9a3db08"
+      },
+      "record": {
+        "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T15:24:08.978837+00:00",
+        "group_id": "DOS-2329",
+        "version": "source-r1",
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-2329-source-r1.png",
+          "sha256": "dac63e9b469ecbbb21d0388319e865107b50a98f5fc8aa7fd3b3b61cff41cf55"
+        },
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-2329-source-r1.json",
+          "sha256": "3ec405ef50461ff55050d9298f093492822f8e0e8be1dd7bc76bd2e40a898852"
+        },
+        "independent_FULL_QA": {
+          "path": "work/dosug-images-20261201/generation/independent-QA/DOS-2329-source-r1.json",
+          "sha256": "a14b1903b8a4696b0fd7e9068c42ef1b10b138baa9c7476cbf5724d08e19199b"
+        },
+        "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+        "manual_identity_matches": [
+          "ROOT FULL actualA01 and newnative: shortsinglecab roof with openemptyintegralrearbed and originalrearwheelarches.",
+          "Blackhoop withdiagonalbraces behindcab and absenceoffullrearwindows/canopy match;68.75% completewidth."
+        ],
+        "target_ids": [
+          "ca06e89b-4275-4d60-bf43-b8a3557a9be0"
+        ],
+        "canonical_metrics": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 1.51,
+          "border_p95_delta": 2,
+          "corner_patch_spread": 0.49,
+          "background_compliant": true,
+          "subject_bbox": [
+            240,
+            264,
+            1296,
+            832
+          ],
+          "subject_width_ratio": 0.6875,
+          "subject_height_ratio": 0.5547,
+          "margins": [
+            0.1562,
+            0.2578,
+            0.1562,
+            0.1875
+          ],
+          "passenger_car_target": "pass",
+          "clipping": "pass",
+          "problems": []
+        },
+        "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+        "actual_source_photos_dispatched": 1,
+        "publication_authorized": true,
+        "independent_blockers_at_review": [],
+        "ROOT_manual_review_resolution": null
+      }
+    },
+    {
+      "original_record": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-BIZON-source-r1.json",
+        "sha256": "13454b986f277e5dea13af8baed02169a761ab2559f2372d4217b1977ab08b3e"
+      },
+      "record": {
+        "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T15:24:09.105595+00:00",
+        "group_id": "DOS-BIZON",
+        "version": "source-r1",
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-BIZON-source-r1.png",
+          "sha256": "c5972c6500631592fe25f0a7c69f7da56fe2b6134a94003f0562af6a10c4e184"
+        },
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-BIZON-source-r1.json",
+          "sha256": "b48bab593bf84064c666761ae6e83afb6e2452796b1e57070480199b9ff24aa6"
+        },
+        "independent_FULL_QA": {
+          "path": "work/dosug-images-20261201/generation/independent-QA/DOS-BIZON-source-r1.json",
+          "sha256": "cea18d239c99b6207a03e0aba2a88c4b68a881521fa4bb401c51f9e92bde7d04"
+        },
+        "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+        "manual_identity_matches": [
+          "ROOT FULL actualA02/newnative: smoothsilvermetal separateflatbed widerthancab, outlinedbroadsidepanel and highheadboard.",
+          "Exposedrearframe/axle, singlecabNivafront and photographedwheelbase relationship retained; no ribbedside substitution."
+        ],
+        "target_ids": [
+          "0262c18e-8574-479a-b2dc-346b0f1886fa"
+        ],
+        "canonical_metrics": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 2.97,
+          "border_p95_delta": 4,
+          "corner_patch_spread": 0.46,
+          "background_compliant": true,
+          "subject_bbox": [
+            192,
+            288,
+            1336,
+            808
+          ],
+          "subject_width_ratio": 0.7448,
+          "subject_height_ratio": 0.5078,
+          "margins": [
+            0.125,
+            0.2812,
+            0.1302,
+            0.2109
+          ],
+          "passenger_car_target": "review",
+          "clipping": "pass",
+          "problems": [
+            "subject framing is outside the ordinary passenger-car calibration band"
+          ]
+        },
+        "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+        "actual_source_photos_dispatched": 1,
+        "publication_authorized": true,
+        "independent_blockers_at_review": [],
+        "ROOT_manual_review_resolution": "ROOT accepts74.48% totalwidth as a bounded1.48percentage-point excess above advisory65–73, withbalanced12.5/13.0%endmargins and correctcompletebody. No clipping/extremeoversize orgeometrymismatch waived; numericobservation remains literal."
+      }
+    },
+    {
+      "original_record": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-BIZON-FLAT-source-r1.json",
+        "sha256": "3a3831c203929a556c5e97147ca672963ceeeba83f45e705df3b50e7fc616574"
+      },
+      "record": {
+        "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T15:24:09.217313+00:00",
+        "group_id": "DOS-BIZON-FLAT",
+        "version": "source-r1",
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-BIZON-FLAT-source-r1.png",
+          "sha256": "c63f5c617a9592e1577a55552d6e4ccf62ed026c413569d622844fe243356b3d"
+        },
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-BIZON-FLAT-source-r1.json",
+          "sha256": "6f08698975c97a1179ce0915a7b9e9e1e1220fecca2cc603a271522d1c12ed8b"
+        },
+        "independent_FULL_QA": {
+          "path": "work/dosug-images-20261201/generation/independent-QA/DOS-BIZON-FLAT-source-r1.json",
+          "sha256": "0f1d3b396d4a3ed991df59a6ab48d5f5caaada78229e4e420912bf66643e972c"
+        },
+        "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+        "manual_identity_matches": [
+          "ROOT FULL actualA05/newnative: separatehorizontallyribbedplatform withverticalstanchions/frontheadboard,darkribbedemptyfloor.",
+          "Sourcefrontprotectionguard/sidestep/singlecab and exposedrearwheel retained; distinctfromsmoothsilverplatform."
+        ],
+        "target_ids": [
+          "5c8f81a7-af90-47e4-a6db-285d74921340"
+        ],
+        "canonical_metrics": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 3.29,
+          "border_p95_delta": 4,
+          "corner_patch_spread": 0.29,
+          "background_compliant": true,
+          "subject_bbox": [
+            216,
+            288,
+            1328,
+            848
+          ],
+          "subject_width_ratio": 0.724,
+          "subject_height_ratio": 0.5469,
+          "margins": [
+            0.1406,
+            0.2812,
+            0.1354,
+            0.1719
+          ],
+          "passenger_car_target": "pass",
+          "clipping": "pass",
+          "problems": []
+        },
+        "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+        "actual_source_photos_dispatched": 1,
+        "publication_authorized": true,
+        "independent_blockers_at_review": [],
+        "ROOT_manual_review_resolution": null
+      }
+    },
+    {
+      "original_record": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-CABRIO-source-r1.json",
+        "sha256": "dc55a2b2517b757c871f4d3242191c15820b785c90b4d7aa924a5cfdff5ec927"
+      },
+      "record": {
+        "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T15:24:09.301945+00:00",
+        "group_id": "DOS-CABRIO",
+        "version": "source-r1",
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-CABRIO-source-r1.png",
+          "sha256": "3e99361ded134a6a542f95a9483eb800980ad651e1f20aae34dff8a755428866"
+        },
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-CABRIO-source-r1.json",
+          "sha256": "c43ad5300f2c528ad3d354597b1b92700a59312615e981584d27ec561076cff5"
+        },
+        "independent_FULL_QA": {
+          "path": "work/dosug-images-20261201/generation/independent-QA/DOS-CABRIO-source-r1.json",
+          "sha256": "4aa7a409bd1f9e247da760c436fe1d44a677834f00cc3f140d7a7caa0dc8e6c9"
+        },
+        "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+        "manual_identity_matches": [
+          "ROOT FULL actualA04/newnative: fullheightdoors and upperwindowframes retained aroundopenroof/rearseating.",
+          "Uprightexternalrearspare and sidesteps retained; notthelowcutdoorconversion."
+        ],
+        "target_ids": [
+          "9aa125c5-e5f7-4b1f-8eed-b881179fadad"
+        ],
+        "canonical_metrics": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 2.38,
+          "border_p95_delta": 3,
+          "corner_patch_spread": 0.14,
+          "background_compliant": true,
+          "subject_bbox": [
+            232,
+            256,
+            1296,
+            856
+          ],
+          "subject_width_ratio": 0.6927,
+          "subject_height_ratio": 0.5859,
+          "margins": [
+            0.151,
+            0.25,
+            0.1562,
+            0.1641
+          ],
+          "passenger_car_target": "pass",
+          "clipping": "pass",
+          "problems": []
+        },
+        "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+        "actual_source_photos_dispatched": 1,
+        "publication_authorized": true,
+        "independent_blockers_at_review": [],
+        "ROOT_manual_review_resolution": null
+      }
+    },
+    {
+      "original_record": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-CABRIO-FILM-source-r1.json",
+        "sha256": "d2237dedf923d73fd66e4bf83dd035864a94fd78f8065c1cf668e1f7a26d84d6"
+      },
+      "record": {
+        "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T15:24:09.388096+00:00",
+        "group_id": "DOS-CABRIO-FILM",
+        "version": "source-r1",
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-CABRIO-FILM-source-r1.png",
+          "sha256": "995a9adb47ced4227b70c466d78ddb3303e06fa66c57a9dcd4fefdbe411e0988"
+        },
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-CABRIO-FILM-source-r1.json",
+          "sha256": "6a5a5ce4aa4000a7d86bf82f9f3e52529e771637fbd9a5e594143fd65e8a13ec"
+        },
+        "independent_FULL_QA": {
+          "path": "work/dosug-images-20261201/generation/independent-QA/DOS-CABRIO-FILM-source-r1.json",
+          "sha256": "3d110902e9eae4de0ab22f1ff582462cb3a4c8817b1df62cd7c4fe52bd8d6bba"
+        },
+        "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+        "manual_identity_matches": [
+          "ROOT FULL actualA03/newnative: lowcutleftdooropening to sillwith visiblefrontseats and exposedrearbench.",
+          "Photographedwindshield/behindfrontrollstructure/externalrearspare retained; no fullheightdoorframes orclosedroof."
+        ],
+        "target_ids": [
+          "470beaa8-c3b4-43cb-8086-5806618cbd64"
+        ],
+        "canonical_metrics": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 3.64,
+          "border_p95_delta": 4,
+          "corner_patch_spread": 0.48,
+          "background_compliant": true,
+          "subject_bbox": [
+            192,
+            240,
+            1272,
+            808
+          ],
+          "subject_width_ratio": 0.7031,
+          "subject_height_ratio": 0.5547,
+          "margins": [
+            0.125,
+            0.2344,
+            0.1719,
+            0.2109
+          ],
+          "passenger_car_target": "pass",
+          "clipping": "pass",
+          "problems": []
+        },
+        "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+        "actual_source_photos_dispatched": 1,
+        "publication_authorized": true,
+        "independent_blockers_at_review": [],
+        "ROOT_manual_review_resolution": null
+      }
+    },
+    {
+      "original_record": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-2102-DACHA-source-r1.json",
+        "sha256": "a48d8b3761a032f27f059ee382f4730f190c95b8b508bb194f1c1205bdd207f7"
+      },
+      "record": {
+        "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T15:37:41.505803+00:00",
+        "group_id": "DOS-2102-DACHA",
+        "version": "source-r1",
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-2102-DACHA-source-r1.png",
+          "sha256": "1c18277c7ed466cfbcc4145365cb18d3f664011d714cadf89639aba90b896d68"
+        },
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-2102-DACHA-source-r1.json",
+          "sha256": "ca4f950f5ba06d656abe0490534dd162e00590c283c233537af1d85a5f3a4074"
+        },
+        "independent_FULL_QA": {
+          "path": "work/dosug-images-20261201/generation/independent-QA/DOS-2102-DACHA-source-r1.json",
+          "sha256": "7bfcc95b553121fe07cfa32eaa873158838a9c44890a601ca3ccb94dc6342f71"
+        },
+        "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+        "manual_identity_matches": [
+          "VAZ-2102 estate retains five-door long-roof body and round headlamps from OWN Saratov donor and actual model photo.",
+          "Closed-deck roofboat and separate close-tandem caravan match actual Dosug kit, coupling and full margins intact."
+        ],
+        "target_ids": [
+          "fc613f94-3f87-4f36-b673-613dd7e63bfa"
+        ],
+        "canonical_metrics": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 3.37,
+          "border_p95_delta": 4,
+          "corner_patch_spread": 0.97,
+          "background_compliant": true,
+          "subject_bbox": [
+            256,
+            344,
+            1304,
+            728
+          ],
+          "subject_width_ratio": 0.6823,
+          "subject_height_ratio": 0.375,
+          "margins": [
+            0.1667,
+            0.3359,
+            0.151,
+            0.2891
+          ],
+          "passenger_car_target": "fail",
+          "clipping": "pass",
+          "problems": [
+            "subject scale has excessive whitespace or exceeds the safe canvas area"
+          ]
+        },
+        "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+        "actual_source_photos_dispatched": 1,
+        "publication_authorized": true,
+        "independent_blockers_at_review": [],
+        "ROOT_manual_review_resolution": null
+      }
+    },
+    {
+      "original_record": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-2105-DACHA-source-r1.json",
+        "sha256": "e299b45c703d2eeed2b13cc17ba020d826634ca597d8102874615749ee152e5a"
+      },
+      "record": {
+        "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T15:37:41.606900+00:00",
+        "group_id": "DOS-2105-DACHA",
+        "version": "source-r1",
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-2105-DACHA-source-r1.png",
+          "sha256": "dcf888d303da2644c761ffa0dde7e714046310f20d67d20d84129246fd524c23"
+        },
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-2105-DACHA-source-r1.json",
+          "sha256": "85a087cf67b550e0f06ca24fb514efe0f941b1881a1fdbccd6bc4f5540a00fae"
+        },
+        "independent_FULL_QA": {
+          "path": "work/dosug-images-20261201/generation/independent-QA/DOS-2105-DACHA-source-r1.json",
+          "sha256": "0d04a84c912e2d2880619e0888b43cb2ff1aa12a4a4a5fb0cc1a0df77e8de36b"
+        },
+        "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+        "manual_identity_matches": [
+          "VAZ-2105 sedan retains separate boot, rectangular headlamps and black grille matching actual model.",
+          "Closed-deck roofboat, two-nearside-wheel tandem caravan and towbar remain whole; ordinary body colour is not a compatibility boundary."
+        ],
+        "target_ids": [
+          "054e036f-e4db-4dd8-a57d-3a02065bafaa"
+        ],
+        "canonical_metrics": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 2.99,
+          "border_p95_delta": 4,
+          "corner_patch_spread": 0.7,
+          "background_compliant": true,
+          "subject_bbox": [
+            224,
+            344,
+            1304,
+            736
+          ],
+          "subject_width_ratio": 0.7031,
+          "subject_height_ratio": 0.3828,
+          "margins": [
+            0.1458,
+            0.3359,
+            0.151,
+            0.2812
+          ],
+          "passenger_car_target": "fail",
+          "clipping": "pass",
+          "problems": [
+            "subject scale has excessive whitespace or exceeds the safe canvas area"
+          ]
+        },
+        "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+        "actual_source_photos_dispatched": 1,
+        "publication_authorized": true,
+        "independent_blockers_at_review": [],
+        "ROOT_manual_review_resolution": null
+      }
+    },
+    {
+      "original_record": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-2108-DACHA-source-r1.json",
+        "sha256": "3027b00bbd3f0ae75fcc28ced0b75c0e0e2d2d261bc3e18e1949397177e6761f"
+      },
+      "record": {
+        "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T15:37:41.695753+00:00",
+        "group_id": "DOS-2108-DACHA",
+        "version": "source-r1",
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-2108-DACHA-source-r1.png",
+          "sha256": "45043e70d36816ce0eea6925b148932ce710533ad7dc0b5b27637eba83cf14d8"
+        },
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-2108-DACHA-source-r1.json",
+          "sha256": "5c51a03ccb1785072aa267f265cd16b2db560f147b95bfb1a71a0b387b8c50db"
+        },
+        "independent_FULL_QA": {
+          "path": "work/dosug-images-20261201/generation/independent-QA/DOS-2108-DACHA-source-r1.json",
+          "sha256": "9b55ea66aa4e9f157404b9c61eb78479cd310e9598942fd8a4a9466225be6b3c"
+        },
+        "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+        "manual_identity_matches": [
+          "VAZ-2108 three-door hatchback has exactly one driver-side door and fixed rear quarter glass.",
+          "Enclosed-deck boat with one cockpit, roof carriers and two-axle caravan match source equipment; no Skif substituted."
+        ],
+        "target_ids": [
+          "0713e7a5-7996-4cf9-a6b4-8a536a72b64b"
+        ],
+        "canonical_metrics": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 2.53,
+          "border_p95_delta": 3,
+          "corner_patch_spread": 0.74,
+          "background_compliant": true,
+          "subject_bbox": [
+            240,
+            344,
+            1304,
+            728
+          ],
+          "subject_width_ratio": 0.6927,
+          "subject_height_ratio": 0.375,
+          "margins": [
+            0.1562,
+            0.3359,
+            0.151,
+            0.2891
+          ],
+          "passenger_car_target": "fail",
+          "clipping": "pass",
+          "problems": [
+            "subject scale has excessive whitespace or exceeds the safe canvas area"
+          ]
+        },
+        "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+        "actual_source_photos_dispatched": 1,
+        "publication_authorized": true,
+        "independent_blockers_at_review": [],
+        "ROOT_manual_review_resolution": null
+      }
+    },
+    {
+      "original_record": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-24-ESTATE-DACHA-source-r1.json",
+        "sha256": "7a9327b4b3526c79353af78939158043cf5c42adecfbdddf97d4cfa3188f333f"
+      },
+      "record": {
+        "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T15:37:41.791821+00:00",
+        "group_id": "DOS-24-ESTATE-DACHA",
+        "version": "source-r1",
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-24-ESTATE-DACHA-source-r1.png",
+          "sha256": "f23f0a6c9fd3fdb4bef71a0b3d3038f988bd706e6d6112a402e1a97bd88616ff"
+        },
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-24-ESTATE-DACHA-source-r1.json",
+          "sha256": "21a7a24ee25f2ae3ad4aa639b4d00b5f670e3108a055a8678fe0041185849319"
+        },
+        "independent_FULL_QA": {
+          "path": "work/dosug-images-20261201/generation/independent-QA/DOS-24-ESTATE-DACHA-source-r1.json",
+          "sha256": "8f3eaec2519d9aa0f6fb48fd75c4eb6a6c749f23a2100f1c97d7f159086157f2"
+        },
+        "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+        "manual_identity_matches": [
+          "GAZ-24-family estate retains long rear roof, rear quarter glazing and tailgate, distinct from sedan.",
+          "Actual roofboat and close-tandem camper are retained as complete train with visible coupling."
+        ],
+        "target_ids": [
+          "82b63784-9f11-4481-b18a-d10343a243f8"
+        ],
+        "canonical_metrics": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 2.43,
+          "border_p95_delta": 3,
+          "corner_patch_spread": 0.37,
+          "background_compliant": true,
+          "subject_bbox": [
+            224,
+            344,
+            1304,
+            728
+          ],
+          "subject_width_ratio": 0.7031,
+          "subject_height_ratio": 0.375,
+          "margins": [
+            0.1458,
+            0.3359,
+            0.151,
+            0.2891
+          ],
+          "passenger_car_target": "fail",
+          "clipping": "pass",
+          "problems": [
+            "subject scale has excessive whitespace or exceeds the safe canvas area"
+          ]
+        },
+        "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+        "actual_source_photos_dispatched": 1,
+        "publication_authorized": true,
+        "independent_blockers_at_review": [],
+        "ROOT_manual_review_resolution": null
+      }
+    },
+    {
+      "original_record": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-2141-DACHA-source-r1.json",
+        "sha256": "a8ad6ae8af695a2c7e9897aff6f213be1593fd376aaefdc4efe8893aa8f7f50b"
+      },
+      "record": {
+        "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T15:37:41.910446+00:00",
+        "group_id": "DOS-2141-DACHA",
+        "version": "source-r1",
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-2141-DACHA-source-r1.png",
+          "sha256": "49896964d8618effd3ee04084d73f65e69d954a88ee8e1526e6178dce9719827"
+        },
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-2141-DACHA-source-r1.json",
+          "sha256": "d8d2ce6e43080d66ef09be023c4e75a5edaac6b91cd742136f2b3ed46a32dc00"
+        },
+        "independent_FULL_QA": {
+          "path": "work/dosug-images-20261201/generation/independent-QA/DOS-2141-DACHA-source-r1.json",
+          "sha256": "1b697c23e1b687159651aca4b35c4485ebaf1ced376a1c9d362faa3f5828ba08"
+        },
+        "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+        "manual_identity_matches": [
+          "Moskvich-2141 five-door hatchback retains two driver-side doors and rear quarter glazing, distinct from VAZ-2108.",
+          "Actual PRODUCT-022 photos support closed-deck roofboat and tandem caravan; ordinary lower-body colour difference allowed."
+        ],
+        "target_ids": [
+          "3f375183-510c-4dc6-8726-5693b43f470d"
+        ],
+        "canonical_metrics": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 3.23,
+          "border_p95_delta": 4,
+          "corner_patch_spread": 0.4,
+          "background_compliant": true,
+          "subject_bbox": [
+            216,
+            344,
+            1304,
+            736
+          ],
+          "subject_width_ratio": 0.7083,
+          "subject_height_ratio": 0.3828,
+          "margins": [
+            0.1406,
+            0.3359,
+            0.151,
+            0.2812
+          ],
+          "passenger_car_target": "fail",
+          "clipping": "pass",
+          "problems": [
+            "subject scale has excessive whitespace or exceeds the safe canvas area"
+          ]
+        },
+        "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+        "actual_source_photos_dispatched": 2,
+        "publication_authorized": true,
+        "independent_blockers_at_review": [],
+        "ROOT_manual_review_resolution": null
+      }
+    },
+    {
+      "original_record": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-IZH-DACHA-source-r1.json",
+        "sha256": "fdcdb70092027b3e52d0c64bf4ede1a25e07b6aba6e9131408acf0945860100c"
+      },
+      "record": {
+        "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T15:37:41.998099+00:00",
+        "group_id": "DOS-IZH-DACHA",
+        "version": "source-r1",
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-IZH-DACHA-source-r1.png",
+          "sha256": "f815844983c5f178e42bbe940b464c4baf58187da59de3ba268767bfface9939"
+        },
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-IZH-DACHA-source-r1.json",
+          "sha256": "467c549ffff98fe251abdd0365340dec75f09de854b4d9fa3da8ba112cd58628"
+        },
+        "independent_FULL_QA": {
+          "path": "work/dosug-images-20261201/generation/independent-QA/DOS-IZH-DACHA-source-r1.json",
+          "sha256": "e93019ebc85e41d6859f63611a6348a2e6dba6be70ff33254e2a0e33a57996cc"
+        },
+        "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+        "manual_identity_matches": [
+          "IZh Kombi retains five-door sloped fastback roof and triangular rear quarter glazing, matching actual model.",
+          "Boat, roofcarrier and tandem camper remain separate correctly coupled assemblies with full safe frame."
+        ],
+        "target_ids": [
+          "74ffb7e0-ed86-4c84-b66c-602f7064548b"
+        ],
+        "canonical_metrics": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 3.23,
+          "border_p95_delta": 4,
+          "corner_patch_spread": 0.29,
+          "background_compliant": true,
+          "subject_bbox": [
+            248,
+            344,
+            1304,
+            728
+          ],
+          "subject_width_ratio": 0.6875,
+          "subject_height_ratio": 0.375,
+          "margins": [
+            0.1615,
+            0.3359,
+            0.151,
+            0.2891
+          ],
+          "passenger_car_target": "fail",
+          "clipping": "pass",
+          "problems": [
+            "subject scale has excessive whitespace or exceeds the safe canvas area"
+          ]
+        },
+        "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+        "actual_source_photos_dispatched": 1,
+        "publication_authorized": true,
+        "independent_blockers_at_review": [],
+        "ROOT_manual_review_resolution": null
+      }
+    },
+    {
+      "original_record": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-MAZ509A-source-r2.json",
+        "sha256": "6479fae628bf75f3167106c0d4babcdc347d059dadf216b29da48da9a5994625"
+      },
+      "record": {
+        "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T15:37:42.084642+00:00",
+        "group_id": "DOS-MAZ509A",
+        "version": "source-r2",
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-MAZ509A-source-r2.png",
+          "sha256": "ad1c85ad6ec5de492cae773987ee35bda699779ceb629d9d61bd38e0b25004d3"
+        },
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-MAZ509A-source-r2.json",
+          "sha256": "7728c271ae95ed647f9cea7a5eaeddb8904110c4cbe28537b96eab93d2437aeb"
+        },
+        "independent_FULL_QA": {
+          "path": "work/dosug-images-20261201/generation/independent-QA/DOS-MAZ509A-source-r2.json",
+          "sha256": "0c411027215c7a4c585278212ce939aa78439acdb2ec1698189f4a6734f44e79"
+        },
+        "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+        "manual_identity_matches": [
+          "Actual model photos govern round cab headlamps and black grille, overriding old OWN NAP donor face.",
+          "Two-axle tractor, deployed separate two-axle dolly, rigid coupling pole, four stakes, headboard and spare match source rather than stowed dolly."
+        ],
+        "target_ids": [
+          "3120cdfa-04f9-43d5-b5a4-aea0c8d70f87"
+        ],
+        "canonical_metrics": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 2.27,
+          "border_p95_delta": 3,
+          "corner_patch_spread": 0.27,
+          "background_compliant": true,
+          "subject_bbox": [
+            264,
+            344,
+            1256,
+            728
+          ],
+          "subject_width_ratio": 0.6458,
+          "subject_height_ratio": 0.375,
+          "margins": [
+            0.1719,
+            0.3359,
+            0.1823,
+            0.2891
+          ],
+          "passenger_car_target": "fail",
+          "clipping": "pass",
+          "problems": [
+            "subject scale has excessive whitespace or exceeds the safe canvas area"
+          ]
+        },
+        "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+        "actual_source_photos_dispatched": 2,
+        "publication_authorized": true,
+        "independent_blockers_at_review": [],
+        "ROOT_manual_review_resolution": "ROOT individually FULL viewed native r2, previous r1 and both actual model photos. Width 64.58% is 0.42 percentage points (about 6.4 px) below the advisory 65% band. Full deployed logger remains legible with safe margins; natural assembly height 37.50% retained. Explicitly accepted minor presentation deviation without another stochastic framing retry; no factual or geometry waiver."
+      }
+    },
+    {
+      "original_record": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-3102-DACHA-source-r2.json",
+        "sha256": "3e6530a982d35e6fb3ee2864f0bde2041ff0d4976ae9a6e96d183aa43b147816"
+      },
+      "record": {
+        "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T15:37:42.169964+00:00",
+        "group_id": "DOS-3102-DACHA",
+        "version": "source-r2",
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-3102-DACHA-source-r2.png",
+          "sha256": "975a9f2b965209afec9de9ce4c65ef250661700d7ae6eaa9885d80728a934721"
+        },
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-3102-DACHA-source-r2.json",
+          "sha256": "333ad86468b2ff33dbdc4ec6055a79b8836912cd875e64920e2a4af87f770d2f"
+        },
+        "independent_FULL_QA": {
+          "path": "work/dosug-images-20261201/generation/independent-QA/DOS-3102-DACHA-source-r2.json",
+          "sha256": "b9fdd559f30c04b8b79dff15512ce5f060a2537b646efbf81d7800c4d874de51"
+        },
+        "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+        "manual_identity_matches": [
+          "GAZ-3102 source-specific rectangular headlamps, vertical chrome grille and genuine black bumper overriders retained.",
+          "Two invented yellow under-bumper foglamps and brackets removed against L06 photograph; boat, caravan, car body and framing retained."
+        ],
+        "target_ids": [
+          "4dbab85b-ad1c-4097-849b-9021edfb8e97"
+        ],
+        "canonical_metrics": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 2.19,
+          "border_p95_delta": 3,
+          "corner_patch_spread": 0.56,
+          "background_compliant": true,
+          "subject_bbox": [
+            224,
+            344,
+            1304,
+            720
+          ],
+          "subject_width_ratio": 0.7031,
+          "subject_height_ratio": 0.3672,
+          "margins": [
+            0.1458,
+            0.3359,
+            0.151,
+            0.2969
+          ],
+          "passenger_car_target": "fail",
+          "clipping": "pass",
+          "problems": [
+            "subject scale has excessive whitespace or exceeds the safe canvas area"
+          ]
+        },
+        "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+        "actual_source_photos_dispatched": 1,
+        "publication_authorized": true,
+        "independent_blockers_at_review": [],
+        "ROOT_manual_review_resolution": null
+      }
+    },
+    {
+      "original_record": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-427-DACHA-source-r2.json",
+        "sha256": "45b9e9d97a0aee0c58edc9edb09e2ba857477d82e4e3b0aeda31fbb1949e4e3c"
+      },
+      "record": {
+        "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T15:37:42.256131+00:00",
+        "group_id": "DOS-427-DACHA",
+        "version": "source-r2",
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-427-DACHA-source-r2.png",
+          "sha256": "b0325f8aa0688c0a6cd8ff04dee66e4edf2e0842b5ea930cabb1bac20733466e"
+        },
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-427-DACHA-source-r2.json",
+          "sha256": "f03a9ae75ebae803bb348c4f95a9ba503e5e5f9d55745aced986a025d2c1028a"
+        },
+        "independent_FULL_QA": {
+          "path": "work/dosug-images-20261201/generation/independent-QA/DOS-427-DACHA-source-r2.json",
+          "sha256": "d760922f19696f0d3f889ad87d93b2e4592093291076f730a6ed2e7d45893375"
+        },
+        "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+        "manual_identity_matches": [
+          "Common Moskvich estate body retained; grille corrected to many closely spaced fine horizontal chrome rows using actual L08 and OWN Saratov A4 donor.",
+          "Two heavy invented crossbars removed; actual roofboat/tandem caravan, lamps and frame unchanged."
+        ],
+        "target_ids": [
+          "7dd2763a-a89b-462e-9882-2ac675242cc4"
+        ],
+        "canonical_metrics": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 3.59,
+          "border_p95_delta": 4,
+          "corner_patch_spread": 0.52,
+          "background_compliant": true,
+          "subject_bbox": [
+            256,
+            344,
+            1304,
+            720
+          ],
+          "subject_width_ratio": 0.6823,
+          "subject_height_ratio": 0.3672,
+          "margins": [
+            0.1667,
+            0.3359,
+            0.151,
+            0.2969
+          ],
+          "passenger_car_target": "fail",
+          "clipping": "pass",
+          "problems": [
+            "subject scale has excessive whitespace or exceeds the safe canvas area"
+          ]
+        },
+        "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+        "actual_source_photos_dispatched": 1,
+        "publication_authorized": true,
+        "independent_blockers_at_review": [],
+        "ROOT_manual_review_resolution": null
+      }
+    },
+    {
+      "original_record": {
+        "path": "work/dosug-images-20261201/root-adoptions/DOS-24-SEDAN-DACHA-source-r2.json",
+        "sha256": "8e8aecf20b492d0d486dce085ef4b380aa0c08c4264e03cd4bd4802f9e89ee5d"
+      },
+      "record": {
+        "schema": "ROOT_INDIVIDUAL_NATIVE_SOURCE_FULL_ADOPTION_V1",
+        "at_utc": "2026-12-01T15:37:42.341221+00:00",
+        "group_id": "DOS-24-SEDAN-DACHA",
+        "version": "source-r2",
+        "native": {
+          "path": "work/dosug-images-20261201/generation/masters/DOS-24-SEDAN-DACHA-source-r2.png",
+          "sha256": "1821dd308911ff91040761d94ae062d019f8da6f907815504227269f148867c6"
+        },
+        "receipt": {
+          "path": "work/dosug-images-20261201/generation/receipts/DOS-24-SEDAN-DACHA-source-r2.json",
+          "sha256": "8197c9a314981ed57c2712c58c41c08486215ed53bffc6ca863d93e6c14a0426"
+        },
+        "independent_FULL_QA": {
+          "path": "work/dosug-images-20261201/generation/independent-QA/DOS-24-SEDAN-DACHA-source-r2.json",
+          "sha256": "9ef0fc4d26f2bc862454f4b144e64c3a9ae7b6bca485aca498c08f56b563d16c"
+        },
+        "ROOT_native_and_actual_sources_individually_FULL_viewed": true,
+        "manual_identity_matches": [
+          "GAZ-24 sedan separate boot and actual front round headlamps, chrome grille and amber corner signals retained.",
+          "Two invented auxiliary lamps removed from body strip above bumper using frontal source photo; plain painted strip restored, boat/caravan unchanged."
+        ],
+        "target_ids": [
+          "4c8e29c7-d364-49b3-9a5e-85029f057fe8"
+        ],
+        "canonical_metrics": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 1.97,
+          "border_p95_delta": 3,
+          "corner_patch_spread": 0.89,
+          "background_compliant": true,
+          "subject_bbox": [
+            216,
+            352,
+            1304,
+            736
+          ],
+          "subject_width_ratio": 0.7083,
+          "subject_height_ratio": 0.375,
+          "margins": [
+            0.1406,
+            0.3438,
+            0.151,
+            0.2812
+          ],
+          "passenger_car_target": "fail",
+          "clipping": "pass",
+          "problems": [
+            "subject scale has excessive whitespace or exceeds the safe canvas area"
+          ]
+        },
+        "natural_type_height": "Natural vehicle and whole-assembly height retained; passenger-car height range is advisory only",
+        "actual_source_photos_dispatched": 2,
+        "publication_authorized": true,
+        "independent_blockers_at_review": [],
+        "ROOT_manual_review_resolution": null
+      }
+    }
+  ],
+  "additional_binding": {
+    "schema": "ROOT_ADDITIONAL_COMPATIBLE_BINDING_ADOPTION_V1",
+    "at_utc": "2026-12-01T15:38:08.820259+00:00",
+    "group_id": "DOS-2108-DACHA",
+    "item_id": "06c3ddf5-f34f-49fa-bdfe-41e36942f074",
+    "selected_native_sha256": "45043e70d36816ce0eea6925b148932ce710533ad7dc0b5b27637eba83cf14d8",
+    "original_root_adoption": {
+      "path": "work/dosug-images-20261201/root-adoptions/DOS-2108-DACHA-source-r1.json",
+      "sha256": "3027b00bbd3f0ae75fcc28ced0b75c0e0e2d2d261bc3e18e1949397177e6761f"
+    },
+    "independent_compatibility": {
+      "path": "work/dosug-images-20261201/companion2108-extra-compatibility.json",
+      "sha256": "a6d80621fc74b430dbf57f5ba540e9a3ca66ff1bfe775f6c95c6149ac38cfa95"
+    },
+    "actual_before_detail": {
+      "path": "work/dosug-images-20261201/additional-companion-before-detail-actual.json",
+      "sha256": "7dc2fa91f1b3556a88364e572f8d2fd93303fc5e48b8daa4ca33ff3bb49e8c59"
+    },
+    "ROOT_native_and_actual_source_individually_FULL_viewed": true,
+    "compatibility": [
+      "VAZ-2108 three-door body, enclosed-deck roofboat and tall tandem caravan match exact Companion PRODUCT-002 source.",
+      "Opposite-side source entry door is not mirrored to left. Ordinary colour ignored; hidden left window not independently documented in single Companion view."
+    ],
+    "SKIF_explicitly_excluded": "940304db-8cc0-4d34-8ffc-cd08f6663219",
+    "publication_authorized": true
+  },
+  "additional_binding_original": {
+    "path": "work/dosug-images-20261201/root-adoptions/DOS-2108-DACHA-additional-Companion.json",
+    "sha256": "d0c25dca2d4c5b08e4161616c7b349921b7c50456abf1a01f06c98fa6bb90163"
+  },
+  "extra_compatibility": {
+    "schema": "INDEPENDENT_WHOLE_ASSEMBLY_COMPATIBILITY_QA_V1",
+    "reviewer": "/root/dosug_review7",
+    "reviewed_at_utc": "2026-12-01T15:37:17.705789+00:00",
+    "target_uuid": "06c3ddf5-f34f-49fa-bdfe-41e36942f074",
+    "target_reference": "COMP0017 Companion VAZ-2108 with roof boat and tandem camper",
+    "native": {
+      "path": "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-4e6f8477-85a7-448e-8856-3b39dd3e137f.png",
+      "sha256": "45043e70d36816ce0eea6925b148932ce710533ad7dc0b5b27637eba83cf14d8",
+      "FULL_viewed": true
+    },
+    "workspace_master": {
+      "path": "work/dosug-images-20261201/generation/masters/DOS-2108-DACHA-source-r1.png",
+      "sha256": "45043e70d36816ce0eea6925b148932ce710533ad7dc0b5b27637eba83cf14d8",
+      "FULL_viewed": true,
+      "byte_identical_to_native_independently_verified": true
+    },
+    "actual_source": {
+      "path": "work/five-new-datasets-20261128/companion-review/source-photos-facts-only/PRODUCT-002-PHOTO01.native",
+      "sha256": "ab96485e1cd881a2cf58db1b7d43b829113f52433aa49d0ce8372e242571f3b0",
+      "FULL_viewed": true,
+      "source_id": "PRODUCT-002-PHOTO01"
+    },
+    "verdict": "COMPATIBLE_WHOLE_ASSEMBLY_AT_COARSE_FACTUAL_LEVEL",
+    "compatible_whole_assembly": true,
+    "blockers": [],
+    "positive_matches": [
+      "Both show a VAZ-2108 three-door hatchback: one long door per side, large rear quarter window, sloping hatchback tail and rectangular front headlamp regions.",
+      "The boat is a narrow closed-deck shell with a single elongated recessed cockpit, carried lengthwise upright on a black roof rack, with its bow above the car front. It is not an open rowboat or a separate trailer boat.",
+      "The attached camper is a tall enclosed caravan with a chamfered/sloping forward upper wall, pale upper body, dark lower body, roof ribs and a rectangular roof hatch.",
+      "The camper has two closely spaced axles/four wheels and a long narrow triangular tow coupling behind the car; the complete coupled car, boat and camper configuration agrees."
+    ],
+    "side_specific_observation": "The Companion photo presents the opposite/right side, with the camper entry door forward of that side window. The illustration presents the left side with a broad window and no entry door. The right-side source door must not be mirrored onto this visible left side; its absence here is not a factual contradiction.",
+    "limits": [
+      "This one Companion photo does not independently establish the hidden left-side window layout or exact entry-door arrangement on the opposite side. Compatibility of the whole kit is supported, not pixel-exact proof of every unseen panel.",
+      "Ordinary red paint, wheel finish and grey-versus-black lower camper paint do not define a different assembly for this comparison.",
+      "This is a visual compatibility assessment for the specified Companion UUID only, not a production binding or attribution change."
+    ],
+    "excluded_target": "SKIF UUID beginning 940304db is outside scope and is not approved by this assessment.",
+    "actions_performed": [
+      "Read local receipt and files",
+      "FULL viewed exact native, workspace master and actual Companion source photo",
+      "Computed local SHA256 and checked native/master identity",
+      "Wrote this QA record only"
+    ],
+    "generation_calls": 0,
+    "production_writes": false,
+    "private_API_calls": 0,
+    "source_page_fetch_needed": false
+  }
+}

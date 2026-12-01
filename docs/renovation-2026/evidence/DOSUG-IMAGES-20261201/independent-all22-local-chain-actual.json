@@ -1,0 +1,1113 @@
+{
+  "schema": "INDEPENDENT_ALL22_LOCAL_CHAIN_ACTUAL_V1",
+  "status": "PASS_INDEPENDENT_ALL22_LOCAL_EXACT_CHAIN",
+  "reviewer": "/root/dosug_review7",
+  "completed_at_utc": "2026-12-01T15:57:26.043075+00:00",
+  "frozen_ledger": {
+    "path": "work/dosug-images-20261201/production-mutation-ledger.json",
+    "sha256": "d20f5181a7ef6953c8e878a2e7e4ebcc7dfea4ec942013265349a3ca696d5452"
+  },
+  "actual_calls22_index": {
+    "path": "work/dosug-images-20261201/evidence-draft/actual-calls22.json",
+    "sha256": "8581be794f0222a9e2d45d753cfcbd9051ebb5add6e6baeeb2d04d1f4242b4d1"
+  },
+  "actual_UI18_literal_five_values": {
+    "path": "work/dosug-images-20261201/owner-ui-terminal-actual18.json",
+    "sha256": "18127dc157f63cf5f6f30a3b36d47b0e89d10698d5a78c35bdd62e52b8030d30"
+  },
+  "summary": {
+    "actual_receipts": 22,
+    "ledger_generation_attempts": 22,
+    "finite_GO_documents": 5,
+    "exclusive_GO_rows_authorized_one_call": 22,
+    "unique_group_versions": 22,
+    "unique_tool_native_paths": 22,
+    "unique_tool_native_SHA256": 22,
+    "selected_final_calls": 17,
+    "unselected_earlier_calls": 5,
+    "actual_dispatched_inputs_SHA_checked": 67,
+    "actual_real_photo_inputs_SHA_checked": 28,
+    "every_call_has_actual_real_photo": true,
+    "exact_args_preseals_GO_inputs_verified_all22": true,
+    "native_tool_original_workspace_SHA_and_bytes_equal_all22": true,
+    "PNG1536x1024_opaque_no_EXIF_XMP_all22": true,
+    "actual_UI_rows_and_ledger_bindings": 18,
+    "actual_UI_values_per_row": 5,
+    "unaccounted_inventoried_artifacts": 0,
+    "failures": []
+  },
+  "unselected_earlier_versions": [
+    "DOS-24-SEDAN-DACHA-source-r1",
+    "DOS-3102-DACHA-source-r1",
+    "DOS-426-DACHA-source-r1",
+    "DOS-427-DACHA-source-r1",
+    "DOS-MAZ509A-source-r1"
+  ],
+  "call_checks": [
+    {
+      "group_id": "DOS-2102-DACHA",
+      "version": "source-r1",
+      "status": "PASS_EXACT_LOCAL_CHAIN",
+      "selected_final": true,
+      "actual_single_call_authorized": true,
+      "receipt": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-2102-DACHA-source-r1.json",
+        "sha256": "ca4f950f5ba06d656abe0490534dd162e00590c283c233537af1d85a5f3a4074"
+      },
+      "ROOT_GO": {
+        "path": "work/dosug-images-20261201/root-GO-nine-trains-source-r1.json",
+        "sha256": "ff8ba9d75f62330e8652cc3c9bc9fc0c311f9e3bd64db5cfb8c990e935221d4b"
+      },
+      "precall_seal": {
+        "path": "work/dosug-images-20261201/generation/sealed/DOS-2102-DACHA-source-r1.json",
+        "sha256": "87517c8c45f2f8a7fc8ef31ef884c3ee5b813d65d2fadbe4a149973f710b9094"
+      },
+      "exact_arguments": {
+        "path": "work/dosug-images-20261201/train9-proposals/DOS-2102-DACHA-source-r1.arguments.json",
+        "sha256": "e360fc1ba24dddb631c7e4064e777d67ce5d2220d0ad0dd742cbb772dea98d33"
+      },
+      "dispatched_inputs_SHA_checked": 3,
+      "actual_real_photos_SHA_checked": 1,
+      "native": {
+        "path": "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-ad2a7c02-6eb2-4bca-89c9-c3dd31351d68.png",
+        "sha256": "1c18277c7ed466cfbcc4145365cb18d3f664011d714cadf89639aba90b896d68"
+      },
+      "workspace_master": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-2102-DACHA-source-r1.png",
+        "sha256": "1c18277c7ed466cfbcc4145365cb18d3f664011d714cadf89639aba90b896d68"
+      },
+      "native_master_bytes_equal": true,
+      "PNG1536x1024_opaque_no_EXIF_XMP": true
+    },
+    {
+      "group_id": "DOS-2105-DACHA",
+      "version": "source-r1",
+      "status": "PASS_EXACT_LOCAL_CHAIN",
+      "selected_final": true,
+      "actual_single_call_authorized": true,
+      "receipt": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-2105-DACHA-source-r1.json",
+        "sha256": "85a087cf67b550e0f06ca24fb514efe0f941b1881a1fdbccd6bc4f5540a00fae"
+      },
+      "ROOT_GO": {
+        "path": "work/dosug-images-20261201/root-GO-nine-trains-source-r1.json",
+        "sha256": "ff8ba9d75f62330e8652cc3c9bc9fc0c311f9e3bd64db5cfb8c990e935221d4b"
+      },
+      "precall_seal": {
+        "path": "work/dosug-images-20261201/generation/sealed/DOS-2105-DACHA-source-r1.json",
+        "sha256": "2de220389e39322bbdbfb0b89a94996098778f607025f1124759f4037b82e5c1"
+      },
+      "exact_arguments": {
+        "path": "work/dosug-images-20261201/train9-proposals/DOS-2105-DACHA-source-r1.arguments.json",
+        "sha256": "78e846ecf34658d94ba57312e56cd33fe3449a300f87d549956af3273a35de4c"
+      },
+      "dispatched_inputs_SHA_checked": 3,
+      "actual_real_photos_SHA_checked": 1,
+      "native": {
+        "path": "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-55bf7a1f-0565-41e6-9d5c-8202990a8eec.png",
+        "sha256": "dcf888d303da2644c761ffa0dde7e714046310f20d67d20d84129246fd524c23"
+      },
+      "workspace_master": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-2105-DACHA-source-r1.png",
+        "sha256": "dcf888d303da2644c761ffa0dde7e714046310f20d67d20d84129246fd524c23"
+      },
+      "native_master_bytes_equal": true,
+      "PNG1536x1024_opaque_no_EXIF_XMP": true
+    },
+    {
+      "group_id": "DOS-2108-DACHA",
+      "version": "source-r1",
+      "status": "PASS_EXACT_LOCAL_CHAIN",
+      "selected_final": true,
+      "actual_single_call_authorized": true,
+      "receipt": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-2108-DACHA-source-r1.json",
+        "sha256": "5c51a03ccb1785072aa267f265cd16b2db560f147b95bfb1a71a0b387b8c50db"
+      },
+      "ROOT_GO": {
+        "path": "work/dosug-images-20261201/root-GO-nine-trains-source-r1.json",
+        "sha256": "ff8ba9d75f62330e8652cc3c9bc9fc0c311f9e3bd64db5cfb8c990e935221d4b"
+      },
+      "precall_seal": {
+        "path": "work/dosug-images-20261201/generation/sealed/DOS-2108-DACHA-source-r1.json",
+        "sha256": "f30646eaeb41cd3c6b303a507de88887dca90f4e337cf81826a1a3364913c7fe"
+      },
+      "exact_arguments": {
+        "path": "work/dosug-images-20261201/train9-proposals/DOS-2108-DACHA-source-r1.arguments.json",
+        "sha256": "7ae7b9637263df5b8d32bcb47b71dce3b47d7824c6d034fe86ad9fc345edcf2a"
+      },
+      "dispatched_inputs_SHA_checked": 3,
+      "actual_real_photos_SHA_checked": 1,
+      "native": {
+        "path": "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-4e6f8477-85a7-448e-8856-3b39dd3e137f.png",
+        "sha256": "45043e70d36816ce0eea6925b148932ce710533ad7dc0b5b27637eba83cf14d8"
+      },
+      "workspace_master": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-2108-DACHA-source-r1.png",
+        "sha256": "45043e70d36816ce0eea6925b148932ce710533ad7dc0b5b27637eba83cf14d8"
+      },
+      "native_master_bytes_equal": true,
+      "PNG1536x1024_opaque_no_EXIF_XMP": true
+    },
+    {
+      "group_id": "DOS-21213",
+      "version": "source-r1",
+      "status": "PASS_EXACT_LOCAL_CHAIN",
+      "selected_final": true,
+      "actual_single_call_authorized": true,
+      "receipt": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-21213-source-r1.json",
+        "sha256": "1e382a7e37eed955616e6fdb2232ae59cb4ae02dec7ea857402cb5f04020bf21"
+      },
+      "ROOT_GO": {
+        "path": "work/dosug-images-20261201/root-GO-seven-nontrains-source-r1.json",
+        "sha256": "4dd1c12fc0472cef3fcdde5ef06838ac1e4c2ab1cd1b61d391e6535e21b1806f"
+      },
+      "precall_seal": {
+        "path": "work/dosug-images-20261201/generation/sealed/DOS-21213-source-r1.json",
+        "sha256": "ef421ca2c12a0bde8ec0a1f5d165954e09c220834196956391fc35ed6a99bd66"
+      },
+      "exact_arguments": {
+        "path": "work/dosug-images-20261201/arguments/DOS-21213-source-r1.json",
+        "sha256": "3d8987d9aca45b97b1fde22d00339f9f4040f9e8f91fb9f63b5d7067cf0aff30"
+      },
+      "dispatched_inputs_SHA_checked": 3,
+      "actual_real_photos_SHA_checked": 1,
+      "native": {
+        "path": "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-2354f0ab-d9c2-4819-90e7-3783516889af.png",
+        "sha256": "6b1d023514206acbaac70b97f4e823e930b4f9bcee8075775e8b0c4752dea5ef"
+      },
+      "workspace_master": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-21213-source-r1.png",
+        "sha256": "6b1d023514206acbaac70b97f4e823e930b4f9bcee8075775e8b0c4752dea5ef"
+      },
+      "native_master_bytes_equal": true,
+      "PNG1536x1024_opaque_no_EXIF_XMP": true
+    },
+    {
+      "group_id": "DOS-2141-DACHA",
+      "version": "source-r1",
+      "status": "PASS_EXACT_LOCAL_CHAIN",
+      "selected_final": true,
+      "actual_single_call_authorized": true,
+      "receipt": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-2141-DACHA-source-r1.json",
+        "sha256": "d8d2ce6e43080d66ef09be023c4e75a5edaac6b91cd742136f2b3ed46a32dc00"
+      },
+      "ROOT_GO": {
+        "path": "work/dosug-images-20261201/root-GO-nine-trains-source-r1.json",
+        "sha256": "ff8ba9d75f62330e8652cc3c9bc9fc0c311f9e3bd64db5cfb8c990e935221d4b"
+      },
+      "precall_seal": {
+        "path": "work/dosug-images-20261201/generation/sealed/DOS-2141-DACHA-source-r1.json",
+        "sha256": "ee251e35d6d9b4239091b5a7f28cbdf5d533c94a691c60ca5812c4d98b27ba0e"
+      },
+      "exact_arguments": {
+        "path": "work/dosug-images-20261201/train9-proposals/DOS-2141-DACHA-source-r1.arguments.json",
+        "sha256": "3d43b81582143e61af137772cbf9c27c1be64132dfac1d038a4cc2a3be4e9dc9"
+      },
+      "dispatched_inputs_SHA_checked": 4,
+      "actual_real_photos_SHA_checked": 2,
+      "native": {
+        "path": "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-51246049-3192-454e-b229-ea1a54562300.png",
+        "sha256": "49896964d8618effd3ee04084d73f65e69d954a88ee8e1526e6178dce9719827"
+      },
+      "workspace_master": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-2141-DACHA-source-r1.png",
+        "sha256": "49896964d8618effd3ee04084d73f65e69d954a88ee8e1526e6178dce9719827"
+      },
+      "native_master_bytes_equal": true,
+      "PNG1536x1024_opaque_no_EXIF_XMP": true
+    },
+    {
+      "group_id": "DOS-2329",
+      "version": "source-r1",
+      "status": "PASS_EXACT_LOCAL_CHAIN",
+      "selected_final": true,
+      "actual_single_call_authorized": true,
+      "receipt": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-2329-source-r1.json",
+        "sha256": "3ec405ef50461ff55050d9298f093492822f8e0e8be1dd7bc76bd2e40a898852"
+      },
+      "ROOT_GO": {
+        "path": "work/dosug-images-20261201/root-GO-seven-nontrains-source-r1.json",
+        "sha256": "4dd1c12fc0472cef3fcdde5ef06838ac1e4c2ab1cd1b61d391e6535e21b1806f"
+      },
+      "precall_seal": {
+        "path": "work/dosug-images-20261201/generation/sealed/DOS-2329-source-r1.json",
+        "sha256": "f653a0d913b3d23806b477b7594a4158c1e3ff601bc0160b0332dfbe201c63ec"
+      },
+      "exact_arguments": {
+        "path": "work/dosug-images-20261201/arguments/DOS-2329-source-r1.json",
+        "sha256": "5fad4746a05ce982207af88c434d64e8a3e6ba5f50398543ce99a68eb9873da4"
+      },
+      "dispatched_inputs_SHA_checked": 3,
+      "actual_real_photos_SHA_checked": 1,
+      "native": {
+        "path": "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-3574caeb-2e42-46fd-b4fa-47eb0295db57.png",
+        "sha256": "dac63e9b469ecbbb21d0388319e865107b50a98f5fc8aa7fd3b3b61cff41cf55"
+      },
+      "workspace_master": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-2329-source-r1.png",
+        "sha256": "dac63e9b469ecbbb21d0388319e865107b50a98f5fc8aa7fd3b3b61cff41cf55"
+      },
+      "native_master_bytes_equal": true,
+      "PNG1536x1024_opaque_no_EXIF_XMP": true
+    },
+    {
+      "group_id": "DOS-24-ESTATE-DACHA",
+      "version": "source-r1",
+      "status": "PASS_EXACT_LOCAL_CHAIN",
+      "selected_final": true,
+      "actual_single_call_authorized": true,
+      "receipt": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-24-ESTATE-DACHA-source-r1.json",
+        "sha256": "21a7a24ee25f2ae3ad4aa639b4d00b5f670e3108a055a8678fe0041185849319"
+      },
+      "ROOT_GO": {
+        "path": "work/dosug-images-20261201/root-GO-nine-trains-source-r1.json",
+        "sha256": "ff8ba9d75f62330e8652cc3c9bc9fc0c311f9e3bd64db5cfb8c990e935221d4b"
+      },
+      "precall_seal": {
+        "path": "work/dosug-images-20261201/generation/sealed/DOS-24-ESTATE-DACHA-source-r1.json",
+        "sha256": "f98eb3918c678fb9132ed25520642506abee58f129286c806301a3ecf59a82c4"
+      },
+      "exact_arguments": {
+        "path": "work/dosug-images-20261201/train9-proposals/DOS-24-ESTATE-DACHA-source-r1.arguments.json",
+        "sha256": "6f76ff452e550576a9e896188b54a4b4eaeb36ff549e6a4dd4401627d21a1b51"
+      },
+      "dispatched_inputs_SHA_checked": 3,
+      "actual_real_photos_SHA_checked": 1,
+      "native": {
+        "path": "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-97c74091-445a-4e19-bb92-9b8a9f9b09a8.png",
+        "sha256": "f23f0a6c9fd3fdb4bef71a0b3d3038f988bd706e6d6112a402e1a97bd88616ff"
+      },
+      "workspace_master": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-24-ESTATE-DACHA-source-r1.png",
+        "sha256": "f23f0a6c9fd3fdb4bef71a0b3d3038f988bd706e6d6112a402e1a97bd88616ff"
+      },
+      "native_master_bytes_equal": true,
+      "PNG1536x1024_opaque_no_EXIF_XMP": true
+    },
+    {
+      "group_id": "DOS-24-SEDAN-DACHA",
+      "version": "source-r1",
+      "status": "PASS_EXACT_LOCAL_CHAIN",
+      "selected_final": false,
+      "actual_single_call_authorized": true,
+      "receipt": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-24-SEDAN-DACHA-source-r1.json",
+        "sha256": "022aeb806a57310cf4e19c6ef301afc302339fa8383c1bf73bff3db7e67bce48"
+      },
+      "ROOT_GO": {
+        "path": "work/dosug-images-20261201/root-GO-nine-trains-source-r1.json",
+        "sha256": "ff8ba9d75f62330e8652cc3c9bc9fc0c311f9e3bd64db5cfb8c990e935221d4b"
+      },
+      "precall_seal": {
+        "path": "work/dosug-images-20261201/generation/sealed/DOS-24-SEDAN-DACHA-source-r1.json",
+        "sha256": "0901f7fda9ef590003bc485233b68ebdd4b8eb9a56014e072c1eb6f2559186ff"
+      },
+      "exact_arguments": {
+        "path": "work/dosug-images-20261201/train9-proposals/DOS-24-SEDAN-DACHA-source-r1.arguments.json",
+        "sha256": "a19980351c21b5e6373da4f7bcffcfc68fcce5b71a29f83355994532d370f55a"
+      },
+      "dispatched_inputs_SHA_checked": 3,
+      "actual_real_photos_SHA_checked": 1,
+      "native": {
+        "path": "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-bc3c93c1-260b-4605-a129-9cfa2c683497.png",
+        "sha256": "5eb9131e8b29f3a8aa9a6c6d9111d5b22a74a803cf18c42828800df515a8c351"
+      },
+      "workspace_master": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-24-SEDAN-DACHA-source-r1.png",
+        "sha256": "5eb9131e8b29f3a8aa9a6c6d9111d5b22a74a803cf18c42828800df515a8c351"
+      },
+      "native_master_bytes_equal": true,
+      "PNG1536x1024_opaque_no_EXIF_XMP": true
+    },
+    {
+      "group_id": "DOS-24-SEDAN-DACHA",
+      "version": "source-r2",
+      "status": "PASS_EXACT_LOCAL_CHAIN",
+      "selected_final": true,
+      "actual_single_call_authorized": true,
+      "receipt": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-24-SEDAN-DACHA-source-r2.json",
+        "sha256": "8197c9a314981ed57c2712c58c41c08486215ed53bffc6ca863d93e6c14a0426"
+      },
+      "ROOT_GO": {
+        "path": "work/dosug-images-20261201/root-GO-four-bounded-source-r2.json",
+        "sha256": "25395ddec772cbb2819b72aa910752f4000e4d0a89b4bcb06e1b6e2dadf1bfbd"
+      },
+      "precall_seal": {
+        "path": "work/dosug-images-20261201/generation/sealed/DOS-24-SEDAN-DACHA-source-r2.json",
+        "sha256": "b63b7d167e9f9878317db579e943f56987267fedf68b4eed48b1988667ea2574"
+      },
+      "exact_arguments": {
+        "path": "work/dosug-images-20261201/arguments/DOS-24-SEDAN-DACHA-source-r2.json",
+        "sha256": "1cbe98632c75fe60ac98742695f81beb0d48afab0853753f6b805c862a54f113"
+      },
+      "dispatched_inputs_SHA_checked": 3,
+      "actual_real_photos_SHA_checked": 2,
+      "native": {
+        "path": "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-bc1e29ad-78ea-47ec-b7db-05640165b613.png",
+        "sha256": "1821dd308911ff91040761d94ae062d019f8da6f907815504227269f148867c6"
+      },
+      "workspace_master": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-24-SEDAN-DACHA-source-r2.png",
+        "sha256": "1821dd308911ff91040761d94ae062d019f8da6f907815504227269f148867c6"
+      },
+      "native_master_bytes_equal": true,
+      "PNG1536x1024_opaque_no_EXIF_XMP": true
+    },
+    {
+      "group_id": "DOS-3102-DACHA",
+      "version": "source-r1",
+      "status": "PASS_EXACT_LOCAL_CHAIN",
+      "selected_final": false,
+      "actual_single_call_authorized": true,
+      "receipt": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-3102-DACHA-source-r1.json",
+        "sha256": "506b848c05000d8136dcc4135319f1fdf8a65db0f9c777bfa26ced7e1897ac0a"
+      },
+      "ROOT_GO": {
+        "path": "work/dosug-images-20261201/root-GO-nine-trains-source-r1.json",
+        "sha256": "ff8ba9d75f62330e8652cc3c9bc9fc0c311f9e3bd64db5cfb8c990e935221d4b"
+      },
+      "precall_seal": {
+        "path": "work/dosug-images-20261201/generation/sealed/DOS-3102-DACHA-source-r1.json",
+        "sha256": "051cb36b16159228a91be47ffab1c49768818bddd2bf2b0114ccb79f64af736b"
+      },
+      "exact_arguments": {
+        "path": "work/dosug-images-20261201/train9-proposals/DOS-3102-DACHA-source-r1.arguments.json",
+        "sha256": "0769a8c98ca8e61383714e2c60d32ea83e1bf778de977ff6aa2478bce16a9e20"
+      },
+      "dispatched_inputs_SHA_checked": 3,
+      "actual_real_photos_SHA_checked": 1,
+      "native": {
+        "path": "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-693a9be1-4e4f-4b7e-802e-113a49af3aaa.png",
+        "sha256": "0702c6ebc126021131263b5faa1a3e86c491aa534a2715d028b35f612a0824c4"
+      },
+      "workspace_master": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-3102-DACHA-source-r1.png",
+        "sha256": "0702c6ebc126021131263b5faa1a3e86c491aa534a2715d028b35f612a0824c4"
+      },
+      "native_master_bytes_equal": true,
+      "PNG1536x1024_opaque_no_EXIF_XMP": true
+    },
+    {
+      "group_id": "DOS-3102-DACHA",
+      "version": "source-r2",
+      "status": "PASS_EXACT_LOCAL_CHAIN",
+      "selected_final": true,
+      "actual_single_call_authorized": true,
+      "receipt": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-3102-DACHA-source-r2.json",
+        "sha256": "333ad86468b2ff33dbdc4ec6055a79b8836912cd875e64920e2a4af87f770d2f"
+      },
+      "ROOT_GO": {
+        "path": "work/dosug-images-20261201/root-GO-four-bounded-source-r2.json",
+        "sha256": "25395ddec772cbb2819b72aa910752f4000e4d0a89b4bcb06e1b6e2dadf1bfbd"
+      },
+      "precall_seal": {
+        "path": "work/dosug-images-20261201/generation/sealed/DOS-3102-DACHA-source-r2.json",
+        "sha256": "40f8799e06b5bab87e5eb727ff5b88d1ed553530d9d16dbd293415315e7d63f0"
+      },
+      "exact_arguments": {
+        "path": "work/dosug-images-20261201/arguments/DOS-3102-DACHA-source-r2.json",
+        "sha256": "8f0ad6c2ad608d67c87f79cad6f51cd5d61a27bfd967597ae47a1908552184a0"
+      },
+      "dispatched_inputs_SHA_checked": 2,
+      "actual_real_photos_SHA_checked": 1,
+      "native": {
+        "path": "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-8abd72db-2175-4ca5-b346-3c9472a84941.png",
+        "sha256": "975a9f2b965209afec9de9ce4c65ef250661700d7ae6eaa9885d80728a934721"
+      },
+      "workspace_master": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-3102-DACHA-source-r2.png",
+        "sha256": "975a9f2b965209afec9de9ce4c65ef250661700d7ae6eaa9885d80728a934721"
+      },
+      "native_master_bytes_equal": true,
+      "PNG1536x1024_opaque_no_EXIF_XMP": true
+    },
+    {
+      "group_id": "DOS-426-DACHA",
+      "version": "source-r1",
+      "status": "PASS_EXACT_LOCAL_CHAIN",
+      "selected_final": false,
+      "actual_single_call_authorized": true,
+      "receipt": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-426-DACHA-source-r1.json",
+        "sha256": "7926990756a7bab184bfcf819959e6524caa88b2c56bd78687cf559b4d959342"
+      },
+      "ROOT_GO": {
+        "path": "work/dosug-images-20261201/root-GO-control426.json",
+        "sha256": "9a9bce84a1e25ec47b0fb645a85d1fc800bee62970b22acd8bee21f1944c3a05"
+      },
+      "precall_seal": {
+        "path": "work/dosug-images-20261201/generation/sealed/DOS-426-DACHA-source-r1.json",
+        "sha256": "17b7056edc947f4e5847d0cda14d7b2afa64a11c1ee7c2a76ec4f9f11721e24c"
+      },
+      "exact_arguments": {
+        "path": "work/dosug-images-20261201/control426.arguments.json",
+        "sha256": "74e7ff0963e98f6ba75313002d2b37c47a91c0f5837c5e94ef2257502a3375e1"
+      },
+      "dispatched_inputs_SHA_checked": 3,
+      "actual_real_photos_SHA_checked": 2,
+      "native": {
+        "path": "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-e920846f-b6c7-46df-ab00-b476e47c8c65.png",
+        "sha256": "7807106754f9fbf14ed4a56b3a70327533041b757ad25ababde3f5e93c0fa94c"
+      },
+      "workspace_master": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r1.png",
+        "sha256": "7807106754f9fbf14ed4a56b3a70327533041b757ad25ababde3f5e93c0fa94c"
+      },
+      "native_master_bytes_equal": true,
+      "PNG1536x1024_opaque_no_EXIF_XMP": true
+    },
+    {
+      "group_id": "DOS-426-DACHA",
+      "version": "source-r2",
+      "status": "PASS_EXACT_LOCAL_CHAIN",
+      "selected_final": true,
+      "actual_single_call_authorized": true,
+      "receipt": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-426-DACHA-source-r2.json",
+        "sha256": "0e8c01d3806154d40f7b50f591e44963d3d99cb7a7388748a013584ad98bf247"
+      },
+      "ROOT_GO": {
+        "path": "work/dosug-images-20261201/root-GO-control426-source-r2.json",
+        "sha256": "31309afec02652ce0cb126f84687d0695442ca67d095846d82474003be3836b7"
+      },
+      "precall_seal": {
+        "path": "work/dosug-images-20261201/generation/sealed/DOS-426-DACHA-source-r2.json",
+        "sha256": "f1c33c3ff3d21c20cd3360648decdbe24ad9639b6301a8445d39d07045bce04a"
+      },
+      "exact_arguments": {
+        "path": "work/dosug-images-20261201/control426-source-r2.arguments.json",
+        "sha256": "daf19c0be1e83e80047a1952e827b622e703887a268a2041402ecf00fd6d3f91"
+      },
+      "dispatched_inputs_SHA_checked": 3,
+      "actual_real_photos_SHA_checked": 2,
+      "native": {
+        "path": "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-928bbecc-783a-4111-b7ad-3a321b955096.png",
+        "sha256": "84d6157b63c1b18c9536b322a8c01c924ea27af85077da979022349e9cf52a69"
+      },
+      "workspace_master": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r2.png",
+        "sha256": "84d6157b63c1b18c9536b322a8c01c924ea27af85077da979022349e9cf52a69"
+      },
+      "native_master_bytes_equal": true,
+      "PNG1536x1024_opaque_no_EXIF_XMP": true
+    },
+    {
+      "group_id": "DOS-427-DACHA",
+      "version": "source-r1",
+      "status": "PASS_EXACT_LOCAL_CHAIN",
+      "selected_final": false,
+      "actual_single_call_authorized": true,
+      "receipt": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-427-DACHA-source-r1.json",
+        "sha256": "d8253dc058fd8d58d0eccf269e03eb7b4cb6c66606ebac8c05690529b96bc20b"
+      },
+      "ROOT_GO": {
+        "path": "work/dosug-images-20261201/root-GO-nine-trains-source-r1.json",
+        "sha256": "ff8ba9d75f62330e8652cc3c9bc9fc0c311f9e3bd64db5cfb8c990e935221d4b"
+      },
+      "precall_seal": {
+        "path": "work/dosug-images-20261201/generation/sealed/DOS-427-DACHA-source-r1.json",
+        "sha256": "c42a4abb391d43657c5c32179c9da0873616a42f15f611f8afe854afab67672e"
+      },
+      "exact_arguments": {
+        "path": "work/dosug-images-20261201/train9-proposals/DOS-427-DACHA-source-r1.arguments.json",
+        "sha256": "9c00e3ce1e7b5d98b6204ba992067749dcb6000bbcf9a3a0b2c72c35604cd243"
+      },
+      "dispatched_inputs_SHA_checked": 3,
+      "actual_real_photos_SHA_checked": 1,
+      "native": {
+        "path": "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-7f48903c-a114-4bf1-b8db-28759c261293.png",
+        "sha256": "3cd08a124bb061b879294b01b5b3e0fb33946a22484ca47d9fa3597397744db4"
+      },
+      "workspace_master": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-427-DACHA-source-r1.png",
+        "sha256": "3cd08a124bb061b879294b01b5b3e0fb33946a22484ca47d9fa3597397744db4"
+      },
+      "native_master_bytes_equal": true,
+      "PNG1536x1024_opaque_no_EXIF_XMP": true
+    },
+    {
+      "group_id": "DOS-427-DACHA",
+      "version": "source-r2",
+      "status": "PASS_EXACT_LOCAL_CHAIN",
+      "selected_final": true,
+      "actual_single_call_authorized": true,
+      "receipt": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-427-DACHA-source-r2.json",
+        "sha256": "f03a9ae75ebae803bb348c4f95a9ba503e5e5f9d55745aced986a025d2c1028a"
+      },
+      "ROOT_GO": {
+        "path": "work/dosug-images-20261201/root-GO-four-bounded-source-r2.json",
+        "sha256": "25395ddec772cbb2819b72aa910752f4000e4d0a89b4bcb06e1b6e2dadf1bfbd"
+      },
+      "precall_seal": {
+        "path": "work/dosug-images-20261201/generation/sealed/DOS-427-DACHA-source-r2.json",
+        "sha256": "e20122d0abf950bba423509ec788f4c9a236cf84beb53c3636017496345102c5"
+      },
+      "exact_arguments": {
+        "path": "work/dosug-images-20261201/arguments/DOS-427-DACHA-source-r2.json",
+        "sha256": "8d5a96689d0db91d0b533e254255e56170be0838fcb0f0e40174ef38a71b3461"
+      },
+      "dispatched_inputs_SHA_checked": 3,
+      "actual_real_photos_SHA_checked": 1,
+      "native": {
+        "path": "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-05172ee2-0e21-47a6-9256-3b0342094eb9.png",
+        "sha256": "b0325f8aa0688c0a6cd8ff04dee66e4edf2e0842b5ea930cabb1bac20733466e"
+      },
+      "workspace_master": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-427-DACHA-source-r2.png",
+        "sha256": "b0325f8aa0688c0a6cd8ff04dee66e4edf2e0842b5ea930cabb1bac20733466e"
+      },
+      "native_master_bytes_equal": true,
+      "PNG1536x1024_opaque_no_EXIF_XMP": true
+    },
+    {
+      "group_id": "DOS-BIZON-FLAT",
+      "version": "source-r1",
+      "status": "PASS_EXACT_LOCAL_CHAIN",
+      "selected_final": true,
+      "actual_single_call_authorized": true,
+      "receipt": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-BIZON-FLAT-source-r1.json",
+        "sha256": "6f08698975c97a1179ce0915a7b9e9e1e1220fecca2cc603a271522d1c12ed8b"
+      },
+      "ROOT_GO": {
+        "path": "work/dosug-images-20261201/root-GO-seven-nontrains-source-r1.json",
+        "sha256": "4dd1c12fc0472cef3fcdde5ef06838ac1e4c2ab1cd1b61d391e6535e21b1806f"
+      },
+      "precall_seal": {
+        "path": "work/dosug-images-20261201/generation/sealed/DOS-BIZON-FLAT-source-r1.json",
+        "sha256": "8a3e92467a5746ddba8bf35c9af38fdd4715ef4367111d849f47084ed2895dbf"
+      },
+      "exact_arguments": {
+        "path": "work/dosug-images-20261201/arguments/DOS-BIZON-FLAT-source-r1.json",
+        "sha256": "eca9ed358958080282579c566b29f58960edb151c54325e65612630a6a034a14"
+      },
+      "dispatched_inputs_SHA_checked": 3,
+      "actual_real_photos_SHA_checked": 1,
+      "native": {
+        "path": "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-f932dbe0-5412-400c-84e4-929be19cf26e.png",
+        "sha256": "c63f5c617a9592e1577a55552d6e4ccf62ed026c413569d622844fe243356b3d"
+      },
+      "workspace_master": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-BIZON-FLAT-source-r1.png",
+        "sha256": "c63f5c617a9592e1577a55552d6e4ccf62ed026c413569d622844fe243356b3d"
+      },
+      "native_master_bytes_equal": true,
+      "PNG1536x1024_opaque_no_EXIF_XMP": true
+    },
+    {
+      "group_id": "DOS-BIZON",
+      "version": "source-r1",
+      "status": "PASS_EXACT_LOCAL_CHAIN",
+      "selected_final": true,
+      "actual_single_call_authorized": true,
+      "receipt": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-BIZON-source-r1.json",
+        "sha256": "b48bab593bf84064c666761ae6e83afb6e2452796b1e57070480199b9ff24aa6"
+      },
+      "ROOT_GO": {
+        "path": "work/dosug-images-20261201/root-GO-seven-nontrains-source-r1.json",
+        "sha256": "4dd1c12fc0472cef3fcdde5ef06838ac1e4c2ab1cd1b61d391e6535e21b1806f"
+      },
+      "precall_seal": {
+        "path": "work/dosug-images-20261201/generation/sealed/DOS-BIZON-source-r1.json",
+        "sha256": "a28022efc34ef21065097c177da82b2bf5db50fed41d55ba173b36aff3775268"
+      },
+      "exact_arguments": {
+        "path": "work/dosug-images-20261201/arguments/DOS-BIZON-source-r1.json",
+        "sha256": "643db4df30bde9713d220fdf7783461d833fdb5e550565a1be0aaae95df5e9ec"
+      },
+      "dispatched_inputs_SHA_checked": 3,
+      "actual_real_photos_SHA_checked": 1,
+      "native": {
+        "path": "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-52107613-b302-4909-8535-624f6b19f451.png",
+        "sha256": "c5972c6500631592fe25f0a7c69f7da56fe2b6134a94003f0562af6a10c4e184"
+      },
+      "workspace_master": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-BIZON-source-r1.png",
+        "sha256": "c5972c6500631592fe25f0a7c69f7da56fe2b6134a94003f0562af6a10c4e184"
+      },
+      "native_master_bytes_equal": true,
+      "PNG1536x1024_opaque_no_EXIF_XMP": true
+    },
+    {
+      "group_id": "DOS-CABRIO-FILM",
+      "version": "source-r1",
+      "status": "PASS_EXACT_LOCAL_CHAIN",
+      "selected_final": true,
+      "actual_single_call_authorized": true,
+      "receipt": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-CABRIO-FILM-source-r1.json",
+        "sha256": "6a5a5ce4aa4000a7d86bf82f9f3e52529e771637fbd9a5e594143fd65e8a13ec"
+      },
+      "ROOT_GO": {
+        "path": "work/dosug-images-20261201/root-GO-seven-nontrains-source-r1.json",
+        "sha256": "4dd1c12fc0472cef3fcdde5ef06838ac1e4c2ab1cd1b61d391e6535e21b1806f"
+      },
+      "precall_seal": {
+        "path": "work/dosug-images-20261201/generation/sealed/DOS-CABRIO-FILM-source-r1.json",
+        "sha256": "98436a387f0b2a6992ab21b65d5c103bb76732096b6b7dab489d67a486726f5b"
+      },
+      "exact_arguments": {
+        "path": "work/dosug-images-20261201/arguments/DOS-CABRIO-FILM-source-r1.json",
+        "sha256": "a7ecb4a44316bdc134a59fc6981b423d9765f04dfca7c21b09e0c4918f44c0ec"
+      },
+      "dispatched_inputs_SHA_checked": 3,
+      "actual_real_photos_SHA_checked": 1,
+      "native": {
+        "path": "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-3924f6b5-7efe-41e9-84d8-e023062940da.png",
+        "sha256": "995a9adb47ced4227b70c466d78ddb3303e06fa66c57a9dcd4fefdbe411e0988"
+      },
+      "workspace_master": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-CABRIO-FILM-source-r1.png",
+        "sha256": "995a9adb47ced4227b70c466d78ddb3303e06fa66c57a9dcd4fefdbe411e0988"
+      },
+      "native_master_bytes_equal": true,
+      "PNG1536x1024_opaque_no_EXIF_XMP": true
+    },
+    {
+      "group_id": "DOS-CABRIO",
+      "version": "source-r1",
+      "status": "PASS_EXACT_LOCAL_CHAIN",
+      "selected_final": true,
+      "actual_single_call_authorized": true,
+      "receipt": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-CABRIO-source-r1.json",
+        "sha256": "c43ad5300f2c528ad3d354597b1b92700a59312615e981584d27ec561076cff5"
+      },
+      "ROOT_GO": {
+        "path": "work/dosug-images-20261201/root-GO-seven-nontrains-source-r1.json",
+        "sha256": "4dd1c12fc0472cef3fcdde5ef06838ac1e4c2ab1cd1b61d391e6535e21b1806f"
+      },
+      "precall_seal": {
+        "path": "work/dosug-images-20261201/generation/sealed/DOS-CABRIO-source-r1.json",
+        "sha256": "b45f0e044414117a542465e9519444c86b3203718d6c3974fbd358025bc12add"
+      },
+      "exact_arguments": {
+        "path": "work/dosug-images-20261201/arguments/DOS-CABRIO-source-r1.json",
+        "sha256": "f9ec2df690f32d9941db6173dabc3d908757113f1087c8f2dce98062ccf7efe8"
+      },
+      "dispatched_inputs_SHA_checked": 3,
+      "actual_real_photos_SHA_checked": 1,
+      "native": {
+        "path": "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-dd9bfbcf-fc18-4ea0-94b0-392b00f281ff.png",
+        "sha256": "3e99361ded134a6a542f95a9483eb800980ad651e1f20aae34dff8a755428866"
+      },
+      "workspace_master": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-CABRIO-source-r1.png",
+        "sha256": "3e99361ded134a6a542f95a9483eb800980ad651e1f20aae34dff8a755428866"
+      },
+      "native_master_bytes_equal": true,
+      "PNG1536x1024_opaque_no_EXIF_XMP": true
+    },
+    {
+      "group_id": "DOS-IZH-DACHA",
+      "version": "source-r1",
+      "status": "PASS_EXACT_LOCAL_CHAIN",
+      "selected_final": true,
+      "actual_single_call_authorized": true,
+      "receipt": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-IZH-DACHA-source-r1.json",
+        "sha256": "467c549ffff98fe251abdd0365340dec75f09de854b4d9fa3da8ba112cd58628"
+      },
+      "ROOT_GO": {
+        "path": "work/dosug-images-20261201/root-GO-nine-trains-source-r1.json",
+        "sha256": "ff8ba9d75f62330e8652cc3c9bc9fc0c311f9e3bd64db5cfb8c990e935221d4b"
+      },
+      "precall_seal": {
+        "path": "work/dosug-images-20261201/generation/sealed/DOS-IZH-DACHA-source-r1.json",
+        "sha256": "3646c8725e16515893e516564317a1e6ee1ad1f32a0262232bbe113b816175d8"
+      },
+      "exact_arguments": {
+        "path": "work/dosug-images-20261201/train9-proposals/DOS-IZH-DACHA-source-r1.arguments.json",
+        "sha256": "7d8ce276b2df6353d57cf699bcd8723f46d59181571e054ac469b9593cd8f855"
+      },
+      "dispatched_inputs_SHA_checked": 3,
+      "actual_real_photos_SHA_checked": 1,
+      "native": {
+        "path": "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-e74e2047-5937-421a-bdc1-1a777d93d685.png",
+        "sha256": "f815844983c5f178e42bbe940b464c4baf58187da59de3ba268767bfface9939"
+      },
+      "workspace_master": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-IZH-DACHA-source-r1.png",
+        "sha256": "f815844983c5f178e42bbe940b464c4baf58187da59de3ba268767bfface9939"
+      },
+      "native_master_bytes_equal": true,
+      "PNG1536x1024_opaque_no_EXIF_XMP": true
+    },
+    {
+      "group_id": "DOS-MAZ509A",
+      "version": "source-r1",
+      "status": "PASS_EXACT_LOCAL_CHAIN",
+      "selected_final": false,
+      "actual_single_call_authorized": true,
+      "receipt": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-MAZ509A-source-r1.json",
+        "sha256": "d5073acf6432d3f326bf14675f9626fb7b07ec6e038db1b3674ad551111727a9"
+      },
+      "ROOT_GO": {
+        "path": "work/dosug-images-20261201/root-GO-seven-nontrains-source-r1.json",
+        "sha256": "4dd1c12fc0472cef3fcdde5ef06838ac1e4c2ab1cd1b61d391e6535e21b1806f"
+      },
+      "precall_seal": {
+        "path": "work/dosug-images-20261201/generation/sealed/DOS-MAZ509A-source-r1.json",
+        "sha256": "1cb0363693cb9c6c055c442e0cd209b5be4ee7eedc054b7730a0575a169cbb55"
+      },
+      "exact_arguments": {
+        "path": "work/dosug-images-20261201/arguments/DOS-MAZ509A-source-r1.json",
+        "sha256": "64537aea4a370a7ea9b18c4750bc3b7bba0b52016af709c898d42d9d2d08355d"
+      },
+      "dispatched_inputs_SHA_checked": 4,
+      "actual_real_photos_SHA_checked": 2,
+      "native": {
+        "path": "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-398f0559-5648-4987-aa82-8e33bc4498de.png",
+        "sha256": "d60ec41ed87451264fc14e12f9c7de6304e7d077c50004d08fd9ff4ee862c110"
+      },
+      "workspace_master": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-MAZ509A-source-r1.png",
+        "sha256": "d60ec41ed87451264fc14e12f9c7de6304e7d077c50004d08fd9ff4ee862c110"
+      },
+      "native_master_bytes_equal": true,
+      "PNG1536x1024_opaque_no_EXIF_XMP": true
+    },
+    {
+      "group_id": "DOS-MAZ509A",
+      "version": "source-r2",
+      "status": "PASS_EXACT_LOCAL_CHAIN",
+      "selected_final": true,
+      "actual_single_call_authorized": true,
+      "receipt": {
+        "path": "work/dosug-images-20261201/generation/receipts/DOS-MAZ509A-source-r2.json",
+        "sha256": "7728c271ae95ed647f9cea7a5eaeddb8904110c4cbe28537b96eab93d2437aeb"
+      },
+      "ROOT_GO": {
+        "path": "work/dosug-images-20261201/root-GO-four-bounded-source-r2.json",
+        "sha256": "25395ddec772cbb2819b72aa910752f4000e4d0a89b4bcb06e1b6e2dadf1bfbd"
+      },
+      "precall_seal": {
+        "path": "work/dosug-images-20261201/generation/sealed/DOS-MAZ509A-source-r2.json",
+        "sha256": "bf1e1a38c64df1749cb46314f87d07d7c4f63b95f7a54cc378d60bf1503e29c6"
+      },
+      "exact_arguments": {
+        "path": "work/dosug-images-20261201/arguments/DOS-MAZ509A-source-r2.json",
+        "sha256": "8a9066772066e32440f3963061886329411e29227bb6d09f3a1c8d2007027571"
+      },
+      "dispatched_inputs_SHA_checked": 3,
+      "actual_real_photos_SHA_checked": 2,
+      "native": {
+        "path": "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-a9fffe9d-712a-4218-9894-5b91381fa7af.png",
+        "sha256": "ad1c85ad6ec5de492cae773987ee35bda699779ceb629d9d61bd38e0b25004d3"
+      },
+      "workspace_master": {
+        "path": "work/dosug-images-20261201/generation/masters/DOS-MAZ509A-source-r2.png",
+        "sha256": "ad1c85ad6ec5de492cae773987ee35bda699779ceb629d9d61bd38e0b25004d3"
+      },
+      "native_master_bytes_equal": true,
+      "PNG1536x1024_opaque_no_EXIF_XMP": true
+    }
+  ],
+  "artifact_inventory": {
+    "receipts": [
+      "work/dosug-images-20261201/generation/receipts/DOS-2102-DACHA-source-r1.json",
+      "work/dosug-images-20261201/generation/receipts/DOS-2105-DACHA-source-r1.json",
+      "work/dosug-images-20261201/generation/receipts/DOS-2108-DACHA-source-r1.json",
+      "work/dosug-images-20261201/generation/receipts/DOS-21213-source-r1.json",
+      "work/dosug-images-20261201/generation/receipts/DOS-2141-DACHA-source-r1.json",
+      "work/dosug-images-20261201/generation/receipts/DOS-2329-source-r1.json",
+      "work/dosug-images-20261201/generation/receipts/DOS-24-ESTATE-DACHA-source-r1.json",
+      "work/dosug-images-20261201/generation/receipts/DOS-24-SEDAN-DACHA-source-r1.json",
+      "work/dosug-images-20261201/generation/receipts/DOS-24-SEDAN-DACHA-source-r2.json",
+      "work/dosug-images-20261201/generation/receipts/DOS-3102-DACHA-source-r1.json",
+      "work/dosug-images-20261201/generation/receipts/DOS-3102-DACHA-source-r2.json",
+      "work/dosug-images-20261201/generation/receipts/DOS-426-DACHA-source-r1.json",
+      "work/dosug-images-20261201/generation/receipts/DOS-426-DACHA-source-r2.json",
+      "work/dosug-images-20261201/generation/receipts/DOS-427-DACHA-source-r1.json",
+      "work/dosug-images-20261201/generation/receipts/DOS-427-DACHA-source-r2.json",
+      "work/dosug-images-20261201/generation/receipts/DOS-BIZON-FLAT-source-r1.json",
+      "work/dosug-images-20261201/generation/receipts/DOS-BIZON-source-r1.json",
+      "work/dosug-images-20261201/generation/receipts/DOS-CABRIO-FILM-source-r1.json",
+      "work/dosug-images-20261201/generation/receipts/DOS-CABRIO-source-r1.json",
+      "work/dosug-images-20261201/generation/receipts/DOS-IZH-DACHA-source-r1.json",
+      "work/dosug-images-20261201/generation/receipts/DOS-MAZ509A-source-r1.json",
+      "work/dosug-images-20261201/generation/receipts/DOS-MAZ509A-source-r2.json"
+    ],
+    "seals": [
+      "work/dosug-images-20261201/generation/sealed/DOS-2102-DACHA-source-r1.json",
+      "work/dosug-images-20261201/generation/sealed/DOS-2105-DACHA-source-r1.json",
+      "work/dosug-images-20261201/generation/sealed/DOS-2108-DACHA-source-r1.json",
+      "work/dosug-images-20261201/generation/sealed/DOS-21213-source-r1.json",
+      "work/dosug-images-20261201/generation/sealed/DOS-2141-DACHA-source-r1.json",
+      "work/dosug-images-20261201/generation/sealed/DOS-2329-source-r1.json",
+      "work/dosug-images-20261201/generation/sealed/DOS-24-ESTATE-DACHA-source-r1.json",
+      "work/dosug-images-20261201/generation/sealed/DOS-24-SEDAN-DACHA-source-r1.json",
+      "work/dosug-images-20261201/generation/sealed/DOS-24-SEDAN-DACHA-source-r2.json",
+      "work/dosug-images-20261201/generation/sealed/DOS-3102-DACHA-source-r1.json",
+      "work/dosug-images-20261201/generation/sealed/DOS-3102-DACHA-source-r2.json",
+      "work/dosug-images-20261201/generation/sealed/DOS-426-DACHA-source-r1.json",
+      "work/dosug-images-20261201/generation/sealed/DOS-426-DACHA-source-r2.json",
+      "work/dosug-images-20261201/generation/sealed/DOS-427-DACHA-source-r1.json",
+      "work/dosug-images-20261201/generation/sealed/DOS-427-DACHA-source-r2.json",
+      "work/dosug-images-20261201/generation/sealed/DOS-BIZON-FLAT-source-r1.json",
+      "work/dosug-images-20261201/generation/sealed/DOS-BIZON-source-r1.json",
+      "work/dosug-images-20261201/generation/sealed/DOS-CABRIO-FILM-source-r1.json",
+      "work/dosug-images-20261201/generation/sealed/DOS-CABRIO-source-r1.json",
+      "work/dosug-images-20261201/generation/sealed/DOS-IZH-DACHA-source-r1.json",
+      "work/dosug-images-20261201/generation/sealed/DOS-MAZ509A-source-r1.json",
+      "work/dosug-images-20261201/generation/sealed/DOS-MAZ509A-source-r2.json"
+    ],
+    "masters": [
+      "work/dosug-images-20261201/generation/masters/DOS-2102-DACHA-source-r1.png",
+      "work/dosug-images-20261201/generation/masters/DOS-2105-DACHA-source-r1.png",
+      "work/dosug-images-20261201/generation/masters/DOS-2108-DACHA-source-r1.png",
+      "work/dosug-images-20261201/generation/masters/DOS-21213-source-r1.png",
+      "work/dosug-images-20261201/generation/masters/DOS-2141-DACHA-source-r1.png",
+      "work/dosug-images-20261201/generation/masters/DOS-2329-source-r1.png",
+      "work/dosug-images-20261201/generation/masters/DOS-24-ESTATE-DACHA-source-r1.png",
+      "work/dosug-images-20261201/generation/masters/DOS-24-SEDAN-DACHA-source-r1.png",
+      "work/dosug-images-20261201/generation/masters/DOS-24-SEDAN-DACHA-source-r2.png",
+      "work/dosug-images-20261201/generation/masters/DOS-3102-DACHA-source-r1.png",
+      "work/dosug-images-20261201/generation/masters/DOS-3102-DACHA-source-r2.png",
+      "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r1.png",
+      "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r2.png",
+      "work/dosug-images-20261201/generation/masters/DOS-427-DACHA-source-r1.png",
+      "work/dosug-images-20261201/generation/masters/DOS-427-DACHA-source-r2.png",
+      "work/dosug-images-20261201/generation/masters/DOS-BIZON-FLAT-source-r1.png",
+      "work/dosug-images-20261201/generation/masters/DOS-BIZON-source-r1.png",
+      "work/dosug-images-20261201/generation/masters/DOS-CABRIO-FILM-source-r1.png",
+      "work/dosug-images-20261201/generation/masters/DOS-CABRIO-source-r1.png",
+      "work/dosug-images-20261201/generation/masters/DOS-IZH-DACHA-source-r1.png",
+      "work/dosug-images-20261201/generation/masters/DOS-MAZ509A-source-r1.png",
+      "work/dosug-images-20261201/generation/masters/DOS-MAZ509A-source-r2.png"
+    ],
+    "GO_documents": [
+      "work/dosug-images-20261201/root-GO-control426-source-r2.json",
+      "work/dosug-images-20261201/root-GO-control426.json",
+      "work/dosug-images-20261201/root-GO-four-bounded-source-r2.json",
+      "work/dosug-images-20261201/root-GO-nine-trains-source-r1.json",
+      "work/dosug-images-20261201/root-GO-seven-nontrains-source-r1.json"
+    ],
+    "exact_tool_native_directory_PNGs": {
+      "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540": [
+        "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-2354f0ab-d9c2-4819-90e7-3783516889af.png",
+        "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-3574caeb-2e42-46fd-b4fa-47eb0295db57.png",
+        "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-3924f6b5-7efe-41e9-84d8-e023062940da.png",
+        "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-398f0559-5648-4987-aa82-8e33bc4498de.png",
+        "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-52107613-b302-4909-8535-624f6b19f451.png",
+        "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-a9fffe9d-712a-4218-9894-5b91381fa7af.png",
+        "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-dd9bfbcf-fc18-4ea0-94b0-392b00f281ff.png",
+        "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-f932dbe0-5412-400c-84e4-929be19cf26e.png"
+      ],
+      "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1": [
+        "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-05172ee2-0e21-47a6-9256-3b0342094eb9.png",
+        "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-4e6f8477-85a7-448e-8856-3b39dd3e137f.png",
+        "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-51246049-3192-454e-b229-ea1a54562300.png",
+        "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-55bf7a1f-0565-41e6-9d5c-8202990a8eec.png",
+        "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-693a9be1-4e4f-4b7e-802e-113a49af3aaa.png",
+        "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-7f48903c-a114-4bf1-b8db-28759c261293.png",
+        "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-8abd72db-2175-4ca5-b346-3c9472a84941.png",
+        "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-928bbecc-783a-4111-b7ad-3a321b955096.png",
+        "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-97c74091-445a-4e19-bb92-9b8a9f9b09a8.png",
+        "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-ad2a7c02-6eb2-4bca-89c9-c3dd31351d68.png",
+        "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-bc1e29ad-78ea-47ec-b7db-05640165b613.png",
+        "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-bc3c93c1-260b-4605-a129-9cfa2c683497.png",
+        "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-e74e2047-5937-421a-bdc1-1a777d93d685.png",
+        "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-e920846f-b6c7-46df-ab00-b476e47c8c65.png"
+      ]
+    },
+    "unaccounted_artifacts": []
+  },
+  "input_pins": {
+    "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-2354f0ab-d9c2-4819-90e7-3783516889af.png": "6b1d023514206acbaac70b97f4e823e930b4f9bcee8075775e8b0c4752dea5ef",
+    "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-3574caeb-2e42-46fd-b4fa-47eb0295db57.png": "dac63e9b469ecbbb21d0388319e865107b50a98f5fc8aa7fd3b3b61cff41cf55",
+    "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-3924f6b5-7efe-41e9-84d8-e023062940da.png": "995a9adb47ced4227b70c466d78ddb3303e06fa66c57a9dcd4fefdbe411e0988",
+    "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-398f0559-5648-4987-aa82-8e33bc4498de.png": "d60ec41ed87451264fc14e12f9c7de6304e7d077c50004d08fd9ff4ee862c110",
+    "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-52107613-b302-4909-8535-624f6b19f451.png": "c5972c6500631592fe25f0a7c69f7da56fe2b6134a94003f0562af6a10c4e184",
+    "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-a9fffe9d-712a-4218-9894-5b91381fa7af.png": "ad1c85ad6ec5de492cae773987ee35bda699779ceb629d9d61bd38e0b25004d3",
+    "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-dd9bfbcf-fc18-4ea0-94b0-392b00f281ff.png": "3e99361ded134a6a542f95a9483eb800980ad651e1f20aae34dff8a755428866",
+    "${USER_HOME}/.codex/generated_images/01a23216-375d-7c20-859e-0f3e67aec540/exec-f932dbe0-5412-400c-84e4-929be19cf26e.png": "c63f5c617a9592e1577a55552d6e4ccf62ed026c413569d622844fe243356b3d",
+    "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-05172ee2-0e21-47a6-9256-3b0342094eb9.png": "b0325f8aa0688c0a6cd8ff04dee66e4edf2e0842b5ea930cabb1bac20733466e",
+    "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-4e6f8477-85a7-448e-8856-3b39dd3e137f.png": "45043e70d36816ce0eea6925b148932ce710533ad7dc0b5b27637eba83cf14d8",
+    "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-51246049-3192-454e-b229-ea1a54562300.png": "49896964d8618effd3ee04084d73f65e69d954a88ee8e1526e6178dce9719827",
+    "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-55bf7a1f-0565-41e6-9d5c-8202990a8eec.png": "dcf888d303da2644c761ffa0dde7e714046310f20d67d20d84129246fd524c23",
+    "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-693a9be1-4e4f-4b7e-802e-113a49af3aaa.png": "0702c6ebc126021131263b5faa1a3e86c491aa534a2715d028b35f612a0824c4",
+    "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-7f48903c-a114-4bf1-b8db-28759c261293.png": "3cd08a124bb061b879294b01b5b3e0fb33946a22484ca47d9fa3597397744db4",
+    "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-8abd72db-2175-4ca5-b346-3c9472a84941.png": "975a9f2b965209afec9de9ce4c65ef250661700d7ae6eaa9885d80728a934721",
+    "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-928bbecc-783a-4111-b7ad-3a321b955096.png": "84d6157b63c1b18c9536b322a8c01c924ea27af85077da979022349e9cf52a69",
+    "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-97c74091-445a-4e19-bb92-9b8a9f9b09a8.png": "f23f0a6c9fd3fdb4bef71a0b3d3038f988bd706e6d6112a402e1a97bd88616ff",
+    "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-ad2a7c02-6eb2-4bca-89c9-c3dd31351d68.png": "1c18277c7ed466cfbcc4145365cb18d3f664011d714cadf89639aba90b896d68",
+    "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-bc1e29ad-78ea-47ec-b7db-05640165b613.png": "1821dd308911ff91040761d94ae062d019f8da6f907815504227269f148867c6",
+    "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-bc3c93c1-260b-4605-a129-9cfa2c683497.png": "5eb9131e8b29f3a8aa9a6c6d9111d5b22a74a803cf18c42828800df515a8c351",
+    "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-e74e2047-5937-421a-bdc1-1a777d93d685.png": "f815844983c5f178e42bbe940b464c4baf58187da59de3ba268767bfface9939",
+    "${USER_HOME}/.codex/generated_images/01a23216-78c3-7522-8a71-fc3f6f729dc1/exec-e920846f-b6c7-46df-ab00-b476e47c8c65.png": "7807106754f9fbf14ed4a56b3a70327533041b757ad25ababde3f5e93c0fa94c",
+    "artifacts/catalogue-illustration-factory/r4-audit/approved/135-c117c1f5-05e4-52f6-85d3-f6cb61f80f5c.png": "5ec8ea128c85de6a512b721ee7a29a692089a4d5e2c92bc6145721fad99cc37f",
+    "artifacts/catalogue-illustration-factory/r4-audit/approved/146-034a552b-91f6-52e5-a86d-7acc59413f6b.png": "fc38ce8b42a15d0449193a8164b882a3b384ab84ffd476dbe79ddc28042fb378",
+    "artifacts/catalogue-illustration-factory/r4-audit/approved/148-4d2e285a-0335-5a4b-ba3c-5ed1a74fa69d.png": "b24fd4d75a5c1c119045e2ebde2bca64a553c585d031fe5e56ff1b21677b612b",
+    "artifacts/catalogue-illustration-factory/r4-audit/approved/170-4ea03002-c71b-5516-86a6-e2a60e59aecc.png": "d396e3fb71230dcebc2a1a7f96803537e6d78499723a8c2bc498a98292bc8282",
+    "artifacts/catalogue-recovery-v2r4-correction/candidates/A13-gaz-24-02-normalized-v1.png": "0f679886927fc25c8166cf866c85057d285a122705599b426117285714c01c50",
+    "artifacts/catalogue-recovery-v2r4-correction/normalized/A12-izh-2125-kombi-v2r4-candidate-1-normalized.png": "bf919f50f403892bb13fb80368be2c61957b7a7632603f60187b86346fe36c92",
+    "artifacts/catalogue-recovery-v2r4-correction/normalized/A4-moskvich-427-v2r4-candidate-1-normalized.png": "d7b0d21998df07702f5f1eb1a5125fb1d66ffd33d63531674ad1370733388838",
+    "artifacts/catalogue-recovery-v2r4-saratov-cohort/candidates/A11-vaz-2102-v2r4-normalization-candidate-1.png": "950d1438bba5c199d11cbe306bdb0fac2b1e2f75813e7139eb3646364ee47342",
+    "artifacts/catalogue-recovery-v2r4-saratov-cohort/candidates/A20-vaz-2121-v2r4-normalization-candidate-1.png": "40bcc6e718a391117ae8adf19771655d88ceaa9e85924644fce4143840c23763",
+    "artifacts/catalogue-recovery-v2r4-saratov-cohort/candidates/vaz-21213-v2r4-normalization-candidate-1.png": "64388c073af396cc316a7dc28a4597348fc9010f39613e8c6d28f8dfbabcb863",
+    "artifacts/catalogue-recovery-v2r4-wave2/normalized/vaz-2108-early-scoop-grille-candidate-2-normalized.png": "c876a106934e331eeec67cfe8ac6fb8d75be3601fa364d25e1595b5f12116b6e",
+    "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png": "d4d934f69689ccd8b504b30c2ba4fb5b5f3cf6752a349de8a97ef7fe44425467",
+    "work/dosug-images-20261201/arguments/DOS-21213-source-r1.json": "3d8987d9aca45b97b1fde22d00339f9f4040f9e8f91fb9f63b5d7067cf0aff30",
+    "work/dosug-images-20261201/arguments/DOS-2329-source-r1.json": "5fad4746a05ce982207af88c434d64e8a3e6ba5f50398543ce99a68eb9873da4",
+    "work/dosug-images-20261201/arguments/DOS-24-SEDAN-DACHA-source-r2.json": "1cbe98632c75fe60ac98742695f81beb0d48afab0853753f6b805c862a54f113",
+    "work/dosug-images-20261201/arguments/DOS-3102-DACHA-source-r2.json": "8f0ad6c2ad608d67c87f79cad6f51cd5d61a27bfd967597ae47a1908552184a0",
+    "work/dosug-images-20261201/arguments/DOS-427-DACHA-source-r2.json": "8d5a96689d0db91d0b533e254255e56170be0838fcb0f0e40174ef38a71b3461",
+    "work/dosug-images-20261201/arguments/DOS-BIZON-FLAT-source-r1.json": "eca9ed358958080282579c566b29f58960edb151c54325e65612630a6a034a14",
+    "work/dosug-images-20261201/arguments/DOS-BIZON-source-r1.json": "643db4df30bde9713d220fdf7783461d833fdb5e550565a1be0aaae95df5e9ec",
+    "work/dosug-images-20261201/arguments/DOS-CABRIO-FILM-source-r1.json": "a7ecb4a44316bdc134a59fc6981b423d9765f04dfca7c21b09e0c4918f44c0ec",
+    "work/dosug-images-20261201/arguments/DOS-CABRIO-source-r1.json": "f9ec2df690f32d9941db6173dabc3d908757113f1087c8f2dce98062ccf7efe8",
+    "work/dosug-images-20261201/arguments/DOS-MAZ509A-source-r1.json": "64537aea4a370a7ea9b18c4750bc3b7bba0b52016af709c898d42d9d2d08355d",
+    "work/dosug-images-20261201/arguments/DOS-MAZ509A-source-r2.json": "8a9066772066e32440f3963061886329411e29227bb6d09f3a1c8d2007027571",
+    "work/dosug-images-20261201/control426-source-r2.arguments.json": "daf19c0be1e83e80047a1952e827b622e703887a268a2041402ecf00fd6d3f91",
+    "work/dosug-images-20261201/control426.arguments.json": "74e7ff0963e98f6ba75313002d2b37c47a91c0f5837c5e94ef2257502a3375e1",
+    "work/dosug-images-20261201/evidence-draft/actual-calls22.json": "8581be794f0222a9e2d45d753cfcbd9051ebb5add6e6baeeb2d04d1f4242b4d1",
+    "work/dosug-images-20261201/generation/masters/DOS-2102-DACHA-source-r1.png": "1c18277c7ed466cfbcc4145365cb18d3f664011d714cadf89639aba90b896d68",
+    "work/dosug-images-20261201/generation/masters/DOS-2105-DACHA-source-r1.png": "dcf888d303da2644c761ffa0dde7e714046310f20d67d20d84129246fd524c23",
+    "work/dosug-images-20261201/generation/masters/DOS-2108-DACHA-source-r1.png": "45043e70d36816ce0eea6925b148932ce710533ad7dc0b5b27637eba83cf14d8",
+    "work/dosug-images-20261201/generation/masters/DOS-21213-source-r1.png": "6b1d023514206acbaac70b97f4e823e930b4f9bcee8075775e8b0c4752dea5ef",
+    "work/dosug-images-20261201/generation/masters/DOS-2141-DACHA-source-r1.png": "49896964d8618effd3ee04084d73f65e69d954a88ee8e1526e6178dce9719827",
+    "work/dosug-images-20261201/generation/masters/DOS-2329-source-r1.png": "dac63e9b469ecbbb21d0388319e865107b50a98f5fc8aa7fd3b3b61cff41cf55",
+    "work/dosug-images-20261201/generation/masters/DOS-24-ESTATE-DACHA-source-r1.png": "f23f0a6c9fd3fdb4bef71a0b3d3038f988bd706e6d6112a402e1a97bd88616ff",
+    "work/dosug-images-20261201/generation/masters/DOS-24-SEDAN-DACHA-source-r1.png": "5eb9131e8b29f3a8aa9a6c6d9111d5b22a74a803cf18c42828800df515a8c351",
+    "work/dosug-images-20261201/generation/masters/DOS-24-SEDAN-DACHA-source-r2.png": "1821dd308911ff91040761d94ae062d019f8da6f907815504227269f148867c6",
+    "work/dosug-images-20261201/generation/masters/DOS-3102-DACHA-source-r1.png": "0702c6ebc126021131263b5faa1a3e86c491aa534a2715d028b35f612a0824c4",
+    "work/dosug-images-20261201/generation/masters/DOS-3102-DACHA-source-r2.png": "975a9f2b965209afec9de9ce4c65ef250661700d7ae6eaa9885d80728a934721",
+    "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r1.png": "7807106754f9fbf14ed4a56b3a70327533041b757ad25ababde3f5e93c0fa94c",
+    "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r2.png": "84d6157b63c1b18c9536b322a8c01c924ea27af85077da979022349e9cf52a69",
+    "work/dosug-images-20261201/generation/masters/DOS-427-DACHA-source-r1.png": "3cd08a124bb061b879294b01b5b3e0fb33946a22484ca47d9fa3597397744db4",
+    "work/dosug-images-20261201/generation/masters/DOS-427-DACHA-source-r2.png": "b0325f8aa0688c0a6cd8ff04dee66e4edf2e0842b5ea930cabb1bac20733466e",
+    "work/dosug-images-20261201/generation/masters/DOS-BIZON-FLAT-source-r1.png": "c63f5c617a9592e1577a55552d6e4ccf62ed026c413569d622844fe243356b3d",
+    "work/dosug-images-20261201/generation/masters/DOS-BIZON-source-r1.png": "c5972c6500631592fe25f0a7c69f7da56fe2b6134a94003f0562af6a10c4e184",
+    "work/dosug-images-20261201/generation/masters/DOS-CABRIO-FILM-source-r1.png": "995a9adb47ced4227b70c466d78ddb3303e06fa66c57a9dcd4fefdbe411e0988",
+    "work/dosug-images-20261201/generation/masters/DOS-CABRIO-source-r1.png": "3e99361ded134a6a542f95a9483eb800980ad651e1f20aae34dff8a755428866",
+    "work/dosug-images-20261201/generation/masters/DOS-IZH-DACHA-source-r1.png": "f815844983c5f178e42bbe940b464c4baf58187da59de3ba268767bfface9939",
+    "work/dosug-images-20261201/generation/masters/DOS-MAZ509A-source-r1.png": "d60ec41ed87451264fc14e12f9c7de6304e7d077c50004d08fd9ff4ee862c110",
+    "work/dosug-images-20261201/generation/masters/DOS-MAZ509A-source-r2.png": "ad1c85ad6ec5de492cae773987ee35bda699779ceb629d9d61bd38e0b25004d3",
+    "work/dosug-images-20261201/generation/receipts/DOS-2102-DACHA-source-r1.json": "ca4f950f5ba06d656abe0490534dd162e00590c283c233537af1d85a5f3a4074",
+    "work/dosug-images-20261201/generation/receipts/DOS-2105-DACHA-source-r1.json": "85a087cf67b550e0f06ca24fb514efe0f941b1881a1fdbccd6bc4f5540a00fae",
+    "work/dosug-images-20261201/generation/receipts/DOS-2108-DACHA-source-r1.json": "5c51a03ccb1785072aa267f265cd16b2db560f147b95bfb1a71a0b387b8c50db",
+    "work/dosug-images-20261201/generation/receipts/DOS-21213-source-r1.json": "1e382a7e37eed955616e6fdb2232ae59cb4ae02dec7ea857402cb5f04020bf21",
+    "work/dosug-images-20261201/generation/receipts/DOS-2141-DACHA-source-r1.json": "d8d2ce6e43080d66ef09be023c4e75a5edaac6b91cd742136f2b3ed46a32dc00",
+    "work/dosug-images-20261201/generation/receipts/DOS-2329-source-r1.json": "3ec405ef50461ff55050d9298f093492822f8e0e8be1dd7bc76bd2e40a898852",
+    "work/dosug-images-20261201/generation/receipts/DOS-24-ESTATE-DACHA-source-r1.json": "21a7a24ee25f2ae3ad4aa639b4d00b5f670e3108a055a8678fe0041185849319",
+    "work/dosug-images-20261201/generation/receipts/DOS-24-SEDAN-DACHA-source-r1.json": "022aeb806a57310cf4e19c6ef301afc302339fa8383c1bf73bff3db7e67bce48",
+    "work/dosug-images-20261201/generation/receipts/DOS-24-SEDAN-DACHA-source-r2.json": "8197c9a314981ed57c2712c58c41c08486215ed53bffc6ca863d93e6c14a0426",
+    "work/dosug-images-20261201/generation/receipts/DOS-3102-DACHA-source-r1.json": "506b848c05000d8136dcc4135319f1fdf8a65db0f9c777bfa26ced7e1897ac0a",
+    "work/dosug-images-20261201/generation/receipts/DOS-3102-DACHA-source-r2.json": "333ad86468b2ff33dbdc4ec6055a79b8836912cd875e64920e2a4af87f770d2f",
+    "work/dosug-images-20261201/generation/receipts/DOS-426-DACHA-source-r1.json": "7926990756a7bab184bfcf819959e6524caa88b2c56bd78687cf559b4d959342",
+    "work/dosug-images-20261201/generation/receipts/DOS-426-DACHA-source-r2.json": "0e8c01d3806154d40f7b50f591e44963d3d99cb7a7388748a013584ad98bf247",
+    "work/dosug-images-20261201/generation/receipts/DOS-427-DACHA-source-r1.json": "d8253dc058fd8d58d0eccf269e03eb7b4cb6c66606ebac8c05690529b96bc20b",
+    "work/dosug-images-20261201/generation/receipts/DOS-427-DACHA-source-r2.json": "f03a9ae75ebae803bb348c4f95a9ba503e5e5f9d55745aced986a025d2c1028a",
+    "work/dosug-images-20261201/generation/receipts/DOS-BIZON-FLAT-source-r1.json": "6f08698975c97a1179ce0915a7b9e9e1e1220fecca2cc603a271522d1c12ed8b",
+    "work/dosug-images-20261201/generation/receipts/DOS-BIZON-source-r1.json": "b48bab593bf84064c666761ae6e83afb6e2452796b1e57070480199b9ff24aa6",
+    "work/dosug-images-20261201/generation/receipts/DOS-CABRIO-FILM-source-r1.json": "6a5a5ce4aa4000a7d86bf82f9f3e52529e771637fbd9a5e594143fd65e8a13ec",
+    "work/dosug-images-20261201/generation/receipts/DOS-CABRIO-source-r1.json": "c43ad5300f2c528ad3d354597b1b92700a59312615e981584d27ec561076cff5",
+    "work/dosug-images-20261201/generation/receipts/DOS-IZH-DACHA-source-r1.json": "467c549ffff98fe251abdd0365340dec75f09de854b4d9fa3da8ba112cd58628",
+    "work/dosug-images-20261201/generation/receipts/DOS-MAZ509A-source-r1.json": "d5073acf6432d3f326bf14675f9626fb7b07ec6e038db1b3674ad551111727a9",
+    "work/dosug-images-20261201/generation/receipts/DOS-MAZ509A-source-r2.json": "7728c271ae95ed647f9cea7a5eaeddb8904110c4cbe28537b96eab93d2437aeb",
+    "work/dosug-images-20261201/generation/sealed/DOS-2102-DACHA-source-r1.json": "87517c8c45f2f8a7fc8ef31ef884c3ee5b813d65d2fadbe4a149973f710b9094",
+    "work/dosug-images-20261201/generation/sealed/DOS-2105-DACHA-source-r1.json": "2de220389e39322bbdbfb0b89a94996098778f607025f1124759f4037b82e5c1",
+    "work/dosug-images-20261201/generation/sealed/DOS-2108-DACHA-source-r1.json": "f30646eaeb41cd3c6b303a507de88887dca90f4e337cf81826a1a3364913c7fe",
+    "work/dosug-images-20261201/generation/sealed/DOS-21213-source-r1.json": "ef421ca2c12a0bde8ec0a1f5d165954e09c220834196956391fc35ed6a99bd66",
+    "work/dosug-images-20261201/generation/sealed/DOS-2141-DACHA-source-r1.json": "ee251e35d6d9b4239091b5a7f28cbdf5d533c94a691c60ca5812c4d98b27ba0e",
+    "work/dosug-images-20261201/generation/sealed/DOS-2329-source-r1.json": "f653a0d913b3d23806b477b7594a4158c1e3ff601bc0160b0332dfbe201c63ec",
+    "work/dosug-images-20261201/generation/sealed/DOS-24-ESTATE-DACHA-source-r1.json": "f98eb3918c678fb9132ed25520642506abee58f129286c806301a3ecf59a82c4",
+    "work/dosug-images-20261201/generation/sealed/DOS-24-SEDAN-DACHA-source-r1.json": "0901f7fda9ef590003bc485233b68ebdd4b8eb9a56014e072c1eb6f2559186ff",
+    "work/dosug-images-20261201/generation/sealed/DOS-24-SEDAN-DACHA-source-r2.json": "b63b7d167e9f9878317db579e943f56987267fedf68b4eed48b1988667ea2574",
+    "work/dosug-images-20261201/generation/sealed/DOS-3102-DACHA-source-r1.json": "051cb36b16159228a91be47ffab1c49768818bddd2bf2b0114ccb79f64af736b",
+    "work/dosug-images-20261201/generation/sealed/DOS-3102-DACHA-source-r2.json": "40f8799e06b5bab87e5eb727ff5b88d1ed553530d9d16dbd293415315e7d63f0",
+    "work/dosug-images-20261201/generation/sealed/DOS-426-DACHA-source-r1.json": "17b7056edc947f4e5847d0cda14d7b2afa64a11c1ee7c2a76ec4f9f11721e24c",
+    "work/dosug-images-20261201/generation/sealed/DOS-426-DACHA-source-r2.json": "f1c33c3ff3d21c20cd3360648decdbe24ad9639b6301a8445d39d07045bce04a",
+    "work/dosug-images-20261201/generation/sealed/DOS-427-DACHA-source-r1.json": "c42a4abb391d43657c5c32179c9da0873616a42f15f611f8afe854afab67672e",
+    "work/dosug-images-20261201/generation/sealed/DOS-427-DACHA-source-r2.json": "e20122d0abf950bba423509ec788f4c9a236cf84beb53c3636017496345102c5",
+    "work/dosug-images-20261201/generation/sealed/DOS-BIZON-FLAT-source-r1.json": "8a3e92467a5746ddba8bf35c9af38fdd4715ef4367111d849f47084ed2895dbf",
+    "work/dosug-images-20261201/generation/sealed/DOS-BIZON-source-r1.json": "a28022efc34ef21065097c177da82b2bf5db50fed41d55ba173b36aff3775268",
+    "work/dosug-images-20261201/generation/sealed/DOS-CABRIO-FILM-source-r1.json": "98436a387f0b2a6992ab21b65d5c103bb76732096b6b7dab489d67a486726f5b",
+    "work/dosug-images-20261201/generation/sealed/DOS-CABRIO-source-r1.json": "b45f0e044414117a542465e9519444c86b3203718d6c3974fbd358025bc12add",
+    "work/dosug-images-20261201/generation/sealed/DOS-IZH-DACHA-source-r1.json": "3646c8725e16515893e516564317a1e6ee1ad1f32a0262232bbe113b816175d8",
+    "work/dosug-images-20261201/generation/sealed/DOS-MAZ509A-source-r1.json": "1cb0363693cb9c6c055c442e0cd209b5be4ee7eedc054b7730a0575a169cbb55",
+    "work/dosug-images-20261201/generation/sealed/DOS-MAZ509A-source-r2.json": "bf1e1a38c64df1749cb46314f87d07d7c4f63b95f7a54cc378d60bf1503e29c6",
+    "work/dosug-images-20261201/owner-ui-terminal-actual18.json": "18127dc157f63cf5f6f30a3b36d47b0e89d10698d5a78c35bdd62e52b8030d30",
+    "work/dosug-images-20261201/prepublication-public-baseline-actual.json": "a81129434c1fe90a0e408cf75790dfc0cf4d9435bf37b684b46945b02a44631e",
+    "work/dosug-images-20261201/production-mutation-ledger.json": "d20f5181a7ef6953c8e878a2e7e4ebcc7dfea4ec942013265349a3ca696d5452",
+    "work/dosug-images-20261201/reference-inputs/DOS426-front.webp": "9536f26042527d89cb0af9b2a82387c26a5144336f4912b6f8548ad1fd05c402",
+    "work/dosug-images-20261201/reference-inputs/DOS426-full-train.webp": "ff37349081f63cfc0b03deeb3926464adfc57c80b85b6e16e6e7ca2229664905",
+    "work/dosug-images-20261201/reference-inputs/DOSUG-boat-and-tandem-camper.jpg": "374df2e576b9dee4dacc2804bec16ba1f51d970e187f909048f11275d5bf8b50",
+    "work/dosug-images-20261201/root-GO-control426-source-r2.json": "31309afec02652ce0cb126f84687d0695442ca67d095846d82474003be3836b7",
+    "work/dosug-images-20261201/root-GO-control426.json": "9a9bce84a1e25ec47b0fb645a85d1fc800bee62970b22acd8bee21f1944c3a05",
+    "work/dosug-images-20261201/root-GO-four-bounded-source-r2.json": "25395ddec772cbb2819b72aa910752f4000e4d0a89b4bcb06e1b6e2dadf1bfbd",
+    "work/dosug-images-20261201/root-GO-nine-trains-source-r1.json": "ff8ba9d75f62330e8652cc3c9bc9fc0c311f9e3bd64db5cfb8c990e935221d4b",
+    "work/dosug-images-20261201/root-GO-seven-nontrains-source-r1.json": "4dd1c12fc0472cef3fcdde5ef06838ac1e4c2ab1cd1b61d391e6535e21b1806f",
+    "work/dosug-images-20261201/source-research/photos/A01-PHOTO01.jpg": "05c793abb92712a8e12cbafd144abb83fd1cc2d09bc5926c389fa940a0c3f60d",
+    "work/dosug-images-20261201/source-research/photos/A02-PHOTO02.jpg": "be531edc8b32a348f79438955f267062912d6352cc85ee9aa42c510faf0e0501",
+    "work/dosug-images-20261201/source-research/photos/A03-PHOTO01.jpg": "01e09edbdbbfc8ff2b8d423c026cdab53c4c700770058e28019b7c33bcd14c0d",
+    "work/dosug-images-20261201/source-research/photos/A04-PHOTO02.jpg": "a5e00218526e1ac796e33e357908c7555464446454b228dab60cd14f76710e75",
+    "work/dosug-images-20261201/source-research/photos/A05-PHOTO02.jpg": "e26363d219c86866cd491a4f09e2f1a3d9811a345f8110643a1e4c1de0ca4bef",
+    "work/dosug-images-20261201/source-research/photos/A06-PHOTO02.jpg": "3c7bddb511e2a44d15d35af6fd24efd142ed20f5e1dc9849babe9132ad9731b3",
+    "work/dosug-images-20261201/source-research/photos/F02-POST416895-PHOTO01.jpg": "ae5ed1bd6dd7dcb4f9b391975e61c07ee099ee9bf15ab6566b360d8284b52dd1",
+    "work/dosug-images-20261201/source-research/photos/F02-POST416895-PHOTO02.jpg": "889c99826e3d8e31c1cacd15a0d4c340e456a32f7ec21eb1d854c81e40adaa96",
+    "work/dosug-images-20261201/source-research/photos/F02-POST622236-PHOTO02.jpg": "374df2e576b9dee4dacc2804bec16ba1f51d970e187f909048f11275d5bf8b50",
+    "work/dosug-images-20261201/source-research/photos/F02-POST622236-PHOTO03.jpg": "7d22dc1018bf2310dd80c28312605d35101a1fbf23d0a71a97cd273e725e2d6b",
+    "work/dosug-images-20261201/source-research/photos/L02-PHOTO01.webp": "de8e646133fe5482c83d7606d56bb15cfa344c9e728658a3b34075e6a521b076",
+    "work/dosug-images-20261201/source-research/photos/L04-PHOTO01.webp": "dbea1b9c60a4f052bcb8912624cb949e4a7075d108ca5d2209f8f940fb3d71af",
+    "work/dosug-images-20261201/source-research/photos/L05-PHOTO01.webp": "c178a9d73e64ecd5419658b88aebd13db41835bded22a918003ba5f65ceeceb5",
+    "work/dosug-images-20261201/source-research/photos/L06-PHOTO02.webp": "f63a613da6130a8ade4e38084961d8c1e953b4d86608ae54e1e37ae501e2bacd",
+    "work/dosug-images-20261201/source-research/photos/L07-PHOTO02.webp": "fe381805847d38ddec64f6b4cb5520cdd4576c321c707fd02c6a3a38f711bf9a",
+    "work/dosug-images-20261201/source-research/photos/L08-PHOTO02.webp": "22444069e5d77480992387bb4b4c4dc05d087bdb2293b2ca7f96c2be913875ec",
+    "work/dosug-images-20261201/source-research/photos/L10-PHOTO02.webp": "5fae816d0e8e73c2be4039ca77976560066095a6ab2633f056fe34c64464d551",
+    "work/dosug-images-20261201/source-research/photos/PRODUCT-022-PHOTO01.jpg": "092f91c390991109695f8d877ab199f7aa3af6a61fe06f98aae3914905cc981a",
+    "work/dosug-images-20261201/source-research/photos/PRODUCT-022-PHOTO03.jpg": "f4c3891e1d6931417048a327260a4d236f623f2c9091793217db4bd6d431bb80",
+    "work/dosug-images-20261201/train9-proposals/DOS-2102-DACHA-source-r1.arguments.json": "e360fc1ba24dddb631c7e4064e777d67ce5d2220d0ad0dd742cbb772dea98d33",
+    "work/dosug-images-20261201/train9-proposals/DOS-2105-DACHA-source-r1.arguments.json": "78e846ecf34658d94ba57312e56cd33fe3449a300f87d549956af3273a35de4c",
+    "work/dosug-images-20261201/train9-proposals/DOS-2108-DACHA-source-r1.arguments.json": "7ae7b9637263df5b8d32bcb47b71dce3b47d7824c6d034fe86ad9fc345edcf2a",
+    "work/dosug-images-20261201/train9-proposals/DOS-2141-DACHA-source-r1.arguments.json": "3d43b81582143e61af137772cbf9c27c1be64132dfac1d038a4cc2a3be4e9dc9",
+    "work/dosug-images-20261201/train9-proposals/DOS-24-ESTATE-DACHA-source-r1.arguments.json": "6f76ff452e550576a9e896188b54a4b4eaeb36ff549e6a4dd4401627d21a1b51",
+    "work/dosug-images-20261201/train9-proposals/DOS-24-SEDAN-DACHA-source-r1.arguments.json": "a19980351c21b5e6373da4f7bcffcfc68fcce5b71a29f83355994532d370f55a",
+    "work/dosug-images-20261201/train9-proposals/DOS-3102-DACHA-source-r1.arguments.json": "0769a8c98ca8e61383714e2c60d32ea83e1bf778de977ff6aa2478bce16a9e20",
+    "work/dosug-images-20261201/train9-proposals/DOS-427-DACHA-source-r1.arguments.json": "9c00e3ce1e7b5d98b6204ba992067749dcb6000bbcf9a3a0b2c72c35604cd243",
+    "work/dosug-images-20261201/train9-proposals/DOS-IZH-DACHA-source-r1.arguments.json": "7d8ce276b2df6353d57cf699bcd8723f46d59181571e054ac469b9593cd8f855",
+    "work/dosug-pilot-20261128/source-photos-facts-only/F02-POST622236-PHOTO02.native": "374df2e576b9dee4dacc2804bec16ba1f51d970e187f909048f11275d5bf8b50",
+    "work/dosug-pilot-20261128/source-photos-facts-only/L01-PHOTO01.native": "ff37349081f63cfc0b03deeb3926464adfc57c80b85b6e16e6e7ca2229664905",
+    "work/dosug-pilot-20261128/source-photos-facts-only/L01-PHOTO02.native": "9536f26042527d89cb0af9b2a82387c26a5144336f4912b6f8548ad1fd05c402",
+    "work/dosug-pilot-20261128/source-photos-facts-only/L02-PHOTO01.native": "de8e646133fe5482c83d7606d56bb15cfa344c9e728658a3b34075e6a521b076",
+    "work/dosug-pilot-20261128/source-photos-facts-only/L04-PHOTO01.native": "dbea1b9c60a4f052bcb8912624cb949e4a7075d108ca5d2209f8f940fb3d71af",
+    "work/dosug-pilot-20261128/source-photos-facts-only/L05-PHOTO01.native": "c178a9d73e64ecd5419658b88aebd13db41835bded22a918003ba5f65ceeceb5",
+    "work/dosug-pilot-20261128/source-photos-facts-only/L06-PHOTO02.native": "f63a613da6130a8ade4e38084961d8c1e953b4d86608ae54e1e37ae501e2bacd",
+    "work/dosug-pilot-20261128/source-photos-facts-only/L07-PHOTO02.native": "fe381805847d38ddec64f6b4cb5520cdd4576c321c707fd02c6a3a38f711bf9a",
+    "work/dosug-pilot-20261128/source-photos-facts-only/L08-PHOTO02.native": "22444069e5d77480992387bb4b4c4dc05d087bdb2293b2ca7f96c2be913875ec",
+    "work/dosug-pilot-20261128/source-photos-facts-only/L10-PHOTO02.native": "5fae816d0e8e73c2be4039ca77976560066095a6ab2633f056fe34c64464d551",
+    "work/five-new-datasets-20261128/companion-review/source-photos-facts-only/PRODUCT-022-PHOTO01.native": "092f91c390991109695f8d877ab199f7aa3af6a61fe06f98aae3914905cc981a",
+    "work/five-new-datasets-20261128/companion-review/source-photos-facts-only/PRODUCT-022-PHOTO03.native": "f4c3891e1d6931417048a327260a4d236f623f2c9091793217db4bd6d431bb80",
+    "work/wave-x/final/maz-509a-h715.png": "ef22a645b13c70096218dd437c292415e94c155f3191ebe4f6991474f2e1dbc0"
+  },
+  "scope_limits": [
+    "Local files, literal receipts and exact returned-native directories only; no claim about hidden tool execution logs or unrelated generated-image directories.",
+    "Actual imagegen result identity uses returned original file path plus byte-identical workspace copy; direct data-URL/native comparison is not claimed.",
+    "Per-image FULL visual acceptance, ROOT adoptions and the separately running anonymous public verifier remain distinct evidence.",
+    "UI18 supplies five literal recorded values. ROOT documented base_vehicle in prepare/select/form observations; this audit does not replay browser classification.",
+    "Repository-relative and absolute pins are compared after path resolution; their literal JSON spellings may differ while identifying the same pinned file."
+  ],
+  "network_calls": 0,
+  "generation_calls": 0,
+  "production_writes": 0,
+  "ledger_writes": 0,
+  "Git_operations": 0,
+  "original_actual_record": {
+    "path": "work/dosug-images-20261201/independent-all22-local-chain-actual.json",
+    "sha256": "b03aa2825478ea5487aceb940c2594631619b9e30699061325971a42ad699e17"
+  },
+  "curation_note": "Local path prefix projection only; original actual record remains immutable and separately pinned."
+}

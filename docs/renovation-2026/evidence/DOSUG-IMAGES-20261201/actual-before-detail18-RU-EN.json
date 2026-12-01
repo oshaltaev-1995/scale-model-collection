@@ -1,0 +1,1165 @@
+{
+  "note": "Only affected public DTO projections; full global census stays outside Git. Before rows were captured before corresponding mutation.",
+  "baseline": {
+    "path": "work/dosug-images-20261201/prepublication-public-baseline-actual.json",
+    "sha256": "a81129434c1fe90a0e408cf75790dfc0cf4d9435bf37b684b46945b02a44631e"
+  },
+  "additional_before": {
+    "path": "work/dosug-images-20261201/additional-companion-before-detail-actual.json",
+    "sha256": "7dc2fa91f1b3556a88364e572f8d2fd93303fc5e48b8daa4ca33ff3bb49e8c59"
+  },
+  "rows": [
+    {
+      "item_id": "0262c18e-8574-479a-b2dc-346b0f1886fa",
+      "locale": "ru",
+      "projection": {
+        "id": "0262c18e-8574-479a-b2dc-346b0f1886fa",
+        "name": "«Нива», конверсия «Бизон» с металлической бортовой платформой",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Niva Bizon flatbed conversion",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:33:25.662405Z",
+        "updated_at": "2026-11-28T20:33:26.283714Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Досуг",
+        "aliases": [],
+        "brand": {
+          "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+          "name": "ВАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "0262c18e-8574-479a-b2dc-346b0f1886fa",
+      "locale": "en",
+      "projection": {
+        "id": "0262c18e-8574-479a-b2dc-346b0f1886fa",
+        "name": "Niva Bizon conversion with metal flatbed platform",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Niva Bizon flatbed conversion",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:33:25.662405Z",
+        "updated_at": "2026-11-28T20:33:26.283714Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Dosug",
+        "aliases": [],
+        "brand": {
+          "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+          "name": "ВАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "054e036f-e4db-4dd8-a57d-3a02065bafaa",
+      "locale": "ru",
+      "projection": {
+        "id": "054e036f-e4db-4dd8-a57d-3a02065bafaa",
+        "name": "ВАЗ-2105 с лодкой на крыше и двухосным прицепом-дачей",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "VAZ-2105 with caravan",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:32:56.440739Z",
+        "updated_at": "2026-11-28T20:32:57.101198Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Досуг",
+        "aliases": [],
+        "brand": {
+          "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+          "name": "ВАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "054e036f-e4db-4dd8-a57d-3a02065bafaa",
+      "locale": "en",
+      "projection": {
+        "id": "054e036f-e4db-4dd8-a57d-3a02065bafaa",
+        "name": "VAZ-2105 with roof-mounted boat and tandem-axle caravan",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "VAZ-2105 with caravan",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:32:56.440739Z",
+        "updated_at": "2026-11-28T20:32:57.101198Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Dosug",
+        "aliases": [],
+        "brand": {
+          "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+          "name": "ВАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "0713e7a5-7996-4cf9-a6b4-8a536a72b64b",
+      "locale": "ru",
+      "projection": {
+        "id": "0713e7a5-7996-4cf9-a6b4-8a536a72b64b",
+        "name": "ВАЗ-2108 с лодкой на крыше и двухосным прицепом-дачей",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "VAZ-2108 with caravan",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:33:17.552307Z",
+        "updated_at": "2026-11-28T20:33:18.218004Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Досуг",
+        "aliases": [],
+        "brand": {
+          "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+          "name": "ВАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "0713e7a5-7996-4cf9-a6b4-8a536a72b64b",
+      "locale": "en",
+      "projection": {
+        "id": "0713e7a5-7996-4cf9-a6b4-8a536a72b64b",
+        "name": "VAZ-2108 with roof-mounted boat and tandem-axle caravan",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "VAZ-2108 with caravan",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:33:17.552307Z",
+        "updated_at": "2026-11-28T20:33:18.218004Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Dosug",
+        "aliases": [],
+        "brand": {
+          "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+          "name": "ВАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "1bcd2bd8-b3aa-44df-aa90-52dde20bbcb1",
+      "locale": "ru",
+      "projection": {
+        "id": "1bcd2bd8-b3aa-44df-aa90-52dde20bbcb1",
+        "name": "Москвич-426 с лодкой на крыше и двухосным прицепом-дачей",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Moskvich-426 with caravan",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:31:02.169792Z",
+        "updated_at": "2026-11-28T20:31:13.202033Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Досуг",
+        "aliases": [],
+        "brand": {
+          "id": "8789e94b-63ea-4d82-9e7f-4d35814556f7",
+          "name": "Москвич"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "1bcd2bd8-b3aa-44df-aa90-52dde20bbcb1",
+      "locale": "en",
+      "projection": {
+        "id": "1bcd2bd8-b3aa-44df-aa90-52dde20bbcb1",
+        "name": "Moskvich-426 with roof-mounted boat and tandem-axle caravan",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Moskvich-426 with caravan",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:31:02.169792Z",
+        "updated_at": "2026-11-28T20:31:13.202033Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Dosug",
+        "aliases": [],
+        "brand": {
+          "id": "8789e94b-63ea-4d82-9e7f-4d35814556f7",
+          "name": "Москвич"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "3120cdfa-04f9-43d5-b5a4-aea0c8d70f87",
+      "locale": "ru",
+      "projection": {
+        "id": "3120cdfa-04f9-43d5-b5a4-aea0c8d70f87",
+        "name": "МАЗ-509А, лесовоз с двухосным прицепом-роспуском",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-509A with pole trailer",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:34:11.185643Z",
+        "updated_at": "2026-11-28T20:34:11.733311Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Досуг",
+        "aliases": [],
+        "brand": {
+          "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+          "name": "МАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "3120cdfa-04f9-43d5-b5a4-aea0c8d70f87",
+      "locale": "en",
+      "projection": {
+        "id": "3120cdfa-04f9-43d5-b5a4-aea0c8d70f87",
+        "name": "MAZ-509A logging truck with two-axle pole trailer",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-509A with pole trailer",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:34:11.185643Z",
+        "updated_at": "2026-11-28T20:34:11.733311Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Dosug",
+        "aliases": [],
+        "brand": {
+          "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+          "name": "МАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "3f375183-510c-4dc6-8726-5693b43f470d",
+      "locale": "ru",
+      "projection": {
+        "id": "3f375183-510c-4dc6-8726-5693b43f470d",
+        "name": "Москвич-2141 с лодкой на крыше и двухосным прицепом-дачей",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Moskvich-2141 with caravan",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:34:14.879727Z",
+        "updated_at": "2026-11-28T20:34:15.567904Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Досуг",
+        "aliases": [],
+        "brand": {
+          "id": "8789e94b-63ea-4d82-9e7f-4d35814556f7",
+          "name": "Москвич"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "3f375183-510c-4dc6-8726-5693b43f470d",
+      "locale": "en",
+      "projection": {
+        "id": "3f375183-510c-4dc6-8726-5693b43f470d",
+        "name": "Moskvich-2141 with roof-mounted boat and tandem-axle caravan",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Moskvich-2141 with caravan",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:34:14.879727Z",
+        "updated_at": "2026-11-28T20:34:15.567904Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Dosug",
+        "aliases": [],
+        "brand": {
+          "id": "8789e94b-63ea-4d82-9e7f-4d35814556f7",
+          "name": "Москвич"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "470beaa8-c3b4-43cb-8086-5806618cbd64",
+      "locale": "ru",
+      "projection": {
+        "id": "470beaa8-c3b4-43cb-8086-5806618cbd64",
+        "name": "ВАЗ-2121 «Нива», открытая конверсия с низкими дверями",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "VAZ-2121 open conversion, low-cut doors",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:33:46.298914Z",
+        "updated_at": "2026-11-28T20:33:47.049268Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Досуг",
+        "aliases": [],
+        "brand": {
+          "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+          "name": "ВАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "470beaa8-c3b4-43cb-8086-5806618cbd64",
+      "locale": "en",
+      "projection": {
+        "id": "470beaa8-c3b4-43cb-8086-5806618cbd64",
+        "name": "VAZ-2121 Niva open conversion with low-cut doors",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "VAZ-2121 open conversion, low-cut doors",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:33:46.298914Z",
+        "updated_at": "2026-11-28T20:33:47.049268Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Dosug",
+        "aliases": [],
+        "brand": {
+          "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+          "name": "ВАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "4c8e29c7-d364-49b3-9a5e-85029f057fe8",
+      "locale": "ru",
+      "projection": {
+        "id": "4c8e29c7-d364-49b3-9a5e-85029f057fe8",
+        "name": "ГАЗ-24 «Волга», седан с лодкой на крыше и двухосным прицепом-дачей",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-24 saloon with caravan",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:34:18.957484Z",
+        "updated_at": "2026-11-28T20:34:19.694659Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Досуг",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "4c8e29c7-d364-49b3-9a5e-85029f057fe8",
+      "locale": "en",
+      "projection": {
+        "id": "4c8e29c7-d364-49b3-9a5e-85029f057fe8",
+        "name": "GAZ-24 Volga saloon with roof-mounted boat and tandem-axle caravan",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-24 saloon with caravan",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:34:18.957484Z",
+        "updated_at": "2026-11-28T20:34:19.694659Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Dosug",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "4dbab85b-ad1c-4097-849b-9021edfb8e97",
+      "locale": "ru",
+      "projection": {
+        "id": "4dbab85b-ad1c-4097-849b-9021edfb8e97",
+        "name": "ГАЗ-3102 «Волга» с лодкой на крыше и двухосным прицепом-дачей",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-3102 with caravan",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:32:52.683856Z",
+        "updated_at": "2026-11-28T20:32:53.344059Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Досуг",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "4dbab85b-ad1c-4097-849b-9021edfb8e97",
+      "locale": "en",
+      "projection": {
+        "id": "4dbab85b-ad1c-4097-849b-9021edfb8e97",
+        "name": "GAZ-3102 Volga with roof-mounted boat and tandem-axle caravan",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-3102 with caravan",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:32:52.683856Z",
+        "updated_at": "2026-11-28T20:32:53.344059Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Dosug",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "504b5cb2-fa17-42a2-8201-7f43c92673a5",
+      "locale": "ru",
+      "projection": {
+        "id": "504b5cb2-fa17-42a2-8201-7f43c92673a5",
+        "name": "ВАЗ-21213 «Нива», конверсия с защитной дугой и наружным запасным колесом",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "VAZ-21213 conversion",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:33:54.758611Z",
+        "updated_at": "2026-11-28T20:33:55.372805Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Досуг",
+        "aliases": [],
+        "brand": {
+          "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+          "name": "ВАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "504b5cb2-fa17-42a2-8201-7f43c92673a5",
+      "locale": "en",
+      "projection": {
+        "id": "504b5cb2-fa17-42a2-8201-7f43c92673a5",
+        "name": "VAZ-21213 Niva conversion with front protection bar and external spare wheel",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "VAZ-21213 conversion",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:33:54.758611Z",
+        "updated_at": "2026-11-28T20:33:55.372805Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Dosug",
+        "aliases": [],
+        "brand": {
+          "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+          "name": "ВАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "5c8f81a7-af90-47e4-a6db-285d74921340",
+      "locale": "ru",
+      "projection": {
+        "id": "5c8f81a7-af90-47e4-a6db-285d74921340",
+        "name": "«Нива», конверсия «Бизон» с отдельной ребристой бортовой платформой",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Niva Bizon ribbed-flatbed conversion",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:33:42.528759Z",
+        "updated_at": "2026-11-28T20:33:43.148897Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Досуг",
+        "aliases": [],
+        "brand": {
+          "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+          "name": "ВАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "5c8f81a7-af90-47e4-a6db-285d74921340",
+      "locale": "en",
+      "projection": {
+        "id": "5c8f81a7-af90-47e4-a6db-285d74921340",
+        "name": "Niva Bizon conversion with separate ribbed flatbed platform",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Niva Bizon ribbed-flatbed conversion",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:33:42.528759Z",
+        "updated_at": "2026-11-28T20:33:43.148897Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Dosug",
+        "aliases": [],
+        "brand": {
+          "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+          "name": "ВАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "74ffb7e0-ed86-4c84-b66c-602f7064548b",
+      "locale": "ru",
+      "projection": {
+        "id": "74ffb7e0-ed86-4c84-b66c-602f7064548b",
+        "name": "ИЖ-1500 «Комби» с лодкой на крыше и двухосным прицепом-дачей",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "IZH-1500 Kombi with caravan",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:32:49.173297Z",
+        "updated_at": "2026-11-28T20:32:49.739566Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Досуг",
+        "aliases": [],
+        "brand": {
+          "id": "951ae12e-314e-450f-a43e-7142b35635cd",
+          "name": "ИЖ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "74ffb7e0-ed86-4c84-b66c-602f7064548b",
+      "locale": "en",
+      "projection": {
+        "id": "74ffb7e0-ed86-4c84-b66c-602f7064548b",
+        "name": "IZH-1500 Kombi with roof-mounted boat and tandem-axle caravan",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "IZH-1500 Kombi with caravan",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:32:49.173297Z",
+        "updated_at": "2026-11-28T20:32:49.739566Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Dosug",
+        "aliases": [],
+        "brand": {
+          "id": "951ae12e-314e-450f-a43e-7142b35635cd",
+          "name": "ИЖ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "7dd2763a-a89b-462e-9882-2ac675242cc4",
+      "locale": "ru",
+      "projection": {
+        "id": "7dd2763a-a89b-462e-9882-2ac675242cc4",
+        "name": "Москвич-427 с лодкой на крыше и двухосным прицепом-дачей",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Moskvich-427 with caravan",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:33:00.171447Z",
+        "updated_at": "2026-11-28T20:33:00.789930Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Досуг",
+        "aliases": [],
+        "brand": {
+          "id": "8789e94b-63ea-4d82-9e7f-4d35814556f7",
+          "name": "Москвич"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "7dd2763a-a89b-462e-9882-2ac675242cc4",
+      "locale": "en",
+      "projection": {
+        "id": "7dd2763a-a89b-462e-9882-2ac675242cc4",
+        "name": "Moskvich-427 with roof-mounted boat and tandem-axle caravan",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "Moskvich-427 with caravan",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:33:00.171447Z",
+        "updated_at": "2026-11-28T20:33:00.789930Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Dosug",
+        "aliases": [],
+        "brand": {
+          "id": "8789e94b-63ea-4d82-9e7f-4d35814556f7",
+          "name": "Москвич"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "82b63784-9f11-4481-b18a-d10343a243f8",
+      "locale": "ru",
+      "projection": {
+        "id": "82b63784-9f11-4481-b18a-d10343a243f8",
+        "name": "ГАЗ-24 «Волга», универсал с лодкой на крыше и двухосным прицепом-дачей",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-24 estate with caravan",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:33:13.672563Z",
+        "updated_at": "2026-11-28T20:33:14.344818Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Досуг",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "82b63784-9f11-4481-b18a-d10343a243f8",
+      "locale": "en",
+      "projection": {
+        "id": "82b63784-9f11-4481-b18a-d10343a243f8",
+        "name": "GAZ-24 Volga estate with roof-mounted boat and tandem-axle caravan",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-24 estate with caravan",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:33:13.672563Z",
+        "updated_at": "2026-11-28T20:33:14.344818Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Dosug",
+        "aliases": [],
+        "brand": {
+          "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+          "name": "ГАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "9aa125c5-e5f7-4b1f-8eed-b881179fadad",
+      "locale": "ru",
+      "projection": {
+        "id": "9aa125c5-e5f7-4b1f-8eed-b881179fadad",
+        "name": "ВАЗ-2121 «Нива», кабриолет с сохранёнными рамками дверей",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "VAZ-2121 convertible, retained door frames",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:33:50.869775Z",
+        "updated_at": "2026-11-28T20:33:51.485339Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Досуг",
+        "aliases": [],
+        "brand": {
+          "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+          "name": "ВАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "9aa125c5-e5f7-4b1f-8eed-b881179fadad",
+      "locale": "en",
+      "projection": {
+        "id": "9aa125c5-e5f7-4b1f-8eed-b881179fadad",
+        "name": "VAZ-2121 Niva convertible with retained door frames",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "VAZ-2121 convertible, retained door frames",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:33:50.869775Z",
+        "updated_at": "2026-11-28T20:33:51.485339Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Dosug",
+        "aliases": [],
+        "brand": {
+          "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+          "name": "ВАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "ca06e89b-4275-4d60-bf43-b8a3557a9be0",
+      "locale": "ru",
+      "projection": {
+        "id": "ca06e89b-4275-4d60-bf43-b8a3557a9be0",
+        "name": "ВАЗ-2329 «Медведь», пикап",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "VAZ-2329",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:33:21.399278Z",
+        "updated_at": "2026-11-28T20:33:22.098722Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Досуг",
+        "aliases": [],
+        "brand": {
+          "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+          "name": "ВАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "ca06e89b-4275-4d60-bf43-b8a3557a9be0",
+      "locale": "en",
+      "projection": {
+        "id": "ca06e89b-4275-4d60-bf43-b8a3557a9be0",
+        "name": "VAZ-2329 Medved pickup",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "VAZ-2329",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:33:21.399278Z",
+        "updated_at": "2026-11-28T20:33:22.098722Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Dosug",
+        "aliases": [],
+        "brand": {
+          "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+          "name": "ВАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "fc613f94-3f87-4f36-b673-613dd7e63bfa",
+      "locale": "ru",
+      "projection": {
+        "id": "fc613f94-3f87-4f36-b673-613dd7e63bfa",
+        "name": "ВАЗ-2102 с лодкой на крыше и двухосным прицепом-дачей",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "VAZ-2102 with caravan",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:32:33.390797Z",
+        "updated_at": "2026-11-28T20:32:33.863679Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Досуг",
+        "aliases": [],
+        "brand": {
+          "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+          "name": "ВАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "fc613f94-3f87-4f36-b673-613dd7e63bfa",
+      "locale": "en",
+      "projection": {
+        "id": "fc613f94-3f87-4f36-b673-613dd7e63bfa",
+        "name": "VAZ-2102 with roof-mounted boat and tandem-axle caravan",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "VAZ-2102 with caravan",
+        "prototype_production_years": null,
+        "colour_name": null,
+        "release_date": null,
+        "created_at": "2026-11-28T20:32:33.390797Z",
+        "updated_at": "2026-11-28T20:32:33.863679Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+        "manufacturer_name": "Dosug",
+        "aliases": [],
+        "brand": {
+          "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+          "name": "ВАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "06c3ddf5-f34f-49fa-bdfe-41e36942f074",
+      "locale": "ru",
+      "projection": {
+        "id": "06c3ddf5-f34f-49fa-bdfe-41e36942f074",
+        "name": "ВАЗ-2108 с лодкой и прицепом-дачей",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "VAZ-2108",
+        "prototype_production_years": null,
+        "colour_name": "красный/бежевый",
+        "release_date": null,
+        "created_at": "2026-11-28T18:28:05.640913Z",
+        "updated_at": "2026-11-28T18:28:06.254494Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "0bd0d63e-01fa-410c-99df-693d95d4b06e",
+        "manufacturer_name": "Компаньон",
+        "aliases": [],
+        "brand": {
+          "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+          "name": "ВАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "06c3ddf5-f34f-49fa-bdfe-41e36942f074",
+      "locale": "en",
+      "projection": {
+        "id": "06c3ddf5-f34f-49fa-bdfe-41e36942f074",
+        "name": "VAZ-2108 with roof boat and caravan trailer",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "VAZ-2108",
+        "prototype_production_years": null,
+        "colour_name": "красный/бежевый",
+        "release_date": null,
+        "created_at": "2026-11-28T18:28:05.640913Z",
+        "updated_at": "2026-11-28T18:28:06.254494Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "0bd0d63e-01fa-410c-99df-693d95d4b06e",
+        "manufacturer_name": "Companion",
+        "aliases": [],
+        "brand": {
+          "id": "56ee4184-5f64-42ce-8366-20b9c973e15b",
+          "name": "ВАЗ"
+        },
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    }
+  ]
+}

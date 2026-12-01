@@ -1,0 +1,381 @@
+{
+  "schema": "DOSUG_ACTUAL_PROMPT_TEXT_AND_PATH_PROJECTIONS22_V1",
+  "note": "Prompt strings are unchanged. Path values are normalized only for text curation; original argument-byte SHA pins remain authoritative.",
+  "calls": [
+    {
+      "group_id": "DOS-2102-DACHA",
+      "version": "source-r1",
+      "original_arguments": {
+        "path": "work/dosug-images-20261201/train9-proposals/DOS-2102-DACHA-source-r1.arguments.json",
+        "sha256": "e360fc1ba24dddb631c7e4064e777d67ce5d2220d0ad0dd742cbb772dea98d33"
+      },
+      "prompt": "Use case: precise-object-edit / compositing.\nAsset: OMA VERSTAS VAZ-2102 five-door estate with photographed Dosug roof boat and tandem caravan.\nImage1 is our accepted426 COMPLETE ROAD TRAIN: EDIT TARGET for style, camera, composed frame and accessory geometry. Image2 is our OWN target-car body/fascia donor: transfer its anatomy and restrained rendering, NOT its oversized crop/background. Image3 is the ACTUAL target specimen photograph. The actual photos decide visible target body/fascia and relative car/boat/caravan proportions; do not copy toy damage, watermarks or packaging.\nReplace only the426 car with VAZ-2102 five-door estate. Preserve the donor2102 long roof, its two LEFT side doors and separate rear cargo side glass, round lamps, fine pale grille and slim chrome bumper. It must remain a2102 estate, not a Moskvich wagon.\nPreserve Image1 coupled-train layout, same front-LEFT driver-side camera and noseLEFT, complete camper at canvasRIGHT, plausible connected towbar, consistent ground plane and restrained contact shadows. Keep the narrow green-hulled boat with cream CLOSED deck and ONE SMALL elongated cockpit, pointed bow FRONT/LEFT, low black carrier; keep tall cream-upper/dark-lower sloped-front caravan, one large LEFT rounded window, ribbed roof, ONE hatch and TWO close axles/two visible near-side wheels. No invented door, spare or extra accessories. Keep the kit physical geometry while allowing the actual target car size and photo-supported relative proportions; do not stretch the boat to a fixed percentage of every different-length car.\nKeep the COMPLETE train about69% TOTAL canvas width, within65–73%, approximately x238..1298 of1536x1024. The accepted Image1 is68.23% total width with natural36.72% height. Preserve that composed scale rather than copying Image2 single-car85% crop. If a longer/shorter car needs accommodation, adjust the entire coupled train uniformly to remain in this frame, never squeeze/stretch the car or kit. Natural train height, no passenger-car-height target. Ordinary car colour may follow our donor.\nNative opaque PNG exactly1536x1024. Visually uniform flat ivory#F3EAD8, no gradient/inset/horizon/scenery. One car, one boat and one caravan only; no people, display base, box, watermark or new readable text. Never mirror a finished raster.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda",
+      "referenced_image_paths": [
+        "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r2.png",
+        "artifacts/catalogue-recovery-v2r4-saratov-cohort/candidates/A11-vaz-2102-v2r4-normalization-candidate-1.png",
+        "work/dosug-images-20261201/source-research/photos/L02-PHOTO01.webp"
+      ],
+      "transparent_background": false,
+      "path_projection_only": true,
+      "prompt_text_unchanged": true
+    },
+    {
+      "group_id": "DOS-2105-DACHA",
+      "version": "source-r1",
+      "original_arguments": {
+        "path": "work/dosug-images-20261201/train9-proposals/DOS-2105-DACHA-source-r1.arguments.json",
+        "sha256": "78e846ecf34658d94ba57312e56cd33fe3449a300f87d549956af3273a35de4c"
+      },
+      "prompt": "Use case: precise-object-edit / compositing.\nAsset: OMA VERSTAS VAZ-2105 four-door sedan with photographed Dosug roof boat and tandem caravan.\nImage1 is our accepted426 COMPLETE ROAD TRAIN: EDIT TARGET for style, camera, composed frame and accessory geometry. Image2 is our OWN target-car body/fascia donor: transfer its anatomy and restrained rendering, NOT its oversized crop/background. Image3 is the ACTUAL target specimen photograph. The actual photos decide visible target body/fascia and relative car/boat/caravan proportions; do not copy toy damage, watermarks or packaging.\nReplace only the426 car with VAZ-2105 four-door sedan. Use its separate boot, two LEFT side doors, rectangular lamps and dark grille. The actual photo governs the chrome/black slim bumper with black ends; retain the donor body rather than redesigning a generic Lada.\nPreserve Image1 coupled-train layout, same front-LEFT driver-side camera and noseLEFT, complete camper at canvasRIGHT, plausible connected towbar, consistent ground plane and restrained contact shadows. Keep the narrow green-hulled boat with cream CLOSED deck and ONE SMALL elongated cockpit, pointed bow FRONT/LEFT, low black carrier; keep tall cream-upper/dark-lower sloped-front caravan, one large LEFT rounded window, ribbed roof, ONE hatch and TWO close axles/two visible near-side wheels. No invented door, spare or extra accessories. Keep the kit physical geometry while allowing the actual target car size and photo-supported relative proportions; do not stretch the boat to a fixed percentage of every different-length car.\nKeep the COMPLETE train about69% TOTAL canvas width, within65–73%, approximately x238..1298 of1536x1024. The accepted Image1 is68.23% total width with natural36.72% height. Preserve that composed scale rather than copying Image2 single-car85% crop. If a longer/shorter car needs accommodation, adjust the entire coupled train uniformly to remain in this frame, never squeeze/stretch the car or kit. Natural train height, no passenger-car-height target. Ordinary car colour may follow our donor.\nNative opaque PNG exactly1536x1024. Visually uniform flat ivory#F3EAD8, no gradient/inset/horizon/scenery. One car, one boat and one caravan only; no people, display base, box, watermark or new readable text. Never mirror a finished raster.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda",
+      "referenced_image_paths": [
+        "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r2.png",
+        "artifacts/catalogue-illustration-factory/r4-audit/approved/135-c117c1f5-05e4-52f6-85d3-f6cb61f80f5c.png",
+        "work/dosug-images-20261201/source-research/photos/L07-PHOTO02.webp"
+      ],
+      "transparent_background": false,
+      "path_projection_only": true,
+      "prompt_text_unchanged": true
+    },
+    {
+      "group_id": "DOS-2108-DACHA",
+      "version": "source-r1",
+      "original_arguments": {
+        "path": "work/dosug-images-20261201/train9-proposals/DOS-2108-DACHA-source-r1.arguments.json",
+        "sha256": "7ae7b9637263df5b8d32bcb47b71dce3b47d7824c6d034fe86ad9fc345edcf2a"
+      },
+      "prompt": "Use case: precise-object-edit / compositing.\nAsset: OMA VERSTAS VAZ-2108 three-door hatchback with photographed Dosug roof boat and tandem caravan.\nImage1 is our accepted426 COMPLETE ROAD TRAIN: EDIT TARGET for style, camera, composed frame and accessory geometry. Image2 is our OWN target-car body/fascia donor: transfer its anatomy and restrained rendering, NOT its oversized crop/background. Image3 is the ACTUAL target specimen photograph. The actual photos decide visible target body/fascia and relative car/boat/caravan proportions; do not copy toy damage, watermarks or packaging.\nReplace only the426 car with VAZ-2108 THREE-door hatchback: ONE long LEFT side door, large sloping rear quarter glass, hatchback tail, short-wing early front, rectangular lamps and black bumper. Keep the own donor early scoop/front detail to the extent consistent with the actual photo. Never add a rear side door or turn it into2109.\nPreserve Image1 coupled-train layout, same front-LEFT driver-side camera and noseLEFT, complete camper at canvasRIGHT, plausible connected towbar, consistent ground plane and restrained contact shadows. Keep the narrow green-hulled boat with cream CLOSED deck and ONE SMALL elongated cockpit, pointed bow FRONT/LEFT, low black carrier; keep tall cream-upper/dark-lower sloped-front caravan, one large LEFT rounded window, ribbed roof, ONE hatch and TWO close axles/two visible near-side wheels. No invented door, spare or extra accessories. Keep the kit physical geometry while allowing the actual target car size and photo-supported relative proportions; do not stretch the boat to a fixed percentage of every different-length car.\nKeep the COMPLETE train about69% TOTAL canvas width, within65–73%, approximately x238..1298 of1536x1024. The accepted Image1 is68.23% total width with natural36.72% height. Preserve that composed scale rather than copying Image2 single-car85% crop. If a longer/shorter car needs accommodation, adjust the entire coupled train uniformly to remain in this frame, never squeeze/stretch the car or kit. Natural train height, no passenger-car-height target. Ordinary car colour may follow our donor.\nNative opaque PNG exactly1536x1024. Visually uniform flat ivory#F3EAD8, no gradient/inset/horizon/scenery. One car, one boat and one caravan only; no people, display base, box, watermark or new readable text. Never mirror a finished raster.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda",
+      "referenced_image_paths": [
+        "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r2.png",
+        "artifacts/catalogue-recovery-v2r4-wave2/normalized/vaz-2108-early-scoop-grille-candidate-2-normalized.png",
+        "work/dosug-images-20261201/source-research/photos/L05-PHOTO01.webp"
+      ],
+      "transparent_background": false,
+      "path_projection_only": true,
+      "prompt_text_unchanged": true
+    },
+    {
+      "group_id": "DOS-21213",
+      "version": "source-r1",
+      "original_arguments": {
+        "path": "work/dosug-images-20261201/arguments/DOS-21213-source-r1.json",
+        "sha256": "3d8987d9aca45b97b1fde22d00339f9f4040f9e8f91fb9f63b5d7067cf0aff30"
+      },
+      "prompt": "Use case: precise-object-edit. Asset: OMA VERSTAS catalogue illustration. Image1 is our OWN accepted illustration, a style and front/chassis donor; Image2 is an ACTUAL Dosug specimen photograph and governs all conversion geometry. Render a clean full-size vehicle in the established restrained realistic illustration style of Image1. Preserve evidenced proportions and equipment from Image2; remove only packaging, photography background, toy damage, chips and watermarks. Nose LEFT, front-left driver-side three-quarter at headlamp height, steering wheel on vehicle left. Use one vehicle, no people, pedestal, labels, watermark or added readable text. Create the closed three-door Niva conversion: retain the full roof, both side window openings, rear side glazing and short Niva body. Add the source tall tubular front protection bar projecting above the front bumper, the continuous side steps, and the upright spare mounted externally at the rear. This is not a pickup or open roof. Keep round Niva lamps and front form from our donor where source side angle is not decisive. Do not invent a roof rack, boat or trailer. Composition: native opaque PNG exactly1536x1024. The COMPLETE vehicle including projecting bars and spare must occupy approximately69% of canvas width (target x238..1298), visibly generous balanced margins. Recompose at that smaller total scale; do not retain the oversized crop of Image1. Natural proportional height, no stretch. Entire subject and all wheels complete. Uniform flat ivory #F3EAD8 over the whole canvas, no gradient, vignette, horizon, inset rectangle or scenery; soft restrained contact shadow only. Ordinary body colour may follow our donor. Canonical visual standard: catalogue-illustration-visual-standard-v2. Canonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda. Last Image is an OWN PRESENTATION/MARGINS-ONLY calibration: use its broad empty end margins and approximately69% TOTAL subject width. It supplies NO truck, rocket, body, equipment or colour geometry. IGNORE tight crop/scale of first donor and actual photographs. Image2 (and Image3 for MAZ) remains decisive for actual target anatomy. Do not enlarge vehicle to fill the canvas.",
+      "referenced_image_paths": [
+        "artifacts/catalogue-recovery-v2r4-saratov-cohort/candidates/vaz-21213-v2r4-normalization-candidate-1.png",
+        "work/dosug-images-20261201/source-research/photos/A06-PHOTO02.jpg",
+        "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+      ],
+      "transparent_background": false,
+      "path_projection_only": true,
+      "prompt_text_unchanged": true
+    },
+    {
+      "group_id": "DOS-2141-DACHA",
+      "version": "source-r1",
+      "original_arguments": {
+        "path": "work/dosug-images-20261201/train9-proposals/DOS-2141-DACHA-source-r1.arguments.json",
+        "sha256": "3d43b81582143e61af137772cbf9c27c1be64132dfac1d038a4cc2a3be4e9dc9"
+      },
+      "prompt": "Use case: precise-object-edit / compositing.\nAsset: OMA VERSTAS Moskvich-2141 five-door hatchback with photographed Dosug roof boat and tandem caravan.\nImage1 is our accepted426 COMPLETE ROAD TRAIN: EDIT TARGET for style, camera, composed frame and accessory geometry. Image2 is our OWN target-car body/fascia donor: transfer its anatomy and restrained rendering, NOT its oversized crop/background. Image3 is the ACTUAL target specimen photograph; Image4 is its second ACTUAL angle. The actual photos decide visible target body/fascia and relative car/boat/caravan proportions; do not copy toy damage, watermarks or packaging.\nReplace only the426 car with Moskvich-2141 FIVE-door hatchback: two LEFT side doors, long sloping hatch tail, rectangular lamps, black horizontal grille and black bumpers, as own donor and BOTH actual photographs. The actual specimen grey caravan lower-shell paint is ordinary colour; preserve the accepted accessory geometry. Do not keep the boxy Moskvich426 estate or copy the photographs boxes/room.\nPreserve Image1 coupled-train layout, same front-LEFT driver-side camera and noseLEFT, complete camper at canvasRIGHT, plausible connected towbar, consistent ground plane and restrained contact shadows. Keep the narrow green-hulled boat with cream CLOSED deck and ONE SMALL elongated cockpit, pointed bow FRONT/LEFT, low black carrier; keep tall cream-upper/dark-lower sloped-front caravan, one large LEFT rounded window, ribbed roof, ONE hatch and TWO close axles/two visible near-side wheels. No invented door, spare or extra accessories. Keep the kit physical geometry while allowing the actual target car size and photo-supported relative proportions; do not stretch the boat to a fixed percentage of every different-length car.\nKeep the COMPLETE train about69% TOTAL canvas width, within65–73%, approximately x238..1298 of1536x1024. The accepted Image1 is68.23% total width with natural36.72% height. Preserve that composed scale rather than copying Image2 single-car85% crop. If a longer/shorter car needs accommodation, adjust the entire coupled train uniformly to remain in this frame, never squeeze/stretch the car or kit. Natural train height, no passenger-car-height target. Ordinary car colour may follow our donor.\nNative opaque PNG exactly1536x1024. Visually uniform flat ivory#F3EAD8, no gradient/inset/horizon/scenery. One car, one boat and one caravan only; no people, display base, box, watermark or new readable text. Never mirror a finished raster.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda",
+      "referenced_image_paths": [
+        "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r2.png",
+        "artifacts/catalogue-illustration-factory/r4-audit/approved/170-4ea03002-c71b-5516-86a6-e2a60e59aecc.png",
+        "work/dosug-images-20261201/source-research/photos/PRODUCT-022-PHOTO01.jpg",
+        "work/dosug-images-20261201/source-research/photos/PRODUCT-022-PHOTO03.jpg"
+      ],
+      "transparent_background": false,
+      "path_projection_only": true,
+      "prompt_text_unchanged": true
+    },
+    {
+      "group_id": "DOS-2329",
+      "version": "source-r1",
+      "original_arguments": {
+        "path": "work/dosug-images-20261201/arguments/DOS-2329-source-r1.json",
+        "sha256": "5fad4746a05ce982207af88c434d64e8a3e6ba5f50398543ce99a68eb9873da4"
+      },
+      "prompt": "Use case: precise-object-edit. Asset: OMA VERSTAS catalogue illustration. Image1 is our OWN accepted illustration, a style and front/chassis donor; Image2 is an ACTUAL Dosug specimen photograph and governs all conversion geometry. Render a clean full-size vehicle in the established restrained realistic illustration style of Image1. Preserve evidenced proportions and equipment from Image2; remove only packaging, photography background, toy damage, chips and watermarks. Nose LEFT, front-left driver-side three-quarter at headlamp height, steering wheel on vehicle left. Use one vehicle, no people, pedestal, labels, watermark or added readable text. Create the source Medved pickup conversion. Use our short Niva front and one front door per side; rebuild the cabin/bed exactly from the actual source: a solid roof remains ONLY above the front cabin, rear roof and rear side windows are removed, an OPEN cargo bed is formed within the Niva rear body with integral rear wheel arches. Behind the cab place the black tubular roll hoop with diagonal braces running into the bed as photographed. Keep the bed open and empty. Do not use any long-wheelbase double cab, tall cargo canopy or covered load. Do not add a tall front guard, external rear spare, boat or trailer; those belong to other conversions. Composition: native opaque PNG exactly1536x1024. The COMPLETE vehicle including projecting bars and spare must occupy approximately69% of canvas width (target x238..1298), visibly generous balanced margins. Recompose at that smaller total scale; do not retain the oversized crop of Image1. Natural proportional height, no stretch. Entire subject and all wheels complete. Uniform flat ivory #F3EAD8 over the whole canvas, no gradient, vignette, horizon, inset rectangle or scenery; soft restrained contact shadow only. Ordinary body colour may follow our donor. Canonical visual standard: catalogue-illustration-visual-standard-v2. Canonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda. Last Image is an OWN PRESENTATION/MARGINS-ONLY calibration: use its broad empty end margins and approximately69% TOTAL subject width. It supplies NO truck, rocket, body, equipment or colour geometry. IGNORE tight crop/scale of first donor and actual photographs. Image2 (and Image3 for MAZ) remains decisive for actual target anatomy. Do not enlarge vehicle to fill the canvas.",
+      "referenced_image_paths": [
+        "artifacts/catalogue-recovery-v2r4-saratov-cohort/candidates/vaz-21213-v2r4-normalization-candidate-1.png",
+        "work/dosug-images-20261201/source-research/photos/A01-PHOTO01.jpg",
+        "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+      ],
+      "transparent_background": false,
+      "path_projection_only": true,
+      "prompt_text_unchanged": true
+    },
+    {
+      "group_id": "DOS-24-ESTATE-DACHA",
+      "version": "source-r1",
+      "original_arguments": {
+        "path": "work/dosug-images-20261201/train9-proposals/DOS-24-ESTATE-DACHA-source-r1.arguments.json",
+        "sha256": "6f76ff452e550576a9e896188b54a4b4eaeb36ff549e6a4dd4401627d21a1b51"
+      },
+      "prompt": "Use case: precise-object-edit / compositing.\nAsset: OMA VERSTAS GAZ-24 Volga five-door estate with photographed Dosug roof boat and tandem caravan.\nImage1 is our accepted426 COMPLETE ROAD TRAIN: EDIT TARGET for style, camera, composed frame and accessory geometry. Image2 is our OWN target-car body/fascia donor: transfer its anatomy and restrained rendering, NOT its oversized crop/background. Image3 is the ACTUAL target specimen photograph. The actual photos decide visible target body/fascia and relative car/boat/caravan proportions; do not copy toy damage, watermarks or packaging.\nReplace only the426 car with the photographed GAZ-24-family five-door ESTATE. Preserve the own Volga estate donor long roof, two LEFT side doors, separate rear cargo glazing and wagon tail; use the actual photo as the body/fascia authority. Do not retain Moskvich anatomy or substitute the separate Volga sedan. Do not add a written subindex.\nPreserve Image1 coupled-train layout, same front-LEFT driver-side camera and noseLEFT, complete camper at canvasRIGHT, plausible connected towbar, consistent ground plane and restrained contact shadows. Keep the narrow green-hulled boat with cream CLOSED deck and ONE SMALL elongated cockpit, pointed bow FRONT/LEFT, low black carrier; keep tall cream-upper/dark-lower sloped-front caravan, one large LEFT rounded window, ribbed roof, ONE hatch and TWO close axles/two visible near-side wheels. No invented door, spare or extra accessories. Keep the kit physical geometry while allowing the actual target car size and photo-supported relative proportions; do not stretch the boat to a fixed percentage of every different-length car.\nKeep the COMPLETE train about69% TOTAL canvas width, within65–73%, approximately x238..1298 of1536x1024. The accepted Image1 is68.23% total width with natural36.72% height. Preserve that composed scale rather than copying Image2 single-car85% crop. If a longer/shorter car needs accommodation, adjust the entire coupled train uniformly to remain in this frame, never squeeze/stretch the car or kit. Natural train height, no passenger-car-height target. Ordinary car colour may follow our donor.\nNative opaque PNG exactly1536x1024. Visually uniform flat ivory#F3EAD8, no gradient/inset/horizon/scenery. One car, one boat and one caravan only; no people, display base, box, watermark or new readable text. Never mirror a finished raster.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda",
+      "referenced_image_paths": [
+        "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r2.png",
+        "artifacts/catalogue-recovery-v2r4-correction/candidates/A13-gaz-24-02-normalized-v1.png",
+        "work/dosug-images-20261201/source-research/photos/L10-PHOTO02.webp"
+      ],
+      "transparent_background": false,
+      "path_projection_only": true,
+      "prompt_text_unchanged": true
+    },
+    {
+      "group_id": "DOS-24-SEDAN-DACHA",
+      "version": "source-r1",
+      "original_arguments": {
+        "path": "work/dosug-images-20261201/train9-proposals/DOS-24-SEDAN-DACHA-source-r1.arguments.json",
+        "sha256": "a19980351c21b5e6373da4f7bcffcfc68fcce5b71a29f83355994532d370f55a"
+      },
+      "prompt": "Use case: precise-object-edit / compositing.\nAsset: OMA VERSTAS GAZ-24 Volga four-door sedan with photographed Dosug roof boat and tandem caravan.\nImage1 is our accepted426 COMPLETE ROAD TRAIN: EDIT TARGET for style, camera, composed frame and accessory geometry. Image2 is our OWN target-car body/fascia donor: transfer its anatomy and restrained rendering, NOT its oversized crop/background. Image3 is the ACTUAL target specimen photograph. The actual photos decide visible target body/fascia and relative car/boat/caravan proportions; do not copy toy damage, watermarks or packaging.\nReplace only the426 car with GAZ-24 Volga FOUR-door SEDAN: own donor three-box body with separate boot, two LEFT side doors and Volga fascia. The actual photo governs sedan body, rack and accessory proportions. Do not use a wagon tail or retain Moskvich body.\nPreserve Image1 coupled-train layout, same front-LEFT driver-side camera and noseLEFT, complete camper at canvasRIGHT, plausible connected towbar, consistent ground plane and restrained contact shadows. Keep the narrow green-hulled boat with cream CLOSED deck and ONE SMALL elongated cockpit, pointed bow FRONT/LEFT, low black carrier; keep tall cream-upper/dark-lower sloped-front caravan, one large LEFT rounded window, ribbed roof, ONE hatch and TWO close axles/two visible near-side wheels. No invented door, spare or extra accessories. Keep the kit physical geometry while allowing the actual target car size and photo-supported relative proportions; do not stretch the boat to a fixed percentage of every different-length car.\nKeep the COMPLETE train about69% TOTAL canvas width, within65–73%, approximately x238..1298 of1536x1024. The accepted Image1 is68.23% total width with natural36.72% height. Preserve that composed scale rather than copying Image2 single-car85% crop. If a longer/shorter car needs accommodation, adjust the entire coupled train uniformly to remain in this frame, never squeeze/stretch the car or kit. Natural train height, no passenger-car-height target. Ordinary car colour may follow our donor.\nNative opaque PNG exactly1536x1024. Visually uniform flat ivory#F3EAD8, no gradient/inset/horizon/scenery. One car, one boat and one caravan only; no people, display base, box, watermark or new readable text. Never mirror a finished raster.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda",
+      "referenced_image_paths": [
+        "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r2.png",
+        "artifacts/catalogue-illustration-factory/r4-audit/approved/146-034a552b-91f6-52e5-a86d-7acc59413f6b.png",
+        "work/dosug-images-20261201/source-research/photos/F02-POST622236-PHOTO02.jpg"
+      ],
+      "transparent_background": false,
+      "path_projection_only": true,
+      "prompt_text_unchanged": true
+    },
+    {
+      "group_id": "DOS-24-SEDAN-DACHA",
+      "version": "source-r2",
+      "original_arguments": {
+        "path": "work/dosug-images-20261201/arguments/DOS-24-SEDAN-DACHA-source-r2.json",
+        "sha256": "1cbe98632c75fe60ac98742695f81beb0d48afab0853753f6b805c862a54f113"
+      },
+      "prompt": "Use case: precise-object-edit. Image1 is our actual native EDIT TARGET. Other images are actual target geometry references; for427 Image2 is own exactgrille donor andImage3actualphoto. Change ONLY the two small rectangular auxiliary lamps in the BODY STRIP BETWEEN the round mainheadlamps/chromegrille AND frontbumper. Actual frontalphoto shows a PLAIN red/painted body strip there. Remove ONLYthose twoaddedlamps andtheirassociatedbrackets, restorecontinuousordinarybodypaint/strip. Keep round mainheadlamps, outside amberturnsignals, chromegrille/bumperandallgenuinehardware. Keep whole sedancarbody, boat/rack/deck/cockpit, caravan/twoaxles/window/ribbedroof/hatch/towbar, exactcamera/frame/scale/colourunchanged. NativeopaquePNGexactly1536x1024, uniformmuseumivory#F3EAD8, restrainedcontactshadow. No externalpixeltransforms/mirroring/newtext/watermark/packaging. Canonical visual standard: catalogue-illustration-visual-standard-v2. Canonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+      "referenced_image_paths": [
+        "work/dosug-images-20261201/generation/masters/DOS-24-SEDAN-DACHA-source-r1.png",
+        "work/dosug-images-20261201/source-research/photos/F02-POST622236-PHOTO03.jpg",
+        "work/dosug-images-20261201/source-research/photos/F02-POST622236-PHOTO02.jpg"
+      ],
+      "transparent_background": false,
+      "path_projection_only": true,
+      "prompt_text_unchanged": true
+    },
+    {
+      "group_id": "DOS-3102-DACHA",
+      "version": "source-r1",
+      "original_arguments": {
+        "path": "work/dosug-images-20261201/train9-proposals/DOS-3102-DACHA-source-r1.arguments.json",
+        "sha256": "0769a8c98ca8e61383714e2c60d32ea83e1bf778de977ff6aa2478bce16a9e20"
+      },
+      "prompt": "Use case: precise-object-edit / compositing.\nAsset: OMA VERSTAS GAZ-3102 four-door sedan with photographed Dosug roof boat and tandem caravan.\nImage1 is our accepted426 COMPLETE ROAD TRAIN: EDIT TARGET for style, camera, composed frame and accessory geometry. Image2 is our OWN target-car body/fascia donor: transfer its anatomy and restrained rendering, NOT its oversized crop/background. Image3 is the ACTUAL target specimen photograph. The actual photos decide visible target body/fascia and relative car/boat/caravan proportions; do not copy toy damage, watermarks or packaging.\nReplace only the426 car with GAZ-3102 four-door sedan. Preserve own donor three-box3102 body and two LEFT side doors, tall vertical-bar chrome grille, broad rectangular lamps. Match the actual photographed chrome/black front bumper and projecting black bumper overriders. Do not use the older GAZ-24 round-lamp fascia.\nPreserve Image1 coupled-train layout, same front-LEFT driver-side camera and noseLEFT, complete camper at canvasRIGHT, plausible connected towbar, consistent ground plane and restrained contact shadows. Keep the narrow green-hulled boat with cream CLOSED deck and ONE SMALL elongated cockpit, pointed bow FRONT/LEFT, low black carrier; keep tall cream-upper/dark-lower sloped-front caravan, one large LEFT rounded window, ribbed roof, ONE hatch and TWO close axles/two visible near-side wheels. No invented door, spare or extra accessories. Keep the kit physical geometry while allowing the actual target car size and photo-supported relative proportions; do not stretch the boat to a fixed percentage of every different-length car.\nKeep the COMPLETE train about69% TOTAL canvas width, within65–73%, approximately x238..1298 of1536x1024. The accepted Image1 is68.23% total width with natural36.72% height. Preserve that composed scale rather than copying Image2 single-car85% crop. If a longer/shorter car needs accommodation, adjust the entire coupled train uniformly to remain in this frame, never squeeze/stretch the car or kit. Natural train height, no passenger-car-height target. Ordinary car colour may follow our donor.\nNative opaque PNG exactly1536x1024. Visually uniform flat ivory#F3EAD8, no gradient/inset/horizon/scenery. One car, one boat and one caravan only; no people, display base, box, watermark or new readable text. Never mirror a finished raster.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda",
+      "referenced_image_paths": [
+        "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r2.png",
+        "artifacts/catalogue-illustration-factory/r4-audit/approved/148-4d2e285a-0335-5a4b-ba3c-5ed1a74fa69d.png",
+        "work/dosug-images-20261201/source-research/photos/L06-PHOTO02.webp"
+      ],
+      "transparent_background": false,
+      "path_projection_only": true,
+      "prompt_text_unchanged": true
+    },
+    {
+      "group_id": "DOS-3102-DACHA",
+      "version": "source-r2",
+      "original_arguments": {
+        "path": "work/dosug-images-20261201/arguments/DOS-3102-DACHA-source-r2.json",
+        "sha256": "8f0ad6c2ad608d67c87f79cad6f51cd5d61a27bfd967597ae47a1908552184a0"
+      },
+      "prompt": "Use case: precise-object-edit. Image1 is our actual native EDIT TARGET. Other images are actual target geometry references; for427 Image2 is own exactgrille donor andImage3actualphoto. Change ONLY the two yellow rectangular auxiliary fog lamps hanging BELOW the front bumper. Remove both extra lamps AND their directlyassociated brackets completely; actual photo has no such lamps. Restore ordinary empty space beneath the existing bumper. Preserve mainheadlamps, turnsignals, bumper, both genuine black upright bumperoverriders andgrille. Keep entire carbody, boat/rack/deck/cockpit, caravan/twoaxles/window/roofhatch/ribs/towbar, exact camera/frame/scale/colourunchanged. No other light orhardware deleted. NativeopaquePNGexactly1536x1024, uniformmuseumivory#F3EAD8, restrainedcontactshadow. No externalpixeltransforms/mirroring/newtext/watermark/packaging. Canonical visual standard: catalogue-illustration-visual-standard-v2. Canonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+      "referenced_image_paths": [
+        "work/dosug-images-20261201/generation/masters/DOS-3102-DACHA-source-r1.png",
+        "work/dosug-images-20261201/source-research/photos/L06-PHOTO02.webp"
+      ],
+      "transparent_background": false,
+      "path_projection_only": true,
+      "prompt_text_unchanged": true
+    },
+    {
+      "group_id": "DOS-426-DACHA",
+      "version": "source-r1",
+      "original_arguments": {
+        "path": "work/dosug-images-20261201/control426.arguments.json",
+        "sha256": "74e7ff0963e98f6ba75313002d2b37c47a91c0f5837c5e94ef2257502a3375e1"
+      },
+      "prompt": "Use case: compositing\nAsset: OMA VERSTAS full-size Moskvich-426 camping road train.\nInputs: Image1 is our OWN Saratov wagon illustration: retain its precise common426/427 estate body, doors/windows/wheels and restrained full-size rendering, NOT its oversized crop or boxed background. Image2 is the ACTUAL Dosug426 front photo: it governs the bright CHROME grille/fascia, horizontally oblong rectangular lamp housings and chrome bumper. Image3 is an ACTUAL Dosug accessory photo: ONLY boat/rack and tandem caravan geometry; do not copy its Volga sedan body, packaging or room.\nCompose ONE faithful426 estate, noseLEFT, coupled behind to ONE caravan at canvasRIGHT, both on the same ground plane, front-LEFT three-quarter at headlamp height. Preserve Image1 wagon anatomy but use the426 bright chrome front from Image2, not the427 black grille. Ordinary palegreen car colour may stay Image1.\nAdd the photographed low black roof carrier and longitudinal green-hulled boat, pointed bow facing car FRONT/LEFT. Boat has a white/cream mostly enclosed deck with a SMALL elongated cockpit opening, NOT a broad open rowing boat with benches. Add the photographed tall cream-upper/black-lower caravan, sloping front wall, ribbed roof and single roof hatch, one large rounded-rectangle LEFT side window, TWO closely spaced axles (two visible near-side wheels), real towbar connected to the car. No invented LEFT entry door, spare or extra accessories. Use actual relative car/boat/caravan proportions, but clean full-size materials instead of toy chips.\nRecompose the COMPLETE coupled train within x238..1298 of a1536x1024 canvas, about69% TOTAL width including bumpers/boat/trailer, generous balanced blank ends. Scale car and caravan together naturally; do not keep the single donor car at its old size. Natural low train height; DO NOT stretch it toward a passenger-car56% height. Both vehicle and trailer complete, no clipping.\nNative opaque PNG exactly1536x1024. Uniform ivory#F3EAD8, no inset rectangle/gradient/horizon/scenery, soft restrained contact shadows under both. No people, watermark, label, base, box, additional car or new readable text. Never mirror a finished raster.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda",
+      "referenced_image_paths": [
+        "artifacts/catalogue-recovery-v2r4-correction/normalized/A4-moskvich-427-v2r4-candidate-1-normalized.png",
+        "work/dosug-images-20261201/reference-inputs/DOS426-front.webp",
+        "work/dosug-images-20261201/reference-inputs/DOSUG-boat-and-tandem-camper.jpg"
+      ],
+      "transparent_background": false,
+      "path_projection_only": true,
+      "prompt_text_unchanged": true
+    },
+    {
+      "group_id": "DOS-426-DACHA",
+      "version": "source-r2",
+      "original_arguments": {
+        "path": "work/dosug-images-20261201/control426-source-r2.arguments.json",
+        "sha256": "daf19c0be1e83e80047a1952e827b622e703887a268a2041402ecf00fd6d3f91"
+      },
+      "prompt": "Use case: precise-object-edit. Image1 is our actual426 road-train EDIT TARGET. Image2 is the real426 train: boat relative LENGTH. Image3 is real accessory geometry only.\nMake these bounded corrections together. Lengthen the roof boat about1.35 times along its fore-aft length, preserving hull width/depth, green lower hull, white enclosed deck and ONE SMALL cockpit. It should span roughly70% of projected whole car length: bow overhangs forward past windshield, stern reaches the rear roof edge, as Image2. Current boat is too short. Preserve the correct low black rack, chrome426 fascia/rectangular lamps, wagon body, wheels, towbar, tandem caravan with oneLEFT window/ribbedroof/onehatch and two axles. No doors/accessories added.\nThen move camera back so the ENTIRE corrected train becomes0.80times its CURRENT projected width AND height, uniformly about its centre. Current full train occupies86.46% width; result should occupy about69%, balanced blank end margins. Do not separately enlarge any car/trailer/boat or stretch. Same frontLEFTcamera/noseLEFT, same relative vehicle sizes and natural low train height.\nNative opaque PNG1536x1024. Reset ALL empty background to visually uniform flat #F3EAD8, no vignette/gradient/inset/horizon; restrained contact shadows only. No toy damage/watermark/text/box. No external pixel transform or mirroring.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda",
+      "referenced_image_paths": [
+        "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r1.png",
+        "work/dosug-images-20261201/reference-inputs/DOS426-full-train.webp",
+        "work/dosug-images-20261201/reference-inputs/DOSUG-boat-and-tandem-camper.jpg"
+      ],
+      "transparent_background": false,
+      "path_projection_only": true,
+      "prompt_text_unchanged": true
+    },
+    {
+      "group_id": "DOS-427-DACHA",
+      "version": "source-r1",
+      "original_arguments": {
+        "path": "work/dosug-images-20261201/train9-proposals/DOS-427-DACHA-source-r1.arguments.json",
+        "sha256": "9c00e3ce1e7b5d98b6204ba992067749dcb6000bbcf9a3a0b2c72c35604cd243"
+      },
+      "prompt": "Use case: precise-object-edit / compositing.\nAsset: OMA VERSTAS Moskvich-427 five-door estate with photographed Dosug roof boat and tandem caravan.\nImage1 is our accepted426 COMPLETE ROAD TRAIN: EDIT TARGET for style, camera, composed frame and accessory geometry. Image2 is our OWN target-car body/fascia donor: transfer its anatomy and restrained rendering, NOT its oversized crop/background. Image3 is the ACTUAL target specimen photograph. The actual photos decide visible target body/fascia and relative car/boat/caravan proportions; do not copy toy damage, watermarks or packaging.\nLOCAL FASCIA EDIT ONLY: retain Image1 common426/427 wagon body, pose, colour, wheels, boat, rack, caravan and frame. Replace only the bright fine-rib426 front with the actual427 broad horizontal-bar grille, dark grille recess and stronger spaced horizontal chrome bars, as Image2 own427 fascia donor and Image3 actual427 photo. Keep rectangular lamp regions and chrome bumper. Do not redraw the whole wagon or change body proportions.\nPreserve Image1 coupled-train layout, same front-LEFT driver-side camera and noseLEFT, complete camper at canvasRIGHT, plausible connected towbar, consistent ground plane and restrained contact shadows. Keep the narrow green-hulled boat with cream CLOSED deck and ONE SMALL elongated cockpit, pointed bow FRONT/LEFT, low black carrier; keep tall cream-upper/dark-lower sloped-front caravan, one large LEFT rounded window, ribbed roof, ONE hatch and TWO close axles/two visible near-side wheels. No invented door, spare or extra accessories. Keep the kit physical geometry while allowing the actual target car size and photo-supported relative proportions; do not stretch the boat to a fixed percentage of every different-length car.\nKeep the COMPLETE train about69% TOTAL canvas width, within65–73%, approximately x238..1298 of1536x1024. The accepted Image1 is68.23% total width with natural36.72% height. Preserve that composed scale rather than copying Image2 single-car85% crop. If a longer/shorter car needs accommodation, adjust the entire coupled train uniformly to remain in this frame, never squeeze/stretch the car or kit. Natural train height, no passenger-car-height target. Ordinary car colour may follow our donor.\nNative opaque PNG exactly1536x1024. Visually uniform flat ivory#F3EAD8, no gradient/inset/horizon/scenery. One car, one boat and one caravan only; no people, display base, box, watermark or new readable text. Never mirror a finished raster.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda",
+      "referenced_image_paths": [
+        "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r2.png",
+        "artifacts/catalogue-recovery-v2r4-correction/normalized/A4-moskvich-427-v2r4-candidate-1-normalized.png",
+        "work/dosug-images-20261201/source-research/photos/L08-PHOTO02.webp"
+      ],
+      "transparent_background": false,
+      "path_projection_only": true,
+      "prompt_text_unchanged": true
+    },
+    {
+      "group_id": "DOS-427-DACHA",
+      "version": "source-r2",
+      "original_arguments": {
+        "path": "work/dosug-images-20261201/arguments/DOS-427-DACHA-source-r2.json",
+        "sha256": "8d5a96689d0db91d0b533e254255e56170be0838fcb0f0e40174ef38a71b3461"
+      },
+      "prompt": "Use case: precise-object-edit. Image1 is our actual native EDIT TARGET. Other images are actual target geometry references; for427 Image2 is own exactgrille donor andImage3actualphoto. Correct ONLY the front radiator grille. The current two heavychrome crossbars andhugeblackbands are an oversimplification. Reproduce the closely spaced MULTIROW THIN horizontal chrome-bar grille withfineverticalsupports/smallcentre badge anddarkrecess fromtheown427fasciadonor, checkingtheactual427photo. Several fine horizontalrows, NOTtwo/threeheavybars; preserve the distinction from426fullbrightfine-rib grille. Keep rectangularmainlamphousings, bumperand427lowerapron, entire sharedwagonbody, boat/rack/caravan/towbar, exactcamera/frame/scale/colourunchanged. No unrelated front alteration. NativeopaquePNGexactly1536x1024, uniformmuseumivory#F3EAD8, restrainedcontactshadow. No externalpixeltransforms/mirroring/newtext/watermark/packaging. Canonical visual standard: catalogue-illustration-visual-standard-v2. Canonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+      "referenced_image_paths": [
+        "work/dosug-images-20261201/generation/masters/DOS-427-DACHA-source-r1.png",
+        "artifacts/catalogue-recovery-v2r4-correction/normalized/A4-moskvich-427-v2r4-candidate-1-normalized.png",
+        "work/dosug-images-20261201/source-research/photos/L08-PHOTO02.webp"
+      ],
+      "transparent_background": false,
+      "path_projection_only": true,
+      "prompt_text_unchanged": true
+    },
+    {
+      "group_id": "DOS-BIZON-FLAT",
+      "version": "source-r1",
+      "original_arguments": {
+        "path": "work/dosug-images-20261201/arguments/DOS-BIZON-FLAT-source-r1.json",
+        "sha256": "eca9ed358958080282579c566b29f58960edb151c54325e65612630a6a034a14"
+      },
+      "prompt": "Use case: precise-object-edit. Asset: OMA VERSTAS catalogue illustration. Image1 is our OWN accepted illustration, a style and front/chassis donor; Image2 is an ACTUAL Dosug specimen photograph and governs all conversion geometry. Render a clean full-size vehicle in the established restrained realistic illustration style of Image1. Preserve evidenced proportions and equipment from Image2; remove only packaging, photography background, toy damage, chips and watermarks. Nose LEFT, front-left driver-side three-quarter at headlamp height, steering wheel on vehicle left. Use one vehicle, no people, pedestal, labels, watermark or added readable text. Create the actual Bizon with a short solid-roof SINGLE cab and a SEPARATE wide rectangular cargo platform. Follow the actual source: horizontally ribbed/slatted side boards with vertical stanchions, high front headboard immediately behind cab, dark ribbed cargo floor, exposed rear chassis/wheel beneath the bed and square side line WITHOUT an integrated Niva wheel arch. Add the photographed multi-tube front protection guard and side step. The bed stays open and empty. Close the driver door cleanly while preserving its exact anatomy. Do not replace the ribbed platform with the different smooth silver-metal A02 platform; no full rear cabin/windows, boat or trailer. Composition: native opaque PNG exactly1536x1024. The COMPLETE vehicle including projecting bars and spare must occupy approximately69% of canvas width (target x238..1298), visibly generous balanced margins. Recompose at that smaller total scale; do not retain the oversized crop of Image1. Natural proportional height, no stretch. Entire subject and all wheels complete. Uniform flat ivory #F3EAD8 over the whole canvas, no gradient, vignette, horizon, inset rectangle or scenery; soft restrained contact shadow only. Ordinary body colour may follow our donor. Canonical visual standard: catalogue-illustration-visual-standard-v2. Canonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda. Last Image is an OWN PRESENTATION/MARGINS-ONLY calibration: use its broad empty end margins and approximately69% TOTAL subject width. It supplies NO truck, rocket, body, equipment or colour geometry. IGNORE tight crop/scale of first donor and actual photographs. Image2 (and Image3 for MAZ) remains decisive for actual target anatomy. Do not enlarge vehicle to fill the canvas.",
+      "referenced_image_paths": [
+        "artifacts/catalogue-recovery-v2r4-saratov-cohort/candidates/A20-vaz-2121-v2r4-normalization-candidate-1.png",
+        "work/dosug-images-20261201/source-research/photos/A05-PHOTO02.jpg",
+        "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+      ],
+      "transparent_background": false,
+      "path_projection_only": true,
+      "prompt_text_unchanged": true
+    },
+    {
+      "group_id": "DOS-BIZON",
+      "version": "source-r1",
+      "original_arguments": {
+        "path": "work/dosug-images-20261201/arguments/DOS-BIZON-source-r1.json",
+        "sha256": "643db4df30bde9713d220fdf7783461d833fdb5e550565a1be0aaae95df5e9ec"
+      },
+      "prompt": "Use case: precise-object-edit. Asset: OMA VERSTAS catalogue illustration. Image1 is our OWN accepted illustration, a style and front/chassis donor; Image2 is an ACTUAL Dosug specimen photograph and governs all conversion geometry. Render a clean full-size vehicle in the established restrained realistic illustration style of Image1. Preserve evidenced proportions and equipment from Image2; remove only packaging, photography background, toy damage, chips and watermarks. Nose LEFT, front-left driver-side three-quarter at headlamp height, steering wheel on vehicle left. Use one vehicle, no people, pedestal, labels, watermark or added readable text. Create the actual Bizon with a short solid-roof SINGLE cab and a SEPARATE rectangular cargo platform wider than the cab. The platform is smooth silver metal: one broad flat side panel with inset outline, no horizontal planks or ribs and no curved wheel cutout. Keep the high thin upright silver headboard immediately behind the cab exactly as in the actual side photo. The rear axle and exposed black frame sit below the platform; use the actual extended cab-to-rear-axle relationship, not the unmodified short closed Niva rear body. Add the source side step. The actual photo governs the cargo box and chassis layout; use our donor front face only where the side view leaves it unseen. Do not add a ribbed brown wooden-style platform, full rear cabin/windows, boat or trailer. Composition: native opaque PNG exactly1536x1024. The COMPLETE vehicle including projecting bars and spare must occupy approximately69% of canvas width (target x238..1298), visibly generous balanced margins. Recompose at that smaller total scale; do not retain the oversized crop of Image1. Natural proportional height, no stretch. Entire subject and all wheels complete. Uniform flat ivory #F3EAD8 over the whole canvas, no gradient, vignette, horizon, inset rectangle or scenery; soft restrained contact shadow only. Ordinary body colour may follow our donor. Canonical visual standard: catalogue-illustration-visual-standard-v2. Canonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda. Last Image is an OWN PRESENTATION/MARGINS-ONLY calibration: use its broad empty end margins and approximately69% TOTAL subject width. It supplies NO truck, rocket, body, equipment or colour geometry. IGNORE tight crop/scale of first donor and actual photographs. Image2 (and Image3 for MAZ) remains decisive for actual target anatomy. Do not enlarge vehicle to fill the canvas.",
+      "referenced_image_paths": [
+        "artifacts/catalogue-recovery-v2r4-saratov-cohort/candidates/A20-vaz-2121-v2r4-normalization-candidate-1.png",
+        "work/dosug-images-20261201/source-research/photos/A02-PHOTO02.jpg",
+        "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+      ],
+      "transparent_background": false,
+      "path_projection_only": true,
+      "prompt_text_unchanged": true
+    },
+    {
+      "group_id": "DOS-CABRIO-FILM",
+      "version": "source-r1",
+      "original_arguments": {
+        "path": "work/dosug-images-20261201/arguments/DOS-CABRIO-FILM-source-r1.json",
+        "sha256": "a7ecb4a44316bdc134a59fc6981b423d9765f04dfca7c21b09e0c4918f44c0ec"
+      },
+      "prompt": "Use case: precise-object-edit. Asset: OMA VERSTAS catalogue illustration. Image1 is our OWN accepted illustration, a style and front/chassis donor; Image2 is an ACTUAL Dosug specimen photograph and governs all conversion geometry. Render a clean full-size vehicle in the established restrained realistic illustration style of Image1. Preserve evidenced proportions and equipment from Image2; remove only packaging, photography background, toy damage, chips and watermarks. Nose LEFT, front-left driver-side three-quarter at headlamp height, steering wheel on vehicle left. Use one vehicle, no people, pedestal, labels, watermark or added readable text. Create the source open Niva with LOW-CUT SIDE OPENINGS down to the sill/low door height. Remove roof and all full-height side door/window surrounds so front seats are openly visible from the side. Retain the windscreen frame and photographed transverse roll/roof structure behind the front cabin; expose front seats and rear bench. Add the upright external rear spare and side steps. Low side opening is the decisive identity. Do not restore normal full-height Niva doors or window frames, do not add a closed roof or pickup load bed. No film text, boat or trailer. Composition: native opaque PNG exactly1536x1024. The COMPLETE vehicle including projecting bars and spare must occupy approximately69% of canvas width (target x238..1298), visibly generous balanced margins. Recompose at that smaller total scale; do not retain the oversized crop of Image1. Natural proportional height, no stretch. Entire subject and all wheels complete. Uniform flat ivory #F3EAD8 over the whole canvas, no gradient, vignette, horizon, inset rectangle or scenery; soft restrained contact shadow only. Ordinary body colour may follow our donor. Canonical visual standard: catalogue-illustration-visual-standard-v2. Canonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda. Last Image is an OWN PRESENTATION/MARGINS-ONLY calibration: use its broad empty end margins and approximately69% TOTAL subject width. It supplies NO truck, rocket, body, equipment or colour geometry. IGNORE tight crop/scale of first donor and actual photographs. Image2 (and Image3 for MAZ) remains decisive for actual target anatomy. Do not enlarge vehicle to fill the canvas.",
+      "referenced_image_paths": [
+        "artifacts/catalogue-recovery-v2r4-saratov-cohort/candidates/A20-vaz-2121-v2r4-normalization-candidate-1.png",
+        "work/dosug-images-20261201/source-research/photos/A03-PHOTO01.jpg",
+        "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+      ],
+      "transparent_background": false,
+      "path_projection_only": true,
+      "prompt_text_unchanged": true
+    },
+    {
+      "group_id": "DOS-CABRIO",
+      "version": "source-r1",
+      "original_arguments": {
+        "path": "work/dosug-images-20261201/arguments/DOS-CABRIO-source-r1.json",
+        "sha256": "f9ec2df690f32d9941db6173dabc3d908757113f1087c8f2dce98062ccf7efe8"
+      },
+      "prompt": "Use case: precise-object-edit. Asset: OMA VERSTAS catalogue illustration. Image1 is our OWN accepted illustration, a style and front/chassis donor; Image2 is an ACTUAL Dosug specimen photograph and governs all conversion geometry. Render a clean full-size vehicle in the established restrained realistic illustration style of Image1. Preserve evidenced proportions and equipment from Image2; remove only packaging, photography background, toy damage, chips and watermarks. Nose LEFT, front-left driver-side three-quarter at headlamp height, steering wheel on vehicle left. Use one vehicle, no people, pedestal, labels, watermark or added readable text. Create the source Niva convertible retaining the ORIGINAL FULL-HEIGHT DOORS AND WINDOW FRAMES. Remove roof panels while leaving the windscreen frame, upper side door/window surrounds and photographed open rectangular frame over the front cabin. Open rear seating area with rear bench exposed. Place the upright external spare at the rear and the photographed side steps. It must remain visibly the full-door-frame configuration, not the low sill/open doorway conversion. No full closed roof, low-cut doors, pickup cargo bed, boat or trailer. Composition: native opaque PNG exactly1536x1024. The COMPLETE vehicle including projecting bars and spare must occupy approximately69% of canvas width (target x238..1298), visibly generous balanced margins. Recompose at that smaller total scale; do not retain the oversized crop of Image1. Natural proportional height, no stretch. Entire subject and all wheels complete. Uniform flat ivory #F3EAD8 over the whole canvas, no gradient, vignette, horizon, inset rectangle or scenery; soft restrained contact shadow only. Ordinary body colour may follow our donor. Canonical visual standard: catalogue-illustration-visual-standard-v2. Canonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda. Last Image is an OWN PRESENTATION/MARGINS-ONLY calibration: use its broad empty end margins and approximately69% TOTAL subject width. It supplies NO truck, rocket, body, equipment or colour geometry. IGNORE tight crop/scale of first donor and actual photographs. Image2 (and Image3 for MAZ) remains decisive for actual target anatomy. Do not enlarge vehicle to fill the canvas.",
+      "referenced_image_paths": [
+        "artifacts/catalogue-recovery-v2r4-saratov-cohort/candidates/A20-vaz-2121-v2r4-normalization-candidate-1.png",
+        "work/dosug-images-20261201/source-research/photos/A04-PHOTO02.jpg",
+        "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+      ],
+      "transparent_background": false,
+      "path_projection_only": true,
+      "prompt_text_unchanged": true
+    },
+    {
+      "group_id": "DOS-IZH-DACHA",
+      "version": "source-r1",
+      "original_arguments": {
+        "path": "work/dosug-images-20261201/train9-proposals/DOS-IZH-DACHA-source-r1.arguments.json",
+        "sha256": "7d8ce276b2df6353d57cf699bcd8723f46d59181571e054ac469b9593cd8f855"
+      },
+      "prompt": "Use case: precise-object-edit / compositing.\nAsset: OMA VERSTAS IZh-1500 Kombi five-door fastback with photographed Dosug roof boat and tandem caravan.\nImage1 is our accepted426 COMPLETE ROAD TRAIN: EDIT TARGET for style, camera, composed frame and accessory geometry. Image2 is our OWN target-car body/fascia donor: transfer its anatomy and restrained rendering, NOT its oversized crop/background. Image3 is the ACTUAL target specimen photograph. The actual photos decide visible target body/fascia and relative car/boat/caravan proportions; do not copy toy damage, watermarks or packaging.\nReplace only the426 car with IZh-1500 / IZh-2125 Kombi FIVE-door fastback. Preserve own donor two LEFT side doors and sloped rear with angular triangular rear quarter glazing, pale grille/rectangular lamps and chrome bumper; actual photo governs body configuration. It must remain the distinctive Kombi fastback, not a boxy Moskvich estate. Do not add accessories absent from the actual specimen.\nPreserve Image1 coupled-train layout, same front-LEFT driver-side camera and noseLEFT, complete camper at canvasRIGHT, plausible connected towbar, consistent ground plane and restrained contact shadows. Keep the narrow green-hulled boat with cream CLOSED deck and ONE SMALL elongated cockpit, pointed bow FRONT/LEFT, low black carrier; keep tall cream-upper/dark-lower sloped-front caravan, one large LEFT rounded window, ribbed roof, ONE hatch and TWO close axles/two visible near-side wheels. No invented door, spare or extra accessories. Keep the kit physical geometry while allowing the actual target car size and photo-supported relative proportions; do not stretch the boat to a fixed percentage of every different-length car.\nKeep the COMPLETE train about69% TOTAL canvas width, within65–73%, approximately x238..1298 of1536x1024. The accepted Image1 is68.23% total width with natural36.72% height. Preserve that composed scale rather than copying Image2 single-car85% crop. If a longer/shorter car needs accommodation, adjust the entire coupled train uniformly to remain in this frame, never squeeze/stretch the car or kit. Natural train height, no passenger-car-height target. Ordinary car colour may follow our donor.\nNative opaque PNG exactly1536x1024. Visually uniform flat ivory#F3EAD8, no gradient/inset/horizon/scenery. One car, one boat and one caravan only; no people, display base, box, watermark or new readable text. Never mirror a finished raster.\nCanonical visual standard: catalogue-illustration-visual-standard-v2\nCanonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda",
+      "referenced_image_paths": [
+        "work/dosug-images-20261201/generation/masters/DOS-426-DACHA-source-r2.png",
+        "artifacts/catalogue-recovery-v2r4-correction/normalized/A12-izh-2125-kombi-v2r4-candidate-1-normalized.png",
+        "work/dosug-images-20261201/source-research/photos/L04-PHOTO01.webp"
+      ],
+      "transparent_background": false,
+      "path_projection_only": true,
+      "prompt_text_unchanged": true
+    },
+    {
+      "group_id": "DOS-MAZ509A",
+      "version": "source-r1",
+      "original_arguments": {
+        "path": "work/dosug-images-20261201/arguments/DOS-MAZ509A-source-r1.json",
+        "sha256": "64537aea4a370a7ea9b18c4750bc3b7bba0b52016af709c898d42d9d2d08355d"
+      },
+      "prompt": "Use case: compositing. Asset: OMA VERSTAS catalogue illustration of the actual Dosug MAZ-509A logging road train. Image1 is our OWN full-size illustration: use its restrained style, cab-over chassis stance, wheels and clean materials as a donor ONLY. Its front grille/bumper lamps and folded trailer assembly do NOT match the target. Image2 is the ACTUAL target side photo and governs the complete deployed road train. Image3 is the ACTUAL target front and governs the cab face: twin split windscreen, rounded MAZ500-family cab, ROUND headlights mounted at cab front sides, BLACK broad rectangular central grille and dark bumper. Do not keep the rectangular bumper lamps/long cream grille slots of Image1.\nCreate ONE two-axle tractor at LEFT, nose LEFT, and its extended SEPARATE TWO-AXLE logging dolly at RIGHT, joined by one long narrow rigid pole/drawbar as Image2. Truck has exactly TWO axles; dolly exactly TWO close axles, total four axles. Retain the upright protective headboard with external spare behind the cab, one logging bunk on the tractor and one on dolly, each with a pair of tall upright stakes. No logs, no cargo floor or sideboards. Unfold/remove every transported dolly/wheel from the tractor donor: all dolly wheels rest on ground behind the tractor in deployed towing position. Reconstruct in front-left driver-side three-quarter view on a common ground plane; do not mirror a raster.\nComposition: native opaque PNG exactly1536x1024; COMPLETE coupled train including front bumper, all stakes, tow pole and rearmost dolly entirely within target x238..1298, approximately69% TOTAL width. Scale truck and dolly together to leave generous balanced blank end margins. Natural long low train height; do not stretch to passenger-car height or enlarge tractor alone. Uniform flat ivory #F3EAD8 everywhere, no gradient/vignette/horizon/scenery/inset, restrained contact shadows under both units. Clean full-size metal/rubber, no toy chips, source boxes, people, labels, watermark or new readable text. Canonical visual standard: catalogue-illustration-visual-standard-v2. Canonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda. Last Image is an OWN PRESENTATION/MARGINS-ONLY calibration: use its broad empty end margins and approximately69% TOTAL subject width. It supplies NO truck, rocket, body, equipment or colour geometry. IGNORE tight crop/scale of first donor and actual photographs. Image2 (and Image3 for MAZ) remains decisive for actual target anatomy. Do not enlarge vehicle to fill the canvas.",
+      "referenced_image_paths": [
+        "work/wave-x/final/maz-509a-h715.png",
+        "work/dosug-images-20261201/source-research/photos/F02-POST416895-PHOTO02.jpg",
+        "work/dosug-images-20261201/source-research/photos/F02-POST416895-PHOTO01.jpg",
+        "artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/editorial/masters/GRUZ-002-ZIS151-BM13-v5.png"
+      ],
+      "transparent_background": false,
+      "path_projection_only": true,
+      "prompt_text_unchanged": true
+    },
+    {
+      "group_id": "DOS-MAZ509A",
+      "version": "source-r2",
+      "original_arguments": {
+        "path": "work/dosug-images-20261201/arguments/DOS-MAZ509A-source-r2.json",
+        "sha256": "8a9066772066e32440f3963061886329411e29227bb6d09f3a1c8d2007027571"
+      },
+      "prompt": "Use case: precise-object-edit. Image1 is our actual native EDIT TARGET. Other images are actual target geometry references; for427 Image2 is own exactgrille donor andImage3actualphoto. Camera-only correction. Move camera back uniformly so the COMPLETE existing logging train becomes0.87times CURRENT projected width AND height aboutitscentre. Current79.69%width→approximately69%. Same frontLEFTcamera/noseLEFT, exact cab face withroundcabheadlamps/blackrectgrille,2axletractor+separate2axledolly,total4axles,drawbar,headboard/spare/stakes/bumperallretained. Do not separately resize units, stretch, fold the dolly back, alter equipment or add load. Actual photos are geometry locks only; keep all current rendering details. NativeopaquePNGexactly1536x1024, uniformmuseumivory#F3EAD8, restrainedcontactshadow. No externalpixeltransforms/mirroring/newtext/watermark/packaging. Canonical visual standard: catalogue-illustration-visual-standard-v2. Canonical visual standard checksum: b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.",
+      "referenced_image_paths": [
+        "work/dosug-images-20261201/generation/masters/DOS-MAZ509A-source-r1.png",
+        "work/dosug-images-20261201/source-research/photos/F02-POST416895-PHOTO02.jpg",
+        "work/dosug-images-20261201/source-research/photos/F02-POST416895-PHOTO01.jpg"
+      ],
+      "transparent_background": false,
+      "path_projection_only": true,
+      "prompt_text_unchanged": true
+    }
+  ]
+}

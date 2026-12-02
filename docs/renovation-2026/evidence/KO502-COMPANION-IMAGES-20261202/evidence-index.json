@@ -1,0 +1,3292 @@
+{
+  "schema": "KO502_COMPANION_ROOT_REVIEW_TEXT_EVIDENCE_V1",
+  "created_utc": "2026-12-02T17:16:59.013955+00:00",
+  "status": "FROZEN_FROM_ACTUAL72_AND_FINAL_PASS_PENDING_ROOT_CURATED_COMMIT",
+  "text_only": true,
+  "network_calls_by_builder": 0,
+  "ledger_writes_by_builder": 0,
+  "catalogue_writes_by_builder": 0,
+  "Git_writes_by_builder": 0,
+  "source_bytes_changed_by_builder": 0,
+  "scope": {
+    "items_per_locale": 4045,
+    "before_primaries_per_locale": 1985,
+    "new_primaries_per_locale": 67,
+    "after_primaries_per_locale": 2052,
+    "Companion": {
+      "cards": 73,
+      "newly_filled": 65,
+      "replaced_existing": 5,
+      "preserved_existing": 1,
+      "held": 2,
+      "filled_final": 71,
+      "replacement_indices": [
+        26,
+        30,
+        34,
+        45,
+        47
+      ],
+      "preserved_indices": [
+        2
+      ],
+      "held_indices": [
+        10,
+        53
+      ]
+    },
+    "KO502_newly_filled": 1,
+    "SSM1338_additional_newly_filled": 1,
+    "selected_native_assets": 71,
+    "selected_external_Companion_WebPs": 70,
+    "actual_Owner_UI_media_targets": 72,
+    "current_actual_KO502_generation_calls": 2
+  },
+  "frozen_ledger_original_pin": {
+    "path": "TASK/production-mutation-ledger.json",
+    "sha256": "652759fd5311e76c4309d13074b438c3eec7218dfaaafde481aa125f00bdc405",
+    "bytes": 90788,
+    "pinned_in_final_proof": true
+  },
+  "final_PASS_original_pin": {
+    "path": "TASK/final-public-verification-actual.json",
+    "sha256": "9798d3cbdbfc52ab47e711a63c16f46dbb5482472c1f7c47c4f2776ca991451c",
+    "bytes": 624349,
+    "pinned_in_final_proof": false
+  },
+  "builder_original_pin": {
+    "path": "TASK/evidence-draft/build_evidence.py",
+    "sha256": "4133b10f0507c026841ce37111150ba98949d276e9da2999d7ba9e78866afa5a",
+    "bytes": 27131,
+    "pinned_in_final_proof": false
+  },
+  "original_input_pins": [
+    {
+      "path": "ARCHIVE/OMA_COMPANION_72_WEBP.zip",
+      "sha256": "c8616c15835a42da48630c7d728cc6437be03096f8ed88c181190de00ad380ec",
+      "bytes": 74214021,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "NATIVE/exec-8274c945-a7a6-49dd-b9f9-1546b26b08de.png",
+      "sha256": "4336ac16fbc97c3a33cc6e823d2c6cd36af470a977a2199ccf7ae2b5d3196e0d",
+      "bytes": 1338613,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "NATIVE/exec-f62f6022-f6d0-46e4-b4b8-4e9c8bf02066.png",
+      "sha256": "bc7a4aa11e492a304a6fa091758f0c9dd3e28b7a3f37d26f8f8bca58bbdee5c7",
+      "bytes": 1386631,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "REPO/backend/src/scale_model_collection/catalogue_illustration_visual_standard.py",
+      "sha256": "e219b06dd364957a93bb0e1a30bcb6e3982359ea73d4c8688ed7230111bf0939",
+      "bytes": 12947,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "REPO/work/five-new-datasets-20261128/companion-review/verification-draft/verify-final-five-actual-v2.py",
+      "sha256": "d581d9f79cab8671f3f6b91e89f87e2dc718e2601c093bf8ee2daa18d2afa11b",
+      "bytes": 40248,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "REPO/work/kimmeria-pro-images-20261202/archive/webp/OMA_KIMMERIA_08_ZIL_130_KO502.webp",
+      "sha256": "479ed5ec1fd5660eaf47626a7f8698484945eda9bb7a7d84f55bac59e2e80721",
+      "bytes": 880806,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "REPO/work/kimmeria-pro-images-20261202/embedded-review/KIM-08-embedded-01.jpg",
+      "sha256": "5c0b552df41561ce2e251d84249dddeca1d2aa25edb6a81234b007798bfc95a0",
+      "bytes": 34146,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "REPO/work/kimmeria-pro-images-20261202/embedded-review/KIM-08-embedded-03.jpg",
+      "sha256": "9910564ec157d9dba37d12bccd2aa36b81724e252ac2a1da851de88b3a86f61d",
+      "bytes": 16343,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1338-official-photo.jpg",
+      "sha256": "6dfcc2a5a4f678f60115290794e450ab39a9e58240300625a38730496cf495a4",
+      "bytes": 233765,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/actual-before-public.json",
+      "sha256": "27cb41f3ad3ee0559054c292ff28479498d49788a8908f55fdeb139e7dba619e",
+      "bytes": 9991046,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive-pin.json",
+      "sha256": "a210ea7e98ce8ab8caf5bc44a1f039241b005c88820dabb625b0fb95942ec175",
+      "bytes": 16193,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/README.txt",
+      "sha256": "1414fcab454377d7ae40954716635d282748738cec991937726dd97f9739d036",
+      "bytes": 3280,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/archive/batch_summary.json",
+      "sha256": "b589f41c947e7113cc4f7488318c52b2ce2ca8b4d0274fd219665ccbad2abf7e",
+      "bytes": 1070,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/archive/catalogue_manifest.csv",
+      "sha256": "76beee21cce0d8beb70e3141c5f16510f1031676770b9f986968c72433d72aac",
+      "bytes": 88128,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/archive/catalogue_manifest.json",
+      "sha256": "9181bd926066a826cc0164cd810fd42ff9d2a39e0ff9fadde08289a7d67b7d8e",
+      "bytes": 120038,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/validation_report.json",
+      "sha256": "896383cf429f18eafcb1e1af322c404be6739eaac30cb698d5be97b8a751e799",
+      "bytes": 44590,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_01_VAZ_2108_with_roof_boat_and_Skif_camping_trailer_940304db.webp",
+      "sha256": "1e48250c92028e991f4b44f7a59bd832997f1dd1cd1ec1d1c44bf22e7ed494c5",
+      "bytes": 752596,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_03_GAZ_3307_gas_emergency_service_vehicle_179da9f4.webp",
+      "sha256": "4257e4a5892e3124ec376510e440801a7f6f72046edb7a66e6ddb6d56e75493d",
+      "bytes": 923190,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_04_GAZ_3307_Krasnodarets_aerial_platform_74263c04.webp",
+      "sha256": "5b7a4b81514d729c23ef3c9d0425cc26e8c44d52d266f157cfd823e85e4d6a50",
+      "bytes": 1012710,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_05_GAZ_3307_prisoner_transport_van_6a3785d3.webp",
+      "sha256": "32b44ca90c10a5c49c53ba19d6fdec05abbdbb593b9caf6bc302d8eccfaa7a21",
+      "bytes": 901544,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_06_GAZ_3307_Aeroflot_tanker_f0c4b3af.webp",
+      "sha256": "f33848abca21dcf6a25b6600854b24db65681414a97a1d1c89e82512d73f06fe",
+      "bytes": 963356,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_07_GAZ_3307_flammable_fuel_tanker_86996e2d.webp",
+      "sha256": "34e75032d32ad1bb13b258aaa658339aa4bfcd6aab0bd2635e43f20146ebd5a6",
+      "bytes": 935492,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_08_GAZ_3307_Aeroflot_flatbed_truck_e6112829.webp",
+      "sha256": "e732cf36431ab9ff7e93bcbad6686d3d6dce5b4b4e61e0685258851503ffcdf8",
+      "bytes": 875298,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_09_GAZ_3307_flatbed_truck_1085349b.webp",
+      "sha256": "613287ab7b7e12793ed27ccb9682507f91313b40878d091c32a847fbbdb6ac64",
+      "bytes": 850120,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_11_GAZ_3307_crew_bus_280de7d8.webp",
+      "sha256": "24e3ceb3ae7648ebe67c906aeb0597ad1475e7575befaa652c492e93e9ee7645",
+      "bytes": 826444,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_12_GAZ_3307_crew_bus_khaki_0be13af5.webp",
+      "sha256": "4d167d40cfee3581910ff6782185720161810e2f6b5ad91ad8dce0353a6ddcb1",
+      "bytes": 887518,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_13_GAZ_3307_sand_spreader_with_front_plough_6d272f11.webp",
+      "sha256": "c7b8dfe3a211945cea34ea985a8e97e3666476a54fc78e251455e24662e95f33",
+      "bytes": 877506,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_14_GAZ_3307_postal_van_brown_blue_6c3202c9.webp",
+      "sha256": "461f5ce9c90c5b34787eb102ac0bd3295bb03e2e606feb0528e0fd57c6ef32b0",
+      "bytes": 888082,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_15_GAZ_3307_furniture_delivery_van_5ee47a7c.webp",
+      "sha256": "c791667f82cbe5397f1ebb0ef19aa0082d93d1a3da53341df4ca6c116b40d7d1",
+      "bytes": 931486,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_16_GAZ_3307_Militsiya_police_van_1501a4b3.webp",
+      "sha256": "99d6b0336b7233a3b69e46861953d24c6399bb998510ed8ef3ce8dd9e09a8808",
+      "bytes": 898822,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_17_GAZ_3307_grocery_delivery_van_c81834bf.webp",
+      "sha256": "1eb8c1e5dadfcab7612b994a9c030591f8868bfa1b6307530783bddb2580279d",
+      "bytes": 891618,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_18_GAZ_3307_Spetsmedsluzhba_medical_service_van_74fd790c.webp",
+      "sha256": "78ae592d037ef95cd77eaab7801ac323bca03c6f6904274253183dae8be0f95f",
+      "bytes": 948636,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_19_GAZ_3307_bread_delivery_van_653e58df.webp",
+      "sha256": "a1ee37e58394ec8117feb99a36deb2afb0385dbfe40f2721900f2a9384282b74",
+      "bytes": 927752,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_20_GAZ_3307_Eggs_and_Chicks_delivery_van_5602e984.webp",
+      "sha256": "5889dc49d3bf4c813aa19f074a8821bea74dc43d590fde9df2b0e5e0685f7f92",
+      "bytes": 916902,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_21_GAZ_3307_refrigerated_van_333bfec8.webp",
+      "sha256": "3f72b5c71c86f2aeb6c7dc9dd82e50133aeca7bc3da7c382fbea0a043b2a589a",
+      "bytes": 889012,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_22_GAZ_3307_3309_closed_van_red_a936420c.webp",
+      "sha256": "dd81df79c87c2498946528da5dbdbfd74e308b8c7e410d3f3d0c010dab50a4a1",
+      "bytes": 927292,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_23_GAZ_3307_3309_technical_assistance_closed_body_van_1be6522d.webp",
+      "sha256": "e3a1f2672bfadd456e2b9427966dd3c28ca676fdad13c4b24b30ae4e66acde52",
+      "bytes": 917570,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_24_GAZ_33081_Sadko_flatbed_truck_with_high_side_extensions_0bb7c1ff.webp",
+      "sha256": "ad6fce40757e92eed94218d42b7d53767c2b78a16bc89bd4644c5c05307ed17f",
+      "bytes": 913546,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_25_GAZ_33081_Sadko_Russian_Post_van_07b6a12c.webp",
+      "sha256": "60809f364a1f425b6b44f4ea819d9f6cccf0eebc788f705face0e6ee88146347",
+      "bytes": 986352,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_26_GAZ_3309_flatbed_truck_fa255b18.webp",
+      "sha256": "492ad6d16a8e90dab4c3aa2be0f8fa9051979a994b150884537ba8eeec2bc80f",
+      "bytes": 877078,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_27_GAZ_3309_technical_assistance_crew_bus_e37339c5.webp",
+      "sha256": "08f5f6c18294a4b396294f0d6a20c0e42acdb5ed390171af2458dc87243c43ee",
+      "bytes": 908998,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_28_GAZ_3309_Aeroflot_crew_bus_7ffb8a52.webp",
+      "sha256": "b2d460f6d152fbd0c13effcccd93c0ce6fa0db68373ffa50940d957ad8695260",
+      "bytes": 868452,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_29_GAZ_3309_grocery_delivery_van_f936b048.webp",
+      "sha256": "67f50dfaed0de4432efd76e2723739eb1744d90979ccf20cea778fd15d1e783e",
+      "bytes": 933750,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_30_GAZ_52_flatbed_truck_fe15acfd.webp",
+      "sha256": "7adc12b052bb7c0e92acc09395cbb87abd459a87a0964b20782f5192135987ab",
+      "bytes": 892558,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_31_GAZ_53_Krasnodarets_aerial_platform_71a0d798.webp",
+      "sha256": "e0c96799f7596701e71fc6c85aa8b11045e1c663862480e1e30689f31cb78010",
+      "bytes": 973358,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_32_GAZ_53_flammable_fuel_tanker_a3a27e6c.webp",
+      "sha256": "205cfcfc59943e7e36230890505abb0ab15193f6329d132627ceae2cda6de79b",
+      "bytes": 914400,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_33_GAZ_53_Aeroflot_flatbed_truck_46e4f943.webp",
+      "sha256": "77d6c466e787d5d783410a715c3bb59eb7473ad55f338906fc5eb026b3e875e1",
+      "bytes": 888668,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_34_GAZ_53_flatbed_truck_9242efa9.webp",
+      "sha256": "603d8d855fb2621313be7cac5bc51a28e6c96b8b60bec26dfccb3bb096188a2e",
+      "bytes": 857988,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_35_GAZ_53_flatbed_truck_with_high_side_extensions_4bf607b6.webp",
+      "sha256": "a15ea775c6dbfbcfd0aa543a2f8a77b0dda2bfe81f415f5914ae908cfe77e3a6",
+      "bytes": 973544,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_36_GAZ_53_crew_bus_286f5007.webp",
+      "sha256": "96ff77f46889f947d078b7a6bad4e7740044d6eeec2c6f68b88174bf6e449ffd",
+      "bytes": 905624,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_37_GAZ_53_Kubandorblagoustroystvo_sand_spreader_032b7f17.webp",
+      "sha256": "dcb5b5cd24b3c420c31840f10ac368b04951a42b569a6c2cf993a63b38125885",
+      "bytes": 907010,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_38_GAZ_53_postal_delivery_van_cdaa6fd1.webp",
+      "sha256": "616757731457927db64c69e903dafc9e851a7be5888d2d41db6820db3eb44ded",
+      "bytes": 922778,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_39_GAZ_53_tipper_with_high_side_extensions_7908cbaa.webp",
+      "sha256": "9745a5e9feb4a13551d12abc09be27138545e14ae1c54f5ee9219ff5266f21c7",
+      "bytes": 849378,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_40_GAZ_53_furniture_delivery_van_f88c6e90.webp",
+      "sha256": "afd63e6c8b72e481673f41ac5bcd6bfcaffd4b63e41d4bb5fb55a29043596f6c",
+      "bytes": 890586,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_41_GAZ_53_refrigerated_grocery_van_b8e78141.webp",
+      "sha256": "e5f16a34966a1c290e184b64ff5655db0b03252b2d61781359471d70fd5d1c0b",
+      "bytes": 934902,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_42_GAZ_53_Eggs_and_Chicks_refrigerated_van_40285c17.webp",
+      "sha256": "7cab1c219db0fc9429f6bd592297a1018c3ce29005d13cdb1242ea5b207d7c49",
+      "bytes": 869598,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_43_GAZ_53_live_fish_tanker_36858990.webp",
+      "sha256": "e29b980c3dba8611969260f8cd7faa7a1228dce8af4230eff50391614fa23161",
+      "bytes": 925912,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_44_KAvZ_3270_emergency_gas_service_bus_386851f1.webp",
+      "sha256": "dedd22ee9f91dbe6a7cff3b2bb44b894b59ac77410fd2b84e00f50455bd62b2d",
+      "bytes": 937524,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_45_KAvZ_3270_passenger_bus_white_green_b94a0259.webp",
+      "sha256": "74953cecbc49ce44247af174e4d97404d294641659ec851ebb8fbbe0afa6f628",
+      "bytes": 897126,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_46_KAvZ_3270_fire_service_bus_Duty_Fire_Station_01_b5e288ff.webp",
+      "sha256": "a8d25eaa048640c1f34482b970c2b2c18431991d99707a8aa070ae4a5195611e",
+      "bytes": 922034,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_47_KAvZ_3270_early_execution_light_blue_e17492b7.webp",
+      "sha256": "048f76e446a31a45f2b1baf4260d8918ec3f2196499369acdb98a5071f835d35",
+      "bytes": 922444,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_48_KAvZ_3270_ambulance_bus_fe1d4a6c.webp",
+      "sha256": "34227c160059891d85f1488bd18930a2c8ed1db133e833656b6d4d8c02135d60",
+      "bytes": 856420,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_49_KAvZ_3976_emergency_gas_service_bus_f97d07e3.webp",
+      "sha256": "80116bcfdca7b8e1732de649f9e18c7a3a7c7a0ce697251812427e6dc73f6caf",
+      "bytes": 892324,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_50_KAvZ_3976_Russian_Post_bus_5d804908.webp",
+      "sha256": "3b546e5dbb88bfa385c4e8566403bd17cd111eeba4a43fbfcca7c37a9cbe1971",
+      "bytes": 1031484,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_51_KAvZ_3976_Aeroflot_bus_01dc806a.webp",
+      "sha256": "2b5e6e7cf4cc7c80aaceb509c4aa58a7b8cc520f390b47476763139c387fa414",
+      "bytes": 913688,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_52_KAvZ_3976_passenger_bus_white_blue_e11d56ee.webp",
+      "sha256": "3b2948b47973c98f0b7245763be0e5086f2b9ec4f3f738676354cfd0d9c3720c",
+      "bytes": 952262,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_54_KAvZ_3976_fire_service_bus_Fire_Station_01_c2b7676c.webp",
+      "sha256": "0052873a8026a7b2fc84f53d91c6c7906ba99ff06777aafacb9fa2aa5677af59",
+      "bytes": 895214,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_55_KAvZ_3976_ambulance_bus_6be9312a.webp",
+      "sha256": "0726f036518ef9bdb6843b53e41cf5b0bae45cb12fe32c4941c1c9b2c24f9e6e",
+      "bytes": 874410,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_56_Kuban_G1A1_02_gas_emergency_service_bus_30167fb2.webp",
+      "sha256": "5eac90950ee87ec86e14ed85f5eb7a111c384ab039d1a2e613d435c27c9e6489",
+      "bytes": 886662,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_57_Kuban_G1A1_02_passenger_bus_white_red_154730fe.webp",
+      "sha256": "7abfe1fe4f5e5fde01dc8baa7aca48d6e2c9da9c0cbbf98b61018c569819b049",
+      "bytes": 845694,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_58_Kuban_G1A1_02_fire_service_bus_Duty_Station_01_7a51a820.webp",
+      "sha256": "586103868e9549b661d6394218249c765e9295fa684f74dd3309f06ed0e754a5",
+      "bytes": 1013758,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_59_Kuban_G1A1_02_Companion_advertising_bus_white_light_blue_8c489007.webp",
+      "sha256": "39015711ff531f384fd0468b8e8485e9140de8549cd43f4c7a80b018adc556c6",
+      "bytes": 881406,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_60_Kuban_G1A1_02_Companion_advertising_bus_white_red_f36b1d62.webp",
+      "sha256": "04f77b5c50938ac4bfa51a023a91660de38d0d886f531b5605d483bada8176f0",
+      "bytes": 924588,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_61_Kuban_G1A1_02_Avtokuban_advertising_bus_59f8e39e.webp",
+      "sha256": "e7e3718f18347bf7e519625785add39d6ece05c8191dd629d143f0afeb62ccfd",
+      "bytes": 940386,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_62_Kuban_G1A1_02_ambulance_bus_a508b61b.webp",
+      "sha256": "5da142eac8273083dda4d8be55712a2507db14194f9f75700c4b4543cf5665e4",
+      "bytes": 833442,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_63_MTZ_80_82_front_bucket_loader_camouflage_0aa423bd.webp",
+      "sha256": "0a69288dd3bf54ce731fb85f062a74798a4eb1a2442f7ed5ef61bdebec131cea",
+      "bytes": 909642,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_64_MTZ_82_with_rear_pneumatic_breaker_13877781.webp",
+      "sha256": "17c877574144602fc594540787e72a8d9459dc9710bde1deb5cb6864a2d23c2a",
+      "bytes": 905812,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_65_MTZ_82_road_roller_507c5f31.webp",
+      "sha256": "c820a4e6b487cd296e91a254a613d223d2851e4275c52ad28563e6ddb3b4310e",
+      "bytes": 1017976,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_66_MTZ_82_combined_loader_backhoe_ac9b3ea4.webp",
+      "sha256": "3b4def568db57a174d08a43fb45f3999d4b6aecf6ab25fac9c45473db2c34cbf",
+      "bytes": 963356,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_67_MTZ_82_front_bucket_loader_63c0d96e.webp",
+      "sha256": "e48fd477ad97a69a4a9a736312a541c8b397cdd8ca5fa7fe7ce75d3849c638f0",
+      "bytes": 938830,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_68_MTZ_82_front_loader_with_rear_pneumatic_breaker_705b0e23.webp",
+      "sha256": "9903b35d1e4184aa686015c52277fde64ff7f6255c7dc444924832ea6d1d6467",
+      "bytes": 899158,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_69_MTZ_82_front_loader_with_lifting_hook_db6b967e.webp",
+      "sha256": "2c7f716f0dbee70a7348ed85befffc959a216315ed28e27cb6a4921617f3ee37",
+      "bytes": 994740,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_70_MTZ_82_backhoe_with_front_blade_8bebedb4.webp",
+      "sha256": "33b7580038252a7265739a352906c0a3eb556a4c870fa3bdf4f2dad5389508c5",
+      "bytes": 924046,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_71_Single_axle_tank_trailer_yellow_384b6843.webp",
+      "sha256": "1062acbad05e0afbbc89271e27e6028e27dc7669c1968c6ad69758cc5d9ddb0c",
+      "bytes": 862764,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_72_Single_axle_tank_trailer_red_e8673d50.webp",
+      "sha256": "de8f5eb8e52b34c5bee9a1a51184e0ed46292674f2b1af8f2fe6803e3f5ace76",
+      "bytes": 936780,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive/webp/OMA_COMPANION_73_Single_axle_tank_trailer_fire_service_execution_7ee1dac4.webp",
+      "sha256": "d620299d7f19940644f7e20c4850bf7f0d93b0279c04ef2bc48a0032c2ec216f",
+      "bytes": 910730,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-01-embedded-01.jpg",
+      "sha256": "f5e722ef70adc498bd48d489c06c3e6445f5a12c3619457c4e8fb92b6db6b44d",
+      "bytes": 26635,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-01-embedded-03.jpg",
+      "sha256": "2dd48453f8d246d69e995d16c84fa93027e63658652b3d67551261f848818ed9",
+      "bytes": 16462,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-01-embedded-04.jpg",
+      "sha256": "9cbfadc383e966709726ec1183c06b4fadaf22d1c31358b485c788fa52e957ea",
+      "bytes": 14828,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-01-embedded-05.jpg",
+      "sha256": "9a309ae55ed14e53d43aa7e9c4ca8497dba471595d00277457e01d587abaa516",
+      "bytes": 18245,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-01-embedded-06.jpg",
+      "sha256": "9d8dcf571fc5bec172be665f04fe6579ca14a9fbd692f322c0bf294c15b0849d",
+      "bytes": 13468,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-01-embedded-07.jpg",
+      "sha256": "63bb2327e4525dd7664fbce5d84302aaeb745c5dcca00cf97055a9f9b507e5f6",
+      "bytes": 13423,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-01-embedded-08.jpg",
+      "sha256": "be16797f6889bad30309c82f7eda2ef0b6bfac3c06174544496b0e5da1edbbfe",
+      "bytes": 10338,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-01-embedded-09.jpg",
+      "sha256": "55d95d85995cdb30650b52c184984f092bfc9c14c8251846050733325a339d76",
+      "bytes": 13234,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-01-embedded-10.jpg",
+      "sha256": "5431a32a595f81779e4ada502ffe5eac3ef43f399bfb0a803594f8345249e729",
+      "bytes": 9700,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-01-embedded-11.jpg",
+      "sha256": "c79148dcd408c1fd7a5eaa0eabf656e128ee019457800d16aeaba26cec73c7e9",
+      "bytes": 13013,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-01-embedded-12.jpg",
+      "sha256": "a36239c1c0aa56ab03829de92e901c096db243bd368e6004b1fd1820cdd289b3",
+      "bytes": 14233,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-01-embedded-13.jpg",
+      "sha256": "2e76578edfc8f78ddf9f2447693ec9c68abb1bb41c57010a1b2e3fd1736f684e",
+      "bytes": 14779,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-01-embedded-14.jpg",
+      "sha256": "8c94664818a43be3b09680a0a71eb063ff8d006f47ca9a008e3704de6906328a",
+      "bytes": 15669,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-01-embedded-15.jpg",
+      "sha256": "1546a2cf6a6e0235a06e0ffe9bf178702ffa7ab32abec82ae1063fdba22db816",
+      "bytes": 20216,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-01-embedded-16.jpg",
+      "sha256": "ff1477ed71b74f6ed26ec3d148847e337621f896c5db986181cadd782a867f67",
+      "bytes": 14853,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-01-embedded-17.jpg",
+      "sha256": "86f2b2f05740cbc404ff4879e5b1892a90ee791cfc1968eed83a93068af318e8",
+      "bytes": 17473,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-01-embedded-18.jpg",
+      "sha256": "c8d43e8560d85535362788f9dc9b42b1dc232b98d8b076f711461efb76617b97",
+      "bytes": 13915,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-01-embedded-19.jpg",
+      "sha256": "9d8dcf571fc5bec172be665f04fe6579ca14a9fbd692f322c0bf294c15b0849d",
+      "bytes": 13468,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-02-embedded-01.jpg",
+      "sha256": "b3c89e295f4b3d77cc9fbae9b0be1385b726625c64f8004166d9eae2ac0f447c",
+      "bytes": 22590,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/embedded-review/COM-02-embedded-03.jpg",
+      "sha256": "63a1a568b5740a2751668b43ba5d4f1e8614bb0f45e1039a1ea9ae042b8209dc",
+      "bytes": 10479,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/embedded-review/COM-02-embedded-04.jpg",
+      "sha256": "7ad6c32d8998a4b6a2571ea92f61327669f466c012e59638be5f9fc6958b382b",
+      "bytes": 10916,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/embedded-review/COM-03-embedded-01.jpg",
+      "sha256": "5469c3946cc3f2224d04f31bc794da34a51e984f51e96b26e79c7a24013679e5",
+      "bytes": 45294,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-03-embedded-03.jpg",
+      "sha256": "f2cf8d9493bc3d89e3a47b6a1871f87cd9caff9084618745a35bc48c1faa1ce1",
+      "bytes": 12296,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-03-embedded-04.jpg",
+      "sha256": "b238a09a3eb409b92469dfacc1f2f7416ee1becc8c7e0eee6cb4c05c0c15f6cc",
+      "bytes": 20524,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-04-embedded-01.jpg",
+      "sha256": "1b51ca79e2f68a08de46f7d2e2f1e2f8e4e3af551febe68955b965475badc336",
+      "bytes": 29308,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-04-embedded-03.jpg",
+      "sha256": "6f10509ced71419cea5ea8f596d05f2a50b115bbfdd75771d65de567058ac114",
+      "bytes": 14743,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-04-embedded-04.jpg",
+      "sha256": "21b485a91fe1e27317f1e1c750a21535af1a19e23e804358f8609ca357e927ca",
+      "bytes": 20585,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-05-embedded-01.jpg",
+      "sha256": "b72f792ab5934e5d2eaaf34b4225d39da1ab44cae59cdd38fc247628cc6c8a3f",
+      "bytes": 37066,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-05-embedded-03.jpg",
+      "sha256": "634984c90e440b5858a4102c8d429e4ce8c152cdad7ff8d013643e91a1099f94",
+      "bytes": 10618,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-05-embedded-04.jpg",
+      "sha256": "44be36696234d455a2d5443cc91bfecd0b90a9baaa6af7e66aa165cd0be53226",
+      "bytes": 16476,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-06-embedded-01.jpg",
+      "sha256": "25c25fb6b64db1edc633203e8937970ea10ffe0bc50e2ffa17115d9678227a37",
+      "bytes": 25151,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-06-embedded-03.jpg",
+      "sha256": "3eb2c36080700fed5daef519449ee45175b3aba4875aff56daa7d1f7c6200928",
+      "bytes": 11490,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-06-embedded-04.jpg",
+      "sha256": "3eb2c36080700fed5daef519449ee45175b3aba4875aff56daa7d1f7c6200928",
+      "bytes": 11490,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-06-embedded-05.jpg",
+      "sha256": "46b7bc73343214c90e038cbb53cc894dd6af19b04ae47b08b4a35bae97ec0bf8",
+      "bytes": 11093,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-06-embedded-06.jpg",
+      "sha256": "2cc474cffd658b872cf568b334fa85f53d537c59a7713001f4d36165c2290fee",
+      "bytes": 10921,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-07-embedded-01.jpg",
+      "sha256": "1f8f13b4c7fc8e774c58f8ba3b6f4adbf55c491dfd48d02ffd22411dbf043b68",
+      "bytes": 34407,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-07-embedded-03.jpg",
+      "sha256": "31c80f10b69b022de43752b1d138ac493b72dd8aa09332ea7fe387201c3317c2",
+      "bytes": 14553,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-07-embedded-04.jpg",
+      "sha256": "66ec7ebf7e3f22f0610e17d36205cf2984935c6797e984d9492c677458d1e26e",
+      "bytes": 16274,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-07-embedded-05.jpg",
+      "sha256": "c4041c3721da1db883a6f88924b996300c6f83e71ec529834cbbfb5a4236cfbd",
+      "bytes": 16215,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-07-embedded-06.jpg",
+      "sha256": "fd1cd87aef5f73286bbaf1e79566ac9455a22846f1859e29d1d3355cad2f317a",
+      "bytes": 16288,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-08-embedded-01.jpg",
+      "sha256": "09cc857160d409ffdd74dae6bbfa5588d06f903fa0599564558e743c2aa07694",
+      "bytes": 56380,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-08-embedded-03.jpg",
+      "sha256": "0973bf03743e12f203ab010c4c9dc9fc74c0d4b1f9f9519339b6f30a9b93607a",
+      "bytes": 31304,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-08-embedded-04.jpg",
+      "sha256": "cbf9dd872e2ec2d23f39131f1d3e8d982d91f5985bfc8e10d3b1ee1baba427af",
+      "bytes": 27915,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-08-embedded-05.jpg",
+      "sha256": "e376e6c7d976d5b6d0767363c768ef53b8427c450b26d3a690f38e0fcc091490",
+      "bytes": 23400,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-09-embedded-01.jpg",
+      "sha256": "572ccb3990979e81d5fae93a0380cf1833a41f0f8e4357499a4889169502c5b6",
+      "bytes": 46699,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-09-embedded-03.jpg",
+      "sha256": "eb46269eef88221289d25c4351892d7eb7d09d664cff33efaca40a2ae3e36bb2",
+      "bytes": 20637,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-09-embedded-04.jpg",
+      "sha256": "5e52d26e02970d2eed75d1677975dfbea0be81aff7ffad2092421a419684465d",
+      "bytes": 21557,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-10-embedded-01.jpg",
+      "sha256": "093ccfb064f564f5508fa09217cfa95067a2f54ee9a702b35424bf3f9160da00",
+      "bytes": 59026,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/embedded-review/COM-10-embedded-03.jpg",
+      "sha256": "6890c94afa4746e1c8009a7a244e7b16ae353e1773cb3731b94ed529f617dca7",
+      "bytes": 27412,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/embedded-review/COM-10-embedded-04.jpg",
+      "sha256": "604e12a8d903617ba227d0a9ced8c7391a71d8166656d846d94707fa15b7a20a",
+      "bytes": 24186,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/embedded-review/COM-10-embedded-05.jpg",
+      "sha256": "510cb18ed915e3f18d9b5ceaefcd533e9559526b78368705dcc326d9b7632669",
+      "bytes": 24409,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/embedded-review/COM-10-embedded-06.jpg",
+      "sha256": "1bf5177ea85b9842e4d511628962ea76620c52ae75399ec4323a2339ed7e07f3",
+      "bytes": 28885,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/embedded-review/COM-11-embedded-01.jpg",
+      "sha256": "09d428e03d94ad57bc9add691462b4fd27a58470beac993dc3bcea915c00dd78",
+      "bytes": 36287,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-11-embedded-03.jpg",
+      "sha256": "2b16ca1a3433e0d1a1dca70da5ebe0a7ceb6643fd2b9ca57966a2da3a086033f",
+      "bytes": 16608,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-11-embedded-04.jpg",
+      "sha256": "13374fbc45ce756108ee04e92946531be5f33f2b4fa42f887cb9b9ee6aeca681",
+      "bytes": 17697,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-12-embedded-01.jpg",
+      "sha256": "4088b000f1aeb95b489bbe26ea576afd6151f2dc3db2874671646778a3fad823",
+      "bytes": 56864,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-12-embedded-03.jpg",
+      "sha256": "846ec8dd9819394447b86e8e340d931877cc399499817b6a39972133fc78192d",
+      "bytes": 28696,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-12-embedded-04.jpg",
+      "sha256": "9fef2a70803b233bd41f016af44ad4f827296d82d898c1ef5751bda9d1074f00",
+      "bytes": 30002,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-12-embedded-05.jpg",
+      "sha256": "71647e33a52ccb647200fc151be9e9cd5fb2f6650533370403a635accc3cff4e",
+      "bytes": 25703,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-12-embedded-06.jpg",
+      "sha256": "b4aebde07d7131be0124ea95acbbedb003aa0bc334ade579c3d5c06c131f394d",
+      "bytes": 22862,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-12-embedded-07.jpg",
+      "sha256": "09308e43a7eb01b62e1e3cb39478a739ce8456a2a1a9cd49f8552d339fde193d",
+      "bytes": 25364,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-13-embedded-01.jpg",
+      "sha256": "cb99a05a31a99e413687710585318672d8e30a50884e7813d609e513cde23e32",
+      "bytes": 30927,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-13-embedded-03.jpg",
+      "sha256": "6f169154c4e6a38942dd190dbb1da357945b0af34bc844aa6c47163fa96012bd",
+      "bytes": 12089,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-13-embedded-04.jpg",
+      "sha256": "48b6d63a3be0fdc1e34bb68c846e66a21c7c69e62de0fc39e7cf179f9bd180c0",
+      "bytes": 13349,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-13-embedded-05.jpg",
+      "sha256": "90cbb560d315d7f2d2f9b814c2b1dc54f0562b279240562684775d99c0539831",
+      "bytes": 14231,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-13-embedded-06.jpg",
+      "sha256": "fc453a50160f6dc7ce0497ed970f99ea5e777866963cec87456ddbfe4a940112",
+      "bytes": 20758,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-14-embedded-01.jpg",
+      "sha256": "2d7919007fd6f6593a33cb0f47b8467b3d6a85a676d3929b04a096f484208c27",
+      "bytes": 27047,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-14-embedded-03.jpg",
+      "sha256": "6ef933ef9a80ee5c36ab3a291132a807c970e9bf8e7312e62ea49d5201c04329",
+      "bytes": 12618,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-14-embedded-04.jpg",
+      "sha256": "8557d5620a19d674389cb3373be892f885a418a882fba3dafebdbf8338fe68e4",
+      "bytes": 11310,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-14-embedded-05.jpg",
+      "sha256": "d4751a231d2e52b4a85806b9628e1688305e01799d4e761fa96290c806d0f1fc",
+      "bytes": 12012,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-15-embedded-01.jpg",
+      "sha256": "44a0e3e3e9ec9e61ddbeefbdb823bc7369e9f5e1668ffcdb12f359e8076ba31e",
+      "bytes": 27218,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-15-embedded-03.jpg",
+      "sha256": "507bf2ba4675bea70cf3506ffed6cf13fa4e05e253a572f346d6b07be410ed9b",
+      "bytes": 12524,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-15-embedded-04.jpg",
+      "sha256": "37b9c94661529de5df725eccd68dad319c762da95418559af0c74b8b14a3dd1b",
+      "bytes": 17098,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-16-embedded-01.jpg",
+      "sha256": "71209df8f2575597b757ecf1958491fc3d3ca66c8484ea1ac232245411ce5d05",
+      "bytes": 40050,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-16-embedded-03.jpg",
+      "sha256": "40b30543b578650c3091401235b547bbce37d0d44b9c0bc79f03bba2fd8533fd",
+      "bytes": 18038,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-16-embedded-04.jpg",
+      "sha256": "76b6b580fd2e1e8aac8f4cf7f60a991831144377323eb5dbf3f936f17acddd9e",
+      "bytes": 17031,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-17-embedded-01.jpg",
+      "sha256": "d478336c77fcb3f62c53b057226c186432b4198c47450c44a88c44551f8f3704",
+      "bytes": 23666,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-17-embedded-03.jpg",
+      "sha256": "c2a9925d16a3c93e1a23df5de391e359ec50aca1971887046746077907222f77",
+      "bytes": 10640,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-17-embedded-04.jpg",
+      "sha256": "6ddf62166c6ac7aa9a121984c21bf1f51cf1416c896c134804396b16d623ecc8",
+      "bytes": 9525,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-17-embedded-05.jpg",
+      "sha256": "859bd5376f35e85f8cad6161359ced61c9a78a6a0468450b9540c60dec08f9c8",
+      "bytes": 10691,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-17-embedded-06.jpg",
+      "sha256": "f5914e989b9d9ff7589f4b11625d9fedc25129e3c2b4385227c11bc02725e1d6",
+      "bytes": 15799,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-18-embedded-01.jpg",
+      "sha256": "d2b8d01cc951312dc1b922429e14f9b6ce7304b2cd91492f5e52a38baa0d2753",
+      "bytes": 57375,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-18-embedded-03.jpg",
+      "sha256": "6ebcc2e61dd60da408ba83170c4bfb9bc2bbaba453de6e7737598bf7c3bada0a",
+      "bytes": 26075,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-18-embedded-04.jpg",
+      "sha256": "7df99d72832a2eb9a6ae8bf28028070c150ad169dc46f5f337068618464866fc",
+      "bytes": 22834,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-18-embedded-05.jpg",
+      "sha256": "4a67f904f03c7d3c6a22f571a5557d2733eab2ce2ba65fc05072d4b43ee81cb5",
+      "bytes": 26879,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-18-embedded-06.jpg",
+      "sha256": "fb43149dfbbca919fc410b0dc829d20f9507a571e187dd184fe3af9ef4db7571",
+      "bytes": 19845,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-19-embedded-01.jpg",
+      "sha256": "0140b97e2183a8f3c62caa35dc557dd723e3fa200da79ce8101717af427a6a65",
+      "bytes": 28061,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-19-embedded-03.jpg",
+      "sha256": "dbf36a1b1fb9242da0865733dc698c89e6b57ba72d218209bb6ff59524a466e0",
+      "bytes": 13327,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-19-embedded-04.jpg",
+      "sha256": "98df4e8ee123d731b7b4968d4ea912f603575f1f37b04c46592163593dc57fef",
+      "bytes": 14408,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-19-embedded-05.jpg",
+      "sha256": "047492bceff6486e3e9966e391e7234583ca6fe9dca1278ebcaad525cd05e1fb",
+      "bytes": 19775,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-20-embedded-01.jpg",
+      "sha256": "7b555b8ea0abafe239a4aac4ef68eaec6b035eae570251cde233d988bc2ddeb7",
+      "bytes": 33355,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-20-embedded-03.jpg",
+      "sha256": "69c5f837aa9ee86e7ca7684490df5302292a1639720c5f10aa7e41f58d7db29d",
+      "bytes": 16453,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-21-embedded-01.jpg",
+      "sha256": "f7af4de7b528ffc67a595c0e0e0348673e52845777e5d2db314d5d090aad58af",
+      "bytes": 22783,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-21-embedded-03.jpg",
+      "sha256": "e7da397a1be27943e139278b3ffb67f0f5d9ff0d1894256410ba76e09c9b4dc4",
+      "bytes": 10826,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-21-embedded-04.jpg",
+      "sha256": "7fc18f8ae91c1b223aa2008519211cff8fd514e1ad677b871966f28be149ccbe",
+      "bytes": 16372,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-22-embedded-01.jpg",
+      "sha256": "670c2d1af124dcf8b813f6cd81e1236f1fded8ba3d9bbc8415eadb127571d15b",
+      "bytes": 34346,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-22-embedded-03.jpg",
+      "sha256": "5000a9675f69d81035ced1026b55420018d662c974f957d70b82b00f98217242",
+      "bytes": 22187,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-22-embedded-04.jpg",
+      "sha256": "c9fb44532ac58b4f8db985cbb281623c4b62bc2993e0ce755d08d2c9cd776bbc",
+      "bytes": 16301,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-22-embedded-05.jpg",
+      "sha256": "0e931a2bcfc1cb5e1dc6b3910a3897d6a5c47817cb2134cd5f60af60737165bc",
+      "bytes": 14176,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-22-embedded-06.jpg",
+      "sha256": "ab4b9a2e9d00f7667657b36afe929f47d70eb1ea7b361c6df7b5097efbe30aae",
+      "bytes": 15767,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-23-embedded-01.jpg",
+      "sha256": "eb199bb9a59cde200b5572e233daa108ba3f5f35bfcc095cdd7699e4f2e66afb",
+      "bytes": 45051,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-23-embedded-03.jpg",
+      "sha256": "a31bd795e59a750ed8ea5e05976584aa02b8930c876de1cdbe6e6dafe4dc96aa",
+      "bytes": 20084,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-23-embedded-04.jpg",
+      "sha256": "66225276a7bd90708e6a62409aea1b7584e4dfb2fd34bbc6afa8719ddede84da",
+      "bytes": 18003,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-24-embedded-01.jpg",
+      "sha256": "c02c98ab48f7b0e3ddbae16de060bb824f792b3bd7ffca9e1316a965e60ca234",
+      "bytes": 23823,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-24-embedded-03.jpg",
+      "sha256": "b86989fd2a84aaac043ca94da0fc0f225079448122ab97ec41f3c463f90daab0",
+      "bytes": 19839,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-24-embedded-04.jpg",
+      "sha256": "a2c05f1623b4f67ae184dafac8ff87a87d32f8ab6ebbda1dd6187ca0adb5d8e0",
+      "bytes": 11941,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-24-embedded-05.jpg",
+      "sha256": "b86989fd2a84aaac043ca94da0fc0f225079448122ab97ec41f3c463f90daab0",
+      "bytes": 19839,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-24-embedded-06.jpg",
+      "sha256": "ec6fa0b4c8c96de9f8d2daaa86cd4abf02cd9b7f3f09a80b723419397adc6f7b",
+      "bytes": 11886,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-24-embedded-07.jpg",
+      "sha256": "8bf14c0100f8caab6d29455ff5727cd471c91663b04b26e0cbd0acbcf3970ada",
+      "bytes": 11591,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-24-embedded-08.jpg",
+      "sha256": "e6ca5487fd3e96c0734a57dff04d0064669c6761b0f63a0d64e43593de0d596a",
+      "bytes": 11634,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-24-embedded-09.jpg",
+      "sha256": "a2c05f1623b4f67ae184dafac8ff87a87d32f8ab6ebbda1dd6187ca0adb5d8e0",
+      "bytes": 11941,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-25-embedded-01.jpg",
+      "sha256": "3d4388a12a44c5b94af374d9e32f222dec8a0b89b415e278d6af09425bb385f6",
+      "bytes": 28814,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-25-embedded-03.jpg",
+      "sha256": "f86395caeaa213e32c999732b0d08d35f5ded1b0a31e41f0f7e4d4338d15fe88",
+      "bytes": 13266,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-25-embedded-04.jpg",
+      "sha256": "759321c0a8c5624d75d05db1a447e5fde8d5ad28d73df49b7f51239b552d6e19",
+      "bytes": 13171,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-26-embedded-01.jpg",
+      "sha256": "247cb71d859036e3177fdee13e428cc6feef04e13b4f65dd01b4bdc74fbe8e3f",
+      "bytes": 33659,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-26-embedded-03.jpg",
+      "sha256": "91d7f19d00d56d1e2d500f57fbb59636be6a828a555ac62e839b8e6826c4d753",
+      "bytes": 15995,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-26-embedded-04.jpg",
+      "sha256": "fe441ea36b48c53d5fe2946009046915b0c39207779d384d459d4aa975669d7f",
+      "bytes": 14350,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-27-embedded-01.jpg",
+      "sha256": "c2bea7f1aff33db1225a935f939146f4600b3c5e121a7f7b266870ba2cea8827",
+      "bytes": 56557,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-27-embedded-03.jpg",
+      "sha256": "dfe3ed698346a77e09a33bad4b4b4103ed878b67b1ba6225c9581c150a9e652e",
+      "bytes": 27962,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-27-embedded-04.jpg",
+      "sha256": "8b6aafb6077cb79076bb6ce944450cdce93c55ef3f08dac4c6c6916d341de7c6",
+      "bytes": 24677,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-27-embedded-05.jpg",
+      "sha256": "9e97b0534322ae180cc380ff6daceff8e066cad684eb9700d583bd0506a362ca",
+      "bytes": 26411,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-27-embedded-06.jpg",
+      "sha256": "9cccc2fd4ce1f414a1ebaa382bc5f71607c79d43f6401a12388fbb7bc0815cc5",
+      "bytes": 22967,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-27-embedded-07.jpg",
+      "sha256": "5a07e231ef92d5b587754f8c270258d7f39198ceed5d698dfe22f9086176f40b",
+      "bytes": 18722,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-28-embedded-01.jpg",
+      "sha256": "31b5fc79abe4ebeff69b2eec506eb19d4cb45a04f4e704add9b502231942df17",
+      "bytes": 27735,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-28-embedded-03.jpg",
+      "sha256": "0f8b3f3201957439c4a5aa433cf402110f83e9bc81d0bcd529a2b09bd5dfc9da",
+      "bytes": 13774,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-29-embedded-01.jpg",
+      "sha256": "20b12edfe48c997c95b94ee0cd86ad47fc181399471d9e62043c32fe58280347",
+      "bytes": 34137,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-29-embedded-03.jpg",
+      "sha256": "7d8cdccae42ed0beb6b19bd6fbf09a400954da13ff28d81657973689e33f600c",
+      "bytes": 15195,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-29-embedded-04.jpg",
+      "sha256": "81d7fcd03d84588ea38e2aaac7f40a98130fa9e95610d80f18f40413685c6c64",
+      "bytes": 14436,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-29-embedded-05.jpg",
+      "sha256": "05c9b49fdc5f0d3d00f5e33c9450eb769495d7a8924e0cd1074833f4ef80b33e",
+      "bytes": 13497,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-30-embedded-01.jpg",
+      "sha256": "8656f0e68dca4694c7f1ee12739f8c23dc7dd021a4c6973ed8dce22609d70fc2",
+      "bytes": 27223,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-30-embedded-03.jpg",
+      "sha256": "2e0cd72162d374ffd2634b9cb1b8f91aaca6e11a108bcfc62a6d19ad801bdebf",
+      "bytes": 13591,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-30-embedded-04.jpg",
+      "sha256": "ce1925d7e362f41f475598dc809743b6140c5b0c7c23dff53a3935aebac98716",
+      "bytes": 19482,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-31-embedded-01.jpg",
+      "sha256": "350572f2558d7a4249aaa60a28ba42e80d3a5a42c307e1223b3e81c6d2c2f5dc",
+      "bytes": 39566,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-31-embedded-03.jpg",
+      "sha256": "3fccc7d6ef0afe6a69bd69697272528625994c64bc28057e730883176eaba19a",
+      "bytes": 21056,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-31-embedded-04.jpg",
+      "sha256": "aeb3379aa9b10039c5ba736cee4cd9a21be8dd65f044c96f2e0dca0b03e3115f",
+      "bytes": 19409,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-31-embedded-05.jpg",
+      "sha256": "4acd71cccb4a44d61e65b04cadfa9948871d118591d965af5098b6724470c4ea",
+      "bytes": 21166,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-32-embedded-01.jpg",
+      "sha256": "4117962bcada7d739cf5ff5f5806671c748d2fbf42fb5c4a71f6a9f1150a0253",
+      "bytes": 29339,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-32-embedded-03.jpg",
+      "sha256": "d155f6481be2d4d416e13bdb85cba97e43d4e23623874c8fd93f1fdc4ee0e6c8",
+      "bytes": 20670,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-32-embedded-04.jpg",
+      "sha256": "8ec2a5c1471f524deb8fd148470f86cb6e8e9e8e410d2aa635446fa206d1716a",
+      "bytes": 13302,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-32-embedded-05.jpg",
+      "sha256": "3183561251ca6ce52521679536efd74294390bdca872345611d1252abdd69e14",
+      "bytes": 16165,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-32-embedded-06.jpg",
+      "sha256": "229e41fd11c27edc8b85e60518236cf9c7f30f188b5be7a87764e813411f4f74",
+      "bytes": 16826,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-33-embedded-01.jpg",
+      "sha256": "232fb53210eee678f0b504838cffbc74cd90b4e2dba31a1615f1c0bd601b59bc",
+      "bytes": 34126,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-33-embedded-03.jpg",
+      "sha256": "20ce41dca048ee198479a3fc5cb865d66746a865b67ee7f82a2034709d87cd8b",
+      "bytes": 15769,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-33-embedded-04.jpg",
+      "sha256": "77dddeab2b760238be7ad1ecbfca51152f020438c540ad6b5bc4403441acc2d8",
+      "bytes": 18111,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-33-embedded-05.jpg",
+      "sha256": "bbbf1cc0736ddd9bef8fa6b943aeb771020bd9ad4a0ee848369b992e80fc5f77",
+      "bytes": 14841,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-33-embedded-06.jpg",
+      "sha256": "32ca4ed45f1fdee0950ee56d45e9af35a7e4c2b1b4a2faccad4cc5430e6d0406",
+      "bytes": 14290,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-33-embedded-07.jpg",
+      "sha256": "47648bb56a92a876b474a4633dc15f5b0c875a4812dbd1b2b8d459ffe108c777",
+      "bytes": 19448,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-34-embedded-01.jpg",
+      "sha256": "e34a89b7c5a13bf13d3ce733a20a713d797d137572c2a4bdbf8f2111a7f2745b",
+      "bytes": 51835,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-34-embedded-03.jpg",
+      "sha256": "b62f12dcde1bbc41b4b097e71284e9e659948fb487546bd80e3abcb310e0fa38",
+      "bytes": 25767,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-34-embedded-04.jpg",
+      "sha256": "1e449e30657908dd9620888c3d20fbc5330490fdb9abbd7318afb954fa4448ae",
+      "bytes": 25154,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-34-embedded-05.jpg",
+      "sha256": "38ac1779df58e77ea18871b6a9fe25006315ac85926248c7cf303f0065645844",
+      "bytes": 24884,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-35-embedded-01.jpg",
+      "sha256": "85044d7d59e52c4f883966fe2f6cec687eeb4b34e6041f7fe7129c037b8785c6",
+      "bytes": 29371,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-35-embedded-03.jpg",
+      "sha256": "e3e7f7977b68d5a76453cfb35955a4ba798794ad649dfe3179d00cda84d91b43",
+      "bytes": 14117,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-35-embedded-04.jpg",
+      "sha256": "80b956c1dd78342ff17ba7d71db9546f1b0ac32bbede927ea7959371258b4bf9",
+      "bytes": 12899,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-35-embedded-05.jpg",
+      "sha256": "6290fa63f19f8134bdf221877fea6d17a2f2a93b04c6b03c3170b65fa734452b",
+      "bytes": 13645,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-35-embedded-06.jpg",
+      "sha256": "03fa9a151c608a9e2e0cb74d3c4a425c599d706d26bc3f54ab4bed3da7516173",
+      "bytes": 15700,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-36-embedded-01.jpg",
+      "sha256": "de2829ddd0e89ba186c819cbbdb16380f070f9894e4ad45b3c8832e828fd70b1",
+      "bytes": 24539,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-36-embedded-03.jpg",
+      "sha256": "1d84074b56875eb3b4a18e2ba176cb89ee4d6faffdfb694e578daeac25244ba7",
+      "bytes": 20461,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-36-embedded-04.jpg",
+      "sha256": "0ef49841d3cffc9fd6551a2bc6f6c6ab2c9ecf0c268b2264ca807dd7d2fbef29",
+      "bytes": 11818,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-36-embedded-05.jpg",
+      "sha256": "3b1a2288ea78bfc318b3cf5870a0414a27464cfc4bec5bea9273dfb9cb3b987b",
+      "bytes": 15104,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-37-embedded-01.jpg",
+      "sha256": "54921037b6c7605314db9c8725ec79dc6d6f615dd100ec843d9806526996355b",
+      "bytes": 31328,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-37-embedded-03.jpg",
+      "sha256": "d159502c31176dd4e48602978450b728e32d42f9e9f5c616682e8c7687dce754",
+      "bytes": 15315,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-38-embedded-01.jpg",
+      "sha256": "c02a407576a59794ab58d9c91110397889c489bdf5c167434fd3a721f5e266b2",
+      "bytes": 40154,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-38-embedded-03.jpg",
+      "sha256": "06e20f152608c867cffacff5480ec20c58770fe918b3539d6976bb22d958d9e8",
+      "bytes": 19554,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-38-embedded-04.jpg",
+      "sha256": "067fe0e626dd765152b817f85892057d87cd136864cdbb654a3a73c707c5431f",
+      "bytes": 22332,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-38-embedded-05.jpg",
+      "sha256": "f3e7ec4b121c4893510fb2ae4f3121b5896e4e6d92f4778ee90ba93c04c00ab3",
+      "bytes": 18925,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-38-embedded-06.jpg",
+      "sha256": "ae1b993eb19d1fbb0be915f477638b1ea286191a1c6d5903263342464b290e28",
+      "bytes": 18764,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-38-embedded-07.jpg",
+      "sha256": "e6c95a04b6dcc2819d12947fefd0ef1e6710de25203450a7513fceccbe715c0c",
+      "bytes": 17082,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-38-embedded-08.jpg",
+      "sha256": "1e7cfcb9a58866f29e07426a947cd86c8e070d896212bbde259b40f282e77cdd",
+      "bytes": 15895,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-39-embedded-01.jpg",
+      "sha256": "2c88e4655e0b59d8b2a2d84d04d0bc58198d53cb9f176a916864a585a19017bd",
+      "bytes": 50402,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-39-embedded-03.jpg",
+      "sha256": "6e9bfa12aa5fdc0f293da0d2fb7c120cfbe7c3f0c2d72de1a47e6f1cbc094565",
+      "bytes": 16199,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-39-embedded-04.jpg",
+      "sha256": "af85fa5d6f2f8b37bf46e960b76363523f68972cf6c44ec3533f113554218bb3",
+      "bytes": 25940,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-39-embedded-05.jpg",
+      "sha256": "4daca8ca2112b8dbbc75f9eb9fe5c16c92ed99a02d9c8d4073c13d23d17f7c49",
+      "bytes": 23185,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-39-embedded-06.jpg",
+      "sha256": "e6f4f3beca9332cc7bfe39d04c363b4f6a54c018d0e8af083fd264d4bc8fc337",
+      "bytes": 25879,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-40-embedded-01.jpg",
+      "sha256": "f3bbcb32f83eca6f2c8e47c7f0f1efacc6e7253e20800c12a2cd06f8ed2097b4",
+      "bytes": 32226,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-40-embedded-03.jpg",
+      "sha256": "14aa259e0bfceaebea0a525b55a87687495cc4159d8cf91e04e852a303f6fca1",
+      "bytes": 10747,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-40-embedded-04.jpg",
+      "sha256": "af90ffde3090749b0ab80d380e12a4b3a4177e87e027d1fca10b13dca2ef114a",
+      "bytes": 9967,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-40-embedded-05.jpg",
+      "sha256": "f16b84b3f0138152bb67f1f62b3ee2642f1c57846c4ce5ef70b5b14c4212fb84",
+      "bytes": 10651,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-40-embedded-06.jpg",
+      "sha256": "9dce2cdf31e52a70cb06cf16c7a51a35e943e6188dcfe19edddfe8a13b53e835",
+      "bytes": 19662,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-40-embedded-07.jpg",
+      "sha256": "2c9b63cf247b2ea404c5b8e2a02e87e033748ae27a8a55b3c728276bf96dedc5",
+      "bytes": 22241,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-40-embedded-08.jpg",
+      "sha256": "02b1d5aae451a180d84735605cd816f2c5c9f8a8776988b110bc3f8bfd573af6",
+      "bytes": 15769,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-40-embedded-09.jpg",
+      "sha256": "0600acac8fdeedf7efd9a37c7efa1ae3a078a9f62a85c011d29cdd59153f09fd",
+      "bytes": 16034,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-40-embedded-10.jpg",
+      "sha256": "b983dadf53230a5e7f0fe8ea8438a3c9b3dd78256ab58618304c44f7c2a51b9a",
+      "bytes": 11763,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-40-embedded-11.jpg",
+      "sha256": "d4238b4673ed78f41b564038833158fd8ba766e36e6a22511e3f5305c5e87939",
+      "bytes": 14717,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-41-embedded-01.jpg",
+      "sha256": "4391d6943556a41e5c9e02c65753e3b5db48ee3d850cd4d184212591717a1879",
+      "bytes": 36734,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-41-embedded-03.jpg",
+      "sha256": "bffbf5129d5b88ae1d563fedeaaab4bd1dfe2d97f6772f08ca2c6c959d9053dc",
+      "bytes": 16670,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-41-embedded-04.jpg",
+      "sha256": "2f4cc11668e95654788d22008da8ff04f155d9dcba60100b42f512a583e21a77",
+      "bytes": 23853,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-41-embedded-05.jpg",
+      "sha256": "43f40df80d4f8a5052ede4e188fccd6a9da2d9e3915c63af5a7c0718cefa63b6",
+      "bytes": 18720,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-41-embedded-06.jpg",
+      "sha256": "ac93abe39687785f2e72ee8e4cff916daf33d93057d3e235a605fb3987d38277",
+      "bytes": 18022,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-41-embedded-07.jpg",
+      "sha256": "0ea0f13576aea43d63628a8a1d878fbeab2bc526ee4da1becf7a8555a03d0719",
+      "bytes": 13961,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-41-embedded-08.jpg",
+      "sha256": "1bec0595b6a1c65c7b84263fc48edf15a0c343b2bdfc759cb570831adab45751",
+      "bytes": 14650,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-42-embedded-01.jpg",
+      "sha256": "a0a4a475331fb6c3694da3ac88a0b4f966cbf148a832440c7e98a3ce765ac148",
+      "bytes": 49705,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-42-embedded-03.jpg",
+      "sha256": "bf0eba3c2eb6c570225d6a3f67fc3bbce0dabb260c5b305ab63756a09f12c45b",
+      "bytes": 15816,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-42-embedded-04.jpg",
+      "sha256": "6eaf7b869d6474e661c2ccc0523fe3e1b47cc0af0f05343856247fcfb9920194",
+      "bytes": 22855,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-42-embedded-05.jpg",
+      "sha256": "008e05db89bda99fa66fa9383f86568e268af8bee856169098b61bb4893c81ee",
+      "bytes": 24938,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-42-embedded-06.jpg",
+      "sha256": "d957c377bc478b43b4ce83285e00e2683affa41dd4bbf52b613b6b09ebd64daf",
+      "bytes": 22760,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-43-embedded-01.jpg",
+      "sha256": "f44e58359b77e6f571a1cc817050bb5adf7986dc66b33cb584ea05aef9f72e3c",
+      "bytes": 24850,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-43-embedded-03.jpg",
+      "sha256": "3732a980fce478b9cf11f15721e6d39263a9bacdf09a0fc76bf245a79102a98b",
+      "bytes": 10765,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-43-embedded-04.jpg",
+      "sha256": "9f87dab2e075a7c95cd52a2f64e24028938803d1f8c150c4c77f3bd5da050bb0",
+      "bytes": 10672,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-43-embedded-05.jpg",
+      "sha256": "848304853a65eec23c2c2b0d01d000341a00f04f39de1d1ae97535d5801febb8",
+      "bytes": 11495,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-43-embedded-06.jpg",
+      "sha256": "2e9a4ccdce6aa8c547665f85bc6fc5e0338abd59153c80b77e34c97961b73c60",
+      "bytes": 16009,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-44-embedded-01.jpg",
+      "sha256": "5e087d98834ae5009ea28b9a9bdb2d63ea8d628bd74c715c8558b329c3d24fc6",
+      "bytes": 27311,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-44-embedded-03.jpg",
+      "sha256": "f7c2596d6d5b36b09c354e27824613714dc67ef4ed0f2919f4908498533fd129",
+      "bytes": 13409,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-44-embedded-04.jpg",
+      "sha256": "95074d4c01d1528cf018481468e6ec9b89f4a7c3e1529e8f9187f8122e33ba80",
+      "bytes": 16793,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-44-embedded-05.jpg",
+      "sha256": "0df2dfed1feaadbf6ccf97ad85c51069627f008c7d93aac219a6f8eddfa41b44",
+      "bytes": 13421,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-44-embedded-06.jpg",
+      "sha256": "ea65e2a1e1ef6bd2bb8da71e4d6d02e2a19c34dcd942bf49cbc326048ecb7779",
+      "bytes": 12906,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-45-embedded-01.jpg",
+      "sha256": "54688201013192f49979e0771b3e0891238f9b84e34332791feb4a8f5acfefd0",
+      "bytes": 26512,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-45-embedded-03.jpg",
+      "sha256": "10e4486446bc2f4f5314d4191cd4eeba69426474e55a61907aa7dc4e51312d1d",
+      "bytes": 13249,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-45-embedded-04.jpg",
+      "sha256": "f703534ec3b05784ade241c4496855f85abe5be44a485596a8797fb4cb4e9306",
+      "bytes": 20605,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-46-embedded-01.jpg",
+      "sha256": "1d437529e14cae0a340e4a3ab23b0cb92662d28e413cfc29ee6da46866ef612d",
+      "bytes": 39919,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-46-embedded-03.jpg",
+      "sha256": "d0c3d2d42728085d9075478fdf8dc6452cc2634450e215a1d4203655dd0f0002",
+      "bytes": 18793,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-46-embedded-04.jpg",
+      "sha256": "f7aa84c82883a5eb5757d9220901636c42b18698a263f21463771d0dc7063f46",
+      "bytes": 19325,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-47-embedded-01.jpg",
+      "sha256": "12136382ea42f67749c4e53cd732fde8d837cd02b8d4415f0e43ff4755b96d14",
+      "bytes": 24234,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-47-embedded-03.jpg",
+      "sha256": "b910daffadd0afc6ef1919c1648f69655f4de5c4eee905a0e07fc83338e5c54a",
+      "bytes": 11440,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-47-embedded-04.jpg",
+      "sha256": "ebfaf4a3f9c38d85e718095e4b9fbdcb93b801680124ba3d3d205ad93fe0dd17",
+      "bytes": 11278,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-47-embedded-05.jpg",
+      "sha256": "74b49ae01f3073b0ddef9b2e7c4c2225517b034cb40751ed145a178001b85a64",
+      "bytes": 11362,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-48-embedded-01.jpg",
+      "sha256": "d07eb6bc474dec2edd44243a26ff2b1c5bad993faff8003ade006bfa2910a52e",
+      "bytes": 24640,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-48-embedded-03.jpg",
+      "sha256": "4903b3ec06104938c10ec03d6a25af7fa589882a41967e3ed5518f72fd01a06c",
+      "bytes": 12618,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-48-embedded-04.jpg",
+      "sha256": "35899dc26b5109f4df19ae6f4e2c6a61e131ede9840af3aeb2fea4f9ef9745f3",
+      "bytes": 11069,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-48-embedded-05.jpg",
+      "sha256": "07490ce54a0227c31ce61211f707fb1c7074c97b9575e787235b54d7cea3dbac",
+      "bytes": 12247,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-49-embedded-01.jpg",
+      "sha256": "2a9e8002276b280b5341acbbfd8f8cba20db00d8bd4934783a9658ad3b2025e1",
+      "bytes": 43950,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-49-embedded-03.jpg",
+      "sha256": "136e14ba87c0e8d363e3bed1d945c48cd3cfb4c95320888a88594332c9177345",
+      "bytes": 21523,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-49-embedded-04.jpg",
+      "sha256": "e13da0d8bca8a2942fc6c7f6f728811630d890ec62768e888eb3f2c296528007",
+      "bytes": 21751,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-49-embedded-05.jpg",
+      "sha256": "0ed67ae1b740ea13b9402bfaa03c8277236bbf336089b9db568b77a804e94e82",
+      "bytes": 19975,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-49-embedded-06.jpg",
+      "sha256": "493264ef83cc6c7562b471277851a8c182537957122c0b9e9009df0d942e08e8",
+      "bytes": 22602,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-50-embedded-01.jpg",
+      "sha256": "47ce1a6a71d97d7da0593c6b4a8d40e9d3dbdc2e22dc60a71d6b32f9091f59c6",
+      "bytes": 30833,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-50-embedded-03.jpg",
+      "sha256": "d56e3a72cb998687a57a22be936953d5256b7a8b3bdcb618f061ed9cbb0423f7",
+      "bytes": 13962,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-50-embedded-04.jpg",
+      "sha256": "cac66967dbdd31e33be956621b511363379123d23f93af57bc3b9f16899a1528",
+      "bytes": 13382,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-50-embedded-05.jpg",
+      "sha256": "42a86c936821bf57e7850ac29d26391bf6f388f94b04c96ccad581a6e0be4ffe",
+      "bytes": 13129,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-51-embedded-01.jpg",
+      "sha256": "7b9e44c252634d3248a05b7752e5b1a135d3576ca248db822ca7e2d451a95aa5",
+      "bytes": 26187,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-51-embedded-03.jpg",
+      "sha256": "0d6e5935058e7beba8c94fa37ef5f26fad7d3edf96eac6bafea52a5bfd225b1d",
+      "bytes": 12624,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-51-embedded-04.jpg",
+      "sha256": "66536f122598d32eac6d0e54242e45d2535134d2846a0c152fdce452a0e1a606",
+      "bytes": 12847,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-51-embedded-05.jpg",
+      "sha256": "f2cac6106eb599293d39050c6d5c66271562df70137ffcb6a9e8812fb2a60f74",
+      "bytes": 12484,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-52-embedded-01.jpg",
+      "sha256": "b1d602ad497b68a5e1d1201e4177c62db532bf40a085480986f876951d4d6ade",
+      "bytes": 25027,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-52-embedded-03.jpg",
+      "sha256": "e777b6a5848e573f719f30c3f53091735b66370035e8968872f1d70046482eb4",
+      "bytes": 11827,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-52-embedded-04.jpg",
+      "sha256": "cdd674c281ffb739f7d60ff6cdd41a3e0d6e13b27cbfd30b673fe5f23e9c0c5b",
+      "bytes": 11876,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-53-embedded-01.jpg",
+      "sha256": "822671c7ec9563214dad3a566858c9b817392f609b7a43f2c20753f3713d0243",
+      "bytes": 37953,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/embedded-review/COM-53-embedded-02.jpg",
+      "sha256": "d33102cea3453c2b16e37eb285823b5ad88e6b77723115759b32d66bca97f582",
+      "bytes": 18341,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/embedded-review/COM-53-embedded-03.jpg",
+      "sha256": "8652755ed05d4d3f50d841c86308069b8356e5464d473a9b14ed08f123d1c3fe",
+      "bytes": 16037,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/embedded-review/COM-53-embedded-04.jpg",
+      "sha256": "0e3c6f0c8aa0287b2e5cb17d0855bb075b8f3740092ed0fadd343d68522c7cff",
+      "bytes": 17177,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/embedded-review/COM-54-embedded-01.jpg",
+      "sha256": "a499f02a396866a35998afa31c5810df02f96a0ac0f1182cc1e9de89047b1d2e",
+      "bytes": 44039,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-54-embedded-03.jpg",
+      "sha256": "057dbac2bc177f9d0110f17e3fdeeb066b4cafb4c77c5d2b7f747d38f39c0726",
+      "bytes": 20551,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-54-embedded-04.jpg",
+      "sha256": "ee87460f4c33cf5603bd3a421092e7523218e7a48eb20eda8bf9cd520b7ebc3c",
+      "bytes": 20839,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-54-embedded-05.jpg",
+      "sha256": "c01cb83fc29b85102d0dcaf9bf618245adc9a1ec57cd5d8cc99578853fa2a54a",
+      "bytes": 16318,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-55-embedded-01.jpg",
+      "sha256": "3b9469705699aa8ebc56d0d9e3005273dfb384a9d795fc061a6cea495be1302e",
+      "bytes": 26356,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-55-embedded-03.jpg",
+      "sha256": "a865f1e7ca6c61688b5d19534b75bbfdcc2202eb15d713c525ee0bca923c00d8",
+      "bytes": 12962,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-55-embedded-04.jpg",
+      "sha256": "1dc718cee5dc60b91bc815a6babe925f5900b2a489c8ba7c7414da1e1ead577c",
+      "bytes": 12643,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-56-embedded-01.jpg",
+      "sha256": "0e1913ac5610952a735f4b2dcd67ac666db55cad37062f1f030fe1dc2e26514e",
+      "bytes": 27472,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-56-embedded-03.jpg",
+      "sha256": "2bc8a8a67cf0434e7a2652490ba8fafe5c8e3d86891f63be09e6585929233ef1",
+      "bytes": 13091,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-56-embedded-04.jpg",
+      "sha256": "3ff0eab0006728ac5ee255285092cc5f487ec7fde091afc059754d0ebe0d199e",
+      "bytes": 12865,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-56-embedded-05.jpg",
+      "sha256": "d1320e6f63f43fbd07851e60a57f9ddaaa39397d9c6af0eb1a6b94dd6dd2c49e",
+      "bytes": 12799,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-57-embedded-01.jpg",
+      "sha256": "24415dfb62fe659924384bbb25b17bd38cc498af477464266e15d071985c62e1",
+      "bytes": 24459,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-57-embedded-03.jpg",
+      "sha256": "cdea658b1543be52c6045d0454369d79421f13a6360c802ed71bdbbf48839f02",
+      "bytes": 11625,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-57-embedded-04.jpg",
+      "sha256": "27fbd51e8cd061c862ea1b159a932a87f068536f0c6974c941a5cb205c9e9689",
+      "bytes": 11570,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-57-embedded-05.jpg",
+      "sha256": "c58c2eede5cfc6c319a057feb3c73d33c8240466b774d0155cd2377c9ed74e54",
+      "bytes": 11215,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-58-embedded-01.jpg",
+      "sha256": "5b5ae7ee3f94d0c25da6cd949247d07aa572d2e3aa302209f10df7b35f4ff103",
+      "bytes": 29995,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-58-embedded-03.jpg",
+      "sha256": "a4bc2ab36d00eccb73715dfef70ed23c2e54a9fe9333ca33679d9d3e9b42e604",
+      "bytes": 14147,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-58-embedded-04.jpg",
+      "sha256": "9948ecaa217358db35e35b967055ab6e3eab4be942a4dd4a7f06c4fecc8ecc36",
+      "bytes": 14263,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-58-embedded-05.jpg",
+      "sha256": "cc69a15c496e1ccbcc301bd971cc697a27e1dcaccaa769d920b5a6a1730d1fda",
+      "bytes": 18709,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-59-embedded-01.jpg",
+      "sha256": "2c76283a34d2e9922abd2a7c0efa07bb88d85c5c3a3b85e59134b263931bb73b",
+      "bytes": 23510,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-59-embedded-03.jpg",
+      "sha256": "97b6052a849010e4ba4fe758f897460c8ebc3db6f8c2b5d893ca5c126375b2e6",
+      "bytes": 11348,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-59-embedded-04.jpg",
+      "sha256": "664cdfe389b55f8299ae6f86cfcdd8f1631239b0b7f6c0bc71147ab2f025d05f",
+      "bytes": 11540,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-59-embedded-05.jpg",
+      "sha256": "2f01705950fb6feee1e59d40bb5495f7ebf46907be91969bf384b972e8ed6e43",
+      "bytes": 11165,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-60-embedded-01.jpg",
+      "sha256": "5689d3cf8e3e7cc8f117d50b4d0bd2eb267b8aca875eb855790ee4db88fb627d",
+      "bytes": 40177,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-60-embedded-03.jpg",
+      "sha256": "62a51f0c6ab07854edd8ac4ea3efa2c0aa29866945260b086ff176401077cd6c",
+      "bytes": 18985,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-60-embedded-04.jpg",
+      "sha256": "7850eb4fbdcb37d63e35596c8058f6a6a52b6fc730ebe4b9ee96a47f2ea8cfb2",
+      "bytes": 17732,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-60-embedded-05.jpg",
+      "sha256": "3b34a27765c3a1f34624b08db668f7c48f61c2a80f347391d4291310737d2e34",
+      "bytes": 15257,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-61-embedded-01.jpg",
+      "sha256": "73c2a0b0499245f23e9e8a57c568bd00222a6a8b06c52d8c420b4d24c7619c0b",
+      "bytes": 33379,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-61-embedded-03.jpg",
+      "sha256": "fb1b28aae98f43e2195a740f52a0ab4112a04c5959288d4ba87a277686d48718",
+      "bytes": 15527,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-61-embedded-04.jpg",
+      "sha256": "7b91b649a6d73032aff76d482881747e889a527adcfac0b50dd46e2f8faf6af2",
+      "bytes": 14309,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-62-embedded-01.jpg",
+      "sha256": "3de44a4cf8e41012e90a89880ba78074eb7e74e95cd01be91e8951a34c423890",
+      "bytes": 19013,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-62-embedded-03.jpg",
+      "sha256": "5babcd4ae233d83a7e5e86d801d3deff59ac3f7a4b547445553493e6def58213",
+      "bytes": 9591,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-62-embedded-04.jpg",
+      "sha256": "0d674b09f598d82b1eea909778b7ee263faac0aef8672b6c2cfe915acaf78895",
+      "bytes": 10037,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-62-embedded-05.jpg",
+      "sha256": "f1dfadfdd4223a2c7cecadc1b1922ce32bedb609a898ea70082cb5c6328714a9",
+      "bytes": 9486,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-63-embedded-01.jpg",
+      "sha256": "b1e956bd31631dae759faf45a3f0bac21be8a6ffbab3c3242f5f5753d1066daf",
+      "bytes": 36718,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-63-embedded-03.jpg",
+      "sha256": "9b7610ea99a5be103d15fcc32b0a59a224ce1d44d29bc5af438a5c88e6173129",
+      "bytes": 20163,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-63-embedded-04.jpg",
+      "sha256": "a38577314916d2457174bb71d21f624dc336fd1eae70e1ca3b7e5fa5763571a0",
+      "bytes": 17338,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-63-embedded-05.jpg",
+      "sha256": "9247192aa288c503e41df876ea7e32043f1309697bed908ae85c4fb79a448424",
+      "bytes": 13451,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-63-embedded-06.jpg",
+      "sha256": "327597e8782a000b8c94e3f46111307320b51da4791b03145ade83925fb68b26",
+      "bytes": 17499,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-63-embedded-07.jpg",
+      "sha256": "9925ce6f7836b48f7d0a45b693e3927f477da04e9528cc48281bd7ead6bcbba4",
+      "bytes": 16502,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-63-embedded-08.jpg",
+      "sha256": "b7c764787caa212a97056e58364e376ff89ce55f1b5f59202a2476014247fe04",
+      "bytes": 17287,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-63-embedded-09.jpg",
+      "sha256": "462d80139aa0b02d67fc5d6fe9bc885d123e68f96e404b5a1f572ba781e3b90c",
+      "bytes": 14966,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-63-embedded-10.jpg",
+      "sha256": "fbd596f93d19a89f50abd0ab28e9e340fd7487cf13f41b5cffb007b2cf680b3d",
+      "bytes": 19407,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-63-embedded-11.jpg",
+      "sha256": "22a647bd722168ee2f2515cd468dfb24ce363517a49d8e2a18c028dde889361c",
+      "bytes": 17977,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-63-embedded-12.jpg",
+      "sha256": "2cc3be5a4cc5471759e48c6d5e4e821b0431733b9ec7cd8129775e6bcda8598b",
+      "bytes": 18500,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-63-embedded-13.jpg",
+      "sha256": "a3c9da0e281858ed06d7aaa92507e9043e2dd2ab89f23000a76db75d35f26ae0",
+      "bytes": 20210,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-63-embedded-14.jpg",
+      "sha256": "2ac2df522b48f2d0bd1dd059fe5709383fadaf4c5c6d74b352e8c64e811b1594",
+      "bytes": 17702,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-63-embedded-15.jpg",
+      "sha256": "02dfdede1eb50d7ddcff52a79d6af20a0d0b96ad05816a9cfee71dd63b2ded49",
+      "bytes": 21559,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-64-embedded-01.jpg",
+      "sha256": "be6897ba57f178555f112bd107724fbce4b45fafd26380bad41d0f5c2d143c58",
+      "bytes": 34691,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-64-embedded-03.jpg",
+      "sha256": "1810b0ac2122ede518d122743d8ae4e2b4cebc0593b89e2dd4f20e631c4584c0",
+      "bytes": 15459,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-64-embedded-04.jpg",
+      "sha256": "ca7646385eb3df6a1a7551da830c0b9acecc1d76bc790990f936ba05cb0ad7fc",
+      "bytes": 16955,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-64-embedded-05.jpg",
+      "sha256": "48af6a49c36be4774ae66f371b4f5e4a0973553ead3a74fb06ff523ca35a5e89",
+      "bytes": 16427,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-65-embedded-01.jpg",
+      "sha256": "1fbe5105033396c188df497d4f6f1b91f120d033b8bdefba32bcd5d585d06bfd",
+      "bytes": 34718,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-65-embedded-03.jpg",
+      "sha256": "5793d930650e594b37903530d841f4d95f4ba002f6da20c6fe16567072de8ff2",
+      "bytes": 16986,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-65-embedded-04.jpg",
+      "sha256": "a7f7584e79bfc4f19e1b6f1bec5a928ee2cd3759f1fc16e786a0c55b9869d15b",
+      "bytes": 16397,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-66-embedded-01.jpg",
+      "sha256": "21d52cd6cf15307f54d5144ac5319b7bb63ec333f59d3e70d975367d8d496f92",
+      "bytes": 35330,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-66-embedded-03.jpg",
+      "sha256": "d2acfcba9c5786e1a31d4e8daaa09fc1a989ff07f762a85573a58b0ee2714647",
+      "bytes": 17083,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-66-embedded-04.jpg",
+      "sha256": "9908c9fe763e33297a1caa5f354d292d8be2c40839a4d46e3c7d70b4cbf9e5b9",
+      "bytes": 16507,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-66-embedded-05.jpg",
+      "sha256": "dad786c6c44536e381c11d870d7e2849b9fe3e37173645cf0f2727412a4df48f",
+      "bytes": 15811,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-66-embedded-06.jpg",
+      "sha256": "3295f1a45b4fe5590e86b205313af85484d630ccd8b7b0081673ae2fd1f2fc41",
+      "bytes": 15111,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-67-embedded-01.jpg",
+      "sha256": "bb3172408a17eb8ad6a2e784bbaf0810734ed9a68ee18539c6cae15a42df4e47",
+      "bytes": 30478,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-67-embedded-03.jpg",
+      "sha256": "0185bf39ba55ee4764145ac32e5a7fa53a0618ca17db79638e17f90014bed6c8",
+      "bytes": 13568,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-67-embedded-04.jpg",
+      "sha256": "9705bbe75ddd97cd4565ea8892d4834bb00966d72c35a2bc0393900e1a303554",
+      "bytes": 17390,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-67-embedded-05.jpg",
+      "sha256": "2a34a22e75574b84067c62b09e8850194ac348cedc9e8618b5603b131317c18b",
+      "bytes": 12636,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-67-embedded-06.jpg",
+      "sha256": "7bd208238ceae506173bb3d39772e9b74027b93ac984a7c222deb385b13ebd94",
+      "bytes": 13823,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-68-embedded-01.jpg",
+      "sha256": "72f9e037e6838e427552e7722f8778cb7923daed3bf827f8f18af051a96fb4e3",
+      "bytes": 30141,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-68-embedded-03.jpg",
+      "sha256": "fb4080ab64284cb5bc03cde0a46790f19387fad1de1f5ef34ffc6e0c427cc55b",
+      "bytes": 14011,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-68-embedded-04.jpg",
+      "sha256": "9002b597a8b39754c4277a4b8075096dbf3bd39aaae74d2ac8b00dbc716bbfe9",
+      "bytes": 20644,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-68-embedded-05.jpg",
+      "sha256": "7231a5564ae596e5d901c51bd222b83beb043c803636caea3f6ec6ca334e7d95",
+      "bytes": 14127,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-68-embedded-06.jpg",
+      "sha256": "c5c1e9e9ef0be0faa9544124b42df3b96c5ff2c8ba0d38bdff563c066ecb67d9",
+      "bytes": 12629,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-69-embedded-01.jpg",
+      "sha256": "49cb3c704dc5eb80a3dfae50b42fe3d05c66bd1b88738bd295919cf380f9bf45",
+      "bytes": 34167,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-69-embedded-03.jpg",
+      "sha256": "3ffa5c0fd8b1d440d17856638475627dc283f7521f2fc8020e706e5c11ac0822",
+      "bytes": 16547,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-69-embedded-04.jpg",
+      "sha256": "31711f692f0c8037f144115a6c3f612d7689ba245f1614c9b940e6b54da265f5",
+      "bytes": 17604,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-70-embedded-01.jpg",
+      "sha256": "f5cde00f735bc200c5fead0e2cc04eb9bc8b185f5cf00b7d398848ed3256cfd4",
+      "bytes": 28353,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-70-embedded-03.jpg",
+      "sha256": "409e5368aab3875b1ca7d00d908b72cae3203c4090d5b1e837e95fa760969e3b",
+      "bytes": 12926,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-70-embedded-04.jpg",
+      "sha256": "bd0fdbdd3d48616e37ea096bf9cf32efc1fc65244016434dd97c157ff07d34c0",
+      "bytes": 17937,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-70-embedded-05.jpg",
+      "sha256": "cd4478a9f7d9d984d15dd075185b88744ebd14ffc1440b4b5832efc8b2254b2d",
+      "bytes": 14068,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-70-embedded-06.jpg",
+      "sha256": "fed98ed0d9c4334df9630493057e686de62b03cd9812639b0b0f10b6aa89c3a4",
+      "bytes": 11951,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-71-embedded-01.jpg",
+      "sha256": "ddeab21d6b858675d95cfe99bf9a922293b3e506a8d6c4f720847c9b0a042c79",
+      "bytes": 24882,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-71-embedded-03.jpg",
+      "sha256": "c8fceb2f157e30bd0242574210fd19d322c1d8791db63347f568dc2062075fba",
+      "bytes": 11828,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-71-embedded-04.jpg",
+      "sha256": "81d0dcb48d0a04f4e33efeb764e57509968797243d0597f15d01836df8cc03fd",
+      "bytes": 12449,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-72-embedded-01.jpg",
+      "sha256": "fa25a1a80bbaf950bdad010e64cb55cd7b0349af78d384e2d57cbb468032bf6a",
+      "bytes": 25333,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-72-embedded-03.jpg",
+      "sha256": "759888e71e25993539f50a7d71597b12877e04e51ba4065bac192bc1830da838",
+      "bytes": 11944,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-72-embedded-04.jpg",
+      "sha256": "253fd1790979bb129541f0f83a58e89c37ba057a91da1d39af9b516622894bb8",
+      "bytes": 12733,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-73-embedded-01.jpg",
+      "sha256": "595832f9cb598256ddb2c0f9249557c038cd13f555ba37f1d174866bbc0dfe5e",
+      "bytes": 27152,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-73-embedded-03.jpg",
+      "sha256": "1afa87c2ce9dd7cba569b396f60fef167f5e6ce26da6b4410920e0defedeee86",
+      "bytes": 13023,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/embedded-review/COM-73-embedded-04.jpg",
+      "sha256": "e005e41482c4baa8dad1f9e5d4e1b24c6981066f58c736f95241773d7265aa59",
+      "bytes": 12217,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/evidence-draft/build_evidence.py",
+      "sha256": "4133b10f0507c026841ce37111150ba98949d276e9da2999d7ba9e78866afa5a",
+      "bytes": 27131,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/extra-SSM1338-before.json",
+      "sha256": "924c2320254166aa26c31e64c1d069d8619f912edcd64c46824685ebd937c6d1",
+      "bytes": 3018,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/extra-SSM1338-independent.json",
+      "sha256": "1a66d98d49ec7563e0a4a77992e82ce92d9a204dd46082443c96bb0454c29b1e",
+      "bytes": 2000,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/final-public-verification-actual.json",
+      "sha256": "9798d3cbdbfc52ab47e711a63c16f46dbb5482472c1f7c47c4f2776ca991451c",
+      "bytes": 624349,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/generation/KO502-r1.arguments.json",
+      "sha256": "611857b96229ffa13736d27810dcc852fe002328676ffa340a0c60f14daf40c0",
+      "bytes": 2540,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/generation/KO502-r1.png",
+      "sha256": "bc7a4aa11e492a304a6fa091758f0c9dd3e28b7a3f37d26f8f8bca58bbdee5c7",
+      "bytes": 1386631,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/generation/KO502-r1.receipt.json",
+      "sha256": "e64cba15e90cc1c299a6a12ef460bf55b70ebfe62e3504ba7a58b78c4e9137ec",
+      "bytes": 1211,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/generation/KO502-r1.sealed-GO.json",
+      "sha256": "b16ce64ee3f9cef5ee98808ea028d740e287ef270fc181390ea76b2f48714983",
+      "bytes": 1772,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/generation/KO502-r2.arguments.json",
+      "sha256": "6a1d567d6da26ab03ede5f96b3d477783f49442a25aea12bb0630696025e9302",
+      "bytes": 2310,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/generation/KO502-r2.independent-QA.json",
+      "sha256": "95106314bc4fb12c1fc850aed3f0dcf4ba37ec8065e353139cf3874534b4484d",
+      "bytes": 3922,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/generation/KO502-r2.png",
+      "sha256": "4336ac16fbc97c3a33cc6e823d2c6cd36af470a977a2199ccf7ae2b5d3196e0d",
+      "bytes": 1338613,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/generation/KO502-r2.receipt.json",
+      "sha256": "1e7bacad344404bda2d07a9693bbf47a297b5c56271bc3336608b3edcf0f6665",
+      "bytes": 1905,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/generation/KO502-r2.sealed-GO.json",
+      "sha256": "6ef08a922bae567a1e8df6c862c446264e704e10edd8a704a42e849b50955d38",
+      "bytes": 1253,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/independent-QA-a.json",
+      "sha256": "b4767d5cfc0e0a68acd3583e610e3e09b9170481d92d234309de4885a1e1d54d",
+      "bytes": 70943,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/independent-QA-b.json",
+      "sha256": "ea0dc4ff97488996bcc80404d00fc9b448768f0de4a858daf20ac237a3974bdd",
+      "bytes": 60170,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/independent-QA-c.json",
+      "sha256": "1ef62f575ac81811edea9c23163a0bd99a978ba6ca26304d05151972ecef40ad",
+      "bytes": 62915,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-KO502-actual.json",
+      "sha256": "6dec6edc9b0fee175f308048dcef4f273205877a00129194ce5399d420f7af38",
+      "bytes": 577,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-fifth10-actual.json",
+      "sha256": "05c3f612edbdb3b70af4d7ab18ccf56cc030cb3aece6ab5f47e3b603dfc72d40",
+      "bytes": 4357,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-final3-actual.json",
+      "sha256": "a050e2e5aeb123ee796cf2a80d757202b0caeb2e2018a624c08010da1364804c",
+      "bytes": 1417,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-first8-actual.json",
+      "sha256": "b8ca840e5b50672a29368f3f69c9088c3e211ac6eb85995ecb55cb42ece0b093",
+      "bytes": 3517,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-fourth10-actual.json",
+      "sha256": "e5e18961eb326a0f0013c51749155c160501c4c7486fe12696228dae91817665",
+      "bytes": 4357,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-next10-actual.json",
+      "sha256": "12f5dcbf143af989c9b81e7794c1e2bd798c984b8172b3ab1bbacae177053b49",
+      "bytes": 4357,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-seventh10-actual.json",
+      "sha256": "00fe6b6aa286c6801dc7f83b43529757e277ea144238fddc52af0b35e130d402",
+      "bytes": 4357,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-sixth10-actual.json",
+      "sha256": "af37a9bfe1930b4fce368dbdd0f5509a0c1fbcf58a13fbfb579b2e1519568cd0",
+      "bytes": 4357,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-third10-actual.json",
+      "sha256": "41421d171eeaa8912de95785f3a230ed4a2f7b5d1ce198ded0b6f394eda51b99",
+      "bytes": 4357,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/production-mutation-ledger.json",
+      "sha256": "652759fd5311e76c4309d13074b438c3eec7218dfaaafde481aa125f00bdc405",
+      "bytes": 90788,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/replacement-before/COM-26-old-primary.webp",
+      "sha256": "31e1b781034a9a614d366025a782c5b6f4a2b4467a1519ba1f553ab2439a1c75",
+      "bytes": 71288,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/replacement-before/COM-30-old-primary.webp",
+      "sha256": "8e3a541f1780ccbd8412b72e7815f2fa49c14b58571f47b43d9599feee7483e0",
+      "bytes": 39544,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/replacement-before/COM-34-old-primary.webp",
+      "sha256": "484cda402599a9d29b91b109aee50685c03f77306093d182a02ec12a0b01fa29",
+      "bytes": 72960,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/replacement-before/COM-45-old-primary.webp",
+      "sha256": "535e7de0ea46e895f7fcb072bf074f700c0e3d7950c3c59e1fb27e044cd6d4ae",
+      "bytes": 44974,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/replacement-before/COM-47-old-primary.webp",
+      "sha256": "535e7de0ea46e895f7fcb072bf074f700c0e3d7950c3c59e1fb27e044cd6d4ae",
+      "bytes": 44974,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/replacement-before/old-primary-pins.json",
+      "sha256": "e749388c1d4fc58fb0e9a1b2b5b029236f674f546d6afe7f797d7e90ad61af1a",
+      "bytes": 26396,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/root-adoptions/COM-01.json",
+      "sha256": "d9951acda2c56c2c6df00001ece3c6ffe82dc6bc1a362da81d8b3ffc2f83d4c8",
+      "bytes": 3872,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-03.json",
+      "sha256": "1483b674138915ce23e3051fb484426f3dd916e127d30ceaf580e2618df9cabd",
+      "bytes": 3394,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-04.json",
+      "sha256": "67c4565d9c61efc80d28b007f5a59c06d37f16a56152537a411f93adc94ad438",
+      "bytes": 4583,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-05.json",
+      "sha256": "7a7a00491a338605391b6d2baf22b9e0aaaca34be13b3d95a399558ba84b2247",
+      "bytes": 3218,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-06.json",
+      "sha256": "815837ab8dd6945854a1c788f133f5a7a6b67d88803788332994f39c4c66cff7",
+      "bytes": 3585,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-07.json",
+      "sha256": "2ee51d1580554334e6c836a4c6812652e314260946b0ef91b7575ba620eafc4a",
+      "bytes": 3197,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-08.json",
+      "sha256": "32a18f93a3ff9ae8fe0448f20efb0f91e3749fdfb0bd72e6dc3a4ef7fec83df3",
+      "bytes": 3551,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-09.json",
+      "sha256": "7341696466bec256e8f758d08dd93c16e65ddfe7cdca9a1e57f85ae1781b5c90",
+      "bytes": 3193,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-11.json",
+      "sha256": "c6eb942c9abddb63f15e6a9a2b9c9d10359c8f2fd1706ab88ffc2ed424df8087",
+      "bytes": 4262,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-12.json",
+      "sha256": "d3f712a9b832a0d065392e3cea9fe6e971a3dcd89203578e1b8a047aa6623021",
+      "bytes": 3397,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-13.json",
+      "sha256": "cf39ba8e4b770b624b52ccd31a1cbfe4bdf3a3fd4aeed5d37c235da105d0d4fb",
+      "bytes": 3559,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-14.json",
+      "sha256": "14500da36963077c01004323ad974aedd39062657d1edd33589be840d57a8b85",
+      "bytes": 3130,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-15.json",
+      "sha256": "f133f3d52b527f91cb2b327e454a69aa878e3a46359ee4e75a26c8aaeee18b93",
+      "bytes": 3164,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-16.json",
+      "sha256": "4a4fd91c4d3cf329ce49ec1744572f4d000b6c1347f68b361052f3da6dc2c54c",
+      "bytes": 3274,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-17.json",
+      "sha256": "1b39d5e66c5a79f68d6f29fb2ad678aed156dca929b4569c64a5b76de778d3ea",
+      "bytes": 3220,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-18.json",
+      "sha256": "9535d66dd1994ac7ac63805c68b569ef5ea2a1e1dd70d2fbc6a95cf96ec0998b",
+      "bytes": 3184,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-19.json",
+      "sha256": "55de67a06b716bbbfa3a59913adc5d60c663370d58960b50758d14dede0bff58",
+      "bytes": 3460,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-20.json",
+      "sha256": "4c4ed752ce67323b7b412b369b827f6679ed606bdbb6b7a460108d8a4c773a36",
+      "bytes": 3743,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-21.json",
+      "sha256": "fd7f3e27afd18b030c6b9efbb3ee3d54e10bb3630accbc4120b6b39234a46034",
+      "bytes": 3301,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-22.json",
+      "sha256": "fab5b2d5aa8397e7a29618c898a158c72286118f7fda24a8eb2170947fd02728",
+      "bytes": 3288,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-23.json",
+      "sha256": "5db4a86aad65d98d5159c6668f1097bd104412ce6ac2ad3f3555f8d21744bb37",
+      "bytes": 3335,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-24.json",
+      "sha256": "16fe55550cc95f8f8a5628a93a88aa6f0547bb5019abd9f46f4f54b785950a15",
+      "bytes": 3184,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-25.json",
+      "sha256": "1efe2bdb904e706cb9fd49db02d81e1022f98e711149b8be889388d612dfcdf6",
+      "bytes": 3188,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-26.json",
+      "sha256": "c2b8eb5d3254d6d7a8cc6e92334e61f9a4dc891f0b009cccc15e4308f7e926ee",
+      "bytes": 5650,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-27.json",
+      "sha256": "bbffbd5ff2733fe1a8f48760c8912c6c940ac3982b58cc0df96ee0a5d252b5a3",
+      "bytes": 3321,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-28.json",
+      "sha256": "a46a8f64fb1211b9adeb13099ac824e319311448964d1b373c9e8f9ff04a58e7",
+      "bytes": 3410,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-29.json",
+      "sha256": "8d22b1b414b5852a191d610362261dbdd5c8cac2e30b4841884bfeaf28fe3bb7",
+      "bytes": 3727,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-30.json",
+      "sha256": "2e506472278f6dc708124b7c081e34e1835704620633a34dbf17d4454e5b79bb",
+      "bytes": 4871,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-31.json",
+      "sha256": "f468c77239bd7e33a440cf3b87fa4b17e27718dcd48a15a01a0abbaa898dcf16",
+      "bytes": 3345,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-32.json",
+      "sha256": "f02695a810edfbea99707ff2b964f0964b23f1a60eb37591829246888b5e71f5",
+      "bytes": 3535,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-33.json",
+      "sha256": "0c4c3d90c95e61e3c9a10b0893eedd4d8ac1413cd41265ef6364691c31aa7119",
+      "bytes": 3245,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-34.json",
+      "sha256": "97e4d8f216246c2ebc96ef99c85489a27567bdad2228ffebe7c02a779bd36586",
+      "bytes": 4504,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-35.json",
+      "sha256": "f0be80529aa3b71530f05952bed27e69b25fc6ce28130e4f531517ec94da5c8a",
+      "bytes": 4235,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-36.json",
+      "sha256": "87352b278194a6e7aaa081fe4da31b263308620287ae32fd042ab43926c0ccea",
+      "bytes": 3158,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-37.json",
+      "sha256": "f0950e36b4b1c79799dc10f5f52a511ea0fdb73d9ddd3457c26bf6ac7980f8ce",
+      "bytes": 4122,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-38.json",
+      "sha256": "c766fff8399f8d645734ca5531f6be7eecfaf168affb98ab405ce598172e88cb",
+      "bytes": 3109,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-39.json",
+      "sha256": "6841721055723694cd7076074cd67ddd1af0cf237ce3e9ca9c2254142a6b04a4",
+      "bytes": 4897,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-40.json",
+      "sha256": "cec7ee4edbf277b84ca59498cc8981576ece14ae19e23095aa428d8230c0702e",
+      "bytes": 4716,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-41.json",
+      "sha256": "5c12cc5eb3719a16379a55c62eb6277273d56c2f47734d83e9a41f7dce71a3c1",
+      "bytes": 3382,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-42.json",
+      "sha256": "1fe427ae73da2b918d77736d4083548c06e0b6bcfe19f1b6a070ed7ea8839855",
+      "bytes": 3501,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-43.json",
+      "sha256": "f5b54b523e978882bd5b8dffe3bfb5731130d7141182dd008c1c1eec2f713a7a",
+      "bytes": 3251,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-44.json",
+      "sha256": "bdbbbf97bb2e80a4a3de5dfa6f1eb22a654100fc4bafed1e596923f3af45f032",
+      "bytes": 3197,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-45.json",
+      "sha256": "10a4757e13e8be5d1700bcf6db903f9ad1e7fe11a7b96d44e563e17b59292588",
+      "bytes": 5109,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-46.json",
+      "sha256": "3d1fa8af2c29c1f141a99fd15127caff813e4dfad3bd7cc947befa92755dbf52",
+      "bytes": 3445,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-47.json",
+      "sha256": "3d5f1cb7483bb9858f1af53c856f93b9876f6cda7665453464354de6e9497bf0",
+      "bytes": 4473,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-48.json",
+      "sha256": "bd069e72758debc1d5f5df975c4fcb2407e0461a5aeb0da7349c71d7be58bc40",
+      "bytes": 3164,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-49.json",
+      "sha256": "7c34a9ead08c7ac89306210279cad4fe95eac6df2e5a8bc7a3beb9901c2b15b0",
+      "bytes": 3520,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-50.json",
+      "sha256": "4c8aa9072c86914b8dc5568af96defb5f6cef24cc21f2025998eb7b05d9514dd",
+      "bytes": 3281,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-51.json",
+      "sha256": "3754bd7481be9d81199f838a4306afdfc8ba71672d339f08928f5766e73b159f",
+      "bytes": 3499,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-52.json",
+      "sha256": "03132841850ed2cce98be9bc5076e6988a4497095eab3fbe8c05550b67943972",
+      "bytes": 3172,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-54.json",
+      "sha256": "8541997519294c65aded81c1ef928c6a01b7bc60e3d5edbd600d5dd4ffc5546a",
+      "bytes": 3561,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-55.json",
+      "sha256": "3cf3017615c2aa00f81e3debeb08469edbdf754da891508770f1c44efa05cc8e",
+      "bytes": 3280,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-56.json",
+      "sha256": "9545866a61e0d35c43af7b3bc4883bf2ef0abc294bd699862585bccce2bd2dbc",
+      "bytes": 3433,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-57.json",
+      "sha256": "88189d62175a7de8996c9e19a3d70344cd27af00902cf1c465dfc3f7064f5c85",
+      "bytes": 3450,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-58.json",
+      "sha256": "9ec373e76b8635c6329d7a909b58eb02bacee592d292158158667da80306e411",
+      "bytes": 3413,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-59.json",
+      "sha256": "e9eca0e0f10bb8524edeea2cb958d206a274e3c93bda3e66b7391d3cc0077b58",
+      "bytes": 3599,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-60.json",
+      "sha256": "2501e2ecc84f3d1410766120de3fc169b43f2d08f7f2e167fffaba0ed558e512",
+      "bytes": 3538,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-61.json",
+      "sha256": "96d81afe800844d990a01554192e978c96d703110cbbb055b7a8073bf2bdf23e",
+      "bytes": 3561,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-62.json",
+      "sha256": "e1f5b802999d7e25934f5b8848d7aea8d3f363a35d2ce84adf8d62cef673c799",
+      "bytes": 3243,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-63.json",
+      "sha256": "43e3857ab237414ff6ac1fea64de1e25e246b34cb2a3e1382f8ec903712848c5",
+      "bytes": 4488,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-64.json",
+      "sha256": "a85ad53cd5f839ce953246d483bc9ff474d18c976b4fc489a5551bf8c2be0961",
+      "bytes": 3728,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-65.json",
+      "sha256": "b8165518e9403c3ddb2c7b9a8136d43db06aa439ab688121a328b1ad4d992bc8",
+      "bytes": 3426,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-66.json",
+      "sha256": "4bbf64c099c96417dbe4fb17d07b5b4515251fd97ef09bf16a44ba16742dbf8d",
+      "bytes": 3493,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-67.json",
+      "sha256": "5d849681097ce309004158e3fcc1c02e29bda63b3a22ffbf1f648736dfedb294",
+      "bytes": 3218,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-68.json",
+      "sha256": "0ad54015857ce5edbdfcfb6cdcd8b2d381bfb2b1fe1d1b8cc6bd69ccbba87078",
+      "bytes": 3493,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-69.json",
+      "sha256": "99105b7531ba1918af8a7fb46f38db8676446ef3338ca82c9cfb3cf1f607942e",
+      "bytes": 3283,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-70.json",
+      "sha256": "90c0cbc28493f34d42b40517541dffbc5e5ff227ff65f94e61cc3f00f00e0e14",
+      "bytes": 3530,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-71.json",
+      "sha256": "cc40676b0d74ad1c5bb0883119c26995bd8a2f05df8790b1509cbebb5f54e6fd",
+      "bytes": 3672,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-72.json",
+      "sha256": "f1638a2ce7c6f799bc3465f3ef1483adac512ab6635781d99de2c486545a2c2e",
+      "bytes": 3314,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/COM-73.json",
+      "sha256": "f4a73d20894f8f0827dfbd6bfa4996bfe7d383e2605a57db9b13854ce95782b5",
+      "bytes": 3445,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/KO502-r2.json",
+      "sha256": "db90aa43185a155f64dacd4097a94920fd1a45289d9c4b82cc67401e88f671e1",
+      "bytes": 2641,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/extra-SSM1338.json",
+      "sha256": "065fd9f3d6c0961590397518efa1bfe2d53b3c7616b94742b226f5437345c9d1",
+      "bytes": 2000,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/support/verify-final.py",
+      "sha256": "0fe2543d9b6f0c1d8746642e70756b550c8e038b94cf0c89201ad71e052fcd97",
+      "bytes": 27643,
+      "pinned_in_final_proof": true
+    }
+  ],
+  "payload_files": [
+    {
+      "path": "Companion-source-QA73.json",
+      "sha256": "868cd0f6f6ac2b5db0699c2d2709681aeefc988c52306c6be919ffcb22073a1a",
+      "bytes": 169540,
+      "original_bytes_exact": false
+    },
+    {
+      "path": "KO502-actual-generation2.json",
+      "sha256": "c4fe30eb5b1f24816f0bf8221e2592018f43d4ab478527807445ef92590d9335",
+      "bytes": 11153,
+      "original_bytes_exact": false
+    },
+    {
+      "path": "README.md",
+      "sha256": "6a7ca6f47974fe432e0f707ef8d6be8473fb4ca7f6b1c3ad0372bbfa9e53c882",
+      "bytes": 1847,
+      "original_bytes_exact": false
+    },
+    {
+      "path": "ROOT-adoptions71-and-SSM-binding.json",
+      "sha256": "4bdde8c68fa38fe873d148dc1a5a2063c07c2e30711af17955e523f8f1c93dc8",
+      "bytes": 331577,
+      "original_bytes_exact": false
+    },
+    {
+      "path": "actual-owner-UI72-five-values.json",
+      "sha256": "7970f7e085ab3bcd3e890d5cf26aaa95dfbe56d8b87933fcad1f9dd77ce080a9",
+      "bytes": 31701,
+      "original_bytes_exact": false
+    },
+    {
+      "path": "baseline-and-extra-before-summary.json",
+      "sha256": "2aeac2d40b0eb1612e42eebb9b3154b1307b293dad04e5588eabf6a17032024a",
+      "bytes": 4413,
+      "original_bytes_exact": false
+    },
+    {
+      "path": "final-PASS-summary-and-derivatives.json",
+      "sha256": "4af32780e5786e50bf5cf11f17ca81999709529aaaa33690bf3070960c596cfe",
+      "bytes": 121671,
+      "original_bytes_exact": false
+    },
+    {
+      "path": "provided/.gitattributes",
+      "sha256": "d0a5a6810bbb96b55bb967eb8b0c3f384bd84312f5355d53231d347fe8af6b30",
+      "bytes": 52,
+      "original_bytes_exact": false
+    },
+    {
+      "path": "provided/README.txt",
+      "sha256": "1414fcab454377d7ae40954716635d282748738cec991937726dd97f9739d036",
+      "bytes": 3280,
+      "original_bytes_exact": true
+    },
+    {
+      "path": "provided/batch_summary.json",
+      "sha256": "b589f41c947e7113cc4f7488318c52b2ce2ca8b4d0274fd219665ccbad2abf7e",
+      "bytes": 1070,
+      "original_bytes_exact": true
+    },
+    {
+      "path": "provided/catalogue_manifest.csv",
+      "sha256": "76beee21cce0d8beb70e3141c5f16510f1031676770b9f986968c72433d72aac",
+      "bytes": 88128,
+      "original_bytes_exact": true
+    },
+    {
+      "path": "provided/catalogue_manifest.json",
+      "sha256": "9181bd926066a826cc0164cd810fd42ff9d2a39e0ff9fadde08289a7d67b7d8e",
+      "bytes": 120038,
+      "original_bytes_exact": true
+    },
+    {
+      "path": "provided/validation_report.json",
+      "sha256": "896383cf429f18eafcb1e1af322c404be6739eaac30cb698d5be97b8a751e799",
+      "bytes": 44590,
+      "original_bytes_exact": true
+    },
+    {
+      "path": "summary.json",
+      "sha256": "3cdfb7bdb53c3f764f5baf548c57f80b94cc653b2c36e05652a812cad00a8be0",
+      "bytes": 6548,
+      "original_bytes_exact": false
+    }
+  ],
+  "payload_sha256": "8237f04a4a3284344729a9496167bf5784b8537688ce4425d234a695186e2395",
+  "payload_digest_contract": "SHA256 of UTF8 canonical JSON payload_files array; ensure_ascii=false sort_keys=true separators comma/colon. Excludes evidence-index.json to avoid recursion.",
+  "provided_query_URL_exception": {
+    "scope": [
+      "provided/catalogue_manifest.csv",
+      "provided/catalogue_manifest.json"
+    ],
+    "exact_public_cache_references": [
+      {
+        "public_path": "https://radiator.ks.ua/images/_catalog/03/84436_1.jpg",
+        "query_value": "v=1774721246",
+        "original_URL_sha256": "674021c2337e10e24ec344bb76bdb988bd17222b49b607e769d057ed46bf5402"
+      },
+      {
+        "public_path": "https://radiator.ks.ua/images/_catalog/03/84436_2.jpg",
+        "query_value": "v=1774721246",
+        "original_URL_sha256": "cc5f0414f50dc1190ba64c7976e3a964f35794dbb7a5b125ae6f7bebbe2014b5"
+      },
+      {
+        "public_path": "https://radiator.ks.ua/images/_catalog/03/84436_4.jpg",
+        "query_value": "v=1774721246",
+        "original_URL_sha256": "3429cce9048258d4d8f77780e4d21417aa6a90871dfe947c7f8e3772d51cc048"
+      },
+      {
+        "public_path": "https://radiator.ks.ua/images/_catalog/03/84436_5.jpg",
+        "query_value": "v=1774721247",
+        "original_URL_sha256": "07d79d53a3dcc6d32bfe91880c85e272c80ce1741d744ca6f2450a3f314ffda4"
+      }
+    ],
+    "signed_or_API_grant_URLs_allowed": false
+  },
+  "normalization": "TASK/ and REPO/ replace local roots; ARCHIVE/ and NATIVE/ preserve basenames only. Input SHA values always hash original bytes; payload SHA values hash exact output bytes.",
+  "authority": "ROOT only; builder made no commit."
+}

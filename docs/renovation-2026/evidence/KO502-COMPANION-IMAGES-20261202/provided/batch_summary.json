@@ -1,0 +1,46 @@
+{
+  "created_utc": "2026-12-02T04:59:54.264210+00:00",
+  "catalogue_cards": 73,
+  "new_illustrations": 71,
+  "new_missing_cards_filled": 66,
+  "replacement_existing_cards": [
+    26,
+    30,
+    34,
+    45,
+    47
+  ],
+  "preserved_illustrations": 1,
+  "hold_cards": [
+    53
+  ],
+  "delivered_webp": 72,
+  "original_published_sources_in_audit": 6,
+  "native_canvas": [
+    1536,
+    1024
+  ],
+  "new_webp_encoding": "lossless; exact decoded RGBA-byte equality with native imagegen PNG",
+  "width_pct_min": 63.54,
+  "width_pct_median": 68.23,
+  "width_pct_max": 73.44000000000001,
+  "completed_generation_attempts": 91,
+  "factory_commit": "78f825cc35abacd7b949f598f488e53d1d212a70",
+  "independent_gate_passed": true,
+  "published": false,
+  "colour_verification_cards": [
+    4,
+    11,
+    39,
+    40
+  ],
+  "photo_colour_interpretation_cards": [
+    35
+  ],
+  "catalogue_source_geometry_notes": [
+    10,
+    53,
+    63
+  ],
+  "postprocessing": "Lossless format conversion only for delivery masters. Reduced thumbnails exist only in the review and contact sheet."
+}

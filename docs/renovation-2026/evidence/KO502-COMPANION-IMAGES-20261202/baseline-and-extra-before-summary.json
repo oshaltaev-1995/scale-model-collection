@@ -1,0 +1,123 @@
+{
+  "original_pin": {
+    "path": "TASK/actual-before-public.json",
+    "sha256": "27cb41f3ad3ee0559054c292ff28479498d49788a8908f55fdeb139e7dba619e"
+  },
+  "schema": "KO502_COMPANION_ACTUAL_BEFORE_V1",
+  "at_utc": "2026-12-02T15:11:48.644515+00:00",
+  "actual_JSON_GET_receipts": 232,
+  "actual_DETAIL_rows": 148,
+  "census": {
+    "ru": {
+      "items": 4045,
+      "with_primary": 1985,
+      "canonical_projection_sha256": "64973730c9d2d9b65c3051a059a157d6bb850d45aeb0efdb9a02ff7c9a7c73d5"
+    },
+    "en": {
+      "items": 4045,
+      "with_primary": 1985,
+      "canonical_projection_sha256": "28d2b5c8061307a935ab509b38e2233c458787170f747df732c38f3367fde64a"
+    }
+  },
+  "DETAIL_canonical_projection_sha256": "49620b459970b058f4af8d4852bb40b9c4666d1e343680f67be25b7ab6be0e99",
+  "full_global_census_copied": false,
+  "additional_SSM1338_before": {
+    "pin": {
+      "path": "TASK/extra-SSM1338-before.json",
+      "sha256": "924c2320254166aa26c31e64c1d069d8619f912edcd64c46824685ebd937c6d1"
+    },
+    "capture": {
+      "production_mutations": false,
+      "authentication_or_cookies": false,
+      "actual_detail_rows": [
+        {
+          "item_id": "abf02b6b-29f0-46a0-b9fd-a6502fc9cb5a",
+          "locale": "ru",
+          "projection": {
+            "id": "abf02b6b-29f0-46a0-b9fd-a6502fc9cb5a",
+            "name": "ГАЗ-53А, бортовой грузовик",
+            "article_number": "SSM1338",
+            "issue_number": null,
+            "prototype_model": "GAZ-53A",
+            "prototype_production_years": null,
+            "colour_name": "Dark blue",
+            "release_date": null,
+            "created_at": "2026-11-27T09:07:12.689642Z",
+            "updated_at": "2026-11-27T09:07:13.500653Z",
+            "merged_into_id": null,
+            "merged_at": null,
+            "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+            "manufacturer_name": "Start Scale Models (SSM)",
+            "aliases": [],
+            "brand": {
+              "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+              "name": "ГАЗ"
+            },
+            "scale": {
+              "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+              "denominator": 43,
+              "display_name": "1:43"
+            },
+            "series": null,
+            "primary_image": null
+          }
+        },
+        {
+          "item_id": "abf02b6b-29f0-46a0-b9fd-a6502fc9cb5a",
+          "locale": "en",
+          "projection": {
+            "id": "abf02b6b-29f0-46a0-b9fd-a6502fc9cb5a",
+            "name": "GAZ-53A flatbed truck",
+            "article_number": "SSM1338",
+            "issue_number": null,
+            "prototype_model": "GAZ-53A",
+            "prototype_production_years": null,
+            "colour_name": "Dark blue",
+            "release_date": null,
+            "created_at": "2026-11-27T09:07:12.689642Z",
+            "updated_at": "2026-11-27T09:07:13.500653Z",
+            "merged_into_id": null,
+            "merged_at": null,
+            "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+            "manufacturer_name": "Start Scale Models (SSM)",
+            "aliases": [],
+            "brand": {
+              "id": "4dd2dc51-0742-4d4f-894b-13595d469923",
+              "name": "ГАЗ"
+            },
+            "scale": {
+              "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+              "denominator": 43,
+              "display_name": "1:43"
+            },
+            "series": null,
+            "primary_image": null
+          }
+        }
+      ],
+      "JSON_GET_receipts": [
+        {
+          "label": "Catalogue /items/abf02b6b-29f0-46a0-b9fd-a6502fc9cb5a",
+          "locale": "ru",
+          "at_utc": "2026-12-02T15:40:10.144855+00:00",
+          "status": 200,
+          "bytes": 1395,
+          "content_type": "application/json",
+          "sha256": "12c299f0d6b7964ba523b8b9ac88c43947844b34655f99ef0c6e2dabda3be3f2",
+          "authenticated": false
+        },
+        {
+          "label": "Catalogue /items/abf02b6b-29f0-46a0-b9fd-a6502fc9cb5a",
+          "locale": "en",
+          "at_utc": "2026-12-02T15:40:10.420788+00:00",
+          "status": 200,
+          "bytes": 1250,
+          "content_type": "application/json",
+          "sha256": "d938fc4a8702f9b0fcc92b7c67b542069f56fad3c4a649f441ee5fa9284125a2",
+          "authenticated": false
+        }
+      ],
+      "transport_recoveries": []
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "actual_calls": 2,
+  "selected_asset_key": "KO502-r2",
+  "rows": [
+    {
+      "receipt_pin": {
+        "path": "TASK/generation/KO502-r1.receipt.json",
+        "sha256": "e64cba15e90cc1c299a6a12ef460bf55b70ebfe62e3504ba7a58b78c4e9137ec"
+      },
+      "actual_receipt": {
+        "schema": "ACTUAL_BUILTIN_SOURCE_PHOTO_RESULT_V1",
+        "recorded_at_utc": "2026-12-02T15:12:06.950306+00:00",
+        "group_id": "KO502",
+        "version": "r1",
+        "tool": "image_gen.imagegen",
+        "actual_calls": 1,
+        "native_original_path": "NATIVE/exec-f62f6022-f6d0-46e4-b4b8-4e9c8bf02066.png",
+        "workspace_master_path": "TASK/generation/KO502-r1.png",
+        "sha256": "bc7a4aa11e492a304a6fa091758f0c9dd3e28b7a3f37d26f8f8bca58bbdee5c7",
+        "arguments": {
+          "path": "TASK/generation/KO502-r1.arguments.json",
+          "sha256": "611857b96229ffa13736d27810dcc852fe002328676ffa340a0c60f14daf40c0"
+        },
+        "precall_seal": {
+          "path": "TASK/generation/KO502-r1.sealed-GO.json",
+          "sha256": "b16ce64ee3f9cef5ee98808ea028d740e287ef270fc181390ea76b2f48714983"
+        },
+        "actual_tool_result_keys": [
+          "image_url",
+          "output_hint"
+        ],
+        "pixel_transforms": [],
+        "status": "PENDING_ROOT_AND_INDEPENDENT_FULL_QA"
+      },
+      "actual_arguments": {
+        "prompt": "Use case: precise-object-edit. OMA VERSTAS catalogue illustration, canonical catalogue-illustration-visual-standard-v2.\nImage 1 is our OWN previously generated edit target; it has ONE serious error in the rear hose reel. Images 2 and 3 are actual photographs of the SAME KO-502 scale model, image 2 front-left and image 3 rear-right. Use these photographs as geometric evidence, not as pixels to copy.\nCorrect ONLY the rear tank and hose reel arrangement to match the photos. The reel is RECESSED INSIDE the open circular REAR END of the tank. The reel disc lies in the transverse rear-wall plane, perpendicular to the truck longitudinal axis; the reel axle runs along the truck. It is NOT a large exposed wheel on the left side platform. From this front-left viewpoint the spoked face must NOT face the camera. The tank shell encloses the reel at its rear opening, like image 3; at most a narrow oblique edge at the distant rear end is visible. Remove the erroneous side-facing external reel and its protruding side support from image 1, continue the smooth rounded cylindrical tank shell to the correct rear end. Preserve the modest rear equipment platform and low rectangular control box, without invented machinery.\nKeep unchanged the late blue ZIL-130 cab, white grille with upper small marker lamps and lower round headlamps, black chassis/wheels, two axles, grey-beige horizontal cylindrical tank, single top hatch near the cab and the low ribbed side lockers. Preserve front-left three-quarter camera at headlamp height, nose pointing LEFT, natural realistic proportions, full assembly including mirrors in frame and approximately 69 percent canvas width, centered horizontally. Do not enlarge.\nOutput one opaque PNG, 1536 by 1024, uniform warm background RGB243,234,216 (#F3EAD8), soft contact shadow only, same studio illustration finish. No text, logo, watermark, extra vehicle, pedestal, border or cropping. No external editing. The crucial correction is rear-END recessed reel orientation and housing; keep the rest of our edit target stable.",
+        "referenced_image_paths": [
+          "REPO/work/kimmeria-pro-images-20261202/archive/webp/OMA_KIMMERIA_08_ZIL_130_KO502.webp",
+          "REPO/work/kimmeria-pro-images-20261202/embedded-review/KIM-08-embedded-01.jpg",
+          "REPO/work/kimmeria-pro-images-20261202/embedded-review/KIM-08-embedded-03.jpg"
+        ],
+        "transparent_background": false
+      },
+      "precall_seal": {
+        "schema": "ROOT_FINITE_SOURCE_PHOTO_EDIT_GO_V1",
+        "group_id": "KO502",
+        "version": "r1",
+        "target_ids": [
+          "33909137-b152-4c23-95b6-8d7c0426f215"
+        ],
+        "actual_calls_authorized": 1,
+        "inputs": [
+          {
+            "path": "REPO/work/kimmeria-pro-images-20261202/archive/webp/OMA_KIMMERIA_08_ZIL_130_KO502.webp",
+            "sha256": "479ed5ec1fd5660eaf47626a7f8698484945eda9bb7a7d84f55bac59e2e80721",
+            "role": "OWN_EXTERNAL_PRO_EDIT_TARGET_PREVIOUSLY_HELD",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "REPO/work/kimmeria-pro-images-20261202/embedded-review/KIM-08-embedded-01.jpg",
+            "sha256": "5c0b552df41561ce2e251d84249dddeca1d2aa25edb6a81234b007798bfc95a0",
+            "role": "REAL_SOURCE_PHOTO_FRONT_LEFT",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "REPO/work/kimmeria-pro-images-20261202/embedded-review/KIM-08-embedded-03.jpg",
+            "sha256": "9910564ec157d9dba37d12bccd2aa36b81724e252ac2a1da851de88b3a86f61d",
+            "role": "REAL_SOURCE_PHOTO_REAR_RIGHT",
+            "ROOT_FULL_viewed": true
+          }
+        ],
+        "arguments": {
+          "path": "TASK/generation/KO502-r1.arguments.json",
+          "sha256": "611857b96229ffa13736d27810dcc852fe002328676ffa340a0c60f14daf40c0"
+        },
+        "own_edit_target_provenance": {
+          "archive_pin": "REPO/work/kimmeria-pro-images-20261202/archive-pin.json",
+          "previous_hold": "REPO/work/kimmeria-pro-images-20261202/independent-QA-a.json"
+        },
+        "publication_authorized_only_after_ROOT_and_independent_FULL_QA": true
+      }
+    },
+    {
+      "receipt_pin": {
+        "path": "TASK/generation/KO502-r2.receipt.json",
+        "sha256": "1e7bacad344404bda2d07a9693bbf47a297b5c56271bc3336608b3edcf0f6665"
+      },
+      "actual_receipt": {
+        "schema": "ACTUAL_BUILTIN_SOURCE_PHOTO_RESULT_V1",
+        "recorded_at_utc": "2026-12-02T15:13:59.060301+00:00",
+        "group_id": "KO502",
+        "version": "r2",
+        "tool": "image_gen.imagegen",
+        "actual_calls": 1,
+        "native_original_path": "NATIVE/exec-8274c945-a7a6-49dd-b9f9-1546b26b08de.png",
+        "workspace_master_path": "TASK/generation/KO502-r2.png",
+        "sha256": "4336ac16fbc97c3a33cc6e823d2c6cd36af470a977a2199ccf7ae2b5d3196e0d",
+        "arguments": {
+          "path": "TASK/generation/KO502-r2.arguments.json",
+          "sha256": "6a1d567d6da26ab03ede5f96b3d477783f49442a25aea12bb0630696025e9302"
+        },
+        "precall_seal": {
+          "path": "TASK/generation/KO502-r2.sealed-GO.json",
+          "sha256": "6ef08a922bae567a1e8df6c862c446264e704e10edd8a704a42e849b50955d38"
+        },
+        "actual_tool_result_keys": [
+          "image_url",
+          "output_hint"
+        ],
+        "pixel_transforms": [],
+        "status": "PENDING_ROOT_AND_INDEPENDENT_FULL_QA",
+        "canonical": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 2.87,
+          "border_p95_delta": 3,
+          "corner_patch_spread": 0.22,
+          "background_compliant": true,
+          "subject_bbox": [
+            256,
+            264,
+            1296,
+            768
+          ],
+          "subject_width_ratio": 0.6771,
+          "subject_height_ratio": 0.4922,
+          "margins": [
+            0.1667,
+            0.2578,
+            0.1562,
+            0.25
+          ],
+          "passenger_car_target": "review",
+          "clipping": "pass",
+          "problems": [
+            "subject framing is outside the ordinary passenger-car calibration band"
+          ]
+        }
+      },
+      "actual_arguments": {
+        "prompt": "Use case: precise-object-edit. Correct the rear equipment ONLY in our OWN illustration Image1. Images2(frontleft) and3(rearright) are real photos of the EXACT KO-502 model.\nThe current image still has a geometrically impossible exposed hose reel and oval opening on the DRIVER SIDE of the tank. The REAL model in Image2 shows a completely SOLID smooth curved grey tank side all the way to its rear, above the ribbed lockers. From the requested FRONT-LEFT view you CANNOT SEE INSIDE THE REAR TANK END. The real reel is recessed inside the REAR-facing end of the cylinder, visible only from BEHIND as in Image3. The rear opening faces AWAY from this camera.\nPrecise edit: REMOVE the entire visible oval dark opening, its rim, spoked wheel and visible hose coils from the rightmost upper SIDE of the tank in Image1. Replace that visible area with uninterrupted smooth curved solid grey-beige metal tank shell, matching Image2. No visible opening, wheel, spokes or hose reel on either side. Keep the true reel INSIDE the concealed rear end, out of sight from this front-left viewpoint. Do not add a wheel anywhere else. Preserve the modest rear platform and low rectangular control box.\nALL OTHER FEATURES MUST STAY unchanged: blue late ZIL130 cab and white grille with upper small marker lamps/lower round headlamps; two axles, black wheels/chassis; single top hatch; low ribbed side lockers; noseLEFT, driver-front-left three-quarter camera atheadlampheight. Same natural proportions and approximately69percent wholevehicle width, full mirrors/bumper/equipment unclipped. Output opaque PNG1536x1024, uniform warm background RGB243,234,216 #F3EAD8, same soft contact shadow and studio finish. No text/logo/watermark/border. Canonical catalogue-illustration-visual-standard-v2. Make only the described correction; do not enlarge or redesign the truck.",
+        "referenced_image_paths": [
+          "TASK/generation/KO502-r1.png",
+          "REPO/work/kimmeria-pro-images-20261202/embedded-review/KIM-08-embedded-01.jpg",
+          "REPO/work/kimmeria-pro-images-20261202/embedded-review/KIM-08-embedded-03.jpg"
+        ],
+        "transparent_background": false
+      },
+      "precall_seal": {
+        "schema": "ROOT_FINITE_SOURCE_PHOTO_EDIT_GO_V1",
+        "group_id": "KO502",
+        "version": "r2",
+        "actual_calls_authorized": 1,
+        "inputs": [
+          {
+            "path": "TASK/generation/KO502-r1.png",
+            "sha256": "bc7a4aa11e492a304a6fa091758f0c9dd3e28b7a3f37d26f8f8bca58bbdee5c7",
+            "role": "OWN_FAILED_R1_EDIT_TARGET",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "REPO/work/kimmeria-pro-images-20261202/embedded-review/KIM-08-embedded-01.jpg",
+            "sha256": "5c0b552df41561ce2e251d84249dddeca1d2aa25edb6a81234b007798bfc95a0",
+            "role": "REAL_SOURCE_PHOTO",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "REPO/work/kimmeria-pro-images-20261202/embedded-review/KIM-08-embedded-03.jpg",
+            "sha256": "9910564ec157d9dba37d12bccd2aa36b81724e252ac2a1da851de88b3a86f61d",
+            "role": "REAL_SOURCE_PHOTO",
+            "ROOT_FULL_viewed": true
+          }
+        ],
+        "first_result_rejection": "Rear end opening still placed on visible side; impossible frontleft view of reel face.",
+        "arguments_sha256": "6a1d567d6da26ab03ede5f96b3d477783f49442a25aea12bb0630696025e9302"
+      }
+    }
+  ]
+}

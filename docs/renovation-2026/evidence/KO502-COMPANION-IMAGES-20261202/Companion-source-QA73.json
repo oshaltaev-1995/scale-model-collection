@@ -1,0 +1,3464 @@
+{
+  "original_QA_file_pins": [
+    {
+      "path": "TASK/independent-QA-a.json",
+      "sha256": "b4767d5cfc0e0a68acd3583e610e3e09b9170481d92d234309de4885a1e1d54d"
+    },
+    {
+      "path": "TASK/independent-QA-b.json",
+      "sha256": "ea0dc4ff97488996bcc80404d00fc9b448768f0de4a858daf20ac237a3974bdd"
+    },
+    {
+      "path": "TASK/independent-QA-c.json",
+      "sha256": "1ef62f575ac81811edea9c23163a0bd99a978ba6ca26304d05151972ecef40ad"
+    }
+  ],
+  "rows": [
+    {
+      "index": 1,
+      "id": "940304db-8cc0-4d34-8ffc-cd08f6663219",
+      "name": "ВАЗ-2108 с лодкой и прицепом «Скиф»",
+      "filename": "OMA_COMPANION_01_VAZ_2108_with_roof_boat_and_Skif_camping_trailer_940304db.webp",
+      "sha256": "1e48250c92028e991f4b44f7a59bd832997f1dd1cd1ec1d1c44bf22e7ed494c5",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_01_VAZ_2108_with_roof_boat_and_Skif_camping_trailer_940304db.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-01-embedded-01.jpg",
+          "sha256": "f5e722ef70adc498bd48d489c06c3e6445f5a12c3619457c4e8fb92b6db6b44d",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-01-embedded-03.jpg",
+          "sha256": "2dd48453f8d246d69e995d16c84fa93027e63658652b3d67551261f848818ed9",
+          "FULL": true,
+          "role": "additional actual source photograph; ref_01.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-01-embedded-04.jpg",
+          "sha256": "9cbfadc383e966709726ec1183c06b4fadaf22d1c31358b485c788fa52e957ea",
+          "FULL": true,
+          "role": "additional actual source photograph; ref_02.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-01-embedded-05.jpg",
+          "sha256": "9a309ae55ed14e53d43aa7e9c4ca8497dba471595d00277457e01d587abaa516",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_01.webp · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-01-embedded-06.jpg",
+          "sha256": "9d8dcf571fc5bec172be665f04fe6579ca14a9fbd692f322c0bf294c15b0849d",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_02.webp · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-01-embedded-07.jpg",
+          "sha256": "63bb2327e4525dd7664fbce5d84302aaeb745c5dcca00cf97055a9f9b507e5f6",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_02.webp · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-01-embedded-08.jpg",
+          "sha256": "be16797f6889bad30309c82f7eda2ef0b6bfac3c06174544496b0e5da1edbbfe",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_03.webp · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-01-embedded-09.jpg",
+          "sha256": "55d95d85995cdb30650b52c184984f092bfc9c14c8251846050733325a339d76",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_04.webp · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-01-embedded-10.jpg",
+          "sha256": "5431a32a595f81779e4ada502ffe5eac3ef43f399bfb0a803594f8345249e729",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_05.webp · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-01-embedded-11.jpg",
+          "sha256": "c79148dcd408c1fd7a5eaa0eabf656e128ee019457800d16aeaba26cec73c7e9",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_06.webp · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-01-embedded-12.jpg",
+          "sha256": "a36239c1c0aa56ab03829de92e901c096db243bd368e6004b1fd1820cdd289b3",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_07.webp · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-01-embedded-13.jpg",
+          "sha256": "2e76578edfc8f78ddf9f2447693ec9c68abb1bb41c57010a1b2e3fd1736f684e",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_08.webp · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-01-embedded-14.jpg",
+          "sha256": "8c94664818a43be3b09680a0a71eb063ff8d006f47ca9a008e3704de6906328a",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_09.webp · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-01-embedded-15.jpg",
+          "sha256": "1546a2cf6a6e0235a06e0ffe9bf178702ffa7ab32abec82ae1063fdba22db816",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_10.webp · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-01-embedded-16.jpg",
+          "sha256": "ff1477ed71b74f6ed26ec3d148847e337621f896c5db986181cadd782a867f67",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_11.webp · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-01-embedded-17.jpg",
+          "sha256": "86f2b2f05740cbc404ff4879e5b1892a90ee791cfc1968eed83a93068af318e8",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_12.webp · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-01-embedded-18.jpg",
+          "sha256": "c8d43e8560d85535362788f9dc9b42b1dc232b98d8b076f711461efb76617b97",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_13.webp · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-01-embedded-19.jpg",
+          "sha256": "9d8dcf571fc5bec172be665f04fe6579ca14a9fbd692f322c0bf294c15b0849d",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_14.webp · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Three-door wedge-shaped VAZ-2108 has rectangular headlamps, black bumpers and black plain car wheels, matching the unboxed white-car sources.",
+        "Blue-hull grey-deck single-cockpit boat sits on the roof rack; connected low single-axle blue Skif box trailer retains a pale two-strip lid, front latches and horizontal spare on its drawbar."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Additional sources include a blue-car colour variant; the actual WebP follows the independently visible white-car version.",
+        "Fine hitch fittings and surface details are interpreted, with a physically connected combination visible."
+      ]
+    },
+    {
+      "index": 2,
+      "id": "06c3ddf5-f34f-49fa-bdfe-41e36942f074",
+      "name": "ВАЗ-2108 с лодкой и прицепом-дачей",
+      "filename": "OMA_COMPANION_02_VAZ_2108_with_roof_boat_and_caravan_trailer_06c3ddf5.webp",
+      "sha256": "72c44422d991b37b8588ead125486c10d7c3a7da90bb6182df7d4bee7b3e83ad",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_02_VAZ_2108_with_roof_boat_and_caravan_trailer_06c3ddf5.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-02-embedded-01.jpg",
+          "sha256": "b3c89e295f4b3d77cc9fbae9b0be1385b726625c64f8004166d9eae2ac0f447c",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-02-embedded-03.jpg",
+          "sha256": "63a1a568b5740a2751668b43ba5d4f1e8614bb0f45e1039a1ea9ae042b8209dc",
+          "FULL": true,
+          "role": "additional actual source photograph; existing_ref_01.img · независимая сверка ранее опубликованного файлаИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-02-embedded-04.jpg",
+          "sha256": "7ad6c32d8998a4b6a2571ea92f61327669f466c012e59638be5f9fc6958b382b",
+          "FULL": true,
+          "role": "additional actual source photograph; existing_ref_02.img · независимая сверка ранее опубликованного файлаИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Actual preserved WebP shows red three-door VAZ-2108, roof rack and green-hull pale-deck boat, with the caravan connected by a drawbar.",
+        "Tandem-axle cream caravan retains sloping front, roof hatch and one left-side window; the right-side door visible in source1/3 is correctly absent from this left view."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Preserved existing asset: car wheel discs are silver instead of source black, and caravan lower skirt is darker.",
+        "Historical asset preservation is assessed separately from photographic exactness; do not overwrite02."
+      ]
+    },
+    {
+      "index": 3,
+      "id": "179da9f4-8cf7-4274-8539-07d0a26cd2ef",
+      "name": "ГАЗ-3307, аварийная газовая служба",
+      "filename": "OMA_COMPANION_03_GAZ_3307_gas_emergency_service_vehicle_179da9f4.webp",
+      "sha256": "4257e4a5892e3124ec376510e440801a7f6f72046edb7a66e6ddb6d56e75493d",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_03_GAZ_3307_gas_emergency_service_vehicle_179da9f4.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-03-embedded-01.jpg",
+          "sha256": "5469c3946cc3f2224d04f31bc794da34a51e984f51e96b26e79c7a24013679e5",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-03-embedded-03.jpg",
+          "sha256": "f2cf8d9493bc3d89e3a47b6a1871f87cd9caff9084618745a35bc48c1faa1ce1",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_01.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-03-embedded-04.jpg",
+          "sha256": "b238a09a3eb409b92469dfacc1f2f7416ee1becc8c7e0eee6cb4c05c0c15f6cc",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_02.jpg · вход выбранной попыткиИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Angular GAZ-3307 bonnet cab, round fender lamps, yellow cab and orange rounded-shoulder body match the actual sources.",
+        "Left body wall remains blank; opposite-side passenger windows/entry door were not mirrored. Front body window, roof hatch and single amber beacon are retained."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 4,
+      "id": "74263c04-ed82-4297-91c2-696aecb8a40a",
+      "name": "ГАЗ-3307, автовышка «Краснодарец»",
+      "filename": "OMA_COMPANION_04_GAZ_3307_Krasnodarets_aerial_platform_74263c04.webp",
+      "sha256": "5b7a4b81514d729c23ef3c9d0425cc26e8c44d52d266f157cfd823e85e4d6a50",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_04_GAZ_3307_Krasnodarets_aerial_platform_74263c04.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-04-embedded-01.jpg",
+          "sha256": "1b51ca79e2f68a08de46f7d2e2f1e2f8e4e3af551febe68955b965475badc336",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-04-embedded-03.jpg",
+          "sha256": "6f10509ced71419cea5ea8f596d05f2a50b115bbfdd75771d65de567058ac114",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_01.webp · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-04-embedded-04.jpg",
+          "sha256": "21b485a91fe1e27317f1e1c750a21535af1a19e23e804358f8609ca357e927ca",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_02.webp · вход выбранной попыткиИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Angular bonnet cab with driver-left external intake supports a folded twin-section boom, rotary pedestal, black rear cage basket and stabilizer hardware matching the photographed equipment.",
+        "КРАСНОДАРЕЦ and ВС-18АО-1 boom markings and striped front boom end follow the actual labelled assembly."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Actual sources show white cab/yellow equipment; WebP uses yellow cab/red equipment. Ordinary palette variation is nonblocking under user instruction.",
+        "Small full-size hydraulic joints and rear spare detail are interpreted from limited views."
+      ]
+    },
+    {
+      "index": 5,
+      "id": "6a3785d3-9ff0-41d5-b882-a2779fe25f61",
+      "name": "ГАЗ-3307, автозак",
+      "filename": "OMA_COMPANION_05_GAZ_3307_prisoner_transport_van_6a3785d3.webp",
+      "sha256": "32b44ca90c10a5c49c53ba19d6fdec05abbdbb593b9caf6bc302d8eccfaa7a21",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_05_GAZ_3307_prisoner_transport_van_6a3785d3.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-05-embedded-01.jpg",
+          "sha256": "b72f792ab5934e5d2eaaf34b4225d39da1ab44cae59cdd38fc247628cc6c8a3f",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-05-embedded-03.jpg",
+          "sha256": "634984c90e440b5858a4102c8d429e4ce8c152cdad7ff8d013643e91a1099f94",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_01.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-05-embedded-04.jpg",
+          "sha256": "44be36696234d455a2d5443cc91bfecd0b90a9baaa6af7e66aa165cd0be53226",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_02.jpg · вход выбранной попыткиИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "GAZ-3307 bonnet cab, olive paint, blue cab beacon and grey rounded-shoulder box with hatch match the miniature.",
+        "Left wall is solid with a front-facing body window; right glazed entry door is correctly not copied onto the left side."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 6,
+      "id": "f0c4b3af-1512-4422-98cd-9aeab286c80e",
+      "name": "ГАЗ-3307, автоцистерна «Аэрофлот»",
+      "filename": "OMA_COMPANION_06_GAZ_3307_Aeroflot_tanker_f0c4b3af.webp",
+      "sha256": "f33848abca21dcf6a25b6600854b24db65681414a97a1d1c89e82512d73f06fe",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_06_GAZ_3307_Aeroflot_tanker_f0c4b3af.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-06-embedded-01.jpg",
+          "sha256": "25c25fb6b64db1edc633203e8937970ea10ffe0bc50e2ffa17115d9678227a37",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-06-embedded-03.jpg",
+          "sha256": "3eb2c36080700fed5daef519449ee45175b3aba4875aff56daa7d1f7c6200928",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_01.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-06-embedded-04.jpg",
+          "sha256": "3eb2c36080700fed5daef519449ee45175b3aba4875aff56daa7d1f7c6200928",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_02.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-06-embedded-05.jpg",
+          "sha256": "46b7bc73343214c90e038cbb53cc894dd6af19b04ae47b08b4a35bae97ec0bf8",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_03.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-06-embedded-06.jpg",
+          "sha256": "2cc474cffd658b872cf568b334fa85f53d537c59a7713001f4d36165c2290fee",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_04.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Yellow angular cab and smooth yellow horizontal tank sit on a ribbed low yellow platform, with one raised cylindrical filler neck.",
+        "White-backed blue АЭРОФЛОТ tank marking and separate door wing emblem retain the specific service identity; no ladder or beacon is invented."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Wing emblem is a redrawn approximation rather than a precise decal duplicate.",
+        "COM-06-embedded-04.jpg is an extremely narrow/cropped source image and adds no usable vehicle geometry."
+      ]
+    },
+    {
+      "index": 7,
+      "id": "86996e2d-1616-4052-8caf-2d3c839970b3",
+      "name": "ГАЗ-3307, бензовоз «Огнеопасно»",
+      "filename": "OMA_COMPANION_07_GAZ_3307_flammable_fuel_tanker_86996e2d.webp",
+      "sha256": "34e75032d32ad1bb13b258aaa658339aa4bfcd6aab0bd2635e43f20146ebd5a6",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_07_GAZ_3307_flammable_fuel_tanker_86996e2d.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-07-embedded-01.jpg",
+          "sha256": "1f8f13b4c7fc8e774c58f8ba3b6f4adbf55c491dfd48d02ffd22411dbf043b68",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-07-embedded-03.jpg",
+          "sha256": "31c80f10b69b022de43752b1d138ac493b72dd8aa09332ea7fe387201c3317c2",
+          "FULL": true,
+          "role": "additional actual source photograph; original_01.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-07-embedded-04.jpg",
+          "sha256": "66ec7ebf7e3f22f0610e17d36205cf2984935c6797e984d9492c677458d1e26e",
+          "FULL": true,
+          "role": "additional actual source photograph; original_02.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-07-embedded-05.jpg",
+          "sha256": "c4041c3721da1db883a6f88924b996300c6f83e71ec529834cbbfb5a4236cfbd",
+          "FULL": true,
+          "role": "additional actual source photograph; original_03.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-07-embedded-06.jpg",
+          "sha256": "fd1cd87aef5f73286bbaf1e79566ac9455a22846f1859e29d1d3355cad2f317a",
+          "FULL": true,
+          "role": "additional actual source photograph; original_04.jpg · вход выбранной попыткиИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Olive GAZ-3307 cab, red beacon, orange cylindrical tank and white ОГНЕОПАСНО inscription match actual views.",
+        "Black ladder/walkway is on driver-left near the tank front; the opposite-side spare visible in source3/4 is not moved to the visible left side."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 8,
+      "id": "e6112829-7a38-4184-a646-94231738c603",
+      "name": "ГАЗ-3307, бортовая платформа «Аэрофлот»",
+      "filename": "OMA_COMPANION_08_GAZ_3307_Aeroflot_flatbed_truck_e6112829.webp",
+      "sha256": "e732cf36431ab9ff7e93bcbad6686d3d6dce5b4b4e61e0685258851503ffcdf8",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_08_GAZ_3307_Aeroflot_flatbed_truck_e6112829.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-08-embedded-01.jpg",
+          "sha256": "09cc857160d409ffdd74dae6bbfa5588d06f903fa0599564558e743c2aa07694",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-08-embedded-03.jpg",
+          "sha256": "0973bf03743e12f203ab010c4c9dc9fc74c0d4b1f9f9519339b6f30a9b93607a",
+          "FULL": true,
+          "role": "additional actual source photograph; original_01.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-08-embedded-04.jpg",
+          "sha256": "cbf9dd872e2ec2d23f39131f1d3e8d982d91f5985bfc8e10d3b1ee1baba427af",
+          "FULL": true,
+          "role": "additional actual source photograph; original_02.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-08-embedded-05.jpg",
+          "sha256": "e376e6c7d976d5b6d0767363c768ef53b8427c450b26d3a690f38e0fcc091490",
+          "FULL": true,
+          "role": "additional actual source photograph; original_03.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Yellow GAZ-3307 cab, amber beacon and blue door wing emblem preserve the Aeroflot airport-platform execution.",
+        "Shallow ribbed deck, tall slatted headboard and two longitudinal bent tubular guides match the source arrangement."
+      ],
+      "blockers": [],
+      "advisories": [
+        "The two deck guides are visibly taller/more upright in the WebP than the low sloping source bars; the platform type and two-guide arrangement remain recognizable."
+      ]
+    },
+    {
+      "index": 9,
+      "id": "1085349b-fb56-4af4-8fcd-3ab42f466d62",
+      "name": "ГАЗ-3307, бортовой грузовик",
+      "filename": "OMA_COMPANION_09_GAZ_3307_flatbed_truck_1085349b.webp",
+      "sha256": "613287ab7b7e12793ed27ccb9682507f91313b40878d091c32a847fbbdb6ac64",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_09_GAZ_3307_flatbed_truck_1085349b.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-09-embedded-01.jpg",
+          "sha256": "572ccb3990979e81d5fae93a0380cf1833a41f0f8e4357499a4889169502c5b6",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-09-embedded-03.jpg",
+          "sha256": "eb46269eef88221289d25c4351892d7eb7d09d664cff33efaca40a2ae3e36bb2",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_01.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-09-embedded-04.jpg",
+          "sha256": "5e52d26e02970d2eed75d1677975dfbea0be81aff7ffad2092421a419684465d",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_02.jpg · вход выбранной попыткиИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Beige angular bonnet cab and blue cargo body match the photographs; round fender lamps and two-axle truck layout are preserved.",
+        "Cargo body has four reinforced corrugated lower bays plus raised slatted extensions with two open horizontal gaps, clearly different from row10's moderate closed sides."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 10,
+      "id": "8147c9e0-526c-4d40-a2bc-329d9796ae28",
+      "name": "ГАЗ-3307, бортовой грузовик с высокими надставными бортами",
+      "filename": "OMA_COMPANION_10_GAZ_3307_flatbed_truck_with_high_side_extensions_8147c9e0.webp",
+      "sha256": "9b6388b0a9cb9c479c5f63fde56e3caf957d492d19b3126c3632ef698f490159",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_10_GAZ_3307_flatbed_truck_with_high_side_extensions_8147c9e0.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-10-embedded-01.jpg",
+          "sha256": "093ccfb064f564f5508fa09217cfa95067a2f54ee9a702b35424bf3f9160da00",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-10-embedded-03.jpg",
+          "sha256": "6890c94afa4746e1c8009a7a244e7b16ae353e1773cb3731b94ed529f617dca7",
+          "FULL": true,
+          "role": "additional actual source photograph; original_01.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-10-embedded-04.jpg",
+          "sha256": "604e12a8d903617ba227d0a9ced8c7391a71d8166656d846d94707fa15b7a20a",
+          "FULL": true,
+          "role": "additional actual source photograph; original_02.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-10-embedded-05.jpg",
+          "sha256": "510cb18ed915e3f18d9b5ceaefcd533e9559526b78368705dcc326d9b7632669",
+          "FULL": true,
+          "role": "additional actual source photograph; original_03.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-10-embedded-06.jpg",
+          "sha256": "1bf5177ea85b9842e4d511628962ea76620c52ae75399ec4323a2339ed7e07f3",
+          "FULL": true,
+          "role": "additional actual source photograph; original_04.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Actual WebP and all usable vehicle photographs show the same GAZ-3307 bonnet cab, turquoise cab and grey open load bed with four ribbed side bays.",
+        "Side walls are moderate closed panels without tall slatted add-on extensions; only the headboard rises to cab-roof height."
+      ],
+      "blockers": [
+        "Named execution says high add-on cargo sides, but neither inspected WebP nor the supplied actual photographs establish that execution. HOLD literal high-extension identity until reconciled; the WebP is compatible with the supplied moderate-sided truck."
+      ],
+      "advisories": [
+        "This is catalogue/source identity inconsistency, not an output-versus-photo geometry error."
+      ]
+    },
+    {
+      "index": 11,
+      "id": "280de7d8-9c3f-43a4-9b72-b952a1bfe132",
+      "name": "ГАЗ-3307, вахтовый автобус",
+      "filename": "OMA_COMPANION_11_GAZ_3307_crew_bus_280de7d8.webp",
+      "sha256": "24e3ceb3ae7648ebe67c906aeb0597ad1475e7575befaa652c492e93e9ee7645",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_11_GAZ_3307_crew_bus_280de7d8.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-11-embedded-01.jpg",
+          "sha256": "09d428e03d94ad57bc9add691462b4fd27a58470beac993dc3bcea915c00dd78",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-11-embedded-03.jpg",
+          "sha256": "2b16ca1a3433e0d1a1dca70da5ebe0a7ceb6643fd2b9ca57966a2da3a086033f",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_01.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-11-embedded-04.jpg",
+          "sha256": "13374fbc45ce756108ee04e92946531be5f33f2b4fa42f887cb9b9ee6aeca681",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_02.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Pale-blue angular GAZ-3307 cab and crew body preserve three large driver-left passenger windows.",
+        "Body retains narrow front-facing window over cab, rounded roof shoulders, central hatch and rear-wheel clearance, with no mirrored right-side door."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Source passenger body is pale blue while WebP body is grey; ordinary palette difference is nonblocking."
+      ]
+    },
+    {
+      "index": 12,
+      "id": "0be13af5-ce5b-479d-a2db-abf2d88ebcce",
+      "name": "ГАЗ-3307, вахтовый автобус, хаки",
+      "filename": "OMA_COMPANION_12_GAZ_3307_crew_bus_khaki_0be13af5.webp",
+      "sha256": "4d167d40cfee3581910ff6782185720161810e2f6b5ad91ad8dce0353a6ddcb1",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_12_GAZ_3307_crew_bus_khaki_0be13af5.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-12-embedded-01.jpg",
+          "sha256": "4088b000f1aeb95b489bbe26ea576afd6151f2dc3db2874671646778a3fad823",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-12-embedded-03.jpg",
+          "sha256": "846ec8dd9819394447b86e8e340d931877cc399499817b6a39972133fc78192d",
+          "FULL": true,
+          "role": "additional actual source photograph; original_01.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-12-embedded-04.jpg",
+          "sha256": "9fef2a70803b233bd41f016af44ad4f827296d82d898c1ef5751bda9d1074f00",
+          "FULL": true,
+          "role": "additional actual source photograph; original_02.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-12-embedded-05.jpg",
+          "sha256": "71647e33a52ccb647200fc151be9e9cd5fb2f6650533370403a635accc3cff4e",
+          "FULL": true,
+          "role": "additional actual source photograph; original_03.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-12-embedded-06.jpg",
+          "sha256": "b4aebde07d7131be0124ea95acbbedb003aa0bc334ade579c3d5c06c131f394d",
+          "FULL": true,
+          "role": "additional actual source photograph; original_04.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-12-embedded-07.jpg",
+          "sha256": "09308e43a7eb01b62e1e3cb39478a739ce8456a2a1a9cd49f8552d339fde193d",
+          "FULL": true,
+          "role": "additional actual source photograph; original_05.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Olive GAZ-3307 cab and olive rounded-shoulder crew box retain three driver-left windows, front horizontal window and roof hatch.",
+        "Yellow ЛЮДИ sign and red/gold door badge are visible in both source and output; the right entry door stays absent from the left side."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Tiny heraldic badge is interpreted; source resolution cannot verify every internal line of the gold figure."
+      ]
+    },
+    {
+      "index": 13,
+      "id": "6d272f11-3531-427c-b5a0-09d3d84aaf78",
+      "name": "ГАЗ-3307, пескоразбрасыватель с передним отвалом",
+      "filename": "OMA_COMPANION_13_GAZ_3307_sand_spreader_with_front_plough_6d272f11.webp",
+      "sha256": "c7b8dfe3a211945cea34ea985a8e97e3666476a54fc78e251455e24662e95f33",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_13_GAZ_3307_sand_spreader_with_front_plough_6d272f11.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-13-embedded-01.jpg",
+          "sha256": "cb99a05a31a99e413687710585318672d8e30a50884e7813d609e513cde23e32",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-13-embedded-03.jpg",
+          "sha256": "6f169154c4e6a38942dd190dbb1da357945b0af34bc844aa6c47163fa96012bd",
+          "FULL": true,
+          "role": "additional actual source photograph; ref_01.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-13-embedded-04.jpg",
+          "sha256": "48b6d63a3be0fdc1e34bb68c846e66a21c7c69e62de0fc39e7cf179f9bd180c0",
+          "FULL": true,
+          "role": "additional actual source photograph; ref_02.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-13-embedded-05.jpg",
+          "sha256": "90cbb560d315d7f2d2f9b814c2b1dc54f0562b279240562684775d99c0539831",
+          "FULL": true,
+          "role": "additional actual source photograph; ref_03.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-13-embedded-06.jpg",
+          "sha256": "fc453a50160f6dc7ce0497ed970f99ea5e777866963cec87456ddbfe4a940112",
+          "FULL": true,
+          "role": "additional actual source photograph; ref_04.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Orange GAZ-3307 cab carries a separate broad curved black front plough and an open tapered orange hopper.",
+        "Blue КУБАНЬДОРБЛАГОУСТРОЙСТВО label, rear orange outlet and separate rear fenders retain the road-maintenance execution; right-side underbody brush is not mirrored left."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Small rear circular spreader disc and full-size mount details are interpreted; the disc is not clearly resolved in the supplied miniature photos."
+      ]
+    },
+    {
+      "index": 14,
+      "id": "6c3202c9-0812-4bcc-b259-2f98bd01b625",
+      "name": "ГАЗ-3307, почтовый фургон, коричневый/синий",
+      "filename": "OMA_COMPANION_14_GAZ_3307_postal_van_brown_blue_6c3202c9.webp",
+      "sha256": "461f5ce9c90c5b34787eb102ac0bd3295bb03e2e606feb0528e0fd57c6ef32b0",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_14_GAZ_3307_postal_van_brown_blue_6c3202c9.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-14-embedded-01.jpg",
+          "sha256": "2d7919007fd6f6593a33cb0f47b8467b3d6a85a676d3929b04a096f484208c27",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-14-embedded-03.jpg",
+          "sha256": "6ef933ef9a80ee5c36ab3a291132a807c970e9bf8e7312e62ea49d5201c04329",
+          "FULL": true,
+          "role": "additional actual source photograph; ref_01.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-14-embedded-04.jpg",
+          "sha256": "8557d5620a19d674389cb3373be892f885a418a882fba3dafebdbf8338fe68e4",
+          "FULL": true,
+          "role": "additional actual source photograph; ref_02.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-14-embedded-05.jpg",
+          "sha256": "d4751a231d2e52b4a85806b9628e1688305e01799d4e761fa96290c806d0f1fc",
+          "FULL": true,
+          "role": "additional actual source photograph; ref_03.jpg · вход выбранной попыткиИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Olive-brown GAZ-3307 cab and blue rectangular postal box match the actual source release.",
+        "Exactly two long high ventilation slots, white ПОЧТА and multiple lower horizontal ribs preserve postal identity; no passenger door or refrigeration unit was substituted."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 15,
+      "id": "5ee47a7c-2fa9-40cf-add3-e3d6dccf8498",
+      "name": "ГАЗ-3307, фургон «Мебель»",
+      "filename": "OMA_COMPANION_15_GAZ_3307_furniture_delivery_van_5ee47a7c.webp",
+      "sha256": "c791667f82cbe5397f1ebb0ef19aa0082d93d1a3da53341df4ca6c116b40d7d1",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_15_GAZ_3307_furniture_delivery_van_5ee47a7c.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-15-embedded-01.jpg",
+          "sha256": "44a0e3e3e9ec9e61ddbeefbdb823bc7369e9f5e1668ffcdb12f359e8076ba31e",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-15-embedded-03.jpg",
+          "sha256": "507bf2ba4675bea70cf3506ffed6cf13fa4e05e253a572f346d6b07be410ed9b",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_01.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-15-embedded-04.jpg",
+          "sha256": "37b9c94661529de5df725eccd68dad319c762da95418559af0c74b8b14a3dd1b",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_02.jpg · вход выбранной попыткиИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "White angular GAZ-3307 cab and tall green closed furniture box match the source miniature.",
+        "Three narrow upper ventilation slots, white МЕБЕЛЬ lettering and sparse horizontal body ribs remain visible; no added side door or beacon."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 16,
+      "id": "1501a4b3-2ad4-4386-b74d-b5662346ad37",
+      "name": "ГАЗ-3307, фургон «Милиция»",
+      "filename": "OMA_COMPANION_16_GAZ_3307_Militsiya_police_van_1501a4b3.webp",
+      "sha256": "99d6b0336b7233a3b69e46861953d24c6399bb998510ed8ef3ce8dd9e09a8808",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_16_GAZ_3307_Militsiya_police_van_1501a4b3.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-16-embedded-01.jpg",
+          "sha256": "71209df8f2575597b757ecf1958491fc3d3ca66c8484ea1ac232245411ce5d05",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-16-embedded-03.jpg",
+          "sha256": "40b30543b578650c3091401235b547bbce37d0d44b9c0bc79f03bba2fd8533fd",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_01.webp · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-16-embedded-04.jpg",
+          "sha256": "76b6b580fd2e1e8aac8f4cf7f60a991831144377323eb5dbf3f936f17acddd9e",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_02.webp · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Olive bonnet cab and grey solid left service body retain the source's rounded roof, front body window, roof hatch and wheel notch.",
+        "Blue horizontal stripe with white МИЛИЦИЯ and amber-brown roof beacon preserve the specific police execution."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 17,
+      "id": "c81834bf-c544-467b-88e5-b11abcb92b67",
+      "name": "ГАЗ-3307, фургон «Продукты»",
+      "filename": "OMA_COMPANION_17_GAZ_3307_grocery_delivery_van_c81834bf.webp",
+      "sha256": "1eb8c1e5dadfcab7612b994a9c030591f8868bfa1b6307530783bddb2580279d",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_17_GAZ_3307_grocery_delivery_van_c81834bf.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-17-embedded-01.jpg",
+          "sha256": "d478336c77fcb3f62c53b057226c186432b4198c47450c44a88c44551f8f3704",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-17-embedded-03.jpg",
+          "sha256": "c2a9925d16a3c93e1a23df5de391e359ec50aca1971887046746077907222f77",
+          "FULL": true,
+          "role": "additional actual source photograph; ref_01.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-17-embedded-04.jpg",
+          "sha256": "6ddf62166c6ac7aa9a121984c21bf1f51cf1416c896c134804396b16d623ecc8",
+          "FULL": true,
+          "role": "additional actual source photograph; ref_02.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-17-embedded-05.jpg",
+          "sha256": "859bd5376f35e85f8cad6161359ced61c9a78a6a0468450b9540c60dec08f9c8",
+          "FULL": true,
+          "role": "additional actual source photograph; ref_03.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-17-embedded-06.jpg",
+          "sha256": "f5914e989b9d9ff7589f4b11625d9fedc25129e3c2b4385227c11bc02725e1d6",
+          "FULL": true,
+          "role": "additional actual source photograph; ref_04.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Turquoise GAZ-3307 cab and beige large flat-roof box retain white ПРОДУКТЫ inscription.",
+        "High rear-side vent and plain left wall match the sources; the access door shown on the right is not mirrored to the left, and no refrigeration unit is added."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 18,
+      "id": "74fd790c-ece0-49da-9953-4f5a70b5057f",
+      "name": "ГАЗ-3307, фургон «Спецмедслужба»",
+      "filename": "OMA_COMPANION_18_GAZ_3307_Spetsmedsluzhba_medical_service_van_74fd790c.webp",
+      "sha256": "78ae592d037ef95cd77eaab7801ac323bca03c6f6904274253183dae8be0f95f",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_18_GAZ_3307_Spetsmedsluzhba_medical_service_van_74fd790c.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-18-embedded-01.jpg",
+          "sha256": "d2b8d01cc951312dc1b922429e14f9b6ce7304b2cd91492f5e52a38baa0d2753",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-18-embedded-03.jpg",
+          "sha256": "6ebcc2e61dd60da408ba83170c4bfb9bc2bbaba453de6e7737598bf7c3bada0a",
+          "FULL": true,
+          "role": "additional actual source photograph; original_01.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-18-embedded-04.jpg",
+          "sha256": "7df99d72832a2eb9a6ae8bf28028070c150ad169dc46f5f337068618464866fc",
+          "FULL": true,
+          "role": "additional actual source photograph; original_02.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-18-embedded-05.jpg",
+          "sha256": "4a67f904f03c7d3c6a22f571a5557d2733eab2ce2ba65fc05072d4b43ee81cb5",
+          "FULL": true,
+          "role": "additional actual source photograph; original_03.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-18-embedded-06.jpg",
+          "sha256": "fb43149dfbbca919fc410b0dc829d20f9507a571e187dd184fe3af9ef4db7571",
+          "FULL": true,
+          "role": "additional actual source photograph; original_04.jpg · вход выбранной попыткиИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Mustard-olive GAZ-3307 cab, grey rounded-shoulder box and red/orange beacon match the actual miniature.",
+        "Blue stripe with correctly readable СПЕЦМЕДСЛУЖБА, horizontal front-facing window and roof hatch are retained; right entry glazing is not copied onto the solid left wall."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 19,
+      "id": "653e58df-ee05-41f6-bb96-8cadfbd3fc23",
+      "name": "ГАЗ-3307, фургон «Хлеб»",
+      "filename": "OMA_COMPANION_19_GAZ_3307_bread_delivery_van_653e58df.webp",
+      "sha256": "a1ee37e58394ec8117feb99a36deb2afb0385dbfe40f2721900f2a9384282b74",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_19_GAZ_3307_bread_delivery_van_653e58df.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-19-embedded-01.jpg",
+          "sha256": "0140b97e2183a8f3c62caa35dc557dd723e3fa200da79ce8101717af427a6a65",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-19-embedded-03.jpg",
+          "sha256": "dbf36a1b1fb9242da0865733dc698c89e6b57ba72d218209bb6ff59524a466e0",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_01.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-19-embedded-04.jpg",
+          "sha256": "98df4e8ee123d731b7b4968d4ea912f603575f1f37b04c46592163593dc57fef",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_02.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-19-embedded-05.jpg",
+          "sha256": "047492bceff6486e3e9966e391e7234583ca6fe9dca1278ebcaad525cd05e1fb",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_03.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Pale-blue angular cab and reddish-brown low bread box match the primary actual source.",
+        "Widely spaced white Х Л Е Б, shallow body wheelarch relief and small vent on the front body wall above cab are retained."
+      ],
+      "blockers": [],
+      "advisories": [
+        "One additional actual source shows a pale olive cab variant; primary blue-cab execution is visibly backed."
+      ]
+    },
+    {
+      "index": 20,
+      "id": "5602e984-9cd2-4048-87ea-9a76bb80d81b",
+      "name": "ГАЗ-3307, фургон «Яйца-цыплята»",
+      "filename": "OMA_COMPANION_20_GAZ_3307_Eggs_and_Chicks_delivery_van_5602e984.webp",
+      "sha256": "5889dc49d3bf4c813aa19f074a8821bea74dc43d590fde9df2b0e5e0685f7f92",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_20_GAZ_3307_Eggs_and_Chicks_delivery_van_5602e984.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-20-embedded-01.jpg",
+          "sha256": "7b555b8ea0abafe239a4aac4ef68eaec6b035eae570251cde233d988bc2ddeb7",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-20-embedded-03.jpg",
+          "sha256": "69c5f837aa9ee86e7ca7684490df5302292a1639720c5f10aa7e41f58d7db29d",
+          "FULL": true,
+          "role": "additional actual source photograph; ref_01.jpg · вход выбранной попыткиИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Blue GAZ-3307 bonnet cab carries a white insulated box with angular rear wheel notch and rectangular refrigeration unit above cab.",
+        "Dark-blue ЯЙЦА-ЦЫПЛЯТА and yellow egg/chick symbols retain the poultry-service identity visible in the actual photograph."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Source photographs show the opposite side; left presentation interprets unseen details while preserving the visible body and marking type."
+      ]
+    },
+    {
+      "index": 21,
+      "id": "333bfec8-3c39-4eb9-b90f-e8b083f41614",
+      "name": "ГАЗ-3307, фургон-рефрижератор",
+      "filename": "OMA_COMPANION_21_GAZ_3307_refrigerated_van_333bfec8.webp",
+      "sha256": "3f72b5c71c86f2aeb6c7dc9dd82e50133aeca7bc3da7c382fbea0a043b2a589a",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_21_GAZ_3307_refrigerated_van_333bfec8.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-21-embedded-01.jpg",
+          "sha256": "f7af4de7b528ffc67a595c0e0e0348673e52845777e5d2db314d5d090aad58af",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-21-embedded-03.jpg",
+          "sha256": "e7da397a1be27943e139278b3ffb67f0f5d9ff0d1894256410ba76e09c9b4dc4",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_01.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-21-embedded-04.jpg",
+          "sha256": "7fc18f8ae91c1b223aa2008519211cff8fd514e1ad677b871966f28be149ccbe",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_02.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Blue GAZ-3307 cab and plain white refrigerated box retain straight lower body edge rather than row20's wheelarch-cutout poultry body.",
+        "Compact above-cab cooling box with black face, high rear-side vent and unlettered sidewall match the actual source."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 22,
+      "id": "a936420c-699e-4dc1-b783-701aeb5ae35c",
+      "name": "ГАЗ-3307/3309, закрытый фургон, красный",
+      "filename": "OMA_COMPANION_22_GAZ_3307_3309_closed_van_red_a936420c.webp",
+      "sha256": "dd81df79c87c2498946528da5dbdbfd74e308b8c7e410d3f3d0c010dab50a4a1",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_22_GAZ_3307_3309_closed_van_red_a936420c.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-22-embedded-01.jpg",
+          "sha256": "670c2d1af124dcf8b813f6cd81e1236f1fded8ba3d9bbc8415eadb127571d15b",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-22-embedded-03.jpg",
+          "sha256": "5000a9675f69d81035ced1026b55420018d662c974f957d70b82b00f98217242",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_01.webp · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-22-embedded-04.jpg",
+          "sha256": "c9fb44532ac58b4f8db985cbb281623c4b62bc2993e0ce755d08d2c9cd776bbc",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_02.webp · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-22-embedded-05.jpg",
+          "sha256": "0e931a2bcfc1cb5e1dc6b3910a3897d6a5c47817cb2134cd5f60af60737165bc",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_03.webp · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-22-embedded-06.jpg",
+          "sha256": "ab4b9a2e9d00f7667657b36afe929f47d70eb1ea7b361c6df7b5097efbe30aae",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_04.webp · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Red bonnet cab and red rounded-shoulder closed box match the actual miniature, with front body window, roof hatch and plain left wall.",
+        "Driver-left external intake, amber beacon, silver-toned mirrors and projecting black rear tube are retained; no fire-service inscription is invented."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Exact3307-versus3309 engine subtype cannot be proven from these external photographs alone; depicted external configuration matches supplied sources."
+      ]
+    },
+    {
+      "index": 23,
+      "id": "1be6522d-89f6-49e0-ad9a-4e4c04a0c060",
+      "name": "ГАЗ-3307/3309, фургон техпомощи с закрытым кузовом",
+      "filename": "OMA_COMPANION_23_GAZ_3307_3309_technical_assistance_closed_body_van_1be6522d.webp",
+      "sha256": "e3a1f2672bfadd456e2b9427966dd3c28ca676fdad13c4b24b30ae4e66acde52",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_23_GAZ_3307_3309_technical_assistance_closed_body_van_1be6522d.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-23-embedded-01.jpg",
+          "sha256": "eb199bb9a59cde200b5572e233daa108ba3f5f35bfcc095cdd7699e4f2e66afb",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-23-embedded-03.jpg",
+          "sha256": "a31bd795e59a750ed8ea5e05976584aa02b8930c876de1cdbe6e6dafe4dc96aa",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_01.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-23-embedded-04.jpg",
+          "sha256": "66225276a7bd90708e6a62409aea1b7584e4dfb2fd34bbc6afa8719ddede84da",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_02.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Yellow bonnet cab and solid yellow rounded-shoulder body match the source with a driver-left external intake.",
+        "Black ТЕХПОМОЩЬ with flanking bars, front horizontal body window, roof hatch, rear wheel notch and projecting rear tube retain the technical-assistance execution."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Exact3307-versus3309 engine subtype cannot be proven from these external photographs alone; depicted external configuration matches supplied sources."
+      ]
+    },
+    {
+      "index": 24,
+      "id": "0bb7c1ff-f5c0-4e73-998f-30dab3050217",
+      "name": "ГАЗ-33081 «Садко», бортовой грузовик с высокими надставными бортами",
+      "filename": "OMA_COMPANION_24_GAZ_33081_Sadko_flatbed_truck_with_high_side_extensions_0bb7c1ff.webp",
+      "sha256": "ad6fce40757e92eed94218d42b7d53767c2b78a16bc89bd4644c5c05307ed17f",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_24_GAZ_33081_Sadko_flatbed_truck_with_high_side_extensions_0bb7c1ff.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-24-embedded-01.jpg",
+          "sha256": "c02c98ab48f7b0e3ddbae16de060bb824f792b3bd7ffca9e1316a965e60ca234",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-24-embedded-03.jpg",
+          "sha256": "b86989fd2a84aaac043ca94da0fc0f225079448122ab97ec41f3c463f90daab0",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_01.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-24-embedded-04.jpg",
+          "sha256": "a2c05f1623b4f67ae184dafac8ff87a87d32f8ab6ebbda1dd6187ca0adb5d8e0",
+          "FULL": true,
+          "role": "additional actual source photograph; factual_02.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-24-embedded-05.jpg",
+          "sha256": "b86989fd2a84aaac043ca94da0fc0f225079448122ab97ec41f3c463f90daab0",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_01.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-24-embedded-06.jpg",
+          "sha256": "ec6fa0b4c8c96de9f8d2daaa86cd4abf02cd9b7f3f09a80b723419397adc6f7b",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_02.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-24-embedded-07.jpg",
+          "sha256": "8bf14c0100f8caab6d29455ff5727cd471c91663b04b26e0cbd0acbcf3970ada",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_03.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-24-embedded-08.jpg",
+          "sha256": "e6ca5487fd3e96c0734a57dff04d0064669c6761b0f63a0d64e43593de0d596a",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_04.jpg · вход выбранной попыткиИсходный файл"
+        },
+        {
+          "path": "TASK/embedded-review/COM-24-embedded-09.jpg",
+          "sha256": "a2c05f1623b4f67ae184dafac8ff87a87d32f8ab6ebbda1dd6187ca0adb5d8e0",
+          "FULL": true,
+          "role": "additional actual source photograph; gallery_05.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Raised Sadko chassis has large single off-road tyres, high ground clearance, dark grille surround and combined front lamp/indicator arrangement, distinguishing it from ordinary3307 trucks.",
+        "Olive cargo body retains high slatted upper sides with open gaps and reinforced ribbed lower bays; driver-left intake and opposite-side spare asymmetry agree with actual multi-angle sources."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 25,
+      "id": "07b6a12c-f915-48a5-bea8-ccfae8c7132d",
+      "name": "ГАЗ-33081 «Садко», фургон «Почта России»",
+      "filename": "OMA_COMPANION_25_GAZ_33081_Sadko_Russian_Post_van_07b6a12c.webp",
+      "sha256": "60809f364a1f425b6b44f4ea819d9f6cccf0eebc788f705face0e6ee88146347",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_25_GAZ_33081_Sadko_Russian_Post_van_07b6a12c.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-25-embedded-01.jpg",
+          "sha256": "3d4388a12a44c5b94af374d9e32f222dec8a0b89b415e278d6af09425bb385f6",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-25-embedded-03.jpg",
+          "sha256": "f86395caeaa213e32c999732b0d08d35f5ded1b0a31e41f0f7e4d4338d15fe88",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-25-embedded-04.jpg",
+          "sha256": "759321c0a8c5624d75d05db1a447e5fde8d5ad28d73df49b7f51239b552d6e19",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Square bonnet/cab, tall vertical grille and single rear axle match both sides of the actual Sadko model.",
+        "Tall blue parcel box retains Russian Post name, eagle and tricolour stripes; snorkel sits on the visible left cab side as in the actual reference."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Fine eagle engraving and small underbody fittings are interpreted."
+      ]
+    },
+    {
+      "index": 26,
+      "id": "fa255b18-7853-4b5d-a099-041d8dfaac2d",
+      "name": "ГАЗ-3309, бортовой грузовик",
+      "filename": "OMA_COMPANION_26_GAZ_3309_flatbed_truck_fa255b18.webp",
+      "sha256": "492ad6d16a8e90dab4c3aa2be0f8fa9051979a994b150884537ba8eeec2bc80f",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_26_GAZ_3309_flatbed_truck_fa255b18.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-26-embedded-01.jpg",
+          "sha256": "247cb71d859036e3177fdee13e428cc6feef04e13b4f65dd01b4bdc74fbe8e3f",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-26-embedded-03.jpg",
+          "sha256": "91d7f19d00d56d1e2d500f57fbb59636be6a828a555ac62e839b8e6826c4d753",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-26-embedded-04.jpg",
+          "sha256": "fe441ea36b48c53d5fe2946009046915b0c39207779d384d459d4aa975669d7f",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Square GAZ cab, upright narrow-bar grille and round low headlights agree with the source model physical front.",
+        "Open drop-side bed, single rear axle and left-side elevated air intake retain the flatbed diesel layout."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Rendered bed has four broad courses instead of the source model finer horizontal grooves.",
+        "Both source angles expose the right side; left-side small mechanical fittings are not directly evidenced."
+      ]
+    },
+    {
+      "index": 27,
+      "id": "e37339c5-60ad-4d53-9835-c13fc974cf4b",
+      "name": "ГАЗ-3309, вахтовая техпомощь",
+      "filename": "OMA_COMPANION_27_GAZ_3309_technical_assistance_crew_bus_e37339c5.webp",
+      "sha256": "08f5f6c18294a4b396294f0d6a20c0e42acdb5ed390171af2458dc87243c43ee",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_27_GAZ_3309_technical_assistance_crew_bus_e37339c5.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-27-embedded-01.jpg",
+          "sha256": "c2bea7f1aff33db1225a935f939146f4600b3c5e121a7f7b266870ba2cea8827",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-27-embedded-03.jpg",
+          "sha256": "dfe3ed698346a77e09a33bad4b4b4103ed878b67b1ba6225c9581c150a9e652e",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-27-embedded-04.jpg",
+          "sha256": "8b6aafb6077cb79076bb6ce944450cdce93c55ef3f08dac4c6c6916d341de7c6",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-27-embedded-05.jpg",
+          "sha256": "9e97b0534322ae180cc380ff6daceff8e066cad684eb9700d583bd0506a362ca",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-27-embedded-06.jpg",
+          "sha256": "9cccc2fd4ce1f414a1ebaa382bc5f71607c79d43f6401a12388fbb7bc0815cc5",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-27-embedded-07.jpg",
+          "sha256": "5a07e231ef92d5b587754f8c270258d7f39198ceed5d698dfe22f9086176f40b",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Square GAZ front and diesel snorkel agree with the source model cab.",
+        "Driver-left body wall is correctly blank with ТЕХПОМОЩЬ, unlike the three windows and access door on the actual right side.",
+        "Roof hatch and front upper rectangular window retain the source crew-body arrangement."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Body front upper window has interpreted internal glazing divisions."
+      ]
+    },
+    {
+      "index": 28,
+      "id": "7ffb8a52-a00b-4541-b837-5e5614633eff",
+      "name": "ГАЗ-3309, вахтовый автобус «Аэрофлот»",
+      "filename": "OMA_COMPANION_28_GAZ_3309_Aeroflot_crew_bus_7ffb8a52.webp",
+      "sha256": "b2d460f6d152fbd0c13effcccd93c0ce6fa0db68373ffa50940d957ad8695260",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_28_GAZ_3309_Aeroflot_crew_bus_7ffb8a52.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-28-embedded-01.jpg",
+          "sha256": "31b5fc79abe4ebeff69b2eec506eb19d4cb45a04f4e704add9b502231942df17",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-28-embedded-03.jpg",
+          "sha256": "0f8b3f3201957439c4a5aa433cf402110f83e9bc81d0bcd529a2b09bd5dfc9da",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Actual square bonnet/cab and vertical-bar grille are retained.",
+        "Three large windows, upper front body window and roof hatch agree with the visible crew body.",
+        "White Aeroflot strip with winged emblems preserves the service identity."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Small rear and unseen body fittings are reconstructed from a single left-front photo."
+      ]
+    },
+    {
+      "index": 29,
+      "id": "f936b048-a752-4423-92b2-5b9b65d171ad",
+      "name": "ГАЗ-3309, фургон «Продукты»",
+      "filename": "OMA_COMPANION_29_GAZ_3309_grocery_delivery_van_f936b048.webp",
+      "sha256": "67f50dfaed0de4432efd76e2723739eb1744d90979ccf20cea778fd15d1e783e",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_29_GAZ_3309_grocery_delivery_van_f936b048.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-29-embedded-01.jpg",
+          "sha256": "20b12edfe48c997c95b94ee0cd86ad47fc181399471d9e62043c32fe58280347",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-29-embedded-03.jpg",
+          "sha256": "7d8cdccae42ed0beb6b19bd6fbf09a400954da13ff28d81657973689e33f600c",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-29-embedded-04.jpg",
+          "sha256": "81d7fcd03d84588ea38e2aaac7f40a98130fa9e95610d80f18f40413685c6c64",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-29-embedded-05.jpg",
+          "sha256": "05c9b49fdc5f0d3d00f5e33c9450eb769495d7a8924e0cd1074833f4ef80b33e",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Square bonnet/cab, low round headlights and raised diesel intake match the actual front geometry.",
+        "Tall box retains ПРОДУКТЫ marking and does not copy the source right-side access-door outline onto the left side."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Small left-body vent and underbody fittings are not directly evidenced by the right-side source photographs."
+      ]
+    },
+    {
+      "index": 30,
+      "id": "fe15acfd-c15b-45d8-bbc4-afd3b5900ecb",
+      "name": "ГАЗ-52, бортовой грузовик",
+      "filename": "OMA_COMPANION_30_GAZ_52_flatbed_truck_fe15acfd.webp",
+      "sha256": "7adc12b052bb7c0e92acc09395cbb87abd459a87a0964b20782f5192135987ab",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_30_GAZ_52_flatbed_truck_fe15acfd.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-30-embedded-01.jpg",
+          "sha256": "8656f0e68dca4694c7f1ee12739f8c23dc7dd021a4c6973ed8dce22609d70fc2",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-30-embedded-03.jpg",
+          "sha256": "2e0cd72162d374ffd2634b9cb1b8f91aaca6e11a108bcfc62a6d19ad801bdebf",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-30-embedded-04.jpg",
+          "sha256": "ce1925d7e362f41f475598dc809743b6140c5b0c7c23dff53a3935aebac98716",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Rounded bonnet, broad cream front panel, vertical narrow grille slots and low round headlights match the actual photographed miniature front.",
+        "Long open low-board bed and two-axle arrangement match the boxed side view.",
+        "Mirror arms and turquoise bonnet above cream fascia agree with the source construction."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Fine sideboard grooves and chassis parts are interpreted; no physical cab-generation mismatch is visible."
+      ]
+    },
+    {
+      "index": 31,
+      "id": "71a0d798-45e1-40ec-a888-17b4d225b907",
+      "name": "ГАЗ-53, автовышка «Краснодарец»",
+      "filename": "OMA_COMPANION_31_GAZ_53_Krasnodarets_aerial_platform_71a0d798.webp",
+      "sha256": "e0c96799f7596701e71fc6c85aa8b11045e1c663862480e1e30689f31cb78010",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_31_GAZ_53_Krasnodarets_aerial_platform_71a0d798.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-31-embedded-01.jpg",
+          "sha256": "350572f2558d7a4249aaa60a28ba42e80d3a5a42c307e1223b3e81c6d2c2f5dc",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-31-embedded-03.jpg",
+          "sha256": "3fccc7d6ef0afe6a69bd69697272528625994c64bc28057e730883176eaba19a",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-31-embedded-04.jpg",
+          "sha256": "aeb3379aa9b10039c5ba736cee4cd9a21be8dd65f044c96f2e0dca0b03e3115f",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-31-embedded-05.jpg",
+          "sha256": "4acd71cccb4a44d61e65b04cadfa9948871d118591d965af5098b6724470c4ea",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Rounded bonnet and cream vertical-slot GAZ front agree with the actual miniature.",
+        "Two folded yellow boom sections, rear basket, yellow rotating base and angled black stabilisers match the actual lift configuration.",
+        "КРАСНОДАРЕЦ and ВС-18А markings are retained."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Rendered stabiliser joints and boom pivots have more mechanical detail than the miniature."
+      ]
+    },
+    {
+      "index": 32,
+      "id": "a3a27e6c-3a1c-44d9-bcf6-adb86e2909e6",
+      "name": "ГАЗ-53, бензовоз «Огнеопасно»",
+      "filename": "OMA_COMPANION_32_GAZ_53_flammable_fuel_tanker_a3a27e6c.webp",
+      "sha256": "205cfcfc59943e7e36230890505abb0ab15193f6329d132627ceae2cda6de79b",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_32_GAZ_53_flammable_fuel_tanker_a3a27e6c.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-32-embedded-01.jpg",
+          "sha256": "4117962bcada7d739cf5ff5f5806671c748d2fbf42fb5c4a71f6a9f1150a0253",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-32-embedded-03.jpg",
+          "sha256": "d155f6481be2d4d416e13bdb85cba97e43d4e23623874c8fd93f1fdc4ee0e6c8",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-32-embedded-04.jpg",
+          "sha256": "8ec2a5c1471f524deb8fd148470f86cb6e8e9e8e410d2aa635446fa206d1716a",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-32-embedded-05.jpg",
+          "sha256": "3183561251ca6ce52521679536efd74294390bdca872345611d1252abdd69e14",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-32-embedded-06.jpg",
+          "sha256": "229e41fd11c27edc8b85e60518236cf9c7f30f188b5be7a87764e813411f4f74",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Rounded GAZ cab with cream slotted front agrees with actual front geometry.",
+        "Orange horizontal cylindrical tank, forward raised filler neck, top dark strip and black lower side equipment retain the tanker layout.",
+        "ОГНЕОПАСНО service lettering remains legible."
+      ],
+      "blockers": [],
+      "advisories": [
+        "An additional source photo shows a side ladder more clearly than the primary photographed variant; ladder and tiny tank fittings are not fully established across references."
+      ]
+    },
+    {
+      "index": 33,
+      "id": "46e4f943-9dfa-4117-b137-4de921cd3883",
+      "name": "ГАЗ-53, бортовая платформа «Аэрофлот»",
+      "filename": "OMA_COMPANION_33_GAZ_53_Aeroflot_flatbed_truck_46e4f943.webp",
+      "sha256": "77d6c466e787d5d783410a715c3bb59eb7473ad55f338906fc5eb026b3e875e1",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_33_GAZ_53_Aeroflot_flatbed_truck_46e4f943.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-33-embedded-01.jpg",
+          "sha256": "232fb53210eee678f0b504838cffbc74cd90b4e2dba31a1615f1c0bd601b59bc",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-33-embedded-03.jpg",
+          "sha256": "20ce41dca048ee198479a3fc5cb865d66746a865b67ee7f82a2034709d87cd8b",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-33-embedded-04.jpg",
+          "sha256": "77dddeab2b760238be7ad1ecbfca51152f020438c540ad6b5bc4403441acc2d8",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-33-embedded-05.jpg",
+          "sha256": "bbbf1cc0736ddd9bef8fa6b943aeb771020bd9ad4a0ee848369b992e80fc5f77",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-33-embedded-06.jpg",
+          "sha256": "32ca4ed45f1fdee0950ee56d45e9af35a7e4c2b1b4a2faccad4cc5430e6d0406",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-33-embedded-07.jpg",
+          "sha256": "47648bb56a92a876b474a4633dc15f5b0c875a4812dbd1b2b8d459ffe108c777",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Rounded bonnet and cream vertically slotted front agree with the physical source model.",
+        "Low airport platform has curved rear board ends and tall slatted headboard, matching both actual side/rear views.",
+        "Orange cab beacon and white АЭРОФЛОТ strip with winged emblems preserve its specific airport service."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Small board grooves and chassis detail are interpreted."
+      ]
+    },
+    {
+      "index": 34,
+      "id": "9242efa9-f64e-4372-a4d4-5388a50123df",
+      "name": "ГАЗ-53, бортовой грузовик",
+      "filename": "OMA_COMPANION_34_GAZ_53_flatbed_truck_9242efa9.webp",
+      "sha256": "603d8d855fb2621313be7cac5bc51a28e6c96b8b60bec26dfccb3bb096188a2e",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_34_GAZ_53_flatbed_truck_9242efa9.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-34-embedded-01.jpg",
+          "sha256": "e34a89b7c5a13bf13d3ce733a20a713d797d137572c2a4bdbf8f2111a7f2745b",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-34-embedded-03.jpg",
+          "sha256": "b62f12dcde1bbc41b4b097e71284e9e659948fb487546bd80e3abcb310e0fa38",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-34-embedded-04.jpg",
+          "sha256": "1e449e30657908dd9620888c3d20fbc5330490fdb9abbd7318afb954fa4448ae",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-34-embedded-05.jpg",
+          "sha256": "38ac1779df58e77ea18871b6a9fe25006315ac85926248c7cf303f0065645844",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Replacement retains the actual rounded GAZ front: cream full-width fascia, narrow vertical slots and headlights below amber lamps.",
+        "Open olive drop-side bed with evenly spaced vertical posts and two-axle arrangement matches the actual body type."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Fine bed groove count and latch detail differ slightly from source casting."
+      ]
+    },
+    {
+      "index": 35,
+      "id": "4bf607b6-e781-443b-a5f9-800cf0040083",
+      "name": "ГАЗ-53, бортовой грузовик с высокими надставными бортами",
+      "filename": "OMA_COMPANION_35_GAZ_53_flatbed_truck_with_high_side_extensions_4bf607b6.webp",
+      "sha256": "a15ea775c6dbfbcfd0aa543a2f8a77b0dda2bfe81f415f5914ae908cfe77e3a6",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_35_GAZ_53_flatbed_truck_with_high_side_extensions_4bf607b6.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-35-embedded-01.jpg",
+          "sha256": "85044d7d59e52c4f883966fe2f6cec687eeb4b34e6041f7fe7129c037b8785c6",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-35-embedded-03.jpg",
+          "sha256": "e3e7f7977b68d5a76453cfb35955a4ba798794ad649dfe3179d00cda84d91b43",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-35-embedded-04.jpg",
+          "sha256": "80b956c1dd78342ff17ba7d71db9546f1b0ac32bbede927ea7959371258b4bf9",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-35-embedded-05.jpg",
+          "sha256": "6290fa63f19f8134bdf221877fea6d17a2f2a93b04c6b03c3170b65fa734452b",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-35-embedded-06.jpg",
+          "sha256": "03fa9a151c608a9e2e0cb74d3c4a425c599d706d26bc3f54ab4bed3da7516173",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Rounded cream slotted front and blue cab match the actual GAZ miniature.",
+        "Open cargo bed retains solid lower sides with slatted raised extensions and higher far-side/headboard profiles."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Slat spacing and groove depth are more regular than the source casting.",
+        "Turquoise-grey bed is visible in the actual photos; catalogue colour wording does not establish a geometric defect."
+      ]
+    },
+    {
+      "index": 36,
+      "id": "286f5007-fd6b-42fc-8a11-f410496991e5",
+      "name": "ГАЗ-53, вахтовый автобус",
+      "filename": "OMA_COMPANION_36_GAZ_53_crew_bus_286f5007.webp",
+      "sha256": "96ff77f46889f947d078b7a6bad4e7740044d6eeec2c6f68b88174bf6e449ffd",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_36_GAZ_53_crew_bus_286f5007.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-36-embedded-01.jpg",
+          "sha256": "de2829ddd0e89ba186c819cbbdb16380f070f9894e4ad45b3c8832e828fd70b1",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-36-embedded-03.jpg",
+          "sha256": "1d84074b56875eb3b4a18e2ba176cb89ee4d6faffdfb694e578daeac25244ba7",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-36-embedded-04.jpg",
+          "sha256": "0ef49841d3cffc9fd6551a2bc6f6c6ab2c9ecf0c268b2264ca807dd7d2fbef29",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-36-embedded-05.jpg",
+          "sha256": "3b1a2288ea78bfc318b3cf5870a0414a27464cfc4bec5bea9273dfb9cb3b987b",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Rounded bonnet, cream grille panel and round headlights agree with actual cab geometry.",
+        "Separate white crew body retains three left windows, front upper glazing and roof hatch."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Visible window frames and interior seating are interpreted from low-detail source photos."
+      ]
+    },
+    {
+      "index": 37,
+      "id": "032b7f17-36a2-4e9c-b9f4-3260c1b9a800",
+      "name": "ГАЗ-53, пескоразбрасыватель «Кубаньдорблагоустройство»",
+      "filename": "OMA_COMPANION_37_GAZ_53_Kubandorblagoustroystvo_sand_spreader_032b7f17.webp",
+      "sha256": "dcb5b5cd24b3c420c31840f10ac368b04951a42b569a6c2cf993a63b38125885",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_37_GAZ_53_Kubandorblagoustroystvo_sand_spreader_032b7f17.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-37-embedded-01.jpg",
+          "sha256": "54921037b6c7605314db9c8725ec79dc6d6f615dd100ec843d9806526996355b",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-37-embedded-03.jpg",
+          "sha256": "d159502c31176dd4e48602978450b728e32d42f9e9f5c616682e8c7687dce754",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Rounded cream slotted GAZ front and orange cab match the actual front geometry.",
+        "Orange tapered hopper, cab beacon, spare wheel behind cab and wide black snow blade retain the actual special-equipment identity.",
+        "Blue КУБАНЬДОРБЛАГОУСТРОЙСТВО and door КДБ service placards remain present."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Only the opposite right-front source angle exists; left-side plough attachment and rear spreader-disc hardware are only partly evidenced.",
+        "Small door telephone digits are interpreted and should not be treated as source-exact."
+      ]
+    },
+    {
+      "index": 38,
+      "id": "cdaa6fd1-84f8-4f19-8138-e204bf8b1079",
+      "name": "ГАЗ-53, почтовый фургон",
+      "filename": "OMA_COMPANION_38_GAZ_53_postal_delivery_van_cdaa6fd1.webp",
+      "sha256": "616757731457927db64c69e903dafc9e851a7be5888d2d41db6820db3eb44ded",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_38_GAZ_53_postal_delivery_van_cdaa6fd1.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-38-embedded-01.jpg",
+          "sha256": "c02a407576a59794ab58d9c91110397889c489bdf5c167434fd3a721f5e266b2",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-38-embedded-03.jpg",
+          "sha256": "06e20f152608c867cffacff5480ec20c58770fe918b3539d6976bb22d958d9e8",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-38-embedded-04.jpg",
+          "sha256": "067fe0e626dd765152b817f85892057d87cd136864cdbb654a3a73c707c5431f",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-38-embedded-05.jpg",
+          "sha256": "f3e7ec4b121c4893510fb2ae4f3121b5896e4e6d92f4778ee90ba93c04c00ab3",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-38-embedded-06.jpg",
+          "sha256": "ae1b993eb19d1fbb0be915f477638b1ea286191a1c6d5903263342464b290e28",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-38-embedded-07.jpg",
+          "sha256": "e6c95a04b6dcc2819d12947fefd0ef1e6710de25203450a7513fceccbe715c0c",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-38-embedded-08.jpg",
+          "sha256": "1e7cfcb9a58866f29e07426a947cd86c8e070d896212bbde259b40f282e77cdd",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Rounded cream-front GAZ cab matches the physical actual model.",
+        "Tall blue parcel van retains two narrow horizontal upper openings, ribbed lower body and ПОЧТА marking.",
+        "Opposite-side source photos show the same postal body construction."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Small rivets and lower chassis details are interpreted."
+      ]
+    },
+    {
+      "index": 39,
+      "id": "7908cbaa-62c7-4fe0-8734-1711c72d23e8",
+      "name": "ГАЗ-53, самосвал с высокими надставными бортами",
+      "filename": "OMA_COMPANION_39_GAZ_53_tipper_with_high_side_extensions_7908cbaa.webp",
+      "sha256": "9745a5e9feb4a13551d12abc09be27138545e14ae1c54f5ee9219ff5266f21c7",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_39_GAZ_53_tipper_with_high_side_extensions_7908cbaa.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-39-embedded-01.jpg",
+          "sha256": "2c88e4655e0b59d8b2a2d84d04d0bc58198d53cb9f176a916864a585a19017bd",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-39-embedded-03.jpg",
+          "sha256": "6e9bfa12aa5fdc0f293da0d2fb7c120cfbe7c3f0c2d72de1a47e6f1cbc094565",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-39-embedded-04.jpg",
+          "sha256": "af85fa5d6f2f8b37bf46e960b76363523f68972cf6c44ec3533f113554218bb3",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-39-embedded-05.jpg",
+          "sha256": "4daca8ca2112b8dbbc75f9eb9fe5c16c92ed99a02d9c8d4073c13d23d17f7c49",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-39-embedded-06.jpg",
+          "sha256": "e6f4f3beca9332cc7bfe39d04c363b4f6a54c018d0e8af083fd264d4bc8fc337",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Rounded cream slotted GAZ front matches actual tipper photos.",
+        "Solid lower tipper bed with high slatted extensions, rear hinge and visible lifting mechanism retain the actual dump-body construction.",
+        "Raised-bed source image supports the hydraulic tipper identity."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Olive/brown actual-source colour and blue/khaki rendering differ, which is an ordinary-colour advisory under the user criterion.",
+        "Embedded source03 depicts a different white service van; the remaining actual tipper photos independently support the rendered body geometry.",
+        "Small latch, ram and underbody detail is interpreted."
+      ]
+    },
+    {
+      "index": 40,
+      "id": "f88c6e90-605a-4b22-aa01-5b702b02f525",
+      "name": "ГАЗ-53, фургон «Мебель»",
+      "filename": "OMA_COMPANION_40_GAZ_53_furniture_delivery_van_f88c6e90.webp",
+      "sha256": "afd63e6c8b72e481673f41ac5bcd6bfcaffd4b63e41d4bb5fb55a29043596f6c",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_40_GAZ_53_furniture_delivery_van_f88c6e90.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-40-embedded-01.jpg",
+          "sha256": "f3bbcb32f83eca6f2c8e47c7f0f1efacc6e7253e20800c12a2cd06f8ed2097b4",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-40-embedded-03.jpg",
+          "sha256": "14aa259e0bfceaebea0a525b55a87687495cc4159d8cf91e04e852a303f6fca1",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-40-embedded-04.jpg",
+          "sha256": "af90ffde3090749b0ab80d380e12a4b3a4177e87e027d1fca10b13dca2ef114a",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-40-embedded-05.jpg",
+          "sha256": "f16b84b3f0138152bb67f1f62b3ee2642f1c57846c4ce5ef70b5b14c4212fb84",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-40-embedded-06.jpg",
+          "sha256": "9dce2cdf31e52a70cb06cf16c7a51a35e943e6188dcfe19edddfe8a13b53e835",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-40-embedded-07.jpg",
+          "sha256": "2c9b63cf247b2ea404c5b8e2a02e87e033748ae27a8a55b3c728276bf96dedc5",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-40-embedded-08.jpg",
+          "sha256": "02b1d5aae451a180d84735605cd816f2c5c9f8a8776988b110bc3f8bfd573af6",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-40-embedded-09.jpg",
+          "sha256": "0600acac8fdeedf7efd9a37c7efa1ae3a078a9f62a85c011d29cdd59153f09fd",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-40-embedded-10.jpg",
+          "sha256": "b983dadf53230a5e7f0fe8ea8438a3c9b3dd78256ab58618304c44f7c2a51b9a",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-40-embedded-11.jpg",
+          "sha256": "d4238b4673ed78f41b564038833158fd8ba766e36e6a22511e3f5305c5e87939",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Rounded GAZ bonnet and cream vertically slotted front agree with the actual miniature.",
+        "Tall furniture van retains three narrow upper ventilation openings and МЕБЕЛЬ side marking.",
+        "Plain front wall, grey box and long rear overhang match the actual grey-body reference."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Cab shade combines photographed colour variants; this is ordinary colour and does not change the body/base identity.",
+        "Fine moulding lines and panel engraving are interpreted."
+      ]
+    },
+    {
+      "index": 41,
+      "id": "b8e78141-859e-463e-a2ca-64222fb121a9",
+      "name": "ГАЗ-53, фургон-рефрижератор «Продукты»",
+      "filename": "OMA_COMPANION_41_GAZ_53_refrigerated_grocery_van_b8e78141.webp",
+      "sha256": "e5f16a34966a1c290e184b64ff5655db0b03252b2d61781359471d70fd5d1c0b",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_41_GAZ_53_refrigerated_grocery_van_b8e78141.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-41-embedded-01.jpg",
+          "sha256": "4391d6943556a41e5c9e02c65753e3b5db48ee3d850cd4d184212591717a1879",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-41-embedded-03.jpg",
+          "sha256": "bffbf5129d5b88ae1d563fedeaaab4bd1dfe2d97f6772f08ca2c6c959d9053dc",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-41-embedded-04.jpg",
+          "sha256": "2f4cc11668e95654788d22008da8ff04f155d9dcba60100b42f512a583e21a77",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-41-embedded-05.jpg",
+          "sha256": "43f40df80d4f8a5052ede4e188fccd6a9da2d9e3915c63af5a7c0718cefa63b6",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-41-embedded-06.jpg",
+          "sha256": "ac93abe39687785f2e72ee8e4cff916daf33d93057d3e235a605fb3987d38277",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-41-embedded-07.jpg",
+          "sha256": "0ea0f13576aea43d63628a8a1d878fbeab2bc526ee4da1becf7a8555a03d0719",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-41-embedded-08.jpg",
+          "sha256": "1bec0595b6a1c65c7b84263fc48edf15a0c343b2bdfc759cb570831adab45751",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Rounded bonnet, cream slotted front and round headlights match the actual photographed model.",
+        "Brown rectangular box retains protruding refrigeration unit above cab with black front grille.",
+        "ПРОДУКТЫ lettering and small rear upper vent preserve the actual refrigerated-food body identity."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Refrigerator grille slats and tiny body rivets are interpreted; additional white-body photo is a colour variant with matching construction."
+      ]
+    },
+    {
+      "index": 42,
+      "id": "40285c17-9a8c-459d-bb33-c0ee0495cdf1",
+      "name": "ГАЗ-53, фургон-рефрижератор «Яйца-цыплята»",
+      "filename": "OMA_COMPANION_42_GAZ_53_Eggs_and_Chicks_refrigerated_van_40285c17.webp",
+      "sha256": "7cab1c219db0fc9429f6bd592297a1018c3ce29005d13cdb1242ea5b207d7c49",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_42_GAZ_53_Eggs_and_Chicks_refrigerated_van_40285c17.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-42-embedded-01.jpg",
+          "sha256": "a0a4a475331fb6c3694da3ac88a0b4f966cbf148a832440c7e98a3ce765ac148",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-42-embedded-03.jpg",
+          "sha256": "bf0eba3c2eb6c570225d6a3f67fc3bbce0dabb260c5b305ab63756a09f12c45b",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-42-embedded-04.jpg",
+          "sha256": "6eaf7b869d6474e661c2ccc0523fe3e1b47cc0af0f05343856247fcfb9920194",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-42-embedded-05.jpg",
+          "sha256": "008e05db89bda99fa66fa9383f86568e268af8bee856169098b61bb4893c81ee",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-42-embedded-06.jpg",
+          "sha256": "d957c377bc478b43b4ce83285e00e2683affa41dd4bbf52b613b6b09ebd64daf",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Rounded GAZ physical front agrees with both actual front angles.",
+        "White refrigerated box with wheel cutout and projecting black-grilled unit above cab matches the actual body geometry.",
+        "Blue ЯЙЦА-ЦЫПЛЯТА text, yellow outlined egg and yellow chick retain the specific product identity."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Small lower-side access panel is rendered as a vent; source casting only establishes a faint rectangular panel.",
+        "Exact chick outline and typography are approximated from small source markings."
+      ]
+    },
+    {
+      "index": 43,
+      "id": "36858990-8e0d-459b-938b-5a31deadf6ea",
+      "name": "ГАЗ-53, цистерна «Живая рыба»",
+      "filename": "OMA_COMPANION_43_GAZ_53_live_fish_tanker_36858990.webp",
+      "sha256": "e29b980c3dba8611969260f8cd7faa7a1228dce8af4230eff50391614fa23161",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_43_GAZ_53_live_fish_tanker_36858990.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-43-embedded-01.jpg",
+          "sha256": "f44e58359b77e6f571a1cc817050bb5adf7986dc66b33cb584ea05aef9f72e3c",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-43-embedded-03.jpg",
+          "sha256": "3732a980fce478b9cf11f15721e6d39263a9bacdf09a0fc76bf245a79102a98b",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-43-embedded-04.jpg",
+          "sha256": "9f87dab2e075a7c95cd52a2f64e24028938803d1f8c150c4c77f3bd5da050bb0",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-43-embedded-05.jpg",
+          "sha256": "848304853a65eec23c2c2b0d01d000341a00f04f39de1d1ae97535d5801febb8",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-43-embedded-06.jpg",
+          "sha256": "2e9a4ccdce6aa8c547665f85bc6fc5e0338abd59153c80b77e34c97961b73c60",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Rounded cream slotted GAZ front matches actual cab.",
+        "Pale cylindrical fish tank retains two rectangular raised top hatches and beige flat platform.",
+        "Blue external cylinder is correctly present on the left; opposite-side source image has no matching external cylinder.",
+        "ЖИВАЯ РЫБА marking retains the specific tank service."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Cylinder valve, hatch screws and small chassis parts are interpreted."
+      ]
+    },
+    {
+      "index": 44,
+      "id": "386851f1-8d01-4cef-8d12-7dbe7a6aef9b",
+      "name": "КАвЗ-3270, аварийная газовая служба",
+      "filename": "OMA_COMPANION_44_KAvZ_3270_emergency_gas_service_bus_386851f1.webp",
+      "sha256": "dedd22ee9f91dbe6a7cff3b2bb44b894b59ac77410fd2b84e00f50455bd62b2d",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_44_KAvZ_3270_emergency_gas_service_bus_386851f1.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-44-embedded-01.jpg",
+          "sha256": "5e087d98834ae5009ea28b9a9bdb2d63ea8d628bd74c715c8558b329c3d24fc6",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-44-embedded-03.jpg",
+          "sha256": "f7c2596d6d5b36b09c354e27824613714dc67ef4ed0f2919f4908498533fd129",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-44-embedded-04.jpg",
+          "sha256": "95074d4c01d1528cf018481468e6ec9b89f4a7c3e1529e8f9187f8122e33ba80",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-44-embedded-05.jpg",
+          "sha256": "0df2dfed1feaadbf6ccf97ad85c51069627f008c7d93aac219a6f8eddfa41b44",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-44-embedded-06.jpg",
+          "sha256": "ea65e2a1e1ef6bd2bb8da71e4d6d02e2a19c34dcd942bf49cbc326048ecb7779",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Early rounded bonnet and cream vertically slotted bus front agree with the physical source model.",
+        "Yellow integrated bus body retains four large driver-left passenger windows, narrow front door window and two roof hatches.",
+        "Red bonnet, red beacon and АВАРИЙНАЯ ГАЗОВАЯ СЛУЖБА 04 stripe preserve the service identity."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Rendered door seams, interior seating and small trim are more detailed than the source casting."
+      ]
+    },
+    {
+      "index": 45,
+      "id": "b94a0259-938b-4066-bcee-f9e04cf034cb",
+      "name": "КАвЗ-3270, пассажирский автобус, белый/зелёный",
+      "filename": "OMA_COMPANION_45_KAvZ_3270_passenger_bus_white_green_b94a0259.webp",
+      "sha256": "74953cecbc49ce44247af174e4d97404d294641659ec851ebb8fbbe0afa6f628",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_45_KAvZ_3270_passenger_bus_white_green_b94a0259.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-45-embedded-01.jpg",
+          "sha256": "54688201013192f49979e0771b3e0891238f9b84e34332791feb4a8f5acfefd0",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-45-embedded-03.jpg",
+          "sha256": "10e4486446bc2f4f5314d4191cd4eeba69426474e55a61907aa7dc4e51312d1d",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-45-embedded-04.jpg",
+          "sha256": "f703534ec3b05784ade241c4496855f85abe5be44a485596a8797fb4cb4e9306",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Replacement front matches the actual early bus physical geometry: rounded bonnet, broad cream front panel and narrow vertical grille slots.",
+        "Four large left passenger windows, driver door and rounded high roof with two hatches match the boxed source profile.",
+        "Turquoise bonnet, front fenders and lower skirt agree with the source model, with cream upper body."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Window trim, mirror shape and tiny lower access panels are interpreted from the simplified miniature."
+      ]
+    },
+    {
+      "index": 46,
+      "id": "b5e288ff-b2f2-4029-a95c-6033381dadc5",
+      "name": "КАвЗ-3270, пожарный автобус «Дежурная пожарная часть-01»",
+      "filename": "OMA_COMPANION_46_KAvZ_3270_fire_service_bus_Duty_Fire_Station_01_b5e288ff.webp",
+      "sha256": "a8d25eaa048640c1f34482b970c2b2c18431991d99707a8aa070ae4a5195611e",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_46_KAvZ_3270_fire_service_bus_Duty_Fire_Station_01_b5e288ff.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-46-embedded-01.jpg",
+          "sha256": "1d437529e14cae0a340e4a3ab23b0cb92662d28e413cfc29ee6da46866ef612d",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-46-embedded-03.jpg",
+          "sha256": "d0c3d2d42728085d9075478fdf8dc6452cc2634450e215a1d4203655dd0f0002",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-46-embedded-04.jpg",
+          "sha256": "f7aa84c82883a5eb5757d9220901636c42b18698a263f21463771d0dc7063f46",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Rounded bonnet and all-red narrow-slot early front match the actual photographed model, independent of source title claims.",
+        "Red integrated bus body retains four left passenger windows, front beacon and two roof hatches.",
+        "Two white bonnet stripes and ДЕЖУРНАЯ ПОЖАРНАЯ ЧАСТЬ-01 lettering preserve its specific fire-service identity."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Fine seams, mirrors and grille depth are interpreted."
+      ]
+    },
+    {
+      "index": 47,
+      "id": "e17492b7-b755-47d3-85a7-d663fbf941f6",
+      "name": "КАвЗ-3270, раннее исполнение, голубой",
+      "filename": "OMA_COMPANION_47_KAvZ_3270_early_execution_light_blue_e17492b7.webp",
+      "sha256": "048f76e446a31a45f2b1baf4260d8918ec3f2196499369acdb98a5071f835d35",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_47_KAvZ_3270_early_execution_light_blue_e17492b7.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-47-embedded-01.jpg",
+          "sha256": "12136382ea42f67749c4e53cd732fde8d837cd02b8d4415f0e43ff4755b96d14",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-47-embedded-03.jpg",
+          "sha256": "b910daffadd0afc6ef1919c1648f69655f4de5c4eee905a0e07fc83338e5c54a",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-47-embedded-04.jpg",
+          "sha256": "ebfaf4a3f9c38d85e718095e4b9fbdcb93b801680124ba3d3d205ad93fe0dd17",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-47-embedded-05.jpg",
+          "sha256": "74b49ae01f3073b0ddef9b2e7c4c2225517b034cb40751ed145a178001b85a64",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Replacement uses the actual early rounded bonnet and yellow cream front fascia with narrow vertical grille slots.",
+        "Four large left passenger windows, driver door, rounded roof and two hatches agree with the physical source model.",
+        "Dark blue bonnet, pale blue body and yellow wheels preserve the photographed early variant."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Fine trim and grille depth are interpreted; no later square-front cab substitution is visible."
+      ]
+    },
+    {
+      "index": 48,
+      "id": "fe1d4a6c-64f1-4bb5-83f5-5608f446d1f2",
+      "name": "КАвЗ-3270, скорая медицинская помощь",
+      "filename": "OMA_COMPANION_48_KAvZ_3270_ambulance_bus_fe1d4a6c.webp",
+      "sha256": "34227c160059891d85f1488bd18930a2c8ed1db133e833656b6d4d8c02135d60",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_48_KAvZ_3270_ambulance_bus_fe1d4a6c.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-48-embedded-01.jpg",
+          "sha256": "d07eb6bc474dec2edd44243a26ff2b1c5bad993faff8003ade006bfa2910a52e",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-48-embedded-03.jpg",
+          "sha256": "4903b3ec06104938c10ec03d6a25af7fa589882a41967e3ed5518f72fd01a06c",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-48-embedded-04.jpg",
+          "sha256": "35899dc26b5109f4df19ae6f4e2c6a61e131ede9840af3aeb2fea4f9ef9745f3",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/COM-48-embedded-05.jpg",
+          "sha256": "07490ce54a0227c31ce61211f707fb1c7074c97b9575e787235b54d7cea3dbac",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Rounded bonnet and cream vertically slotted bus front agree with the actual model.",
+        "White body retains blanked passenger windows, red bonnet/fenders, roof beacon and two hatches.",
+        "Red door cross and СКОРАЯ МЕДИЦИНСКАЯ ПОМОЩЬ-03 stripe preserve the specific ambulance identity."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Fine lettering scale, mirrors and small body fittings are interpreted."
+      ]
+    },
+    {
+      "index": 49,
+      "id": "f97d07e3-cb5c-4494-a085-e0dc3878d9dd",
+      "name": "КАвЗ-3976, аварийная газовая служба",
+      "filename": "OMA_COMPANION_49_KAvZ_3976_emergency_gas_service_bus_f97d07e3.webp",
+      "sha256": "80116bcfdca7b8e1732de649f9e18c7a3a7c7a0ce697251812427e6dc73f6caf",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_49_KAvZ_3976_emergency_gas_service_bus_f97d07e3.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-49-embedded-01.jpg",
+          "sha256": "2a9e8002276b280b5341acbbfd8f8cba20db00d8bd4934783a9658ad3b2025e1",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-49-embedded-03.jpg",
+          "sha256": "136e14ba87c0e8d363e3bed1d945c48cd3cfb4c95320888a88594332c9177345",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-49-embedded-04.jpg",
+          "sha256": "e13da0d8bca8a2942fc6c7f6f728811630d890ec62768e888eb3f2c296528007",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-49-embedded-05.jpg",
+          "sha256": "0ed67ae1b740ea13b9402bfaa03c8277236bbf336089b9db568b77a804e94e82",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-49-embedded-06.jpg",
+          "sha256": "493264ef83cc6c7562b471277851a8c182537957122c0b9e9009df0d942e08e8",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Angular bonnet and narrow vertical grille within a rectangular surround match the photographed 3976 front; four left passenger windows and a separate driver door are retained.",
+        "Two shallow roof hatches, front beacon, and red side plaque with АВАРИЙНАЯ ГАЗОВАЯ СЛУЖБА -04 match the source arrangement."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Fine grille, wheel and mirror mechanics are interpreted; service wording is readable and retains 04."
+      ]
+    },
+    {
+      "index": 50,
+      "id": "5d804908-a580-44d0-adfc-487704e683cc",
+      "name": "КАвЗ-3976, автобус «Почта России»",
+      "filename": "OMA_COMPANION_50_KAvZ_3976_Russian_Post_bus_5d804908.webp",
+      "sha256": "3b546e5dbb88bfa385c4e8566403bd17cd111eeba4a43fbfcca7c37a9cbe1971",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_50_KAvZ_3976_Russian_Post_bus_5d804908.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-50-embedded-01.jpg",
+          "sha256": "47ce1a6a71d97d7da0593c6b4a8d40e9d3dbdc2e22dc60a71d6b32f9091f59c6",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-50-embedded-03.jpg",
+          "sha256": "d56e3a72cb998687a57a22be936953d5256b7a8b3bdcb618f061ed9cbb0423f7",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-50-embedded-04.jpg",
+          "sha256": "cac66967dbdd31e33be956621b511363379123d23f93af57bc3b9f16899a1528",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-50-embedded-05.jpg",
+          "sha256": "42a86c936821bf57e7850ac29d26391bf6f388f94b04c96ccad581a6e0be4ffe",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "3976 angular bonnet, rectangular pale grille surround, four side passenger panes and two roof hatches match the actual photos.",
+        "Rear two side panes remain opaque, with ПОЧТА РОССИИ on the side and a white eagle on the driver door; no roof beacon was added."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Eagle and fine grille detail are redrawn rather than a precise decal reproduction."
+      ]
+    },
+    {
+      "index": 51,
+      "id": "01dc806a-ee80-4dde-be9d-60b10675d23d",
+      "name": "КАвЗ-3976, Аэрофлот",
+      "filename": "OMA_COMPANION_51_KAvZ_3976_Aeroflot_bus_01dc806a.webp",
+      "sha256": "2b5e6e7cf4cc7c80aaceb509c4aa58a7b8cc520f390b47476763139c387fa414",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_51_KAvZ_3976_Aeroflot_bus_01dc806a.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-51-embedded-01.jpg",
+          "sha256": "7b9e44c252634d3248a05b7752e5b1a135d3576ca248db822ca7e2d451a95aa5",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-51-embedded-03.jpg",
+          "sha256": "0d6e5935058e7beba8c94fa37ef5f26fad7d3edf96eac6bafea52a5bfd225b1d",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-51-embedded-04.jpg",
+          "sha256": "66536f122598d32eac6d0e54242e45d2535134d2846a0c152fdce452a0e1a606",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-51-embedded-05.jpg",
+          "sha256": "f2cac6106eb599293d39050c6d5c66271562df70137ffcb6a9e8812fb2a60f74",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Angular 3976 bonnet and tall bus body have four left passenger windows, separate driver door and narrow pale grille surround, matching the photographs.",
+        "Two roof hatches with pale forward hatch, front beacon, three dark marker panels and blue АЭРОФЛОТ plaque on the driver side preserve the specific version; right-side diagonal graphic is not mirrored."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Winged logos and grille emblems are simplified; the clean paint removes the source miniature's wear."
+      ]
+    },
+    {
+      "index": 52,
+      "id": "e11d56ee-41a9-4340-99bf-6aa503a74ed0",
+      "name": "КАвЗ-3976, пассажирский автобус, белый/синий",
+      "filename": "OMA_COMPANION_52_KAvZ_3976_passenger_bus_white_blue_e11d56ee.webp",
+      "sha256": "3b2948b47973c98f0b7245763be0e5086f2b9ec4f3f738676354cfd0d9c3720c",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_52_KAvZ_3976_passenger_bus_white_blue_e11d56ee.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-52-embedded-01.jpg",
+          "sha256": "b1d602ad497b68a5e1d1201e4177c62db532bf40a085480986f876951d4d6ade",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-52-embedded-03.jpg",
+          "sha256": "e777b6a5848e573f719f30c3f53091735b66370035e8968872f1d70046482eb4",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-52-embedded-04.jpg",
+          "sha256": "cdd674c281ffb739f7d60ff6cdd41a3e0d6e13b27cbfd30b673fe5f23e9c0c5b",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "3976 angular hood and rectangular pale grille surround retain the photographed generation, with four side passenger panes behind the driver door.",
+        "Two unmarked roof hatches, plain body, black road wheels and absence of roof beacon agree with the passenger-bus source."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Mirrors, wheels and panel hardware contain naturalistic reconstructed detail."
+      ]
+    },
+    {
+      "index": 53,
+      "id": "b0198d65-7e79-4ab3-88a1-633e76cbf26e",
+      "name": "КАвЗ-3976, пожарный автобус «Дежурная пожарная часть-02»",
+      "filename": null,
+      "sha256": null,
+      "actualWebP_FULL": false,
+      "actual_path": null,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-53-embedded-01.jpg",
+          "sha256": "822671c7ec9563214dad3a566858c9b817392f609b7a43f2c20753f3713d0243",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-53-embedded-02.jpg",
+          "sha256": "d33102cea3453c2b16e37eb285823b5ad88e6b77723115759b32d66bca97f582",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-53-embedded-03.jpg",
+          "sha256": "8652755ed05d4d3f50d841c86308069b8356e5464d473a9b14ed08f123d1c3fe",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-53-embedded-04.jpg",
+          "sha256": "0e3c6f0c8aa0287b2e5cb17d0855bb075b8f3740092ed0fadd343d68522c7cff",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": false,
+      "facts": [
+        "All supplied source photos show a rounded bonnet and broad shared front mask with headlamps inside it, unlike the angular 3976 front.",
+        "The visible red side body is unlettered; no station02 inscription is visible in any supplied photo."
+      ],
+      "blockers": [
+        "HOLD_SOURCE_CONFLICT: source pixels support the older 3270/GAZ-53-style front, not the catalogue 3976 station02 identity; no WebP exists and no station02 image may be inferred."
+      ],
+      "advisories": [
+        "All four source photographs, including images[1] because this row has no result preview, were inspected."
+      ],
+      "nooutput": true,
+      "status": "HOLD_SOURCE_CONFLICT"
+    },
+    {
+      "index": 54,
+      "id": "c2b7676c-46ad-42d1-b3bb-905a7262d388",
+      "name": "КАвЗ-3976, пожарный автобус «Пожарная часть-01»",
+      "filename": "OMA_COMPANION_54_KAvZ_3976_fire_service_bus_Fire_Station_01_c2b7676c.webp",
+      "sha256": "0052873a8026a7b2fc84f53d91c6c7906ba99ff06777aafacb9fa2aa5677af59",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_54_KAvZ_3976_fire_service_bus_Fire_Station_01_c2b7676c.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-54-embedded-01.jpg",
+          "sha256": "a499f02a396866a35998afa31c5810df02f96a0ac0f1182cc1e9de89047b1d2e",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-54-embedded-03.jpg",
+          "sha256": "057dbac2bc177f9d0110f17e3fdeeb066b4cafb4c77c5d2b7f747d38f39c0726",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-54-embedded-04.jpg",
+          "sha256": "ee87460f4c33cf5603bd3a421092e7523218e7a48eb20eda8bf9cd520b7ebc3c",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-54-embedded-05.jpg",
+          "sha256": "c01cb83fc29b85102d0dcaf9bf618245adc9a1ec57cd5d8cc99578853fa2a54a",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Angular bonnet and pale rectangular narrow grille surround match the photographed3976, retaining four left passenger windows and driver door.",
+        "White side plaque reads Дежурная пожарная часть–01; front red beacon, two roof hatches, pale wheel discs and pale central marker panel agree with source."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Slightly generous frame width remains fully contained; fine mechanical detail is reconstructed."
+      ]
+    },
+    {
+      "index": 55,
+      "id": "6be9312a-9acc-4c0e-9064-59f22ef5add2",
+      "name": "КАвЗ-3976, скорая медицинская помощь",
+      "filename": "OMA_COMPANION_55_KAvZ_3976_ambulance_bus_6be9312a.webp",
+      "sha256": "0726f036518ef9bdb6843b53e41cf5b0bae45cb12fe32c4941c1c9b2c24f9e6e",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_55_KAvZ_3976_ambulance_bus_6be9312a.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-55-embedded-01.jpg",
+          "sha256": "3b9469705699aa8ebc56d0d9e3005273dfb384a9d795fc061a6cea495be1302e",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-55-embedded-03.jpg",
+          "sha256": "a865f1e7ca6c61688b5d19534b75bbfdcc2202eb15d713c525ee0bca923c00d8",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-55-embedded-04.jpg",
+          "sha256": "1dc718cee5dc60b91bc815a6babe925f5900b2a489c8ba7c7414da1e1ead577c",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Angular 3976 front, four opaque passenger panes and a separate clear driver door match both photographed sides.",
+        "Red cross on the driver door, СКОРАЯ МЕДИЦИНСКАЯ ПОМОЩЬ-03 side plaque, two roof hatches and red front beacon retain the ambulance identity."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Letterforms and small mechanical fittings are illustrated but the service and03 remain readable."
+      ]
+    },
+    {
+      "index": 56,
+      "id": "30167fb2-6dce-475b-a6a9-b10438fde951",
+      "name": "Кубань Г1А1-02, аварийная газовая служба",
+      "filename": "OMA_COMPANION_56_Kuban_G1A1_02_gas_emergency_service_bus_30167fb2.webp",
+      "sha256": "5eac90950ee87ec86e14ed85f5eb7a111c384ab039d1a2e613d435c27c9e6489",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_56_Kuban_G1A1_02_gas_emergency_service_bus_30167fb2.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-56-embedded-01.jpg",
+          "sha256": "0e1913ac5610952a735f4b2dcd67ac666db55cad37062f1f030fe1dc2e26514e",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-56-embedded-03.jpg",
+          "sha256": "2bc8a8a67cf0434e7a2652490ba8fafe5c8e3d86891f63be09e6585929233ef1",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-56-embedded-04.jpg",
+          "sha256": "3ff0eab0006728ac5ee255285092cc5f487ec7fde091afc059754d0ebe0d199e",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-56-embedded-05.jpg",
+          "sha256": "d1320e6f63f43fbd07851e60a57f9ddaaa39397d9c6af0eb1a6b94dd6dd2c49e",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Cab-over Kuban body, shallow flat roof, two rectangular roof hatches and five left passenger windows preserve the source architecture.",
+        "Red front grille and round low outer lamps, front beacon, and red АВАРИЙНАЯ ГАЗОВАЯ СЛУЖБА04 panel are present in the correct places."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Fine front grille slats and mirror/door details are reconstructed; no significant body substitution is visible."
+      ]
+    },
+    {
+      "index": 57,
+      "id": "154730fe-42ab-45b5-a5df-9aff36274452",
+      "name": "Кубань Г1А1-02, пассажирский автобус, белый/красный",
+      "filename": "OMA_COMPANION_57_Kuban_G1A1_02_passenger_bus_white_red_154730fe.webp",
+      "sha256": "7abfe1fe4f5e5fde01dc8baa7aca48d6e2c9da9c0cbbf98b61018c569819b049",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_57_Kuban_G1A1_02_passenger_bus_white_red_154730fe.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-57-embedded-01.jpg",
+          "sha256": "24415dfb62fe659924384bbb25b17bd38cc498af477464266e15d071985c62e1",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-57-embedded-03.jpg",
+          "sha256": "cdea658b1543be52c6045d0454369d79421f13a6360c802ed71bdbbf48839f02",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-57-embedded-04.jpg",
+          "sha256": "27fbd51e8cd061c862ea1b159a932a87f068536f0c6974c941a5cb205c9e9689",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-57-embedded-05.jpg",
+          "sha256": "c58c2eede5cfc6c319a057feb3c73d33c8240466b774d0155cd2377c9ed74e54",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Boxy cab-over Kuban body and shallow roof match source; driver door followed by five passenger windows and two roof hatches remain intact.",
+        "Front grille retains short upper section and larger lower section separated by a solid band; plain passenger version has no beacon or service lettering."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Slat texture is naturalistic and not an exact miniature mesh reproduction."
+      ]
+    },
+    {
+      "index": 58,
+      "id": "7a51a820-83cc-44f2-b156-73e64b12ae4a",
+      "name": "Кубань Г1А1-02, пожарный автобус «Дежурная часть-01»",
+      "filename": "OMA_COMPANION_58_Kuban_G1A1_02_fire_service_bus_Duty_Station_01_7a51a820.webp",
+      "sha256": "586103868e9549b661d6394218249c765e9295fa684f74dd3309f06ed0e754a5",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_58_Kuban_G1A1_02_fire_service_bus_Duty_Station_01_7a51a820.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-58-embedded-01.jpg",
+          "sha256": "5b5ae7ee3f94d0c25da6cd949247d07aa572d2e3aa302209f10df7b35f4ff103",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-58-embedded-03.jpg",
+          "sha256": "a4bc2ab36d00eccb73715dfef70ed23c2e54a9fe9333ca33679d9d3e9b42e604",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-58-embedded-04.jpg",
+          "sha256": "9948ecaa217358db35e35b967055ab6e3eab4be942a4dd4a7f06c4fecc8ecc36",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-58-embedded-05.jpg",
+          "sha256": "cc69a15c496e1ccbcc301bd971cc697a27e1dcaccaa769d920b5a6a1730d1fda",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Kuban cab-over body, five passenger windows, separate driver door, two ribbed hatches and front beacon match the actual fire-service miniature.",
+        "ДЕЖУРНАЯ ПОЖАРНАЯ ЧАСТЬ -01 remains printed directly on the body; split grille and low round headlights retain the front construction."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Small lettering spacing and grille mesh are interpreted;01 and the complete service identity remain legible."
+      ]
+    },
+    {
+      "index": 59,
+      "id": "8c489007-2d14-46cb-af96-00abf5a127c4",
+      "name": "Кубань Г1А1-02, реклама «Companion», белый/голубой",
+      "filename": "OMA_COMPANION_59_Kuban_G1A1_02_Companion_advertising_bus_white_light_blue_8c489007.webp",
+      "sha256": "39015711ff531f384fd0468b8e8485e9140de8549cd43f4c7a80b018adc556c6",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_59_Kuban_G1A1_02_Companion_advertising_bus_white_light_blue_8c489007.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-59-embedded-01.jpg",
+          "sha256": "2c76283a34d2e9922abd2a7c0efa07bb88d85c5c3a3b85e59134b263931bb73b",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-59-embedded-03.jpg",
+          "sha256": "97b6052a849010e4ba4fe758f897460c8ebc3db6f8c2b5d893ca5c126375b2e6",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-59-embedded-04.jpg",
+          "sha256": "664cdfe389b55f8299ae6f86cfcdd8f1631239b0b7f6c0bc71147ab2f025d05f",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-59-embedded-05.jpg",
+          "sha256": "2f01705950fb6feee1e59d40bb5495f7ebf46907be91969bf384b972e8ed6e43",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Cab-over Kuban silhouette, five side passenger windows, driver door and two shallow roof hatches match the supplied multi-angle photos.",
+        "Large Companion advertising logo and red МАСШТАБНЫЕ МОДЕЛИ АВТОМОБИЛЕЙ / КРАСНОДАР contact lettering are retained below the windows; split blue grille and low round lamps agree."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Advertising panel is more visually prominent than on the small source; logo typography and fine grille detail are interpreted."
+      ]
+    },
+    {
+      "index": 60,
+      "id": "f36b1d62-6771-4e64-9033-ce86ab4e43c3",
+      "name": "Кубань Г1А1-02, реклама «Companion», белый/красный",
+      "filename": "OMA_COMPANION_60_Kuban_G1A1_02_Companion_advertising_bus_white_red_f36b1d62.webp",
+      "sha256": "04f77b5c50938ac4bfa51a023a91660de38d0d886f531b5605d483bada8176f0",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_60_Kuban_G1A1_02_Companion_advertising_bus_white_red_f36b1d62.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-60-embedded-01.jpg",
+          "sha256": "5689d3cf8e3e7cc8f117d50b4d0bd2eb267b8aca875eb855790ee4db88fb627d",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-60-embedded-03.jpg",
+          "sha256": "62a51f0c6ab07854edd8ac4ea3efa2c0aa29866945260b086ff176401077cd6c",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-60-embedded-04.jpg",
+          "sha256": "7850eb4fbdcb37d63e35596c8058f6a6a52b6fc730ebe4b9ee96a47f2ea8cfb2",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-60-embedded-05.jpg",
+          "sha256": "3b34a27765c3a1f34624b08db668f7c48f61c2a80f347391d4291310737d2e34",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Correct Kuban cab-over body, five passenger windows and separate driver door remain; front grille has upper/lower sections and low outer round lamps.",
+        "Companion logo and accompanying red Krasnodar model-car/contact wording remain on the correct side, with two roof hatches and no service beacon."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Source colour cast is removed; small contact typography and wheel details are illustrative."
+      ]
+    },
+    {
+      "index": 61,
+      "id": "59f8e39e-c3f0-4168-8579-c74e2f522a90",
+      "name": "Кубань Г1А1-02, реклама АО «Автокубань»",
+      "filename": "OMA_COMPANION_61_Kuban_G1A1_02_Avtokuban_advertising_bus_59f8e39e.webp",
+      "sha256": "e7e3718f18347bf7e519625785add39d6ece05c8191dd629d143f0afeb62ccfd",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_61_Kuban_G1A1_02_Avtokuban_advertising_bus_59f8e39e.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-61-embedded-01.jpg",
+          "sha256": "73c2a0b0499245f23e9e8a57c568bd00222a6a8b06c52d8c420b4d24c7619c0b",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-61-embedded-03.jpg",
+          "sha256": "fb1b28aae98f43e2195a740f52a0ab4112a04c5959288d4ba87a277686d48718",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-61-embedded-04.jpg",
+          "sha256": "7b91b649a6d73032aff76d482881747e889a527adcfac0b50dd46e2f8faf6af2",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Cab-over Kuban shape, separate driver door, five side passenger panes and two roof hatches match the actual side and opposite-front photographs.",
+        "АО «АвтоКубань» address lettering remains white on the wide coloured middle band, with350078,Краснодар,Шаумяна321 and550-280 retained; pale grille has two sections."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Fine address typography and mesh are interpreted; exact АвтоКубань identity is retained."
+      ]
+    },
+    {
+      "index": 62,
+      "id": "a508b61b-a893-40ba-b2c1-def292f13f35",
+      "name": "Кубань Г1А1-02, скорая медицинская помощь",
+      "filename": "OMA_COMPANION_62_Kuban_G1A1_02_ambulance_bus_a508b61b.webp",
+      "sha256": "5da142eac8273083dda4d8be55712a2507db14194f9f75700c4b4543cf5665e4",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_62_Kuban_G1A1_02_ambulance_bus_a508b61b.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-62-embedded-01.jpg",
+          "sha256": "3de44a4cf8e41012e90a89880ba78074eb7e74e95cd01be91e8951a34c423890",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-62-embedded-03.jpg",
+          "sha256": "5babcd4ae233d83a7e5e86d801d3deff59ac3f7a4b547445553493e6def58213",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-62-embedded-04.jpg",
+          "sha256": "0d674b09f598d82b1eea909778b7ee263faac0aef8672b6c2cfe915acaf78895",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-62-embedded-05.jpg",
+          "sha256": "f1dfadfdd4223a2c7cecadc1b1922ce32bedb609a898ea70082cb5c6328714a9",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Cab-over Kuban with two roof hatches has a clear forward passenger pane and four opaque rearward panes matching the photographed ambulance.",
+        "Red cross on driver door, СКОРАЯ МЕДИЦИНСКАЯ ПОМОЩЬ-03 plaque, small roof beacon and pale split grille preserve the ambulance configuration."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Grille remains intentionally pale as source; small text and mechanism details are illustrative."
+      ]
+    },
+    {
+      "index": 63,
+      "id": "0aa423bd-cbcf-4b64-a781-dae8527f0b8f",
+      "name": "МТЗ-80/82, фронтальный ковшовый погрузчик, камуфляж",
+      "filename": "OMA_COMPANION_63_MTZ_80_82_front_bucket_loader_camouflage_0aa423bd.webp",
+      "sha256": "0a69288dd3bf54ce731fb85f062a74798a4eb1a2442f7ed5ef61bdebec131cea",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_63_MTZ_80_82_front_bucket_loader_camouflage_0aa423bd.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-63-embedded-01.jpg",
+          "sha256": "b1e956bd31631dae759faf45a3f0bac21be8a6ffbab3c3242f5f5753d1066daf",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-63-embedded-03.jpg",
+          "sha256": "9b7610ea99a5be103d15fcc32b0a59a224ce1d44d29bc5af438a5c88e6173129",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-63-embedded-04.jpg",
+          "sha256": "a38577314916d2457174bb71d21f624dc336fd1eae70e1ca3b7e5fa5763571a0",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-63-embedded-05.jpg",
+          "sha256": "9247192aa288c503e41df876ea7e32043f1309697bed908ae85c4fb79a448424",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-63-embedded-06.jpg",
+          "sha256": "327597e8782a000b8c94e3f46111307320b51da4791b03145ade83925fb68b26",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-63-embedded-07.jpg",
+          "sha256": "9925ce6f7836b48f7d0a45b693e3927f477da04e9528cc48281bd7ead6bcbba4",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-63-embedded-08.jpg",
+          "sha256": "b7c764787caa212a97056e58364e376ff89ce55f1b5f59202a2476014247fe04",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-63-embedded-09.jpg",
+          "sha256": "462d80139aa0b02d67fc5d6fe9bc885d123e68f96e404b5a1f572ba781e3b90c",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-63-embedded-10.jpg",
+          "sha256": "fbd596f93d19a89f50abd0ab28e9e340fd7487cf13f41b5cffb007b2cf680b3d",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-63-embedded-11.jpg",
+          "sha256": "22a647bd722168ee2f2515cd468dfb24ce363517a49d8e2a18c028dde889361c",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-63-embedded-12.jpg",
+          "sha256": "2cc3be5a4cc5471759e48c6d5e4e821b0431733b9ec7cd8129775e6bcda8598b",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-63-embedded-13.jpg",
+          "sha256": "a3c9da0e281858ed06d7aaa92507e9043e2dd2ab89f23000a76db75d35f26ae0",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-63-embedded-14.jpg",
+          "sha256": "2ac2df522b48f2d0bd1dd059fe5709383fadaf4c5c6d74b352e8c64e811b1594",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-63-embedded-15.jpg",
+          "sha256": "02dfdede1eb50d7ddcff52a79d6af20a0d0b96ad05816a9cfee71dd63b2ded49",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Old rectangular glazed MTZ cab with lower triangular door pane, small front wheels and large rear tyres match the actual source geometry across all views.",
+        "Raised broad black front bucket connects to paired loader arms and pale hydraulic rods; rear hitch is unburdened, with no added backhoe or breaker."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Source specifically names MTZ80; catalogue's80/82 grouping can cover this photographed base, but this is not evidence of82-specific hardware.",
+        "Camouflage placement, tyre tread and fine fittings are interpreted;14 supplied source images including underside, rear and packaging were inspected."
+      ]
+    },
+    {
+      "index": 64,
+      "id": "13877781-950c-414f-b3a9-7b1730cda794",
+      "name": "МТЗ-82 с задним пневмомолотом",
+      "filename": "OMA_COMPANION_64_MTZ_82_with_rear_pneumatic_breaker_13877781.webp",
+      "sha256": "17c877574144602fc594540787e72a8d9459dc9710bde1deb5cb6864a2d23c2a",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_64_MTZ_82_with_rear_pneumatic_breaker_13877781.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-64-embedded-01.jpg",
+          "sha256": "be6897ba57f178555f112bd107724fbce4b45fafd26380bad41d0f5c2d143c58",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-64-embedded-03.jpg",
+          "sha256": "1810b0ac2122ede518d122743d8ae4e2b4cebc0593b89e2dd4f20e631c4584c0",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-64-embedded-04.jpg",
+          "sha256": "ca7646385eb3df6a1a7551da830c0b9acecc1d76bc790990f936ba05cb0ad7fc",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-64-embedded-05.jpg",
+          "sha256": "48af6a49c36be4774ae66f371b4f5e4a0973553ead3a74fb06ff523ca35a5e89",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Old boxy MTZ cab with lower triangular glazing, small front tyres and large rear tyres retains the photographed tractor base.",
+        "Grey flat front blade and front counterweight remain separate from the tall black rear articulated boom and grey pointed pneumatic hammer; it is not replaced with a digging bucket."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Rear stabilizer foot is down in the render and raised in the source; coherent equipment pose change.",
+        "Fine hydraulics and fittings are interpreted; complete tall equipment remains within frame."
+      ]
+    },
+    {
+      "index": 65,
+      "id": "507c5f31-76b2-4193-b58d-b39469db8b19",
+      "name": "МТЗ-82, дорожный каток",
+      "filename": "OMA_COMPANION_65_MTZ_82_road_roller_507c5f31.webp",
+      "sha256": "c820a4e6b487cd296e91a254a613d223d2851e4275c52ad28563e6ddb3b4310e",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_65_MTZ_82_road_roller_507c5f31.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-65-embedded-01.jpg",
+          "sha256": "1fbe5105033396c188df497d4f6f1b91f120d033b8bdefba32bcd5d585d06bfd",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-65-embedded-03.jpg",
+          "sha256": "5793d930650e594b37903530d841f4d95f4ba002f6da20c6fe16567072de8ff2",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-65-embedded-04.jpg",
+          "sha256": "a7f7584e79bfc4f19e1b6f1bec5a928ee2cd3759f1fc16e786a0c55b9869d15b",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Vintage MTZ boxy glazed cab and exposed engine/chassis remain recognisable, with front counterweight and bare rear hitch matching the photos.",
+        "Single broad smooth front drum replaces the front wheel axle, and large rear tyres retain wide silver rolling sleeves; orange support yoke and wheel discs match the layout."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Fine mechanical fasteners, rear wheel perforations and metal texture are naturalistic reconstructions."
+      ]
+    },
+    {
+      "index": 66,
+      "id": "ac9b3ea4-b04f-4549-8e2d-9a6d001123d1",
+      "name": "МТЗ-82, комбинированный погрузчик-экскаватор",
+      "filename": "OMA_COMPANION_66_MTZ_82_combined_loader_backhoe_ac9b3ea4.webp",
+      "sha256": "3b4def568db57a174d08a43fb45f3999d4b6aecf6ab25fac9c45473db2c34cbf",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_66_MTZ_82_combined_loader_backhoe_ac9b3ea4.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-66-embedded-01.jpg",
+          "sha256": "21d52cd6cf15307f54d5144ac5319b7bb63ec333f59d3e70d975367d8d496f92",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-66-embedded-03.jpg",
+          "sha256": "d2acfcba9c5786e1a31d4e8daaa09fc1a989ff07f762a85573a58b0ee2714647",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-66-embedded-04.jpg",
+          "sha256": "9908c9fe763e33297a1caa5f354d292d8be2c40839a4d46e3c7d70b4cbf9e5b9",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-66-embedded-05.jpg",
+          "sha256": "dad786c6c44536e381c11d870d7e2849b9fe3e37173645cf0f2727412a4df48f",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-66-embedded-06.jpg",
+          "sha256": "3295f1a45b4fe5590e86b205313af85484d630ccd8b7b0081673ae2fd1f2fc41",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Boxy pale glazed MTZ cab and small-front/large-rear tyre relationship match the actual tractor photographs.",
+        "Separate wide front black loader bucket and narrow rear digging bucket are attached to cyan articulated arms; paired loader linkages and rear stabilizers preserve the combined loader/backhoe configuration."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Front bucket is lowered and stabilizers deployed relative to source pose; tool types and connection structure remain coherent.",
+        "Mirrors, bucket teeth and fine hydraulic detail are interpreted."
+      ]
+    },
+    {
+      "index": 67,
+      "id": "63c0d96e-d3f4-4cb3-a8ff-2d4114cb9496",
+      "name": "МТЗ-82, фронтальный ковшовый погрузчик",
+      "filename": "OMA_COMPANION_67_MTZ_82_front_bucket_loader_63c0d96e.webp",
+      "sha256": "e48fd477ad97a69a4a9a736312a541c8b397cdd8ca5fa7fe7ce75d3849c638f0",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_67_MTZ_82_front_bucket_loader_63c0d96e.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-67-embedded-01.jpg",
+          "sha256": "bb3172408a17eb8ad6a2e784bbaf0810734ed9a68ee18539c6cae15a42df4e47",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-67-embedded-03.jpg",
+          "sha256": "0185bf39ba55ee4764145ac32e5a7fa53a0618ca17db79638e17f90014bed6c8",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-67-embedded-04.jpg",
+          "sha256": "9705bbe75ddd97cd4565ea8892d4834bb00966d72c35a2bc0393900e1a303554",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-67-embedded-05.jpg",
+          "sha256": "2a34a22e75574b84067c62b09e8850194ac348cedc9e8618b5603b131317c18b",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-67-embedded-06.jpg",
+          "sha256": "7bd208238ceae506173bb3d39772e9b74027b93ac984a7c222deb385b13ebd94",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Old boxy pale cab with lower triangular glazing, cyan tractor body and small-front/large-rear wheels match the supplied front/rear photos.",
+        "Twin black loader arms carry a broad pale bucket; bare cyan rear hitch remains visible with no added rear excavation tool."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Bucket and loader are posed slightly lower; fine hydraulic, wheel and grille detail are naturalistic reconstructions."
+      ]
+    },
+    {
+      "index": 68,
+      "id": "705b0e23-bb07-41a6-a848-a7386b514010",
+      "name": "МТЗ-82, фронтальный погрузчик с задним пневмомолотом",
+      "filename": "OMA_COMPANION_68_MTZ_82_front_loader_with_rear_pneumatic_breaker_705b0e23.webp",
+      "sha256": "9903b35d1e4184aa686015c52277fde64ff7f6255c7dc444924832ea6d1d6467",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_68_MTZ_82_front_loader_with_rear_pneumatic_breaker_705b0e23.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-68-embedded-01.jpg",
+          "sha256": "72f9e037e6838e427552e7722f8778cb7923daed3bf827f8f18af051a96fb4e3",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-68-embedded-03.jpg",
+          "sha256": "fb4080ab64284cb5bc03cde0a46790f19387fad1de1f5ef34ffc6e0c427cc55b",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-68-embedded-04.jpg",
+          "sha256": "9002b597a8b39754c4277a4b8075096dbf3bd39aaae74d2ac8b00dbc716bbfe9",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-68-embedded-05.jpg",
+          "sha256": "7231a5564ae596e5d901c51bd222b83beb043c803636caea3f6ec6ca334e7d95",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-68-embedded-06.jpg",
+          "sha256": "c5c1e9e9ef0be0faa9544124b42df3b96c5ff2c8ba0d38bdff563c066ecb67d9",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Old white boxy glazed cab, red body/loader arms and small-front/large-rear tyre relationship match all source views.",
+        "Wide black front bucket and separate pointed black rear pneumatic hammer remain distinct; rear red boom, pale rods and stabilizer support preserve the photographed combined equipment."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Rear boom and loader poses differ from some photos, within the movement demonstrated by the source gallery.",
+        "Fine mechanisms and tyre details are interpreted."
+      ]
+    },
+    {
+      "index": 69,
+      "id": "db6b967e-5ba1-4944-8a31-d83a5fcc89c0",
+      "name": "МТЗ-82, фронтальный погрузчик с крюком",
+      "filename": "OMA_COMPANION_69_MTZ_82_front_loader_with_lifting_hook_db6b967e.webp",
+      "sha256": "2c7f716f0dbee70a7348ed85befffc959a216315ed28e27cb6a4921617f3ee37",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_69_MTZ_82_front_loader_with_lifting_hook_db6b967e.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-69-embedded-01.jpg",
+          "sha256": "49cb3c704dc5eb80a3dfae50b42fe3d05c66bd1b88738bd295919cf380f9bf45",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-69-embedded-03.jpg",
+          "sha256": "3ffa5c0fd8b1d440d17856638475627dc283f7521f2fc8020e706e5c11ac0822",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-69-embedded-04.jpg",
+          "sha256": "31711f692f0c8037f144115a6c3f612d7689ba245f1614c9b940e6b54da265f5",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Vintage MTZ boxy pale cab and blue-green hood retain the photographed tractor identity and wheel proportions.",
+        "Paired black loader arms terminate in the extended forward jib and single pale open hook; no bucket or rear excavator is substituted."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Rear hitch is partly hidden by this front view; source rear photograph was inspected and shows a bare hitch.",
+        "Fine linkage pins, tyres and hook shape are naturalistic reconstructions."
+      ]
+    },
+    {
+      "index": 70,
+      "id": "8bebedb4-3eb7-4aca-817e-a29abf689fd1",
+      "name": "МТЗ-82, экскаватор с передним отвалом",
+      "filename": "OMA_COMPANION_70_MTZ_82_backhoe_with_front_blade_8bebedb4.webp",
+      "sha256": "33b7580038252a7265739a352906c0a3eb556a4c870fa3bdf4f2dad5389508c5",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_70_MTZ_82_backhoe_with_front_blade_8bebedb4.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-70-embedded-01.jpg",
+          "sha256": "f5cde00f735bc200c5fead0e2cc04eb9bc8b185f5cf00b7d398848ed3256cfd4",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-70-embedded-03.jpg",
+          "sha256": "409e5368aab3875b1ca7d00d908b72cae3203c4090d5b1e837e95fa760969e3b",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-70-embedded-04.jpg",
+          "sha256": "bd0fdbdd3d48616e37ea096bf9cf32efc1fc65244016434dd97c157ff07d34c0",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-70-embedded-05.jpg",
+          "sha256": "cd4478a9f7d9d984d15dd075185b88744ebd14ffc1440b4b5832efc8b2254b2d",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-70-embedded-06.jpg",
+          "sha256": "fed98ed0d9c4334df9630493057e686de62b03cd9812639b0b0f10b6aa89c3a4",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Orange old boxy MTZ cab/hood, small front tyres and large rear tyres match source base vehicle.",
+        "Separate grey front dozer blade, black counterweight and rear articulated black boom terminating in a grey digging bucket match the actual attachment types; raised stabilizer remains behind."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Rear boom and bucket joint angles differ within an articulated pose; no breaker was substituted.",
+        "Fine cab fittings, hydraulic cylinders and bucket detail are interpreted."
+      ]
+    },
+    {
+      "index": 71,
+      "id": "384b6843-6cb5-4676-8dd2-f00a01333013",
+      "name": "Одноосный прицеп-цистерна, жёлтый",
+      "filename": "OMA_COMPANION_71_Single_axle_tank_trailer_yellow_384b6843.webp",
+      "sha256": "1062acbad05e0afbbc89271e27e6028e27dc7669c1968c6ad69758cc5d9ddb0c",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_71_Single_axle_tank_trailer_yellow_384b6843.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-71-embedded-01.jpg",
+          "sha256": "ddeab21d6b858675d95cfe99bf9a922293b3e506a8d6c4f720847c9b0a042c79",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-71-embedded-03.jpg",
+          "sha256": "c8fceb2f157e30bd0242574210fd19d322c1d8791db63347f568dc2062075fba",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-71-embedded-04.jpg",
+          "sha256": "81d0dcb48d0a04f4e33efeb764e57509968797243d0597f15d01836df8cc03fd",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Short cylindrical single-axle tank lies along the drawbar axis with two end rings and one top filler neck, matching both actual views.",
+        "Long open triangular drawbar terminates in a towing eye; black flat wheel platforms and angular rear pump cover retain the reference trailer architecture."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Filler neck and lid are larger/more prominent than source; single-neck arrangement is unchanged.",
+        "Wheel perforations and fine chassis details are naturalistic reconstructions; complete hitch and tank are visible."
+      ]
+    },
+    {
+      "index": 72,
+      "id": "e8673d50-6053-48a1-837d-d7b90dc79c12",
+      "name": "Одноосный прицеп-цистерна, красный",
+      "filename": "OMA_COMPANION_72_Single_axle_tank_trailer_red_e8673d50.webp",
+      "sha256": "de8f5eb8e52b34c5bee9a1a51184e0ed46292674f2b1af8f2fe6803e3f5ace76",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_72_Single_axle_tank_trailer_red_e8673d50.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-72-embedded-01.jpg",
+          "sha256": "fa25a1a80bbaf950bdad010e64cb55cd7b0349af78d384e2d57cbb468032bf6a",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-72-embedded-03.jpg",
+          "sha256": "759888e71e25993539f50a7d71597b12877e04e51ba4065bac192bc1830da838",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-72-embedded-04.jpg",
+          "sha256": "253fd1790979bb129541f0f83a58e89c37ba057a91da1d39af9b516622894bb8",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Single-axle short cylindrical tank has one raised filler neck, two ring seams and plain end caps matching the actual trailer photos.",
+        "Black open triangular drawbar with towing eye, flat fender platforms, rear angular pump cover, front parking leg and rear support preserve the photographed construction."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Plain tank correctly has no fire stripe or invented labels.",
+        "Wheel holes, neck size and fine support mechanics are interpreted."
+      ]
+    },
+    {
+      "index": 73,
+      "id": "7ee1dac4-e1de-4174-b588-5ce4760680b7",
+      "name": "Одноосный прицеп-цистерна, пожарное исполнение",
+      "filename": "OMA_COMPANION_73_Single_axle_tank_trailer_fire_service_execution_7ee1dac4.webp",
+      "sha256": "d620299d7f19940644f7e20c4850bf7f0d93b0279c04ef2bc48a0032c2ec216f",
+      "actualWebP_FULL": true,
+      "actual_path": "TASK/archive/webp/OMA_COMPANION_73_Single_axle_tank_trailer_fire_service_execution_7ee1dac4.webp",
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/COM-73-embedded-01.jpg",
+          "sha256": "595832f9cb598256ddb2c0f9249557c038cd13f555ba37f1d174866bbc0dfe5e",
+          "FULL": true,
+          "role": "primary actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-73-embedded-03.jpg",
+          "sha256": "1afa87c2ce9dd7cba569b396f60fef167f5e6ce26da6b4410920e0defedeee86",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        },
+        {
+          "path": "TASK/embedded-review/COM-73-embedded-04.jpg",
+          "sha256": "e005e41482c4baa8dad1f9e5d4e1b24c6981066f58c736f95241773d7265aa59",
+          "FULL": true,
+          "role": "additional actual source photograph"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Short single-axle tank with one top filler neck, black flat fender platforms and angular rear pump cover matches both photographed sides.",
+        "White horizontal fire-service stripe remains on the cylindrical side and stops before the plain red end plate; open triangular tow frame, towing eye and front/rear supports remain present."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Wheel perforations and filler lid/neck prominence differ slightly; full chassis architecture and fire variant distinction are retained."
+      ]
+    }
+  ],
+  "source_pixels_copied": false,
+  "source_byte_hashes_rechecked_offline": true
+}

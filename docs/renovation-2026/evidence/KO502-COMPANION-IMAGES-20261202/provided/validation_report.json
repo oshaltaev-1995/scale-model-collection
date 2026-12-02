@@ -1,0 +1,1778 @@
+{
+  "validated_utc": "2026-12-02T04:59:53.915024+00:00",
+  "complete": true,
+  "expected": {
+    "cards": 73,
+    "hold": 1,
+    "webp": 72,
+    "generated": 71,
+    "preserved": 1
+  },
+  "counts": {
+    "cards": 73,
+    "generated": 71,
+    "preserved": 1,
+    "hold": 1,
+    "webp": 72
+  },
+  "errors": [],
+  "warnings": [
+    "03_179da9f4: Natural framing width 64.58% is below 65%; independent review notes must retain this limitation.",
+    "23_1be6522d: Natural framing width 64.58% is below 65%; independent review notes must retain this limitation.",
+    "40_f88c6e90: Natural framing width 64.58% is below 65%; independent review notes must retain this limitation.",
+    "63_0aa423bd: Natural framing width 64.58% is below 65%; independent review notes must retain this limitation.",
+    "64_13877781: Natural framing width 64.06% is below 65%; independent review notes must retain this limitation.",
+    "71_384b6843: Natural framing width 63.54% is below 65%; independent review notes must retain this limitation."
+  ],
+  "items": [
+    {
+      "key": "01_940304db",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "1e48250c92028e991f4b44f7a59bd832997f1dd1cd1ec1d1c44bf22e7ed494c5",
+      "pixel_identical_to_png": true,
+      "width_pct": 67.71,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "02_06c3ddf5",
+      "status": "preserved",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "72c44422d991b37b8588ead125486c10d7c3a7da90bb6182df7d4bee7b3e83ad",
+      "byte_identical_to_published": true,
+      "existing_kept_verified": true,
+      "native_png_proof": "Not available for historical published asset; not claimed."
+    },
+    {
+      "key": "03_179da9f4",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Natural framing width 64.58% is below 65%; independent review notes must retain this limitation."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "4257e4a5892e3124ec376510e440801a7f6f72046edb7a66e6ddb6d56e75493d",
+      "pixel_identical_to_png": true,
+      "width_pct": 64.58,
+      "independent_review": "accepted",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "04_74263c04",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "5b7a4b81514d729c23ef3c9d0425cc26e8c44d52d266f157cfd823e85e4d6a50",
+      "pixel_identical_to_png": true,
+      "width_pct": 72.4,
+      "independent_review": "accepted",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "05_6a3785d3",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "32b44ca90c10a5c49c53ba19d6fdec05abbdbb593b9caf6bc302d8eccfaa7a21",
+      "pixel_identical_to_png": true,
+      "width_pct": 69.27,
+      "independent_review": "accepted",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "06_f0c4b3af",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "f33848abca21dcf6a25b6600854b24db65681414a97a1d1c89e82512d73f06fe",
+      "pixel_identical_to_png": true,
+      "width_pct": 67.71,
+      "independent_review": "accepted",
+      "actual_photo_input_count": 1,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 1
+        }
+      ]
+    },
+    {
+      "key": "07_86996e2d",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "34e75032d32ad1bb13b258aaa658339aa4bfcd6aab0bd2635e43f20146ebd5a6",
+      "pixel_identical_to_png": true,
+      "width_pct": 70.83,
+      "independent_review": "accepted",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "08_e6112829",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "e732cf36431ab9ff7e93bcbad6686d3d6dce5b4b4e61e0685258851503ffcdf8",
+      "pixel_identical_to_png": true,
+      "width_pct": 65.62,
+      "independent_review": "accepted",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "09_1085349b",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "613287ab7b7e12793ed27ccb9682507f91313b40878d091c32a847fbbdb6ac64",
+      "pixel_identical_to_png": true,
+      "width_pct": 67.71,
+      "independent_review": "accepted",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "10_8147c9e0",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "9b6388b0a9cb9c479c5f63fde56e3caf957d492d19b3126c3632ef698f490159",
+      "pixel_identical_to_png": true,
+      "width_pct": 68.23,
+      "independent_review": "accepted",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "11_280de7d8",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "24e3ceb3ae7648ebe67c906aeb0597ad1475e7575befaa652c492e93e9ee7645",
+      "pixel_identical_to_png": true,
+      "width_pct": 68.23,
+      "independent_review": "accepted",
+      "actual_photo_input_count": 1,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 1
+        }
+      ]
+    },
+    {
+      "key": "12_0be13af5",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "4d167d40cfee3581910ff6782185720161810e2f6b5ad91ad8dce0353a6ddcb1",
+      "pixel_identical_to_png": true,
+      "width_pct": 67.71,
+      "independent_review": "accepted",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "13_6d272f11",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "c7b8dfe3a211945cea34ea985a8e97e3666476a54fc78e251455e24662e95f33",
+      "pixel_identical_to_png": true,
+      "width_pct": 65.1,
+      "independent_review": "accepted",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "14_6c3202c9",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "461f5ce9c90c5b34787eb102ac0bd3295bb03e2e606feb0528e0fd57c6ef32b0",
+      "pixel_identical_to_png": true,
+      "width_pct": 68.23,
+      "independent_review": "accepted",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "15_5ee47a7c",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "c791667f82cbe5397f1ebb0ef19aa0082d93d1a3da53341df4ca6c116b40d7d1",
+      "pixel_identical_to_png": true,
+      "width_pct": 68.23,
+      "independent_review": "accepted",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "16_1501a4b3",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "99d6b0336b7233a3b69e46861953d24c6399bb998510ed8ef3ce8dd9e09a8808",
+      "pixel_identical_to_png": true,
+      "width_pct": 66.67,
+      "independent_review": "accepted",
+      "actual_photo_input_count": 1,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 1
+        }
+      ]
+    },
+    {
+      "key": "17_c81834bf",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "1eb8c1e5dadfcab7612b994a9c030591f8868bfa1b6307530783bddb2580279d",
+      "pixel_identical_to_png": true,
+      "width_pct": 68.75,
+      "independent_review": "accepted",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "18_74fd790c",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "78ae592d037ef95cd77eaab7801ac323bca03c6f6904274253183dae8be0f95f",
+      "pixel_identical_to_png": true,
+      "width_pct": 69.79,
+      "independent_review": "accepted",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "19_653e58df",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "a1ee37e58394ec8117feb99a36deb2afb0385dbfe40f2721900f2a9384282b74",
+      "pixel_identical_to_png": true,
+      "width_pct": 70.31,
+      "independent_review": "accepted",
+      "actual_photo_input_count": 1,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 1
+        }
+      ]
+    },
+    {
+      "key": "20_5602e984",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "5889dc49d3bf4c813aa19f074a8821bea74dc43d590fde9df2b0e5e0685f7f92",
+      "pixel_identical_to_png": true,
+      "width_pct": 65.62,
+      "independent_review": "accepted",
+      "actual_photo_input_count": 1,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 1
+        }
+      ]
+    },
+    {
+      "key": "21_333bfec8",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "3f72b5c71c86f2aeb6c7dc9dd82e50133aeca7bc3da7c382fbea0a043b2a589a",
+      "pixel_identical_to_png": true,
+      "width_pct": 66.15,
+      "independent_review": "accepted",
+      "actual_photo_input_count": 1,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 1
+        }
+      ]
+    },
+    {
+      "key": "22_a936420c",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "dd81df79c87c2498946528da5dbdbfd74e308b8c7e410d3f3d0c010dab50a4a1",
+      "pixel_identical_to_png": true,
+      "width_pct": 69.79,
+      "independent_review": "accepted",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "23_1be6522d",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Natural framing width 64.58% is below 65%; independent review notes must retain this limitation."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "e3a1f2672bfadd456e2b9427966dd3c28ca676fdad13c4b24b30ae4e66acde52",
+      "pixel_identical_to_png": true,
+      "width_pct": 64.58,
+      "independent_review": "accepted",
+      "actual_photo_input_count": 1,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 1
+        }
+      ]
+    },
+    {
+      "key": "24_0bb7c1ff",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "ad6fce40757e92eed94218d42b7d53767c2b78a16bc89bd4644c5c05307ed17f",
+      "pixel_identical_to_png": true,
+      "width_pct": 68.75,
+      "independent_review": "accepted",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "25_07b6a12c",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "60809f364a1f425b6b44f4ea819d9f6cccf0eebc788f705face0e6ee88146347",
+      "pixel_identical_to_png": true,
+      "width_pct": 66.67,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "26_fa255b18",
+      "status": "replacement",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "492ad6d16a8e90dab4c3aa2be0f8fa9051979a994b150884537ba8eeec2bc80f",
+      "pixel_identical_to_png": true,
+      "width_pct": 72.92,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "27_e37339c5",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "08f5f6c18294a4b396294f0d6a20c0e42acdb5ed390171af2458dc87243c43ee",
+      "pixel_identical_to_png": true,
+      "width_pct": 66.15,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "28_7ffb8a52",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "b2d460f6d152fbd0c13effcccd93c0ce6fa0db68373ffa50940d957ad8695260",
+      "pixel_identical_to_png": true,
+      "width_pct": 65.1,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 1,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 1
+        }
+      ]
+    },
+    {
+      "key": "29_f936b048",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "67f50dfaed0de4432efd76e2723739eb1744d90979ccf20cea778fd15d1e783e",
+      "pixel_identical_to_png": true,
+      "width_pct": 68.23,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "30_fe15acfd",
+      "status": "replacement",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "7adc12b052bb7c0e92acc09395cbb87abd459a87a0964b20782f5192135987ab",
+      "pixel_identical_to_png": true,
+      "width_pct": 67.19,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "31_71a0d798",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "e0c96799f7596701e71fc6c85aa8b11045e1c663862480e1e30689f31cb78010",
+      "pixel_identical_to_png": true,
+      "width_pct": 70.83,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "32_a3a27e6c",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "205cfcfc59943e7e36230890505abb0ab15193f6329d132627ceae2cda6de79b",
+      "pixel_identical_to_png": true,
+      "width_pct": 70.83,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "33_46e4f943",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "77d6c466e787d5d783410a715c3bb59eb7473ad55f338906fc5eb026b3e875e1",
+      "pixel_identical_to_png": true,
+      "width_pct": 68.75,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "34_9242efa9",
+      "status": "replacement",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "603d8d855fb2621313be7cac5bc51a28e6c96b8b60bec26dfccb3bb096188a2e",
+      "pixel_identical_to_png": true,
+      "width_pct": 67.71,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "35_4bf607b6",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "a15ea775c6dbfbcfd0aa543a2f8a77b0dda2bfe81f415f5914ae908cfe77e3a6",
+      "pixel_identical_to_png": true,
+      "width_pct": 69.79,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "36_286f5007",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "96ff77f46889f947d078b7a6bad4e7740044d6eeec2c6f68b88174bf6e449ffd",
+      "pixel_identical_to_png": true,
+      "width_pct": 66.15,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "37_032b7f17",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "dcb5b5cd24b3c420c31840f10ac368b04951a42b569a6c2cf993a63b38125885",
+      "pixel_identical_to_png": true,
+      "width_pct": 69.79,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 1,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 1
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 1
+        }
+      ]
+    },
+    {
+      "key": "38_cdaa6fd1",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "616757731457927db64c69e903dafc9e851a7be5888d2d41db6820db3eb44ded",
+      "pixel_identical_to_png": true,
+      "width_pct": 68.23,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "39_7908cbaa",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "9745a5e9feb4a13551d12abc09be27138545e14ae1c54f5ee9219ff5266f21c7",
+      "pixel_identical_to_png": true,
+      "width_pct": 72.4,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "40_f88c6e90",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Natural framing width 64.58% is below 65%; independent review notes must retain this limitation."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "afd63e6c8b72e481673f41ac5bcd6bfcaffd4b63e41d4bb5fb55a29043596f6c",
+      "pixel_identical_to_png": true,
+      "width_pct": 64.58,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 4
+        },
+        {
+          "attempt": "r3",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "41_b8e78141",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "e5f16a34966a1c290e184b64ff5655db0b03252b2d61781359471d70fd5d1c0b",
+      "pixel_identical_to_png": true,
+      "width_pct": 67.19,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 4,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 4
+        }
+      ]
+    },
+    {
+      "key": "42_40285c17",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "7cab1c219db0fc9429f6bd592297a1018c3ce29005d13cdb1242ea5b207d7c49",
+      "pixel_identical_to_png": true,
+      "width_pct": 70.31,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "43_36858990",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "e29b980c3dba8611969260f8cd7faa7a1228dce8af4230eff50391614fa23161",
+      "pixel_identical_to_png": true,
+      "width_pct": 68.75,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "44_386851f1",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "dedd22ee9f91dbe6a7cff3b2bb44b894b59ac77410fd2b84e00f50455bd62b2d",
+      "pixel_identical_to_png": true,
+      "width_pct": 67.19,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "45_b94a0259",
+      "status": "replacement",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "74953cecbc49ce44247af174e4d97404d294641659ec851ebb8fbbe0afa6f628",
+      "pixel_identical_to_png": true,
+      "width_pct": 70.31,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "46_b5e288ff",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "a8d25eaa048640c1f34482b970c2b2c18431991d99707a8aa070ae4a5195611e",
+      "pixel_identical_to_png": true,
+      "width_pct": 67.19,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "47_e17492b7",
+      "status": "replacement",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "048f76e446a31a45f2b1baf4260d8918ec3f2196499369acdb98a5071f835d35",
+      "pixel_identical_to_png": true,
+      "width_pct": 67.19,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "48_fe1d4a6c",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "34227c160059891d85f1488bd18930a2c8ed1db133e833656b6d4d8c02135d60",
+      "pixel_identical_to_png": true,
+      "width_pct": 68.23,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "49_f97d07e3",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "80116bcfdca7b8e1732de649f9e18c7a3a7c7a0ce697251812427e6dc73f6caf",
+      "pixel_identical_to_png": true,
+      "width_pct": 71.88,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 4,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 4
+        }
+      ]
+    },
+    {
+      "key": "50_5d804908",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "3b546e5dbb88bfa385c4e8566403bd17cd111eeba4a43fbfcca7c37a9cbe1971",
+      "pixel_identical_to_png": true,
+      "width_pct": 71.88,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "51_01dc806a",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "2b5e6e7cf4cc7c80aaceb509c4aa58a7b8cc520f390b47476763139c387fa414",
+      "pixel_identical_to_png": true,
+      "width_pct": 68.23,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "52_e11d56ee",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "3b2948b47973c98f0b7245763be0e5086f2b9ec4f3f738676354cfd0d9c3720c",
+      "pixel_identical_to_png": true,
+      "width_pct": 67.19,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "53_b0198d65",
+      "status": "hold",
+      "errors": [],
+      "warnings": [],
+      "delivery_file_expected": false
+    },
+    {
+      "key": "54_c2b7676c",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "0052873a8026a7b2fc84f53d91c6c7906ba99ff06777aafacb9fa2aa5677af59",
+      "pixel_identical_to_png": true,
+      "width_pct": 73.44,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "55_6be9312a",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "0726f036518ef9bdb6843b53e41cf5b0bae45cb12fe32c4941c1c9b2c24f9e6e",
+      "pixel_identical_to_png": true,
+      "width_pct": 69.79,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "56_30167fb2",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "5eac90950ee87ec86e14ed85f5eb7a111c384ab039d1a2e613d435c27c9e6489",
+      "pixel_identical_to_png": true,
+      "width_pct": 67.19,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "57_154730fe",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "7abfe1fe4f5e5fde01dc8baa7aca48d6e2c9da9c0cbbf98b61018c569819b049",
+      "pixel_identical_to_png": true,
+      "width_pct": 68.23,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "58_7a51a820",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "586103868e9549b661d6394218249c765e9295fa684f74dd3309f06ed0e754a5",
+      "pixel_identical_to_png": true,
+      "width_pct": 70.83,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "59_8c489007",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "39015711ff531f384fd0468b8e8485e9140de8549cd43f4c7a80b018adc556c6",
+      "pixel_identical_to_png": true,
+      "width_pct": 70.31,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "60_f36b1d62",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "04f77b5c50938ac4bfa51a023a91660de38d0d886f531b5605d483bada8176f0",
+      "pixel_identical_to_png": true,
+      "width_pct": 70.83,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "61_59f8e39e",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "e7e3718f18347bf7e519625785add39d6ece05c8191dd629d143f0afeb62ccfd",
+      "pixel_identical_to_png": true,
+      "width_pct": 71.88,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "62_a508b61b",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "5da142eac8273083dda4d8be55712a2507db14194f9f75700c4b4543cf5665e4",
+      "pixel_identical_to_png": true,
+      "width_pct": 72.4,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "63_0aa423bd",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Natural framing width 64.58% is below 65%; independent review notes must retain this limitation."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "0a69288dd3bf54ce731fb85f062a74798a4eb1a2442f7ed5ef61bdebec131cea",
+      "pixel_identical_to_png": true,
+      "width_pct": 64.58,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r3",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "64_13877781",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Natural framing width 64.06% is below 65%; independent review notes must retain this limitation."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "17c877574144602fc594540787e72a8d9459dc9710bde1deb5cb6864a2d23c2a",
+      "pixel_identical_to_png": true,
+      "width_pct": 64.06,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "65_507c5f31",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "c820a4e6b487cd296e91a254a613d223d2851e4275c52ad28563e6ddb3b4310e",
+      "pixel_identical_to_png": true,
+      "width_pct": 71.35,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "66_ac9b3ea4",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "3b4def568db57a174d08a43fb45f3999d4b6aecf6ab25fac9c45473db2c34cbf",
+      "pixel_identical_to_png": true,
+      "width_pct": 70.31,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "67_63c0d96e",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "e48fd477ad97a69a4a9a736312a541c8b397cdd8ca5fa7fe7ce75d3849c638f0",
+      "pixel_identical_to_png": true,
+      "width_pct": 70.31,
+      "independent_review": "ACCEPT",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "68_705b0e23",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "9903b35d1e4184aa686015c52277fde64ff7f6255c7dc444924832ea6d1d6467",
+      "pixel_identical_to_png": true,
+      "width_pct": 68.23,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "69_db6b967e",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "2c7f716f0dbee70a7348ed85befffc959a216315ed28e27cb6a4921617f3ee37",
+      "pixel_identical_to_png": true,
+      "width_pct": 67.19,
+      "independent_review": "ACCEPT",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "70_8bebedb4",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "33b7580038252a7265739a352906c0a3eb556a4c870fa3bdf4f2dad5389508c5",
+      "pixel_identical_to_png": true,
+      "width_pct": 65.62,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "71_384b6843",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Natural framing width 63.54% is below 65%; independent review notes must retain this limitation."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "1062acbad05e0afbbc89271e27e6028e27dc7669c1968c6ad69758cc5d9ddb0c",
+      "pixel_identical_to_png": true,
+      "width_pct": 63.54,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "72_e8673d50",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "de8f5eb8e52b34c5bee9a1a51184e0ed46292674f2b1af8f2fe6803e3f5ace76",
+      "pixel_identical_to_png": true,
+      "width_pct": 67.71,
+      "independent_review": "ACCEPT",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "73_7ee1dac4",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "sha256": "d620299d7f19940644f7e20c4850bf7f0d93b0279c04ef2bc48a0032c2ec216f",
+      "pixel_identical_to_png": true,
+      "width_pct": 65.1,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    }
+  ],
+  "pixel_comparison": "Exact equality of all decoded RGBA bytes, not alpha-only bounding boxes."
+}

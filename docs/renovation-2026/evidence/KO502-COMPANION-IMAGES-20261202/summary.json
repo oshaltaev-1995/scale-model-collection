@@ -1,0 +1,159 @@
+{
+  "schema": "KO502_COMPANION_FINAL_SCOPE_SUMMARY_V1",
+  "scope": {
+    "items_per_locale": 4045,
+    "before_primaries_per_locale": 1985,
+    "new_primaries_per_locale": 67,
+    "after_primaries_per_locale": 2052,
+    "Companion": {
+      "cards": 73,
+      "newly_filled": 65,
+      "replaced_existing": 5,
+      "preserved_existing": 1,
+      "held": 2,
+      "filled_final": 71,
+      "replacement_indices": [
+        26,
+        30,
+        34,
+        45,
+        47
+      ],
+      "preserved_indices": [
+        2
+      ],
+      "held_indices": [
+        10,
+        53
+      ]
+    },
+    "KO502_newly_filled": 1,
+    "SSM1338_additional_newly_filled": 1,
+    "selected_native_assets": 71,
+    "selected_external_Companion_WebPs": 70,
+    "actual_Owner_UI_media_targets": 72,
+    "current_actual_KO502_generation_calls": 2
+  },
+  "frozen_contract": {
+    "expected_assets": 71,
+    "expected_media": 72,
+    "expected_companion_filled": 71,
+    "baseline_primary_count": 1985,
+    "expected_primary_count": 2052,
+    "additional_target_ids": [
+      "abf02b6b-29f0-46a0-b9fd-a6502fc9cb5a"
+    ]
+  },
+  "provenance": {
+    "Companion_PRO_91_attempts_external_claim": true,
+    "Companion_PRO_91_attempts_independently_verified": false,
+    "Companion_original_generator_PNGs_available": false,
+    "Companion_original_generation_receipts_available": false,
+    "KO502_actual_current_calls": 2
+  },
+  "HOLD10": {
+    "index": 10,
+    "id": "8147c9e0-526c-4d40-a2bc-329d9796ae28",
+    "name": "ГАЗ-3307, бортовой грузовик с высокими надставными бортами",
+    "filename": "OMA_COMPANION_10_GAZ_3307_flatbed_truck_with_high_side_extensions_8147c9e0.webp",
+    "sha256": "9b6388b0a9cb9c479c5f63fde56e3caf957d492d19b3126c3632ef698f490159",
+    "actualWebP_FULL": true,
+    "actual_path": "TASK/archive/webp/OMA_COMPANION_10_GAZ_3307_flatbed_truck_with_high_side_extensions_8147c9e0.webp",
+    "source_photosFULL": [
+      {
+        "path": "TASK/embedded-review/COM-10-embedded-01.jpg",
+        "sha256": "093ccfb064f564f5508fa09217cfa95067a2f54ee9a702b35424bf3f9160da00",
+        "FULL": true,
+        "role": "primary actual source photograph"
+      },
+      {
+        "path": "TASK/embedded-review/COM-10-embedded-03.jpg",
+        "sha256": "6890c94afa4746e1c8009a7a244e7b16ae353e1773cb3731b94ed529f617dca7",
+        "FULL": true,
+        "role": "additional actual source photograph; original_01.jpg · вход выбранной попыткиИсходный файл"
+      },
+      {
+        "path": "TASK/embedded-review/COM-10-embedded-04.jpg",
+        "sha256": "604e12a8d903617ba227d0a9ced8c7391a71d8166656d846d94707fa15b7a20a",
+        "FULL": true,
+        "role": "additional actual source photograph; original_02.jpg · вход выбранной попыткиИсходный файл"
+      },
+      {
+        "path": "TASK/embedded-review/COM-10-embedded-05.jpg",
+        "sha256": "510cb18ed915e3f18d9b5ceaefcd533e9559526b78368705dcc326d9b7632669",
+        "FULL": true,
+        "role": "additional actual source photograph; original_03.jpg · вход выбранной попыткиИсходный файл"
+      },
+      {
+        "path": "TASK/embedded-review/COM-10-embedded-06.jpg",
+        "sha256": "1bf5177ea85b9842e4d511628962ea76620c52ae75399ec4323a2339ed7e07f3",
+        "FULL": true,
+        "role": "additional actual source photograph; original_04.jpg · не использован в выбранной генерации; см. ограниченияИсходный файл"
+      }
+    ],
+    "compatible_base_vehicle": true,
+    "facts": [
+      "Actual WebP and all usable vehicle photographs show the same GAZ-3307 bonnet cab, turquoise cab and grey open load bed with four ribbed side bays.",
+      "Side walls are moderate closed panels without tall slatted add-on extensions; only the headboard rises to cab-roof height."
+    ],
+    "blockers": [
+      "Named execution says high add-on cargo sides, but neither inspected WebP nor the supplied actual photographs establish that execution. HOLD literal high-extension identity until reconciled; the WebP is compatible with the supplied moderate-sided truck."
+    ],
+    "advisories": [
+      "This is catalogue/source identity inconsistency, not an output-versus-photo geometry error."
+    ]
+  },
+  "HOLD53": {
+    "index": 53,
+    "id": "b0198d65-7e79-4ab3-88a1-633e76cbf26e",
+    "name": "КАвЗ-3976, пожарный автобус «Дежурная пожарная часть-02»",
+    "filename": null,
+    "sha256": null,
+    "actualWebP_FULL": false,
+    "actual_path": null,
+    "source_photosFULL": [
+      {
+        "path": "TASK/embedded-review/COM-53-embedded-01.jpg",
+        "sha256": "822671c7ec9563214dad3a566858c9b817392f609b7a43f2c20753f3713d0243",
+        "FULL": true,
+        "role": "primary actual source photograph"
+      },
+      {
+        "path": "TASK/embedded-review/COM-53-embedded-02.jpg",
+        "sha256": "d33102cea3453c2b16e37eb285823b5ad88e6b77723115759b32d66bca97f582",
+        "FULL": true,
+        "role": "additional actual source photograph"
+      },
+      {
+        "path": "TASK/embedded-review/COM-53-embedded-03.jpg",
+        "sha256": "8652755ed05d4d3f50d841c86308069b8356e5464d473a9b14ed08f123d1c3fe",
+        "FULL": true,
+        "role": "additional actual source photograph"
+      },
+      {
+        "path": "TASK/embedded-review/COM-53-embedded-04.jpg",
+        "sha256": "0e3c6f0c8aa0287b2e5cb17d0855bb075b8f3740092ed0fadd343d68522c7cff",
+        "FULL": true,
+        "role": "additional actual source photograph"
+      }
+    ],
+    "compatible_base_vehicle": false,
+    "facts": [
+      "All supplied source photos show a rounded bonnet and broad shared front mask with headlamps inside it, unlike the angular 3976 front.",
+      "The visible red side body is unlettered; no station02 inscription is visible in any supplied photo."
+    ],
+    "blockers": [
+      "HOLD_SOURCE_CONFLICT: source pixels support the older 3270/GAZ-53-style front, not the catalogue 3976 station02 identity; no WebP exists and no station02 image may be inferred."
+    ],
+    "advisories": [
+      "All four source photographs, including images[1] because this row has no result preview, were inspected."
+    ],
+    "nooutput": true,
+    "status": "HOLD_SOURCE_CONFLICT"
+  },
+  "preserved02": {
+    "item_id": "06c3ddf5-f34f-49fa-bdfe-41e36942f074",
+    "decision": "KEEP_EXISTING_PRIMARY"
+  },
+  "manufacturer_completion": "COMPANION_INCOMPLETE_HELD10_AND53"
+}

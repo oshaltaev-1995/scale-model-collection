@@ -1,0 +1,548 @@
+{
+  "schema": "ACTUAL_OWNER_UI_TERMINAL_RECEIPTS_V1",
+  "source": "mcp__cua_repl",
+  "actual_receipt_original_pins": [
+    {
+      "path": "TASK/owner-ui-KO502-actual.json",
+      "sha256": "6dec6edc9b0fee175f308048dcef4f273205877a00129194ce5399d420f7af38"
+    },
+    {
+      "path": "TASK/owner-ui-first8-actual.json",
+      "sha256": "b8ca840e5b50672a29368f3f69c9088c3e211ac6eb85995ecb55cb42ece0b093"
+    },
+    {
+      "path": "TASK/owner-ui-next10-actual.json",
+      "sha256": "12f5dcbf143af989c9b81e7794c1e2bd798c984b8172b3ab1bbacae177053b49"
+    },
+    {
+      "path": "TASK/owner-ui-third10-actual.json",
+      "sha256": "41421d171eeaa8912de95785f3a230ed4a2f7b5d1ce198ded0b6f394eda51b99"
+    },
+    {
+      "path": "TASK/owner-ui-fourth10-actual.json",
+      "sha256": "e5e18961eb326a0f0013c51749155c160501c4c7486fe12696228dae91817665"
+    },
+    {
+      "path": "TASK/owner-ui-fifth10-actual.json",
+      "sha256": "05c3f612edbdb3b70af4d7ab18ccf56cc030cb3aece6ab5f47e3b603dfc72d40"
+    },
+    {
+      "path": "TASK/owner-ui-sixth10-actual.json",
+      "sha256": "af37a9bfe1930b4fce368dbdd0f5509a0c1fbcf58a13fbfb579b2e1519568cd0"
+    },
+    {
+      "path": "TASK/owner-ui-seventh10-actual.json",
+      "sha256": "00fe6b6aa286c6801dc7f83b43529757e277ea144238fddc52af0b35e130d402"
+    },
+    {
+      "path": "TASK/owner-ui-final3-actual.json",
+      "sha256": "a050e2e5aeb123ee796cf2a80d757202b0caeb2e2018a624c08010da1364804c"
+    }
+  ],
+  "rows": [
+    {
+      "item_id": "01dc806a-ee80-4dde-be9d-60b10675d23d",
+      "media_id": "881aa5b9-ceca-5b4a-b23f-b1f0b7270d4c",
+      "original_sha256": "2b5e6e7cf4cc7c80aaceb509c4aa58a7b8cc520f390b47476763139c387fa414",
+      "selection_fingerprint": "11ba576a9f3a98ba72948a8b2c5a2d217bb3d0f9e40dfc7cd545efaf03717f9c",
+      "publication_fingerprint": "a5b3a1dbc4ee100e467f9a80b8f9806d47b39c53a77b7b798be20227a75215e9"
+    },
+    {
+      "item_id": "032b7f17-36a2-4e9c-b9f4-3260c1b9a800",
+      "media_id": "64cc2540-9926-5c41-a006-41e009f34ff3",
+      "original_sha256": "dcb5b5cd24b3c420c31840f10ac368b04951a42b569a6c2cf993a63b38125885",
+      "selection_fingerprint": "2681f72675cbb6fb9232f041dcdd3b5b82141c0f29b94c31b24320037d4ad657",
+      "publication_fingerprint": "11de320f0160b9247fe625fc6d23040897ee7f915027770507e418f92b6dd334"
+    },
+    {
+      "item_id": "07b6a12c-f915-48a5-bea8-ccfae8c7132d",
+      "media_id": "f3597b22-4049-5be3-8acf-9f0c9e191e4d",
+      "original_sha256": "60809f364a1f425b6b44f4ea819d9f6cccf0eebc788f705face0e6ee88146347",
+      "selection_fingerprint": "5ba9f302257ab97f3c7d9553ef9ae0f7c21af538851e33b7ca0da93a8fd24340",
+      "publication_fingerprint": "915e0c0e05e353b9bf93fe7dc088227ef2f7a2ccceb991f6fe07b4d8bcae12ab"
+    },
+    {
+      "item_id": "0aa423bd-cbcf-4b64-a781-dae8527f0b8f",
+      "media_id": "74e56ec7-118f-5d23-a2ec-ba526e6dad1d",
+      "original_sha256": "0a69288dd3bf54ce731fb85f062a74798a4eb1a2442f7ed5ef61bdebec131cea",
+      "selection_fingerprint": "2a270172ba8e7cfffbaddf96264768ea7611aecdb912b36acc315b7accf523a7",
+      "publication_fingerprint": "d683eb6549f7e9f996f257b3f915ccf0c6b684fbe9d53a58def7a560df361374"
+    },
+    {
+      "item_id": "0bb7c1ff-f5c0-4e73-998f-30dab3050217",
+      "media_id": "bb6c4f5f-73de-5558-afde-39ba5a5d8f62",
+      "original_sha256": "ad6fce40757e92eed94218d42b7d53767c2b78a16bc89bd4644c5c05307ed17f",
+      "selection_fingerprint": "2868ffcde591c7afc10eb32e68ade492e3cf12db2d10485882fb5f34594db2fd",
+      "publication_fingerprint": "42b8a9edb600e8c74f2eea0ef2fd4d9b9beb9cd13932041758babbd8246c1793"
+    },
+    {
+      "item_id": "0be13af5-ce5b-479d-a2db-abf2d88ebcce",
+      "media_id": "6521006d-b9e7-5c30-9961-eab2e9453ef2",
+      "original_sha256": "4d167d40cfee3581910ff6782185720161810e2f6b5ad91ad8dce0353a6ddcb1",
+      "selection_fingerprint": "2ae22ba23f8af1783d0e81ed238522f386f8b252e1efa80d08a42c51f708ab13",
+      "publication_fingerprint": "cae64d8eca0bdf02a92e4c51ec4779e6993d6cbba8d806966538bdd69ea889b9"
+    },
+    {
+      "item_id": "1085349b-fb56-4af4-8fcd-3ab42f466d62",
+      "media_id": "f966bd22-715f-52a8-a084-47e4f1a5abd8",
+      "original_sha256": "613287ab7b7e12793ed27ccb9682507f91313b40878d091c32a847fbbdb6ac64",
+      "selection_fingerprint": "00fb759731774449def04665f2603919169b16132aa1f355eca88327df0b024e",
+      "publication_fingerprint": "d908c7cee1eb193f15a40ad88d86be4859d68b1d65a92a1c2cd1d9bbf06303c9"
+    },
+    {
+      "item_id": "13877781-950c-414f-b3a9-7b1730cda794",
+      "media_id": "c5b4c244-3664-5e60-bd2f-31a380b62107",
+      "original_sha256": "17c877574144602fc594540787e72a8d9459dc9710bde1deb5cb6864a2d23c2a",
+      "selection_fingerprint": "61932f17ed9b6d387488a663c1a377c4afcc1752da56907952352b2feccd64e8",
+      "publication_fingerprint": "febe94a7e6985fd347eb82b9bdb4f8b876a273ed2960176bf7659b58f840f235"
+    },
+    {
+      "item_id": "1501a4b3-2ad4-4386-b74d-b5662346ad37",
+      "media_id": "79a0ee4f-0eb8-5175-bf67-1aa0d4c6f55d",
+      "original_sha256": "99d6b0336b7233a3b69e46861953d24c6399bb998510ed8ef3ce8dd9e09a8808",
+      "selection_fingerprint": "2e8ce69b3e6996acfdb5d7f837018dab943cf8119a51507fe26df4605ffab35d",
+      "publication_fingerprint": "f68b27a50e775a4e0bbdced4e2939fa8887cc025f7d5b4ffa4e440f68281008d"
+    },
+    {
+      "item_id": "154730fe-42ab-45b5-a5df-9aff36274452",
+      "media_id": "33afb393-958c-5c7b-a148-22ded488ddc7",
+      "original_sha256": "7abfe1fe4f5e5fde01dc8baa7aca48d6e2c9da9c0cbbf98b61018c569819b049",
+      "selection_fingerprint": "6ece5b26ce70b3226bdec20460149fff8dec709b9b14c0fb31effbeb51f16fd3",
+      "publication_fingerprint": "38bfcb2d8ad0fcc730b581bd8b41aab139ea56cfa20f6fdee4529e612ff35c36"
+    },
+    {
+      "item_id": "179da9f4-8cf7-4274-8539-07d0a26cd2ef",
+      "media_id": "29c3070d-d036-51d5-b2ff-90ba597f324f",
+      "original_sha256": "4257e4a5892e3124ec376510e440801a7f6f72046edb7a66e6ddb6d56e75493d",
+      "selection_fingerprint": "4af960411b9bbaa4e5e79e72c5f9216f8af911709f53e278ccf244d5f138a163",
+      "publication_fingerprint": "1c4d5208c6ca509c6dab01dd1b2d8f3c82eef95a8c9bfa656743ee0126bfe064"
+    },
+    {
+      "item_id": "1be6522d-89f6-49e0-ad9a-4e4c04a0c060",
+      "media_id": "0b8364f4-ba38-5d3d-9141-d5fede44fd0d",
+      "original_sha256": "e3a1f2672bfadd456e2b9427966dd3c28ca676fdad13c4b24b30ae4e66acde52",
+      "selection_fingerprint": "e2e37261885cd9e30ee9832cdb2cf924bef3a0324f211dd0dc95dd621e07a17c",
+      "publication_fingerprint": "e596d5af2351519dc69ff841f9186c8a3529e4754dd1a9d74c9c49f6bcafa852"
+    },
+    {
+      "item_id": "280de7d8-9c3f-43a4-9b72-b952a1bfe132",
+      "media_id": "925cacab-9fe9-5136-9383-01f3e7ed735b",
+      "original_sha256": "24e3ceb3ae7648ebe67c906aeb0597ad1475e7575befaa652c492e93e9ee7645",
+      "selection_fingerprint": "eb76812e15eef384a9b176551e18c55ba0410ec914d725eb88bd1f9f6d0b7744",
+      "publication_fingerprint": "13a1f96c368687113d285b0a802ff533f8e7825461e8973dbbcac76071eb0cbd"
+    },
+    {
+      "item_id": "286f5007-fd6b-42fc-8a11-f410496991e5",
+      "media_id": "41a29479-090e-57a6-84b3-219946af7ab3",
+      "original_sha256": "96ff77f46889f947d078b7a6bad4e7740044d6eeec2c6f68b88174bf6e449ffd",
+      "selection_fingerprint": "603c8f3914423dfd7d6e74243e485c9cc14c913c65b61bac0327f1ee224a8f34",
+      "publication_fingerprint": "cd844b1186adffd19a4bc5458ccb23c24e4e80a8612176e0490ce55c9aa744c5"
+    },
+    {
+      "item_id": "30167fb2-6dce-475b-a6a9-b10438fde951",
+      "media_id": "ce71e96f-7c3f-5350-8e4f-bafaafaee86c",
+      "original_sha256": "5eac90950ee87ec86e14ed85f5eb7a111c384ab039d1a2e613d435c27c9e6489",
+      "selection_fingerprint": "c58665e0249860ed3f76568c4e66f8f50bcdbb6909e6fa1f8a2ffe5d106b9397",
+      "publication_fingerprint": "acda0881bcbeaccafecb554e771e3a10618a8be370193cc62e0371dff1f37599"
+    },
+    {
+      "item_id": "333bfec8-3c39-4eb9-b90f-e8b083f41614",
+      "media_id": "9ebb7d2d-b628-5e8b-b94b-252393c737ef",
+      "original_sha256": "3f72b5c71c86f2aeb6c7dc9dd82e50133aeca7bc3da7c382fbea0a043b2a589a",
+      "selection_fingerprint": "b676f6e9429c99e7fa25dd8655667be07cc3599ec76907aed18a0f554a22ab82",
+      "publication_fingerprint": "6ecb1fe5186f6d9035fc867d4349b7fc0c92fe253ab315d7762367d43a0528ae"
+    },
+    {
+      "item_id": "33909137-b152-4c23-95b6-8d7c0426f215",
+      "media_id": "52a2f681-6504-5c65-9b83-71bcf9239f23",
+      "original_sha256": "4336ac16fbc97c3a33cc6e823d2c6cd36af470a977a2199ccf7ae2b5d3196e0d",
+      "selection_fingerprint": "030712cd299df6aed370c3a101754f665a529460a83e15f32b546d1d4d4426da",
+      "publication_fingerprint": "3db9f4f6fbb63e2711c066ff51d38f937cbe2ca9d3fdb4f24f88688049852986"
+    },
+    {
+      "item_id": "36858990-8e0d-459b-938b-5a31deadf6ea",
+      "media_id": "c2132fb9-3940-58d1-8af1-0c52bc056212",
+      "original_sha256": "e29b980c3dba8611969260f8cd7faa7a1228dce8af4230eff50391614fa23161",
+      "selection_fingerprint": "4bb029a8545c26a5950fd32baa453911ef629cd4a9b450968a728c36804c9e0b",
+      "publication_fingerprint": "3de25221e0e4586a1233ec393b9fd971271342c560642f46a931b4ce55073b5d"
+    },
+    {
+      "item_id": "384b6843-6cb5-4676-8dd2-f00a01333013",
+      "media_id": "5393b3c2-4164-5efa-93ee-a6862e4012ff",
+      "original_sha256": "1062acbad05e0afbbc89271e27e6028e27dc7669c1968c6ad69758cc5d9ddb0c",
+      "selection_fingerprint": "b42174a5bb5f1ff5c6a3082bf45da9051bfb491db8a8968b65a0788ca626d362",
+      "publication_fingerprint": "540187f77017f13760d0de94e262c39746f1004569e593a5c9e06950a5659ca7"
+    },
+    {
+      "item_id": "386851f1-8d01-4cef-8d12-7dbe7a6aef9b",
+      "media_id": "547687cf-9c22-51c6-b7a0-1864c6c7cc09",
+      "original_sha256": "dedd22ee9f91dbe6a7cff3b2bb44b894b59ac77410fd2b84e00f50455bd62b2d",
+      "selection_fingerprint": "dd87c6ab42d7f73483545036412b76d403a5e89928a7c3d3f9c66d6a19a72289",
+      "publication_fingerprint": "7b7388b0f9450044a5a741f202d805669f11b5e357545e57b9a79c29263f8f13"
+    },
+    {
+      "item_id": "40285c17-9a8c-459d-bb33-c0ee0495cdf1",
+      "media_id": "158078c3-519c-514f-bb25-703f62ef29cb",
+      "original_sha256": "7cab1c219db0fc9429f6bd592297a1018c3ce29005d13cdb1242ea5b207d7c49",
+      "selection_fingerprint": "f88a6cdaa5cd311980ccf3900415eaf5334e8250eeff3fd2bbd6ab849ac2fb1d",
+      "publication_fingerprint": "376c3447b66963b282b7f07b99e062adf9398526d0288a6ef05ee911c6367643"
+    },
+    {
+      "item_id": "46e4f943-9dfa-4117-b137-4de921cd3883",
+      "media_id": "f55c1b19-b3e4-5fdd-b9fe-56f07c979ccb",
+      "original_sha256": "77d6c466e787d5d783410a715c3bb59eb7473ad55f338906fc5eb026b3e875e1",
+      "selection_fingerprint": "8ace40dd175c030743427221201f9c20a7e1a21b411bc8c8af867f23a1a66f39",
+      "publication_fingerprint": "cd77b1b48751e2bd788efb9cbeba35c4fc90905675f61261de3f574c8011e11b"
+    },
+    {
+      "item_id": "4bf607b6-e781-443b-a5f9-800cf0040083",
+      "media_id": "836879c6-de84-5620-8d21-1a1902a76ab4",
+      "original_sha256": "a15ea775c6dbfbcfd0aa543a2f8a77b0dda2bfe81f415f5914ae908cfe77e3a6",
+      "selection_fingerprint": "1ef5d749f71405558c6ba7a6aac61992d7ce525c41d72a6f9020ceb6b925fe07",
+      "publication_fingerprint": "241937992908a0c45a51a73c4d0120b3b652d4378d46417662bccfed26121df7"
+    },
+    {
+      "item_id": "507c5f31-76b2-4193-b58d-b39469db8b19",
+      "media_id": "f27a3488-57e7-553c-8973-5afb328191c0",
+      "original_sha256": "c820a4e6b487cd296e91a254a613d223d2851e4275c52ad28563e6ddb3b4310e",
+      "selection_fingerprint": "a145d9ae059257fe796dcad6c3e1be7b58ccbfaf07e138e86232a284a76d8058",
+      "publication_fingerprint": "97995309398cd0b205f61d3cc1b936aee7f8daa68234f70e026f6b62a3f69953"
+    },
+    {
+      "item_id": "5602e984-9cd2-4048-87ea-9a76bb80d81b",
+      "media_id": "b74b7a69-fd7d-5f53-bcb6-9cd0b0b59fce",
+      "original_sha256": "5889dc49d3bf4c813aa19f074a8821bea74dc43d590fde9df2b0e5e0685f7f92",
+      "selection_fingerprint": "9061885df0bf5428aac9814ee808e5e21c9b30dbc8351a26f9ded430af4f9d08",
+      "publication_fingerprint": "0fbfb1b84d7565c872fd3db1adb3deaf2a60d1272faea4d54a46928e39ad529e"
+    },
+    {
+      "item_id": "59f8e39e-c3f0-4168-8579-c74e2f522a90",
+      "media_id": "db7474fc-0694-50bd-a14f-cd9dab441aa4",
+      "original_sha256": "e7e3718f18347bf7e519625785add39d6ece05c8191dd629d143f0afeb62ccfd",
+      "selection_fingerprint": "73bbd23dbba22409c414f15da56769fe558111c7a27a58747214412adb730c29",
+      "publication_fingerprint": "05939b3cc9d6dd50607d057df6faaf8c6a837b7ed1e120dda1f3ad86da88f2df"
+    },
+    {
+      "item_id": "5d804908-a580-44d0-adfc-487704e683cc",
+      "media_id": "d481eac8-0c64-5512-9539-cc480e2e349f",
+      "original_sha256": "3b546e5dbb88bfa385c4e8566403bd17cd111eeba4a43fbfcca7c37a9cbe1971",
+      "selection_fingerprint": "720bfa4bfecffaf1969ca36c3bebcddeb4e5e747522f72fe7bb1f521e2cbcbac",
+      "publication_fingerprint": "3c000cdeb11acab0814fa5f99c3aa6f632a313a2c707a81d50687bb97b60e68d"
+    },
+    {
+      "item_id": "5ee47a7c-2fa9-40cf-add3-e3d6dccf8498",
+      "media_id": "4ff5571a-6d73-5aaf-be26-981c666a3315",
+      "original_sha256": "c791667f82cbe5397f1ebb0ef19aa0082d93d1a3da53341df4ca6c116b40d7d1",
+      "selection_fingerprint": "dd3ed0113beaafb42ebf1ed32e51f31a58701c648f9a3458256880a632210a6f",
+      "publication_fingerprint": "7e488e5e00518a605ea64ade3b21446b4e1e315a535a10ba13f026fa7c85f8a3"
+    },
+    {
+      "item_id": "63c0d96e-d3f4-4cb3-a8ff-2d4114cb9496",
+      "media_id": "304bf874-537f-5b42-8813-4dd480910ebc",
+      "original_sha256": "e48fd477ad97a69a4a9a736312a541c8b397cdd8ca5fa7fe7ce75d3849c638f0",
+      "selection_fingerprint": "c16647ca46a68e963e8811bdfa61d0814a57c46632fa20ca7c0fa4d7d3cd3914",
+      "publication_fingerprint": "82345ae35e093fb963b757808b9fa879402a50a9655338f23607a63b542986f8"
+    },
+    {
+      "item_id": "653e58df-ee05-41f6-bb96-8cadfbd3fc23",
+      "media_id": "e35c8996-a073-5f23-ad01-feb0707b3652",
+      "original_sha256": "a1ee37e58394ec8117feb99a36deb2afb0385dbfe40f2721900f2a9384282b74",
+      "selection_fingerprint": "5c53a229865cebc4ed363b77c82b094434c755d041b2f650ff7eba83152ecedb",
+      "publication_fingerprint": "971ed158587d96b8a9c7e6d595f0974090e19ac79abe6dcb9c4a235fbd4884cf"
+    },
+    {
+      "item_id": "6a3785d3-9ff0-41d5-b882-a2779fe25f61",
+      "media_id": "dc5da613-0ff6-5954-af69-b88776f408ee",
+      "original_sha256": "32b44ca90c10a5c49c53ba19d6fdec05abbdbb593b9caf6bc302d8eccfaa7a21",
+      "selection_fingerprint": "98f570b0bb18e92b872a5140e1120f82d0c913bc40916197956a6dfc95235524",
+      "publication_fingerprint": "5ecf2ab22a89c5a7d8a31557e58502a927ce95d8b2e14db13ce11f31c0f7bc47"
+    },
+    {
+      "item_id": "6be9312a-9acc-4c0e-9064-59f22ef5add2",
+      "media_id": "663e56d4-b0a9-5248-a17b-8934547173f2",
+      "original_sha256": "0726f036518ef9bdb6843b53e41cf5b0bae45cb12fe32c4941c1c9b2c24f9e6e",
+      "selection_fingerprint": "88da1245ebd342ab3c76000ae6089c0d3de844974ff2b457454995e1a6ebb2d0",
+      "publication_fingerprint": "03ba1f8918597a85219aecbcb1c880da461f2d411f0388234e14cf581aa995ef"
+    },
+    {
+      "item_id": "6c3202c9-0812-4bcc-b259-2f98bd01b625",
+      "media_id": "35e2f0eb-ffd1-5708-9b91-21efd67961bd",
+      "original_sha256": "461f5ce9c90c5b34787eb102ac0bd3295bb03e2e606feb0528e0fd57c6ef32b0",
+      "selection_fingerprint": "356f02ca118225f057c8ffb2c08dae73f9be13fa6cb2ba7b84b9b0170b045aac",
+      "publication_fingerprint": "eec60d0775839062ba90e85992401a92192738409c44e7f1219fcdbeba1b3579"
+    },
+    {
+      "item_id": "6d272f11-3531-427c-b5a0-09d3d84aaf78",
+      "media_id": "4a3bfc06-3469-57ac-bb14-213daf6949ac",
+      "original_sha256": "c7b8dfe3a211945cea34ea985a8e97e3666476a54fc78e251455e24662e95f33",
+      "selection_fingerprint": "428df30c67395ee26bfd6cb67a661a6f519b74e8edd8850843fa3bf50df77207",
+      "publication_fingerprint": "7b346e22cc0c8383a9d893b28a02d264c1a4eecf7c9edcf82d164d53eba92c5c"
+    },
+    {
+      "item_id": "705b0e23-bb07-41a6-a848-a7386b514010",
+      "media_id": "8c5b5751-bfa9-5eb3-89a6-5874e29c0701",
+      "original_sha256": "9903b35d1e4184aa686015c52277fde64ff7f6255c7dc444924832ea6d1d6467",
+      "selection_fingerprint": "00d899d61e6450455e2c996718504fab0af7e0ed74d8c1d05d5a8282b06a20f4",
+      "publication_fingerprint": "426003d8ad6fa830b39e24dd96e34f634836453f66bd1994acb1d51437c70b34"
+    },
+    {
+      "item_id": "71a0d798-45e1-40ec-a888-17b4d225b907",
+      "media_id": "b46d3a52-cff4-5041-a480-131ed8fdb14a",
+      "original_sha256": "e0c96799f7596701e71fc6c85aa8b11045e1c663862480e1e30689f31cb78010",
+      "selection_fingerprint": "fa72bf7113af68a282ef220823fde5b786e3069ce442881b9af22e6400b819c5",
+      "publication_fingerprint": "08276921254cb4f8467a5e3309928fa0d3c7bb2886d8c4ffd0d54088c0be0e5a"
+    },
+    {
+      "item_id": "74263c04-ed82-4297-91c2-696aecb8a40a",
+      "media_id": "08f365e4-f0e9-5e68-8888-b3226ef2de10",
+      "original_sha256": "5b7a4b81514d729c23ef3c9d0425cc26e8c44d52d266f157cfd823e85e4d6a50",
+      "selection_fingerprint": "6afa01330887ef494e02b76d3fc64638d588c934d49688da6bcb20be4dcdb400",
+      "publication_fingerprint": "96d541b3764fee9f24c5242d69970a571a44ff09422ed804e440b92e0a25bf98"
+    },
+    {
+      "item_id": "74fd790c-ece0-49da-9953-4f5a70b5057f",
+      "media_id": "e7fd96d3-d2b4-5e46-be3a-070f04ce092f",
+      "original_sha256": "78ae592d037ef95cd77eaab7801ac323bca03c6f6904274253183dae8be0f95f",
+      "selection_fingerprint": "ba4c0fab0f0d1c060eab7b720a8ccabfce74687aa6b82abca88ea5c816cd769f",
+      "publication_fingerprint": "62bcffe1a5225e72aa5ba09b7a13e8647397b30cfaf8828e9660868145638ceb"
+    },
+    {
+      "item_id": "7908cbaa-62c7-4fe0-8734-1711c72d23e8",
+      "media_id": "eae8c7bf-7097-5898-b833-ee2720235454",
+      "original_sha256": "9745a5e9feb4a13551d12abc09be27138545e14ae1c54f5ee9219ff5266f21c7",
+      "selection_fingerprint": "a5c6024e351e231ba18621000d5eff0a89231a748ce4e11fe9fd67332bc72628",
+      "publication_fingerprint": "5100b676d14adaf0ff8e72f61bad01539ebc13e35de27437fad2e94473c83851"
+    },
+    {
+      "item_id": "7a51a820-83cc-44f2-b156-73e64b12ae4a",
+      "media_id": "417aa481-5111-5003-812e-9425b200638e",
+      "original_sha256": "586103868e9549b661d6394218249c765e9295fa684f74dd3309f06ed0e754a5",
+      "selection_fingerprint": "d385196eed631d4be4a383cb6a58540d7d94859682b5ccea7a967e62994c9201",
+      "publication_fingerprint": "03a81eff59963e3c326e7ef61b6c8592a831314a1773146ac14ac84ee234c29f"
+    },
+    {
+      "item_id": "7ee1dac4-e1de-4174-b588-5ce4760680b7",
+      "media_id": "76120d64-039e-5dc1-acbb-210900dcf46b",
+      "original_sha256": "d620299d7f19940644f7e20c4850bf7f0d93b0279c04ef2bc48a0032c2ec216f",
+      "selection_fingerprint": "335252ebef427cae56d67238c46d8ce6b26f7a9a3dd610ff899625b5e5dbb98e",
+      "publication_fingerprint": "ef1aa4a1dc055eb3e36af0bf15a147ca96a9616311080bf6f6d80a5bee9bfa8e"
+    },
+    {
+      "item_id": "7ffb8a52-a00b-4541-b837-5e5614633eff",
+      "media_id": "81662349-f051-5883-9d1f-9623e57ee239",
+      "original_sha256": "b2d460f6d152fbd0c13effcccd93c0ce6fa0db68373ffa50940d957ad8695260",
+      "selection_fingerprint": "00c0093b7c6eea02805b80105d4bc69abd690f428f9460d57792ad77ee507d36",
+      "publication_fingerprint": "60e596e7ab913a0525728b04be76048963bff553de4d28d748229ad2d431dbb5"
+    },
+    {
+      "item_id": "86996e2d-1616-4052-8caf-2d3c839970b3",
+      "media_id": "0e16e713-545e-5f6e-b939-0f3d8895c0e1",
+      "original_sha256": "34e75032d32ad1bb13b258aaa658339aa4bfcd6aab0bd2635e43f20146ebd5a6",
+      "selection_fingerprint": "5ade7a92fd770bcfb50f5274a109c770b019cb4c1381a7a95886c60151e07bfd",
+      "publication_fingerprint": "806d82b18a6ae3f220704f313ee8c3068eabbd394b0f035a5a618c84d66e9455"
+    },
+    {
+      "item_id": "8bebedb4-3eb7-4aca-817e-a29abf689fd1",
+      "media_id": "bed71a94-3c03-5700-86fd-fa30f638110a",
+      "original_sha256": "33b7580038252a7265739a352906c0a3eb556a4c870fa3bdf4f2dad5389508c5",
+      "selection_fingerprint": "e19a4a618b65b69ce4129a68626a2b16e1321a8cc48a003cebe625b95c8faa69",
+      "publication_fingerprint": "909f23dd319953371c4e462d8ef5f820b178c277d1dff0317d73ee35f80ba9ab"
+    },
+    {
+      "item_id": "8c489007-2d14-46cb-af96-00abf5a127c4",
+      "media_id": "24498370-a8b0-58c9-81a0-dac0a9a17f00",
+      "original_sha256": "39015711ff531f384fd0468b8e8485e9140de8549cd43f4c7a80b018adc556c6",
+      "selection_fingerprint": "554d8e2bebbaa0da6cdce9f1bfc2d37cca02f435ee44f96e61afe9c230c68b51",
+      "publication_fingerprint": "0200d269bd8be688360da0f9ab0047f703df3a05912cd16174e9a77f989f4ae9"
+    },
+    {
+      "item_id": "9242efa9-f64e-4372-a4d4-5388a50123df",
+      "media_id": "d0d0156b-8ecd-521c-aea3-f39af4d9938b",
+      "original_sha256": "603d8d855fb2621313be7cac5bc51a28e6c96b8b60bec26dfccb3bb096188a2e",
+      "selection_fingerprint": "854bbed1bac6c3fbfa7f2950ccbb6ea34d30752356e3fdbe1de222509aca0077",
+      "publication_fingerprint": "ceb12371ec632891282926848f44f1f116ffa48301f010ad277708882fe2a655"
+    },
+    {
+      "item_id": "940304db-8cc0-4d34-8ffc-cd08f6663219",
+      "media_id": "eeed30de-00f8-5fc8-8b9e-14b29d3b4c25",
+      "original_sha256": "1e48250c92028e991f4b44f7a59bd832997f1dd1cd1ec1d1c44bf22e7ed494c5",
+      "selection_fingerprint": "1bb6a39c43f0841dff423354e65904ccf81c2a699df35fab36488b35f49964c4",
+      "publication_fingerprint": "583a7fbd64f20fb6127f59203c85bd9fc06e01755f18bcfa8db8ed43f1173be6"
+    },
+    {
+      "item_id": "a3a27e6c-3a1c-44d9-bcf6-adb86e2909e6",
+      "media_id": "cc4834a1-06ed-5cb6-9255-8597e7e0bfe5",
+      "original_sha256": "205cfcfc59943e7e36230890505abb0ab15193f6329d132627ceae2cda6de79b",
+      "selection_fingerprint": "09d09404f845d60d1934691942ab55f9aefb2075f7e12e80ad271cbb809d9b28",
+      "publication_fingerprint": "e47639caa07c13320c31202ea358edcba8fc151ae296fd94d4ec50c519a94805"
+    },
+    {
+      "item_id": "a508b61b-a893-40ba-b2c1-def292f13f35",
+      "media_id": "22265f5e-fd7e-559f-9af1-416564b9ad5c",
+      "original_sha256": "5da142eac8273083dda4d8be55712a2507db14194f9f75700c4b4543cf5665e4",
+      "selection_fingerprint": "726cc1a37158c8aa674ea34fbde776e6b5ce7894ff85d8be2929bbaed0d1dd2a",
+      "publication_fingerprint": "8642a1ad94e48000c5d09a02690c03bddd320e1be86d91f64e1b61ff63b7aef3"
+    },
+    {
+      "item_id": "a936420c-699e-4dc1-b783-701aeb5ae35c",
+      "media_id": "b7faaa13-5a13-5606-986a-2f6f23e84b32",
+      "original_sha256": "dd81df79c87c2498946528da5dbdbfd74e308b8c7e410d3f3d0c010dab50a4a1",
+      "selection_fingerprint": "72d048a87ede0106770d6a3cc03d856cfb74f46f500c4498f09a95b2d63de38c",
+      "publication_fingerprint": "14c6305aba067f93293084e5754f26230b5b74b03b96123a17924116b2c898bb"
+    },
+    {
+      "item_id": "abf02b6b-29f0-46a0-b9fd-a6502fc9cb5a",
+      "media_id": "96552da8-9f96-55a2-ae61-342950ed32e2",
+      "original_sha256": "603d8d855fb2621313be7cac5bc51a28e6c96b8b60bec26dfccb3bb096188a2e",
+      "selection_fingerprint": "8bd4e8773bbd35e7169ed06c679bb4936a3d22bfbe175ebbc5c0e48b9859314e",
+      "publication_fingerprint": "7fcfc6e11895f592e51e0982315dc8bd45dfa3fb475c672a971779e3bb6b295a"
+    },
+    {
+      "item_id": "ac9b3ea4-b04f-4549-8e2d-9a6d001123d1",
+      "media_id": "432d1699-062e-5635-a126-d64084a41e0c",
+      "original_sha256": "3b4def568db57a174d08a43fb45f3999d4b6aecf6ab25fac9c45473db2c34cbf",
+      "selection_fingerprint": "85b90ecb4d7ff041ec8ec9c3e735541b57605b14ec255649493c8d976bbee02f",
+      "publication_fingerprint": "3f93b813f376406ed7cc7563d341dfb2e01d2166152c834abeaafcb3604ed8e1"
+    },
+    {
+      "item_id": "b5e288ff-b2f2-4029-a95c-6033381dadc5",
+      "media_id": "b708fe18-6ff7-58a1-8770-26bb380134a6",
+      "original_sha256": "a8d25eaa048640c1f34482b970c2b2c18431991d99707a8aa070ae4a5195611e",
+      "selection_fingerprint": "ba0908ea4b5840f3758aade29fe8de035a376f368a9ff544a927625f4a56f3a8",
+      "publication_fingerprint": "eb31d8be718afd31daa5020d0ec2ad386c7dedc544cda26ddc80350edf7d9410"
+    },
+    {
+      "item_id": "b8e78141-859e-463e-a2ca-64222fb121a9",
+      "media_id": "56c4d984-f082-5e84-b9c3-1f95e46baa5d",
+      "original_sha256": "e5f16a34966a1c290e184b64ff5655db0b03252b2d61781359471d70fd5d1c0b",
+      "selection_fingerprint": "835480a5f0b55351b9a3d227867afb6e9d68230445bd1529015953ec8d4da23a",
+      "publication_fingerprint": "fea8ee051adee4c372c679fb0eaac1be9eafb2a3ef99b910cea3dac8cad28e75"
+    },
+    {
+      "item_id": "b94a0259-938b-4066-bcee-f9e04cf034cb",
+      "media_id": "dad1537e-84f2-5ec8-a6b4-cd2c8651b479",
+      "original_sha256": "74953cecbc49ce44247af174e4d97404d294641659ec851ebb8fbbe0afa6f628",
+      "selection_fingerprint": "b2b3631ac34fdf86fb66dd701c516606373cb11608b0ee042f7f8a8e674f6993",
+      "publication_fingerprint": "b41747457be87516629997c090ef83a2aa424e6c510bf43930dc7ee3817ee2b2"
+    },
+    {
+      "item_id": "c2b7676c-46ad-42d1-b3bb-905a7262d388",
+      "media_id": "d34f0838-a145-5e82-9ae7-0d5a8a2baa56",
+      "original_sha256": "0052873a8026a7b2fc84f53d91c6c7906ba99ff06777aafacb9fa2aa5677af59",
+      "selection_fingerprint": "65145e48e5ae51ab3c22033bb326349f1d36f6599ddb238447f4e0092193687d",
+      "publication_fingerprint": "55c635881443f08ccb2ca510382d33649af8abbe21e638fc041aebe455724405"
+    },
+    {
+      "item_id": "c81834bf-c544-467b-88e5-b11abcb92b67",
+      "media_id": "edb536f7-66e3-5bc9-8f2b-219165696a0f",
+      "original_sha256": "1eb8c1e5dadfcab7612b994a9c030591f8868bfa1b6307530783bddb2580279d",
+      "selection_fingerprint": "62a1ea469b6a5b8e3a78e736ca27f2cddaeaecf4881cbcb19ced7ef13c91dc43",
+      "publication_fingerprint": "25a20b46fdcda79ad02082f44378942a70ff6c7debd35099b11726dd45b53dd7"
+    },
+    {
+      "item_id": "cdaa6fd1-84f8-4f19-8138-e204bf8b1079",
+      "media_id": "73ae1c17-4114-5820-af11-1ebacd42f343",
+      "original_sha256": "616757731457927db64c69e903dafc9e851a7be5888d2d41db6820db3eb44ded",
+      "selection_fingerprint": "2540452eba853c3098949875033333393b37687e11123d6cfcf715c6ea4194eb",
+      "publication_fingerprint": "ba44d076c34856db4a4733cc4244d4cb06cbead5dfdf406b43d155c91e1c64ff"
+    },
+    {
+      "item_id": "db6b967e-5ba1-4944-8a31-d83a5fcc89c0",
+      "media_id": "177ee2e0-5817-5f03-a710-690bd3f3ac58",
+      "original_sha256": "2c7f716f0dbee70a7348ed85befffc959a216315ed28e27cb6a4921617f3ee37",
+      "selection_fingerprint": "cfc2512e1fce815666063e3741cf1a93d1b3fa745d5aaf712b0f3afe62524e6a",
+      "publication_fingerprint": "a2750acef0c93d2c3d16296f2a6c0698873fac203d77ed1bbbe9efdf56b949ed"
+    },
+    {
+      "item_id": "e11d56ee-41a9-4340-99bf-6aa503a74ed0",
+      "media_id": "0dfcb0c9-06a7-5444-8642-e77e92699e24",
+      "original_sha256": "3b2948b47973c98f0b7245763be0e5086f2b9ec4f3f738676354cfd0d9c3720c",
+      "selection_fingerprint": "065e2feb9683beeb633770a42e1fc26bd0d2633c59cbf688e1af8f4ce84ac40f",
+      "publication_fingerprint": "085013d479c34dc524a0ed14b4c357095afe8839c84f4e1dfc13747f98878b25"
+    },
+    {
+      "item_id": "e17492b7-b755-47d3-85a7-d663fbf941f6",
+      "media_id": "cc84fbe9-db5b-56e5-ba09-1a262058f17b",
+      "original_sha256": "048f76e446a31a45f2b1baf4260d8918ec3f2196499369acdb98a5071f835d35",
+      "selection_fingerprint": "dbb0159817b465427e0e25a36baee7043989bac9aebdb4f2d2222a779f654dcb",
+      "publication_fingerprint": "45ca1a9f14df48c8f4aea1dc04efaf203dd195b02b43e1c2e55ef251c3ae427d"
+    },
+    {
+      "item_id": "e37339c5-60ad-4d53-9835-c13fc974cf4b",
+      "media_id": "27f9c9bd-5b5d-51e5-b456-02f81770e60d",
+      "original_sha256": "08f5f6c18294a4b396294f0d6a20c0e42acdb5ed390171af2458dc87243c43ee",
+      "selection_fingerprint": "87e0e4e1521eb3a870b6cc68ebaf03186292eadb8efa814098f666fc981e8a3e",
+      "publication_fingerprint": "759d8970c1aa1ed17d9a4ade1d7ab25016c87d80fe4318b2c5a5449de02df953"
+    },
+    {
+      "item_id": "e6112829-7a38-4184-a646-94231738c603",
+      "media_id": "7e373507-2f14-5f2e-92bb-4a167f4277ee",
+      "original_sha256": "e732cf36431ab9ff7e93bcbad6686d3d6dce5b4b4e61e0685258851503ffcdf8",
+      "selection_fingerprint": "02b9eafcf339554f51def0e138ecc724a18b370befdf1b7d22e51ce8ada87c04",
+      "publication_fingerprint": "d6e59ff6f96b60c8609cd46b743c203d3a513b10896e0b908c82ce9d3daf67e2"
+    },
+    {
+      "item_id": "e8673d50-6053-48a1-837d-d7b90dc79c12",
+      "media_id": "7798d583-b4e4-575a-b82e-be9cb0fffa1e",
+      "original_sha256": "de8f5eb8e52b34c5bee9a1a51184e0ed46292674f2b1af8f2fe6803e3f5ace76",
+      "selection_fingerprint": "7c52f1e0ed4b0cedf6fe1e5a3b62c044a29b9fc9b2d5239c32b21ab5b5ced6e9",
+      "publication_fingerprint": "dad1aec9ac65871104a1597947c443a35e6b95ba0d4368e25d678f0e6cd8b03b"
+    },
+    {
+      "item_id": "f0c4b3af-1512-4422-98cd-9aeab286c80e",
+      "media_id": "987b4bc4-8bf2-5d6c-ab6b-740ea60c503b",
+      "original_sha256": "f33848abca21dcf6a25b6600854b24db65681414a97a1d1c89e82512d73f06fe",
+      "selection_fingerprint": "7a4babb5aa6dc17bb8321a5cb7c22c40be3b7d45abdbd42afe9309af5dfe7a04",
+      "publication_fingerprint": "317f1b1af937f2216e77887b5dfd5ea88115e9f25fdbfa59179c35590e5e2f82"
+    },
+    {
+      "item_id": "f36b1d62-6771-4e64-9033-ce86ab4e43c3",
+      "media_id": "a6ec8761-b2d6-573f-badc-f99c1b48265d",
+      "original_sha256": "04f77b5c50938ac4bfa51a023a91660de38d0d886f531b5605d483bada8176f0",
+      "selection_fingerprint": "1383516064d256b4cbfbf71574d4fa4f4af84baca3f124522810cd6d28a51119",
+      "publication_fingerprint": "e120f7d7850bdc7a58cc9952d6f20fde3aba58301356dd1a10a5356e7f3a8ad0"
+    },
+    {
+      "item_id": "f88c6e90-605a-4b22-aa01-5b702b02f525",
+      "media_id": "de2deb4f-fa0b-5137-bea0-6f10a24a6bbd",
+      "original_sha256": "afd63e6c8b72e481673f41ac5bcd6bfcaffd4b63e41d4bb5fb55a29043596f6c",
+      "selection_fingerprint": "f93b7232297c075284324f2205017675dd12bd23dfd4311cc80270387e8eefe2",
+      "publication_fingerprint": "99130fcbaf34dc84a924574d0a9f0a8ff2f42e056aa7458ebf16060ccf197e5e"
+    },
+    {
+      "item_id": "f936b048-a752-4423-92b2-5b9b65d171ad",
+      "media_id": "f0d0dd3b-183f-579f-a8d7-51b5c712e301",
+      "original_sha256": "67f50dfaed0de4432efd76e2723739eb1744d90979ccf20cea778fd15d1e783e",
+      "selection_fingerprint": "3f3d4b0430af7dfde51ce4e97600521836dadf269fa2ddcf72b4bd81c307d5ce",
+      "publication_fingerprint": "d291ed934ad40015bdc4302c48286fef422bafed530656b24680d979ddac9810"
+    },
+    {
+      "item_id": "f97d07e3-cb5c-4494-a085-e0dc3878d9dd",
+      "media_id": "48912552-e7af-529c-b52c-eed717ddaaad",
+      "original_sha256": "80116bcfdca7b8e1732de649f9e18c7a3a7c7a0ce697251812427e6dc73f6caf",
+      "selection_fingerprint": "78e634b2b1039946ea901ffafc0dc8731c474ef27f12a3d74b19d72ac46865a2",
+      "publication_fingerprint": "c29b1d88246e283fbbe32a32cf65d263caf6676c2fa6ac35b29218ea8bd5a462"
+    },
+    {
+      "item_id": "fa255b18-7853-4b5d-a099-041d8dfaac2d",
+      "media_id": "8446cd1e-1175-5718-8aba-86857f887552",
+      "original_sha256": "492ad6d16a8e90dab4c3aa2be0f8fa9051979a994b150884537ba8eeec2bc80f",
+      "selection_fingerprint": "64c08cb3d239b28740a6d3ff7268a2bf5c1cc598e2f414cbdb4c29119a439056",
+      "publication_fingerprint": "4dbe796b58e6d7e23f47030fb5702d62316440b863a2d23f9c895d4570b6b146"
+    },
+    {
+      "item_id": "fe15acfd-c15b-45d8-bbc4-afd3b5900ecb",
+      "media_id": "dd1d45ba-4a3f-5271-980a-8b609b2d6a82",
+      "original_sha256": "7adc12b052bb7c0e92acc09395cbb87abd459a87a0964b20782f5192135987ab",
+      "selection_fingerprint": "57a5d1b803340b80a65324abe789cf5ada7ec6dfbd4ac7f91e31c264365d3555",
+      "publication_fingerprint": "82572745348d2946c1836853acb795e2142584e58d62a8787d01aca216bc108c"
+    },
+    {
+      "item_id": "fe1d4a6c-64f1-4bb5-83f5-5608f446d1f2",
+      "media_id": "8f1a5743-04c9-52e8-9153-253799544150",
+      "original_sha256": "34227c160059891d85f1488bd18930a2c8ed1db133e833656b6d4d8c02135d60",
+      "selection_fingerprint": "68fc07807bb9d22b11b8cd174b90c6b589cc6a7e1ce37612b5e0118f436f9b1e",
+      "publication_fingerprint": "18dc1b95d0dc38ea51bf4158732fcb65e1a1e13d113519978abf89f9870ab4cd"
+    }
+  ]
+}

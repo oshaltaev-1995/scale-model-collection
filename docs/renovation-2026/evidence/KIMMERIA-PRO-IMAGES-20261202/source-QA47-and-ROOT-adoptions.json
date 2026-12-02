@@ -1,0 +1,4091 @@
+{
+  "source_QA47": [
+    {
+      "index": 1,
+      "id": "ee25a71f-938e-4836-b99c-d82382178db5",
+      "filename": "OMA_KIMMERIA_01_Ford_9000.webp",
+      "actual_webp_sha256": "fe3eb02b6c02f3a9e8f3b3fbc66318f2950fa36e957b5a8214f7e9fcafc145d4",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-01-embedded-01.jpg",
+          "sha256": "d6424e76a5cd8e378016386da3d4b6441df1169c639c4e25bf9f7630ec38f2ad",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-01-embedded-03.jpg",
+          "sha256": "eae91000bed1b783a1ebfb76ca020b1ad709679bc0364ab51eb53a7300f83d3e",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-01-embedded-04.jpg",
+          "sha256": "59b6d771650337b224f13334a2f5688c8c3e313c161b116898beb4f3d77193bd",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Сохраняются капотная кабина Ford с высоким спальным отсеком, двумя верхними передними тёмными окнами и двумя выхлопными трубами.",
+        "Три оси, сдвоенная задняя тележка с раздельными округлыми крыльями, цилиндрический боковой бак и открытое седло соответствуют всем трём фото."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 2,
+      "id": "62a42619-8433-4b5d-a12b-0ae5b710a71c",
+      "filename": "OMA_KIMMERIA_02_IFA_W50_Doppelkabine.webp",
+      "actual_webp_sha256": "ce862b76eef8a48389c955bb61524765644796d5e667ba8fa3aa128a2397e1a9",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-02-embedded-01.jpg",
+          "sha256": "a92751dbffafec9f6df12286f85eb0d01233a22b257c11ba888fe592adba0af3",
+          "FULL": true,
+          "role": "primary_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Удлинённая двухкабинная IFA имеет два боковых дверных окна и узкое промежуточное остекление, разделённое лобовое стекло и два люка на крыше.",
+        "Сохранены две оси, короткая серая бортовая платформа, жёлтый ящик за кабиной и чёрные колёса."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 3,
+      "id": "0f0486d6-3d75-4d9f-a983-b3620a5351b4",
+      "filename": "OMA_KIMMERIA_03_Kenworth_Aero.webp",
+      "actual_webp_sha256": "1c8b67ef6f7112dc48dd67a7809ba5c6a8afb62d4ce375350e72d944810426ea",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-03-embedded-01.jpg",
+          "sha256": "9b9c9210a8ad801cf6812c53d07e1d5d757f69820e083be4a73e99ad8b7db99b",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-03-embedded-03.jpg",
+          "sha256": "54cb4a8c567578934db2b7762d1dcdd5abcff303929eed515ab07aab8ca83039",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-03-embedded-04.jpg",
+          "sha256": "fdaeb03312fb607d779e90e43703747eec9f9cafd23539cb98c4e0768a4881e3",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Высокая бескапотная чёрная кабина Kenworth с серебристым наклонным верхом и двумя верхними окнами соответствует источникам.",
+        "Сохранены три оси, две трубы, серебристая боковая полоса и крылья, ящики-ступени под кабиной и зелёно-оранжевые спиральные шланги перед седлом."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 4,
+      "id": "c08c3e7c-6186-4aa5-9263-e585aa0deb71",
+      "filename": "OMA_KIMMERIA_04_Saviem_Renault_SG4.webp",
+      "actual_webp_sha256": "a80a154ede9cc5ccddebe46c756c55722b49f16126b671cb11e9447f6b81abeb",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-04-embedded-01.jpg",
+          "sha256": "37835a2ae8fee3bc27a8dbb0adc7268e8d13661432e1edfb2bcbcf38761a4075",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-04-embedded-03.jpg",
+          "sha256": "8885135d3a3310442349417a2b51f198657c55cc93725e6e2b6a622cfa72cdc2",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Сохранена синяя четырёхдверная кабина с двумя крупными боковыми окнами, белой крышей и цельным лобовым стеклом.",
+        "Две оси, белые диски, синий бортовой кузов и высокий оливковый тент совпадают с двумя фото миниатюры."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 5,
+      "id": "f92bc95e-4d0a-4b4b-b341-6762328f0f76",
+      "filename": "OMA_KIMMERIA_05_BTR_40A.webp",
+      "actual_webp_sha256": "d7f10fbe66abe856dba2e119d6a49c0e44a0075b1e680538ff0aacf72f41e4ef",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-05-embedded-01.jpg",
+          "sha256": "79fa86a5d28f87209de01933841077c656d56046e5906c8272a2bcd8eaa149e2",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-05-embedded-03.jpg",
+          "sha256": "efbbd567f93b5092642dfcc2b2c5eb582fd5544d7928020fc40d40e5bf2cb84b",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-05-embedded-04.jpg",
+          "sha256": "911a2a7680bf45e883c141b80f6143b2bbf1af8cf7c98d9f2bed8128256803a6",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Угловой открытый бронекузов на двух осях, наклонный капот, два маленьких передних окна и задняя запаска сохранены.",
+        "На открытом круговом основании находится спаренная установка; длинная антенна и тёмный инструмент на видимом борту совпадают с источниками."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 6,
+      "id": "b4c419fa-d145-4236-9961-f28adabaf80b",
+      "filename": "OMA_KIMMERIA_06_Volzhanin_5270.webp",
+      "actual_webp_sha256": "77e8987da8507948cc985beaeeef46b76a4171e88b070b7d6a20c5ac402a57cb",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-06-embedded-01.jpg",
+          "sha256": "fea3111f7013a9c75517c285db4797fa1f2f06f8f6256179693709badb30277c",
+          "FULL": true,
+          "role": "primary_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "По единственному фото миниатюры подтверждаются длинный двухосный кузов пригородного автобуса, белая основа с тёмным низом и жёлтая передняя маска над лобовым стеклом.",
+        "Совпадают три невысоких крышевых люка, прямоугольная оконная лента и общий силуэт раннего Волжанина; фактическая иллюстрация показывает противоположный водительский борт."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Для точной миниатюры доступно только фото пассажирского борта. Геометрия водительского борта, расположение его небольших люков/вентиляции и точное число окон не полностью проверяемы по этому источнику; ограничение архива принято во внимание.",
+        "Естественная низкая высота автобуса допустима; не предъявляется требование высоты 56%."
+      ]
+    },
+    {
+      "index": 7,
+      "id": "b366f264-1de5-4a18-ad22-8ef622eb0ed0",
+      "filename": "OMA_KIMMERIA_07_GAZ_63_E151.webp",
+      "actual_webp_sha256": "b6b0424177f7450ce83936268559694a14ce2c95aa51d755273665d8a68c75a6",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-07-embedded-01.jpg",
+          "sha256": "fb9a5bb814663198ed772636965936e2769a34f789a60a8ce1e412872c558c3a",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-07-embedded-03.jpg",
+          "sha256": "b733711edaa3850c3c39f582ca1a7cc1474392115bf09a5cd298f1009052634d",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Капотная кабина ГАЗ на двух внедорожных осях, высокая треугольная рама над кабиной и операторская кабина сразу за ней сохранены.",
+        "Экскаваторная стрела с гидроцилиндрами выступает назад; ковш, наружный вертикальный бак и общая компоновка соответствуют двум фото."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 8,
+      "id": "33909137-b152-4c23-95b6-8d7c0426f215",
+      "filename": "OMA_KIMMERIA_08_ZIL_130_KO502.webp",
+      "actual_webp_sha256": "479ed5ec1fd5660eaf47626a7f8698484945eda9bb7a7d84f55bac59e2e80721",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-08-embedded-01.jpg",
+          "sha256": "5c0b552df41561ce2e251d84249dddeca1d2aa25edb6a81234b007798bfc95a0",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-08-embedded-03.jpg",
+          "sha256": "9910564ec157d9dba37d12bccd2aa36b81724e252ac2a1da851de88b3a86f61d",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Двухосный ЗИЛ-130 с голубой кабиной, белой решёткой и низкими круглыми фарами соответствует базовому автомобилю источников.",
+        "Серая цистерна с передней верхней горловиной и боковыми ящиками сохранена, но крупная задняя катушка переориентирована и вынесена из подтверждённого заднего отсека."
+      ],
+      "blockers": [
+        {
+          "code": "rear_reel_layout_mismatch",
+          "severity": "material_equipment",
+          "evidence_source": "KIM-08-embedded-03.jpg",
+          "detail": "На заднем исходном фото катушка находится внутри открытого круглого заднего торца цистерны и ориентирована поперёк грузовика. В actual WebP крупная катушка находится снаружи на боковой задней площадке и развёрнута вдоль грузовика: спицы полностью читаются с переднего левого ракурса. Компоновка характерного заднего оборудования не соответствует источнику.",
+          "confidence": "high"
+        }
+      ],
+      "advisories": []
+    },
+    {
+      "index": 9,
+      "id": "3c2a25e8-c10d-463e-8d35-0b079cacd64e",
+      "filename": "OMA_KIMMERIA_09_ZIL_130_Emergency_Compressor.webp",
+      "actual_webp_sha256": "2abbedee2ff5ee62ee4a8441b934e8aa449557d1536714022143f57f8bbc98d7",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-09-embedded-01.jpg",
+          "sha256": "9d160e8169a2ea6706bde4750eca96644f0d586d2bc4e104d0359442dd83692a",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-09-embedded-03.jpg",
+          "sha256": "5c23869ff76772de0f990b2afe82d64d0e20da56e0bd48561ebcaea05510914b",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Двухосный ЗИЛ-130 имеет жёлтую кабину с красными дверями, две полосы на капоте и открытый борт с красной вставкой.",
+        "Сохранены крупный серый компрессор за жёлтым ограждением, коричневые ящики ближе к кабине, жёлтый задний ресивер и чёрные шланги; боковая лесенка подтверждается задним фото."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 10,
+      "id": "dc345d59-03d5-4aa8-8df5-e9d3d7eff3d0",
+      "filename": "OMA_KIMMERIA_10_ZIL_130_Feed_Truck.webp",
+      "actual_webp_sha256": "d869b542ce7caeff62218ed81624d811c95422bdae77a4f1df1f9be85f1c8edb",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-10-embedded-01.jpg",
+          "sha256": "d0e47033fe3ee731a4d6ad0f1034d455bb9ab4a4e228c287787db0b6e8735e35",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-10-embedded-03.jpg",
+          "sha256": "4ce3840eb47b6cb8643e72662d6bc9338a7bb937db287b005e415b31792aa5cc",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-10-embedded-04.jpg",
+          "sha256": "f354f8170c1cc2696a1cba7b234ebbdcf6a899c952fd47e50392006a1fc1b58d",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Сохранены двухосная голубая кабина ЗИЛ-130 с белой решёткой раннего типа и горизонтальная запаска позади кабины.",
+        "Красный высокий кормовой бункер имеет скошенные нижние секции, три верхних круглых люка, длинный верхний шнек и задний вертикальный шнек с лестницей."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 11,
+      "id": "d6be8707-10dd-4b41-a8a9-d03fe7550fdc",
+      "filename": "OMA_KIMMERIA_11_ZIL_130_Fire_Tanker.webp",
+      "actual_webp_sha256": "6d8559bffb91c5597fb4a830eabbbb8cb3b1fd68b07e2ae477a8ee73bf752409",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-11-embedded-01.jpg",
+          "sha256": "68080732c6da1afe317111c9be5f328534295ee3e9e3f8c5e3e13b8d977b2f0f",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-11-embedded-03.jpg",
+          "sha256": "5f81f65cb267f9dffe557a031829a78debbadc2398da10d2469e4040af5b4ae4",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Двухосная пожарная машина сохраняет удлинённую четырёхдверную кабину, красный цвет, белые передние двери/полосы и два синих маяка.",
+        "Сохранены коробчатая пожарная надстройка, крупные боковые отсеки, верхняя лестница, красные продольные трубы и задние ступени."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 12,
+      "id": "82607f3d-af68-4c50-bc2e-82810b525880",
+      "filename": "OMA_KIMMERIA_12_ZIL_131_AV113.webp",
+      "actual_webp_sha256": "6e8157a58bd9831ef6a69c24d459f18d8954f44c8245efadf6690194bb368382",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-12-embedded-01.jpg",
+          "sha256": "47274fcc6fc55ede07abf17447c10f5b3893b49d875cf1749d3893cde96c22c6",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-12-embedded-03.jpg",
+          "sha256": "581c9eecb90e852dd22b3700092bda436b85d1e035df76fccd98d38ce400961c",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Сохранён трёхосный капотный ЗИЛ-131 с защищёнными фарами, белыми дверями и двумя запасными колёсами за кабиной.",
+        "Одноосный пожарный полуприцеп имеет цилиндрическую цистерну, переднюю суженную раму, опорную стойку, белую полосу и задний коробчатый отсек."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 13,
+      "id": "1f487031-db7d-484c-b6b3-de60e641b88e",
+      "filename": "OMA_KIMMERIA_13_ZIL_131_Skip_Loader.webp",
+      "actual_webp_sha256": "5ee172e4172945408cd0bfd29e298e366e8be128b2fdb1960575734061eac46d",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-13-embedded-01.jpg",
+          "sha256": "b7c844c3c22c62e1f13277645e7cea4506db0b08cbc687271bdc29219fb44d68",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-13-embedded-03.jpg",
+          "sha256": "a8d129596e1ded35538df5c1df337982df1fa7dd0904df140283af8ec82d7fd6",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-13-embedded-04.jpg",
+          "sha256": "122e24f898d48c1dbbbeb5a3a26a3cfd4d4c24ecbabdc3f461da11e05b979647",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Голубая кабина ЗИЛ-131 с защищёнными фарами, три оси и общая колёсная база соответствуют источникам.",
+        "Сохранены оранжевая рама с парой подъёмных рычагов и цепями, открытый зелёный контейнер со скошенным низом и задние опоры."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 14,
+      "id": "fd6e39d1-1759-4776-89c5-c9b370784c26",
+      "filename": "OMA_KIMMERIA_14_ZIL_133_Canvas.webp",
+      "actual_webp_sha256": "a2c7b32aa7bd76f7fd05fa5371dc00772cf552bcd0c4f240710720b1943302bc",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-14-embedded-01.jpg",
+          "sha256": "4a01168034e70d932ed0f710c2892c88aa003b4730fd429347946898d2ff3077",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-14-embedded-03.jpg",
+          "sha256": "8348a6fb51895e43c4a570f9c3e68cc76c157db3323c6b3594027a76482bd33d",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-14-embedded-04.jpg",
+          "sha256": "1c61399e178a71a950b5f9d69abe3ca094eb7eebaf49e6b78a595007148893c1",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Длиннокапотный трёхосный ЗИЛ-133 сохраняет голубую кабину, белую крупную вертикально разделённую решётку и чёрные колёса.",
+        "Сохранены длинная бортовая платформа с тремя боковыми секциями и серый тент с почти плоской крышей, выше кабины."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 15,
+      "id": "095cd29c-d3f5-4ee4-abf0-36b06776661b",
+      "filename": "OMA_KIMMERIA_15_ZIL_133_Mosfilm.webp",
+      "actual_webp_sha256": "2cf8edb2ecaa5d9fdef9c48bce4f62aae479dadcd780ace89efe28b53e6ddcf9",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-15-embedded-01.jpg",
+          "sha256": "b9a2082915f110c1e411377590ec1e8c62031f1551b060cdc84d6805364c901c",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-15-embedded-03.jpg",
+          "sha256": "c348659920ba7bc799a47a7989964e1de28f7820e448cd3d14c38db74b1787de",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-15-embedded-04.jpg",
+          "sha256": "b8096f4e4cc841092756cfbb36b34750012aa971698273c404e1641ad149f99b",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Трёхосный голубой ЗИЛ с бело-синим фургоном сохраняет передний выступ над кабиной с дополнительным остеклением и два боковых окна перед логотипом.",
+        "Сохранены высокая огороженная площадка на крыше, прожектор на треноге, задняя лестница и характерная диагональная синяя окраска задней части фургона."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 16,
+      "id": "b6cbd9e7-ae15-4219-b4c3-2ff73241ed33",
+      "filename": "OMA_KIMMERIA_16_ZIL_157_RM43.webp",
+      "actual_webp_sha256": "d1ec3cdb446ff8db65b7f6b073abcd898eb6e97083dae9741881d9dd0b8c8da1",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-16-embedded-01.jpg",
+          "sha256": "df37cbbc26117cf826c12897b9e9b61955760bc4b6166a26ba3d1fe1353a6934",
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-16-embedded-03.jpg",
+          "sha256": "45b0c7135e51f4d11c7d24c437982c30d1a4380531f0062e82740cdee420d8de",
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-16-embedded-04.jpg",
+          "sha256": "d39c3067a34ec912f19e1b5c187d94754496309f68448742f9fbc209a3c7e75f",
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Капотный трёхосный ЗИЛ-157 сохраняет узкую вертикальную решётку, защищённые отдельные фары, красную кабину и красные диски.",
+        "Красный высокий фургон имеет три маленьких боковых окна, одно переднее окно над кабиной, крышевой багажник/решётку с двумя прожекторами и заднюю лестницу."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 17,
+      "id": "0d44a8f8-7aa1-43c3-ae18-5f9d7f4488ca",
+      "filename": "OMA_KIMMERIA_17_ZIL_157_VK23.webp",
+      "actual_webp_sha256": "65ef486e4c1796f601c21a06c95d7b735524c4d9eab53b4575e9e4b7195ab9c4",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-17-embedded-01.jpg",
+          "sha256": "8d042855290425b68bdb968f95fe615a592d600e9b9ba7c197f1da710c57b2d8",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-17-embedded-03.jpg",
+          "sha256": "666da83ce2c055215ad2aed7ccf8bd89fc2e72d53bb8e3f68e8c4cad01fb60c0",
+          "FULL": true,
+          "role": "source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Трёхосный ЗИЛ-157 с длинным капотом, раздельным лобовым стеклом, решёткой с вертикальными прорезями и защитными решётками фар соответствует обоим источникам.",
+        "Сохранены длинный решётчатый бортовой кузов, запасное колесо за кабиной, жёлтый ящик и сложенная синяя телескопическая вышка с кольцевой корзиной над кабиной."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 18,
+      "id": "d1d7af43-747d-476f-8bfa-790c0f953726",
+      "filename": "OMA_KIMMERIA_18_ZIL_157_Snowblower.webp",
+      "actual_webp_sha256": "dde3eb740cca11880d641e1daecc1429737ae769ddff2f2675d6f8e474bdbca4",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-18-embedded-01.jpg",
+          "sha256": "23d5655454caeb6c82c8888d681411e793ead5942133d4eae7c25490c38fdb98",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-18-embedded-03.jpg",
+          "sha256": "941838a870ad69a566834419eb9325d295b81e78d3dcdfd73ee30f448dadadbd",
+          "FULL": true,
+          "role": "source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Трёхосный ЗИЛ-157 с длинным капотом, раздельным лобовым стеклом, тремя фарами на крыше и запаской позади кабины совпадает с исходными ракурсами.",
+        "Сохранены передний двухрядный шнековый снегоочиститель, крупный прямоугольный агрегатный кузов с двумя боковыми люками и маркировкой 7/Аэрофлот."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 19,
+      "id": "f75ff50a-5aa3-44c4-aa2d-f9d86ccddab2",
+      "filename": "OMA_KIMMERIA_19_ZIL_4331_AC4_40.webp",
+      "actual_webp_sha256": "0ad7f42b9c004df7c39c671623502eb072a5143a3443f634f2ea15ad093f8452",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-19-embedded-01.jpg",
+          "sha256": "2aa338e42c499053cfae6c60867a4e0be59fa097806b3c2fd03ea961ab02c470",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-19-embedded-03.jpg",
+          "sha256": "85ab3f4235d5733eca7756eedec0fdccafcae0b7cbbe31363d987036aeee1ae0",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-19-embedded-04.jpg",
+          "sha256": "7aa330b471c10bb88702e98e0e90138c07305ae804ad1c2fe6c918994a4bd710",
+          "FULL": true,
+          "role": "source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Сохранены двухосное капотное шасси ЗИЛ-4331 и удлинённая четырёхдверная кабина с отдельным задним боковым окном.",
+        "Цистерна имеет два задних боковых жалюзийных отсека, белую полосу АЦ-4-40, крышевые лестницы/короб и световую балку; номер 8 и Одесса на передней двери подтверждены источниками."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 20,
+      "id": "b7f4c7c5-2203-45be-9d6c-54e289f08961",
+      "filename": "OMA_KIMMERIA_20_ZIL_4333_Fire_Engine.webp",
+      "actual_webp_sha256": "0116c7d531c27246727d7bfb88fcc5524fbcb19458993f0fc228d9d9f3e354a6",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-20-embedded-01.jpg",
+          "sha256": "9f67de425daf6680814d4ed48b356e96abdc5eaa2ef96d9748bd10bc2bceebee",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-20-embedded-03.jpg",
+          "sha256": "0b8c4eca72c0bd56e4c92ea3b42705d5879509d886f05226c3e5e7c548568a7c",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-20-embedded-04.jpg",
+          "sha256": "2e771d067df84eef986d1c6b78d7aa486cbec0fd400ed58937e6fcd50f7f5fa6",
+          "FULL": true,
+          "role": "source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Двухосный капотный ЗИЛ с короткой однорядной кабиной и прямоугольной горизонтально прорезанной решёткой соответствует исходной модели.",
+        "Сохранены два крупных боковых люка цистерны, крышевые лестницы, задние наружные поручни/лестница, световая балка и надписи 3 Одесса / телефон 01."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 21,
+      "id": "3fbea715-3a42-4d70-823b-3a870910d231",
+      "filename": "OMA_KIMMERIA_21_ZIL_4334_KUNG.webp",
+      "actual_webp_sha256": "6d77dc98e5407d0947b8a0fcf233d989f4b949d812697b2ae279f171785787fc",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-21-embedded-01.jpg",
+          "sha256": "51159e587239e1733078948d692f67c98ec679e7451c61fb0ed3876e76322b02",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-21-embedded-03.jpg",
+          "sha256": "e38e5cdf846189a0897daed8b85e82123d14c3b8c18d5fe7be28c8a3275d9271",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-21-embedded-04.jpg",
+          "sha256": "78baeefe1871cefd9dc9b1830862ffa635dda698f8d4efcd95f9a6400c5f4eee",
+          "FULL": true,
+          "role": "source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Трёхосный капотный ЗИЛ-4334 с короткой кабиной и высоким КУНГом совпадает с исходными фотографиями.",
+        "Левый борт правильно выполнен без боковой двери: одно прямоугольное окно и два овальных верхних окна; дверь с овальным окном подтверждена только на противоположном борту. Сохранены цилиндрический агрегат над кабиной и свёрнутая сеть на крыше."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 22,
+      "id": "644688a7-aefb-495b-968b-0eac2b99b6b0",
+      "filename": "OMA_KIMMERIA_22_ZIL_4975_Blue_Bird.webp",
+      "actual_webp_sha256": "bc0b9db957c567ae9a6ba417537910a7175053fc88938630b6644659d79961a7",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-22-embedded-01.jpg",
+          "sha256": "52d69e09e918243592dced6727963bc5254c13cadfca4adaef4165ade9d2cc6e",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-22-embedded-03.jpg",
+          "sha256": "86297240fdb7cbe38582009a7bdaa286263a45a3acd72e1b1182c9d6bd77c685",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-22-embedded-04.jpg",
+          "sha256": "965a7658573b820a362e3702d11268e5ea8960d4a6f7fb5f6ecd25065ea7aab5",
+          "FULL": true,
+          "role": "source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Трёхосная машина с разнесёнными осями, удлинённой двухрядной кабиной, белой решёткой/передними крыльями и передней лебёдкой соответствует исходникам.",
+        "Сохранены манипулятор с захватом за кабиной и короткий открытый бортовой кузов с надставными рейками; число и расположение основных боковых окон согласуются с видом левого борта."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Небольшой крышевой люк интерпретирован с округлённым контуром; на источниках он прямоугольный. На идентичность базовой машины не влияет."
+      ]
+    },
+    {
+      "index": 23,
+      "id": "3000033d-e13b-4853-9b3d-7f381c5366bb",
+      "filename": "OMA_KIMMERIA_23_ZIS_150_TLF15.webp",
+      "actual_webp_sha256": "b5665ed63296368a5c89834457bfa4bc9072c1a9c70a61768594d6b19ba322ca",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-23-embedded-01.jpg",
+          "sha256": "a76d638203e75321ee5a3500d38f3ca85e2febcc8a8134463dc047d9eab5fa80",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-23-embedded-03.jpg",
+          "sha256": "6b04b41e06450e2edf487b8bb42c7a1294288beacffe05312bdd0dcc49bc1144",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-23-embedded-04.jpg",
+          "sha256": "12885b7f62a2db6129f4ff721f280b60bb3194d779c3c973b8474277e01bf6be",
+          "FULL": true,
+          "role": "source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Двухосный ЗИС-150 с округлой кабиной, раздельным лобовым стеклом, отдельными круглыми фарами и передним насосным блоком сохранён.",
+        "Пожарная надстройка повторяет открытые сиденья за кабиной, округлый верх цистерны, боковые шкафчики, деревянные лестницы и заднюю катушку рукава."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 24,
+      "id": "cbb43e26-aaee-4dfc-843a-3b2382477d43",
+      "filename": "OMA_KIMMERIA_24_ZIS_E134.webp",
+      "actual_webp_sha256": "dc6501d5f623e935c32f5b9ca469034569c7f135bf2fd73c6902eed0c1156f51",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-24-embedded-01.jpg",
+          "sha256": "60dd2ad574e44f35d40cf515e0b30d9721d5cbc1d271553225e399ab5912dc58",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-24-embedded-03.jpg",
+          "sha256": "b22cf45e5a0744c9f7db5ff6ad467221213d4b608af826f7babf96cf75dd5cbe",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-24-embedded-04.jpg",
+          "sha256": "0fecfb1b0812b8af25ae8fe70ead4d4e4ec17d504583f157058a817a1412fe5a",
+          "FULL": true,
+          "role": "source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Сохранены четыре равномерно разнесённые оси, крупные колёса, длинная округлая кабина и высокий бортовой кузов под тентом.",
+        "Обе открытые двери, снятая боковина капота с видимым двигателем и широкая защитная решётка перед радиатором/фарами подтверждены фотографиями."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Ширина по манифесту 73.44% немного выше ориентировочного интервала 65–73%; машина целиком в кадре, естественные пропорции сохранены."
+      ]
+    },
+    {
+      "index": 25,
+      "id": "c018e5d0-3bf5-47b3-84c5-cf903c566103",
+      "filename": "OMA_KIMMERIA_25_K1_Tram_Crane.webp",
+      "actual_webp_sha256": "0d4454249139ae06fb77b93c2412a0c43353ee88e4b7e93d31e2413e84231fbc",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-25-embedded-01.jpg",
+          "sha256": "8f3a4720dd963d72fab0accce2d44f9c70754d0515769b84e2bfc5ef8b7635a1",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-25-embedded-03.jpg",
+          "sha256": "37e831781bb888c78204e393957acde43df6bdc9f946f0459d17d7ed20ba7dcd",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-25-embedded-04.jpg",
+          "sha256": "c20bf833b590ba6c953b78fcf3169ac4712f3e6abd34183f0536942a58f7ceb0",
+          "FULL": true,
+          "role": "source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Трамвай-кран имеет правильную длинную низкую платформу на двух двухосных тележках, отдельную высокую кабину и поворотный кран на противоположном конце.",
+        "Кабина сохраняет три верхних окна, большое переднее окно и петлевой токоприёмник; кран — решётчатую нижнюю часть стрелы, крюк с цепным стропом, боковую лестницу и пару жалюзийных окон корпуса."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 26,
+      "id": "167a2212-8b36-4ae7-be01-78ba6eb5f9b1",
+      "filename": "OMA_KIMMERIA_26_KAZ_Dump_Yellow.webp",
+      "actual_webp_sha256": "4f970ec83c4cb29e7367360dcab2381270b9f56a6b71b821f15f70183931dc21",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-26-embedded-01.jpg",
+          "sha256": "094fb604d74edad63e4957e9c0c963e72108925592089b3601bceaaf6ab826fb",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-26-embedded-03.jpg",
+          "sha256": "484d6a5194bf4ce51576e46a7e7d34d439e11a90374d88eb61fce405e238c387",
+          "FULL": true,
+          "role": "source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Двухосный бескапотный КАЗ с плоской передней панелью, раздельным лобовым стеклом, круглыми нижними фарами и малым задним боковым окном соответствует источникам.",
+        "Сохранён прямоугольный открытый самосвальный кузов с высокой передней стенкой, рёбрами бортов и вертикальной запаской между кабиной и кузовом."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 27,
+      "id": "94201f00-be9f-434d-8e55-50cd0b87d9b6",
+      "filename": "OMA_KIMMERIA_27_KAZ_Dump_Green.webp",
+      "actual_webp_sha256": "985bd39a69f9ec4af6584fc7cf227f974c914326aa8d1c4d57a64047feb2ddaf",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-27-embedded-01.jpg",
+          "sha256": "af2ec633f5aad9d0b3c9d460d64b761292b92b867f8d3c97664c3d13e8c50517",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-27-embedded-03.jpg",
+          "sha256": "6336522f97b91eef710ee914d38fd19043158265238ba8d0da79519a4d0bdc1a",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-27-embedded-04.jpg",
+          "sha256": "457267fd52d8e1ee1e2658d80fe4a404f2734a4c80c70fd46a13aa93cc10e7a9",
+          "FULL": true,
+          "role": "source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Сохранена двухосная бескапотная конфигурация КАЗ с раздельным лобовым стеклом, круглыми фарами и дополнительным боковым окном за дверью.",
+        "Открытый самосвальный кузов имеет высокую переднюю стенку, рёбра бортов и задние верхние проушины; вертикальная запаска за кабиной также подтверждена источниками."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 28,
+      "id": "c9746cfb-7adf-4fdc-91cf-ff35852efe50",
+      "filename": "OMA_KIMMERIA_28_KamAZ_53229_KS3575.webp",
+      "actual_webp_sha256": "f3602c7d02ba94ae6c7b5099af4c35e35f7ced09cf88627c29805cc458f6d844",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-28-embedded-01.jpg",
+          "sha256": "45fb372053a41c87d75fe3f0fed1ad905bccbe13978440b3cbf2a7a6beccb102",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-28-embedded-03.jpg",
+          "sha256": "80c87bdd5b679bba25ac41dec6785a6663c7a72ceb9af35f9280b9d222e8fcc7",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-28-embedded-04.jpg",
+          "sha256": "7608ef704b508735d60b7b56fa76d9b35e86f903e94544cae7d465119fef3d34",
+          "FULL": true,
+          "role": "source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Трёхосный бескапотный КамАЗ с задней сдвоенной тележкой, короткой кабиной и прямоугольными нижними фарами совпадает с источниками.",
+        "Сохранены длинная телескопическая стрела КС-3575 над кабиной, красный крюковой блок, боковая кабина крановщика, противовес, горизонтальная запаска и сложенные опоры с диагональными полосами."
+      ],
+      "blockers": [],
+      "advisories": [
+        "На решётке латинское KAMAZ; у источника надпись кириллическая. Это мелкая маркировка, не изменение базовой машины."
+      ]
+    },
+    {
+      "index": 29,
+      "id": "15a5373e-826f-4611-843e-f79f100a4a90",
+      "filename": "OMA_KIMMERIA_29_KIM_10_50.webp",
+      "actual_webp_sha256": "df5ecdb564e05ac9ad835277bc11a6340799a93301a334fae669106c520f9ca9",
+      "status": "existing",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-29-embedded-01.jpg",
+          "sha256": "ece96e35957c8f605a65ec9cf60afe3c9aa4faab65a51f56938394637f1818c0",
+          "FULL": true,
+          "role": "previously_published_image"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Ранее опубликованный WebP показывает закрытый двухдверный кузов седан с округлой крышей и боковым задним окном.",
+        "Высокая зауженная решётка, отдельные круглые фары, раздельное лобовое стекло и пропорции совпадают с опубликованным изображением в локальном HTML."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Existing: выполнена базовая проверка опубликованного изображения; отдельной исходной фотографии миниатюры в предоставленном наборе нет. Повторная публикация не требуется."
+      ]
+    },
+    {
+      "index": 30,
+      "id": "4148308e-804f-4bc5-b0cf-c56bca553d15",
+      "filename": "OMA_KIMMERIA_30_KIM_10_51.webp",
+      "actual_webp_sha256": "614050f319b6477ef528f8e576086d60e87d64dcfd520e05c2f7c445e5c6065d",
+      "status": "existing",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-30-embedded-01.jpg",
+          "sha256": "2cdeff11fb98a414fb8fafb2bf66561626324636754db7ff44dc7d89584e15fc",
+          "FULL": true,
+          "role": "previously_published_image"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Ранее опубликованный WebP показывает открытый двухдверный кузов со сложенным чёрным верхом за задним сиденьем.",
+        "Высокая зауженная решётка, отдельные круглые фары, раздельное ветровое стекло без крыши и пропорции совпадают с опубликованным изображением в локальном HTML."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Existing: выполнена базовая проверка опубликованного изображения; отдельной исходной фотографии миниатюры в предоставленном наборе нет. Повторная публикация не требуется."
+      ]
+    },
+    {
+      "index": 31,
+      "id": "a631c28f-86fb-4c79-a707-3c38c1d0acdb",
+      "filename": "OMA_KIMMERIA_31_KrAZ_255_KS3575.webp",
+      "actual_webp_sha256": "fbaf7227d5f365d7c66e458eee22d5d376ee59cb29f3e150972e4fb6211dbd83",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-31-embedded-01.jpg",
+          "sha256": "68ac485abe30d378d2d42155e6525104b7a99220a876379556c41354db482086",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-31-embedded-03.jpg",
+          "sha256": "582f94dcd0ceda5ca64cf7aa51816a1c4bdb4020098331fc5f8611f80ccc86d3",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-31-embedded-04.jpg",
+          "sha256": "76c0b1fa6e3e07be703be0e418babb7879dfc9c07319b96ffa4b3f343aa0804f",
+          "FULL": true,
+          "role": "source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Трёхосный капотный КрАЗ с вертикальной решёткой, длинным капотом с боковыми прорезями и задней сдвоенной тележкой соответствует источникам.",
+        "Сохранены длинная телескопическая стрела над кабиной, передний подвесной крюк, боковая кабина крановщика, задний противовес, горизонтальная запаска и сложенные опоры с полосами."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Бледная надпись КС-3575 на стреле исходной модели не воспроизведена; геометрия крановой установки сохранена."
+      ]
+    },
+    {
+      "index": 32,
+      "id": "a07d3352-1767-45fc-9f81-7331d7e2233b",
+      "filename": "OMA_KIMMERIA_32_KrAZ_258B1_TZ22_Vnukovo.webp",
+      "actual_webp_sha256": "7b9e1901ac07046243904aac322e61a4f86985719fab154220e2edb9134f1e5d",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-32-embedded-01.jpg",
+          "sha256": "20d9db407a01c22324f674068846d9781f7ec8e4021bc4884b7b810058c5c241",
+          "FULL": true,
+          "role": "source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-32-embedded-03.jpg",
+          "sha256": "35aa487f8da3df2413c468cb19670086ff46ae978762aa161e14469a5ade9aba",
+          "FULL": true,
+          "role": "source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Сохранена пятиосная сцепка: трёхосный капотный тягач КрАЗ с двухосным полуприцепом-цистерной ТЗ-22.",
+        "Форма длинной цистерны с передней лестницей и крышевыми поручнями, крупная надпись/эмблема Внуково, номера 18, диагональный переход нижней полосы у кормы и запаска за кабиной подтверждены обоими источниками."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 33,
+      "id": "4349d769-f374-48f5-83e7-70cdf341d96f",
+      "filename": "OMA_KIMMERIA_33_KrAZ_6322_AMG1.webp",
+      "actual_webp_sha256": "5c9b1403b64868e7e320306c6c532bf4343a7886c9d7e70e9f8a94b1d01d53ca",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-33-embedded-01.jpg",
+          "sha256": "fe07cec0f48ee15e684189f5ddb2a5820b89b00ed75c54314ba926c8ff280a40",
+          "bytes": 40178,
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-33-embedded-03.jpg",
+          "sha256": "01f3542535a50ac901961ddc9c15cb37e0975808c0ea5eb5add36b0796b7f11a",
+          "bytes": 19890,
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-33-embedded-04.jpg",
+          "sha256": "697662dd97ad83f7c04ae5bc94f2230dac194603572b1ce97acfc3d49b31b13f",
+          "bytes": 18932,
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Трёхосный капотный КрАЗ с парными круглыми фарами в бампере, разделённым ветровым стеклом и запасным колесом сразу за кабиной соответствует исходникам.",
+        "На видимом левом борту ремонтного фургона сохранены переднее сдвоенное окно, средний наружный люк и два узких задних окна; вынесенная задняя часть кузова и скруглённая высокая крыша также присутствуют.",
+        "Противоположный борт в источнике отличается дверьми и окнами; показанная выходом левая схема согласована с левыми исходниками, без переноса правых дверей."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Высота 50.00% естественна для этой компоновки; не требуется искусственно растягивать автомобиль до56%."
+      ]
+    },
+    {
+      "index": 34,
+      "id": "a0245d0a-aa38-4eca-914e-f05da312ea1b",
+      "filename": "OMA_KIMMERIA_34_LiAZ_5256.webp",
+      "actual_webp_sha256": "d9a5eaa3b2437ff9155c9790609c59398d8074dc1e9632703c96925439b19a50",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-34-embedded-01.jpg",
+          "sha256": "aa181784fe6052f1e0f01802bc3c1778a6da06f54701f613a5bb02c9e2bb9d23",
+          "bytes": 31745,
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-34-embedded-03.jpg",
+          "sha256": "95b096c0bad7d56160b5718efc0737e9bb14b6cc9ae57ce5b84a2c4a5224ab00",
+          "bytes": 15450,
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-34-embedded-04.jpg",
+          "sha256": "60e7d1e36b84eb33fa92aa4098618196b87950cdf8832790cc6c852955b5f235",
+          "bytes": 14642,
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Сохранены длинный городской автобус на двух осях, низкий прямоугольный кузов, разделённое переднее ветровое стекло и маршрутное окно над ним.",
+        "Левый борт выхода имеет водительское окно, последовательность крупных боковых окон с теми же чередующимися форточками и узкое крайнее заднее окно; пассажирские двери находятся на противоположном борту в точном источнике.",
+        "Круглые передние фары и три светлых крышных люка согласуются с исходными ракурсами."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Низкая высота автобуса34.38% соответствует длинному кузову и естественным пропорциям; не является дефектом."
+      ]
+    },
+    {
+      "index": 35,
+      "id": "c051fd5f-66c1-4485-a23c-0c4f94606eed",
+      "filename": "OMA_KIMMERIA_35_MAZ_200.webp",
+      "actual_webp_sha256": "d4b242c69cdc914fe90832ac63c6e50277891b429d8eceddd259f4616fa5db25",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-35-embedded-01.jpg",
+          "sha256": "d5c7d069d14e066924d1f962b17fb3bde9ab57ca6b33a85329e86660003cef2e",
+          "bytes": 29620,
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-35-embedded-03.jpg",
+          "sha256": "f879bfc2394444698fb3e5abff5688e3fe96babc9f10a13df1ba162a86fad7e6",
+          "bytes": 15593,
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-35-embedded-04.jpg",
+          "sha256": "cb8fde4ea2b98e466929d50ba57e0850908174733a700f0bc5c3490642fdd0ac",
+          "bytes": 14534,
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Капотный двухосный грузовик сохраняет высокую узкую вертикальную решётку, отдельные круглые фары на крыльях, разделённое ветровое стекло и три горизонтальные прорези на боку капота.",
+        "Открытый прямоугольный бортовой кузов с горизонтальными досками и вертикальными стойками, запаска под его передней частью и бак у задней части соответствуют исходникам."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Вместо точного воспроизведения мелкой эмблемы/фурнитуры есть генеративная интерпретация; базовая модель не меняется."
+      ]
+    },
+    {
+      "index": 36,
+      "id": "24ba5c1d-5c46-42c6-9e39-389aab2fb44d",
+      "filename": "OMA_KIMMERIA_36_MAZ_205_Gravel.webp",
+      "actual_webp_sha256": "bbd6581c24023147bc8430df337ec959e2e8b64ff128b5d79894fb0f6aac916a",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-36-embedded-01.jpg",
+          "sha256": "e13960f11cadc3cf843e4deae93f84413d10df2a7143a2110f66d4d0a941a156",
+          "bytes": 46323,
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-36-embedded-03.jpg",
+          "sha256": "39c4b413076afc613d8c7dd86e307c92ac60e9fd16ac8a8832d3990cbec384c8",
+          "bytes": 18156,
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-36-embedded-04.jpg",
+          "sha256": "a73515fd5caaa1383f028c015071401f9b736c4622178465faa71c3d34664620",
+          "bytes": 18924,
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Сохранены капотная двухосная компоновка, разделённое ветровое стекло, вертикальная решётка и отдельные круглые фары МАЗ-205.",
+        "Короткий стальной самосвальный кузов с наружными вертикальными рёбрами и щебнем выше бортов соответствует всем трём исходным ракурсам.",
+        "Дорожно-железнодорожная подставка исключена согласно указанному контракту; груз щебня в автомобиле сохранён."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Железнодорожная виньетка и подставка отсутствуют по заданному контракту; это должно оставаться объяснено в описании результата."
+      ]
+    },
+    {
+      "index": 37,
+      "id": "7c922bd5-3be3-488c-8ff2-e7b66ec5a0de",
+      "filename": "OMA_KIMMERIA_37_MAZ_500_Aeroflot.webp",
+      "actual_webp_sha256": "14a0d4ef7ba84da96531833de0dcf0583aba9f96bf6ff21bdc418919f9345664",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-37-embedded-01.jpg",
+          "sha256": "ed03c31a27baf9dcfd2c981733b833fe56aab8872cfaa8ebc19ea43b9e7a62fa",
+          "bytes": 25457,
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-37-embedded-03.jpg",
+          "sha256": "71605a3cb7483b462375ce4cb2f389b19f3bfcf1b348e89244aed277fc29b4c4",
+          "bytes": 11952,
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-37-embedded-04.jpg",
+          "sha256": "1edd20cf07740b63732a0401b5986c84374e5d53d0ca07288486901fe5e58e5a",
+          "bytes": 11938,
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Бескапотная кабина МАЗ с разделённым ветровым стеклом, двумя боковыми секциями остекления, вертикальной решёткой и одиночными круглыми фарами сохранена.",
+        "Двухосный закрытый специальный кузов с тремя боковыми вентиляционными группами, длинными нижними наружными полосами/бамперами и высоким скруглённым верхом соответствует источникам.",
+        "Маркировка Аэрофлот и проблесковый маяк на кабине сохранены в соответствующих местах."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Мелкая геометрия рёбер крыши и число мелких креплений интерпретированы генератором; основной специальный кузов сохранён."
+      ]
+    },
+    {
+      "index": 38,
+      "id": "5060aefa-0dfd-4f0a-ac15-eac1899b3400",
+      "filename": "OMA_KIMMERIA_38_MAZ_510.webp",
+      "actual_webp_sha256": "09bc5af831e2b5b159b8445830a9648f9ecaa745e4ee47906a9192a8e0e4ce73",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-38-embedded-01.jpg",
+          "sha256": "68c06f809097a84064d62c045222fe11c02b4915cd516ac2ba7eec18ccce4b94",
+          "bytes": 36249,
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-38-embedded-03.jpg",
+          "sha256": "b43995a20a534e2a11ca76ba157ed8c4939347042301d5704820c9bcc5e910cf",
+          "bytes": 19047,
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-38-embedded-04.jpg",
+          "sha256": "d7f02fe21251d62b9098fd1bf64b86063672bc9528d2dc6a03ce117fd7f85878",
+          "bytes": 18105,
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Сохранена определяющая асимметрия МАЗ-510: узкая одноместная кабина слева автомобиля и широкий низкий моторный отсек справа; это не обычная полная кабина МАЗ-500.",
+        "Двухосное шасси, боковой бак за кабиной и открытый самосвальный кузов с высоким наклонным передним щитом и отверстием над кабиной соответствуют точным ракурсам.",
+        "Задняя часть кузова остаётся без обычного вертикального заднего борта, с наклонным открытым окончанием, как на источниках."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Количество вертикальных секций/стоек видимой боковины самосвального кузова увеличено относительно точного бокового фото (на выходе примерно7секций, на исходнике5). Класс кузова, открытое окончание, его основные размеры и компоновка остаются совместимыми; advisory точности кузова."
+      ]
+    },
+    {
+      "index": 39,
+      "id": "d3d50022-b3c5-4f3c-bc79-5b99654d0f15",
+      "filename": "OMA_KIMMERIA_39_Moskvich_400_Cabriolet.webp",
+      "actual_webp_sha256": "fc9bcc519a3a0c389d710998f0c7333a296ac7114b3c138589fc2aeb107c7f01",
+      "status": "existing",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-39-embedded-01.jpg",
+          "sha256": "b599b4bb9c69d5ca723bab61ed31950d1b9105922fe352c2894e7cde0737587e",
+          "bytes": 28738,
+          "FULL": true,
+          "role": "existing_published_result_preview_not_independent_source"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Фактический существующий WebP показывает четырёхдверный кабриолет с открытой крышей, сохранёнными боковыми рамами и сложенным чёрным верхом сзади.",
+        "Видны характерные раздельные круглые фары, высокая центральная хромированная решётка и наружная задняя запаска; embedded-01 является уменьшенной копией этого существующего результата.",
+        "Существующий файл не изменялся; его фактический SHA-256 совпал с manifest."
+      ],
+      "blockers": [],
+      "advisories": [
+        "NO-OVERWRITE: существующее опубликованное изображение; первичные фактические фотографии в этом embedded-наборе отсутствуют. Полная независимая верификация сходства с физической моделью по уменьшенной копии собственного результата невозможна."
+      ]
+    },
+    {
+      "index": 40,
+      "id": "824802fb-cfa5-43e0-a28b-1c03c1b92cfe",
+      "filename": "OMA_KIMMERIA_40_Moskvich_401_422.webp",
+      "actual_webp_sha256": "6c556e71472fb4be5178ca6cbe4e193044bb60cdc6c9538c5f3c889a785898dc",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-40-embedded-01.jpg",
+          "sha256": "c63164eea1427af00d28369f33fa4c6a4f80d7bae629502239ade38d0a647efd",
+          "bytes": 32941,
+          "FULL": true,
+          "role": "primary_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Двухосный капотный фургон с деревянными глухими бортами, наружным жёлтым каркасом и тёмной цельной крышей согласуется с единственным точным правым передним источником.",
+        "Сохранены вертикальная передняя решётка с горизонтальными хромированными элементами, отдельные круглые фары в передних крыльях, продольные боковые вентиляционные планки капота и цельный закрытый грузовой объём.",
+        "У источника показан правый борт, у выхода — левый; фактического противоречия базовому автомобилю не выявлено, но точность невидимого в источнике левого борта этим набором не доказана."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Условная совместимость базового автомобиля: доступен только один точный правый передний ракурс. Левый борт выхода, задняя дверь и скрытая фурнитура не имеют прямого фотографического подтверждения. Не считать их проверенными деталями. Дополнительный web-поиск не потребовался: материального противоречия видимым определяющим признакам нет."
+      ]
+    },
+    {
+      "index": 41,
+      "id": "c53a5178-5be4-4b97-b6f5-9eb082d5c42c",
+      "filename": "OMA_KIMMERIA_41_Moskvich_423.webp",
+      "actual_webp_sha256": "2b06274525eae20f0406c4dbb5705ae81ad4b10bd92fd8635ce3dfcf9d6cf0f4",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-41-embedded-01.jpg",
+          "sha256": "46932fc559269297804dc90c66b51c8aa4c7d25c59ede55c81bc6bb59f6bc4c8",
+          "bytes": 28158,
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-41-embedded-03.jpg",
+          "sha256": "4cd6fdf56f132683143462cf358113af68a4039ae245f62e5a43ef933ad04cf3",
+          "bytes": 12891,
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-41-embedded-04.jpg",
+          "sha256": "46b6853d77a7f8728c8bbbe9fecc6b91814ffefcef3f9f7a5d94117c3dcfda46",
+          "bytes": 12129,
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Сохранён четырёхдверный универсал с высоким продлённым задним кузовом и отдельным последним боковым окном за задней дверью.",
+        "Форма круглых фар, широкая горизонтальная передняя решётка, цельное изогнутое ветровое стекло и наружный диагональный декоративный элемент позади передней двери согласуются с источниками.",
+        "Двухосное легковое шасси, короткий задний свес и вертикальные крайние задние фонари соответствуют исходным ракурсам."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 42,
+      "id": "846f56f8-fc1a-4f7b-ba0b-ea9733ef8f98",
+      "filename": "OMA_KIMMERIA_42_NAMI_012.webp",
+      "actual_webp_sha256": "b775445823307a10c20d85c73c98de1854b6ab1cb2fb2f065773e8f498d0811c",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-42-embedded-01.jpg",
+          "sha256": "2089f8b4a5b27e038e7ab45506760d61bae795985c62da8c93f9c2fe43b10dde",
+          "bytes": 28532,
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-42-embedded-03.jpg",
+          "sha256": "63503edd1f89680ee26cfb02e334ce1780d722489218a507f98c64dfab931a80",
+          "bytes": 11902,
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-42-embedded-04.jpg",
+          "sha256": "fd6070486f59ce097fe040776abbfbfb559de03cdef4a6593292bdcc09cba317",
+          "bytes": 13496,
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Сохранены двухосный грузовик с передней бескапотной кабиной, разделённым наклонным ветровым стеклом и длинным открытым бортовым кузовом.",
+        "На левом борту корпуса за дверью источники показывают именно две расположенные одна над другой вентиляционные группы и широкую заднюю панель с X-образными усилителями; выход повторяет эту конфигурацию.",
+        "Маленький нижний люк в задней X-панели, две крышные крышки и центральный чёрный короткий дымоход, а также защитные решётки круглых передних фар присутствуют и согласуются с точными фото."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Вывод относится только к текущему ПРО-Киммерия42 с двумя вентиляционными группами. Он не разрешает перенос/привязку к прежнему НАШ ГАРАЖ НАМИ с иной конфигурацией корпуса; отдельная идентичность требует независимой сверки."
+      ]
+    },
+    {
+      "index": 43,
+      "id": "ffaad971-b488-473e-a47f-47605813718b",
+      "filename": "OMA_KIMMERIA_43_SMZ_S1L.webp",
+      "actual_webp_sha256": "96e11835966c201345cc9dec2aa020435f556d5aaa14b501d80fe195734b0452",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-43-embedded-01.jpg",
+          "sha256": "1826f15b85fb3b5d2527bec1e0b2ad06c126056b7ce61714e21ee7f8060f2b62",
+          "bytes": 27036,
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-43-embedded-03.jpg",
+          "sha256": "7237c731ab6db2d803ba349753e78c41bc1f823b795d4e775008827bca7977bd",
+          "bytes": 13582,
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Сохранена трёхколёсная компоновка с одним центральным передним колесом и парой задних колёс, без добавления второй передней колеи.",
+        "Закрытый мягкий верх, тёмные боковые дверные вставки с трапециевидными окнами, одиночная центральная фара и несколько горизонтальных рёбер передка согласуются с двумя источниками.",
+        "Скошенная задняя часть кузова с наружными рёбрами и задним колёсным вырезом соответствует наблюдаемой форме исходной модели."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Ширина64.58% немного ниже рекомендованного интервала65–73%; это framing advisory, не основание отбраковки базовой модели."
+      ]
+    },
+    {
+      "index": 44,
+      "id": "537b50e3-aa4a-4b6e-a68a-de82250ec1ad",
+      "filename": "OMA_KIMMERIA_44_TZ22_Trailer.webp",
+      "actual_webp_sha256": "18dabd3e7d0a90db949c50a872c4313004a69eac986abd05bf5eb6a3d20da7e5",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-44-embedded-01.jpg",
+          "sha256": "961f868d7bef1fb25490bbfc69bb421d323419dcbb06bed76ebea5c35927636b",
+          "bytes": 32301,
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-44-embedded-03.jpg",
+          "sha256": "e2bdaf177b4096e414d5de1a265cf87a16ee2ee2d6c660ed5816bc10446d2786",
+          "bytes": 16887,
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-44-embedded-04.jpg",
+          "sha256": "151f79a657dc9fe88c05180dab94f33ca54c9344af2cc191b1bf80384cd3fce2",
+          "bytes": 16574,
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Показан отдельный полуприцеп-цистерна с передним сцепным концом слева, двумя задними осями и выдвинутыми опорными стойками; тягач не добавлен.",
+        "Сохранены длинный округлый цистерновый объём, верхняя площадка с ограждениями и горловиной, а также задний прямоугольный отсек оборудования и большой боковой люк.",
+        "На видимом борту нет лестницы; точный противоположный ракурс показывает лестницу на другом борту, поэтому асимметрия не противоречит выходу."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Лестница и часть оборудования противоположного борта скрыты ракурсом результата; их наличие на источнике не означает, что они обязаны быть видны слева."
+      ]
+    },
+    {
+      "index": 45,
+      "id": "66499d91-7903-4bff-9516-5d8c9d3177db",
+      "filename": "OMA_KIMMERIA_45_Ural_55571_Diagnostics.webp",
+      "actual_webp_sha256": "9821a8350476242eb9df57bd7342c045fd49d64a84d65c7ddf5927ceca662c47",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-45-embedded-01.jpg",
+          "sha256": "02556264fffe429beade6eef86c95ccbaf33567e06258d73ce729ed48fcd976a",
+          "bytes": 38357,
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-45-embedded-03.jpg",
+          "sha256": "d177ef02b0422d5f3ca5080615cd77c7c4cbaad2d981d1ec82def4e69e36267d",
+          "bytes": 18704,
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-45-embedded-04.jpg",
+          "sha256": "f77a1d8ff5f8ead9e51c88cffb624d2c92da730230e80553b994460f54d5b5e4",
+          "bytes": 17664,
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Сохранены трёхосное капотное шасси Урал, вертикальная передняя решётка, разделённое ветровое стекло и запасное колесо за кабиной.",
+        "Высокий прямоугольный диагностический фургон имеет одно высокое окно в задней части видимого левого борта, трубу/оборудование на передней стенке и синий задний верхний маяк, как на источниках.",
+        "Правый источник показывает отличающиеся белый сервисный люк и воздухозаборник; они не перенесены на видимый левый борт выхода."
+      ],
+      "blockers": [],
+      "advisories": []
+    },
+    {
+      "index": 46,
+      "id": "2acb1b96-b53d-482e-8f56-a2b4f3efaddc",
+      "filename": "OMA_KIMMERIA_46_YaAZ_210_PRM33.webp",
+      "actual_webp_sha256": "70210359d76d4d4fa4411f1b6928a890cc8bb845c8142867e06c39c32f5784e8",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-46-embedded-01.jpg",
+          "sha256": "990815538f6aea429dedaa843a558a3f52f119c42e2da24f9b414c111cb3b358",
+          "bytes": 42092,
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-46-embedded-03.jpg",
+          "sha256": "1c1e5bc3803574bbea3714632a52991d50435097c05c63e4ab7b440f9236ff2a",
+          "bytes": 19497,
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Трёхосный капотный ЯАЗ с длинным капотом, горизонтальной передней решёткой, отдельными круглыми фарами и боковой запаской за кабиной согласуется с источниками.",
+        "Высокий закрытый ремонтный кузов сохраняет переднее одиночное окно над кабиной, две пары маленьких боковых окон и нижние наружные отсеки вокруг выреза над задней тележкой.",
+        "Дополнительные прожекторы на капоте/крыше кабины присутствуют в тех же основных местах, что на точном переднем источнике."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Мелкое число/расположение ручек и замков наружных отсеков интерпретировано; основные окна, объём и число осей сохранены."
+      ]
+    },
+    {
+      "index": 47,
+      "id": "43f1b4d5-70ab-4958-bacf-32c3ad23639d",
+      "filename": "OMA_KIMMERIA_47_YaAZ_222.webp",
+      "actual_webp_sha256": "a0284f9a797b2725a1a2387e160a6cd0de65c748aac8f5658492dd3107621eee",
+      "status": "new",
+      "actualWebP_FULL": true,
+      "source_photosFULL": [
+        {
+          "path": "TASK/embedded-review/KIM-47-embedded-01.jpg",
+          "sha256": "bf6441fd7560c85aa0a98c460e95b9ce82bb4801c96fd8f0cc2d0dfd92146eb7",
+          "bytes": 28427,
+          "FULL": true,
+          "role": "primary_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-47-embedded-03.jpg",
+          "sha256": "8994ea874552c701f096c2114c551ea054d63bd41ad45745ed9c768892c0e9c6",
+          "bytes": 11940,
+          "FULL": true,
+          "role": "additional_source_photo"
+        },
+        {
+          "path": "TASK/embedded-review/KIM-47-embedded-04.jpg",
+          "sha256": "cbfbadb4df7e43ea2dbb417a5420e50630c34dfa6c478574e5ff4b6e4f4e0241",
+          "bytes": 13003,
+          "FULL": true,
+          "role": "additional_source_photo"
+        }
+      ],
+      "compatible_base_vehicle": true,
+      "facts": [
+        "Сохранены трёхосный капотный самосвал с высокой вертикальной решёткой, отдельными круглыми фарами, разделённым ветровым стеклом и парой задних осей.",
+        "Самосвальный кузов имеет высокий передний козырёк над кабиной, глубокую ребристую боковину и открытое наклонное заднее окончание, соответствующие трём исходным ракурсам.",
+        "Длинная кабина/капот и наружные цилиндрические элементы под кузовом и подножкой согласуются с наблюдаемым шасси."
+      ],
+      "blockers": [],
+      "advisories": [
+        "Ширина73.44% немного выше рекомендованного интервала65–73%; полная машина и тень помещаются в кадре, это framing advisory."
+      ]
+    }
+  ],
+  "ROOT_original43_adoptions": [
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-01.json",
+        "sha256": "a30e061d11ab0ce11274c2f14f160e485cd40691c9c465ff03d636f3adc2aaf5"
+      },
+      "asset_group_id": "KIM-PRO-01",
+      "index": 1,
+      "item_id": "ee25a71f-938e-4836-b99c-d82382178db5",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_01_Ford_9000.webp",
+        "sha256": "fe3eb02b6c02f3a9e8f3b3fbc66318f2950fa36e957b5a8214f7e9fcafc145d4",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-01-embedded-01.jpg",
+        "sha256": "d6424e76a5cd8e378016386da3d4b6441df1169c639c4e25bf9f7630ec38f2ad",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-a.json",
+        "sha256": "fc25a5206bdec35f7d7aabad662d67665e4ef7ea04a79dc3e0442c6b18a7e4af"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "ee25a71f-938e-4836-b99c-d82382178db5"
+      ],
+      "accepted_asset_target_ids": [
+        "ee25a71f-938e-4836-b99c-d82382178db5"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Сохраняются капотная кабина Ford с высоким спальным отсеком, двумя верхними передними тёмными окнами и двумя выхлопными трубами.",
+        "Три оси, сдвоенная задняя тележка с раздельными округлыми крыльями, цилиндрический боковой бак и открытое седло соответствуют всем трём фото."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-02.json",
+        "sha256": "8b2b3b289df0202db02060529f2f40fc09f5794cf0d3c082c8673c1e797e8b22"
+      },
+      "asset_group_id": "KIM-PRO-02",
+      "index": 2,
+      "item_id": "62a42619-8433-4b5d-a12b-0ae5b710a71c",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_02_IFA_W50_Doppelkabine.webp",
+        "sha256": "ce862b76eef8a48389c955bb61524765644796d5e667ba8fa3aa128a2397e1a9",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-02-embedded-01.jpg",
+        "sha256": "a92751dbffafec9f6df12286f85eb0d01233a22b257c11ba888fe592adba0af3",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-a.json",
+        "sha256": "fc25a5206bdec35f7d7aabad662d67665e4ef7ea04a79dc3e0442c6b18a7e4af"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "62a42619-8433-4b5d-a12b-0ae5b710a71c"
+      ],
+      "accepted_asset_target_ids": [
+        "62a42619-8433-4b5d-a12b-0ae5b710a71c"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Удлинённая двухкабинная IFA имеет два боковых дверных окна и узкое промежуточное остекление, разделённое лобовое стекло и два люка на крыше.",
+        "Сохранены две оси, короткая серая бортовая платформа, жёлтый ящик за кабиной и чёрные колёса."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-03.json",
+        "sha256": "2b71631863a1d86c027a51cc30864c292ba344c5cd8a89c4f03e0e2cb5f2c6ac"
+      },
+      "asset_group_id": "KIM-PRO-03",
+      "index": 3,
+      "item_id": "0f0486d6-3d75-4d9f-a983-b3620a5351b4",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_03_Kenworth_Aero.webp",
+        "sha256": "1c8b67ef6f7112dc48dd67a7809ba5c6a8afb62d4ce375350e72d944810426ea",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-03-embedded-01.jpg",
+        "sha256": "9b9c9210a8ad801cf6812c53d07e1d5d757f69820e083be4a73e99ad8b7db99b",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-a.json",
+        "sha256": "fc25a5206bdec35f7d7aabad662d67665e4ef7ea04a79dc3e0442c6b18a7e4af"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "0f0486d6-3d75-4d9f-a983-b3620a5351b4"
+      ],
+      "accepted_asset_target_ids": [
+        "0f0486d6-3d75-4d9f-a983-b3620a5351b4"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Высокая бескапотная чёрная кабина Kenworth с серебристым наклонным верхом и двумя верхними окнами соответствует источникам.",
+        "Сохранены три оси, две трубы, серебристая боковая полоса и крылья, ящики-ступени под кабиной и зелёно-оранжевые спиральные шланги перед седлом."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-04.json",
+        "sha256": "b004d10b4ae93935e6f78d9c03ee687f241e59221f7476bb6bfae9d234dc6e87"
+      },
+      "asset_group_id": "KIM-PRO-04",
+      "index": 4,
+      "item_id": "c08c3e7c-6186-4aa5-9263-e585aa0deb71",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_04_Saviem_Renault_SG4.webp",
+        "sha256": "a80a154ede9cc5ccddebe46c756c55722b49f16126b671cb11e9447f6b81abeb",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-04-embedded-01.jpg",
+        "sha256": "37835a2ae8fee3bc27a8dbb0adc7268e8d13661432e1edfb2bcbcf38761a4075",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-a.json",
+        "sha256": "fc25a5206bdec35f7d7aabad662d67665e4ef7ea04a79dc3e0442c6b18a7e4af"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "c08c3e7c-6186-4aa5-9263-e585aa0deb71"
+      ],
+      "accepted_asset_target_ids": [
+        "c08c3e7c-6186-4aa5-9263-e585aa0deb71"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Сохранена синяя четырёхдверная кабина с двумя крупными боковыми окнами, белой крышей и цельным лобовым стеклом.",
+        "Две оси, белые диски, синий бортовой кузов и высокий оливковый тент совпадают с двумя фото миниатюры."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-05.json",
+        "sha256": "948a2fd2241d32fdb15f6ded9ab73c237c4138383a283c03b571101149ac91c9"
+      },
+      "asset_group_id": "KIM-PRO-05",
+      "index": 5,
+      "item_id": "f92bc95e-4d0a-4b4b-b341-6762328f0f76",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_05_BTR_40A.webp",
+        "sha256": "d7f10fbe66abe856dba2e119d6a49c0e44a0075b1e680538ff0aacf72f41e4ef",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-05-embedded-01.jpg",
+        "sha256": "79fa86a5d28f87209de01933841077c656d56046e5906c8272a2bcd8eaa149e2",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-a.json",
+        "sha256": "fc25a5206bdec35f7d7aabad662d67665e4ef7ea04a79dc3e0442c6b18a7e4af"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "f92bc95e-4d0a-4b4b-b341-6762328f0f76"
+      ],
+      "accepted_asset_target_ids": [
+        "f92bc95e-4d0a-4b4b-b341-6762328f0f76"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Угловой открытый бронекузов на двух осях, наклонный капот, два маленьких передних окна и задняя запаска сохранены.",
+        "На открытом круговом основании находится спаренная установка; длинная антенна и тёмный инструмент на видимом борту совпадают с источниками."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-06.json",
+        "sha256": "e54817e15359c61de73cbd8e2145607feb6b90bf46e788a997d2b3fd192c4fdb"
+      },
+      "asset_group_id": "KIM-PRO-06",
+      "index": 6,
+      "item_id": "b4c419fa-d145-4236-9961-f28adabaf80b",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_06_Volzhanin_5270.webp",
+        "sha256": "77e8987da8507948cc985beaeeef46b76a4171e88b070b7d6a20c5ac402a57cb",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-06-embedded-01.jpg",
+        "sha256": "fea3111f7013a9c75517c285db4797fa1f2f06f8f6256179693709badb30277c",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-a.json",
+        "sha256": "fc25a5206bdec35f7d7aabad662d67665e4ef7ea04a79dc3e0442c6b18a7e4af"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "b4c419fa-d145-4236-9961-f28adabaf80b"
+      ],
+      "accepted_asset_target_ids": [
+        "b4c419fa-d145-4236-9961-f28adabaf80b"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "По единственному фото миниатюры подтверждаются длинный двухосный кузов пригородного автобуса, белая основа с тёмным низом и жёлтая передняя маска над лобовым стеклом.",
+        "Совпадают три невысоких крышевых люка, прямоугольная оконная лента и общий силуэт раннего Волжанина; фактическая иллюстрация показывает противоположный водительский борт."
+      ],
+      "advisories": [
+        "Для точной миниатюры доступно только фото пассажирского борта. Геометрия водительского борта, расположение его небольших люков/вентиляции и точное число окон не полностью проверяемы по этому источнику; ограничение архива принято во внимание.",
+        "Естественная низкая высота автобуса допустима; не предъявляется требование высоты 56%."
+      ],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-07.json",
+        "sha256": "6b2ae56291f61b71421d1a59e4c02b5fd2fc35ee372aa9c63ea6962e004c1196"
+      },
+      "asset_group_id": "KIM-PRO-07",
+      "index": 7,
+      "item_id": "b366f264-1de5-4a18-ad22-8ef622eb0ed0",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_07_GAZ_63_E151.webp",
+        "sha256": "b6b0424177f7450ce83936268559694a14ce2c95aa51d755273665d8a68c75a6",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-07-embedded-01.jpg",
+        "sha256": "fb9a5bb814663198ed772636965936e2769a34f789a60a8ce1e412872c558c3a",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-a.json",
+        "sha256": "fc25a5206bdec35f7d7aabad662d67665e4ef7ea04a79dc3e0442c6b18a7e4af"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "b366f264-1de5-4a18-ad22-8ef622eb0ed0"
+      ],
+      "accepted_asset_target_ids": [
+        "b366f264-1de5-4a18-ad22-8ef622eb0ed0"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Капотная кабина ГАЗ на двух внедорожных осях, высокая треугольная рама над кабиной и операторская кабина сразу за ней сохранены.",
+        "Экскаваторная стрела с гидроцилиндрами выступает назад; ковш, наружный вертикальный бак и общая компоновка соответствуют двум фото."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-09.json",
+        "sha256": "799602a0da2ab9ec981c467430ca48eac61d68ae08780134922e6472aa7a0844"
+      },
+      "asset_group_id": "KIM-PRO-09",
+      "index": 9,
+      "item_id": "3c2a25e8-c10d-463e-8d35-0b079cacd64e",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_09_ZIL_130_Emergency_Compressor.webp",
+        "sha256": "2abbedee2ff5ee62ee4a8441b934e8aa449557d1536714022143f57f8bbc98d7",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-09-embedded-01.jpg",
+        "sha256": "9d160e8169a2ea6706bde4750eca96644f0d586d2bc4e104d0359442dd83692a",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-a.json",
+        "sha256": "fc25a5206bdec35f7d7aabad662d67665e4ef7ea04a79dc3e0442c6b18a7e4af"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "3c2a25e8-c10d-463e-8d35-0b079cacd64e"
+      ],
+      "accepted_asset_target_ids": [
+        "3c2a25e8-c10d-463e-8d35-0b079cacd64e"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Двухосный ЗИЛ-130 имеет жёлтую кабину с красными дверями, две полосы на капоте и открытый борт с красной вставкой.",
+        "Сохранены крупный серый компрессор за жёлтым ограждением, коричневые ящики ближе к кабине, жёлтый задний ресивер и чёрные шланги; боковая лесенка подтверждается задним фото."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-10.json",
+        "sha256": "ef9e57a2d0cb5973dfa170bd8e7fd1f151be198214149c97789c255234cf376b"
+      },
+      "asset_group_id": "KIM-PRO-10",
+      "index": 10,
+      "item_id": "dc345d59-03d5-4aa8-8df5-e9d3d7eff3d0",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_10_ZIL_130_Feed_Truck.webp",
+        "sha256": "d869b542ce7caeff62218ed81624d811c95422bdae77a4f1df1f9be85f1c8edb",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-10-embedded-01.jpg",
+        "sha256": "d0e47033fe3ee731a4d6ad0f1034d455bb9ab4a4e228c287787db0b6e8735e35",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-a.json",
+        "sha256": "fc25a5206bdec35f7d7aabad662d67665e4ef7ea04a79dc3e0442c6b18a7e4af"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "dc345d59-03d5-4aa8-8df5-e9d3d7eff3d0"
+      ],
+      "accepted_asset_target_ids": [
+        "dc345d59-03d5-4aa8-8df5-e9d3d7eff3d0",
+        "f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Сохранены двухосная голубая кабина ЗИЛ-130 с белой решёткой раннего типа и горизонтальная запаска позади кабины.",
+        "Красный высокий кормовой бункер имеет скошенные нижние секции, три верхних круглых люка, длинный верхний шнек и задний вертикальный шнек с лестницей."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-11.json",
+        "sha256": "1e0b98a8af288fa4cc79a01c43cb4159371d99ce6e082bac59aa54682fd93389"
+      },
+      "asset_group_id": "KIM-PRO-11",
+      "index": 11,
+      "item_id": "d6be8707-10dd-4b41-a8a9-d03fe7550fdc",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_11_ZIL_130_Fire_Tanker.webp",
+        "sha256": "6d8559bffb91c5597fb4a830eabbbb8cb3b1fd68b07e2ae477a8ee73bf752409",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-11-embedded-01.jpg",
+        "sha256": "68080732c6da1afe317111c9be5f328534295ee3e9e3f8c5e3e13b8d977b2f0f",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-a.json",
+        "sha256": "fc25a5206bdec35f7d7aabad662d67665e4ef7ea04a79dc3e0442c6b18a7e4af"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "d6be8707-10dd-4b41-a8a9-d03fe7550fdc"
+      ],
+      "accepted_asset_target_ids": [
+        "d6be8707-10dd-4b41-a8a9-d03fe7550fdc",
+        "735d442f-9082-465e-a696-1a6258e1f046"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Двухосная пожарная машина сохраняет удлинённую четырёхдверную кабину, красный цвет, белые передние двери/полосы и два синих маяка.",
+        "Сохранены коробчатая пожарная надстройка, крупные боковые отсеки, верхняя лестница, красные продольные трубы и задние ступени."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-12.json",
+        "sha256": "d70beee4cc9731e327107798f502f10abfb665a605d1a89e07b02416f58e7dba"
+      },
+      "asset_group_id": "KIM-PRO-12",
+      "index": 12,
+      "item_id": "82607f3d-af68-4c50-bc2e-82810b525880",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_12_ZIL_131_AV113.webp",
+        "sha256": "6e8157a58bd9831ef6a69c24d459f18d8954f44c8245efadf6690194bb368382",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-12-embedded-01.jpg",
+        "sha256": "47274fcc6fc55ede07abf17447c10f5b3893b49d875cf1749d3893cde96c22c6",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-a.json",
+        "sha256": "fc25a5206bdec35f7d7aabad662d67665e4ef7ea04a79dc3e0442c6b18a7e4af"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "82607f3d-af68-4c50-bc2e-82810b525880"
+      ],
+      "accepted_asset_target_ids": [
+        "82607f3d-af68-4c50-bc2e-82810b525880"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Сохранён трёхосный капотный ЗИЛ-131 с защищёнными фарами, белыми дверями и двумя запасными колёсами за кабиной.",
+        "Одноосный пожарный полуприцеп имеет цилиндрическую цистерну, переднюю суженную раму, опорную стойку, белую полосу и задний коробчатый отсек."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-13.json",
+        "sha256": "2a4847d350441dcf49b06624bedcaf56db35f54be88849aee83e7fd9df6598f6"
+      },
+      "asset_group_id": "KIM-PRO-13",
+      "index": 13,
+      "item_id": "1f487031-db7d-484c-b6b3-de60e641b88e",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_13_ZIL_131_Skip_Loader.webp",
+        "sha256": "5ee172e4172945408cd0bfd29e298e366e8be128b2fdb1960575734061eac46d",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-13-embedded-01.jpg",
+        "sha256": "b7c844c3c22c62e1f13277645e7cea4506db0b08cbc687271bdc29219fb44d68",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-a.json",
+        "sha256": "fc25a5206bdec35f7d7aabad662d67665e4ef7ea04a79dc3e0442c6b18a7e4af"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "1f487031-db7d-484c-b6b3-de60e641b88e"
+      ],
+      "accepted_asset_target_ids": [
+        "1f487031-db7d-484c-b6b3-de60e641b88e"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Голубая кабина ЗИЛ-131 с защищёнными фарами, три оси и общая колёсная база соответствуют источникам.",
+        "Сохранены оранжевая рама с парой подъёмных рычагов и цепями, открытый зелёный контейнер со скошенным низом и задние опоры."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-14.json",
+        "sha256": "caed4244f3e372c4636dec4d3e7ea438db26b6d4d3f055b8e0440648d839af4b"
+      },
+      "asset_group_id": "KIM-PRO-14",
+      "index": 14,
+      "item_id": "fd6e39d1-1759-4776-89c5-c9b370784c26",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_14_ZIL_133_Canvas.webp",
+        "sha256": "a2c7b32aa7bd76f7fd05fa5371dc00772cf552bcd0c4f240710720b1943302bc",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-14-embedded-01.jpg",
+        "sha256": "4a01168034e70d932ed0f710c2892c88aa003b4730fd429347946898d2ff3077",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-a.json",
+        "sha256": "fc25a5206bdec35f7d7aabad662d67665e4ef7ea04a79dc3e0442c6b18a7e4af"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "fd6e39d1-1759-4776-89c5-c9b370784c26"
+      ],
+      "accepted_asset_target_ids": [
+        "fd6e39d1-1759-4776-89c5-c9b370784c26"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Длиннокапотный трёхосный ЗИЛ-133 сохраняет голубую кабину, белую крупную вертикально разделённую решётку и чёрные колёса.",
+        "Сохранены длинная бортовая платформа с тремя боковыми секциями и серый тент с почти плоской крышей, выше кабины."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-15.json",
+        "sha256": "628a1bfb8dfb914ac11d2e39733e3eb56400ebac781ad33f644404a57097a1bd"
+      },
+      "asset_group_id": "KIM-PRO-15",
+      "index": 15,
+      "item_id": "095cd29c-d3f5-4ee4-abf0-36b06776661b",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_15_ZIL_133_Mosfilm.webp",
+        "sha256": "2cf8edb2ecaa5d9fdef9c48bce4f62aae479dadcd780ace89efe28b53e6ddcf9",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-15-embedded-01.jpg",
+        "sha256": "b9a2082915f110c1e411377590ec1e8c62031f1551b060cdc84d6805364c901c",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-a.json",
+        "sha256": "fc25a5206bdec35f7d7aabad662d67665e4ef7ea04a79dc3e0442c6b18a7e4af"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "095cd29c-d3f5-4ee4-abf0-36b06776661b"
+      ],
+      "accepted_asset_target_ids": [
+        "095cd29c-d3f5-4ee4-abf0-36b06776661b"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Трёхосный голубой ЗИЛ с бело-синим фургоном сохраняет передний выступ над кабиной с дополнительным остеклением и два боковых окна перед логотипом.",
+        "Сохранены высокая огороженная площадка на крыше, прожектор на треноге, задняя лестница и характерная диагональная синяя окраска задней части фургона."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-16.json",
+        "sha256": "9f82bca78ec5d5d4440f8743e44301c7a0c38df81f0809bb07cd00c2e89ad57d"
+      },
+      "asset_group_id": "KIM-PRO-16",
+      "index": 16,
+      "item_id": "b6cbd9e7-ae15-4219-b4c3-2ff73241ed33",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_16_ZIL_157_RM43.webp",
+        "sha256": "d1ec3cdb446ff8db65b7f6b073abcd898eb6e97083dae9741881d9dd0b8c8da1",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-16-embedded-01.jpg",
+        "sha256": "df37cbbc26117cf826c12897b9e9b61955760bc4b6166a26ba3d1fe1353a6934",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-a.json",
+        "sha256": "fc25a5206bdec35f7d7aabad662d67665e4ef7ea04a79dc3e0442c6b18a7e4af"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "b6cbd9e7-ae15-4219-b4c3-2ff73241ed33"
+      ],
+      "accepted_asset_target_ids": [
+        "b6cbd9e7-ae15-4219-b4c3-2ff73241ed33"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Капотный трёхосный ЗИЛ-157 сохраняет узкую вертикальную решётку, защищённые отдельные фары, красную кабину и красные диски.",
+        "Красный высокий фургон имеет три маленьких боковых окна, одно переднее окно над кабиной, крышевой багажник/решётку с двумя прожекторами и заднюю лестницу."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-17.json",
+        "sha256": "4418719ccf251bf7fc1efdd550422f80db4284a8fb3ff76b78e36ff45593619d"
+      },
+      "asset_group_id": "KIM-PRO-17",
+      "index": 17,
+      "item_id": "0d44a8f8-7aa1-43c3-ae18-5f9d7f4488ca",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_17_ZIL_157_VK23.webp",
+        "sha256": "65ef486e4c1796f601c21a06c95d7b735524c4d9eab53b4575e9e4b7195ab9c4",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-17-embedded-01.jpg",
+        "sha256": "8d042855290425b68bdb968f95fe615a592d600e9b9ba7c197f1da710c57b2d8",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-b.json",
+        "sha256": "c6ef8b8cc05485fdb22a27273ebb14a999ae7f74748cd430b44b2f048c3a7658"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "0d44a8f8-7aa1-43c3-ae18-5f9d7f4488ca"
+      ],
+      "accepted_asset_target_ids": [
+        "0d44a8f8-7aa1-43c3-ae18-5f9d7f4488ca"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Трёхосный ЗИЛ-157 с длинным капотом, раздельным лобовым стеклом, решёткой с вертикальными прорезями и защитными решётками фар соответствует обоим источникам.",
+        "Сохранены длинный решётчатый бортовой кузов, запасное колесо за кабиной, жёлтый ящик и сложенная синяя телескопическая вышка с кольцевой корзиной над кабиной."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-18.json",
+        "sha256": "a5de867a88a05d20064f88dbf0263023c9105f0dbdfe28d767a52ce11d0abc3c"
+      },
+      "asset_group_id": "KIM-PRO-18",
+      "index": 18,
+      "item_id": "d1d7af43-747d-476f-8bfa-790c0f953726",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_18_ZIL_157_Snowblower.webp",
+        "sha256": "dde3eb740cca11880d641e1daecc1429737ae769ddff2f2675d6f8e474bdbca4",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-18-embedded-01.jpg",
+        "sha256": "23d5655454caeb6c82c8888d681411e793ead5942133d4eae7c25490c38fdb98",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-b.json",
+        "sha256": "c6ef8b8cc05485fdb22a27273ebb14a999ae7f74748cd430b44b2f048c3a7658"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "d1d7af43-747d-476f-8bfa-790c0f953726"
+      ],
+      "accepted_asset_target_ids": [
+        "d1d7af43-747d-476f-8bfa-790c0f953726"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Трёхосный ЗИЛ-157 с длинным капотом, раздельным лобовым стеклом, тремя фарами на крыше и запаской позади кабины совпадает с исходными ракурсами.",
+        "Сохранены передний двухрядный шнековый снегоочиститель, крупный прямоугольный агрегатный кузов с двумя боковыми люками и маркировкой 7/Аэрофлот."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-19.json",
+        "sha256": "f1c69b10273a309ab1ae6a4e5819fa8841754463f9fb44980bcfb46af54dadea"
+      },
+      "asset_group_id": "KIM-PRO-19",
+      "index": 19,
+      "item_id": "f75ff50a-5aa3-44c4-aa2d-f9d86ccddab2",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_19_ZIL_4331_AC4_40.webp",
+        "sha256": "0ad7f42b9c004df7c39c671623502eb072a5143a3443f634f2ea15ad093f8452",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-19-embedded-01.jpg",
+        "sha256": "2aa338e42c499053cfae6c60867a4e0be59fa097806b3c2fd03ea961ab02c470",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-b.json",
+        "sha256": "c6ef8b8cc05485fdb22a27273ebb14a999ae7f74748cd430b44b2f048c3a7658"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "f75ff50a-5aa3-44c4-aa2d-f9d86ccddab2"
+      ],
+      "accepted_asset_target_ids": [
+        "f75ff50a-5aa3-44c4-aa2d-f9d86ccddab2"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Сохранены двухосное капотное шасси ЗИЛ-4331 и удлинённая четырёхдверная кабина с отдельным задним боковым окном.",
+        "Цистерна имеет два задних боковых жалюзийных отсека, белую полосу АЦ-4-40, крышевые лестницы/короб и световую балку; номер 8 и Одесса на передней двери подтверждены источниками."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-20.json",
+        "sha256": "e1e53264d09139a25ec92f14c4d9ae2d86933ca1d13ffda9ebf16352864c7744"
+      },
+      "asset_group_id": "KIM-PRO-20",
+      "index": 20,
+      "item_id": "b7f4c7c5-2203-45be-9d6c-54e289f08961",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_20_ZIL_4333_Fire_Engine.webp",
+        "sha256": "0116c7d531c27246727d7bfb88fcc5524fbcb19458993f0fc228d9d9f3e354a6",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-20-embedded-01.jpg",
+        "sha256": "9f67de425daf6680814d4ed48b356e96abdc5eaa2ef96d9748bd10bc2bceebee",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-b.json",
+        "sha256": "c6ef8b8cc05485fdb22a27273ebb14a999ae7f74748cd430b44b2f048c3a7658"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "b7f4c7c5-2203-45be-9d6c-54e289f08961"
+      ],
+      "accepted_asset_target_ids": [
+        "b7f4c7c5-2203-45be-9d6c-54e289f08961"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Двухосный капотный ЗИЛ с короткой однорядной кабиной и прямоугольной горизонтально прорезанной решёткой соответствует исходной модели.",
+        "Сохранены два крупных боковых люка цистерны, крышевые лестницы, задние наружные поручни/лестница, световая балка и надписи 3 Одесса / телефон 01."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-21.json",
+        "sha256": "fc0ef079a1db73da43137b045efe2805c6823cec4037966250a230ba6e69b592"
+      },
+      "asset_group_id": "KIM-PRO-21",
+      "index": 21,
+      "item_id": "3fbea715-3a42-4d70-823b-3a870910d231",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_21_ZIL_4334_KUNG.webp",
+        "sha256": "6d77dc98e5407d0947b8a0fcf233d989f4b949d812697b2ae279f171785787fc",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-21-embedded-01.jpg",
+        "sha256": "51159e587239e1733078948d692f67c98ec679e7451c61fb0ed3876e76322b02",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-b.json",
+        "sha256": "c6ef8b8cc05485fdb22a27273ebb14a999ae7f74748cd430b44b2f048c3a7658"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "3fbea715-3a42-4d70-823b-3a870910d231"
+      ],
+      "accepted_asset_target_ids": [
+        "3fbea715-3a42-4d70-823b-3a870910d231"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Трёхосный капотный ЗИЛ-4334 с короткой кабиной и высоким КУНГом совпадает с исходными фотографиями.",
+        "Левый борт правильно выполнен без боковой двери: одно прямоугольное окно и два овальных верхних окна; дверь с овальным окном подтверждена только на противоположном борту. Сохранены цилиндрический агрегат над кабиной и свёрнутая сеть на крыше."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-22.json",
+        "sha256": "86acfe820633bc8f6800da5b9b4547986e6b639006277e7cba7c01236418a189"
+      },
+      "asset_group_id": "KIM-PRO-22",
+      "index": 22,
+      "item_id": "644688a7-aefb-495b-968b-0eac2b99b6b0",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_22_ZIL_4975_Blue_Bird.webp",
+        "sha256": "bc0b9db957c567ae9a6ba417537910a7175053fc88938630b6644659d79961a7",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-22-embedded-01.jpg",
+        "sha256": "52d69e09e918243592dced6727963bc5254c13cadfca4adaef4165ade9d2cc6e",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-b.json",
+        "sha256": "c6ef8b8cc05485fdb22a27273ebb14a999ae7f74748cd430b44b2f048c3a7658"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "644688a7-aefb-495b-968b-0eac2b99b6b0"
+      ],
+      "accepted_asset_target_ids": [
+        "644688a7-aefb-495b-968b-0eac2b99b6b0"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Трёхосная машина с разнесёнными осями, удлинённой двухрядной кабиной, белой решёткой/передними крыльями и передней лебёдкой соответствует исходникам.",
+        "Сохранены манипулятор с захватом за кабиной и короткий открытый бортовой кузов с надставными рейками; число и расположение основных боковых окон согласуются с видом левого борта."
+      ],
+      "advisories": [
+        "Небольшой крышевой люк интерпретирован с округлённым контуром; на источниках он прямоугольный. На идентичность базовой машины не влияет."
+      ],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-23.json",
+        "sha256": "dbdae955f513325f165c7879471bd8ef4fb7b401e16c58678ea6bf8e1e505399"
+      },
+      "asset_group_id": "KIM-PRO-23",
+      "index": 23,
+      "item_id": "3000033d-e13b-4853-9b3d-7f381c5366bb",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_23_ZIS_150_TLF15.webp",
+        "sha256": "b5665ed63296368a5c89834457bfa4bc9072c1a9c70a61768594d6b19ba322ca",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-23-embedded-01.jpg",
+        "sha256": "a76d638203e75321ee5a3500d38f3ca85e2febcc8a8134463dc047d9eab5fa80",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-b.json",
+        "sha256": "c6ef8b8cc05485fdb22a27273ebb14a999ae7f74748cd430b44b2f048c3a7658"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "3000033d-e13b-4853-9b3d-7f381c5366bb"
+      ],
+      "accepted_asset_target_ids": [
+        "3000033d-e13b-4853-9b3d-7f381c5366bb"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Двухосный ЗИС-150 с округлой кабиной, раздельным лобовым стеклом, отдельными круглыми фарами и передним насосным блоком сохранён.",
+        "Пожарная надстройка повторяет открытые сиденья за кабиной, округлый верх цистерны, боковые шкафчики, деревянные лестницы и заднюю катушку рукава."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-24.json",
+        "sha256": "d023b3c69dfa55df9eb918d291a385374b65ac388f73f3935a191a65cc39e35a"
+      },
+      "asset_group_id": "KIM-PRO-24",
+      "index": 24,
+      "item_id": "cbb43e26-aaee-4dfc-843a-3b2382477d43",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_24_ZIS_E134.webp",
+        "sha256": "dc6501d5f623e935c32f5b9ca469034569c7f135bf2fd73c6902eed0c1156f51",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-24-embedded-01.jpg",
+        "sha256": "60dd2ad574e44f35d40cf515e0b30d9721d5cbc1d271553225e399ab5912dc58",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-b.json",
+        "sha256": "c6ef8b8cc05485fdb22a27273ebb14a999ae7f74748cd430b44b2f048c3a7658"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "cbb43e26-aaee-4dfc-843a-3b2382477d43"
+      ],
+      "accepted_asset_target_ids": [
+        "cbb43e26-aaee-4dfc-843a-3b2382477d43"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Сохранены четыре равномерно разнесённые оси, крупные колёса, длинная округлая кабина и высокий бортовой кузов под тентом.",
+        "Обе открытые двери, снятая боковина капота с видимым двигателем и широкая защитная решётка перед радиатором/фарами подтверждены фотографиями."
+      ],
+      "advisories": [
+        "Ширина по манифесту 73.44% немного выше ориентировочного интервала 65–73%; машина целиком в кадре, естественные пропорции сохранены."
+      ],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-25.json",
+        "sha256": "63b2e2a670678e908f4e6037c8ea36292b14dadf4bcad85b13126811e3f93519"
+      },
+      "asset_group_id": "KIM-PRO-25",
+      "index": 25,
+      "item_id": "c018e5d0-3bf5-47b3-84c5-cf903c566103",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_25_K1_Tram_Crane.webp",
+        "sha256": "0d4454249139ae06fb77b93c2412a0c43353ee88e4b7e93d31e2413e84231fbc",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-25-embedded-01.jpg",
+        "sha256": "8f3a4720dd963d72fab0accce2d44f9c70754d0515769b84e2bfc5ef8b7635a1",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-b.json",
+        "sha256": "c6ef8b8cc05485fdb22a27273ebb14a999ae7f74748cd430b44b2f048c3a7658"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "c018e5d0-3bf5-47b3-84c5-cf903c566103"
+      ],
+      "accepted_asset_target_ids": [
+        "c018e5d0-3bf5-47b3-84c5-cf903c566103"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Трамвай-кран имеет правильную длинную низкую платформу на двух двухосных тележках, отдельную высокую кабину и поворотный кран на противоположном конце.",
+        "Кабина сохраняет три верхних окна, большое переднее окно и петлевой токоприёмник; кран — решётчатую нижнюю часть стрелы, крюк с цепным стропом, боковую лестницу и пару жалюзийных окон корпуса."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-26.json",
+        "sha256": "fd6aff5e2032cb2378c8723fcad458a945de1f38460e30447d02a07785d695d9"
+      },
+      "asset_group_id": "KIM-PRO-26",
+      "index": 26,
+      "item_id": "167a2212-8b36-4ae7-be01-78ba6eb5f9b1",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_26_KAZ_Dump_Yellow.webp",
+        "sha256": "4f970ec83c4cb29e7367360dcab2381270b9f56a6b71b821f15f70183931dc21",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-26-embedded-01.jpg",
+        "sha256": "094fb604d74edad63e4957e9c0c963e72108925592089b3601bceaaf6ab826fb",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-b.json",
+        "sha256": "c6ef8b8cc05485fdb22a27273ebb14a999ae7f74748cd430b44b2f048c3a7658"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "167a2212-8b36-4ae7-be01-78ba6eb5f9b1"
+      ],
+      "accepted_asset_target_ids": [
+        "167a2212-8b36-4ae7-be01-78ba6eb5f9b1"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Двухосный бескапотный КАЗ с плоской передней панелью, раздельным лобовым стеклом, круглыми нижними фарами и малым задним боковым окном соответствует источникам.",
+        "Сохранён прямоугольный открытый самосвальный кузов с высокой передней стенкой, рёбрами бортов и вертикальной запаской между кабиной и кузовом."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-27.json",
+        "sha256": "2ca10ac5f19db704f560bbc5263cbb3e7e93d688232a1e9d6adf32638a5980b1"
+      },
+      "asset_group_id": "KIM-PRO-27",
+      "index": 27,
+      "item_id": "94201f00-be9f-434d-8e55-50cd0b87d9b6",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_27_KAZ_Dump_Green.webp",
+        "sha256": "985bd39a69f9ec4af6584fc7cf227f974c914326aa8d1c4d57a64047feb2ddaf",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-27-embedded-01.jpg",
+        "sha256": "af2ec633f5aad9d0b3c9d460d64b761292b92b867f8d3c97664c3d13e8c50517",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-b.json",
+        "sha256": "c6ef8b8cc05485fdb22a27273ebb14a999ae7f74748cd430b44b2f048c3a7658"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "94201f00-be9f-434d-8e55-50cd0b87d9b6"
+      ],
+      "accepted_asset_target_ids": [
+        "94201f00-be9f-434d-8e55-50cd0b87d9b6"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Сохранена двухосная бескапотная конфигурация КАЗ с раздельным лобовым стеклом, круглыми фарами и дополнительным боковым окном за дверью.",
+        "Открытый самосвальный кузов имеет высокую переднюю стенку, рёбра бортов и задние верхние проушины; вертикальная запаска за кабиной также подтверждена источниками."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-28.json",
+        "sha256": "32d289656b27b4434c2cac8d38d02e7ddd57a60ac9aa9d239bc93213b6afc6ed"
+      },
+      "asset_group_id": "KIM-PRO-28",
+      "index": 28,
+      "item_id": "c9746cfb-7adf-4fdc-91cf-ff35852efe50",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_28_KamAZ_53229_KS3575.webp",
+        "sha256": "f3602c7d02ba94ae6c7b5099af4c35e35f7ced09cf88627c29805cc458f6d844",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-28-embedded-01.jpg",
+        "sha256": "45fb372053a41c87d75fe3f0fed1ad905bccbe13978440b3cbf2a7a6beccb102",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-b.json",
+        "sha256": "c6ef8b8cc05485fdb22a27273ebb14a999ae7f74748cd430b44b2f048c3a7658"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "c9746cfb-7adf-4fdc-91cf-ff35852efe50"
+      ],
+      "accepted_asset_target_ids": [
+        "c9746cfb-7adf-4fdc-91cf-ff35852efe50"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Трёхосный бескапотный КамАЗ с задней сдвоенной тележкой, короткой кабиной и прямоугольными нижними фарами совпадает с источниками.",
+        "Сохранены длинная телескопическая стрела КС-3575 над кабиной, красный крюковой блок, боковая кабина крановщика, противовес, горизонтальная запаска и сложенные опоры с диагональными полосами."
+      ],
+      "advisories": [
+        "На решётке латинское KAMAZ; у источника надпись кириллическая. Это мелкая маркировка, не изменение базовой машины."
+      ],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-31.json",
+        "sha256": "5eda45fb8dc7a120da8f52bd046518331f17a154a1c5ecd09e8f9740b9576b3b"
+      },
+      "asset_group_id": "KIM-PRO-31",
+      "index": 31,
+      "item_id": "a631c28f-86fb-4c79-a707-3c38c1d0acdb",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_31_KrAZ_255_KS3575.webp",
+        "sha256": "fbaf7227d5f365d7c66e458eee22d5d376ee59cb29f3e150972e4fb6211dbd83",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-31-embedded-01.jpg",
+        "sha256": "68ac485abe30d378d2d42155e6525104b7a99220a876379556c41354db482086",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-b.json",
+        "sha256": "c6ef8b8cc05485fdb22a27273ebb14a999ae7f74748cd430b44b2f048c3a7658"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "a631c28f-86fb-4c79-a707-3c38c1d0acdb"
+      ],
+      "accepted_asset_target_ids": [
+        "a631c28f-86fb-4c79-a707-3c38c1d0acdb"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Трёхосный капотный КрАЗ с вертикальной решёткой, длинным капотом с боковыми прорезями и задней сдвоенной тележкой соответствует источникам.",
+        "Сохранены длинная телескопическая стрела над кабиной, передний подвесной крюк, боковая кабина крановщика, задний противовес, горизонтальная запаска и сложенные опоры с полосами."
+      ],
+      "advisories": [
+        "Бледная надпись КС-3575 на стреле исходной модели не воспроизведена; геометрия крановой установки сохранена."
+      ],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-32.json",
+        "sha256": "450a8aa2702469c89291d215a08a16e59c22620901c583229ba5c98dd3af7556"
+      },
+      "asset_group_id": "KIM-PRO-32",
+      "index": 32,
+      "item_id": "a07d3352-1767-45fc-9f81-7331d7e2233b",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_32_KrAZ_258B1_TZ22_Vnukovo.webp",
+        "sha256": "7b9e1901ac07046243904aac322e61a4f86985719fab154220e2edb9134f1e5d",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-32-embedded-01.jpg",
+        "sha256": "20d9db407a01c22324f674068846d9781f7ec8e4021bc4884b7b810058c5c241",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-b.json",
+        "sha256": "c6ef8b8cc05485fdb22a27273ebb14a999ae7f74748cd430b44b2f048c3a7658"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "a07d3352-1767-45fc-9f81-7331d7e2233b"
+      ],
+      "accepted_asset_target_ids": [
+        "a07d3352-1767-45fc-9f81-7331d7e2233b"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Сохранена пятиосная сцепка: трёхосный капотный тягач КрАЗ с двухосным полуприцепом-цистерной ТЗ-22.",
+        "Форма длинной цистерны с передней лестницей и крышевыми поручнями, крупная надпись/эмблема Внуково, номера 18, диагональный переход нижней полосы у кормы и запаска за кабиной подтверждены обоими источниками."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-33.json",
+        "sha256": "1ec78c7bbf54f9cec2582c2d1d079353d227610b32cb75de0dfb6c3f4d72543e"
+      },
+      "asset_group_id": "KIM-PRO-33",
+      "index": 33,
+      "item_id": "4349d769-f374-48f5-83e7-70cdf341d96f",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_33_KrAZ_6322_AMG1.webp",
+        "sha256": "5c9b1403b64868e7e320306c6c532bf4343a7886c9d7e70e9f8a94b1d01d53ca",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-33-embedded-01.jpg",
+        "sha256": "fe07cec0f48ee15e684189f5ddb2a5820b89b00ed75c54314ba926c8ff280a40",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-c.json",
+        "sha256": "b47c0070e11cbe8b92792c8b2b75cd5713f6c55959035406710212e80ed1c570"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "4349d769-f374-48f5-83e7-70cdf341d96f"
+      ],
+      "accepted_asset_target_ids": [
+        "4349d769-f374-48f5-83e7-70cdf341d96f"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Трёхосный капотный КрАЗ с парными круглыми фарами в бампере, разделённым ветровым стеклом и запасным колесом сразу за кабиной соответствует исходникам.",
+        "На видимом левом борту ремонтного фургона сохранены переднее сдвоенное окно, средний наружный люк и два узких задних окна; вынесенная задняя часть кузова и скруглённая высокая крыша также присутствуют.",
+        "Противоположный борт в источнике отличается дверьми и окнами; показанная выходом левая схема согласована с левыми исходниками, без переноса правых дверей."
+      ],
+      "advisories": [
+        "Высота 50.00% естественна для этой компоновки; не требуется искусственно растягивать автомобиль до56%."
+      ],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-34.json",
+        "sha256": "90afafc600f399c2fa4d3f25052984a77f6b1a3c1f94322debc896080d8c8d9d"
+      },
+      "asset_group_id": "KIM-PRO-34",
+      "index": 34,
+      "item_id": "a0245d0a-aa38-4eca-914e-f05da312ea1b",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_34_LiAZ_5256.webp",
+        "sha256": "d9a5eaa3b2437ff9155c9790609c59398d8074dc1e9632703c96925439b19a50",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-34-embedded-01.jpg",
+        "sha256": "aa181784fe6052f1e0f01802bc3c1778a6da06f54701f613a5bb02c9e2bb9d23",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-c.json",
+        "sha256": "b47c0070e11cbe8b92792c8b2b75cd5713f6c55959035406710212e80ed1c570"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "a0245d0a-aa38-4eca-914e-f05da312ea1b"
+      ],
+      "accepted_asset_target_ids": [
+        "a0245d0a-aa38-4eca-914e-f05da312ea1b"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Сохранены длинный городской автобус на двух осях, низкий прямоугольный кузов, разделённое переднее ветровое стекло и маршрутное окно над ним.",
+        "Левый борт выхода имеет водительское окно, последовательность крупных боковых окон с теми же чередующимися форточками и узкое крайнее заднее окно; пассажирские двери находятся на противоположном борту в точном источнике.",
+        "Круглые передние фары и три светлых крышных люка согласуются с исходными ракурсами."
+      ],
+      "advisories": [
+        "Низкая высота автобуса34.38% соответствует длинному кузову и естественным пропорциям; не является дефектом."
+      ],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-35.json",
+        "sha256": "e20f3799d2ee10b943041f2c46dabd0b740b5a59039baa08f252eb61cca0873c"
+      },
+      "asset_group_id": "KIM-PRO-35",
+      "index": 35,
+      "item_id": "c051fd5f-66c1-4485-a23c-0c4f94606eed",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_35_MAZ_200.webp",
+        "sha256": "d4b242c69cdc914fe90832ac63c6e50277891b429d8eceddd259f4616fa5db25",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-35-embedded-01.jpg",
+        "sha256": "d5c7d069d14e066924d1f962b17fb3bde9ab57ca6b33a85329e86660003cef2e",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-c.json",
+        "sha256": "b47c0070e11cbe8b92792c8b2b75cd5713f6c55959035406710212e80ed1c570"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "c051fd5f-66c1-4485-a23c-0c4f94606eed"
+      ],
+      "accepted_asset_target_ids": [
+        "c051fd5f-66c1-4485-a23c-0c4f94606eed",
+        "a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9",
+        "ffc120ea-be6b-44b9-82d9-ac2689735af7"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Капотный двухосный грузовик сохраняет высокую узкую вертикальную решётку, отдельные круглые фары на крыльях, разделённое ветровое стекло и три горизонтальные прорези на боку капота.",
+        "Открытый прямоугольный бортовой кузов с горизонтальными досками и вертикальными стойками, запаска под его передней частью и бак у задней части соответствуют исходникам."
+      ],
+      "advisories": [
+        "Вместо точного воспроизведения мелкой эмблемы/фурнитуры есть генеративная интерпретация; базовая модель не меняется."
+      ],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-36.json",
+        "sha256": "1b4b8fb1e5523fd3e2e923f9a1eafaa64412cba6d9b890ec7e4eaaf55da94d59"
+      },
+      "asset_group_id": "KIM-PRO-36",
+      "index": 36,
+      "item_id": "24ba5c1d-5c46-42c6-9e39-389aab2fb44d",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_36_MAZ_205_Gravel.webp",
+        "sha256": "bbd6581c24023147bc8430df337ec959e2e8b64ff128b5d79894fb0f6aac916a",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-36-embedded-01.jpg",
+        "sha256": "e13960f11cadc3cf843e4deae93f84413d10df2a7143a2110f66d4d0a941a156",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-c.json",
+        "sha256": "b47c0070e11cbe8b92792c8b2b75cd5713f6c55959035406710212e80ed1c570"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "24ba5c1d-5c46-42c6-9e39-389aab2fb44d"
+      ],
+      "accepted_asset_target_ids": [
+        "24ba5c1d-5c46-42c6-9e39-389aab2fb44d",
+        "58c2bddf-5028-4330-919b-0fd0e4cd28c3"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Сохранены капотная двухосная компоновка, разделённое ветровое стекло, вертикальная решётка и отдельные круглые фары МАЗ-205.",
+        "Короткий стальной самосвальный кузов с наружными вертикальными рёбрами и щебнем выше бортов соответствует всем трём исходным ракурсам.",
+        "Дорожно-железнодорожная подставка исключена согласно указанному контракту; груз щебня в автомобиле сохранён."
+      ],
+      "advisories": [
+        "Железнодорожная виньетка и подставка отсутствуют по заданному контракту; это должно оставаться объяснено в описании результата."
+      ],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-37.json",
+        "sha256": "c41e3336f53af307dae035d47066f0660c7e48dd7d04299b52657b888687f839"
+      },
+      "asset_group_id": "KIM-PRO-37",
+      "index": 37,
+      "item_id": "7c922bd5-3be3-488c-8ff2-e7b66ec5a0de",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_37_MAZ_500_Aeroflot.webp",
+        "sha256": "14a0d4ef7ba84da96531833de0dcf0583aba9f96bf6ff21bdc418919f9345664",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-37-embedded-01.jpg",
+        "sha256": "ed03c31a27baf9dcfd2c981733b833fe56aab8872cfaa8ebc19ea43b9e7a62fa",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-c.json",
+        "sha256": "b47c0070e11cbe8b92792c8b2b75cd5713f6c55959035406710212e80ed1c570"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "7c922bd5-3be3-488c-8ff2-e7b66ec5a0de"
+      ],
+      "accepted_asset_target_ids": [
+        "7c922bd5-3be3-488c-8ff2-e7b66ec5a0de"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Бескапотная кабина МАЗ с разделённым ветровым стеклом, двумя боковыми секциями остекления, вертикальной решёткой и одиночными круглыми фарами сохранена.",
+        "Двухосный закрытый специальный кузов с тремя боковыми вентиляционными группами, длинными нижними наружными полосами/бамперами и высоким скруглённым верхом соответствует источникам.",
+        "Маркировка Аэрофлот и проблесковый маяк на кабине сохранены в соответствующих местах."
+      ],
+      "advisories": [
+        "Мелкая геометрия рёбер крыши и число мелких креплений интерпретированы генератором; основной специальный кузов сохранён."
+      ],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-38.json",
+        "sha256": "7003f101d9c7622cc9721ceca953097a6f174db925779da4fe572a36e5b66d77"
+      },
+      "asset_group_id": "KIM-PRO-38",
+      "index": 38,
+      "item_id": "5060aefa-0dfd-4f0a-ac15-eac1899b3400",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_38_MAZ_510.webp",
+        "sha256": "09bc5af831e2b5b159b8445830a9648f9ecaa745e4ee47906a9192a8e0e4ce73",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-38-embedded-01.jpg",
+        "sha256": "68c06f809097a84064d62c045222fe11c02b4915cd516ac2ba7eec18ccce4b94",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-c.json",
+        "sha256": "b47c0070e11cbe8b92792c8b2b75cd5713f6c55959035406710212e80ed1c570"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "5060aefa-0dfd-4f0a-ac15-eac1899b3400"
+      ],
+      "accepted_asset_target_ids": [
+        "5060aefa-0dfd-4f0a-ac15-eac1899b3400"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Сохранена определяющая асимметрия МАЗ-510: узкая одноместная кабина слева автомобиля и широкий низкий моторный отсек справа; это не обычная полная кабина МАЗ-500.",
+        "Двухосное шасси, боковой бак за кабиной и открытый самосвальный кузов с высоким наклонным передним щитом и отверстием над кабиной соответствуют точным ракурсам.",
+        "Задняя часть кузова остаётся без обычного вертикального заднего борта, с наклонным открытым окончанием, как на источниках."
+      ],
+      "advisories": [
+        "Количество вертикальных секций/стоек видимой боковины самосвального кузова увеличено относительно точного бокового фото (на выходе примерно7секций, на исходнике5). Класс кузова, открытое окончание, его основные размеры и компоновка остаются совместимыми; advisory точности кузова."
+      ],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-40.json",
+        "sha256": "a79ccfe3535ed7f660f3443f56486613a22af1033ce0ea4382cc033dfa1ef53a"
+      },
+      "asset_group_id": "KIM-PRO-40",
+      "index": 40,
+      "item_id": "824802fb-cfa5-43e0-a28b-1c03c1b92cfe",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_40_Moskvich_401_422.webp",
+        "sha256": "6c556e71472fb4be5178ca6cbe4e193044bb60cdc6c9538c5f3c889a785898dc",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-40-embedded-01.jpg",
+        "sha256": "c63164eea1427af00d28369f33fa4c6a4f80d7bae629502239ade38d0a647efd",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-c.json",
+        "sha256": "b47c0070e11cbe8b92792c8b2b75cd5713f6c55959035406710212e80ed1c570"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "824802fb-cfa5-43e0-a28b-1c03c1b92cfe"
+      ],
+      "accepted_asset_target_ids": [
+        "824802fb-cfa5-43e0-a28b-1c03c1b92cfe"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Двухосный капотный фургон с деревянными глухими бортами, наружным жёлтым каркасом и тёмной цельной крышей согласуется с единственным точным правым передним источником.",
+        "Сохранены вертикальная передняя решётка с горизонтальными хромированными элементами, отдельные круглые фары в передних крыльях, продольные боковые вентиляционные планки капота и цельный закрытый грузовой объём.",
+        "У источника показан правый борт, у выхода — левый; фактического противоречия базовому автомобилю не выявлено, но точность невидимого в источнике левого борта этим набором не доказана."
+      ],
+      "advisories": [
+        "Условная совместимость базового автомобиля: доступен только один точный правый передний ракурс. Левый борт выхода, задняя дверь и скрытая фурнитура не имеют прямого фотографического подтверждения. Не считать их проверенными деталями. Дополнительный web-поиск не потребовался: материального противоречия видимым определяющим признакам нет."
+      ],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-41.json",
+        "sha256": "18d141c3709ccc1042c356d3916753df078815cf93615736aba62961ecaf2b45"
+      },
+      "asset_group_id": "KIM-PRO-41",
+      "index": 41,
+      "item_id": "c53a5178-5be4-4b97-b6f5-9eb082d5c42c",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_41_Moskvich_423.webp",
+        "sha256": "2b06274525eae20f0406c4dbb5705ae81ad4b10bd92fd8635ce3dfcf9d6cf0f4",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-41-embedded-01.jpg",
+        "sha256": "46932fc559269297804dc90c66b51c8aa4c7d25c59ede55c81bc6bb59f6bc4c8",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-c.json",
+        "sha256": "b47c0070e11cbe8b92792c8b2b75cd5713f6c55959035406710212e80ed1c570"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "c53a5178-5be4-4b97-b6f5-9eb082d5c42c"
+      ],
+      "accepted_asset_target_ids": [
+        "c53a5178-5be4-4b97-b6f5-9eb082d5c42c"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Сохранён четырёхдверный универсал с высоким продлённым задним кузовом и отдельным последним боковым окном за задней дверью.",
+        "Форма круглых фар, широкая горизонтальная передняя решётка, цельное изогнутое ветровое стекло и наружный диагональный декоративный элемент позади передней двери согласуются с источниками.",
+        "Двухосное легковое шасси, короткий задний свес и вертикальные крайние задние фонари соответствуют исходным ракурсам."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-42.json",
+        "sha256": "5c239f93098e81b4da79478b61293017791747251c23d7da0a213b9298fec74e"
+      },
+      "asset_group_id": "KIM-PRO-42",
+      "index": 42,
+      "item_id": "846f56f8-fc1a-4f7b-ba0b-ea9733ef8f98",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_42_NAMI_012.webp",
+        "sha256": "b775445823307a10c20d85c73c98de1854b6ab1cb2fb2f065773e8f498d0811c",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-42-embedded-01.jpg",
+        "sha256": "2089f8b4a5b27e038e7ab45506760d61bae795985c62da8c93f9c2fe43b10dde",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-c.json",
+        "sha256": "b47c0070e11cbe8b92792c8b2b75cd5713f6c55959035406710212e80ed1c570"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "846f56f8-fc1a-4f7b-ba0b-ea9733ef8f98"
+      ],
+      "accepted_asset_target_ids": [
+        "846f56f8-fc1a-4f7b-ba0b-ea9733ef8f98",
+        "55f7d689-927e-4337-9d0f-64aef0425791"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Сохранены двухосный грузовик с передней бескапотной кабиной, разделённым наклонным ветровым стеклом и длинным открытым бортовым кузовом.",
+        "На левом борту корпуса за дверью источники показывают именно две расположенные одна над другой вентиляционные группы и широкую заднюю панель с X-образными усилителями; выход повторяет эту конфигурацию.",
+        "Маленький нижний люк в задней X-панели, две крышные крышки и центральный чёрный короткий дымоход, а также защитные решётки круглых передних фар присутствуют и согласуются с точными фото."
+      ],
+      "advisories": [
+        "Вывод относится только к текущему ПРО-Киммерия42 с двумя вентиляционными группами. Он не разрешает перенос/привязку к прежнему НАШ ГАРАЖ НАМИ с иной конфигурацией корпуса; отдельная идентичность требует независимой сверки."
+      ],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-43.json",
+        "sha256": "4058372657adb60d02dbb05257be12f22911951ffb6b2ea89d0b83f146aaa91f"
+      },
+      "asset_group_id": "KIM-PRO-43",
+      "index": 43,
+      "item_id": "ffaad971-b488-473e-a47f-47605813718b",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_43_SMZ_S1L.webp",
+        "sha256": "96e11835966c201345cc9dec2aa020435f556d5aaa14b501d80fe195734b0452",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-43-embedded-01.jpg",
+        "sha256": "1826f15b85fb3b5d2527bec1e0b2ad06c126056b7ce61714e21ee7f8060f2b62",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-c.json",
+        "sha256": "b47c0070e11cbe8b92792c8b2b75cd5713f6c55959035406710212e80ed1c570"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "ffaad971-b488-473e-a47f-47605813718b"
+      ],
+      "accepted_asset_target_ids": [
+        "ffaad971-b488-473e-a47f-47605813718b"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Сохранена трёхколёсная компоновка с одним центральным передним колесом и парой задних колёс, без добавления второй передней колеи.",
+        "Закрытый мягкий верх, тёмные боковые дверные вставки с трапециевидными окнами, одиночная центральная фара и несколько горизонтальных рёбер передка согласуются с двумя источниками.",
+        "Скошенная задняя часть кузова с наружными рёбрами и задним колёсным вырезом соответствует наблюдаемой форме исходной модели."
+      ],
+      "advisories": [
+        "Ширина64.58% немного ниже рекомендованного интервала65–73%; это framing advisory, не основание отбраковки базовой модели."
+      ],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-44.json",
+        "sha256": "5714bce285e646cb166113f386b9cf6a9835aca281a102d454d6bf847d422883"
+      },
+      "asset_group_id": "KIM-PRO-44",
+      "index": 44,
+      "item_id": "537b50e3-aa4a-4b6e-a68a-de82250ec1ad",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_44_TZ22_Trailer.webp",
+        "sha256": "18dabd3e7d0a90db949c50a872c4313004a69eac986abd05bf5eb6a3d20da7e5",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-44-embedded-01.jpg",
+        "sha256": "961f868d7bef1fb25490bbfc69bb421d323419dcbb06bed76ebea5c35927636b",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-c.json",
+        "sha256": "b47c0070e11cbe8b92792c8b2b75cd5713f6c55959035406710212e80ed1c570"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "537b50e3-aa4a-4b6e-a68a-de82250ec1ad"
+      ],
+      "accepted_asset_target_ids": [
+        "537b50e3-aa4a-4b6e-a68a-de82250ec1ad"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Показан отдельный полуприцеп-цистерна с передним сцепным концом слева, двумя задними осями и выдвинутыми опорными стойками; тягач не добавлен.",
+        "Сохранены длинный округлый цистерновый объём, верхняя площадка с ограждениями и горловиной, а также задний прямоугольный отсек оборудования и большой боковой люк.",
+        "На видимом борту нет лестницы; точный противоположный ракурс показывает лестницу на другом борту, поэтому асимметрия не противоречит выходу."
+      ],
+      "advisories": [
+        "Лестница и часть оборудования противоположного борта скрыты ракурсом результата; их наличие на источнике не означает, что они обязаны быть видны слева."
+      ],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-45.json",
+        "sha256": "4dcc5e603fe6f0314600b95b1701de705f2d7e9f0447abec6d287451f3e2ced8"
+      },
+      "asset_group_id": "KIM-PRO-45",
+      "index": 45,
+      "item_id": "66499d91-7903-4bff-9516-5d8c9d3177db",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_45_Ural_55571_Diagnostics.webp",
+        "sha256": "9821a8350476242eb9df57bd7342c045fd49d64a84d65c7ddf5927ceca662c47",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-45-embedded-01.jpg",
+        "sha256": "02556264fffe429beade6eef86c95ccbaf33567e06258d73ce729ed48fcd976a",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-c.json",
+        "sha256": "b47c0070e11cbe8b92792c8b2b75cd5713f6c55959035406710212e80ed1c570"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "66499d91-7903-4bff-9516-5d8c9d3177db"
+      ],
+      "accepted_asset_target_ids": [
+        "66499d91-7903-4bff-9516-5d8c9d3177db"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Сохранены трёхосное капотное шасси Урал, вертикальная передняя решётка, разделённое ветровое стекло и запасное колесо за кабиной.",
+        "Высокий прямоугольный диагностический фургон имеет одно высокое окно в задней части видимого левого борта, трубу/оборудование на передней стенке и синий задний верхний маяк, как на источниках.",
+        "Правый источник показывает отличающиеся белый сервисный люк и воздухозаборник; они не перенесены на видимый левый борт выхода."
+      ],
+      "advisories": [],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-46.json",
+        "sha256": "df5744a0d4cd7bffee4d43498e775a83adb0989c7572417eb02b3be340768b8c"
+      },
+      "asset_group_id": "KIM-PRO-46",
+      "index": 46,
+      "item_id": "2acb1b96-b53d-482e-8f56-a2b4f3efaddc",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_46_YaAZ_210_PRM33.webp",
+        "sha256": "70210359d76d4d4fa4411f1b6928a890cc8bb845c8142867e06c39c32f5784e8",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-46-embedded-01.jpg",
+        "sha256": "990815538f6aea429dedaa843a558a3f52f119c42e2da24f9b414c111cb3b358",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-c.json",
+        "sha256": "b47c0070e11cbe8b92792c8b2b75cd5713f6c55959035406710212e80ed1c570"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "2acb1b96-b53d-482e-8f56-a2b4f3efaddc"
+      ],
+      "accepted_asset_target_ids": [
+        "2acb1b96-b53d-482e-8f56-a2b4f3efaddc"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Трёхосный капотный ЯАЗ с длинным капотом, горизонтальной передней решёткой, отдельными круглыми фарами и боковой запаской за кабиной согласуется с источниками.",
+        "Высокий закрытый ремонтный кузов сохраняет переднее одиночное окно над кабиной, две пары маленьких боковых окон и нижние наружные отсеки вокруг выреза над задней тележкой.",
+        "Дополнительные прожекторы на капоте/крыше кабины присутствуют в тех же основных местах, что на точном переднем источнике."
+      ],
+      "advisories": [
+        "Мелкое число/расположение ручек и замков наружных отсеков интерпретировано; основные окна, объём и число осей сохранены."
+      ],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/root-adoptions/KIM-PRO-47.json",
+        "sha256": "3f638539295d41dd4df1408c5db6f5f6a74eaf93dea7dccfbafae608835c16a5"
+      },
+      "asset_group_id": "KIM-PRO-47",
+      "index": 47,
+      "item_id": "43f1b4d5-70ab-4958-bacf-32c3ad23639d",
+      "actual_webp": {
+        "path": "TASK/archive/webp/OMA_KIMMERIA_47_YaAZ_222.webp",
+        "sha256": "a0284f9a797b2725a1a2387e160a6cd0de65c748aac8f5658492dd3107621eee",
+        "FULL": true
+      },
+      "real_primary_source": {
+        "path": "TASK/embedded-review/KIM-47-embedded-01.jpg",
+        "sha256": "bf6441fd7560c85aa0a98c460e95b9ce82bb4801c96fd8f0cc2d0dfd92146eb7",
+        "FULL": true
+      },
+      "independent_QA": {
+        "path": "TASK/independent-QA-c.json",
+        "sha256": "b47c0070e11cbe8b92792c8b2b75cd5713f6c55959035406710212e80ed1c570"
+      },
+      "original_ROOT_adoption_target_ids": [
+        "43f1b4d5-70ab-4958-bacf-32c3ad23639d"
+      ],
+      "accepted_asset_target_ids": [
+        "43f1b4d5-70ab-4958-bacf-32c3ad23639d"
+      ],
+      "ROOT_visible_configuration_findings": [
+        "Сохранены трёхосный капотный самосвал с высокой вертикальной решёткой, отдельными круглыми фарами, разделённым ветровым стеклом и парой задних осей.",
+        "Самосвальный кузов имеет высокий передний козырёк над кабиной, глубокую ребристую боковину и открытое наклонное заднее окончание, соответствующие трём исходным ракурсам.",
+        "Длинная кабина/капот и наружные цилиндрические элементы под кузовом и подножкой согласуются с наблюдаемым шасси."
+      ],
+      "advisories": [
+        "Ширина73.44% немного выше рекомендованного интервала65–73%; полная машина и тень помещаются в кадре, это framing advisory."
+      ],
+      "reference_scope": "ROOT individually FULL viewed provided actualWebP and primary source photo; independent reviewer also individually FULL viewed all provided source photos. Embedded source photographs are review evidence, not proof of actual original dispatch bytes.",
+      "provenance": {
+        "delivery_kind": "external_archive_webp",
+        "current_generation_calls": 0,
+        "original_generation_receipts_available": false,
+        "original_png_available": false,
+        "PRO_generation_requests_claim": 74,
+        "PRO_generation_requests_independently_verified": false
+      }
+    }
+  ],
+  "ROOT_additional6_adoptions": [
+    {
+      "ROOT_adoption_pin": {
+        "path": "TASK/root-additional-adoptions/f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e.json",
+        "sha256": "023bb6b3259245d6693298a17263664ace5ced8ae5582dfc2f1fefb6151a8e29"
+      },
+      "ROOT_adoption": {
+        "schema": "ROOT_ADDITIONAL_TARGET_BINDING_V1",
+        "at_utc": "2026-12-02T04:32:10.328715+00:00",
+        "asset_group_id": "KIM-PRO-10",
+        "item_id": "f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e",
+        "selected_webp": {
+          "path": "TASK/archive/webp/OMA_KIMMERIA_10_ZIL_130_Feed_Truck.webp",
+          "sha256": "d869b542ce7caeff62218ed81624d811c95422bdae77a4f1df1f9be85f1c8edb",
+          "FULL": true
+        },
+        "real_primary_source": {
+          "path": "REPO/work/aist-pilot-20261127/hold-research/source-photos-facts-only/AIST-C-2647CB7C8C5C.jpg",
+          "sha256": "8f43f783ca1e391861566c4181f14563bb0e7e442c506f87cc74db7cec7cd6ce",
+          "FULL": true
+        },
+        "original_ROOT_adoption": {
+          "path": "TASK/root-adoptions/KIM-PRO-10.json",
+          "sha256": "ef9e57a2d0cb5973dfa170bd8e7fd1f151be198214149c97789c255234cf376b"
+        },
+        "independent_compatibility": {
+          "path": "TASK/global-cross-compatibility/KIM-PRO-10__f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e.json",
+          "sha256": "e2c426de20816670600b9d66c7f241d57eac78760d4d4be039c065f56124c166"
+        },
+        "actual_before_detail": {
+          "path": "TASK/extra-before/f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e.json",
+          "sha256": "007cd9b9f2a6be58cd30ff3d2a7ef46aee5002b01fc3d4319f6240eee4c91e43"
+        },
+        "publication_authorized": true,
+        "ROOT_actual_webp_and_real_primary_source_individually_FULL_viewed": true,
+        "ROOT_factual_review": [
+          "Совпадают двухосный капотный ЗИЛ-130 с голубой кабиной и ранней белой решёткой с верхними фарами.",
+          "Совпадают высокий красный бункер со скошенными нижними секциями, длинный верхний горизонтальный шнек и основной силуэт кормозагрузчика ЗСК-10."
+        ],
+        "base_vehicle_limits": "Ordinary colour, livery, load and minor miniature tooling/vent segmentation may differ; no exact miniature reproduction claim."
+      },
+      "independent_compatibility_pin": {
+        "path": "TASK/global-cross-compatibility/KIM-PRO-10__f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e.json",
+        "sha256": "e2c426de20816670600b9d66c7f241d57eac78760d4d4be039c065f56124c166"
+      },
+      "independent_compatibility": {
+        "schema": "INDEPENDENT_ADDITIONAL_TARGET_COMPATIBILITY_V1",
+        "reviewer": "independent-QA-a",
+        "reviewed_utc": "2026-12-02T04:23:14.490707+00:00",
+        "status": "PROPOSAL_ROOT_PAIR_ADOPTION_REQUIRED",
+        "asset_group_id": "KIM-PRO-10",
+        "target_item_id": "f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e",
+        "counterpartUUID": "f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e",
+        "target_name": "ЗСК-10 на ЗИЛ-130, загрузчик сухих кормов",
+        "target_manufacturer": "Автоистория (АИСТ)",
+        "actual_webp": {
+          "path": "TASK/archive/webp/OMA_KIMMERIA_10_ZIL_130_Feed_Truck.webp",
+          "sha256": "d869b542ce7caeff62218ed81624d811c95422bdae77a4f1df1f9be85f1c8edb",
+          "FULL": true
+        },
+        "real_primary_source": {
+          "path": "REPO/work/aist-pilot-20261127/hold-research/source-photos-facts-only/AIST-C-2647CB7C8C5C.jpg",
+          "sha256": "8f43f783ca1e391861566c4181f14563bb0e7e442c506f87cc74db7cec7cd6ce",
+          "FULL": true,
+          "url": "[query URL omitted; see original source SHA pin]",
+          "facts_only": true
+        },
+        "additional_real_sources": [],
+        "item_identity_ledger_pin": {
+          "path": "REPO/work/aist-pilot-20261127/production-mutation-ledger.json",
+          "sha256": "f9b203338f95ae2b8afec7022bc3046d599e73b5d9236ae248b60dc9c19c6323",
+          "pointer": "/new_items/181"
+        },
+        "source_capture_pins": [
+          {
+            "path": "REPO/work/aist-pilot-20261127/hold-research/own103-individual-factual-capture.json",
+            "sha256": "caf9aceb3653d49074f906ede3c7615f338adde54b5c0f925e6e931d5400496d",
+            "pointer": "/rows/18"
+          }
+        ],
+        "compatible_base_vehicle": true,
+        "compatible_configuration": true,
+        "facts": [
+          "Совпадают двухосный капотный ЗИЛ-130 с голубой кабиной и ранней белой решёткой с верхними фарами.",
+          "Совпадают высокий красный бункер со скошенными нижними секциями, длинный верхний горизонтальный шнек и основной силуэт кормозагрузчика ЗСК-10."
+        ],
+        "blockers": [],
+        "advisories": [
+          "По единственному фронтально-боковому фото AIST задняя вертикальная труба/лестница и точная укладка запаски подтверждены слабее, чем сам бункер и верхний шнек; отдельное решение ROOT обязательно."
+        ],
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "ordinary_colour_ignored": true,
+        "production_mutations": 0,
+        "ROOT_fresh_detail_required": true,
+        "ROOT_pair_adoption_required": true
+      }
+    },
+    {
+      "ROOT_adoption_pin": {
+        "path": "TASK/root-additional-adoptions/735d442f-9082-465e-a696-1a6258e1f046.json",
+        "sha256": "63599da0eef6ce6f7737b71c834c1c74c23ed162ca0a2d7c478b397dd97ef84e"
+      },
+      "ROOT_adoption": {
+        "schema": "ROOT_ADDITIONAL_TARGET_BINDING_V1",
+        "at_utc": "2026-12-02T04:32:10.323489+00:00",
+        "asset_group_id": "KIM-PRO-11",
+        "item_id": "735d442f-9082-465e-a696-1a6258e1f046",
+        "selected_webp": {
+          "path": "TASK/archive/webp/OMA_KIMMERIA_11_ZIL_130_Fire_Tanker.webp",
+          "sha256": "6d8559bffb91c5597fb4a830eabbbb8cb3b1fd68b07e2ae477a8ee73bf752409",
+          "FULL": true
+        },
+        "real_primary_source": {
+          "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1034-official-photo.jpeg",
+          "sha256": "6a4a7a19abe07e6bb965952bb6b29bbb0f2926959caeb790bea6fd9f456a0857",
+          "FULL": true
+        },
+        "original_ROOT_adoption": {
+          "path": "TASK/root-adoptions/KIM-PRO-11.json",
+          "sha256": "1e0b98a8af288fa4cc79a01c43cb4159371d99ce6e082bac59aa54682fd93389"
+        },
+        "independent_compatibility": {
+          "path": "TASK/global-cross-compatibility/KIM-PRO-11__735d442f-9082-465e-a696-1a6258e1f046.json",
+          "sha256": "059c674fd6c59f35a04da98c553fdda6a3e3c04fe2499750766c2881b34c46ae"
+        },
+        "actual_before_detail": {
+          "path": "TASK/extra-before/735d442f-9082-465e-a696-1a6258e1f046.json",
+          "sha256": "b66e29d3e0a0c1682c08aa1d9ea532f044e66018501a27142b4265f4cfe67cc9"
+        },
+        "publication_authorized": true,
+        "ROOT_actual_webp_and_real_primary_source_individually_FULL_viewed": true,
+        "ROOT_factual_review": [
+          "Обе машины имеют капотную двухосную базу ЗИЛ-130 и удлинённую четырёхдверную пожарную кабину с двумя боковыми окнами.",
+          "Совпадают коробчатая пожарная надстройка с крупными боковыми отсеками, длинная верхняя лестница, два продольных рукавных пенала/трубы и два синих маяка."
+        ],
+        "base_vehicle_limits": "Ordinary colour, livery, load and minor miniature tooling/vent segmentation may differ; no exact miniature reproduction claim."
+      },
+      "independent_compatibility_pin": {
+        "path": "TASK/global-cross-compatibility/KIM-PRO-11__735d442f-9082-465e-a696-1a6258e1f046.json",
+        "sha256": "059c674fd6c59f35a04da98c553fdda6a3e3c04fe2499750766c2881b34c46ae"
+      },
+      "independent_compatibility": {
+        "schema": "INDEPENDENT_ADDITIONAL_TARGET_COMPATIBILITY_V1",
+        "reviewer": "independent-QA-a",
+        "reviewed_utc": "2026-12-02T04:23:14.489079+00:00",
+        "status": "PROPOSAL_ROOT_PAIR_ADOPTION_REQUIRED",
+        "asset_group_id": "KIM-PRO-11",
+        "target_item_id": "735d442f-9082-465e-a696-1a6258e1f046",
+        "counterpartUUID": "735d442f-9082-465e-a696-1a6258e1f046",
+        "target_name": "ЗИЛ-130 АЦ-40, пожарная автоцистерна",
+        "target_manufacturer": "Start Scale Models (SSM)",
+        "actual_webp": {
+          "path": "TASK/archive/webp/OMA_KIMMERIA_11_ZIL_130_Fire_Tanker.webp",
+          "sha256": "6d8559bffb91c5597fb4a830eabbbb8cb3b1fd68b07e2ae477a8ee73bf752409",
+          "FULL": true
+        },
+        "real_primary_source": {
+          "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1034-official-photo.jpeg",
+          "sha256": "6a4a7a19abe07e6bb965952bb6b29bbb0f2926959caeb790bea6fd9f456a0857",
+          "FULL": true,
+          "url": "https://startscalemodels.eu/wp-content/uploads/2016/02/10341.jpeg",
+          "facts_only": true
+        },
+        "additional_real_sources": [],
+        "item_identity_ledger_pin": {
+          "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+          "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+          "pointer": "/new_items/30"
+        },
+        "source_capture_pins": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "pointer": "/31"
+          }
+        ],
+        "compatible_base_vehicle": true,
+        "compatible_configuration": true,
+        "facts": [
+          "Обе машины имеют капотную двухосную базу ЗИЛ-130 и удлинённую четырёхдверную пожарную кабину с двумя боковыми окнами.",
+          "Совпадают коробчатая пожарная надстройка с крупными боковыми отсеками, длинная верхняя лестница, два продольных рукавных пенала/трубы и два синих маяка."
+        ],
+        "blockers": [],
+        "advisories": [
+          "Различаются окраска ступеней и надписи; трактуются как обычная отделка. Фотография противоположного борта; скрытые мелкие детали не утверждаются."
+        ],
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "ordinary_colour_ignored": true,
+        "production_mutations": 0,
+        "ROOT_fresh_detail_required": true,
+        "ROOT_pair_adoption_required": true
+      }
+    },
+    {
+      "ROOT_adoption_pin": {
+        "path": "TASK/root-additional-adoptions/a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9.json",
+        "sha256": "eb78793eb5b2a104b4ab6110b39793e5de19c767a98a4f40626a9b346160b9d7"
+      },
+      "ROOT_adoption": {
+        "schema": "ROOT_ADDITIONAL_TARGET_BINDING_V1",
+        "at_utc": "2026-12-02T04:32:10.324999+00:00",
+        "asset_group_id": "KIM-PRO-35",
+        "item_id": "a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9",
+        "selected_webp": {
+          "path": "TASK/archive/webp/OMA_KIMMERIA_35_MAZ_200.webp",
+          "sha256": "d4b242c69cdc914fe90832ac63c6e50277891b429d8eceddd259f4616fa5db25",
+          "FULL": true
+        },
+        "real_primary_source": {
+          "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1008-official-photo.jpeg",
+          "sha256": "97366c4b91139399e436fabf8292ac222a9bff8f608071398260f51b4b3fb8a3",
+          "FULL": true
+        },
+        "original_ROOT_adoption": {
+          "path": "TASK/root-adoptions/KIM-PRO-35.json",
+          "sha256": "e20f3799d2ee10b943041f2c46dabd0b740b5a59039baa08f252eb61cca0873c"
+        },
+        "independent_compatibility": {
+          "path": "TASK/global-cross-compatibility/KIM-PRO-35__a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9.json",
+          "sha256": "1f13a0d10f472c47a912fafd0284e1b2eebae341b92dc981fee7865c659fb7b4"
+        },
+        "actual_before_detail": {
+          "path": "TASK/extra-before/a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9.json",
+          "sha256": "19c6bf9b494066c1d0b79727ada98364772627cef56a7d126ce9d86044c922e4"
+        },
+        "publication_authorized": true,
+        "ROOT_actual_webp_and_real_primary_source_individually_FULL_viewed": true,
+        "ROOT_factual_review": [
+          "Обе машины имеют короткую угловатую капотную кабину МАЗ-200 с разделённым лобовым стеклом, вертикальной решёткой и отдельными фарами на крыльях.",
+          "Совпадают две оси, длинная открытая бортовая платформа без тента, горизонтальная запаска под передним участком кузова и чёрная рама."
+        ],
+        "base_vehicle_limits": "Ordinary colour, livery, load and minor miniature tooling/vent segmentation may differ; no exact miniature reproduction claim."
+      },
+      "independent_compatibility_pin": {
+        "path": "TASK/global-cross-compatibility/KIM-PRO-35__a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9.json",
+        "sha256": "1f13a0d10f472c47a912fafd0284e1b2eebae341b92dc981fee7865c659fb7b4"
+      },
+      "independent_compatibility": {
+        "schema": "INDEPENDENT_ADDITIONAL_TARGET_COMPATIBILITY_V1",
+        "reviewer": "independent-QA-a",
+        "reviewed_utc": "2026-12-02T04:23:14.489685+00:00",
+        "status": "PROPOSAL_ROOT_PAIR_ADOPTION_REQUIRED",
+        "asset_group_id": "KIM-PRO-35",
+        "target_item_id": "a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9",
+        "counterpartUUID": "a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9",
+        "target_name": "МАЗ-200, бортовой грузовик, тёмно-зелёный",
+        "target_manufacturer": "Start Scale Models (SSM)",
+        "actual_webp": {
+          "path": "TASK/archive/webp/OMA_KIMMERIA_35_MAZ_200.webp",
+          "sha256": "d4b242c69cdc914fe90832ac63c6e50277891b429d8eceddd259f4616fa5db25",
+          "FULL": true
+        },
+        "real_primary_source": {
+          "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1008-official-photo.jpeg",
+          "sha256": "97366c4b91139399e436fabf8292ac222a9bff8f608071398260f51b4b3fb8a3",
+          "FULL": true,
+          "url": "https://startscalemodels.eu/wp-content/uploads/2016/02/10081.jpeg",
+          "facts_only": true
+        },
+        "additional_real_sources": [],
+        "item_identity_ledger_pin": {
+          "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+          "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+          "pointer": "/new_items/7"
+        },
+        "source_capture_pins": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "pointer": "/7"
+          }
+        ],
+        "compatible_base_vehicle": true,
+        "compatible_configuration": true,
+        "facts": [
+          "Обе машины имеют короткую угловатую капотную кабину МАЗ-200 с разделённым лобовым стеклом, вертикальной решёткой и отдельными фарами на крыльях.",
+          "Совпадают две оси, длинная открытая бортовая платформа без тента, горизонтальная запаска под передним участком кузова и чёрная рама."
+        ],
+        "blockers": [],
+        "advisories": [
+          "Различаются цвет и масштабирование мелких боковых жалюзи/досок; это не меняет тип кабины или открытого кузова."
+        ],
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "ordinary_colour_ignored": true,
+        "production_mutations": 0,
+        "ROOT_fresh_detail_required": true,
+        "ROOT_pair_adoption_required": true
+      }
+    },
+    {
+      "ROOT_adoption_pin": {
+        "path": "TASK/root-additional-adoptions/ffc120ea-be6b-44b9-82d9-ac2689735af7.json",
+        "sha256": "b1c7e5dea389ebe9ffb476d6cca4665d783500908a0643ef47f5c00a45917efc"
+      },
+      "ROOT_adoption": {
+        "schema": "ROOT_ADDITIONAL_TARGET_BINDING_V1",
+        "at_utc": "2026-12-02T04:32:10.325818+00:00",
+        "asset_group_id": "KIM-PRO-35",
+        "item_id": "ffc120ea-be6b-44b9-82d9-ac2689735af7",
+        "selected_webp": {
+          "path": "TASK/archive/webp/OMA_KIMMERIA_35_MAZ_200.webp",
+          "sha256": "d4b242c69cdc914fe90832ac63c6e50277891b429d8eceddd259f4616fa5db25",
+          "FULL": true
+        },
+        "real_primary_source": {
+          "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1009-official-photo.jpeg",
+          "sha256": "c3519fc0eb78e70c8891634f471ecce8e2dd1c40e4f4b8f9018506a5e2c92575",
+          "FULL": true
+        },
+        "original_ROOT_adoption": {
+          "path": "TASK/root-adoptions/KIM-PRO-35.json",
+          "sha256": "e20f3799d2ee10b943041f2c46dabd0b740b5a59039baa08f252eb61cca0873c"
+        },
+        "independent_compatibility": {
+          "path": "TASK/global-cross-compatibility/KIM-PRO-35__ffc120ea-be6b-44b9-82d9-ac2689735af7.json",
+          "sha256": "22dab054362a395886ae9905d0b42ade612a8cd6bb22f465534251dc9aff278d"
+        },
+        "actual_before_detail": {
+          "path": "TASK/extra-before/ffc120ea-be6b-44b9-82d9-ac2689735af7.json",
+          "sha256": "06a56db1108323e3f167645ed255b1d737e06482569c4eb682d4a2704e099b57"
+        },
+        "publication_authorized": true,
+        "ROOT_actual_webp_and_real_primary_source_individually_FULL_viewed": true,
+        "ROOT_factual_review": [
+          "Обе машины имеют короткую угловатую капотную кабину МАЗ-200 с разделённым лобовым стеклом, вертикальной решёткой и отдельными фарами на крыльях.",
+          "Совпадают две оси, длинная открытая бортовая платформа без тента, горизонтальная запаска под передним участком кузова и чёрная рама."
+        ],
+        "base_vehicle_limits": "Ordinary colour, livery, load and minor miniature tooling/vent segmentation may differ; no exact miniature reproduction claim."
+      },
+      "independent_compatibility_pin": {
+        "path": "TASK/global-cross-compatibility/KIM-PRO-35__ffc120ea-be6b-44b9-82d9-ac2689735af7.json",
+        "sha256": "22dab054362a395886ae9905d0b42ade612a8cd6bb22f465534251dc9aff278d"
+      },
+      "independent_compatibility": {
+        "schema": "INDEPENDENT_ADDITIONAL_TARGET_COMPATIBILITY_V1",
+        "reviewer": "independent-QA-a",
+        "reviewed_utc": "2026-12-02T04:23:14.489967+00:00",
+        "status": "PROPOSAL_ROOT_PAIR_ADOPTION_REQUIRED",
+        "asset_group_id": "KIM-PRO-35",
+        "target_item_id": "ffc120ea-be6b-44b9-82d9-ac2689735af7",
+        "counterpartUUID": "ffc120ea-be6b-44b9-82d9-ac2689735af7",
+        "target_name": "МАЗ-200, бортовой грузовик, серый",
+        "target_manufacturer": "Start Scale Models (SSM)",
+        "actual_webp": {
+          "path": "TASK/archive/webp/OMA_KIMMERIA_35_MAZ_200.webp",
+          "sha256": "d4b242c69cdc914fe90832ac63c6e50277891b429d8eceddd259f4616fa5db25",
+          "FULL": true
+        },
+        "real_primary_source": {
+          "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1009-official-photo.jpeg",
+          "sha256": "c3519fc0eb78e70c8891634f471ecce8e2dd1c40e4f4b8f9018506a5e2c92575",
+          "FULL": true,
+          "url": "https://startscalemodels.eu/wp-content/uploads/2016/02/10091.jpeg",
+          "facts_only": true
+        },
+        "additional_real_sources": [],
+        "item_identity_ledger_pin": {
+          "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+          "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+          "pointer": "/new_items/8"
+        },
+        "source_capture_pins": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "pointer": "/8"
+          }
+        ],
+        "compatible_base_vehicle": true,
+        "compatible_configuration": true,
+        "facts": [
+          "Обе машины имеют короткую угловатую капотную кабину МАЗ-200 с разделённым лобовым стеклом, вертикальной решёткой и отдельными фарами на крыльях.",
+          "Совпадают две оси, длинная открытая бортовая платформа без тента, горизонтальная запаска под передним участком кузова и чёрная рама."
+        ],
+        "blockers": [],
+        "advisories": [
+          "Серый/голубой цвет и небольшая разница толщины досок/жалюзи допустимы как обычная отделка."
+        ],
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "ordinary_colour_ignored": true,
+        "production_mutations": 0,
+        "ROOT_fresh_detail_required": true,
+        "ROOT_pair_adoption_required": true
+      }
+    },
+    {
+      "ROOT_adoption_pin": {
+        "path": "TASK/root-additional-adoptions/58c2bddf-5028-4330-919b-0fd0e4cd28c3.json",
+        "sha256": "e25b693958c627d4dbc7eacdfc8fbe63f1c8c46e503bb9a09fcf56c1e245ba42"
+      },
+      "ROOT_adoption": {
+        "schema": "ROOT_ADDITIONAL_TARGET_BINDING_V1",
+        "at_utc": "2026-12-02T04:32:10.326860+00:00",
+        "asset_group_id": "KIM-PRO-36",
+        "item_id": "58c2bddf-5028-4330-919b-0fd0e4cd28c3",
+        "selected_webp": {
+          "path": "TASK/archive/webp/OMA_KIMMERIA_36_MAZ_205_Gravel.webp",
+          "sha256": "bbd6581c24023147bc8430df337ec959e2e8b64ff128b5d79894fb0f6aac916a",
+          "FULL": true
+        },
+        "real_primary_source": {
+          "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1052-official-photo.jpeg",
+          "sha256": "1716fd6c27d8675a51acdd3224effe857b4f2f7c9dafdabb9aef1e5252a3f349",
+          "FULL": true
+        },
+        "original_ROOT_adoption": {
+          "path": "TASK/root-adoptions/KIM-PRO-36.json",
+          "sha256": "1b4b8fb1e5523fd3e2e923f9a1eafaa64412cba6d9b890ec7e4eaaf55da94d59"
+        },
+        "independent_compatibility": {
+          "path": "TASK/global-cross-compatibility/KIM-PRO-36__58c2bddf-5028-4330-919b-0fd0e4cd28c3.json",
+          "sha256": "b74ef7a7424fe9b8a9f4ccb0469fd016b37d8220267778e35bd6617ae55dcf20"
+        },
+        "actual_before_detail": {
+          "path": "TASK/extra-before/58c2bddf-5028-4330-919b-0fd0e4cd28c3.json",
+          "sha256": "5c348d2afd61cdc031748adf9e3d4db6ebbe0c58e3a8c8769fd657a2b937abbd"
+        },
+        "publication_authorized": true,
+        "ROOT_actual_webp_and_real_primary_source_individually_FULL_viewed": true,
+        "ROOT_factual_review": [
+          "Капотная угловатая кабина МАЗ-205 с разделённым лобовым стеклом и отдельными фарами на крыльях совпадает.",
+          "Совпадают двухосное шасси, короткий самосвальный кузов с четырьмя основными боковыми панелями и выступающими верхними задними ушами."
+        ],
+        "base_vehicle_limits": "Ordinary colour, livery, load and minor miniature tooling/vent segmentation may differ; no exact miniature reproduction claim."
+      },
+      "independent_compatibility_pin": {
+        "path": "TASK/global-cross-compatibility/KIM-PRO-36__58c2bddf-5028-4330-919b-0fd0e4cd28c3.json",
+        "sha256": "b74ef7a7424fe9b8a9f4ccb0469fd016b37d8220267778e35bd6617ae55dcf20"
+      },
+      "independent_compatibility": {
+        "schema": "INDEPENDENT_ADDITIONAL_TARGET_COMPATIBILITY_V1",
+        "reviewer": "independent-QA-a",
+        "reviewed_utc": "2026-12-02T04:23:14.490221+00:00",
+        "status": "PROPOSAL_ROOT_PAIR_ADOPTION_REQUIRED",
+        "asset_group_id": "KIM-PRO-36",
+        "target_item_id": "58c2bddf-5028-4330-919b-0fd0e4cd28c3",
+        "counterpartUUID": "58c2bddf-5028-4330-919b-0fd0e4cd28c3",
+        "target_name": "МАЗ-205, самосвал",
+        "target_manufacturer": "Start Scale Models (SSM)",
+        "actual_webp": {
+          "path": "TASK/archive/webp/OMA_KIMMERIA_36_MAZ_205_Gravel.webp",
+          "sha256": "bbd6581c24023147bc8430df337ec959e2e8b64ff128b5d79894fb0f6aac916a",
+          "FULL": true
+        },
+        "real_primary_source": {
+          "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1052-official-photo.jpeg",
+          "sha256": "1716fd6c27d8675a51acdd3224effe857b4f2f7c9dafdabb9aef1e5252a3f349",
+          "FULL": true,
+          "url": "https://startscalemodels.eu/wp-content/uploads/2016/02/10521.jpeg",
+          "facts_only": true
+        },
+        "additional_real_sources": [],
+        "item_identity_ledger_pin": {
+          "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+          "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+          "pointer": "/new_items/45"
+        },
+        "source_capture_pins": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "pointer": "/44"
+          }
+        ],
+        "compatible_base_vehicle": true,
+        "compatible_configuration": true,
+        "facts": [
+          "Капотная угловатая кабина МАЗ-205 с разделённым лобовым стеклом и отдельными фарами на крыльях совпадает.",
+          "Совпадают двухосное шасси, короткий самосвальный кузов с четырьмя основными боковыми панелями и выступающими верхними задними ушами."
+        ],
+        "blockers": [],
+        "advisories": [
+          "PRO36 показывает груз щебня и следы эксплуатации; источник показывает пустой чистый самосвал. Груз и отделка не меняют кабину/кузов/оси, но ROOT должен отдельно принять изображение загруженной машины. В WebP нет железнодорожных рельсов или виньетки."
+        ],
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "ordinary_colour_ignored": true,
+        "production_mutations": 0,
+        "ROOT_fresh_detail_required": true,
+        "ROOT_pair_adoption_required": true
+      }
+    },
+    {
+      "ROOT_adoption_pin": {
+        "path": "TASK/root-additional-adoptions/55f7d689-927e-4337-9d0f-64aef0425791.json",
+        "sha256": "598687df7e9efc5fea85b9fe94f59bb8c44dccf58961529f9149ae7583cd01cc"
+      },
+      "ROOT_adoption": {
+        "schema": "ROOT_ADDITIONAL_TARGET_BINDING_V1",
+        "at_utc": "2026-12-02T04:32:10.327769+00:00",
+        "asset_group_id": "KIM-PRO-42",
+        "item_id": "55f7d689-927e-4337-9d0f-64aef0425791",
+        "selected_webp": {
+          "path": "TASK/archive/webp/OMA_KIMMERIA_42_NAMI_012.webp",
+          "sha256": "b775445823307a10c20d85c73c98de1854b6ab1cb2fb2f065773e8f498d0811c",
+          "FULL": true
+        },
+        "real_primary_source": {
+          "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1188-official-photo.jpeg",
+          "sha256": "21e81b7afd9fbc801b4ef7618b71f745ed46f295210f285f96cc1b83fb774ed0",
+          "FULL": true
+        },
+        "original_ROOT_adoption": {
+          "path": "TASK/root-adoptions/KIM-PRO-42.json",
+          "sha256": "5c239f93098e81b4da79478b61293017791747251c23d7da0a213b9298fec74e"
+        },
+        "independent_compatibility": {
+          "path": "TASK/global-cross-compatibility/KIM-PRO-42__55f7d689-927e-4337-9d0f-64aef0425791.json",
+          "sha256": "e61ef0097ebb0439300fba9ea0ca6068ec0830b248fdbe825cab7206ceca4586"
+        },
+        "actual_before_detail": {
+          "path": "TASK/extra-before/55f7d689-927e-4337-9d0f-64aef0425791.json",
+          "sha256": "d1563096aaabbce304d56a96bdbab4785eb36d41bd8d35e8e9013ebff2a36f32"
+        },
+        "publication_authorized": true,
+        "ROOT_actual_webp_and_real_primary_source_individually_FULL_viewed": true,
+        "ROOT_factual_review": [
+          "Совпадают бескапотная кабина НАМИ-012 с двумя передними окнами, центральной Т-образной отделкой и защищёнными низкими фарами.",
+          "Совпадают две оси, открытая бортовая платформа, паровая установка в задней части кабины с жалюзи и узкой задней полосой Х-образных рёбер, крышевой дымоход."
+        ],
+        "base_vehicle_limits": "Ordinary colour, livery, load and minor miniature tooling/vent segmentation may differ; no exact miniature reproduction claim.",
+        "ROOT_minor_detail_note": "Whole NAMI012 housing, two axles, fullheight rear X column, bonnetless cab and open cargo body agree. Vent framing/segmentation execution treated as base_vehicle miniature detail, not an exact equipment-panel copy."
+      },
+      "independent_compatibility_pin": {
+        "path": "TASK/global-cross-compatibility/KIM-PRO-42__55f7d689-927e-4337-9d0f-64aef0425791.json",
+        "sha256": "e61ef0097ebb0439300fba9ea0ca6068ec0830b248fdbe825cab7206ceca4586"
+      },
+      "independent_compatibility": {
+        "schema": "INDEPENDENT_ADDITIONAL_TARGET_COMPATIBILITY_V1",
+        "reviewer": "independent-QA-a",
+        "reviewed_utc": "2026-12-02T04:23:14.490467+00:00",
+        "status": "PROPOSAL_ROOT_PAIR_ADOPTION_REQUIRED",
+        "asset_group_id": "KIM-PRO-42",
+        "target_item_id": "55f7d689-927e-4337-9d0f-64aef0425791",
+        "counterpartUUID": "55f7d689-927e-4337-9d0f-64aef0425791",
+        "target_name": "НАМИ-012, паровой бортовой грузовик",
+        "target_manufacturer": "Start Scale Models (SSM)",
+        "actual_webp": {
+          "path": "TASK/archive/webp/OMA_KIMMERIA_42_NAMI_012.webp",
+          "sha256": "b775445823307a10c20d85c73c98de1854b6ab1cb2fb2f065773e8f498d0811c",
+          "FULL": true
+        },
+        "real_primary_source": {
+          "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1188-official-photo.jpeg",
+          "sha256": "21e81b7afd9fbc801b4ef7618b71f745ed46f295210f285f96cc1b83fb774ed0",
+          "FULL": true,
+          "url": "https://startscalemodels.eu/wp-content/uploads/2016/02/11881.jpeg",
+          "facts_only": true
+        },
+        "additional_real_sources": [],
+        "item_identity_ledger_pin": {
+          "path": "REPO/work/ssm-pilot-20261127/production-mutation-ledger.json",
+          "sha256": "c7051647052788bdef0669a6653de29102ab0296d4ca4428e60425db63471a61",
+          "pointer": "/new_items/163"
+        },
+        "source_capture_pins": [
+          {
+            "path": "REPO/work/ssm-pilot-20261127/ordinary-official-factual-capture.json",
+            "sha256": "ecc607aebaf3df9a7744a63ee5ce4dd2874d2d5fb7f71a38923aff5d9a1133a8",
+            "pointer": "/160"
+          }
+        ],
+        "compatible_base_vehicle": true,
+        "compatible_configuration": true,
+        "facts": [
+          "Совпадают бескапотная кабина НАМИ-012 с двумя передними окнами, центральной Т-образной отделкой и защищёнными низкими фарами.",
+          "Совпадают две оси, открытая бортовая платформа, паровая установка в задней части кабины с жалюзи и узкой задней полосой Х-образных рёбер, крышевой дымоход."
+        ],
+        "blockers": [],
+        "advisories": [
+          "На PRO крупные боковые жалюзи разбиты на две группы; в SSM они читаются одной высокой группой. Общая схема кожуха сохранена; это предлагается как обычная деталировка, требующая принятия ROOT."
+        ],
+        "decision": "STRONG_FULL_CONFIGURATION_PROPOSAL",
+        "ordinary_colour_ignored": true,
+        "production_mutations": 0,
+        "ROOT_fresh_detail_required": true,
+        "ROOT_pair_adoption_required": true
+      }
+    }
+  ]
+}

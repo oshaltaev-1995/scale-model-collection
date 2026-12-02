@@ -1,0 +1,509 @@
+{
+  "schema": "KIMMERIA_PRO_ROOT_REVIEW_TEXT_EVIDENCE_V1",
+  "created_utc": "2026-12-02T05:11:36.580521+00:00",
+  "status": "FROZEN_FROM_ACTUAL49_AND_FINAL_PROOF_PASS_PENDING_ROOT_CURATED_COMMIT",
+  "text_only": true,
+  "network_calls_by_builder": 0,
+  "catalogue_writes_by_builder": 0,
+  "ledger_writes_by_builder": 0,
+  "Git_writes_by_builder": 0,
+  "source_bytes_changed_by_builder": 0,
+  "scope": {
+    "selected_external_webps": 43,
+    "new_media_targets": 49,
+    "extra_media_targets": 6,
+    "technical_and_QA_archive_rows": 47,
+    "protected_existing": 3,
+    "held_original": 1,
+    "cross_HOLDs": 8,
+    "manufacturer_completion": "INCOMPLETE_HELD08"
+  },
+  "frozen_ledger_original_pin": {
+    "path": "TASK/production-mutation-ledger.json",
+    "sha256": "2ba7493cdd327f20bcfd4b00f179620ad0d324ba96711fa10e4db6f88e0b0ec7",
+    "bytes": 70451
+  },
+  "final_proof_original_pin": {
+    "path": "TASK/final-public-verification-actual.json",
+    "sha256": "a9a3e203f177f56a82ad27d33cd75dd917ed3c79e106dc01bdaa159040d37a6e",
+    "bytes": 359962
+  },
+  "original_input_pins": [
+    {
+      "path": "ARCHIVE/OMA_KIMMERIA_47_WEBP.zip",
+      "sha256": "1383028e3bab450987676cd2b934bc49281cfef819bdf8bc5ccf8165e663e013",
+      "bytes": 46229963
+    },
+    {
+      "path": "TASK/actual-before-public.json",
+      "sha256": "8f74ab85794d1d6636a55e11cde8fb923550683633ccbe8c2f509501e87a09b9",
+      "bytes": 9866608
+    },
+    {
+      "path": "TASK/archive-pin.json",
+      "sha256": "91c4f8befd248a98f5b5a36e7f788e2d3eb90d314a8266b970591855c152ec27",
+      "bytes": 217
+    },
+    {
+      "path": "TASK/archive/README.txt",
+      "sha256": "86c6c5555e3dd1674bc9be7c3f294c673bb642cc51f1a55dc71ff60fcca01d56",
+      "bytes": 1859
+    },
+    {
+      "path": "TASK/archive/batch_summary.json",
+      "sha256": "9ba1d7ccf047a5a6d9eb37f4f7bb06fbed0e62fb00405381b6494cb37f695cd1",
+      "bytes": 904
+    },
+    {
+      "path": "TASK/archive/catalogue_manifest.csv",
+      "sha256": "3aaccabfb21eaaec6bb5032d86d12aa911a7eaab8e199e87d375818e2a157ffc",
+      "bytes": 27482
+    },
+    {
+      "path": "TASK/archive/catalogue_manifest.json",
+      "sha256": "c05f20dc63ec870319d9ccc6810a76c7bc2a62d3307d525e11cb3b099418ee4c",
+      "bytes": 40522
+    },
+    {
+      "path": "TASK/extra-before/55f7d689-927e-4337-9d0f-64aef0425791.json",
+      "sha256": "d1563096aaabbce304d56a96bdbab4785eb36d41bd8d35e8e9013ebff2a36f32",
+      "bytes": 3047
+    },
+    {
+      "path": "TASK/extra-before/58c2bddf-5028-4330-919b-0fd0e4cd28c3.json",
+      "sha256": "5c348d2afd61cdc031748adf9e3d4db6ebbe0c58e3a8c8769fd657a2b937abbd",
+      "bytes": 2991
+    },
+    {
+      "path": "TASK/extra-before/735d442f-9082-465e-a696-1a6258e1f046.json",
+      "sha256": "b66e29d3e0a0c1682c08aa1d9ea532f044e66018501a27142b4265f4cfe67cc9",
+      "bytes": 3056
+    },
+    {
+      "path": "TASK/extra-before/a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9.json",
+      "sha256": "19c6bf9b494066c1d0b79727ada98364772627cef56a7d126ce9d86044c922e4",
+      "bytes": 3058
+    },
+    {
+      "path": "TASK/extra-before/f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e.json",
+      "sha256": "007cd9b9f2a6be58cd30ff3d2a7ef46aee5002b01fc3d4319f6240eee4c91e43",
+      "bytes": 3047
+    },
+    {
+      "path": "TASK/extra-before/ffc120ea-be6b-44b9-82d9-ac2689735af7.json",
+      "sha256": "06a56db1108323e3f167645ed255b1d737e06482569c4eb682d4a2704e099b57",
+      "bytes": 3025
+    },
+    {
+      "path": "TASK/final-public-verification-actual.json",
+      "sha256": "a9a3e203f177f56a82ad27d33cd75dd917ed3c79e106dc01bdaa159040d37a6e",
+      "bytes": 359962
+    },
+    {
+      "path": "TASK/global-cross-compatibility/KIM-PRO-10__f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e.json",
+      "sha256": "e2c426de20816670600b9d66c7f241d57eac78760d4d4be039c065f56124c166",
+      "bytes": 2983
+    },
+    {
+      "path": "TASK/global-cross-compatibility/KIM-PRO-11__735d442f-9082-465e-a696-1a6258e1f046.json",
+      "sha256": "059c674fd6c59f35a04da98c553fdda6a3e3c04fe2499750766c2881b34c46ae",
+      "bytes": 2835
+    },
+    {
+      "path": "TASK/global-cross-compatibility/KIM-PRO-35__a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9.json",
+      "sha256": "1f13a0d10f472c47a912fafd0284e1b2eebae341b92dc981fee7865c659fb7b4",
+      "bytes": 2777
+    },
+    {
+      "path": "TASK/global-cross-compatibility/KIM-PRO-35__ffc120ea-be6b-44b9-82d9-ac2689735af7.json",
+      "sha256": "22dab054362a395886ae9905d0b42ade612a8cd6bb22f465534251dc9aff278d",
+      "bytes": 2726
+    },
+    {
+      "path": "TASK/global-cross-compatibility/KIM-PRO-36__58c2bddf-5028-4330-919b-0fd0e4cd28c3.json",
+      "sha256": "b74ef7a7424fe9b8a9f4ccb0469fd016b37d8220267778e35bd6617ae55dcf20",
+      "bytes": 2916
+    },
+    {
+      "path": "TASK/global-cross-compatibility/KIM-PRO-42__55f7d689-927e-4337-9d0f-64aef0425791.json",
+      "sha256": "e61ef0097ebb0439300fba9ea0ca6068ec0830b248fdbe825cab7206ceca4586",
+      "bytes": 2914
+    },
+    {
+      "path": "TASK/global-cross-proposals.json",
+      "sha256": "57ea8a06125b199191838c2fd529f334ee8125bd99a06fd4a8aee358a9e0d019",
+      "bytes": 55239
+    },
+    {
+      "path": "TASK/independent-QA-a.json",
+      "sha256": "fc25a5206bdec35f7d7aabad662d67665e4ef7ea04a79dc3e0442c6b18a7e4af",
+      "bytes": 32803
+    },
+    {
+      "path": "TASK/independent-QA-b.json",
+      "sha256": "c6ef8b8cc05485fdb22a27273ebb14a999ae7f74748cd430b44b2f048c3a7658",
+      "bytes": 34865
+    },
+    {
+      "path": "TASK/independent-QA-c.json",
+      "sha256": "b47c0070e11cbe8b92792c8b2b75cd5713f6c55959035406710212e80ed1c570",
+      "bytes": 45618
+    },
+    {
+      "path": "TASK/owner-ui-final9-actual.json",
+      "sha256": "5b70defa5ae25cb384a1d73198a83de6f8e2e9c2a6390b1261227c814e44c735",
+      "bytes": 3929
+    },
+    {
+      "path": "TASK/owner-ui-first10-actual.json",
+      "sha256": "2174b63cba181db8339be57d14fcf40a0127c6b1a3e41e0110930068dbd2108d",
+      "bytes": 4349
+    },
+    {
+      "path": "TASK/owner-ui-fourth10-actual.json",
+      "sha256": "c01af735d94ef76db9efad88678739ce34e0b219c830a3504518450cae45d815",
+      "bytes": 4349
+    },
+    {
+      "path": "TASK/owner-ui-next10-actual.json",
+      "sha256": "23c7f960cce33ee63268d732a8f5117c52bd849bcb3e8940c8a373a34eeebbd9",
+      "bytes": 4349
+    },
+    {
+      "path": "TASK/owner-ui-third10-actual.json",
+      "sha256": "15c108b4707ba2cd61713e96aaf2f49a14510ecfbc8d0c4b76552d9357b61a61",
+      "bytes": 4349
+    },
+    {
+      "path": "TASK/production-mutation-ledger.json",
+      "sha256": "2ba7493cdd327f20bcfd4b00f179620ad0d324ba96711fa10e4db6f88e0b0ec7",
+      "bytes": 70451
+    },
+    {
+      "path": "TASK/root-additional-adoptions/55f7d689-927e-4337-9d0f-64aef0425791.json",
+      "sha256": "598687df7e9efc5fea85b9fe94f59bb8c44dccf58961529f9149ae7583cd01cc",
+      "bytes": 2601
+    },
+    {
+      "path": "TASK/root-additional-adoptions/58c2bddf-5028-4330-919b-0fd0e4cd28c3.json",
+      "sha256": "e25b693958c627d4dbc7eacdfc8fbe63f1c8c46e503bb9a09fcf56c1e245ba42",
+      "bytes": 2287
+    },
+    {
+      "path": "TASK/root-additional-adoptions/735d442f-9082-465e-a696-1a6258e1f046.json",
+      "sha256": "63599da0eef6ce6f7737b71c834c1c74c23ed162ca0a2d7c478b397dd97ef84e",
+      "bytes": 2349
+    },
+    {
+      "path": "TASK/root-additional-adoptions/a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9.json",
+      "sha256": "eb78793eb5b2a104b4ab6110b39793e5de19c767a98a4f40626a9b346160b9d7",
+      "bytes": 2349
+    },
+    {
+      "path": "TASK/root-additional-adoptions/f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e.json",
+      "sha256": "023bb6b3259245d6693298a17263664ace5ced8ae5582dfc2f1fefb6151a8e29",
+      "bytes": 2303
+    },
+    {
+      "path": "TASK/root-additional-adoptions/ffc120ea-be6b-44b9-82d9-ac2689735af7.json",
+      "sha256": "b1c7e5dea389ebe9ffb476d6cca4665d783500908a0643ef47f5c00a45917efc",
+      "bytes": 2349
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-01.json",
+      "sha256": "a30e061d11ab0ce11274c2f14f160e485cd40691c9c465ff03d636f3adc2aaf5",
+      "bytes": 3412
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-02.json",
+      "sha256": "8b2b3b289df0202db02060529f2f40fc09f5794cf0d3c082c8673c1e797e8b22",
+      "bytes": 3268
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-03.json",
+      "sha256": "2b71631863a1d86c027a51cc30864c292ba344c5cd8a89c4f03e0e2cb5f2c6ac",
+      "bytes": 3406
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-04.json",
+      "sha256": "b004d10b4ae93935e6f78d9c03ee687f241e59221f7476bb6bfae9d234dc6e87",
+      "bytes": 3230
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-05.json",
+      "sha256": "948a2fd2241d32fdb15f6ded9ab73c237c4138383a283c03b571101149ac91c9",
+      "bytes": 3299
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-06.json",
+      "sha256": "e54817e15359c61de73cbd8e2145607feb6b90bf46e788a997d2b3fd192c4fdb",
+      "bytes": 4386
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-07.json",
+      "sha256": "6b2ae56291f61b71421d1a59e4c02b5fd2fc35ee372aa9c63ea6962e004c1196",
+      "bytes": 3400
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-09.json",
+      "sha256": "799602a0da2ab9ec981c467430ca48eac61d68ae08780134922e6472aa7a0844",
+      "bytes": 3376
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-10.json",
+      "sha256": "ef9e57a2d0cb5973dfa170bd8e7fd1f151be198214149c97789c255234cf376b",
+      "bytes": 3407
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-11.json",
+      "sha256": "1e0b98a8af288fa4cc79a01c43cb4159371d99ce6e082bac59aa54682fd93389",
+      "bytes": 3317
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-12.json",
+      "sha256": "d70beee4cc9731e327107798f502f10abfb665a605d1a89e07b02416f58e7dba",
+      "bytes": 3382
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-13.json",
+      "sha256": "2a4847d350441dcf49b06624bedcaf56db35f54be88849aee83e7fd9df6598f6",
+      "bytes": 3249
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-14.json",
+      "sha256": "caed4244f3e372c4636dec4d3e7ea438db26b6d4d3f055b8e0440648d839af4b",
+      "bytes": 3353
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-15.json",
+      "sha256": "628a1bfb8dfb914ac11d2e39733e3eb56400ebac781ad33f644404a57097a1bd",
+      "bytes": 3471
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-16.json",
+      "sha256": "9f82bca78ec5d5d4440f8743e44301c7a0c38df81f0809bb07cd00c2e89ad57d",
+      "bytes": 3345
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-17.json",
+      "sha256": "4418719ccf251bf7fc1efdd550422f80db4284a8fb3ff76b78e36ff45593619d",
+      "bytes": 3417
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-18.json",
+      "sha256": "a5de867a88a05d20064f88dbf0263023c9105f0dbdfe28d767a52ce11d0abc3c",
+      "bytes": 3457
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-19.json",
+      "sha256": "f1c69b10273a309ab1ae6a4e5819fa8841754463f9fb44980bcfb46af54dadea",
+      "bytes": 3446
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-20.json",
+      "sha256": "e1e53264d09139a25ec92f14c4d9ae2d86933ca1d13ffda9ebf16352864c7744",
+      "bytes": 3359
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-21.json",
+      "sha256": "fc0ef079a1db73da43137b045efe2805c6823cec4037966250a230ba6e69b592",
+      "bytes": 3463
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-22.json",
+      "sha256": "86acfe820633bc8f6800da5b9b4547986e6b639006277e7cba7c01236418a189",
+      "bytes": 3713
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-23.json",
+      "sha256": "dbdae955f513325f165c7879471bd8ef4fb7b401e16c58678ea6bf8e1e505399",
+      "bytes": 3341
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-24.json",
+      "sha256": "d023b3c69dfa55df9eb918d291a385374b65ac388f73f3935a191a65cc39e35a",
+      "bytes": 3840
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-25.json",
+      "sha256": "63b2e2a670678e908f4e6037c8ea36292b14dadf4bcad85b13126811e3f93519",
+      "bytes": 3470
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-26.json",
+      "sha256": "fd6aff5e2032cb2378c8723fcad458a945de1f38460e30447d02a07785d695d9",
+      "bytes": 3402
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-27.json",
+      "sha256": "2ca10ac5f19db704f560bbc5263cbb3e7e93d688232a1e9d6adf32638a5980b1",
+      "bytes": 3394
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-28.json",
+      "sha256": "32d289656b27b4434c2cac8d38d02e7ddd57a60ac9aa9d239bc93213b6afc6ed",
+      "bytes": 3735
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-31.json",
+      "sha256": "5eda45fb8dc7a120da8f52bd046518331f17a154a1c5ecd09e8f9740b9576b3b",
+      "bytes": 3634
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-32.json",
+      "sha256": "450a8aa2702469c89291d215a08a16e59c22620901c583229ba5c98dd3af7556",
+      "bytes": 3494
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-33.json",
+      "sha256": "1ec78c7bbf54f9cec2582c2d1d079353d227610b32cb75de0dfb6c3f4d72543e",
+      "bytes": 4060
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-34.json",
+      "sha256": "90afafc600f399c2fa4d3f25052984a77f6b1a3c1f94322debc896080d8c8d9d",
+      "bytes": 3954
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-35.json",
+      "sha256": "e20f3799d2ee10b943041f2c46dabd0b740b5a59039baa08f252eb61cca0873c",
+      "bytes": 3793
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-36.json",
+      "sha256": "1b4b8fb1e5523fd3e2e923f9a1eafaa64412cba6d9b890ec7e4eaaf55da94d59",
+      "bytes": 3775
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-37.json",
+      "sha256": "c41e3336f53af307dae035d47066f0660c7e48dd7d04299b52657b888687f839",
+      "bytes": 3951
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-38.json",
+      "sha256": "7003f101d9c7622cc9721ceca953097a6f174db925779da4fe572a36e5b66d77",
+      "bytes": 4176
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-40.json",
+      "sha256": "a79ccfe3535ed7f660f3443f56486613a22af1033ce0ea4382cc033dfa1ef53a",
+      "bytes": 4743
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-41.json",
+      "sha256": "18d141c3709ccc1042c356d3916753df078815cf93615736aba62961ecaf2b45",
+      "bytes": 3726
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-42.json",
+      "sha256": "5c239f93098e81b4da79478b61293017791747251c23d7da0a213b9298fec74e",
+      "bytes": 4312
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-43.json",
+      "sha256": "4058372657adb60d02dbb05257be12f22911951ffb6b2ea89d0b83f146aaa91f",
+      "bytes": 4134
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-44.json",
+      "sha256": "5714bce285e646cb166113f386b9cf6a9835aca281a102d454d6bf847d422883",
+      "bytes": 4040
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-45.json",
+      "sha256": "4dcc5e603fe6f0314600b95b1701de705f2d7e9f0447abec6d287451f3e2ced8",
+      "bytes": 3683
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-46.json",
+      "sha256": "df5744a0d4cd7bffee4d43498e775a83adb0989c7572417eb02b3be340768b8c",
+      "bytes": 3912
+    },
+    {
+      "path": "TASK/root-adoptions/KIM-PRO-47.json",
+      "sha256": "3f638539295d41dd4df1408c5db6f5f6a74eaf93dea7dccfbafae608835c16a5",
+      "bytes": 4128
+    },
+    {
+      "path": "TASK/technical-raster47.json",
+      "sha256": "b308adb03298196ad13053be38a302e8b3d0f2cd92b71d70d3e62999cda49dc8",
+      "bytes": 50583
+    }
+  ],
+  "derived_files": [
+    {
+      "path": "README.md",
+      "sha256": "57b169d32459fa1e9b8d6637b72b6a76bf159d6239bcfce210e6fc22969baf2d",
+      "bytes": 1525,
+      "original_bytes_exact": false
+    },
+    {
+      "path": "actual-owner49-five-values.json",
+      "sha256": "7124f903e1138dbb7b503b70bc1fc68bf99225ceb450e7dd8565dded0fe6842d",
+      "bytes": 21456,
+      "original_bytes_exact": false
+    },
+    {
+      "path": "archive-and-technical47.json",
+      "sha256": "5f57334642c781230b7ca610a921cc2b4ca8c921e0d73d205392b1ca898e74fa",
+      "bytes": 51154,
+      "original_bytes_exact": false
+    },
+    {
+      "path": "baseline-and-extra-before.json",
+      "sha256": "1daa117c75798d9fa357c0aa09f718ec9de9f728ee49ad0f589ea013cd593ebb",
+      "bytes": 24469,
+      "original_bytes_exact": false
+    },
+    {
+      "path": "final-proof.normalized.json",
+      "sha256": "84283f66f2f03ee1fd43abaec8710b68247d0ba236f68f2b54ee9fe095fefe57",
+      "bytes": 341393,
+      "original_bytes_exact": false
+    },
+    {
+      "path": "frozen-ledger.normalized.json",
+      "sha256": "49c4d091dd8bc41a664f384d40b0e7e7f0915f4cd82e0cbc9dea4a3613c873a1",
+      "bytes": 58824,
+      "original_bytes_exact": false
+    },
+    {
+      "path": "provenance-and-HOLDs.json",
+      "sha256": "1c333a788f3b75342f6a4dd7a974492f3dd16c7c12b280dcfbb52c640de83813",
+      "bytes": 17738,
+      "original_bytes_exact": false
+    },
+    {
+      "path": "provided/README.txt",
+      "sha256": "86c6c5555e3dd1674bc9be7c3f294c673bb642cc51f1a55dc71ff60fcca01d56",
+      "bytes": 1859,
+      "original_bytes_exact": true
+    },
+    {
+      "path": "provided/batch_summary.json",
+      "sha256": "9ba1d7ccf047a5a6d9eb37f4f7bb06fbed0e62fb00405381b6494cb37f695cd1",
+      "bytes": 904,
+      "original_bytes_exact": true
+    },
+    {
+      "path": "provided/catalogue_manifest.csv",
+      "sha256": "3aaccabfb21eaaec6bb5032d86d12aa911a7eaab8e199e87d375818e2a157ffc",
+      "bytes": 27482,
+      "original_bytes_exact": true
+    },
+    {
+      "path": "provided/catalogue_manifest.json",
+      "sha256": "c05f20dc63ec870319d9ccc6810a76c7bc2a62d3307d525e11cb3b099418ee4c",
+      "bytes": 40522,
+      "original_bytes_exact": true
+    },
+    {
+      "path": "source-QA47-and-ROOT-adoptions.json",
+      "sha256": "7847496b082806afd496c144d8f04753fcfc28952c53db43248063ed1eb191a7",
+      "bytes": 230132,
+      "original_bytes_exact": false
+    }
+  ],
+  "normalization": "TASK/ means this work directory; REPO/ means repository root; ARCHIVE/ contains only the supplied ZIP basename. Every input pin sha256 hashes original local bytes. Derived output SHA values appear only in evidence-index.json. Normalization changes path text, never original input SHA values.",
+  "review_and_commit_authority": "ROOT only; this output directory has not been committed by the builder."
+}

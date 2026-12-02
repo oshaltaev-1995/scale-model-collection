@@ -1,0 +1,278 @@
+{
+  "delivery_kind": "external_archive_webp",
+  "PRO_generation_requests_claim": 74,
+  "PRO_generation_requests_independently_verified": false,
+  "current_generation_calls": 0,
+  "original_generator_PNG_available": false,
+  "original_dispatch_receipts_available": false,
+  "supplied_original_texts_are_external_claims": true,
+  "reviewed_actual_archive_webps": 47,
+  "publication_selected_archive_webps": 43,
+  "new_media_targets": 49,
+  "preserved_existing_indices": [
+    29,
+    30,
+    39
+  ],
+  "independent_QA_original_pins": [
+    {
+      "path": "TASK/independent-QA-a.json",
+      "sha256": "fc25a5206bdec35f7d7aabad662d67665e4ef7ea04a79dc3e0442c6b18a7e4af",
+      "bytes": 32803
+    },
+    {
+      "path": "TASK/independent-QA-b.json",
+      "sha256": "c6ef8b8cc05485fdb22a27273ebb14a999ae7f74748cd430b44b2f048c3a7658",
+      "bytes": 34865
+    },
+    {
+      "path": "TASK/independent-QA-c.json",
+      "sha256": "b47c0070e11cbe8b92792c8b2b75cd5713f6c55959035406710212e80ed1c570",
+      "bytes": 45618
+    }
+  ],
+  "source_reference_policy": "Each actual delivered WebP and each provided source was individually FULL viewed. Embedded image1 is the real primary reference; image2 is only a JPEG result preview; later images are additional references. Existing29/30/39 sole embedded images are existing-result previews, not independent source photos. Embedded source bytes are extracted review evidence, not proof of unavailable original generation dispatch bytes. No JPEG/WebP pixels or HTML/base64 are copied.",
+  "public_baseline_policy": "Public anonymous DTO projections only. All4045 rows per locale remain in the pinned local baseline; this packet stores normalized projection digests/counts, not the full global census. Manufacturer47 DETAIL was captured in both locales (94 rows). Extra6 had separate actual empty BEFORE DETAIL in both locales (12 GET). Hidden Owner fields and unrelated body bytes are not asserted.",
+  "held08": {
+    "item_id": "33909137-b152-4c23-95b6-8d7c0426f215",
+    "publication": "HOLD",
+    "material_blockers": [
+      {
+        "code": "rear_reel_layout_mismatch",
+        "severity": "material_equipment",
+        "evidence_source": "KIM-08-embedded-03.jpg",
+        "detail": "На заднем исходном фото катушка находится внутри открытого круглого заднего торца цистерны и ориентирована поперёк грузовика. В actual WebP крупная катушка находится снаружи на боковой задней площадке и развёрнута вдоль грузовика: спицы полностью читаются с переднего левого ракурса. Компоновка характерного заднего оборудования не соответствует источнику.",
+        "confidence": "high"
+      }
+    ],
+    "facts": [
+      "Двухосный ЗИЛ-130 с голубой кабиной, белой решёткой и низкими круглыми фарами соответствует базовому автомобилю источников.",
+      "Серая цистерна с передней верхней горловиной и боковыми ящиками сохранена, но крупная задняя катушка переориентирована и вынесена из подтверждённого заднего отсека."
+    ],
+    "advisories": [],
+    "completion": "INCOMPLETE_HELD08"
+  },
+  "cross_proposals_original_pin": {
+    "path": "TASK/global-cross-proposals.json",
+    "sha256": "57ea8a06125b199191838c2fd529f334ee8125bd99a06fd4a8aee358a9e0d019",
+    "bytes": 55239
+  },
+  "cross_HOLD8": [
+    {
+      "counterpartUUID": "090a3193-a79e-4de7-8d88-efbd388b532a",
+      "PROindex": 18,
+      "decision": "HOLD",
+      "facts": [
+        "Совпадают трёхосная капотная база ЗИЛ-157 и назначение роторного снегоочистителя с двумя горизонтальными шнеками.",
+        "Крупная рама подъёма ротора отличается: источник имеет высокие шарнирные вертикальные боковые рычаги впереди радиатора, тогда как PRO показывает низкую трубчатую раму у решётки; у источника также иной кожух двигателя с центральными жалюзи."
+      ],
+      "limits": [
+        "Недостаточно одинакового названия Д-470; различие характерного переднего механизма не принято как обычная отделка."
+      ],
+      "source_photopins": [
+        {
+          "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1106-official-photo.jpeg",
+          "sha256": "8a0157edced10fb13bd5d7b6b6bec2c4e1576f06123d1a8927acf847516bd982",
+          "url": "https://startscalemodels.eu/wp-content/uploads/2016/01/11061.jpeg",
+          "FULL_viewed_this_pass": true,
+          "facts_only_not_upload_asset": true
+        }
+      ],
+      "independent_compatibility_pin": {
+        "path": "TASK/global-cross-compatibility/KIM-PRO-18__090a3193-a79e-4de7-8d88-efbd388b532a.json",
+        "sha256": "a27aaa0390a0de20bb43286c7c579b01a3f25b703a517cc4dc1ad4d0df6992a2",
+        "schema": "INDEPENDENT_ADDITIONAL_TARGET_COMPATIBILITY_V1"
+      }
+    },
+    {
+      "counterpartUUID": "db3d1022-88ad-4c33-a0b1-b14d5f58262b",
+      "PROindex": 18,
+      "decision": "HOLD",
+      "facts": [
+        "Совпадают трёхосная капотная база ЗИЛ-157 и двухшнековый передний снегоочиститель.",
+        "Высокие наружные подъёмные рычаги источника не соответствуют низкой трубчатой раме PRO; отличается боковая разбивка двигателя/жалюзи позади кабины."
+      ],
+      "limits": [
+        "Цвет не является причиной HOLD; материальное отличие относится к раме специального оборудования."
+      ],
+      "source_photopins": [
+        {
+          "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM1107-official-photo.jpeg",
+          "sha256": "2b03972dbf292790f21d9ad2379208e7be9bf967acfdcb24af727a62ac69fbde",
+          "url": "https://startscalemodels.eu/wp-content/uploads/2016/01/11075.jpeg",
+          "FULL_viewed_this_pass": true,
+          "facts_only_not_upload_asset": true
+        }
+      ],
+      "independent_compatibility_pin": {
+        "path": "TASK/global-cross-compatibility/KIM-PRO-18__db3d1022-88ad-4c33-a0b1-b14d5f58262b.json",
+        "sha256": "970fe301e6f710d4d99bca20fa17e811f865528dd9871d3f9937180335ebf4b0",
+        "schema": "INDEPENDENT_ADDITIONAL_TARGET_COMPATIBILITY_V1"
+      }
+    },
+    {
+      "counterpartUUID": "e5cdcb43-943c-4532-8528-c4a457f7755c",
+      "PROindex": 24,
+      "decision": "HOLD",
+      "facts": [
+        "Совпадают четыре равномерно разнесённые оси, длинный капот экспериментального ЗИС-Э134 и высокая передняя защитная решётка.",
+        "Источник имеет открытый высокий решётчатый кузов с голыми дугами и закрытые боковины капота. PRO имеет тент, более низкие сплошные борта и открытый двигатель в капотной боковине."
+      ],
+      "limits": [
+        "Открытый/тентованный кузов и открытая моторная панель являются подтверждёнными различиями комплектации."
+      ],
+      "source_photopins": [
+        {
+          "path": "REPO/work/modelpro-pilot-20261127/normal-source-facts-only/modelpro-0130mp-focused-photo01.native",
+          "sha256": "ee51d02a632a65d685c155f1ce3ed87559faf0937bbe904b9ed3bce7c41a0278",
+          "url": "https://model-car.ru/upload/iblock/6be/6bec3c0082624a3e2226b444027d396f.jpg",
+          "FULL_viewed_this_pass": true,
+          "facts_only_not_upload_asset": true
+        }
+      ],
+      "independent_compatibility_pin": {
+        "path": "TASK/global-cross-compatibility/KIM-PRO-24__e5cdcb43-943c-4532-8528-c4a457f7755c.json",
+        "sha256": "bc0de33c1aa17581b98419c5ec7beebf84919eeed16eb326cc2de95d17e659b3",
+        "schema": "INDEPENDENT_ADDITIONAL_TARGET_COMPATIBILITY_V1"
+      }
+    },
+    {
+      "counterpartUUID": "eea06850-fabe-4b1f-ab02-f3375e29705e",
+      "PROindex": 24,
+      "decision": "HOLD",
+      "facts": [
+        "Совпадают четырёхосная схема ЗИС-Э134, длинный капот и передняя защитная сетка.",
+        "Источник имеет открытый высокий решётчатый кузов с голыми дугами и закрытый капот; PRO показывает тентованный кузов со сплошным низким бортом и открытой боковиной двигателя."
+      ],
+      "limits": [
+        "Следы эксплуатации допустимы; HOLD связан с кузовом и открытой моторной панелью."
+      ],
+      "source_photopins": [
+        {
+          "path": "REPO/work/modelpro-pilot-20261127/normal-source-facts-only/modelpro-0141mp-official-89084-photo01.native",
+          "sha256": "297074c77c2b99408f6b84c5044d1d89674745fde361f67f689e9cbb568fe77a",
+          "url": "https://ritmonexx.ru/upload/icms/images/catalog_gallery/catalog_gallery_350086_1663585991.jpg",
+          "FULL_viewed_this_pass": true,
+          "facts_only_not_upload_asset": true
+        }
+      ],
+      "independent_compatibility_pin": {
+        "path": "TASK/global-cross-compatibility/KIM-PRO-24__eea06850-fabe-4b1f-ab02-f3375e29705e.json",
+        "sha256": "d4d85b0a277bb36fddf26c9c9a7f75d1084d6d3bba17c4674eaf2d98d5182962",
+        "schema": "INDEPENDENT_ADDITIONAL_TARGET_COMPATIBILITY_V1"
+      }
+    },
+    {
+      "counterpartUUID": "e7c81ece-19eb-47a4-9201-bb6a0138806c",
+      "PROindex": 32,
+      "decision": "HOLD",
+      "facts": [
+        "Совпадают трёхосный капотный КрАЗ-тягач и двухосный длинный закрытый полуприцеп-цистерна ТЗ-22.",
+        "PRO имеет крупную лестницу на переднем торце цистерны, ограждение верхней площадки и отличающуюся схему нижних боковых отсеков; на actual SSM они не подтверждены."
+      ],
+      "limits": [
+        "Совпадение базового автопоезда недостаточно для точной комплектации цистерны; HOLD за неполное подтверждение оборудования, не за окраску «Внуково»."
+      ],
+      "source_photopins": [
+        {
+          "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM7026-official-photo.jpeg",
+          "sha256": "785f11743bf71d9d2baae501bb432dea5db1251b74430947aade89047ca4ff1e",
+          "url": "https://startscalemodels.eu/wp-content/uploads/2016/01/70261.jpeg",
+          "FULL_viewed_this_pass": true,
+          "facts_only_not_upload_asset": true
+        }
+      ],
+      "independent_compatibility_pin": {
+        "path": "TASK/global-cross-compatibility/KIM-PRO-32__e7c81ece-19eb-47a4-9201-bb6a0138806c.json",
+        "sha256": "b503508aa2be94e1c83f05fd21a03b10ee10e32cf3dc3fe5d67a5a8b780d2545",
+        "schema": "INDEPENDENT_ADDITIONAL_TARGET_COMPATIBILITY_V1"
+      }
+    },
+    {
+      "counterpartUUID": "337bc136-650b-49e7-82f6-30633e1ec639",
+      "PROindex": 32,
+      "decision": "HOLD",
+      "facts": [
+        "Совпадают капотная трёхосная база КрАЗ и длинный двухосный топливный полуприцеп ТЗ-22.",
+        "У PRO присутствуют крупная передняя лестница, верхнее ограждение и другая схема нижних отсеков, которых не видно на исходном SSM7027."
+      ],
+      "limits": [
+        "Оранжево-белая ливрея против «Внуково» не является причиной HOLD; требуется доказать именно комплект оборудования."
+      ],
+      "source_photopins": [
+        {
+          "path": "REPO/work/ssm-pilot-20261127/source-photo-facts-only/SSM7027-official-photo.jpeg",
+          "sha256": "afd29e268b90b51ab42097c0a539ef4d32f4c807d4fe8d34d7d0c0f6fdb6c5d6",
+          "url": "https://startscalemodels.eu/wp-content/uploads/2016/01/70271.jpeg",
+          "FULL_viewed_this_pass": true,
+          "facts_only_not_upload_asset": true
+        }
+      ],
+      "independent_compatibility_pin": {
+        "path": "TASK/global-cross-compatibility/KIM-PRO-32__337bc136-650b-49e7-82f6-30633e1ec639.json",
+        "sha256": "7157e49d8347066413b6d7b5f0882d21712252e283d569854958bdf801cc2ab0",
+        "schema": "INDEPENDENT_ADDITIONAL_TARGET_COMPATIBILITY_V1"
+      }
+    },
+    {
+      "counterpartUUID": "1c14d809-e321-4e2c-9558-8c243ef21146",
+      "PROindex": 32,
+      "decision": "HOLD",
+      "facts": [
+        "Два фото AIST подтверждают трёхосный капотный КрАЗ и длинную двухосную цистерну ТЗ-22; фото упаковки связывает комплект с названием КрАЗ-258 с п/п ТЗ-22.",
+        "На PRO крупная передняя лестница и ограждённая верхняя площадка, а также иная боковая панель отсеков; данный AIST показывает гладкую цистерну без подтверждения этих элементов."
+      ],
+      "limits": [
+        "Пожарная окраска допустима; отсутствие подтверждения крупных элементов специальной надстройки сохраняет HOLD."
+      ],
+      "source_photopins": [
+        {
+          "path": "REPO/work/aist-pilot-20261127/normal-product-evidence/cfdbc87f9bcfe055-selected-1.native",
+          "sha256": "3a900fc1173744dd522351c5d58db405cf0524d2e200110598fa66b682ffed8a",
+          "url": "[query URL omitted; see original source SHA pin]",
+          "FULL_viewed_this_pass": true,
+          "facts_only_not_upload_asset": true
+        },
+        {
+          "path": "REPO/work/aist-pilot-20261127/normal-product-evidence/cfdbc87f9bcfe055-selected-2.native",
+          "sha256": "223d0503aa88a50f533f6aa2530ea5adc55ca3d07cdffa95fa0fcefd384abd1a",
+          "url": "[query URL omitted; see original source SHA pin]",
+          "FULL_viewed_this_pass": true,
+          "facts_only_not_upload_asset": true
+        }
+      ],
+      "independent_compatibility_pin": {
+        "path": "TASK/global-cross-compatibility/KIM-PRO-32__1c14d809-e321-4e2c-9558-8c243ef21146.json",
+        "sha256": "79f1c023bc4a13b1cc168bde549b17dd68b819b1c516e525afec1f2f28433017",
+        "schema": "INDEPENDENT_ADDITIONAL_TARGET_COMPATIBILITY_V1"
+      }
+    },
+    {
+      "counterpartUUID": "90963a87-3171-49e4-88d0-bdb8ca0c250f",
+      "PROindex": 44,
+      "decision": "HOLD",
+      "facts": [
+        "Совпадают отдельный двухосный ТЗ-22, длинный закрытый овальный корпус, передний свес и крупная задняя боковая сервисная крышка.",
+        "У PRO ограждённая верхняя площадка и длинная ребристая боковая панель; у AIST гладкая верхняя площадка без ограждения и отдельные мелкие крышки по нижнему борту."
+      ],
+      "limits": [
+        "Это подтверждённое отличие оборудования/кожуха отдельного полуприцепа; цвет и надпись «Огнеопасно» не являются причиной HOLD."
+      ],
+      "source_photopins": [
+        {
+          "path": "REPO/work/aist-pilot-20261127/hold-research/source-photos-facts-only/AIST-C-6B205DBF7894.jpg",
+          "sha256": "a347dcf0c67e9be08e05a9cd1052a2ebe71eebff709537c7dacd19e6dc2ab938",
+          "url": "[query URL omitted; see original source SHA pin]",
+          "FULL_viewed_this_pass": true,
+          "facts_only_not_upload_asset": true
+        }
+      ],
+      "independent_compatibility_pin": {
+        "path": "TASK/global-cross-compatibility/KIM-PRO-44__90963a87-3171-49e4-88d0-bdb8ca0c250f.json",
+        "sha256": "2c7509dcdf72d88384c817e752d1ef09cb619a270c239685f0ac176eaa90e5ac",
+        "schema": "INDEPENDENT_ADDITIONAL_TARGET_COMPATIBILITY_V1"
+      }
+    }
+  ],
+  "normalization": "TASK/ means this work directory; REPO/ means repository root; ARCHIVE/ contains only the supplied ZIP basename. Every input pin sha256 hashes original local bytes. Derived output SHA values appear only in evidence-index.json. Normalization changes path text, never original input SHA values."
+}

@@ -1,0 +1,1259 @@
+{
+  "schema": "KIMMERIA_PRO_WEBP_PUBLICATION_LEDGER_V1",
+  "archive": {
+    "path": "TASK/archive-pin.json",
+    "sha256": "91c4f8befd248a98f5b5a36e7f788e2d3eb90d314a8266b970591855c152ec27"
+  },
+  "manifest": {
+    "path": "TASK/archive/catalogue_manifest.json",
+    "sha256": "c05f20dc63ec870319d9ccc6810a76c7bc2a62d3307d525e11cb3b099418ee4c"
+  },
+  "baseline": {
+    "path": "TASK/actual-before-public.json",
+    "sha256": "8f74ab85794d1d6636a55e11cde8fb923550683633ccbe8c2f509501e87a09b9"
+  },
+  "technical": {
+    "path": "TASK/technical-raster47.json",
+    "sha256": "b308adb03298196ad13053be38a302e8b3d0f2cd92b71d70d3e62999cda49dc8"
+  },
+  "accepted_assets": {
+    "KIM-PRO-01": {
+      "index": 1,
+      "id": "ee25a71f-938e-4836-b99c-d82382178db5",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_01_Ford_9000.webp",
+      "sha256": "fe3eb02b6c02f3a9e8f3b3fbc66318f2950fa36e957b5a8214f7e9fcafc145d4",
+      "target_ids": [
+        "ee25a71f-938e-4836-b99c-d82382178db5"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-01.json",
+        "sha256": "a30e061d11ab0ce11274c2f14f160e485cd40691c9c465ff03d636f3adc2aaf5"
+      }
+    },
+    "KIM-PRO-02": {
+      "index": 2,
+      "id": "62a42619-8433-4b5d-a12b-0ae5b710a71c",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_02_IFA_W50_Doppelkabine.webp",
+      "sha256": "ce862b76eef8a48389c955bb61524765644796d5e667ba8fa3aa128a2397e1a9",
+      "target_ids": [
+        "62a42619-8433-4b5d-a12b-0ae5b710a71c"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-02.json",
+        "sha256": "8b2b3b289df0202db02060529f2f40fc09f5794cf0d3c082c8673c1e797e8b22"
+      }
+    },
+    "KIM-PRO-03": {
+      "index": 3,
+      "id": "0f0486d6-3d75-4d9f-a983-b3620a5351b4",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_03_Kenworth_Aero.webp",
+      "sha256": "1c8b67ef6f7112dc48dd67a7809ba5c6a8afb62d4ce375350e72d944810426ea",
+      "target_ids": [
+        "0f0486d6-3d75-4d9f-a983-b3620a5351b4"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-03.json",
+        "sha256": "2b71631863a1d86c027a51cc30864c292ba344c5cd8a89c4f03e0e2cb5f2c6ac"
+      }
+    },
+    "KIM-PRO-04": {
+      "index": 4,
+      "id": "c08c3e7c-6186-4aa5-9263-e585aa0deb71",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_04_Saviem_Renault_SG4.webp",
+      "sha256": "a80a154ede9cc5ccddebe46c756c55722b49f16126b671cb11e9447f6b81abeb",
+      "target_ids": [
+        "c08c3e7c-6186-4aa5-9263-e585aa0deb71"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-04.json",
+        "sha256": "b004d10b4ae93935e6f78d9c03ee687f241e59221f7476bb6bfae9d234dc6e87"
+      }
+    },
+    "KIM-PRO-05": {
+      "index": 5,
+      "id": "f92bc95e-4d0a-4b4b-b341-6762328f0f76",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_05_BTR_40A.webp",
+      "sha256": "d7f10fbe66abe856dba2e119d6a49c0e44a0075b1e680538ff0aacf72f41e4ef",
+      "target_ids": [
+        "f92bc95e-4d0a-4b4b-b341-6762328f0f76"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-05.json",
+        "sha256": "948a2fd2241d32fdb15f6ded9ab73c237c4138383a283c03b571101149ac91c9"
+      }
+    },
+    "KIM-PRO-06": {
+      "index": 6,
+      "id": "b4c419fa-d145-4236-9961-f28adabaf80b",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_06_Volzhanin_5270.webp",
+      "sha256": "77e8987da8507948cc985beaeeef46b76a4171e88b070b7d6a20c5ac402a57cb",
+      "target_ids": [
+        "b4c419fa-d145-4236-9961-f28adabaf80b"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-06.json",
+        "sha256": "e54817e15359c61de73cbd8e2145607feb6b90bf46e788a997d2b3fd192c4fdb"
+      }
+    },
+    "KIM-PRO-07": {
+      "index": 7,
+      "id": "b366f264-1de5-4a18-ad22-8ef622eb0ed0",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_07_GAZ_63_E151.webp",
+      "sha256": "b6b0424177f7450ce83936268559694a14ce2c95aa51d755273665d8a68c75a6",
+      "target_ids": [
+        "b366f264-1de5-4a18-ad22-8ef622eb0ed0"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-07.json",
+        "sha256": "6b2ae56291f61b71421d1a59e4c02b5fd2fc35ee372aa9c63ea6962e004c1196"
+      }
+    },
+    "KIM-PRO-09": {
+      "index": 9,
+      "id": "3c2a25e8-c10d-463e-8d35-0b079cacd64e",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_09_ZIL_130_Emergency_Compressor.webp",
+      "sha256": "2abbedee2ff5ee62ee4a8441b934e8aa449557d1536714022143f57f8bbc98d7",
+      "target_ids": [
+        "3c2a25e8-c10d-463e-8d35-0b079cacd64e"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-09.json",
+        "sha256": "799602a0da2ab9ec981c467430ca48eac61d68ae08780134922e6472aa7a0844"
+      }
+    },
+    "KIM-PRO-10": {
+      "index": 10,
+      "id": "dc345d59-03d5-4aa8-8df5-e9d3d7eff3d0",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_10_ZIL_130_Feed_Truck.webp",
+      "sha256": "d869b542ce7caeff62218ed81624d811c95422bdae77a4f1df1f9be85f1c8edb",
+      "target_ids": [
+        "dc345d59-03d5-4aa8-8df5-e9d3d7eff3d0",
+        "f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-10.json",
+        "sha256": "ef9e57a2d0cb5973dfa170bd8e7fd1f151be198214149c97789c255234cf376b"
+      },
+      "additional_binding_adoptions": [
+        {
+          "path": "TASK/root-additional-adoptions/f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e.json",
+          "sha256": "023bb6b3259245d6693298a17263664ace5ced8ae5582dfc2f1fefb6151a8e29"
+        }
+      ]
+    },
+    "KIM-PRO-11": {
+      "index": 11,
+      "id": "d6be8707-10dd-4b41-a8a9-d03fe7550fdc",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_11_ZIL_130_Fire_Tanker.webp",
+      "sha256": "6d8559bffb91c5597fb4a830eabbbb8cb3b1fd68b07e2ae477a8ee73bf752409",
+      "target_ids": [
+        "d6be8707-10dd-4b41-a8a9-d03fe7550fdc",
+        "735d442f-9082-465e-a696-1a6258e1f046"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-11.json",
+        "sha256": "1e0b98a8af288fa4cc79a01c43cb4159371d99ce6e082bac59aa54682fd93389"
+      },
+      "additional_binding_adoptions": [
+        {
+          "path": "TASK/root-additional-adoptions/735d442f-9082-465e-a696-1a6258e1f046.json",
+          "sha256": "63599da0eef6ce6f7737b71c834c1c74c23ed162ca0a2d7c478b397dd97ef84e"
+        }
+      ]
+    },
+    "KIM-PRO-12": {
+      "index": 12,
+      "id": "82607f3d-af68-4c50-bc2e-82810b525880",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_12_ZIL_131_AV113.webp",
+      "sha256": "6e8157a58bd9831ef6a69c24d459f18d8954f44c8245efadf6690194bb368382",
+      "target_ids": [
+        "82607f3d-af68-4c50-bc2e-82810b525880"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-12.json",
+        "sha256": "d70beee4cc9731e327107798f502f10abfb665a605d1a89e07b02416f58e7dba"
+      }
+    },
+    "KIM-PRO-13": {
+      "index": 13,
+      "id": "1f487031-db7d-484c-b6b3-de60e641b88e",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_13_ZIL_131_Skip_Loader.webp",
+      "sha256": "5ee172e4172945408cd0bfd29e298e366e8be128b2fdb1960575734061eac46d",
+      "target_ids": [
+        "1f487031-db7d-484c-b6b3-de60e641b88e"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-13.json",
+        "sha256": "2a4847d350441dcf49b06624bedcaf56db35f54be88849aee83e7fd9df6598f6"
+      }
+    },
+    "KIM-PRO-14": {
+      "index": 14,
+      "id": "fd6e39d1-1759-4776-89c5-c9b370784c26",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_14_ZIL_133_Canvas.webp",
+      "sha256": "a2c7b32aa7bd76f7fd05fa5371dc00772cf552bcd0c4f240710720b1943302bc",
+      "target_ids": [
+        "fd6e39d1-1759-4776-89c5-c9b370784c26"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-14.json",
+        "sha256": "caed4244f3e372c4636dec4d3e7ea438db26b6d4d3f055b8e0440648d839af4b"
+      }
+    },
+    "KIM-PRO-15": {
+      "index": 15,
+      "id": "095cd29c-d3f5-4ee4-abf0-36b06776661b",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_15_ZIL_133_Mosfilm.webp",
+      "sha256": "2cf8edb2ecaa5d9fdef9c48bce4f62aae479dadcd780ace89efe28b53e6ddcf9",
+      "target_ids": [
+        "095cd29c-d3f5-4ee4-abf0-36b06776661b"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-15.json",
+        "sha256": "628a1bfb8dfb914ac11d2e39733e3eb56400ebac781ad33f644404a57097a1bd"
+      }
+    },
+    "KIM-PRO-16": {
+      "index": 16,
+      "id": "b6cbd9e7-ae15-4219-b4c3-2ff73241ed33",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_16_ZIL_157_RM43.webp",
+      "sha256": "d1ec3cdb446ff8db65b7f6b073abcd898eb6e97083dae9741881d9dd0b8c8da1",
+      "target_ids": [
+        "b6cbd9e7-ae15-4219-b4c3-2ff73241ed33"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-16.json",
+        "sha256": "9f82bca78ec5d5d4440f8743e44301c7a0c38df81f0809bb07cd00c2e89ad57d"
+      }
+    },
+    "KIM-PRO-17": {
+      "index": 17,
+      "id": "0d44a8f8-7aa1-43c3-ae18-5f9d7f4488ca",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_17_ZIL_157_VK23.webp",
+      "sha256": "65ef486e4c1796f601c21a06c95d7b735524c4d9eab53b4575e9e4b7195ab9c4",
+      "target_ids": [
+        "0d44a8f8-7aa1-43c3-ae18-5f9d7f4488ca"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-17.json",
+        "sha256": "4418719ccf251bf7fc1efdd550422f80db4284a8fb3ff76b78e36ff45593619d"
+      }
+    },
+    "KIM-PRO-18": {
+      "index": 18,
+      "id": "d1d7af43-747d-476f-8bfa-790c0f953726",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_18_ZIL_157_Snowblower.webp",
+      "sha256": "dde3eb740cca11880d641e1daecc1429737ae769ddff2f2675d6f8e474bdbca4",
+      "target_ids": [
+        "d1d7af43-747d-476f-8bfa-790c0f953726"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-18.json",
+        "sha256": "a5de867a88a05d20064f88dbf0263023c9105f0dbdfe28d767a52ce11d0abc3c"
+      }
+    },
+    "KIM-PRO-19": {
+      "index": 19,
+      "id": "f75ff50a-5aa3-44c4-aa2d-f9d86ccddab2",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_19_ZIL_4331_AC4_40.webp",
+      "sha256": "0ad7f42b9c004df7c39c671623502eb072a5143a3443f634f2ea15ad093f8452",
+      "target_ids": [
+        "f75ff50a-5aa3-44c4-aa2d-f9d86ccddab2"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-19.json",
+        "sha256": "f1c69b10273a309ab1ae6a4e5819fa8841754463f9fb44980bcfb46af54dadea"
+      }
+    },
+    "KIM-PRO-20": {
+      "index": 20,
+      "id": "b7f4c7c5-2203-45be-9d6c-54e289f08961",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_20_ZIL_4333_Fire_Engine.webp",
+      "sha256": "0116c7d531c27246727d7bfb88fcc5524fbcb19458993f0fc228d9d9f3e354a6",
+      "target_ids": [
+        "b7f4c7c5-2203-45be-9d6c-54e289f08961"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-20.json",
+        "sha256": "e1e53264d09139a25ec92f14c4d9ae2d86933ca1d13ffda9ebf16352864c7744"
+      }
+    },
+    "KIM-PRO-21": {
+      "index": 21,
+      "id": "3fbea715-3a42-4d70-823b-3a870910d231",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_21_ZIL_4334_KUNG.webp",
+      "sha256": "6d77dc98e5407d0947b8a0fcf233d989f4b949d812697b2ae279f171785787fc",
+      "target_ids": [
+        "3fbea715-3a42-4d70-823b-3a870910d231"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-21.json",
+        "sha256": "fc0ef079a1db73da43137b045efe2805c6823cec4037966250a230ba6e69b592"
+      }
+    },
+    "KIM-PRO-22": {
+      "index": 22,
+      "id": "644688a7-aefb-495b-968b-0eac2b99b6b0",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_22_ZIL_4975_Blue_Bird.webp",
+      "sha256": "bc0b9db957c567ae9a6ba417537910a7175053fc88938630b6644659d79961a7",
+      "target_ids": [
+        "644688a7-aefb-495b-968b-0eac2b99b6b0"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-22.json",
+        "sha256": "86acfe820633bc8f6800da5b9b4547986e6b639006277e7cba7c01236418a189"
+      }
+    },
+    "KIM-PRO-23": {
+      "index": 23,
+      "id": "3000033d-e13b-4853-9b3d-7f381c5366bb",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_23_ZIS_150_TLF15.webp",
+      "sha256": "b5665ed63296368a5c89834457bfa4bc9072c1a9c70a61768594d6b19ba322ca",
+      "target_ids": [
+        "3000033d-e13b-4853-9b3d-7f381c5366bb"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-23.json",
+        "sha256": "dbdae955f513325f165c7879471bd8ef4fb7b401e16c58678ea6bf8e1e505399"
+      }
+    },
+    "KIM-PRO-24": {
+      "index": 24,
+      "id": "cbb43e26-aaee-4dfc-843a-3b2382477d43",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_24_ZIS_E134.webp",
+      "sha256": "dc6501d5f623e935c32f5b9ca469034569c7f135bf2fd73c6902eed0c1156f51",
+      "target_ids": [
+        "cbb43e26-aaee-4dfc-843a-3b2382477d43"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-24.json",
+        "sha256": "d023b3c69dfa55df9eb918d291a385374b65ac388f73f3935a191a65cc39e35a"
+      }
+    },
+    "KIM-PRO-25": {
+      "index": 25,
+      "id": "c018e5d0-3bf5-47b3-84c5-cf903c566103",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_25_K1_Tram_Crane.webp",
+      "sha256": "0d4454249139ae06fb77b93c2412a0c43353ee88e4b7e93d31e2413e84231fbc",
+      "target_ids": [
+        "c018e5d0-3bf5-47b3-84c5-cf903c566103"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-25.json",
+        "sha256": "63b2e2a670678e908f4e6037c8ea36292b14dadf4bcad85b13126811e3f93519"
+      }
+    },
+    "KIM-PRO-26": {
+      "index": 26,
+      "id": "167a2212-8b36-4ae7-be01-78ba6eb5f9b1",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_26_KAZ_Dump_Yellow.webp",
+      "sha256": "4f970ec83c4cb29e7367360dcab2381270b9f56a6b71b821f15f70183931dc21",
+      "target_ids": [
+        "167a2212-8b36-4ae7-be01-78ba6eb5f9b1"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-26.json",
+        "sha256": "fd6aff5e2032cb2378c8723fcad458a945de1f38460e30447d02a07785d695d9"
+      }
+    },
+    "KIM-PRO-27": {
+      "index": 27,
+      "id": "94201f00-be9f-434d-8e55-50cd0b87d9b6",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_27_KAZ_Dump_Green.webp",
+      "sha256": "985bd39a69f9ec4af6584fc7cf227f974c914326aa8d1c4d57a64047feb2ddaf",
+      "target_ids": [
+        "94201f00-be9f-434d-8e55-50cd0b87d9b6"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-27.json",
+        "sha256": "2ca10ac5f19db704f560bbc5263cbb3e7e93d688232a1e9d6adf32638a5980b1"
+      }
+    },
+    "KIM-PRO-28": {
+      "index": 28,
+      "id": "c9746cfb-7adf-4fdc-91cf-ff35852efe50",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_28_KamAZ_53229_KS3575.webp",
+      "sha256": "f3602c7d02ba94ae6c7b5099af4c35e35f7ced09cf88627c29805cc458f6d844",
+      "target_ids": [
+        "c9746cfb-7adf-4fdc-91cf-ff35852efe50"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-28.json",
+        "sha256": "32d289656b27b4434c2cac8d38d02e7ddd57a60ac9aa9d239bc93213b6afc6ed"
+      }
+    },
+    "KIM-PRO-31": {
+      "index": 31,
+      "id": "a631c28f-86fb-4c79-a707-3c38c1d0acdb",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_31_KrAZ_255_KS3575.webp",
+      "sha256": "fbaf7227d5f365d7c66e458eee22d5d376ee59cb29f3e150972e4fb6211dbd83",
+      "target_ids": [
+        "a631c28f-86fb-4c79-a707-3c38c1d0acdb"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-31.json",
+        "sha256": "5eda45fb8dc7a120da8f52bd046518331f17a154a1c5ecd09e8f9740b9576b3b"
+      }
+    },
+    "KIM-PRO-32": {
+      "index": 32,
+      "id": "a07d3352-1767-45fc-9f81-7331d7e2233b",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_32_KrAZ_258B1_TZ22_Vnukovo.webp",
+      "sha256": "7b9e1901ac07046243904aac322e61a4f86985719fab154220e2edb9134f1e5d",
+      "target_ids": [
+        "a07d3352-1767-45fc-9f81-7331d7e2233b"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-32.json",
+        "sha256": "450a8aa2702469c89291d215a08a16e59c22620901c583229ba5c98dd3af7556"
+      }
+    },
+    "KIM-PRO-33": {
+      "index": 33,
+      "id": "4349d769-f374-48f5-83e7-70cdf341d96f",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_33_KrAZ_6322_AMG1.webp",
+      "sha256": "5c9b1403b64868e7e320306c6c532bf4343a7886c9d7e70e9f8a94b1d01d53ca",
+      "target_ids": [
+        "4349d769-f374-48f5-83e7-70cdf341d96f"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-33.json",
+        "sha256": "1ec78c7bbf54f9cec2582c2d1d079353d227610b32cb75de0dfb6c3f4d72543e"
+      }
+    },
+    "KIM-PRO-34": {
+      "index": 34,
+      "id": "a0245d0a-aa38-4eca-914e-f05da312ea1b",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_34_LiAZ_5256.webp",
+      "sha256": "d9a5eaa3b2437ff9155c9790609c59398d8074dc1e9632703c96925439b19a50",
+      "target_ids": [
+        "a0245d0a-aa38-4eca-914e-f05da312ea1b"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-34.json",
+        "sha256": "90afafc600f399c2fa4d3f25052984a77f6b1a3c1f94322debc896080d8c8d9d"
+      }
+    },
+    "KIM-PRO-35": {
+      "index": 35,
+      "id": "c051fd5f-66c1-4485-a23c-0c4f94606eed",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_35_MAZ_200.webp",
+      "sha256": "d4b242c69cdc914fe90832ac63c6e50277891b429d8eceddd259f4616fa5db25",
+      "target_ids": [
+        "c051fd5f-66c1-4485-a23c-0c4f94606eed",
+        "a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9",
+        "ffc120ea-be6b-44b9-82d9-ac2689735af7"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-35.json",
+        "sha256": "e20f3799d2ee10b943041f2c46dabd0b740b5a59039baa08f252eb61cca0873c"
+      },
+      "additional_binding_adoptions": [
+        {
+          "path": "TASK/root-additional-adoptions/a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9.json",
+          "sha256": "eb78793eb5b2a104b4ab6110b39793e5de19c767a98a4f40626a9b346160b9d7"
+        },
+        {
+          "path": "TASK/root-additional-adoptions/ffc120ea-be6b-44b9-82d9-ac2689735af7.json",
+          "sha256": "b1c7e5dea389ebe9ffb476d6cca4665d783500908a0643ef47f5c00a45917efc"
+        }
+      ]
+    },
+    "KIM-PRO-36": {
+      "index": 36,
+      "id": "24ba5c1d-5c46-42c6-9e39-389aab2fb44d",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_36_MAZ_205_Gravel.webp",
+      "sha256": "bbd6581c24023147bc8430df337ec959e2e8b64ff128b5d79894fb0f6aac916a",
+      "target_ids": [
+        "24ba5c1d-5c46-42c6-9e39-389aab2fb44d",
+        "58c2bddf-5028-4330-919b-0fd0e4cd28c3"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-36.json",
+        "sha256": "1b4b8fb1e5523fd3e2e923f9a1eafaa64412cba6d9b890ec7e4eaaf55da94d59"
+      },
+      "additional_binding_adoptions": [
+        {
+          "path": "TASK/root-additional-adoptions/58c2bddf-5028-4330-919b-0fd0e4cd28c3.json",
+          "sha256": "e25b693958c627d4dbc7eacdfc8fbe63f1c8c46e503bb9a09fcf56c1e245ba42"
+        }
+      ]
+    },
+    "KIM-PRO-37": {
+      "index": 37,
+      "id": "7c922bd5-3be3-488c-8ff2-e7b66ec5a0de",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_37_MAZ_500_Aeroflot.webp",
+      "sha256": "14a0d4ef7ba84da96531833de0dcf0583aba9f96bf6ff21bdc418919f9345664",
+      "target_ids": [
+        "7c922bd5-3be3-488c-8ff2-e7b66ec5a0de"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-37.json",
+        "sha256": "c41e3336f53af307dae035d47066f0660c7e48dd7d04299b52657b888687f839"
+      }
+    },
+    "KIM-PRO-38": {
+      "index": 38,
+      "id": "5060aefa-0dfd-4f0a-ac15-eac1899b3400",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_38_MAZ_510.webp",
+      "sha256": "09bc5af831e2b5b159b8445830a9648f9ecaa745e4ee47906a9192a8e0e4ce73",
+      "target_ids": [
+        "5060aefa-0dfd-4f0a-ac15-eac1899b3400"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-38.json",
+        "sha256": "7003f101d9c7622cc9721ceca953097a6f174db925779da4fe572a36e5b66d77"
+      }
+    },
+    "KIM-PRO-40": {
+      "index": 40,
+      "id": "824802fb-cfa5-43e0-a28b-1c03c1b92cfe",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_40_Moskvich_401_422.webp",
+      "sha256": "6c556e71472fb4be5178ca6cbe4e193044bb60cdc6c9538c5f3c889a785898dc",
+      "target_ids": [
+        "824802fb-cfa5-43e0-a28b-1c03c1b92cfe"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-40.json",
+        "sha256": "a79ccfe3535ed7f660f3443f56486613a22af1033ce0ea4382cc033dfa1ef53a"
+      }
+    },
+    "KIM-PRO-41": {
+      "index": 41,
+      "id": "c53a5178-5be4-4b97-b6f5-9eb082d5c42c",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_41_Moskvich_423.webp",
+      "sha256": "2b06274525eae20f0406c4dbb5705ae81ad4b10bd92fd8635ce3dfcf9d6cf0f4",
+      "target_ids": [
+        "c53a5178-5be4-4b97-b6f5-9eb082d5c42c"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-41.json",
+        "sha256": "18d141c3709ccc1042c356d3916753df078815cf93615736aba62961ecaf2b45"
+      }
+    },
+    "KIM-PRO-42": {
+      "index": 42,
+      "id": "846f56f8-fc1a-4f7b-ba0b-ea9733ef8f98",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_42_NAMI_012.webp",
+      "sha256": "b775445823307a10c20d85c73c98de1854b6ab1cb2fb2f065773e8f498d0811c",
+      "target_ids": [
+        "846f56f8-fc1a-4f7b-ba0b-ea9733ef8f98",
+        "55f7d689-927e-4337-9d0f-64aef0425791"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-42.json",
+        "sha256": "5c239f93098e81b4da79478b61293017791747251c23d7da0a213b9298fec74e"
+      },
+      "additional_binding_adoptions": [
+        {
+          "path": "TASK/root-additional-adoptions/55f7d689-927e-4337-9d0f-64aef0425791.json",
+          "sha256": "598687df7e9efc5fea85b9fe94f59bb8c44dccf58961529f9149ae7583cd01cc"
+        }
+      ]
+    },
+    "KIM-PRO-43": {
+      "index": 43,
+      "id": "ffaad971-b488-473e-a47f-47605813718b",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_43_SMZ_S1L.webp",
+      "sha256": "96e11835966c201345cc9dec2aa020435f556d5aaa14b501d80fe195734b0452",
+      "target_ids": [
+        "ffaad971-b488-473e-a47f-47605813718b"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-43.json",
+        "sha256": "4058372657adb60d02dbb05257be12f22911951ffb6b2ea89d0b83f146aaa91f"
+      }
+    },
+    "KIM-PRO-44": {
+      "index": 44,
+      "id": "537b50e3-aa4a-4b6e-a68a-de82250ec1ad",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_44_TZ22_Trailer.webp",
+      "sha256": "18dabd3e7d0a90db949c50a872c4313004a69eac986abd05bf5eb6a3d20da7e5",
+      "target_ids": [
+        "537b50e3-aa4a-4b6e-a68a-de82250ec1ad"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-44.json",
+        "sha256": "5714bce285e646cb166113f386b9cf6a9835aca281a102d454d6bf847d422883"
+      }
+    },
+    "KIM-PRO-45": {
+      "index": 45,
+      "id": "66499d91-7903-4bff-9516-5d8c9d3177db",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_45_Ural_55571_Diagnostics.webp",
+      "sha256": "9821a8350476242eb9df57bd7342c045fd49d64a84d65c7ddf5927ceca662c47",
+      "target_ids": [
+        "66499d91-7903-4bff-9516-5d8c9d3177db"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-45.json",
+        "sha256": "4dcc5e603fe6f0314600b95b1701de705f2d7e9f0447abec6d287451f3e2ced8"
+      }
+    },
+    "KIM-PRO-46": {
+      "index": 46,
+      "id": "2acb1b96-b53d-482e-8f56-a2b4f3efaddc",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_46_YaAZ_210_PRM33.webp",
+      "sha256": "70210359d76d4d4fa4411f1b6928a890cc8bb845c8142867e06c39c32f5784e8",
+      "target_ids": [
+        "2acb1b96-b53d-482e-8f56-a2b4f3efaddc"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-46.json",
+        "sha256": "df5744a0d4cd7bffee4d43498e775a83adb0989c7572417eb02b3be340768b8c"
+      }
+    },
+    "KIM-PRO-47": {
+      "index": 47,
+      "id": "43f1b4d5-70ab-4958-bacf-32c3ad23639d",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_47_YaAZ_222.webp",
+      "sha256": "a0284f9a797b2725a1a2387e160a6cd0de65c748aac8f5658492dd3107621eee",
+      "target_ids": [
+        "43f1b4d5-70ab-4958-bacf-32c3ad23639d"
+      ],
+      "ROOT_adoption": {
+        "path": "TASK/root-adoptions/KIM-PRO-47.json",
+        "sha256": "3f638539295d41dd4df1408c5db6f5f6a74eaf93dea7dccfbafae608835c16a5"
+      }
+    }
+  },
+  "media": {
+    "ee25a71f-938e-4836-b99c-d82382178db5": {
+      "item_id": "ee25a71f-938e-4836-b99c-d82382178db5",
+      "media_id": "243edd11-3ee8-5af1-8cfc-eb0a940b80f8",
+      "original_sha256": "fe3eb02b6c02f3a9e8f3b3fbc66318f2950fa36e957b5a8214f7e9fcafc145d4",
+      "selection_fingerprint": "f6b6aa9b56f7bcf99ddfeb09125f7bcdc864943b06bf82f91a3541bdb7800d97",
+      "publication_fingerprint": "c7b6105fe2fda79cc77e7e12273003384436a3959bba16d461ad1a8561463f74",
+      "asset_group_id": "KIM-PRO-01",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-first10-actual.json",
+        "sha256": "2174b63cba181db8339be57d14fcf40a0127c6b1a3e41e0110930068dbd2108d"
+      }
+    },
+    "62a42619-8433-4b5d-a12b-0ae5b710a71c": {
+      "item_id": "62a42619-8433-4b5d-a12b-0ae5b710a71c",
+      "media_id": "922bffce-9066-5826-8769-63d2209de82b",
+      "original_sha256": "ce862b76eef8a48389c955bb61524765644796d5e667ba8fa3aa128a2397e1a9",
+      "selection_fingerprint": "d3d4f6ba6242c74348bc720dffce1466591a0263d2a215a7021827ce5a8a7938",
+      "publication_fingerprint": "0b9e0f393103c25fa932b958d1a07a902922b6c04b64b1d50a45869f8a506286",
+      "asset_group_id": "KIM-PRO-02",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-first10-actual.json",
+        "sha256": "2174b63cba181db8339be57d14fcf40a0127c6b1a3e41e0110930068dbd2108d"
+      }
+    },
+    "0f0486d6-3d75-4d9f-a983-b3620a5351b4": {
+      "item_id": "0f0486d6-3d75-4d9f-a983-b3620a5351b4",
+      "media_id": "ba5deaa3-44c3-50fb-a7ac-b9e215f0aaec",
+      "original_sha256": "1c8b67ef6f7112dc48dd67a7809ba5c6a8afb62d4ce375350e72d944810426ea",
+      "selection_fingerprint": "e2d79674a599247f440955fba0abd541c9a3a39ae9e794650149c6b2bfc50a0e",
+      "publication_fingerprint": "884773e26ddb6be7fa10b3b89253a92b5491c9070b85a9bb5b214c4930265219",
+      "asset_group_id": "KIM-PRO-03",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-first10-actual.json",
+        "sha256": "2174b63cba181db8339be57d14fcf40a0127c6b1a3e41e0110930068dbd2108d"
+      }
+    },
+    "c08c3e7c-6186-4aa5-9263-e585aa0deb71": {
+      "item_id": "c08c3e7c-6186-4aa5-9263-e585aa0deb71",
+      "media_id": "75f44cfc-7eda-5c89-aa6b-61134d0d2fbd",
+      "original_sha256": "a80a154ede9cc5ccddebe46c756c55722b49f16126b671cb11e9447f6b81abeb",
+      "selection_fingerprint": "2674cf86f1391257b214a1faaa5cb5713bcb82351e6fda9779a592b5f5b1ff5e",
+      "publication_fingerprint": "bd5058d1ddfccba7910e6aba2d1712e917c9a6b6cf24a8d001a38f7ec5386e1f",
+      "asset_group_id": "KIM-PRO-04",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-first10-actual.json",
+        "sha256": "2174b63cba181db8339be57d14fcf40a0127c6b1a3e41e0110930068dbd2108d"
+      }
+    },
+    "f92bc95e-4d0a-4b4b-b341-6762328f0f76": {
+      "item_id": "f92bc95e-4d0a-4b4b-b341-6762328f0f76",
+      "media_id": "7e2b534e-2747-5891-a66b-e140769f0815",
+      "original_sha256": "d7f10fbe66abe856dba2e119d6a49c0e44a0075b1e680538ff0aacf72f41e4ef",
+      "selection_fingerprint": "9490ded11e4899e3878cba66dbf25a4d32970744ed6deb3a9d9309dc83da6f03",
+      "publication_fingerprint": "1c54fad84efb362f4d10d15f536291d50d3b55fd86bb011837479174636a59a8",
+      "asset_group_id": "KIM-PRO-05",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-first10-actual.json",
+        "sha256": "2174b63cba181db8339be57d14fcf40a0127c6b1a3e41e0110930068dbd2108d"
+      }
+    },
+    "b4c419fa-d145-4236-9961-f28adabaf80b": {
+      "item_id": "b4c419fa-d145-4236-9961-f28adabaf80b",
+      "media_id": "59492a57-e564-5a26-9a69-0751b0a8b9d2",
+      "original_sha256": "77e8987da8507948cc985beaeeef46b76a4171e88b070b7d6a20c5ac402a57cb",
+      "selection_fingerprint": "3718d4c679b349003e2b5b7c745c06597a05442b89d21a35d113bd84e8e5a36c",
+      "publication_fingerprint": "d88a6692be925094c3dbcc5f571bac46d43fd8584b69d018df380a0cd4580488",
+      "asset_group_id": "KIM-PRO-06",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-first10-actual.json",
+        "sha256": "2174b63cba181db8339be57d14fcf40a0127c6b1a3e41e0110930068dbd2108d"
+      }
+    },
+    "b366f264-1de5-4a18-ad22-8ef622eb0ed0": {
+      "item_id": "b366f264-1de5-4a18-ad22-8ef622eb0ed0",
+      "media_id": "24096bd6-1c60-5fe5-b552-0108467d5ff8",
+      "original_sha256": "b6b0424177f7450ce83936268559694a14ce2c95aa51d755273665d8a68c75a6",
+      "selection_fingerprint": "54a1a807b2faaa63e46cf81898138cec9a93cb3cec03644cdb74ebe9686d5546",
+      "publication_fingerprint": "3d515a791187f54a8292f391ae086a0fe4f21631f7d52bfd97a89fd59ae98cff",
+      "asset_group_id": "KIM-PRO-07",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-first10-actual.json",
+        "sha256": "2174b63cba181db8339be57d14fcf40a0127c6b1a3e41e0110930068dbd2108d"
+      }
+    },
+    "3c2a25e8-c10d-463e-8d35-0b079cacd64e": {
+      "item_id": "3c2a25e8-c10d-463e-8d35-0b079cacd64e",
+      "media_id": "c22b3475-b0b4-5699-b9c8-27481998e504",
+      "original_sha256": "2abbedee2ff5ee62ee4a8441b934e8aa449557d1536714022143f57f8bbc98d7",
+      "selection_fingerprint": "24bc0d57714f06f8ace8582ecb495884b19051f10a2b19b4cc42d75fd7ac9cfd",
+      "publication_fingerprint": "92a1d4663ad8005e9d377eb03f4fcb5ab4bac57fd92a2853fddf84e1fcf84976",
+      "asset_group_id": "KIM-PRO-09",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-first10-actual.json",
+        "sha256": "2174b63cba181db8339be57d14fcf40a0127c6b1a3e41e0110930068dbd2108d"
+      }
+    },
+    "dc345d59-03d5-4aa8-8df5-e9d3d7eff3d0": {
+      "item_id": "dc345d59-03d5-4aa8-8df5-e9d3d7eff3d0",
+      "media_id": "7b071cdc-d2cb-5546-ba9c-2b143d21bd54",
+      "original_sha256": "d869b542ce7caeff62218ed81624d811c95422bdae77a4f1df1f9be85f1c8edb",
+      "selection_fingerprint": "61b57dd463934b7ee19569289b66e8bb194cc116ce023ebbe212a5916c0cb3c0",
+      "publication_fingerprint": "1cac75559d534f2f32ae43e5c3ed3ff9d71e4bed3fdbb4d507ae13e9a70a1859",
+      "asset_group_id": "KIM-PRO-10",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-first10-actual.json",
+        "sha256": "2174b63cba181db8339be57d14fcf40a0127c6b1a3e41e0110930068dbd2108d"
+      }
+    },
+    "d6be8707-10dd-4b41-a8a9-d03fe7550fdc": {
+      "item_id": "d6be8707-10dd-4b41-a8a9-d03fe7550fdc",
+      "media_id": "66238e42-1f8c-5531-9f43-62e0dcbf92a5",
+      "original_sha256": "6d8559bffb91c5597fb4a830eabbbb8cb3b1fd68b07e2ae477a8ee73bf752409",
+      "selection_fingerprint": "89f4be4651068cb860dc78967a6a571e8c6fcab5f69cdf84468994db2e347f43",
+      "publication_fingerprint": "46df6422badaafc071e31163f27611989593bf895390ff14409dc7b6130d652e",
+      "asset_group_id": "KIM-PRO-11",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-first10-actual.json",
+        "sha256": "2174b63cba181db8339be57d14fcf40a0127c6b1a3e41e0110930068dbd2108d"
+      }
+    },
+    "82607f3d-af68-4c50-bc2e-82810b525880": {
+      "item_id": "82607f3d-af68-4c50-bc2e-82810b525880",
+      "media_id": "6e6e8f64-fcab-52ca-8b26-5dd41f3b4a86",
+      "original_sha256": "6e8157a58bd9831ef6a69c24d459f18d8954f44c8245efadf6690194bb368382",
+      "selection_fingerprint": "89b0299f1c57176efdc8c52d50e8607b4dcdd5e6d95899c0f1bc075caae498fc",
+      "publication_fingerprint": "4e668a2ec706bad39b15573895160023211c70819d6a5c040f583a1eabfca18a",
+      "asset_group_id": "KIM-PRO-12",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-next10-actual.json",
+        "sha256": "23c7f960cce33ee63268d732a8f5117c52bd849bcb3e8940c8a373a34eeebbd9"
+      }
+    },
+    "1f487031-db7d-484c-b6b3-de60e641b88e": {
+      "item_id": "1f487031-db7d-484c-b6b3-de60e641b88e",
+      "media_id": "08d5799f-9a8e-5c9a-8645-74ebdf52270d",
+      "original_sha256": "5ee172e4172945408cd0bfd29e298e366e8be128b2fdb1960575734061eac46d",
+      "selection_fingerprint": "dbbc9b2bd195a105fe06b0b62f59b5374cf4a6a239ce6217b70f27ecfd453840",
+      "publication_fingerprint": "6cb419d52c121c84570537ca732dcfff0bca9d7951acaaaa9a74f33e7196d707",
+      "asset_group_id": "KIM-PRO-13",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-next10-actual.json",
+        "sha256": "23c7f960cce33ee63268d732a8f5117c52bd849bcb3e8940c8a373a34eeebbd9"
+      }
+    },
+    "fd6e39d1-1759-4776-89c5-c9b370784c26": {
+      "item_id": "fd6e39d1-1759-4776-89c5-c9b370784c26",
+      "media_id": "43326b92-686d-5472-9d84-50f9da98a597",
+      "original_sha256": "a2c7b32aa7bd76f7fd05fa5371dc00772cf552bcd0c4f240710720b1943302bc",
+      "selection_fingerprint": "4378f8716efbe17d49e0f57a6c157e996eb50af1231b8e668baf694670dada1a",
+      "publication_fingerprint": "cf73a5c14764f7eab1c71c6c69676754df2c92213b949a5152716ab785d419fc",
+      "asset_group_id": "KIM-PRO-14",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-next10-actual.json",
+        "sha256": "23c7f960cce33ee63268d732a8f5117c52bd849bcb3e8940c8a373a34eeebbd9"
+      }
+    },
+    "095cd29c-d3f5-4ee4-abf0-36b06776661b": {
+      "item_id": "095cd29c-d3f5-4ee4-abf0-36b06776661b",
+      "media_id": "318107fe-ab95-5126-8081-7c86b79f9573",
+      "original_sha256": "2cf8edb2ecaa5d9fdef9c48bce4f62aae479dadcd780ace89efe28b53e6ddcf9",
+      "selection_fingerprint": "dd8a2ef018acbc635ab5abd5147f38a9ea6a0d85bcab591606ee0f54190f8f1d",
+      "publication_fingerprint": "ce1691a3ed2615d7bbe34dfb6448e57e37fe8519fe353b458c113e2e7f3c2627",
+      "asset_group_id": "KIM-PRO-15",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-next10-actual.json",
+        "sha256": "23c7f960cce33ee63268d732a8f5117c52bd849bcb3e8940c8a373a34eeebbd9"
+      }
+    },
+    "b6cbd9e7-ae15-4219-b4c3-2ff73241ed33": {
+      "item_id": "b6cbd9e7-ae15-4219-b4c3-2ff73241ed33",
+      "media_id": "b4dbaef3-96e4-5705-b47a-1852c69da8a1",
+      "original_sha256": "d1ec3cdb446ff8db65b7f6b073abcd898eb6e97083dae9741881d9dd0b8c8da1",
+      "selection_fingerprint": "7e64aaeaad7f7452cfb3510d00bad85f5b17182c430e95fe09c6a107541a7b93",
+      "publication_fingerprint": "e06d3a732ee6ccf387ab70388da5a854ed3c7c06829aab8fd017959326d494fd",
+      "asset_group_id": "KIM-PRO-16",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-next10-actual.json",
+        "sha256": "23c7f960cce33ee63268d732a8f5117c52bd849bcb3e8940c8a373a34eeebbd9"
+      }
+    },
+    "0d44a8f8-7aa1-43c3-ae18-5f9d7f4488ca": {
+      "item_id": "0d44a8f8-7aa1-43c3-ae18-5f9d7f4488ca",
+      "media_id": "8dc753af-e6e1-553f-9cb1-020306c276e6",
+      "original_sha256": "65ef486e4c1796f601c21a06c95d7b735524c4d9eab53b4575e9e4b7195ab9c4",
+      "selection_fingerprint": "7664b7ef9c160708482cb7b1d01f5156053c72eac7d8b3486430e232788b0c33",
+      "publication_fingerprint": "59206f7ba4606201095206421886e0d98c3f0e06302429ed439d0e54f725a318",
+      "asset_group_id": "KIM-PRO-17",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-next10-actual.json",
+        "sha256": "23c7f960cce33ee63268d732a8f5117c52bd849bcb3e8940c8a373a34eeebbd9"
+      }
+    },
+    "d1d7af43-747d-476f-8bfa-790c0f953726": {
+      "item_id": "d1d7af43-747d-476f-8bfa-790c0f953726",
+      "media_id": "f28c6971-ead4-5e85-972e-89ddf0d5c441",
+      "original_sha256": "dde3eb740cca11880d641e1daecc1429737ae769ddff2f2675d6f8e474bdbca4",
+      "selection_fingerprint": "c657b9573a79d936f66d317aa9d759d0e4125ec93a2099f92c2d80701f7432d6",
+      "publication_fingerprint": "3963c9e5da96a3da2519f2f09b3a3088d806e3810bb54e14c0baeae61e0db334",
+      "asset_group_id": "KIM-PRO-18",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-next10-actual.json",
+        "sha256": "23c7f960cce33ee63268d732a8f5117c52bd849bcb3e8940c8a373a34eeebbd9"
+      }
+    },
+    "f75ff50a-5aa3-44c4-aa2d-f9d86ccddab2": {
+      "item_id": "f75ff50a-5aa3-44c4-aa2d-f9d86ccddab2",
+      "media_id": "8ed21195-179e-5eea-9f5b-341002295d5b",
+      "original_sha256": "0ad7f42b9c004df7c39c671623502eb072a5143a3443f634f2ea15ad093f8452",
+      "selection_fingerprint": "a89b9a9669af0c1c0633713c28ff53d9626edf609fe415982aa7e1f58af349eb",
+      "publication_fingerprint": "06cdf520536388d16ab2a27c6cdbd8bb6b146d945263ab255733f069f6e3a7a2",
+      "asset_group_id": "KIM-PRO-19",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-next10-actual.json",
+        "sha256": "23c7f960cce33ee63268d732a8f5117c52bd849bcb3e8940c8a373a34eeebbd9"
+      }
+    },
+    "b7f4c7c5-2203-45be-9d6c-54e289f08961": {
+      "item_id": "b7f4c7c5-2203-45be-9d6c-54e289f08961",
+      "media_id": "5d1543f3-8a6e-5468-a872-fabe82ff3431",
+      "original_sha256": "0116c7d531c27246727d7bfb88fcc5524fbcb19458993f0fc228d9d9f3e354a6",
+      "selection_fingerprint": "74e63835f67c74acbd89625bc1b1fecef025ad2375745e80172b3e834f5cb31b",
+      "publication_fingerprint": "9fc34b2f5f18592a2c3631921275daf45c928b82366185ba93501c23d0fe00a6",
+      "asset_group_id": "KIM-PRO-20",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-next10-actual.json",
+        "sha256": "23c7f960cce33ee63268d732a8f5117c52bd849bcb3e8940c8a373a34eeebbd9"
+      }
+    },
+    "3fbea715-3a42-4d70-823b-3a870910d231": {
+      "item_id": "3fbea715-3a42-4d70-823b-3a870910d231",
+      "media_id": "7615b17f-8999-577f-92ce-673ab9db68be",
+      "original_sha256": "6d77dc98e5407d0947b8a0fcf233d989f4b949d812697b2ae279f171785787fc",
+      "selection_fingerprint": "b467b3ce8a58a182fe1754fd893efcf9864ba421a5b79ca788a660d680b13d91",
+      "publication_fingerprint": "5487d86980fd298c5fdd22d1e7fe86478afd4a346926c3d2dae2cecdf951f3e5",
+      "asset_group_id": "KIM-PRO-21",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-next10-actual.json",
+        "sha256": "23c7f960cce33ee63268d732a8f5117c52bd849bcb3e8940c8a373a34eeebbd9"
+      }
+    },
+    "644688a7-aefb-495b-968b-0eac2b99b6b0": {
+      "item_id": "644688a7-aefb-495b-968b-0eac2b99b6b0",
+      "media_id": "a79dc904-283b-5558-9621-6b22af87b3d5",
+      "original_sha256": "bc0b9db957c567ae9a6ba417537910a7175053fc88938630b6644659d79961a7",
+      "selection_fingerprint": "1fef3a593f68674d3c1c4daa97f235148b7e4b420d9cfb4680ccd0ccc78f9127",
+      "publication_fingerprint": "49c43a9a6c0006cdcff1b104dc9d0b0755e7557a56329c0e065eef96670abfd3",
+      "asset_group_id": "KIM-PRO-22",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-third10-actual.json",
+        "sha256": "15c108b4707ba2cd61713e96aaf2f49a14510ecfbc8d0c4b76552d9357b61a61"
+      }
+    },
+    "3000033d-e13b-4853-9b3d-7f381c5366bb": {
+      "item_id": "3000033d-e13b-4853-9b3d-7f381c5366bb",
+      "media_id": "668b450d-2de6-5efa-aa27-06d2348f85cd",
+      "original_sha256": "b5665ed63296368a5c89834457bfa4bc9072c1a9c70a61768594d6b19ba322ca",
+      "selection_fingerprint": "2f6ee0d31632b440dfaf5e8b8b0f813ef51e0d0f4be09cacf9bd3b3b0b36f556",
+      "publication_fingerprint": "b9e221e9d6a3c3265da9fb8733a58a1b11a89eac945ce362c6678b8da04cf06f",
+      "asset_group_id": "KIM-PRO-23",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-third10-actual.json",
+        "sha256": "15c108b4707ba2cd61713e96aaf2f49a14510ecfbc8d0c4b76552d9357b61a61"
+      }
+    },
+    "cbb43e26-aaee-4dfc-843a-3b2382477d43": {
+      "item_id": "cbb43e26-aaee-4dfc-843a-3b2382477d43",
+      "media_id": "35924024-22f5-5c3f-b997-de8f805c478c",
+      "original_sha256": "dc6501d5f623e935c32f5b9ca469034569c7f135bf2fd73c6902eed0c1156f51",
+      "selection_fingerprint": "7afbd0f4deef01fb99ef08ecdd0a0c250d0de62a4cd6c29fdde7e489a9a30e7e",
+      "publication_fingerprint": "87b65d18dd06a3ffc22204e3325d2d49fecfdb0d2104ecc7d8c2244d8a57f69d",
+      "asset_group_id": "KIM-PRO-24",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-third10-actual.json",
+        "sha256": "15c108b4707ba2cd61713e96aaf2f49a14510ecfbc8d0c4b76552d9357b61a61"
+      }
+    },
+    "c018e5d0-3bf5-47b3-84c5-cf903c566103": {
+      "item_id": "c018e5d0-3bf5-47b3-84c5-cf903c566103",
+      "media_id": "1b0f213d-034b-5eea-abfe-27230d4c3312",
+      "original_sha256": "0d4454249139ae06fb77b93c2412a0c43353ee88e4b7e93d31e2413e84231fbc",
+      "selection_fingerprint": "9ea36c431d0956c0d6bd90a9c5695d1e3dff8eb4af60954af45e994da443b8b0",
+      "publication_fingerprint": "5f69686bdc49efca028e09356c861af2578a842228977ee8aa8aedc09ebd3ba0",
+      "asset_group_id": "KIM-PRO-25",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-third10-actual.json",
+        "sha256": "15c108b4707ba2cd61713e96aaf2f49a14510ecfbc8d0c4b76552d9357b61a61"
+      }
+    },
+    "167a2212-8b36-4ae7-be01-78ba6eb5f9b1": {
+      "item_id": "167a2212-8b36-4ae7-be01-78ba6eb5f9b1",
+      "media_id": "0121c337-0bc4-54ad-959b-f60e63c028ed",
+      "original_sha256": "4f970ec83c4cb29e7367360dcab2381270b9f56a6b71b821f15f70183931dc21",
+      "selection_fingerprint": "f529b9653ccff007e19dddf2870583d4fa81ad8a462796b825edb25361454026",
+      "publication_fingerprint": "ad3012ac13a008e80449b5c815ea786ee4c59a1740b565baf5293d0da076b380",
+      "asset_group_id": "KIM-PRO-26",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-third10-actual.json",
+        "sha256": "15c108b4707ba2cd61713e96aaf2f49a14510ecfbc8d0c4b76552d9357b61a61"
+      }
+    },
+    "94201f00-be9f-434d-8e55-50cd0b87d9b6": {
+      "item_id": "94201f00-be9f-434d-8e55-50cd0b87d9b6",
+      "media_id": "1cc8d4d4-958f-5bf5-af3c-9e1e24604019",
+      "original_sha256": "985bd39a69f9ec4af6584fc7cf227f974c914326aa8d1c4d57a64047feb2ddaf",
+      "selection_fingerprint": "e044dd59a7c0ff019e4cdbfcaed6c28c772659c12a6c0da4c887ef2d6780ee6f",
+      "publication_fingerprint": "7bb78c5d9e15ae60737a3f0c22e4f630e8f6f2fc1b1066b9954910d9e9327905",
+      "asset_group_id": "KIM-PRO-27",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-third10-actual.json",
+        "sha256": "15c108b4707ba2cd61713e96aaf2f49a14510ecfbc8d0c4b76552d9357b61a61"
+      }
+    },
+    "c9746cfb-7adf-4fdc-91cf-ff35852efe50": {
+      "item_id": "c9746cfb-7adf-4fdc-91cf-ff35852efe50",
+      "media_id": "177ad31e-776f-56bf-aede-8d1e015e99ac",
+      "original_sha256": "f3602c7d02ba94ae6c7b5099af4c35e35f7ced09cf88627c29805cc458f6d844",
+      "selection_fingerprint": "95fa66666a7e4fdb85d8fe33e12acfbef9343058447ff9bea7dd8fae4c31bca2",
+      "publication_fingerprint": "ab8606d2060b6bd0e324f2f53a25c1f5762dab190dd33a8f755f7967f78201b9",
+      "asset_group_id": "KIM-PRO-28",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-third10-actual.json",
+        "sha256": "15c108b4707ba2cd61713e96aaf2f49a14510ecfbc8d0c4b76552d9357b61a61"
+      }
+    },
+    "a631c28f-86fb-4c79-a707-3c38c1d0acdb": {
+      "item_id": "a631c28f-86fb-4c79-a707-3c38c1d0acdb",
+      "media_id": "bd6e5deb-342e-5a19-9216-91e6af90e264",
+      "original_sha256": "fbaf7227d5f365d7c66e458eee22d5d376ee59cb29f3e150972e4fb6211dbd83",
+      "selection_fingerprint": "1f1e3a4a002b9781ec37ab3409c94aa25b1525b83b1a7d0d49f912ff2bf617d0",
+      "publication_fingerprint": "a84c0eb4a1741585fcbbe697c488c7abc78f806b9fe886fba3cb4e567617a6ca",
+      "asset_group_id": "KIM-PRO-31",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-third10-actual.json",
+        "sha256": "15c108b4707ba2cd61713e96aaf2f49a14510ecfbc8d0c4b76552d9357b61a61"
+      }
+    },
+    "a07d3352-1767-45fc-9f81-7331d7e2233b": {
+      "item_id": "a07d3352-1767-45fc-9f81-7331d7e2233b",
+      "media_id": "69fd474e-181c-57b2-a523-6129c172026c",
+      "original_sha256": "7b9e1901ac07046243904aac322e61a4f86985719fab154220e2edb9134f1e5d",
+      "selection_fingerprint": "63b2760c5663735cec59deff4309a5ea1f1d99240a85d85c1712764f9550f585",
+      "publication_fingerprint": "46fc0931e40a9875ff46d931586f8709e8d1625305d026d913d386b9bb94671e",
+      "asset_group_id": "KIM-PRO-32",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-third10-actual.json",
+        "sha256": "15c108b4707ba2cd61713e96aaf2f49a14510ecfbc8d0c4b76552d9357b61a61"
+      }
+    },
+    "4349d769-f374-48f5-83e7-70cdf341d96f": {
+      "item_id": "4349d769-f374-48f5-83e7-70cdf341d96f",
+      "media_id": "7aa80157-92e1-5c1c-8514-ebecc33f97a9",
+      "original_sha256": "5c9b1403b64868e7e320306c6c532bf4343a7886c9d7e70e9f8a94b1d01d53ca",
+      "selection_fingerprint": "7f2248e8a262ea98122130912e424c3b60cc71b03a79d125a98bbbbf4912b50b",
+      "publication_fingerprint": "803c6ace0acf3cac9535527b389b2bdf0b871fed9441c06fd2e5e5a88382fa80",
+      "asset_group_id": "KIM-PRO-33",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-third10-actual.json",
+        "sha256": "15c108b4707ba2cd61713e96aaf2f49a14510ecfbc8d0c4b76552d9357b61a61"
+      }
+    },
+    "a0245d0a-aa38-4eca-914e-f05da312ea1b": {
+      "item_id": "a0245d0a-aa38-4eca-914e-f05da312ea1b",
+      "media_id": "24a78810-7514-5e8e-adaf-e34f0fafc156",
+      "original_sha256": "d9a5eaa3b2437ff9155c9790609c59398d8074dc1e9632703c96925439b19a50",
+      "selection_fingerprint": "7981343166fd7065ab4101b32e942146f6b896940da40e2837427ae99cf86200",
+      "publication_fingerprint": "5fd71acdc96803467e4a6f42f21427d8d3e96dbabc20ad00c1a5b4ea93992ea5",
+      "asset_group_id": "KIM-PRO-34",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-fourth10-actual.json",
+        "sha256": "c01af735d94ef76db9efad88678739ce34e0b219c830a3504518450cae45d815"
+      }
+    },
+    "c051fd5f-66c1-4485-a23c-0c4f94606eed": {
+      "item_id": "c051fd5f-66c1-4485-a23c-0c4f94606eed",
+      "media_id": "4ed58981-8826-5b85-8d04-2230d457051e",
+      "original_sha256": "d4b242c69cdc914fe90832ac63c6e50277891b429d8eceddd259f4616fa5db25",
+      "selection_fingerprint": "2eec060441e5e0562cc36a9c66e8ac54a37c1ea4bad9bfa2d448984859cd4061",
+      "publication_fingerprint": "e18123281ec0352aa5e9bc363157d5c4cd5c7775dc12546471f254ceeeb1265a",
+      "asset_group_id": "KIM-PRO-35",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-fourth10-actual.json",
+        "sha256": "c01af735d94ef76db9efad88678739ce34e0b219c830a3504518450cae45d815"
+      }
+    },
+    "24ba5c1d-5c46-42c6-9e39-389aab2fb44d": {
+      "item_id": "24ba5c1d-5c46-42c6-9e39-389aab2fb44d",
+      "media_id": "c6e83ed2-71f8-53fb-9151-8daa1044fba2",
+      "original_sha256": "bbd6581c24023147bc8430df337ec959e2e8b64ff128b5d79894fb0f6aac916a",
+      "selection_fingerprint": "c2bcb79eb58ba1a1472048e390490fee74d0d5725873d9e28db1a62816fe65a5",
+      "publication_fingerprint": "85ce676cc9b6f453518b357d9d186d2fa22ef6908abc45b0a9b5e60bd19957c1",
+      "asset_group_id": "KIM-PRO-36",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-fourth10-actual.json",
+        "sha256": "c01af735d94ef76db9efad88678739ce34e0b219c830a3504518450cae45d815"
+      }
+    },
+    "7c922bd5-3be3-488c-8ff2-e7b66ec5a0de": {
+      "item_id": "7c922bd5-3be3-488c-8ff2-e7b66ec5a0de",
+      "media_id": "49536d42-5de3-5254-8e15-c803e98e3576",
+      "original_sha256": "14a0d4ef7ba84da96531833de0dcf0583aba9f96bf6ff21bdc418919f9345664",
+      "selection_fingerprint": "d2c209609844482e1161952fb6cc10916044bc99b53f83029f68ccca5f415882",
+      "publication_fingerprint": "c2b1f492c57003cafff65b1bc8d7c35d1e99ecf04a6be422198d6d9fbb8415a5",
+      "asset_group_id": "KIM-PRO-37",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-fourth10-actual.json",
+        "sha256": "c01af735d94ef76db9efad88678739ce34e0b219c830a3504518450cae45d815"
+      }
+    },
+    "5060aefa-0dfd-4f0a-ac15-eac1899b3400": {
+      "item_id": "5060aefa-0dfd-4f0a-ac15-eac1899b3400",
+      "media_id": "5bf698a9-444b-52cd-ac40-38092070ab47",
+      "original_sha256": "09bc5af831e2b5b159b8445830a9648f9ecaa745e4ee47906a9192a8e0e4ce73",
+      "selection_fingerprint": "d8bf03a8373e40a2bc5d24c58113a464ba383501737a659a6eb3f7fb5d3dce28",
+      "publication_fingerprint": "eb570977ba583820d1ce8c68d2c558cbb00e00a5ac9cf7c90dc4018fae7b5b49",
+      "asset_group_id": "KIM-PRO-38",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-fourth10-actual.json",
+        "sha256": "c01af735d94ef76db9efad88678739ce34e0b219c830a3504518450cae45d815"
+      }
+    },
+    "824802fb-cfa5-43e0-a28b-1c03c1b92cfe": {
+      "item_id": "824802fb-cfa5-43e0-a28b-1c03c1b92cfe",
+      "media_id": "42e99175-4f5d-5ec7-b14f-5a4cf20f3d83",
+      "original_sha256": "6c556e71472fb4be5178ca6cbe4e193044bb60cdc6c9538c5f3c889a785898dc",
+      "selection_fingerprint": "71489a0a80eb918c415f991e705840f8baab0fe07eaad92326161df9dc93e74b",
+      "publication_fingerprint": "7498fc7f0cdf821216924bd2c54f537e65b9aac89088730d5b906a8d34588fbf",
+      "asset_group_id": "KIM-PRO-40",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-fourth10-actual.json",
+        "sha256": "c01af735d94ef76db9efad88678739ce34e0b219c830a3504518450cae45d815"
+      }
+    },
+    "c53a5178-5be4-4b97-b6f5-9eb082d5c42c": {
+      "item_id": "c53a5178-5be4-4b97-b6f5-9eb082d5c42c",
+      "media_id": "945ab59a-d0af-514b-a066-fd97e97894d4",
+      "original_sha256": "2b06274525eae20f0406c4dbb5705ae81ad4b10bd92fd8635ce3dfcf9d6cf0f4",
+      "selection_fingerprint": "2d6c4f61c08c1bc7b6862e99b625e6da0cfd42135a5945630bc7edefd24811c3",
+      "publication_fingerprint": "6af4147dee5289ee96a996da8d4ce5be8a66334de2db1a71fc16a9d5b09aec81",
+      "asset_group_id": "KIM-PRO-41",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-fourth10-actual.json",
+        "sha256": "c01af735d94ef76db9efad88678739ce34e0b219c830a3504518450cae45d815"
+      }
+    },
+    "846f56f8-fc1a-4f7b-ba0b-ea9733ef8f98": {
+      "item_id": "846f56f8-fc1a-4f7b-ba0b-ea9733ef8f98",
+      "media_id": "70862f7b-c0b3-5d9a-b696-7a937d7be09f",
+      "original_sha256": "b775445823307a10c20d85c73c98de1854b6ab1cb2fb2f065773e8f498d0811c",
+      "selection_fingerprint": "688e095ab2dbfc2dce9f4bdead631b51dcaf39204b10311a0a38527627005f95",
+      "publication_fingerprint": "9772a24d9fc3fa37ac1043b47f69686be9bb150bfcdbd076b0371faf3a319d24",
+      "asset_group_id": "KIM-PRO-42",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-fourth10-actual.json",
+        "sha256": "c01af735d94ef76db9efad88678739ce34e0b219c830a3504518450cae45d815"
+      }
+    },
+    "ffaad971-b488-473e-a47f-47605813718b": {
+      "item_id": "ffaad971-b488-473e-a47f-47605813718b",
+      "media_id": "106e2445-a613-5835-bc7c-831b818e58bc",
+      "original_sha256": "96e11835966c201345cc9dec2aa020435f556d5aaa14b501d80fe195734b0452",
+      "selection_fingerprint": "3906ea2ec6eb51666afe142afdb715153bd9363b52ef660b85dbc93146617932",
+      "publication_fingerprint": "0a747e531801affee199c848c4d1c993e213fb21ed0aa454420da6bd2f0be861",
+      "asset_group_id": "KIM-PRO-43",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-fourth10-actual.json",
+        "sha256": "c01af735d94ef76db9efad88678739ce34e0b219c830a3504518450cae45d815"
+      }
+    },
+    "537b50e3-aa4a-4b6e-a68a-de82250ec1ad": {
+      "item_id": "537b50e3-aa4a-4b6e-a68a-de82250ec1ad",
+      "media_id": "fea203d4-d447-5581-a21a-503eb69cb33a",
+      "original_sha256": "18dabd3e7d0a90db949c50a872c4313004a69eac986abd05bf5eb6a3d20da7e5",
+      "selection_fingerprint": "22b3101425b32cffa8d2de3d7a20d134c3bb7ef76fe98c4e85e8b11d3f5e7670",
+      "publication_fingerprint": "dc0ed187389e77755ff060b61978b5e003e36e63e2953a0afead287c3911a1ac",
+      "asset_group_id": "KIM-PRO-44",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-fourth10-actual.json",
+        "sha256": "c01af735d94ef76db9efad88678739ce34e0b219c830a3504518450cae45d815"
+      }
+    },
+    "66499d91-7903-4bff-9516-5d8c9d3177db": {
+      "item_id": "66499d91-7903-4bff-9516-5d8c9d3177db",
+      "media_id": "03d21886-8e92-52a6-9356-edec3796dcbc",
+      "original_sha256": "9821a8350476242eb9df57bd7342c045fd49d64a84d65c7ddf5927ceca662c47",
+      "selection_fingerprint": "403ae93cd5485a4c9ed8b7c2c1716baeac5db863b46cd3b107019628a2aa8eb3",
+      "publication_fingerprint": "7bdbaec22975307bf70de636af5d94a2cd2fb4bcb0d9964a0277489105f33c02",
+      "asset_group_id": "KIM-PRO-45",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-final9-actual.json",
+        "sha256": "5b70defa5ae25cb384a1d73198a83de6f8e2e9c2a6390b1261227c814e44c735"
+      }
+    },
+    "2acb1b96-b53d-482e-8f56-a2b4f3efaddc": {
+      "item_id": "2acb1b96-b53d-482e-8f56-a2b4f3efaddc",
+      "media_id": "e1ce320a-aecb-58af-8716-7c009f59faba",
+      "original_sha256": "70210359d76d4d4fa4411f1b6928a890cc8bb845c8142867e06c39c32f5784e8",
+      "selection_fingerprint": "74c426af656830156abaa2359ace462879d56068a4dc66d3829c3b0e1048ccd0",
+      "publication_fingerprint": "eba396ae019162fc6b95ad250ea5a1d3a38be20a227bc661329fa06814f52447",
+      "asset_group_id": "KIM-PRO-46",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-final9-actual.json",
+        "sha256": "5b70defa5ae25cb384a1d73198a83de6f8e2e9c2a6390b1261227c814e44c735"
+      }
+    },
+    "43f1b4d5-70ab-4958-bacf-32c3ad23639d": {
+      "item_id": "43f1b4d5-70ab-4958-bacf-32c3ad23639d",
+      "media_id": "1e75047b-70bd-59ad-aa86-b20ab25ecf6b",
+      "original_sha256": "a0284f9a797b2725a1a2387e160a6cd0de65c748aac8f5658492dd3107621eee",
+      "selection_fingerprint": "2d35d4658c2cb69241e2ccb641578c014cc4ddef638726432993ddb613e1f38e",
+      "publication_fingerprint": "6694d40b781bf2efc76725f5f0f0cec2bb17b57f6928f45aecdbb2dba5ff38f3",
+      "asset_group_id": "KIM-PRO-47",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-final9-actual.json",
+        "sha256": "5b70defa5ae25cb384a1d73198a83de6f8e2e9c2a6390b1261227c814e44c735"
+      }
+    },
+    "735d442f-9082-465e-a696-1a6258e1f046": {
+      "item_id": "735d442f-9082-465e-a696-1a6258e1f046",
+      "media_id": "66383143-e2d4-5bb7-99df-c9201e310922",
+      "original_sha256": "6d8559bffb91c5597fb4a830eabbbb8cb3b1fd68b07e2ae477a8ee73bf752409",
+      "selection_fingerprint": "4899511f277669f557aeec3e149d4b0132f4811d4a94a9ce58680cde0c2a368a",
+      "publication_fingerprint": "d41f88599a521b03e0c9da101f70b8566fad4893c8302074cbbb1d17dfd67969",
+      "asset_group_id": "KIM-PRO-11",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-final9-actual.json",
+        "sha256": "5b70defa5ae25cb384a1d73198a83de6f8e2e9c2a6390b1261227c814e44c735"
+      }
+    },
+    "a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9": {
+      "item_id": "a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9",
+      "media_id": "4a4c4914-8504-5723-a931-c8b7992a9f08",
+      "original_sha256": "d4b242c69cdc914fe90832ac63c6e50277891b429d8eceddd259f4616fa5db25",
+      "selection_fingerprint": "77a7f406004dd0af015ecd04b372efc0bde2225347756adacd3ca9132b6f3c36",
+      "publication_fingerprint": "a7226d6bddefe78581e7066d614ca4f4749a213ea6d1d9790afa967e68096108",
+      "asset_group_id": "KIM-PRO-35",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-final9-actual.json",
+        "sha256": "5b70defa5ae25cb384a1d73198a83de6f8e2e9c2a6390b1261227c814e44c735"
+      }
+    },
+    "ffc120ea-be6b-44b9-82d9-ac2689735af7": {
+      "item_id": "ffc120ea-be6b-44b9-82d9-ac2689735af7",
+      "media_id": "55350465-cea2-50b5-b04a-1569154c7813",
+      "original_sha256": "d4b242c69cdc914fe90832ac63c6e50277891b429d8eceddd259f4616fa5db25",
+      "selection_fingerprint": "1083ae79e36d9f91f5d2d945cb1cc5fe9436581f52d6aaa42da4263820f9514f",
+      "publication_fingerprint": "1315d562e3a57ac6734ca33ec1df804a2ec9cda1aae2a37758ee25691102357e",
+      "asset_group_id": "KIM-PRO-35",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-final9-actual.json",
+        "sha256": "5b70defa5ae25cb384a1d73198a83de6f8e2e9c2a6390b1261227c814e44c735"
+      }
+    },
+    "58c2bddf-5028-4330-919b-0fd0e4cd28c3": {
+      "item_id": "58c2bddf-5028-4330-919b-0fd0e4cd28c3",
+      "media_id": "3cbeee37-0279-59d7-a3bc-581fd783abbb",
+      "original_sha256": "bbd6581c24023147bc8430df337ec959e2e8b64ff128b5d79894fb0f6aac916a",
+      "selection_fingerprint": "aef227329d56d2ae2f2257325cd7971bbfb5495b576e5db8f9fbe8c30d84dea6",
+      "publication_fingerprint": "5313135e01dd94d172e3801e0a5c758965d01213f4ed6c0e7f213aba4d321fa2",
+      "asset_group_id": "KIM-PRO-36",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-final9-actual.json",
+        "sha256": "5b70defa5ae25cb384a1d73198a83de6f8e2e9c2a6390b1261227c814e44c735"
+      }
+    },
+    "55f7d689-927e-4337-9d0f-64aef0425791": {
+      "item_id": "55f7d689-927e-4337-9d0f-64aef0425791",
+      "media_id": "c3afd7cb-26ac-51ac-bc79-d1d0f40eb6e4",
+      "original_sha256": "b775445823307a10c20d85c73c98de1854b6ab1cb2fb2f065773e8f498d0811c",
+      "selection_fingerprint": "c10c62ef785bffae2f7c1de3e557e28aa126225edc2f77d71dece9489c9930c2",
+      "publication_fingerprint": "92876697572463d38ba221b3c585d879849f246230f2b9de618499ce70ff54cd",
+      "asset_group_id": "KIM-PRO-42",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-final9-actual.json",
+        "sha256": "5b70defa5ae25cb384a1d73198a83de6f8e2e9c2a6390b1261227c814e44c735"
+      }
+    },
+    "f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e": {
+      "item_id": "f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e",
+      "media_id": "bf40ae5e-3578-5af7-a92f-6179200094db",
+      "original_sha256": "d869b542ce7caeff62218ed81624d811c95422bdae77a4f1df1f9be85f1c8edb",
+      "selection_fingerprint": "51ad6f5f53a9c8c55d79f59a5449d5fa996a5535de36700f66c809d85a4edab2",
+      "publication_fingerprint": "60e90bf82dec3c47d4e1599ba46181ba3d59b3106495f2e0a34a1f1861b40ce2",
+      "asset_group_id": "KIM-PRO-10",
+      "terminal_receipt": {
+        "path": "TASK/owner-ui-final9-actual.json",
+        "sha256": "5b70defa5ae25cb384a1d73198a83de6f8e2e9c2a6390b1261227c814e44c735"
+      }
+    }
+  },
+  "hold_ids": [
+    "33909137-b152-4c23-95b6-8d7c0426f215"
+  ],
+  "card_metadata_edits": 0,
+  "new_card_creations": 0,
+  "deletions": 0,
+  "deployments": 0,
+  "current_generation_calls": 0,
+  "additional_before_details": [
+    {
+      "path": "TASK/extra-before/735d442f-9082-465e-a696-1a6258e1f046.json",
+      "sha256": "b66e29d3e0a0c1682c08aa1d9ea532f044e66018501a27142b4265f4cfe67cc9"
+    },
+    {
+      "path": "TASK/extra-before/a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9.json",
+      "sha256": "19c6bf9b494066c1d0b79727ada98364772627cef56a7d126ce9d86044c922e4"
+    },
+    {
+      "path": "TASK/extra-before/ffc120ea-be6b-44b9-82d9-ac2689735af7.json",
+      "sha256": "06a56db1108323e3f167645ed255b1d737e06482569c4eb682d4a2704e099b57"
+    },
+    {
+      "path": "TASK/extra-before/58c2bddf-5028-4330-919b-0fd0e4cd28c3.json",
+      "sha256": "5c348d2afd61cdc031748adf9e3d4db6ebbe0c58e3a8c8769fd657a2b937abbd"
+    },
+    {
+      "path": "TASK/extra-before/55f7d689-927e-4337-9d0f-64aef0425791.json",
+      "sha256": "d1563096aaabbce304d56a96bdbab4785eb36d41bd8d35e8e9013ebff2a36f32"
+    },
+    {
+      "path": "TASK/extra-before/f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e.json",
+      "sha256": "007cd9b9f2a6be58cd30ff3d2a7ef46aee5002b01fc3d4319f6240eee4c91e43"
+    }
+  ],
+  "verification_contract": {
+    "expected_assets": 43,
+    "expected_media_targets": 49,
+    "expected_missing_ids": [
+      "33909137-b152-4c23-95b6-8d7c0426f215"
+    ],
+    "additional_target_ids": [
+      "735d442f-9082-465e-a696-1a6258e1f046",
+      "a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9",
+      "ffc120ea-be6b-44b9-82d9-ac2689735af7",
+      "58c2bddf-5028-4330-919b-0fd0e4cd28c3",
+      "55f7d689-927e-4337-9d0f-64aef0425791",
+      "f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e"
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+# Preserve the supplied text bytes and original line endings.
+* -text
+catalogue_manifest.csv whitespace=cr-at-eol

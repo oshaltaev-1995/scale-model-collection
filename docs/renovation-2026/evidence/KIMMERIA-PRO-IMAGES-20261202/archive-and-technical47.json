@@ -1,0 +1,1851 @@
+{
+  "original_archive_pin": {
+    "path": "TASK/archive-pin.json",
+    "sha256": "91c4f8befd248a98f5b5a36e7f788e2d3eb90d314a8266b970591855c152ec27"
+  },
+  "archive": {
+    "archive_path": "ARCHIVE/OMA_KIMMERIA_47_WEBP.zip",
+    "sha256": "1383028e3bab450987676cd2b934bc49281cfef819bdf8bc5ccf8165e663e013",
+    "members": 53
+  },
+  "technical_original_pin": {
+    "path": "TASK/technical-raster47.json",
+    "sha256": "b308adb03298196ad13053be38a302e8b3d0f2cd92b71d70d3e62999cda49dc8"
+  },
+  "actual_WebP_technical47": [
+    {
+      "index": 1,
+      "id": "ee25a71f-938e-4836-b99c-d82382178db5",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_01_Ford_9000.webp",
+      "sha256": "fe3eb02b6c02f3a9e8f3b3fbc66318f2950fa36e957b5a8214f7e9fcafc145d4",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.72,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.3,
+        "background_compliant": true,
+        "subject_bbox": [
+          216,
+          160,
+          1312,
+          832
+        ],
+        "subject_width_ratio": 0.7135,
+        "subject_height_ratio": 0.6562,
+        "margins": [
+          0.1406,
+          0.1562,
+          0.1458,
+          0.1875
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "id": "62a42619-8433-4b5d-a12b-0ae5b710a71c",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_02_IFA_W50_Doppelkabine.webp",
+      "sha256": "ce862b76eef8a48389c955bb61524765644796d5e667ba8fa3aa128a2397e1a9",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.03,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.36,
+        "background_compliant": true,
+        "subject_bbox": [
+          272,
+          248,
+          1272,
+          808
+        ],
+        "subject_width_ratio": 0.651,
+        "subject_height_ratio": 0.5469,
+        "margins": [
+          0.1771,
+          0.2422,
+          0.1719,
+          0.2109
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "index": 3,
+      "id": "0f0486d6-3d75-4d9f-a983-b3620a5351b4",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_03_Kenworth_Aero.webp",
+      "sha256": "1c8b67ef6f7112dc48dd67a7809ba5c6a8afb62d4ce375350e72d944810426ea",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.11,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.7,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          104,
+          1296,
+          864
+        ],
+        "subject_width_ratio": 0.6823,
+        "subject_height_ratio": 0.7422,
+        "margins": [
+          0.1615,
+          0.1016,
+          0.1562,
+          0.1562
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "id": "c08c3e7c-6186-4aa5-9263-e585aa0deb71",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_04_Saviem_Renault_SG4.webp",
+      "sha256": "a80a154ede9cc5ccddebe46c756c55722b49f16126b671cb11e9447f6b81abeb",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.0,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.76,
+        "background_compliant": true,
+        "subject_bbox": [
+          272,
+          224,
+          1288,
+          808
+        ],
+        "subject_width_ratio": 0.6615,
+        "subject_height_ratio": 0.5703,
+        "margins": [
+          0.1771,
+          0.2188,
+          0.1615,
+          0.2109
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "index": 5,
+      "id": "f92bc95e-4d0a-4b4b-b341-6762328f0f76",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_05_BTR_40A.webp",
+      "sha256": "d7f10fbe66abe856dba2e119d6a49c0e44a0075b1e680538ff0aacf72f41e4ef",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.79,
+        "border_p95_delta": 6,
+        "corner_patch_spread": 0.42,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          240,
+          1288,
+          856
+        ],
+        "subject_width_ratio": 0.6771,
+        "subject_height_ratio": 0.6016,
+        "margins": [
+          0.1615,
+          0.2344,
+          0.1615,
+          0.1641
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "index": 6,
+      "id": "b4c419fa-d145-4236-9961-f28adabaf80b",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_06_Volzhanin_5270.webp",
+      "sha256": "77e8987da8507948cc985beaeeef46b76a4171e88b070b7d6a20c5ac402a57cb",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.2,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.77,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          360,
+          1280,
+          736
+        ],
+        "subject_width_ratio": 0.6667,
+        "subject_height_ratio": 0.3672,
+        "margins": [
+          0.1667,
+          0.3516,
+          0.1667,
+          0.2812
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "id": "b366f264-1de5-4a18-ad22-8ef622eb0ed0",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_07_GAZ_63_E151.webp",
+      "sha256": "b6b0424177f7450ce83936268559694a14ce2c95aa51d755273665d8a68c75a6",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.03,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.31,
+        "background_compliant": true,
+        "subject_bbox": [
+          240,
+          184,
+          1312,
+          816
+        ],
+        "subject_width_ratio": 0.6979,
+        "subject_height_ratio": 0.6172,
+        "margins": [
+          0.1562,
+          0.1797,
+          0.1458,
+          0.2031
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "id": "33909137-b152-4c23-95b6-8d7c0426f215",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_08_ZIL_130_KO502.webp",
+      "sha256": "479ed5ec1fd5660eaf47626a7f8698484945eda9bb7a7d84f55bac59e2e80721",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.23,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.24,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          256,
+          1296,
+          776
+        ],
+        "subject_width_ratio": 0.6771,
+        "subject_height_ratio": 0.5078,
+        "margins": [
+          0.1667,
+          0.25,
+          0.1562,
+          0.2422
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "index": 9,
+      "id": "3c2a25e8-c10d-463e-8d35-0b079cacd64e",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_09_ZIL_130_Emergency_Compressor.webp",
+      "sha256": "2abbedee2ff5ee62ee4a8441b934e8aa449557d1536714022143f57f8bbc98d7",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.76,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.52,
+        "background_compliant": true,
+        "subject_bbox": [
+          208,
+          264,
+          1312,
+          816
+        ],
+        "subject_width_ratio": 0.7188,
+        "subject_height_ratio": 0.5391,
+        "margins": [
+          0.1354,
+          0.2578,
+          0.1458,
+          0.2031
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "index": 10,
+      "id": "dc345d59-03d5-4aa8-8df5-e9d3d7eff3d0",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_10_ZIL_130_Feed_Truck.webp",
+      "sha256": "d869b542ce7caeff62218ed81624d811c95422bdae77a4f1df1f9be85f1c8edb",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 6.01,
+        "border_p95_delta": 7,
+        "corner_patch_spread": 2.05,
+        "background_compliant": true,
+        "subject_bbox": [
+          240,
+          192,
+          1288,
+          832
+        ],
+        "subject_width_ratio": 0.6823,
+        "subject_height_ratio": 0.625,
+        "margins": [
+          0.1562,
+          0.1875,
+          0.1615,
+          0.1875
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "id": "d6be8707-10dd-4b41-a8a9-d03fe7550fdc",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_11_ZIL_130_Fire_Tanker.webp",
+      "sha256": "6d8559bffb91c5597fb4a830eabbbb8cb3b1fd68b07e2ae477a8ee73bf752409",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.16,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.64,
+        "background_compliant": true,
+        "subject_bbox": [
+          216,
+          248,
+          1328,
+          824
+        ],
+        "subject_width_ratio": 0.724,
+        "subject_height_ratio": 0.5625,
+        "margins": [
+          0.1406,
+          0.2422,
+          0.1354,
+          0.1953
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "index": 12,
+      "id": "82607f3d-af68-4c50-bc2e-82810b525880",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_12_ZIL_131_AV113.webp",
+      "sha256": "6e8157a58bd9831ef6a69c24d459f18d8954f44c8245efadf6690194bb368382",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.85,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 1.29,
+        "background_compliant": true,
+        "subject_bbox": [
+          232,
+          312,
+          1296,
+          712
+        ],
+        "subject_width_ratio": 0.6927,
+        "subject_height_ratio": 0.3906,
+        "margins": [
+          0.151,
+          0.3047,
+          0.1562,
+          0.3047
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "index": 13,
+      "id": "1f487031-db7d-484c-b6b3-de60e641b88e",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_13_ZIL_131_Skip_Loader.webp",
+      "sha256": "5ee172e4172945408cd0bfd29e298e366e8be128b2fdb1960575734061eac46d",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.96,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.24,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          224,
+          1328,
+          808
+        ],
+        "subject_width_ratio": 0.7188,
+        "subject_height_ratio": 0.5703,
+        "margins": [
+          0.1458,
+          0.2188,
+          0.1354,
+          0.2109
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "index": 14,
+      "id": "fd6e39d1-1759-4776-89c5-c9b370784c26",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_14_ZIL_133_Canvas.webp",
+      "sha256": "a2c7b32aa7bd76f7fd05fa5371dc00772cf552bcd0c4f240710720b1943302bc",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.16,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.24,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          312,
+          1296,
+          744
+        ],
+        "subject_width_ratio": 0.6823,
+        "subject_height_ratio": 0.4219,
+        "margins": [
+          0.1615,
+          0.3047,
+          0.1562,
+          0.2734
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "index": 15,
+      "id": "095cd29c-d3f5-4ee4-abf0-36b06776661b",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_15_ZIL_133_Mosfilm.webp",
+      "sha256": "2cf8edb2ecaa5d9fdef9c48bce4f62aae479dadcd780ace89efe28b53e6ddcf9",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.91,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.23,
+        "background_compliant": true,
+        "subject_bbox": [
+          208,
+          64,
+          1304,
+          856
+        ],
+        "subject_width_ratio": 0.7135,
+        "subject_height_ratio": 0.7734,
+        "margins": [
+          0.1354,
+          0.0625,
+          0.151,
+          0.1641
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "index": 16,
+      "id": "b6cbd9e7-ae15-4219-b4c3-2ff73241ed33",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_16_ZIL_157_RM43.webp",
+      "sha256": "d1ec3cdb446ff8db65b7f6b073abcd898eb6e97083dae9741881d9dd0b8c8da1",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 0.99,
+        "border_p95_delta": 1,
+        "corner_patch_spread": 0.79,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          208,
+          1280,
+          792
+        ],
+        "subject_width_ratio": 0.6667,
+        "subject_height_ratio": 0.5703,
+        "margins": [
+          0.1667,
+          0.2031,
+          0.1667,
+          0.2266
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "index": 17,
+      "id": "0d44a8f8-7aa1-43c3-ae18-5f9d7f4488ca",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_17_ZIL_157_VK23.webp",
+      "sha256": "65ef486e4c1796f601c21a06c95d7b735524c4d9eab53b4575e9e4b7195ab9c4",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.67,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.32,
+        "background_compliant": true,
+        "subject_bbox": [
+          232,
+          208,
+          1288,
+          824
+        ],
+        "subject_width_ratio": 0.6875,
+        "subject_height_ratio": 0.6016,
+        "margins": [
+          0.151,
+          0.2031,
+          0.1615,
+          0.1953
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "index": 18,
+      "id": "d1d7af43-747d-476f-8bfa-790c0f953726",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_18_ZIL_157_Snowblower.webp",
+      "sha256": "dde3eb740cca11880d641e1daecc1429737ae769ddff2f2675d6f8e474bdbca4",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.57,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.29,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          288,
+          1312,
+          768
+        ],
+        "subject_width_ratio": 0.7083,
+        "subject_height_ratio": 0.4688,
+        "margins": [
+          0.1458,
+          0.2812,
+          0.1458,
+          0.25
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "index": 19,
+      "id": "f75ff50a-5aa3-44c4-aa2d-f9d86ccddab2",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_19_ZIL_4331_AC4_40.webp",
+      "sha256": "0ad7f42b9c004df7c39c671623502eb072a5143a3443f634f2ea15ad093f8452",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.38,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.3,
+        "background_compliant": true,
+        "subject_bbox": [
+          264,
+          272,
+          1264,
+          768
+        ],
+        "subject_width_ratio": 0.651,
+        "subject_height_ratio": 0.4844,
+        "margins": [
+          0.1719,
+          0.2656,
+          0.1771,
+          0.25
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "index": 20,
+      "id": "b7f4c7c5-2203-45be-9d6c-54e289f08961",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_20_ZIL_4333_Fire_Engine.webp",
+      "sha256": "0116c7d531c27246727d7bfb88fcc5524fbcb19458993f0fc228d9d9f3e354a6",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.87,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.57,
+        "background_compliant": true,
+        "subject_bbox": [
+          216,
+          232,
+          1312,
+          816
+        ],
+        "subject_width_ratio": 0.7135,
+        "subject_height_ratio": 0.5703,
+        "margins": [
+          0.1406,
+          0.2266,
+          0.1458,
+          0.2031
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "index": 21,
+      "id": "3fbea715-3a42-4d70-823b-3a870910d231",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_21_ZIL_4334_KUNG.webp",
+      "sha256": "6d77dc98e5407d0947b8a0fcf233d989f4b949d812697b2ae279f171785787fc",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.59,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.39,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          208,
+          1304,
+          816
+        ],
+        "subject_width_ratio": 0.7031,
+        "subject_height_ratio": 0.5938,
+        "margins": [
+          0.1458,
+          0.2031,
+          0.151,
+          0.2031
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "index": 22,
+      "id": "644688a7-aefb-495b-968b-0eac2b99b6b0",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_22_ZIL_4975_Blue_Bird.webp",
+      "sha256": "bc0b9db957c567ae9a6ba417537910a7175053fc88938630b6644659d79961a7",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.39,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.71,
+        "background_compliant": true,
+        "subject_bbox": [
+          232,
+          216,
+          1328,
+          784
+        ],
+        "subject_width_ratio": 0.7135,
+        "subject_height_ratio": 0.5547,
+        "margins": [
+          0.151,
+          0.2109,
+          0.1354,
+          0.2344
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "index": 23,
+      "id": "3000033d-e13b-4853-9b3d-7f381c5366bb",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_23_ZIS_150_TLF15.webp",
+      "sha256": "b5665ed63296368a5c89834457bfa4bc9072c1a9c70a61768594d6b19ba322ca",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.77,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.58,
+        "background_compliant": true,
+        "subject_bbox": [
+          232,
+          272,
+          1336,
+          800
+        ],
+        "subject_width_ratio": 0.7188,
+        "subject_height_ratio": 0.5156,
+        "margins": [
+          0.151,
+          0.2656,
+          0.1302,
+          0.2188
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "index": 24,
+      "id": "cbb43e26-aaee-4dfc-843a-3b2382477d43",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_24_ZIS_E134.webp",
+      "sha256": "dc6501d5f623e935c32f5b9ca469034569c7f135bf2fd73c6902eed0c1156f51",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.32,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.19,
+        "background_compliant": true,
+        "subject_bbox": [
+          200,
+          232,
+          1328,
+          808
+        ],
+        "subject_width_ratio": 0.7344,
+        "subject_height_ratio": 0.5625,
+        "margins": [
+          0.1302,
+          0.2266,
+          0.1354,
+          0.2109
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "index": 25,
+      "id": "c018e5d0-3bf5-47b3-84c5-cf903c566103",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_25_K1_Tram_Crane.webp",
+      "sha256": "0d4454249139ae06fb77b93c2412a0c43353ee88e4b7e93d31e2413e84231fbc",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.4,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.18,
+        "background_compliant": true,
+        "subject_bbox": [
+          240,
+          192,
+          1336,
+          808
+        ],
+        "subject_width_ratio": 0.7135,
+        "subject_height_ratio": 0.6016,
+        "margins": [
+          0.1562,
+          0.1875,
+          0.1302,
+          0.2109
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "index": 26,
+      "id": "167a2212-8b36-4ae7-be01-78ba6eb5f9b1",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_26_KAZ_Dump_Yellow.webp",
+      "sha256": "4f970ec83c4cb29e7367360dcab2381270b9f56a6b71b821f15f70183931dc21",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.45,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.44,
+        "background_compliant": true,
+        "subject_bbox": [
+          272,
+          208,
+          1296,
+          824
+        ],
+        "subject_width_ratio": 0.6667,
+        "subject_height_ratio": 0.6016,
+        "margins": [
+          0.1771,
+          0.2031,
+          0.1562,
+          0.1953
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "index": 27,
+      "id": "94201f00-be9f-434d-8e55-50cd0b87d9b6",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_27_KAZ_Dump_Green.webp",
+      "sha256": "985bd39a69f9ec4af6584fc7cf227f974c914326aa8d1c4d57a64047feb2ddaf",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.81,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.51,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          264,
+          1288,
+          808
+        ],
+        "subject_width_ratio": 0.6771,
+        "subject_height_ratio": 0.5312,
+        "margins": [
+          0.1615,
+          0.2578,
+          0.1615,
+          0.2109
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "index": 28,
+      "id": "c9746cfb-7adf-4fdc-91cf-ff35852efe50",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_28_KamAZ_53229_KS3575.webp",
+      "sha256": "f3602c7d02ba94ae6c7b5099af4c35e35f7ced09cf88627c29805cc458f6d844",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.96,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.24,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          296,
+          1288,
+          760
+        ],
+        "subject_width_ratio": 0.6927,
+        "subject_height_ratio": 0.4531,
+        "margins": [
+          0.1458,
+          0.2891,
+          0.1615,
+          0.2578
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "index": 29,
+      "id": "15a5373e-826f-4611-843e-f79f100a4a90",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_29_KIM_10_50.webp",
+      "sha256": "df5ecdb564e05ac9ad835277bc11a6340799a93301a334fae669106c520f9ca9",
+      "status": "existing",
+      "riff_chunks": [
+        "VP8 "
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.0,
+        "border_p95_delta": 1,
+        "corner_patch_spread": 0.01,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          176,
+          1280,
+          872
+        ],
+        "subject_width_ratio": 0.6667,
+        "subject_height_ratio": 0.6797,
+        "margins": [
+          0.1667,
+          0.1719,
+          0.1667,
+          0.1484
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "index": 30,
+      "id": "4148308e-804f-4bc5-b0cf-c56bca553d15",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_30_KIM_10_51.webp",
+      "sha256": "614050f319b6477ef528f8e576086d60e87d64dcfd520e05c2f7c445e5c6065d",
+      "status": "existing",
+      "riff_chunks": [
+        "VP8 "
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.7,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.55,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          248,
+          1280,
+          872
+        ],
+        "subject_width_ratio": 0.6667,
+        "subject_height_ratio": 0.6094,
+        "margins": [
+          0.1667,
+          0.2422,
+          0.1667,
+          0.1484
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "index": 31,
+      "id": "a631c28f-86fb-4c79-a707-3c38c1d0acdb",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_31_KrAZ_255_KS3575.webp",
+      "sha256": "fbaf7227d5f365d7c66e458eee22d5d376ee59cb29f3e150972e4fb6211dbd83",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.51,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.45,
+        "background_compliant": true,
+        "subject_bbox": [
+          240,
+          240,
+          1352,
+          808
+        ],
+        "subject_width_ratio": 0.724,
+        "subject_height_ratio": 0.5547,
+        "margins": [
+          0.1562,
+          0.2344,
+          0.1198,
+          0.2109
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "index": 32,
+      "id": "a07d3352-1767-45fc-9f81-7331d7e2233b",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_32_KrAZ_258B1_TZ22_Vnukovo.webp",
+      "sha256": "7b9e1901ac07046243904aac322e61a4f86985719fab154220e2edb9134f1e5d",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.57,
+        "border_p95_delta": 2,
+        "corner_patch_spread": 0.71,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          360,
+          1312,
+          728
+        ],
+        "subject_width_ratio": 0.7083,
+        "subject_height_ratio": 0.3594,
+        "margins": [
+          0.1458,
+          0.3516,
+          0.1458,
+          0.2891
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "index": 33,
+      "id": "4349d769-f374-48f5-83e7-70cdf341d96f",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_33_KrAZ_6322_AMG1.webp",
+      "sha256": "5c9b1403b64868e7e320306c6c532bf4343a7886c9d7e70e9f8a94b1d01d53ca",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.27,
+        "border_p95_delta": 2,
+        "corner_patch_spread": 0.67,
+        "background_compliant": true,
+        "subject_bbox": [
+          240,
+          272,
+          1296,
+          784
+        ],
+        "subject_width_ratio": 0.6875,
+        "subject_height_ratio": 0.5,
+        "margins": [
+          0.1562,
+          0.2656,
+          0.1562,
+          0.2344
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "index": 34,
+      "id": "a0245d0a-aa38-4eca-914e-f05da312ea1b",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_34_LiAZ_5256.webp",
+      "sha256": "d9a5eaa3b2437ff9155c9790609c59398d8074dc1e9632703c96925439b19a50",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.18,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.23,
+        "background_compliant": true,
+        "subject_bbox": [
+          240,
+          392,
+          1296,
+          744
+        ],
+        "subject_width_ratio": 0.6875,
+        "subject_height_ratio": 0.3438,
+        "margins": [
+          0.1562,
+          0.3828,
+          0.1562,
+          0.2734
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "index": 35,
+      "id": "c051fd5f-66c1-4485-a23c-0c4f94606eed",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_35_MAZ_200.webp",
+      "sha256": "d4b242c69cdc914fe90832ac63c6e50277891b429d8eceddd259f4616fa5db25",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.01,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.72,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          304,
+          1312,
+          768
+        ],
+        "subject_width_ratio": 0.6927,
+        "subject_height_ratio": 0.4531,
+        "margins": [
+          0.1615,
+          0.2969,
+          0.1458,
+          0.25
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "index": 36,
+      "id": "24ba5c1d-5c46-42c6-9e39-389aab2fb44d",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_36_MAZ_205_Gravel.webp",
+      "sha256": "bbd6581c24023147bc8430df337ec959e2e8b64ff128b5d79894fb0f6aac916a",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.89,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.34,
+        "background_compliant": true,
+        "subject_bbox": [
+          216,
+          280,
+          1304,
+          808
+        ],
+        "subject_width_ratio": 0.7083,
+        "subject_height_ratio": 0.5156,
+        "margins": [
+          0.1406,
+          0.2734,
+          0.151,
+          0.2109
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "index": 37,
+      "id": "7c922bd5-3be3-488c-8ff2-e7b66ec5a0de",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_37_MAZ_500_Aeroflot.webp",
+      "sha256": "14a0d4ef7ba84da96531833de0dcf0583aba9f96bf6ff21bdc418919f9345664",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.68,
+        "border_p95_delta": 6,
+        "corner_patch_spread": 0.68,
+        "background_compliant": true,
+        "subject_bbox": [
+          240,
+          288,
+          1320,
+          784
+        ],
+        "subject_width_ratio": 0.7031,
+        "subject_height_ratio": 0.4844,
+        "margins": [
+          0.1562,
+          0.2812,
+          0.1406,
+          0.2344
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "index": 38,
+      "id": "5060aefa-0dfd-4f0a-ac15-eac1899b3400",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_38_MAZ_510.webp",
+      "sha256": "09bc5af831e2b5b159b8445830a9648f9ecaa745e4ee47906a9192a8e0e4ce73",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.12,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.32,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          216,
+          1312,
+          808
+        ],
+        "subject_width_ratio": 0.6875,
+        "subject_height_ratio": 0.5781,
+        "margins": [
+          0.1667,
+          0.2109,
+          0.1458,
+          0.2109
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "index": 39,
+      "id": "d3d50022-b3c5-4f3c-bc79-5b99654d0f15",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_39_Moskvich_400_Cabriolet.webp",
+      "sha256": "fc9bcc519a3a0c389d710998f0c7333a296ac7114b3c138589fc2aeb107c7f01",
+      "status": "existing",
+      "riff_chunks": [
+        "VP8 "
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.26,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.44,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          224,
+          1280,
+          848
+        ],
+        "subject_width_ratio": 0.6719,
+        "subject_height_ratio": 0.6094,
+        "margins": [
+          0.1615,
+          0.2188,
+          0.1667,
+          0.1719
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "index": 40,
+      "id": "824802fb-cfa5-43e0-a28b-1c03c1b92cfe",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_40_Moskvich_401_422.webp",
+      "sha256": "6c556e71472fb4be5178ca6cbe4e193044bb60cdc6c9538c5f3c889a785898dc",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.97,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.57,
+        "background_compliant": true,
+        "subject_bbox": [
+          208,
+          240,
+          1328,
+          816
+        ],
+        "subject_width_ratio": 0.7292,
+        "subject_height_ratio": 0.5625,
+        "margins": [
+          0.1354,
+          0.2344,
+          0.1354,
+          0.2031
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "index": 41,
+      "id": "c53a5178-5be4-4b97-b6f5-9eb082d5c42c",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_41_Moskvich_423.webp",
+      "sha256": "2b06274525eae20f0406c4dbb5705ae81ad4b10bd92fd8635ce3dfcf9d6cf0f4",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.82,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.75,
+        "background_compliant": true,
+        "subject_bbox": [
+          208,
+          280,
+          1320,
+          800
+        ],
+        "subject_width_ratio": 0.724,
+        "subject_height_ratio": 0.5078,
+        "margins": [
+          0.1354,
+          0.2734,
+          0.1406,
+          0.2188
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "index": 42,
+      "id": "846f56f8-fc1a-4f7b-ba0b-ea9733ef8f98",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_42_NAMI_012.webp",
+      "sha256": "b775445823307a10c20d85c73c98de1854b6ab1cb2fb2f065773e8f498d0811c",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.07,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.17,
+        "background_compliant": true,
+        "subject_bbox": [
+          272,
+          280,
+          1288,
+          768
+        ],
+        "subject_width_ratio": 0.6615,
+        "subject_height_ratio": 0.4766,
+        "margins": [
+          0.1771,
+          0.2734,
+          0.1615,
+          0.25
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "index": 43,
+      "id": "ffaad971-b488-473e-a47f-47605813718b",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_43_SMZ_S1L.webp",
+      "sha256": "96e11835966c201345cc9dec2aa020435f556d5aaa14b501d80fe195734b0452",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.02,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.12,
+        "background_compliant": true,
+        "subject_bbox": [
+          280,
+          184,
+          1272,
+          848
+        ],
+        "subject_width_ratio": 0.6458,
+        "subject_height_ratio": 0.6484,
+        "margins": [
+          0.1823,
+          0.1797,
+          0.1719,
+          0.1719
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    {
+      "index": 44,
+      "id": "537b50e3-aa4a-4b6e-a68a-de82250ec1ad",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_44_TZ22_Trailer.webp",
+      "sha256": "18dabd3e7d0a90db949c50a872c4313004a69eac986abd05bf5eb6a3d20da7e5",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.5,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.41,
+        "background_compliant": true,
+        "subject_bbox": [
+          240,
+          336,
+          1296,
+          736
+        ],
+        "subject_width_ratio": 0.6875,
+        "subject_height_ratio": 0.3906,
+        "margins": [
+          0.1562,
+          0.3281,
+          0.1562,
+          0.2812
+        ],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      }
+    },
+    {
+      "index": 45,
+      "id": "66499d91-7903-4bff-9516-5d8c9d3177db",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_45_Ural_55571_Diagnostics.webp",
+      "sha256": "9821a8350476242eb9df57bd7342c045fd49d64a84d65c7ddf5927ceca662c47",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.35,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.44,
+        "background_compliant": true,
+        "subject_bbox": [
+          224,
+          224,
+          1296,
+          824
+        ],
+        "subject_width_ratio": 0.6979,
+        "subject_height_ratio": 0.5859,
+        "margins": [
+          0.1458,
+          0.2188,
+          0.1562,
+          0.1953
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "index": 46,
+      "id": "2acb1b96-b53d-482e-8f56-a2b4f3efaddc",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_46_YaAZ_210_PRM33.webp",
+      "sha256": "70210359d76d4d4fa4411f1b6928a890cc8bb845c8142867e06c39c32f5784e8",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.93,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.7,
+        "background_compliant": true,
+        "subject_bbox": [
+          240,
+          256,
+          1264,
+          792
+        ],
+        "subject_width_ratio": 0.6667,
+        "subject_height_ratio": 0.5234,
+        "margins": [
+          0.1562,
+          0.25,
+          0.1771,
+          0.2266
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      }
+    },
+    {
+      "index": 47,
+      "id": "43f1b4d5-70ab-4958-bacf-32c3ad23639d",
+      "path": "TASK/archive/webp/OMA_KIMMERIA_47_YaAZ_222.webp",
+      "sha256": "a0284f9a797b2725a1a2387e160a6cd0de65c748aac8f5658492dd3107621eee",
+      "status": "new",
+      "riff_chunks": [
+        "VP8L"
+      ],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.63,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.37,
+        "background_compliant": true,
+        "subject_bbox": [
+          208,
+          280,
+          1336,
+          800
+        ],
+        "subject_width_ratio": 0.7344,
+        "subject_height_ratio": 0.5078,
+        "margins": [
+          0.1354,
+          0.2734,
+          0.1302,
+          0.2188
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    }
+  ]
+}

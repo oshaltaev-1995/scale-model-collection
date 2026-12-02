@@ -1,0 +1,642 @@
+{
+  "baseline_summary": {
+    "original_pin": {
+      "path": "TASK/actual-before-public.json",
+      "sha256": "8f74ab85794d1d6636a55e11cde8fb923550683633ccbe8c2f509501e87a09b9"
+    },
+    "schema": "KIMMERIA_PRO47_ACTUAL_BEFORE_V1",
+    "capture_at_utc": "2026-12-02T04:14:48.032495+00:00",
+    "manufacturer_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+    "JSON_GET_receipt_count": 178,
+    "global_census": {
+      "ru": {
+        "items": 4045,
+        "with_primary": 1936,
+        "without_primary": 2109,
+        "normalized_projection_sha256": "45a4281c293566fc2abc33c9c69636caf12a8c0f9318c4e089909f1b9445b33f"
+      },
+      "en": {
+        "items": 4045,
+        "with_primary": 1936,
+        "without_primary": 2109,
+        "normalized_projection_sha256": "fa47b3f550fe90e90f58e113bd997ab2f622ddf8c31adce473610aebc523cb25"
+      }
+    },
+    "manufacturer_DETAIL": {
+      "rows": 94,
+      "items": 47,
+      "per_locale": {
+        "ru": 47,
+        "en": 47
+      },
+      "normalized_projection_sha256": "62a63a4cf0bffc0c26fe4088ab36921c0835b9bd9b6c0e9770e4012371eb934e"
+    },
+    "preserved_existing_ids": [
+      "15a5373e-826f-4611-843e-f79f100a4a90",
+      "4148308e-804f-4bc5-b0cf-c56bca553d15",
+      "d3d50022-b3c5-4f3c-bc79-5b99654d0f15"
+    ],
+    "original_empty_ids_count": 44,
+    "anonymous_helper": {
+      "path": "REPO/work/five-new-datasets-20261128/companion-review/verification-draft/verify-final-five-actual-v2.py",
+      "sha256": "d581d9f79cab8671f3f6b91e89f87e2dc718e2601c093bf8ee2daa18d2afa11b"
+    },
+    "full_4045_census_rows_copied": false
+  },
+  "extra6_actual_before": [
+    {
+      "pin": {
+        "path": "TASK/extra-before/735d442f-9082-465e-a696-1a6258e1f046.json",
+        "sha256": "b66e29d3e0a0c1682c08aa1d9ea532f044e66018501a27142b4265f4cfe67cc9"
+      },
+      "capture": {
+        "production_mutations": false,
+        "authentication_or_cookies": false,
+        "actual_detail_rows": [
+          {
+            "item_id": "735d442f-9082-465e-a696-1a6258e1f046",
+            "locale": "ru",
+            "projection": {
+              "id": "735d442f-9082-465e-a696-1a6258e1f046",
+              "name": "ЗИЛ-130 АЦ-40, пожарная автоцистерна",
+              "article_number": "SSM1034",
+              "issue_number": null,
+              "prototype_model": "ZIL-130 ATs-40",
+              "prototype_production_years": null,
+              "colour_name": "Red / White",
+              "release_date": null,
+              "created_at": "2026-11-27T08:25:43.131956Z",
+              "updated_at": "2026-11-27T08:25:44.687101Z",
+              "merged_into_id": null,
+              "merged_at": null,
+              "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+              "manufacturer_name": "Start Scale Models (SSM)",
+              "aliases": [],
+              "brand": {
+                "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+                "name": "ЗИЛ"
+              },
+              "scale": {
+                "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+                "denominator": 43,
+                "display_name": "1:43"
+              },
+              "series": null,
+              "primary_image": null
+            }
+          },
+          {
+            "item_id": "735d442f-9082-465e-a696-1a6258e1f046",
+            "locale": "en",
+            "projection": {
+              "id": "735d442f-9082-465e-a696-1a6258e1f046",
+              "name": "ZIL-130 ATs-40 fire tanker",
+              "article_number": "SSM1034",
+              "issue_number": null,
+              "prototype_model": "ZIL-130 ATs-40",
+              "prototype_production_years": null,
+              "colour_name": "Red / White",
+              "release_date": null,
+              "created_at": "2026-11-27T08:25:43.131956Z",
+              "updated_at": "2026-11-27T08:25:44.687101Z",
+              "merged_into_id": null,
+              "merged_at": null,
+              "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+              "manufacturer_name": "Start Scale Models (SSM)",
+              "aliases": [],
+              "brand": {
+                "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+                "name": "ЗИЛ"
+              },
+              "scale": {
+                "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+                "denominator": 43,
+                "display_name": "1:43"
+              },
+              "series": null,
+              "primary_image": null
+            }
+          }
+        ],
+        "JSON_GET_receipts": [
+          {
+            "label": "Catalogue /items/735d442f-9082-465e-a696-1a6258e1f046",
+            "locale": "ru",
+            "at_utc": "2026-12-02T04:29:41.951470+00:00",
+            "status": 200,
+            "bytes": 1419,
+            "content_type": "application/json",
+            "sha256": "792cbd5da797fdb5fac237d48b055ef6af25c52723da2f867d7c968a4b1577f4",
+            "authenticated": false
+          },
+          {
+            "label": "Catalogue /items/735d442f-9082-465e-a696-1a6258e1f046",
+            "locale": "en",
+            "at_utc": "2026-12-02T04:29:42.211882+00:00",
+            "status": 200,
+            "bytes": 1264,
+            "content_type": "application/json",
+            "sha256": "8e0b1864f783a4b2a40f7bf6d701d0f1289604d67f6f2d166ef47d64f0165b15",
+            "authenticated": false
+          }
+        ],
+        "transport_recoveries": []
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/extra-before/a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9.json",
+        "sha256": "19c6bf9b494066c1d0b79727ada98364772627cef56a7d126ce9d86044c922e4"
+      },
+      "capture": {
+        "production_mutations": false,
+        "authentication_or_cookies": false,
+        "actual_detail_rows": [
+          {
+            "item_id": "a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9",
+            "locale": "ru",
+            "projection": {
+              "id": "a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9",
+              "name": "МАЗ-200, бортовой грузовик, тёмно-зелёный",
+              "article_number": "SSM1008",
+              "issue_number": null,
+              "prototype_model": "MAZ-200",
+              "prototype_production_years": null,
+              "colour_name": "Dark green",
+              "release_date": null,
+              "created_at": "2026-11-27T08:16:05.980979Z",
+              "updated_at": "2026-11-27T08:16:07.632435Z",
+              "merged_into_id": null,
+              "merged_at": null,
+              "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+              "manufacturer_name": "Start Scale Models (SSM)",
+              "aliases": [],
+              "brand": {
+                "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+                "name": "МАЗ"
+              },
+              "scale": {
+                "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+                "denominator": 43,
+                "display_name": "1:43"
+              },
+              "series": null,
+              "primary_image": null
+            }
+          },
+          {
+            "item_id": "a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9",
+            "locale": "en",
+            "projection": {
+              "id": "a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9",
+              "name": "MAZ-200 flatbed truck, dark green",
+              "article_number": "SSM1008",
+              "issue_number": null,
+              "prototype_model": "MAZ-200",
+              "prototype_production_years": null,
+              "colour_name": "Dark green",
+              "release_date": null,
+              "created_at": "2026-11-27T08:16:05.980979Z",
+              "updated_at": "2026-11-27T08:16:07.632435Z",
+              "merged_into_id": null,
+              "merged_at": null,
+              "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+              "manufacturer_name": "Start Scale Models (SSM)",
+              "aliases": [],
+              "brand": {
+                "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+                "name": "МАЗ"
+              },
+              "scale": {
+                "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+                "denominator": 43,
+                "display_name": "1:43"
+              },
+              "series": null,
+              "primary_image": null
+            }
+          }
+        ],
+        "JSON_GET_receipts": [
+          {
+            "label": "Catalogue /items/a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9",
+            "locale": "ru",
+            "at_utc": "2026-12-02T04:29:41.966350+00:00",
+            "status": 200,
+            "bytes": 1422,
+            "content_type": "application/json",
+            "sha256": "82ef285ba6ed620ef5bf423dae6764bc4304c51e9b8e51aaa6e24288fae356e3",
+            "authenticated": false
+          },
+          {
+            "label": "Catalogue /items/a17f559c-504a-48cf-8d5a-a1cf2ccd8ca9",
+            "locale": "en",
+            "at_utc": "2026-12-02T04:29:42.221631+00:00",
+            "status": 200,
+            "bytes": 1263,
+            "content_type": "application/json",
+            "sha256": "0c192ca7755f087ea8ef3454fe8fd7ca28db42c29ac9622eca5c11539a3dd60b",
+            "authenticated": false
+          }
+        ],
+        "transport_recoveries": []
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/extra-before/ffc120ea-be6b-44b9-82d9-ac2689735af7.json",
+        "sha256": "06a56db1108323e3f167645ed255b1d737e06482569c4eb682d4a2704e099b57"
+      },
+      "capture": {
+        "production_mutations": false,
+        "authentication_or_cookies": false,
+        "actual_detail_rows": [
+          {
+            "item_id": "ffc120ea-be6b-44b9-82d9-ac2689735af7",
+            "locale": "ru",
+            "projection": {
+              "id": "ffc120ea-be6b-44b9-82d9-ac2689735af7",
+              "name": "МАЗ-200, бортовой грузовик, серый",
+              "article_number": "SSM1009",
+              "issue_number": null,
+              "prototype_model": "MAZ-200",
+              "prototype_production_years": null,
+              "colour_name": "Grey",
+              "release_date": null,
+              "created_at": "2026-11-27T08:16:11.125121Z",
+              "updated_at": "2026-11-27T08:16:13.034623Z",
+              "merged_into_id": null,
+              "merged_at": null,
+              "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+              "manufacturer_name": "Start Scale Models (SSM)",
+              "aliases": [],
+              "brand": {
+                "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+                "name": "МАЗ"
+              },
+              "scale": {
+                "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+                "denominator": 43,
+                "display_name": "1:43"
+              },
+              "series": null,
+              "primary_image": null
+            }
+          },
+          {
+            "item_id": "ffc120ea-be6b-44b9-82d9-ac2689735af7",
+            "locale": "en",
+            "projection": {
+              "id": "ffc120ea-be6b-44b9-82d9-ac2689735af7",
+              "name": "MAZ-200 flatbed truck, grey",
+              "article_number": "SSM1009",
+              "issue_number": null,
+              "prototype_model": "MAZ-200",
+              "prototype_production_years": null,
+              "colour_name": "Grey",
+              "release_date": null,
+              "created_at": "2026-11-27T08:16:11.125121Z",
+              "updated_at": "2026-11-27T08:16:13.034623Z",
+              "merged_into_id": null,
+              "merged_at": null,
+              "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+              "manufacturer_name": "Start Scale Models (SSM)",
+              "aliases": [],
+              "brand": {
+                "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+                "name": "МАЗ"
+              },
+              "scale": {
+                "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+                "denominator": 43,
+                "display_name": "1:43"
+              },
+              "series": null,
+              "primary_image": null
+            }
+          }
+        ],
+        "JSON_GET_receipts": [
+          {
+            "label": "Catalogue /items/ffc120ea-be6b-44b9-82d9-ac2689735af7",
+            "locale": "ru",
+            "at_utc": "2026-12-02T04:29:42.508251+00:00",
+            "status": 200,
+            "bytes": 1401,
+            "content_type": "application/json",
+            "sha256": "bf99273db07a5236fdca7909e52dfebcd45bc9bf5fcffbc0258196a10402189e",
+            "authenticated": false
+          },
+          {
+            "label": "Catalogue /items/ffc120ea-be6b-44b9-82d9-ac2689735af7",
+            "locale": "en",
+            "at_utc": "2026-12-02T04:29:42.792230+00:00",
+            "status": 200,
+            "bytes": 1251,
+            "content_type": "application/json",
+            "sha256": "52f243c8de60d4122c15481bf60dc68e2184b130c10d012dc04ef83017823983",
+            "authenticated": false
+          }
+        ],
+        "transport_recoveries": []
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/extra-before/58c2bddf-5028-4330-919b-0fd0e4cd28c3.json",
+        "sha256": "5c348d2afd61cdc031748adf9e3d4db6ebbe0c58e3a8c8769fd657a2b937abbd"
+      },
+      "capture": {
+        "production_mutations": false,
+        "authentication_or_cookies": false,
+        "actual_detail_rows": [
+          {
+            "item_id": "58c2bddf-5028-4330-919b-0fd0e4cd28c3",
+            "locale": "ru",
+            "projection": {
+              "id": "58c2bddf-5028-4330-919b-0fd0e4cd28c3",
+              "name": "МАЗ-205, самосвал",
+              "article_number": "SSM1052",
+              "issue_number": null,
+              "prototype_model": "MAZ-205",
+              "prototype_production_years": null,
+              "colour_name": "Orange",
+              "release_date": null,
+              "created_at": "2026-11-27T08:27:03.580526Z",
+              "updated_at": "2026-11-27T08:27:05.187122Z",
+              "merged_into_id": null,
+              "merged_at": null,
+              "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+              "manufacturer_name": "Start Scale Models (SSM)",
+              "aliases": [],
+              "brand": {
+                "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+                "name": "МАЗ"
+              },
+              "scale": {
+                "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+                "denominator": 43,
+                "display_name": "1:43"
+              },
+              "series": null,
+              "primary_image": null
+            }
+          },
+          {
+            "item_id": "58c2bddf-5028-4330-919b-0fd0e4cd28c3",
+            "locale": "en",
+            "projection": {
+              "id": "58c2bddf-5028-4330-919b-0fd0e4cd28c3",
+              "name": "MAZ-205 dump truck",
+              "article_number": "SSM1052",
+              "issue_number": null,
+              "prototype_model": "MAZ-205",
+              "prototype_production_years": null,
+              "colour_name": "Orange",
+              "release_date": null,
+              "created_at": "2026-11-27T08:27:03.580526Z",
+              "updated_at": "2026-11-27T08:27:05.187122Z",
+              "merged_into_id": null,
+              "merged_at": null,
+              "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+              "manufacturer_name": "Start Scale Models (SSM)",
+              "aliases": [],
+              "brand": {
+                "id": "3f32ee53-2980-4401-9aca-1bd3c48da3b2",
+                "name": "МАЗ"
+              },
+              "scale": {
+                "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+                "denominator": 43,
+                "display_name": "1:43"
+              },
+              "series": null,
+              "primary_image": null
+            }
+          }
+        ],
+        "JSON_GET_receipts": [
+          {
+            "label": "Catalogue /items/58c2bddf-5028-4330-919b-0fd0e4cd28c3",
+            "locale": "ru",
+            "at_utc": "2026-12-02T04:29:42.505636+00:00",
+            "status": 200,
+            "bytes": 1374,
+            "content_type": "application/json",
+            "sha256": "25ee92ed32b5ef9b9fdc44e32c6095e6fa8e3017d25bdf86684e10d6b170de9e",
+            "authenticated": false
+          },
+          {
+            "label": "Catalogue /items/58c2bddf-5028-4330-919b-0fd0e4cd28c3",
+            "locale": "en",
+            "at_utc": "2026-12-02T04:29:42.795105+00:00",
+            "status": 200,
+            "bytes": 1244,
+            "content_type": "application/json",
+            "sha256": "13baee7ec45ed6a6b8d6edbcbae9d547cb313a385680d18b6df700e67a0af32a",
+            "authenticated": false
+          }
+        ],
+        "transport_recoveries": []
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/extra-before/55f7d689-927e-4337-9d0f-64aef0425791.json",
+        "sha256": "d1563096aaabbce304d56a96bdbab4785eb36d41bd8d35e8e9013ebff2a36f32"
+      },
+      "capture": {
+        "production_mutations": false,
+        "authentication_or_cookies": false,
+        "actual_detail_rows": [
+          {
+            "item_id": "55f7d689-927e-4337-9d0f-64aef0425791",
+            "locale": "ru",
+            "projection": {
+              "id": "55f7d689-927e-4337-9d0f-64aef0425791",
+              "name": "НАМИ-012, паровой бортовой грузовик",
+              "article_number": "SSM1188",
+              "issue_number": null,
+              "prototype_model": "NAMI-012",
+              "prototype_production_years": null,
+              "colour_name": "Khaki",
+              "release_date": null,
+              "created_at": "2026-11-27T08:39:46.656302Z",
+              "updated_at": "2026-11-27T08:40:21.523395Z",
+              "merged_into_id": null,
+              "merged_at": null,
+              "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+              "manufacturer_name": "Start Scale Models (SSM)",
+              "aliases": [],
+              "brand": {
+                "id": "dd2a335f-964a-46a5-a6b9-7dcb9b710e58",
+                "name": "НАМИ"
+              },
+              "scale": {
+                "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+                "denominator": 43,
+                "display_name": "1:43"
+              },
+              "series": null,
+              "primary_image": null
+            }
+          },
+          {
+            "item_id": "55f7d689-927e-4337-9d0f-64aef0425791",
+            "locale": "en",
+            "projection": {
+              "id": "55f7d689-927e-4337-9d0f-64aef0425791",
+              "name": "NAMI-012 steam-powered flatbed truck",
+              "article_number": "SSM1188",
+              "issue_number": null,
+              "prototype_model": "NAMI-012",
+              "prototype_production_years": null,
+              "colour_name": "Khaki",
+              "release_date": null,
+              "created_at": "2026-11-27T08:39:46.656302Z",
+              "updated_at": "2026-11-27T08:40:21.523395Z",
+              "merged_into_id": null,
+              "merged_at": null,
+              "manufacturer_id": "0268042b-96f1-4b37-9dae-681535d84003",
+              "manufacturer_name": "Start Scale Models (SSM)",
+              "aliases": [],
+              "brand": {
+                "id": "dd2a335f-964a-46a5-a6b9-7dcb9b710e58",
+                "name": "НАМИ"
+              },
+              "scale": {
+                "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+                "denominator": 43,
+                "display_name": "1:43"
+              },
+              "series": null,
+              "primary_image": null
+            }
+          }
+        ],
+        "JSON_GET_receipts": [
+          {
+            "label": "Catalogue /items/55f7d689-927e-4337-9d0f-64aef0425791",
+            "locale": "ru",
+            "at_utc": "2026-12-02T04:29:43.077508+00:00",
+            "status": 200,
+            "bytes": 1410,
+            "content_type": "application/json",
+            "sha256": "f444f5e089206ce51fe7d89762b1d970b4006b35d45843fe936bd0028218ff68",
+            "authenticated": false
+          },
+          {
+            "label": "Catalogue /items/55f7d689-927e-4337-9d0f-64aef0425791",
+            "locale": "en",
+            "at_utc": "2026-12-02T04:29:43.353255+00:00",
+            "status": 200,
+            "bytes": 1264,
+            "content_type": "application/json",
+            "sha256": "89c2ec9452d96c82dcba1cfc373418f3cb02b564ef59cb735c7ef8b6897b19c9",
+            "authenticated": false
+          }
+        ],
+        "transport_recoveries": []
+      }
+    },
+    {
+      "pin": {
+        "path": "TASK/extra-before/f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e.json",
+        "sha256": "007cd9b9f2a6be58cd30ff3d2a7ef46aee5002b01fc3d4319f6240eee4c91e43"
+      },
+      "capture": {
+        "production_mutations": false,
+        "authentication_or_cookies": false,
+        "actual_detail_rows": [
+          {
+            "item_id": "f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e",
+            "locale": "ru",
+            "projection": {
+              "id": "f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e",
+              "name": "ЗСК-10 на ЗИЛ-130, загрузчик сухих кормов",
+              "article_number": null,
+              "issue_number": null,
+              "prototype_model": "ZSK-10 (ZIL-130)",
+              "prototype_production_years": null,
+              "colour_name": null,
+              "release_date": null,
+              "created_at": "2026-11-27T15:36:56.491272Z",
+              "updated_at": "2026-11-27T15:36:57.170442Z",
+              "merged_into_id": null,
+              "merged_at": null,
+              "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+              "manufacturer_name": "Автоистория (АИСТ)",
+              "aliases": [],
+              "brand": {
+                "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+                "name": "ЗИЛ"
+              },
+              "scale": {
+                "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+                "denominator": 43,
+                "display_name": "1:43"
+              },
+              "series": null,
+              "primary_image": null
+            }
+          },
+          {
+            "item_id": "f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e",
+            "locale": "en",
+            "projection": {
+              "id": "f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e",
+              "name": "ZIL-130 ZSK-10 dry-feed loader",
+              "article_number": null,
+              "issue_number": null,
+              "prototype_model": "ZSK-10 (ZIL-130)",
+              "prototype_production_years": null,
+              "colour_name": null,
+              "release_date": null,
+              "created_at": "2026-11-27T15:36:56.491272Z",
+              "updated_at": "2026-11-27T15:36:57.170442Z",
+              "merged_into_id": null,
+              "merged_at": null,
+              "manufacturer_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+              "manufacturer_name": "Avtoistoria (AIST)",
+              "aliases": [],
+              "brand": {
+                "id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+                "name": "ЗИЛ"
+              },
+              "scale": {
+                "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+                "denominator": 43,
+                "display_name": "1:43"
+              },
+              "series": null,
+              "primary_image": null
+            }
+          }
+        ],
+        "JSON_GET_receipts": [
+          {
+            "label": "Catalogue /items/f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e",
+            "locale": "ru",
+            "at_utc": "2026-12-02T04:29:43.082012+00:00",
+            "status": 200,
+            "bytes": 1530,
+            "content_type": "application/json",
+            "sha256": "cb877e876a1d4cceae3299922b2d636c2756346274d3950ef58b7b106195b8e7",
+            "authenticated": false
+          },
+          {
+            "label": "Catalogue /items/f4eee3b7-e0fb-4e3f-80fb-d02dca787c1e",
+            "locale": "en",
+            "at_utc": "2026-12-02T04:29:43.350324+00:00",
+            "status": 200,
+            "bytes": 1305,
+            "content_type": "application/json",
+            "sha256": "cecff61075502aae9d9f9395d68c786960805300db2f8e11867bcf289e1b7bc4",
+            "authenticated": false
+          }
+        ],
+        "transport_recoveries": []
+      }
+    }
+  ]
+}

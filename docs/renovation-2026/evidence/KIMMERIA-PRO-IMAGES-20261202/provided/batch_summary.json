@@ -1,0 +1,30 @@
+{
+  "created_utc": "2026-12-01T20:52:02.497615+00:00",
+  "catalogue_url": "https://omaverstas.com/ru/catalogue/manufacturers/cfc2e979-c4ef-4722-bd8a-662935675a20",
+  "catalogue_cards": 47,
+  "new_illustrations": 44,
+  "existing_illustrations": 3,
+  "format": "WEBP",
+  "canvas": [
+    1536,
+    1024
+  ],
+  "new_webp_encoding": "lossless; decoded pixels identical to native PNG",
+  "factory_commit": "78f825cc35abacd7b949f598f488e53d1d212a70",
+  "width_pct_min": 64.58,
+  "width_pct_median": 69.27,
+  "width_pct_max": 73.44000000000001,
+  "generation_requests": 74,
+  "successful_generated_images": 73,
+  "postprocessing": "Only lossless WebP conversion for delivery images. No external resizing, compositing or mirroring of masters. Previews are reduced separately.",
+  "published": false,
+  "limited_reference_cases": [
+    6,
+    40
+  ],
+  "minor_lettering_differences": [
+    28,
+    31,
+    32
+  ]
+}

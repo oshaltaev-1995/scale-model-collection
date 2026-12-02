@@ -1,0 +1,211 @@
+{
+  "actual_corrections": [
+    {
+      "original_pin": {
+        "path": "TASK/metadata/COM10-actual.json",
+        "sha256": "d38443d3f77a03c3725cd7eecf4a0ab6ff52bb6b5df3d8d8fefbff338b587db1"
+      },
+      "actual_UI": {
+        "schema": "ACTUAL_OWNER_UI_METADATA_CORRECTION_V1",
+        "item_id": "8147c9e0-526c-4d40-a2bc-329d9796ae28",
+        "before_visible_controls": {
+          "workspace-aliases": "",
+          "workspace-article": "",
+          "workspace-colour": "синий/серый",
+          "workspace-description-en": "Companion collectible model: GAZ-3307 flatbed truck with high side extensions. Nominal scale 1:43.",
+          "workspace-description-ru": "Коллекционная модель «Компаньон»: ГАЗ-3307, бортовой грузовик с высокими надставными бортами. Номинальный масштаб 1:43.",
+          "workspace-issue": "",
+          "workspace-name": "Компаньон — ГАЗ-3307, бортовой грузовик с высокими надставными бортами",
+          "workspace-name-en": "GAZ-3307 flatbed truck with high side extensions",
+          "workspace-name-ru": "ГАЗ-3307, бортовой грузовик с высокими надставными бортами",
+          "workspace-order": "0",
+          "workspace-prototype": "GAZ-3307",
+          "workspace-prototype-years": "",
+          "workspace-release-date": ""
+        },
+        "after_visible_controls": {
+          "workspace-aliases": "",
+          "workspace-article": "",
+          "workspace-colour": "синий/серый",
+          "workspace-description-en": "Companion collectible model in 1:43 scale. GAZ-3307 with solid ribbed cargo sides and a tall front bulkhead. The manufacturer history calls it a high-sided body; separate tall side extensions are not confirmed by the photographs. The display title has been clarified using photographs of the original model. Source: https://yablor.ru/blogs/companion-masshtabnie-modeli-iz-kra/5219578.",
+          "workspace-description-ru": "Коллекционная модель «Компаньон» в масштабе 1:43. ГАЗ-3307 со сплошными рифлёными бортами и высоким передним щитом. В историческом обзоре изготовителя исполнение названо «высокий борт»; отдельные высокие надставки фотографиями не подтверждены. Название уточнено по точным фотографиям исходной модели. Источник: https://yablor.ru/blogs/companion-masshtabnie-modeli-iz-kra/5219578.",
+          "workspace-issue": "",
+          "workspace-name": "Компаньон — ГАЗ-3307, бортовой грузовик с высокими надставными бортами",
+          "workspace-name-en": "GAZ-3307 flatbed truck with solid cargo sides",
+          "workspace-name-ru": "ГАЗ-3307, бортовой грузовик со сплошными бортами",
+          "workspace-order": "0",
+          "workspace-prototype": "GAZ-3307",
+          "workspace-prototype-years": "",
+          "workspace-release-date": ""
+        },
+        "success_text": "Запись каталога сохранена.",
+        "canonical_source_name_preserved": true,
+        "literal_UI_readback": true,
+        "changed_control_ids": [
+          "workspace-description-en",
+          "workspace-description-ru",
+          "workspace-name-en",
+          "workspace-name-ru"
+        ]
+      }
+    },
+    {
+      "original_pin": {
+        "path": "TASK/metadata/COM53-actual.json",
+        "sha256": "1119b586d0beaa6985bd9b78e67385f1c4ee797216baf093ec6e368bc2e18af0"
+      },
+      "actual_UI": {
+        "schema": "ACTUAL_OWNER_UI_METADATA_CORRECTION_V1",
+        "item_id": "b0198d65-7e79-4ab3-88a1-633e76cbf26e",
+        "before_visible_controls": {
+          "workspace-aliases": "",
+          "workspace-article": "",
+          "workspace-colour": "красный",
+          "workspace-description-en": "Companion collectible model: KAvZ-3976 fire service bus, Duty Fire Station 02. Nominal scale 1:43.",
+          "workspace-description-ru": "Коллекционная модель «Компаньон»: КАвЗ-3976, пожарный автобус «Дежурная пожарная часть-02». Номинальный масштаб 1:43.",
+          "workspace-issue": "",
+          "workspace-name": "Компаньон — КАвЗ-3976, пожарный автобус «Дежурная пожарная часть-02»",
+          "workspace-name-en": "KAvZ-3976 fire service bus, Duty Fire Station 02",
+          "workspace-name-ru": "КАвЗ-3976, пожарный автобус «Дежурная пожарная часть-02»",
+          "workspace-order": "0",
+          "workspace-prototype": "KAvZ-3976",
+          "workspace-prototype-years": "",
+          "workspace-release-date": ""
+        },
+        "after_visible_controls": {
+          "workspace-aliases": "",
+          "workspace-article": "",
+          "workspace-colour": "красный",
+          "workspace-description-en": "Companion collectible model in 1:43 scale. Red fire service bus with a white radiator mask and a forward roof beacon; no fire station number is confirmed. The seller calls it KAvZ-3976, fire No2, but exact photographs show the rounded GAZ-53-based KAvZ-3270 front. No2 identifies the retail listing variant and does not establish a fire station number. Source: https://modellux.kiev.ua/en/products/kavz-3976-pozharnyj-2-kompanon-143.",
+          "workspace-description-ru": "Коллекционная модель «Компаньон» в масштабе 1:43. Красный пожарный автобус с белой решёткой радиатора и передним маяком, без подтверждённого номера части. У продавца назван «КАвЗ-3976, пожарный №2», однако точные фотографии показывают округлую переднюю часть КАвЗ-3270 на базе ГАЗ-53. Обозначение «№2» относится к варианту в торговом источнике и не подтверждает номер пожарной части. Источник: https://modellux.kiev.ua/en/products/kavz-3976-pozharnyj-2-kompanon-143.",
+          "workspace-issue": "",
+          "workspace-name": "Компаньон — КАвЗ-3976, пожарный автобус «Дежурная пожарная часть-02»",
+          "workspace-name-en": "KAvZ-3270 fire service bus",
+          "workspace-name-ru": "КАвЗ-3270, пожарный автобус",
+          "workspace-order": "0",
+          "workspace-prototype": "KAvZ-3270",
+          "workspace-prototype-years": "",
+          "workspace-release-date": ""
+        },
+        "success_text": "Запись каталога сохранена.",
+        "canonical_source_name_preserved": true,
+        "literal_UI_readback": true,
+        "changed_control_ids": [
+          "workspace-description-en",
+          "workspace-description-ru",
+          "workspace-name-en",
+          "workspace-name-ru",
+          "workspace-prototype"
+        ]
+      }
+    },
+    {
+      "original_pin": {
+        "path": "TASK/metadata/ALF18-actual.json",
+        "sha256": "a23dec2a7a3c239a6d1dba035ae5c741cc63d1212557fe5a0743911e913c2cff"
+      },
+      "actual_UI": {
+        "schema": "ACTUAL_OWNER_UI_METADATA_CORRECTION_V1",
+        "item_id": "a118938d-d7cb-40d9-92f2-3d1b22532e9f",
+        "before_visible_controls": {
+          "workspace-name": "ALF — GAZ-AA PMG-8 fire engine",
+          "workspace-name-ru": "ГАЗ-АА ПМГ-8, пожарный автомобиль",
+          "workspace-name-en": "GAZ-AA PMG-8 fire engine",
+          "workspace-article": "",
+          "workspace-issue": "",
+          "workspace-prototype": "GAZ-AA PMG-8",
+          "workspace-colour": "",
+          "workspace-prototype-years": "",
+          "workspace-description-en": "ALF collectible model in 1:43 scale. GAZ-AA PMG-8 fire engine.",
+          "workspace-description-ru": "Коллекционная модель ALF в масштабе 1:43. ГАЗ-АА ПМГ-8, пожарный автомобиль.",
+          "workspace-release-date": "",
+          "workspace-order": "0",
+          "workspace-aliases": ""
+        },
+        "after_visible_controls": {
+          "workspace-name": "ALF — GAZ-AA PMG-8 fire engine",
+          "workspace-name-ru": "ГАЗ-ААА ПМГ-8, пожарный автомобиль",
+          "workspace-name-en": "GAZ-AAA PMG-8 fire engine",
+          "workspace-article": "",
+          "workspace-issue": "",
+          "workspace-prototype": "GAZ-AAA PMG-8",
+          "workspace-colour": "",
+          "workspace-prototype-years": "",
+          "workspace-description-en": "ALF collectible model in 1:43 scale. Fire engine on a three-axle GAZ-AAA chassis; the PMG-8 designation is retained from the supplier catalogue. The original supplier title says GAZ-AA, while photographs of this model show three axles. Source: https://modellux.kiev.ua/products/gaz-aa-pmg-8-alf-143.",
+          "workspace-description-ru": "Коллекционная модель ALF в масштабе 1:43. Пожарный автомобиль на трёхосном шасси ГАЗ-ААА; обозначение ПМГ-8 сохранено по каталогу поставщика. В исходном названии поставщика указано ГАЗ-АА, но фотографии этой модели показывают три оси. Источник: https://modellux.kiev.ua/products/gaz-aa-pmg-8-alf-143.",
+          "workspace-release-date": "",
+          "workspace-order": "0",
+          "workspace-aliases": ""
+        },
+        "unchanged_visible_selections": {
+          "manufacturer": "ALF",
+          "brand": "ГАЗ",
+          "scale": "1:43",
+          "series": null,
+          "editorial_status": "Карточка опубликована"
+        },
+        "success_text": "Запись каталога сохранена.",
+        "canonical_source_name_preserved": true,
+        "changed_control_ids": [
+          "workspace-name-ru",
+          "workspace-name-en",
+          "workspace-prototype",
+          "workspace-description-en",
+          "workspace-description-ru"
+        ],
+        "literal_UI_readback": true,
+        "reason": "Three visible axles in exact ALF photos; supplier PMG8 label retained with disclosed supplierAA mismatch"
+      }
+    },
+    {
+      "original_pin": {
+        "path": "TASK/metadata/LOMO45-actual.json",
+        "sha256": "3e2f2b645afce451ec3a1b156ed26fd0d7cc63cc7f8864927c3ee87ccb7debd9"
+      },
+      "actual_UI": {
+        "schema": "ACTUAL_OWNER_UI_METADATA_CORRECTION_V1",
+        "item_id": "4779a4a8-497b-4f08-9bd5-2dee28490ed7",
+        "before_visible_controls": {
+          "workspace-aliases": "",
+          "workspace-article": "",
+          "workspace-colour": "",
+          "workspace-description-en": "LOMO / LOMO-AVM 1:43 scale model of the ZIS-5V timber truck with two-axle pole trailer and log load.",
+          "workspace-description-ru": "Коллекционная модель «ЛОМО / ЛОМО-АВМ» в масштабе 1:43: ЗИС-5В, лесовоз с двухосным роспуском и лесом.",
+          "workspace-issue": "",
+          "workspace-name": "LOMO / LOMO-AVM — ZIS-5V timber truck with two-axle pole trailer and log load",
+          "workspace-name-en": "ZIS-5V timber truck with two-axle pole trailer and log load",
+          "workspace-name-ru": "ЗИС-5В, лесовоз с двухосным роспуском и лесом",
+          "workspace-order": "0",
+          "workspace-prototype": "ZIS-5V",
+          "workspace-prototype-years": "",
+          "workspace-release-date": ""
+        },
+        "after_visible_controls": {
+          "workspace-aliases": "",
+          "workspace-article": "",
+          "workspace-colour": "",
+          "workspace-description-en": "LOMO / LOMO-AVM collectible model in 1:43 scale. ZIS-5V timber truck with logs and a single-axle pole trailer: two truck axles and one trailer axle. The retail source says two-axle trailer, while all three exact photographs of product Lm-134 show one trailer axle. The display title follows the photographs; the original source name is preserved for provenance. Source: https://ritmonexx.ru/product/zis-5v-gruzovik-s-dvuhosnym-rospuskom-i-lesom-12415.",
+          "workspace-description-ru": "Коллекционная модель ЛОМО / ЛОМО-АВМ в масштабе 1:43. ЗИС-5В с лесом и одноосным роспуском: у грузовика две оси, у роспуска одна. Торговый источник называет роспуск двухосным, но все три точные фотографии изделия Lm-134 показывают одну ось роспуска. Отображаемое название уточнено по фотографиям; исходное наименование сохранено для происхождения данных. Источник: https://ritmonexx.ru/product/zis-5v-gruzovik-s-dvuhosnym-rospuskom-i-lesom-12415.",
+          "workspace-issue": "",
+          "workspace-name": "LOMO / LOMO-AVM — ZIS-5V timber truck with two-axle pole trailer and log load",
+          "workspace-name-en": "ZIS-5V timber truck with single-axle pole trailer and log load",
+          "workspace-name-ru": "ЗИС-5В, лесовоз с одноосным роспуском и лесом",
+          "workspace-order": "0",
+          "workspace-prototype": "ZIS-5V",
+          "workspace-prototype-years": "",
+          "workspace-release-date": ""
+        },
+        "success_text": "Запись каталога сохранена.",
+        "canonical_source_name_preserved": true,
+        "literal_UI_readback": true,
+        "changed_control_ids": [
+          "workspace-description-en",
+          "workspace-description-ru",
+          "workspace-name-en",
+          "workspace-name-ru"
+        ]
+      }
+    }
+  ],
+  "anonymous_verification_scope": "Names/prototype checked in public DTO; descriptions and hidden Owner fields are bound by actual visible-control save/readback witnesses, not re-fetched anonymously."
+}

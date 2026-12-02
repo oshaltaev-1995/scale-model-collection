@@ -1,0 +1,124 @@
+{
+  "schema": "ROOT_TEAM_FULL_ASSET_ADOPTION_V1",
+  "dataset": "lomo",
+  "index": 1,
+  "item_id": "d56781fc-8bee-4922-acb5-ab65d64f3b10",
+  "publication_authorized": true,
+  "compatible_base_vehicle": true,
+  "blockers": [],
+  "facts": [
+    "Two-axle chassis correction: r2 has exactly one front axle and one rear wheel position per side; no extra intermediate/rear axle. Rear far-side wheels are partly hidden naturally. The third axle present in rejectedr1 is removed.",
+    "Early square cab and bonnet: Same square cab/rectangular glazing/roof projection and long louvred bonnet. The later rounded355M cab is not substituted.",
+    "Angular broken fenders and running board: Flat upper wings, sharp angular rear descent and low brown board retained; rounded front wings are not substituted.",
+    "Gross left gas-generator component layout: Two separate left units in those positions, plus restrained high opposite apparatus; no timber platform locker or additional invented service equipment.",
+    "Exact080 cargo-body class: Long shallow brown plank sides and tall dark canvas with near-flat upper run are retained; no logs, stakes, pole trailer or drawbar from96 are copied.",
+    "Complete silhouette and natural frame: Complete nose-left/driver-side view, generous balanced margins, both axles/equipment and canvas entirely within frame; proportions are natural and new automatic framing passes."
+  ],
+  "actual_master": {
+    "path": "TASK/LOMO01-extra/LOMO01-r2.png",
+    "sha256": "fa8c8ff2c4c26798a1608137612c112b0d5ac7426e2a6d3d8e3baf05cc410d93",
+    "FULL": true,
+    "viewer": "agent:root"
+  },
+  "real_primary_source": {
+    "path": "TASK/lomo/qa/research/080-boxed-original.jpg",
+    "sha256": "721c1d5d1380f8a46186bd2ed94feb24a9de3b5dc8202dfe1bf422160a061b88",
+    "bytes": 36895,
+    "format": "JPEG",
+    "dimensions": [
+      500,
+      300
+    ],
+    "mode": "RGB",
+    "opaque": true,
+    "metadata_keys": [
+      "jfif",
+      "jfif_version",
+      "dpi",
+      "jfif_unit",
+      "jfif_density"
+    ],
+    "animated": false,
+    "has_EXIF": false,
+    "role": "REAL_SOURCE_PHOTO_EXACT080_BODY_CANVAS_PROPORTIONS",
+    "FULL": true,
+    "FULL_viewed": true,
+    "viewer": "agent:root/lomo_image_qa",
+    "FULL_view_method": "tools.view_image(actual local body, original delivered bounds)"
+  },
+  "additional_sources": [
+    {
+      "path": "TASK/lomo/qa/embedded/LOMO-96-embedded-00.jpg",
+      "sha256": "7ef633c9719c1283f3f89876f72ffad4d2d5bace3c818136d82696f471926945",
+      "bytes": 38080,
+      "format": "JPEG",
+      "dimensions": [
+        680,
+        454
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "metadata_keys": [
+        "jfif",
+        "jfif_version",
+        "jfif_unit",
+        "jfif_density"
+      ],
+      "animated": false,
+      "has_EXIF": false,
+      "role": "REAL_SOURCE_PHOTO_352L_SUPPLEMENTAL_COMPONENT_FRONT_SIDE",
+      "FULL": true,
+      "FULL_viewed": true,
+      "viewer": "agent:root/lomo_image_qa",
+      "FULL_view_method": "tools.view_image(actual local body, original delivered bounds)"
+    },
+    {
+      "path": "TASK/lomo/qa/embedded/LOMO-96-embedded-03.jpg",
+      "sha256": "83c7ea1c5562c4a5142a2acb74f95bc689a50ddaf57a97152e0c4e8f8b31ae56",
+      "bytes": 18008,
+      "format": "JPEG",
+      "dimensions": [
+        420,
+        280
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "metadata_keys": [
+        "jfif",
+        "jfif_version",
+        "jfif_unit",
+        "jfif_density"
+      ],
+      "animated": false,
+      "has_EXIF": false,
+      "role": "REAL_SOURCE_PHOTO_352L_SUPPLEMENTAL_COMPONENT_LEFT_EQUIPMENT",
+      "FULL": true,
+      "FULL_viewed": true,
+      "viewer": "agent:root/lomo_image_qa",
+      "FULL_view_method": "tools.view_image(actual local body, original delivered bounds)"
+    }
+  ],
+  "independent_QA": {
+    "path": "TASK/LOMO01-extra/LOMO01-r2.independent-QA.json",
+    "sha256": "2ed441452b793e7fc6cfc065e738cadd236f7959aaaa69ffe894b773efbde8c3"
+  },
+  "component_reference_check": {
+    "path": "TASK/lomo/qa/HOLD01-component-check.json",
+    "sha256": "a2a7ecc0000e574fbb934383e11e38daa9534cc2edb39be89ca6f5be6d11895e"
+  },
+  "limitations": [
+    "Exact080 frontal radiator/headlight face is not directly resolved in its boxed side photo. r2 uses the visibly compatible352-family front from actual352L component photos; exact080 frontal casting/trim is not claimed.",
+    "Exact080 lower cylinder plumbing, cylinder base connections and hidden opposite equipment are obscured by glare/angle. Gross positions are supported, fine pipes/caps/fasteners remain illustrative and understated.",
+    "Boxed080 photograph is500x300 with reflections. It supports body/canvas silhouette and broad proportions but not every upright, board division, canvas seam/strap, rear closure or individual hinge.",
+    "Precise brown shade under reflective packaging and realistic material texture are not independently certified; ordinary colour difference does not block base-vehicle use.",
+    "The352L references are component-only evidence. Complete logging chassis length, short platform, locker, stakes, logs or pole trailer must not be inferred to belong to080; none is added to acceptedr2.",
+    "This reviewer fully inspected actualr2/r1 and three actual photographs and checked local receipt/input byte chains. Native tool calls were not re-executed or independently replayed; no broader factory-exact authenticity claim is made.",
+    "This separate extra-phase QA does not modify the frozen166-publication ledger, previous96-row archive QA or existing production verification."
+  ],
+  "review_basis": "ROOT personally FULL compared actual selectedr2 with exact080 boxed and two compatible352L component photos; separate independent individual FULL QA adopted. Scope is base_vehicle illustration, not all exact080 front casting or hidden mechanisms.",
+  "ROOT_direct_FULL": true,
+  "external_original_PNG_and_dispatch_verified": null,
+  "publication_content_kind": "prototype_illustration",
+  "publication_granularity": "base_vehicle",
+  "prior_166_phase_unchanged": true
+}

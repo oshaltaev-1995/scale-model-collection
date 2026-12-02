@@ -1,0 +1,201 @@
+{
+  "schema": "LOMO_ART080_ROOT_CURATED_TEXT_EVIDENCE_V1",
+  "text_only": true,
+  "status": "FROZEN_AFTER_ACTUAL_PASS",
+  "production_writes_by_builder": 0,
+  "network_calls_by_builder": 0,
+  "original_input_pins": [
+    {
+      "path": "TASK/LOMO01-extra/final-public-verification-actual-v2.json",
+      "sha256": "0c07d1c5703ff3d0da48b8baeec806f05c6afdcfc048fc57e4c3f152e800b2dc",
+      "bytes": 243067,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/LOMO01-extra/production-mutation-ledger.json",
+      "sha256": "ec4b5a53f006fe5871281d30d58f0f85ff3c90758d66b3603482abcadee2539a",
+      "bytes": 2841,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/LOMO01-extra/actual-before-public.json",
+      "sha256": "d0e57fb04cdf681d645b83ac9e55d08094aec25cf7d866704022fd7835b24f81",
+      "bytes": 10190849,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/LOMO01-extra/ROOT-adoption.json",
+      "sha256": "22dc7259cd1467193c70b213665c303e5d3b24e093c0c6217f5f2a9b15e03b3f",
+      "bytes": 6624,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/LOMO01-extra/LOMO01-r2.independent-QA.json",
+      "sha256": "2ed441452b793e7fc6cfc065e738cadd236f7959aaaa69ffe894b773efbde8c3",
+      "bytes": 14632,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/LOMO01-extra/owner-ui-actual.json",
+      "sha256": "698803273fb38744bc17b12258f07384d286cccda8420f3d653da9a39be7a56e",
+      "bytes": 736,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/LOMO01-extra/LOMO01-r1.actual.json",
+      "sha256": "f318c2d81f7cef09bc0cf87854746dcce7cc3fa653eb6c03ed61d62f837bae6b",
+      "bytes": 1234,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/LOMO01-extra/LOMO01-r1.arguments.json",
+      "sha256": "eb95da72b4ff66e564d469fffcb177e4e302517b939eb7e2a58e7c2110ca429a",
+      "bytes": 3703,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/LOMO01-extra/LOMO01-r1.pre-call.json",
+      "sha256": "8e2142e3c7d525e076c60bd01bae73a5b6f4533b62cc29428128d91827c67324",
+      "bytes": 1684,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "NATIVE/exec-9bd9e303-72ed-458c-9fab-aa5b73e1634a.png",
+      "sha256": "d54afa59165940cc04d7161bf4f16ee16207ee581011a458cd8552e98fdc5ae1",
+      "bytes": 1721749,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/LOMO01-extra/LOMO01-r1.png",
+      "sha256": "d54afa59165940cc04d7161bf4f16ee16207ee581011a458cd8552e98fdc5ae1",
+      "bytes": 1721749,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/lomo/qa/research/080-boxed-original.jpg",
+      "sha256": "721c1d5d1380f8a46186bd2ed94feb24a9de3b5dc8202dfe1bf422160a061b88",
+      "bytes": 36895,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/lomo/qa/embedded/LOMO-96-embedded-00.jpg",
+      "sha256": "7ef633c9719c1283f3f89876f72ffad4d2d5bace3c818136d82696f471926945",
+      "bytes": 38080,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/lomo/qa/embedded/LOMO-96-embedded-03.jpg",
+      "sha256": "83c7ea1c5562c4a5142a2acb74f95bc689a50ddaf57a97152e0c4e8f8b31ae56",
+      "bytes": 18008,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/LOMO01-extra/LOMO01-r2.actual.json",
+      "sha256": "a6bb2534ac9b3ec363427f055623ece8995c441c053a9e8c84099e945baa9efe",
+      "bytes": 1238,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/LOMO01-extra/LOMO01-r2.arguments.json",
+      "sha256": "031ad9225ea98c6e9313c9a7a0d41273a65436f9b68477958eac23a5bca59ba9",
+      "bytes": 2740,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/LOMO01-extra/LOMO01-r2.pre-call.json",
+      "sha256": "4d890d809aeda709f138a98123cec4b7d0c7b9efbde2bfd52018d547d05811dd",
+      "bytes": 1937,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "NATIVE/exec-d17659a7-5ce8-472c-9bf8-b9f3e8809466.png",
+      "sha256": "fa8c8ff2c4c26798a1608137612c112b0d5ac7426e2a6d3d8e3baf05cc410d93",
+      "bytes": 1504887,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/LOMO01-extra/LOMO01-r2.png",
+      "sha256": "fa8c8ff2c4c26798a1608137612c112b0d5ac7426e2a6d3d8e3baf05cc410d93",
+      "bytes": 1504887,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/lomo/qa/HOLD01-component-check.json",
+      "sha256": "a2a7ecc0000e574fbb934383e11e38daa9534cc2edb39be89ca6f5be6d11895e",
+      "bytes": 8276,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/LOMO01-extra/verify-extra-reviewed.py",
+      "sha256": "85edb70ce2cd8224274c1dd569f62dffb8260107f472450e334403eefe752326",
+      "bytes": 20416,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/production-mutation-ledger.json",
+      "sha256": "ca839dec163e8d400bf894cd4fec6f27e193d04c29fadaca228fb041c38ebb17",
+      "bytes": 235439,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/final-public-verification-actual.json",
+      "sha256": "d13788383d27b6e7f7c3eb086f24e29b32c4eb44913689fddd00c2ecf40437d4",
+      "bytes": 1385117,
+      "pinned_in_final_proof": true
+    }
+  ],
+  "payload_files": [
+    {
+      "path": "README.md",
+      "sha256": "661e8d287a7c68286713bb64e7932da61e33090bebdf7f4f1a451eba2ab11633",
+      "bytes": 1844
+    },
+    {
+      "path": "ROOT-adoption.json",
+      "sha256": "a5bff7077f28d931552c243a2fd99ae9e7279cc111a0059f3a475fa89bc48a47",
+      "bytes": 6098
+    },
+    {
+      "path": "actual-owner-UI1-five-values.json",
+      "sha256": "698803273fb38744bc17b12258f07384d286cccda8420f3d653da9a39be7a56e",
+      "bytes": 736
+    },
+    {
+      "path": "baseline-summary.json",
+      "sha256": "8775afe09c3f2ad9850d1a2d1db3878a339072accb539552b21d16d72c426af1",
+      "bytes": 4006
+    },
+    {
+      "path": "component-reference-check.json",
+      "sha256": "e6aca92e9365e20e5ac199b1d6b9563a9c137cf990dfc284a81cf749893b1aac",
+      "bytes": 7814
+    },
+    {
+      "path": "final-PASS-summary-and-derivatives.json",
+      "sha256": "da6c2cef0310593e444206200ca9fc8887bb9c634506e340d64b0a925731cb4a",
+      "bytes": 35287
+    },
+    {
+      "path": "independent-QA.json",
+      "sha256": "ed5c81bec3170433e234c0c81172f24502e92734a45d98521dee49f94d90cd16",
+      "bytes": 13613
+    },
+    {
+      "path": "native-actual-generation2.json",
+      "sha256": "5ce06ef7303d795c5759ccd52323ad71b0d5abdcbc115e716b6ae800de6d0c1c",
+      "bytes": 11992
+    },
+    {
+      "path": "production-mutation-ledger.json",
+      "sha256": "5ad0d8f75e973b941c0dffb702baade44bc99fb5b1484cd78e9523ddb74c99a1",
+      "bytes": 2113
+    },
+    {
+      "path": "summary.json",
+      "sha256": "9028116249dfa518db540844e878839694ab7e3da7f7b1de181b9b179edcd6d4",
+      "bytes": 1275
+    }
+  ],
+  "payload_sha256": "62eb97cca54e1e9120208e4b4ea8f1a56d387bc47458d1e1ce18a5e4960fa7f8",
+  "digest_contract": "SHA256 canonical UTF8 JSON ensure_ascii=false sort_keys=true separators comma/colon; excludes index itself."
+}

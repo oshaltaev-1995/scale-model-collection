@@ -1,0 +1,98 @@
+{
+  "original_pin": {
+    "path": "TASK/LOMO01-extra/actual-before-public.json",
+    "sha256": "d0e57fb04cdf681d645b83ac9e55d08094aec25cf7d866704022fd7835b24f81"
+  },
+  "status": "BASELINE_CAPTURED",
+  "actual_JSON_GET_count": 86,
+  "main_ledger": {
+    "path": "TASK/production-mutation-ledger.json",
+    "sha256": "ca839dec163e8d400bf894cd4fec6f27e193d04c29fadaca228fb041c38ebb17"
+  },
+  "main_proof": {
+    "path": "TASK/final-public-verification-actual.json",
+    "sha256": "d13788383d27b6e7f7c3eb086f24e29b32c4eb44913689fddd00c2ecf40437d4"
+  },
+  "started_at_utc": "2026-12-02T19:41:07.832334+00:00",
+  "finished_at_utc": "2026-12-02T19:41:52.362245+00:00",
+  "global_scope": {
+    "ru": {
+      "cards": 4045,
+      "with_primary": 2208,
+      "projection_sha256": "5ef885964f955a9385d24dd04e55f368e7bbb9733003422b854e04adf10c39bc"
+    },
+    "en": {
+      "cards": 4045,
+      "with_primary": 2208,
+      "projection_sha256": "d75af2d9af61f79b8b1873b055e4acc1ad102adabcef82250c0dc3c0eaf4d58e"
+    }
+  },
+  "protected_actual_DETAIL_rows": [
+    {
+      "item_id": "d56781fc-8bee-4922-acb5-ab65d64f3b10",
+      "locale": "ru",
+      "projection": {
+        "id": "d56781fc-8bee-4922-acb5-ab65d64f3b10",
+        "name": "УралЗИС-352, газогенераторный грузовой автомобиль с ломаным крылом, коричневый",
+        "article_number": "080",
+        "issue_number": null,
+        "prototype_model": "UralZIS-352",
+        "prototype_production_years": null,
+        "colour_name": "коричневый",
+        "release_date": null,
+        "created_at": "2026-11-27T13:42:23.663493Z",
+        "updated_at": "2026-11-27T13:42:28.977008Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "82bd4087-1b86-408c-989a-ee4ff9cfbecb",
+        "manufacturer_name": "ЛОМО / ЛОМО-АВМ",
+        "aliases": [],
+        "brand": null,
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    },
+    {
+      "item_id": "d56781fc-8bee-4922-acb5-ab65d64f3b10",
+      "locale": "en",
+      "projection": {
+        "id": "d56781fc-8bee-4922-acb5-ab65d64f3b10",
+        "name": "UralZIS-352 gas-generator truck with angular front fender, brown",
+        "article_number": "080",
+        "issue_number": null,
+        "prototype_model": "UralZIS-352",
+        "prototype_production_years": null,
+        "colour_name": "коричневый",
+        "release_date": null,
+        "created_at": "2026-11-27T13:42:23.663493Z",
+        "updated_at": "2026-11-27T13:42:28.977008Z",
+        "merged_into_id": null,
+        "merged_at": null,
+        "manufacturer_id": "82bd4087-1b86-408c-989a-ee4ff9cfbecb",
+        "manufacturer_name": "LOMO / LOMO-AVM",
+        "aliases": [],
+        "brand": null,
+        "scale": {
+          "id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+          "denominator": 43,
+          "display_name": "1:43"
+        },
+        "series": null,
+        "primary_image": null
+      }
+    }
+  ],
+  "full_census_copied": false,
+  "limitations": [
+    "Separate one-card extra phase. Main166 ledger/proof are immutable prerequisites; no additional main publication is inferred.",
+    "Before capture rechecks main166 frozen predicates and media UUID/classification. Main proof did not retain full final DTOs or exact four changed timestamps; complete post166 DTOs are first pinned in this extra before capture.",
+    "After verification compares every captured public projection exactly except080primary. Hidden Owner fields and unrelated body bytes are not re-fetched.",
+    "Native photo dispatch bytes, literal UI tuple, ROOT adoption and independent FULL QA are pinned witnesses; geometry is not established by code or prompt.",
+    "Sequential anonymous GETs are not an atomic DB snapshot. No signed/grant URL is retained."
+  ]
+}

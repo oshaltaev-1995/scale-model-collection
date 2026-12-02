@@ -1,0 +1,305 @@
+{
+  "schema": "LOMO01_EXTRA_INDEPENDENT_BASE_VEHICLE_QA_V1",
+  "created_utc": "2026-12-02T19:35:12.759241+00:00",
+  "item_id": "d56781fc-8bee-4922-acb5-ab65d64f3b10",
+  "index": 1,
+  "article": "080",
+  "group_id": "LOMO01",
+  "version": "r2",
+  "name": "УралЗИС-352, газогенераторный грузовой автомобиль с ломаным крылом, коричневый",
+  "decision": "ACCEPT_WITH_LIMITS",
+  "compatible_base_vehicle": true,
+  "blockers": [],
+  "acceptance_scope": {
+    "content_kind": "prototype_illustration",
+    "prototype_granularity": "base_vehicle",
+    "factory_exact_replica_or_all_hidden_details_confirmed": false,
+    "publication_performed_by_this_reviewer": false
+  },
+  "actual_master": {
+    "path": "TASK/LOMO01-extra/LOMO01-r2.png",
+    "sha256": "fa8c8ff2c4c26798a1608137612c112b0d5ac7426e2a6d3d8e3baf05cc410d93",
+    "bytes": 1504887,
+    "format": "PNG",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "opaque": true,
+    "metadata_keys": [],
+    "animated": false,
+    "has_EXIF": false,
+    "role": "selected_native_output",
+    "FULL": true,
+    "FULL_viewed": true,
+    "viewer": "agent:root/lomo_image_qa",
+    "FULL_view_method": "tools.view_image(actual local body, original delivered bounds)"
+  },
+  "personally_FULL_viewed_source_pins": [
+    {
+      "path": "TASK/lomo/qa/research/080-boxed-original.jpg",
+      "sha256": "721c1d5d1380f8a46186bd2ed94feb24a9de3b5dc8202dfe1bf422160a061b88",
+      "bytes": 36895,
+      "format": "JPEG",
+      "dimensions": [
+        500,
+        300
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "metadata_keys": [
+        "jfif",
+        "jfif_version",
+        "dpi",
+        "jfif_unit",
+        "jfif_density"
+      ],
+      "animated": false,
+      "has_EXIF": false,
+      "role": "REAL_SOURCE_PHOTO_EXACT080_BODY_CANVAS_PROPORTIONS",
+      "FULL": true,
+      "FULL_viewed": true,
+      "viewer": "agent:root/lomo_image_qa",
+      "FULL_view_method": "tools.view_image(actual local body, original delivered bounds)"
+    },
+    {
+      "path": "TASK/lomo/qa/embedded/LOMO-96-embedded-00.jpg",
+      "sha256": "7ef633c9719c1283f3f89876f72ffad4d2d5bace3c818136d82696f471926945",
+      "bytes": 38080,
+      "format": "JPEG",
+      "dimensions": [
+        680,
+        454
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "metadata_keys": [
+        "jfif",
+        "jfif_version",
+        "jfif_unit",
+        "jfif_density"
+      ],
+      "animated": false,
+      "has_EXIF": false,
+      "role": "REAL_SOURCE_PHOTO_352L_SUPPLEMENTAL_COMPONENT_FRONT_SIDE",
+      "FULL": true,
+      "FULL_viewed": true,
+      "viewer": "agent:root/lomo_image_qa",
+      "FULL_view_method": "tools.view_image(actual local body, original delivered bounds)"
+    },
+    {
+      "path": "TASK/lomo/qa/embedded/LOMO-96-embedded-03.jpg",
+      "sha256": "83c7ea1c5562c4a5142a2acb74f95bc689a50ddaf57a97152e0c4e8f8b31ae56",
+      "bytes": 18008,
+      "format": "JPEG",
+      "dimensions": [
+        420,
+        280
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "metadata_keys": [
+        "jfif",
+        "jfif_version",
+        "jfif_unit",
+        "jfif_density"
+      ],
+      "animated": false,
+      "has_EXIF": false,
+      "role": "REAL_SOURCE_PHOTO_352L_SUPPLEMENTAL_COMPONENT_LEFT_EQUIPMENT",
+      "FULL": true,
+      "FULL_viewed": true,
+      "viewer": "agent:root/lomo_image_qa",
+      "FULL_view_method": "tools.view_image(actual local body, original delivered bounds)"
+    }
+  ],
+  "positive_visible_feature_matches": [
+    {
+      "feature": "Two-axle chassis correction",
+      "observed_in_sources": "Exact080 boxed truck has one front and one rear axle, not a tandem rear bogie.",
+      "observed_in_actual_output": "r2 has exactly one front axle and one rear wheel position per side; no extra intermediate/rear axle. Rear far-side wheels are partly hidden naturally. The third axle present in rejectedr1 is removed."
+    },
+    {
+      "feature": "Early square cab and bonnet",
+      "observed_in_sources": "Both080 and clearer352L sources show a high square cab, rectangular driver glazing, projecting flat roof edge and long bonnet with vertical side louvres.",
+      "observed_in_actual_output": "Same square cab/rectangular glazing/roof projection and long louvred bonnet. The later rounded355M cab is not substituted."
+    },
+    {
+      "feature": "Angular broken fenders and running board",
+      "observed_in_sources": "080 side photograph and352L side close-up show flat-topped angular fenders with diagonal descent toward the low running board.",
+      "observed_in_actual_output": "Flat upper wings, sharp angular rear descent and low brown board retained; rounded front wings are not substituted."
+    },
+    {
+      "feature": "Gross left gas-generator component layout",
+      "observed_in_sources": "Small dark vertical unit with round lower end by bonnet/front of door; separate tall dark cylinder immediately behind door; high opposite apparatus visible above cab in352L.",
+      "observed_in_actual_output": "Two separate left units in those positions, plus restrained high opposite apparatus; no timber platform locker or additional invented service equipment."
+    },
+    {
+      "feature": "Exact080 cargo-body class",
+      "observed_in_sources": "Exact boxed080 shows a full-length low horizontally boarded bed and a tall near-rectangular dark canvas cover, rather than a logging platform/pole trailer.",
+      "observed_in_actual_output": "Long shallow brown plank sides and tall dark canvas with near-flat upper run are retained; no logs, stakes, pole trailer or drawbar from96 are copied."
+    },
+    {
+      "feature": "Complete silhouette and natural frame",
+      "observed_in_sources": "080 bed-to-cab relation is a long two-axle covered cargo truck; canonical catalogue style calls for a complete nose-left front-three-quarter subject.",
+      "observed_in_actual_output": "Complete nose-left/driver-side view, generous balanced margins, both axles/equipment and canvas entirely within frame; proportions are natural and new automatic framing passes."
+    }
+  ],
+  "manual_style_assessment": {
+    "orientation": "compliant",
+    "complete_vehicle_visible": true,
+    "balanced_framing": true,
+    "restrained_catalogue_lighting": true,
+    "uniform_studio_background": true,
+    "notes": [
+      "Front-left three-quarter view with driver side visible; no mirroring, text, watermarks, package, display base or scene.",
+      "Natural high-covered truck proportions retained; no distortion to fit ordinary passenger-car ratios.",
+      "Warm ivory background and soft contact shadow visually consistent with catalogue; hard raster gates also pass."
+    ]
+  },
+  "canonical_raster": {
+    "standard_version": "catalogue-illustration-visual-standard-v2",
+    "width": 1536,
+    "height": 1024,
+    "exact_canvas": true,
+    "opaque_canvas": true,
+    "border_mean_delta": 1.57,
+    "border_p95_delta": 2,
+    "corner_patch_spread": 0.54,
+    "background_compliant": true,
+    "subject_bbox": [
+      256,
+      240,
+      1264,
+      792
+    ],
+    "subject_width_ratio": 0.6562,
+    "subject_height_ratio": 0.5391,
+    "margins": [
+      0.1667,
+      0.2344,
+      0.1771,
+      0.2266
+    ],
+    "passenger_car_target": "pass",
+    "clipping": "pass",
+    "problems": []
+  },
+  "canonical_inspector": {
+    "path": "REPO/backend/src/scale_model_collection/catalogue_illustration_visual_standard.py",
+    "sha256": "e219b06dd364957a93bb0e1a30bcb6e3982359ea73d4c8688ed7230111bf0939",
+    "executed_with": "backend/.venv/bin/python -B",
+    "output_pixels_edited": false
+  },
+  "previous_edit_target": {
+    "pin": {
+      "path": "TASK/LOMO01-extra/LOMO01-r1.png",
+      "sha256": "d54afa59165940cc04d7161bf4f16ee16207ee581011a458cd8552e98fdc5ae1",
+      "bytes": 1721749,
+      "format": "PNG",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "metadata_keys": [],
+      "animated": false,
+      "has_EXIF": false,
+      "role": "actual_rejected_r1_edit_input_not_geometry_source",
+      "FULL": true,
+      "FULL_viewed": true,
+      "viewer": "agent:root/lomo_image_qa",
+      "FULL_view_method": "tools.view_image(actual local body, original delivered bounds)"
+    },
+    "independent_disposition": "REJECT_THREE_AXLES_AND_OVERSIZE_NOT_FOR_PUBLICATION",
+    "canonical_raster": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.21,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.5,
+      "background_compliant": true,
+      "subject_bbox": [
+        144,
+        200,
+        1408,
+        856
+      ],
+      "subject_width_ratio": 0.8229,
+      "subject_height_ratio": 0.6406,
+      "margins": [
+        0.0938,
+        0.1953,
+        0.0833,
+        0.1641
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "correction_confirmed_in_r2": true
+  },
+  "local_receipt_chain_check": [
+    {
+      "actual_receipt": {
+        "path": "TASK/LOMO01-extra/LOMO01-r1.actual.json",
+        "sha256": "f318c2d81f7cef09bc0cf87854746dcce7cc3fa653eb6c03ed61d62f837bae6b"
+      },
+      "arguments": {
+        "path": "TASK/LOMO01-extra/LOMO01-r1.arguments.json",
+        "sha256": "eb95da72b4ff66e564d469fffcb177e4e302517b939eb7e2a58e7c2110ca429a"
+      },
+      "precall_seal": {
+        "path": "TASK/LOMO01-extra/LOMO01-r1.pre-call.json",
+        "sha256": "8e2142e3c7d525e076c60bd01bae73a5b6f4533b62cc29428128d91827c67324"
+      },
+      "native_workspace_byte_identity": true,
+      "sealed_input_sequence_and_current_bytes_match": true,
+      "actual_calls_declared_in_native_receipt": 1,
+      "not_independently_replayed": true
+    },
+    {
+      "actual_receipt": {
+        "path": "TASK/LOMO01-extra/LOMO01-r2.actual.json",
+        "sha256": "a6bb2534ac9b3ec363427f055623ece8995c441c053a9e8c84099e945baa9efe"
+      },
+      "arguments": {
+        "path": "TASK/LOMO01-extra/LOMO01-r2.arguments.json",
+        "sha256": "031ad9225ea98c6e9313c9a7a0d41273a65436f9b68477958eac23a5bca59ba9"
+      },
+      "precall_seal": {
+        "path": "TASK/LOMO01-extra/LOMO01-r2.pre-call.json",
+        "sha256": "4d890d809aeda709f138a98123cec4b7d0c7b9efbde2bfd52018d547d05811dd"
+      },
+      "native_workspace_byte_identity": true,
+      "sealed_input_sequence_and_current_bytes_match": true,
+      "actual_calls_declared_in_native_receipt": 1,
+      "not_independently_replayed": true
+    }
+  ],
+  "limitations": [
+    "Exact080 frontal radiator/headlight face is not directly resolved in its boxed side photo. r2 uses the visibly compatible352-family front from actual352L component photos; exact080 frontal casting/trim is not claimed.",
+    "Exact080 lower cylinder plumbing, cylinder base connections and hidden opposite equipment are obscured by glare/angle. Gross positions are supported, fine pipes/caps/fasteners remain illustrative and understated.",
+    "Boxed080 photograph is500x300 with reflections. It supports body/canvas silhouette and broad proportions but not every upright, board division, canvas seam/strap, rear closure or individual hinge.",
+    "Precise brown shade under reflective packaging and realistic material texture are not independently certified; ordinary colour difference does not block base-vehicle use.",
+    "The352L references are component-only evidence. Complete logging chassis length, short platform, locker, stakes, logs or pole trailer must not be inferred to belong to080; none is added to acceptedr2.",
+    "This reviewer fully inspected actualr2/r1 and three actual photographs and checked local receipt/input byte chains. Native tool calls were not re-executed or independently replayed; no broader factory-exact authenticity claim is made.",
+    "This separate extra-phase QA does not modify the frozen166-publication ledger, previous96-row archive QA or existing production verification."
+  ],
+  "scope_of_local_actions": "Read-only image/JSON/source inspections, pure local canonical raster analysis and only this new QA JSON write. No generation, UI, network, Git or shared ledger changes.",
+  "positive_geometry_matches": [
+    "Two-axle chassis correction: r2 has exactly one front axle and one rear wheel position per side; no extra intermediate/rear axle. Rear far-side wheels are partly hidden naturally. The third axle present in rejectedr1 is removed.",
+    "Early square cab and bonnet: Same square cab/rectangular glazing/roof projection and long louvred bonnet. The later rounded355M cab is not substituted.",
+    "Angular broken fenders and running board: Flat upper wings, sharp angular rear descent and low brown board retained; rounded front wings are not substituted.",
+    "Gross left gas-generator component layout: Two separate left units in those positions, plus restrained high opposite apparatus; no timber platform locker or additional invented service equipment.",
+    "Exact080 cargo-body class: Long shallow brown plank sides and tall dark canvas with near-flat upper run are retained; no logs, stakes, pole trailer or drawbar from96 are copied.",
+    "Complete silhouette and natural frame: Complete nose-left/driver-side view, generous balanced margins, both axles/equipment and canvas entirely within frame; proportions are natural and new automatic framing passes."
+  ]
+}

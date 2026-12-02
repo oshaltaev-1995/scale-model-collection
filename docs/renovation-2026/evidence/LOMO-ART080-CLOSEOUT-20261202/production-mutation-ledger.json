@@ -1,0 +1,56 @@
+{
+  "schema": "LOMO01_EXTRA_MUTATION_LEDGER_V1",
+  "main_ledger": {
+    "path": "TASK/production-mutation-ledger.json",
+    "sha256": "ca839dec163e8d400bf894cd4fec6f27e193d04c29fadaca228fb041c38ebb17"
+  },
+  "main_proof": {
+    "path": "TASK/final-public-verification-actual.json",
+    "sha256": "d13788383d27b6e7f7c3eb086f24e29b32c4eb44913689fddd00c2ecf40437d4"
+  },
+  "baseline": {
+    "path": "TASK/LOMO01-extra/actual-before-public.json",
+    "sha256": "d0e57fb04cdf681d645b83ac9e55d08094aec25cf7d866704022fd7835b24f81"
+  },
+  "assets": [
+    {
+      "dataset": "lomo",
+      "index": 1,
+      "item_id": "d56781fc-8bee-4922-acb5-ab65d64f3b10",
+      "path": "TASK/LOMO01-extra/LOMO01-r2.png",
+      "sha256": "fa8c8ff2c4c26798a1608137612c112b0d5ac7426e2a6d3d8e3baf05cc410d93",
+      "adoption": {
+        "path": "TASK/LOMO01-extra/ROOT-adoption.json",
+        "sha256": "22dc7259cd1467193c70b213665c303e5d3b24e093c0c6217f5f2a9b15e03b3f"
+      },
+      "receipt": {
+        "item_id": "d56781fc-8bee-4922-acb5-ab65d64f3b10",
+        "media_id": "47e62cc0-7c51-55f1-aa42-15e92951d694",
+        "original_sha256": "fa8c8ff2c4c26798a1608137612c112b0d5ac7426e2a6d3d8e3baf05cc410d93",
+        "selection_fingerprint": "bc38ed268162e9ee9885dcbf8215cd07b7770b3a4c91b1dd969510d9c8803ad9",
+        "publication_fingerprint": "63611b18d6033d3a8811baafbd603b8ed4662f93f725fd874da3569cb6cc9dec"
+      },
+      "actual_receipt": {
+        "path": "TASK/LOMO01-extra/owner-ui-actual.json",
+        "sha256": "698803273fb38744bc17b12258f07384d286cccda8420f3d653da9a39be7a56e",
+        "pointer": "/rows/0"
+      }
+    }
+  ],
+  "generation_receipts": [
+    {
+      "path": "TASK/LOMO01-extra/LOMO01-r1.actual.json",
+      "sha256": "f318c2d81f7cef09bc0cf87854746dcce7cc3fa653eb6c03ed61d62f837bae6b"
+    },
+    {
+      "path": "TASK/LOMO01-extra/LOMO01-r2.actual.json",
+      "sha256": "a6bb2534ac9b3ec363427f055623ece8995c441c053a9e8c84099e945baa9efe"
+    }
+  ],
+  "current_generation_calls": 2,
+  "expected_primary_count": 2209,
+  "card_metadata_edits": 0,
+  "new_card_creations": 0,
+  "deletions": 0,
+  "deployments": 0
+}

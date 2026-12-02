@@ -1,0 +1,122 @@
+{
+  "schema": "LOMO_HOLD01_COMPONENT_REFERENCE_CHECK_V1",
+  "created_utc": "2026-12-02T19:24:31.808946+00:00",
+  "scope": "Only a new source-photo component comparison; no generation, UI, Git, ledger or frozen independent-QA edits. No HTTP performed.",
+  "target": {
+    "index": 1,
+    "uuid": "d56781fc-8bee-4922-acb5-ab65d64f3b10",
+    "article": "080",
+    "name": "УралЗИС-352, газогенераторный грузовой автомобиль с ломаным крылом, коричневый"
+  },
+  "supplemental_source_subject": {
+    "index": 96,
+    "uuid": "810baa47-e0c6-4a7b-bf0e-d0c6dfa34009",
+    "name": "УралЗИС-352Л, газогенераторный лесовоз с роспуском и берёзовым лесом, коричневый",
+    "not_a_whole_vehicle_substitute": true
+  },
+  "reference_admissibility": "ACCEPT_SUPPLEMENTAL_COMPONENT_REFERENCE_WITH_SCOPE_LIMITS",
+  "catalogue_HOLD01_disposition": "UNCHANGED_PENDING_ROOT_DECISION_AND_ACTUAL_NEW_MASTER_QA",
+  "generation_candidate_assessment": "A component-based reference trial is defensible if ROOT accepts the explicit unresolved details below. No new master exists in this review and no automatic publication approval is given.",
+  "source_pins": [
+    {
+      "path": "TASK/lomo/qa/research/080-boxed-original.jpg",
+      "sha256": "721c1d5d1380f8a46186bd2ed94feb24a9de3b5dc8202dfe1bf422160a061b88",
+      "bytes": 36895,
+      "dimensions": [
+        500,
+        300
+      ],
+      "format": "JPEG",
+      "role": "EXACT_ART080_ONLY_BOXED_PHOTOGRAPH",
+      "FULL_viewed": true,
+      "FULL_view_method": "tools.view_image(actual local body, original delivered bounds)",
+      "url": "https://uraligrushka.ru/images/virtuemart/product/530b0e89abfc1.jpg",
+      "is_generated_illustration": false
+    },
+    {
+      "path": "TASK/lomo/qa/embedded/LOMO-01-embedded-00.jpg",
+      "sha256": "9ac98da960e852ec1e380c6160c7dfa5a8961a2e5a69db92d9b15a5a034fb794",
+      "bytes": 33085,
+      "dimensions": [
+        680,
+        454
+      ],
+      "format": "JPEG",
+      "role": "DELIVERED_ART080_SAME_BOXED_PHOTO_PRESENTATION",
+      "FULL_viewed": true,
+      "FULL_view_method": "tools.view_image(actual local body, original delivered bounds)",
+      "url": "https://uraligrushka.ru/images/virtuemart/product/530b0e89abfc1.jpg",
+      "is_generated_illustration": false
+    },
+    {
+      "path": "TASK/lomo/qa/embedded/LOMO-96-embedded-00.jpg",
+      "sha256": "7ef633c9719c1283f3f89876f72ffad4d2d5bace3c818136d82696f471926945",
+      "bytes": 38080,
+      "dimensions": [
+        680,
+        454
+      ],
+      "format": "JPEG",
+      "role": "REAL_352L_SUPPLEMENTAL_CAB_FENDER_EQUIPMENT_GEOMETRY",
+      "FULL_viewed": true,
+      "FULL_view_method": "tools.view_image(actual local body, original delivered bounds)",
+      "url": "[query-bearing public reference omitted; URL SHA256=23952eac7eae39c0e290e33f1fe12810d8754a69f4a28ad1b0bd184717bd3b35]",
+      "is_generated_illustration": false
+    },
+    {
+      "path": "TASK/lomo/qa/embedded/LOMO-96-embedded-03.jpg",
+      "sha256": "83c7ea1c5562c4a5142a2acb74f95bc689a50ddaf57a97152e0c4e8f8b31ae56",
+      "bytes": 18008,
+      "dimensions": [
+        420,
+        280
+      ],
+      "format": "JPEG",
+      "role": "REAL_352L_CLOSE_SIDE_GEOMETRY_DELIVERED_EMBEDDED",
+      "FULL_viewed": true,
+      "FULL_view_method": "tools.view_image(actual local body, original delivered bounds)",
+      "url": "[query-bearing public reference omitted; URL SHA256=96066d659a1e5c97183630478dcac97a517d25335745879b1a95637e5b9abe92]",
+      "is_generated_illustration": false
+    }
+  ],
+  "positive_compatibility_findings": [
+    {
+      "component": "Cab and bonnet side",
+      "finding": "Both show the early square cab with nearly vertical rectangular driver glazing, projecting flat roof edge, long straight bonnet and a long field of vertical side louvres. No late rounded 355M-type cab or another cab generation is introduced by using96.",
+      "strength": "DIRECT_SIDE_PROFILE_MATCH"
+    },
+    {
+      "component": "Angular front fender and step",
+      "finding": "Both show the broken/angular fender with flat upper wing, diagonal rear descent and low running board, not the rounded-wing352 variant found in the previous external search.",
+      "strength": "DIRECT_VISIBLE_ANGULAR_FENDER_MATCH"
+    },
+    {
+      "component": "Gross left gas-producer equipment position",
+      "finding": "In both, a narrow dark vertical unit is visible by the rear bonnet/front door region with a round lower fitting, and a tall dark cylinder immediately behind the left door. The clearer96 side view can explain those same gross positions on080.",
+      "strength": "DIRECT_GROSS_POSITION_MATCH; FINE_LOWER_CONNECTIONS_OBSCURED_ON080"
+    },
+    {
+      "component": "080 body class and cover silhouette",
+      "finding": "The exact boxed080 itself shows a long low plank-sided cargo bed with horizontal side ribs/boards and a tall nearly rectangular dark canvas cover with a relatively flat upper edge. Its cover and full-bed body class do not have to be inferred from96.",
+      "strength": "DIRECT080_BOXED_SILHOUETTE_AND_VISIBLE_REAR_SIDE; PARTIAL_GLARE"
+    }
+  ],
+  "cannot_be_positively_confirmed_from_this_packet": [
+    "Exact080 frontal radiator/headlight face is not exposed sufficiently by its near-side packaged view;96 gives a clear plausible family front, but exact front-face identity is not directly established by080.",
+    "Glare obscures the lower tall left cylinder and its small pipe/connection shapes on080. Identical complete generator plumbing, cylinder base and opposite-side apparatus cannot be certified from these photographs.",
+    "Exact truck wheelbase/frame length equivalence is not established by352L name or photograph;96 is a timber outfit with a short platform and separate pole trailer, whereas080 has a full cargo bed.",
+    "Front-left part of080 cargo boards, exact upright count, canvas fastening/arches and all far-side/rear closure details are partially obscured. Individual unseen straps, fittings or body subdivisions must not be presented as photographically confirmed."
+  ],
+  "permitted_roles_and_constraints": [
+    "Use actual96 photographs only as supplemental geometry for the visibly compatible cab, angular fender/step and gross left equipment placement. Do not use the generated96 master as evidence of080 anatomy.",
+    "Use exact080 boxed photograph as the authority for its complete cargo-bed length, low board body class and tall canvas silhouette; do not transplant96 timber platform, brown timber locker, stakes, log load, rear pole trailer or its long drawbar.",
+    "Do not assert that every front fitting or hidden generator connection is an exact080 match. Keep uncertain small details understated and review any actual generated front-left output against both photographs before ROOT can adopt it.",
+    "Do not transfer complete96 chassis length/proportions to080 by default; derive080 bed-to-cab relation from the boxed080 side profile.",
+    "The two080 files are versions of ONE boxed photograph, not two independent photo angles. The96 embedded photographs are delivered JPEG bytes, not verified original generation-dispatch inputs."
+  ],
+  "conclusion": "The internal96 source was useful and should not be discarded: it removes the prior rounded-fender-reference mismatch for shared visible front-side components. It does not prove complete exact080 front/plumbing. A scoped component-based trial is supportable; the existing HOLD remains until ROOT explicitly accepts those limits and an actual new master passes individual QA.",
+  "frozen_QA_unchanged": {
+    "path": "qa/independent-QA.json",
+    "sha256": "647c5e67f09e5c1cf980278655b9e99903f6ffbf1e04df9abbf56b09ffe3e14d"
+  }
+}

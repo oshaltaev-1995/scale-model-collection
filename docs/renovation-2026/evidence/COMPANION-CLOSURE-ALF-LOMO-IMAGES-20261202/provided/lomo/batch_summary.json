@@ -1,0 +1,86 @@
+{
+  "created_utc": "2026-12-02T17:26:38.259070+00:00",
+  "catalogue_cards": 96,
+  "original_missing_cards": 87,
+  "original_existing_cards": 9,
+  "new_illustrations": 94,
+  "new_missing_cards_filled": 85,
+  "replacement_candidate_count": 9,
+  "replacement_existing_cards": [
+    4,
+    6,
+    29,
+    30,
+    37,
+    42,
+    43,
+    62,
+    84
+  ],
+  "hold_cards": [
+    {
+      "index": 1,
+      "key": "01_d56781fc",
+      "name": "УралЗИС-352, газогенераторный грузовой автомобиль с ломаным крылом, коричневый",
+      "reason": "Exact article 080 is only available in a small boxed photograph with strong reflection obscuring equipment. The public Meshok gallery was successfully opened and four photographs downloaded and fully inspected; it shows a different UralZIS-352 with rounded fenders and an uncovered open bed, whereas catalogue 080 requires angular/broken fenders and a tall canvas cover. These photos cannot establish the exact intended variant. Do not invent unseen body and gas-generator details."
+    },
+    {
+      "index": 2,
+      "key": "02_29fb135e",
+      "name": "УралЗИС-355, грузовой автомобиль, коричневый",
+      "reason": "Exact article097 brown photograph is boxed and front/chassis are partly hidden. Clear collector photograph labeled UralZIS-355 LOMO is bluegrey and differs in door/bed plank details; cannot treat it as exact brown variant. Identity of black round object behind cab remains unverified."
+    }
+  ],
+  "delivered_webp": 94,
+  "original_published_sources_in_audit": 9,
+  "native_canvas": [
+    1536,
+    1024
+  ],
+  "new_webp_encoding": "lossless; exact decoded full RGBA-byte equality with native imagegen PNG",
+  "width_pct_min": 64.58,
+  "width_pct_median": 69.27,
+  "width_pct_max": 72.92,
+  "completed_generation_attempts": 188,
+  "factory_commit": "78f825cc35abacd7b949f598f488e53d1d212a70",
+  "independent_gate_passed": true,
+  "all_requested_cards_illustrated": false,
+  "published": false,
+  "catalogue_name_photo_conflicts": [
+    45
+  ],
+  "single_exact_photo_cards": [
+    4,
+    6,
+    26,
+    62,
+    63
+  ],
+  "independent_technical_status": "PASS_WITH_DOCUMENTED_HOLDS",
+  "independent_technical_counts": {
+    "catalogue_items": 96,
+    "held_items": 2,
+    "selected_items": 94,
+    "completed_attempts": 188,
+    "unselected_completed_attempts": 94,
+    "prepared_incomplete_attempts": 0,
+    "technical_pass_attempts": 188,
+    "independently_accepted_selected": 94,
+    "selected_technical_pass": 94,
+    "selected_blockers": 0,
+    "attempt_integrity_error_records": 0,
+    "reference_manifest_photo_records": 505,
+    "reference_manifest_unique_paths": 505,
+    "reference_manifest_unique_image_hashes": 505,
+    "actual_photo_input_occurrences_all_attempts": 451,
+    "actual_photo_unique_paths_all_attempts": 225,
+    "actual_photo_unique_hashes_all_attempts": 225,
+    "actual_photo_input_occurrences_selected": 225,
+    "actual_photo_unique_paths_selected": 225,
+    "reference_errors": 0,
+    "historical_draft_quality_records": 0,
+    "selected_passenger_car_advisory_records": 47,
+    "workflow_pending": 0
+  },
+  "postprocessing": "Lossless format conversion only for delivery masters; reduced thumbnails only in the review and contact sheet."
+}

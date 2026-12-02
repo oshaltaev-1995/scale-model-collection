@@ -1,0 +1,68 @@
+{
+  "schema": "COMPANION_ALF_LOMO_FINAL_SCOPE_SUMMARY_V1",
+  "scope": {
+    "cards_per_locale": 4045,
+    "before_primaries_per_locale": 2052,
+    "new_primaries_per_locale": 156,
+    "replacement_primaries_per_locale": 10,
+    "after_primaries_per_locale": 2208,
+    "actual_UI_publications": 166,
+    "selected_assets": 166,
+    "selected_supplied_WebPs": 164,
+    "selected_current_native_PNGs": 2,
+    "current_actual_generation_calls": 4,
+    "card_metadata_corrections": 4,
+    "new_cards": 0,
+    "deletions": 0,
+    "deployments": 0,
+    "Companion": {
+      "published_now": 2,
+      "filled_final": 73,
+      "cards": 73
+    },
+    "ALF": {
+      "published_now": 69,
+      "new_filled": 68,
+      "replaced_existing": 1,
+      "filled_final": 69,
+      "cards": 69
+    },
+    "LOMO": {
+      "published_now": 95,
+      "new_filled": 86,
+      "replaced_existing": 9,
+      "filled_final": 95,
+      "cards": 96,
+      "held_indices": [
+        1
+      ]
+    }
+  },
+  "actual_final_status": "PASS",
+  "frozen_contract": {
+    "baseline_card_count": 4045,
+    "baseline_primary_count": 2052,
+    "expected_primary_count": 2208,
+    "expected_publications": 166,
+    "expected_replacements": 10,
+    "expected_new_primary": 156,
+    "expected_public_image": {
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle"
+    }
+  },
+  "external_provenance": {
+    "external_original_PNGs_available": false,
+    "external_original_dispatch_receipts_available": false,
+    "external_PRO_attempt_counts_and_PNG_identity_independently_verified": false
+  },
+  "selected_current_native": {
+    "COM53": "r2",
+    "LOMO02": "r2"
+  },
+  "native_r1_disposition": "Not selected; actual four calls and both chains retained.",
+  "HOLD_LOMO01": {
+    "item_id": "d56781fc-8bee-4922-acb5-ab65d64f3b10",
+    "reason": "Exact art080 angular-fender gas-generator version remains insufficiently visible; no invented unseen equipment."
+  }
+}

@@ -1,0 +1,1098 @@
+{
+  "started_at_utc": "2026-12-02T19:46:23.776296+00:00",
+  "status": "PASS",
+  "production_writes": 0,
+  "ledger_writes": 0,
+  "authentication_or_cookies": false,
+  "signed_urls_persisted": false,
+  "workers": 2,
+  "HTTP_requested": true,
+  "HTTP_enabled": true,
+  "JSON_GET_receipts": [
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:36.931168+00:00",
+      "status": 200,
+      "bytes": 198981,
+      "content_type": "application/json",
+      "sha256": "46c40aa69beeabfb765c05b1e808e8bc63ca47651b881db7c2fb6bedfdd25368",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:37.604363+00:00",
+      "status": 200,
+      "bytes": 224952,
+      "content_type": "application/json",
+      "sha256": "c39f8fb5d066808e460f0faf41a6caeb4d4e74b66b685d16ffe1b622921ce13c",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:38.330122+00:00",
+      "status": 200,
+      "bytes": 236351,
+      "content_type": "application/json",
+      "sha256": "e8b2853267ede25b3e6c1c7e740d5aeca1aa85c5008209e35d6dd70be21c752a",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:39.073288+00:00",
+      "status": 200,
+      "bytes": 230589,
+      "content_type": "application/json",
+      "sha256": "0e7d7440fed058f14c871027edde59271a6bd3d7c256e3c350954804ea5da03b",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:40.554403+00:00",
+      "status": 200,
+      "bytes": 234171,
+      "content_type": "application/json",
+      "sha256": "2043d649a0ae76948df5c2e5abc6a93f5c59158bd71c0535b2504c3a320b2f01",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:41.229170+00:00",
+      "status": 200,
+      "bytes": 232648,
+      "content_type": "application/json",
+      "sha256": "9646a02e3059954183066cef527bf608e283a88b6e69576ed11f325a151103e9",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:41.946593+00:00",
+      "status": 200,
+      "bytes": 234030,
+      "content_type": "application/json",
+      "sha256": "2f3fbb6e5d563d62bd9e4ad5dbf70f1820e6358bc3e23423ec7d3212d07a4681",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:42.614794+00:00",
+      "status": 200,
+      "bytes": 210386,
+      "content_type": "application/json",
+      "sha256": "0214663e14f6eebfaad02425971df78a914c8794282a85f21aaebbb1ad485366",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:43.159470+00:00",
+      "status": 200,
+      "bytes": 133516,
+      "content_type": "application/json",
+      "sha256": "dbc3b3b82b9397aba56b4413204a7df0d83021df3d650467a3961d0ff178e706",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:43.761726+00:00",
+      "status": 200,
+      "bytes": 132253,
+      "content_type": "application/json",
+      "sha256": "e4445a5c895f05fbf259a6af071c06ea08b55bc279973f6be304f80c66f70ac3",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:44.285519+00:00",
+      "status": 200,
+      "bytes": 127383,
+      "content_type": "application/json",
+      "sha256": "abc391fe2a827e93804126f73a87ff729ad03dd6b5f6b685143a2f01bd1e1115",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:44.913260+00:00",
+      "status": 200,
+      "bytes": 164031,
+      "content_type": "application/json",
+      "sha256": "ac9e853ac97b60720ddc6c8b5acfb830ed569ae477be375295c993eb5ae6ff86",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:45.566654+00:00",
+      "status": 200,
+      "bytes": 128068,
+      "content_type": "application/json",
+      "sha256": "8659d9eb918d8c43b11df4a9951c55b443f5f25a4b1ccffaf8c918771c4763a7",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:46.167916+00:00",
+      "status": 200,
+      "bytes": 118153,
+      "content_type": "application/json",
+      "sha256": "9f8493061268202ba1ffb49fc932763eb9d19d556f86cff7a8ea2358181eb867",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:46.740915+00:00",
+      "status": 200,
+      "bytes": 119848,
+      "content_type": "application/json",
+      "sha256": "641f15ed536853a14bc267267cb0db2ad0e52527890b1fe45751230fcd21ebdc",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:47.389146+00:00",
+      "status": 200,
+      "bytes": 169016,
+      "content_type": "application/json",
+      "sha256": "5c75c373c2faab8011898e1bbc4541e6ac3d62bdfd280079a9a6baf2bfc60021",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:48.041451+00:00",
+      "status": 200,
+      "bytes": 191574,
+      "content_type": "application/json",
+      "sha256": "2d1c10d9bd03aaa02fc2579656c412d9763960adddb18525fb881bb31b357b1e",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:48.658403+00:00",
+      "status": 200,
+      "bytes": 165562,
+      "content_type": "application/json",
+      "sha256": "743a6115633314195372ec5a9acbebdd3a75ab345f922c4170eda59dd3c5a915",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:49.344790+00:00",
+      "status": 200,
+      "bytes": 142359,
+      "content_type": "application/json",
+      "sha256": "407d28fbeeaf84ae6677dfa2f0bbee174da32e409ff91ed98b5db4ad443d5e70",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:50.011732+00:00",
+      "status": 200,
+      "bytes": 130376,
+      "content_type": "application/json",
+      "sha256": "155da11efdac412a8b8a107a73baaa2706209c702ea35f49817de9578d399e3d",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:50.685507+00:00",
+      "status": 200,
+      "bytes": 129598,
+      "content_type": "application/json",
+      "sha256": "d154947f08c138f1cef34e8f3413b6fa0b042b78628239aedf6802f61fa61e7d",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:51.293403+00:00",
+      "status": 200,
+      "bytes": 127990,
+      "content_type": "application/json",
+      "sha256": "0ba5ada07e1047d29174827497e3f64aa805f92ccb9ace3d57f048b939ede455",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:51.895548+00:00",
+      "status": 200,
+      "bytes": 144001,
+      "content_type": "application/json",
+      "sha256": "aecb2ea48b62d1a2798bb30e90a9a9caf72b0d03120eb2dac1e45d9fdff745a7",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:52.590309+00:00",
+      "status": 200,
+      "bytes": 126688,
+      "content_type": "application/json",
+      "sha256": "1fa48464238dc355b987ec3a95b2aa4c24397b33afb8a4ecdcf4ac5ad09db8cd",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:53.331972+00:00",
+      "status": 200,
+      "bytes": 131495,
+      "content_type": "application/json",
+      "sha256": "f5bb51eae394f71072c82ea5b085122e39485bb2223ea285683d32f6cf2bd178",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:54.190483+00:00",
+      "status": 200,
+      "bytes": 131563,
+      "content_type": "application/json",
+      "sha256": "5f45d5c549eaf6ba9b7c3a33cbae39591d7a803e0b4f43c7482df5d47d40787d",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:55.336482+00:00",
+      "status": 200,
+      "bytes": 139346,
+      "content_type": "application/json",
+      "sha256": "b47a96ceca34c0552ea4944b82126f61434262ae1553e624fbfb242de2223f5d",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:56.154268+00:00",
+      "status": 200,
+      "bytes": 184967,
+      "content_type": "application/json",
+      "sha256": "c54fa3cef3d37ef70469d6eef5fbeab9d13c62e1339996f16983752fdb719aaa",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:56.910863+00:00",
+      "status": 200,
+      "bytes": 194488,
+      "content_type": "application/json",
+      "sha256": "b84405d1a3bfe2e2529f4690decc235b77d9a088d3b09d7ac1c393bdc267e1f1",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:57.650873+00:00",
+      "status": 200,
+      "bytes": 207845,
+      "content_type": "application/json",
+      "sha256": "d1376f02755a34448a27d5dce93a3e4014532daa525c9c477035ce98f431df10",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:58.449374+00:00",
+      "status": 200,
+      "bytes": 192112,
+      "content_type": "application/json",
+      "sha256": "15c3dfa53b6b10b7fbd9ecd88f9a51b29a1452051ddabf052c90f070c6b8ed6c",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:46:59.251380+00:00",
+      "status": 200,
+      "bytes": 192835,
+      "content_type": "application/json",
+      "sha256": "ee712e5df3687ff82004e384cbee24bbc44f70c5dfe74905197037f7f509c47e",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:47:00.030290+00:00",
+      "status": 200,
+      "bytes": 193632,
+      "content_type": "application/json",
+      "sha256": "8b3281f540e087959e77178409008fd3ffec50e5aee1b9be20e2fe28240c625f",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:47:00.872963+00:00",
+      "status": 200,
+      "bytes": 192032,
+      "content_type": "application/json",
+      "sha256": "c28439881803f1701ddb18e4adab724d277851012d445afa6a687486d8ed0c40",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:47:01.652495+00:00",
+      "status": 200,
+      "bytes": 192048,
+      "content_type": "application/json",
+      "sha256": "f14eef2a3d19947cf35d6cf8510b6ffa285eca207e1f32b8169f4e1093384c17",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:47:02.792142+00:00",
+      "status": 200,
+      "bytes": 193035,
+      "content_type": "application/json",
+      "sha256": "af796059beaea92ab95231be94bbee3e9b05c59b84a12e66706777cafc372d76",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:47:03.524868+00:00",
+      "status": 200,
+      "bytes": 198870,
+      "content_type": "application/json",
+      "sha256": "d25c2bbd5876024fbe638c2eb05727a70740b4ba5c85c8b64f9b3ae9f2b21c1f",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:47:04.268247+00:00",
+      "status": 200,
+      "bytes": 116799,
+      "content_type": "application/json",
+      "sha256": "55c3674cfdc76ecc6923e56de5d8d192bb675ad5e3432393b5445c35d7ed060f",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:47:05.170189+00:00",
+      "status": 200,
+      "bytes": 213848,
+      "content_type": "application/json",
+      "sha256": "402577a7b6a4dff4b3fb5a37ac631019003e7ab443c331312ed968245c08cfe0",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:47:05.976278+00:00",
+      "status": 200,
+      "bytes": 196321,
+      "content_type": "application/json",
+      "sha256": "39e6d6845388c30386e558edef6b3cfcfab4b245830f0661608d6040a53154a7",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:47:06.686367+00:00",
+      "status": 200,
+      "bytes": 91300,
+      "content_type": "application/json",
+      "sha256": "87c9c8da266a3b6d04f9e6662c395c2fa2f31b6c80157ec0d330840c6dd21af9",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:47:07.314357+00:00",
+      "status": 200,
+      "bytes": 198981,
+      "content_type": "application/json",
+      "sha256": "31c7b961fda01fe3a6e93bccde083778428a470c9b6fb83555cbcc59900fc9e1",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:37.067786+00:00",
+      "status": 200,
+      "bytes": 221200,
+      "content_type": "application/json",
+      "sha256": "9dc1ddd1331530c88c20177c177f84c8e524826d46bb9a40c96c922a04a3172a",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:37.821972+00:00",
+      "status": 200,
+      "bytes": 233534,
+      "content_type": "application/json",
+      "sha256": "11a078396495af6ef9f2ae74ad51341bd593f9666a57f3321bd98b191caff041",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:38.591133+00:00",
+      "status": 200,
+      "bytes": 238503,
+      "content_type": "application/json",
+      "sha256": "b515b74e1916a4a3657d949393f8e9a8f15dddf76f66470772bd3378f905cc03",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:39.306250+00:00",
+      "status": 200,
+      "bytes": 233461,
+      "content_type": "application/json",
+      "sha256": "3f5ece1398f2c1f2ef4f9e5b029d82c210a69dea1e53f381b50cbc2471f6287a",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:40.707542+00:00",
+      "status": 200,
+      "bytes": 236038,
+      "content_type": "application/json",
+      "sha256": "5bab0afc9516f4e5452a50dd17b6a7e1d5de8a552389758dedb05f8b84447d12",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:41.411352+00:00",
+      "status": 200,
+      "bytes": 232458,
+      "content_type": "application/json",
+      "sha256": "613bf9120ad6ab9a4e911256844d639102b531c8db65f8d9c3ec10fbf5376789",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:42.147630+00:00",
+      "status": 200,
+      "bytes": 234018,
+      "content_type": "application/json",
+      "sha256": "790a157a912cd434ca28ee4b551f8504f68f4d8e14501043319a9d5818236ab3",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:42.834337+00:00",
+      "status": 200,
+      "bytes": 216787,
+      "content_type": "application/json",
+      "sha256": "dc0f2ec919855149dc96f221b667bb3c642e3944d735c91b1d3bac263f84290c",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:43.457619+00:00",
+      "status": 200,
+      "bytes": 147502,
+      "content_type": "application/json",
+      "sha256": "b94325338dffdce1fbeeee9bc18eb329af8dab2de2a029c2fcc12880a5f71ba9",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:44.067781+00:00",
+      "status": 200,
+      "bytes": 145896,
+      "content_type": "application/json",
+      "sha256": "9bd50821b5a4a15b4adbbb66ce99d1f898b74d12498c7095c3f80a707302010e",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:44.609147+00:00",
+      "status": 200,
+      "bytes": 142369,
+      "content_type": "application/json",
+      "sha256": "8b53bea7f1a13314a79f022144352a94a97fe4ec86bb3714e90f2bdef9813678",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:45.256437+00:00",
+      "status": 200,
+      "bytes": 180464,
+      "content_type": "application/json",
+      "sha256": "5132099cb665bc369c076615e3a198c3dbe7c11d97deba796f19bb4617dc60da",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:45.856775+00:00",
+      "status": 200,
+      "bytes": 143574,
+      "content_type": "application/json",
+      "sha256": "d0e0d32d3a46b3374c9d1f7edf18a8fd92c99d37a43d6446cc7f02e191add4f2",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:46.415863+00:00",
+      "status": 200,
+      "bytes": 134449,
+      "content_type": "application/json",
+      "sha256": "ca77ec489e849f47313d1e9b42431afdfaf05bbb6a600c8a326325862172687b",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:47.055706+00:00",
+      "status": 200,
+      "bytes": 133135,
+      "content_type": "application/json",
+      "sha256": "89c8d9d5494ff971309de8145ee84f7df1173f998835b490e14360327f76b1bc",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:47.727569+00:00",
+      "status": 200,
+      "bytes": 193784,
+      "content_type": "application/json",
+      "sha256": "94e8401269bab369b9f994e27097362be8ebc66970280a07b5aed8b39c56037a",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:48.409459+00:00",
+      "status": 200,
+      "bytes": 219787,
+      "content_type": "application/json",
+      "sha256": "b473f8a0090531206f1089509d9579df00cb52588b2c1c29ea99a35881c1a7f3",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:49.002099+00:00",
+      "status": 200,
+      "bytes": 187509,
+      "content_type": "application/json",
+      "sha256": "f48f84a7731549faf87e799d0efd0ae1dc5000d6343c9507c0b26eb363f45fd0",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:49.687373+00:00",
+      "status": 200,
+      "bytes": 157850,
+      "content_type": "application/json",
+      "sha256": "b516b9fa3e9da798a87d88f2c8ff97d0d6a508ab9fb1b6561f75529712e48896",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:50.388522+00:00",
+      "status": 200,
+      "bytes": 145628,
+      "content_type": "application/json",
+      "sha256": "06010fe07bf05bb51bcd0ab9c94301f4a6aabe4a6ab5fb945cd963b833fd2383",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:51.011340+00:00",
+      "status": 200,
+      "bytes": 144632,
+      "content_type": "application/json",
+      "sha256": "3f7f9544eaeef5413959401433103a66f7f5de1b98c16a35c98e6bafb857548b",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:51.599644+00:00",
+      "status": 200,
+      "bytes": 143108,
+      "content_type": "application/json",
+      "sha256": "fab7d1b2ba55d51eb986b735bf639b820c5920bf1e273cd2f46425e7df5b240f",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:52.201270+00:00",
+      "status": 200,
+      "bytes": 160951,
+      "content_type": "application/json",
+      "sha256": "ce2a85999a3a43768e959a3ffc8516bcbacd8e3e35ecffa14bb0ecf374943d2f",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:52.824260+00:00",
+      "status": 200,
+      "bytes": 141665,
+      "content_type": "application/json",
+      "sha256": "f3f7959acf57fc19c305e093d2444b72e62e46c10b26556f9ed4a5a949a1187a",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:53.465091+00:00",
+      "status": 200,
+      "bytes": 153078,
+      "content_type": "application/json",
+      "sha256": "485fe3ddf110780bb683cbac7c528128a1f403b586c7957138ffd6d389bc9819",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:54.480902+00:00",
+      "status": 200,
+      "bytes": 150712,
+      "content_type": "application/json",
+      "sha256": "f1fc3278f8f421467c6a204e305788aae7ccc850a47be138b1bd1f8d0a759a56",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:55.498672+00:00",
+      "status": 200,
+      "bytes": 164203,
+      "content_type": "application/json",
+      "sha256": "e2d9cf9bf61cecdb49e094a32fdcab88045c293042370c6979956e057bd50e15",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:56.215911+00:00",
+      "status": 200,
+      "bytes": 195854,
+      "content_type": "application/json",
+      "sha256": "0f7efc9c04ce60f13605e0c458dbdb97f311902ef2da2673935d4d69b8623cb9",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:57.097531+00:00",
+      "status": 200,
+      "bytes": 210335,
+      "content_type": "application/json",
+      "sha256": "cfd3fb7b5105792272affb7b996f006163ce8dea28305b529f8f8cb1788fd842",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:57.887759+00:00",
+      "status": 200,
+      "bytes": 231974,
+      "content_type": "application/json",
+      "sha256": "11831ded37b129730c2912369cfcbee89f097b1fe1565c962e6489fa48e1bb96",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:58.757760+00:00",
+      "status": 200,
+      "bytes": 199374,
+      "content_type": "application/json",
+      "sha256": "61a7f9e37f59d943f4e57d31a2f209e0b67241bb817cab3cf901496659ed479b",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:46:59.584598+00:00",
+      "status": 200,
+      "bytes": 192691,
+      "content_type": "application/json",
+      "sha256": "9f98d0b0779099b84887a49f3eae007c3dea58389e741aa4b2a09626a5cc081f",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:47:00.448663+00:00",
+      "status": 200,
+      "bytes": 193050,
+      "content_type": "application/json",
+      "sha256": "878b1cabb15f468d9b04fff2190942400eabc5d80e7d6ae9baec8a9c6008813b",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:47:01.226520+00:00",
+      "status": 200,
+      "bytes": 191622,
+      "content_type": "application/json",
+      "sha256": "4eaa261766ae34e80b49a47d2b647e3232592f64b34dd43d7ba433355bb41e04",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:47:02.159505+00:00",
+      "status": 200,
+      "bytes": 191468,
+      "content_type": "application/json",
+      "sha256": "72b3106e6507f4c2134b52711ef8a05472d6b6fe44e35d43d8d45d8cff3ad62e",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:47:03.105481+00:00",
+      "status": 200,
+      "bytes": 192661,
+      "content_type": "application/json",
+      "sha256": "9a3679b369c45c6b557a93a53ae197b716eae6f3b7030d6ee9cbbb76944cdee3",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:47:04.018609+00:00",
+      "status": 200,
+      "bytes": 214685,
+      "content_type": "application/json",
+      "sha256": "9e5122919f8319f306daf2cf6c6c473eadca4e35f74eb28728bf10c56c9b4e0b",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:47:04.698098+00:00",
+      "status": 200,
+      "bytes": 128280,
+      "content_type": "application/json",
+      "sha256": "446433e68965093efca1c97f59ed2c2b53df41486bfbc8eeba84281c98bb3307",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:47:05.556993+00:00",
+      "status": 200,
+      "bytes": 243336,
+      "content_type": "application/json",
+      "sha256": "c8b982aa5e8c41348adad70b128b4747b42b4d780a13372c98aeb5d9451a71a2",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:47:06.437021+00:00",
+      "status": 200,
+      "bytes": 220110,
+      "content_type": "application/json",
+      "sha256": "16e90952897c710c99ca646cb145dbcb4dba92d3d3c15a2fc29cdda6abd85ef3",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:47:07.219058+00:00",
+      "status": 200,
+      "bytes": 101472,
+      "content_type": "application/json",
+      "sha256": "ba9c67e35a458ae588311bbcaae244537d911e4a0707c0180e241d99743f098b",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:47:07.952752+00:00",
+      "status": 200,
+      "bytes": 221200,
+      "content_type": "application/json",
+      "sha256": "d1a928b04a87ed7fe77ea16f191037b3bbf93e9082e5d5cb339a874eab9c082c",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:47:08.384709+00:00",
+      "status": 200,
+      "bytes": 2166,
+      "content_type": "application/json",
+      "sha256": "959d85743a2dcfc8428cdf0298562ab142e70719377627dbdce0d26c599df03c",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:47:08.392534+00:00",
+      "status": 200,
+      "bytes": 2488,
+      "content_type": "application/json",
+      "sha256": "c4939e7a37644c379cbe50ad2bae72f82ba8530ed08ca2cf8b7847c7d5f6e847",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/d56781fc-8bee-4922-acb5-ab65d64f3b10",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:47:09.480803+00:00",
+      "status": 200,
+      "bytes": 2442,
+      "content_type": "application/json",
+      "sha256": "a3ec68d7393337650ded5470a61ab5c5d4e2decdd40adf12ccae4b6c47b00560",
+      "authenticated": false
+    },
+    {
+      "label": "Catalogue /items/d56781fc-8bee-4922-acb5-ab65d64f3b10",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:47:09.482789+00:00",
+      "status": 200,
+      "bytes": 2120,
+      "content_type": "application/json",
+      "sha256": "b67885f04aa02b14defa5f4a32d411ea18fd0d9bb161baabc450cec8f853b7ff",
+      "authenticated": false
+    }
+  ],
+  "transport_recoveries": [],
+  "image_body_receipts": [
+    {
+      "label": "Extra080 gallery WebP",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:47:08.977505+00:00",
+      "status": 200,
+      "bytes": 24748,
+      "content_type": "image/webp",
+      "sha256": "fbb731b3a4964c0742f115525c99c5f779e383bb91ea71ac809310b987526da0",
+      "authenticated": false,
+      "dimensions": [
+        960,
+        640
+      ],
+      "MAE_RGB_0_255": 1.209735,
+      "opaque": true,
+      "no_EXIF_XMP": true
+    },
+    {
+      "label": "Extra080 gallery WebP",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:47:08.977576+00:00",
+      "status": 200,
+      "bytes": 24748,
+      "content_type": "image/webp",
+      "sha256": "fbb731b3a4964c0742f115525c99c5f779e383bb91ea71ac809310b987526da0",
+      "authenticated": false,
+      "dimensions": [
+        960,
+        640
+      ],
+      "MAE_RGB_0_255": 1.209735,
+      "opaque": true,
+      "no_EXIF_XMP": true
+    },
+    {
+      "label": "Extra080 detail WebP",
+      "locale": "en",
+      "at_utc": "2026-12-02T19:47:10.306704+00:00",
+      "status": 200,
+      "bytes": 53924,
+      "content_type": "image/webp",
+      "sha256": "fef927acd622ccfed0aacd7b186abcacc73b0c9ca93b8e6bbf245e67bcb9db98",
+      "authenticated": false,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "MAE_RGB_0_255": 1.143891,
+      "opaque": true,
+      "no_EXIF_XMP": true
+    },
+    {
+      "label": "Extra080 detail WebP",
+      "locale": "ru",
+      "at_utc": "2026-12-02T19:47:10.308531+00:00",
+      "status": 200,
+      "bytes": 53924,
+      "content_type": "image/webp",
+      "sha256": "fef927acd622ccfed0aacd7b186abcacc73b0c9ca93b8e6bbf245e67bcb9db98",
+      "authenticated": false,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "MAE_RGB_0_255": 1.143891,
+      "opaque": true,
+      "no_EXIF_XMP": true
+    }
+  ],
+  "detail_and_image_checks": [
+    {
+      "item_id": "d56781fc-8bee-4922-acb5-ab65d64f3b10",
+      "locale": "ru",
+      "media_id": "47e62cc0-7c51-55f1-aa42-15e92951d694",
+      "selected_sha256": "fa8c8ff2c4c26798a1608137612c112b0d5ac7426e2a6d3d8e3baf05cc410d93",
+      "gallery": {
+        "label": "Extra080 gallery WebP",
+        "locale": "ru",
+        "at_utc": "2026-12-02T19:47:08.977505+00:00",
+        "status": 200,
+        "bytes": 24748,
+        "content_type": "image/webp",
+        "sha256": "fbb731b3a4964c0742f115525c99c5f779e383bb91ea71ac809310b987526da0",
+        "authenticated": false,
+        "dimensions": [
+          960,
+          640
+        ],
+        "MAE_RGB_0_255": 1.209735,
+        "opaque": true,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Extra080 detail WebP",
+        "locale": "ru",
+        "at_utc": "2026-12-02T19:47:10.308531+00:00",
+        "status": 200,
+        "bytes": 53924,
+        "content_type": "image/webp",
+        "sha256": "fef927acd622ccfed0aacd7b186abcacc73b0c9ca93b8e6bbf245e67bcb9db98",
+        "authenticated": false,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "MAE_RGB_0_255": 1.143891,
+        "opaque": true,
+        "no_EXIF_XMP": true
+      }
+    },
+    {
+      "item_id": "d56781fc-8bee-4922-acb5-ab65d64f3b10",
+      "locale": "en",
+      "media_id": "47e62cc0-7c51-55f1-aa42-15e92951d694",
+      "selected_sha256": "fa8c8ff2c4c26798a1608137612c112b0d5ac7426e2a6d3d8e3baf05cc410d93",
+      "gallery": {
+        "label": "Extra080 gallery WebP",
+        "locale": "en",
+        "at_utc": "2026-12-02T19:47:08.977576+00:00",
+        "status": 200,
+        "bytes": 24748,
+        "content_type": "image/webp",
+        "sha256": "fbb731b3a4964c0742f115525c99c5f779e383bb91ea71ac809310b987526da0",
+        "authenticated": false,
+        "dimensions": [
+          960,
+          640
+        ],
+        "MAE_RGB_0_255": 1.209735,
+        "opaque": true,
+        "no_EXIF_XMP": true
+      },
+      "detail": {
+        "label": "Extra080 detail WebP",
+        "locale": "en",
+        "at_utc": "2026-12-02T19:47:10.306704+00:00",
+        "status": 200,
+        "bytes": 53924,
+        "content_type": "image/webp",
+        "sha256": "fef927acd622ccfed0aacd7b186abcacc73b0c9ca93b8e6bbf245e67bcb9db98",
+        "authenticated": false,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "MAE_RGB_0_255": 1.143891,
+        "opaque": true,
+        "no_EXIF_XMP": true
+      }
+    }
+  ],
+  "JSON_GET_count": 88,
+  "image_body_GET_count": 4,
+  "observed_global_total": 4045,
+  "observed_global_primary_count": 2209,
+  "selected_native_sha256": "fa8c8ff2c4c26798a1608137612c112b0d5ac7426e2a6d3d8e3baf05cc410d93",
+  "local_extra_raster": {
+    "standard_version": "catalogue-illustration-visual-standard-v2",
+    "width": 1536,
+    "height": 1024,
+    "exact_canvas": true,
+    "opaque_canvas": true,
+    "border_mean_delta": 1.57,
+    "border_p95_delta": 2,
+    "corner_patch_spread": 0.54,
+    "background_compliant": true,
+    "subject_bbox": [
+      256,
+      240,
+      1264,
+      792
+    ],
+    "subject_width_ratio": 0.6562,
+    "subject_height_ratio": 0.5391,
+    "margins": [
+      0.1667,
+      0.2344,
+      0.1771,
+      0.2266
+    ],
+    "passenger_car_target": "pass",
+    "clipping": "pass",
+    "problems": []
+  },
+  "local_independent_decision": "ACCEPT_WITH_LIMITS",
+  "finished_at_utc": "2026-12-02T19:47:11.003768+00:00",
+  "limitations": [
+    "Separate one-card extra phase. Main166 ledger/proof are immutable prerequisites; no additional main publication is inferred.",
+    "Before capture rechecks main166 frozen predicates and media UUID/classification. Main proof did not retain full final DTOs or exact four changed timestamps; complete post166 DTOs are first pinned in this extra before capture.",
+    "After verification compares every captured public projection exactly except080primary. Hidden Owner fields and unrelated body bytes are not re-fetched.",
+    "Native photo dispatch bytes, literal UI tuple, ROOT adoption and independent FULL QA are pinned witnesses; geometry is not established by code or prompt.",
+    "Sequential anonymous GETs are not an atomic DB snapshot. No signed/grant URL is retained."
+  ],
+  "original_pin": {
+    "path": "TASK/LOMO01-extra/final-public-verification-actual-v2.json",
+    "sha256": "0c07d1c5703ff3d0da48b8baeec806f05c6afdcfc048fc57e4c3f152e800b2dc"
+  },
+  "local_input_pin_count": 971,
+  "local_input_pins_canonical_sha256": "eae91191e92c4b12d41232ded87c21f0ed0e5b7c540c201c2e9e3c8b695c7270",
+  "frozen_ledger_original_pin": {
+    "path": "TASK/LOMO01-extra/production-mutation-ledger.json",
+    "sha256": "ec4b5a53f006fe5871281d30d58f0f85ff3c90758d66b3603482abcadee2539a"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "actual_current_calls": 2,
+  "selected_version": "r2",
+  "rows": [
+    {
+      "actual_receipt_original_pin": {
+        "path": "TASK/LOMO01-extra/LOMO01-r1.actual.json",
+        "sha256": "f318c2d81f7cef09bc0cf87854746dcce7cc3fa653eb6c03ed61d62f837bae6b"
+      },
+      "actual_receipt": {
+        "schema": "ACTUAL_BUILTIN_SOURCE_PHOTO_RESULT_V1",
+        "group_id": "LOMO01",
+        "version": "r1",
+        "tool": "image_gen.imagegen",
+        "actual_calls": 1,
+        "native_original_path": "NATIVE/exec-9bd9e303-72ed-458c-9fab-aa5b73e1634a.png",
+        "workspace_master_path": "TASK/LOMO01-extra/LOMO01-r1.png",
+        "sha256": "d54afa59165940cc04d7161bf4f16ee16207ee581011a458cd8552e98fdc5ae1",
+        "arguments": {
+          "path": "TASK/LOMO01-extra/LOMO01-r1.arguments.json",
+          "sha256": "eb95da72b4ff66e564d469fffcb177e4e302517b939eb7e2a58e7c2110ca429a"
+        },
+        "precall_seal": {
+          "path": "TASK/LOMO01-extra/LOMO01-r1.pre-call.json",
+          "sha256": "8e2142e3c7d525e076c60bd01bae73a5b6f4533b62cc29428128d91827c67324"
+        },
+        "pixel_transforms": [],
+        "actual_tool_result_keys": [
+          "image_url",
+          "output_hint"
+        ],
+        "ROOT_initial_disposition": "REJECT_EXTRA_REAR_AXLE_AND_OVERSIZE; NOT_FOR_PUBLICATION"
+      },
+      "actual_arguments": {
+        "prompt": "Use case: product-mockup. Make a new source-faithful catalogue illustration of the LOMO UralZIS-352 gas-generator cargo truck, article080, in brown, with ANGULAR/BROKEN front fenders, low plank cargo sides and a tall dark canvas tilt. Image1 is the exact boxed080: authority for its complete side silhouette, long ordinary cargo bed, shallow horizontal plank boards and tall almost flat-topped rectangular canvas cover, bed-to-cab proportions, colour and gross visible gas-generator placement. Images2 and3 are real photographs of the related LOMO352L logging truck, supplemental COMPONENT references only: the visibly matching early square cab, narrow long louvred bonnet, angular flat-topped fender falling diagonally to the runningboard, mesh radiator and simple separate round headlamps, and gross left equipment placement. Image3 shows that a slim vertical unit with a round lower end sits at the rear of the bonnet in front of the driver door, and a taller black cylinder sits immediately BEHIND that door. Retain these distinct positions. The exact080 boxed photo visibly supports the same squarecab, angular fender and gross left units. Do not copy the logging truck platform, timber locker, logs, stakes, rear pole trailer, drawbar or logging-wheelbase geometry. Construct the long two-axle ordinary covered cargo body using image1, not the logging body. The cargo sides are low brown horizontal boards with restrained visible upright reinforcements, and the canvas rises high above the cab, as in image1. Preserve natural long cargo proportions, black chassis/wheels, twin rear tyres; brown cab, bonnet, angular fenders and sides, dark charcoal canvas and black visible gas-generator units. The exact080 front and fine lower plumbing are not directly exposed: use only the visibly compatible simple352-family front from image2, keep small hidden pipes/fastenings understated rather than inventing elaborate fittings. No new extra equipment, inscriptions, arbitrary logos or plate text. This is a reconstruction from the actually attached vehicle photographs, not a generic text-designed truck. Redraw it cleanly without copying pixels, packaging, display bases, backgrounds or watermarks.\n\nCanonical catalogue visual standard v2, checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda. Native output exactly1536x1024 opaque PNG, landscape3:2. Front three-quarter view at headlamp height, NOSE LEFT/rear RIGHT, driver side visible; no mirroring. One complete vehicle centred at approximately69% canvas width, all mirrors/bumpers/equipment included, generous balanced ivory margins of roughly230pixels left and right. Preserve natural vehicle proportions; tall canvas must not force artificial stretching or huge cropping. Uniform warm museum ivory #F3EAD8, no gradient/horizon/texture/vignette/scenery. One soft restrained contact shadow. Realistic full-size vehicle proportions, precise clean museum catalogue illustration, not toy photography or stylized cartoon. Neutral archival studio lighting, no dramatic reflections/HDR. Do not reproduce small casting wear or manufacturing defects. No invented signs, markings, plates, service text or equipment.",
+        "referenced_image_paths": [
+          "TASK/lomo/qa/research/080-boxed-original.jpg",
+          "TASK/lomo/qa/embedded/LOMO-96-embedded-00.jpg",
+          "TASK/lomo/qa/embedded/LOMO-96-embedded-03.jpg"
+        ],
+        "transparent_background": false
+      },
+      "actual_pre_call_seal": {
+        "schema": "ROOT_FINITE_SOURCE_PHOTO_GENERATION_GO_V1",
+        "group_id": "LOMO01",
+        "version": "r1",
+        "mode": "builtin reference-photo redraw",
+        "actual_calls_authorized": 1,
+        "arguments_sha256": "eb95da72b4ff66e564d469fffcb177e4e302517b939eb7e2a58e7c2110ca429a",
+        "inputs": [
+          {
+            "path": "TASK/lomo/qa/research/080-boxed-original.jpg",
+            "sha256": "721c1d5d1380f8a46186bd2ed94feb24a9de3b5dc8202dfe1bf422160a061b88",
+            "role": "EXACT080_BOXED_CARGO_BODY_CANVAS_PROPORTIONS_COLOUR",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/lomo/qa/embedded/LOMO-96-embedded-00.jpg",
+            "sha256": "7ef633c9719c1283f3f89876f72ffad4d2d5bace3c818136d82696f471926945",
+            "role": "REAL352L_COMPONENT_CAB_ANGULAR_FENDER_FRONT_GROSS_LEFT_EQUIPMENT",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/lomo/qa/embedded/LOMO-96-embedded-03.jpg",
+            "sha256": "83c7ea1c5562c4a5142a2acb74f95bc689a50ddaf57a97152e0c4e8f8b31ae56",
+            "role": "REAL352L_COMPONENT_SIDE_GROSS_LEFT_EQUIPMENT",
+            "ROOT_FULL_viewed": true
+          }
+        ],
+        "ROOT_visible_subject_compatibility": true,
+        "pixel_transforms": [],
+        "purpose": "Separate optional phase beyond frozen166. Base vehicle reconstruction, exact080 body and colour, visibly compatible352L components. Fine front/plumbing/hidden canvas fasteners not exact080-photo-confirmed; require actual master QA before publication."
+      }
+    },
+    {
+      "actual_receipt_original_pin": {
+        "path": "TASK/LOMO01-extra/LOMO01-r2.actual.json",
+        "sha256": "a6bb2534ac9b3ec363427f055623ece8995c441c053a9e8c84099e945baa9efe"
+      },
+      "actual_receipt": {
+        "schema": "ACTUAL_BUILTIN_SOURCE_PHOTO_RESULT_V1",
+        "group_id": "LOMO01",
+        "version": "r2",
+        "tool": "image_gen.imagegen",
+        "actual_calls": 1,
+        "native_original_path": "NATIVE/exec-d17659a7-5ce8-472c-9bf8-b9f3e8809466.png",
+        "workspace_master_path": "TASK/LOMO01-extra/LOMO01-r2.png",
+        "sha256": "fa8c8ff2c4c26798a1608137612c112b0d5ac7426e2a6d3d8e3baf05cc410d93",
+        "arguments": {
+          "path": "TASK/LOMO01-extra/LOMO01-r2.arguments.json",
+          "sha256": "031ad9225ea98c6e9313c9a7a0d41273a65436f9b68477958eac23a5bca59ba9"
+        },
+        "precall_seal": {
+          "path": "TASK/LOMO01-extra/LOMO01-r2.pre-call.json",
+          "sha256": "4d890d809aeda709f138a98123cec4b7d0c7b9efbde2bfd52018d547d05811dd"
+        },
+        "pixel_transforms": [],
+        "actual_tool_result_keys": [
+          "image_url",
+          "output_hint"
+        ],
+        "ROOT_initial_disposition": "PENDING_INDEPENDENT_FULL_QA; TWO_AXLES_AND_FRAMING_CORRECTED"
+      },
+      "actual_arguments": {
+        "prompt": "Correct this actual candidate for the LOMO UralZIS-352 cargo truck article080 using the supplied factual photographs. Image1 is the candidate EDIT TARGET. Images2–4 are the exact080 boxed side photo and compatible352L component photos, same role limits as the previous render. TWO TARGETED CORRECTIONS ARE MANDATORY: (1) This is a TWO-AXLE 4x2 truck, with ONE front axle and ONE rear axle with twin tyres. Remove the entire extra intermediate rear axle and its pair of wheels from image1. The visible driver side must have exactly TWO wheel positions, one front and one rear. There must be NO TANDEM rear bogie, no third axle, no three wheels along the visible side. Preserve a natural long covered cargo truck bed over a single rear axle, per the exact boxed080. (2) Make the entire corrected vehicle smaller and centred, full silhouette occupying about67–69% of a native1536x1024 canvas, with roughly240–260pixels blank margin both left and right. Image1 was much too large. Preserve the angular broken fenders, square cab and bonnet, black slim unit before the driver door, tall black cylinder immediately behind door, long low brown horizontal plank sides, high dark nearly flat-topped canvas cover. Do not copy any timber equipment/platform/trailer from supplemental references. Preserve the two-axle old truck anatomy from the photographs. Do not invent elaborate hidden lower plumbing or straps. No text, numbers, watermarks, packaging or display base.\n\nCanonical v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda. Exact native1536x1024 opaque PNG. Nose LEFT/rear RIGHT, front-left three-quarter at headlamp height, natural full-size proportions. Plain uniform #F3EAD8 warm museum ivory everywhere outside one restrained soft contact shadow, no gradient, vignette or horizon. Clean precise realistic catalogue illustration with understated materials, no toy casting seams or plastic look. Preserve evidence-supported cab/body/components, repair the axle count and whole-frame scale only. Confirm internally that there are two axles before returning.",
+        "referenced_image_paths": [
+          "TASK/LOMO01-extra/LOMO01-r1.png",
+          "TASK/lomo/qa/research/080-boxed-original.jpg",
+          "TASK/lomo/qa/embedded/LOMO-96-embedded-00.jpg",
+          "TASK/lomo/qa/embedded/LOMO-96-embedded-03.jpg"
+        ],
+        "transparent_background": false
+      },
+      "actual_pre_call_seal": {
+        "schema": "ROOT_FINITE_SOURCE_PHOTO_GENERATION_GO_V1",
+        "group_id": "LOMO01",
+        "version": "r2",
+        "mode": "builtin reference-photo redraw correction",
+        "actual_calls_authorized": 1,
+        "arguments_sha256": "031ad9225ea98c6e9313c9a7a0d41273a65436f9b68477958eac23a5bca59ba9",
+        "inputs": [
+          {
+            "path": "TASK/LOMO01-extra/LOMO01-r1.png",
+            "sha256": "d54afa59165940cc04d7161bf4f16ee16207ee581011a458cd8552e98fdc5ae1",
+            "role": "ACTUAL_R1_EDIT_TARGET_REJECTED_EXTRA_AXLE_OVERSIZE",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/lomo/qa/research/080-boxed-original.jpg",
+            "sha256": "721c1d5d1380f8a46186bd2ed94feb24a9de3b5dc8202dfe1bf422160a061b88",
+            "role": "EXACT080_BOXED_CARGO_BODY_CANVAS_PROPORTIONS_COLOUR",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/lomo/qa/embedded/LOMO-96-embedded-00.jpg",
+            "sha256": "7ef633c9719c1283f3f89876f72ffad4d2d5bace3c818136d82696f471926945",
+            "role": "REAL352L_COMPONENT_CAB_ANGULAR_FENDER_FRONT_GROSS_LEFT_EQUIPMENT",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/lomo/qa/embedded/LOMO-96-embedded-03.jpg",
+            "sha256": "83c7ea1c5562c4a5142a2acb74f95bc689a50ddaf57a97152e0c4e8f8b31ae56",
+            "role": "REAL352L_COMPONENT_SIDE_GROSS_LEFT_EQUIPMENT",
+            "ROOT_FULL_viewed": true
+          }
+        ],
+        "ROOT_visible_subject_compatibility": true,
+        "pixel_transforms": [],
+        "purpose": "Last bounded trial: repair actualr1 extra axle and oversize. Two-axle 4x2 exact080 body, supplemental shared components, hidden fine details remain limited."
+      }
+    }
+  ]
+}

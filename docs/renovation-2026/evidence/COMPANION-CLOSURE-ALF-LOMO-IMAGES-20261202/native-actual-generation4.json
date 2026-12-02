@@ -1,0 +1,275 @@
+{
+  "actual_current_calls": 4,
+  "selected_groups_versions": {
+    "COM53": "r2",
+    "LOMO02": "r2"
+  },
+  "rows": [
+    {
+      "original_pin": {
+        "path": "TASK/generation/COM53-r1.actual.json",
+        "sha256": "73f1df1cae12856b61601b3799445a4bdf54407c1299217c3af6d36ef4f2588c"
+      },
+      "actual_receipt": {
+        "schema": "ACTUAL_BUILTIN_SOURCE_PHOTO_RESULT_V1",
+        "group_id": "COM53",
+        "version": "r1",
+        "tool": "image_gen.imagegen",
+        "actual_calls": 1,
+        "native_original_path": "NATIVE/exec-191d74ff-ac91-419a-9a81-c86afa0f3941.png",
+        "workspace_master_path": "TASK/generation/COM53-r1.png",
+        "sha256": "d39ba849a3b4eb87e9a8e9125271e477670ebc28f12e5d76ed062c06b43aa4b0",
+        "arguments": {
+          "path": "TASK/generation/COM53-r1.arguments.json",
+          "sha256": "35ead1abb488ec91e99c5b5068c21fd2089249c893a83765cfe304d77fe4014f"
+        },
+        "precall_seal": {
+          "path": "TASK/generation/COM53-r1.pre-call.json",
+          "sha256": "4e6564251405518e38e4f657399f53ad989e7e05cc176934564f156b9497e2cf"
+        },
+        "pixel_transforms": [],
+        "actual_tool_result_keys": [
+          "image_url",
+          "output_hint"
+        ],
+        "ROOT_initial_disposition": "CORRECT_FRAMING_BEFORE_ACCEPTANCE"
+      },
+      "actual_arguments": {
+        "prompt": "Create a new source-faithful catalogue illustration of the specific plain red Companion KAvZ-3270 fire service bus in the two attached actual model photographs. Image1 is the exact front-left geometry/colour reference; image2 is the exact complete driver-side window sequence and proportions reference. These photographs are actual geometry inputs, not merely mood. The corrected subject is KAvZ3270 with rounded GAZ53-derived bonnet, NOT angular GAZ3307/KAvZ3976. Preserve rounded bonnet/fenders, full-height WHITE front mask with vertical grille slots and round headlights in its lower outside corners; small round red marker lamps above the headlamps. Black simple bumper, black steel wheels, two axles. Plain muted red body/roof/bonnet, no white bonnet stripes, absolutely no station01/02 text. Driver door with its small pane, followed by FOUR large rectangular passenger window bays and a narrower rear corner pane on visible side. Driver door bottom and wheelbase/body overhang must follow the actual side photograph; don't lengthen bus or add doors/windows. Roof has TWO flat rectangular hatches and ONE small dark-red/amber conical beacon at forward roof above driver; no ladders, hoses or roof apparatus. Keep a clean true full-size vehicle treatment while retaining exactly this particular bus fascia, white mask, window rhythm and plain service livery.\n\nCanonical catalogue visual standard v2, checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda. Native output exactly1536x1024 opaque PNG, landscape3:2. Front three-quarter view at headlamp height, NOSE LEFT/rear RIGHT, driver side visible; no mirroring. One complete vehicle centred at approximately69% canvas width, all mirrors/bumpers/equipment included, generous balanced ivory margins. Preserve natural vehicle proportions; a bus or truck need not reach passenger-car height56%. Uniform warm museum ivory #F3EAD8, no gradient/horizon/texture/vignette/scenery. One soft restrained contact shadow. Realistic full-size vehicle proportions, precise clean museum catalogue illustration, not toy photography or stylized cartoon. Neutral archival studio lighting, no dramatic reflections/HDR. Do not copy photo pixels, background, scale wear, packaging, logos or watermarks. Reconstruct the evidenced vehicle in this canonical presentation, keeping its defining geometry. No invented signs, markings, plates, service text or equipment.",
+        "referenced_image_paths": [
+          "TASK/companion-research/fire2-gallery-02.webp",
+          "TASK/companion-research/fire2-gallery-04.webp"
+        ],
+        "transparent_background": false
+      },
+      "actual_pre_call_seal": {
+        "schema": "ROOT_FINITE_SOURCE_PHOTO_GENERATION_GO_V1",
+        "group_id": "COM53",
+        "version": "r1",
+        "mode": "builtin reference-photo redraw",
+        "actual_calls_authorized": 1,
+        "arguments_sha256": "35ead1abb488ec91e99c5b5068c21fd2089249c893a83765cfe304d77fe4014f",
+        "inputs": [
+          {
+            "path": "TASK/companion-research/fire2-gallery-02.webp",
+            "sha256": "d087f8c5107531a2d8abd94fd41cfb05d9a457e7114f5895fcdbe8e4ed8702c9",
+            "role": "REAL_SOURCE_PHOTO_GEOMETRY_FRONT_LEFT",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/companion-research/fire2-gallery-04.webp",
+            "sha256": "41819c74166f9f4fdc4b2d13a5451cf7ce6786a6cdc2c9dd69ddb196c5ba4062",
+            "role": "REAL_SOURCE_PHOTO_GEOMETRY_DRIVER_SIDE",
+            "ROOT_FULL_viewed": true
+          }
+        ],
+        "ROOT_visible_subject_compatibility": true,
+        "pixel_transforms": [],
+        "purpose": "Corrected exact photographed Companion variant"
+      }
+    },
+    {
+      "original_pin": {
+        "path": "TASK/generation/COM53-r2.actual.json",
+        "sha256": "4905f3731e34ed841b1888e8614c3403047866a7d6f1b5998864162c5edfcbb9"
+      },
+      "actual_receipt": {
+        "schema": "ACTUAL_BUILTIN_SOURCE_PHOTO_RESULT_V1",
+        "group_id": "COM53",
+        "version": "r2",
+        "tool": "image_gen.imagegen",
+        "actual_calls": 1,
+        "native_original_path": "NATIVE/exec-21a1420c-e9db-4ca1-80a7-6cda2a26f5ba.png",
+        "workspace_master_path": "TASK/generation/COM53-r2.png",
+        "sha256": "691179382d9d56637d267295a853c931d80e1d17c2635b2fb7249588dffa5b33",
+        "arguments": {
+          "path": "TASK/generation/COM53-r2.arguments.json",
+          "sha256": "f41a58eaa907eceb9b1bfaf5265d7252ae6bbfc1c703e97ef73b44d8909c1269"
+        },
+        "precall_seal": {
+          "path": "TASK/generation/COM53-r2.pre-call.json",
+          "sha256": "f913c7b5d679de37b396a51924425c75a2edc7056732b98cd7be02ec053b7f99"
+        },
+        "pixel_transforms": [],
+        "actual_tool_result_keys": [
+          "image_url",
+          "output_hint"
+        ],
+        "ROOT_initial_disposition": "PENDING_INDEPENDENT_QA"
+      },
+      "actual_arguments": {
+        "prompt": "Make a precise composition-only correction to image1 (our own generated catalogue illustration). Keep every vehicle identity feature unchanged: red KAvZ3270, white full-height vertical-slot grille, round headlights, blackbumper/wheels, driverwindow then four passenger bays and narrow rear corner, two roof hatches and forward conical red beacon; no lettering. Image2and3 are the same actual vehicle model photographs for geometry verification; do not copy pixels/watermarks. The bus in image1 is much too large. REDUCE the entire complete bus uniformly to approximately69% of the1536pixel canvas width, including ALL mirrors, bonnet, bumpers and rear overhang. Its full silhouette must extend roughly from x238 to x1298, not x100to1430. Keep native1536x1024 opaquePNG, flat museumivory#F3EAD8, balanced whitespace on all sides and same soft contact shadow. Do NOT crop or stretch or add vehicle parts. Preserve natural aspect ratio and original front-left pose, noseleft. Smaller vehicle in a large unchangedcanvas is the one requested change.",
+        "referenced_image_paths": [
+          "TASK/generation/COM53-r1.png",
+          "TASK/companion-research/fire2-gallery-02.webp",
+          "TASK/companion-research/fire2-gallery-04.webp"
+        ],
+        "transparent_background": false
+      },
+      "actual_pre_call_seal": {
+        "schema": "ROOT_FINITE_SOURCE_PHOTO_GENERATION_GO_V1",
+        "group_id": "COM53",
+        "version": "r2",
+        "mode": "builtin reference-photo redraw",
+        "actual_calls_authorized": 1,
+        "arguments_sha256": "f41a58eaa907eceb9b1bfaf5265d7252ae6bbfc1c703e97ef73b44d8909c1269",
+        "inputs": [
+          {
+            "path": "TASK/generation/COM53-r1.png",
+            "sha256": "d39ba849a3b4eb87e9a8e9125271e477670ebc28f12e5d76ed062c06b43aa4b0",
+            "role": "EDIT_TARGET_ACTUAL_OWN_R1_PNG",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/companion-research/fire2-gallery-02.webp",
+            "sha256": "d087f8c5107531a2d8abd94fd41cfb05d9a457e7114f5895fcdbe8e4ed8702c9",
+            "role": "REAL_SOURCE_PHOTO_GEOMETRY_FRONT_LEFT",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/companion-research/fire2-gallery-04.webp",
+            "sha256": "41819c74166f9f4fdc4b2d13a5451cf7ce6786a6cdc2c9dd69ddb196c5ba4062",
+            "role": "REAL_SOURCE_PHOTO_GEOMETRY_DRIVER_SIDE",
+            "ROOT_FULL_viewed": true
+          }
+        ],
+        "ROOT_visible_subject_compatibility": true,
+        "pixel_transforms": [],
+        "purpose": "Corrected exact photographed Companion variant"
+      }
+    },
+    {
+      "original_pin": {
+        "path": "TASK/generation/LOMO02-r1.actual.json",
+        "sha256": "467fcc6ad2a6fba9c6c3bbe99b6552f96fd747255fbba2586d0641900b9684bb"
+      },
+      "actual_receipt": {
+        "schema": "ACTUAL_BUILTIN_SOURCE_PHOTO_RESULT_V1",
+        "group_id": "LOMO02",
+        "version": "r1",
+        "tool": "image_gen.imagegen",
+        "actual_calls": 1,
+        "native_original_path": "NATIVE/exec-35696473-93c2-436e-a9db-8783110ac0dd.png",
+        "workspace_master_path": "TASK/generation/LOMO02-r1.png",
+        "sha256": "26478a07b23e84e719e6baa6d5255f822e1ffaf95496b8cf361092f786c378a4",
+        "arguments": {
+          "path": "TASK/generation/LOMO02-r1.arguments.json",
+          "sha256": "fe1909a5077553381206464d35776a43ef3b21dc8f150b3d20ef9bea3bdea847"
+        },
+        "precall_seal": {
+          "path": "TASK/generation/LOMO02-r1.pre-call.json",
+          "sha256": "cd110c99bbaa22dfe1cc5487f37f87fe7b2c7c29d3bb251cda61937efe1f5d71"
+        },
+        "pixel_transforms": [],
+        "actual_tool_result_keys": [
+          "image_url",
+          "output_hint"
+        ],
+        "ROOT_initial_disposition": "CORRECT_FRAMING_BEFORE_ACCEPTANCE"
+      },
+      "actual_arguments": {
+        "prompt": "Create a new source-faithful catalogue illustration of the LOMO UralZIS355 two-axle ordinary flatbed truck, article097 in BROWN. Image1 is a clear actual LOMO355 model photograph supporting bonnet, front, chassis and rounded-fender geometry. Image2 is the exact brown article097 in packaging, supporting brown colour, the shallow horizontal ribs on the cab door and cargo side boards. Both images are factual geometry inputs, with these separate roles. This is the old square upright wooden-style narrow cab with flat roof visor and split upright front windshield, long straight narrow bonnet with vertical side ventilation and rounded-corner upright radiator containing dark mesh; independent round headlamps on a thin transverse bar above the rounded front fenders, small side marker lamps on fenders. NOT the later rounded GAZ51-style UralZIS355M cab. Keep two axles, twin rear tyres, black chassis/steel wheel centres. Ordinary low uncovered wooden plank-sided bed, shallow horizontal plank relief and upright side stakes as seen in the exact brown profile. Entire cab, bonnet, fenders and cargo sides painted restrained brown; wheels/chassis black, no invented text. Preserve the visible short black round horizontal component immediately behind cab at the front of the cargo bed as shown in BOTH photographs; do not invent its hidden connections or assign extra apparatus. Do not copy packaging or its occlusion; use clear front photo for obscured geometry. Retain the natural long wheelbase, cab proportions and simple open cargo body. Minor casting relief is illustrative; do not invent tool racks, tanks, gas generator or tarpaulin.\n\nCanonical catalogue visual standard v2, checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda. Native output exactly1536x1024 opaque PNG, landscape3:2. Front three-quarter view at headlamp height, NOSE LEFT/rear RIGHT, driver side visible; no mirroring. One complete vehicle centred at approximately69% canvas width, all mirrors/bumpers/equipment included, generous balanced ivory margins. Preserve natural vehicle proportions; a bus or truck need not reach passenger-car height56%. Uniform warm museum ivory #F3EAD8, no gradient/horizon/texture/vignette/scenery. One soft restrained contact shadow. Realistic full-size vehicle proportions, precise clean museum catalogue illustration, not toy photography or stylized cartoon. Neutral archival studio lighting, no dramatic reflections/HDR. Do not copy photo pixels, background, scale wear, packaging, logos or watermarks. Reconstruct the evidenced vehicle in this canonical presentation, keeping its defining geometry. No invented signs, markings, plates, service text or equipment.",
+        "referenced_image_paths": [
+          "TASK/lomo/qa/research/LOMO-UralZIS355-modelcarfoto-896.jpg",
+          "TASK/lomo/qa/research/097-boxed-original.jpg"
+        ],
+        "transparent_background": false
+      },
+      "actual_pre_call_seal": {
+        "schema": "ROOT_FINITE_SOURCE_PHOTO_GENERATION_GO_V1",
+        "group_id": "LOMO02",
+        "version": "r1",
+        "mode": "builtin reference-photo redraw",
+        "actual_calls_authorized": 1,
+        "arguments_sha256": "fe1909a5077553381206464d35776a43ef3b21dc8f150b3d20ef9bea3bdea847",
+        "inputs": [
+          {
+            "path": "TASK/lomo/qa/research/LOMO-UralZIS355-modelcarfoto-896.jpg",
+            "sha256": "4c71279011183f439a4bf254756c8dc35b3efa8558f0cbc8fc98388e8c0c94b0",
+            "role": "REAL_SOURCE_PHOTO_GEOMETRY_FRONT_LEFT_OTHER_ORDINARY_COLOUR",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/lomo/qa/research/097-boxed-original.jpg",
+            "sha256": "207a8a5dfd3f182925de079b80e0ef26d368b77f118900c0586d060c530c3a4d",
+            "role": "REAL_SOURCE_PHOTO_EXACT_ARTICLE097_COLOUR_SIDE_RELIEF",
+            "ROOT_FULL_viewed": true
+          }
+        ],
+        "ROOT_visible_subject_compatibility": true,
+        "pixel_transforms": [],
+        "purpose": "Base vehicle illustration; clear other-colour355 supports front, exact097 supplies brown profile; small relief/hidden hardware limited"
+      }
+    },
+    {
+      "original_pin": {
+        "path": "TASK/generation/LOMO02-r2.actual.json",
+        "sha256": "7762e3f7f721a8d2fc271ff283a32fb6be7a1bab1e7975ccf1a8decbc81a91d2"
+      },
+      "actual_receipt": {
+        "schema": "ACTUAL_BUILTIN_SOURCE_PHOTO_RESULT_V1",
+        "group_id": "LOMO02",
+        "version": "r2",
+        "tool": "image_gen.imagegen",
+        "actual_calls": 1,
+        "native_original_path": "NATIVE/exec-a02143f2-4f38-4a06-9fff-b543fc9e8a06.png",
+        "workspace_master_path": "TASK/generation/LOMO02-r2.png",
+        "sha256": "ad10ae2c22d45fd59919ec961f1cf907312eca829e563d6dec9e454ffb206bfe",
+        "arguments": {
+          "path": "TASK/generation/LOMO02-r2.arguments.json",
+          "sha256": "f9d9bddbdf5309ec91b8e5e905f1d0fa50dfb98ec197939b0155eba241e962cc"
+        },
+        "precall_seal": {
+          "path": "TASK/generation/LOMO02-r2.pre-call.json",
+          "sha256": "8f56f1ddec50f23f3d142b4e0596a77cf2505ad70e16fb43b50f78781acb7e9f"
+        },
+        "pixel_transforms": [],
+        "actual_tool_result_keys": [
+          "image_url",
+          "output_hint"
+        ],
+        "ROOT_initial_disposition": "PENDING_INDEPENDENT_QA"
+      },
+      "actual_arguments": {
+        "prompt": "Make a composition-only correction to image1 (our own generated BROWN LOMO UralZIS355 catalogue truck). Keep all visible vehicle geometry, browncolour, roundedfenders, cab/bonnet, circularheadlamps oncrossbar, narrow upright cab, horizontal ribs, blackroundcomponentbehindcab and low ordinary woodenflatbed unchanged. Image2and3 are the actual LOMO355 geometry/brownarticle097 photos; preserve those features. The vehicle in image1 is too large (over80%canvaswidth). SHRINK the complete entirevehicle UNIFORMLY to69%canvaswidth, extending approximately fromx238tox1298, including allmirrors/fenders/bed. Centre in the same1536x1024 opaquePNG canvas withuniformmuseumivory#F3EAD8, balancedbigwhitespace allaround and one softcontactshadow. Preserve natural aspectratio, noseleft frontleftheadlampheightview. No new parts, cropping, mirroring, signs orstylingchanges. Smaller samevehicle on unchangedlargecanvas is the only requestedchange.",
+        "referenced_image_paths": [
+          "TASK/generation/LOMO02-r1.png",
+          "TASK/lomo/qa/research/LOMO-UralZIS355-modelcarfoto-896.jpg",
+          "TASK/lomo/qa/research/097-boxed-original.jpg"
+        ],
+        "transparent_background": false
+      },
+      "actual_pre_call_seal": {
+        "schema": "ROOT_FINITE_SOURCE_PHOTO_GENERATION_GO_V1",
+        "group_id": "LOMO02",
+        "version": "r2",
+        "mode": "builtin reference-photo redraw",
+        "actual_calls_authorized": 1,
+        "arguments_sha256": "f9d9bddbdf5309ec91b8e5e905f1d0fa50dfb98ec197939b0155eba241e962cc",
+        "inputs": [
+          {
+            "path": "TASK/generation/LOMO02-r1.png",
+            "sha256": "26478a07b23e84e719e6baa6d5255f822e1ffaf95496b8cf361092f786c378a4",
+            "role": "EDIT_TARGET_ACTUAL_OWN_R1_PNG",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/lomo/qa/research/LOMO-UralZIS355-modelcarfoto-896.jpg",
+            "sha256": "4c71279011183f439a4bf254756c8dc35b3efa8558f0cbc8fc98388e8c0c94b0",
+            "role": "REAL_SOURCE_PHOTO_GEOMETRY_FRONT_LEFT_OTHER_ORDINARY_COLOUR",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/lomo/qa/research/097-boxed-original.jpg",
+            "sha256": "207a8a5dfd3f182925de079b80e0ef26d368b77f118900c0586d060c530c3a4d",
+            "role": "REAL_SOURCE_PHOTO_EXACT_ARTICLE097_COLOUR_SIDE_RELIEF",
+            "ROOT_FULL_viewed": true
+          }
+        ],
+        "ROOT_visible_subject_compatibility": true,
+        "pixel_transforms": [],
+        "purpose": "Base vehicle illustration; clear other-colour355 supports front, exact097 supplies brown profile; small relief/hidden hardware limited"
+      }
+    }
+  ]
+}

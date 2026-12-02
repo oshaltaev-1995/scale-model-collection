@@ -1,0 +1,24 @@
+{
+  "created_utc": "2026-12-02T15:56:29.931083+00:00",
+  "catalogue_cards": 69,
+  "new_illustrations": 69,
+  "new_missing_cards_filled": 68,
+  "replacement_existing_cards": [
+    47
+  ],
+  "delivered_webp": 69,
+  "original_published_sources_in_audit": 1,
+  "native_canvas": [
+    1536,
+    1024
+  ],
+  "new_webp_encoding": "lossless; exact decoded full RGBA-byte equality with native imagegen PNG",
+  "width_pct_min": 64.58,
+  "width_pct_median": 69.27,
+  "width_pct_max": 73.44000000000001,
+  "completed_generation_attempts": 110,
+  "factory_commit": "78f825cc35abacd7b949f598f488e53d1d212a70",
+  "independent_gate_passed": true,
+  "published": false,
+  "postprocessing": "Lossless format conversion only for delivery masters; reduced thumbnails only in the review and contact sheet."
+}

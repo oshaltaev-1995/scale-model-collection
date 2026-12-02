@@ -1,0 +1,382 @@
+{
+  "original_pin": {
+    "path": "TASK/companion-research/research.json",
+    "sha256": "b94882126993f0c6dd1359f25e4c01f58e17ea7543b5480c720ee077f8ddb1bf",
+    "bytes": 22679,
+    "pinned_in_final_proof": true
+  },
+  "actual_research": {
+    "schema": "COMPANION_TWO_EXACT_SOURCE_RESEARCH_V1",
+    "scope": "Readonly research and FULL visual comparison only; no UI, generation, publication, metadata writes or Git",
+    "created_utc": "2026-12-02T17:44:40.091213+00:00",
+    "sources": [
+      {
+        "url": "https://yablor.ru/blogs/companion-masshtabnie-modeli-iz-kra/5219578",
+        "kind": "Primary interview-based history by lischita, mirrored by diecast43; exact photographs of manufacturer products",
+        "fresh_capture": {
+          "path": "TASK/companion-research/HIST2015-fresh.html",
+          "sha256": "77db84332ef158a3f0246cbf10b0f149fdc4bf5e19425ab8c6a2df7293d2beba",
+          "bytes": 106967
+        },
+        "source_date": "2015-10-13",
+        "source_label": "ГАЗ-3307 высокий борт",
+        "original_article_url_observed": "https://lischita.livejournal.com/7466.html",
+        "original_article_web_open": "unavailable; mirror fetched exact same bytes as historical capture"
+      },
+      {
+        "url": "https://modellux.kiev.ua/en/products/kavz-3976-pozharnyj-2-kompanon-143",
+        "kind": "Retailer exact photographed collectible specimen",
+        "fresh_capture": {
+          "path": "TASK/companion-research/modellux-fire2.html",
+          "sha256": "52d9614ad6aae954b31b3935a27ded9b3c652fca1bbaa52257a581e8954d48e2",
+          "bytes": 111842
+        },
+        "observed_title": "Кавз-3976, пожарный №2, Компаньон 1:43",
+        "retail_code": "COMP14",
+        "retail_code_is_factory_article": false,
+        "gallery": [
+          {
+            "url": "https://modellux.kiev.ua/files/products/_dsc1669_4.jpg.1024x768w.webp",
+            "path": "TASK/companion-research/fire2-gallery-01.webp",
+            "sha256": "a399ae5e70f1dd67b4d0a3019aab5c7a58ae210791234464aa176631ecb273d0",
+            "size": [
+              1024,
+              682
+            ]
+          },
+          {
+            "url": "https://modellux.kiev.ua/files/products/_dsc1672_3.jpg.1024x768w.webp",
+            "path": "TASK/companion-research/fire2-gallery-02.webp",
+            "sha256": "d087f8c5107531a2d8abd94fd41cfb05d9a457e7114f5895fcdbe8e4ed8702c9",
+            "size": [
+              1024,
+              682
+            ]
+          },
+          {
+            "url": "https://modellux.kiev.ua/files/products/_dsc1673_3.jpg.1024x768w.webp",
+            "path": "TASK/companion-research/fire2-gallery-03.webp",
+            "sha256": "d97f6eee762efc3a83f884883a14df0dc7369ec3d0feba390dbdd503ed98460b",
+            "size": [
+              1024,
+              682
+            ]
+          },
+          {
+            "url": "https://modellux.kiev.ua/files/products/_dsc1674_3.jpg.1024x768w.webp",
+            "path": "TASK/companion-research/fire2-gallery-04.webp",
+            "sha256": "41819c74166f9f4fdc4b2d13a5451cf7ce6786a6cdc2c9dd69ddb196c5ba4062",
+            "size": [
+              1024,
+              682
+            ]
+          },
+          {
+            "url": "https://modellux.kiev.ua/files/products/_dsc1675_3.jpg.1024x768w.webp",
+            "path": "TASK/companion-research/fire2-gallery-05.webp",
+            "sha256": "6fb614da5750ebab418cb57ff9a0e716978d5f3ce7cbff4e4595f20068906e70",
+            "size": [
+              1024,
+              682
+            ]
+          },
+          {
+            "url": "https://modellux.kiev.ua/files/products/_dsc1676_4.jpg.1024x768w.webp",
+            "path": "TASK/companion-research/fire2-gallery-06.webp",
+            "sha256": "78729656c6afba98965a89bf53f633ba58f92a86c5c073f31350283c2b419c55",
+            "size": [
+              1024,
+              681
+            ]
+          },
+          {
+            "url": "https://modellux.kiev.ua/files/products/_dsc1677_4.jpg.1024x768w.webp",
+            "path": "TASK/companion-research/fire2-gallery-07.webp",
+            "sha256": "ae129c17e25f26342506532e8e47e095845acb564ef01a2e0688ec8ceb1be0ad",
+            "size": [
+              1024,
+              682
+            ]
+          },
+          {
+            "url": "https://modellux.kiev.ua/files/products/_dsc1678_4.jpg.1024x768w.webp",
+            "path": "TASK/companion-research/fire2-gallery-08.webp",
+            "sha256": "0cbf77c71c036b3c357333416516d34ab333438820bf99e411d008c13390a3d5",
+            "size": [
+              1024,
+              682
+            ]
+          },
+          {
+            "url": "https://modellux.kiev.ua/files/products/_dsc1679_4.jpg.1024x768w.webp",
+            "path": "TASK/companion-research/fire2-gallery-09.webp",
+            "sha256": "9bf0d66d8f89561f664f95c3f40737f72fe3c50cc3b6cdd8a90795d634631efd",
+            "size": [
+              1024,
+              682
+            ]
+          },
+          {
+            "url": "https://modellux.kiev.ua/files/products/_dsc1680_2.jpg.1024x768w.webp",
+            "path": "TASK/companion-research/fire2-gallery-10.webp",
+            "sha256": "80f981b5dfc762016abc575306074ccf3bc50484da495088bba9703f46c17353",
+            "size": [
+              1024,
+              682
+            ]
+          },
+          {
+            "url": "https://modellux.kiev.ua/files/products/_dsc1681_4.jpg.1024x768w.webp",
+            "path": "TASK/companion-research/fire2-gallery-11.webp",
+            "sha256": "748ba97fd245e082d1310f210f5116d2b40fd8033022e395538cf287222d9564",
+            "size": [
+              1024,
+              682
+            ]
+          },
+          {
+            "url": "https://modellux.kiev.ua/files/products/_dsc1682_4.jpg.1024x768w.webp",
+            "path": "TASK/companion-research/fire2-gallery-12.webp",
+            "sha256": "bc51dcf02615825a64b416da9a7ab51ad807d3cc104b61d2eba89961ab496834",
+            "size": [
+              1024,
+              681
+            ]
+          },
+          {
+            "url": "https://modellux.kiev.ua/files/products/_dsc1670_3.jpg.1024x768w.webp",
+            "path": "TASK/companion-research/fire2-gallery-13.webp",
+            "sha256": "ed4570dad390528751847aa608c63a7c1ae22bdab6591ea6cdb561f2c1f68feb",
+            "size": [
+              1024,
+              682
+            ]
+          },
+          {
+            "url": "https://modellux.kiev.ua/files/products/_dsc1671_3.jpg.1024x768w.webp",
+            "path": "TASK/companion-research/fire2-gallery-14.webp",
+            "sha256": "de9042e513e686b2909c8673f8ec9df408e2a4d3ddf75c8c4b58c99df166b9ae",
+            "size": [
+              1024,
+              682
+            ]
+          }
+        ],
+        "all14_FULL_viewed": true
+      },
+      {
+        "url": "https://meshok.net/item/354791572",
+        "kind": "Independent seller high-side GAZ3307 title discovery",
+        "title": "ГАЗ 3307 ВЫСОКИЙ БОРТ фирма КОМПАНЬОН",
+        "web_gallery_url": "[query-bearing public reference omitted; URL SHA256=0893d6af4a0ad8aacbd0b4ad40372a7d0021bcef2839e7330356dd8c84e933fd]",
+        "observed_image_urls": [
+          "https://meshok.net/i/354791572.0.jpg",
+          "https://meshok.net/i/354791572.1.jpg"
+        ],
+        "direct_GET_status": 403,
+        "FULL_viewed": false,
+        "use": "Discovery only, not geometry proof"
+      },
+      {
+        "url": "https://meshok.net/item/366320844",
+        "kind": "Independent seller fire KAvZ3270 title discovery",
+        "title": "КАвЗ-3270 пожарный (шасси ГАЗ-53-12) самый ранний Компаньон Авто-модель",
+        "web_gallery_url": "[query-bearing public reference omitted; URL SHA256=2435e35def698d79808f13a6493d46c00437194cee399a93867de7c645478a3e]",
+        "direct_GET_status": 403,
+        "FULL_viewed": false,
+        "use": "Independent nomenclature corroboration only, not specimen geometry proof"
+      },
+      {
+        "url": "[query-bearing public reference omitted; URL SHA256=5ba15001c1641e0e8d6afc168c53d3261a9cab3e3bc105d3c8b0a51c63ca845a]",
+        "kind": "Collector chronology discovery",
+        "web_search_observation": "Separately lists КАвЗ3270 fire on GAZ53-12 chassis and КАвЗ3976 fire on GAZ3307 chassis",
+        "full_page_open": "unavailable; search text only",
+        "use": "Nomenclature corroboration only"
+      }
+    ],
+    "historical_input_pins": [
+      {
+        "path": "REPO/work/five-new-datasets-20261128/companion-review/source89-finite-factual-review-v2.json",
+        "sha256": "280b0050f80fedd3bddc902f4e8f4756334132156055d20b1dbe2fd95d9c8b75",
+        "bytes": 657351
+      },
+      {
+        "path": "REPO/work/five-new-datasets-20261128/companion-review/curatorial-source-map-actual73/COMPANION_MATCH_MATRIX.csv",
+        "sha256": "d298503dae36fb09b87533b8858d6f31593fdce6058f761a743bf23b6704cdd4",
+        "bytes": 21341
+      },
+      {
+        "path": "REPO/work/ko502-companion-images-20261202/archive/catalogue_manifest.json",
+        "sha256": "9181bd926066a826cc0164cd810fd42ff9d2a39e0ff9fadde08289a7d67b7d8e",
+        "bytes": 120038
+      }
+    ],
+    "historical_FULL_refs": [
+      {
+        "path": "TASK/companion-research/HIST2015-PHOTO041.jpg",
+        "sha256": "bebd364cc4fe80268edc71f09af4cdb5efd01e6cf48b4bd572e1234469e6d814",
+        "original_path": "REPO/work/five-new-datasets-20261128/companion-review/source-photos-facts-only/HIST2015-PHOTO041.native",
+        "FULL_viewed": true,
+        "role": "geometry_verification; 41-43 comparison low side GAZ53; 44-47 exact original high-sided GAZ3307 product"
+      },
+      {
+        "path": "TASK/companion-research/HIST2015-PHOTO042.jpg",
+        "sha256": "9ca946b41b3875d7ef06bbe0202ea6cf88898645fa4aed747edabb1dacf97f97",
+        "original_path": "REPO/work/five-new-datasets-20261128/companion-review/source-photos-facts-only/HIST2015-PHOTO042.native",
+        "FULL_viewed": true,
+        "role": "geometry_verification; 41-43 comparison low side GAZ53; 44-47 exact original high-sided GAZ3307 product"
+      },
+      {
+        "path": "TASK/companion-research/HIST2015-PHOTO043.jpg",
+        "sha256": "2305af9be701e51cb95c4199db70badbe45881694fc131e3f13aec1dc4e7ba73",
+        "original_path": "REPO/work/five-new-datasets-20261128/companion-review/source-photos-facts-only/HIST2015-PHOTO043.native",
+        "FULL_viewed": true,
+        "role": "geometry_verification; 41-43 comparison low side GAZ53; 44-47 exact original high-sided GAZ3307 product"
+      },
+      {
+        "path": "TASK/companion-research/HIST2015-PHOTO044.jpg",
+        "sha256": "3ceeeedb991d5687e52448950d947a4e0bd47fa99ebbf8d6e5c396f4c4b82e12",
+        "original_path": "REPO/work/five-new-datasets-20261128/companion-review/source-photos-facts-only/HIST2015-PHOTO044.native",
+        "FULL_viewed": true,
+        "role": "geometry_verification; 41-43 comparison low side GAZ53; 44-47 exact original high-sided GAZ3307 product"
+      },
+      {
+        "path": "TASK/companion-research/HIST2015-PHOTO045.jpg",
+        "sha256": "ad903b0218f72727cfc8252fe683f8183c4355021fe2c1c668341871f7e3794f",
+        "original_path": "REPO/work/five-new-datasets-20261128/companion-review/source-photos-facts-only/HIST2015-PHOTO045.native",
+        "FULL_viewed": true,
+        "role": "geometry_verification; 41-43 comparison low side GAZ53; 44-47 exact original high-sided GAZ3307 product"
+      },
+      {
+        "path": "TASK/companion-research/HIST2015-PHOTO046.jpg",
+        "sha256": "f755e4c3423344b7c7e19687e7ba8e7ee69f7077fe63759417793225c27836ae",
+        "original_path": "REPO/work/five-new-datasets-20261128/companion-review/source-photos-facts-only/HIST2015-PHOTO046.native",
+        "FULL_viewed": true,
+        "role": "geometry_verification; 41-43 comparison low side GAZ53; 44-47 exact original high-sided GAZ3307 product"
+      },
+      {
+        "path": "TASK/companion-research/HIST2015-PHOTO047.jpg",
+        "sha256": "68cb290bf5f2ccc5eabcbc2e1ee3be5d52fca0bee2edf3a8cfaf5dde82e69a89",
+        "original_path": "REPO/work/five-new-datasets-20261128/companion-review/source-photos-facts-only/HIST2015-PHOTO047.native",
+        "FULL_viewed": true,
+        "role": "geometry_verification; 41-43 comparison low side GAZ53; 44-47 exact original high-sided GAZ3307 product"
+      }
+    ],
+    "decisions": [
+      {
+        "index": 10,
+        "id": "8147c9e0-526c-4d40-a2bc-329d9796ae28",
+        "current_name": "ГАЗ-3307, бортовой грузовик с высокими надставными бортами",
+        "decision": "NAME_CORRECTION_SUPPORTED; PROVIDED_MASTER_COMPATIBLE_AFTER_CORRECTION",
+        "identity_trace": "Source candidate COMP0036 maps exactly to UUID8147c9e0 in original matching matrix; raw source name and direct interview-photo caption both say high-sided GAZ3307. Neither says side extensions. Four original photos44-47 are exactly the originally matched specimen.",
+        "recommended_ru_name": "ГАЗ-3307, бортовой грузовик со сплошными бортами",
+        "recommended_en_name": "GAZ-3307 flatbed truck with solid cargo sides",
+        "conservative_source_label_alternative": "ГАЗ-3307, бортовой грузовик, высокий борт / GAZ-3307 flatbed truck, high-sided body",
+        "description_note": "Исходный исторический обзор называет исполнение высоким бортом; фотографии показывают четыре сплошные рифлёные секции и высокий передний щит. Отдельные высокие решётчатые надставки не подтверждены.",
+        "positive_geometry_matches": [
+          "Angular GAZ3307 hood/cab, rectangular black grille in white border, separate round headlamps beneath outer fascia edges",
+          "Four solid horizontally-ribbed cargo side bays, slim plain upper strip, U-shaped bottom latches; no separate open slatted extensions",
+          "Tall slatted forward cargo bulkhead immediately behind cab; ordinary open uncovered platform",
+          "Two axles, twin rear tyres, black chassis/left rectangular fuel tank, turquoise cab and grey bed"
+        ],
+        "disambiguation": "Catalogue09 source has tall open slatted upper sides; exact10 has solid ribbed sides. Correcting10 must not merge these physically different executions. Comparison GAZ53 low-side photos41-43 has different three-bay bed without tall forward bulkhead.",
+        "provided_master": {
+          "path": "REPO/work/ko502-companion-images-20261202/archive/webp/OMA_COMPANION_10_GAZ_3307_flatbed_truck_with_high_side_extensions_8147c9e0.webp",
+          "sha256": "9b6388b0a9cb9c479c5f63fde56e3caf957d492d19b3126c3632ef698f490159",
+          "bytes": 847822
+        },
+        "provided_master_FULL_viewed": true,
+        "new_generation_needed": false,
+        "remaining_limits": "Small casting hardware and scale surface rendering are generative; source high-sided wording is relative and must not be interpreted as tall open side extensions."
+      },
+      {
+        "index": 53,
+        "id": "b0198d65-7e79-4ab3-88a1-633e76cbf26e",
+        "current_name": "КАвЗ-3976, пожарный автобус «Дежурная пожарная часть-02»",
+        "decision": "NAME_CORRECTION_SUPPORTED; GEOMETRY_REFERENCES_READY_FOR_GENERATION",
+        "identity_trace": "Source candidate COMP0010 exactly maps to UUIDb0198d65 and COMP14 retail specimen. Raw candidate says3976fire, actual retailer title says fire No2. Neither primary input says Duty Fire Station02. Actual exact specimen photographs show early rounded GAZ53/3270 front, while retailer3976 designation is wrong.",
+        "recommended_ru_name": "КАвЗ-3270, пожарный автобус",
+        "recommended_en_name": "KAvZ-3270 fire service bus",
+        "description_note": "Красный пожарный вариант с белой решёткой радиатора и передним маяком, без подтверждённого номера части. У продавца обозначен как «пожарный №2» и ошибочно назван3976; видимая передняя часть соответствует3270.",
+        "positive_geometry_matches": [
+          "Rounded GAZ53-derived bonnet with full-height white front mask containing vertical slots and both round headlamps; no angular GAZ3307 hood or black rectangular grille of3976",
+          "Driver side small driver pane followed by four large passenger panes and a narrow rear-corner pane; one driver door, no long side passenger door",
+          "Red roof with two rectangular hatches and one forward dark-red/amber conical beacon",
+          "Plain red exterior, black wheels and bumpers, white grille; no station02 or other lettering anywhere in all14 photos",
+          "Underside photo12 literally marks both КАВЗ3270 and3976: shared floor tooling is not proof of3976; actual front geometry takes precedence"
+        ],
+        "disambiguation": "Existing UUIDb5e288ff-b2f2-4029-a95c-6033381dadc5 (archive46) is3270 station01 with all-red grille, two thin white bonnet stripes and explicit white Duty Fire Station01 side text. Proposed53 specimen has white grille and no lettering or bonnet stripes, so is a separate observed service-livery execution, not silent replacement of46.",
+        "recommended_geometry_inputs": [
+          {
+            "url": "https://modellux.kiev.ua/files/products/_dsc1672_3.jpg.1024x768w.webp",
+            "path": "TASK/companion-research/fire2-gallery-02.webp",
+            "sha256": "d087f8c5107531a2d8abd94fd41cfb05d9a457e7114f5895fcdbe8e4ed8702c9",
+            "size": [
+              1024,
+              682
+            ]
+          },
+          {
+            "url": "https://modellux.kiev.ua/files/products/_dsc1674_3.jpg.1024x768w.webp",
+            "path": "TASK/companion-research/fire2-gallery-04.webp",
+            "sha256": "41819c74166f9f4fdc4b2d13a5451cf7ce6786a6cdc2c9dd69ddb196c5ba4062",
+            "size": [
+              1024,
+              682
+            ]
+          }
+        ],
+        "additional_proof": [
+          {
+            "url": "https://modellux.kiev.ua/files/products/_dsc1673_3.jpg.1024x768w.webp",
+            "path": "TASK/companion-research/fire2-gallery-03.webp",
+            "sha256": "d97f6eee762efc3a83f884883a14df0dc7369ec3d0feba390dbdd503ed98460b",
+            "size": [
+              1024,
+              682
+            ]
+          },
+          {
+            "url": "https://modellux.kiev.ua/files/products/_dsc1678_4.jpg.1024x768w.webp",
+            "path": "TASK/companion-research/fire2-gallery-08.webp",
+            "sha256": "0cbf77c71c036b3c357333416516d34ab333438820bf99e411d008c13390a3d5",
+            "size": [
+              1024,
+              682
+            ]
+          },
+          {
+            "url": "https://modellux.kiev.ua/files/products/_dsc1679_4.jpg.1024x768w.webp",
+            "path": "TASK/companion-research/fire2-gallery-09.webp",
+            "sha256": "9bf0d66d8f89561f664f95c3f40737f72fe3c50cc3b6cdd8a90795d634631efd",
+            "size": [
+              1024,
+              682
+            ]
+          },
+          {
+            "url": "https://modellux.kiev.ua/files/products/_dsc1681_4.jpg.1024x768w.webp",
+            "path": "TASK/companion-research/fire2-gallery-11.webp",
+            "sha256": "748ba97fd245e082d1310f210f5116d2b40fd8033022e395538cf287222d9564",
+            "size": [
+              1024,
+              682
+            ]
+          },
+          {
+            "url": "https://modellux.kiev.ua/files/products/_dsc1682_4.jpg.1024x768w.webp",
+            "path": "TASK/companion-research/fire2-gallery-12.webp",
+            "sha256": "bc51dcf02615825a64b416da9a7ab51ad807d3cc104b61d2eba89961ab496834",
+            "size": [
+              1024,
+              681
+            ]
+          }
+        ],
+        "new_generation_needed": true,
+        "remaining_limits": "Retail No2 is treated as a listing variant marker, not a station number. No positive evidence for literal3976 station02 was found. Generation only for corrected observable3270 specimen; do not fabricate02 or use adjacent3976station01 source."
+      }
+    ],
+    "rights_statement": "Retrieval and factual review do not infer a licence grant. Input eligibility for any generation remains ROOT responsibility under current approved reference-conditioning policy; no generation dispatched by this agent."
+  }
+}

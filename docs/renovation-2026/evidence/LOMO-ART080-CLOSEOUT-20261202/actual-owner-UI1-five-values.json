@@ -1,0 +1,15 @@
+{
+  "schema": "ACTUAL_OWNER_UI_TERMINAL_RECEIPTS_V1",
+  "source": "mcp__cua_repl",
+  "literal_UI_values_not_recomputed": true,
+  "terminal_UI_readback": "Видно в каталоге; Изображение опубликовано; no Ещё не опубликовано or Загружаем",
+  "rows": [
+    {
+      "item_id": "d56781fc-8bee-4922-acb5-ab65d64f3b10",
+      "media_id": "47e62cc0-7c51-55f1-aa42-15e92951d694",
+      "original_sha256": "fa8c8ff2c4c26798a1608137612c112b0d5ac7426e2a6d3d8e3baf05cc410d93",
+      "selection_fingerprint": "bc38ed268162e9ee9885dcbf8215cd07b7770b3a4c91b1dd969510d9c8803ad9",
+      "publication_fingerprint": "63611b18d6033d3a8811baafbd603b8ed4662f93f725fd874da3569cb6cc9dec"
+    }
+  ]
+}

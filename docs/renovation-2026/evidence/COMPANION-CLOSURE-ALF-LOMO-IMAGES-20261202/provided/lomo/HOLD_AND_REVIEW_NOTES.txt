@@ -1,0 +1,25 @@
+OMA VERSTAS — ЛОМО / ЛОМО-АВМ
+
+HOLD — ФАЙЛЫ НЕ СОЗДАНЫ
+01. УралЗИС-352, газогенераторный грузовой автомобиль с ломаным крылом, коричневый — d56781fc-8bee-4922-acb5-ab65d64f3b10
+HOLD: точный УралЗИС-352, арт. 080, с ломаным крылом недостаточно виден через упаковку с бликами. Дополнительные полноразмерные фотографии удалось получить, но они показывают другое исполнение: округлые крылья и открытый кузов без тента. Генерация не запускалась.
+Exact article 080 is only available in a small boxed photograph with strong reflection obscuring equipment. The public Meshok gallery was successfully opened and four photographs downloaded and fully inspected; it shows a different UralZIS-352 with rounded fenders and an uncovered open bed, whereas catalogue 080 requires angular/broken fenders and a tall canvas cover. These photos cannot establish the exact intended variant. Do not invent unseen body and gas-generator details.
+https://omaverstas.com/ru/catalogue/items/d56781fc-8bee-4922-acb5-ab65d64f3b10
+
+02. УралЗИС-355, грузовой автомобиль, коричневый — 29fb135e-df7e-4396-bc71-28d171b9a51d
+HOLD: точный коричневый УралЗИС-355, арт. 097, частично скрыт упаковкой. Чёткий дополнительный снимок показывает сине-серую модель с другим оформлением двери и бортов; он не подтверждает точный вариант. Генерация не запускалась.
+Exact article097 brown photograph is boxed and front/chassis are partly hidden. Clear collector photograph labeled UralZIS-355 LOMO is bluegrey and differs in door/bed plank details; cannot treat it as exact brown variant. Identity of black round object behind cab remains unverified.
+https://omaverstas.com/ru/catalogue/items/29fb135e-df7e-4396-bc71-28d171b9a51d
+
+РАСХОЖДЕНИЕ НАЗВАНИЯ И ФОТОГРАФИЙ
+CATALOGUE_NAME_PHOTO_MISMATCH: в каталоге и названии поставщика указан двухосный роспуск, но все три точные фотографии артикула Lm-134 показывают одноосный роспуск. Грузовик имеет две оси; вся сцепка — три. Иллюстрация следует фотографиям. Название и метаданные не исправлялись.
+FACTUAL CONFLICT: catalogue/vendor title says two-axle dolly; exact actual product photographs ref01/ref02/ref03 show ONE rear dolly axle. Image follows real photographed model; card name needs clarification.
+SOURCE CONFLICT: catalogue title says two-axle logging dolly, but all three exact LOMO-057 product photos show one axle. This illustration deliberately follows the actual photographs, not the conflicting title. Catalogue naming requires clarification before publishing. See factual_conflict.json.
+Individual log arrangement, bark and fasteners are illustrative.
+FACTUAL CONFLICT: catalogue/vendor title says two-axle dolly, but all exact photos show one axle. Image intentionally follows actual photos. See references/45_4779a4a8/factual_conflict.json; title requires clarification.
+
+ОДИН ТОЧНЫЙ ФОТОРАКУРС
+04, 06, 26, 62, 63
+Невидимые стороны и мелкие детали этих моделей нельзя полностью подтвердить. Подробные оговорки — в обзоре и таблице.
+
+Все кандидаты замены отделены от заполнения пустых карточек. На сайте ничего не изменено.

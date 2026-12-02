@@ -1,0 +1,34 @@
+{
+  "schema": "ICV_IST_FINAL_SCOPE_V1",
+  "scope": {
+    "cards_per_locale": 4045,
+    "before_primaries": 2209,
+    "new_fills": 172,
+    "replacements": 2,
+    "after_primaries": 2381,
+    "missing": 1664,
+    "publications": 174,
+    "exact_provided_WebP": 172,
+    "selected_native_PNG": 2,
+    "actual_generation_calls": 6,
+    "metadata_edits": 0,
+    "ICV": "87/88",
+    "IST": "150/150",
+    "complete_makers": "26/34",
+    "complete_new_catalogues": "19/27",
+    "source_QA_photographic_bodies": {
+      "icv": 254,
+      "ist": 303
+    },
+    "final_adopted_photo_pins": 555,
+    "coverage_basis": "Baseline25/34 and prior18/27; only IST closes. No new unique-group census."
+  },
+  "status": "PASS",
+  "expected_public_image": {
+    "content_kind": "prototype_illustration",
+    "prototype_granularity": "base_vehicle"
+  },
+  "only_final_HOLD": "f1557305-afa4-4278-843d-a85ec0a7c9a1",
+  "external_original_PNG_identity_dispatch_PRO184_ICV_and148_IST_verified": false,
+  "ROOT_personal_FULL_scope": "4critical provided plus2native; all other individual FULL witnesses supplied by independent reviewers."
+}

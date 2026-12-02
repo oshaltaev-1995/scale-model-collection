@@ -1,0 +1,14 @@
+{
+  "schema": "ROOT_SOURCE_TRACEABILITY_SUPPLEMENT_V1",
+  "files": {
+    "README.md": {
+      "sha256": "451b7fb81e760932f7e31b0820c78fdae4fc54519bf6fdefa07afd56692bf936",
+      "bytes": 703
+    },
+    "reference-note.public.json": {
+      "sha256": "2f1db5d7aded032d42f982d631681d5d4fdf319489db77717d382511552c8c23",
+      "bytes": 3776
+    }
+  },
+  "not_part_of_main_final_verifier_payload": true
+}

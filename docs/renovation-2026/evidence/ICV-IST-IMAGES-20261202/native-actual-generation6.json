@@ -1,0 +1,807 @@
+{
+  "selected": {
+    "ICV22": "r3",
+    "ICV23": "r3"
+  },
+  "rows": [
+    {
+      "original_pin": {
+        "path": "TASK/generation/ICV22-r1.actual.json",
+        "sha256": "56cc6e7e06672364c859164021267475c61363db82284c396e9d80b87a8917da"
+      },
+      "actual_receipt": {
+        "schema": "ACTUAL_BUILTIN_SOURCE_PHOTO_RESULT_V1",
+        "group_id": "ICV22",
+        "version": "r1",
+        "tool": "image_gen.imagegen",
+        "actual_calls": 1,
+        "native_original_path": "NATIVE/exec-1f506888-29b1-47c8-a72c-0245cae5c2c4.png",
+        "workspace_master_path": "TASK/generation/ICV22-r1.png",
+        "sha256": "7d161914d5779adf882ed1f6c95e868d46e2c21a2985689ce09ec88c72dda943",
+        "arguments": {
+          "path": "TASK/generation/ICV22-r1.arguments.json",
+          "sha256": "8a33278c11757d04ed7d559f2e97342fc24eb4e04e8204dbcdc4e75937059d80"
+        },
+        "precall_seal": {
+          "path": "TASK/generation/ICV22-r1.pre-call.json",
+          "sha256": "78af38690c0d906e22a3e4493cf79b5aac17c099f363617a2ad51bf88fd2403e"
+        },
+        "pixel_transforms": [],
+        "actual_tool_result_keys": [
+          "image_url",
+          "output_hint"
+        ],
+        "ROOT_initial_disposition": "CORRECT_OVERSIZE_BEFORE_ACCEPTANCE"
+      },
+      "actual_arguments": {
+        "prompt": "Use case: product-mockup. Make a new source-faithful catalogue illustration of the specific ICV217D GAZ-22D ambulance from 'White Bim Black Ear', Kaluga. Image1 is the exact miniature front/driver-side/roof photo, image2 its exact rear/passenger-side/roof view. Both factual photographs must condition the vehicle, not just the prose. Preserve the long four-door1960s GAZ-22 estate ambulance with rounded rear roof, large rectangular side glazing and slim body pillars. Cab/front is late GAZ21/22: convex bonnet, circular main headlights, wide grille with closely spaced thin vertical chrome bars, separate slim horizontal front indicators and chrome bumper with simple guards as photographed. Pale warm cream body and roof, strong red shoulder stripe from outer bonnet/fender through both doors to rear; red lower wheel arches/sill edge; steel wheels with red rim accent and small chrome caps. Side text in white on stripe exactly 'СКОРАЯ МЕДИЦИНСКАЯ ПОМОЩЬ'; red '03' below the stripe on the driver front door. No extra lettering on the bonnet. White frosted rear passenger/medical glazing, front driver glazing clear. Roof equipment: one small ROUND WHITE SIGN/LAMP with red cross, its face looking forward, and a separate small ORANGE/AMBER beacon a short distance BEHIND it on roof. Preserve the two closely grouped small rounded chrome fixtures at the vehicle's LEFT A-pillar/front wing, as actually visible in image1, without inventing their hidden function or adding symmetric twins. Long thin aerial mounted on vehicle's RIGHT/passenger front wing (clearly seen in image2); keep its physical side when rebuilding canonical front-left pose. Do not copy the movie display card, blue background, black plinth or rear licence numbers. Preserve exact ambulance execution and normal GAZ22 wheelbase; do not make a stretched van, hearse or later square Volga. Small hidden fasteners may remain understated rather than guessed.\n\nCanonical catalogue visual standard v2, checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda. Native output EXACTLY1536x1024 opaque PNG, landscape3:2. Front three-quarter at approximately headlamp height, NOSE LEFT/rear RIGHT, vehicle's DRIVER/LEFT side visible. Redraw from real attached geometry references; never mirror a finished raster and never duplicate opposite-side hardware. One complete vehicle centred; aim69% full silhouette width, balanced about230pixel left/right margins, preserve all antennas, lamps and bumpers; natural height/proportions even with tall antenna. Uniform warm museum ivory #F3EAD8, no gradient, vignette, horizon, texture or scene. Restrained soft contact shadow only. Precise premium clean realistic full-size catalogue illustration, archival neutral studio lighting; no toy base, plastic casting seams, shiney HDR or miniature wear. No photos copied pixel-for-pixel, packaging, logos, watermarks, registration numbers, people or invented equipment. Every visible service apparatus must follow the actual photos and stay on its evidenced physical side.",
+        "referenced_image_paths": [
+          "TASK/icv-hold-research/ICV217D-actual-60ce68438dcfffc4.png",
+          "TASK/icv-hold-research/ICV217D-actual-d7bec3a77ce9bb9a.png"
+        ],
+        "transparent_background": false
+      },
+      "actual_pre_call_seal": {
+        "schema": "ROOT_FINITE_SOURCE_PHOTO_GENERATION_GO_V1",
+        "group_id": "ICV22",
+        "version": "r1",
+        "mode": "builtin reference-photo redraw",
+        "actual_calls_authorized": 1,
+        "arguments_sha256": "8a33278c11757d04ed7d559f2e97342fc24eb4e04e8204dbcdc4e75937059d80",
+        "inputs": [
+          {
+            "path": "TASK/icv-hold-research/ICV217D-actual-60ce68438dcfffc4.png",
+            "sha256": "62bcd2ed572ae12e8d2416bdc55be9d0f171aebad2906f325a9e1fb56f80a8b6",
+            "role": "EXACT217D_REAL_FRONT_DRIVER_ROOF_DECODED_NORESIZE_PHOTO",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/icv-hold-research/ICV217D-actual-d7bec3a77ce9bb9a.png",
+            "sha256": "78d326fc06510b3d9d95ba0e1ebe920197a8b2308a50f90dd9d1510797cc14a9",
+            "role": "EXACT217D_REAL_REAR_PASSENGER_ROOF_DECODED_NORESIZE_PHOTO",
+            "ROOT_FULL_viewed": true
+          }
+        ],
+        "ROOT_visible_subject_compatibility": true,
+        "pixel_transforms": [],
+        "purpose": "Exact service execution now supported by new front/side photographs; referential AVIF→PNG is no-resize decoding, not generated-master editing."
+      },
+      "selected": false,
+      "r1_r2_disposition": "Rejected invented prominent front bumper overriders; not selected."
+    },
+    {
+      "original_pin": {
+        "path": "TASK/generation/ICV22-r2.actual.json",
+        "sha256": "678122d9cd5dce39bf02ba76d707b1aadbab5f58ba6a346e7737afdfefbbac58"
+      },
+      "actual_receipt": {
+        "schema": "ACTUAL_BUILTIN_SOURCE_PHOTO_RESULT_V1",
+        "group_id": "ICV22",
+        "version": "r2",
+        "tool": "image_gen.imagegen",
+        "actual_calls": 1,
+        "native_original_path": "NATIVE/exec-ab64c8f7-ffac-4b28-819d-75ad509786e7.png",
+        "workspace_master_path": "TASK/generation/ICV22-r2.png",
+        "sha256": "04c9fa258ed604d3e0c685352ea034d1d0bab1c534bbe97a5032e401997019bd",
+        "arguments": {
+          "path": "TASK/generation/ICV22-r2.arguments.json",
+          "sha256": "131b1de5b3a5052b78a11a8270055570541b0e2bae21af507ea46ed8c303ef58"
+        },
+        "precall_seal": {
+          "path": "TASK/generation/ICV22-r2.pre-call.json",
+          "sha256": "cad6d41bf7758b73b46de65f310d4d4a617ba5c767aeabdf088004d922f34545"
+        },
+        "pixel_transforms": [],
+        "actual_tool_result_keys": [
+          "image_url",
+          "output_hint"
+        ],
+        "ROOT_initial_disposition": "PENDING_INDEPENDENT_FULL_ACCEPTANCE_AFTER_FRAMING_CORRECTION"
+      },
+      "actual_arguments": {
+        "prompt": "Use case: precise-object-edit. Image1 is the actual first candidate. The remaining images are the same factual photographs of this exact ICV ambulance. Correct ONLY whole-canvas composition: the vehicle was much too large. Redraw it about20% smaller overall, as a single centred complete vehicle with about240pixel LEFT and240pixel RIGHT blank ivory margins. Full vehicle and ALL aerial tips must fit comfortably. Aim66–69% total1536pixel canvas width, not87%. Preserve natural vehicle/body proportions and the evidence-supported anatomy, colour, service text and ASYMMETRIC equipment placements. Do not remove antennas to meet a body-width number, do not stretch, crop or mirror. Preserve the exact old GAZ22D grille/lamps/estate body and two axles. No regeneration into a different vehicle. Keep cream/red03 livery, round white roof sign/redcross, separate amberbeaconbehind, ONE long aerial on physicalRIGHT/passengerfrontwing, two small rounded chrome fixtures at physicalLEFT A-pillar. Their restrained scale should match the miniature photographs, no oversize new apparatus.\nNative output exactly1536x1024 opaque PNG. Canonical museum v2 checksumb171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda. Nose LEFT/rear RIGHT, driver LEFT side visible, front three-quarter at headlamp height. Uniform warm ivory#F3EAD8, no gradient, vignette, horizon, texture or scene; one restrained soft contactshadow. No people, registration text, plinth, sourcewatermark or inventedserviceequipment. Keep allsubject geometry/materials restrained; correct scale without externalpixel processing.",
+        "referenced_image_paths": [
+          "TASK/generation/ICV22-r1.png",
+          "TASK/icv-hold-research/ICV217D-actual-60ce68438dcfffc4.png",
+          "TASK/icv-hold-research/ICV217D-actual-d7bec3a77ce9bb9a.png"
+        ],
+        "transparent_background": false
+      },
+      "actual_pre_call_seal": {
+        "schema": "ROOT_FINITE_SOURCE_PHOTO_GENERATION_GO_V1",
+        "group_id": "ICV22",
+        "version": "r2",
+        "mode": "builtin reference-photo redraw correction",
+        "actual_calls_authorized": 1,
+        "arguments_sha256": "131b1de5b3a5052b78a11a8270055570541b0e2bae21af507ea46ed8c303ef58",
+        "inputs": [
+          {
+            "path": "TASK/generation/ICV22-r1.png",
+            "sha256": "7d161914d5779adf882ed1f6c95e868d46e2c21a2985689ce09ec88c72dda943",
+            "role": "ACTUAL_R1_EDIT_TARGET_OVERSIZE_NOT_FINAL",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/icv-hold-research/ICV217D-actual-60ce68438dcfffc4.png",
+            "sha256": "62bcd2ed572ae12e8d2416bdc55be9d0f171aebad2906f325a9e1fb56f80a8b6",
+            "role": "EXACT217D_REAL_FRONT_DRIVER_ROOF_DECODED_NORESIZE_PHOTO",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/icv-hold-research/ICV217D-actual-d7bec3a77ce9bb9a.png",
+            "sha256": "78d326fc06510b3d9d95ba0e1ebe920197a8b2308a50f90dd9d1510797cc14a9",
+            "role": "EXACT217D_REAL_REAR_PASSENGER_ROOF_DECODED_NORESIZE_PHOTO",
+            "ROOT_FULL_viewed": true
+          }
+        ],
+        "ROOT_visible_subject_compatibility": true,
+        "pixel_transforms": [],
+        "purpose": "Only composition correction of actual oversizedr1, anatomy/source/asymmetric equipment preserved; independent r1 anatomy matched."
+      },
+      "selected": false,
+      "r1_r2_disposition": "Rejected invented prominent front bumper overriders; not selected."
+    },
+    {
+      "original_pin": {
+        "path": "TASK/generation/ICV22-r3.actual.json",
+        "sha256": "8181ce2f78828157a375e870376446e18d1b6def46664739c1baa40835a34716"
+      },
+      "actual_receipt": {
+        "schema": "ACTUAL_BUILTIN_SOURCE_PHOTO_RESULT_V1",
+        "group_id": "ICV22",
+        "version": "r3",
+        "tool": "image_gen.imagegen",
+        "actual_calls": 1,
+        "native_original_path": "NATIVE/exec-a7975ad0-97ec-4629-9f61-ae9eeafd7efe.png",
+        "workspace_master_path": "TASK/generation/ICV22-r3.png",
+        "sha256": "3a7911a288010506e92039603279edb4b298c8d5c1280400bc29504d24fbaed2",
+        "arguments": {
+          "path": "TASK/generation/ICV22-r3.arguments.json",
+          "sha256": "c79fb9071e7a8a0be47fca6d3c0b590dc03e1e26b9b140f56891f6c76d393b2f"
+        },
+        "precall_seal": {
+          "path": "TASK/generation/ICV22-r3.pre-call.json",
+          "sha256": "ba57860a024b6d39d26aeff2cadcd28a8d306980de9026cbab887eb2c7ba1bb0"
+        },
+        "pixel_transforms": [],
+        "actual_tool_result_keys": [
+          "image_url",
+          "output_hint"
+        ],
+        "ROOT_initial_disposition": "PENDING_REPEATED_INDEPENDENT_FULL_QA; SMOOTH_FRONT_BUMPER_NOW_REMOVES_FALSE_TALL_GUARDS"
+      },
+      "actual_arguments": {
+        "prompt": "Use case: precise-object-edit. Image1 is the actual r2 catalogue illustration EDIT TARGET. The following photographs are the exact ambulance references. Correct ONLY the FRONT CHROME BUMPER: remove BOTH invented tall vertical bumperguards/overriders/tusks completely. The source photographs show a continuous LOW SMOOTH WRAPAROUND CHROME BAR, with no tall vertical projections in front of the grille. Leave only the small understated real seams/short mounting details visible in the photographs. Do not retain, shrink into medium tusks or relocate the two falseguards. The smooth front bumper must stay low under the indicators, with grille completely unobstructed. Do not change the radiator grille, bonnet, headlights, indicators, doors, roof, canvas size or any other vehicle structure. Do not repaint or move equipment. Retain cream/red03 ambulance, two small chrome LEFT A-pillar fixtures, round white roof/redcross lamp, amber beacon behind it, longRIGHT/passengerfenderantenna. Preserve entire existing r2 silhouette scale/framing, all antenna tips, natural GAZ22D body proportions and two axles. Native output EXACTLY1536x1024 opaque PNG. Canonical catalogue v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda: noseLEFT/rearRIGHT, driverLEFTsidevisible, front-threequarter atheadlampheight. Uniform warm ivory#F3EAD8, no gradient/vignette/horizon/texture, restrained soft contactshadow. No externalpixelprocessing, no mirroring, no people, registration text, plinth or watermark. Fix only the front bumper factual error using actual photographs; preserve the rest.",
+        "referenced_image_paths": [
+          "TASK/generation/ICV22-r2.png",
+          "TASK/icv-hold-research/ICV217D-actual-60ce68438dcfffc4.png",
+          "TASK/icv-hold-research/ICV217D-actual-d7bec3a77ce9bb9a.png"
+        ],
+        "transparent_background": false
+      },
+      "actual_pre_call_seal": {
+        "schema": "ROOT_FINITE_SOURCE_PHOTO_GENERATION_GO_V1",
+        "group_id": "ICV22",
+        "version": "r3",
+        "mode": "builtin reference-photo redraw correction",
+        "actual_calls_authorized": 1,
+        "arguments_sha256": "c79fb9071e7a8a0be47fca6d3c0b590dc03e1e26b9b140f56891f6c76d393b2f",
+        "inputs": [
+          {
+            "path": "TASK/generation/ICV22-r2.png",
+            "sha256": "04c9fa258ed604d3e0c685352ea034d1d0bab1c534bbe97a5032e401997019bd",
+            "role": "ACTUAL_R2_EDIT_TARGET_REJECTED_INVENTED_FRONT_BUMPERGUARDS",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/icv-hold-research/ICV217D-actual-60ce68438dcfffc4.png",
+            "sha256": "62bcd2ed572ae12e8d2416bdc55be9d0f171aebad2906f325a9e1fb56f80a8b6",
+            "role": "EXACT217D_REAL_FRONT_DRIVER_ROOF_DECODED_NORESIZE_PHOTO",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/icv-hold-research/ICV217D-actual-d7bec3a77ce9bb9a.png",
+            "sha256": "78d326fc06510b3d9d95ba0e1ebe920197a8b2308a50f90dd9d1510797cc14a9",
+            "role": "EXACT217D_REAL_REAR_PASSENGER_ROOF_DECODED_NORESIZE_PHOTO",
+            "ROOT_FULL_viewed": true
+          }
+        ],
+        "ROOT_visible_subject_compatibility": true,
+        "pixel_transforms": [],
+        "purpose": "Remove only two invented tall front overriders. Independent repeated FULL photo comparison rejectedr1/r2 for this structural error. Smooth low chrome front bumper actualphotos."
+      },
+      "selected": true,
+      "r1_r2_disposition": "Selected after repeated FULL correction acceptance."
+    },
+    {
+      "original_pin": {
+        "path": "TASK/generation/ICV23-r1.actual.json",
+        "sha256": "b59cd4f1a8f7c43b5f01d64c0e6fcac23e48f5b49083e28fe3fcd51e02341e4b"
+      },
+      "actual_receipt": {
+        "schema": "ACTUAL_BUILTIN_SOURCE_PHOTO_RESULT_V1",
+        "group_id": "ICV23",
+        "version": "r1",
+        "tool": "image_gen.imagegen",
+        "actual_calls": 1,
+        "native_original_path": "NATIVE/exec-1162c51d-6aa9-486e-815b-48d40e119d54.png",
+        "workspace_master_path": "TASK/generation/ICV23-r1.png",
+        "sha256": "4ce8020fac2fb2667149dc8240b1a9b8fadda6036dc7f7f008880f79a65d831f",
+        "arguments": {
+          "path": "TASK/generation/ICV23-r1.arguments.json",
+          "sha256": "36ab7b86c0624810a96e3b9cd0086d102025584919c934d1fc15ee52ee60a1e8"
+        },
+        "precall_seal": {
+          "path": "TASK/generation/ICV23-r1.pre-call.json",
+          "sha256": "62792e6eb081ca9eb6cd2a5dc371e733fc69c92f2d92598f5f711e11852277f3"
+        },
+        "pixel_transforms": [],
+        "actual_tool_result_keys": [
+          "image_url",
+          "output_hint"
+        ],
+        "ROOT_initial_disposition": "CORRECT_OVERSIZE_BEFORE_ACCEPTANCE"
+      },
+      "actual_arguments": {
+        "prompt": "Use case: product-mockup. Make a new source-faithful catalogue illustration of the specific ICV217E GAZ-22D ambulance, Lyubertsy. Image1 is exact driver-front view, image2 exact opposite/passenger-front view, image3 exact driver-side profile of the SAME model. They are factual geometry/livery inputs, not style images. Preserve the natural long four-door GAZ22 estate, rounded roof, slim window pillars, large rectangular side medical windows, early GAZ21/22 curving bonnet and round main headlights. Wide chrome grille with closely spaced thin VERTICAL bars, narrow rectangular indicators below headlights, simple chrome front/rear bumper with its evidenced small guards. Teal/blue-green body and roof; narrow WHITE shoulder stripe runs along sides and reaches the FRONT FENDER TIPS. Red text on white stripe exactly 'СКОРАЯ МЕДИЦИНСКАЯ ПОМОЩЬ'. No invented numbers, service crests or red bonnet cross. Medical compartment side windows frosted white, driver window clear, ordinary steel wheels with cream/light rim and small chrome cap. Roof: ONLY one small circular forward-facing WHITE sign/lamp with RED CROSS, teal housing, on the FRONT centre of roof. NO AMBER beacon, NO BLUE beacon, no lightbar. There are exactly TWO aerials on the evidenced positions: one long nearly vertical aerial on vehicle's RIGHT/passenger FRONT FENDER; one finer backward-leaning aerial on roof behind the round cross sign, near middle. One round chrome fixture on the vehicle's LEFT front wing/A-pillar area as seen in driver-front photograph. Do not add symmetric duplicate fixture on the right wing, do not move the long fender aerial to the left side. Preserve these side-specific differences using both front photographs. Do not copy black display plinth, background, turquoise MTC143 watermark or registration plate text. No toy seams/extra accessories, no stretched wheelbase, no later GAZ24 estate.\n\nCanonical catalogue visual standard v2, checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda. Native output EXACTLY1536x1024 opaque PNG, landscape3:2. Front three-quarter at approximately headlamp height, NOSE LEFT/rear RIGHT, vehicle's DRIVER/LEFT side visible. Redraw from real attached geometry references; never mirror a finished raster and never duplicate opposite-side hardware. One complete vehicle centred; aim69% full silhouette width, balanced about230pixel left/right margins, preserve all antennas, lamps and bumpers; natural height/proportions even with tall antenna. Uniform warm museum ivory #F3EAD8, no gradient, vignette, horizon, texture or scene. Restrained soft contact shadow only. Precise premium clean realistic full-size catalogue illustration, archival neutral studio lighting; no toy base, plastic casting seams, shiney HDR or miniature wear. No photos copied pixel-for-pixel, packaging, logos, watermarks, registration numbers, people or invented equipment. Every visible service apparatus must follow the actual photos and stay on its evidenced physical side.",
+        "referenced_image_paths": [
+          "TASK/icv-hold-research/ICV217E-actual-d8044741f0b5a790.jpg",
+          "TASK/icv-hold-research/ICV217E-actual-d39ab62a33ab02e6.jpg",
+          "TASK/icv-hold-research/ICV217E-actual-15d916eacdd71a81.jpg"
+        ],
+        "transparent_background": false
+      },
+      "actual_pre_call_seal": {
+        "schema": "ROOT_FINITE_SOURCE_PHOTO_GENERATION_GO_V1",
+        "group_id": "ICV23",
+        "version": "r1",
+        "mode": "builtin reference-photo redraw",
+        "actual_calls_authorized": 1,
+        "arguments_sha256": "36ab7b86c0624810a96e3b9cd0086d102025584919c934d1fc15ee52ee60a1e8",
+        "inputs": [
+          {
+            "path": "TASK/icv-hold-research/ICV217E-actual-d8044741f0b5a790.jpg",
+            "sha256": "b2c5a36b9d87ee6078e58176875b3b690af4632e21c00f5778deff2483835ed7",
+            "role": "EXACT217E_REAL_DRIVER_FRONT_PHOTO",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/icv-hold-research/ICV217E-actual-d39ab62a33ab02e6.jpg",
+            "sha256": "778308763dddbe4327c3e3eb285a1fb2aaf6f30910e7c4e1eb5a532af29775d2",
+            "role": "EXACT217E_REAL_PASSENGER_FRONT_PHOTO",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/icv-hold-research/ICV217E-actual-15d916eacdd71a81.jpg",
+            "sha256": "bd943fe210f95c23183245136ba9b5f9355e72ced8ec43ec987b5ec290478a91",
+            "role": "EXACT217E_REAL_DRIVER_SIDE_PROFILE_PHOTO",
+            "ROOT_FULL_viewed": true
+          }
+        ],
+        "ROOT_visible_subject_compatibility": true,
+        "pixel_transforms": [],
+        "purpose": "Exact service execution now supported by new front/side photographs; referential AVIF→PNG is no-resize decoding, not generated-master editing."
+      },
+      "selected": false,
+      "r1_r2_disposition": "Rejected invented prominent front bumper overriders; not selected."
+    },
+    {
+      "original_pin": {
+        "path": "TASK/generation/ICV23-r2.actual.json",
+        "sha256": "4fa9c200a64cbc399a232d016178b80ae3260c2516647b5db6563102806f00ca"
+      },
+      "actual_receipt": {
+        "schema": "ACTUAL_BUILTIN_SOURCE_PHOTO_RESULT_V1",
+        "group_id": "ICV23",
+        "version": "r2",
+        "tool": "image_gen.imagegen",
+        "actual_calls": 1,
+        "native_original_path": "NATIVE/exec-e242458d-69b5-434f-bbe3-ccf49d73fec5.png",
+        "workspace_master_path": "TASK/generation/ICV23-r2.png",
+        "sha256": "45f9e2674bc8985b3d269b3abc67c80b3887ab400f7f1db3fada865bf07d4bd3",
+        "arguments": {
+          "path": "TASK/generation/ICV23-r2.arguments.json",
+          "sha256": "cb1dcfb90e5b500bd68f334516265ff4374bed04cf36eec4370ce0c5d90e487e"
+        },
+        "precall_seal": {
+          "path": "TASK/generation/ICV23-r2.pre-call.json",
+          "sha256": "c48d398c202d64fd028ad0e01d92d606fd9fc621665b20dc2f81738d3186c86b"
+        },
+        "pixel_transforms": [],
+        "actual_tool_result_keys": [
+          "image_url",
+          "output_hint"
+        ],
+        "ROOT_initial_disposition": "PENDING_INDEPENDENT_FULL_ACCEPTANCE_AFTER_FRAMING_CORRECTION"
+      },
+      "actual_arguments": {
+        "prompt": "Use case: precise-object-edit. Image1 is the actual first candidate. The remaining images are the same factual photographs of this exact ICV ambulance. Correct ONLY whole-canvas composition: the vehicle was much too large. Redraw it about20% smaller overall, as a single centred complete vehicle with about240pixel LEFT and240pixel RIGHT blank ivory margins. Full vehicle and ALL aerial tips must fit comfortably. Aim66–69% total1536pixel canvas width, not87%. Preserve natural vehicle/body proportions and the evidence-supported anatomy, colour, service text and ASYMMETRIC equipment placements. Do not remove antennas to meet a body-width number, do not stretch, crop or mirror. Preserve the exact old GAZ22D grille/lamps/estate body and two axles. No regeneration into a different vehicle. Keep teal body/roof, white side stripe continuing to front fender tips and red service text, white roundcrosslamp with tealhousing at roof-front, NOamberbeacon, exactlytwoaerials: long onRIGHT/passengerfrontwing and finer tiltedmidroof; ONLY one round chrome fixture atLEFT A-pillar/frontwing.\nNative output exactly1536x1024 opaque PNG. Canonical museum v2 checksumb171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda. Nose LEFT/rear RIGHT, driver LEFT side visible, front three-quarter at headlamp height. Uniform warm ivory#F3EAD8, no gradient, vignette, horizon, texture or scene; one restrained soft contactshadow. No people, registration text, plinth, sourcewatermark or inventedserviceequipment. Keep allsubject geometry/materials restrained; correct scale without externalpixel processing.",
+        "referenced_image_paths": [
+          "TASK/generation/ICV23-r1.png",
+          "TASK/icv-hold-research/ICV217E-actual-d8044741f0b5a790.jpg",
+          "TASK/icv-hold-research/ICV217E-actual-d39ab62a33ab02e6.jpg",
+          "TASK/icv-hold-research/ICV217E-actual-15d916eacdd71a81.jpg"
+        ],
+        "transparent_background": false
+      },
+      "actual_pre_call_seal": {
+        "schema": "ROOT_FINITE_SOURCE_PHOTO_GENERATION_GO_V1",
+        "group_id": "ICV23",
+        "version": "r2",
+        "mode": "builtin reference-photo redraw correction",
+        "actual_calls_authorized": 1,
+        "arguments_sha256": "cb1dcfb90e5b500bd68f334516265ff4374bed04cf36eec4370ce0c5d90e487e",
+        "inputs": [
+          {
+            "path": "TASK/generation/ICV23-r1.png",
+            "sha256": "4ce8020fac2fb2667149dc8240b1a9b8fadda6036dc7f7f008880f79a65d831f",
+            "role": "ACTUAL_R1_EDIT_TARGET_OVERSIZE_NOT_FINAL",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/icv-hold-research/ICV217E-actual-d8044741f0b5a790.jpg",
+            "sha256": "b2c5a36b9d87ee6078e58176875b3b690af4632e21c00f5778deff2483835ed7",
+            "role": "EXACT217E_REAL_DRIVER_FRONT_PHOTO",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/icv-hold-research/ICV217E-actual-d39ab62a33ab02e6.jpg",
+            "sha256": "778308763dddbe4327c3e3eb285a1fb2aaf6f30910e7c4e1eb5a532af29775d2",
+            "role": "EXACT217E_REAL_PASSENGER_FRONT_PHOTO",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/icv-hold-research/ICV217E-actual-15d916eacdd71a81.jpg",
+            "sha256": "bd943fe210f95c23183245136ba9b5f9355e72ced8ec43ec987b5ec290478a91",
+            "role": "EXACT217E_REAL_DRIVER_SIDE_PROFILE_PHOTO",
+            "ROOT_FULL_viewed": true
+          }
+        ],
+        "ROOT_visible_subject_compatibility": true,
+        "pixel_transforms": [],
+        "purpose": "Only composition correction of actual oversizedr1, anatomy/source/asymmetric equipment preserved; independent r1 anatomy matched."
+      },
+      "selected": false,
+      "r1_r2_disposition": "Rejected invented prominent front bumper overriders; not selected."
+    },
+    {
+      "original_pin": {
+        "path": "TASK/generation/ICV23-r3.actual.json",
+        "sha256": "f49bb547e1522e7edeaf6a7ffe4a8fb50cf925b0420db7fa1aaee98db794d9d6"
+      },
+      "actual_receipt": {
+        "schema": "ACTUAL_BUILTIN_SOURCE_PHOTO_RESULT_V1",
+        "group_id": "ICV23",
+        "version": "r3",
+        "tool": "image_gen.imagegen",
+        "actual_calls": 1,
+        "native_original_path": "NATIVE/exec-402b1485-c794-4f61-a5a1-0f1e77ae1acd.png",
+        "workspace_master_path": "TASK/generation/ICV23-r3.png",
+        "sha256": "92cf4f8c8464b01a92f3067534f180556877bc3e726474a468fc77a265de0866",
+        "arguments": {
+          "path": "TASK/generation/ICV23-r3.arguments.json",
+          "sha256": "979f0458d22f29bf4a0b9a6d76b6f989d625e15e4edb9641911639ab5b7ace67"
+        },
+        "precall_seal": {
+          "path": "TASK/generation/ICV23-r3.pre-call.json",
+          "sha256": "2b6a321da566e07a4516474cfe826973f35fcde629d475521f05dbff2ce1d284"
+        },
+        "pixel_transforms": [],
+        "actual_tool_result_keys": [
+          "image_url",
+          "output_hint"
+        ],
+        "ROOT_initial_disposition": "PENDING_REPEATED_INDEPENDENT_FULL_QA; SMOOTH_FRONT_BUMPER_NOW_REMOVES_FALSE_TALL_GUARDS"
+      },
+      "actual_arguments": {
+        "prompt": "Use case: precise-object-edit. Image1 is the actual r2 catalogue illustration EDIT TARGET. The following photographs are the exact ambulance references. Correct ONLY the FRONT CHROME BUMPER: remove BOTH invented tall vertical bumperguards/overriders/tusks completely. The source photographs show a continuous LOW SMOOTH WRAPAROUND CHROME BAR, with no tall vertical projections in front of the grille. Leave only the small understated real seams/short mounting details visible in the photographs. Do not retain, shrink into medium tusks or relocate the two falseguards. The smooth front bumper must stay low under the indicators, with grille completely unobstructed. Do not change the radiator grille, bonnet, headlights, indicators, doors, roof, canvas size or any other vehicle structure. Do not repaint or move equipment. Retain teal/white stripe/redtext ambulance, ONE round LEFT A-pillar fixture, round teal-housed white/redcross rooflamp, NOamberbeacon, exactlytwoantennas atRIGHT/passengerfrontwing and midroof. Preserve entire existing r2 silhouette scale/framing, all antenna tips, natural GAZ22D body proportions and two axles. Native output EXACTLY1536x1024 opaque PNG. Canonical catalogue v2 checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda: noseLEFT/rearRIGHT, driverLEFTsidevisible, front-threequarter atheadlampheight. Uniform warm ivory#F3EAD8, no gradient/vignette/horizon/texture, restrained soft contactshadow. No externalpixelprocessing, no mirroring, no people, registration text, plinth or watermark. Fix only the front bumper factual error using actual photographs; preserve the rest.",
+        "referenced_image_paths": [
+          "TASK/generation/ICV23-r2.png",
+          "TASK/icv-hold-research/ICV217E-actual-d8044741f0b5a790.jpg",
+          "TASK/icv-hold-research/ICV217E-actual-d39ab62a33ab02e6.jpg",
+          "TASK/icv-hold-research/ICV217E-actual-15d916eacdd71a81.jpg"
+        ],
+        "transparent_background": false
+      },
+      "actual_pre_call_seal": {
+        "schema": "ROOT_FINITE_SOURCE_PHOTO_GENERATION_GO_V1",
+        "group_id": "ICV23",
+        "version": "r3",
+        "mode": "builtin reference-photo redraw correction",
+        "actual_calls_authorized": 1,
+        "arguments_sha256": "979f0458d22f29bf4a0b9a6d76b6f989d625e15e4edb9641911639ab5b7ace67",
+        "inputs": [
+          {
+            "path": "TASK/generation/ICV23-r2.png",
+            "sha256": "45f9e2674bc8985b3d269b3abc67c80b3887ab400f7f1db3fada865bf07d4bd3",
+            "role": "ACTUAL_R2_EDIT_TARGET_REJECTED_INVENTED_FRONT_BUMPERGUARDS",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/icv-hold-research/ICV217E-actual-d8044741f0b5a790.jpg",
+            "sha256": "b2c5a36b9d87ee6078e58176875b3b690af4632e21c00f5778deff2483835ed7",
+            "role": "EXACT217E_REAL_DRIVER_FRONT_PHOTO",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/icv-hold-research/ICV217E-actual-d39ab62a33ab02e6.jpg",
+            "sha256": "778308763dddbe4327c3e3eb285a1fb2aaf6f30910e7c4e1eb5a532af29775d2",
+            "role": "EXACT217E_REAL_PASSENGER_FRONT_PHOTO",
+            "ROOT_FULL_viewed": true
+          },
+          {
+            "path": "TASK/icv-hold-research/ICV217E-actual-15d916eacdd71a81.jpg",
+            "sha256": "bd943fe210f95c23183245136ba9b5f9355e72ced8ec43ec987b5ec290478a91",
+            "role": "EXACT217E_REAL_DRIVER_SIDE_PROFILE_PHOTO",
+            "ROOT_FULL_viewed": true
+          }
+        ],
+        "ROOT_visible_subject_compatibility": true,
+        "pixel_transforms": [],
+        "purpose": "Remove only two invented tall front overriders. Independent repeated FULL photo comparison rejectedr1/r2 for this structural error. Smooth low chrome front bumper actualphotos."
+      },
+      "selected": true,
+      "r1_r2_disposition": "Selected after repeated FULL correction acceptance."
+    }
+  ],
+  "r1_r2_rejection_QA": {
+    "ICV22": {
+      "schema": "INDEPENDENT_NATIVE_ICV_R2_ITEM_QA_V1",
+      "created_at_utc": "2026-12-02T21:19:45.847791+00:00",
+      "reviewer": "agent:root/icv_hold_research",
+      "immutable_policy": "Write-once record; later versions require new files.",
+      "item_id": "b4e85478-2f7e-4ae5-a43f-a2e98eb4ded8",
+      "index": 22,
+      "group_id": "ICV22",
+      "decision": "REJECT_R2_FRONT_BUMPER_OVERRIDERS_REQUIRE_NATIVE_CORRECTION",
+      "actual_master": {
+        "path": "TASK/generation/ICV22-r2.png",
+        "sha256": "04c9fa258ed604d3e0c685352ea034d1d0bab1c534bbe97a5032e401997019bd",
+        "FULL": true,
+        "review_method": "Direct tools.view_image of actual unmodified local r2 master."
+      },
+      "references_FULL_viewed": [
+        {
+          "path": "TASK/icv-hold-research/ICV217D-actual-60ce68438dcfffc4.png",
+          "sha256": "62bcd2ed572ae12e8d2416bdc55be9d0f171aebad2906f325a9e1fb56f80a8b6",
+          "role": "EXACT217D_REAL_FRONT_DRIVER_ROOF_DECODED_NORESIZE_PHOTO",
+          "ROOT_FULL_viewed": true,
+          "independent_FULL_viewed": true,
+          "review_method": "Direct tools.view_image of whole exact local photograph, repeated during r2 review."
+        },
+        {
+          "path": "TASK/icv-hold-research/ICV217D-actual-d7bec3a77ce9bb9a.png",
+          "sha256": "78d326fc06510b3d9d95ba0e1ebe920197a8b2308a50f90dd9d1510797cc14a9",
+          "role": "EXACT217D_REAL_REAR_PASSENGER_ROOF_DECODED_NORESIZE_PHOTO",
+          "ROOT_FULL_viewed": true,
+          "independent_FULL_viewed": true,
+          "review_method": "Direct tools.view_image of whole exact local photograph, repeated during r2 review."
+        }
+      ],
+      "matches": [
+        {
+          "feature": "Ordinary GAZ22 ambulance estate body",
+          "matches": "Two axles, long four-door estate and cargo section, curved bonnet, round headlamps and close vertical grille bars agree with exact photographed product at its defining silhouette level.",
+          "reference_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "feature": "Exact Kaluga colour/service execution",
+          "matches": "Warm cream body/roof, broad red belt stripe over front wings, white ambulance inscription, red03 on front door and red wheel accents remain.",
+          "reference_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "feature": "Asymmetric service equipment",
+          "matches": "Round front roof redcross lamp and separate amber beacon behind it, one long aerial on physical right front wing, rounded chrome fixtures at physical left A-pillar agree with exact views.",
+          "reference_indices": [
+            0,
+            1
+          ]
+        }
+      ],
+      "limits": [
+        "Only one exact front product photograph is available; concealed anatomy and exact casting microdetails remain unverified.",
+        "The canonical coarse raster silhouette is width0.6458/height0.4922, slightly below ordinary advisory65%/51% lower bands. Symmetric margins and the complete aerial are visually comfortable; natural proportions should not be distorted to satisfy a band.",
+        "Exact paint code, miniature lettering kerning, grille bar counts and very small fixture dimensions are illustrative rather than certified."
+      ],
+      "blockers": [
+        {
+          "code": "INVENTED_PROMINENT_FRONT_BUMPER_OVERRIDERS",
+          "severity": "STRUCTURAL_VISIBLE_VARIANT_MISMATCH",
+          "observed": "Generated r1 and r2 add two tall upright chrome bumper guards protruding visibly upward from the front bumper.",
+          "source_evidence": "Exact front product photographs show a smooth low wraparound chrome front bumper, with low seams/tabs rather than tall upright tusks. See original FULL photos and supplemental source-only pixel crops.",
+          "required_fix": "One finite native edit: remove the two pronounced front upright chrome overriders and retain a smooth low wraparound bumper matching exact photographs. Preserve all body, livery, roof equipment, antenna asymmetry and current composition."
+        }
+      ],
+      "canonical": {
+        "standard_checksum": "b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda",
+        "raster": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 3.15,
+          "border_p95_delta": 4,
+          "corner_patch_spread": 0.22,
+          "background_compliant": true,
+          "subject_bbox": [
+            272,
+            280,
+            1264,
+            784
+          ],
+          "subject_width_ratio": 0.6458,
+          "subject_height_ratio": 0.4922,
+          "margins": [
+            0.1771,
+            0.2734,
+            0.1771,
+            0.2344
+          ],
+          "passenger_car_target": "review",
+          "clipping": "pass",
+          "problems": [
+            "subject framing is outside the ordinary passenger-car calibration band"
+          ]
+        },
+        "manual": {
+          "nose_left_driver_side_visible": true,
+          "front_three_quarter": true,
+          "camera_approximately_headlamp_height": true,
+          "complete_vehicle_and_aerial_tips_visible": true,
+          "balanced_framing": true,
+          "restrained_catalogue_lighting": true,
+          "uniform_ivory_without_scene_or_horizon": true
+        },
+        "code_proves_subject_geometry": false
+      },
+      "provenance_checks": {
+        "actual_record": {
+          "path": "TASK/generation/ICV22-r2.actual.json",
+          "sha256": "678122d9cd5dce39bf02ba76d707b1aadbab5f58ba6a346e7737afdfefbbac58"
+        },
+        "precall": {
+          "path": "TASK/generation/ICV22-r2.pre-call.json",
+          "sha256": "cad6d41bf7758b73b46de65f310d4d4a617ba5c767aeabdf088004d922f34545"
+        },
+        "arguments": {
+          "path": "TASK/generation/ICV22-r2.arguments.json",
+          "sha256": "131b1de5b3a5052b78a11a8270055570541b0e2bae21af507ea46ed8c303ef58"
+        },
+        "workspace_bytes_match_actual_record": true,
+        "native_original": {
+          "path": "NATIVE/exec-ab64c8f7-ffac-4b28-819d-75ad509786e7.png",
+          "sha256": "04c9fa258ed604d3e0c685352ea034d1d0bab1c534bbe97a5032e401997019bd"
+        },
+        "native_original_bytes_equal_workspace_master": true,
+        "arguments_and_preseal_hashes_match_records": true,
+        "all_pinned_reference_bytes_match": true,
+        "r1_edit_target_FULL_viewed": true,
+        "pixel_transforms_in_actual_record": [],
+        "dispatch_replayed_or_observed_by_this_reviewer": false,
+        "scope": "Checked local actual metadata, arguments/precall file hashes and native/workspace bytes; no claim to independently replay generation dispatch."
+      },
+      "analysis_only_source_crops": [
+        {
+          "source": {
+            "path": "TASK/icv-hold-research/ICV217D-actual-60ce68438dcfffc4.png",
+            "sha256": "62bcd2ed572ae12e8d2416bdc55be9d0f171aebad2906f325a9e1fb56f80a8b6"
+          },
+          "crop": {
+            "path": "TASK/generation/qa/ANALYSIS-ONLY-ICV217D-actual-60ce68438dcfffc4-front-bumper.png",
+            "sha256": "1fb56b49dac2716f0d6c0690059b4daa40896239ad9f5f79231aa0666286b522"
+          },
+          "source_pixel_box_xyxy": [
+            120,
+            320,
+            350,
+            480
+          ],
+          "operation": "Source-only crop at original pixel scale; no resize, no alteration of generated master.",
+          "role": "ANALYSIS_ONLY_NOT_GENERATOR_INPUT_NOT_PUBLICATION"
+        }
+      ],
+      "supersedes": "R1 fast subject precheck overlooked conspicuous bumper guards. This r2 decision corrects that assessment after repeated FULL source comparison plus original-pixel source-only crops.",
+      "publication_authorized_by_this_QA": false,
+      "files_modified_by_reviewer": "Only independent QA JSON, analysis-only source crops and QA helper scripts under generation/qa; generated masters untouched."
+    },
+    "ICV23": {
+      "schema": "INDEPENDENT_NATIVE_ICV_R2_ITEM_QA_V1",
+      "created_at_utc": "2026-12-02T21:19:45.887763+00:00",
+      "reviewer": "agent:root/icv_hold_research",
+      "immutable_policy": "Write-once record; later versions require new files.",
+      "item_id": "316bdcdc-945f-430b-8776-8b906fef62d9",
+      "index": 23,
+      "group_id": "ICV23",
+      "decision": "REJECT_R2_FRONT_BUMPER_OVERRIDERS_REQUIRE_NATIVE_CORRECTION",
+      "actual_master": {
+        "path": "TASK/generation/ICV23-r2.png",
+        "sha256": "45f9e2674bc8985b3d269b3abc67c80b3887ab400f7f1db3fada865bf07d4bd3",
+        "FULL": true,
+        "review_method": "Direct tools.view_image of actual unmodified local r2 master."
+      },
+      "references_FULL_viewed": [
+        {
+          "path": "TASK/icv-hold-research/ICV217E-actual-d8044741f0b5a790.jpg",
+          "sha256": "b2c5a36b9d87ee6078e58176875b3b690af4632e21c00f5778deff2483835ed7",
+          "role": "EXACT217E_REAL_DRIVER_FRONT_PHOTO",
+          "ROOT_FULL_viewed": true,
+          "independent_FULL_viewed": true,
+          "review_method": "Direct tools.view_image of whole exact local photograph, repeated during r2 review."
+        },
+        {
+          "path": "TASK/icv-hold-research/ICV217E-actual-d39ab62a33ab02e6.jpg",
+          "sha256": "778308763dddbe4327c3e3eb285a1fb2aaf6f30910e7c4e1eb5a532af29775d2",
+          "role": "EXACT217E_REAL_PASSENGER_FRONT_PHOTO",
+          "ROOT_FULL_viewed": true,
+          "independent_FULL_viewed": true,
+          "review_method": "Direct tools.view_image of whole exact local photograph, repeated during r2 review."
+        },
+        {
+          "path": "TASK/icv-hold-research/ICV217E-actual-15d916eacdd71a81.jpg",
+          "sha256": "bd943fe210f95c23183245136ba9b5f9355e72ced8ec43ec987b5ec290478a91",
+          "role": "EXACT217E_REAL_DRIVER_SIDE_PROFILE_PHOTO",
+          "ROOT_FULL_viewed": true,
+          "independent_FULL_viewed": true,
+          "review_method": "Direct tools.view_image of whole exact local photograph, repeated during r2 review."
+        }
+      ],
+      "matches": [
+        {
+          "feature": "Ordinary GAZ22 ambulance estate body",
+          "matches": "Long two-axle four-door estate body, rounded bonnet, round headlamps, close vertical-bar grille and rectangular rear medical glazing agree with exact front/side photographs.",
+          "reference_indices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "feature": "Exact Lyubertsy colour/service execution",
+          "matches": "Teal body and roof, white side stripe continuing forward to fender tips, red Cyrillic ambulance lettering and pale rear compartment curtains remain.",
+          "reference_indices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "feature": "Asymmetric service equipment",
+          "matches": "Round white/redcross roof lamp in teal housing, no amber beacon, long aerial on physical right front wing, finer tilted roof aerial behind the lamp and single left-front-wing searchlight match the exact sources.",
+          "reference_indices": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "limits": [
+        "Source photographs have seller watermarks below the vehicle and blur a tiny bonnet badge; those details are not reconstructed as certified facts.",
+        "Hidden anatomy, exact casting microdetail, lettering kerning and exact paint code are not certified."
+      ],
+      "blockers": [
+        {
+          "code": "INVENTED_PROMINENT_FRONT_BUMPER_OVERRIDERS",
+          "severity": "STRUCTURAL_VISIBLE_VARIANT_MISMATCH",
+          "observed": "Generated r1 and r2 add two tall upright chrome bumper guards protruding visibly upward from the front bumper.",
+          "source_evidence": "Exact front product photographs show a smooth low wraparound chrome front bumper, with low seams/tabs rather than tall upright tusks. See original FULL photos and supplemental source-only pixel crops.",
+          "required_fix": "One finite native edit: remove the two pronounced front upright chrome overriders and retain a smooth low wraparound bumper matching exact photographs. Preserve all body, livery, roof equipment, antenna asymmetry and current composition."
+        }
+      ],
+      "canonical": {
+        "standard_checksum": "b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda",
+        "raster": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 2.94,
+          "border_p95_delta": 4,
+          "corner_patch_spread": 0.81,
+          "background_compliant": true,
+          "subject_bbox": [
+            224,
+            296,
+            1312,
+            832
+          ],
+          "subject_width_ratio": 0.7083,
+          "subject_height_ratio": 0.5234,
+          "margins": [
+            0.1458,
+            0.2891,
+            0.1458,
+            0.1875
+          ],
+          "passenger_car_target": "pass",
+          "clipping": "pass",
+          "problems": []
+        },
+        "manual": {
+          "nose_left_driver_side_visible": true,
+          "front_three_quarter": true,
+          "camera_approximately_headlamp_height": true,
+          "complete_vehicle_and_aerial_tips_visible": true,
+          "balanced_framing": true,
+          "restrained_catalogue_lighting": true,
+          "uniform_ivory_without_scene_or_horizon": true
+        },
+        "code_proves_subject_geometry": false
+      },
+      "provenance_checks": {
+        "actual_record": {
+          "path": "TASK/generation/ICV23-r2.actual.json",
+          "sha256": "4fa9c200a64cbc399a232d016178b80ae3260c2516647b5db6563102806f00ca"
+        },
+        "precall": {
+          "path": "TASK/generation/ICV23-r2.pre-call.json",
+          "sha256": "c48d398c202d64fd028ad0e01d92d606fd9fc621665b20dc2f81738d3186c86b"
+        },
+        "arguments": {
+          "path": "TASK/generation/ICV23-r2.arguments.json",
+          "sha256": "cb1dcfb90e5b500bd68f334516265ff4374bed04cf36eec4370ce0c5d90e487e"
+        },
+        "workspace_bytes_match_actual_record": true,
+        "native_original": {
+          "path": "NATIVE/exec-e242458d-69b5-434f-bbe3-ccf49d73fec5.png",
+          "sha256": "45f9e2674bc8985b3d269b3abc67c80b3887ab400f7f1db3fada865bf07d4bd3"
+        },
+        "native_original_bytes_equal_workspace_master": true,
+        "arguments_and_preseal_hashes_match_records": true,
+        "all_pinned_reference_bytes_match": true,
+        "r1_edit_target_FULL_viewed": true,
+        "pixel_transforms_in_actual_record": [],
+        "dispatch_replayed_or_observed_by_this_reviewer": false,
+        "scope": "Checked local actual metadata, arguments/precall file hashes and native/workspace bytes; no claim to independently replay generation dispatch."
+      },
+      "analysis_only_source_crops": [
+        {
+          "source": {
+            "path": "TASK/icv-hold-research/ICV217E-actual-d8044741f0b5a790.jpg",
+            "sha256": "b2c5a36b9d87ee6078e58176875b3b690af4632e21c00f5778deff2483835ed7"
+          },
+          "crop": {
+            "path": "TASK/generation/qa/ANALYSIS-ONLY-ICV217E-actual-d8044741f0b5a790-front-bumper.png",
+            "sha256": "f43eefa2566866aab9b712f2604cea49bf3c3a57002768583bb9eb0acce08e59"
+          },
+          "source_pixel_box_xyxy": [
+            210,
+            365,
+            520,
+            510
+          ],
+          "operation": "Source-only crop at original pixel scale; no resize, no alteration of generated master.",
+          "role": "ANALYSIS_ONLY_NOT_GENERATOR_INPUT_NOT_PUBLICATION"
+        },
+        {
+          "source": {
+            "path": "TASK/icv-hold-research/ICV217E-actual-d39ab62a33ab02e6.jpg",
+            "sha256": "778308763dddbe4327c3e3eb285a1fb2aaf6f30910e7c4e1eb5a532af29775d2"
+          },
+          "crop": {
+            "path": "TASK/generation/qa/ANALYSIS-ONLY-ICV217E-actual-d39ab62a33ab02e6-front-bumper.png",
+            "sha256": "451cabeac9a63bb47791d118b81159533ddcca360544dbb52225a78ee409399e"
+          },
+          "source_pixel_box_xyxy": [
+            430,
+            360,
+            760,
+            475
+          ],
+          "operation": "Source-only crop at original pixel scale; no resize, no alteration of generated master.",
+          "role": "ANALYSIS_ONLY_NOT_GENERATOR_INPUT_NOT_PUBLICATION"
+        }
+      ],
+      "supersedes": "R1 fast subject precheck overlooked conspicuous bumper guards. This r2 decision corrects that assessment after repeated FULL source comparison plus original-pixel source-only crops.",
+      "publication_authorized_by_this_QA": false,
+      "files_modified_by_reviewer": "Only independent QA JSON, analysis-only source crops and QA helper scripts under generation/qa; generated masters untouched."
+    }
+  }
+}

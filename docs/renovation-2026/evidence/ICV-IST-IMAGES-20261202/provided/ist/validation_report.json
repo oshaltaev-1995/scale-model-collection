@@ -1,0 +1,3001 @@
+{
+  "validated_utc": "2026-12-02T20:26:58.534041+00:00",
+  "complete": true,
+  "complete_meaning": "All 87 missing-card results passed current author and independent visual, hash, input-photo and lossless-image gates; 63 published cards unchanged.",
+  "all_requested_cards_illustrated": true,
+  "counts": {
+    "cards": 150,
+    "original_missing": 87,
+    "original_existing": 63,
+    "new": 87,
+    "unchanged": 63,
+    "hold": 0,
+    "pending": 0,
+    "webp": 87
+  },
+  "errors": [],
+  "warnings": [
+    "001_aed70d9d: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "004_09f54d55: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "005_748ba7c4: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "006_01f376a1: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "009_249c3c63: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "012_de9d1a85: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "013_f209ae0b: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "018_81a416e4: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "022_84a0151a: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "023_a544e998: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "024_fc0126d7: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "026_08eaf269: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "035_38acafa5: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "036_3b65559f: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "040_c09425af: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "042_15bac74c: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "043_3f5b7fc9: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "045_8d1ae46b: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "046_55a158f4: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "048_fd0ba63c: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "051_abcb0288: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "056_59c6d8ee: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "058_c0a595d7: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "059_bd5fd5a1: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "060_73f78ac9: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "061_8232a398: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "062_29446881: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "063_7196ddcb: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "064_ecd3ab6b: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "065_82611662: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "066_cbdf29e7: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "076_c0002916: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "077_1901354a: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "078_f9b247d1: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "079_6ce9cb84: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "083_cc8ca69f: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "086_ae0d5942: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "090_048903e2: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "092_102d48f9: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "100_1ee0a669: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "103_facdb918: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "118_0645eb61: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "121_a45888e7: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "125_52f6ad39: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "130_e4aecd05: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "131_e0400098: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "132_df786a36: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "133_7ef27556: Width 49.48% is at an edge of the nominal band; retain independent visual framing note.",
+    "133_7ef27556: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "134_2ccca128: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "137_9da58ab6: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "138_a66caf11: Width 58.33% is at an edge of the nominal band; retain independent visual framing note.",
+    "138_a66caf11: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "141_0bfc4e43: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "143_08d04bad: Width 59.38% is at an edge of the nominal band; retain independent visual framing note.",
+    "143_08d04bad: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "144_c03a59e2: Width 59.38% is at an edge of the nominal band; retain independent visual framing note.",
+    "144_c03a59e2: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "146_502adefa: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "148_2f1c0765: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "149_0e3224e0: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record.",
+    "150_ae339c74: Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+  ],
+  "items": [
+    {
+      "key": "001_aed70d9d",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "0254ce40eacdefa22e93c58857a6cdf6e5dc7165a431fd9d13cc0d86a99c3756",
+      "master_sha256": "40ef507e41775fb2c0406fcac9b9cd8f2c5295de5dd6fdbeab8cfd7084320f8a",
+      "width_pct": 66.67,
+      "height_pct": 46.09,
+      "independent_review": "pass",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "002_4ef49b35",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "003_7db02e74",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "004_09f54d55",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "fa82ef314f69ee6e14e2fe2c5bc1d2e1f465f6956c884000372a2dabe76ed1e9",
+      "master_sha256": "ae984dec9f2eb0ce5852d63c5cfc2b2d91b2d6a27f3d32e27b9b94c6c28b6682",
+      "width_pct": 70.31,
+      "height_pct": 46.09,
+      "independent_review": "pass",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "005_748ba7c4",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "60650bf21d00035493dc666e785c3ca015d3207556d750c97b1aeebaa11916ab",
+      "master_sha256": "1bff707b4e640fa5f4feb88def254e375eb5d024f661ec04cbc1ab3e508d1dc9",
+      "width_pct": 69.27,
+      "height_pct": 42.97,
+      "independent_review": "pass",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "006_01f376a1",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "48a90a57b508f4b2be72d785795d973f17af851c152e4b736b29e97922bb0f6c",
+      "master_sha256": "ef9c87b1b08a26020124f3d30b1c544d57825d314ff59196bcd292f795f3275f",
+      "width_pct": 68.23,
+      "height_pct": 39.84,
+      "independent_review": "pass",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "007_92674657",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "008_ed57b2a1",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "009_249c3c63",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "c1bc89db70e94cb2f4d055475ec2d7966f27399d8fc30b2692b35fc7ddf8e837",
+      "master_sha256": "72467521b71aac66ab2be12eb6e8f0b6ce13b5abd1f1ea90daf3e312e4dba058",
+      "width_pct": 69.79,
+      "height_pct": 46.88,
+      "independent_review": "pass",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "010_92cf6849",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "011_c4e44114",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "012_de9d1a85",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "f5940b6d1a77ffcf5fa2f4ca71ccf4a3d07dd8e26d1a542abdf7f25228a1e4af",
+      "master_sha256": "cb5a422d6449a73ec62fadf74fdb4390e3f7a2de4a5919b6fec0378c58659be0",
+      "width_pct": 69.27,
+      "height_pct": 42.97,
+      "independent_review": "pass",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "013_f209ae0b",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "986dc2384abfb66a6d6f4ac66eab960ab5bf65228b9ce1b96eb0db85936b0627",
+      "master_sha256": "0babc38138e32da837e7a9b6b2c4d7303febb8c7510a51dee3cbbdb283a757eb",
+      "width_pct": 71.35,
+      "height_pct": 47.66,
+      "independent_review": "pass",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "014_46277b97",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "015_4d65fe6b",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "016_bf2aadde",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "017_67a74471",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "018_81a416e4",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "e763eb2c6196475acb16bde111fff27b38584c751c19849c75c878313227fe44",
+      "master_sha256": "1b5e66e7e8e3a7262b3575dcfd4fd79cce26f873a0edd8f1d2207a2b4b36de2b",
+      "width_pct": 70.83,
+      "height_pct": 47.66,
+      "independent_review": "pass",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "019_2dd866d3",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "020_4c8e2386",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "021_9e44f670",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "022_84a0151a",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "640521d330e60bbfee0f3afbe6e92043261abdb38d748a8c53923fcc9220f905",
+      "master_sha256": "9d04d64411a1fc5a52c8b97824a6d4025f4a986a8a21503cd43dabf348dec566",
+      "width_pct": 68.75,
+      "height_pct": 47.66,
+      "independent_review": "pass",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "023_a544e998",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "8db2b0adb5a87745d9e473cebefeea2d7dd37a5f80c87155246f712ed804e980",
+      "master_sha256": "afc7eb39f25426080e7342650fa1b12555e8f88fa26576c494cc5160c9cdd37a",
+      "width_pct": 70.83,
+      "height_pct": 47.66,
+      "independent_review": "pass",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "024_fc0126d7",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "d9b013e326ec25f8d6740e6b0a9099072598d925860223f8a7bcebfeb0761328",
+      "master_sha256": "2ad7b4223304c0133be9c0b578d8365869c5ca7e94613293f16a6d3b60cc6696",
+      "width_pct": 69.79,
+      "height_pct": 48.44,
+      "independent_review": "pass",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "025_10038e3c",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "f4c6374e1e7aa2a6ec7be7efa9bbfe9b7befdb9a46d5f9a8c4f41ac56e7c9df4",
+      "master_sha256": "027aa7995b64e372fcde11778d7679317cbc2f4092e5f1205cdb47cda8accf66",
+      "width_pct": 69.79,
+      "height_pct": 56.25,
+      "independent_review": "pass",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "026_08eaf269",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "a248083c0731957277d7c9101cb645b062b44717770c0f19db0556192257df14",
+      "master_sha256": "2b40f63568f0d835849d2cf77553183b2a38c27eeb840de9ec776019ef6c1d5d",
+      "width_pct": 70.31,
+      "height_pct": 39.06,
+      "independent_review": "pass",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "027_8b2deed1",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "028_0973c070",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "029_2ee793ce",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "030_20dd47e7",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "031_776394e9",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "032_9a1e09ca",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "033_9f23d778",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "b6104c6af9d79cfe27e2e4492dc005b06e7f85efc14aff15713a91f9b2ff5a09",
+      "master_sha256": "c0fe768a864ace7fe299ed515dd9768b8a34febbb83908d03a1a7874f25fa52f",
+      "width_pct": 69.79,
+      "height_pct": 55.47,
+      "independent_review": "pass",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "034_e65bca42",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "035_38acafa5",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "02cd85d38d853a1b4bddc7f87467e2d396e989ea7c972f82bd64703dbc383c11",
+      "master_sha256": "680b25adc94b8994ea5098029868bf877e70eb351e7dbf5e453c2077110ec3bf",
+      "width_pct": 68.23,
+      "height_pct": 42.97,
+      "independent_review": "pass",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "036_3b65559f",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "62de8dd4ecdfb52ffc0ec2ccdd67907889372227026012d7511bf76dd9f85718",
+      "master_sha256": "d7f1a1fdd60d9696c1a1a14bce497226c534122569055a2f8a24fdaff4bf51dc",
+      "width_pct": 70.83,
+      "height_pct": 46.88,
+      "independent_review": "pass",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r3",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "037_8ef78518",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "038_62bee43d",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "c6e2e93751f1afa70164c4e8a520d34671d5b22e664b3f1b012e5c7e539c76c3",
+      "master_sha256": "4e949466e39642a2adb2495eed7008b894dec325f244d20c1d62c4daf743de98",
+      "width_pct": 71.35,
+      "height_pct": 53.91,
+      "independent_review": "pass",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "039_a5ccefb8",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "040_c09425af",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "8db2570a8de4edff58451e9f0e4933245fe9b38880c28ea6601e4d378a78f2dd",
+      "master_sha256": "594ff7c07899eb444ef0e9bc4b9cc7b287ad5d8d6c4ebde9c096e1752f06f2c2",
+      "width_pct": 70.31,
+      "height_pct": 46.09,
+      "independent_review": "pass",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r3",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "041_27dafd2e",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "042_15bac74c",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "edcb77c861cccae24be78aa5d0edaed17491f8f7e31ecb1d6417fa0284b32d1c",
+      "master_sha256": "65863afd55bf1250378017773dac9054681f7816facb41d459023dec439ad085",
+      "width_pct": 68.75,
+      "height_pct": 44.53,
+      "independent_review": "pass",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "043_3f5b7fc9",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "bd30212cd96c634e137eee5ee1678c29dffff37ba431ac522d415cb8bbfe4921",
+      "master_sha256": "bd49ae9b622ad38a4c761044829a55de4daa8aa32a2526d298dd6e013f43df61",
+      "width_pct": 67.19,
+      "height_pct": 62.5,
+      "independent_review": "pass",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "044_f3a3c5b1",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "045_8d1ae46b",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "ce405a29b1cba9d3223f62ea1b428a6a373ff4202153e0d18c9a1b41d2533f1f",
+      "master_sha256": "c498dc9055b5d38fa762582c493daf3d8614fcb114bc8e244ea6ad0d2316487c",
+      "width_pct": 69.27,
+      "height_pct": 50.78,
+      "independent_review": "pass",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r3",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r4",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "046_55a158f4",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "d5d4b4dc762c9d34da9951e4ad04bd8343bc82e02908699a5a4d412a2698a10e",
+      "master_sha256": "c236093c4c35fb81d97103fd09317a475e36a4741a5182dee8e6c800c40cb758",
+      "width_pct": 70.31,
+      "height_pct": 45.31,
+      "independent_review": "pass",
+      "actual_photo_input_count": 2,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 2
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 2
+        }
+      ]
+    },
+    {
+      "key": "047_4ea2fcec",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "cd62120c7752fa05c19facb5f04228d9386962b3268d272db3557616a9a76783",
+      "master_sha256": "c2b4c68f2441fcb2dd04a6bc2a7fd7de1b4fbd41367d32bffb36e4f103c1a064",
+      "width_pct": 70.31,
+      "height_pct": 60.16,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "048_fd0ba63c",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "48c67d77abbb86575f7533d141989e19a103294e223c080b369a0794bf9fe541",
+      "master_sha256": "43fb8e3599e3bafb5e5e729401c20bfaa3898176756b0a9fc933b27cdb334bde",
+      "width_pct": 72.4,
+      "height_pct": 48.44,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "049_883e178d",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "04b041026a1bb620b9f8d3173472716ccb10e6db19a171a198a414d7bb245832",
+      "master_sha256": "dfcf4f9aa860bfa888063d95ce958cf78dba765b2c45f2d583924a87ea10f780",
+      "width_pct": 71.35,
+      "height_pct": 57.03,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "050_2aa16504",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "2a40d52f2d527da7a10205954cfff48342cd9d5a1b81807c1b6a4885d668f784",
+      "master_sha256": "2be52e3f22cca86fbe4505f4e40c5c7c50c2be3b8caeb7951713cdad122478a9",
+      "width_pct": 70.31,
+      "height_pct": 53.12,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "051_abcb0288",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "f1f67c722fbd84bf0fb43987ce8bc9807a9e5e04ac8ec0d47ea972439a927727",
+      "master_sha256": "2288fc53af3566ebd36638424dab97d43364d7f6ce12b779154ca2a9acaaad68",
+      "width_pct": 68.23,
+      "height_pct": 63.28,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "052_0a5b9cde",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "e66de51a761337a6c727883390b270a9dcc36e89a4befff23e49951df8ba80b5",
+      "master_sha256": "c30acef48beba451247ce84c1b1fd9d3eac5d5ee055980d01b4257a78a2d2fa4",
+      "width_pct": 72.4,
+      "height_pct": 57.81,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r3",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "053_35170948",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "2935cc11bce9a40666da5d2f88ca7923a25428ff9525bcfc14fbd379d9122fee",
+      "master_sha256": "d74fc16dff792048055855bde264c4a4874faa2d5a918140e0cc1c0e5dd15fae",
+      "width_pct": 66.15,
+      "height_pct": 57.03,
+      "independent_review": "approved",
+      "actual_photo_input_count": 1,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 1
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 1
+        },
+        {
+          "attempt": "r3",
+          "actual_photo_inputs": 1
+        }
+      ]
+    },
+    {
+      "key": "054_d9a5f5d7",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "055_dae81abb",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "2921f50d805f7c970b7e863335897765957b069853c4879fe2218f070eb37da9",
+      "master_sha256": "4a2faeddd63437205e893a6ed7731d24a133532948fe1464aba55085815f7817",
+      "width_pct": 67.71,
+      "height_pct": 51.56,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "056_59c6d8ee",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "4860c705cf31896fee166932bb0790ba33e913b275a203c9b8f35c5f86e854e8",
+      "master_sha256": "08e24ec6d2b4f128a214deb35a7449bc8d0201e2c3963bada21f37a20219b92c",
+      "width_pct": 70.83,
+      "height_pct": 42.97,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "057_59e216cd",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "6db9da3342e9c3a0278598ee757c9922aad17e68ac011bac5326f27a7fc1d1ee",
+      "master_sha256": "e9dea66d91e476761a4ada8a73683ad5c2d586affc4283cbf1c50667f67f559a",
+      "width_pct": 68.75,
+      "height_pct": 55.47,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "058_c0a595d7",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "914781ee4f20c166a10eb8db1eab2fb91d924d6e0311405b409b2babf1c327d3",
+      "master_sha256": "5abdd258379fa1184c7a99ded88e75945d2543881c307151fb5a8c2a7b103dcb",
+      "width_pct": 71.35,
+      "height_pct": 49.22,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "059_bd5fd5a1",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "4793d74e49b4914798d6b13f9399abd8161e2d8e322052191d9065a552950486",
+      "master_sha256": "0c85b92290ff8e53689ee77665415fb89327071772189b378ecf2f15938e1606",
+      "width_pct": 67.71,
+      "height_pct": 45.31,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r3",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "060_73f78ac9",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "34dc9bbb004a0ffa207cd0f382ef94868e1f497e811c88f9a934f0a8d269c1f6",
+      "master_sha256": "86f5b0cb02b3727cecbfa9d5d7cbca1f55320299c2606a5d9148590e9fa8fd39",
+      "width_pct": 68.75,
+      "height_pct": 45.31,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "061_8232a398",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "7c5e87fffb992d02b93ce7c46c5530359ad4500a9ec32502a612ec886237d66f",
+      "master_sha256": "5bb3c8b9c17e8a655024df054cf01227128f3cdbc9c020a3673c13c73a577da6",
+      "width_pct": 69.27,
+      "height_pct": 46.88,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "062_29446881",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "82d2b45a28df5e027b8205bf0742a54a5b7073cc2f19da20fe68d06d23ea3d15",
+      "master_sha256": "0639a9e788b1e39782241f01983b2bbc12d59ffdfac8bd839499661fe49973fa",
+      "width_pct": 67.19,
+      "height_pct": 45.31,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "063_7196ddcb",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "95252ee115a4e3ac527daed73207fc38933c38f3b7f27ca426cfe59fae54c245",
+      "master_sha256": "fca6b639f9c156d4a5d53f35572d20df42e32f48a7e0940c5eec19ea683f1b67",
+      "width_pct": 67.71,
+      "height_pct": 49.22,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "064_ecd3ab6b",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "3409c6fe7afc6784751fb6de6ee6619a58ec0863ce586386c866cf5a6fa9897b",
+      "master_sha256": "0e37c72d65cc3f6b64e7983ba15f625c1ebad7c4309b61c17e08550cc9abd5e2",
+      "width_pct": 72.4,
+      "height_pct": 46.88,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "065_82611662",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "7d7b9f819833868b5514e3c15ef9b95bdb07cd49910aae7e9c87c352b88f50a7",
+      "master_sha256": "79959f396aeeaaf15ad9b51ce9e4284eccb0edb866c77c296ca8906c8c3989fc",
+      "width_pct": 71.35,
+      "height_pct": 50.78,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "066_cbdf29e7",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "cca709db5ca95f43d328dcdce6aa0eaf493dce0c36f579bf3def815e4d9f5b32",
+      "master_sha256": "1bbb5afc2745414abf59110e522fa0803fe96fedcf9acb646db0a67d13af59e0",
+      "width_pct": 68.23,
+      "height_pct": 44.53,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "067_6d1a1da4",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "068_a6dfe2d1",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "069_b53c4d50",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "070_ba702de4",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "071_5fede7fd",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "072_b0360edb",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "9cd39b3669e0c6febd3156f1f5d22bef4ed063f21660f8e9ec3c703948c17c60",
+      "master_sha256": "ed65d8e6a26bc54dceb07a1310dbe89431e00a8fb48cfc12e6b977efb4545079",
+      "width_pct": 70.31,
+      "height_pct": 57.81,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "073_39257901",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "f486e10e69bad5892db17e0be7276215ee1dcd2807f44c121d8eb170afb39851",
+      "master_sha256": "da6fa6eb2d58669259b06fbc421ec51a45dc9e48794f465a7f4b679928c1ee06",
+      "width_pct": 69.79,
+      "height_pct": 53.12,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "074_2212ff6e",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "9f8757845c67177f82a938230adb120f12113db2786a509a019695b90f54d1b9",
+      "master_sha256": "39e5beab389eff35573720b1d1d0bbc938b0674610696cae824c034f20ff0cd4",
+      "width_pct": 68.75,
+      "height_pct": 53.91,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "075_d9dfa107",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "4311dfb6c6e25cf6bdc320a275586c8fdb33768495b44fc239ca2f92ee78331e",
+      "master_sha256": "863d0c7c46c006517bcd527fe1cac82954b72860f169cbb7d65294e77e1a085f",
+      "width_pct": 72.4,
+      "height_pct": 58.59,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "076_c0002916",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "dd1d3f04b70d745d86d435fc803a6d85f8f409696dd1253a79b8cfca14fb7192",
+      "master_sha256": "2f5ac0857adb84c420b35f305d8cfc38fd8106303e96bdf3e54a44720cee010d",
+      "width_pct": 69.79,
+      "height_pct": 61.72,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r3",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "077_1901354a",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "f99fbe2be2ecdc0aa711ee3c5c650871b1855a3477955d2927615dcf684ff836",
+      "master_sha256": "d4ee7855a98173d3b37b1644ee31fe2a6d100d7a5c355cebfa96122b7554cb18",
+      "width_pct": 67.19,
+      "height_pct": 45.31,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "078_f9b247d1",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "f4128c74b5c902d8cc89c545debc1f189af823457d06fa2a654f640be4090201",
+      "master_sha256": "9efb01efc2c105aea28302c14d3c0951b10fd2f816d7d8d9af790bea202e1f7e",
+      "width_pct": 66.67,
+      "height_pct": 39.84,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "079_6ce9cb84",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "ffc45bb1363f2bff1ad197211854b0f3b561bfbd00be0a27f9933c6d0716b3b6",
+      "master_sha256": "53b1d52061a4db0b4de6e9b47ea18c2167933fb68435ac407fccb15c53096a62",
+      "width_pct": 68.75,
+      "height_pct": 46.09,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "080_3aeffd5b",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "081_824c3b29",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "082_f6055d8d",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "bbe891a46d31c68544f0744264d7b9748b5e685462cf90e81f463696dd1422bf",
+      "master_sha256": "00d6e2ee208af031c5eac10edd54cb571fb838f000053361bce3d55da31c8f4e",
+      "width_pct": 67.71,
+      "height_pct": 57.81,
+      "independent_review": "approved",
+      "actual_photo_input_count": 1,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 1
+        }
+      ]
+    },
+    {
+      "key": "083_cc8ca69f",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "6b8c0a1ed9b8e265cdc89364ee986094926a767e3f98ab87968961ddd3b6de1d",
+      "master_sha256": "55cca8157766eba11d216d5a9717d9180443a3860ea6edd1da70729a985755e3",
+      "width_pct": 70.31,
+      "height_pct": 50.78,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "084_4f2303dd",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "085_12859de9",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "086_ae0d5942",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "dce5f287b892c9508bbd10b75b551cf737c934d5e91d4ccf69da9520e8b78f3b",
+      "master_sha256": "9d30033dfa699fb34d2b9109717cbab6393743d9c19304874197b85c0813768e",
+      "width_pct": 70.31,
+      "height_pct": 46.09,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "087_ea6c5f2b",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "088_b3d9e94f",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "089_691db3db",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "090_048903e2",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "680df8bd7147866801dd0c22ad6966c7038048fd38658a534857bb87477f4f03",
+      "master_sha256": "cfb8821b37fa2cf7845d5f4a42260491bd2015bf9542099ee983090d31938b2c",
+      "width_pct": 68.75,
+      "height_pct": 46.88,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "091_477131aa",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "092_102d48f9",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "0057ecaa06ab8763157be50d86cd67c2d4d5cb51229add2dcd89549cd0f657f5",
+      "master_sha256": "c27dd4f6786c746bb8621644279e11a123f1b81ce93118e3f06d0bf38312514d",
+      "width_pct": 69.27,
+      "height_pct": 50.0,
+      "independent_review": "approved",
+      "actual_photo_input_count": 4,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 4
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 4
+        }
+      ]
+    },
+    {
+      "key": "093_90d2a357",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "094_8567cd68",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "095_75002447",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "096_49e115bc",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "097_2c98005f",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "098_322aa8b4",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "099_e13281ab",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "c22cc389e2ef70581e880ec1f89fd4b6c6f748cdad413494e3f3c8b26dc570bd",
+      "master_sha256": "a451088f4cc0160b7c9f5d6ddcb2a00f1655064cd999c879b528388ff7ee6148",
+      "width_pct": 69.79,
+      "height_pct": 51.56,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "100_1ee0a669",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "7f92feba283878b51f660aa4ce90fd7691300be81833adc22d31bd23aea816cd",
+      "master_sha256": "9dacda74625477bd21eaa707b997d15b8e6ace718c375c88e6ecf2fccfc016ef",
+      "width_pct": 71.88,
+      "height_pct": 40.62,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "101_032406c6",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "102_19c01e71",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "103_facdb918",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "0628eadcef10129b6d8fb67be9bd8a944ecf34be173e05a2d5ff970a2fa9a689",
+      "master_sha256": "380739b3a24da207ad4ea34f1e28ea19379ee69b7b9a677ca7b11dcb60fba469",
+      "width_pct": 69.79,
+      "height_pct": 45.31,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "104_0603b36e",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "105_48f43ed7",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "106_307c0e48",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "107_607c6684",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "108_8bca0941",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "109_076e99f4",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "110_cb2acd3f",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "111_628066b4",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "112_a2e93552",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "113_9b31b4ce",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "114_28cb73bd",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "115_df1be038",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "116_8524d98d",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "117_d8291904",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "743acc704b2645d13e16ce532aa362eb0d34b0630b6bdc1b71cc862ef0319e11",
+      "master_sha256": "ebd4829871810c255774dc5a276731a27c86da31788170b7feff1f4e3f0d4f8e",
+      "width_pct": 69.79,
+      "height_pct": 51.56,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "118_0645eb61",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "f8e1951769d17158467ded577273b95b7a2b06ff68126893d333695a20c902a5",
+      "master_sha256": "2eb9a8144bdde4695cbb19ae6a01f0c65e0ca87371c21af38c22a1e2c36570b3",
+      "width_pct": 70.31,
+      "height_pct": 44.53,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "119_9d4f1254",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "f896bb0abaf045837973ba4028431b7fe826a9e1e8ea7ae5c6817fb583f30a9c",
+      "master_sha256": "14316a73c70fa948d9c4297f83f9ce34f3f29c994aec697c853a584ee2df618b",
+      "width_pct": 67.71,
+      "height_pct": 59.38,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "120_d3f004c7",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "ab8827148581225cae84b856e4ef2b286911573fbcfbe972c8402b95218ff51a",
+      "master_sha256": "b623a37a1cc890f242ff45cf3f9f704cab6d54da700babfce4da884226eee271",
+      "width_pct": 71.88,
+      "height_pct": 55.47,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "121_a45888e7",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "f7225f5526c82861c003b13252a3aae157dc0e7de274729a205bad306fcfd112",
+      "master_sha256": "eb73870cc03af843af4b7708897872b654168afc14db2f479d9d159109785565",
+      "width_pct": 70.31,
+      "height_pct": 64.84,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "122_dc38e389",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "8cd73f1ff5a91f2db77283d78ebf3f806cabdbab0fd09b3e89b6507547e4f209",
+      "master_sha256": "84e95e17ad7ac758139fb2963974756cadfba5e6e511e8427462cdd962f4eb18",
+      "width_pct": 72.4,
+      "height_pct": 53.12,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "123_f5d9fe64",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "8dd36983656e7523206c6e77dabc48b7c79d59bf11de9d15fe2a6f53da187b1f",
+      "master_sha256": "fd19a013d8db40215b448c6b0977e20c00d94594f230b429e8e39d6e7bfc4a9e",
+      "width_pct": 70.31,
+      "height_pct": 53.91,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "124_3edc9c07",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "90009c2a434ea0ebba86f7ea9add248cc74542f35266281fc0e700b43f5acf2f",
+      "master_sha256": "86bff4959c79a3be536a7369ddea13407bedd856667dd0e7f6f45255651a6257",
+      "width_pct": 71.88,
+      "height_pct": 51.56,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "125_52f6ad39",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "22706381f4ef6099d63f981a4a5adbad874710d94ab5f492d1862e13d70ab249",
+      "master_sha256": "7f90b6800f84e2080654b12961a2ce1e8512930528dd67b485553aac8cba623c",
+      "width_pct": 70.31,
+      "height_pct": 46.09,
+      "independent_review": "approved",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "126_87c47f2c",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "127_d4c64932",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "128_2034dd46",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "03d680365c230113fda7da0cc4f4e226969856b93bed34476e28a90db3ee695c",
+      "master_sha256": "3d77f3db2ea3557b5cb3c66072fb7b27e5e5aaa14171ad7d5f0e375762e4b709",
+      "width_pct": 67.19,
+      "height_pct": 57.81,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 1,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 1
+        }
+      ]
+    },
+    {
+      "key": "129_f477b3f7",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "db707f5a8b29d28c91f44982f872450010585fee2b7d05193f0b9bde12bf7985",
+      "master_sha256": "3384aec19225e719800f7f024bad6bf8c2a275853aff9d5525b72aee758a5738",
+      "width_pct": 70.83,
+      "height_pct": 54.69,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 1,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 1
+        }
+      ]
+    },
+    {
+      "key": "130_e4aecd05",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "db0ab7dd6d4f0e40319d9b3ff4f0f7f36f4e19a5129abd1fbde3e44491fdae21",
+      "master_sha256": "8997a71a7952a6fa44e5db1f3eee2e3e5a4882bcfb98ee2d5e10c8c48c895cfe",
+      "width_pct": 67.71,
+      "height_pct": 45.31,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 1,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 1
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 1
+        },
+        {
+          "attempt": "r3",
+          "actual_photo_inputs": 1
+        }
+      ]
+    },
+    {
+      "key": "131_e0400098",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "0fa606f399e6600ba11b2503befa4d7f68a0632dc9035ad32af86fc8cb81ca74",
+      "master_sha256": "876b249d428de10280af5aa65b42e7f08ec992e16cebe4f5967ec02dcb48a7d2",
+      "width_pct": 68.23,
+      "height_pct": 46.88,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 1,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 1
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 1
+        }
+      ]
+    },
+    {
+      "key": "132_df786a36",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "7d7e9d3f02c9119fe83e764dedfa76e912887653d9b6c1f9818e0730bf2c5ab7",
+      "master_sha256": "8629b4c64670b7fc1550b63898d14fa9b65a219cdc6a7dee5a5fd9834d6ff69d",
+      "width_pct": 68.23,
+      "height_pct": 42.97,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 1,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 1
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 1
+        },
+        {
+          "attempt": "r3",
+          "actual_photo_inputs": 1
+        }
+      ]
+    },
+    {
+      "key": "133_7ef27556",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Width 49.48% is at an edge of the nominal band; retain independent visual framing note.",
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "edd53af2727c902807c4fb0e01889e0897a3e428b2db592837bd3eb9abc3371c",
+      "master_sha256": "0f6b864e388819866d84dd3e0ee52f0c48ed7951a0f3487001420b7a846eba6f",
+      "width_pct": 49.48,
+      "height_pct": 74.22,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "134_2ccca128",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "5402444d69b23e89d05de9ec90bf9a80b67b66fb097baf0373008f514dfe87d1",
+      "master_sha256": "d0ed7033c250c2265bc26c0f327e260e21a7b70be0c3082f8547bc5084a6c345",
+      "width_pct": 71.88,
+      "height_pct": 64.06,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "135_896b6d75",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "67e99cec4cf22bc075daee2ea3873f8cf2ddc06b97f6686cfff19cbc403e86dc",
+      "master_sha256": "2446e07afe15bafb21b13e1c85a73d93626f51e08ee97e13367ed78871425e5b",
+      "width_pct": 71.88,
+      "height_pct": 59.38,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 1,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 1
+        }
+      ]
+    },
+    {
+      "key": "136_2cdac501",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "1d627057aa900eaf8a13fe52afe889361174a65fe5f5fad0ce180890a025d790",
+      "master_sha256": "e077aa78d59b6af7f32f499134da30b3d8b78b50b42a9427af72c5a22b4b7c48",
+      "width_pct": 71.35,
+      "height_pct": 60.94,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 1,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 1
+        }
+      ]
+    },
+    {
+      "key": "137_9da58ab6",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "408859d288bf0160a5cc4026e97629ca253eb62446a382d3131dd4c81f5de03d",
+      "master_sha256": "733a1734ad1126de0da6cf3b3f1186c0e75a0285884d0fb1630d2e15e5a2653e",
+      "width_pct": 65.62,
+      "height_pct": 50.0,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 1,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 1
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 1
+        }
+      ]
+    },
+    {
+      "key": "138_a66caf11",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Width 58.33% is at an edge of the nominal band; retain independent visual framing note.",
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "42edfb9c48aeaf1af0f7e7de9864d1ba73155c5581eda1575b084d42afe6f420",
+      "master_sha256": "b33b4411a82970b75e017292793a474751e01bcbd63f37c120a34a8a0dfab2d0",
+      "width_pct": 58.33,
+      "height_pct": 78.91,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "139_7e9f4e2d",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "140_7c10d4a8",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "9e2a903b0895fb52307c718a137e5677071e5e7afe68b82b459ba44f5efc12f2",
+      "master_sha256": "71bc9a0176e4f0bf616625e37cd12e4bb9396cbc3385aefa7a34c145f716bec6",
+      "width_pct": 70.31,
+      "height_pct": 57.03,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "141_0bfc4e43",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "b19817804aa356b7fdcc8b7f023e20a4a052ac54f0609d13c99e3f9dd97c822f",
+      "master_sha256": "8440e281b296c5fad2c7f968aa3c6a04666fbcaaec0f5ef5afa09e50cd074c41",
+      "width_pct": 68.23,
+      "height_pct": 61.72,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "142_35a5b6ec",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "bb82bd61baa32b19baad5d4db3cae98c95bf8b900f81b2db2f7d5f7038c2a151",
+      "master_sha256": "f61159ceffabb00fe3862c7699b2de59d08658805c03c9450006bbf4bd54ebe2",
+      "width_pct": 66.15,
+      "height_pct": 60.94,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "143_08d04bad",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Width 59.38% is at an edge of the nominal band; retain independent visual framing note.",
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "ff54f0368a7ca25029599ca15c66d334f011fc98012b62b9c734c21a8be5ca90",
+      "master_sha256": "5db056afb6858d1753ee6e46be954c15997c53f726ee052f36fbbd4b4f07d7a7",
+      "width_pct": 59.38,
+      "height_pct": 71.88,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "144_c03a59e2",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Width 59.38% is at an edge of the nominal band; retain independent visual framing note.",
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "10ef1084d5676e2d9bde6d1cac606bcd8a71df1f31675f988903b224f299874e",
+      "master_sha256": "7385f45dc464f7b22209f0f343a24aa5074b734428888fbaeafb65e1f90f59e1",
+      "width_pct": 59.38,
+      "height_pct": 72.66,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        }
+      ]
+    },
+    {
+      "key": "145_14bad736",
+      "status": "new",
+      "errors": [],
+      "warnings": [],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "a989566760eb08634d9cec9d451d48cfa2f41b5c229614757128b249e7eb031b",
+      "master_sha256": "fd4f2adf657a10d819d673b5612c8ddee6230e7593012229b78918fe5132e797",
+      "width_pct": 67.19,
+      "height_pct": 58.59,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 1,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 1
+        }
+      ]
+    },
+    {
+      "key": "146_502adefa",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "3c78c3db9f4813c45dccdd059e0aa3fad69636e289740bcae4530ca039eff917",
+      "master_sha256": "e1b03d073acc2ee367eb3f427bd594a74dbb56db502e36646834794331fa4dd2",
+      "width_pct": 70.83,
+      "height_pct": 64.84,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 1,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 1
+        }
+      ]
+    },
+    {
+      "key": "147_f08dda78",
+      "status": "unchanged",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "148_2f1c0765",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "0bbe470e3e25d50189d493924e17af4be102c724e97226b7e87db677f1905f3f",
+      "master_sha256": "a440e41d3872481c4ee0b1e0a3a01edad4f9a0687f4934ad2b2401254052b0f9",
+      "width_pct": 69.79,
+      "height_pct": 46.88,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 1,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 1
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 1
+        }
+      ]
+    },
+    {
+      "key": "149_0e3224e0",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "f6b175668c71dc34371545614201b2e4cd0f055fbaf376582907e30ea8feedd2",
+      "master_sha256": "6eaf53ea0ccbfa16303c0697ae70233627b99870ace75a78e898e97e350c65d9",
+      "width_pct": 71.88,
+      "height_pct": 49.22,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 4,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 4
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 4
+        }
+      ]
+    },
+    {
+      "key": "150_ae339c74",
+      "status": "new",
+      "errors": [],
+      "warnings": [
+        "Passenger-car geometry calibration needs natural-shape review for this subject; see independent visual record."
+      ],
+      "format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true,
+      "pixel_identical_to_png": true,
+      "sha256": "d58a08748a0d459ec3af4c71320dcd52c7dc6e306ce3c727c81e6f8722365196",
+      "master_sha256": "e76fc05212d1dbd1996dfc95f19be8a5e80f03916915ef848b631c0c59e70dde",
+      "width_pct": 68.23,
+      "height_pct": 50.78,
+      "independent_review": "ACCEPT_WITH_NOTES",
+      "actual_photo_input_count": 3,
+      "completed_attempts_verified": [
+        {
+          "attempt": "r1",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r2",
+          "actual_photo_inputs": 3
+        },
+        {
+          "attempt": "r3",
+          "actual_photo_inputs": 3
+        }
+      ]
+    }
+  ],
+  "pixel_comparison": "Exact equality of all decoded RGBA bytes, never alpha-only bounding boxes."
+}

@@ -1,0 +1,56 @@
+{
+  "original_pin": {
+    "path": "TASK/actual-before-public.json",
+    "sha256": "c225e41f50676edde0643770b39e51ae4e65f430b5f99ae25caba84bc65ec1f4"
+  },
+  "JSON_GET_count": 560,
+  "actual_DETAIL_rows": 476,
+  "census": {
+    "ru": {
+      "cards": 4045,
+      "primaries": 2209,
+      "canonical_projection_sha256": "1b493da4f1e771d17d96fcc8fa043367ccece33bd57f09340fece343bce3ea11"
+    },
+    "en": {
+      "cards": 4045,
+      "primaries": 2209,
+      "canonical_projection_sha256": "7bd14e8af1e0f6a621a2ac585b9efff54fc4cce90f5dc1b16d359b543822a888"
+    }
+  },
+  "DETAIL_projection_sha256": "727c07353bf7eb8611ffdafe645d3072eb9989a820e3d441efa30b7858f54926",
+  "old_primary_body_pins": [
+    {
+      "item_id": "761c3868-f41d-41c2-8719-649dd7f4486c",
+      "media_id": "c525da97-24ba-5ba3-af55-161fe918d364",
+      "path": "TASK/replacement-before/761c3868-f41d-41c2-8719-649dd7f4486c.webp",
+      "sha256": "7dd06c38f5eb386b0fec8746df8291e3e3798ff251a79ad84e97b51eaf7735ca",
+      "receipt": {
+        "label": "Before replacement WebP 761c3868-f41d-41c2-8719-649dd7f4486c",
+        "locale": "ru",
+        "at_utc": "2026-12-02T21:08:17.949144+00:00",
+        "status": 200,
+        "bytes": 69162,
+        "content_type": "image/webp",
+        "sha256": "7dd06c38f5eb386b0fec8746df8291e3e3798ff251a79ad84e97b51eaf7735ca",
+        "authenticated": false
+      }
+    },
+    {
+      "item_id": "78aaf055-dab4-43fe-8ff0-986bd0b807d8",
+      "media_id": "7fdda6a5-da32-5d12-9673-0a7f693bd100",
+      "path": "TASK/replacement-before/78aaf055-dab4-43fe-8ff0-986bd0b807d8.webp",
+      "sha256": "e55d060ae185bc59b9f417bad6ec6e360e183dbae3ddb13c562fd93ca943e7ca",
+      "receipt": {
+        "label": "Before replacement WebP 78aaf055-dab4-43fe-8ff0-986bd0b807d8",
+        "locale": "ru",
+        "at_utc": "2026-12-02T21:08:18.762291+00:00",
+        "status": 200,
+        "bytes": 61950,
+        "content_type": "image/webp",
+        "sha256": "e55d060ae185bc59b9f417bad6ec6e360e183dbae3ddb13c562fd93ca943e7ca",
+        "authenticated": false
+      }
+    }
+  ],
+  "full_global_census_copied": false
+}

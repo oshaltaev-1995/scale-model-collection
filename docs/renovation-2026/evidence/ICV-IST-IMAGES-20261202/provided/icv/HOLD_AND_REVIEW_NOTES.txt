@@ -1,0 +1,38 @@
+OMA VERSTAS — ICV Models
+
+HOLD — ФАЙЛЫ НЕ СОЗДАНЫ
+22. ГАЗ-22Д, скорая помощь Калуга, «Белый Бим Чёрное ухо» — b4e85478-2f7e-4ae5-a43f-a2e98eb4ded8
+HOLD: Нет пригодного переднего ракурса точного исполнения ICV217D. Фото миниатюры и найденный кадр фильма показывают автомобиль сзади. Переднее оборудование и лицевая сторона крышевого знака не подтверждены.
+https://omaverstas.com/ru/catalogue/items/b4e85478-2f7e-4ae5-a43f-a2e98eb4ded8
+
+23. ГАЗ-22Д, скорая помощь Люберцы — 316bdcdc-945f-430b-8776-8b906fef62d9
+HOLD: ГАЗ-22Д, скорая помощь Люберцы (ICV217E): доступен точный задний ракурс. Он подтверждает окраску и санитарное оформление, но не вид спереди, лицевую сторону круглого сигнала на крыше и возможные передние дополнительные приборы. Дополнительный поиск не дал доступного подтверждённого переднего фото. Генерация не запускалась.
+Неподтверждённые признаки: Face and marking of roundrooflamp; Front grille/bonnet markings and any auxiliary frontlamps
+https://omaverstas.com/ru/catalogue/items/316bdcdc-945f-430b-8776-8b906fef62d9
+
+39. ГАЗ-24-24 «Волга», ГОН — f1557305-afa4-4278-843d-a85ec0a7c9a1
+HOLD: ГАЗ-24-24 «Волга», ГОН (ICV240D): точное фото показывает автомобиль сзади. Не подтверждены передняя решётка, бампер и специальное световое оборудование этого исполнения. Доступного точного переднего ракурса после дополнительного поиска не найдено. Генерация не запускалась.
+Неподтверждённые признаки: Exact front fog and special signal light arrangement; Frontbumperguards andgrilleconfiguration
+https://omaverstas.com/ru/catalogue/items/f1557305-afa4-4278-843d-a85ec0a7c9a1
+
+КАНДИДАТЫ ЗАМЕНЫ ПРЕЖНИХ ПУБЛИКАЦИЙ
+01. ВАЗ-2103, «Невероятные приключения итальянцев в России» — 761c3868-f41d-41c2-8719-649dd7f4486c
+Кандидат замены. Точный ICV-вариант ВАЗ-2103 из фильма окрашен в красный; ранее опубликованный файл показывает зелёный автомобиль. Подготовлен отдельный кандидат по фотографиям красного исполнения.
+Прежний опубликованный WebP показан отдельно и сохранён в архиве проверки. На сайте ничего не заменено.
+Exact small casting details and tiny wheel-hole counts are illustrative; visible defining anatomy and colour execution match the supplied actual photos.
+Fine hidden details are reconstructed; exact casting and concealed details are not certified.
+https://omaverstas.com/ru/catalogue/items/761c3868-f41d-41c2-8719-649dd7f4486c
+
+66. ГАЗ-М22, «Белая ночь» — 78aaf055-dab4-43fe-8ff0-986bd0b807d8
+Один точный фоторакурс: невидимые на нём стороны и мелкие детали нельзя полностью подтвердить. Ограничения записаны в независимой проверке.
+Кандидат замены. Новый кандидат ГАЗ-М22 «Белая ночь» выполнен по фактическим фотографиям белого кузова и светлых колёс с небольшими хромированными колпаками. Прежняя публикация выглядит более кремовой. Освещение источников не позволяет считать оттенок доказательством точного кода краски.
+Прежний опубликованный WebP показан отдельно и сохранён в архиве проверки. На сайте ничего не заменено.
+Reference-conditioned illustration, not photographic reproduction; hidden features and exact casting microdetails cannot be certified. Natural body height retained without distortion; advisoryheightband interpreted against real vehicle proportions.
+Only one exact source photograph is available. Fabric weave and hidden interior details cannot be certified. Apparent white-vs-cream difference against the earlier published illustration can reflect source lighting; no exact paint-code claim is made.
+https://omaverstas.com/ru/catalogue/items/78aaf055-dab4-43fe-8ff0-986bd0b807d8
+
+ОДИН ТОЧНЫЙ ФОТОРАКУРС
+03, 11, 12, 13, 14, 15, 25, 26, 28, 32, 34, 35, 40, 45, 47, 55, 56, 57, 58, 65, 66, 68, 69, 71, 74, 76, 77, 78, 80, 85
+Невидимые стороны и мелкие детали этих моделей нельзя полностью подтвердить. Подробные оговорки — в обзоре и таблице.
+
+Все кандидаты замены отделены от заполнения пустых карточек. На сайте ничего не изменено.

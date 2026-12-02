@@ -1,0 +1,67 @@
+{
+  "schema": "ICV22_23_ROOT_PUBLIC_SOURCE_TRACEABILITY_NOTE_V1",
+  "scope": "Public owner-listing numbers and byte pins for newly found exact front/side photographs. No signed URL, session value, source photo pixels or full research HTML copied.",
+  "sources": [
+    {
+      "group_id": "ICV22",
+      "public_source_page_base": "https://meshok.net/pic.php",
+      "public_listing_number": 371109589,
+      "public_listing_query_field": "id",
+      "full_public_page_URL_sha256": "b8bfdf94eb8888d7abfd0e40fa0013ac40ffa55d92fed07decb1a88eace37797",
+      "actual_conditioned_photographs": [
+        {
+          "path": "TASK/icv-hold-research/ICV217D-actual-60ce68438dcfffc4.png",
+          "sha256": "62bcd2ed572ae12e8d2416bdc55be9d0f171aebad2906f325a9e1fb56f80a8b6",
+          "role": "EXACT217D_REAL_FRONT_DRIVER_ROOF_DECODED_NORESIZE_PHOTO",
+          "ROOT_FULL_viewed": true
+        },
+        {
+          "path": "TASK/icv-hold-research/ICV217D-actual-d7bec3a77ce9bb9a.png",
+          "sha256": "78d326fc06510b3d9d95ba0e1ebe920197a8b2308a50f90dd9d1510797cc14a9",
+          "role": "EXACT217D_REAL_REAR_PASSENGER_ROOF_DECODED_NORESIZE_PHOTO",
+          "ROOT_FULL_viewed": true
+        }
+      ],
+      "original_photo_decoding_note": "For ICV22 only, AVIF bodies were decoded without resizing/cropping into reference PNGs; supplier research records identical decoded RGBA. Reference decoding is separate from unchanged native generated masters."
+    },
+    {
+      "group_id": "ICV23",
+      "public_source_page_base": "https://meshok.net/pic.php",
+      "public_listing_number": 363104160,
+      "public_listing_query_field": "id",
+      "full_public_page_URL_sha256": "2ff58a38859d657291a2a1e682bc8605b36b3b3fd90427ac624062225e0f3011",
+      "actual_conditioned_photographs": [
+        {
+          "path": "TASK/icv-hold-research/ICV217E-actual-d8044741f0b5a790.jpg",
+          "sha256": "b2c5a36b9d87ee6078e58176875b3b690af4632e21c00f5778deff2483835ed7",
+          "role": "EXACT217E_REAL_DRIVER_FRONT_PHOTO",
+          "ROOT_FULL_viewed": true
+        },
+        {
+          "path": "TASK/icv-hold-research/ICV217E-actual-d39ab62a33ab02e6.jpg",
+          "sha256": "778308763dddbe4327c3e3eb285a1fb2aaf6f30910e7c4e1eb5a532af29775d2",
+          "role": "EXACT217E_REAL_PASSENGER_FRONT_PHOTO",
+          "ROOT_FULL_viewed": true
+        },
+        {
+          "path": "TASK/icv-hold-research/ICV217E-actual-15d916eacdd71a81.jpg",
+          "sha256": "bd943fe210f95c23183245136ba9b5f9355e72ced8ec43ec987b5ec290478a91",
+          "role": "EXACT217E_REAL_DRIVER_SIDE_PROFILE_PHOTO",
+          "ROOT_FULL_viewed": true
+        }
+      ],
+      "original_photo_decoding_note": "For ICV22 only, AVIF bodies were decoded without resizing/cropping into reference PNGs; supplier research records identical decoded RGBA. Reference decoding is separate from unchanged native generated masters."
+    }
+  ],
+  "local_research_original_pin": {
+    "path": "TASK/icv-hold-research/research.json",
+    "sha256": "b51fdb63582ef219b90516d61a95ffcc9c6f94c8d98588002f1f06ea29e0d089"
+  },
+  "sealed_source_pack_original_pin": {
+    "path": "TASK/icv-hold-research/sealed-source-pack-22-23.json",
+    "sha256": "4b328a53b157bf54095831f9c4df1f7584da49ec2701cc375be861081a2d021d"
+  },
+  "hold39": "Exact ICV240D front grille/bumper/special-light execution remains unconfirmed. Text-only four-eyed description and closed attachments were not sufficient; no generation/publication.",
+  "outside_final_verifier_pin_registry": true,
+  "limits": "This source-traceability supplement is ROOT-curated after local review; the frozen final verifier separately pins actual dispatched photo bytes and their individual FULL QA. It does not pretend this additional note was an original verifier input."
+}

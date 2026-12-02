@@ -1,0 +1,2 @@
+# Preserve the supplied IST notes byte-for-byte, including their final blank line.
+ICV-IST-IMAGES-20261202/provided/ist/REVIEW_NOTES.txt whitespace=-blank-at-eof

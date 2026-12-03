@@ -1,0 +1,2240 @@
+{
+  "schema": "SARLAB_TEXT_EVIDENCE_INDEX_V1",
+  "status": "ASSEMBLED_AFTER_ACTUAL_PASS",
+  "payload_digest_protocol": "SHA256 of sorted UTF8 filename + SPACE + fileSHA256 + SPACE + decimal bytes + newline; index excluded.",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "74b819c6e2819372451381c8a1a34c6304ab9a582a4d1c98dff11b25d49841c0",
+      "bytes": 3536,
+      "origin_class": "current_session_evidence",
+      "source_inputs": [],
+      "exact_original_bytes": false
+    },
+    {
+      "path": "ROOT-adoptions-and-HOLDs.json",
+      "sha256": "ffe27ab6914a8db50ad20b751b3bd66ec8f82a28508b190bdee944e3560c2822",
+      "bytes": 408287,
+      "origin_class": "current_session_evidence",
+      "source_inputs": [
+        "work/sarlab-images-20261203/publication-plan.json",
+        "work/sarlab-images-20261203/root-adoptions/SL001-v2.json",
+        "work/sarlab-images-20261203/root-adoptions/SL041.json",
+        "work/sarlab-images-20261203/root-adoptions/SL042.json",
+        "work/sarlab-images-20261203/root-adoptions/SL043.json",
+        "work/sarlab-images-20261203/root-adoptions/SL044.json",
+        "work/sarlab-images-20261203/root-adoptions/SL045.json",
+        "work/sarlab-images-20261203/root-adoptions/SL050.json",
+        "work/sarlab-images-20261203/root-adoptions/SL053.json",
+        "work/sarlab-images-20261203/root-adoptions/SL054.json",
+        "work/sarlab-images-20261203/root-adoptions/SL055.json",
+        "work/sarlab-images-20261203/root-adoptions/SL056.json",
+        "work/sarlab-images-20261203/root-adoptions/SL059.json",
+        "work/sarlab-images-20261203/root-adoptions/SL060.json",
+        "work/sarlab-images-20261203/root-adoptions/SL061.json",
+        "work/sarlab-images-20261203/root-adoptions/SL062.json",
+        "work/sarlab-images-20261203/root-adoptions/SL063.json",
+        "work/sarlab-images-20261203/root-adoptions/SL064.json",
+        "work/sarlab-images-20261203/root-adoptions/SL002.json",
+        "work/sarlab-images-20261203/root-adoptions/SL003.json",
+        "work/sarlab-images-20261203/root-adoptions/SL004.json",
+        "work/sarlab-images-20261203/root-adoptions/SL005.json",
+        "work/sarlab-images-20261203/root-adoptions/SL006.json",
+        "work/sarlab-images-20261203/root-adoptions/SL007.json",
+        "work/sarlab-images-20261203/root-adoptions/SL008.json",
+        "work/sarlab-images-20261203/root-adoptions/SL010.json",
+        "work/sarlab-images-20261203/root-adoptions/SL011.json",
+        "work/sarlab-images-20261203/root-adoptions/SL012.json",
+        "work/sarlab-images-20261203/root-adoptions/SL013.json",
+        "work/sarlab-images-20261203/root-adoptions/SL014.json",
+        "work/sarlab-images-20261203/root-adoptions/SL015.json",
+        "work/sarlab-images-20261203/root-adoptions/SL016.json",
+        "work/sarlab-images-20261203/root-adoptions/SL017.json",
+        "work/sarlab-images-20261203/root-adoptions/SL018.json",
+        "work/sarlab-images-20261203/root-adoptions/SL019.json",
+        "work/sarlab-images-20261203/root-adoptions/SL020.json",
+        "work/sarlab-images-20261203/root-adoptions/SL065.json",
+        "work/sarlab-images-20261203/root-adoptions/SL066.json",
+        "work/sarlab-images-20261203/root-adoptions/SL067.json",
+        "work/sarlab-images-20261203/root-adoptions/SL068.json",
+        "work/sarlab-images-20261203/root-adoptions/SL069.json",
+        "work/sarlab-images-20261203/root-adoptions/SL070.json",
+        "work/sarlab-images-20261203/root-adoptions/SL071.json",
+        "work/sarlab-images-20261203/root-adoptions/SL072.json",
+        "work/sarlab-images-20261203/root-adoptions/SL073.json",
+        "work/sarlab-images-20261203/root-adoptions/SL074.json",
+        "work/sarlab-images-20261203/root-adoptions/SL075.json",
+        "work/sarlab-images-20261203/root-adoptions/SL076.json",
+        "work/sarlab-images-20261203/root-adoptions/SL077.json",
+        "work/sarlab-images-20261203/root-adoptions/SL078.json",
+        "work/sarlab-images-20261203/root-adoptions/SL079.json",
+        "work/sarlab-images-20261203/root-adoptions/SL080.json",
+        "work/sarlab-images-20261203/root-adoptions/SL081.json",
+        "work/sarlab-images-20261203/root-adoptions/SL082.json",
+        "work/sarlab-images-20261203/root-adoptions/SL083.json",
+        "work/sarlab-images-20261203/root-adoptions/SL084.json",
+        "work/sarlab-images-20261203/root-adoptions/SL085.json",
+        "work/sarlab-images-20261203/root-adoptions/SL086.json",
+        "work/sarlab-images-20261203/root-adoptions/SL087.json",
+        "work/sarlab-images-20261203/root-adoptions/SL088.json",
+        "work/sarlab-images-20261203/root-adoptions/SL089.json",
+        "work/sarlab-images-20261203/root-adoptions/SL090.json",
+        "work/sarlab-images-20261203/root-adoptions/SL091.json",
+        "work/sarlab-images-20261203/root-adoptions/SL092.json",
+        "work/sarlab-images-20261203/root-adoptions/SL093.json",
+        "work/sarlab-images-20261203/root-adoptions/SL094.json",
+        "work/sarlab-images-20261203/root-adoptions/SL095.json",
+        "work/sarlab-images-20261203/root-adoptions/SL096.json",
+        "work/sarlab-images-20261203/root-adoptions/SL097.json",
+        "work/sarlab-images-20261203/root-adoptions/SL098.json",
+        "work/sarlab-images-20261203/root-adoptions/SL099.json",
+        "work/sarlab-images-20261203/root-adoptions/SL100.json",
+        "work/sarlab-images-20261203/root-adoptions/SL021.json",
+        "work/sarlab-images-20261203/root-adoptions/SL022.json",
+        "work/sarlab-images-20261203/root-adoptions/SL023.json",
+        "work/sarlab-images-20261203/root-adoptions/SL024.json",
+        "work/sarlab-images-20261203/root-adoptions/SL025.json",
+        "work/sarlab-images-20261203/root-adoptions/SL029.json",
+        "work/sarlab-images-20261203/root-adoptions/SL030.json",
+        "work/sarlab-images-20261203/root-adoptions/SL032.json",
+        "work/sarlab-images-20261203/root-adoptions/SL033.json",
+        "work/sarlab-images-20261203/root-adoptions/SL034.json",
+        "work/sarlab-images-20261203/root-adoptions/SL035.json",
+        "work/sarlab-images-20261203/root-adoptions/SL036.json",
+        "work/sarlab-images-20261203/root-adoptions/SL037.json",
+        "work/sarlab-images-20261203/root-adoptions/SL038.json",
+        "work/sarlab-images-20261203/root-adoptions/SL039.json",
+        "work/sarlab-images-20261203/root-adoptions/SL101.json",
+        "work/sarlab-images-20261203/root-adoptions/SL102.json",
+        "work/sarlab-images-20261203/root-adoptions/SL103.json",
+        "work/sarlab-images-20261203/root-adoptions/SL104.json",
+        "work/sarlab-images-20261203/root-adoptions/SL105.json",
+        "work/sarlab-images-20261203/root-adoptions/SL108.json",
+        "work/sarlab-images-20261203/root-adoptions/SL109.json",
+        "work/sarlab-images-20261203/root-adoptions/SL110.json",
+        "work/sarlab-images-20261203/root-adoptions/SL111.json",
+        "work/sarlab-images-20261203/root-adoptions/SL112.json",
+        "work/sarlab-images-20261203/root-adoptions/SL113.json",
+        "work/sarlab-images-20261203/root-adoptions/SL114.json",
+        "work/sarlab-images-20261203/root-adoptions/SL115.json",
+        "work/sarlab-images-20261203/root-adoptions/SL116.json",
+        "work/sarlab-images-20261203/root-adoptions/SL117.json",
+        "work/sarlab-images-20261203/root-adoptions/SL118.json",
+        "work/sarlab-images-20261203/root-adoptions/SL119.json",
+        "work/sarlab-images-20261203/root-adoptions/SL120.json",
+        "work/sarlab-images-20261203/root-adoptions/SL121.json",
+        "work/sarlab-images-20261203/root-adoptions/SL122.json",
+        "work/sarlab-images-20261203/root-adoptions/SL123.json",
+        "work/sarlab-images-20261203/root-adoptions/SL124.json",
+        "work/sarlab-images-20261203/root-adoptions/SL125.json",
+        "work/sarlab-images-20261203/root-adoptions/SL051.json",
+        "work/sarlab-images-20261203/root-adoptions/SL052.json",
+        "work/sarlab-images-20261203/root-adoptions/SL057.json",
+        "work/sarlab-images-20261203/root-adoptions/SL058.json",
+        "work/sarlab-images-20261203/root-adoptions/SL106.json",
+        "work/sarlab-images-20261203/root-adoptions/SL107.json",
+        "work/sarlab-images-20261203/root-adoptions/SL040.json",
+        "work/sarlab-images-20261203/root-adoptions/SL031.json",
+        "work/sarlab-images-20261203/root-adoptions/SL009.json"
+      ],
+      "exact_original_bytes": false
+    },
+    {
+      "path": "actual-Owner-five-value-receipts.json",
+      "sha256": "8780fdbf8ef204cda916da85890b508595777461492865b2e0384c575a848e55",
+      "bytes": 106366,
+      "origin_class": "current_session_evidence",
+      "source_inputs": [
+        "work/sarlab-images-20261203/owner-ui-batch-01-actual.json",
+        "work/sarlab-images-20261203/owner-ui-batch-02-actual.json",
+        "work/sarlab-images-20261203/owner-ui-batch-03-actual.json",
+        "work/sarlab-images-20261203/owner-ui-batch-04-actual.json",
+        "work/sarlab-images-20261203/owner-ui-batch-05-actual.json",
+        "work/sarlab-images-20261203/owner-ui-batch-06-actual.json",
+        "work/sarlab-images-20261203/owner-ui-batch-07-actual.json",
+        "work/sarlab-images-20261203/owner-ui-batch-08-actual.json",
+        "work/sarlab-images-20261203/owner-ui-batch-09-actual.json",
+        "work/sarlab-images-20261203/owner-ui-batch-10-actual.json",
+        "work/sarlab-images-20261203/owner-ui-batch-11-actual.json",
+        "work/sarlab-images-20261203/owner-ui-batch-12-actual.json",
+        "work/sarlab-images-20261203/owner-ui-batch-13-actual.json",
+        "work/sarlab-images-20261203/owner-ui-batch-14-actual.json",
+        "work/sarlab-images-20261203/owner-ui-batch-15-actual.json",
+        "work/sarlab-images-20261203/owner-ui-batch-16-actual.json",
+        "work/sarlab-images-20261203/owner-ui-batch-17-actual.json"
+      ],
+      "exact_original_bytes": false
+    },
+    {
+      "path": "current-native-generation-evidence.json",
+      "sha256": "7071c24938a7a665184040570d926fe55787d68570b951aba379efc2dbe3ca79",
+      "bytes": 214251,
+      "origin_class": "current_session_evidence",
+      "source_inputs": [
+        "work/sarlab-images-20261203/repairs-a/repair-results.json",
+        "work/sarlab-images-20261203/repairs-a9/repair-results.json",
+        "work/sarlab-images-20261203/repairs-b/repair-results.json",
+        "work/sarlab-images-20261203/repairs-c/repair-results.json",
+        "work/sarlab-images-20261203/repairs-a/SL031-r1-QA.json",
+        "work/sarlab-images-20261203/repairs-a/SL031-r1-actual.json",
+        "work/sarlab-images-20261203/repairs-a/SL031-r1-precall.json",
+        "work/sarlab-images-20261203/repairs-a/SL031-r1-args.json",
+        "work/sarlab-images-20261203/repairs-a/SL031-r1-returned.json",
+        "work/sarlab-images-20261203/repairs-a/checkpoint-01-SL040.json",
+        "work/sarlab-images-20261203/repairs-a/SL040-r1-actual.json",
+        "work/sarlab-images-20261203/repairs-a/SL040-r1-precall.json",
+        "work/sarlab-images-20261203/repairs-a/SL040-r1-args.json",
+        "work/sarlab-images-20261203/repairs-a/SL040-r1-returned.json",
+        "work/sarlab-images-20261203/repairs-a9/SL009-r1-QA.json",
+        "work/sarlab-images-20261203/repairs-a9/SL009-r1-returned.json",
+        "work/sarlab-images-20261203/repairs-a9/SL009-r1-actual.json",
+        "work/sarlab-images-20261203/repairs-a9/SL009-r1-precall.json",
+        "work/sarlab-images-20261203/repairs-a9/SL009-r1-args.json",
+        "work/sarlab-images-20261203/repairs-b/SL058-r1-receipt.json",
+        "work/sarlab-images-20261203/repairs-b/SL058-r1-invocation.json",
+        "work/sarlab-images-20261203/repairs-b/SL058-r1-prompt.txt",
+        "work/sarlab-images-20261203/repairs-b/SL058-r1-args.json",
+        "work/sarlab-images-20261203/repairs-b/SL057-r1-receipt.json",
+        "work/sarlab-images-20261203/repairs-b/SL057-r1-invocation.json",
+        "work/sarlab-images-20261203/repairs-b/SL057-r1-prompt.txt",
+        "work/sarlab-images-20261203/repairs-b/SL057-r1-args.json",
+        "work/sarlab-images-20261203/repairs-b/SL052-r1-receipt.json",
+        "work/sarlab-images-20261203/repairs-b/SL052-r1-invocation.json",
+        "work/sarlab-images-20261203/repairs-b/SL052-r1-prompt.txt",
+        "work/sarlab-images-20261203/repairs-b/SL052-r1-args.json",
+        "work/sarlab-images-20261203/repairs-b/SL051-r1-receipt.json",
+        "work/sarlab-images-20261203/repairs-b/SL051-r1-invocation.json",
+        "work/sarlab-images-20261203/repairs-b/SL051-r1-prompt.txt",
+        "work/sarlab-images-20261203/repairs-b/SL051-r1-args.json",
+        "work/sarlab-images-20261203/repairs-c/SL107-r1-tool-output.json",
+        "work/sarlab-images-20261203/repairs-c/SL107-r1-prompt.txt",
+        "work/sarlab-images-20261203/repairs-c/SL107-r1-arguments.json",
+        "work/sarlab-images-20261203/repairs-c/SL107-r1-pre-call.json",
+        "work/sarlab-images-20261203/repairs-c/SL107-r1-actual.json",
+        "work/sarlab-images-20261203/repairs-c/SL107-r1-FULL-QA.json",
+        "work/sarlab-images-20261203/repairs-c/SL106-r1-tool-output.json",
+        "work/sarlab-images-20261203/repairs-c/SL106-r1-prompt.txt",
+        "work/sarlab-images-20261203/repairs-c/SL106-r1-arguments.json",
+        "work/sarlab-images-20261203/repairs-c/SL106-r1-pre-call.json",
+        "work/sarlab-images-20261203/repairs-c/SL106-r1-actual.json",
+        "work/sarlab-images-20261203/repairs-c/SL106-r1-FULL-QA.json"
+      ],
+      "exact_original_bytes": false
+    },
+    {
+      "path": "final-local-preflight.json",
+      "sha256": "6d9fe91ad309e0e8ab752496d68b649a881304bb4edd64463c024d856e499423",
+      "bytes": 140964,
+      "origin_class": "current_session_evidence",
+      "source_inputs": [
+        "host-resource/final-local-verification-actual.json"
+      ],
+      "exact_original_bytes": false
+    },
+    {
+      "path": "final-network-summary.json",
+      "sha256": "88175d99fa36e7d7d8d46b252e1f09bf9c2c936bd18e9289b0feeca1351e9b32",
+      "bytes": 475921,
+      "origin_class": "current_session_evidence",
+      "source_inputs": [
+        "host-resource/final-public-verification-actual.json"
+      ],
+      "exact_original_bytes": false
+    },
+    {
+      "path": "frozen-inputs.json",
+      "sha256": "016919aeadce8e1a9ab845cbbc42dcd411b337facb166c653fbab3aae016a552",
+      "bytes": 74464,
+      "origin_class": "current_session_evidence",
+      "source_inputs": [
+        "work/sarlab-images-20261203/production-mutation-ledger.json",
+        "work/sarlab-images-20261203/publication-plan.json",
+        "host-resource/final-public-verification-actual.json",
+        "host-resource/final-local-verification-actual.json"
+      ],
+      "exact_original_bytes": false
+    },
+    {
+      "path": "qa-a/individual-review.json",
+      "sha256": "0e0561e6e075b40294ef6d4a26d7664a3f3596e507a4de2768a007725ffddac8",
+      "bytes": 296475,
+      "origin_class": "current_session_evidence",
+      "source_inputs": [
+        "work/sarlab-images-20261203/qa-a/individual-review.json"
+      ],
+      "exact_original_bytes": false
+    },
+    {
+      "path": "qa-b/individual-review.json",
+      "sha256": "33beab3cc5d941bdb4e01d0e60e1a7ecbc043b2968421a6f7b15cc99829539d3",
+      "bytes": 247087,
+      "origin_class": "current_session_evidence",
+      "source_inputs": [
+        "work/sarlab-images-20261203/qa-b/individual-review.json"
+      ],
+      "exact_original_bytes": false
+    },
+    {
+      "path": "qa-c/individual-review.json",
+      "sha256": "4a068a3aa649a4c0b2e4958dbee6359a374c308be55bb29c690a36c87b42914a",
+      "bytes": 255579,
+      "origin_class": "current_session_evidence",
+      "source_inputs": [
+        "work/sarlab-images-20261203/qa-c/individual-review.json"
+      ],
+      "exact_original_bytes": false
+    },
+    {
+      "path": "source-recovery-decisions.json",
+      "sha256": "01ef4b2e7e72dae6d13d35630e37c7dede3d7fa8ae40ce05e642651e929ce8cc",
+      "bytes": 14322,
+      "origin_class": "current_session_evidence",
+      "source_inputs": [
+        "work/sarlab-images-20261203/source-recovery-c/research.json",
+        "work/sarlab-images-20261203/source-recovery-c/page-receipts.json"
+      ],
+      "exact_original_bytes": false
+    },
+    {
+      "path": "supplied/README.txt",
+      "sha256": "f4ead9d830c6e51508da986c82fedcd58b020d6bd0abbcd6dcdc732914bba9d4",
+      "bytes": 4283,
+      "origin_class": "external_supplied_claims_not_certified",
+      "source_inputs": [
+        "work/sarlab-images-20261203/archive/README.txt"
+      ],
+      "exact_original_bytes": true
+    },
+    {
+      "path": "supplied/RECONSTRUCTIONS.txt",
+      "sha256": "c0d56e8b3a59e51d47d63748c4e9b0429c1c50bf3e658b35946746fad62f1510",
+      "bytes": 8055,
+      "origin_class": "external_supplied_claims_not_certified",
+      "source_inputs": [
+        "work/sarlab-images-20261203/archive/RECONSTRUCTIONS.txt"
+      ],
+      "exact_original_bytes": true
+    },
+    {
+      "path": "supplied/mapping.json",
+      "sha256": "da464da47ae45245388a9766dff20d1496557979cc94238cff6fc8fa629a8d2d",
+      "bytes": 363760,
+      "origin_class": "external_supplied_claims_not_certified",
+      "source_inputs": [
+        "work/sarlab-images-20261203/archive/mapping.json"
+      ],
+      "exact_original_bytes": false
+    },
+    {
+      "path": "supplied/qa_report.json",
+      "sha256": "10046d12e86cb2d64413c845fcf3c7449bfb872a912d083993f763cd5793a8ce",
+      "bytes": 2509590,
+      "origin_class": "external_supplied_claims_not_certified",
+      "source_inputs": [
+        "work/sarlab-images-20261203/archive/qa_report.json"
+      ],
+      "exact_original_bytes": false
+    }
+  ],
+  "input_pins": [
+    {
+      "source": "work/sarlab-images-20261203/archive/README.txt",
+      "original_file_sha256": "f4ead9d830c6e51508da986c82fedcd58b020d6bd0abbcd6dcdc732914bba9d4"
+    },
+    {
+      "source": "work/sarlab-images-20261203/archive/RECONSTRUCTIONS.txt",
+      "original_file_sha256": "c0d56e8b3a59e51d47d63748c4e9b0429c1c50bf3e658b35946746fad62f1510"
+    },
+    {
+      "source": "work/sarlab-images-20261203/archive/mapping.json",
+      "original_file_sha256": "8f25cdd46b737141bece0950a3df0e45e65fe8cb82ba812a0cd2ced9cbb52481"
+    },
+    {
+      "source": "work/sarlab-images-20261203/archive/qa_report.json",
+      "original_file_sha256": "d6bc1648cf20f95b968fddf192e1709aa125af5aba2c713d112fb3f54f2bf456"
+    },
+    {
+      "source": "work/sarlab-images-20261203/evidence-draft/build_evidence.py",
+      "original_file_sha256": "570a1094bfa192ca29efb8c4498f2bc98180111e2fe293ad6014c891076c0776"
+    },
+    {
+      "source": "work/sarlab-images-20261203/final-local-verification-actual.json",
+      "original_file_sha256": "46458ddb2380006a6b3d681f3d736d20fdd9a7038cbeda2e29903cb7f88f4929"
+    },
+    {
+      "source": "work/sarlab-images-20261203/final-public-verification-actual.json",
+      "original_file_sha256": "25e584c4300292cc20921a1c5c9454b23cddd173ae5c3327321f7ef8f7c2975a"
+    },
+    {
+      "source": "work/sarlab-images-20261203/owner-ui-batch-01-actual.json",
+      "original_file_sha256": "bb1953442d60600192653dfe0eac53fbe04da12fc66790152626c719f4ba4281"
+    },
+    {
+      "source": "work/sarlab-images-20261203/owner-ui-batch-02-actual.json",
+      "original_file_sha256": "f10e2fd88c430aaba6b0619a1db11098ed933d650c6c97ca72bf97449de0e2ac"
+    },
+    {
+      "source": "work/sarlab-images-20261203/owner-ui-batch-03-actual.json",
+      "original_file_sha256": "ce0b529491a6443856db2bee165101684f5f3ff97eccd1248779c05e0483fb1f"
+    },
+    {
+      "source": "work/sarlab-images-20261203/owner-ui-batch-04-actual.json",
+      "original_file_sha256": "9ed8c2c65d792f6471804bb0038fbbc6adb9e0c1cdea732bca941039166207ac"
+    },
+    {
+      "source": "work/sarlab-images-20261203/owner-ui-batch-05-actual.json",
+      "original_file_sha256": "1c61c8a89d093e19547008d19b592c1738e6aa1309b8e4aacc240ec48f366a10"
+    },
+    {
+      "source": "work/sarlab-images-20261203/owner-ui-batch-06-actual.json",
+      "original_file_sha256": "910c5fcc680bd9970bc9efe7dcebf4f9240495b39d920b90c766c15dbd980130"
+    },
+    {
+      "source": "work/sarlab-images-20261203/owner-ui-batch-07-actual.json",
+      "original_file_sha256": "011870e0ded0ff4066e11278076a665db4c6c06d076284336f655c12aa0d697c"
+    },
+    {
+      "source": "work/sarlab-images-20261203/owner-ui-batch-08-actual.json",
+      "original_file_sha256": "5850c35620508cfcbd44820207ee4f9ecd79b76b65aba895d92dc12f874e2426"
+    },
+    {
+      "source": "work/sarlab-images-20261203/owner-ui-batch-09-actual.json",
+      "original_file_sha256": "59f6c03260abe853a54f45e6f9eb1bd313054ebadcb4ba21c15c437d27617ee2"
+    },
+    {
+      "source": "work/sarlab-images-20261203/owner-ui-batch-10-actual.json",
+      "original_file_sha256": "cd080d9e8fdd747f2a9c322764aba7147e6780660e8d747166fdec3ba1e9c489"
+    },
+    {
+      "source": "work/sarlab-images-20261203/owner-ui-batch-11-actual.json",
+      "original_file_sha256": "baf611a21e1ad60557b5723d1ac5f526973a2a895996115e1bfaadad841dadec"
+    },
+    {
+      "source": "work/sarlab-images-20261203/owner-ui-batch-12-actual.json",
+      "original_file_sha256": "da67abb7a8a3d1096859dba10cacdd5efaae9d168642d3937b79bed8a0d63144"
+    },
+    {
+      "source": "work/sarlab-images-20261203/owner-ui-batch-13-actual.json",
+      "original_file_sha256": "cac9fab457bb9198b4f485086daf3b5e1f06044d05b836cf4d05a799ca6e6d6d"
+    },
+    {
+      "source": "work/sarlab-images-20261203/owner-ui-batch-14-actual.json",
+      "original_file_sha256": "1348ab2dfdd73a7d79d554dfd9e366e99640f07361376e9917dda0b3fecc6c05"
+    },
+    {
+      "source": "work/sarlab-images-20261203/owner-ui-batch-15-actual.json",
+      "original_file_sha256": "a4c173af9f87a4d1bb305dcbc17568aa3754c67ef254f9d04e8eb24870966906"
+    },
+    {
+      "source": "work/sarlab-images-20261203/owner-ui-batch-16-actual.json",
+      "original_file_sha256": "71699ef9090d2413ba75eeb50c59941f137d5402ac938019a7de3654319f85c1"
+    },
+    {
+      "source": "work/sarlab-images-20261203/owner-ui-batch-17-actual.json",
+      "original_file_sha256": "e530d82711fa702bd135c29f66c8bf1ba9c47dabbe63d4c0b52986375f92c80a"
+    },
+    {
+      "source": "work/sarlab-images-20261203/production-mutation-ledger.json",
+      "original_file_sha256": "1f2c37b515e8a57d956004725ee655ef68e30b5e5cfcfbefe61147c51f50d9e2"
+    },
+    {
+      "source": "work/sarlab-images-20261203/publication-plan.json",
+      "original_file_sha256": "8b1e26cd37cc5996a4a6d23646490f8a12435f01905f9b4bffcad0e038070dc4"
+    },
+    {
+      "source": "work/sarlab-images-20261203/qa-a/individual-review.json",
+      "original_file_sha256": "9211fa9fec450cbd0950076d758e55f8a97cce3926e974304c2750b24a1458e4"
+    },
+    {
+      "source": "work/sarlab-images-20261203/qa-b/individual-review.json",
+      "original_file_sha256": "728029cad2a6ca6005e2fa240c514e33fd9ee5d2750b53507413e48a889a2559"
+    },
+    {
+      "source": "work/sarlab-images-20261203/qa-c/individual-review.json",
+      "original_file_sha256": "250fd97d4a052c78a721ac3ec512009a78b5363b8b4cc1347cef04a844a972d7"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-a/SL031-r1-QA.json",
+      "original_file_sha256": "2fa7e850c4a72c010db52609e216771f5cc5f6299d78a6a515d4558ba5bf3a71"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-a/SL031-r1-actual.json",
+      "original_file_sha256": "bab9ebc697147dbc9328ca54e2fabe8383a6f48c4b1a98ccf62d081c325251a2"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-a/SL031-r1-args.json",
+      "original_file_sha256": "8d606ac0296ede0c468c58b2506d0c7ea257e70ad89c832fde3192cdc2f9a83d"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-a/SL031-r1-precall.json",
+      "original_file_sha256": "fc234c765a1e1415de4a3aad33415119e099ad9829917ec7a2733132be0b71b6"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-a/SL031-r1-returned.json",
+      "original_file_sha256": "0993172a799df78279ec0ec54e0786f984aea8988906d1d2195dec350429fc36"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-a/SL040-r1-actual.json",
+      "original_file_sha256": "4aace9ab85c6b52e949768d5c25e7f2b94b20851ecd60453cd917f9128fe5d90"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-a/SL040-r1-args.json",
+      "original_file_sha256": "7eace57b8ec9f656b962924e10880a7b5652f7440bdd074dd34c68503496c9ff"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-a/SL040-r1-precall.json",
+      "original_file_sha256": "385bfc6086bc5adf363dbdbbf86672ed2f10bfb14aba6d591a97346d543dc930"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-a/SL040-r1-returned.json",
+      "original_file_sha256": "646c2c39ce0c86930f00cf5d49cf87ecb10753cd8dc13816454cb3d099053623"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-a/checkpoint-01-SL040.json",
+      "original_file_sha256": "a7b2278d260e4a4c9ca18640a8bfc49fdd4ba6efa5f8a16f09c14e47ad721992"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-a/repair-results.json",
+      "original_file_sha256": "acdce19b6355b600af566ac4c3375390d0f7dbb2ae4e5d7629e447663a281be3"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-a9/SL009-r1-QA.json",
+      "original_file_sha256": "0bb2767c4717c483d7d2298eb93c35df5ab7ef92febec2ded387315333cb6fce"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-a9/SL009-r1-actual.json",
+      "original_file_sha256": "cead29f5ca493562d5178155147fa8cf4ecb064feaff995a18ca0f28a801a4f9"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-a9/SL009-r1-args.json",
+      "original_file_sha256": "4ccc40c8a3dcee1f860460de77a6cd61324dc4e2b82afe59bfc70f67ee3ffb23"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-a9/SL009-r1-precall.json",
+      "original_file_sha256": "50b6c16d244ed643ce46f616b7ef3c04763ae6849ab6b0746a405feefaffcc40"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-a9/SL009-r1-returned.json",
+      "original_file_sha256": "11d517ad992c85858f18c544534e5b77d68ab4e054143fbae3277a8d5bd0ed2e"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-a9/repair-results.json",
+      "original_file_sha256": "9069fd386887feacda993313ec05e233ead07f4d02d820d33147f3b6d3bdb814"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-b/SL051-r1-args.json",
+      "original_file_sha256": "7577559eb76b939084781333521a69bd5fafa5fae698c84a4312bb4f4d354c19"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-b/SL051-r1-invocation.json",
+      "original_file_sha256": "e8d00a49542fd9f5d424ca1a0eca1f1a953fc79137dcf977f09177239418548c"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-b/SL051-r1-prompt.txt",
+      "original_file_sha256": "9b9cffef9df3babef84da9eba466e14a9d92f3c74f95e2917f01a8b5b04c4914"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-b/SL051-r1-receipt.json",
+      "original_file_sha256": "11b0730d478db2177aed8f4350a21649e254e028676a4df8783c9182e6226964"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-b/SL052-r1-args.json",
+      "original_file_sha256": "739da43adacb5c343a15f58a833fb9cbec4b39569358837d2a21354a2982b2fb"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-b/SL052-r1-invocation.json",
+      "original_file_sha256": "4e83f5881ab85d5dfabea3ad33cf63ddbf05d80fdb0e525d6daf4b5363fdc993"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-b/SL052-r1-prompt.txt",
+      "original_file_sha256": "f4a9d92efdf7d540792f79096bd2bd703a175b092e78aa67f82514458e79049f"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-b/SL052-r1-receipt.json",
+      "original_file_sha256": "d5af5a152f55252a6c725785a55ddb148a3b38b3c6cd5f42802cd7a33fad2731"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-b/SL057-r1-args.json",
+      "original_file_sha256": "8282c023a176f5453e3d757679e9ccebbfdb59900f1d9e2372485f9208a4fd99"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-b/SL057-r1-invocation.json",
+      "original_file_sha256": "d498b675f3928a74e24e911e3e781be59367e273f7889b1d815abce34d37c5d9"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-b/SL057-r1-prompt.txt",
+      "original_file_sha256": "b6948e7a3a4e7ca21cc90164d1613cec4934a17d044a488443001e16c7844350"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-b/SL057-r1-receipt.json",
+      "original_file_sha256": "d8215d3ceb30dd53e421e66bb6b2dbb4c71109e7476df3ec16ac02004fc0a924"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-b/SL058-r1-args.json",
+      "original_file_sha256": "3d187f50fa1bf81c795795991325d33bd15d3340384b7276b5fe78ecb1bcb2df"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-b/SL058-r1-invocation.json",
+      "original_file_sha256": "ca25c818df5fa00fa79b1c91ce1f5d18d6aabb2ee4a20025db9f214fd673bf5f"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-b/SL058-r1-prompt.txt",
+      "original_file_sha256": "93bd601d89a486b6e34d008741acd337bd60da98882bcc436c128ffd8fb889fc"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-b/SL058-r1-receipt.json",
+      "original_file_sha256": "54cc2ad57645cc2e888504e1915aae1d58432c563b873f603ea64195a00ad859"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-b/repair-results.json",
+      "original_file_sha256": "5114df89f6adc6441a52bc7ede19ea544225534095a94bef00f9199afd7c8c26"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-c/SL106-r1-FULL-QA.json",
+      "original_file_sha256": "516ad16c489f07d109fab8e66889f1fcbdc6745d9c8439b0e632a45380a64633"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-c/SL106-r1-actual.json",
+      "original_file_sha256": "d482a42d6333b0204796fbedd5934b131b1fb78f44c03a1e637ab887a449629c"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-c/SL106-r1-arguments.json",
+      "original_file_sha256": "a9a86f8ffefd2e3e2ba1d0803c7c431f9376d7d0e9c55b081116e904842d360e"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-c/SL106-r1-pre-call.json",
+      "original_file_sha256": "76af45d7bc1ef4bcfccdbf05cab9e87ed20825e7b33fb6f87625e9a073bf7db6"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-c/SL106-r1-prompt.txt",
+      "original_file_sha256": "b878028343cd141aa219ea55f16928e19542cf0b30d60bc345b5a3b49156713c"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-c/SL106-r1-tool-output.json",
+      "original_file_sha256": "d1b1ae0a2effa2a2a147302a8eb6bb8f093f58d2909d036419e1061497afd4e8"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-c/SL107-r1-FULL-QA.json",
+      "original_file_sha256": "93acf168db11915a80ec4d2a562230696a8e0f57668062f2e3d28698754d22f7"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-c/SL107-r1-actual.json",
+      "original_file_sha256": "1a650c356a9d845669651d8a81cf77c0906b4c7205214e65b85ca7cd0a882561"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-c/SL107-r1-arguments.json",
+      "original_file_sha256": "5abda9460b0dd3d350865d62355cea5b332f2feea06efb9a71a5e7f19f2c099e"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-c/SL107-r1-pre-call.json",
+      "original_file_sha256": "6546f4a950415e3f4504f0a0b72231b38475543bc3a3336695a8e98e2daed869"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-c/SL107-r1-prompt.txt",
+      "original_file_sha256": "8add2298897123525ab09c3edae78ca019db1416b7a2df0b1acdb751479561c0"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-c/SL107-r1-tool-output.json",
+      "original_file_sha256": "2850f829bd8f9ea9b136e164040979a70f20879829a9d1f27f47de899f255448"
+    },
+    {
+      "source": "work/sarlab-images-20261203/repairs-c/repair-results.json",
+      "original_file_sha256": "2379f687f01957c25219c3f1aff4ff95174d03c3533120cf1418775d6f4cf358"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL001-v2.json",
+      "original_file_sha256": "2ea42a967e8d6ced0fd05f192828a039206aadbf9c2815d2c216bd2ceddc8c0b"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL002.json",
+      "original_file_sha256": "0532cb978821809fe997cfe3f5c9acb0fe7e556d9daf7399acb9426c29afa6bb"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL003.json",
+      "original_file_sha256": "875c567041632956907aa4ea9612c62b71f622110bc79159f84e4954eec0d10d"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL004.json",
+      "original_file_sha256": "8b00d511ba03cd8b2c3e3cb01c5d61bb29775e6e5acf17a8ed9c57a40f75205f"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL005.json",
+      "original_file_sha256": "da5610881abe695732169059b1534b9f3e02c7d80c3864ab95c69311ef3372ac"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL006.json",
+      "original_file_sha256": "e69d3b3ee47878e696679cd22a61cd7a7ef15c56434a1fae385bc35b15fde642"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL007.json",
+      "original_file_sha256": "8543d7ee5adce0a03d32acab9fa37b8015b8e835abfb881b7c61bdf2decf24da"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL008.json",
+      "original_file_sha256": "7602e15f95c98d01c0743f863655b2f4d65ce3bb29a2212a17b4ffdf24179e03"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL009.json",
+      "original_file_sha256": "e7d40afd6cd05b0ca6146a110ae50875141cf114d2059f8e6419d2f47ad3e8a0"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL010.json",
+      "original_file_sha256": "f397c8bef66288d5649ae73bc5419dc30db3bd4169f8966096e0cae5b716debe"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL011.json",
+      "original_file_sha256": "9e5d4a40f7ee587eb588616c5592b1822330b44c199692e4bda9b854a655a662"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL012.json",
+      "original_file_sha256": "11d00191bb167817336b2cd70cbcdcc9873f5a583969e9ac3979a2b0e6bc48f7"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL013.json",
+      "original_file_sha256": "25cc79cdee80158ab21d368f335b71f8a2ad903229d795aa33edeba3c83a33bc"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL014.json",
+      "original_file_sha256": "6bf75cb5c22085a1ece1db0bb5a5ce922b298431f1ec23db3fb5222b68223c28"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL015.json",
+      "original_file_sha256": "b03b63d6d1ec5b13d61f3cb88c12ff90bd74efa6232204365abba61fd725432c"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL016.json",
+      "original_file_sha256": "1b8526cf140aa67cb184665d910f01d55ce3165474913d42f8ff60eaf8abe28f"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL017.json",
+      "original_file_sha256": "921fd53409c4e34d75beb95518823c3ea4c5cb947d15940491c146627288684b"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL018.json",
+      "original_file_sha256": "525f5faf65d63eb044f935e04e27cfb47aca0be9820e3225aadc1c6748504c93"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL019.json",
+      "original_file_sha256": "36d1880f2a70e26d4d0c9608ef7ff71379ee70d2c695f5a24145ceb7557dc3b2"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL020.json",
+      "original_file_sha256": "ee2ac9ab69377d7d3664d18670bf13a6fc0f3830138640c453a79a8594edf7ef"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL021.json",
+      "original_file_sha256": "6a5a738df498ad1350c8a546721b4439ee9013ce78b666c185ef2b2292bcb6bc"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL022.json",
+      "original_file_sha256": "caff5ec200f23e60f0a6231cad7900fc37cf3d5ac66081e6f88418d1db6ff447"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL023.json",
+      "original_file_sha256": "d71b91d07e5814ae3bf6063667b6576e8aeabcd1772c3d54e4d96da1c8356e30"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL024.json",
+      "original_file_sha256": "d97b7641a262e86df1651af9d07a9f900c266004fe68fa5becdc46d91219e555"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL025.json",
+      "original_file_sha256": "1ab6b1b1846fe95fb21fd8114b2da7fd04c501b49cf0fbd028f7546cd6ffa809"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL029.json",
+      "original_file_sha256": "2593084dd84e0343eb4ac8b0489cf8f6a2203d9806ef36be341b360a50b32afe"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL030.json",
+      "original_file_sha256": "41a225761ae4ba9cfc348da11245b5d613c1e82e5321075f02b9413158cf6303"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL031.json",
+      "original_file_sha256": "63e8877975ef400e17d190f6069a5e7ddd5f10e6e18458da1900447c462c261c"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL032.json",
+      "original_file_sha256": "4d70524f68f7aa7701ef037d4b08b1b0e035fb712af1d69aee1c0ab548d20481"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL033.json",
+      "original_file_sha256": "aa5cdb8ab7105c8988e676795c1763d19a5982bf9009b1013a76f9e00480863e"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL034.json",
+      "original_file_sha256": "6ca501e2ec39bee45bc0f7608a4e8ce4f7e3fbad0614f93c1255528f66f6010d"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL035.json",
+      "original_file_sha256": "679a9a098dd9223f837fa4351d7b98fbd01623df23133f2c154f93cd5e9fa345"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL036.json",
+      "original_file_sha256": "b75de4ad76bb67206444c68e7648fc0bf816683d2912874af01c2aa0e7a56997"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL037.json",
+      "original_file_sha256": "dda8664285a8183e9a06f2fb0ec0eb05d2a4e776064f84bb27fa64e0e6faa983"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL038.json",
+      "original_file_sha256": "c369fb6ae63961e6ff1cf1b04c886d7c358766d6dda39382ad192f771da0327a"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL039.json",
+      "original_file_sha256": "8e7ee55c632571b00bdbd66a06acccf3c53c696482e7744740da57a2fa419878"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL040.json",
+      "original_file_sha256": "81b1b4b844bedecaa68de39eda39740568572b2fbdd82de222b7738eed8f40b8"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL041.json",
+      "original_file_sha256": "dd69cc53830efc2ceda66e6c14ea8f489c6831cf45e86031a3392bfc9ae3be70"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL042.json",
+      "original_file_sha256": "6d4fae559cacf25d1afdb242e3b905bcaedc40ec67c3c34a1fa5f4f1dd7e13c1"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL043.json",
+      "original_file_sha256": "9601df193732f998c6041ec8dd29f2b4a11e37d8876a6a2fdd8759821b92e9b9"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL044.json",
+      "original_file_sha256": "1ac822cc63623560298ee8e48d7f80088b6171c7f402520e2fb4d665f0477df4"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL045.json",
+      "original_file_sha256": "4ad2f124ea091d13908f7b2d8e345e2f8fd4c3c76e0117e693a433b84b9360ac"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL050.json",
+      "original_file_sha256": "048b227e8e197fc66dd36abecb81dc3be44bf8b3f2dd1b71851ffbda3527a813"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL051.json",
+      "original_file_sha256": "6125276e79f7184b3e566d37b0e46e5897230eccd4fd65c908f986391b4f861a"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL052.json",
+      "original_file_sha256": "70291d47a4ba09485ee7742d5efed47c3ffac8d54500d87561b4218290067c29"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL053.json",
+      "original_file_sha256": "235dcbd337ce2a86ac07bcfbe6c9c7a7aca917bf9f2377029dcef8b1f1b2fa57"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL054.json",
+      "original_file_sha256": "43f01a844bc58dddd3f50439de1c0fd2d5fb75a632a6750e616b97d0c804c0b4"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL055.json",
+      "original_file_sha256": "30c6cf34c1c5cd9839df72473b3f0be89f4e6d0001d88bd7c1c4cd0ebfdfcb5d"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL056.json",
+      "original_file_sha256": "91f662a81343a44ab0613c5d8c191c89ddae7fd28d1c9af206782c1bc625da61"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL057.json",
+      "original_file_sha256": "58766f78f68c2a7da3b59a78df7253aa2e09dd49ad3ed13ef746f136d73c9828"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL058.json",
+      "original_file_sha256": "45be908ebed03a10859e8792032cf31d48a151e7fee3da33279cfe090f9d81fb"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL059.json",
+      "original_file_sha256": "3f2e6feba3531f7a9f715c9e9055ac567e3bc2d1112a75ea45af0252efc52280"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL060.json",
+      "original_file_sha256": "448f147a24518719dd013f39df8b322fdb7ca7c4a52505834a3c3dd6376debe4"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL061.json",
+      "original_file_sha256": "e34e406886f0535cba53e68dae1bb4bb3dcb01a1e23048fde4be704560480e52"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL062.json",
+      "original_file_sha256": "59011c953f2ee81a4d3444a691324c878e1fa435fdaeacc3991033ee7762b40a"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL063.json",
+      "original_file_sha256": "03ca54c01638c788b1470eddb962141214e3fe6030affebfee24b456b5e98eff"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL064.json",
+      "original_file_sha256": "341b3e172a98064083e8950110192e3853ac558fc69e2704f5d132e1a1804773"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL065.json",
+      "original_file_sha256": "3f12d9c66b7ea2bd8098b24b1f7342965d9f35aa34be2545bc9aa6883f40ee49"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL066.json",
+      "original_file_sha256": "b66aeafa197dc8767f74aee12fc9cda376faeb8071b7e2902b447a3195075328"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL067.json",
+      "original_file_sha256": "f26409b490db43609ffc2fc8b13a21540faa0be9e5731a3e80faafdec83b4629"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL068.json",
+      "original_file_sha256": "c11adbe7d17d0fbe8067c664a8ca56adee1338829eb413e3971dd2567f9b4a42"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL069.json",
+      "original_file_sha256": "d2fff02412b5e2188ca79d875e40cc69c542f401cdec318c6108df47ddd9b6a9"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL070.json",
+      "original_file_sha256": "41158f296537db36af7d022be4f40268e03c3e5583390ee05e3cece35211951a"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL071.json",
+      "original_file_sha256": "4e78caefa86009d510eec432e0338e71eda51c0e7661e36e5b4a578b0824100e"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL072.json",
+      "original_file_sha256": "da41b666c4bebc843fc638a212621ccdbb84cd047b3093f3bf80b25753755703"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL073.json",
+      "original_file_sha256": "c73d2bc76619f9e0c1f5dd5637f3b6762d49cc90664f7d852296734eb4194e43"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL074.json",
+      "original_file_sha256": "272014397a890bd4dc8e66be9623e057e0742d4edc4760e1144b82b8b48291c7"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL075.json",
+      "original_file_sha256": "01a8ee7db32c1f87f74f75f4605398b3d0c049d276eb7a1d94585f979ec25b5e"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL076.json",
+      "original_file_sha256": "1ca2894ee0d92651a3a19ce5da9e4c718072e9d784bc6eb59c73aa1755c02a23"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL077.json",
+      "original_file_sha256": "1a5e44a779c0bd2080bdec0ca7174fbfd8a1204008bec13919fc80e16c131e05"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL078.json",
+      "original_file_sha256": "c8a773c6fab9d16bc5c780faa198c40db2ecf222b76cfbd72bfb1bf0821cc2fb"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL079.json",
+      "original_file_sha256": "3577c8a4edf1d064ed134f3a252ce0f3e344da7e0fd0e88c4f0d32b0f7463799"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL080.json",
+      "original_file_sha256": "3b823623671c3370ff593e24434f20d82e21336421043273b51ce5e93fbef17a"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL081.json",
+      "original_file_sha256": "d363a67fa4981f52c4b168ff7464288b19524a082cb0e28ae53d073ff593d87b"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL082.json",
+      "original_file_sha256": "08f6d732a87dc9d37a0e6c820f94cc593210fdd0080911e45477cb28b64c7907"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL083.json",
+      "original_file_sha256": "4410bd3938aa9706edf56ec535abf7db4f20d1d9990be69e1fead971f2513abf"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL084.json",
+      "original_file_sha256": "ab06774e4a62c2e60cf54ac7c0a5955ffec15411029bc8ad931a500e1de067dc"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL085.json",
+      "original_file_sha256": "8cbe172629e3ba9e44dfbc1c01ea0d488585f3369a0aa7054580f5ccc012c5d2"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL086.json",
+      "original_file_sha256": "77c9615f68dc5c87fda7de6cbe24e8f8c4c3d0a0cb1411615b10a3b4e926389c"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL087.json",
+      "original_file_sha256": "ce004a542b3a84d8abe6de78bedcd8bed736ddff107ddfc95826dbc1a935e857"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL088.json",
+      "original_file_sha256": "a4ee871afccc453534be1b27ee6463d072751f508cbf4999f9f0f0c1b73ef5eb"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL089.json",
+      "original_file_sha256": "13572f96fa81c11027056a0af8b5a30a9a049e47b955d383cc07d63bfe755fb2"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL090.json",
+      "original_file_sha256": "e6c00ea4b5adcbc5899ad31143126b85776460b23c65921016d905b00c95685c"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL091.json",
+      "original_file_sha256": "742058934d7fc5b6169bb16608e4711b4aeb41e68ee38c94fc857167788badad"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL092.json",
+      "original_file_sha256": "bc1aa8631a35b90bab5cba57d475819d188e3354780437f2d71b8816274429af"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL093.json",
+      "original_file_sha256": "53f0bb877c63e1b36d8ef4d3c8816ac65a9df5c4aa5d6b5e09f84e9728aa1866"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL094.json",
+      "original_file_sha256": "82cf691e0150d9dfb62bdeb96998ed2c3bd1732116cb6d689da24c24c9cfa3c0"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL095.json",
+      "original_file_sha256": "f7a3aa8dd485dd91dbfa90f8a382326a62a91d937cb3291a6a7a80245d24ad20"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL096.json",
+      "original_file_sha256": "c2ba5f38ed1985c69fc896709bc3706360913b0e362df68592da3634ec0bed87"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL097.json",
+      "original_file_sha256": "443ccb3f2911d43184eaf034d42f6a7ad041f5121b42152b0ddcc6518ab7bd5c"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL098.json",
+      "original_file_sha256": "4067d6de5d8663a7a1ad000aef13a37aa844c58dba7b82408b86402e45104e3e"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL099.json",
+      "original_file_sha256": "48b9bfc1ed219c1d3d9b3c342a6537a2ba0bcafc2fd6df85ff2164281d0ce036"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL100.json",
+      "original_file_sha256": "51506cb9f12353591f66426b9fb5cdb9967711222b9467bf01aae4a242ac0f4b"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL101.json",
+      "original_file_sha256": "a432140869f9d58c62ca8686ebd3ae24aff64bd3009930dcccfe6f63a63225d0"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL102.json",
+      "original_file_sha256": "3ea04d0558db0fab51f803dc4e2db1fdc1eeb912c34a5f0f97a023ecfab848b6"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL103.json",
+      "original_file_sha256": "175a42605a03986ce2522ee4db2d0a2cb3511590e480f6c4790ec23574be011f"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL104.json",
+      "original_file_sha256": "c2b043d56d9318eb3a8bfd1dcd1fe7ef04e0d9f93af5a201e063bae24d8a3c14"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL105.json",
+      "original_file_sha256": "57a68961a99dc1f6406ed5576372bb4bfc70494f054e62352617ff8daa973d2f"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL106.json",
+      "original_file_sha256": "dda0eebcee2fe409757f034839f7f0a350826e3f52a53cecdd30ba24313dec8d"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL107.json",
+      "original_file_sha256": "53bfe84192eb1859bc455b49ab880bac89602e785976a2e66032b3df159e311d"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL108.json",
+      "original_file_sha256": "2038d96e537dcf242495d2715fc8e0f74beb0c9ceb66371f968b7e5a5e823b86"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL109.json",
+      "original_file_sha256": "c14973818d7fa0ddf169bcd408f13ad7ee041be8cd91817dad294f773b0569ee"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL110.json",
+      "original_file_sha256": "b98f5c7043435bc9e519d0ae3ddc791805add3c4d35a6f1e3ce04986602a7b8f"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL111.json",
+      "original_file_sha256": "364cf60f959f6ef5047567bc4824c1e67c14c2ca2a9c6900cd33b74cad04dd76"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL112.json",
+      "original_file_sha256": "0592d0dae7460b0bb5cd6eb56712905d20aef8c2fd00002aa33ec8e953edd8b1"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL113.json",
+      "original_file_sha256": "c143899a5973066a36d7ebf1725fcc63a2f404f8325bdbba17dc66e20a6d071c"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL114.json",
+      "original_file_sha256": "f22638c8131aff44617159ad78613b0dda7d05c1ea3269f2b4fdcf49bf41fceb"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL115.json",
+      "original_file_sha256": "c8b7893ed38a776ab19af2ae4c94913bcb72dcfa6bf6e33e076b70a8061f356e"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL116.json",
+      "original_file_sha256": "3c47a646cd893c881e6514495ac92270de19254429d91d8455fd7bfb695b6316"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL117.json",
+      "original_file_sha256": "2547cedf2d5a2dd1600330c215c9b14f75e8b483d55fbac6d6ecf92b9b94e9d1"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL118.json",
+      "original_file_sha256": "1b496dd89206f7d1e65842d76cda69dfc6ea776515e8ac8eca83044f2d78a3d9"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL119.json",
+      "original_file_sha256": "fc87f5574baf247a847e6581700b10f113f57bfc5db23104d438a98768a5d8c5"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL120.json",
+      "original_file_sha256": "d81c5be33e24b8dfaea7468b623229be3b092b1221fa227d035bad0c101e4984"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL121.json",
+      "original_file_sha256": "cb070fe8b7bc89a4e001b684d521a685cfcd6f527753e0f299573c2f9c652f10"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL122.json",
+      "original_file_sha256": "baa3e7be782ba94b294c48444b1a27804858e960e16fad31a1839234c51cb542"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL123.json",
+      "original_file_sha256": "7864ea885f5b9dc521834c75e0aa39f5e51e3bb46af970bc568c9cda1b22eff7"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL124.json",
+      "original_file_sha256": "7bb88cc27736d2196cd13c7b039a47f10e6f447c298d968c2da67fa69a181268"
+    },
+    {
+      "source": "work/sarlab-images-20261203/root-adoptions/SL125.json",
+      "original_file_sha256": "a06bbb687751661b463ab4e18b81a784be766d6df498135f26f86d8b9ef58376"
+    },
+    {
+      "source": "work/sarlab-images-20261203/source-recovery-c/page-receipts.json",
+      "original_file_sha256": "97a8988c4cfa966db1bbba7148ea90ef7b690f4f210bd9b67c4f6c14426e478f"
+    },
+    {
+      "source": "work/sarlab-images-20261203/source-recovery-c/research.json",
+      "original_file_sha256": "ca11aab78daa749d3544d094fe49bb3305b086050dfe401997864d9a821138ec"
+    }
+  ],
+  "privacy_transform_events": [
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/51-bortovoy-ispolnenie-senokos--12523.JPG",
+      "removed_component_sha256": "a208f67d3ebec7583998e016dc2e9af156ce7b0d5460ad546b96fc1c7d07a16f",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51-bortovoy-ispolnenie-senokos--12523-2.JPG",
+      "removed_component_sha256": "a208f67d3ebec7583998e016dc2e9af156ce7b0d5460ad546b96fc1c7d07a16f",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51-bortovoy-ispolnenie-senokos--12523-3.JPG",
+      "removed_component_sha256": "a208f67d3ebec7583998e016dc2e9af156ce7b0d5460ad546b96fc1c7d07a16f",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877-2.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877-3.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-povyshennoy-prohodimosti-tent-grazhdanskiy-7650.jpg",
+      "removed_component_sha256": "3f8cf04fd5a50b5ba6647b2dacc54f4e7ce1b0598bc6841e529123c446712cda",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-povyshennoy-prohodimosti-tent-grazhdanskiy-7650.jpg",
+      "removed_component_sha256": "3f8cf04fd5a50b5ba6647b2dacc54f4e7ce1b0598bc6841e529123c446712cda",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-povyshennoy-prohodimosti-tent-grazhdanskiy-7650-2.jpg",
+      "removed_component_sha256": "3f8cf04fd5a50b5ba6647b2dacc54f4e7ce1b0598bc6841e529123c446712cda",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884-2.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884-3.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884-2.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/paz-653-51a-sanitarnyy-limitirovannaya-seriya-100-ekz-15895.jpg",
+      "removed_component_sha256": "7bf467373ef75243776f53d26bb10ea7a3d9ddc0ecc6728226f3f2213504e9d8",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/paz-653-51a-sanitarnyy-limitirovannaya-seriya-100-ekz-15895-2.jpg",
+      "removed_component_sha256": "7bf467373ef75243776f53d26bb10ea7a3d9ddc0ecc6728226f3f2213504e9d8",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/uaz-450-obsluzhivanie-aeroport-11049.jpg",
+      "removed_component_sha256": "c58f4c107bb221b2cc18239b49e0f90ae8b13bae58cebaaf47681f56bbfc1002",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/uaz-450-obsluzhivanie-aeroport-11049-2.jpg",
+      "removed_component_sha256": "c58f4c107bb221b2cc18239b49e0f90ae8b13bae58cebaaf47681f56bbfc1002",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/uaz-451-celnometallicheskiy-furgon-avtoholodilnik--1421.jpg",
+      "removed_component_sha256": "057da77e1c074be6c6e7e2de0bf8a3479a40fe7447afdd96938d8b040fc9bf03",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/uaz-451-celnometallicheskiy-furgon-avtoholodilnik--1421-2.jpg",
+      "removed_component_sha256": "057da77e1c074be6c6e7e2de0bf8a3479a40fe7447afdd96938d8b040fc9bf03",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/kurganskiy-avtobus-651-kurortnyy-avtobus-s-podnyatym-tentom-9725.jpg",
+      "removed_component_sha256": "771609e34b9873b892be3d6dbfed8dc36138a9c12d1b092fed8f3816af7344b4",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/kurganskiy-avtobus-651-kurortnyy-avtobus-s-podnyatym-tentom-9725-2.jpg",
+      "removed_component_sha256": "771609e34b9873b892be3d6dbfed8dc36138a9c12d1b092fed8f3816af7344b4",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/kurganskiy-avtobus-651-kurortnyy-avtobus-s-podnyatym-tentom-9725-3.jpg",
+      "removed_component_sha256": "771609e34b9873b892be3d6dbfed8dc36138a9c12d1b092fed8f3816af7344b4",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/51-bortovoy-ispolnenie-senokos--12523.JPG",
+      "removed_component_sha256": "a208f67d3ebec7583998e016dc2e9af156ce7b0d5460ad546b96fc1c7d07a16f",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51-bortovoy-ispolnenie-senokos--12523-2.JPG",
+      "removed_component_sha256": "a208f67d3ebec7583998e016dc2e9af156ce7b0d5460ad546b96fc1c7d07a16f",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51-bortovoy-ispolnenie-senokos--12523-3.JPG",
+      "removed_component_sha256": "a208f67d3ebec7583998e016dc2e9af156ce7b0d5460ad546b96fc1c7d07a16f",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877-2.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877-3.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-povyshennoy-prohodimosti-tent-grazhdanskiy-7650.jpg",
+      "removed_component_sha256": "3f8cf04fd5a50b5ba6647b2dacc54f4e7ce1b0598bc6841e529123c446712cda",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-povyshennoy-prohodimosti-tent-grazhdanskiy-7650.jpg",
+      "removed_component_sha256": "3f8cf04fd5a50b5ba6647b2dacc54f4e7ce1b0598bc6841e529123c446712cda",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-povyshennoy-prohodimosti-tent-grazhdanskiy-7650-2.jpg",
+      "removed_component_sha256": "3f8cf04fd5a50b5ba6647b2dacc54f4e7ce1b0598bc6841e529123c446712cda",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884-2.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884-3.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884-2.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/paz-653-51a-sanitarnyy-limitirovannaya-seriya-100-ekz-15895.jpg",
+      "removed_component_sha256": "7bf467373ef75243776f53d26bb10ea7a3d9ddc0ecc6728226f3f2213504e9d8",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/paz-653-51a-sanitarnyy-limitirovannaya-seriya-100-ekz-15895-2.jpg",
+      "removed_component_sha256": "7bf467373ef75243776f53d26bb10ea7a3d9ddc0ecc6728226f3f2213504e9d8",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/uaz-450-obsluzhivanie-aeroport-11049.jpg",
+      "removed_component_sha256": "c58f4c107bb221b2cc18239b49e0f90ae8b13bae58cebaaf47681f56bbfc1002",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/uaz-450-obsluzhivanie-aeroport-11049-2.jpg",
+      "removed_component_sha256": "c58f4c107bb221b2cc18239b49e0f90ae8b13bae58cebaaf47681f56bbfc1002",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/uaz-451-celnometallicheskiy-furgon-avtoholodilnik--1421.jpg",
+      "removed_component_sha256": "057da77e1c074be6c6e7e2de0bf8a3479a40fe7447afdd96938d8b040fc9bf03",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/uaz-451-celnometallicheskiy-furgon-avtoholodilnik--1421-2.jpg",
+      "removed_component_sha256": "057da77e1c074be6c6e7e2de0bf8a3479a40fe7447afdd96938d8b040fc9bf03",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/kurganskiy-avtobus-651-kurortnyy-avtobus-s-podnyatym-tentom-9725.jpg",
+      "removed_component_sha256": "771609e34b9873b892be3d6dbfed8dc36138a9c12d1b092fed8f3816af7344b4",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/kurganskiy-avtobus-651-kurortnyy-avtobus-s-podnyatym-tentom-9725-2.jpg",
+      "removed_component_sha256": "771609e34b9873b892be3d6dbfed8dc36138a9c12d1b092fed8f3816af7344b4",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/kurganskiy-avtobus-651-kurortnyy-avtobus-s-podnyatym-tentom-9725-3.jpg",
+      "removed_component_sha256": "771609e34b9873b892be3d6dbfed8dc36138a9c12d1b092fed8f3816af7344b4",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/51-bortovoy-ispolnenie-senokos--12523.JPG",
+      "removed_component_sha256": "a208f67d3ebec7583998e016dc2e9af156ce7b0d5460ad546b96fc1c7d07a16f",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/51-bortovoy-ispolnenie-senokos--12523.JPG",
+      "removed_component_sha256": "a208f67d3ebec7583998e016dc2e9af156ce7b0d5460ad546b96fc1c7d07a16f",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/51-bortovoy-ispolnenie-senokos--12523.JPG",
+      "removed_component_sha256": "a208f67d3ebec7583998e016dc2e9af156ce7b0d5460ad546b96fc1c7d07a16f",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/51-bortovoy-ispolnenie-senokos--12523.JPG",
+      "removed_component_sha256": "a208f67d3ebec7583998e016dc2e9af156ce7b0d5460ad546b96fc1c7d07a16f",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51-bortovoy-ispolnenie-senokos--12523-2.JPG",
+      "removed_component_sha256": "a208f67d3ebec7583998e016dc2e9af156ce7b0d5460ad546b96fc1c7d07a16f",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51-bortovoy-ispolnenie-senokos--12523-2.JPG",
+      "removed_component_sha256": "a208f67d3ebec7583998e016dc2e9af156ce7b0d5460ad546b96fc1c7d07a16f",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51-bortovoy-ispolnenie-senokos--12523-2.JPG",
+      "removed_component_sha256": "a208f67d3ebec7583998e016dc2e9af156ce7b0d5460ad546b96fc1c7d07a16f",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51-bortovoy-ispolnenie-senokos--12523-2.JPG",
+      "removed_component_sha256": "a208f67d3ebec7583998e016dc2e9af156ce7b0d5460ad546b96fc1c7d07a16f",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51-bortovoy-ispolnenie-senokos--12523-3.JPG",
+      "removed_component_sha256": "a208f67d3ebec7583998e016dc2e9af156ce7b0d5460ad546b96fc1c7d07a16f",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51-bortovoy-ispolnenie-senokos--12523-3.JPG",
+      "removed_component_sha256": "a208f67d3ebec7583998e016dc2e9af156ce7b0d5460ad546b96fc1c7d07a16f",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51-bortovoy-ispolnenie-senokos--12523-3.JPG",
+      "removed_component_sha256": "a208f67d3ebec7583998e016dc2e9af156ce7b0d5460ad546b96fc1c7d07a16f",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51-bortovoy-ispolnenie-senokos--12523-3.JPG",
+      "removed_component_sha256": "a208f67d3ebec7583998e016dc2e9af156ce7b0d5460ad546b96fc1c7d07a16f",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877-2.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877-2.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877-2.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877-2.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877-3.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877-3.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877-3.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877-3.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-povyshennoy-prohodimosti-tent-grazhdanskiy-7650.jpg",
+      "removed_component_sha256": "3f8cf04fd5a50b5ba6647b2dacc54f4e7ce1b0598bc6841e529123c446712cda",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-povyshennoy-prohodimosti-tent-grazhdanskiy-7650.jpg",
+      "removed_component_sha256": "3f8cf04fd5a50b5ba6647b2dacc54f4e7ce1b0598bc6841e529123c446712cda",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-povyshennoy-prohodimosti-tent-grazhdanskiy-7650.jpg",
+      "removed_component_sha256": "3f8cf04fd5a50b5ba6647b2dacc54f4e7ce1b0598bc6841e529123c446712cda",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-povyshennoy-prohodimosti-tent-grazhdanskiy-7650.jpg",
+      "removed_component_sha256": "3f8cf04fd5a50b5ba6647b2dacc54f4e7ce1b0598bc6841e529123c446712cda",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-povyshennoy-prohodimosti-tent-grazhdanskiy-7650.jpg",
+      "removed_component_sha256": "3f8cf04fd5a50b5ba6647b2dacc54f4e7ce1b0598bc6841e529123c446712cda",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-povyshennoy-prohodimosti-tent-grazhdanskiy-7650.jpg",
+      "removed_component_sha256": "3f8cf04fd5a50b5ba6647b2dacc54f4e7ce1b0598bc6841e529123c446712cda",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-povyshennoy-prohodimosti-tent-grazhdanskiy-7650.jpg",
+      "removed_component_sha256": "3f8cf04fd5a50b5ba6647b2dacc54f4e7ce1b0598bc6841e529123c446712cda",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-povyshennoy-prohodimosti-tent-grazhdanskiy-7650.jpg",
+      "removed_component_sha256": "3f8cf04fd5a50b5ba6647b2dacc54f4e7ce1b0598bc6841e529123c446712cda",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-povyshennoy-prohodimosti-tent-grazhdanskiy-7650-2.jpg",
+      "removed_component_sha256": "3f8cf04fd5a50b5ba6647b2dacc54f4e7ce1b0598bc6841e529123c446712cda",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-povyshennoy-prohodimosti-tent-grazhdanskiy-7650-2.jpg",
+      "removed_component_sha256": "3f8cf04fd5a50b5ba6647b2dacc54f4e7ce1b0598bc6841e529123c446712cda",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-povyshennoy-prohodimosti-tent-grazhdanskiy-7650-2.jpg",
+      "removed_component_sha256": "3f8cf04fd5a50b5ba6647b2dacc54f4e7ce1b0598bc6841e529123c446712cda",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-povyshennoy-prohodimosti-tent-grazhdanskiy-7650-2.jpg",
+      "removed_component_sha256": "3f8cf04fd5a50b5ba6647b2dacc54f4e7ce1b0598bc6841e529123c446712cda",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884-2.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884-2.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884-2.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884-2.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884-3.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884-3.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884-3.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884-3.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884-2.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884-2.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884-2.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/63-bortovoy-s-tentom-grazhdanskiy-so-sledami-ekspluatacii-15884-2.jpg",
+      "removed_component_sha256": "6b0155656d52f50b13c36f1625ebeb31fc1c25d40dab23dc6a335f334b0ca503",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://model-car.ru/catalog/builders/sarlab/",
+      "removed_component_sha256": "df99f2f2382f4963d14ce0a7a0f1902a35779ebe85c84dde68ff71d4e8c49983",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/paz-653-51a-sanitarnyy-limitirovannaya-seriya-100-ekz-15895.jpg",
+      "removed_component_sha256": "7bf467373ef75243776f53d26bb10ea7a3d9ddc0ecc6728226f3f2213504e9d8",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/paz-653-51a-sanitarnyy-limitirovannaya-seriya-100-ekz-15895.jpg",
+      "removed_component_sha256": "7bf467373ef75243776f53d26bb10ea7a3d9ddc0ecc6728226f3f2213504e9d8",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/paz-653-51a-sanitarnyy-limitirovannaya-seriya-100-ekz-15895-2.jpg",
+      "removed_component_sha256": "7bf467373ef75243776f53d26bb10ea7a3d9ddc0ecc6728226f3f2213504e9d8",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/paz-653-51a-sanitarnyy-limitirovannaya-seriya-100-ekz-15895-2.jpg",
+      "removed_component_sha256": "7bf467373ef75243776f53d26bb10ea7a3d9ddc0ecc6728226f3f2213504e9d8",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/uaz-450-obsluzhivanie-aeroport-11049.jpg",
+      "removed_component_sha256": "c58f4c107bb221b2cc18239b49e0f90ae8b13bae58cebaaf47681f56bbfc1002",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/uaz-450-obsluzhivanie-aeroport-11049.jpg",
+      "removed_component_sha256": "c58f4c107bb221b2cc18239b49e0f90ae8b13bae58cebaaf47681f56bbfc1002",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/uaz-450-obsluzhivanie-aeroport-11049-2.jpg",
+      "removed_component_sha256": "c58f4c107bb221b2cc18239b49e0f90ae8b13bae58cebaaf47681f56bbfc1002",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/uaz-450-obsluzhivanie-aeroport-11049-2.jpg",
+      "removed_component_sha256": "c58f4c107bb221b2cc18239b49e0f90ae8b13bae58cebaaf47681f56bbfc1002",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/uaz-451-celnometallicheskiy-furgon-avtoholodilnik--1421.jpg",
+      "removed_component_sha256": "057da77e1c074be6c6e7e2de0bf8a3479a40fe7447afdd96938d8b040fc9bf03",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/uaz-451-celnometallicheskiy-furgon-avtoholodilnik--1421.jpg",
+      "removed_component_sha256": "057da77e1c074be6c6e7e2de0bf8a3479a40fe7447afdd96938d8b040fc9bf03",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/uaz-451-celnometallicheskiy-furgon-avtoholodilnik--1421-2.jpg",
+      "removed_component_sha256": "057da77e1c074be6c6e7e2de0bf8a3479a40fe7447afdd96938d8b040fc9bf03",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/uaz-451-celnometallicheskiy-furgon-avtoholodilnik--1421-2.jpg",
+      "removed_component_sha256": "057da77e1c074be6c6e7e2de0bf8a3479a40fe7447afdd96938d8b040fc9bf03",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/kurganskiy-avtobus-651-kurortnyy-avtobus-s-podnyatym-tentom-9725.jpg",
+      "removed_component_sha256": "771609e34b9873b892be3d6dbfed8dc36138a9c12d1b092fed8f3816af7344b4",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/kurganskiy-avtobus-651-kurortnyy-avtobus-s-podnyatym-tentom-9725.jpg",
+      "removed_component_sha256": "771609e34b9873b892be3d6dbfed8dc36138a9c12d1b092fed8f3816af7344b4",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/kurganskiy-avtobus-651-kurortnyy-avtobus-s-podnyatym-tentom-9725-2.jpg",
+      "removed_component_sha256": "771609e34b9873b892be3d6dbfed8dc36138a9c12d1b092fed8f3816af7344b4",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/kurganskiy-avtobus-651-kurortnyy-avtobus-s-podnyatym-tentom-9725-2.jpg",
+      "removed_component_sha256": "771609e34b9873b892be3d6dbfed8dc36138a9c12d1b092fed8f3816af7344b4",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/kurganskiy-avtobus-651-kurortnyy-avtobus-s-podnyatym-tentom-9725-3.jpg",
+      "removed_component_sha256": "771609e34b9873b892be3d6dbfed8dc36138a9c12d1b092fed8f3816af7344b4",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/additional/800x600/kurganskiy-avtobus-651-kurortnyy-avtobus-s-podnyatym-tentom-9725-3.jpg",
+      "removed_component_sha256": "771609e34b9873b892be3d6dbfed8dc36138a9c12d1b092fed8f3816af7344b4",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/51b-bortovoy-na-s-zhizhenom-gaze-1947g-pereezd--4877.jpg",
+      "removed_component_sha256": "7d51f6c03becf0bc9e8f61dc428dbfedc301b75917152e8be3df0a524ddbf364",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    },
+    {
+      "kind": "URL_query_or_fragment_removed",
+      "public_base": "https://ritmonexx.ru/images/cache/main/800x600/63-bortovoy-s-tentom-v-pylevom-ispolnenii-10394.JPG",
+      "removed_component_sha256": "acd8acae8a231c05e69bebeea9fed9429cbd603a86e1b7c53844f56d61be5d97",
+      "policy": "No query values retained; cache-busters and unknown/session/signed parameters all removed."
+    }
+  ],
+  "payload_sha256": "66dea9a76f69d9ad57ceea934d2fc4e7036b884223c79cd16d67d8f42ab951c3",
+  "payload_file_count": 15,
+  "packet_file_count": 16
+}

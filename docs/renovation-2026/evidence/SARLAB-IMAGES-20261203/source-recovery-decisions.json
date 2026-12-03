@@ -1,0 +1,272 @@
+{
+  "research": {
+    "schema": "SARLAB_BOUNDED_SOURCE_RECOVERY_V1",
+    "status": "COMPLETE_NO_NEW_EXACT_PHOTO_EVIDENCE",
+    "at_utc": "2026-12-03T17:57:25.702974+00:00",
+    "scope_keys": [
+      "SL026",
+      "SL027",
+      "SL028"
+    ],
+    "local_input_pins": [
+      {
+        "path": "work/sarlab-images-20261203/archive/mapping.json",
+        "sha256": "8f25cdd46b737141bece0950a3df0e45e65fe8cb82ba812a0cd2ced9cbb52481"
+      },
+      {
+        "path": "docs/renovation-2026/evidence/FIVE-MANUFACTURERS-PILOT-20261128/source-maps/sarlab.json",
+        "sha256": "7f09faedca7852c2c571a3e1364018ea6cc4d2d03e68222ebdce3e6969ecaf65"
+      },
+      {
+        "path": "work/five-new-datasets-20261128/sarlab-review/curatorial-source-map-actual125/SARLAB_MATCH_MATRIX.csv",
+        "sha256": "8d2339e370160fdebee41433fa145b82071c2339d413d77bc32b41d28b63c2fb"
+      },
+      {
+        "path": "work/five-new-datasets-20261128/sarlab-review/SARLAB_RECONCILIATION.csv",
+        "sha256": "086c113d86641af1564f930b3042a8b0988a8147ac27c02aaba76d28cfd93ebe"
+      }
+    ],
+    "search_summary": {
+      "path": "work/sarlab-images-20261203/source-recovery-c/search-summary.json",
+      "sha256": "41b09be3f2de796bbb4a143f0856806f88e06dae3cc89ff6292b790e126321b6"
+    },
+    "page_receipts": {
+      "path": "work/sarlab-images-20261203/source-recovery-c/page-receipts.json",
+      "sha256": "97a8988c4cfa966db1bbba7148ea90ef7b690f4f210bd9b67c4f6c14426e478f"
+    },
+    "page_attempt_count": 2,
+    "search_query_count": 2,
+    "actual_new_photo_count": 0,
+    "actual_new_photos_FULL_viewed": 0,
+    "actual_new_photo_sha256s": [],
+    "rows": [
+      {
+        "key": "SL026",
+        "item_id": "f65c61dd-5d85-46ef-a690-148252c8978e",
+        "current_name": "ГАЗ-51А с гидрокраном ЛЗАП, «Аэрофлот», груз в кузове",
+        "current_article_number": null,
+        "historical_candidate_id": "SAR-0021",
+        "historical_reported_code": "SL036S8",
+        "historical_source_name": "ГАЗ-51А бортовой с гидрокраном ЛЗАП «Аэрофлот», груз, состаренный, лимит 25",
+        "historical_source_urls": [
+          "https://www.modelcarsheritage.ru/model/sarlab-sarlabminimodels-rus-.php"
+        ],
+        "identifier_classification": "historical_catalogue_or_retailer_code_only_not_independently_verified_factory_article",
+        "UUID_binding_matches_curatorial_source_map": true,
+        "exact_source_map_record": {
+          "source_candidate_id": "SAR-0021",
+          "source_name_ru": "ГАЗ-51А бортовой с гидрокраном ЛЗАП «Аэрофлот», груз, состаренный, лимит 25",
+          "source_code_raw": "SL036S8",
+          "decision": "PUBLISHED_PRIMARY_SOURCE_ANCHOR",
+          "target_candidate_ids": "SAR-0021",
+          "actual_UUIDs": "f65c61dd-5d85-46ef-a690-148252c8978e",
+          "reason": "Independently retrieved cached primary MCH1 code/body/1:43/maker listing; direct live403/photo unavailable. Eligible only for later per-row qualified root adoption, not fresh physical claim."
+        },
+        "exact_reconciliation_record": {
+          "candidate_id": "SAR-0021",
+          "reported_code": "SL036S8",
+          "production_uuid": "",
+          "production_maker_uuid": "",
+          "verdict": "QUALIFIED_HISTORICAL_RECORD",
+          "confidence": "MEDIUM_HISTORICAL_PRIMARY",
+          "reasons": "Independently retrieved cached primary MCH1 code/body/1:43/maker listing; direct live403/photo unavailable. Eligible only for later per-row qualified root adoption, not fresh physical claim.",
+          "source_ids": "[\"MCH1\"]",
+          "source_observation_ids": "[\"SAR-OBS-0019\"]",
+          "source_urls": "[\"https://www.modelcarsheritage.ru/model/sarlab-sarlabminimodels-rus-.php\"]"
+        },
+        "current_declared_sources": [
+          {
+            "dimensions": [
+              1300,
+              483
+            ],
+            "input_id": "photo_01",
+            "role": "geometry_reference",
+            "sha256": "d647663cf02a91cba90c94c150adfbfd04cae2dc1748417478c3cca1d63b70a5",
+            "source_page": "http://www.gruzovikpress.ru/article/12409-saratovskaya-laboratoriya-mini-modeley-sarlab-kak-mnogo-v-etom-zvuke-ch-1/",
+            "url": "http://www.gruzovikpress.ru/article/12409-saratovskaya-laboratoriya-mini-modeley-sarlab-kak-mnogo-v-etom-zvuke-ch-1/Images/00f.jpg"
+          }
+        ],
+        "new_exact_photographs_obtained": [],
+        "decision": "HOLD_NO_NEW_EXACT_PHOTOGRAPHIC_EVIDENCE",
+        "missing": [
+          "Actual accessible photograph establishing LZAP crane mounting, support/outrigger and load on the exact SL036S8 Aeroflot execution. Existing declared Gruzovikpress photo bytes were not newly recovered; its reported SHA is not certified by this recovery."
+        ],
+        "limits": [
+          "Historical/catalogue wording is not photographic equipment evidence.",
+          "No fresh authorization is inferred from external user_authorized_reconstruction labels."
+        ]
+      },
+      {
+        "key": "SL027",
+        "item_id": "a868ba28-6d9e-4220-a2bd-8d5d9c9e7089",
+        "current_name": "ГАЗ-51Б, бортовой грузовик на сжиженном газе по каталогу",
+        "current_article_number": null,
+        "historical_candidate_id": "SAR-0009",
+        "historical_reported_code": "SL029A-3",
+        "historical_source_name": "ГАЗ-51Б бортовой на сжиженном газе",
+        "historical_source_urls": [
+          "https://www.modelcarsheritage.ru/model/sarlab-sarlabminimodels-rus-.php"
+        ],
+        "identifier_classification": "historical_catalogue_or_retailer_code_only_not_independently_verified_factory_article",
+        "UUID_binding_matches_curatorial_source_map": true,
+        "exact_source_map_record": {
+          "source_candidate_id": "SAR-0009",
+          "source_name_ru": "ГАЗ-51Б бортовой на сжиженном газе",
+          "source_code_raw": "SL029A-3",
+          "decision": "PUBLISHED_PRIMARY_SOURCE_ANCHOR",
+          "target_candidate_ids": "SAR-0009",
+          "actual_UUIDs": "a868ba28-6d9e-4220-a2bd-8d5d9c9e7089",
+          "reason": "Independently retrieved cached primary MCH1 code/body/1:43/maker listing; direct live403/photo unavailable. Eligible only for later per-row qualified root adoption, not fresh physical claim."
+        },
+        "exact_reconciliation_record": {
+          "candidate_id": "SAR-0009",
+          "reported_code": "SL029A-3",
+          "production_uuid": "",
+          "production_maker_uuid": "",
+          "verdict": "QUALIFIED_HISTORICAL_RECORD",
+          "confidence": "MEDIUM_HISTORICAL_PRIMARY",
+          "reasons": "Independently retrieved cached primary MCH1 code/body/1:43/maker listing; direct live403/photo unavailable. Eligible only for later per-row qualified root adoption, not fresh physical claim.",
+          "source_ids": "[\"MCH1\"]",
+          "source_observation_ids": "[\"SAR-OBS-0008\"]",
+          "source_urls": "[\"https://www.modelcarsheritage.ru/model/sarlab-sarlabminimodels-rus-.php\"]"
+        },
+        "current_declared_sources": [
+          {
+            "dimensions": [
+              800,
+              600
+            ],
+            "input_id": "photo_01",
+            "role": "geometry_reference",
+            "sha256": "71c0e360312ff88fe03a45b092e8b0ea0f68465a2327a446bf37c27a596060a7",
+            "source_page": "http://www.avbar.strana.de/sarlabcat2.html",
+            "url": "http://www.avbar.strana.de/Img/slcb/SL029b.jpg"
+          },
+          {
+            "dimensions": [
+              800,
+              543
+            ],
+            "input_id": "photo_02",
+            "role": "geometry_reference",
+            "sha256": "19f3c2de3b81f190aadcac5dcb8c371c91c68719cb80e40c7020eee303a88fd6",
+            "source_page": "http://www.avbar.strana.de/sarlabcat6.html",
+            "url": "http://www.avbar.strana.de/Img/slcb/SL036B_2.jpg"
+          }
+        ],
+        "new_exact_photographs_obtained": [],
+        "decision": "HOLD_NO_NEW_EXACT_PHOTOGRAPHIC_EVIDENCE",
+        "missing": [
+          "A real photograph of the early wood-metal GAZ-51 LPG execution establishing cylinder number, position and brackets on this chassis. Combining early petrol-truck geometry with a later GAZ-51Zh LPG installation does not independently establish the exact miniatures arrangement."
+        ],
+        "limits": [
+          "Historical/catalogue wording is not photographic equipment evidence.",
+          "No fresh authorization is inferred from external user_authorized_reconstruction labels."
+        ]
+      },
+      {
+        "key": "SL028",
+        "item_id": "de11c84c-c31e-4bba-a31f-66e1cef64f4a",
+        "current_name": "ГАЗ-51Б, бортовой грузовик с удобрениями, запылённый",
+        "current_article_number": null,
+        "historical_candidate_id": "SAR-0010",
+        "historical_reported_code": "SL029B",
+        "historical_source_name": "ГАЗ-51Б с удобрениями в кузове, пылевое исполнение",
+        "historical_source_urls": [
+          "https://www.modelcarsheritage.ru/model/sarlab-sarlabminimodels-rus-.php",
+          "https://www.mini-koleso.ru/sarlab/"
+        ],
+        "identifier_classification": "historical_catalogue_or_retailer_code_only_not_independently_verified_factory_article",
+        "UUID_binding_matches_curatorial_source_map": true,
+        "exact_source_map_record": {
+          "source_candidate_id": "SAR-0010",
+          "source_name_ru": "ГАЗ-51Б с удобрениями в кузове, пылевое исполнение",
+          "source_code_raw": "SL029B",
+          "decision": "PUBLISHED_PRIMARY_SOURCE_ANCHOR",
+          "target_candidate_ids": "SAR-0010",
+          "actual_UUIDs": "de11c84c-c31e-4bba-a31f-66e1cef64f4a",
+          "reason": "Independently retrieved cached primary MCH1 code/body/1:43/maker listing; direct live403/photo unavailable. Eligible only for later per-row qualified root adoption, not fresh physical claim."
+        },
+        "exact_reconciliation_record": {
+          "candidate_id": "SAR-0010",
+          "reported_code": "SL029B",
+          "production_uuid": "",
+          "production_maker_uuid": "",
+          "verdict": "QUALIFIED_HISTORICAL_RECORD",
+          "confidence": "MEDIUM_HISTORICAL_PRIMARY",
+          "reasons": "Independently retrieved cached primary MCH1 code/body/1:43/maker listing; direct live403/photo unavailable. Eligible only for later per-row qualified root adoption, not fresh physical claim.",
+          "source_ids": "[\"MCH1\", \"MK\"]",
+          "source_observation_ids": "[\"SAR-OBS-0009\", \"SAR-OBS-0192\"]",
+          "source_urls": "[\"https://www.modelcarsheritage.ru/model/sarlab-sarlabminimodels-rus-.php\", \"https://www.mini-koleso.ru/sarlab/\"]"
+        },
+        "current_declared_sources": [
+          {
+            "dimensions": [
+              800,
+              600
+            ],
+            "input_id": "photo_01",
+            "role": "geometry_reference",
+            "sha256": "71c0e360312ff88fe03a45b092e8b0ea0f68465a2327a446bf37c27a596060a7",
+            "source_page": "http://www.avbar.strana.de/sarlabcat2.html",
+            "url": "http://www.avbar.strana.de/Img/slcb/SL029b.jpg"
+          },
+          {
+            "dimensions": [
+              800,
+              543
+            ],
+            "input_id": "photo_02",
+            "role": "geometry_reference",
+            "sha256": "19f3c2de3b81f190aadcac5dcb8c371c91c68719cb80e40c7020eee303a88fd6",
+            "source_page": "http://www.avbar.strana.de/sarlabcat6.html",
+            "url": "http://www.avbar.strana.de/Img/slcb/SL036B_2.jpg"
+          }
+        ],
+        "new_exact_photographs_obtained": [],
+        "decision": "HOLD_NO_NEW_EXACT_PHOTOGRAPHIC_EVIDENCE",
+        "missing": [
+          "A real photograph of the early wood-metal GAZ-51 LPG execution establishing cylinder number, position and brackets on this chassis. Combining early petrol-truck geometry with a later GAZ-51Zh LPG installation does not independently establish the exact miniatures arrangement."
+        ],
+        "limits": [
+          "Historical/catalogue wording is not photographic equipment evidence.",
+          "No fresh authorization is inferred from external user_authorized_reconstruction labels."
+        ]
+      }
+    ],
+    "no_TLS_bypass": true,
+    "TLS_verification_disabled": false,
+    "no_HTTP_downgrade_after_TLS_failure": true,
+    "no_authentication_or_CAPTCHA_bypass": true,
+    "generation_calls": 0,
+    "frozen_QA_repairs_plan_modified": false,
+    "production_mutations": 0,
+    "limitations": [
+      "Both selected page retrievals failed verified TLS before photo extraction. No photo is presented as obtained or FULL viewed.",
+      "The already-known Gruzovikpress expired-TLS failure and ModelCarsHeritage access block were not retried via alternate networks, insecure TLS or authenticated UI.",
+      "Search snippets and old curatorial descriptions establish historical text/code linkage only. Existing combined donors remain insufficient to prove exact equipment.",
+      "Bounded search stopped at two new queries and two selected page attempts as instructed."
+    ]
+  },
+  "actual_page_receipts": {
+    "rows": [
+      {
+        "requested_url": "https://www.avbar.strana.de/sarlabcat2.html",
+        "anonymous": true,
+        "tls_verification_enabled": true,
+        "auth_or_cookies_supplied": false,
+        "at_utc": "2026-12-03T17:56:23.694245+00:00",
+        "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.avbar.strana.de'. (_ssl.c:1006)>"
+      },
+      {
+        "requested_url": "https://www.mini-koleso.ru/catalog/27/83/",
+        "anonymous": true,
+        "tls_verification_enabled": true,
+        "auth_or_cookies_supplied": false,
+        "at_utc": "2026-12-03T17:56:23.862294+00:00",
+        "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1006)>"
+      }
+    ]
+  }
+}

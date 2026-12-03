@@ -1,0 +1,20 @@
+{
+  "checked_utc": "2026-12-03T04:08:31.737960+00:00",
+  "repository": "oshaltaev-1995/scale-model-collection",
+  "default_branch": "main",
+  "main_head": "2d7afe9a438d82ca4dfa04a5f419412d177c2cb1",
+  "branch": "codex/nashi-gruzoviki-images-20261201",
+  "head": "78f825cc35abacd7b949f598f488e53d1d212a70",
+  "branch_head_message": "docs: record nashi gruzoviki image completion and global reuse",
+  "branch_head_committed_utc": "2026-12-01T18:53:43Z",
+  "verification_method": "Fresh authenticated GitHub connector repository, branch, commit list and file reads; no repository or production writes",
+  "standard_version": "catalogue-illustration-visual-standard-v2",
+  "standard_checksum": "b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda",
+  "module_sha256": "e219b06dd364957a93bb0e1a30bcb6e3982359ea73d4c8688ed7230111bf0939",
+  "source_files": "source_files.json",
+  "anchor_provenance": "accepted_layout_anchors_provenance.json",
+  "binary_anchor_status": "Fresh public DETAIL WebP derivatives NG_TR1032 and NG_TR1015 downloaded, SHA-bound, viewed full-resolution, and assessed with actual factory raster function; not represented as native source PNG",
+  "important_scope_fact": "The referenced 45/45 completed catalogue is manufacturer6c235d88-d6af-45c6-80f3-45a7130db5a7, explicitly not the same-named MODIMIO series",
+  "generation_started": false,
+  "anchor_download_manifest": "anchors/provenance.json"
+}

@@ -1,2 +1,6 @@
 # Preserve the supplied IST notes byte-for-byte, including their final blank line.
 ICV-IST-IMAGES-20261202/provided/ist/REVIEW_NOTES.txt whitespace=-blank-at-eof
+
+# Preserve frozen CSV bytes and SHA256 values in this packet.
+TRUCKS-PRO-REPLACEMENTS-20261203/provided/catalogue_mapping.csv -text whitespace=cr-at-eol
+TRUCKS-PRO-REPLACEMENTS-20261203/provided-normalized/reference_sources.csv -text whitespace=cr-at-eol

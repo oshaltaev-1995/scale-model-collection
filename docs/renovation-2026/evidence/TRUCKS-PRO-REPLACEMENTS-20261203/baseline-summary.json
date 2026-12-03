@@ -1,0 +1,12 @@
+{
+  "original_pin": {
+    "path": "TASK/actual-before-public.json",
+    "sha256": "bb4d539ca9542620f45e3ca80275799a785c84fcebce4695fdf9045c08645820"
+  },
+  "JSON_GET_count": 550,
+  "DETAIL_count": 466,
+  "scope_ids": 233,
+  "global_cards_per_locale": 4045,
+  "primaries_per_locale": 2462,
+  "full_global_census_copied": false
+}

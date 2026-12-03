@@ -1,0 +1,36 @@
+{
+  "schema": "TRUCKS_PRIOR_PRO_FINAL_SCOPE_V1",
+  "status": "PASS",
+  "scope": {
+    "truck_fills": 122,
+    "replacement_count": 1,
+    "IST018_id": "9e44f670-45f5-4383-92af-1f50ca71c914",
+    "publications": 123,
+    "global_cards": 4045,
+    "global_primaries": 2584,
+    "missing": 1461,
+    "manufacturer_coverage": {
+      "modimio": {
+        "cards": 232,
+        "images": 232
+      },
+      "ist": {
+        "cards": 150,
+        "images": 150
+      }
+    },
+    "series_coverage": {
+      "trucks": {
+        "cards": 128,
+        "images": 128
+      }
+    },
+    "independent_truck_photos": 251,
+    "external_original_PNG_identity_and_dispatch_verified": false
+  },
+  "expected_public_image": {
+    "content_kind": "prototype_illustration",
+    "prototype_granularity": "base_vehicle"
+  },
+  "hold_ids": []
+}

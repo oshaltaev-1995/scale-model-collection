@@ -1,0 +1,4684 @@
+{
+  "schema": "TRUCKS_PRIOR_PRO_ROOT_REVIEW_TEXT_EVIDENCE_V1",
+  "created_utc": "2026-12-03T15:30:10.436187+00:00",
+  "text_only": true,
+  "network_calls": 0,
+  "production_writes": 0,
+  "ledger_writes": 0,
+  "Git_writes": 0,
+  "scope": {
+    "truck_fills": 122,
+    "replacement_count": 1,
+    "IST018_id": "9e44f670-45f5-4383-92af-1f50ca71c914",
+    "publications": 123,
+    "global_cards": 4045,
+    "global_primaries": 2584,
+    "missing": 1461,
+    "manufacturer_coverage": {
+      "modimio": {
+        "cards": 232,
+        "images": 232
+      },
+      "ist": {
+        "cards": 150,
+        "images": 150
+      }
+    },
+    "series_coverage": {
+      "trucks": {
+        "cards": 128,
+        "images": 128
+      }
+    },
+    "independent_truck_photos": 251,
+    "external_original_PNG_identity_and_dispatch_verified": false
+  },
+  "original_input_pins": [
+    {
+      "path": "TASK/final-public-verification-actual.json",
+      "sha256": "2eda1184ad27f1b6e95458040965789d556fb60be7067f075ee1617b021f8a93",
+      "bytes": 1160016,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/support/verify-final.py",
+      "sha256": "ea683bfe60cac446ea921d61f2e3610776b8a0054673eeef7c12e84fee169a43",
+      "bytes": 31327,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/production-mutation-ledger.json",
+      "sha256": "67a288e0a038d5cb252c4ab1ba3d930e5d9faed4dad2b961b9201cd17ae67fb0",
+      "bytes": 225163,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "REPO/work/icv240d-modimio-images-20261203/support/verify-final.py",
+      "sha256": "bea7553b87eebd88642f273674007dbe0b526da8e24619577d5753f9d95afaba",
+      "bytes": 26827,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "REPO/work/icv-ist-images-20261202/support/verify-final.py",
+      "sha256": "74f766711dafef85cac3b38b02bce20ea29cec210d89d0f5fc380621ecad0514",
+      "bytes": 41127,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/actual-before-public.json",
+      "sha256": "bb4d539ca9542620f45e3ca80275799a785c84fcebce4695fdf9045c08645820",
+      "bytes": 11047189,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/archive-intake.json",
+      "sha256": "a200b45ad8cd28f2c5eea9a062861622ed61ae1765f8bb03b1b0f3e2dac6435a",
+      "bytes": 20347,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "ARCHIVE/OMA_VERSTAS_Modimio_Legendary_Trucks_USSR_122_WEBP.zip",
+      "sha256": "03ae7fa56f7afa3aa6b8ba7e71f255bc310e2d15948925c459f34b09b08eaaeb",
+      "bytes": 110765454,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/README_RU.txt",
+      "sha256": "fc268696887feab0327277b3c79c41cac3a0bf673ddfbf3907471738ea11c38c",
+      "bytes": 2583,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/report.json",
+      "sha256": "6489c29a51282d8621d95f1e9cc926e024abf763e4f415d6d1ada9b38affc261",
+      "bytes": 3184,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/qa_manifest.json",
+      "sha256": "be15937976bb80a520eeac0e4e2aa1761f510680f0f0192d78bf9daa7f11680f",
+      "bytes": 3221684,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/catalogue_mapping.csv",
+      "sha256": "ae77bf602270ca8dad2bca11b716a63dbd327faa16dda7573e976bedcc9dc700",
+      "bytes": 21427,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/reference_sources.csv",
+      "sha256": "0b4103909b80498a1b8fc4250de7da9b1dcc5d01775a1017ab8e2a5e75daa214",
+      "bytes": 87411,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/SHA256SUMS.txt",
+      "sha256": "5106c9074ff104a114194afd645c7ba9311cd698ad92f924c1fff047f75e5174",
+      "bytes": 10004,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/factory/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md",
+      "sha256": "52c896559f95944d6c87a8432f7d6757dc7903b23f14d2d8441f4c0d16cee5a0",
+      "bytes": 14628,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/factory/current_verification.json",
+      "sha256": "2890436cbd439c7bb9e46874b3e528eccab4cc9109ba7432e8a8c814e7dbabf5",
+      "bytes": 1431,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/publication-plan.json",
+      "sha256": "e62bc1c7fbbdfbb61a6097f2b9051d1ee67e3bcee281c3d3032aedafdf797c13",
+      "bytes": 102946,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "REPO/work/five-new-datasets-20261128/companion-review/verification-draft/verify-final-five-actual-v2.py",
+      "sha256": "d581d9f79cab8671f3f6b91e89f87e2dc718e2601c093bf8ee2daa18d2afa11b",
+      "bytes": 40248,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "REPO/backend/src/scale_model_collection/catalogue_illustration_visual_standard.py",
+      "sha256": "e219b06dd364957a93bb0e1a30bcb6e3982359ea73d4c8688ed7230111bf0939",
+      "bytes": 12947,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/technical-raster122.json",
+      "sha256": "ab6e3309b03d1345b90926058b533b06620c8aac93dde2059c9c8c8f60b7b040",
+      "bytes": 147924,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG001.webp",
+      "sha256": "ae8f1d79999a0102df3ac03f84c1db275fde7a61f16cee23c55c0f56e51b3855",
+      "bytes": 962956,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG001.webp",
+      "sha256": "ae8f1d79999a0102df3ac03f84c1db275fde7a61f16cee23c55c0f56e51b3855",
+      "bytes": 962956,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG001.json",
+      "sha256": "4b02b76bf00d3fa9cc3ad114c3a7fcbe924fc96446148eaeaac5e4aba7e5ae70",
+      "bytes": 6205,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG001/full_8.jpg",
+      "sha256": "b3e63b2c0fd6bd46d5c1160f0fd0c022470164bbb93239241578b918aeda285e",
+      "bytes": 95986,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG001/full_9.jpg",
+      "sha256": "10d4a930968b66f6d7b5a2a0883d6df9eb01e6ba4ea3a7585aa38c44a5039fe3",
+      "bytes": 97912,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/checkpoint-01.json",
+      "sha256": "d8dbeb8cf92bdba07769cb8ce4b6e9324338bfdd63703b15d0bc8fe4f30c1c3f",
+      "bytes": 91615,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-personal/LG001.json",
+      "sha256": "203f339762376be98a52b53a6d40fff7872bb1b1aa3ba6dbd898b2de3a50ff95",
+      "bytes": 1322,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-batch-01-actual.json",
+      "sha256": "1ce6c2ba9e848b4fbeefa856ac8577bd4c7b11bd0802305439cfbdabc3e1bf62",
+      "bytes": 577,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG003.webp",
+      "sha256": "543122069f3f0abd9f449a8e4081df357211bd3bb0dded8896620762292e9b4f",
+      "bytes": 968526,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG003.webp",
+      "sha256": "543122069f3f0abd9f449a8e4081df357211bd3bb0dded8896620762292e9b4f",
+      "bytes": 968526,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG003.json",
+      "sha256": "2631ba8995e811e9277e6dad4f7688a2989ba31e17cf73ee09da729faf147a6b",
+      "bytes": 5686,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG003/full_19.jpg",
+      "sha256": "b93ee114088460e49d6108760d252ff1ece7d57acf1ff98e147970dfc08191ea",
+      "bytes": 85131,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG003/full_20.jpg",
+      "sha256": "bd193dcb1e5605e5631ce49b32ae4ddd3e6327e62483ba6759950cd2351c4dbd",
+      "bytes": 66652,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-batch-02-actual.json",
+      "sha256": "ba720021a71cc6b6524477bcea08df5197486bfebe1ee50a0a8394e7fd132dc7",
+      "bytes": 2677,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG005.webp",
+      "sha256": "fcff58d3d644178fe60a575fc1463a305a32a2b10217871b9fa9ca6304ee1d8d",
+      "bytes": 856250,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG005.webp",
+      "sha256": "fcff58d3d644178fe60a575fc1463a305a32a2b10217871b9fa9ca6304ee1d8d",
+      "bytes": 856250,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG005.json",
+      "sha256": "b66ded7091e81e8882ae4e5d17817ae340759977e90d407d01b9ba50f3f67aed",
+      "bytes": 5781,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG005/full_8.jpg",
+      "sha256": "6b632395917d3df1a04b40b9f7772a48b77dcd5a6f3a593f516708368b5c3ceb",
+      "bytes": 81398,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG005/full_9.jpg",
+      "sha256": "5580dbf5217003487d2fe1732051cb7a5bf2acb6dfc9ea888c8357f8a4533f60",
+      "bytes": 80929,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG006.webp",
+      "sha256": "19252d19df89486543aac6659e7ede75cb6eaeac32c620165cc2d25f953e3227",
+      "bytes": 894012,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG006.webp",
+      "sha256": "19252d19df89486543aac6659e7ede75cb6eaeac32c620165cc2d25f953e3227",
+      "bytes": 894012,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG006.json",
+      "sha256": "07fcc36ad3c26d0614c1b1f9194085d35fd15ef44b6e3697f32405e9dfe6418d",
+      "bytes": 5775,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG006/full_16.jpg",
+      "sha256": "c32674e7290663db71f4292caaaa1583898319520d8441ce01f3b003eea9a68e",
+      "bytes": 129048,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG006/full_17.jpg",
+      "sha256": "57dc0eaccbf043402439fc9363719baa1f493d308e67dd617369c3ff67ab3b07",
+      "bytes": 76409,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG007.webp",
+      "sha256": "5f13a3daa4f48bb2133b69e7d2fff139dfc70f933b9347a9935dda7a53f7d8b4",
+      "bytes": 922770,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG007.webp",
+      "sha256": "5f13a3daa4f48bb2133b69e7d2fff139dfc70f933b9347a9935dda7a53f7d8b4",
+      "bytes": 922770,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG007.json",
+      "sha256": "f2eaf31047c29562d6b9581fe29dc307ff59c91fb791f650ab918cf9a2f05d18",
+      "bytes": 5924,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG007/full_14.jpg",
+      "sha256": "48b8e512a0e0e7e8c4e2726a67f74e27079a405ec4635b6b0f0e46949fb69550",
+      "bytes": 111482,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG007/full_15.jpg",
+      "sha256": "12e8bbda8d10343aad7384623e5831bfead2b650c07861dcc34c0542a5dca423",
+      "bytes": 90641,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG008.webp",
+      "sha256": "8b9e71daebd7ece03f4984cb1e9310f572d27fdead27d72e67662122900784c7",
+      "bytes": 910816,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG008.webp",
+      "sha256": "8b9e71daebd7ece03f4984cb1e9310f572d27fdead27d72e67662122900784c7",
+      "bytes": 910816,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG008.json",
+      "sha256": "b10d96f6f06f41bcaba2de01dd217f2c8878427f120a960e4b6b7a0431f2b81b",
+      "bytes": 5693,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG008/full_20.jpg",
+      "sha256": "9d343209b1066b50bed63a321e8e3f0f8cc840c2c6d496ba1283b3e4a9cd7091",
+      "bytes": 78148,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG008/full_21.jpg",
+      "sha256": "b995310cbaebba8af8d5552b0327c8b32b62981f0645548cd8a94d0fbc3527d0",
+      "bytes": 75752,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG009.webp",
+      "sha256": "99e516c886a7d107fba889c94b82c21a98748de5da510043941d281597d10b76",
+      "bytes": 983676,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG009.webp",
+      "sha256": "99e516c886a7d107fba889c94b82c21a98748de5da510043941d281597d10b76",
+      "bytes": 983676,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG009.json",
+      "sha256": "ee7db51a179266b362cdc0878718f32f7fed96079982e1a6bd801135ae697a60",
+      "bytes": 5843,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG009/full_8.jpg",
+      "sha256": "2a0131898ffe2126c0c283313a350f8b2a0a268afba5aadff0990e0236a56b68",
+      "bytes": 86206,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG009/full_9.jpg",
+      "sha256": "f7a116243eeaa4124df4d711dde8b81614cc62aa5fdb32bda2599a08b8e43573",
+      "bytes": 90505,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG012.webp",
+      "sha256": "73ca3bf237112ef20d4d19b874ca282134a7fd30e434276f24ad4fa888368532",
+      "bytes": 922174,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG012.webp",
+      "sha256": "73ca3bf237112ef20d4d19b874ca282134a7fd30e434276f24ad4fa888368532",
+      "bytes": 922174,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG012.json",
+      "sha256": "bbe8ec617748e84527cf62af2c0d16d2b1ff3f9d62d220dad37eec19c6936a1b",
+      "bytes": 5738,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG012/full_16.jpg",
+      "sha256": "2e06e5fbe895abbfc5450181b74debc829c90c17ee9c12802689873e007b8911",
+      "bytes": 71366,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG012/full_15.jpg",
+      "sha256": "f89e817550358db447c5a56d4a6e7186d85984d09fd429efd04794fd827531a1",
+      "bytes": 65973,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-batch-03-actual.json",
+      "sha256": "9dcf344c4bd6d6a95a8d3897d6eb37d7d2c6e027434cb74bc220ea872d4d91c3",
+      "bytes": 577,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG010.webp",
+      "sha256": "bcd2f1915bbbe61e314f2ceab7a1124d8219a40800a0e901e4e8180e815bce15",
+      "bytes": 909722,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG010.webp",
+      "sha256": "bcd2f1915bbbe61e314f2ceab7a1124d8219a40800a0e901e4e8180e815bce15",
+      "bytes": 909722,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG010.json",
+      "sha256": "9a2457445daabffe254ea6755787c2e135532c392f4c02c9b2554c60ad053441",
+      "bytes": 5734,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG010/full_3.jpg",
+      "sha256": "7e4b329221400b91aa705bb56296bf66b2c9586a754600fe82e5480378c9c80e",
+      "bytes": 82160,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG010/full_4.jpg",
+      "sha256": "dffaafdea486e3bae3b67d1e93b8abb2663e2e6b9a9b31cd21389b4d2be6fb77",
+      "bytes": 71141,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-batch-04-actual.json",
+      "sha256": "c58e731b70cef66374ab013ba96eb0bf078c7ff4540b22d08020c36274e20c44",
+      "bytes": 2257,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG011.webp",
+      "sha256": "3212b7ddc6c3a3a09038f0d59eb5f0299ab3bcdb9844db86156ae2a6cf57c22a",
+      "bytes": 862572,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG011.webp",
+      "sha256": "3212b7ddc6c3a3a09038f0d59eb5f0299ab3bcdb9844db86156ae2a6cf57c22a",
+      "bytes": 862572,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG011.json",
+      "sha256": "4e0c709fb41a57e93167608539bd60337988543a4b839943c7ea7f4f00af468c",
+      "bytes": 5834,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG011/full_3.jpg",
+      "sha256": "3bb759576e0f7e596b0d07e9462a354e8c6d9d1ef2e909012e2cec44ec865ffe",
+      "bytes": 78312,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG011/full_4.jpg",
+      "sha256": "7bf0afd15cfedbe2dc5a2569046d4d91e038311b249c9b73436a5f42a307d81e",
+      "bytes": 70846,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG013.webp",
+      "sha256": "4523cf130a8bd77dff1b3cf78b82f304f90aa99e8b0598756ea396682fdf1d5a",
+      "bytes": 919032,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG013.webp",
+      "sha256": "4523cf130a8bd77dff1b3cf78b82f304f90aa99e8b0598756ea396682fdf1d5a",
+      "bytes": 919032,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG013.json",
+      "sha256": "52a1b3de3315339ee22bf80fe535b8f204281d8bf8d9cfb367433accb64ca4cb",
+      "bytes": 5836,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG013/full_3.jpg",
+      "sha256": "54e330a68fbbc55623950cd7b3d74d22fb390ba209a6bf858e54106b7804c827",
+      "bytes": 77581,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG013/full_4.jpg",
+      "sha256": "97dda12a33fc193dc534e584a3fc39117c00085052e8d4915511a69095d5b89a",
+      "bytes": 65383,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG014.webp",
+      "sha256": "71167ada034b9ca4e3bcd00cc6a0d5319569eb67df004640fd4eac8c50f6ea69",
+      "bytes": 896006,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG014.webp",
+      "sha256": "71167ada034b9ca4e3bcd00cc6a0d5319569eb67df004640fd4eac8c50f6ea69",
+      "bytes": 896006,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG014.json",
+      "sha256": "865e632b414039bce85b7d5618cff84c4b7cba3bce08ba39621c7c7abb6cba5c",
+      "bytes": 5988,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG014/full_16.jpg",
+      "sha256": "221e0001649046a79cdca0cd51c259fc973765a848b9988d7591079c5739d010",
+      "bytes": 86745,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG014/full_17.jpg",
+      "sha256": "d660c0fdce5d114e756769a3cddb8308dde68b88f2f5bfbb78ae7a408d5f707a",
+      "bytes": 87056,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG015.webp",
+      "sha256": "9c53ca9eacd790cee87cbe262c358e44f8e73dac37de7df0716aa20293b68788",
+      "bytes": 898710,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG015.webp",
+      "sha256": "9c53ca9eacd790cee87cbe262c358e44f8e73dac37de7df0716aa20293b68788",
+      "bytes": 898710,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG015.json",
+      "sha256": "70d59338650295e666581cc4bc84873b100b5d9ac7e2d688ca3c5094881f8cc6",
+      "bytes": 5874,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG015/full_11.jpg",
+      "sha256": "afd50687d5d18718a987baf74a4cebeb40cd2217474ae687ab4fd6489f2d0446",
+      "bytes": 125534,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG015/full_10.jpg",
+      "sha256": "de83ae129e8d1cb9cab54cd762d6287fd94b4536c75a3f1dbda868defd2e1b57",
+      "bytes": 84654,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG022.webp",
+      "sha256": "e754124e0522e1948b46bb5035f01b755372981dddc9f1c46f2c17a6f50fe3d2",
+      "bytes": 873720,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG022.webp",
+      "sha256": "e754124e0522e1948b46bb5035f01b755372981dddc9f1c46f2c17a6f50fe3d2",
+      "bytes": 873720,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG022.json",
+      "sha256": "f86171c38c19a63b2328f5e9dff1900c3b93a70ab2a33916ea1dae8130466714",
+      "bytes": 5914,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG022/full_2.jpg",
+      "sha256": "b3de1e77e42d71dfbcd4fe42898c0fd4ea9f8f82dc4d95299775774355c72a36",
+      "bytes": 77179,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG022/full_4.jpg",
+      "sha256": "914307393b15b8d60808fc53a38ce21828321897203b26d2ffae58e98fbf7f94",
+      "bytes": 80686,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/checkpoint-02.json",
+      "sha256": "618b56d5f8886bdf6e950824d8ad6225e762a49b87f5c8853542a83007144512",
+      "bytes": 182230,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-batch-05-actual.json",
+      "sha256": "d354ce7f936dc518e15641ded6622a69690014131f2d2aa20236184af22a1eb7",
+      "bytes": 5197,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG023.webp",
+      "sha256": "8e9d4c2500829f9b5aea0574070fb3d2128fe6b0d17a2f577634d1117362fc79",
+      "bytes": 879498,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG023.webp",
+      "sha256": "8e9d4c2500829f9b5aea0574070fb3d2128fe6b0d17a2f577634d1117362fc79",
+      "bytes": 879498,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG023.json",
+      "sha256": "4081f59071a008fec9c0f963534c2a3a934ee28aa0934f68c88edd2b44af103b",
+      "bytes": 5816,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG023/full_4.jpg",
+      "sha256": "0351b2d81693bfc34c2b083078e4e2ca921af6ea2417f6549b3def8c8494e21d",
+      "bytes": 65444,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG023/full_3.jpg",
+      "sha256": "557460bcdca39f98342bbf52932bce740160687f196b4fa3a86e631259ebffa8",
+      "bytes": 63861,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG024.webp",
+      "sha256": "39533bf2ae34bc27472318e2d4b1b1a7cbfa735cb7fa5f1b9067cdd63fee9311",
+      "bytes": 862908,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG024.webp",
+      "sha256": "39533bf2ae34bc27472318e2d4b1b1a7cbfa735cb7fa5f1b9067cdd63fee9311",
+      "bytes": 862908,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG024.json",
+      "sha256": "7e7acee40f87599dd5f71e06531a66dea4db1bca06aca31c2b9c43332d258085",
+      "bytes": 5998,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG024/full_17.jpg",
+      "sha256": "287b6cec83bcd6a49c2bd0a0496cfe106c16f1a7205837de5c3ae6f0f7efba4f",
+      "bytes": 58123,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG024/full_14.jpg",
+      "sha256": "35e72d552dc1574b100f5110ff2552540ef9e8cfbf4f7949eafedeae7bcb52fb",
+      "bytes": 72876,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG025.webp",
+      "sha256": "bcd4f566b0f0ba647202f75ad1a814c84f11c317a291a153fba70374129a309a",
+      "bytes": 844056,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG025.webp",
+      "sha256": "bcd4f566b0f0ba647202f75ad1a814c84f11c317a291a153fba70374129a309a",
+      "bytes": 844056,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG025.json",
+      "sha256": "f2abaec4e4da7a10781ea3735093742d898a4780fa4d3a868422e52a91245092",
+      "bytes": 5864,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG025/full_3.jpg",
+      "sha256": "cf57a62969730adfe54fc76df00695fb1a32fa60761c7d21cc7bc82c8bf63a33",
+      "bytes": 94119,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG025/full_4.jpg",
+      "sha256": "2ba049f6327a498208464acc0f8ced3ebd89ceea1d42af6cf316359314087581",
+      "bytes": 93205,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG026.webp",
+      "sha256": "ffc92d15edbbf257aed583a1688181f4855893da037c40c6c5b2dc092829b203",
+      "bytes": 850828,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG026.webp",
+      "sha256": "ffc92d15edbbf257aed583a1688181f4855893da037c40c6c5b2dc092829b203",
+      "bytes": 850828,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG026.json",
+      "sha256": "53f2d180cbe8346bb8fe6f070bcc6e1b160d9206f384d29c3195ffef23de461d",
+      "bytes": 5839,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG026/full_15.jpg",
+      "sha256": "0c97d280fe132b11a6d6db3636731c94a8ba30cf38102ebcbc6dd097f119457d",
+      "bytes": 74401,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG026/full_14.jpg",
+      "sha256": "b1e3a6660f80162229ab3463eca74b92b460cf8741617c604821230b46cf59d5",
+      "bytes": 66580,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG027.webp",
+      "sha256": "1bc65caf970fb5a3cbc5a86d6ed0f8cc838b75ec8b6e71ce128bf9923c518f36",
+      "bytes": 938842,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG027.webp",
+      "sha256": "1bc65caf970fb5a3cbc5a86d6ed0f8cc838b75ec8b6e71ce128bf9923c518f36",
+      "bytes": 938842,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG027.json",
+      "sha256": "eefd94328ea78b5e3604f97217d515c319e9b2be0a2011b385865a68d32be4d6",
+      "bytes": 5760,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG027/full_17.jpg",
+      "sha256": "79ca853f157f2a483c43438f5186020c2196acd9009d65670ca8a07cd056d13f",
+      "bytes": 85718,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG027/full_16.jpg",
+      "sha256": "e2e2bedd8dfde04e8bd25d248223f7fc02f21ec8ede8119ceb59cf5fd27df7a4",
+      "bytes": 80384,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG016.webp",
+      "sha256": "fc023e19e8857694f494c82737a4a839713d0e46ff3ea61c7cb0e264512a4c3a",
+      "bytes": 810664,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG016.webp",
+      "sha256": "fc023e19e8857694f494c82737a4a839713d0e46ff3ea61c7cb0e264512a4c3a",
+      "bytes": 810664,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG016.json",
+      "sha256": "3cde1deb26ea11f7b2a73570f8caf52d5406e4f644da094dd77319d60f8f9423",
+      "bytes": 5762,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG016/full_24.jpg",
+      "sha256": "63ffa3e987dcb557a6c7886f2818cad95601bf00380055324bcfba3181a449fd",
+      "bytes": 72042,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG016/full_25.jpg",
+      "sha256": "e53715e81e46e58428154aa73f7d4a646120683ead471f126d53e18af76381a1",
+      "bytes": 64659,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG017.webp",
+      "sha256": "4405f55d48593eaa918ab6c478de9659fdd50c6d7b783400d8fc6ddd794bb771",
+      "bytes": 856718,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG017.webp",
+      "sha256": "4405f55d48593eaa918ab6c478de9659fdd50c6d7b783400d8fc6ddd794bb771",
+      "bytes": 856718,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG017.json",
+      "sha256": "ff589898900804465f6a3077f5b9007c0ba3c3a88f9266ed6b2ac15fbf41f762",
+      "bytes": 5806,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG017/full_24.jpg",
+      "sha256": "0b5cc925e2a7455b4f46fc91fb4a992e6ad7f7341fd328d04d6a3ad16ffd609c",
+      "bytes": 63594,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG017/full_23.jpg",
+      "sha256": "4ffe0bef73a7fe82657e7c2fe2bb45cc210fdbc43845f3d81210953f517ec71e",
+      "bytes": 64588,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG018.webp",
+      "sha256": "8a434c54701548df7c1deb708871c03436d785fa194fdbd6705668078d5ed805",
+      "bytes": 906202,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG018.webp",
+      "sha256": "8a434c54701548df7c1deb708871c03436d785fa194fdbd6705668078d5ed805",
+      "bytes": 906202,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG018.json",
+      "sha256": "f5d69450ef6dc9590fc7ddad2486d20c2eadf49593bd895b9ea07f09ab0365d9",
+      "bytes": 5853,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG018/full_15.jpg",
+      "sha256": "a90ddeca51efdd0e49f4b4c3dc3356c4d339de4c54b85a0f159d7f8e2391d54f",
+      "bytes": 119304,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG018/full_14.jpg",
+      "sha256": "e8b24c4b98eac888a356c1749673f46c0aee7745b3f0fd427a9d191a271df1d0",
+      "bytes": 119487,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG019.webp",
+      "sha256": "8cefbf078c62ffca8a62740c9e9b3c0934688d7c4e51a1936c0e7da4971b33d2",
+      "bytes": 982776,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG019.webp",
+      "sha256": "8cefbf078c62ffca8a62740c9e9b3c0934688d7c4e51a1936c0e7da4971b33d2",
+      "bytes": 982776,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG019.json",
+      "sha256": "abf87bbfd7ff4201103b9cfd13c61ab6b0975ff0434889682fa1fa67f8de3e73",
+      "bytes": 5891,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG019/full_4.jpg",
+      "sha256": "686d173ba0b3a205a571aff92f977d261d5842dd91c295a231dd86325f2aa7fa",
+      "bytes": 91359,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG019/full_3.jpg",
+      "sha256": "0ca43d03afc40be6796aacf3a92f97b5209808e9b25f8910920dfc26cb28d92d",
+      "bytes": 70161,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG020.webp",
+      "sha256": "60315cb0d8d1c91e66ad597e8ccf21f5d3c83660f570722331d1d02e37fe3ebe",
+      "bytes": 872904,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG020.webp",
+      "sha256": "60315cb0d8d1c91e66ad597e8ccf21f5d3c83660f570722331d1d02e37fe3ebe",
+      "bytes": 872904,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG020.json",
+      "sha256": "84db25de4e615d69373bfe09c6a83e1d2afa5aaa5aa498fb15525b095fa24f96",
+      "bytes": 5786,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG020/full_16.jpg",
+      "sha256": "493316e50f620bda9a32ad8a04bed08492e87aeb736d9ccadf25a1c57e4eaca2",
+      "bytes": 98646,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG020/full_15.jpg",
+      "sha256": "fd490d512cf9e8cf4ebc0adb0fa74b7a1776c593550e7ed3dd8e914e7f6aee6f",
+      "bytes": 98133,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG021.webp",
+      "sha256": "26ab3862c55d39beef8e3e875fa756b44ba0649edab2a721af3e4edd6fc99db0",
+      "bytes": 831008,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG021.webp",
+      "sha256": "26ab3862c55d39beef8e3e875fa756b44ba0649edab2a721af3e4edd6fc99db0",
+      "bytes": 831008,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG021.json",
+      "sha256": "1e8f76d275dcbcbfa530d11d1b5ae4be24ac19d984bb8d48f5df16648d67a5b9",
+      "bytes": 5860,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG021/full_4.jpg",
+      "sha256": "6ae76b96d160eab33c6e8194b2abab9f4e5df56bbe56f6ead66cc10d891f2f3c",
+      "bytes": 70915,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG021/full_3.jpg",
+      "sha256": "84347d1e8c675a4a08a2102fc6b047cb83038f28cdf0f25f9f7d35d276eed07d",
+      "bytes": 68396,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG029.webp",
+      "sha256": "471c4ed59c0eafcb29a731dff73b92b289d970847f684101a08a6afe4892d596",
+      "bytes": 924416,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG029.webp",
+      "sha256": "471c4ed59c0eafcb29a731dff73b92b289d970847f684101a08a6afe4892d596",
+      "bytes": 924416,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG029.json",
+      "sha256": "21db0abf13715d6b39a33624a1c6662900747dfa15b13ca972857e4207450246",
+      "bytes": 5836,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG029/full_18.jpg",
+      "sha256": "ee3c9ee274c56b366dbfdb91dda8e5b05bdf53400270f96943c7c5900a54f7fe",
+      "bytes": 72271,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG029/full_19.jpg",
+      "sha256": "d3b607c6fc45edbc20bbaf3804408f57dba6d1136be8f4952c8256a53a321cba",
+      "bytes": 63999,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-batch-06-actual.json",
+      "sha256": "3585320057f7e72da6bcdebe3773e3947dcb22c1a2061f53c43b7281325a98ad",
+      "bytes": 5197,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG028.webp",
+      "sha256": "89aac33fb703b5c8f66106aaaabc1c24118c74373097d78a6d90502dd65d941c",
+      "bytes": 937422,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG028.webp",
+      "sha256": "89aac33fb703b5c8f66106aaaabc1c24118c74373097d78a6d90502dd65d941c",
+      "bytes": 937422,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG028.json",
+      "sha256": "4a79651fd68ede8e6565239dad2576ff65172ca0610c860652f61cf12930e444",
+      "bytes": 5900,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG028/full_22.jpg",
+      "sha256": "593414248c5ecb025a58ff5029fa583323d2b0b9e78aad1b2fa44e59a15d656d",
+      "bytes": 73086,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG028/full_21.jpg",
+      "sha256": "93866b545081bc9cc69960ab064ad5f064d29eaff48acda75046e3a6f8e05267",
+      "bytes": 73745,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG031.webp",
+      "sha256": "31e4da6872aae6bbd4e9f39d127299761ee573df28f4109c6d6eb1ff9524f75d",
+      "bytes": 936168,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG031.webp",
+      "sha256": "31e4da6872aae6bbd4e9f39d127299761ee573df28f4109c6d6eb1ff9524f75d",
+      "bytes": 936168,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG031.json",
+      "sha256": "111b89848551eeb9766b839498431b579364ae24985f95206a7ae51268bd40e9",
+      "bytes": 5802,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG031/full_16.jpg",
+      "sha256": "715117ca1e0b80fdae7dc8a730c3a4e0f08009cf3660db8187b3094164fca820",
+      "bytes": 69586,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG031/full_15.jpg",
+      "sha256": "701db43254c48ad6c4274bc37f052b215ff1778e0d72f7969d71b90237a8f10c",
+      "bytes": 63548,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG030.webp",
+      "sha256": "cc43666fdd517590db8b31495d7c4c6b84ceeea3ea37cd8750e56157103c088f",
+      "bytes": 889428,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG030.webp",
+      "sha256": "cc43666fdd517590db8b31495d7c4c6b84ceeea3ea37cd8750e56157103c088f",
+      "bytes": 889428,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG030.json",
+      "sha256": "d4734d75c34d2b53e9b61d7987fb75ed7e4b67a2f24eb9b8d8459aaaeebbbfce",
+      "bytes": 6074,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG030/full_20.jpg",
+      "sha256": "97e13e9b5e408c781a27fb007141bada5df56bf5ffa3de6071da508af2906a88",
+      "bytes": 69573,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG030/full_17.jpg",
+      "sha256": "eb2b8e27606a3debf0cc96de48704874cd4c99e687d94a6e27aa4c05c466e86e",
+      "bytes": 76911,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG039.webp",
+      "sha256": "73f57b794ccac777801f290826797103bd41112a41365ad37b6d3e322ef92b11",
+      "bytes": 970120,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG039.webp",
+      "sha256": "73f57b794ccac777801f290826797103bd41112a41365ad37b6d3e322ef92b11",
+      "bytes": 970120,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG039.json",
+      "sha256": "f1e22c3d6efad803619d5372f870cb9736cae3468dbc843c6c1c81019ec8d985",
+      "bytes": 5883,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG039/gallery_3604.jpg",
+      "sha256": "a5f484c85752e9b2ae123cc5b60983a0afdad5c371338f516ee7e23255a81e61",
+      "bytes": 59086,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG039/gallery_3605.jpg",
+      "sha256": "8b1294dc1c22e3d3cfe08ae9633f1bf3ba7fdd8d6c4cee9a5a64763d3721c592",
+      "bytes": 56420,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/checkpoint-03.json",
+      "sha256": "d90136461c582bd27a04625214ac0c6608651a49c38c01f25fd25556cb256943",
+      "bytes": 276064,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG032.webp",
+      "sha256": "64b60b0edb766e733faac3ed25e3dacd766435bbb77cb4d8631b8991f5ff8762",
+      "bytes": 808190,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG032.webp",
+      "sha256": "64b60b0edb766e733faac3ed25e3dacd766435bbb77cb4d8631b8991f5ff8762",
+      "bytes": 808190,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG032.json",
+      "sha256": "21b8940cd091da03425218ef80af0eda7d894f5f17802b423675b5951c9ee6c2",
+      "bytes": 5800,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG032/full_24.jpg",
+      "sha256": "6d2e20e9925a8991b17a7451ba595af99da3f5c0686edff237f7c750ff69a230",
+      "bytes": 59323,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG032/full_25.jpg",
+      "sha256": "d0f3fe4a6361f8812d2cc691a33d66fd6d0d1211a04dec5301ca3ce3beee00e4",
+      "bytes": 54472,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG041.webp",
+      "sha256": "c42ef1064254655e79a76da0b2cd7d21eff83648ca0bc33adf3c614c578ea1c9",
+      "bytes": 869296,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG041.webp",
+      "sha256": "c42ef1064254655e79a76da0b2cd7d21eff83648ca0bc33adf3c614c578ea1c9",
+      "bytes": 869296,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG041.json",
+      "sha256": "ee56e060ca03b12deb76368a573c533c74db0fa5d89b1482c0bb43ccec63fc4b",
+      "bytes": 5912,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG041/gallery_4021.jpg",
+      "sha256": "00432ec2e5bfbca2404c297cfebd88550fb085676449de02047e506027a0a61a",
+      "bytes": 59664,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG041/gallery_4022.jpg",
+      "sha256": "a4010b2d13341018f82ca80b94e6483a1acd10f9e91183d8d6a879d2be215f09",
+      "bytes": 49682,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG033.webp",
+      "sha256": "95fa725645e873dab9bb46a1c40f5ccbb3c505224b0df5b2db0d8036711fcfdc",
+      "bytes": 910516,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG033.webp",
+      "sha256": "95fa725645e873dab9bb46a1c40f5ccbb3c505224b0df5b2db0d8036711fcfdc",
+      "bytes": 910516,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG033.json",
+      "sha256": "2831b2888dfb1e9ac0e42c44c18dfc650351c70f90940554e11f94be55c2b6a8",
+      "bytes": 7508,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG033/full_14.jpg",
+      "sha256": "97e5c4a5d1d50e999323f1d446fda8f0979ed10155567ff346038081a123d6b7",
+      "bytes": 96876,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG033/full_15.jpg",
+      "sha256": "b4f1477645a5246071d0f627566d59f066dee4d90c3f6044e9260bb9ca59b3d0",
+      "bytes": 68727,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG033/full_17.jpg",
+      "sha256": "5650c3c18fd9ca3e9f06f5a401a2d9a1043e9f05e0ff24169ab788090ac33549",
+      "bytes": 65973,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG040.webp",
+      "sha256": "c5ff0648ad48a62338a59fccec5109204b3c5e33dfb2a7039fba11e68ab17e6e",
+      "bytes": 981958,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG040.webp",
+      "sha256": "c5ff0648ad48a62338a59fccec5109204b3c5e33dfb2a7039fba11e68ab17e6e",
+      "bytes": 981958,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG040.json",
+      "sha256": "2cd0ec7938e911e7d52550caa6b7907728c39071ea8a4c560a0b91c8e0d5ebe1",
+      "bytes": 5934,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG040/photo_2.jpg",
+      "sha256": "bb401f27f7b14c0d92de2936b2636662eeac36387ec3d11b844886fe8774224a",
+      "bytes": 65542,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG040/photo_3.jpg",
+      "sha256": "0f7bcd1e110d4bf2774e50c225cc4945d3078cdec4b88f891f56ad1bd4f64125",
+      "bytes": 66310,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG035.webp",
+      "sha256": "fc202d10e27d733e4dad8262f843216b0b0d1e31a1e64abd893f2ca11d862e71",
+      "bytes": 911592,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG035.webp",
+      "sha256": "fc202d10e27d733e4dad8262f843216b0b0d1e31a1e64abd893f2ca11d862e71",
+      "bytes": 911592,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG035.json",
+      "sha256": "26ad97526fe9e8a92e78412e1cf8a000b9fa3ec86d33b66350581aa356ed9f82",
+      "bytes": 6060,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG035/full_17.jpg",
+      "sha256": "91e7e99048d6df8c79aeb5b60f24c78b99162a9707df4ac69b40fb543a739778",
+      "bytes": 59844,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG035/full_16.jpg",
+      "sha256": "f4d0778bc8f65074696ef8368fae5518b2fa039449590bf0788a459c25c0573c",
+      "bytes": 57183,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG037.webp",
+      "sha256": "ff092dd69dda5db66b926d81a16a7e78a6411008929940d1e91045daf780a93a",
+      "bytes": 800510,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG037.webp",
+      "sha256": "ff092dd69dda5db66b926d81a16a7e78a6411008929940d1e91045daf780a93a",
+      "bytes": 800510,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG037.json",
+      "sha256": "b0294afd9e024fd128eeee3b35e61e70a5294a6917caf564a4e12fd2e54606c6",
+      "bytes": 5894,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG037/photo_2.jpg",
+      "sha256": "90c35d860c6beddab1b7514886e184f33ddd178d51ef0e38ca0b3c630443c6ce",
+      "bytes": 55491,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG037/photo_3.jpg",
+      "sha256": "cd4efec48aaa3ffa05d19dc0c98571477cd1d253c6eeadc3ddf773ec3548d60e",
+      "bytes": 55979,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG038.webp",
+      "sha256": "846dc555086188b00e4a01625890169189faf9651bb7142a14ea4c5a64a3ef35",
+      "bytes": 865806,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG038.webp",
+      "sha256": "846dc555086188b00e4a01625890169189faf9651bb7142a14ea4c5a64a3ef35",
+      "bytes": 865806,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG038.json",
+      "sha256": "68c33e07c78d8cbb5ca204cee0d9e9969282e3048102d574de7ef69ad3c5c51c",
+      "bytes": 5912,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG038/gallery_3557.jpg",
+      "sha256": "9dac851c380cea58a03d1c18bf7ff19bb6a9785264d1e237ad1007a3215d2010",
+      "bytes": 57785,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG038/gallery_3558.jpg",
+      "sha256": "1a89b0bd3acf54f389502235c1439d7f3c360a395e4d7c607d1bfea6acc22183",
+      "bytes": 58225,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG046.webp",
+      "sha256": "3cb329bfbe2e394b36d21ce4f860420e606ca10ce2683e13d1526729eb946866",
+      "bytes": 928650,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG046.webp",
+      "sha256": "3cb329bfbe2e394b36d21ce4f860420e606ca10ce2683e13d1526729eb946866",
+      "bytes": 928650,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG046.json",
+      "sha256": "18f301f36092071ca03a25017c2a89c18fb7df6dc1a030905d8b19f47f4a0752",
+      "bytes": 6030,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG046/gallery_4573.jpg",
+      "sha256": "b7a1c2d7adc01b355e69d5803e2f1300efaaed90270773abfe4f36519350bfb0",
+      "bytes": 68909,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG046/gallery_4574.jpg",
+      "sha256": "73281f8439cc15d400fb143e6fe1171f68da4cc7cd73678dbb3d354ac3c69f63",
+      "bytes": 69919,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-batch-07-actual.json",
+      "sha256": "3ce43590ce85503d574a3927177ade372cb471920348dede1df52eb1deca75db",
+      "bytes": 5197,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG049.webp",
+      "sha256": "66567380ffe7688ad5ddc975e02d42005c2287d50f91bb2cf661ef459a34e5ae",
+      "bytes": 944556,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG049.webp",
+      "sha256": "66567380ffe7688ad5ddc975e02d42005c2287d50f91bb2cf661ef459a34e5ae",
+      "bytes": 944556,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG049.json",
+      "sha256": "efeae21317d1a12e5c873d4c7b175236f63d5893faa2792b0fae881507e70e44",
+      "bytes": 6338,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG049/photo_2.jpg",
+      "sha256": "de931d1e07b8a551f4c17b56b0890bd02fa69226522016cee705736c2842be82",
+      "bytes": 65471,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG049/photo_3.jpg",
+      "sha256": "ab581a98c2809a513b83bc8addd18ea349298a41be165def5d09a6ec2107ac92",
+      "bytes": 68384,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-personal/LG049.json",
+      "sha256": "4a6a4bcbefc0ea12420f12e6206512144c1ace641c8ed9176d28da9989813114",
+      "bytes": 1314,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG054.webp",
+      "sha256": "01ca93823559630d86f357573dae526c9b60acf28c800b833a84472eed4fb815",
+      "bytes": 963562,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG054.webp",
+      "sha256": "01ca93823559630d86f357573dae526c9b60acf28c800b833a84472eed4fb815",
+      "bytes": 963562,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG054.json",
+      "sha256": "537b45e3ba5a480f9d37d32fb32a7ef1f1b519d0291726d776768ed0c2bd3877",
+      "bytes": 6157,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG054/gallery_129493.jpg",
+      "sha256": "bdf67c028cfc92282a6ed12ba25d291d9c18484321c5c8935407527885993938",
+      "bytes": 71662,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG054/photo_2.jpg",
+      "sha256": "db1a6c0281428b418d80532218e63b05fb201a8ec14c4b63781320a23e4bfc96",
+      "bytes": 67596,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/independent-QA.json",
+      "sha256": "80a2c16259584a33e478a261b10a8b842d8341e6a555c69ceaba8066204a30ec",
+      "bytes": 373951,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG042.webp",
+      "sha256": "faf001baa4eaa3264730562d08cd9b4e6dc342111e883e9e5d00e839f5c852a7",
+      "bytes": 895816,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG042.webp",
+      "sha256": "faf001baa4eaa3264730562d08cd9b4e6dc342111e883e9e5d00e839f5c852a7",
+      "bytes": 895816,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG042.json",
+      "sha256": "b81ddc3f4bd31fa248089142b64c7560883af8483de6b681edae607c9ca1c4f9",
+      "bytes": 5934,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG042/photo_2.jpg",
+      "sha256": "dccbbdaaf40417e55a82b24fb74e6f358bfdb70966c302c29f129ba297d9f822",
+      "bytes": 62833,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG042/photo_3.jpg",
+      "sha256": "1555744be99e9fd6b840b40d7f9ba21a73789a079d7466a57428379d9356e5a8",
+      "bytes": 58258,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG051.webp",
+      "sha256": "a2b3e36eb0315fb8b2627ffcc8c6c137428542ff512a379a7f771be8d88fbc26",
+      "bytes": 868556,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG051.webp",
+      "sha256": "a2b3e36eb0315fb8b2627ffcc8c6c137428542ff512a379a7f771be8d88fbc26",
+      "bytes": 868556,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG051.json",
+      "sha256": "679d33aee4fb0159636fd84e1a01e99c37f450704d424cf3345625febbfb00cf",
+      "bytes": 6176,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG051/gallery_120385.jpg",
+      "sha256": "03201be5720428c8e3dd160682a9beb56c79a17a5ca2fa48e00154411d9ff6a3",
+      "bytes": 58765,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG051/gallery_120386.jpg",
+      "sha256": "02eb8d8dd476b7e0efb1aaf2e586825647cf2532086243806caed4c00dbda04d",
+      "bytes": 66543,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG043.webp",
+      "sha256": "b800534da3e450e3f6d769bc43027b6e9399696284f89d29fec503fe3806f156",
+      "bytes": 904234,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG043.webp",
+      "sha256": "b800534da3e450e3f6d769bc43027b6e9399696284f89d29fec503fe3806f156",
+      "bytes": 904234,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG043.json",
+      "sha256": "21cd3254990d077e8f2288e82629a8b7a431da427016b475d4ee86a25a71f7de",
+      "bytes": 5933,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG043/gallery_4191.jpg",
+      "sha256": "3793fea7dce40936e4bb6ea6b800625d2722c413d847f92956c5b77c40586ccf",
+      "bytes": 58065,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG043/gallery_4192.jpg",
+      "sha256": "63a15d421cda3e7d3be5499a3a6691b7b0713efb0b84b666c6cc67480158a8ef",
+      "bytes": 55240,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG048.webp",
+      "sha256": "8fa940e9725ad36e1f2330952a01e67eb8eb49b8399c54b438dd154e8481ec13",
+      "bytes": 871542,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG048.webp",
+      "sha256": "8fa940e9725ad36e1f2330952a01e67eb8eb49b8399c54b438dd154e8481ec13",
+      "bytes": 871542,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG048.json",
+      "sha256": "2e5ceae2da7652170f7c9908f4f463cc29a5599d29ffab5f1152a473926ae78e",
+      "bytes": 5910,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG048/photo_2.jpg",
+      "sha256": "57caa88ecca65b946a9cef52e0aef3dfb43189802f29089452fa62ddc2e21e3e",
+      "bytes": 68509,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG048/photo_3.jpg",
+      "sha256": "cea4fd9c881879b97b4a24306037837ad4a404fb1ea2ffeef21b9b8a60e2904b",
+      "bytes": 64958,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG044.webp",
+      "sha256": "a949ea3d0f1ea89dc6c23261f043a3499c76c568bb35536ee68a178710a10f57",
+      "bytes": 977796,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG044.webp",
+      "sha256": "a949ea3d0f1ea89dc6c23261f043a3499c76c568bb35536ee68a178710a10f57",
+      "bytes": 977796,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG044.json",
+      "sha256": "ed5a38b46e566e3eece31fec0e4e7db16821f3c70199d961b4f767d2447d17bb",
+      "bytes": 5925,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG044/gallery_4269.jpg",
+      "sha256": "1773474853ac06da4abb1d1fe58c61579b8ee54f0c305ea4dacfe573c1358b17",
+      "bytes": 65928,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG044/gallery_4270.jpg",
+      "sha256": "91772b7793d718af91126b9567acc49c305c1001622e79f49a6f5c77f1dbc80a",
+      "bytes": 63522,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG053.webp",
+      "sha256": "e3419e43918c29d695dc0431cfdff8f3f066c83baa7a5d651894859157580ba8",
+      "bytes": 902068,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG053.webp",
+      "sha256": "e3419e43918c29d695dc0431cfdff8f3f066c83baa7a5d651894859157580ba8",
+      "bytes": 902068,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG053.json",
+      "sha256": "2bdb05bb3f3010fc163aeccd853004bb5523fd4877f3dcd376af681fd3792cc4",
+      "bytes": 5904,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG053/photo_2.jpg",
+      "sha256": "c0854f1923626213f3b99f5b1a400db317f6d847f180b33f2ad960dc1cf88957",
+      "bytes": 50777,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG053/photo_3.jpg",
+      "sha256": "fed27395c5bc3e8fddef98d56e1ce9fec6a6a3737936fbfae45d95a311bd8b7b",
+      "bytes": 53217,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG050.webp",
+      "sha256": "74e7ca9865e149a3c5cc76feb704f5d0a5d100b9d5c0ca872e067532a22ec975",
+      "bytes": 883504,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG050.webp",
+      "sha256": "74e7ca9865e149a3c5cc76feb704f5d0a5d100b9d5c0ca872e067532a22ec975",
+      "bytes": 883504,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG050.json",
+      "sha256": "3afd54198b1690b28da910a6ca95a5a295fdaaeef183147b8c082d0dbc4e7a60",
+      "bytes": 5875,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG050/photo_2.jpg",
+      "sha256": "0d690169d79252b24e3db744e0f47c19bbad08eea0086d9385ad37c2de5eb054",
+      "bytes": 70489,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG050/photo_3.jpg",
+      "sha256": "9838e54de673f80a978d49dfe13871b6d196e0e5f6accd8b29e447b884ecbd7c",
+      "bytes": 73508,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG047.webp",
+      "sha256": "8aa2aff8e4e882c7110f410cdcdfcded5ebf81d0e2ebdec6cff99c6102f65f8f",
+      "bytes": 930448,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG047.webp",
+      "sha256": "8aa2aff8e4e882c7110f410cdcdfcded5ebf81d0e2ebdec6cff99c6102f65f8f",
+      "bytes": 930448,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG047.json",
+      "sha256": "0cbe436c327ff6a61d6916487948ef0939e0984a16dd1fcd6060099d599988ee",
+      "bytes": 6027,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG047/photo_2.jpg",
+      "sha256": "15fb776f4b227363e896e581311afd97f3d317be735b42987d6b08b0baf5e9db",
+      "bytes": 69933,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG047/photo_3.jpg",
+      "sha256": "8f39a57f5702d3874f65208fd49a5c36d780e7dbc6c224801f656de32ba91c68",
+      "bytes": 64371,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG045.webp",
+      "sha256": "84d212de822ee2321ddf40f0f483b1565ecad84429ae8b4c2dd2f9d94c02f4bc",
+      "bytes": 967290,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG045.webp",
+      "sha256": "84d212de822ee2321ddf40f0f483b1565ecad84429ae8b4c2dd2f9d94c02f4bc",
+      "bytes": 967290,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG045.json",
+      "sha256": "fcd27bb4113b886d18550572ffc4fef90194b8c3bc2999e52d79f6c9244869da",
+      "bytes": 6194,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG045/gallery_4385.jpg",
+      "sha256": "6d54b3f1e7fca76fefcb77da9568bb2df16f9c9bc85899575480390b3df7c511",
+      "bytes": 77819,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG045/gallery_4386.jpg",
+      "sha256": "624b790c60aa4c7478ab9eb45dbc2a339336fe3e1cdb95bcdb9db43f9603db18",
+      "bytes": 79206,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG066.webp",
+      "sha256": "9148e6ca1793ee48a6aef784697681a7c14f44b0f64ec6c8844150246ee83f21",
+      "bytes": 863608,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG066.webp",
+      "sha256": "9148e6ca1793ee48a6aef784697681a7c14f44b0f64ec6c8844150246ee83f21",
+      "bytes": 863608,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG066.json",
+      "sha256": "b1d259262e1abbcad80fd7a3801e693134a40c070f9b98b689397125e86a8726",
+      "bytes": 4668,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG066/gallery_155178.jpg",
+      "sha256": "e7cc216ce014fdff89e2d97f484610cbe0a038dc3ee5eb193b44aa8424d78b74",
+      "bytes": 64701,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-batch-08-actual.json",
+      "sha256": "5b3ebd044495fbc71a4556551b4d553ab56571fd9b55aebd34173835b57b1688",
+      "bytes": 5197,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG061.webp",
+      "sha256": "8f89733af45b6d01153af1a13ffd47a02c066833cafc63eede07da16bc49ba26",
+      "bytes": 906116,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG061.webp",
+      "sha256": "8f89733af45b6d01153af1a13ffd47a02c066833cafc63eede07da16bc49ba26",
+      "bytes": 906116,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG061.json",
+      "sha256": "3a142104fd103f8390bf4685a63e66b5847fb61751843e41aa38d1974a5c4b68",
+      "bytes": 5966,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG061/gallery_150232.jpg",
+      "sha256": "6c0631a1a1aebd73a186c2f9de2aefd8896e8488c4e9c0d546e69f7916b75ffd",
+      "bytes": 71503,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG061/photo_2.jpg",
+      "sha256": "f553ae63abf5f22e929fc6d382aaf3b4740912aa7c0f7d86f1869cd78ddfa31a",
+      "bytes": 60335,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG064.webp",
+      "sha256": "94d54f1e7e5d5f5639b488c75c66875d0f49b60072d67fb036a2a9e798d82c55",
+      "bytes": 944524,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG064.webp",
+      "sha256": "94d54f1e7e5d5f5639b488c75c66875d0f49b60072d67fb036a2a9e798d82c55",
+      "bytes": 944524,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG064.json",
+      "sha256": "97a860c6c094b1d7429e86d08c6126fc30d07b2fc8e28847cee2201dc5ab8a3e",
+      "bytes": 5886,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG064/photo_2.jpg",
+      "sha256": "f95792d9cb154b0ce7b2c7cfb70416b34b4a041907412f900830bc7b2ac236e0",
+      "bytes": 70359,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG064/photo_3.jpg",
+      "sha256": "727523434669c74097de0893f88b6ccb32558dc501eb548e7dd6b7836c00c0db",
+      "bytes": 63136,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG056.webp",
+      "sha256": "6daca862cd020088ff7bfc47d5330543f8df6786e8c06cc8f04782e27af893f5",
+      "bytes": 899330,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG056.webp",
+      "sha256": "6daca862cd020088ff7bfc47d5330543f8df6786e8c06cc8f04782e27af893f5",
+      "bytes": 899330,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG056.json",
+      "sha256": "c7123024eec5660db0eec17f403a1336f8b11e2cf9d221fb6da4d4c2da36685f",
+      "bytes": 5864,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG056/photo_2.jpg",
+      "sha256": "8385e6c4b9a565ed1a89dbeea9e94b37a7cf51015458ac0b55e03e0cdeda5bfc",
+      "bytes": 66040,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG056/photo_3.jpg",
+      "sha256": "ebc3392ce33691b2895e525d42541c4b18472a097d5ac9db8aa58e99da8932da",
+      "bytes": 65066,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG057.webp",
+      "sha256": "6acaa55c087274ea75c2e05e04fb64d23cb34ba6eb91f0098388cdfa854c2ce9",
+      "bytes": 886128,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG057.webp",
+      "sha256": "6acaa55c087274ea75c2e05e04fb64d23cb34ba6eb91f0098388cdfa854c2ce9",
+      "bytes": 886128,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG057.json",
+      "sha256": "c9ff9fd167ff94c88978e7672edd30bd4bacc0e9857f44e4dec7e581e7dc90ee",
+      "bytes": 6094,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG057/gallery_143020.jpg",
+      "sha256": "f2e24712e4948347dd0010b970d09f21e3042b91911828a9f821233ab07b8261",
+      "bytes": 59385,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG057/photo_2.jpg",
+      "sha256": "e37c14e8d5680498f06555fce18d6cbfd1a9b5a00bc0b36dfc58e7e9bdbd166b",
+      "bytes": 82925,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG060.webp",
+      "sha256": "d8185b834fe1d50fdba52e761089d9c10a410d44530ea41fa7da2dac279c3337",
+      "bytes": 973448,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG060.webp",
+      "sha256": "d8185b834fe1d50fdba52e761089d9c10a410d44530ea41fa7da2dac279c3337",
+      "bytes": 973448,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG060.json",
+      "sha256": "ee49b5aa667a79fb7c8a98aaa2b66cd1423d36836d7b33fa9771779690fb6fa2",
+      "bytes": 6073,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG060/gallery_149430.jpg",
+      "sha256": "55d1e994eda638052409f79200250c892c98a2a53757b07a2264bc836c1b10f0",
+      "bytes": 70153,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG060/photo_2.jpg",
+      "sha256": "ed5ace15f3ab44baffc047158a0222d5918f200f69f01bf0fa81bd934ef6c9c2",
+      "bytes": 76239,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG058.webp",
+      "sha256": "10275a260b60a067b688377e455b9fa8f19de4874d1db3f2b20bfd85142e0cc4",
+      "bytes": 937660,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG058.webp",
+      "sha256": "10275a260b60a067b688377e455b9fa8f19de4874d1db3f2b20bfd85142e0cc4",
+      "bytes": 937660,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG058.json",
+      "sha256": "56d8bd60e6005b2e1c91acac5b1f716b667404644be77dda70262ed174e8d097",
+      "bytes": 6174,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG058/gallery_145297.jpg",
+      "sha256": "fe695e072e0c9bb95f18d99a817b28725e1f40030791e02506ab993328357b0a",
+      "bytes": 68429,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG058/photo_2.jpg",
+      "sha256": "9adb73197b8fe184f0a088f262fbe41ca44365b03c685782649db8b583af9cd7",
+      "bytes": 77869,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG065.webp",
+      "sha256": "224d8581c5c5c59c660491c2aedec42d33f213b9bde2b2558ede9278753ec89c",
+      "bytes": 964866,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG065.webp",
+      "sha256": "224d8581c5c5c59c660491c2aedec42d33f213b9bde2b2558ede9278753ec89c",
+      "bytes": 964866,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG065.json",
+      "sha256": "f933c8f1ecee3de106ed2b70e5420967908bc4d6352e2d9f6ba6d9d2f4811c41",
+      "bytes": 6373,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG065/gallery_154163.jpg",
+      "sha256": "efbaa93f84d36133c307621ebb6c61c0b5e145d16ede1018cacd6bb405a8810b",
+      "bytes": 70811,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG065/gallery_154164.jpg",
+      "sha256": "a122c300a605baef18f3d6a3bc5e0e1ccdb15c86be6b6ce1fcb3d14b0a817ada",
+      "bytes": 69202,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-personal/LG065.json",
+      "sha256": "dfb161e0e9fe8433540ce1d216e50d4eb99d8a019d2e50dbd07b4f1348354a28",
+      "bytes": 1329,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG062.webp",
+      "sha256": "78f65f92295d33686b41fe67b8d00c593d96356104f45a409c8c5daff5303b26",
+      "bytes": 859240,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG062.webp",
+      "sha256": "78f65f92295d33686b41fe67b8d00c593d96356104f45a409c8c5daff5303b26",
+      "bytes": 859240,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG062.json",
+      "sha256": "f50a1f6ac0ca50b2f30384fded678b50d30d0f5b5658221ddc94a83cf1cbc273",
+      "bytes": 5867,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG062/photo_2.jpg",
+      "sha256": "d8ec7fb4016386b11748d4312fc57d3497589d4324c469a0c343e09eadfefaee",
+      "bytes": 67202,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG062/photo_3.jpg",
+      "sha256": "ed614f31da8b2ab1c09db27d191e7b24c7cb89a438b6674b1ee582b42666a667",
+      "bytes": 63738,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG063.webp",
+      "sha256": "c6e167cffcbe5fb535ca7d69b035561731c187b85907ba6035f954c8c5f77d57",
+      "bytes": 839406,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG063.webp",
+      "sha256": "c6e167cffcbe5fb535ca7d69b035561731c187b85907ba6035f954c8c5f77d57",
+      "bytes": 839406,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG063.json",
+      "sha256": "ea4ce2409084174789895042aa397f1e1be41af8322abc837e20eadc9641b590",
+      "bytes": 6067,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG063/gallery_152192.jpg",
+      "sha256": "aa28069729bd9c86f3bd0f3808b84c4b04610637d759e9a6817c1c9c9ce69012",
+      "bytes": 67609,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG063/photo_2.jpg",
+      "sha256": "57642019a7cb707283ad7a6ab3474be20ee3ae739ae1f0569228f3a26d3b219d",
+      "bytes": 57545,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG059.webp",
+      "sha256": "7578b8458ac85e2c99ebdde707f2113ec08fb2d6abcaf279cb4c23adb333f38f",
+      "bytes": 904286,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG059.webp",
+      "sha256": "7578b8458ac85e2c99ebdde707f2113ec08fb2d6abcaf279cb4c23adb333f38f",
+      "bytes": 904286,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG059.json",
+      "sha256": "c0c884baa141a3275e11e3492f00eca0a4d28bcc99a1aa15fb20f05e2e2f7c0a",
+      "bytes": 6108,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG059/photo_2.jpg",
+      "sha256": "4c569c739054137c391af0227c9e7459e52f160e4dcb31af93c747ee2ecac8ac",
+      "bytes": 72911,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG059/photo_3.jpg",
+      "sha256": "94e4d373f5ce87d60a0a27e690e7c95e12a3e52cfb1f0d04bdb39e67a1f2f9f2",
+      "bytes": 75108,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG055.webp",
+      "sha256": "a4fabe0b4cffb103d48aac1b4d60f923c105082b3fd7be7f2d75ecc38da9e8f1",
+      "bytes": 936902,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG055.webp",
+      "sha256": "a4fabe0b4cffb103d48aac1b4d60f923c105082b3fd7be7f2d75ecc38da9e8f1",
+      "bytes": 936902,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG055.json",
+      "sha256": "c628bb390b59e71134dc359fe28628cddca782cfb1a1d4cc8437748b57e4f160",
+      "bytes": 6177,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG055/photo_2.jpg",
+      "sha256": "181e7c1edecdcac55c92f22cd141e4cd5231a82d7794bd9c1615d5d226c259a9",
+      "bytes": 66509,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-a/references/LG055/photo_3.jpg",
+      "sha256": "516603c30e049ab67841379fb2d97ae97075089a48e81ee13977efee7999a848",
+      "bytes": 62679,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG076.webp",
+      "sha256": "a4433aad14373c0460004edc8844d4ebdd330c17e7a6a51e1f94cad71eb25fb5",
+      "bytes": 923722,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG076.webp",
+      "sha256": "a4433aad14373c0460004edc8844d4ebdd330c17e7a6a51e1f94cad71eb25fb5",
+      "bytes": 923722,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG076.json",
+      "sha256": "3149b8b09573cd31c4136bd844261bc9ea76278207caa1cc7cbb5a4c143ac8a5",
+      "bytes": 5443,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG076/photo_02.jpg",
+      "sha256": "34adf08064faee1532b6d3bcfbb2bf0b9b394b5a8c88cf4cb3a9e46810d467b7",
+      "bytes": 69850,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG076/photo_03.jpg",
+      "sha256": "2b45d54de0148a7e9b69d1b2362c0747be8ce873b55cdb93ba37966783d4dae4",
+      "bytes": 68011,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/checkpoint-03.json",
+      "sha256": "dfb9ca0c413555ea854d789a9c6a6494c4fb7400d27fa49430415aafec1c9ab6",
+      "bytes": 274877,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-batch-09-actual.json",
+      "sha256": "2eaa3b7a5e618247c2692d03876763348174fde997fb092dbaa2fb0b0cbc4dfd",
+      "bytes": 5197,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG072.webp",
+      "sha256": "ea058b57f263b1963c2df2fd416314f662242aa9851a8c6a72fab0d31c9921e5",
+      "bytes": 848314,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG072.webp",
+      "sha256": "ea058b57f263b1963c2df2fd416314f662242aa9851a8c6a72fab0d31c9921e5",
+      "bytes": 848314,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG072.json",
+      "sha256": "2ad6d8464098c73257bb60a6d379290f8a1830daab8f8e67aa7671fdf418e5ff",
+      "bytes": 5437,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG072/root_full_1.jpg",
+      "sha256": "817e3d5d10217230b8b26ce794bca4f748400ef3d1146fda1e3451d26ef30d13",
+      "bytes": 66946,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG072/root_full_2.jpg",
+      "sha256": "388755ccd157741896b52f9f4c018c035b5ee324c511d5e65fa98e69c6a507cb",
+      "bytes": 67309,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG069.webp",
+      "sha256": "3f261d23af287d228719696223b7a78bba36a6a8e8887aebcb3ee0e25f4ea380",
+      "bytes": 899084,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG069.webp",
+      "sha256": "3f261d23af287d228719696223b7a78bba36a6a8e8887aebcb3ee0e25f4ea380",
+      "bytes": 899084,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG069.json",
+      "sha256": "4824b8c9271f0597052f456eaec349a0c478c2a04b95cc0f68484880f5024996",
+      "bytes": 5493,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG069/photo_2.jpg",
+      "sha256": "4f05dfc35de5639f7f2ebd3a334a56845175d010ffbd5393504d93c19339271b",
+      "bytes": 68135,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG069/photo_3.jpg",
+      "sha256": "6e1f940b50dfeceb614cb9382b2b0251a3daf7f47175cc46ed601933246c9db1",
+      "bytes": 65160,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG068.webp",
+      "sha256": "1eb5f8e1107ff388e7989ac0232e3f8abefc168c74445a47e727c0262933c23c",
+      "bytes": 903930,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG068.webp",
+      "sha256": "1eb5f8e1107ff388e7989ac0232e3f8abefc168c74445a47e727c0262933c23c",
+      "bytes": 903930,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG068.json",
+      "sha256": "182d05ee00bdfd958c1fab5c982c24d7a5141cb23638cf23ac43e6db2621cd9f",
+      "bytes": 5251,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG068/photo_2.jpg",
+      "sha256": "532e2eaab3a48317104624de0c13e74aee18d6312b502b14431f32f901d4d882",
+      "bytes": 67808,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG068/photo_3.jpg",
+      "sha256": "b0fe68512d9f943b723e0361f1febf71a3effd565294c04a2736c746873709c8",
+      "bytes": 65153,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG077.webp",
+      "sha256": "17d980ac11b3301a4c8c6bd9a92a256e317925ea1106fd0688231d6a98813cc1",
+      "bytes": 867530,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG077.webp",
+      "sha256": "17d980ac11b3301a4c8c6bd9a92a256e317925ea1106fd0688231d6a98813cc1",
+      "bytes": 867530,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG077.json",
+      "sha256": "3e2a1b86be4fc4ed9edf4f75b4d3eb10b4dcf73f4fb4511be425fe16f17ad84b",
+      "bytes": 5630,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG077/photo_02.jpg",
+      "sha256": "f4d6cb9f37e0eb3265410be2bf1ac7d89d5d293d560faa6aa9e9e251839ba24b",
+      "bytes": 78351,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG077/photo_03.jpg",
+      "sha256": "3b96a8a20b256d96b4a190bc4b8ab1e8266676dca32d72ede1be6033fccc2814",
+      "bytes": 75083,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG073.webp",
+      "sha256": "6d8477bfd7b25435d0f6a9ade40382e20b46b8c2629f913489f0ee54d2676b89",
+      "bytes": 1029678,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG073.webp",
+      "sha256": "6d8477bfd7b25435d0f6a9ade40382e20b46b8c2629f913489f0ee54d2676b89",
+      "bytes": 1029678,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG073.json",
+      "sha256": "1b74ac0ecaa6d9df8bb0c64f754d46ae08411edfb02b9615447de95d455ab60e",
+      "bytes": 7023,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG073/root_full_1.jpg",
+      "sha256": "ef69f6ab89bee7abbaa1e167fc6d149f5217f5a420eeb9c53d72138814223aaf",
+      "bytes": 88874,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG073/root_full_2.jpg",
+      "sha256": "0ad708133924884e9b0ab0099f06815f6bc999eeb96013c79245878ec1ee0ea4",
+      "bytes": 84920,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG073/root_full_3.jpg",
+      "sha256": "d9988305fcd0701e4bd397efb9e1b803fd74e47ff8f1f1b3b116e66daefa0816",
+      "bytes": 79271,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG067.webp",
+      "sha256": "08d8f9d4cf2343b12eca3d7ae605eb387a4b8ed72b1539e18f85137040b705b4",
+      "bytes": 936818,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG067.webp",
+      "sha256": "08d8f9d4cf2343b12eca3d7ae605eb387a4b8ed72b1539e18f85137040b705b4",
+      "bytes": 936818,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG067.json",
+      "sha256": "e8c6e4f3e4d52331668573f9ee61d1cc8aeaec3b005f63956a723036e81486d2",
+      "bytes": 5431,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG067/photo_2.jpg",
+      "sha256": "4894a67ba016fe377c8e484284fb223fdf037309be89862dc1c90bfa71810a61",
+      "bytes": 67196,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG067/photo_3.jpg",
+      "sha256": "f9938e06577d443527aa84ca3140e2e924378362b969892858c809deb1807a90",
+      "bytes": 64953,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG071.webp",
+      "sha256": "321cb744a5e3113765e5cb01ea9fea524e7a96f0bf2ac8eb033cf80e4d457bec",
+      "bytes": 922316,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG071.webp",
+      "sha256": "321cb744a5e3113765e5cb01ea9fea524e7a96f0bf2ac8eb033cf80e4d457bec",
+      "bytes": 922316,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG071.json",
+      "sha256": "1ecadde2b54bf2c0a8a95f10984743288093b816bbd2de5bd91a94dd87521356",
+      "bytes": 5454,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG071/root_full_1.jpg",
+      "sha256": "2e2db1924e6e7937af702e57900da862f076db189e9c20b289708786db99063b",
+      "bytes": 65750,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG071/root_full_2.jpg",
+      "sha256": "b08f195050001a806c87c1c23e6d375fbfa9bcbb1af41d75d69aed3a9cc5e424",
+      "bytes": 64561,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG070.webp",
+      "sha256": "fc04890f83ee222084f2279403eda68ee15b2e9041b446ff7b390186b4e7588f",
+      "bytes": 879044,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG070.webp",
+      "sha256": "fc04890f83ee222084f2279403eda68ee15b2e9041b446ff7b390186b4e7588f",
+      "bytes": 879044,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG070.json",
+      "sha256": "f0c5ce884aaf96b9929dc57fa7e26924f86fdcb8c5ca6f123e1c01739ed135ce",
+      "bytes": 5272,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG070/photo_2.jpg",
+      "sha256": "d23e682abf0a32656be36e2c6c39d41d2add1d90fa22b2124a1ad2305b1a0eca",
+      "bytes": 62725,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG070/photo_3.jpg",
+      "sha256": "c9d35937abc2fa1e1e277dc6e1b294a68d11b6c01ab56f8b22b3da332034b08e",
+      "bytes": 63203,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG074.webp",
+      "sha256": "e22ef3c385c89216f0ac3ae9ec4dbe7d256ad6f442c9dd47d19dad52bb46b22c",
+      "bytes": 918254,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG074.webp",
+      "sha256": "e22ef3c385c89216f0ac3ae9ec4dbe7d256ad6f442c9dd47d19dad52bb46b22c",
+      "bytes": 918254,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG074.json",
+      "sha256": "3db564c7a5173383540734467a8619ca63a25935d464204cb5b5bc4020ddced1",
+      "bytes": 5544,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG074/photo_02.jpg",
+      "sha256": "7a7abe4ed527c5043243fdbf82d62a9c14bbc4399d27198bbc847badc2202351",
+      "bytes": 86470,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG074/photo_03.jpg",
+      "sha256": "528d4685bf968f15fbbe2a5e544c94058bc059e60cd6a332cdaadfb4a73a9393",
+      "bytes": 76971,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG078.webp",
+      "sha256": "913b4803915c4673c809ba76a27e25f2d78c0e0ad80d3b03bf2334e7bc6722fe",
+      "bytes": 855952,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG078.webp",
+      "sha256": "913b4803915c4673c809ba76a27e25f2d78c0e0ad80d3b03bf2334e7bc6722fe",
+      "bytes": 855952,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG078.json",
+      "sha256": "2b398bb0c4999e09a9379e0eb4d7c01fa85ed1c1f33974db5e6b872990b7834e",
+      "bytes": 5513,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG078/photo_02.jpg",
+      "sha256": "e23d3673040d390cf6b871160218d21120c97edba73bcc717492bd6818805316",
+      "bytes": 72206,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG078/photo_03.jpg",
+      "sha256": "470f1c5ee404ae3c39313f7b6803b9316a2ee20dd3fe04b9f00bdf4438478146",
+      "bytes": 72367,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG075.webp",
+      "sha256": "d42e78ecf700dcfea805f94b9fd137111164124d47356168dff2a9326aa65789",
+      "bytes": 946718,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG075.webp",
+      "sha256": "d42e78ecf700dcfea805f94b9fd137111164124d47356168dff2a9326aa65789",
+      "bytes": 946718,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG075.json",
+      "sha256": "146f1a38e222b0b44014c4c53b0046ee253b466d59e9ac877f5c361c1ccc6184",
+      "bytes": 5471,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG075/photo_02.jpg",
+      "sha256": "9a28a771aab594370ec35cb51e76d0b937c57690336014f4ee80790678a09335",
+      "bytes": 79760,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG075/photo_03.jpg",
+      "sha256": "c990769b18a9c59a8abf59415e582e5f4c5b3b9b81bfc358d73cf30542e1c206",
+      "bytes": 72975,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG081.webp",
+      "sha256": "86a7bc3702c95b3ac70107c14d9bc4017de466373ab2cef58fe63ca91c6bc24f",
+      "bytes": 857922,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG081.webp",
+      "sha256": "86a7bc3702c95b3ac70107c14d9bc4017de466373ab2cef58fe63ca91c6bc24f",
+      "bytes": 857922,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG081.json",
+      "sha256": "5f061d7e56afb2d9d2c742850ad64930633571854ef9c13a15bd42f83bd14e44",
+      "bytes": 5696,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG081/photo_02.jpg",
+      "sha256": "5a4dfbdfe558d2545e89f5fb2bfbefe603c534c73e9aca4b468f529610bb6674",
+      "bytes": 67302,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG081/photo_03.jpg",
+      "sha256": "82afca48868d019245de5f0780cbfcf3dccd829261f1dd8e07158f8f65f3fe84",
+      "bytes": 64663,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-batch-10-actual.json",
+      "sha256": "f0ba89a125807516acec1b9d0f2917710407110d55b5ffc5c09246f292d5dc06",
+      "bytes": 3097,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG084.webp",
+      "sha256": "6e38aa0f8cbdb2f0c5248eb30aa746e6d97d95ea77fe969e314d48223ab849d0",
+      "bytes": 904604,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG084.webp",
+      "sha256": "6e38aa0f8cbdb2f0c5248eb30aa746e6d97d95ea77fe969e314d48223ab849d0",
+      "bytes": 904604,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG084.json",
+      "sha256": "cbbd124bfe55195515119c69e91f10f94f18960ca5c5a34a0bc15e9263681346",
+      "bytes": 5529,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG084/photo_06.jpg",
+      "sha256": "a950d4cccade6594be9222fda4c8a4dba4bdb085677b55cba6b0befcf80f1cc2",
+      "bytes": 72109,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG084/photo_07.jpg",
+      "sha256": "7f660e741270d84f2e2e1f0628241c70b0c92537ac2c81d02b60439839a576a2",
+      "bytes": 70506,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG080.webp",
+      "sha256": "5fdbd4780a821f1542a08a209ea6e830874b05b5028c7fc17dac4b5be4a4e8fa",
+      "bytes": 851752,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG080.webp",
+      "sha256": "5fdbd4780a821f1542a08a209ea6e830874b05b5028c7fc17dac4b5be4a4e8fa",
+      "bytes": 851752,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG080.json",
+      "sha256": "c7ddf480697fe3d2620061c5201580f693b9bf2d587a608a4df7f466b3533366",
+      "bytes": 5562,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG080/photo_05.jpg",
+      "sha256": "eef487f3e98de3ba20a31149e399b2d700f14477620d3420aa612c15f2d12529",
+      "bytes": 43463,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG080/photo_06.jpg",
+      "sha256": "8eae518c68e17c298cec192996012a3a3e7429fe838d9b479e0922e05ba86b41",
+      "bytes": 46916,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG082.webp",
+      "sha256": "70f6df81ce0470118f6493d08abef4920bd910bbd004567059f0de2b73031057",
+      "bytes": 932046,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG082.webp",
+      "sha256": "70f6df81ce0470118f6493d08abef4920bd910bbd004567059f0de2b73031057",
+      "bytes": 932046,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG082.json",
+      "sha256": "309b2e4b6011bfd74a41e0f169ae81d70d2e7106f96f4874414d7abc68807a5b",
+      "bytes": 5619,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG082/photo_04.jpg",
+      "sha256": "c1f39e90c6a070916a643a84d6783a61837d7679122c8332afb79c6be51ee259",
+      "bytes": 71065,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG082/photo_05.jpg",
+      "sha256": "aa5f724e0d46e5bc3b1f72807c155f1edb220ffba984b71d1fc4e01575406050",
+      "bytes": 73511,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG079.webp",
+      "sha256": "1055d2743abd28a25f96579235c31253e9d11065fbef616290d4428e4e605f87",
+      "bytes": 928140,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG079.webp",
+      "sha256": "1055d2743abd28a25f96579235c31253e9d11065fbef616290d4428e4e605f87",
+      "bytes": 928140,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG079.json",
+      "sha256": "ace335df5d638460ac7f74ebf002931f2025a87b8c15c2d124fbd113d6567be7",
+      "bytes": 5411,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG079/photo_02.jpg",
+      "sha256": "a4189265cf9400204146c08992cd0755c4104f5c811869e8663efe6182e2a573",
+      "bytes": 76670,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG079/photo_03.jpg",
+      "sha256": "44e0c204c0bbe659f253fb7ef224b2b9853709bad7242e756beff5334b42d190",
+      "bytes": 73957,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG083.webp",
+      "sha256": "25cf88188ae4ff5c38ac19551851bbd62d0e5d23029c0b13e5ea9e71974b1a37",
+      "bytes": 885350,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG083.webp",
+      "sha256": "25cf88188ae4ff5c38ac19551851bbd62d0e5d23029c0b13e5ea9e71974b1a37",
+      "bytes": 885350,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG083.json",
+      "sha256": "ad0674ef2b4743fb2899a31a444fd079099948192a952faef6393919e6efc049",
+      "bytes": 5448,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG083/photo_05.jpg",
+      "sha256": "9c4ed1e83743361b798023e3097f62a99e6e549c487ac9886b3b4f0db81dab6a",
+      "bytes": 76987,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG083/photo_06.jpg",
+      "sha256": "9a828abc9d1048a1a36464fcb61b0754ec4f3ba1d231ac28c330a7a24c64414e",
+      "bytes": 75646,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/ICV01-red-2103-actual-provided.webp",
+      "sha256": "ebf5bc86086de4f0a3c47823a9fdae6cec94bdb6fb0587391fed887962c5c4a3",
+      "bytes": 937528,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/b3cae7412db1d1bf6d6a79f1302293cdf39b20774271301211744c5ec1cd1849",
+      "sha256": "80c37cef63f4a65efbd3869f3750d8f31246fb806ae93b709ea50eb418ee4d6a",
+      "bytes": 84557344,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/technical-raster-replacement.json",
+      "sha256": "99224b9dcae37aa91b6c3d4caaa69b077666004d04b6b552394431f94e883bdd",
+      "bytes": 1370,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/replacement-before/9e44f670-45f5-4383-92af-1f50ca71c914.webp",
+      "sha256": "7dd06c38f5eb386b0fec8746df8291e3e3798ff251a79ad84e97b51eaf7735ca",
+      "bytes": 69162,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/IST018.webp",
+      "sha256": "ebf5bc86086de4f0a3c47823a9fdae6cec94bdb6fb0587391fed887962c5c4a3",
+      "bytes": 937528,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/IST018.json",
+      "sha256": "582008fd201ce8618366fded0f681c2b255488edabce71104b330ade9ad8b958",
+      "bytes": 5575,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/IST018-i-modelcars-2.jpg",
+      "sha256": "d7ff5a69a74f586ff0e43aefcc33fe5771387cab4d583578e76ef2f9fe823647",
+      "bytes": 237462,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/IST018-i-modelcars-3.jpg",
+      "sha256": "86b503dc19f4d0acfb31d36bac58231bf6962d0845266c0fbdd74b206c2b5d70",
+      "bytes": 210744,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/IST018-independent-FULL-QA.json",
+      "sha256": "61c639872f8469078cc4e502403134370ed6bd7c4aad1d1c4edc47da0d2c0800",
+      "bytes": 12479,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-personal/IST018.json",
+      "sha256": "87e0cacdea6f8070538b7c35b5584b6bd95797f478b69268634ed0c5d2aec68b",
+      "bytes": 2421,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/IST018-current-public-before.webp",
+      "sha256": "7dd06c38f5eb386b0fec8746df8291e3e3798ff251a79ad84e97b51eaf7735ca",
+      "bytes": 69162,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/IST018-i-modelcars-1.jpg",
+      "sha256": "ba82e91860c7bbbfec4c5d6877a31577fe7991861ebf0a1df3c620cff0a54609",
+      "bytes": 182163,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/IST018-scalecar-1.jpg",
+      "sha256": "46771a303b8db2899129e3b58de7b27be80440c95e6f0789cbec913b76c8e2e5",
+      "bytes": 51233,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/IST018-scalecar-2.jpg",
+      "sha256": "b425acbcf8d99b26e66f1bee46a60874830862df209a856fa20af173fddbd620",
+      "bytes": 80961,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/IST018-scalecar-6.jpg",
+      "sha256": "0d8f0219985d1b9f34908dc101383f349d5832a5e1ad336d420de1546d78b27a",
+      "bytes": 69909,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG086.webp",
+      "sha256": "2b25bc4f50c19e5502936df978cb453f414824a1dc716620daaf8393644db81a",
+      "bytes": 921566,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG086.webp",
+      "sha256": "2b25bc4f50c19e5502936df978cb453f414824a1dc716620daaf8393644db81a",
+      "bytes": 921566,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG086.json",
+      "sha256": "ca8159afab85dc6c1569b9e707ab19071fc54f59dc2924fcd26a31156c8cb5d4",
+      "bytes": 5527,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG086/photo_06.jpg",
+      "sha256": "56a8b8e1ca6afb148317cf7bca0759c21312ec7b95dce2df1ff178b495e72086",
+      "bytes": 81528,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG086/photo_07.jpg",
+      "sha256": "26bac43d42ad3669a57d1a6d53f9852308e12f81057b76cff9a10f247de1258d",
+      "bytes": 79102,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-batch-11-actual.json",
+      "sha256": "d0d592c9a14ec0a92d4bbd4024f98ae7ec236c4f517fe1eccfb24d2862950cec",
+      "bytes": 2677,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG088.webp",
+      "sha256": "024233db532627c578311fa7ec8d202af29a6a5f3385d0cf8102ab663bbd3db6",
+      "bytes": 944730,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG088.webp",
+      "sha256": "024233db532627c578311fa7ec8d202af29a6a5f3385d0cf8102ab663bbd3db6",
+      "bytes": 944730,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG088.json",
+      "sha256": "7d9ef0e8810ae1f7c06e65b7c526c0340d90fee2b693d23e8d2f48dd54e2f4d5",
+      "bytes": 5480,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG088/photo_05.jpg",
+      "sha256": "a94397ff3cc59a4a8e58a92cc66684ed4e68b8bd1dda1aae99678b7b4bf693fe",
+      "bytes": 97026,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG088/photo_06.jpg",
+      "sha256": "e9d4464fe84879ee3f958cf2344088fa886e5e0e172d6949312ae93ef26d0830",
+      "bytes": 87599,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG085.webp",
+      "sha256": "771b65317b72afc392df76b57f7003ddb0738b467c5845cec1f8bc8467f13f1b",
+      "bytes": 866996,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG085.webp",
+      "sha256": "771b65317b72afc392df76b57f7003ddb0738b467c5845cec1f8bc8467f13f1b",
+      "bytes": 866996,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG085.json",
+      "sha256": "133581201faa8dae6c489c836d3ab7bc6e0532d67196f442f5be672adcc99376",
+      "bytes": 5509,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG085/photo_05.jpg",
+      "sha256": "aa5b5e4a0c88f028d33c588442f9af7802726bf1ccdc6efe0df3bc3049b21f38",
+      "bytes": 72287,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG085/photo_06.jpg",
+      "sha256": "57e02d981b686f3cd19055de28d83aadd3bbbb812fad3069eab70d294346ae21",
+      "bytes": 75904,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG087.webp",
+      "sha256": "1d21f6f590b837b218c0f89e80f2bfc157ba3c7b4c642f18b94ce8466bc4a7a7",
+      "bytes": 952132,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG087.webp",
+      "sha256": "1d21f6f590b837b218c0f89e80f2bfc157ba3c7b4c642f18b94ce8466bc4a7a7",
+      "bytes": 952132,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG087.json",
+      "sha256": "72fff3e727e5f2ec830b5aa0717d12f14702469e74753cef84a34722bfcbd7f8",
+      "bytes": 5503,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG087/photo_05.jpg",
+      "sha256": "a572e92767668f033398d548068c890788e5cdea3cf0b1155ad684d322242019",
+      "bytes": 79569,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG087/photo_06.jpg",
+      "sha256": "cf8c791bb586c0938a0bcdb6e5dada30f9c2728769214caf2b74a2e733e225f1",
+      "bytes": 80153,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG089.webp",
+      "sha256": "4f9df357c12f479fc2f8f613d82a851461c5e9d9e303c0dbc02abb5a7ee03509",
+      "bytes": 925832,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG089.webp",
+      "sha256": "4f9df357c12f479fc2f8f613d82a851461c5e9d9e303c0dbc02abb5a7ee03509",
+      "bytes": 925832,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG089.json",
+      "sha256": "e7a3106e5e9aa3648437937666cb6c7338b44bcfff10e7416fcc7aa42d9d072e",
+      "bytes": 5571,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG089/photo_05.jpg",
+      "sha256": "f18597676844240540b1d4c2e26ea977d3d19b865e2665422bb89736de76f75c",
+      "bytes": 78021,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG089/photo_06.jpg",
+      "sha256": "010e82077fa536e3c1c2c3a1083dc5e745d7da3cb11f4f9fef5e77bb6c0f431b",
+      "bytes": 78578,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG090.webp",
+      "sha256": "310e937a80f0b0b8e296c8730adec486d056cbb9fba1aa7004a941cfaff1e86a",
+      "bytes": 928426,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG090.webp",
+      "sha256": "310e937a80f0b0b8e296c8730adec486d056cbb9fba1aa7004a941cfaff1e86a",
+      "bytes": 928426,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG090.json",
+      "sha256": "8520463fb694c5b5e34b4974fe79fd731e915e5642fbf5f54819e3bc6a1743c9",
+      "bytes": 5505,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG090/photo_05.jpg",
+      "sha256": "cff13fb95018affe6e93da56f821baf628be322f969fa8fc7ba2ecb394c6ebd7",
+      "bytes": 82541,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG090/photo_06.jpg",
+      "sha256": "af48e909f8d93da1b690b2c0d8d1c015ade9d7e79584f71fa59e73ca4b7f9f8e",
+      "bytes": 79725,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG091.webp",
+      "sha256": "9eef90583c061c4a333b6fdb2a4564cca06bd82e0a64a1cbbc3c9796337a3ebb",
+      "bytes": 795736,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG091.webp",
+      "sha256": "9eef90583c061c4a333b6fdb2a4564cca06bd82e0a64a1cbbc3c9796337a3ebb",
+      "bytes": 795736,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG091.json",
+      "sha256": "3a89930fc7757638fa5fa5034b0fe160a52fab383a4ae2667af4904c2833708c",
+      "bytes": 6301,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG091/photo_05.jpg",
+      "sha256": "4bf8df684903f3e964e1cd8375cfcc9482f837cda804733ba9b28f82705e52e7",
+      "bytes": 73822,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG091/photo_06.jpg",
+      "sha256": "b71f76fbe7a393af7cc41b6a0866eaee08f23999e5ca5fe6df549624eb4300f1",
+      "bytes": 70950,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-personal/LG091.json",
+      "sha256": "b830c88c574c0bc4d098fe27107ef89effbf8ea8f8ae00787596989427cde61c",
+      "bytes": 1412,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-batch-12-actual.json",
+      "sha256": "b78179655f87529eaa9b373247800d0744e835dbdef806f82a7fc23df264f1b5",
+      "bytes": 2677,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG095.webp",
+      "sha256": "6e8f1314c95f6a923b265d32c4478ef4010ba6a439d58129378cd9720223e97c",
+      "bytes": 935202,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG095.webp",
+      "sha256": "6e8f1314c95f6a923b265d32c4478ef4010ba6a439d58129378cd9720223e97c",
+      "bytes": 935202,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG095.json",
+      "sha256": "1676b82d723b9f488622a6521e0de5daa04fb6770b4d1bb8658a4422039dd856",
+      "bytes": 5450,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG095/photo_05.jpg",
+      "sha256": "aa4e2485dcbb23ca36ad7cb0faffb2fdd0e954314a341d14ef79e155e8b5c6ef",
+      "bytes": 79849,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG095/photo_06.jpg",
+      "sha256": "e2700c6457a15d57e5e39d9aed841d5884aa416124e322e6031878d88f3bfb76",
+      "bytes": 84540,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG092.webp",
+      "sha256": "3e766ac5167622fc8ce91514e3f4c30ad5deef85c4cb296c608e280eb86c7d3c",
+      "bytes": 938324,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG092.webp",
+      "sha256": "3e766ac5167622fc8ce91514e3f4c30ad5deef85c4cb296c608e280eb86c7d3c",
+      "bytes": 938324,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG092.json",
+      "sha256": "c9d10de1b43b0718e270d61035cf0503cf0ff38a64d8c8bfbb223d1b2fa8282a",
+      "bytes": 5473,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG092/photo_05.jpg",
+      "sha256": "1aa36dfcafffd782ee82450598a7488c9adfca4a0062ab6f0a2e28b1acfe3c31",
+      "bytes": 81436,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG092/photo_06.jpg",
+      "sha256": "c8b226045ae34dcb20473cc747783b8938d7186beaf3546c8baa3983c9357a59",
+      "bytes": 77480,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG093.webp",
+      "sha256": "949cb2d580c19a54a925c12794e567dfc212afff7aa5a2fd78719397d1219de8",
+      "bytes": 903678,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG093.webp",
+      "sha256": "949cb2d580c19a54a925c12794e567dfc212afff7aa5a2fd78719397d1219de8",
+      "bytes": 903678,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG093.json",
+      "sha256": "e616e026fed2d9da53c6ecda4aeb2430580090fa8253cad409013ab46b2f4884",
+      "bytes": 5513,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG093/photo_05.jpg",
+      "sha256": "d87d4beeea26c3c66bac33db833020e223047678f3d0c4788b01a91b326eba05",
+      "bytes": 80105,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG093/photo_06.jpg",
+      "sha256": "9d1bed3c754507aacb337bcde48645fab92de3d9ee763fde4afec3b18a5427b9",
+      "bytes": 79836,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG098.webp",
+      "sha256": "29f97e4e8e16aaf7185aba1a73ef7d4f5f5bd8fd17dd95f8ec59acce18dc7157",
+      "bytes": 897522,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG098.webp",
+      "sha256": "29f97e4e8e16aaf7185aba1a73ef7d4f5f5bd8fd17dd95f8ec59acce18dc7157",
+      "bytes": 897522,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG098.json",
+      "sha256": "2ffd0d952cbdb1db1bae598327e3239e5c7a255cc86c1b949bdc1e236d78062a",
+      "bytes": 5507,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG098/photo_05.jpg",
+      "sha256": "d9f075ccd2d8f2a6c026ad20b8e1cdd6f4693f1e48e7b7d00d716f353eb5af67",
+      "bytes": 89163,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG098/photo_06.jpg",
+      "sha256": "11e4c270dd5c53ebb187b6cf0dada7ddf83db24f8079ef572820b27e2463978e",
+      "bytes": 84493,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG097.webp",
+      "sha256": "f7e2e7d5b347981304c8c53160838203c2229f226f278e6e1b7d76a761fede13",
+      "bytes": 937536,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG097.webp",
+      "sha256": "f7e2e7d5b347981304c8c53160838203c2229f226f278e6e1b7d76a761fede13",
+      "bytes": 937536,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG097.json",
+      "sha256": "093010df9d9084115906c338e64e208a1146c0d22ca9702db241c1dfde951678",
+      "bytes": 5589,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG097/photo_05.jpg",
+      "sha256": "7e328e012abd489143e7fcefebcfb2b6cf9f9a55fcebe9693a06fa850f13ba38",
+      "bytes": 72542,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG097/photo_06.jpg",
+      "sha256": "1dc80ec3b31f263c02d8a58ead6438b78dae4e709c5c5e5740e0f49f5565433b",
+      "bytes": 70315,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG101.webp",
+      "sha256": "a72f2380c45a57af83e02948e8e31fff7a38ded99296740cae5a6b9222f256bc",
+      "bytes": 871090,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG101.webp",
+      "sha256": "a72f2380c45a57af83e02948e8e31fff7a38ded99296740cae5a6b9222f256bc",
+      "bytes": 871090,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG101.json",
+      "sha256": "b231e3aee82bf0c0d9a3acddfc2f5e3a39802eee24dc1227bf33160455296aee",
+      "bytes": 7049,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG101/photo_05.jpg",
+      "sha256": "0412a39cdc9b7d0665d2ec5fa7bd1eb1a5f688d2856adc629e7cb8c89ea6432a",
+      "bytes": 72558,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG101/photo_06.jpg",
+      "sha256": "14764bb200c0058a1f0c863627d0855882b195ca4bb12ba9c3d2ae0986885678",
+      "bytes": 79500,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG101/photo_07.jpg",
+      "sha256": "4c13681f330123e5c6000e3df0167d3104c985667b9a8fbd06196e9936a8835b",
+      "bytes": 67564,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-batch-13-actual.json",
+      "sha256": "57d300e43bde8509a55f0262207944b97b86d24589170401148af61a2178ad12",
+      "bytes": 2677,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG102.webp",
+      "sha256": "7699218a8052d7519fa63b5dd9941b586545ceb08a4ee7fb01be5fdc50c2ca8d",
+      "bytes": 878368,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG102.webp",
+      "sha256": "7699218a8052d7519fa63b5dd9941b586545ceb08a4ee7fb01be5fdc50c2ca8d",
+      "bytes": 878368,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG102.json",
+      "sha256": "5bdeefd5e815397c8220cad8c8a3b4d6c693603a91f0c62a2b824ac7d02f8320",
+      "bytes": 5580,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG102/photo_05.jpg",
+      "sha256": "5874ce0c1be46e441ff242eb349d0921850998a564dad5b055b6d7c63d022b94",
+      "bytes": 78528,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG102/photo_06.jpg",
+      "sha256": "5913bca806fa093b2bc5a314241615386cd7429c9f546bb8190c814d1800bd44",
+      "bytes": 81453,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG100.webp",
+      "sha256": "6f1ea07c5abfb78c26f0e3c2ba0950e666bbe5cd1fc8bbd2af45e08f22ea2c86",
+      "bytes": 869138,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG100.webp",
+      "sha256": "6f1ea07c5abfb78c26f0e3c2ba0950e666bbe5cd1fc8bbd2af45e08f22ea2c86",
+      "bytes": 869138,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG100.json",
+      "sha256": "4f05fb41693c81e8d5fd50a7a18e097f1cc147470a1b6cfee1f881ce7ebed6b4",
+      "bytes": 7223,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG100/photo_05.jpg",
+      "sha256": "124bce1a5f5e12c507bca7385484ce0613ef529e17934378d7d99a1c8d18958b",
+      "bytes": 128123,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG100/photo_06.jpg",
+      "sha256": "2104f13be80ed53c21d29ea41d9e8874f9b7a2ddb5f0faf7a74ba181e96f9ea5",
+      "bytes": 122289,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG100/photo_07.jpg",
+      "sha256": "f7e0428ab4cef1a3187fb1d0cf9d8ff62a3c0c06953126ea2280a32fa93e8eb2",
+      "bytes": 122678,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG094.webp",
+      "sha256": "8cc69bce6a51189bd5f7e362d397a19aaac30396fcf484c24cf8ad5f77b0a062",
+      "bytes": 899940,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG094.webp",
+      "sha256": "8cc69bce6a51189bd5f7e362d397a19aaac30396fcf484c24cf8ad5f77b0a062",
+      "bytes": 899940,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG094.json",
+      "sha256": "b996381253e1edb3f2b55e64e8d245bf56dae5c8eef2091d27c24780fda0e14d",
+      "bytes": 5581,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG094/photo_05.jpg",
+      "sha256": "96756ff2dc56d32180dbfa7c6b0131ba7702f44a50deafe6566eb77b2c28bace",
+      "bytes": 92349,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG094/photo_06.jpg",
+      "sha256": "1c277fcc4105beb63ab08cd9416c6c265ef1919ab186bae4beef57dcb21a11da",
+      "bytes": 88001,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG096.webp",
+      "sha256": "5ce7e68ab397a5137dab3388bddd04dd3dcac44ce8412aaae8cd9acaf98c86cb",
+      "bytes": 890820,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG096.webp",
+      "sha256": "5ce7e68ab397a5137dab3388bddd04dd3dcac44ce8412aaae8cd9acaf98c86cb",
+      "bytes": 890820,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG096.json",
+      "sha256": "7ed85e65b5ba6e3612799aa1184230ef06cc8bf25422fd790d4b48fc6344acc0",
+      "bytes": 5450,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG096/photo_05.jpg",
+      "sha256": "1bee9c116d60df7aaf118aa785caa5d7c74c482cd6c632e09ed565fe7709c61c",
+      "bytes": 84407,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG096/photo_06.jpg",
+      "sha256": "e6c35d6a4c0a9896164d78c43cb5e54702e9fd4fa812a614584b193ca34e8684",
+      "bytes": 84504,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG099.webp",
+      "sha256": "e0c32bfaf4b3fc6b3d670acffb68366201ce58758cc02db50d7337af36936ed6",
+      "bytes": 967690,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG099.webp",
+      "sha256": "e0c32bfaf4b3fc6b3d670acffb68366201ce58758cc02db50d7337af36936ed6",
+      "bytes": 967690,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG099.json",
+      "sha256": "5e5fe06ed4bc675b3f0561ed11cd950bf29648aae09d7d8289e053e647bb3e16",
+      "bytes": 5480,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG099/photo_05.jpg",
+      "sha256": "5891a4aa4d3ca7d92696773c04a891c2983b06f1a4a3cf93f1a26656f8d36e1a",
+      "bytes": 85740,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG099/photo_06.jpg",
+      "sha256": "cd41cba6ee8b1b9c1f5dd577a64a5ae9b23e0ec345199900651b56fb5b11a3fa",
+      "bytes": 78991,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG105.webp",
+      "sha256": "6a5f871f2bce64717b0d83f8b8324b9cd5c744ebce4904741e5ed64f5757931c",
+      "bytes": 898476,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG105.webp",
+      "sha256": "6a5f871f2bce64717b0d83f8b8324b9cd5c744ebce4904741e5ed64f5757931c",
+      "bytes": 898476,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG105.json",
+      "sha256": "c66e17a315ff2119c192b6d7488cbc08b49dc962fce8de41c9be270267b182a4",
+      "bytes": 5495,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG105/photo_05.jpg",
+      "sha256": "518750a93d568162054577b2d81080f2f690fb32b92038d180483d1a549d9c89",
+      "bytes": 75144,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG105/photo_06.jpg",
+      "sha256": "a87050596598f3b825b554a3f9e879a3294383815b33607cef2c4452795b52cf",
+      "bytes": 71682,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-batch-14-actual.json",
+      "sha256": "a925f55b8ad3771efaf6ef18f93774b6242b53568e845055c14e95519223af68",
+      "bytes": 2677,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG114.webp",
+      "sha256": "2437a1fae774d06d1a9696fdca355388485d60f70a32b6a2b7099e2cbf530952",
+      "bytes": 796260,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG114.webp",
+      "sha256": "2437a1fae774d06d1a9696fdca355388485d60f70a32b6a2b7099e2cbf530952",
+      "bytes": 796260,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG114.json",
+      "sha256": "b99e1c70452b0bed0156f960968f5dab5a32746126d25da1b8bf03588f3dcd49",
+      "bytes": 6002,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG114/gallery_496964.jpg",
+      "sha256": "8e500267879c59d107f30c2ce9e4df63ef5ea2068bb264e1e13afbc416bcbf80",
+      "bytes": 56714,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG114/gallery_496965.jpg",
+      "sha256": "0e2dc324baa351ab808a53924781849e1d695a6dca988254c848247f8d1dfa85",
+      "bytes": 55486,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/independent-QA.json",
+      "sha256": "071779a8ad0117db836cbdb35df8210c0d4bc02ddd864e139572c90e72d79d0f",
+      "bytes": 484426,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG107.webp",
+      "sha256": "7bc415ac9eaa2c29302d25c159ad084bd3597a7f26a4ae67354cc8d27dfdb872",
+      "bytes": 843242,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG107.webp",
+      "sha256": "7bc415ac9eaa2c29302d25c159ad084bd3597a7f26a4ae67354cc8d27dfdb872",
+      "bytes": 843242,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG107.json",
+      "sha256": "57b035837ba4c8b43aa81afd554d95052b686ee801cc357cf5bf9ceaaffa0a35",
+      "bytes": 5576,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG107/full_6.jpg",
+      "sha256": "8d4b5c4cc0a590cf19cc5ce5b825b914600718412561b23e5accab00a1402992",
+      "bytes": 72004,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG107/full_7.jpg",
+      "sha256": "f369c271a4327fae843b5480578015b1efb714f53d125b06276b7bb72d50b415",
+      "bytes": 72569,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG103.webp",
+      "sha256": "41e1d793c37f68a47864cf37335c458e86844aa09c1859820c986e4b7ee2dd6d",
+      "bytes": 918184,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG103.webp",
+      "sha256": "41e1d793c37f68a47864cf37335c458e86844aa09c1859820c986e4b7ee2dd6d",
+      "bytes": 918184,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG103.json",
+      "sha256": "41e257781dcab6110f6f49da4f918a398f11cfdf6093f9d99174743fa3bdb837",
+      "bytes": 5477,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG103/photo_05.jpg",
+      "sha256": "51fbf714d8bca7e295edaf6d3f94692731848c354f7a7701cb4a4185493e00d6",
+      "bytes": 70493,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG103/photo_06.jpg",
+      "sha256": "535440ccb0999df2c53bad3ff44fd44290aa5f49378e1c0e85ef0247d076b6e5",
+      "bytes": 70412,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG104.webp",
+      "sha256": "629f8e173ecaf169fa811dbf5e63679cd456838c5d1ea916faf8687d2da7ac87",
+      "bytes": 962080,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG104.webp",
+      "sha256": "629f8e173ecaf169fa811dbf5e63679cd456838c5d1ea916faf8687d2da7ac87",
+      "bytes": 962080,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG104.json",
+      "sha256": "1692b9fe808ecc47def3a1b906568d3ea94bd28dfc2f07fb4926638ae2fc7591",
+      "bytes": 5489,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG104/photo_05.jpg",
+      "sha256": "f9d4bdd4f4cce38511e50167dc28e1c8b7587d280e90cc3ae3f89aa6376c4d52",
+      "bytes": 84015,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG104/photo_06.jpg",
+      "sha256": "449773a4a4b6ad649c5c0def8e2b1764fdcbec3e2d8b92057740891352c2c09c",
+      "bytes": 78609,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG106.webp",
+      "sha256": "5d098dbea890badd996e9f7c429c9449ae19f4840b2e490e0479236e8cc21c4c",
+      "bytes": 941292,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG106.webp",
+      "sha256": "5d098dbea890badd996e9f7c429c9449ae19f4840b2e490e0479236e8cc21c4c",
+      "bytes": 941292,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG106.json",
+      "sha256": "550f94601e39fc6cbb95ea0671d64b45c5e5eeb8c0193bec0baf5ad86226742e",
+      "bytes": 5491,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG106/full_5.jpg",
+      "sha256": "1cdfc9d01345e7db6965bd022764672f73753bd8083dd5cc2550a2c21229491b",
+      "bytes": 85003,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG106/full_6.jpg",
+      "sha256": "0bef2f36e109b3719712d5fcc16076bb5220db312fec3dca8866b5ec03728ef0",
+      "bytes": 81815,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG111.webp",
+      "sha256": "8b572d1539864649aec74a70b721fc16cac7fcfe601733db9ef3505c619d362f",
+      "bytes": 919544,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG111.webp",
+      "sha256": "8b572d1539864649aec74a70b721fc16cac7fcfe601733db9ef3505c619d362f",
+      "bytes": 919544,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG111.json",
+      "sha256": "10c4de5dccc86e592fe0a176b72b25798553ea3fc7131c4eeef42fe2b5eaf42f",
+      "bytes": 5496,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG111/full_7.jpg",
+      "sha256": "c8f1ff05bc558b2f1d0e9d692e07aaab20dc71a33438caf18c4c0987c639edf3",
+      "bytes": 74003,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG111/full_8.jpg",
+      "sha256": "6af6721283845671836cc7fa1dfe08ae6ffb4ab38d3a3f09cc718ff13f08e4aa",
+      "bytes": 82540,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-batch-15-actual.json",
+      "sha256": "ef35d48da613d337bf8bb7a725e1b4c718a266cfd3ad6c7f54f6f4da89b818ab",
+      "bytes": 2677,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG113.webp",
+      "sha256": "63bf3ffe16580ec84edcec6dc448c4700103adab0c8cdb788f9596b3e0bfb5bc",
+      "bytes": 886966,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG113.webp",
+      "sha256": "63bf3ffe16580ec84edcec6dc448c4700103adab0c8cdb788f9596b3e0bfb5bc",
+      "bytes": 886966,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG113.json",
+      "sha256": "9cd7209f2f411994a48183c120cd77a841806d285eef2360ccc9d55ea0c39862",
+      "bytes": 5567,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG113/full_6.jpg",
+      "sha256": "ba898ce3aa2c1a8047bf21c8d3b1a9ea29403579f35494b4d3f8bd9a0f4a63f0",
+      "bytes": 65943,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG113/full_7.jpg",
+      "sha256": "7adfe0ede5faa8b56d8101832a003c0403a192ceeb1dde02ce7f3107861df884",
+      "bytes": 72084,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG109.webp",
+      "sha256": "e617bcfdb4c9a3213411b16084e7b8562486d4cd02c989d6782463b3a7b2b978",
+      "bytes": 868852,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG109.webp",
+      "sha256": "e617bcfdb4c9a3213411b16084e7b8562486d4cd02c989d6782463b3a7b2b978",
+      "bytes": 868852,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG109.json",
+      "sha256": "45aa6bf3d71fc8a6ca15ebed488e3c01441d54fc5079e391c3b44b11e50423d5",
+      "bytes": 5479,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG109/full_7.jpg",
+      "sha256": "e223c59a92ad7f2b0bf70131e05b4ea8f49712e1ddb48f70e2c04ab9c38bce0a",
+      "bytes": 60643,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG109/full_8.jpg",
+      "sha256": "6064be4e62e55662fe7ffd45932d087b8ea773134b1bcbaae1c8a9a32da52678",
+      "bytes": 65897,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG108.webp",
+      "sha256": "2e57e5a6c1ca001d1fd0df3c91c4c9f67597db58c13c18e73622c866ab1478a1",
+      "bytes": 923570,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG108.webp",
+      "sha256": "2e57e5a6c1ca001d1fd0df3c91c4c9f67597db58c13c18e73622c866ab1478a1",
+      "bytes": 923570,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG108.json",
+      "sha256": "0643a0cdb765637d95b2f180fd3ba7d0cc3c043c5298e991b0c660466b72f559",
+      "bytes": 5580,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG108/full_6.jpg",
+      "sha256": "61faa0f58333061754166b37f130705be18eaf876a31d9c7c22a2bfbf36d2467",
+      "bytes": 71653,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG108/full_8.jpg",
+      "sha256": "0ade84de080a48cca22565c87616e970ec72695fe3537b5dd6eff76264244f55",
+      "bytes": 73815,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG110.webp",
+      "sha256": "62963607887e52441561a83eae72ccf241109f05ae7f482ebfd8520508652887",
+      "bytes": 935758,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG110.webp",
+      "sha256": "62963607887e52441561a83eae72ccf241109f05ae7f482ebfd8520508652887",
+      "bytes": 935758,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG110.json",
+      "sha256": "11951c6124119bb947dc6bde5852444107573eb64a5c6498fab38c918650edbc",
+      "bytes": 5521,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG110/full_7.jpg",
+      "sha256": "d5a8129e3e1b8803f5e40d242ee2777b1e7ec52cdf17ad643f37e9919a3273bf",
+      "bytes": 91240,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG110/full_8.jpg",
+      "sha256": "55c4a00a83f3e185ce56c206d20601881dcf62204768d67cfe3d2f9b7cf01f42",
+      "bytes": 90196,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG112.webp",
+      "sha256": "bf5ade18e0942b401353c5f70f99b7063b68f011912bc73e41b56caa54d94cca",
+      "bytes": 968220,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG112.webp",
+      "sha256": "bf5ade18e0942b401353c5f70f99b7063b68f011912bc73e41b56caa54d94cca",
+      "bytes": 968220,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG112.json",
+      "sha256": "3f4b05b23350b26e31695996485d936f11454d7f64a223669fe8ae781e05c45f",
+      "bytes": 7669,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG112/full_7.jpg",
+      "sha256": "3573248bce0090c59cc66f655d2b176872e8e5e3f1e3e86e0ef4b538f2eef4f1",
+      "bytes": 81731,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG112/full_8.jpg",
+      "sha256": "2dfdadc686ed14146579a1fea554466910417b6bf81620735c7d84ce8f4137f9",
+      "bytes": 81440,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG112/full_9.jpg",
+      "sha256": "f08c98b2db7fbd3c0d0875aa9bca1b1661861f0764a13e2f2462fbf9e2281202",
+      "bytes": 80110,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-personal/LG112.json",
+      "sha256": "3f11e85595dcb49fc14535dd6fe3f0e6fb4cb732d6622158d3749bbd9dd247f9",
+      "bytes": 1608,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG121.webp",
+      "sha256": "8a22b7bea9f7cdf91bd9a820b61395857930d623fa167471afea44f53c5ed392",
+      "bytes": 857550,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG121.webp",
+      "sha256": "8a22b7bea9f7cdf91bd9a820b61395857930d623fa167471afea44f53c5ed392",
+      "bytes": 857550,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG121.json",
+      "sha256": "417fd928c5ed9a7bf981e9fe98d35c0ea9a882be744e0a82d0814425a8721412",
+      "bytes": 7330,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG121/gallery_515302.jpg",
+      "sha256": "bb12bd2e690526d3a5090371dd93b7acf3f7ec7d5dbe12802cf1f6dbf233ef5e",
+      "bytes": 65507,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG121/gallery_515303.jpg",
+      "sha256": "ccb479551f85e728cacb42e1278b4e12a3c6a829be5a871529f2d7b53a05fc30",
+      "bytes": 64599,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG121/gallery_515304.jpg",
+      "sha256": "7f292021b5d42ff366186cae0d97dd2398abe1efe382ed54846d4a5ebef89daf",
+      "bytes": 62395,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-batch-16-actual.json",
+      "sha256": "163df3217829e2ca4ec7018134b7a2499b441ee39cd94ab9175dc45da9e7a796",
+      "bytes": 5197,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG115.webp",
+      "sha256": "0b31a8b9f33dab5bfac0f2a4ba6b907b8c6ff7031324f010d38f639636c0f7a0",
+      "bytes": 959650,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG115.webp",
+      "sha256": "0b31a8b9f33dab5bfac0f2a4ba6b907b8c6ff7031324f010d38f639636c0f7a0",
+      "bytes": 959650,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG115.json",
+      "sha256": "613832aa70a838dca690a7f395d257b542d5e28cf6fb7fe02e92114dca8fdf9a",
+      "bytes": 7405,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG115/gallery_486572.jpg",
+      "sha256": "8c877dbb16ce2427dc45d95cd7a2e55d1e7d2038effffdb96fb534f12b8ac6a4",
+      "bytes": 89523,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG115/gallery_486573.jpg",
+      "sha256": "0fd2a3521ff1773380b7b554882cfa82caeeafba7636a258d59b62513b6fa091",
+      "bytes": 80679,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG115/gallery_486575.jpg",
+      "sha256": "7327c89fc7c72f1e8985ac13b74d5829a2d5d83962702e4d51c6aee661723d16",
+      "bytes": 76593,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG116.webp",
+      "sha256": "f686a5548beeb2ac6b89162b83bd8dc31cc91319c5a5902cf248e542c2dd8684",
+      "bytes": 1061664,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG116.webp",
+      "sha256": "f686a5548beeb2ac6b89162b83bd8dc31cc91319c5a5902cf248e542c2dd8684",
+      "bytes": 1061664,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG116.json",
+      "sha256": "530392aab4c1b85b5cd0336c001d391dcc4b228943fa972e9e8caeb8639955f5",
+      "bytes": 7410,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG116/gallery_502654.jpg",
+      "sha256": "c85c4cedc14aac730065930ff47e0beef7e28497f9ae78b23ae15a83c62261fc",
+      "bytes": 94118,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG116/gallery_502655.jpg",
+      "sha256": "cd557b07700c3f1223302fc20fa6445c6ffd6c3c035cfd412bb758e4016e3733",
+      "bytes": 88953,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG116/gallery_502657.jpg",
+      "sha256": "17d99248bf89296b50def7308bd0b3e3c892d1740c9886bb24d7dee655090a0d",
+      "bytes": 93763,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG119.webp",
+      "sha256": "a3e11e155042b381ebebfc0bce7465ce6e9d7420050453031b7f245aa3f677e7",
+      "bytes": 872076,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG119.webp",
+      "sha256": "a3e11e155042b381ebebfc0bce7465ce6e9d7420050453031b7f245aa3f677e7",
+      "bytes": 872076,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG119.json",
+      "sha256": "38ae904af6cf79604fad32712650b7ef6df051d13d13cca2e177a2a3e1899423",
+      "bytes": 5673,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG119/gallery_510763.jpg",
+      "sha256": "98faac754ed89a66ff34e105399f48f7de2cb36aae2a3ca0467b71c7a279fdb7",
+      "bytes": 70591,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG119/gallery_510764.jpg",
+      "sha256": "66ff79a245127f9cba8007c105842f0f5508463ab6ffb6a2f0137f42d7dd3423",
+      "bytes": 69902,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG120.webp",
+      "sha256": "52dee7ee04d4c0b9f25e2e7e2ef1819c77b8fc6aba1816d2b97d9af8cf4fd3a6",
+      "bytes": 904194,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG120.webp",
+      "sha256": "52dee7ee04d4c0b9f25e2e7e2ef1819c77b8fc6aba1816d2b97d9af8cf4fd3a6",
+      "bytes": 904194,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG120.json",
+      "sha256": "754b072e07614b99afa68dd7207b3bde92d7ad5f8bdff127d1a2af30ac482fbe",
+      "bytes": 5685,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG120/gallery_513188.jpg",
+      "sha256": "2a44608a8e85b408b7e81ccf91d4768e7e6faf6cf470bbc902afbe4828f58805",
+      "bytes": 74180,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG120/gallery_513189.jpg",
+      "sha256": "25339de5123d879638f678b078c0e45022932b5b736b8faaa811fc26f147d86f",
+      "bytes": 73830,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG118.webp",
+      "sha256": "e012c4cf23b873de56eb0b1cf38feb290f825143b607d729750818e02409ce8f",
+      "bytes": 875296,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG118.webp",
+      "sha256": "e012c4cf23b873de56eb0b1cf38feb290f825143b607d729750818e02409ce8f",
+      "bytes": 875296,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG118.json",
+      "sha256": "28a341fadf057229160246714c76fa6369ab7362880dbfa45f58ddbda1244a39",
+      "bytes": 5801,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG118/gallery_504994.jpg",
+      "sha256": "11f0d83c42c50c0c33b94fda28b32ac00ceed3283defdf9ecd9b0dcc4da26bfa",
+      "bytes": 73908,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG118/gallery_504995.jpg",
+      "sha256": "a2caca35c7d773ee544d92c0089708902be6405a9eeb7b10dd6c0af201c0248b",
+      "bytes": 71001,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG117.webp",
+      "sha256": "f682f211040635abf73364635082c3a0b841a336f511ce2d51b80ff2fb38fe4c",
+      "bytes": 902802,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG117.webp",
+      "sha256": "f682f211040635abf73364635082c3a0b841a336f511ce2d51b80ff2fb38fe4c",
+      "bytes": 902802,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG117.json",
+      "sha256": "a1c0d87962b5b984d34716de53417b9bda3863069a5cad4b6ecea10b62a2305e",
+      "bytes": 5707,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG117/gallery_502975.jpg",
+      "sha256": "fc7f7e441e99b074de799b25ee69ce17e15bb4a631ef78e587a685df9bc356f6",
+      "bytes": 74769,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG117/gallery_502976.jpg",
+      "sha256": "69d63dba0dd68f9aade11fb398d10646ea22e8ba401fcffc7b266e63e11bfe02",
+      "bytes": 76287,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG122.webp",
+      "sha256": "f1c12a8ee4f74253359f38dc43229a5c9f872dc736e8bad287fb3f7328de812b",
+      "bytes": 848574,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG122.webp",
+      "sha256": "f1c12a8ee4f74253359f38dc43229a5c9f872dc736e8bad287fb3f7328de812b",
+      "bytes": 848574,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG122.json",
+      "sha256": "63211d50706b023320f3291486ee22710e18e656a07324d0a9518068758f4b2d",
+      "bytes": 5769,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG122/photo_07.jpg",
+      "sha256": "f4a8e2b6df35719db501a9bb01e67aaa25ec00d101b08e51a8257eff4f0bc7b1",
+      "bytes": 62572,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG122/photo_08.jpg",
+      "sha256": "a1ee412f071a2d4cbae1b0a3f77b3d1980b0f6cce2dbe4a85a0fcbe977cb69fb",
+      "bytes": 65604,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG123.webp",
+      "sha256": "7b81b989b654e1ff4fe4eb3e471dd9ff4a3b5bd858ef01cd90e458003a87e2d3",
+      "bytes": 924916,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG123.webp",
+      "sha256": "7b81b989b654e1ff4fe4eb3e471dd9ff4a3b5bd858ef01cd90e458003a87e2d3",
+      "bytes": 924916,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG123.json",
+      "sha256": "ddb1ac54582816234172fcc468c5c34879aa254d7b4b64baf9cbd8ea0996f1d9",
+      "bytes": 5708,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG123/photo_07.jpg",
+      "sha256": "4733c3490cc7a50ea742b0e850f86c1df11f1743b9c8365d5447563eea8d1834",
+      "bytes": 71508,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG123/photo_08.jpg",
+      "sha256": "f318aade3f88e49cf7d604ba47ae2a04a4d91828573ec8d9d3f178539200306c",
+      "bytes": 75375,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG125.webp",
+      "sha256": "26ed7a71d2cf6a41f90118d5436cd6eee9b6139eb0eaa9fbf567f3a46de2e511",
+      "bytes": 842114,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG125.webp",
+      "sha256": "26ed7a71d2cf6a41f90118d5436cd6eee9b6139eb0eaa9fbf567f3a46de2e511",
+      "bytes": 842114,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG125.json",
+      "sha256": "554354c450869d0c9e8f763993de17333b52ea971d517bd39647f1c055d9460c",
+      "bytes": 5797,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG125/photo_07.jpg",
+      "sha256": "ed85085c53bf2f16080ea0b13b33d9db665d93a803504d7e3ff0f3bbb493609b",
+      "bytes": 75459,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG125/photo_08.jpg",
+      "sha256": "0965f161b1d5e61550902d79d6b01219df7a883488901ec0ab2e8e60d65f5e46",
+      "bytes": 76771,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG127.webp",
+      "sha256": "469a472df0dc7600c9ac5068895f178f03ef892cddcc218cb3a24a8aa7c1c739",
+      "bytes": 946590,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG127.webp",
+      "sha256": "469a472df0dc7600c9ac5068895f178f03ef892cddcc218cb3a24a8aa7c1c739",
+      "bytes": 946590,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG127.json",
+      "sha256": "7ff8a66b8c5f58f16663d7e8206d54d7b65404af94da0413e035d4c0d68ef816",
+      "bytes": 5663,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG127/photo_07.jpg",
+      "sha256": "8b10a44bb458c0e9948061ce7b95992c74f0488aa2c54da80aa54873a529e90c",
+      "bytes": 78322,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG127/photo_08.jpg",
+      "sha256": "16cfd2fad9dcfee8df8cdee7461251a4ca46a9493f8d5bcbd744582839e527a3",
+      "bytes": 80532,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG124.webp",
+      "sha256": "7dd20895ab7a969423a5503685fbb02020fa31f270021a3dc673bc4ef9522f2d",
+      "bytes": 880244,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG124.webp",
+      "sha256": "7dd20895ab7a969423a5503685fbb02020fa31f270021a3dc673bc4ef9522f2d",
+      "bytes": 880244,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG124.json",
+      "sha256": "4916a2392bd37ec702139999b7b68873ba7898cd89e598f91e1c10272903f8d9",
+      "bytes": 5942,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG124/photo_07.jpg",
+      "sha256": "9dd32438010ac552a97fce998e4d5c6fb2ff0b9496d48dccfb844185595b71ef",
+      "bytes": 77819,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG124/photo_08.jpg",
+      "sha256": "f42de5aad3ed5e8278d5af97b1abe274f0ec3ce1baf5adb3faa36a7f8a050ce0",
+      "bytes": 75644,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-personal/LG124.json",
+      "sha256": "3cd66e50e09732cc386973e63c97ca2af61f6688d25fc6293fbf47e630acc41d",
+      "bytes": 1308,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/archive/webp/LG128.webp",
+      "sha256": "4dd0b986ffe4315a7b50fb3ae3f7d1302b84683773b7814426dc180c61595950",
+      "bytes": 896574,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/LG128.webp",
+      "sha256": "4dd0b986ffe4315a7b50fb3ae3f7d1302b84683773b7814426dc180c61595950",
+      "bytes": 896574,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/LG128.json",
+      "sha256": "a92433c88553513ad84a3e6298e551ad252934260f77cac92fcc101e7ae19721",
+      "bytes": 5718,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG128/photo_07.jpg",
+      "sha256": "e764c853fd1bc416012e08108c78cc5ada094ae3067fed58e8a7548afb6e8c58",
+      "bytes": 90235,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/references/LG128/photo_08.jpg",
+      "sha256": "1141f619b4b033618d51ee81a29bf09d259f9345fb9305e2dc567d7eab57e9c1",
+      "bytes": 91754,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-batch-17-actual.json",
+      "sha256": "078ba7fe7d90cee723b2e1da87a6bf9f342f22fc27cc60a61cb732e9ef9c2584",
+      "bytes": 577,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/archive-inventory.json",
+      "sha256": "fcb1733fc9ebf0cfcdab91a1923bb347065c5ebb8f685d7c9ac21a3f8d04ec31",
+      "bytes": 1558148,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/manifest-row-inventory.json",
+      "sha256": "a5bfdc7a549375cb63dcf15f1ded62157cc22c580e7243cca90521377363c15c",
+      "bytes": 3092207,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/html-card-embedded-roles.json",
+      "sha256": "5f0828a499564a6c53d5195133852599a16f4029a43867d84e7504a049959895",
+      "bytes": 598161,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/candidate-matrix-v2.json",
+      "sha256": "9822def02ba4fda684e9fa0ab3cac70e3b1cb8dc21f41b25bf744348b22f2f04",
+      "bytes": 2581849,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/candidate-matrix-final.json",
+      "sha256": "e456d9070095cd30c7d539056e2ff3df3356661a74f856ea5ae5e96372955ce3",
+      "bytes": 1395587,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/current-public-primary-census-receipts.json",
+      "sha256": "11d47758bb5439db77d677fb8f7ba38e0466899f242674a031eb9cb6ce2f95e6",
+      "bytes": 878890,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/preserved-public-body-comparison.json",
+      "sha256": "2175858e16c18668834314b2b7d669facc6019b601c0bb191f60a2ba4fbe85e8",
+      "bytes": 6892,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/previous-owner-original-bindings-v2.json",
+      "sha256": "159b7bf55ac013b2ad04063685e7cc96801164eeb1b6fb619c5ead9cefd419a0",
+      "bytes": 1234996,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/all-historical-research-archive-raster-census.json",
+      "sha256": "cc74a86d3d8181c6f45dbaabca53ae92f40d3a316800f6e3fafe0f70514c38be",
+      "bytes": 10255,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/historical-umbrella-archive-raster-census.json",
+      "sha256": "075997a0fd3ee93fe684c66e641663d470fbf0cbc27e0b36ebef414f1d316da8",
+      "bytes": 18226,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/IST018-source-receipts.json",
+      "sha256": "81e58931297cfe94912e4b8c73d2b7c381558f0ef1f4e05ba8610f90d06fed6f",
+      "bytes": 7465,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/bounded-audit-summary.json",
+      "sha256": "8e920f668f1f461b21da9605375cb08c8ef9fd1cf77c4b956d83c3bcfdc34114",
+      "bytes": 6735,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/already-published-replacements.json",
+      "sha256": "509b9c912dd0142ad68731106a76e1388ac45d63d74f887a7ff748a2141401a7",
+      "bytes": 52519,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/older-different-masters-disposition.json",
+      "sha256": "a395eef84dc43586f673d870c5cf9c0656628c93394a8e7a6840fee975a9c162",
+      "bytes": 11595,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/scalecar-IST018-page.html",
+      "sha256": "99ba675c6c66a486410a0ecaab28b75a465197a14d99d3f110302a031ee55800",
+      "bytes": 236904,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/i-modelcars-IST018-page.html",
+      "sha256": "13d4cefd804b5cad8fb4d39023a4b82619e2d3b784536ae409ce86ee669e9243",
+      "bytes": 217525,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/ebc262b480a420ed740ff9d247a20e8c95b38fcc6f4545fc0a4c4edc738116d1",
+      "sha256": "a35cdef91ba175c76b900cabac997aca5fd7829758c311316cc486ac5594a260",
+      "bytes": 86619510,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/150cf9e9d8477c7aba8fa81893bafbe0c589e05f3f9c00fa8ce3a0b617fa6658",
+      "sha256": "874370ce944c46c8aa218d54e4b47c1a9396e45518c59b5c50adaf544eccd466",
+      "bytes": 73366197,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/0ce11f7f103927d875b11da03382f1d23700cf6c12847c23014ba834d10b6cc3",
+      "sha256": "cff020e914c7de91a2dcda9e8bd3b021d6efd357bac22d4f10c5c59e0022164b",
+      "bytes": 101121966,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/8bd2752308b5360b247b9f415c67e5dbd8761d5c063e66762355f8bb91f9abc3",
+      "sha256": "c8616c15835a42da48630c7d728cc6437be03096f8ed88c181190de00ad380ec",
+      "bytes": 74214021,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/3312e9516a0ac2e8a2ad38d8e247db76b7197d8d60381b216402b181ed0dfae3",
+      "sha256": "1383028e3bab450987676cd2b934bc49281cfef819bdf8bc5ccf8165e663e013",
+      "bytes": 46229963,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/3b2284730cb18f50f3e518dcdd8d194b94a8e006b4f13a4a1aee7bf56758cc76",
+      "sha256": "8c6ac35b35c0ad5d4fd16b3d06df68c926a008d0539ce9a8988f8c8b3ace0887",
+      "bytes": 72499490,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/df15ca280d6ad10fece8db44ed73065bad182889309576fca3bab75a28aa8da3",
+      "sha256": "2b9b7ecf8fd8abf81504c107404e75580645187b61eb346798c15a8f1b14951c",
+      "bytes": 23832083,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/dcc9f0ffe37ed76d8f36d1d7a668c69b48198e1222b0886966d7f65a4ef4cc89",
+      "sha256": "22720d2c492a4e4d15fd8f8c6db850e19d0492880b722b2e5f773670a7b6b3a0",
+      "bytes": 152650,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/ebaef37f57e5989161dfda083c6c29e1adf1cafa2fcb279aa382db168b839643",
+      "sha256": "fc2106102ef6b8b6bdf037c16abf55304d87b7c1aa0e4fab95ec650742dce26b",
+      "bytes": 129052,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/57c2934b346fcd32d8b07c19f6d660cee92db2c58c8180dca104e4508a5911d2",
+      "sha256": "08bddfc20fbce21b1fd18eae20bc2aaf20706d71fec9851163804e8dd99b659c",
+      "bytes": 108089,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/afaf6e92b2c7850ab17bc488f4e3f21af20e6ec4415f9f197a8c707255175d48",
+      "sha256": "2a9bdd4f924a0e8048f2c620371864dde33b837507fa9221c0d2c626ad7fc900",
+      "bytes": 117241,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/a439953a6dfc91a152ba6f27176a605df59256839f69c882277f734b6f0c154f",
+      "sha256": "198c91a2b0225077c5411ff6e6e384fefa83d422124f26f84d432d7e34889885",
+      "bytes": 274262,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/12d6eac1532e330c60fd04fdf160b6c65d3709879ca7b54018509d042f08f733",
+      "sha256": "556c443e7953e59c6bfac4b67d8f011e5169ba77e9a6c8e9521d660829970569",
+      "bytes": 119212,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/c3de4ebdc01388eb87f469f32473f012da54c8e9e9794f5d3bc52217402b7a85",
+      "sha256": "2ee8813dbec8c444e05575ed76fa06b0ec12d6e7829a112aade808e289b793e4",
+      "bytes": 98520,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/818f0a9e2b587219dcc587470b5af9f85890d5548a854913b6c3aa4f40ab17fd",
+      "sha256": "8aaba2fbbf8319ff81aa776ea3994f3161dd79c8faec647218884fbbdb104bc4",
+      "bytes": 90729,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/edb78281eb1cf40c702bef810d9ea89e7d2bf4523d08d7bbf5a5e7c79d75e871",
+      "sha256": "ac3cbb399c6b556948b95d168cc98d175c2d4efc7bb9bba3d4cba0dc26b63df5",
+      "bytes": 39789,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/913b473f67c85eb728c7a9a6a3ef9b4a58d7461cfca3482573d685e68a9ecfa3",
+      "sha256": "e050d37550c3e7303533bea7112f31b63b1229c0a02a58fb7283d3ff5378f696",
+      "bytes": 122988,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/fb51375148d7ff80ed854ae6d7380ca6da55e9260492b82e5347990847c74547",
+      "sha256": "a32b06d62da9920287d1960499bcab2f29677b498b15c6bcbd3e96b92845f0ee",
+      "bytes": 103662,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/fb54c1ca853aca0a0d92ce94faf5435917acb009dfe6bf16d074d7667f5ba386",
+      "sha256": "89fd9b83c3f4e914709aa1e9577e2683de6542150353fd85faf0579eb58da16d",
+      "bytes": 62802,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/34303daf90d07a90e3feea42964e78795704b2d1c481cdd8486af064d3542306",
+      "sha256": "13b2e273a38c525adf899395c390e028643bcd118e08641cd041c2a8c211e4db",
+      "bytes": 80800,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/2aca2eb7a061e82cbafa81376103c962e57799a66bc3c9a301ed88248d95da34",
+      "sha256": "1f30fbf5778128a08d8e52be50291ccbe5bc55cdd67ec20dcb23daf847ad0773",
+      "bytes": 523948,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/d6efc7ab9e65182a3543356667dddd152e3dcb8a144c0862fa5f1458c7285d89",
+      "sha256": "be2d1a1ab3791efc7c61af52be5f235ce2d94c2150a3d4265023098fd97ce3f2",
+      "bytes": 90298,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/351eec918c9b78acc8bf6a32575259a288c1d7263ef60d206a0bd048786ce8f4",
+      "sha256": "ff3f56a78b8282976901a497adb917dfef1f8849a95b9e1aa038d5dcb85ec2f0",
+      "bytes": 90710,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/0ca43c006fdcea415829c21bbe359a95496535dac516e7009d71c146765cc700",
+      "sha256": "0812ce7c70c5db043a39b40aecbd91ddca1beec2e43a4eac0b18d28c6d52c3b4",
+      "bytes": 111938,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/8ab615949d7e5e95be086d4371bc38a28bda976babc147f64849bba33af69788",
+      "sha256": "8544787ed0cd848cdf6ebe897d22fba0f9ed3966737b341e252e4cf26e2fe362",
+      "bytes": 103828,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/3055acda999db888fdfd63fcac837e17f16eb5117625f475e13c1115b7757813",
+      "sha256": "c655fabcace6e0f9573f3f7d6fe4e05cd45b2db5c8f33a2f51dbd107abbbb1db",
+      "bytes": 81101,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/c1efac372767ebad8a7466b41b42f286962c7d2cb698b51ee5d76e024d50b386",
+      "sha256": "41bf346f091202d714775aac5ca742a59f27caab6b88caf3d245a0a0a397a7ff",
+      "bytes": 68025,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/b8e23083a491da3c44ca3464877327a2781408c25247d283a317d4bc556548d5",
+      "sha256": "3f1125e54715261d277089a80ec9fae4e3b8eb77d21740164c09b70c1fce9441",
+      "bytes": 178415,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/06ed372318c1226ffa1daa73bc5d12b67e7f11c64593636d20ef2191858a5352",
+      "sha256": "803c524cf52465138e580db51f9e54e7bbc5f20062542d22d0826cd409fa5789",
+      "bytes": 115458,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/96f67a2495bc90d5a1f0501154ae2799122346c78a10b60490556df05d6ebba0",
+      "sha256": "e7cf1669439d2abe3e6ba50c859d237724088ac2404c11add94c6ebc1a4803b6",
+      "bytes": 73087,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/727c53a9f3f03b58469861b876cd5609cfc1404d78b83b2d7d23d39387fdba29",
+      "sha256": "7d4dab91fd1258403a577688ddfd5f72636a7afcd714a089a969196a82db5dac",
+      "bytes": 141448,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/09e7aba6cafbcec916c26cd61cd0000b5ec1fd52db31b0bc60e8a048846db86c",
+      "sha256": "99d8b43c72fd84ec52943b8e3fb4fe900e161a8c44cebbd127100f123163f2e5",
+      "bytes": 55342,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/f14cbd6e90307c28351f6e7e2cbf33ed8dc20c1415eea9ffa5f9fa314bccaab0",
+      "sha256": "9d34c7c813b0ad2b8f1d2ae1fc4dff8993a89d261cab13d088f312e4595adb5f",
+      "bytes": 145225,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "PINNED_EXTERNAL_INPUT_PATH_SHA256/3264e90b1248e55dbdbc5a195e63ace19f516fc69d0133e755de70456f039570",
+      "sha256": "5465353c5e11f43f303462a850a4ece3cfe8f799f6b76bb7f11f16f3e8d52587",
+      "bytes": 40461416,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/IST018-scalecar-3.jpg",
+      "sha256": "d144051c7a4cad04d75a0d84be9d80b8e8312507d5441edbe988955804a8b6c6",
+      "bytes": 2766,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/IST018-scalecar-4.jpg",
+      "sha256": "68c75bbab7c753ffbdbf8dc981ba484423ec981a3dc382a260a6296a780b3680",
+      "bytes": 3459,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/IST018-scalecar-5.jpg",
+      "sha256": "5b45c03f066ceaf1a3da2edd2bc2d9fea1a0396f2086d8308c78650b21d55dfc",
+      "bytes": 3200,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/preserved-public/06c3ddf5-f34f-49fa-bdfe-41e36942f074.webp",
+      "sha256": "72c44422d991b37b8588ead125486c10d7c3a7da90bb6182df7d4bee7b3e83ad",
+      "bytes": 36920,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/preserved-public/15a5373e-826f-4611-843e-f79f100a4a90.webp",
+      "sha256": "df5ecdb564e05ac9ad835277bc11a6340799a93301a334fae669106c520f9ca9",
+      "bytes": 59504,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/preserved-public/4148308e-804f-4bc5-b0cf-c56bca553d15.webp",
+      "sha256": "614050f319b6477ef528f8e576086d60e87d64dcfd520e05c2f7c445e5c6065d",
+      "bytes": 55158,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/prior-archive-audit/preserved-public/d3d50022-b3c5-4f3c-bc79-5b99654d0f15.webp",
+      "sha256": "fc9bcc519a3a0c389d710998f0c7333a296ac7114b3c138589fc2aeb107c7f01",
+      "bytes": 59732,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-IST018-old-actual.json",
+      "sha256": "5d476d51769698ec23237d72bbfe28b39b5e4394d264e0e30b67d6a1f425413d",
+      "bytes": 473,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/trucks/qa-b/evidence-draft/build_evidence.py",
+      "sha256": "6cbeb7d988bcf84936c120949098af7f1e2ebbb70096b1c0e50f7477bca5008d",
+      "bytes": 24885,
+      "pinned_in_final_proof": false
+    }
+  ],
+  "unbound_input_exceptions": [
+    {
+      "path": "TASK/final-public-verification-actual.json",
+      "sha256": "2eda1184ad27f1b6e95458040965789d556fb60be7067f075ee1617b021f8a93",
+      "bytes": 1160016,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/trucks/qa-b/evidence-draft/build_evidence.py",
+      "sha256": "6cbeb7d988bcf84936c120949098af7f1e2ebbb70096b1c0e50f7477bca5008d",
+      "bytes": 24885,
+      "pinned_in_final_proof": false
+    }
+  ],
+  "provided_privacy_audit": [
+    {
+      "original_pin": {
+        "path": "TASK/trucks/archive/README_RU.txt",
+        "sha256": "fc268696887feab0327277b3c79c41cac3a0bf673ddfbf3907471738ea11c38c",
+        "bytes": 2583,
+        "pinned_in_final_proof": true
+      },
+      "payload_path": "provided/README_RU.txt",
+      "payload_sha256": "fc268696887feab0327277b3c79c41cac3a0bf673ddfbf3907471738ea11c38c",
+      "original_bytes_exact": true,
+      "claim_status": "Provided claims; no independent original PNG/dispatch/provider-attempt certification."
+    },
+    {
+      "original_pin": {
+        "path": "TASK/trucks/archive/report.json",
+        "sha256": "6489c29a51282d8621d95f1e9cc926e024abf763e4f415d6d1ada9b38affc261",
+        "bytes": 3184,
+        "pinned_in_final_proof": true
+      },
+      "payload_path": "provided/report.json",
+      "payload_sha256": "6489c29a51282d8621d95f1e9cc926e024abf763e4f415d6d1ada9b38affc261",
+      "original_bytes_exact": true,
+      "claim_status": "Provided claims; no independent original PNG/dispatch/provider-attempt certification."
+    },
+    {
+      "original_pin": {
+        "path": "TASK/trucks/archive/catalogue_mapping.csv",
+        "sha256": "ae77bf602270ca8dad2bca11b716a63dbd327faa16dda7573e976bedcc9dc700",
+        "bytes": 21427,
+        "pinned_in_final_proof": true
+      },
+      "payload_path": "provided/catalogue_mapping.csv",
+      "payload_sha256": "ae77bf602270ca8dad2bca11b716a63dbd327faa16dda7573e976bedcc9dc700",
+      "original_bytes_exact": true,
+      "claim_status": "Provided claims; no independent original PNG/dispatch/provider-attempt certification."
+    },
+    {
+      "original_pin": {
+        "path": "TASK/trucks/archive/qa_manifest.json",
+        "sha256": "be15937976bb80a520eeac0e4e2aa1761f510680f0f0192d78bf9daa7f11680f",
+        "bytes": 3221684,
+        "pinned_in_final_proof": true
+      },
+      "payload_path": "provided-normalized/qa_manifest.json",
+      "payload_sha256": "ff51d0574f76a61190c0ff03e499e2d0722726dc8cfb8e606979f540ff316483",
+      "original_bytes_exact": false,
+      "claim_status": "Provided claims; no independent original PNG/dispatch/provider-attempt certification."
+    },
+    {
+      "original_pin": {
+        "path": "TASK/trucks/archive/reference_sources.csv",
+        "sha256": "0b4103909b80498a1b8fc4250de7da9b1dcc5d01775a1017ab8e2a5e75daa214",
+        "bytes": 87411,
+        "pinned_in_final_proof": true
+      },
+      "payload_path": "provided-normalized/reference_sources.csv",
+      "payload_sha256": "c481584618f2bafc236becf2674e8f45a61d20f614878b7d279cef3d6a0e1ca8",
+      "original_bytes_exact": false,
+      "claim_status": "Provided claims; no independent original PNG/dispatch/provider-attempt certification."
+    },
+    {
+      "original_pin": {
+        "path": "TASK/trucks/archive/SHA256SUMS.txt",
+        "sha256": "5106c9074ff104a114194afd645c7ba9311cd698ad92f924c1fff047f75e5174",
+        "bytes": 10004,
+        "pinned_in_final_proof": true
+      },
+      "payload_path": "provided/SHA256SUMS.txt",
+      "payload_sha256": "5106c9074ff104a114194afd645c7ba9311cd698ad92f924c1fff047f75e5174",
+      "original_bytes_exact": true,
+      "claim_status": "Provided claims; no independent original PNG/dispatch/provider-attempt certification."
+    },
+    {
+      "original_pin": {
+        "path": "TASK/trucks/archive/factory/current_verification.json",
+        "sha256": "2890436cbd439c7bb9e46874b3e528eccab4cc9109ba7432e8a8c814e7dbabf5",
+        "bytes": 1431,
+        "pinned_in_final_proof": true
+      },
+      "payload_path": "provided/factory/current_verification.json",
+      "payload_sha256": "2890436cbd439c7bb9e46874b3e528eccab4cc9109ba7432e8a8c814e7dbabf5",
+      "original_bytes_exact": true,
+      "claim_status": "Provided claims; no independent original PNG/dispatch/provider-attempt certification."
+    },
+    {
+      "original_pin": {
+        "path": "TASK/trucks/archive/factory/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md",
+        "sha256": "52c896559f95944d6c87a8432f7d6757dc7903b23f14d2d8441f4c0d16cee5a0",
+        "bytes": 14628,
+        "pinned_in_final_proof": true
+      },
+      "payload_path": "provided/factory/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md",
+      "payload_sha256": "52c896559f95944d6c87a8432f7d6757dc7903b23f14d2d8441f4c0d16cee5a0",
+      "original_bytes_exact": true,
+      "claim_status": "Provided claims; no independent original PNG/dispatch/provider-attempt certification."
+    }
+  ],
+  "payload_files": [
+    {
+      "path": "IST018-independent-QA.json",
+      "sha256": "f5e564763779afc3541d48f9f93c850481704877577e6662d9d112ad9a697e44",
+      "bytes": 12164
+    },
+    {
+      "path": "README.md",
+      "sha256": "fd52b2dd5dc4338fc101219ce74c40ea7e9e2238b082db6a22ee725a1285a062",
+      "bytes": 1166
+    },
+    {
+      "path": "ROOT-adoptions.json",
+      "sha256": "5ce2ce616a0a78900a74c0a5754d00be1dde0f1e5b24358dc57220881888e9db",
+      "bytes": 899963
+    },
+    {
+      "path": "actual-owner-UI-five-values.json",
+      "sha256": "2f689c24c6a3a0bba4e3f5f5a41f729df3c41dd3634944595b5cecc1b824aed0",
+      "bytes": 51679
+    },
+    {
+      "path": "baseline-summary.json",
+      "sha256": "97e2656180417eb0b43632df4c6477e464572ae516da360b0d2c74d5a1250b73",
+      "bytes": 328
+    },
+    {
+      "path": "final-PASS-summary-and-derivatives.json",
+      "sha256": "e6ce9da608fdb2b423d15cffd495415725be68e4ab5f72fa3e5f59751723c0f5",
+      "bytes": 381017
+    },
+    {
+      "path": "prior-archive-audit-summary.json",
+      "sha256": "d27e4e8646cc3ebcb66efc8533050fbd955af0cb3cc045356f6d90a19f9ba9ee",
+      "bytes": 273634
+    },
+    {
+      "path": "provided-normalized/qa_manifest.json",
+      "sha256": "ff51d0574f76a61190c0ff03e499e2d0722726dc8cfb8e606979f540ff316483",
+      "bytes": 3150344
+    },
+    {
+      "path": "provided-normalized/reference_sources.csv",
+      "sha256": "c481584618f2bafc236becf2674e8f45a61d20f614878b7d279cef3d6a0e1ca8",
+      "bytes": 67695
+    },
+    {
+      "path": "provided/README_RU.txt",
+      "sha256": "fc268696887feab0327277b3c79c41cac3a0bf673ddfbf3907471738ea11c38c",
+      "bytes": 2583
+    },
+    {
+      "path": "provided/SHA256SUMS.txt",
+      "sha256": "5106c9074ff104a114194afd645c7ba9311cd698ad92f924c1fff047f75e5174",
+      "bytes": 10004
+    },
+    {
+      "path": "provided/catalogue_mapping.csv",
+      "sha256": "ae77bf602270ca8dad2bca11b716a63dbd327faa16dda7573e976bedcc9dc700",
+      "bytes": 21427
+    },
+    {
+      "path": "provided/factory/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md",
+      "sha256": "52c896559f95944d6c87a8432f7d6757dc7903b23f14d2d8441f4c0d16cee5a0",
+      "bytes": 14628
+    },
+    {
+      "path": "provided/factory/current_verification.json",
+      "sha256": "2890436cbd439c7bb9e46874b3e528eccab4cc9109ba7432e8a8c814e7dbabf5",
+      "bytes": 1431
+    },
+    {
+      "path": "provided/report.json",
+      "sha256": "6489c29a51282d8621d95f1e9cc926e024abf763e4f415d6d1ada9b38affc261",
+      "bytes": 3184
+    },
+    {
+      "path": "source-QA-a.json",
+      "sha256": "f0465c1a1d1a4ef6425b39d44075a6be79ff2fceb5d206528439a6d23b52fac7",
+      "bytes": 358371
+    },
+    {
+      "path": "source-QA-b.json",
+      "sha256": "3d2b23eb03a355b7ebd3a5a815e82982f954fb313e99af29e182be3adf62a16d",
+      "bytes": 469965
+    },
+    {
+      "path": "summary.json",
+      "sha256": "8d5aa45b9db401309d666aceba6192ef96fc23491678e98bd1289ad6ed66bec8",
+      "bytes": 823
+    }
+  ],
+  "payload_sha256": "9909bdd47a97d15e79b79fa9718cc60acfbe6b7930fe4836ef0a316b621638b5",
+  "payload_digest_contract": "Canonical UTF8 JSON sorted files array; excludes evidence-index.json; original input/output hashes distinct."
+}

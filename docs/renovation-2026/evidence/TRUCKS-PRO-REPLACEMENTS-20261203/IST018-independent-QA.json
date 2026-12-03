@@ -1,0 +1,236 @@
+{
+  "original_pin": {
+    "path": "TASK/prior-archive-audit/IST018-independent-FULL-QA.json",
+    "sha256": "61c639872f8469078cc4e502403134370ed6bd7c4aad1d1c4edc47da0d2c0800",
+    "bytes": 12479,
+    "pinned_in_final_proof": true
+  },
+  "QA": {
+    "schema": "PRIOR_ARCHIVE_IST018_INDEPENDENT_FULL_QA_V1",
+    "frozen": true,
+    "at_utc": "2026-12-03T14:52:22.144189+00:00",
+    "dataset": "prior-pro-replacement",
+    "key": "IST018",
+    "index": 122,
+    "item_id": "9e44f670-45f5-4383-92af-1f50ca71c914",
+    "catalogue_id": "9e44f670-45f5-4383-92af-1f50ca71c914",
+    "article_number": "IST018",
+    "name": "Лада ВАЗ-2103 — тёмно-красный",
+    "decision": "ACCEPT_WITH_LIMITS",
+    "compatible_base_vehicle": true,
+    "publication_content_kind": "prototype_illustration",
+    "publication_granularity": "base_vehicle",
+    "actual_master": {
+      "path": "TASK/prior-archive-audit/ICV01-red-2103-actual-provided.webp",
+      "sha256": "ebf5bc86086de4f0a3c47823a9fdae6cec94bdb6fb0587391fed887962c5c4a3",
+      "FULL": true,
+      "independent_FULL_viewed": true,
+      "native_format": "WEBP",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "provided_source_dataset": "icv",
+      "provided_source_item_id": "761c3868-f41d-41c2-8719-649dd7f4486c",
+      "exact_archive_member": "webp_replacements/OMA_ICV_01_VAZ_2103_761c3868.webp",
+      "exact_archive_sha256": "80c37cef63f4a65efbd3869f3750d8f31246fb806ae93b709ea50eb418ee4d6a"
+    },
+    "actual_old_public": {
+      "path": "TASK/prior-archive-audit/IST018-current-public-before.webp",
+      "sha256": "7dd06c38f5eb386b0fec8746df8291e3e3798ff251a79ad84e97b51eaf7735ca",
+      "FULL": true,
+      "independent_FULL_viewed": true,
+      "media_id": "d7b35ed1-79e3-5daa-a0df-8407abaaed92",
+      "receipt": {
+        "label": "Before potential replacement WebP 9e44f670-45f5-4383-92af-1f50ca71c914",
+        "locale": "ru",
+        "at_utc": "2026-12-03T14:42:04.178588+00:00",
+        "status": 200,
+        "bytes": 69162,
+        "content_type": "image/webp",
+        "sha256": "7dd06c38f5eb386b0fec8746df8291e3e3798ff251a79ad84e97b51eaf7735ca",
+        "authenticated": false
+      },
+      "baseline": {
+        "path": "TASK/actual-before-public.json",
+        "sha256": "bb4d539ca9542620f45e3ca80275799a785c84fcebce4695fdf9045c08645820"
+      }
+    },
+    "sources": [
+      {
+        "url": "https://cdn.insales-shop.ru/images/products/1/5897/52074249/%D0%92%D0%90%D0%97-2103_%D0%9B%D0%B0%D0%B4%D0%B0_%D1%82%D0%B5%D0%BC%D0%BD%D0%BE-%D0%BA%D1%80%D0%B0%D1%81%D0%BD%D1%8B%D0%B9_1982_3.jpg",
+        "source_page": "https://i-modelcars.com/collection/ENCYCLOPEDIA/product/vaz-2103-lada-dark-red-1982-ist018-ist-models-143",
+        "status": 200,
+        "content_type": "image/jpeg",
+        "authenticated": false,
+        "cookies_used": false,
+        "path": "TASK/prior-archive-audit/IST018-i-modelcars-1.jpg",
+        "sha256": "ba82e91860c7bbbfec4c5d6877a31577fe7991861ebf0a1df3c620cff0a54609",
+        "bytes": 182163,
+        "FULL": true,
+        "independent_FULL_viewed": true,
+        "role": "packaged_physical_scale_model_photograph",
+        "used_for_geometry": false
+      },
+      {
+        "url": "https://cdn.insales-shop.ru/images/products/1/5899/52074251/%D0%92%D0%90%D0%97-2103_%D0%9B%D0%B0%D0%B4%D0%B0_%D1%82%D0%B5%D0%BC%D0%BD%D0%BE-%D0%BA%D1%80%D0%B0%D1%81%D0%BD%D1%8B%D0%B9_1982_1.jpg",
+        "source_page": "https://i-modelcars.com/collection/ENCYCLOPEDIA/product/vaz-2103-lada-dark-red-1982-ist018-ist-models-143",
+        "status": 200,
+        "content_type": "image/jpeg",
+        "authenticated": false,
+        "cookies_used": false,
+        "path": "TASK/prior-archive-audit/IST018-i-modelcars-2.jpg",
+        "sha256": "d7ff5a69a74f586ff0e43aefcc33fe5771387cab4d583578e76ef2f9fe823647",
+        "bytes": 237462,
+        "FULL": true,
+        "independent_FULL_viewed": true,
+        "role": "physical_scale_model_exterior_photograph",
+        "used_for_geometry": true
+      },
+      {
+        "url": "https://cdn.insales-shop.ru/images/products/1/5900/52074252/%D0%92%D0%90%D0%97-2103_%D0%9B%D0%B0%D0%B4%D0%B0_%D1%82%D0%B5%D0%BC%D0%BD%D0%BE-%D0%BA%D1%80%D0%B0%D1%81%D0%BD%D1%8B%D0%B9_1982_2.jpg",
+        "source_page": "https://i-modelcars.com/collection/ENCYCLOPEDIA/product/vaz-2103-lada-dark-red-1982-ist018-ist-models-143",
+        "status": 200,
+        "content_type": "image/jpeg",
+        "authenticated": false,
+        "cookies_used": false,
+        "path": "TASK/prior-archive-audit/IST018-i-modelcars-3.jpg",
+        "sha256": "86b503dc19f4d0acfb31d36bac58231bf6962d0845266c0fbdd74b206c2b5d70",
+        "bytes": 210744,
+        "FULL": true,
+        "independent_FULL_viewed": true,
+        "role": "physical_scale_model_exterior_photograph",
+        "used_for_geometry": true
+      },
+      {
+        "url": "https://content.scalecar.ru/clipart/4272/e70irunZ79KqxM54-58.jpg",
+        "source_page": "https://scalecar.ru/models/ist-vaz-2103-krasnyiy.html",
+        "path": "TASK/prior-archive-audit/IST018-scalecar-1.jpg",
+        "sha256": "46771a303b8db2899129e3b58de7b27be80440c95e6f0789cbec913b76c8e2e5",
+        "bytes": 51233,
+        "retrieval_note": "Actual body saved by preceding anonymous GET. Process later stopped on unescaped Cyrillic URL for a different source; original HTTP headers were not persisted.",
+        "authenticated": false,
+        "cookies_used": false,
+        "FULL": true,
+        "independent_FULL_viewed": true,
+        "role": "packaged_physical_scale_model_photograph",
+        "used_for_geometry": false
+      },
+      {
+        "url": "https://content.scalecar.ru/clipart/4272/i08inJrWvf46F3p3-80.jpg",
+        "source_page": "https://scalecar.ru/models/ist-vaz-2103-krasnyiy.html",
+        "path": "TASK/prior-archive-audit/IST018-scalecar-2.jpg",
+        "sha256": "b425acbcf8d99b26e66f1bee46a60874830862df209a856fa20af173fddbd620",
+        "bytes": 80961,
+        "retrieval_note": "Actual body saved by preceding anonymous GET. Process later stopped on unescaped Cyrillic URL for a different source; original HTTP headers were not persisted.",
+        "authenticated": false,
+        "cookies_used": false,
+        "FULL": true,
+        "independent_FULL_viewed": true,
+        "role": "physical_scale_model_exterior_photograph",
+        "used_for_geometry": true
+      },
+      {
+        "url": "https://content.scalecar.ru/clipart/4272/u86uFa3w0DZIzXxS-13.jpg",
+        "source_page": "https://scalecar.ru/models/ist-vaz-2103-krasnyiy.html",
+        "path": "TASK/prior-archive-audit/IST018-scalecar-6.jpg",
+        "sha256": "0d8f0219985d1b9f34908dc101383f349d5832a5e1ad336d420de1546d78b27a",
+        "bytes": 69909,
+        "retrieval_note": "Actual body saved by preceding anonymous GET. Process later stopped on unescaped Cyrillic URL for a different source; original HTTP headers were not persisted.",
+        "authenticated": false,
+        "cookies_used": false,
+        "FULL": true,
+        "independent_FULL_viewed": true,
+        "role": "physical_scale_model_exterior_photograph",
+        "used_for_geometry": true
+      }
+    ],
+    "selected_primary_photograph": {
+      "url": "https://cdn.insales-shop.ru/images/products/1/5899/52074251/%D0%92%D0%90%D0%97-2103_%D0%9B%D0%B0%D0%B4%D0%B0_%D1%82%D0%B5%D0%BC%D0%BD%D0%BE-%D0%BA%D1%80%D0%B0%D1%81%D0%BD%D1%8B%D0%B9_1982_1.jpg",
+      "source_page": "https://i-modelcars.com/collection/ENCYCLOPEDIA/product/vaz-2103-lada-dark-red-1982-ist018-ist-models-143",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "authenticated": false,
+      "cookies_used": false,
+      "path": "TASK/prior-archive-audit/IST018-i-modelcars-2.jpg",
+      "sha256": "d7ff5a69a74f586ff0e43aefcc33fe5771387cab4d583578e76ef2f9fe823647",
+      "bytes": 237462,
+      "FULL": true,
+      "independent_FULL_viewed": true,
+      "role": "physical_scale_model_exterior_photograph",
+      "used_for_geometry": true
+    },
+    "selected_additional_photograph": {
+      "url": "https://cdn.insales-shop.ru/images/products/1/5900/52074252/%D0%92%D0%90%D0%97-2103_%D0%9B%D0%B0%D0%B4%D0%B0_%D1%82%D0%B5%D0%BC%D0%BD%D0%BE-%D0%BA%D1%80%D0%B0%D1%81%D0%BD%D1%8B%D0%B9_1982_2.jpg",
+      "source_page": "https://i-modelcars.com/collection/ENCYCLOPEDIA/product/vaz-2103-lada-dark-red-1982-ist018-ist-models-143",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "authenticated": false,
+      "cookies_used": false,
+      "path": "TASK/prior-archive-audit/IST018-i-modelcars-3.jpg",
+      "sha256": "86b503dc19f4d0acfb31d36bac58231bf6962d0845266c0fbdd74b206c2b5d70",
+      "bytes": 210744,
+      "FULL": true,
+      "independent_FULL_viewed": true,
+      "role": "physical_scale_model_exterior_photograph",
+      "used_for_geometry": true
+    },
+    "positive_features": [
+      "The exact IST018 retailer photos show a red/dark-red VAZ-2103. The current public illustration is green; the supplied ICV illustration restores the evidenced red colour family.",
+      "The donor and exact IST018 photos share the ordinary four-door/two-axle 2103 body, four round headlights inside the broad chrome grille and two front bumper guards.",
+      "Chrome window surrounds, continuous side and sill mouldings, round wheel covers, door handles, cowl vents and the left door mirror support the same visible base-vehicle execution.",
+      "No film-specific visible markings, equipment or external attachments distinguish the donor from the ordinary IST018 vehicle shown in these photographs."
+    ],
+    "limits": [
+      "The donor is brighter scarlet than the dark-red/wine appearance in the IST018 product photographs; exact paint shade is not certified.",
+      "The donor depicts dark reddish-brown seats, whereas the IST018 photographs show a light grey/tan interior. Cabin tones and tiny casting details remain illustrative.",
+      "The exact donor has natural visible proportions and clear margins, but the canonical ordinary passenger-car framing advisory is review: width72.40%,height49.22%. Hard canvas, opacity, background and clipping gates pass.",
+      "The ICV donor has a different manufacturer/article provenance. Acceptance is for an ordinary compatible base-vehicle illustration; it is not an exact IST miniature/casting replica claim.",
+      "Scalecar and i-modelcars reproduce the same three photographic views in different encodings. Six obtained files are not six independent photographic sessions.",
+      "Shop images are factual QA references only and must not be published as collection artwork."
+    ],
+    "blockers": [],
+    "canonical": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.03,
+      "border_p95_delta": 1,
+      "corner_patch_spread": 0.68,
+      "background_compliant": true,
+      "subject_bbox": [
+        224,
+        288,
+        1336,
+        792
+      ],
+      "subject_width_ratio": 0.724,
+      "subject_height_ratio": 0.4922,
+      "margins": [
+        0.1458,
+        0.2812,
+        0.1302,
+        0.2266
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    },
+    "current_generation_calls": 0,
+    "raster_edits": 0,
+    "external_original_PNG_and_dispatch_verified": false,
+    "original_png_identity_independently_verified": false,
+    "dispatch_or_provider_attempts_independently_verified": false,
+    "same_green_body_as_already_replaced_ICV01": {
+      "path": "REPORTED_EXTERNAL_CONTEXT_PATH_SHA256/96f73edd1b5ba7dca336d86d495a37627a2ec1e9036c5034a117612d7a295201",
+      "sha256": "7dd06c38f5eb386b0fec8746df8291e3e3798ff251a79ad84e97b51eaf7735ca",
+      "byte_identical_to_current_IST018": true
+    },
+    "IST87_exact_target_native_master": null,
+    "IST87_row_fact": "Manifest row21 is unchanged, no filename/delivery_path and0 supplied photo inputs. HTML contains it only in the63 previously-published unchanged table; no new IST018 native master was provided."
+  }
+}

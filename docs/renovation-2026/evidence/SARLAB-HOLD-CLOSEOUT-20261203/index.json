@@ -1,0 +1,97 @@
+{
+  "schema": "SARLAB_HOLD_CLOSEOUT_TEXT_INDEX_V1",
+  "status": "ASSEMBLED_AFTER_ACTUAL_PASS",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "75994996a5aa4b01020bf669314304092b98fe80bfe66aac64855865a1d7d56c",
+      "bytes": 1366
+    },
+    {
+      "path": "final-local-verification.json",
+      "sha256": "d333fe5b91d5689bfe5517dd6116b171828433a95a66946b167afc13e603e74c",
+      "bytes": 14615
+    },
+    {
+      "path": "final-public-verification.json",
+      "sha256": "6a280160db5cc20c6dc3a9ec42b67700746c1362183904bf5e6b52c9a6d5e068",
+      "bytes": 60175
+    },
+    {
+      "path": "generation-and-prompts.json",
+      "sha256": "af7ef67d6b4393e4a87ca28ebc9aa4c656473e0f580cd6b5b7b7112fe7be15c6",
+      "bytes": 36573
+    },
+    {
+      "path": "individual-self-QA.json",
+      "sha256": "737985f1b249024d47fcfa2ee30b0adb08cfb18f42c470b413ba91c6dbb4d774",
+      "bytes": 16749
+    },
+    {
+      "path": "publications-and-ROOT-adoptions.json",
+      "sha256": "b8e0aec417547e9c4c4161262680316a9e78247796b5075df680d89c32c4a571",
+      "bytes": 31594
+    },
+    {
+      "path": "reviewed-verifier.txt",
+      "sha256": "94bbe81e7b3a30862706903fcb25cd93789cbeb57cac5b2086eaa695689ab3f5",
+      "bytes": 18079
+    },
+    {
+      "path": "source-research.json",
+      "sha256": "f819d30410f97a5ce149699e42e9d8c98acce51d0d4873c05e17d023136b7bd1",
+      "bytes": 19928
+    }
+  ],
+  "original_input_file_pins": {
+    "work/sarlab-holds-20261203/final-public-actual.json": "ccbf672829bfa001206daa915212818e48f8b04f2dcdecf399e489b14c67c054",
+    "work/sarlab-holds-20261203/final-local-actual.json": "0348d112983f6626db91c6485a28a71221ca9f2df9ce4a490397e54c6894b0c9",
+    "work/sarlab-holds-20261203/production-mutation-ledger.json": "a531bc5c922c7f052d21ac9141af47491486ad9d49523a2ed94f29df5e3666ea",
+    "work/sarlab-holds-20261203/root-adoptions/SL026.json": "3460be9d05db1eb2e9378d46e47e3daa3b85e4186ab13194a1dadf4c837ab3a4",
+    "work/sarlab-holds-20261203/root-adoptions/SL027.json": "47529a87ad4eade2bfa060c12e57911f7c4de9814cdbc6722216745a092015b4",
+    "work/sarlab-holds-20261203/root-adoptions/SL028.json": "c7fb3856741cd66f70bd367aab24633849d7c3f4ca5b26b2e73e5507a4f6fa77",
+    "work/sarlab-holds-20261203/owner-ui-SL026-actual.json": "833da6f7f4efd56a9c812e24139b10df62c0c5f601cc970c929c2f24fb411822",
+    "work/sarlab-holds-20261203/owner-ui-SL027-actual.json": "f16477338bca7abb77de17324df45427c325b24db8a28ee2f0fe6ad75d158705",
+    "work/sarlab-holds-20261203/owner-ui-SL028-actual.json": "b84259a0b1a0e5aba092c899d0868b47c204c4b409e70dd753107b1e649ebdaf",
+    "work/sarlab-holds-20261203/crane/SL026-r1-self-QA.json": "5d5fc775da7ccfe7a4fe2b71e4f4a23e7fbefefac399d9b70588a13a017bfec7",
+    "work/sarlab-holds-20261203/gas/SL027-r2-self-QA.json": "719767839c7ba598b901dc163918d993bbfab755ddbed4dec34ff77695e5bb40",
+    "work/sarlab-holds-20261203/gas/SL028-r1-self-QA.json": "e0dcb178296f171e2d7a53a9f85a75b05c9596c0a38888876796037d60ed1545",
+    "work/sarlab-holds-20261203/crane/research-and-repair-report.json": "22f4ea68ca1d1bbecab5640a3ec07d93469ea6527b817e279ab6acf70242b077",
+    "work/sarlab-holds-20261203/gas/research.json": "f9694d0b40731e183ad68cd480b40ee5b0697d12214c8007ca05b9320c273325",
+    "work/sarlab-holds-20261203/crane/root-browser/photo-receipts.json": "76671ad50f11fdd2b3cb7e10ed95a7c2f9c8cbc5cdcf78783a76c4fe4295d1c6",
+    "work/sarlab-holds-20261203/crane/SL026-r1-generation-receipt.json": "644185d8952f0084211cc2d5605a860215ba53f8dd379d28a4c6bce4ac549abf",
+    "work/sarlab-holds-20261203/crane/SL026-r1-args.json": "773226b2856016a0d5b533d3dbba6d578290d4a8bd88041b2d44872cbb9e3772",
+    "work/sarlab-holds-20261203/crane/SL026-r1-precall.json": "48576da5882aceb9f8f75b6395e410da7181bcc28ab6650b46015342e020c73d",
+    "work/sarlab-holds-20261203/crane/SL026-r1-tool-return.json": "936d1139e66bcbff329fdff1d4ce82b474ccee15566694214163e9d1cdf02f82",
+    "work/sarlab-holds-20261203/gas/SL027-r1-generation-receipt.json": "f9deda18b645a4d2d2c9cbba159054a4484d3c6b3f16036f43bd2b7731035cd4",
+    "work/sarlab-holds-20261203/gas/SL027-r1-arguments.json": "1bcdcf998fbb37b3c318eca83d33e3f7534d632e047309e7ce72192fe5afa19f",
+    "work/sarlab-holds-20261203/gas/SL027-r1-pre-call.json": "c65b2e258f751356a7fc1215522e424813249f82af306cc4d00d8dbbf865f834",
+    "work/sarlab-holds-20261203/gas/SL027-r1-tool-return.json": "1916b20f1cf4904efbc83ed9309d73cf839b540f2f24b884e55fdd8ea6aa4ba2",
+    "work/sarlab-holds-20261203/gas/SL027-r2-generation-receipt.json": "8eb6d772f85a8e3cdcd0c89cd95022e60168c0118002533b77abfbc8baf41fa3",
+    "work/sarlab-holds-20261203/gas/SL027-r2-arguments.json": "f4f9e53c5365287a25a24fc6da0868ebf20ae96484349daeff7a24a71fa28e08",
+    "work/sarlab-holds-20261203/gas/SL027-r2-pre-call.json": "76171750a9684ac81a18f1292436002c8cdddb4da226a41032d06e189140d2c8",
+    "work/sarlab-holds-20261203/gas/SL027-r2-tool-return.json": "ef6d0b4dfe5554942d8aad318155b3c7ccdaf275b5b2e5132ad6c908c183cedb",
+    "work/sarlab-holds-20261203/gas/SL028-r1-generation-receipt.json": "6576ced0546f2023e0ba70d17fe5a2d1fb7e59758b226458e1ea511922beb56e",
+    "work/sarlab-holds-20261203/gas/SL028-r1-arguments.json": "c4ca7c1651e1938080b19dc539920ce2070b1dcab926322ac04a187f94936f16",
+    "work/sarlab-holds-20261203/gas/SL028-r1-pre-call.json": "05b242a90a4e7ff234efa2c9bd987c4e3546212afa2d4eed08e28470529a1520",
+    "work/sarlab-holds-20261203/gas/SL028-r1-tool-return.json": "dc7a249a53b53d50cfe95e808e665e6cc7d8f0af7df0391c5c290ae27186aa38",
+    "work/sarlab-holds-20261203/support/verify-final-root-enabled.py": "94bbe81e7b3a30862706903fcb25cd93789cbeb57cac5b2086eaa695689ab3f5"
+  },
+  "privacy_events": [
+    {
+      "URL_component_removed_sha256": "a6717336e82426f40fed3fa797e1258ca38dc87f6111888950291915c1482814"
+    },
+    {
+      "URL_component_removed_sha256": "3b1316c0879083bbad09dc7b5d4f12f1330cdb7ef5ef86a8830475fa9c1f1215"
+    },
+    {
+      "URL_component_removed_sha256": "a73a16ed3e393e897d5e3da3f431c1a18565b151c302e6aba35459cc06c4fa9b"
+    },
+    {
+      "URL_component_removed_sha256": "a73a16ed3e393e897d5e3da3f431c1a18565b151c302e6aba35459cc06c4fa9b"
+    }
+  ],
+  "privacy_note": "Only known public image/post IDs retained in source URL queries; sessions/auth parameters removed. Derived JSON hashes do not claim byte identity to original files.",
+  "payload_sha256": "2c7272e429e7348673776649e6a13ba63570f8113ffef9a0ccb75c3d67413964",
+  "payload_digest_protocol": "SHA256 of sorted UTF8 filename SPACE SHA256 SPACE decimal bytes newline; index excluded."
+}

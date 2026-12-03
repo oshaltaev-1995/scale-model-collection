@@ -1,0 +1,549 @@
+{
+  "actual_builtin_calls": 4,
+  "selected_masters": 3,
+  "rejected_framing_attempts": 1,
+  "calls": [
+    {
+      "receipt": {
+        "schema": "SARLAB_HOLD_RECOVERY_GENERATION_RECEIPT_V1",
+        "key": "SL026",
+        "item_id": "f65c61dd-5d85-46ef-a690-148252c8978e",
+        "actual_tool": "built-in image_gen",
+        "actual_call_count_in_crane_scope": 1,
+        "returned_at_utc": "2026-12-03T18:56:18.017072+00:00",
+        "native_output_path": "work/sarlab-holds-20261203/crane/SL026-r1-native.png",
+        "native_output_sha256": "3bf397e115682789a7bbb4a6d24058f8f46b9839b279f9fc9b88650fc39ad87f",
+        "official_tool_native_path": "host/.codex/generated_images/01a23893-8279-7a71-83a3-1daac5131062/exec-42f2fa74-b8a5-4714-9a14-73f5931f3e32.png",
+        "official_tool_native_sha256": "3bf397e115682789a7bbb4a6d24058f8f46b9839b279f9fc9b88650fc39ad87f",
+        "native_copy_byte_identical": true,
+        "argsfile": {
+          "path": "work/sarlab-holds-20261203/crane/SL026-r1-args.json",
+          "sha256": "773226b2856016a0d5b533d3dbba6d578290d4a8bd88041b2d44872cbb9e3772"
+        },
+        "ordered_inputs": [
+          {
+            "order": 1,
+            "path": "work/sarlab-images-20261203/archive/webp/SL026.webp",
+            "sha256": "f2a27be298b43c4652528deec8a15ee879ac9cfacd51dbdd89d7371ee9b9c4ef",
+            "role": "archive_edit_target_composition_style_only_overridden_by_actual_photo",
+            "FULL": true
+          },
+          {
+            "order": 2,
+            "path": "work/sarlab-holds-20261203/crane/references/exact-original-apex-recovered.jpg",
+            "sha256": "d647663cf02a91cba90c94c150adfbfd04cae2dc1748417478c3cca1d63b70a5",
+            "role": "exact_recovered_SarLab_GAZ51_LZAP_actual_equipment_two_view_publisher_photo_primary_geometry_colour",
+            "FULL": true,
+            "actual_URL": "https://gruzovikpress.ru/article/12409-saratovskaya-laboratoriya-mini-modeley-sarlab-kak-mnogo-v-etom-zvuke-ch-1/Images/00f.jpg",
+            "source_page": "https://gruzovikpress.ru/article/12409-saratovskaya-laboratoriya-mini-modeley-sarlab-kak-mnogo-v-etom-zvuke-ch-1/",
+            "dimensions": [
+              1300,
+              483
+            ],
+            "receipt": {
+              "path": "work/sarlab-holds-20261203/crane/exact-original-apex-recovered-receipt.json",
+              "sha256": "ca8cd8c51f87b163c081380538f273cc3a5f5dfaa2cbc672e52f965a012404e9"
+            }
+          }
+        ],
+        "precall": {
+          "path": "work/sarlab-holds-20261203/crane/SL026-r1-precall.json",
+          "sha256": "48576da5882aceb9f8f75b6395e410da7181bcc28ab6650b46015342e020c73d"
+        },
+        "actual_tool_return": {
+          "path": "work/sarlab-holds-20261203/crane/SL026-r1-tool-return.json",
+          "sha256": "936d1139e66bcbff329fdff1d4ce82b474ccee15566694214163e9d1cdf02f82"
+        },
+        "technical": {
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "mode": "RGB",
+          "alpha_extrema": [
+            255,
+            255
+          ],
+          "frames": 1
+        },
+        "canonical": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 3.82,
+          "border_p95_delta": 5,
+          "corner_patch_spread": 0.57,
+          "background_compliant": true,
+          "subject_bbox": [
+            264,
+            208,
+            1288,
+            800
+          ],
+          "subject_width_ratio": 0.6667,
+          "subject_height_ratio": 0.5781,
+          "margins": [
+            0.1719,
+            0.2031,
+            0.1615,
+            0.2188
+          ],
+          "passenger_car_target": "pass",
+          "clipping": "pass",
+          "problems": []
+        },
+        "all_hard_raster_gates_PASS": true,
+        "canonical_inspector": {
+          "path": "backend/src/scale_model_collection/catalogue_illustration_visual_standard.py",
+          "sha256": "e219b06dd364957a93bb0e1a30bcb6e3982359ea73d4c8688ed7230111bf0939"
+        },
+        "external_pixel_edits_mirroring_resize": false,
+        "original_historical_PNG_dispatch_certified": false
+      },
+      "actual_arguments": {
+        "prompt": "Use case: precise-object-edit. Asset type: realistic full-size archival catalogue illustration of a GAZ-51A flatbed truck with an LZAP hydraulic loader crane and a large wooden crate. Input image 1 is the existing illustration EDIT TARGET: use it only to preserve the established left-facing front three-quarter composition, natural vehicle proportions, restrained catalogue style, canvas and breathing room. Input image 2 is the EXACT RECOVERED REAL SARLAB SCALE-MODEL PHOTOGRAPH, a single publisher photograph containing a front view and a driver-side rear-three-quarter view of the same truck. It is the PRIMARY AUTHORITY for the truck, crane installation, outriggers, folded geometry, body, cargo and ordinary colour.\nMake a faithful targeted correction of image 1 to image 2. Remove the unsupported blue АЭРОФЛОТ lettering: the cream cab door must be plain and unlettered as in the actual photograph. Carefully match the real cream all-metal GAZ-51A cab with two TOP-mounted windshield wipers, vertical-slotted grille, separate round fender headlights and small marker lights, black straight bumper, black wheels and two-axle road-truck stance. Match the brown wooden drop-side platform with THREE side bays and FOUR horizontal plank rows, its two intermediate posts, and the large tall weathered white wooden shipping crate located at the front of the bed behind the cab. The crate has plain horizontal planks and vertical battens, not a solid metal container.\nFollow the ACTUAL crane shown in image 2: yellow hydraulic loader directly behind the cab, upright pedestal, broad triangular pivot head, articulated upper boom with FOUR alternating triangular cutouts, visible restrained hydraulic cylinder/linkages and an outer folded section. Preserve the observed asymmetric arrangement. The front-view panel shows a long outer perforated member folded vertically down on the truck's RIGHT side; this may remain naturally hidden by the crate from the LEFT-side view. Do NOT mirror that right-side folded member onto the visible left side or invent a second crane, extra hook, grab bucket or exposed hydraulic pipework. The black LEFT stabilizer assembly behind the cab has its round foot RETRACTED above ground in transport position, as shown in the rear-three-quarter photo; correct the overly low/extended foot of image 1 accordingly. Keep the rear horizontal spare wheel beneath the bed where visible. Use the actual photograph to refine simple crane mounting and proportions; do not copy micro-details that cannot be resolved.\nPreserve moderate working wear on brown body edges and white crate consistent with the photograph. The truck must look like a real full-size vehicle in a restrained realistic catalogue illustration, not a toy on a stand. Keep exactly ONE complete truck nose LEFT, driver side visible, front three-quarter at about headlamp height, natural perspective and whole equipment silhouette. No photograph frame, collage, duplicate trucks, people, watermark, registration, logos or additional text. Output one native OPAQUE PNG exactly 1536x1024 pixels, uniform flat warm museum ivory background RGB243,234,216 (#F3EAD8), only a soft restrained contact shadow beneath the vehicle. Keep balanced margins and existing framing, approximately two-thirds canvas width with natural tall-crane/crate height; do not stretch the truck to satisfy a framing percentage.",
+        "referenced_image_paths": [
+          "work/sarlab-images-20261203/archive/webp/SL026.webp",
+          "work/sarlab-holds-20261203/crane/references/exact-original-apex-recovered.jpg"
+        ],
+        "transparent_background": false
+      },
+      "support": {
+        "precall": {
+          "schema": "SARLAB_HOLD_RECOVERY_PRECALL_V1",
+          "key": "SL026",
+          "item_id": "f65c61dd-5d85-46ef-a690-148252c8978e",
+          "mode": "built_in_image_gen_precise_edit",
+          "prepared_at_utc": "2026-12-03T18:55:22.992193+00:00",
+          "argsfile": {
+            "path": "work/sarlab-holds-20261203/crane/SL026-r1-args.json",
+            "sha256": "773226b2856016a0d5b533d3dbba6d578290d4a8bd88041b2d44872cbb9e3772"
+          },
+          "promptfile": {
+            "path": "work/sarlab-holds-20261203/crane/SL026-r1-prompt.txt",
+            "sha256": "ad8c6e378a36f55cf588aac4b67db05ddd6f5b61d3c6c12619a2185f20ff7fcc"
+          },
+          "ordered_inputs": [
+            {
+              "order": 1,
+              "path": "work/sarlab-images-20261203/archive/webp/SL026.webp",
+              "sha256": "f2a27be298b43c4652528deec8a15ee879ac9cfacd51dbdd89d7371ee9b9c4ef",
+              "role": "archive_edit_target_composition_style_only_overridden_by_actual_photo",
+              "FULL": true
+            },
+            {
+              "order": 2,
+              "path": "work/sarlab-holds-20261203/crane/references/exact-original-apex-recovered.jpg",
+              "sha256": "d647663cf02a91cba90c94c150adfbfd04cae2dc1748417478c3cca1d63b70a5",
+              "role": "exact_recovered_SarLab_GAZ51_LZAP_actual_equipment_two_view_publisher_photo_primary_geometry_colour",
+              "FULL": true,
+              "actual_URL": "https://gruzovikpress.ru/article/12409-saratovskaya-laboratoriya-mini-modeley-sarlab-kak-mnogo-v-etom-zvuke-ch-1/Images/00f.jpg",
+              "source_page": "https://gruzovikpress.ru/article/12409-saratovskaya-laboratoriya-mini-modeley-sarlab-kak-mnogo-v-etom-zvuke-ch-1/",
+              "dimensions": [
+                1300,
+                483
+              ],
+              "receipt": {
+                "path": "work/sarlab-holds-20261203/crane/exact-original-apex-recovered-receipt.json",
+                "sha256": "ca8cd8c51f87b163c081380538f273cc3a5f5dfaa2cbc672e52f965a012404e9"
+              }
+            }
+          ],
+          "actual_call_will_be_ordinal_in_this_crane_scope": 1,
+          "ROOT_pre_call_findings_delivered": true,
+          "geometry_confirmed_before_call": true,
+          "unrelated_ZiS_LZAP_photo_in_generation": false,
+          "authorization": "Current user permission for hold-source research and native generation relayed by ROOT; exact photo FULL geometry findings sent to ROOT before the call. ROOT alone publishes.",
+          "limits": [
+            "One recovered1300x483publisherJPEG holds2physicalmodelviews; not independently taken new photographs.",
+            "Exact AeroflotSL036S8SKU/doorlettering not certified; plain photographed cab chosen, ordinary palette/body/crate follows actual photo.",
+            "Hidden crane details and micro-hardware are not invented.",
+            "Historical external nativePNG and dispatch identity remain unverified."
+          ]
+        },
+        "actual_tool_return": {
+          "schema": "SARLAB_HOLD_RECOVERY_BUILTIN_RETURN_V1",
+          "key": "SL026",
+          "output_hint": "Generated images are saved to host/.codex/generated_images/01a23893-8279-7a71-83a3-1daac5131062 as host/.codex/generated_images/01a23893-8279-7a71-83a3-1daac5131062/exec-42f2fa74-b8a5-4714-9a14-73f5931f3e32.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+          "image_url_mime": "image/png (data URL payload omitted)",
+          "raw_image_payload_retained_as_native_PNG": true,
+          "actual_tool_call_count_in_this_crane_scope": 1
+        }
+      },
+      "selection": "SELECTED"
+    },
+    {
+      "receipt": {
+        "schema": "SARLAB_ACTUAL_BUILTIN_GENERATION_RECEIPT_V1",
+        "key": "SL027",
+        "item_id": "a868ba28-6d9e-4220-a2bd-8d5d9c9e7089",
+        "attempt": "r1",
+        "actual_branch_call_ordinal": 1,
+        "actual_call_count_for_item_so_far": 1,
+        "tool": "image_gen.imagegen",
+        "mode": "built_in",
+        "actual_invocation_performed": true,
+        "actual_return_observed": true,
+        "native_output_path": "host/.codex/generated_images/01a23894-1b41-7050-a871-ea9281096191/exec-6d8ce529-756a-4bef-9448-7bdf705a6613.png",
+        "native_output_sha256": "2fe11ead2e2805ea2242a2d3de19e5325cf4b0682d6308b0d6092b8013efce85",
+        "native_copy_path": "work/sarlab-holds-20261203/gas/SL027-r1.png",
+        "native_copy_sha256": "2fe11ead2e2805ea2242a2d3de19e5325cf4b0682d6308b0d6092b8013efce85",
+        "native_copy_byte_identical": true,
+        "format": "PNG",
+        "mode_returned": "RGB",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "argsfile_pin": {
+          "path": "work/sarlab-holds-20261203/gas/SL027-r1-arguments.json",
+          "sha256": "1bcdcf998fbb37b3c318eca83d33e3f7534d632e047309e7ce72192fe5afa19f"
+        },
+        "prompt_file_pin": {
+          "path": "work/sarlab-holds-20261203/gas/SL027-r1-prompt.txt",
+          "sha256": "a47a4a5afa8a1777d4332a7ff79ae8adaa1bbd3201b492304e997709bc886f74"
+        },
+        "pre_call_pin": {
+          "path": "work/sarlab-holds-20261203/gas/SL027-r1-pre-call.json",
+          "sha256": "c65b2e258f751356a7fc1215522e424813249f82af306cc4d00d8dbbf865f834"
+        },
+        "tool_return_metadata_pin": {
+          "path": "work/sarlab-holds-20261203/gas/SL027-r1-tool-return.json",
+          "sha256": "1916b20f1cf4904efbc83ed9309d73cf839b540f2f24b884e55fdd8ea6aa4ba2"
+        },
+        "ordered_input_records": [
+          {
+            "order": 1,
+            "path": "work/sarlab-holds-20261203/gas/avbar-SL029Ab.jpg",
+            "sha256": "2bb90e47d977abb2b7ca2587da9363a2dd0019931dbf8cbb8dc8a13e243d67db",
+            "role": "actual_SarLab_SL029A_early_gas_truck_geometry_and_equipment_authority",
+            "FULL": true,
+            "FULL_viewed_before_this_call": true
+          }
+        ],
+        "external_pixel_transforms": false,
+        "resize_or_mirror": false,
+        "provider_request_id_not_exposed": true
+      },
+      "actual_arguments": {
+        "prompt": "Use case: product-mockup. Asset: precise full-size vehicle museum-catalogue illustration for SL027.\nThe attached Image 1 is the actual physical SarLab SL029A early gas-fuel GAZ-51-family miniature, used as the sole factual geometry/equipment reference. Create a realistic full-size truck illustration from this specific reference, with natural proportions and restrained mechanical detail. Do not reproduce the miniature's display frame, tabletop, captions or watermark.\nVehicle: early GAZ-51 wood-metal cab, flat early door with rectangular side window, divided windshield and TWO wipers mounted at the TOP as in the actual photo; tapered bonnet, narrow vertical-bar grille, separate round headlamps on the front fenders, straight black bumper. Keep the two-axle 4x2 truck layout and ordinary rear dual tyres, dark pressed-steel wheel appearance following the photo without inventing a particular hole count. Match the green cab, darker olive wooden fixed-side flatbed and black running boards/frame.\nMandatory exact gas-equipment topology from Image 1: a bank of HORIZONTAL cylinders running TRANSVERSELY across the chassis under the FRONT part of the platform behind the cab. From the visible LEFT side, show the THREE clearly visible RED ROUNDED cylinder ENDS in a row along the truck, immediately ABOVE the BLACK rectangular tank. The main cylinder lengths run across the vehicle, not lengthwise along its side. Keep this bank tucked beneath the sideboards as photographed. Include the small GREEN JERRYCAN on its bracket immediately ahead of the rear wheel/fender. Do not replace these with a single long longitudinal red cylinder, upright bottles, a gas generator, or invented valves/equipment. Do not expose hidden opposite-side cylinder details.\nVariant SL027: clean serviceable truck with an EMPTY wooden flatbed. Remove only the loose cargo seen in the reference; preserve the real truck, gas bank, black tank, green jerrycan and mounting topology.\nComposition: one complete truck, front-left three-quarter at approximately headlamp height, nose to the LEFT and driver side visible, naturally centred. Vehicle including every bumper/mirror/equipment occupies about69% of canvas width, with broad balanced margins; retain natural geometry rather than stretching to numeric height. All tyres and equipment wholly inside frame. Premium precise museum-catalogue illustration, subdued studio lighting, one soft contact shadow, uniform opaque warm ivory #F3EAD8, no horizon, scenery, floor texture, gradient or vignette.\nNative output exactly1536x1024 pixels, opaque PNG. No people, additional vehicles, added branding, license-plate numbers, text, frame or watermark. Preserve the reference's actual visible construction instead of relying on the potentially inconsistent GAZ-51B/51Zh gas-type labels.",
+        "referenced_image_paths": [
+          "work/sarlab-holds-20261203/gas/avbar-SL029Ab.jpg"
+        ],
+        "transparent_background": false
+      },
+      "support": {
+        "pre_call_pin": {
+          "schema": "SARLAB_HOLD_NATIVE_PRECALL_V1",
+          "key": "SL027",
+          "item_id": "a868ba28-6d9e-4220-a2bd-8d5d9c9e7089",
+          "tool": "image_gen.imagegen",
+          "mode": "built_in",
+          "attempt": "r1",
+          "at_utc": "2026-12-03T18:54:45.647802+00:00",
+          "arguments_file": {
+            "path": "work/sarlab-holds-20261203/gas/SL027-r1-arguments.json",
+            "sha256": "1bcdcf998fbb37b3c318eca83d33e3f7534d632e047309e7ce72192fe5afa19f"
+          },
+          "prompt_file": {
+            "path": "work/sarlab-holds-20261203/gas/SL027-r1-prompt.txt",
+            "sha256": "a47a4a5afa8a1777d4332a7ff79ae8adaa1bbd3201b492304e997709bc886f74"
+          },
+          "ordered_inputs": [
+            {
+              "order": 1,
+              "path": "work/sarlab-holds-20261203/gas/avbar-SL029Ab.jpg",
+              "sha256": "2bb90e47d977abb2b7ca2587da9363a2dd0019931dbf8cbb8dc8a13e243d67db",
+              "role": "actual_SarLab_SL029A_early_gas_truck_geometry_and_equipment_authority",
+              "FULL": true,
+              "FULL_viewed_before_this_call": true
+            }
+          ],
+          "research": {
+            "path": "work/sarlab-holds-20261203/gas/research.json",
+            "sha256": "f9694d0b40731e183ad68cd480b40ee5b0697d12214c8007ca05b9320c273325"
+          },
+          "actual_invocation_not_yet_performed": true,
+          "external_pixel_transforms": false,
+          "card_name_or_metadata_edit": false
+        },
+        "tool_return_metadata_pin": {
+          "schema": "SARLAB_ACTUAL_BUILTIN_TOOL_RETURN_METADATA_V1",
+          "key": "SL027",
+          "attempt": "r1",
+          "tool": "image_gen.imagegen",
+          "actual_invocation_performed": true,
+          "actual_tool_return_observed": true,
+          "returned_output_hint": "Generated images are saved to host/.codex/generated_images/01a23894-1b41-7050-a871-ea9281096191 as host/.codex/generated_images/01a23894-1b41-7050-a871-ea9281096191/exec-6d8ce529-756a-4bef-9448-7bdf705a6613.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+          "image_url_returned": true,
+          "image_url_media_type": "image/png",
+          "returned_data_URL_character_count": 2406166,
+          "raw_image_body_preserved_as": "work/sarlab-holds-20261203/gas/SL027-r1.png",
+          "base64_not_duplicated_into_text": true
+        }
+      },
+      "selection": "REJECTED_FRAMING"
+    },
+    {
+      "receipt": {
+        "schema": "SARLAB_ACTUAL_BUILTIN_GENERATION_RECEIPT_V1",
+        "key": "SL027",
+        "item_id": "a868ba28-6d9e-4220-a2bd-8d5d9c9e7089",
+        "attempt": "r2",
+        "actual_branch_call_ordinal": 2,
+        "actual_call_count_for_item_so_far": 2,
+        "tool": "image_gen.imagegen",
+        "mode": "built_in",
+        "actual_invocation_performed": true,
+        "actual_return_observed": true,
+        "native_output_path": "host/.codex/generated_images/01a23894-1b41-7050-a871-ea9281096191/exec-537d2d9a-9cc8-4b59-bd9c-f1f025e763a3.png",
+        "native_output_sha256": "49ddf3a95f3656ab2ee15844692652ac590b82095a1e6650c238efcdda468379",
+        "native_copy_path": "work/sarlab-holds-20261203/gas/SL027-r2.png",
+        "native_copy_sha256": "49ddf3a95f3656ab2ee15844692652ac590b82095a1e6650c238efcdda468379",
+        "native_copy_byte_identical": true,
+        "format": "PNG",
+        "mode_returned": "RGB",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "argsfile_pin": {
+          "path": "work/sarlab-holds-20261203/gas/SL027-r2-arguments.json",
+          "sha256": "f4f9e53c5365287a25a24fc6da0868ebf20ae96484349daeff7a24a71fa28e08"
+        },
+        "prompt_file_pin": {
+          "path": "work/sarlab-holds-20261203/gas/SL027-r2-prompt.txt",
+          "sha256": "a11ca4e4d3ed1b7ccada00dd05f0cf5b080ba54b4fff7cb7457b2da3bbee691e"
+        },
+        "pre_call_pin": {
+          "path": "work/sarlab-holds-20261203/gas/SL027-r2-pre-call.json",
+          "sha256": "76171750a9684ac81a18f1292436002c8cdddb4da226a41032d06e189140d2c8"
+        },
+        "tool_return_metadata_pin": {
+          "path": "work/sarlab-holds-20261203/gas/SL027-r2-tool-return.json",
+          "sha256": "ef6d0b4dfe5554942d8aad318155b3c7ccdaf275b5b2e5132ad6c908c183cedb"
+        },
+        "ordered_input_records": [
+          {
+            "order": 1,
+            "path": "work/sarlab-holds-20261203/gas/SL027-r1.png",
+            "sha256": "2fe11ead2e2805ea2242a2d3de19e5325cf4b0682d6308b0d6092b8013efce85",
+            "role": "edit_target",
+            "FULL": true,
+            "FULL_viewed_before_this_call": true
+          },
+          {
+            "order": 2,
+            "path": "work/sarlab-holds-20261203/gas/avbar-SL029Ab.jpg",
+            "sha256": "2bb90e47d977abb2b7ca2587da9363a2dd0019931dbf8cbb8dc8a13e243d67db",
+            "role": "factual_vehicle_reference",
+            "FULL": true,
+            "FULL_viewed_before_this_call": true
+          }
+        ],
+        "external_pixel_transforms": false,
+        "resize_or_mirror": false,
+        "provider_request_id_not_exposed": true
+      },
+      "actual_arguments": {
+        "prompt": "Use case: precise-object-edit. Make ONLY a composition/scale correction to Image 1, the SL027 GAZ-51 early gas truck illustration. Image 1 is the edit target. Image 2 is the real SarLab SL029A factual vehicle reference; keep its equipment and early body construction faithfully.\nThe current vehicle is far too large at91.7% canvas width. Keep the output canvas EXACTLY1536x1024. Recompose the WHOLE unchanged truck at approximately75% of its current rendered size so its COMPLETE silhouette fits inside x≈238..1298 and y≈270..815, about69% of canvas width. Leave wide equal ivory margins on the left and right and generous blank space above and below. Do not zoom in. Every mirror, bumper, tyre and rear corner must remain comfortably inside this region. Use natural unchanged proportions, not stretching, squeezing or cropping.\nPreserve the vehicle design and empty cargo bed from Image 1: the green early wood-metal GAZ51 cab/flat door, upper-mounted windshield wipers, vertical grille, separate round headlamps, black bumper, two-axle 4x2 chassis, dark wheels, darker olive fixed wooden sideboards. Most important: preserve the THREE visible RED ROUNDED ENDS of the TRANSVERSE under-platform cylinder bank above the BLACK rectangular tank, and the GREEN JERRYCAN ahead of the rear wheel, exactly as supported by factual Image 2. Do not turn the bank into one long longitudinal cylinder. Do not add or remove any mechanical equipment or load, invent gas fittings, recolour, or change the camera.\nMaintain the existing nose-left front-left three-quarter headlamp-height viewpoint, museum-catalogue illustration style, restrained lighting and soft contact shadow. Extend the uniform opaque museum-ivory #F3EAD8 field throughout all margins; no scenery, gradient, frame, text, license numbers or watermark. Native opaque PNG1536x1024.",
+        "referenced_image_paths": [
+          "work/sarlab-holds-20261203/gas/SL027-r1.png",
+          "work/sarlab-holds-20261203/gas/avbar-SL029Ab.jpg"
+        ],
+        "transparent_background": false
+      },
+      "support": {
+        "pre_call_pin": {
+          "schema": "SARLAB_HOLD_NATIVE_PRECALL_V1",
+          "key": "SL027",
+          "item_id": "a868ba28-6d9e-4220-a2bd-8d5d9c9e7089",
+          "tool": "image_gen.imagegen",
+          "mode": "built_in",
+          "attempt": "r2",
+          "at_utc": "2026-12-03T18:57:13.406998+00:00",
+          "arguments_file": {
+            "path": "work/sarlab-holds-20261203/gas/SL027-r2-arguments.json",
+            "sha256": "f4f9e53c5365287a25a24fc6da0868ebf20ae96484349daeff7a24a71fa28e08"
+          },
+          "prompt_file": {
+            "path": "work/sarlab-holds-20261203/gas/SL027-r2-prompt.txt",
+            "sha256": "a11ca4e4d3ed1b7ccada00dd05f0cf5b080ba54b4fff7cb7457b2da3bbee691e"
+          },
+          "ordered_inputs": [
+            {
+              "order": 1,
+              "path": "work/sarlab-holds-20261203/gas/SL027-r1.png",
+              "sha256": "2fe11ead2e2805ea2242a2d3de19e5325cf4b0682d6308b0d6092b8013efce85",
+              "role": "edit_target",
+              "FULL": true,
+              "FULL_viewed_before_this_call": true
+            },
+            {
+              "order": 2,
+              "path": "work/sarlab-holds-20261203/gas/avbar-SL029Ab.jpg",
+              "sha256": "2bb90e47d977abb2b7ca2587da9363a2dd0019931dbf8cbb8dc8a13e243d67db",
+              "role": "factual_vehicle_reference",
+              "FULL": true,
+              "FULL_viewed_before_this_call": true
+            }
+          ],
+          "research": {
+            "path": "work/sarlab-holds-20261203/gas/research.json",
+            "sha256": "f9694d0b40731e183ad68cd480b40ee5b0697d12214c8007ca05b9320c273325"
+          },
+          "actual_invocation_not_yet_performed": true,
+          "external_pixel_transforms": false,
+          "card_name_or_metadata_edit": false
+        },
+        "tool_return_metadata_pin": {
+          "schema": "SARLAB_ACTUAL_BUILTIN_TOOL_RETURN_METADATA_V1",
+          "key": "SL027",
+          "attempt": "r2",
+          "tool": "image_gen.imagegen",
+          "actual_invocation_performed": true,
+          "actual_tool_return_observed": true,
+          "returned_output_hint": "Generated images are saved to host/.codex/generated_images/01a23894-1b41-7050-a871-ea9281096191 as host/.codex/generated_images/01a23894-1b41-7050-a871-ea9281096191/exec-537d2d9a-9cc8-4b59-bd9c-f1f025e763a3.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+          "image_url_returned": true,
+          "image_url_media_type": "image/png",
+          "returned_data_URL_character_count": 1982222,
+          "raw_image_body_preserved_as": "work/sarlab-holds-20261203/gas/SL027-r2.png",
+          "base64_not_duplicated_into_text": true
+        }
+      },
+      "selection": "SELECTED"
+    },
+    {
+      "receipt": {
+        "schema": "SARLAB_ACTUAL_BUILTIN_GENERATION_RECEIPT_V1",
+        "key": "SL028",
+        "item_id": "de11c84c-c31e-4bba-a31f-66e1cef64f4a",
+        "attempt": "r1",
+        "actual_branch_call_ordinal": 3,
+        "actual_call_count_for_item_so_far": 1,
+        "tool": "image_gen.imagegen",
+        "mode": "built_in",
+        "actual_invocation_performed": true,
+        "actual_return_observed": true,
+        "native_output_path": "host/.codex/generated_images/01a23894-1b41-7050-a871-ea9281096191/exec-c1f048af-3b22-469f-93a1-35f336d633be.png",
+        "native_output_sha256": "ca7fb00a299e8c44f8cf7dd303c11be66550282f00e42cec4d8a4a053caf493d",
+        "native_copy_path": "work/sarlab-holds-20261203/gas/SL028-r1.png",
+        "native_copy_sha256": "ca7fb00a299e8c44f8cf7dd303c11be66550282f00e42cec4d8a4a053caf493d",
+        "native_copy_byte_identical": true,
+        "format": "PNG",
+        "mode_returned": "RGB",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "argsfile_pin": {
+          "path": "work/sarlab-holds-20261203/gas/SL028-r1-arguments.json",
+          "sha256": "c4ca7c1651e1938080b19dc539920ce2070b1dcab926322ac04a187f94936f16"
+        },
+        "prompt_file_pin": {
+          "path": "work/sarlab-holds-20261203/gas/SL028-r1-prompt.txt",
+          "sha256": "a12bd963e77295e0df11d019cc8c160d90ea31c480d5cf612118b4c252955f11"
+        },
+        "pre_call_pin": {
+          "path": "work/sarlab-holds-20261203/gas/SL028-r1-pre-call.json",
+          "sha256": "05b242a90a4e7ff234efa2c9bd987c4e3546212afa2d4eed08e28470529a1520"
+        },
+        "tool_return_metadata_pin": {
+          "path": "work/sarlab-holds-20261203/gas/SL028-r1-tool-return.json",
+          "sha256": "dc7a249a53b53d50cfe95e808e665e6cc7d8f0af7df0391c5c290ae27186aa38"
+        },
+        "ordered_input_records": [
+          {
+            "order": 1,
+            "path": "work/sarlab-holds-20261203/gas/SL027-r2.png",
+            "sha256": "49ddf3a95f3656ab2ee15844692652ac590b82095a1e6650c238efcdda468379",
+            "role": "edit_target_generated_family_geometry_and_composition",
+            "FULL": true,
+            "FULL_viewed_before_this_call": true
+          },
+          {
+            "order": 2,
+            "path": "work/sarlab-holds-20261203/gas/avbar-SL029Ab.jpg",
+            "sha256": "2bb90e47d977abb2b7ca2587da9363a2dd0019931dbf8cbb8dc8a13e243d67db",
+            "role": "factual_vehicle_reference",
+            "FULL": true,
+            "FULL_viewed_before_this_call": true
+          }
+        ],
+        "external_pixel_transforms": false,
+        "resize_or_mirror": false,
+        "provider_request_id_not_exposed": true
+      },
+      "actual_arguments": {
+        "prompt": "Use case: precise-object-edit. Asset: SL028 early GAZ-51 gas-fuel truck with an ordinary bag load and a light dusty used finish.\nImage 1 is the edit target, our approved-geometry clean early gas truck illustration. Image 2 is the real physical SarLab SL029A factual vehicle reference, the controlling authority for body and gas-equipment construction. Create the loaded lightly dusty variant by changing ONLY the ordinary cargo and surface condition, preserving the mechanical identity of Image 1 as checked against Image 2.\nAdd FOUR modest unlabelled beige cloth fertilizer-type sacks lying low inside the wooden flatbed. These are plain ordinary sacks: no text, brands, logos, invented special machinery or tall stack. Keep the low modest load naturally within the sideboards; a few sack tops visible above the rim are sufficient. Add restrained light tan road dust to tyres, running boards, lower cab, lower wooden sideboards and frame; slightly mute the green finish with use, but keep the body shape, all lamps, glass, edges and gas apparatus readable. No severe rust, damage, missing parts, snow or mud lumps.\nAbsolutely preserve the early wood-metal flat cab/door and rectangular side window, divided windshield with TWO TOP-mounted wipers, tapered hood, narrow vertical-bar grille, separate round fender headlights, straight black bumper, two-axle 4x2 layout, dark wheels following the actual reference, wooden fixed-side platform and natural wheelbase. Crucially preserve the bank of HORIZONTAL cylinders running TRANSVERSELY across the chassis under the FRONT of the platform: the THREE visible RED ROUNDED cylinder ENDS must stay in a row immediately ABOVE the BLACK rectangular tank, and the GREEN JERRYCAN must stay on the bracket immediately ahead of the rear wheel. Never substitute one long lengthwise red cylinder, upright bottles, a gas generator, hidden invented valves or a later rounded cab.\nComposition: same nose-left front-left three-quarter at headlamp height, one complete naturally proportioned truck centred on a1536x1024 canvas. Keep broad balanced margins; entire silhouette roughly x238..1298 (about69% width), comfortably inside the frame. Do not zoom the truck to fill the canvas. Premium museum-catalogue illustration with restrained studio light and one soft contact shadow, uniform opaque warm ivory #F3EAD8 throughout. No scenery, horizon, texture in background, gradient, frame, text, license numbers or watermark. Native output opaque PNG1536x1024.\nThis image depicts actual confirmed SarLab early gas-truck family geometry. Do not infer different apparatus from ambiguous GAZ51B/51Zh/LPG/CNG labels; copy only equipment visible in factual Image 2.",
+        "referenced_image_paths": [
+          "work/sarlab-holds-20261203/gas/SL027-r2.png",
+          "work/sarlab-holds-20261203/gas/avbar-SL029Ab.jpg"
+        ],
+        "transparent_background": false
+      },
+      "support": {
+        "pre_call_pin": {
+          "schema": "SARLAB_HOLD_NATIVE_PRECALL_V1",
+          "key": "SL028",
+          "item_id": "de11c84c-c31e-4bba-a31f-66e1cef64f4a",
+          "tool": "image_gen.imagegen",
+          "mode": "built_in",
+          "attempt": "r1",
+          "at_utc": "2026-12-03T18:59:37.147126+00:00",
+          "arguments_file": {
+            "path": "work/sarlab-holds-20261203/gas/SL028-r1-arguments.json",
+            "sha256": "c4ca7c1651e1938080b19dc539920ce2070b1dcab926322ac04a187f94936f16"
+          },
+          "prompt_file": {
+            "path": "work/sarlab-holds-20261203/gas/SL028-r1-prompt.txt",
+            "sha256": "a12bd963e77295e0df11d019cc8c160d90ea31c480d5cf612118b4c252955f11"
+          },
+          "ordered_inputs": [
+            {
+              "order": 1,
+              "path": "work/sarlab-holds-20261203/gas/SL027-r2.png",
+              "sha256": "49ddf3a95f3656ab2ee15844692652ac590b82095a1e6650c238efcdda468379",
+              "role": "edit_target_generated_family_geometry_and_composition",
+              "FULL": true,
+              "FULL_viewed_before_this_call": true
+            },
+            {
+              "order": 2,
+              "path": "work/sarlab-holds-20261203/gas/avbar-SL029Ab.jpg",
+              "sha256": "2bb90e47d977abb2b7ca2587da9363a2dd0019931dbf8cbb8dc8a13e243d67db",
+              "role": "factual_vehicle_reference",
+              "FULL": true,
+              "FULL_viewed_before_this_call": true
+            }
+          ],
+          "research": {
+            "path": "work/sarlab-holds-20261203/gas/research.json",
+            "sha256": "f9694d0b40731e183ad68cd480b40ee5b0697d12214c8007ca05b9320c273325"
+          },
+          "actual_invocation_not_yet_performed": true,
+          "external_pixel_transforms": false,
+          "card_name_or_metadata_edit": false
+        },
+        "tool_return_metadata_pin": {
+          "schema": "SARLAB_ACTUAL_BUILTIN_TOOL_RETURN_METADATA_V1",
+          "key": "SL028",
+          "attempt": "r1",
+          "tool": "image_gen.imagegen",
+          "actual_invocation_performed": true,
+          "actual_tool_return_observed": true,
+          "returned_output_hint": "Generated images are saved to host/.codex/generated_images/01a23894-1b41-7050-a871-ea9281096191 as host/.codex/generated_images/01a23894-1b41-7050-a871-ea9281096191/exec-c1f048af-3b22-469f-93a1-35f336d633be.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+          "image_url_returned": true,
+          "image_url_media_type": "image/png",
+          "returned_data_URL_character_count": 2004994,
+          "raw_image_body_preserved_as": "work/sarlab-holds-20261203/gas/SL028-r1.png",
+          "base64_not_duplicated_into_text": true
+        }
+      },
+      "selection": "SELECTED"
+    }
+  ]
+}

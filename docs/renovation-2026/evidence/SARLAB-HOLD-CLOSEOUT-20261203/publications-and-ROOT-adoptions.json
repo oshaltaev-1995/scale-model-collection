@@ -1,0 +1,586 @@
+{
+  "ledger": {
+    "schema": "SARLAB_HOLDS_MUTATION_LEDGER_V1",
+    "baseline": {
+      "path": "work/sarlab-holds-20261203/support/actual-before-public.json",
+      "sha256": "0e220929a35b0c0e4fd97c93cbc3d8248c0cf40cd94a13d0073512554edfbd46"
+    },
+    "expected_public_image": {
+      "content_kind": "prototype_illustration",
+      "prototype_granularity": "base_vehicle"
+    },
+    "assets": [
+      {
+        "key": "SL026",
+        "item_id": "f65c61dd-5d85-46ef-a690-148252c8978e",
+        "path": "work/sarlab-holds-20261203/crane/SL026-r1-native.png",
+        "sha256": "3bf397e115682789a7bbb4a6d24058f8f46b9839b279f9fc9b88650fc39ad87f",
+        "operation": "fill",
+        "adoption": {
+          "path": "work/sarlab-holds-20261203/root-adoptions/SL026.json",
+          "sha256": "3460be9d05db1eb2e9378d46e47e3daa3b85e4186ab13194a1dadf4c837ab3a4"
+        },
+        "receipt": {
+          "item_id": "f65c61dd-5d85-46ef-a690-148252c8978e",
+          "media_id": "a2b8d422-68ac-569e-b916-c3adf1594602",
+          "original_sha256": "3bf397e115682789a7bbb4a6d24058f8f46b9839b279f9fc9b88650fc39ad87f",
+          "selection_fingerprint": "b90f8ee34351aa4ffa1ba0c0470a2f425f6194544f84f6b3c9b2233f7e81bfeb",
+          "publication_fingerprint": "1357a9e3627e4174a7e973d0f539e3aebe92c8064cc90bd0053ad71125930fa8"
+        },
+        "actual_receipt": {
+          "path": "work/sarlab-holds-20261203/owner-ui-SL026-actual.json",
+          "sha256": "833da6f7f4efd56a9c812e24139b10df62c0c5f601cc970c929c2f24fb411822",
+          "pointer": "/rows/0"
+        }
+      },
+      {
+        "key": "SL027",
+        "item_id": "a868ba28-6d9e-4220-a2bd-8d5d9c9e7089",
+        "path": "work/sarlab-holds-20261203/gas/SL027-r2.png",
+        "sha256": "49ddf3a95f3656ab2ee15844692652ac590b82095a1e6650c238efcdda468379",
+        "operation": "fill",
+        "adoption": {
+          "path": "work/sarlab-holds-20261203/root-adoptions/SL027.json",
+          "sha256": "47529a87ad4eade2bfa060c12e57911f7c4de9814cdbc6722216745a092015b4"
+        },
+        "receipt": {
+          "item_id": "a868ba28-6d9e-4220-a2bd-8d5d9c9e7089",
+          "media_id": "06e38362-959d-5239-a43c-69eb11429539",
+          "original_sha256": "49ddf3a95f3656ab2ee15844692652ac590b82095a1e6650c238efcdda468379",
+          "selection_fingerprint": "cd9d15fbbe5511046d48828a9683a4fbf703743b5a38873b15d289d0d48287f1",
+          "publication_fingerprint": "b886b2d2ba028ba6720ce6c56ed9f9c01a45ddffa5a008b8846f8bbe21ce182d"
+        },
+        "actual_receipt": {
+          "path": "work/sarlab-holds-20261203/owner-ui-SL027-actual.json",
+          "sha256": "f16477338bca7abb77de17324df45427c325b24db8a28ee2f0fe6ad75d158705",
+          "pointer": "/rows/0"
+        }
+      },
+      {
+        "key": "SL028",
+        "item_id": "de11c84c-c31e-4bba-a31f-66e1cef64f4a",
+        "path": "work/sarlab-holds-20261203/gas/SL028-r1.png",
+        "sha256": "ca7fb00a299e8c44f8cf7dd303c11be66550282f00e42cec4d8a4a053caf493d",
+        "operation": "fill",
+        "adoption": {
+          "path": "work/sarlab-holds-20261203/root-adoptions/SL028.json",
+          "sha256": "c7fb3856741cd66f70bd367aab24633849d7c3f4ca5b26b2e73e5507a4f6fa77"
+        },
+        "receipt": {
+          "item_id": "de11c84c-c31e-4bba-a31f-66e1cef64f4a",
+          "media_id": "162cdfc4-c1a2-5fa0-ab95-8a2b08b4006a",
+          "original_sha256": "ca7fb00a299e8c44f8cf7dd303c11be66550282f00e42cec4d8a4a053caf493d",
+          "selection_fingerprint": "c5d3d591dcdad65b5e824dddf721f58c8142af159b19f8af84dc4fbbc6895161",
+          "publication_fingerprint": "c9c772c7bb63e0b52c02dc78a0bb3430e2087e74fa0f8439bd7d534d947e5fbc"
+        },
+        "actual_receipt": {
+          "path": "work/sarlab-holds-20261203/owner-ui-SL028-actual.json",
+          "sha256": "b84259a0b1a0e5aba092c899d0868b47c204c4b409e70dd753107b1e649ebdaf",
+          "pointer": "/rows/0"
+        }
+      }
+    ],
+    "hold_ids": [],
+    "current_generation_calls": 4,
+    "generation_receipts": [
+      {
+        "path": "work/sarlab-holds-20261203/crane/SL026-r1-generation-receipt.json",
+        "sha256": "644185d8952f0084211cc2d5605a860215ba53f8dd379d28a4c6bce4ac549abf"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL027-r1-generation-receipt.json",
+        "sha256": "f9deda18b645a4d2d2c9cbba159054a4484d3c6b3f16036f43bd2b7731035cd4"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL027-r2-generation-receipt.json",
+        "sha256": "8eb6d772f85a8e3cdcd0c89cd95022e60168c0118002533b77abfbc8baf41fa3"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL028-r1-generation-receipt.json",
+        "sha256": "6576ced0546f2023e0ba70d17fe5a2d1fb7e59758b226458e1ea511922beb56e"
+      }
+    ],
+    "card_metadata_edits": 0,
+    "new_card_creations": 0,
+    "deletions": 0,
+    "deployments": 0,
+    "supporting_evidence": [
+      {
+        "path": "work/sarlab-holds-20261203/crane/SL026-r1-prompt.txt",
+        "sha256": "ad8c6e378a36f55cf588aac4b67db05ddd6f5b61d3c6c12619a2185f20ff7fcc"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/crane/denisovets-library-receipt.json",
+        "sha256": "f9932fff1909306e5f7be0baac970d30b4a50d3073e6dd5d5c5aba2760856398"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/crane/original-photo-apex-receipt.json",
+        "sha256": "f055845032ee06e2adfc437161e4eec75034771e861f33874097bd24caecc6db"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/crane/scaleforum-target-leads.json",
+        "sha256": "fe3274a73ed3ae567584e86d73a3ba7a69aca8cf90c80bfeb0f729ad58807644"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/crane/scaleforum-index-receipt.json",
+        "sha256": "a89a4425299aa9b5102e54c24368049a7c110bab77f60e45ae86736a3533afd3"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/crane/archive-cdx-exact-receipt.json",
+        "sha256": "bbbc0130b8cac578c8c341461128bb24365605fd203d5c405f7511622ab821ca"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/crane/lmcc-sarlab-p1-receipt.json",
+        "sha256": "b399230b9be8d2b54148600f037ae6103917939e66ec2be87dd3ad0c5047d526"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/crane/SL026-r1-tool-return.json",
+        "sha256": "936d1139e66bcbff329fdff1d4ce82b474ccee15566694214163e9d1cdf02f82"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/crane/exact-original-apex-recovered-receipt.json",
+        "sha256": "ca8cd8c51f87b163c081380538f273cc3a5f5dfaa2cbc672e52f965a012404e9"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/crane/SL026-r1-self-QA.json",
+        "sha256": "5d5fc775da7ccfe7a4fe2b71e4f4a23e7fbefefac399d9b70588a13a017bfec7"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/crane/scaleforum-sarlab-p1-receipt.json",
+        "sha256": "4684fcdd0a8498331baf03d8752b97b746fa689733f9cae3a494e5b60e56f111"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/crane/research-and-repair-report.json",
+        "sha256": "22f4ea68ca1d1bbecab5640a3ec07d93469ea6527b817e279ab6acf70242b077"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/crane/related-zis150-lzap1-receipt.json",
+        "sha256": "2fa46a30c116a66fe1b85180d357cd149715f9cac25d8417989cadd6278ed6bc"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/crane/SL026-r1-args.json",
+        "sha256": "773226b2856016a0d5b533d3dbba6d578290d4a8bd88041b2d44872cbb9e3772"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/crane/scaleforum-corpus-receipts.json",
+        "sha256": "419199b6434b0076118d4d6f654df38c4d521294e7e7079f78a8d23929f752ec"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/crane/SL026-r1-generation-receipt.json",
+        "sha256": "644185d8952f0084211cc2d5605a860215ba53f8dd379d28a4c6bce4ac549abf"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/crane/publisher-article-apex-receipt.json",
+        "sha256": "d6e5e73286b8c81b076c4db4b77f2cec83f014dcbd573f94f07c00424f6da3d2"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/crane/SL026-r1-precall.json",
+        "sha256": "48576da5882aceb9f8f75b6395e410da7181bcc28ab6650b46015342e020c73d"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/crane/denisovets-root-receipt.json",
+        "sha256": "ee8ca8da93de6077add4ee7af7723b1307fd11ac3b02e7eedbc6385c56d1e943"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL027-r2-prompt.txt",
+        "sha256": "a11ca4e4d3ed1b7ccada00dd05f0cf5b080ba54b4fff7cb7457b2da3bbee691e"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL028-r1-pre-call.json",
+        "sha256": "05b242a90a4e7ff234efa2c9bd987c4e3546212afa2d4eed08e28470529a1520"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL028-r1-tool-return.json",
+        "sha256": "dc7a249a53b53d50cfe95e808e665e6cc7d8f0af7df0391c5c290ae27186aa38"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL028-r1-arguments.json",
+        "sha256": "c4ca7c1651e1938080b19dc539920ce2070b1dcab926322ac04a187f94936f16"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL027-r2-technical.json",
+        "sha256": "18e57e7518e3fecfcd0b1e2eb2116e4356e61199e76c2aa2e4211cff5d5af832"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/LJ-photo-receipts.json",
+        "sha256": "cb9b792b7b62e51d6844b1eac5d288716074079543a447f72c4c9b840b95258b"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL027-r2-pre-call.json",
+        "sha256": "76171750a9684ac81a18f1292436002c8cdddb4da226a41032d06e189140d2c8"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL028-r1-generation-receipt.json",
+        "sha256": "6576ced0546f2023e0ba70d17fe5a2d1fb7e59758b226458e1ea511922beb56e"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL027-r1-pre-call.json",
+        "sha256": "c65b2e258f751356a7fc1215522e424813249f82af306cc4d00d8dbbf865f834"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/page-receipts-06.json",
+        "sha256": "53c67a9750111bf0d561b4438b5af189f07292bc3a1e538a108c60e697dfb585"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL027-r2-self-QA.json",
+        "sha256": "719767839c7ba598b901dc163918d993bbfab755ddbed4dec34ff77695e5bb40"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL027-r1-technical.json",
+        "sha256": "6211fe92682a6fe105c041653e889a85592907c0d15f5c4089a520c5722cf51d"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/page-receipts-01.json",
+        "sha256": "f621d45e4971be18ef9b7599661ff8bde4da1507755130bbee0670f83943189b"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/photo-receipt-SL029A.json",
+        "sha256": "b34ea14311a41a17df7b1b129e0c72498531cf0b8cb865d3ce0697e7eba9d024"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL027-r1-tool-return.json",
+        "sha256": "1916b20f1cf4904efbc83ed9309d73cf839b540f2f24b884e55fdd8ea6aa4ba2"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/Rudiecast-photo-receipts.json",
+        "sha256": "2876d5bf51bd06a309c27ad494368992c5f7764cc017e92e0a1bc72f6e9a6b7c"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL028-r1-prompt.txt",
+        "sha256": "a12bd963e77295e0df11d019cc8c160d90ea31c480d5cf612118b4c252955f11"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL027-r1-generation-receipt.json",
+        "sha256": "f9deda18b645a4d2d2c9cbba159054a4484d3c6b3f16036f43bd2b7731035cd4"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/page-receipts-03.json",
+        "sha256": "eac3ca820b339dc447116b668fe3bae589d84e7d1bd879e59ab9ca3dbb47da11"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL027-r1-arguments.json",
+        "sha256": "1bcdcf998fbb37b3c318eca83d33e3f7534d632e047309e7ce72192fe5afa19f"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/research.json",
+        "sha256": "f9694d0b40731e183ad68cd480b40ee5b0697d12214c8007ca05b9320c273325"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL027-r2-tool-return.json",
+        "sha256": "ef6d0b4dfe5554942d8aad318155b3c7ccdaf275b5b2e5132ad6c908c183cedb"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/page-receipts-02.json",
+        "sha256": "f4dbb7f24d089628a59d71976e03ab951e48eed3586417cfc0a7fa103d761eb2"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL027-r2-arguments.json",
+        "sha256": "f4f9e53c5365287a25a24fc6da0868ebf20ae96484349daeff7a24a71fa28e08"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL028-r1-technical.json",
+        "sha256": "7bdac9c738b95ddab0bb941062e61edf406031c35ca4d2dbaf5eb7d59738ad55"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/generation-results.json",
+        "sha256": "b36f663e86d8b5f4cade17fe8507c31595796340e54155369155358fbf60d602"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/page-receipts-05.json",
+        "sha256": "418225610a906d4aec8078cd502539f5c7a52ce17bd96c5bc44140cf818e5100"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL027-r1-self-QA.json",
+        "sha256": "11da27ca0f55bd66573f35eff708ffedd971826f31f31e4aa23011639ebda7e7"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/page-receipts-04.json",
+        "sha256": "13526813a49acd63f8d3f80f97a426688d0ebdfd2985ec031125838493bd09a9"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL027-r1-prompt.txt",
+        "sha256": "a47a4a5afa8a1777d4332a7ff79ae8adaa1bbd3201b492304e997709bc886f74"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL028-r1-self-QA.json",
+        "sha256": "e0dcb178296f171e2d7a53a9f85a75b05c9596c0a38888876796037d60ed1545"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/SL027-r2-generation-receipt.json",
+        "sha256": "8eb6d772f85a8e3cdcd0c89cd95022e60168c0118002533b77abfbc8baf41fa3"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/gas/LJ-image-links.json",
+        "sha256": "752358a1c4d4160f5a662296590e237c56387bec94fc3429072815fcd58a101d"
+      },
+      {
+        "path": "work/sarlab-holds-20261203/crane/root-browser/photo-receipts.json",
+        "sha256": "76671ad50f11fdd2b3cb7e10ed95a7c2f9c8cbc5cdcf78783a76c4fe4295d1c6"
+      }
+    ]
+  },
+  "ROOT_adoptions": [
+    {
+      "schema": "SARLAB_HOLDS_ROOT_ADOPTION_V1",
+      "key": "SL026",
+      "item_id": "f65c61dd-5d85-46ef-a690-148252c8978e",
+      "actual_master": {
+        "path": "work/sarlab-holds-20261203/crane/SL026-r1-native.png",
+        "sha256": "3bf397e115682789a7bbb4a6d24058f8f46b9839b279f9fc9b88650fc39ad87f",
+        "FULL": true
+      },
+      "ROOT_direct_FULL": true,
+      "publication_authorized": true,
+      "compatible_base_vehicle": true,
+      "blockers": [],
+      "facts": [
+        "ROOT FULL compared actual native with exact 1300x483 two-view photo: cream all-metal cab, top wipers, vertical grille, separate round fender lamps, two-axle chassis match.",
+        "ROOT FULL confirms yellow articulated LZAP behind cab, four triangular openings, lifted left stabilizer; right folded section is not mirrored onto the driver side.",
+        "Three brown plank side sections and tall white wooden crate match; unverified Aeroflot lettering removed. Additional LMCC small photos support the same base-vehicle installation."
+      ],
+      "limitations": [
+        "Восстановленное фото является одним реальным publisherJPEG1300×483с двумя видами модели; не заявляются две независимо снятые новые фотографии.",
+        "Геометрия ГАЗ-51сЛЗАП и монтаж подтверждены фактическим фото; тождество точному артикулу SL036S8, исполнению Аэрофлот и наличие надписей этого варианта не доказаны. Принята базовая машина с пустой дверью по реальному источнику.",
+        "Мелкий крепёж, внутренняя гидроразводка, невидимая часть правой сложенной секции и обратная сторона ящика не аттестованы; потёртости и древесная фактура иллюстративны.",
+        "Это selfFULLQA исполнителя текущей генерации. ROOT должен независимо FULL посмотреть actualnative и фактический источник до adoption/publication.",
+        "История внешних исходных PNG, прежних providerdispatch и RGBidentity не удостоверяется; подтверждены только текущий builtincall и байтово тождественная копия его nativeoutput.",
+        "Accepted as base_vehicle; this does not certify Aeroflot livery or exact SL036S8 casting. ROOT independent FULL review described above is now completed."
+      ],
+      "self_QA": {
+        "path": "work/sarlab-holds-20261203/crane/SL026-r1-self-QA.json",
+        "sha256": "5d5fc775da7ccfe7a4fe2b71e4f4a23e7fbefefac399d9b70588a13a017bfec7"
+      },
+      "ordered_inputs": [
+        {
+          "order": 1,
+          "path": "work/sarlab-images-20261203/archive/webp/SL026.webp",
+          "sha256": "f2a27be298b43c4652528deec8a15ee879ac9cfacd51dbdd89d7371ee9b9c4ef",
+          "role": "edit_target",
+          "FULL": true,
+          "original_generator_role": "archive_edit_target_composition_style_only_overridden_by_actual_photo"
+        },
+        {
+          "order": 2,
+          "path": "work/sarlab-holds-20261203/crane/references/exact-original-apex-recovered.jpg",
+          "sha256": "d647663cf02a91cba90c94c150adfbfd04cae2dc1748417478c3cca1d63b70a5",
+          "role": "factual_vehicle_reference",
+          "FULL": true,
+          "actual_URL": "https://gruzovikpress.ru/article/12409-saratovskaya-laboratoriya-mini-modeley-sarlab-kak-mnogo-v-etom-zvuke-ch-1/Images/00f.jpg",
+          "source_page": "https://gruzovikpress.ru/article/12409-saratovskaya-laboratoriya-mini-modeley-sarlab-kak-mnogo-v-etom-zvuke-ch-1/",
+          "dimensions": [
+            1300,
+            483
+          ],
+          "receipt": {
+            "path": "work/sarlab-holds-20261203/crane/exact-original-apex-recovered-receipt.json",
+            "sha256": "ca8cd8c51f87b163c081380538f273cc3a5f5dfaa2cbc672e52f965a012404e9"
+          },
+          "original_generator_role": "exact_recovered_SarLab_GAZ51_LZAP_actual_equipment_two_view_publisher_photo_primary_geometry_colour"
+        }
+      ],
+      "generation": {
+        "arguments": {
+          "path": "work/sarlab-holds-20261203/crane/SL026-r1-args.json",
+          "sha256": "773226b2856016a0d5b533d3dbba6d578290d4a8bd88041b2d44872cbb9e3772"
+        },
+        "input_paths_pointer": "/referenced_image_paths",
+        "receipt": {
+          "path": "work/sarlab-holds-20261203/crane/SL026-r1-generation-receipt.json",
+          "sha256": "644185d8952f0084211cc2d5605a860215ba53f8dd379d28a4c6bce4ac549abf"
+        },
+        "output_path_pointer": "/official_tool_native_path",
+        "output_sha_pointer": "/official_tool_native_sha256"
+      },
+      "returned_native_output": {
+        "path": "host/.codex/generated_images/01a23893-8279-7a71-83a3-1daac5131062/exec-42f2fa74-b8a5-4714-9a14-73f5931f3e32.png",
+        "sha256": "3bf397e115682789a7bbb4a6d24058f8f46b9839b279f9fc9b88650fc39ad87f"
+      },
+      "publication_content_kind": "prototype_illustration",
+      "publication_granularity": "base_vehicle"
+    },
+    {
+      "schema": "SARLAB_HOLDS_ROOT_ADOPTION_V1",
+      "key": "SL027",
+      "item_id": "a868ba28-6d9e-4220-a2bd-8d5d9c9e7089",
+      "actual_master": {
+        "path": "work/sarlab-holds-20261203/gas/SL027-r2.png",
+        "sha256": "49ddf3a95f3656ab2ee15844692652ac590b82095a1e6650c238efcdda468379",
+        "FULL": true
+      },
+      "ROOT_direct_FULL": true,
+      "publication_authorized": true,
+      "compatible_base_vehicle": true,
+      "blockers": [],
+      "facts": [
+        "ROOT FULL compared actual SL027-r2 with actual 800x600 SL029A photograph: flat early cab/door, rectangular window, top-mounted wipers and vertically slotted grille match.",
+        "Three visible red transverse cylinder ends above a black rectangular tank replace the previous incorrect single longitudinal LPG donor; green jerrycan immediately before rear wheel and plain fixed wooden sides match.",
+        "Empty body follows the ordinary empty/loaded catalogue family; all equipment visible, nose-left, balanced margins. Manual 64.06% width is a small advisory deviation, not clipping or extreme whitespace."
+      ],
+      "limitations": [
+        "Это подтверждённая фактическим фото геометрия раннего семейства SarLabSL029A, а не сертификат точного SKU SL029A-3 или газового типа указанного в названии карточки.",
+        "НазванияCNG/LPG/ГАЗ-51Б/ГАЗ-51Ж в источниках расходятся; полное число скрытых баллонов, их противоположные крепления и химический тип газа не аттестованы. Карточка не переименована.",
+        "Пустой кузов является обычным вариантом выпуска, описанным первичным каталогом; конкретный снимок показывает смешанный груз.",
+        "Точная мелкая эмблема, рисунок диска/число его отверстий и невидимые элементы не сертифицированы.",
+        "Ширина64.06% и высота50.78% немного ниже обычной легковой advisory band; естественные пропорции, целый силуэт и широкие сбалансированные поля приняты вручную, пиксельных трансформаций не было.",
+        "Выходная FULL-QA выполнена генерировавшим агентом; отдельный независимый FULLROOT остаётся необходим до принятия.",
+        "ROOT independent FULL output and factual-photo review is completed. Base-vehicle illustration does not certify conflicting catalogue gas chemistry or exact SL029A-3 subrelease."
+      ],
+      "self_QA": {
+        "path": "work/sarlab-holds-20261203/gas/SL027-r2-self-QA.json",
+        "sha256": "719767839c7ba598b901dc163918d993bbfab755ddbed4dec34ff77695e5bb40"
+      },
+      "ordered_inputs": [
+        {
+          "order": 1,
+          "path": "work/sarlab-holds-20261203/gas/SL027-r1.png",
+          "sha256": "2fe11ead2e2805ea2242a2d3de19e5325cf4b0682d6308b0d6092b8013efce85",
+          "role": "edit_target",
+          "FULL": true,
+          "FULL_viewed_before_this_call": true
+        },
+        {
+          "order": 2,
+          "path": "work/sarlab-holds-20261203/gas/avbar-SL029Ab.jpg",
+          "sha256": "2bb90e47d977abb2b7ca2587da9363a2dd0019931dbf8cbb8dc8a13e243d67db",
+          "role": "factual_vehicle_reference",
+          "FULL": true,
+          "FULL_viewed_before_this_call": true
+        }
+      ],
+      "generation": {
+        "arguments": {
+          "path": "work/sarlab-holds-20261203/gas/SL027-r2-arguments.json",
+          "sha256": "f4f9e53c5365287a25a24fc6da0868ebf20ae96484349daeff7a24a71fa28e08"
+        },
+        "input_paths_pointer": "/referenced_image_paths",
+        "receipt": {
+          "path": "work/sarlab-holds-20261203/gas/SL027-r2-generation-receipt.json",
+          "sha256": "8eb6d772f85a8e3cdcd0c89cd95022e60168c0118002533b77abfbc8baf41fa3"
+        },
+        "output_path_pointer": "/native_output_path",
+        "output_sha_pointer": "/native_output_sha256"
+      },
+      "returned_native_output": {
+        "path": "host/.codex/generated_images/01a23894-1b41-7050-a871-ea9281096191/exec-537d2d9a-9cc8-4b59-bd9c-f1f025e763a3.png",
+        "sha256": "49ddf3a95f3656ab2ee15844692652ac590b82095a1e6650c238efcdda468379"
+      },
+      "publication_content_kind": "prototype_illustration",
+      "publication_granularity": "base_vehicle"
+    },
+    {
+      "schema": "SARLAB_HOLDS_ROOT_ADOPTION_V1",
+      "key": "SL028",
+      "item_id": "de11c84c-c31e-4bba-a31f-66e1cef64f4a",
+      "actual_master": {
+        "path": "work/sarlab-holds-20261203/gas/SL028-r1.png",
+        "sha256": "ca7fb00a299e8c44f8cf7dd303c11be66550282f00e42cec4d8a4a053caf493d",
+        "FULL": true
+      },
+      "ROOT_direct_FULL": true,
+      "publication_authorized": true,
+      "compatible_base_vehicle": true,
+      "blockers": [],
+      "facts": [
+        "ROOT FULL compared actual SL028-r1 with actual 800x600 SL029A photograph: early flat cab/door, rectangular window, top wipers, narrow vertical grille, fixed wooden platform and two-axle chassis match.",
+        "Three visible red transverse cylinder ends above black tank and green jerrycan before rear wheel are preserved from the exact family photograph and accepted SL027-r2 base.",
+        "Low plain sacks and light dust illustrate the named load variant without obscuring equipment; complete nose-left silhouette and balanced margins retained. Manual 64.06% width is a small advisory deviation."
+      ],
+      "limitations": [
+        "Это подтверждённая фактическим фото геометрия раннего семейства SarLabSL029A, а не сертификат точного SKU SL029B/SL029V.",
+        "НазванияCNG/LPG/ГАЗ-51Б/ГАЗ-51Ж в каталогах расходятся; полное число скрытых баллонов, противоположные крепления и химический тип газа не аттестованы. Карточка не переименована.",
+        "Точный вариант с удобрениями фотографически не получен. Небольшие безымянные мешки и лёгкая пыль являются обычной иллюстративной вариацией по названию карточки; упаковка, число, раскладка и карта загрязнения не сертифицированы.",
+        "Точные мелкие эмблемы, рисунок диска/число его отверстий и невидимые элементы не сертифицированы.",
+        "Ширина64.06% и высота50.78% немного ниже обычной легковой advisory band; естественные пропорции, целый силуэт и широкие сбалансированные поля приняты вручную, пиксельных трансформаций не было.",
+        "Выходная FULL-QA выполнена генерировавшим агентом; отдельный независимый FULLROOT остаётся необходим до принятия.",
+        "ROOT independent FULL output and factual-photo review is completed. Base equipment is photo-confirmed; bag count, fertilizer packaging and exact SL029B/SL029V casting remain illustrative."
+      ],
+      "self_QA": {
+        "path": "work/sarlab-holds-20261203/gas/SL028-r1-self-QA.json",
+        "sha256": "e0dcb178296f171e2d7a53a9f85a75b05c9596c0a38888876796037d60ed1545"
+      },
+      "ordered_inputs": [
+        {
+          "order": 1,
+          "path": "work/sarlab-holds-20261203/gas/SL027-r2.png",
+          "sha256": "49ddf3a95f3656ab2ee15844692652ac590b82095a1e6650c238efcdda468379",
+          "role": "edit_target",
+          "FULL": true,
+          "FULL_viewed_before_this_call": true,
+          "original_generator_role": "edit_target_generated_family_geometry_and_composition"
+        },
+        {
+          "order": 2,
+          "path": "work/sarlab-holds-20261203/gas/avbar-SL029Ab.jpg",
+          "sha256": "2bb90e47d977abb2b7ca2587da9363a2dd0019931dbf8cbb8dc8a13e243d67db",
+          "role": "factual_vehicle_reference",
+          "FULL": true,
+          "FULL_viewed_before_this_call": true
+        }
+      ],
+      "generation": {
+        "arguments": {
+          "path": "work/sarlab-holds-20261203/gas/SL028-r1-arguments.json",
+          "sha256": "c4ca7c1651e1938080b19dc539920ce2070b1dcab926322ac04a187f94936f16"
+        },
+        "input_paths_pointer": "/referenced_image_paths",
+        "receipt": {
+          "path": "work/sarlab-holds-20261203/gas/SL028-r1-generation-receipt.json",
+          "sha256": "6576ced0546f2023e0ba70d17fe5a2d1fb7e59758b226458e1ea511922beb56e"
+        },
+        "output_path_pointer": "/native_output_path",
+        "output_sha_pointer": "/native_output_sha256"
+      },
+      "returned_native_output": {
+        "path": "host/.codex/generated_images/01a23894-1b41-7050-a871-ea9281096191/exec-c1f048af-3b22-469f-93a1-35f336d633be.png",
+        "sha256": "ca7fb00a299e8c44f8cf7dd303c11be66550282f00e42cec4d8a4a053caf493d"
+      },
+      "publication_content_kind": "prototype_illustration",
+      "publication_granularity": "base_vehicle"
+    }
+  ],
+  "literal_UI_receipts": [
+    {
+      "schema": "ACTUAL_OWNER_UI_RECEIPTS_V1",
+      "source": "mcp__cua_repl DOM technical identification after visible Published state",
+      "at_utc": "2026-12-03T19:00:30.434133+00:00",
+      "rows": [
+        {
+          "item_id": "f65c61dd-5d85-46ef-a690-148252c8978e",
+          "media_id": "a2b8d422-68ac-569e-b916-c3adf1594602",
+          "original_sha256": "3bf397e115682789a7bbb4a6d24058f8f46b9839b279f9fc9b88650fc39ad87f",
+          "selection_fingerprint": "b90f8ee34351aa4ffa1ba0c0470a2f425f6194544f84f6b3c9b2233f7e81bfeb",
+          "publication_fingerprint": "1357a9e3627e4174a7e973d0f539e3aebe92c8064cc90bd0053ad71125930fa8"
+        }
+      ]
+    },
+    {
+      "schema": "ACTUAL_OWNER_UI_RECEIPTS_V1",
+      "source": "mcp__cua_repl DOM technical identification after visible Published state",
+      "at_utc": "2026-12-03T19:01:24.819348+00:00",
+      "rows": [
+        {
+          "item_id": "a868ba28-6d9e-4220-a2bd-8d5d9c9e7089",
+          "media_id": "06e38362-959d-5239-a43c-69eb11429539",
+          "original_sha256": "49ddf3a95f3656ab2ee15844692652ac590b82095a1e6650c238efcdda468379",
+          "selection_fingerprint": "cd9d15fbbe5511046d48828a9683a4fbf703743b5a38873b15d289d0d48287f1",
+          "publication_fingerprint": "b886b2d2ba028ba6720ce6c56ed9f9c01a45ddffa5a008b8846f8bbe21ce182d"
+        }
+      ]
+    },
+    {
+      "schema": "ACTUAL_OWNER_UI_RECEIPTS_V1",
+      "source": "mcp__cua_repl DOM technical identification after visible Published state",
+      "at_utc": "2026-12-03T19:03:11.068216+00:00",
+      "rows": [
+        {
+          "item_id": "de11c84c-c31e-4bba-a31f-66e1cef64f4a",
+          "media_id": "162cdfc4-c1a2-5fa0-ab95-8a2b08b4006a",
+          "original_sha256": "ca7fb00a299e8c44f8cf7dd303c11be66550282f00e42cec4d8a4a053caf493d",
+          "selection_fingerprint": "c5d3d591dcdad65b5e824dddf721f58c8142af159b19f8af84dc4fbbc6895161",
+          "publication_fingerprint": "c9c772c7bb63e0b52c02dc78a0bb3430e2087e74fa0f8439bd7d534d947e5fbc"
+        }
+      ]
+    }
+  ],
+  "literal_fingerprints_recomputed": false
+}

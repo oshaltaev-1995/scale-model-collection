@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""Disabled final readback for 1..3 SarLab HOLD fills. Import/help/check-local never use HTTP."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from io import BytesIO
+import hashlib
+import importlib.util
+import json
+import math
+from pathlib import Path
+import re
+import sys
+from uuid import UUID
+sys.dont_write_bytecode = True
+from PIL import Image, ImageChops, ImageStat
+
+NETWORK_REVIEWED_BY_ROOT = True
+W = next(p for p in Path(__file__).resolve().parents if p.name == 'sarlab-holds-20261203')
+R = W.parents[1]
+BASELINE = W/'support/actual-before-public.json'
+BASELINE_SHA = '0e220929a35b0c0e4fd97c93cbc3d8248c0cf40cd94a13d0073512554edfbd46'
+HELPER_SHA = 'd581d9f79cab8671f3f6b91e89f87e2dc718e2601c093bf8ee2daa18d2afa11b'
+CANONICAL = R/'backend/src/scale_model_collection/catalogue_illustration_visual_standard.py'
+CANONICAL_SHA = 'e219b06dd364957a93bb0e1a30bcb6e3982359ea73d4c8688ed7230111bf0939'
+MAKER = 'ee4b3eef-4dd1-42ec-9fa4-ba553d59003e'
+KINDS = {'content_kind': 'prototype_illustration', 'prototype_granularity': 'base_vehicle'}
+UI_KEYS = {'item_id', 'media_id', 'original_sha256', 'selection_fingerprint', 'publication_fingerprint'}
+ROLES = {'edit_target', 'factual_vehicle_reference', 'composition_style_anchor_only'}
+TARGET_KEYS = {'f65c61dd-5d85-46ef-a690-148252c8978e':'SL026', 'a868ba28-6d9e-4220-a2bd-8d5d9c9e7089':'SL027', 'de11c84c-c31e-4bba-a31f-66e1cef64f4a':'SL028'}
+LOC = ('ru', 'en')
+HEX = re.compile(r'[0-9a-f]{64}')
+PINS, SAFE_ERRORS = {}, ()
+
+class Failure(RuntimeError): pass
+def need(ok, message):
+    if not ok: raise Failure(message)
+def sha(raw): return hashlib.sha256(raw).hexdigest()
+def now(): return datetime.now(timezone.utc).isoformat()
+def path(value): return Path(value).resolve()
+def pin(p):
+    file, digest = path(p['path']), p['sha256']
+    need(isinstance(digest, str) and HEX.fullmatch(digest) and sha(file.read_bytes()) == digest, 'Changed/invalid local pin: '+file.name)
+    need(str(file) not in PINS or PINS[str(file)] == digest, 'Conflicting local pin')
+    PINS[str(file)] = digest
+    return file
+def current(p):
+    need(path(p['path']).is_relative_to(W), 'Current proof/master outside new task')
+    return pin(p)
+def point(doc, pointer=''):
+    need(isinstance(pointer, str) and (pointer == '' or pointer.startswith('/')), 'Invalid literal pointer')
+    for token in ([] if pointer == '' else pointer[1:].split('/')):
+        token = token.replace('~1', '/').replace('~0', '~'); doc = doc[int(token)] if isinstance(doc, list) else doc[token]
+    return doc
+def ref(p): return point(json.loads(current(p).read_bytes()), p.get('pointer', ''))
+def module(file, name):
+    spec = importlib.util.spec_from_file_location(name, file); m = importlib.util.module_from_spec(spec)
+    sys.modules[name] = m; spec.loader.exec_module(m); return m
+def same(a, b): return path(a['path']) == path(b['path']) and a['sha256'] == b['sha256']
+def full(p):
+    need(p.get('FULL') is True or p.get('FULL_viewed') is True, 'Actual FULL witness missing')
+    return pin(p)
+def bare(row): return {k: v for k, v in row.items() if k != 'primary_image'}
+def raster(raw, size, fmt='WEBP'):
+    im = Image.open(BytesIO(raw)); im.load()
+    need(im.format == fmt and im.size == size and getattr(im, 'n_frames', 1) == 1 and im.convert('RGBA').getchannel('A').getextrema() == (255, 255), 'Image format/canvas/opacity/frame gate')
+    need(not im.getexif() and not im.info.get('exif') and not im.info.get('xmp') and not im.info.get('XML:com.adobe.xmp'), 'Image EXIF/XMP forbidden')
+    if fmt == 'WEBP':
+        need(raw[:4] == b'RIFF' and raw[8:12] == b'WEBP' and int.from_bytes(raw[4:8], 'little')+8 == len(raw), 'WebP envelope differs')
+        pos, chunks = 12, []
+        while pos < len(raw):
+            need(pos+8 <= len(raw), 'Truncated WebP chunk'); n = int.from_bytes(raw[pos+4:pos+8], 'little')
+            need(pos+8+n <= len(raw), 'WebP chunk exceeds body'); chunks.append(raw[pos:pos+4]); pos += 8+n+n%2
+        need(pos == len(raw) and sum(k in (b'VP8 ', b'VP8L') for k in chunks) == 1 and not any(k in (b'EXIF', b'XMP ', b'ANIM', b'ANMF') for k in chunks), 'WebP payload/metadata/animation gate')
+    return im.convert('RGB')
+
+def local(ledger, digest):
+    PINS.clear(); pin({'path': __file__, 'sha256': sha(Path(__file__).read_bytes())})
+    need(path(ledger) == W/'production-mutation-ledger.json', 'Wrong task ledger')
+    L = ref({'path': ledger, 'sha256': digest})
+    need(L['schema'] == 'SARLAB_HOLDS_MUTATION_LEDGER_V1' and L['baseline'] == {'path': str(BASELINE), 'sha256': BASELINE_SHA}, 'Ledger/baseline binding differs')
+    need(L['expected_public_image'] == KINDS and all(L[k] == 0 for k in ('card_metadata_edits', 'new_card_creations', 'deletions', 'deployments')) and not L.get('metadata_receipts'), 'Out-of-scope mutation')
+    B = ref(L['baseline']); before = {l: {r['id']: r for r in B['global_census'][l]} for l in LOC}
+    ready = set(B['target_ids']); assets = {a['item_id']: a for a in L['assets']}; held = set(L['hold_ids'])
+    need(ready == set(TARGET_KEYS) and 1 <= len(assets) <= 3 and len(assets) == len(L['assets']) and len(held) == len(L['hold_ids']) and not set(assets)&held and set(assets)|held == ready, 'Selected/final HOLD partition differs')
+    need(set(before['ru']) == set(before['en']) and all(len(before[l]) == len(B['global_census'][l]) == 4045 and sum(bool(r['primary_image']) for r in before[l].values()) == 2702 for l in LOC), 'Actual4045/2702 baseline differs')
+    details = {(r['item_id'], r['locale']): r['projection'] for r in B['actual_detail_rows']}
+    need(len(details) == 6 and set(details) == {(u, l) for u in ready for l in LOC} and all(before[l][u]['primary_image'] is None and details[(u,l)]['primary_image'] is None for u in ready for l in LOC), 'Actual3empty DETAIL baseline differs')
+    helper = pin(B['anonymous_helper']); need(B['anonymous_helper']['sha256'] == HELPER_SHA, 'Reviewed GET helper differs')
+    vs = module(pin({'path': CANONICAL, 'sha256': CANONICAL_SHA}), 'holds_pure_canonical')
+    generation = L['generation_receipts']; need(type(L['current_generation_calls']) is int and L['current_generation_calls'] == len(generation) >= len(assets), 'Current generation receipt count differs')
+    generation_ids = {(str(current(p)), p['sha256'], p.get('pointer', '')) for p in generation}
+    need(len(generation_ids) == len(generation), 'Duplicate actual generation receipt')
+    media, checks = {}, []
+    for u, a in assets.items():
+        need(str(UUID(u)) == u and a['operation'] == 'fill' and a['key'] == TARGET_KEYS[u], 'Only exact target fills allowed')
+        master = current(a); ad = ref(a['adoption'])
+        need(ad['schema'] == 'SARLAB_HOLDS_ROOT_ADOPTION_V1' and ad['key'] == a['key'] and ad['item_id'] == u and same(ad['actual_master'], a), 'ROOT identity differs')
+        need(ad['ROOT_direct_FULL'] is True and ad['publication_authorized'] is True and ad['compatible_base_vehicle'] is True and ad['blockers'] == [] and len(ad['facts']) >= 2 and ad['limitations'], 'ROOT FULL acceptance/limits absent')
+        q = ref(ad['self_QA']); full(q['actual_master'])
+        need(same(q['actual_master'], a) and q['decision'] in ('ACCEPT', 'ACCEPT_WITH_LIMITS') and not q.get('blockers') and len(q['positive_features']) >= 2 and q['limits'] and all(v in ad['limitations'] for v in q['limits']), 'Self-QA decision/master/limits differ')
+        inputs = ad['ordered_inputs']; need(inputs and all(p['role'] in ROLES for p in inputs), 'Unknown ordered-input role')
+        for p in inputs: full(p)
+        factual = [p for p in inputs if p['role'] == 'factual_vehicle_reference']; need(factual, 'Actual factual photographs required')
+        for p in factual:
+            with Image.open(pin(p)) as photo: photo.verify()
+        for p in q['sources']: full(p)
+        need({(str(path(p['path'])), p['sha256']) for p in q['sources']} == {(str(path(p['path'])), p['sha256']) for p in factual}, 'Self-QA factual references differ from ordered inputs')
+        g = ad['generation']; argv = json.loads(current(g['arguments']).read_bytes()); receipt = json.loads(current(g['receipt']).read_bytes())
+        need(point(argv, g['input_paths_pointer']) == [p['path'] for p in inputs], 'Actual ordered generation argv differs')
+        need((str(path(g['receipt']['path'])), g['receipt']['sha256'], g['receipt'].get('pointer', '')) in generation_ids, 'Selected generation receipt absent from ledger')
+        origin = pin(ad['returned_native_output'])
+        need(path(point(receipt, g['output_path_pointer'])) == origin and point(receipt, g['output_sha_pointer']) == a['sha256'] == ad['returned_native_output']['sha256'] and origin.read_bytes() == master.read_bytes(), 'Actual native origin/copy/receipt SHA differs')
+        raster(master.read_bytes(), (1536,1024), 'PNG'); metric = vs.inspect_visual_standard_raster(master).model_dump(mode='json')
+        need(metric['exact_canvas'] and metric['opaque_canvas'] and metric['background_compliant'] and metric['clipping'] == 'pass', 'Canonical native hard gate failed')
+        doc = json.loads(current(a['actual_receipt']).read_bytes()); ui = point(doc, a['actual_receipt'].get('pointer', ''))
+        need(doc['schema'] == 'ACTUAL_OWNER_UI_RECEIPTS_V1' and doc['source'] == 'mcp__cua_repl DOM technical identification after visible Published state', 'Actual Owner UI witness required')
+        need(set(a['receipt']) == UI_KEYS and ui == a['receipt'] and set(ui) == UI_KEYS and ui['item_id'] == u and sum(r['item_id'] == u for r in doc['rows']) == 1, 'Literal Owner five-value pointer differs')
+        need(str(UUID(ui['media_id'])) == ui['media_id'] and all(HEX.fullmatch(ui[k]) for k in UI_KEYS-{'item_id','media_id'}) and ui['original_sha256'] == a['sha256'], 'Owner original SHA/fingerprints differ')
+        media[u] = ui; checks.append({'key': a['key'], 'item_id': u, 'sha256': a['sha256'], 'factual_reference_count': len(factual), 'ROOT_direct_FULL': True, 'self_QA_decision': q['decision'], 'ROOT_limits_preserved': True, 'native_origin_copy_exact': True, 'canonical': metric})
+    need(len({p['media_id'] for p in media.values()}) == len(assets), 'Duplicate selected media UUID')
+    for p in L.get('supporting_evidence', []): current(p)
+    return {'L': L, 'before': before, 'details': details, 'assets': assets, 'held': held, 'ready': ready, 'media': media, 'helper': helper, 'checks': checks}
+
+def verify(x, maximum, out):
+    global SAFE_ERRORS
+    need(NETWORK_REVIEWED_BY_ROOT is True, 'Draft HTTP gate disabled')
+    h = module(pin({'path': x['helper'], 'sha256': HELPER_SHA}), 'holds_reviewed_anonymous_get'); SAFE_ERRORS = (h.VerificationFailure,)
+    receipts, bodies, recoveries, checks, protected, census = [], [], [], [], [], {}
+    out.update(JSON_GET_receipts=receipts, image_body_receipts=bodies, transport_recoveries=recoveries, detail_and_image_checks=checks, protected_DETAIL_checks=protected)
+    n = len(x['assets'])
+    def locale_read(loc):
+        raw, rs = h.paged('/items', loc, recoveries); receipts.extend(rs); rows = {r['id']: h.projection(r) for r in raw}
+        need(len(raw) == len(rows) == 4045 and set(rows) == set(x['before'][loc]) and sum(bool(r['primary_image']) for r in rows.values()) == 2702+n, 'Fresh global UUID/image count differs')
+        for u, old in x['before'][loc].items():
+            need(bare(rows[u]) == bare(old), 'Public metadata/aliases/timestamps changed: '+u)
+            if u not in x['assets']: need(rows[u] == old, 'Unselected primary changed: '+u)
+        cohort = [r for r in rows.values() if r['manufacturer_id'] == MAKER]
+        need(len(cohort) == 125 and sum(bool(r['primary_image']) for r in cohort) == 122+n, 'SarLab coverage differs')
+        return loc, rows
+    with ThreadPoolExecutor(max_workers=2) as pool: census.update(pool.map(locale_read, LOC))
+    def body(url, label, loc, size, a):
+        raw, receipt = h.fetch(url, label, loc, recoveries); bodies.append(receipt); need(receipt['content_type'] == 'image/webp', 'Derivative MIME differs')
+        im = raster(raw, size)
+        with Image.open(pin(a)) as origin: expected = origin.convert('RGB').resize(size, Image.Resampling.LANCZOS)
+        mae = sum(ImageStat.Stat(ImageChops.difference(im, expected)).mean)/3
+        need(math.isfinite(mae) and mae <= maximum, 'Derivative MAE exceeded')
+        receipt.update(dimensions=list(size), opaque=True, single_frame=True, no_EXIF_XMP=True, MAE_RGB_0_255=round(mae,6)); return receipt
+    def card(pair):
+        u, loc = pair; row = census[loc][u]; p = row['primary_image']
+        need(p and p['media_id'] == x['media'][u]['media_id'] and [p['width'],p['height']] == [960,640] and p['media_type'] == 'image/webp' and all(p[k] == v for k,v in KINDS.items()), 'Selected gallery binding differs')
+        gallery, rec = h.get_json('/items',loc,{'manufacturer_id':MAKER,'q':row['name'],'page':1,'page_size':100},recoveries); receipts.append(rec)
+        exact = [r for r in gallery['items'] if r['id'] == u]; need(len(exact) == 1 and h.projection(exact[0]) == row, 'Fresh gallery grant moved')
+        gb = body(exact[0]['primary_image']['url'],'Gallery WebP '+u,loc,(960,640),x['assets'][u])
+        raw, rec = h.get_json('/items/'+u,loc,None,recoveries); receipts.append(rec); dp = h.projection(raw)
+        need(bare(dp) == bare(x['details'][(u,loc)]), 'Actual DETAIL metadata/aliases/timestamps changed')
+        pi = dp['primary_image']; need(pi and [pi['width'],pi['height']] == [1536,1024] and {**pi,'width':960,'height':640} == p, 'DETAIL primary binding differs')
+        db = body(raw['primary_image']['url'],'Detail WebP '+u,loc,(1536,1024),x['assets'][u])
+        return {'item_id':u,'locale':loc,'media_id':p['media_id'],'DETAIL_metadata_exact':True,'gallery':gb,'detail':db}
+    def hold(pair):
+        u,loc=pair; raw,rec=h.get_json('/items/'+u,loc,None,recoveries); receipts.append(rec)
+        need(h.projection(raw) == x['details'][(u,loc)] and raw['primary_image'] is None,'Unfilled HOLD DETAIL changed')
+        return {'item_id':u,'locale':loc,'before_DETAIL_exact':True,'primary_still_empty':True}
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        checks.extend(pool.map(card,[(u,l) for u in sorted(x['assets']) for l in LOC])); protected.extend(pool.map(hold,[(u,l) for u in sorted(x['held']) for l in LOC]))
+    for u in x['assets']:
+        pair=[r for r in checks if r['item_id']==u]; need(len(pair)==2 and all(pair[0][k]['sha256']==pair[1][k]['sha256'] for k in ('gallery','detail')),'RUEN body SHA differs')
+    need(len(receipts)==90+2*n and len(bodies)==4*n and len(checks)==2*n and len(protected)==2*(3-n) and all(r['status']==200 and r['authenticated'] is False for r in receipts+bodies),'Actual anonymous coverage differs')
+    return {'JSON_GET_count':len(receipts),'image_body_GET_count':len(bodies),'observed_global_total':4045,'observed_global_primary_count':2702+n,'manufacturer_coverage':{'sarlab':{'cards':125,'images':122+n}},'maximum_MAE_RGB_0_255':max(r['MAE_RGB_0_255'] for r in bodies),'all_global_metadata_and_unselected_primaries_exact_RUEN':True,'all3_actual_DETAIL_metadata_aliases_exact_RUEN':True,'selected_RUEN_body_SHA_equal':True}
+
+def main(argv=None):
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument('--ledger',type=Path,required=True); p.add_argument('--ledger-sha',required=True); p.add_argument('--output',type=Path); p.add_argument('--max-mae',type=float,default=4)
+    mode=p.add_mutually_exclusive_group(required=True); mode.add_argument('--check-local',action='store_true'); mode.add_argument('--run',action='store_true'); a=p.parse_args(argv)
+    need(math.isfinite(a.max_mae) and 0<=a.max_mae<=4,'MAE threshold must be finite and at most4')
+    if a.output: need(a.output.resolve().is_relative_to(W) and not a.output.exists(),'New exclusive output in new task required')
+    out={'schema':'SARLAB_HOLDS_FINAL_ANONYMOUS_VERIFICATION_V1','status':'FAIL','started_at_utc':now(),'HTTP_requested':a.run,'HTTP_enabled':a.run and NETWORK_REVIEWED_BY_ROOT,'production_writes':0,'ledger_writes':0,'authentication_or_cookies':False,'signed_urls_persisted':False,'workers':2,'baseline_sha256':BASELINE_SHA,'frozen_ledger_sha256':a.ledger_sha}
+    code=1
+    try:
+        if a.run: need(NETWORK_REVIEWED_BY_ROOT is True and a.output is not None,'Draft HTTP gate disabled; ROOT review and new output required')
+        x=local(a.ledger,a.ledger_sha); out.update(local_asset_checks=x['checks'],selected_fill_count=len(x['assets']),final_hold_ids=sorted(x['held']),current_generation_calls=x['L']['current_generation_calls'])
+        if a.run: out.update(verify(x,a.max_mae,out))
+        for file,digest in PINS.items(): need(sha(Path(file).read_bytes())==digest,'Input changed before result: '+Path(file).name)
+        need(PINS.get(str(path(a.ledger)))==a.ledger_sha,'Frozen ledger missing from pins'); out['status']='PASS' if a.run else 'PASS_LOCAL_ONLY'; code=0
+    except Exception as error: out['error']=str(error) if isinstance(error,(Failure,)+SAFE_ERRORS) else 'Verification failed: '+type(error).__name__
+    if not out['HTTP_enabled']: out['HTTP_requests']=0
+    out.update(finished_at_utc=now(),local_input_pins=dict(PINS),limitations=['Public DTO fields only; unrelated protected image bodies were not captured in baseline.','Generation proof concerns current explicit args/native return/copy receipts only; external historical PNG/dispatch is not certified.','No signed grants or binary HTTP responses persisted; actual receipts and reviewed metrics establish readback. Sequential GETs are not atomic snapshots.'])
+    if a.output:
+        a.output.parent.mkdir(parents=True,exist_ok=True)
+        with a.output.open('x') as stream: json.dump(out,stream,ensure_ascii=False,indent=2); stream.write('\n')
+    print(json.dumps({'status':out['status'],'error':out.get('error'),'output':str(a.output.resolve()) if a.output else None,'sha256':sha(a.output.read_bytes()) if a.output else None})); return code
+
+if __name__=='__main__': sys.exit(main())

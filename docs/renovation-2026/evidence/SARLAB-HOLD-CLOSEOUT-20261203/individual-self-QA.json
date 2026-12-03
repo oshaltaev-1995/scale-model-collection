@@ -1,0 +1,249 @@
+{
+  "rows": [
+    {
+      "key": "SL026",
+      "item_id": "f65c61dd-5d85-46ef-a690-148252c8978e",
+      "decision": "ACCEPT_WITH_LIMITS",
+      "actual_master": {
+        "path": "work/sarlab-holds-20261203/crane/SL026-r1-native.png",
+        "sha256": "3bf397e115682789a7bbb4a6d24058f8f46b9839b279f9fc9b88650fc39ad87f",
+        "FULL": true
+      },
+      "positive_features": [
+        "Кремовая цельнометаллическая кабина ГАЗ-51А с верхними дворниками, узкой вертикальной решёткой, отдельными круглыми фарами и двухосное шасси соответствуют двум фактическим ракурсам; неподтверждённая надпись Аэрофлот удалена, дверь пустая.",
+        "Жёлтый кран установлен непосредственно за кабиной: сохранены вертикальная колонна, широкая треугольная шарнирная головка, верхняя стрела с четырьмя треугольными проёмами и компактные видимые гидравлические элементы. Правая сложенная наружная секция не перенесена зеркально на левый борт; её естественно закрывает ящик.",
+        "Чёрная левая выносная опора поднята в транспортное положение над условным уровнем земли, как на точном левом заднем ракурсе. Сохранены горизонтальная задняя запаска и чёрные колёса.",
+        "Коричневый дощатый кузов имеет три боковых секции и четыре горизонтальных ряда досок; высокий белый деревянный ящик с вертикальными планками находится впереди кузова под стрелой, как на фотографии.",
+        "Полный силуэт носом влево, естественные пропорции, ровный тёплый фон и сдержанная тень сохранены; размер66.67%ширины/57.81%высоты проходит канонический advisory."
+      ],
+      "limits": [
+        "Восстановленное фото является одним реальным publisherJPEG1300×483с двумя видами модели; не заявляются две независимо снятые новые фотографии.",
+        "Геометрия ГАЗ-51сЛЗАП и монтаж подтверждены фактическим фото; тождество точному артикулу SL036S8, исполнению Аэрофлот и наличие надписей этого варианта не доказаны. Принята базовая машина с пустой дверью по реальному источнику.",
+        "Мелкий крепёж, внутренняя гидроразводка, невидимая часть правой сложенной секции и обратная сторона ящика не аттестованы; потёртости и древесная фактура иллюстративны.",
+        "Это selfFULLQA исполнителя текущей генерации. ROOT должен независимо FULL посмотреть actualnative и фактический источник до adoption/publication.",
+        "История внешних исходных PNG, прежних providerdispatch и RGBidentity не удостоверяется; подтверждены только текущий builtincall и байтово тождественная копия его nativeoutput."
+      ],
+      "blockers": [],
+      "sources": [
+        {
+          "order": 2,
+          "path": "work/sarlab-holds-20261203/crane/references/exact-original-apex-recovered.jpg",
+          "sha256": "d647663cf02a91cba90c94c150adfbfd04cae2dc1748417478c3cca1d63b70a5",
+          "role": "exact_recovered_SarLab_GAZ51_LZAP_actual_equipment_two_view_publisher_photo_primary_geometry_colour",
+          "FULL": true,
+          "actual_URL": "https://gruzovikpress.ru/article/12409-saratovskaya-laboratoriya-mini-modeley-sarlab-kak-mnogo-v-etom-zvuke-ch-1/Images/00f.jpg",
+          "source_page": "https://gruzovikpress.ru/article/12409-saratovskaya-laboratoriya-mini-modeley-sarlab-kak-mnogo-v-etom-zvuke-ch-1/",
+          "dimensions": [
+            1300,
+            483
+          ],
+          "receipt": {
+            "path": "work/sarlab-holds-20261203/crane/exact-original-apex-recovered-receipt.json",
+            "sha256": "ca8cd8c51f87b163c081380538f273cc3a5f5dfaa2cbc672e52f965a012404e9"
+          }
+        }
+      ],
+      "generation_receipt": {
+        "path": "work/sarlab-holds-20261203/crane/SL026-r1-generation-receipt.json",
+        "sha256": "644185d8952f0084211cc2d5605a860215ba53f8dd379d28a4c6bce4ac549abf"
+      },
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.82,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.57,
+        "background_compliant": true,
+        "subject_bbox": [
+          264,
+          208,
+          1288,
+          800
+        ],
+        "subject_width_ratio": 0.6667,
+        "subject_height_ratio": 0.5781,
+        "margins": [
+          0.1719,
+          0.2031,
+          0.1615,
+          0.2188
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      },
+      "all_hard_raster_gates_PASS": true,
+      "author_self_QA": true,
+      "independent_of_generation_FULL": false,
+      "original_archive_HOLD_history_unchanged": true
+    },
+    {
+      "schema": "SARLAB_HOLD_NATIVE_SELF_FULL_QA_V1",
+      "key": "SL027",
+      "item_id": "a868ba28-6d9e-4220-a2bd-8d5d9c9e7089",
+      "decision": "ACCEPT_WITH_LIMITS",
+      "actual_master": {
+        "path": "work/sarlab-holds-20261203/gas/SL027-r2.png",
+        "sha256": "49ddf3a95f3656ab2ee15844692652ac590b82095a1e6650c238efcdda468379",
+        "FULL": true
+      },
+      "sources": [
+        {
+          "path": "work/sarlab-holds-20261203/gas/avbar-SL029Ab.jpg",
+          "sha256": "2bb90e47d977abb2b7ca2587da9363a2dd0019931dbf8cbb8dc8a13e243d67db",
+          "role": "factual_vehicle_reference",
+          "FULL": true,
+          "source_page": "https://avbar.strana.de/sarlabcat2.html",
+          "url": "https://avbar.strana.de/Img/slcb/SL029Ab.jpg"
+        }
+      ],
+      "edit_target": {
+        "path": "work/sarlab-holds-20261203/gas/SL027-r1.png",
+        "sha256": "2fe11ead2e2805ea2242a2d3de19e5325cf4b0682d6308b0d6092b8013efce85",
+        "role": "edit_target",
+        "FULL": true
+      },
+      "positive_features": [
+        "Ранняя плоская деревометаллическая кабина/дверь с прямоугольным окном, верхними дворниками и узкой вертикальной решёткой согласуется с фактическим SL029A; две оси сохранены.",
+        "Вместо прежнего одиночного продольного баллона показаны три видимых красных округлых торца поперечного подкузовного блока над чёрным прямоугольным баком, как на реальном фото.",
+        "Сохранены зелёная канистра на кронштейне непосредственно перед задним колесом, ранняя деревянная платформа с фиксированными бортами и чёрная ходовая часть; кузов пуст, весь силуэт виден носом влево."
+      ],
+      "limits": [
+        "Это подтверждённая фактическим фото геометрия раннего семейства SarLabSL029A, а не сертификат точного SKU SL029A-3 или газового типа указанного в названии карточки.",
+        "НазванияCNG/LPG/ГАЗ-51Б/ГАЗ-51Ж в источниках расходятся; полное число скрытых баллонов, их противоположные крепления и химический тип газа не аттестованы. Карточка не переименована.",
+        "Пустой кузов является обычным вариантом выпуска, описанным первичным каталогом; конкретный снимок показывает смешанный груз.",
+        "Точная мелкая эмблема, рисунок диска/число его отверстий и невидимые элементы не сертифицированы.",
+        "Ширина64.06% и высота50.78% немного ниже обычной легковой advisory band; естественные пропорции, целый силуэт и широкие сбалансированные поля приняты вручную, пиксельных трансформаций не было.",
+        "Выходная FULL-QA выполнена генерировавшим агентом; отдельный независимый FULLROOT остаётся необходим до принятия."
+      ],
+      "blockers": [],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.49,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.46,
+        "background_compliant": true,
+        "subject_bbox": [
+          272,
+          280,
+          1256,
+          800
+        ],
+        "subject_width_ratio": 0.6406,
+        "subject_height_ratio": 0.5078,
+        "margins": [
+          0.1771,
+          0.2734,
+          0.1823,
+          0.2188
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      },
+      "generation_receipt": {
+        "path": "work/sarlab-holds-20261203/gas/SL027-r2-generation-receipt.json",
+        "sha256": "8eb6d772f85a8e3cdcd0c89cd95022e60168c0118002533b77abfbc8baf41fa3"
+      },
+      "technical": {
+        "path": "work/sarlab-holds-20261203/gas/SL027-r2-technical.json",
+        "sha256": "18e57e7518e3fecfcd0b1e2eb2116e4356e61199e76c2aa2e4211cff5d5af832"
+      },
+      "same_agent_as_generator": true,
+      "external_pixel_transforms": false,
+      "original_external_PNG_or_historical_dispatch_certified": false
+    },
+    {
+      "schema": "SARLAB_HOLD_NATIVE_SELF_FULL_QA_V1",
+      "key": "SL028",
+      "item_id": "de11c84c-c31e-4bba-a31f-66e1cef64f4a",
+      "decision": "ACCEPT_WITH_LIMITS",
+      "actual_master": {
+        "path": "work/sarlab-holds-20261203/gas/SL028-r1.png",
+        "sha256": "ca7fb00a299e8c44f8cf7dd303c11be66550282f00e42cec4d8a4a053caf493d",
+        "FULL": true
+      },
+      "sources": [
+        {
+          "path": "work/sarlab-holds-20261203/gas/avbar-SL029Ab.jpg",
+          "sha256": "2bb90e47d977abb2b7ca2587da9363a2dd0019931dbf8cbb8dc8a13e243d67db",
+          "role": "factual_vehicle_reference",
+          "FULL": true,
+          "source_page": "https://avbar.strana.de/sarlabcat2.html",
+          "url": "https://avbar.strana.de/Img/slcb/SL029Ab.jpg"
+        }
+      ],
+      "edit_target": {
+        "path": "work/sarlab-holds-20261203/gas/SL027-r2.png",
+        "sha256": "49ddf3a95f3656ab2ee15844692652ac590b82095a1e6650c238efcdda468379",
+        "role": "edit_target_generated_family_geometry_and_composition",
+        "FULL": true
+      },
+      "positive_features": [
+        "Ранняя плоская деревометаллическая кабина/дверь с прямоугольным окном, верхними дворниками и узкой вертикальной решёткой соответствует фактическому SL029A; сохранены две оси и деревянная платформа.",
+        "Три видимых красных округлых торца поперечного подкузовного блока находятся над чёрным прямоугольным баком, зелёная канистра стоит на кронштейне непосредственно перед задним колесом; прежний одиночный продольный баллон не воспроизведён.",
+        "Добавлены невысокий груз простых безымянных мешков и умеренная дорожная пыль; оборудование и контуры не скрыты, целый силуэт носом влево имеет широкие сбалансированные поля."
+      ],
+      "limits": [
+        "Это подтверждённая фактическим фото геометрия раннего семейства SarLabSL029A, а не сертификат точного SKU SL029B/SL029V.",
+        "НазванияCNG/LPG/ГАЗ-51Б/ГАЗ-51Ж в каталогах расходятся; полное число скрытых баллонов, противоположные крепления и химический тип газа не аттестованы. Карточка не переименована.",
+        "Точный вариант с удобрениями фотографически не получен. Небольшие безымянные мешки и лёгкая пыль являются обычной иллюстративной вариацией по названию карточки; упаковка, число, раскладка и карта загрязнения не сертифицированы.",
+        "Точные мелкие эмблемы, рисунок диска/число его отверстий и невидимые элементы не сертифицированы.",
+        "Ширина64.06% и высота50.78% немного ниже обычной легковой advisory band; естественные пропорции, целый силуэт и широкие сбалансированные поля приняты вручную, пиксельных трансформаций не было.",
+        "Выходная FULL-QA выполнена генерировавшим агентом; отдельный независимый FULLROOT остаётся необходим до принятия."
+      ],
+      "blockers": [],
+      "canonical": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.64,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.36,
+        "background_compliant": true,
+        "subject_bbox": [
+          272,
+          280,
+          1256,
+          800
+        ],
+        "subject_width_ratio": 0.6406,
+        "subject_height_ratio": 0.5078,
+        "margins": [
+          0.1771,
+          0.2734,
+          0.1823,
+          0.2188
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      },
+      "generation_receipt": {
+        "path": "work/sarlab-holds-20261203/gas/SL028-r1-generation-receipt.json",
+        "sha256": "6576ced0546f2023e0ba70d17fe5a2d1fb7e59758b226458e1ea511922beb56e"
+      },
+      "technical": {
+        "path": "work/sarlab-holds-20261203/gas/SL028-r1-technical.json",
+        "sha256": "7bdac9c738b95ddab0bb941062e61edf406031c35ca4d2dbaf5eb7d59738ad55"
+      },
+      "same_agent_as_generator": true,
+      "external_pixel_transforms": false,
+      "original_external_PNG_or_historical_dispatch_certified": false
+    }
+  ],
+  "separate_ROOT_independent_FULL": true
+}

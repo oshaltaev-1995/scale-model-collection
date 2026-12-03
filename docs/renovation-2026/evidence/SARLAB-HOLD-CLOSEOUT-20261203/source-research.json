@@ -1,0 +1,337 @@
+{
+  "records": [
+    {
+      "schema": "SARLAB_SL026_SOURCE_RECOVERY_AND_NATIVE_REPAIR_V1",
+      "key": "SL026",
+      "item_id": "f65c61dd-5d85-46ef-a690-148252c8978e",
+      "reported_variant_code": "SL036S8",
+      "finished_at_utc": "2026-12-03T18:58:46.436453+00:00",
+      "status": "SOURCE_RECOVERED_NATIVE_SELF_QA_READY_FOR_ROOT",
+      "source_recovery": {
+        "exact_source_file": {
+          "path": "work/sarlab-holds-20261203/crane/references/exact-original-apex-recovered.jpg",
+          "sha256": "d647663cf02a91cba90c94c150adfbfd04cae2dc1748417478c3cca1d63b70a5",
+          "URL": "https://gruzovikpress.ru/article/12409-saratovskaya-laboratoriya-mini-modeley-sarlab-kak-mnogo-v-etom-zvuke-ch-1/Images/00f.jpg",
+          "source_page": "https://gruzovikpress.ru/article/12409-saratovskaya-laboratoriya-mini-modeley-sarlab-kak-mnogo-v-etom-zvuke-ch-1/",
+          "actual_MIME": "image/jpg",
+          "actual_format": "JPEG",
+          "dimensions": [
+            1300,
+            483
+          ],
+          "bytes": 262144,
+          "FULL": true,
+          "actual_source_file_count": 1,
+          "physical_model_views_in_publisher_image": 2
+        },
+        "old_declared_SHA_exactly_recovered": true,
+        "canonical_apex_HTTPS_with_normal_TLS_validation": true,
+        "TLS_disable_authentication_cookie_or_access_control_bypass": false,
+        "original_www_host_not_misreported_as_success": true,
+        "initial_apex_validation_issue": "The first apex HTTP200response already contained exact bytes and SHA, but was not saved because the strict helper allowed image/jpeg only. The legitimate image/jpg alias was then accepted together with actual PIL JPEG validation; the second actual response was saved unchanged."
+      },
+      "finite_research": {
+        "Scaleforum_public_SarLab_thread": "https://www.scaleforum.ru/showthread.php?t=2080",
+        "actual_inert_pages_scanned": 43,
+        "distinct_post_messages_scanned": 430,
+        "target_LZAP_related_pages": [
+          5,
+          42
+        ],
+        "no_exact_GAZ51_LZAP_caption_found_in_this_thread": true,
+        "related_ZiS150_photo": {
+          "path": "work/sarlab-holds-20261203/crane/references/related-zis150-lzap1.jpg",
+          "sha256": "89021345b89d22a249fb68ec20ff2bf3c964ec71c78613a04f614668e3bf024f",
+          "URL": "https://www.scaleforum.ru/attachment.php?attachmentid=1133409",
+          "source_page": "https://www.scaleforum.ru/showthread.php?t=2080&page=42",
+          "dimensions": [
+            1014,
+            756
+          ],
+          "FULL": true,
+          "role": "different_chassis_and_grab_bucket_LZAP_family_context_only_not_exact_GAZ_installation",
+          "used_in_generation": false,
+          "finding": "Articulated perforated LZAP boom and a disc-foot stabilizer are visible. The green ZiS-150 dump body, grab bucket and coal belong to a different configuration and were not substituted for the exact GAZ photograph."
+        },
+        "Denisovets_primary_author_pages": "Root and library pages returned public HTTP200and were read inertly; no exact SarLab crane photograph was recovered there. General catalogue leads only.",
+        "LMCC_direct_attempt": "HTTP406; stopped without header, cookie or login bypass. ROOT separately recovered small public SL36S6 thumbnails through the browser; they were not generation inputs and are not counted as this agent FULL reviews.",
+        "MCH_code_lead": "Indexed text names the SL036S8 Aeroflot variant. No exact current photo bytes were obtained from MCH; this is not visual proof.",
+        "Wayback_exact_history": "The public CDX request returned HTTP200and timestamp20171102073551for the old exact image. No archival image body was downloaded or used because the live canonical apex exact JPEG was recovered.",
+        "unrelated_search_results_not_used": "Other K-2.5/LAZ-690 cranes and generic GAZ-51 photographs were not used as substitutes for the LZAP installation."
+      },
+      "generation": {
+        "actual_builtin_calls_in_this_crane_scope": 1,
+        "external_API_CLI_generation": false,
+        "external_pixel_edits_mirroring_resize": false,
+        "native_output_path": "work/sarlab-holds-20261203/crane/SL026-r1-native.png",
+        "native_output_sha256": "3bf397e115682789a7bbb4a6d24058f8f46b9839b279f9fc9b88650fc39ad87f",
+        "official_tool_native_path": "host/.codex/generated_images/01a23893-8279-7a71-83a3-1daac5131062/exec-42f2fa74-b8a5-4714-9a14-73f5931f3e32.png",
+        "official_tool_native_sha256": "3bf397e115682789a7bbb4a6d24058f8f46b9839b279f9fc9b88650fc39ad87f",
+        "native_copy_byte_identical": true,
+        "generation_receipt": {
+          "path": "work/sarlab-holds-20261203/crane/SL026-r1-generation-receipt.json",
+          "sha256": "644185d8952f0084211cc2d5605a860215ba53f8dd379d28a4c6bce4ac549abf"
+        },
+        "self_QA": {
+          "path": "work/sarlab-holds-20261203/crane/SL026-r1-self-QA.json",
+          "sha256": "5d5fc775da7ccfe7a4fe2b71e4f4a23e7fbefefac399d9b70588a13a017bfec7"
+        },
+        "decision": "ACCEPT_WITH_LIMITS",
+        "canonical_hard_PASS": true,
+        "ROOT_independent_FULL_before_publication_required": true
+      },
+      "old_archive_history_unchanged": {
+        "old_master_path": "work/sarlab-images-20261203/archive/webp/SL026.webp",
+        "old_master_sha256": "f2a27be298b43c4652528deec8a15ee879ac9cfacd51dbdd89d7371ee9b9c4ef",
+        "original_HOLD_QA_preserved": true,
+        "old_sarlab_images_worktree_written": false
+      },
+      "limits": [
+        "The exact photograph establishes base GAZ-51 LZAP geometry and mounting. SL036S8 Aeroflot SKU identity and door lettering remain uncertified; the actual plain door is used.",
+        "The publisher JPEG is one actual file containing two physical-model views, not two fresh independent photographs.",
+        "Hidden crane surfaces and micro fittings are not certified. Generating-agent self-QA is separate from independent ROOT acceptance.",
+        "Raw forum HTML and receipts with inert snippets are local intake only. A curated text packet should preserve counts and hashes, not raw HTML or incidental forum query strings.",
+        "This agent performed no Git, ledger, production or UI actions. ROOT alone publishes. Historical external PNG or provider dispatch provenance is not certified."
+      ],
+      "input_pins": {
+        "work/sarlab-holds-20261203/crane/fetch_public.py": "170ac229cb8dd956336c962187dbd5da4835393ac28cba5b738e14a803d25f16",
+        "work/sarlab-holds-20261203/crane/scaleforum-index-receipt.json": "a89a4425299aa9b5102e54c24368049a7c110bab77f60e45ae86736a3533afd3",
+        "work/sarlab-holds-20261203/crane/scaleforum-sarlab-p1-receipt.json": "4684fcdd0a8498331baf03d8752b97b746fa689733f9cae3a494e5b60e56f111",
+        "work/sarlab-holds-20261203/crane/scaleforum-corpus-receipts.json": "419199b6434b0076118d4d6f654df38c4d521294e7e7079f78a8d23929f752ec",
+        "work/sarlab-holds-20261203/crane/scaleforum-target-leads.json": "fe3274a73ed3ae567584e86d73a3ba7a69aca8cf90c80bfeb0f729ad58807644",
+        "work/sarlab-holds-20261203/crane/lmcc-sarlab-p1-receipt.json": "b399230b9be8d2b54148600f037ae6103917939e66ec2be87dd3ad0c5047d526",
+        "work/sarlab-holds-20261203/crane/denisovets-root-receipt.json": "ee8ca8da93de6077add4ee7af7723b1307fd11ac3b02e7eedbc6385c56d1e943",
+        "work/sarlab-holds-20261203/crane/denisovets-library-receipt.json": "f9932fff1909306e5f7be0baac970d30b4a50d3073e6dd5d5c5aba2760856398",
+        "work/sarlab-holds-20261203/crane/related-zis150-lzap1-receipt.json": "2fa46a30c116a66fe1b85180d357cd149715f9cac25d8417989cadd6278ed6bc",
+        "work/sarlab-holds-20261203/crane/archive-cdx-exact-receipt.json": "bbbc0130b8cac578c8c341461128bb24365605fd203d5c405f7511622ab821ca",
+        "work/sarlab-holds-20261203/crane/original-photo-apex-receipt.json": "f055845032ee06e2adfc437161e4eec75034771e861f33874097bd24caecc6db",
+        "work/sarlab-holds-20261203/crane/exact-original-apex-recovered-receipt.json": "ca8cd8c51f87b163c081380538f273cc3a5f5dfaa2cbc672e52f965a012404e9",
+        "work/sarlab-holds-20261203/crane/SL026-r1-args.json": "773226b2856016a0d5b533d3dbba6d578290d4a8bd88041b2d44872cbb9e3772",
+        "work/sarlab-holds-20261203/crane/SL026-r1-precall.json": "48576da5882aceb9f8f75b6395e410da7181bcc28ab6650b46015342e020c73d",
+        "work/sarlab-holds-20261203/crane/SL026-r1-prompt.txt": "ad8c6e378a36f55cf588aac4b67db05ddd6f5b61d3c6c12619a2185f20ff7fcc",
+        "work/sarlab-holds-20261203/crane/SL026-r1-tool-return.json": "936d1139e66bcbff329fdff1d4ce82b474ccee15566694214163e9d1cdf02f82",
+        "work/sarlab-holds-20261203/crane/SL026-r1-generation-receipt.json": "644185d8952f0084211cc2d5605a860215ba53f8dd379d28a4c6bce4ac549abf",
+        "work/sarlab-holds-20261203/crane/SL026-r1-self-QA.json": "5d5fc775da7ccfe7a4fe2b71e4f4a23e7fbefefac399d9b70588a13a017bfec7",
+        "work/sarlab-holds-20261203/crane/publisher-article-apex-receipt.json": "d6e5e73286b8c81b076c4db4b77f2cec83f014dcbd573f94f07c00424f6da3d2"
+      }
+    },
+    {
+      "schema": "SARLAB_HOLD_GAS_SOURCE_RESEARCH_V1",
+      "status": "REAL_EARLY_GAS_EQUIPMENT_CONFIRMED_FAMILY_LIMITS_RETAINED",
+      "at_utc": "2026-12-03T18:54:03.966308+00:00",
+      "targets": [
+        {
+          "key": "SL027",
+          "item_id": "a868ba28-6d9e-4220-a2bd-8d5d9c9e7089",
+          "reported_historical_code": "SL029A-3",
+          "name": "ГАЗ-51Б, бортовой грузовик на сжиженном газе по каталогу",
+          "new_variant": "clean_empty_flatbed"
+        },
+        {
+          "key": "SL028",
+          "item_id": "de11c84c-c31e-4bba-a31f-66e1cef64f4a",
+          "reported_historical_code": "SL029B",
+          "name": "ГАЗ-51Б, бортовой грузовик с удобрениями, запылённый",
+          "new_variant": "ordinary_unlabelled_bag_load_and_light_dust"
+        }
+      ],
+      "primary_photo": {
+        "requested_url": "https://avbar.strana.de/Img/slcb/SL029Ab.jpg",
+        "source_page": "https://avbar.strana.de/sarlabcat2.html",
+        "article_row": "SL029A",
+        "link_extracted_from_actual_HTML": "Img/slcb/SL029Ab.jpg",
+        "anonymous": true,
+        "TLS_verification_enabled": true,
+        "at_utc": "2026-12-03T18:48:25.018461+00:00",
+        "status": 200,
+        "final_url": "https://avbar.strana.de/Img/slcb/SL029Ab.jpg",
+        "content_type": "image/jpeg",
+        "path": "work/sarlab-holds-20261203/gas/avbar-SL029Ab.jpg",
+        "sha256": "2bb90e47d977abb2b7ca2587da9363a2dd0019931dbf8cbb8dc8a13e243d67db",
+        "bytes": 39546,
+        "format": "JPEG",
+        "dimensions": [
+          800,
+          600
+        ],
+        "FULL_viewed": true,
+        "FULL_view_tool": "view_image",
+        "role": "primary_actual_SarLab_SL029A_early_gas_equipment_and_body_reference",
+        "used_for_generation": true
+      },
+      "additional_actual_photos_FULL_viewed": [
+        {
+          "source_page": "https://rudiecast.wordpress.com/2018/07/05/zis-150/",
+          "photo_ordinal": 1,
+          "requested_url": "https://farm2.staticflickr.com/1803/29345477578_e6dbf0507b_b.jpg",
+          "anonymous": true,
+          "TLS_verification_enabled": true,
+          "at_utc": "2026-12-03T18:52:06.148628+00:00",
+          "status": 200,
+          "final_url": "https://farm2.staticflickr.com/1803/29345477578_e6dbf0507b_b.jpg",
+          "content_type": "image/jpeg",
+          "path": "work/sarlab-holds-20261203/gas/Rudiecast-GAZ51B-comparison-01.jpg",
+          "sha256": "c3f6dd1f1c88e307056d264e281c5f0f232222d0f14a37966a4a046e596491a3",
+          "bytes": 91756,
+          "format": "JPEG",
+          "dimensions": [
+            1024,
+            684
+          ],
+          "FULL_viewed": true,
+          "FULL_view_tool": "view_image",
+          "used_for_generation": false,
+          "role": "secondary_owner_comparison_left_SarLab_gas_truck_equipment_corroboration"
+        },
+        {
+          "source_page": "https://rudiecast.wordpress.com/2018/07/05/zis-150/",
+          "photo_ordinal": 2,
+          "requested_url": "https://farm2.staticflickr.com/1784/43217481691_89281d9705_b.jpg",
+          "anonymous": true,
+          "TLS_verification_enabled": true,
+          "at_utc": "2026-12-03T18:52:06.148980+00:00",
+          "status": 200,
+          "final_url": "https://farm2.staticflickr.com/1784/43217481691_89281d9705_b.jpg",
+          "content_type": "image/jpeg",
+          "path": "work/sarlab-holds-20261203/gas/Rudiecast-GAZ51B-comparison-02.jpg",
+          "sha256": "b07bea206b11cc1169101dabbb539ba536c318b2bf56a9c15897bc466f3a54ad",
+          "bytes": 93345,
+          "format": "JPEG",
+          "dimensions": [
+            1024,
+            684
+          ],
+          "FULL_viewed": true,
+          "FULL_view_tool": "view_image",
+          "used_for_generation": false,
+          "role": "excluded_different_ZIS150_subject"
+        },
+        {
+          "source_page": "https://rudiecast.wordpress.com/2018/07/05/zis-150/",
+          "photo_ordinal": 3,
+          "requested_url": "https://farm1.staticflickr.com/836/29345472338_da1ca94979_b.jpg",
+          "anonymous": true,
+          "TLS_verification_enabled": true,
+          "at_utc": "2026-12-03T18:52:06.149129+00:00",
+          "status": 200,
+          "final_url": "https://farm1.staticflickr.com/836/29345472338_da1ca94979_b.jpg",
+          "content_type": "image/jpeg",
+          "path": "work/sarlab-holds-20261203/gas/Rudiecast-GAZ51B-comparison-03.jpg",
+          "sha256": "ba5cf514e974c119fa22e1d3f52ca60ad30517ea5b92ee6badb152e4e58cec4c",
+          "bytes": 97224,
+          "format": "JPEG",
+          "dimensions": [
+            1024,
+            684
+          ],
+          "FULL_viewed": true,
+          "FULL_view_tool": "view_image",
+          "used_for_generation": false,
+          "role": "background_early_GAZ_opposite_side_low_detail_not_gas_equipment_authority"
+        }
+      ],
+      "actual_page_pins": [
+        {
+          "path": "work/sarlab-holds-20261203/gas/avbar-cat2.html",
+          "sha256": "b3e13f1444b5ff2a23cebbc8fcc52730fa9585f8f5ae6a03d987a11da93bf8a7"
+        },
+        {
+          "path": "work/sarlab-holds-20261203/gas/avbar-news.html",
+          "sha256": "1c1d10fe20bbfbf43b218f658ebe612de26ff1b17ec948640b6a453ea863d444"
+        },
+        {
+          "path": "work/sarlab-holds-20261203/gas/diecast43-GAZ51B.html",
+          "sha256": "0b54ae7cb3c4fb434f5e5d6384b35d696bf0c86d3f3ea8b99c085579be28e134"
+        },
+        {
+          "path": "work/sarlab-holds-20261203/gas/rudiecast-2012.html",
+          "sha256": "d97cec3a994d3b922c4b45ac0984c5d9d6827d8753ecd00d4fb4dbabbc0c3f72"
+        },
+        {
+          "path": "work/sarlab-holds-20261203/gas/rudiecast-2018.html",
+          "sha256": "f6944af99e75db82ca1acca0c0d4d2e1dd2f28ea7fba9816c90d31b5c6637f9c"
+        }
+      ],
+      "positive_features": [
+        "Early flat wood-metal cab/door with upper windshield wipers and two-axle chassis.",
+        "Several red transverse cylinders under the front part of the platform, with three clear rounded ends visible above a black rectangular fuel tank; not one long longitudinal cylinder.",
+        "Green jerrycan on bracket immediately ahead of rear wheel/fender and early wooden fixed-side platform."
+      ],
+      "terminology_limits": [
+        "AVBar SL029A photo caption and release text call this early model liquid/fluid-gas; the same news archive separately describes GAZ51B compressed-gas and GAZ51Zh LPG. Later specialist listings distinguish SL029A compressed-gas from SL029A-3 LPG and use SL029B/V fertilizer variants. These labels conflict.",
+        "Physical visible equipment is the controlling geometry. This research does not independently certify gas chemistry, the complete cylinder count, hidden mounting layout, or exact factory/SKU identification of the supplied historical codes.",
+        "The existing card names/UUIDs are not changed. The new illustrations depict confirmed real SarLab early gas-truck family geometry with declared base-vehicle/family limits.",
+        "The source shows ordinary mixed cargo and AVBar describes empty/loaded releases. Empty027 and unlabelled fertilizer-type bags/lightdust028 are ordinary variant treatments; exact fertilizer packaging/count/arrangement and dust map are not photographed."
+      ],
+      "blocked_or_unrecovered": [
+        {
+          "source": "mini-koleso.ru",
+          "reason": "Verified TLS certificate expired; no bypass."
+        },
+        {
+          "source": "forum.mdiecast.com",
+          "reason": "Exact collector result redirects to sign-in; not accessed beyond public page."
+        },
+        {
+          "source": "lmccforum.lviv.ua",
+          "reason": "Anonymous GET HTTP406; no bypass."
+        },
+        {
+          "source": "diecast43.livejournal.com/9757.html",
+          "reason": "Public article200, five publicly emitted imgprx photograph URLs each returned502. No image bytes or FULL claim for them."
+        }
+      ],
+      "old_sources_excluded_from_generation": [
+        "Old SL029b.jpg petrol early truck",
+        "Old SL036B_2.jpg later GAZ51Zh single longitudinal cylinder"
+      ],
+      "generation_conditioning_selected": [
+        {
+          "path": "work/sarlab-holds-20261203/gas/avbar-SL029Ab.jpg",
+          "sha256": "2bb90e47d977abb2b7ca2587da9363a2dd0019931dbf8cbb8dc8a13e243d67db",
+          "role": "primary_actual_SarLab_SL029A_early_gas_equipment_and_body_reference",
+          "FULL": true
+        }
+      ],
+      "generation_authorization": "ROOT confirmed actual photograph FULL and explicitly authorized both new illustrations from this confirmed family equipment on the current user instruction. No external archive authorization label used.",
+      "generation_calls_at_this_seal": 0,
+      "old_work_modified": false,
+      "production_mutations": 0
+    },
+    {
+      "photos": [
+        {
+          "source_page": "https://lmccforum.lviv.ua/viewtopic.php?p=61025",
+          "caption": "SL36S6 ГАЗ-51 с гидрокраном ЛЗАП и грузом в кузове. Чистая версия СЛ36S6; со следами эксплуатации СЛ36S6-1.",
+          "url": "https://lmccforum.lviv.ua/download/file.php?id=146002&t=1",
+          "path": "work/sarlab-holds-20261203/crane/root-browser/lmcc-146002-thumb.jpg",
+          "sha256": "004fa842ba6cd5849227063eb9816f4d63d6940f9fd5b207278b3f396d222089",
+          "dimensions": [
+            359,
+            232
+          ],
+          "format": "JPEG",
+          "retrieval": "actual Chrome rendered page asset bundle",
+          "full_original_attempt": "mode=view returned HTTP404; only available actual server thumbnail recorded"
+        },
+        {
+          "source_page": "https://lmccforum.lviv.ua/viewtopic.php?p=61025",
+          "caption": "SL36S6 ГАЗ-51 с гидрокраном ЛЗАП и грузом в кузове. Чистая версия СЛ36S6; со следами эксплуатации СЛ36S6-1.",
+          "url": "https://lmccforum.lviv.ua/download/file.php?id=146003&t=1",
+          "path": "work/sarlab-holds-20261203/crane/root-browser/lmcc-146003-thumb.jpg",
+          "sha256": "ac096ff44c66783c1ccf6e67d0bf00c8fb34080b80eac854c3508c9f68647328",
+          "dimensions": [
+            360,
+            168
+          ],
+          "format": "JPEG",
+          "retrieval": "actual Chrome rendered page asset bundle",
+          "full_original_attempt": "mode=view returned HTTP404; only available actual server thumbnail recorded"
+        }
+      ],
+      "no_authorization_or_security_bypass": true
+    }
+  ],
+  "source_photos_copied_to_Git": false,
+  "boundary": "Photo-confirmed base equipment; exact Aeroflot/S8, gas chemistry and fertilizer packing are not certified."
+}

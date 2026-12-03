@@ -1,0 +1,809 @@
+{
+  "aggregates": [
+    {
+      "source": "qa-a/independent-QA.json",
+      "summary": {
+        "schema": "AIST_QA_A_INDEPENDENT_FULL_QA_AGGREGATE_V1",
+        "scope_keys": [
+          "AI0001",
+          "AI0002",
+          "AI0003",
+          "AI0004",
+          "AI0005",
+          "AI0006",
+          "AI0007",
+          "AI0008",
+          "AI0009",
+          "AI0010",
+          "AI0011",
+          "AI0012",
+          "AI0013",
+          "AI0014",
+          "AI0015",
+          "AI0016",
+          "AI0017",
+          "AI0018",
+          "AI0019",
+          "AI0020",
+          "AI0021",
+          "AI0022",
+          "AI0023",
+          "AI0024",
+          "AI0025",
+          "AI0026",
+          "AI0027",
+          "AI0028",
+          "AI0029",
+          "AI0031",
+          "AI0032",
+          "AI0033",
+          "AI0034",
+          "AI0035",
+          "AI0036",
+          "AI0037",
+          "AI0039",
+          "AI0041",
+          "AI0042",
+          "AI0043",
+          "AI0044",
+          "AI0045",
+          "AI0046",
+          "AI0047",
+          "AI0048",
+          "AI0049",
+          "AI0050",
+          "AI0051",
+          "AI0052",
+          "AI0053",
+          "AI0056",
+          "AI0059",
+          "AI0060",
+          "AI0062",
+          "AI0063"
+        ],
+        "count": 55,
+        "actual_master_FULL_count": 55,
+        "actual_photo_FULL_count": 156,
+        "exact_photo_sha_count": 156,
+        "decisions": {
+          "ACCEPT_WITH_LIMITS": 54,
+          "HOLD": 1
+        },
+        "current_generation_calls": 0,
+        "external_qualification_limits_supplement": {
+          "path": "repo/work/aist-images-20261203/qa-a/external-qualifications-supplement.json",
+          "sha256": "083517c8efc1df04cf40a0bdfb50b161badba3fcd5316514b9914becca9675fb"
+        },
+        "limitations": [
+          "156 factual photo occurrences individually FULL viewed; AI0056/photo_03 is full-size vehicle, remaining photographs show physical scale models.",
+          "No independent certification of externally claimed native PNGs, dispatches, ArchivePro or author/reviewer history.",
+          "AI0060 original HOLD is immutable; any later repair must have separate native evidence and ROOT direct FULL adoption."
+        ],
+        "blocker_keys": [
+          "AI0060"
+        ]
+      },
+      "qualification_supplement": {
+        "schema": "AIST_QA_A_EXTERNAL_QUALIFICATIONS_LIMITS_V1",
+        "mapping": {
+          "path": "repo/work/aist-images-20261203/archive/mapping.json",
+          "sha256": "93e2085335452aa9ab02a11497ffdc9ce77bc280c0338cf39868fc882e4ea164"
+        },
+        "rows": {
+          "AI0001": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0002": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0003": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0004": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0005": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0006": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0007": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0008": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0009": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0010": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0011": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0012": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0013": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0014": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0015": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0016": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0017": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0018": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0019": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0020": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0021": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0022": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0023": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0024": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0025": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0026": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0027": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0028": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0029": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0031": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0032": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0033": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0034": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0035": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0036": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0037": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0039": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0041": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0042": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0043": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0044": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Для общей карточки ГАЗ-63 с тентом выбран реальный выпуск АИСТ 102644: песочная окраска, закрытый тент, белые шашечки и транспортная эмблема на дверях. Бортовые регистрационные обозначения с фотографии убраны по контракту каталога. Это перерисовка конкретного выпуска по фотографиям.",
+            "reference_qualification": "photographed_variant_selected_for_generic_card",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0045": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0046": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0047": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0048": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual AIST release selected to match catalogue subject; live catalogue does not specify a retail article.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0049": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual photographed AIST release chosen for the catalogue subject; catalogue identity remains unchanged.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0050": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual photographed AIST release chosen for the catalogue subject; catalogue identity remains unchanged.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0051": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual photographed AIST release chosen for the catalogue subject; catalogue identity remains unchanged.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0052": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual photographed AIST release chosen for the catalogue subject; catalogue identity remains unchanged.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0053": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual photographed AIST release chosen for the catalogue subject; catalogue identity remains unchanged.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0056": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual photographed AIST release chosen for the catalogue subject; catalogue identity remains unchanged.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0059": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual photographed AIST release chosen for the catalogue subject; catalogue identity remains unchanged.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0060": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual photographed AIST release chosen for the catalogue subject; catalogue identity remains unchanged.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0062": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual photographed AIST release chosen for the catalogue subject; catalogue identity remains unchanged.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          },
+          "AI0063": {
+            "classification": "external_supplied_claims_retained_as_limits_not_independent_proof",
+            "notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+            "reference_qualification": "photographic_reference",
+            "variant_selection_note": "Actual photographed AIST release chosen for the catalogue subject; catalogue identity remains unchanged.",
+            "source_basis_ru": [],
+            "reconstructed_details_ru": []
+          }
+        }
+      }
+    },
+    {
+      "source": "qa-b/independent-QA.json",
+      "summary": {
+        "schema": "AIST_INDEPENDENT_FULL_QA_V1",
+        "status": "COMPLETE_FROZEN",
+        "scope": "qa-b assignment54 only; other109 archive masters and25 protected existing images are outside this review",
+        "archive_sha256": "08179df2d7f07c5fdaa3ddd52886d967c480f53ea00b711805803a921a6bddce",
+        "mapping_pin": {
+          "path": "repo/work/aist-images-20261203/archive/mapping.json",
+          "sha256": "93e2085335452aa9ab02a11497ffdc9ce77bc280c0338cf39868fc882e4ea164"
+        },
+        "assignment_pin": {
+          "path": "repo/work/aist-images-20261203/qa-b/assignment.json",
+          "sha256": "6b65d0640c2a477cc70372111063efa24409ffe3f3af4df642dbf8b96baf8bf1"
+        },
+        "counts": {
+          "assigned": 54,
+          "actual_masters_FULL": 54,
+          "actual_photos_FULL": 153,
+          "actual_individual_files_FULL": 207,
+          "exact_declared_photo_sha256": 153,
+          "ACCEPT": 0,
+          "ACCEPT_WITH_LIMITS": 54,
+          "HOLD": 0,
+          "current_generation_calls": 0
+        },
+        "evidence": {
+          "tool": "view_image",
+          "actual_individual_files_FULL_viewed": [
+            "repo/work/aist-images-20261203/archive/webp/AI0064.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0064/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0064/photo_02.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0066.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0066/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0066/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0066/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0071.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0071/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0071/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0071/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0072.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0072/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0072/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0072/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0075.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0075/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0075/photo_02.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0076.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0076/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0076/photo_02.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0077.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0077/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0077/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0077/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0078.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0078/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0078/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0078/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0079.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0079/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0079/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0079/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0080.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0080/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0080/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0080/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0081.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0081/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0081/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0081/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0082.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0082/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0082/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0082/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0083.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0083/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0083/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0083/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0084.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0084/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0084/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0084/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0085.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0085/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0085/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0085/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0086.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0086/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0086/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0086/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0087.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0087/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0087/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0087/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0088.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0088/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0088/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0088/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0089.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0089/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0089/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0089/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0090.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0090/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0090/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0090/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0092.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0092/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0092/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0092/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0093.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0093/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0093/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0093/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0094.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0094/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0094/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0094/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0095.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0095/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0095/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0095/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0096.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0096/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0096/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0096/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0097.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0097/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0097/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0097/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0098.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0098/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0098/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0098/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0099.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0099/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0099/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0099/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0100.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0100/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0100/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0100/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0101.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0101/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0101/photo_02.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0102.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0102/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0102/photo_02.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0103.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0103/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0103/photo_02.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0104.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0104/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0104/photo_02.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0105.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0105/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0105/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0105/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0106.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0106/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0106/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0106/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0108.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0108/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0108/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0108/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0110.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0110/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0110/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0110/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0111.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0111/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0111/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0111/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0112.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0112/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0112/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0112/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0113.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0113/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0113/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0113/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0114.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0114/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0114/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0114/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0115.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0115/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0115/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0115/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0118.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0118/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0118/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0118/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0119.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0119/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0119/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0119/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0120.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0120/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0120/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0120/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0121.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0121/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0121/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0121/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0122.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0122/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0122/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0122/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0123.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0123/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0123/photo_02.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0124.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0124/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0124/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0124/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0125.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0125/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0125/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0125/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0126.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0126/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0126/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0126/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0127.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0127/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0127/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0127/photo_03.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0128.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0128/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0128/photo_02.jpg",
+            "repo/work/aist-images-20261203/archive/webp/AI0129.webp",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0129/photo_01.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0129/photo_02.jpg",
+            "repo/work/aist-images-20261203/qa-b/refs/AI0129/photo_03.jpg"
+          ],
+          "max_images_per_tool_call": 3,
+          "no_contact_sheet_acceptance": true
+        },
+        "limitations": [
+          "Archive author/ROOT/second-review attestations remain external claims. Original PNG identity, dispatch and historical generation counts are not independently certified.",
+          "AI0099 exact micro-stencil transcription is not certified.",
+          "AI0120 retains source title versus photographed early fascia discrepancy: accepted as photographed release101326/base_vehicle, not a factory chassis subvariant certification.",
+          "All framing decisions preserve natural truck, bus, trailer and equipment geometry; passenger-car occupancy is advisory."
+        ]
+      }
+    },
+    {
+      "source": "qa-c/individual-review.json",
+      "summary": {
+        "schema": "AIST_QA_C_FINAL_54_V1",
+        "at_utc": "2026-12-03T20:10:21.453199+00:00",
+        "counts": {
+          "items": 54,
+          "master_FULL": 54,
+          "source_FULL": 150,
+          "ACCEPT_WITH_LIMITS": 53,
+          "HOLD": 1,
+          "native_repair_calls_so_far": 0
+        },
+        "hold_keys": [
+          "AI0168"
+        ],
+        "limits": [
+          "All 150 sources were actually received via anonymous normal TLS and match declared bytes/dimensions; every actual photograph and master individually FULL viewed.",
+          "Original supplied PNGs/historical dispatch and archive author reviewer claims are not independently certified.",
+          "AI0168 original master remains immutable HOLD; any later native repair has separate receipt and self-QA."
+        ]
+      }
+    }
+  ],
+  "omitted_repeated_rows_are_in": "individual-FULL-QA163.json"
+}

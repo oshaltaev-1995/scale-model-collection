@@ -1,0 +1,15 @@
+{
+  "schema": "AIST_FINAL_ANONYMOUS_VERIFICATION_V1",
+  "status": "PASS_LOCAL_ONLY",
+  "HTTP_requested": false,
+  "HTTP_enabled": true,
+  "selected_count": 163,
+  "original_review_count": 163,
+  "hold_ids": [],
+  "current_generation_calls": 3,
+  "production_mutations": 0,
+  "authentication_or_cookies_used": false,
+  "signed_urls_persisted": false,
+  "external_original_PNG_and_historical_dispatch_certified": false,
+  "atomic_snapshot_claim": false
+}

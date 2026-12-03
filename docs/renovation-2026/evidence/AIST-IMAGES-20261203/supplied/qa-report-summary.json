@@ -1,0 +1,24 @@
+{
+  "schema": "aist-complete-archive-audit-v1",
+  "audited_at_utc": "2026-12-03T19:41:06.058764+00:00",
+  "catalogue_count": 188,
+  "expected_missing_count": 163,
+  "selected_count": 163,
+  "verified_count": 163,
+  "complete_and_valid": true,
+  "published": false,
+  "errors": [],
+  "missing_keys": [],
+  "width_height_framing_is_advisory": true,
+  "raster_alone_never_approves": true,
+  "batch_scope_sha256": "a8540ffce0d4f3a7dce4af4fd0a17a97b99b42cc9e4fc669a505fe78f75fc52f",
+  "inventory_sha256": "1de4142d3b3cf09c5186adf8a70831f5f219ab0de58cf3d5fdd487a9556570cd",
+  "omitted_asset_check_count": 163,
+  "omitted_sections": [
+    "factory",
+    "mapping",
+    "scope",
+    "asset_checks"
+  ],
+  "historical_PNG_dispatch_and_external_review_claims_certified": false
+}

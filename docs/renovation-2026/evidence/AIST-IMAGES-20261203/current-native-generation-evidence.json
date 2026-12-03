@@ -1,0 +1,2687 @@
+{
+  "successful_generation_calls": 3,
+  "native_outputs": 3,
+  "selected_native_outputs": 2,
+  "rejected_native_outputs": 1,
+  "tool_invocations": 4,
+  "argument_validation_errors": 1,
+  "validation_error_is_not_a_generated_image": true,
+  "reports": [
+    {
+      "schema": "AIST_NATIVE_GENERATION_RECEIPT_V1",
+      "key": "AI0060",
+      "item_id": "d352f601-177b-46a8-ac5e-a42707e2f9c0",
+      "attempt": 1,
+      "actual_call_count": 1,
+      "tool": "built_in_image_gen",
+      "native_output_path": "repo/work/aist-images-20261203/repairs-a/AI0060/AI0060-r1-native.png",
+      "native_output_sha256": "622adec158ebb4d36f879ac80899b94cabf026eb1daeb0466436a2bc20e6ba80",
+      "native_original_path": "native-tool-output/01a23893-8279-7a71-83a3-1daac5131062/exec-ce629db5-395d-4c37-b7b7-149baa8b4a74.png",
+      "native_original_sha256": "622adec158ebb4d36f879ac80899b94cabf026eb1daeb0466436a2bc20e6ba80",
+      "native_copy_byte_identical": true,
+      "argsfile": {
+        "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r1-args.json",
+        "sha256": "85bacdd5ea87103892efb87ef5b2272771bc07e4d13c6fbf42e9a814bdcddb51"
+      },
+      "precall": {
+        "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r1-precall.json",
+        "sha256": "d1e87b711eca966feff51e6669638adb6b6a341b356c71be292c83897f58768f"
+      },
+      "ordered_inputs": [
+        {
+          "order": 1,
+          "path": "repo/work/aist-images-20261203/archive/webp/AI0060.webp",
+          "sha256": "3c10f5464ce949f3a53d4203ecc1aae1c5b222d11c7aa5ad327a2bf51b0b9456",
+          "FULL": true,
+          "role": "rejected_edit_target_style_and_composition_only_not_geometry"
+        },
+        {
+          "order": 2,
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-01.jpg",
+          "sha256": "e16f86236259b0b99f651037da306bd228dc6463c65c29ffa6ca7aee7eab7a17",
+          "FULL": true,
+          "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+          "input_id": "exact_104196_01",
+          "url": "https://ritmonexx.ru/images/cache/main/800x600/zil-133gya-655275.jpg",
+          "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+          "dimensions": [
+            800,
+            600
+          ]
+        },
+        {
+          "order": 3,
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-02.jpg",
+          "sha256": "ee953a9aca424d1ee5108efe6b488ea187ff91163dff4e6365e9d0edc8124fc8",
+          "FULL": true,
+          "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+          "input_id": "exact_104196_02",
+          "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-2.jpg",
+          "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+          "dimensions": [
+            800,
+            600
+          ]
+        },
+        {
+          "order": 4,
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-03.jpg",
+          "sha256": "6f6e57db8cfadda032b1ca18da3097d1d17e29da92a1ae151b4a201795b86f74",
+          "FULL": true,
+          "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+          "input_id": "exact_104196_03",
+          "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-3.jpg",
+          "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+          "dimensions": [
+            800,
+            600
+          ]
+        },
+        {
+          "order": 5,
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-04.jpg",
+          "sha256": "5a80479d140b69917cc052450162bb173f53bd8862714098215ba86dec8f1ff5",
+          "FULL": true,
+          "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+          "input_id": "exact_104196_04",
+          "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-4.jpg",
+          "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+          "dimensions": [
+            800,
+            600
+          ]
+        }
+      ],
+      "actual_tool_return_metadata": {
+        "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r1-tool-return-metadata.json",
+        "sha256": "f11e3653096dff1798695bb9a5f11e41ee938459005cb3fe3e8d3bd9eab2ebe7"
+      },
+      "native_dimensions": [
+        1536,
+        1024
+      ],
+      "native_format": "PNG",
+      "native_mode": "RGB",
+      "external_pixel_edits_resizes_mirrors": false,
+      "self_QA": {
+        "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r1-self-QA.json",
+        "sha256": "e1a68250c26aa6ee16f0e19ad851d4f0d740f1c5fd8c4829c28eada21b25d927"
+      },
+      "canonical": {
+        "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r1-canonical.json",
+        "sha256": "d7dad08b6bb5f4fe1004740d4cb7747e8916873a4a9b828b550e046b57e61993"
+      }
+    },
+    {
+      "schema": "AIST_NATIVE_GENERATION_RECEIPT_V1",
+      "key": "AI0060",
+      "item_id": "d352f601-177b-46a8-ac5e-a42707e2f9c0",
+      "attempt": 2,
+      "actual_call_count": 1,
+      "current_asset_cumulative_call_count": 2,
+      "tool": "built_in_image_gen",
+      "native_output_path": "repo/work/aist-images-20261203/repairs-a/AI0060/AI0060-r2-native.png",
+      "native_output_sha256": "493a5be3dc018cd11a10e4ff2531aaf5505464863fae18dafb40299d08e40d00",
+      "native_original_path": "native-tool-output/01a23893-8279-7a71-83a3-1daac5131062/exec-9f2eff9d-4db7-43cb-bd0f-c7e4bb462dfc.png",
+      "native_original_sha256": "493a5be3dc018cd11a10e4ff2531aaf5505464863fae18dafb40299d08e40d00",
+      "native_copy_byte_identical": true,
+      "argsfile": {
+        "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r2-args.json",
+        "sha256": "15fd61686f2e137198f061f24be7c999a6ca868a5761ee81bee34d0a64e38ac5"
+      },
+      "precall": {
+        "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r2-precall.json",
+        "sha256": "2136ff2ba80b59780e78ecc8fde25c3d021725d260d9a9ba35200587bc50710d"
+      },
+      "ordered_inputs": [
+        {
+          "order": 1,
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/AI0060-r1-native.png",
+          "sha256": "622adec158ebb4d36f879ac80899b94cabf026eb1daeb0466436a2bc20e6ba80",
+          "FULL": true,
+          "role": "r1_factual_vehicle_edit_target_composition_only"
+        },
+        {
+          "order": 2,
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-01.jpg",
+          "sha256": "e16f86236259b0b99f651037da306bd228dc6463c65c29ffa6ca7aee7eab7a17",
+          "FULL": true,
+          "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+          "input_id": "exact_104196_01",
+          "url": "https://ritmonexx.ru/images/cache/main/800x600/zil-133gya-655275.jpg",
+          "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+          "dimensions": [
+            800,
+            600
+          ]
+        },
+        {
+          "order": 3,
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-02.jpg",
+          "sha256": "ee953a9aca424d1ee5108efe6b488ea187ff91163dff4e6365e9d0edc8124fc8",
+          "FULL": true,
+          "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+          "input_id": "exact_104196_02",
+          "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-2.jpg",
+          "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+          "dimensions": [
+            800,
+            600
+          ]
+        },
+        {
+          "order": 4,
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-03.jpg",
+          "sha256": "6f6e57db8cfadda032b1ca18da3097d1d17e29da92a1ae151b4a201795b86f74",
+          "FULL": true,
+          "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+          "input_id": "exact_104196_03",
+          "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-3.jpg",
+          "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+          "dimensions": [
+            800,
+            600
+          ]
+        },
+        {
+          "order": 5,
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-04.jpg",
+          "sha256": "5a80479d140b69917cc052450162bb173f53bd8862714098215ba86dec8f1ff5",
+          "FULL": true,
+          "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+          "input_id": "exact_104196_04",
+          "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-4.jpg",
+          "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+          "dimensions": [
+            800,
+            600
+          ]
+        }
+      ],
+      "actual_tool_return_metadata": {
+        "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r2-tool-return-metadata.json",
+        "sha256": "919f2acc020a96fa36a09fe5acde5b407d482196a7e689edb0c89ee7b8d3e0bd"
+      },
+      "native_dimensions": [
+        1536,
+        1024
+      ],
+      "native_format": "PNG",
+      "native_mode": "RGB",
+      "external_pixel_edits_resizes_mirrors": false,
+      "self_QA": {
+        "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r2-self-QA.json",
+        "sha256": "aa8ac8c091202063fb4ffa43f34f7d93d98fe10889feb37fa7c3e48e0f609dfe"
+      },
+      "canonical": {
+        "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r2-canonical.json",
+        "sha256": "e6c8aeb65c502a4f7e2b89bd07ade71942b99d72d1c021c3906a5555d171e9c8"
+      },
+      "prior_generation_receipt": {
+        "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r1-generation-receipt.json",
+        "sha256": "1a5f748ffd650414515a3424a923ecbe4d6597963ad710d443ea6db2910a1655"
+      }
+    },
+    {
+      "schema": "AIST_NATIVE_GENERATION_RECEIPT_V1",
+      "key": "AI0168",
+      "item_id": "90963a87-3171-49e4-88d0-bdb8ca0c250f",
+      "actual_call_count": 1,
+      "actual_call_count_semantics": "One successful built-in image-generation call producing one native image; prior argument-validation error is not counted as a generated image.",
+      "actual_tool_invocations": 2,
+      "argument_validation_errors": 1,
+      "successful_image_outputs": 1,
+      "tool": "image_gen.imagegen",
+      "current_generation_mode": "builtin",
+      "successful_native_receipt": {
+        "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-actual.json",
+        "sha256": "2f2d5b282729bca589c541418d22ed4ce3eec90e2ed584caceb680cd359cf2dd"
+      },
+      "validation_error_receipt": {
+        "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1-validation-error.json",
+        "sha256": "1251272578af303cf3fb010d49a9af4d521323078bb2286af97330420323a14a"
+      },
+      "events": [
+        {
+          "tool_invocation_ordinal": 1,
+          "event": "argument_validation_error",
+          "generated_image": false,
+          "native_output_received": false,
+          "args": {
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1-arguments.json",
+            "sha256": "cb2485888e483a307c1e517c68d7de6d54fcdd48dc55721ffc12f9c34503cf18"
+          },
+          "precall": {
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1-pre-call.json",
+            "sha256": "33ebd0b870dacdb17c181a3c3bb11b10d3b8cbdd3aa1eacf2c4f7d303bac405c"
+          },
+          "actual_receipt": {
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1-validation-error.json",
+            "sha256": "1251272578af303cf3fb010d49a9af4d521323078bb2286af97330420323a14a"
+          },
+          "error": "referenced_image_paths must contain at most 5 paths"
+        },
+        {
+          "tool_invocation_ordinal": 2,
+          "event": "native_image_output",
+          "generated_image": true,
+          "native_output_received": true,
+          "args": {
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-arguments.json",
+            "sha256": "2de2f8391f064850f8b80d53303d0ae60bd4b891c82f790f62632d5abaa98c09"
+          },
+          "precall": {
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-pre-call.json",
+            "sha256": "ec1a98c60deb4a241ea0be7a0e46002015eafb2439dda41d5f69b3961012085e"
+          },
+          "actual_receipt": {
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-actual.json",
+            "sha256": "2f2d5b282729bca589c541418d22ed4ce3eec90e2ed584caceb680cd359cf2dd"
+          },
+          "native_origin": {
+            "path": "native-tool-output/01a23894-1b41-7050-a871-ea9281096191/exec-4aad25b5-ecd0-454f-9700-52cb6bec7ca9.png",
+            "sha256": "ba9655018821608de7239d5f9444d1b7becbff18b33f84b1db7e822f0acb2dc5"
+          },
+          "actual_master": {
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/AI0168-r1b.png",
+            "sha256": "ba9655018821608de7239d5f9444d1b7becbff18b33f84b1db7e822f0acb2dc5",
+            "FULL": true,
+            "dimensions": [
+              1536,
+              1024
+            ],
+            "format": "PNG"
+          }
+        }
+      ],
+      "self_QA": {
+        "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-self-QA-v2.json",
+        "sha256": "68f512cdacff75d0a7ded6a10d4ec6926bb303e032cb6641b510228c2ba2018b"
+      },
+      "ROOT_adoption": {
+        "path": "repo/work/aist-images-20261203/repairs-c/AI0168/AI0168-root-adoption.json",
+        "sha256": "e35b7c9b6a904bceefef7bc490e2aa9ab75a084781a1f074f747beb04ca4b0fd"
+      },
+      "no_external_pixel_edits_resizes_mirrors": true,
+      "normalization_revision": 2,
+      "supersedes_normalization_metadata": {
+        "path": "repo/work/aist-images-20261203/repairs-c/AI0168/generation-receipts-normalized.json",
+        "sha256": "a22af17a2e2b3d4a85db793cc9a36ec5beeb841d92e5185b102ecd94a0dfcf3f"
+      },
+      "validation_failures": 1,
+      "native_outputs": 1,
+      "supporting_evidence": [
+        {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1-arguments.json",
+          "sha256": "cb2485888e483a307c1e517c68d7de6d54fcdd48dc55721ffc12f9c34503cf18"
+        },
+        {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1-pre-call.json",
+          "sha256": "33ebd0b870dacdb17c181a3c3bb11b10d3b8cbdd3aa1eacf2c4f7d303bac405c"
+        },
+        {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1-validation-error.json",
+          "sha256": "1251272578af303cf3fb010d49a9af4d521323078bb2286af97330420323a14a"
+        },
+        {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-arguments.json",
+          "sha256": "2de2f8391f064850f8b80d53303d0ae60bd4b891c82f790f62632d5abaa98c09"
+        },
+        {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-pre-call.json",
+          "sha256": "ec1a98c60deb4a241ea0be7a0e46002015eafb2439dda41d5f69b3961012085e"
+        },
+        {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-tool-return-metadata.json",
+          "sha256": "5485f0032b92d1fe5c22facebd57c5c9d5943218f498ab9d4db2866cb511fb95"
+        },
+        {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-actual.json",
+          "sha256": "2f2d5b282729bca589c541418d22ed4ce3eec90e2ed584caceb680cd359cf2dd"
+        },
+        {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-self-QA.json",
+          "sha256": "a23bc8ae1536554194cb0e461b6b070782f61a5b42b6f01c39ab36e3a2e0931b"
+        },
+        {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-self-QA-v2.json",
+          "sha256": "68f512cdacff75d0a7ded6a10d4ec6926bb303e032cb6641b510228c2ba2018b"
+        },
+        {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-technical.json",
+          "sha256": "a2b70f2d3d6fd4e9540870cce902326bcb7b03ac250b750d64484a9182a53c39"
+        },
+        {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/root-direct-FULL-acceptance.json",
+          "sha256": "9c6a203f5a4df95b8ffaceb83e9c6546b52f621802ecaa906d8fb26f0abb4720"
+        },
+        {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/AI0168-root-adoption.json",
+          "sha256": "e35b7c9b6a904bceefef7bc490e2aa9ab75a084781a1f074f747beb04ca4b0fd"
+        },
+        {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/resolution.json",
+          "sha256": "ea20f36fea4943eec2ffd6f89fddf8911b48ee5fa2455f9dc05c0536611f715a"
+        },
+        {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/resolution-v2-foot-limits.json",
+          "sha256": "8a6fd602e3f9480413ade47bb81f8ff26aacf94a3dcf0f5d4865a6207ae4de92"
+        },
+        {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-receipts-first12.json",
+          "sha256": "48e358cb28065c704d0ed661539249856a2020729467092295cfc26f373c6b97"
+        }
+      ]
+    }
+  ],
+  "explicitly_pinned_text_components": {
+    "repairs-c/AI0168/source-research/resolution-v2-foot-limits.json": {
+      "original_file_sha256": "8a6fd602e3f9480413ade47bb81f8ff26aacf94a3dcf0f5d4865a6207ae4de92",
+      "content": {
+        "schema": "AIST_AI0168_SUPPORT_RESOLUTION_ERRATUM_V2",
+        "at_utc": "2026-12-03T20:17:04.877175+00:00",
+        "supersedes_interpretation_only": {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/resolution.json",
+          "sha256": "ea20f36fea4943eec2ffd6f89fddf8911b48ee5fa2455f9dc05c0536611f715a"
+        },
+        "correction": [
+          "The earlier word wheeled in the original HOLD review is withdrawn as unconfirmed: actual walk01–04 establish cylindrical hydraulic support feet.",
+          "The earlier assertion rounded disk-like ground foot in resolution.json overstates visible evidence: stones obscure the precise outline/diameter; exact foot shape and fasteners are not certified."
+        ],
+        "unchanged_facts": [
+          "Two deployed cylindrical supports carry the front portion of the full-size TZ22/ChMZAP5524P; detailed upper cylinders, lower rods and hoses are directly visible.",
+          "Exact miniature photos control the tanker body, sides, livery, top fittings and axles; fullsize photos supply only support component parked position."
+        ],
+        "final_self_QA": {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-self-QA.json",
+          "sha256": "a23bc8ae1536554194cb0e461b6b070782f61a5b42b6f01c39ab36e3a2e0931b"
+        },
+        "original_hold_preserved": true,
+        "no_new_generation": true
+      }
+    },
+    "repairs-c/AI0168/r1b-self-QA.json": {
+      "original_file_sha256": "a23bc8ae1536554194cb0e461b6b070782f61a5b42b6f01c39ab36e3a2e0931b",
+      "content": {
+        "schema": "AIST_NATIVE_REPAIR_SELF_FULL_QA_V1",
+        "key": "AI0168",
+        "item_id": "90963a87-3171-49e4-88d0-bdb8ca0c250f",
+        "decision": "ACCEPT_WITH_LIMITS",
+        "actual_master": {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/AI0168-r1b.png",
+          "sha256": "ba9655018821608de7239d5f9444d1b7becbff18b33f84b1db7e822f0acb2dc5",
+          "FULL": true,
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "PNG"
+        },
+        "sources": [
+          {
+            "order": 2,
+            "path": "repo/work/aist-images-20261203/qa-c/refs/AI0168/photo_01.jpg",
+            "sha256": "a347dcf0c67e9be08e05a9cd1052a2ebe71eebff709537c7dacd19e6dc2ab938",
+            "role": "factual_exact_AIST_miniature_geometry_and_livery",
+            "FULL": true
+          },
+          {
+            "order": 3,
+            "path": "repo/work/aist-images-20261203/qa-c/refs/AI0168/photo_02.jpg",
+            "sha256": "ab6ff8b5997a76629aaa09061d034e6d2b77c0c389662e05a71f4cd7b79fc661",
+            "role": "factual_exact_AIST_miniature_opposite_side_geometry",
+            "FULL": true
+          },
+          {
+            "order": 4,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-01.webp",
+            "sha256": "56cb649125f00fd48386fe5f24fc2048d55c21be7afaf35f6dfe4488887f1b01",
+            "role": "factual_fullsize_TZ22_support_position_only",
+            "FULL": true
+          },
+          {
+            "order": 5,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-03.webp",
+            "sha256": "640fee7fae62ab8f55d04c665f782beea58c91295a6efd366260974e4f013c52",
+            "role": "factual_TZ22_support_leg_closeup_only",
+            "FULL": true
+          }
+        ],
+        "edit_target": {
+          "order": 1,
+          "path": "repo/work/aist-images-20261203/archive/webp/AI0168.webp",
+          "sha256": "7f4ea3e9eaf7bd0e8ca4c585509aa101f5a079c88634856388baec421991ffe4",
+          "role": "edit_target",
+          "FULL": true
+        },
+        "positive_features": [
+          "Нос самостоятельного ТЗ-22 больше не висит: две штатные цилиндрические гидроопоры опущены на плоскость впереди задней тележки, обе имеют контактные тени, горизонтальный дублирующий сложенный узел отсутствует. Тип цилиндра/нижнего штока и шланг согласованы с фактическим крупным планом walk03; место/парность опор согласованы с общим walk01.",
+          "Сохранены длинная зелёная цистерна с округлым носом, верхняя центральная горловина, схема левых отсеков/ручек, ОГНЕОПАСНО, две задние оси с чёрными колёсами. Правая лестница не перенесена на видимый левый борт; точное исполнение миниатюры контролируют photo01/02.",
+          "Фактический native PNG 1536x1024 непрозрачен; полный низкий силуэт ориентирован носом влево, clipping pass и фон compliant. Ширина0.7344/высота0.4453 — естественная длинная цистерна, без деформации под легковую advisory band."
+        ],
+        "limits": [
+          "Точная форма/диаметр нижней пятки, крепёж и разводка гидролиний на full-size фото частично скрыты камнями; изображение передаёт их консервативно, не сертифицирует точную микрогеометрию.",
+          "Full-size ТЗ-22/ЧМЗАП-5524П использован только для конструкции/разложенного положения гидроопор. Его ржавчина, дополнительные верхние перила и другая окраска не перенесены в исполнение миниатюры АИСТ.",
+          "Предварительный термин колёсная опора в исходной HOLD QA и resolution.json не подтверждён: новые фактические фотографии устанавливают гидроцилиндрическую опору, не выдуманные ролики. Исходная immutable HOLD QA не переписана.",
+          "Это self-QA нового фактически полученного built-in вывода; ROOT должен отдельно FULL принять перед публикацией. Внешние оригинальные PNG/исторический dispatch архивного master не сертифицированы."
+        ],
+        "blockers": [],
+        "canonical": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 3.57,
+          "border_p95_delta": 4,
+          "corner_patch_spread": 0.25,
+          "background_compliant": true,
+          "subject_bbox": [
+            208,
+            320,
+            1336,
+            776
+          ],
+          "subject_width_ratio": 0.7344,
+          "subject_height_ratio": 0.4453,
+          "margins": [
+            0.1354,
+            0.3125,
+            0.1302,
+            0.2422
+          ],
+          "passenger_car_target": "review",
+          "clipping": "pass",
+          "problems": [
+            "subject framing is outside the ordinary passenger-car calibration band"
+          ]
+        },
+        "generation_receipt": {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-actual.json",
+          "sha256": "2f2d5b282729bca589c541418d22ed4ce3eec90e2ed584caceb680cd359cf2dd"
+        },
+        "actual_tool_invocations": 2,
+        "actual_argument_validation_failures": 1,
+        "successful_image_outputs": 1,
+        "at_utc": "2026-12-03T20:15:57.692897+00:00",
+        "external_pixel_processing": false
+      }
+    },
+    "repairs-c/AI0168/r1b-actual.json": {
+      "original_file_sha256": "2f2d5b282729bca589c541418d22ed4ce3eec90e2ed584caceb680cd359cf2dd",
+      "content": {
+        "schema": "ACTUAL_NATIVE_IMAGEGEN_COPY_RECEIPT_V1",
+        "key": "AI0168",
+        "attempt": "r1b",
+        "at_utc": "2026-12-03T20:15:25.387352+00:00",
+        "tool": "image_gen.imagegen",
+        "mode": "builtin",
+        "native_origin_path": "native-tool-output/01a23894-1b41-7050-a871-ea9281096191/exec-4aad25b5-ecd0-454f-9700-52cb6bec7ca9.png",
+        "native_origin_sha256": "ba9655018821608de7239d5f9444d1b7becbff18b33f84b1db7e822f0acb2dc5",
+        "native_output_path": "repo/work/aist-images-20261203/repairs-c/AI0168/AI0168-r1b.png",
+        "native_output_sha256": "ba9655018821608de7239d5f9444d1b7becbff18b33f84b1db7e822f0acb2dc5",
+        "byte_identical_copy": true,
+        "external_pixel_processing": false,
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode_raster": "RGB",
+        "argsfile": {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-arguments.json",
+          "sha256": "2de2f8391f064850f8b80d53303d0ae60bd4b891c82f790f62632d5abaa98c09"
+        },
+        "precall": {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-pre-call.json",
+          "sha256": "ec1a98c60deb4a241ea0be7a0e46002015eafb2439dda41d5f69b3961012085e"
+        },
+        "ordered_inputs": [
+          {
+            "order": 1,
+            "path": "repo/work/aist-images-20261203/archive/webp/AI0168.webp",
+            "sha256": "7f4ea3e9eaf7bd0e8ca4c585509aa101f5a079c88634856388baec421991ffe4",
+            "role": "edit_target",
+            "FULL": true
+          },
+          {
+            "order": 2,
+            "path": "repo/work/aist-images-20261203/qa-c/refs/AI0168/photo_01.jpg",
+            "sha256": "a347dcf0c67e9be08e05a9cd1052a2ebe71eebff709537c7dacd19e6dc2ab938",
+            "role": "factual_exact_AIST_miniature_geometry_and_livery",
+            "FULL": true
+          },
+          {
+            "order": 3,
+            "path": "repo/work/aist-images-20261203/qa-c/refs/AI0168/photo_02.jpg",
+            "sha256": "ab6ff8b5997a76629aaa09061d034e6d2b77c0c389662e05a71f4cd7b79fc661",
+            "role": "factual_exact_AIST_miniature_opposite_side_geometry",
+            "FULL": true
+          },
+          {
+            "order": 4,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-01.webp",
+            "sha256": "56cb649125f00fd48386fe5f24fc2048d55c21be7afaf35f6dfe4488887f1b01",
+            "role": "factual_fullsize_TZ22_support_position_only",
+            "FULL": true
+          },
+          {
+            "order": 5,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-03.webp",
+            "sha256": "640fee7fae62ab8f55d04c665f782beea58c91295a6efd366260974e4f013c52",
+            "role": "factual_TZ22_support_leg_closeup_only",
+            "FULL": true
+          }
+        ],
+        "tool_return_metadata": {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-tool-return-metadata.json",
+          "sha256": "5485f0032b92d1fe5c22facebd57c5c9d5943218f498ab9d4db2866cb511fb95"
+        },
+        "actual_tool_invocations": 2,
+        "actual_argument_validation_failures": 1,
+        "successful_image_outputs": 1,
+        "original_argument_failure_has_no_image_output": true,
+        "canonical": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 3.57,
+          "border_p95_delta": 4,
+          "corner_patch_spread": 0.25,
+          "background_compliant": true,
+          "subject_bbox": [
+            208,
+            320,
+            1336,
+            776
+          ],
+          "subject_width_ratio": 0.7344,
+          "subject_height_ratio": 0.4453,
+          "margins": [
+            0.1354,
+            0.3125,
+            0.1302,
+            0.2422
+          ],
+          "passenger_car_target": "review",
+          "clipping": "pass",
+          "problems": [
+            "subject framing is outside the ordinary passenger-car calibration band"
+          ]
+        }
+      }
+    },
+    "repairs-c/AI0168/r1b-tool-return-metadata.json": {
+      "original_file_sha256": "5485f0032b92d1fe5c22facebd57c5c9d5943218f498ab9d4db2866cb511fb95",
+      "content": {
+        "schema": "ACTUAL_BUILTIN_IMAGEGEN_RETURN_METADATA_V1",
+        "key": "AI0168",
+        "tool": "image_gen.imagegen",
+        "returned_keys": [
+          "image_url",
+          "output_hint"
+        ],
+        "output_hint": "Generated images are saved to native-tool-output/01a23894-1b41-7050-a871-ea9281096191 as native-tool-output/01a23894-1b41-7050-a871-ea9281096191/exec-4aad25b5-ecd0-454f-9700-52cb6bec7ca9.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+        "image_url_payload_recorded": false,
+        "image_url_payload_note": "Actual returned image was displayed by generatedImage; native file receipt separately verifies byte-identical copy."
+      }
+    },
+    "repairs-c/AI0168/r1b-pre-call.json": {
+      "original_file_sha256": "ec1a98c60deb4a241ea0be7a0e46002015eafb2439dda41d5f69b3961012085e",
+      "content": {
+        "schema": "ACTUAL_BUILTIN_IMAGEGEN_PRECALL_V1",
+        "key": "AI0168",
+        "at_utc": "2026-12-03T20:14:32.576904+00:00",
+        "invocation_ordinal": 2,
+        "successful_outputs_before": 0,
+        "argsfile": {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-arguments.json",
+          "sha256": "2de2f8391f064850f8b80d53303d0ae60bd4b891c82f790f62632d5abaa98c09"
+        },
+        "ordered_inputs": [
+          {
+            "order": 1,
+            "path": "repo/work/aist-images-20261203/archive/webp/AI0168.webp",
+            "sha256": "7f4ea3e9eaf7bd0e8ca4c585509aa101f5a079c88634856388baec421991ffe4",
+            "role": "edit_target",
+            "FULL": true
+          },
+          {
+            "order": 2,
+            "path": "repo/work/aist-images-20261203/qa-c/refs/AI0168/photo_01.jpg",
+            "sha256": "a347dcf0c67e9be08e05a9cd1052a2ebe71eebff709537c7dacd19e6dc2ab938",
+            "role": "factual_exact_AIST_miniature_geometry_and_livery",
+            "FULL": true
+          },
+          {
+            "order": 3,
+            "path": "repo/work/aist-images-20261203/qa-c/refs/AI0168/photo_02.jpg",
+            "sha256": "ab6ff8b5997a76629aaa09061d034e6d2b77c0c389662e05a71f4cd7b79fc661",
+            "role": "factual_exact_AIST_miniature_opposite_side_geometry",
+            "FULL": true
+          },
+          {
+            "order": 4,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-01.webp",
+            "sha256": "56cb649125f00fd48386fe5f24fc2048d55c21be7afaf35f6dfe4488887f1b01",
+            "role": "factual_fullsize_TZ22_support_position_only",
+            "FULL": true
+          },
+          {
+            "order": 5,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-03.webp",
+            "sha256": "640fee7fae62ab8f55d04c665f782beea58c91295a6efd366260974e4f013c52",
+            "role": "factual_TZ22_support_leg_closeup_only",
+            "FULL": true
+          }
+        ],
+        "limit": "Exact lower foot shape obscured; do not claim exact round foot. Only support copied from fullsize; exact miniature controls rest.",
+        "prior_validation_failure": {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1-validation-error.json",
+          "sha256": "1251272578af303cf3fb010d49a9af4d521323078bb2286af97330420323a14a"
+        }
+      }
+    },
+    "repairs-c/AI0168/r1-validation-error.json": {
+      "original_file_sha256": "1251272578af303cf3fb010d49a9af4d521323078bb2286af97330420323a14a",
+      "content": {
+        "schema": "ACTUAL_BUILTIN_IMAGEGEN_ARGUMENT_VALIDATION_FAILURE_V1",
+        "key": "AI0168",
+        "attempt": "r1",
+        "at_utc": "2026-12-03T20:14:32.576230+00:00",
+        "argsfile": {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1-arguments.json",
+          "sha256": "cb2485888e483a307c1e517c68d7de6d54fcdd48dc55721ffc12f9c34503cf18"
+        },
+        "actual_tool_error": "referenced_image_paths must contain at most 5 paths",
+        "output_received": false,
+        "generation_dispatch_certified": false,
+        "imagegen_tool_invocations_so_far": 1,
+        "successful_image_outputs_so_far": 0
+      }
+    },
+    "repairs-c/AI0168/r1-arguments.json": {
+      "original_file_sha256": "cb2485888e483a307c1e517c68d7de6d54fcdd48dc55721ffc12f9c34503cf18",
+      "content": {
+        "prompt": "Use case: precise-object-edit. Asset: museum catalogue illustration AI0168, TZ-22 semitrailer fuel tanker.\nImage 1 is the edit target. Images 2 and 3 are factual photographs of the exact AIST miniature, establishing ALL tanker shell geometry, paint, body compartments, roof hatch, livery, two-axle bogie, wheels and side asymmetry. Images 4 and 5 are factual photographs of the full-size TZ-22/ChMZAP-5524P while standing on its own supports; images 6 and 7 are closeups of these original cylindrical hydraulic support legs. Images 4-7 are reference ONLY for the support structure and its deployed position. Do not copy their rust, their different roof railings, extra hardware, scenery, text or watermark.\nMake one targeted correction: the standalone tanker must stand physically on its own two original cylindrical hydraulic support legs, extended downward to the ground ahead of the rear bogie, in the same chassis mounting area shown by the factual full-size photographs. Replace the folded horizontal support arrangement with its deployed parked arrangement; do not retain a second duplicate folded support unit. Match the upper cylindrical hydraulic bodies and lower rod/foot structure to images 6-7. The ends must touch the same floor plane as the tyres, with small realistic contact shadows. The far support is naturally partly occluded. The foot shape is partly hidden by stones in reference; render it conservatively without elaborate invented fittings. Do not add a wheeled dolly, roller supports, modern square telescoping commercial landing legs or a tractor.\nPreserve everything else from image1 and the exact miniature: one green long rounded tanker with white ОГНЕОПАСНО inscription, two rear axles, black wheels, the same compartment doors and handles, central top hatch, driver's left side without the ladder that belongs on the right, same natural proportions and exact camera orientation. No new equipment, no load, no colour change.\nCanvas exactly1536x1024 PNG, opaque uniform museum ivory #F3EAD8, no gradient/vignette/horizon/floor texture. Front on left, rear on right, front three-quarter at axle/headlamp height, natural perspective. Whole tanker and all equipment visible, visually centred, approximately69% canvas width (roughly x238..1298); preserve its naturally low height, do not stretch height. Neutral restrained museum light and one soft realistic contact shadow. Full-size realistic vehicle, no toy-like shine. No external pixel processing, crop, mirror or watermark.",
+        "referenced_image_paths": [
+          "repo/work/aist-images-20261203/archive/webp/AI0168.webp",
+          "repo/work/aist-images-20261203/qa-c/refs/AI0168/photo_01.jpg",
+          "repo/work/aist-images-20261203/qa-c/refs/AI0168/photo_02.jpg",
+          "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-01.webp",
+          "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-02.webp",
+          "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-03.webp",
+          "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-04.webp"
+        ],
+        "transparent_background": false
+      }
+    },
+    "repairs-c/AI0168/r1b-arguments.json": {
+      "original_file_sha256": "2de2f8391f064850f8b80d53303d0ae60bd4b891c82f790f62632d5abaa98c09",
+      "content": {
+        "prompt": "Use case: precise-object-edit. Asset: museum catalogue illustration AI0168, TZ-22 semitrailer fuel tanker.\nImage 1 is the edit target. Images 2 and 3 are factual photographs of the exact AIST miniature, establishing ALL tanker shell geometry, paint, body compartments, roof hatch, livery, two-axle bogie, wheels and side asymmetry. Image 4 is a factual photograph of the full-size TZ-22/ChMZAP-5524P while standing on its own supports; image 5 is a closeup of one of these original cylindrical hydraulic support legs. Images 4-5 are reference ONLY for the support structure and its deployed position. Do not copy their rust, their different roof railings, extra hardware, scenery, text or watermark.\nMake one targeted correction: the standalone tanker must stand physically on its own two original cylindrical hydraulic support legs, extended downward to the ground ahead of the rear bogie, in the same chassis mounting area shown by the factual full-size photographs. Replace the folded horizontal support arrangement with its deployed parked arrangement; do not retain a second duplicate folded support unit. Match the upper cylindrical hydraulic bodies and lower rod/foot structure to image 5. The ends must touch the same floor plane as the tyres, with small realistic contact shadows. The far support is naturally partly occluded. The foot shape is partly hidden by stones in reference; render it conservatively without elaborate invented fittings. Do not add a wheeled dolly, roller supports, modern square telescoping commercial landing legs or a tractor.\nPreserve everything else from image1 and the exact miniature: one green long rounded tanker with white ОГНЕОПАСНО inscription, two rear axles, black wheels, the same compartment doors and handles, central top hatch, driver's left side without the ladder that belongs on the right, same natural proportions and exact camera orientation. No new equipment, no load, no colour change.\nCanvas exactly1536x1024 PNG, opaque uniform museum ivory #F3EAD8, no gradient/vignette/horizon/floor texture. Front on left, rear on right, front three-quarter at axle/headlamp height, natural perspective. Whole tanker and all equipment visible, visually centred, approximately69% canvas width (roughly x238..1298); preserve its naturally low height, do not stretch height. Neutral restrained museum light and one soft realistic contact shadow. Full-size realistic vehicle, no toy-like shine. No external pixel processing, crop, mirror or watermark.",
+        "referenced_image_paths": [
+          "repo/work/aist-images-20261203/archive/webp/AI0168.webp",
+          "repo/work/aist-images-20261203/qa-c/refs/AI0168/photo_01.jpg",
+          "repo/work/aist-images-20261203/qa-c/refs/AI0168/photo_02.jpg",
+          "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-01.webp",
+          "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-03.webp"
+        ],
+        "transparent_background": false
+      }
+    },
+    "repairs-c/AI0168/source-research/resolution.json": {
+      "original_file_sha256": "ea20f36fea4943eec2ffd6f89fddf8911b48ee5fa2455f9dc05c0536611f715a",
+      "content": {
+        "schema": "AIST_AI0168_SUPPORT_RESOLUTION_V1",
+        "key": "AI0168",
+        "original_HOLD_QA": {
+          "path": "repo/work/aist-images-20261203/qa-c/reviews/AI0168.json",
+          "sha256": "0d4d34fb7d7f6ab0374a4cf5c8b62a9a9592258e1b47a73411e4a450a0bdf78f"
+        },
+        "decision": "PARKED_SUPPORT_GEOMETRY_CONFIRMED_BY_ACTUAL_PHOTOGRAPHS",
+        "sources_FULL": [
+          {
+            "index": 1,
+            "url": "https://new.scalemodels.ru/media/images/albums/1488/watermarked/legacy_g2_193008_193010_1788356346447227_100_0850-wm-original.webp",
+            "page": "https://new.scalemodels.ru/albums/1488-polupritsep-chmzap-5524p-toplivozapravshchika/",
+            "anonymous": true,
+            "normal_TLS": true,
+            "status": 200,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-01.webp",
+            "sha256": "56cb649125f00fd48386fe5f24fc2048d55c21be7afaf35f6dfe4488887f1b01",
+            "dimensions": [
+              1024,
+              768
+            ],
+            "format": "WEBP",
+            "FULL": true,
+            "role": "real_TZ22_support_equipment_reference_only"
+          },
+          {
+            "index": 2,
+            "url": "https://new.scalemodels.ru/media/images/albums/1488/watermarked/legacy_g2_193008_193015_1788356349378870_100_0828-wm-original.webp",
+            "page": "https://new.scalemodels.ru/albums/1488-polupritsep-chmzap-5524p-toplivozapravshchika/",
+            "anonymous": true,
+            "normal_TLS": true,
+            "status": 200,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-02.webp",
+            "sha256": "2f73c80f29bd31254f48f2fcfe5e8b86895f8b10c62bc9851f931748b3b951ae",
+            "dimensions": [
+              1024,
+              768
+            ],
+            "format": "WEBP",
+            "FULL": true,
+            "role": "real_TZ22_support_equipment_reference_only"
+          },
+          {
+            "index": 3,
+            "url": "https://new.scalemodels.ru/media/images/albums/1488/watermarked/legacy_g2_193008_193017_1788356352207974_100_0829-wm-original.webp",
+            "page": "https://new.scalemodels.ru/albums/1488-polupritsep-chmzap-5524p-toplivozapravshchika/",
+            "anonymous": true,
+            "normal_TLS": true,
+            "status": 200,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-03.webp",
+            "sha256": "640fee7fae62ab8f55d04c665f782beea58c91295a6efd366260974e4f013c52",
+            "dimensions": [
+              1024,
+              768
+            ],
+            "format": "WEBP",
+            "FULL": true,
+            "role": "real_TZ22_support_equipment_reference_only"
+          },
+          {
+            "index": 4,
+            "url": "https://new.scalemodels.ru/media/images/albums/1488/watermarked/legacy_g2_193008_193019_1788356354330267_100_0830-wm-original.webp",
+            "page": "https://new.scalemodels.ru/albums/1488-polupritsep-chmzap-5524p-toplivozapravshchika/",
+            "anonymous": true,
+            "normal_TLS": true,
+            "status": 200,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-04.webp",
+            "sha256": "5eaa5dc61faaca0740fdbfd95bdc389019f2414bf9a421097f9b11d28d24e2b6",
+            "dimensions": [
+              1024,
+              768
+            ],
+            "format": "WEBP",
+            "FULL": true,
+            "role": "real_TZ22_support_equipment_reference_only"
+          }
+        ],
+        "positive_facts": [
+          "Walkaround title explicitly binds full-size ЧМЗАП-5524П ТЗ-22, photo01/02 show both cylindrical deployed support legs ahead of rear bogie.",
+          "Actual closeups03/04 show cylindrical hydraulic upper bodies, lower rectangular telescopic foot rods, hydraulic hoses and rounded disk-like ground foot; these are factual own support elements, not generic modern commercial landing legs.",
+          "Original miniature photographs show own folded components in same underbody area, with the nose supported temporarily by foam."
+        ],
+        "limits": [
+          "My earlier description of the miniature folded component as wheeled is withdrawn as unconfirmed: actual full-size closeups show hydraulic support feet; frozen original HOLD reason remains unsupported nose.",
+          "Full-size walkaround top rails/colour/equipment other than support are not donors for the miniature: preserve exact miniature execution and original master elsewhere.",
+          "No claim that 12 downloaded walk photos or3 OLX photos were all conditioning inputs; selected argument list will be independently recorded.",
+          "OLX01 shows tractor-coupled vehicle; OLX02/03 interiors do not establish parked support, so they are excluded.",
+          "walk05/06 individually FULL viewed but show suspension/underside and add no parked support geometry; walk07..12 downloaded but not FULL viewed and are not evidence for acceptance or inputs."
+        ]
+      }
+    },
+    "repairs-c/AI0168/source-research/walk-receipts-first12.json": {
+      "original_file_sha256": "48e358cb28065c704d0ed661539249856a2020729467092295cfc26f373c6b97",
+      "content": {
+        "rows": [
+          {
+            "index": 1,
+            "url": "https://new.scalemodels.ru/media/images/albums/1488/watermarked/legacy_g2_193008_193010_1788356346447227_100_0850-wm-original.webp",
+            "page": "https://new.scalemodels.ru/albums/1488-polupritsep-chmzap-5524p-toplivozapravshchika/",
+            "anonymous": true,
+            "normal_TLS": true,
+            "status": 200,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-01.webp",
+            "sha256": "56cb649125f00fd48386fe5f24fc2048d55c21be7afaf35f6dfe4488887f1b01",
+            "dimensions": [
+              1024,
+              768
+            ],
+            "format": "WEBP"
+          },
+          {
+            "index": 2,
+            "url": "https://new.scalemodels.ru/media/images/albums/1488/watermarked/legacy_g2_193008_193015_1788356349378870_100_0828-wm-original.webp",
+            "page": "https://new.scalemodels.ru/albums/1488-polupritsep-chmzap-5524p-toplivozapravshchika/",
+            "anonymous": true,
+            "normal_TLS": true,
+            "status": 200,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-02.webp",
+            "sha256": "2f73c80f29bd31254f48f2fcfe5e8b86895f8b10c62bc9851f931748b3b951ae",
+            "dimensions": [
+              1024,
+              768
+            ],
+            "format": "WEBP"
+          },
+          {
+            "index": 3,
+            "url": "https://new.scalemodels.ru/media/images/albums/1488/watermarked/legacy_g2_193008_193017_1788356352207974_100_0829-wm-original.webp",
+            "page": "https://new.scalemodels.ru/albums/1488-polupritsep-chmzap-5524p-toplivozapravshchika/",
+            "anonymous": true,
+            "normal_TLS": true,
+            "status": 200,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-03.webp",
+            "sha256": "640fee7fae62ab8f55d04c665f782beea58c91295a6efd366260974e4f013c52",
+            "dimensions": [
+              1024,
+              768
+            ],
+            "format": "WEBP"
+          },
+          {
+            "index": 4,
+            "url": "https://new.scalemodels.ru/media/images/albums/1488/watermarked/legacy_g2_193008_193019_1788356354330267_100_0830-wm-original.webp",
+            "page": "https://new.scalemodels.ru/albums/1488-polupritsep-chmzap-5524p-toplivozapravshchika/",
+            "anonymous": true,
+            "normal_TLS": true,
+            "status": 200,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-04.webp",
+            "sha256": "5eaa5dc61faaca0740fdbfd95bdc389019f2414bf9a421097f9b11d28d24e2b6",
+            "dimensions": [
+              1024,
+              768
+            ],
+            "format": "WEBP"
+          },
+          {
+            "index": 5,
+            "url": "https://new.scalemodels.ru/media/images/albums/1488/watermarked/legacy_g2_193008_193021_1788356356568500_100_0831-wm-original.webp",
+            "page": "https://new.scalemodels.ru/albums/1488-polupritsep-chmzap-5524p-toplivozapravshchika/",
+            "anonymous": true,
+            "normal_TLS": true,
+            "status": 200,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-05.webp",
+            "sha256": "69333eb629b73b24d55ea916e236591ff81ed1769026c47855b7ea36e31ac15f",
+            "dimensions": [
+              1024,
+              768
+            ],
+            "format": "WEBP"
+          },
+          {
+            "index": 6,
+            "url": "https://new.scalemodels.ru/media/images/albums/1488/watermarked/legacy_g2_193008_193023_1788356359456654_100_0832-wm-original.webp",
+            "page": "https://new.scalemodels.ru/albums/1488-polupritsep-chmzap-5524p-toplivozapravshchika/",
+            "anonymous": true,
+            "normal_TLS": true,
+            "status": 200,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-06.webp",
+            "sha256": "47d0f697897f51ec29c2d538100283ff608cba7c7c0ed4816f0b6ca0fe1b986d",
+            "dimensions": [
+              1024,
+              768
+            ],
+            "format": "WEBP"
+          },
+          {
+            "index": 7,
+            "url": "https://new.scalemodels.ru/media/images/albums/1488/watermarked/legacy_g2_193008_193025_1788356362156608_100_0833-wm-original.webp",
+            "page": "https://new.scalemodels.ru/albums/1488-polupritsep-chmzap-5524p-toplivozapravshchika/",
+            "anonymous": true,
+            "normal_TLS": true,
+            "status": 200,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-07.webp",
+            "sha256": "fef6554abf99700530f5fea7db3d992f1a8656fe7834d161fd1b24893648a56e",
+            "dimensions": [
+              1024,
+              768
+            ],
+            "format": "WEBP"
+          },
+          {
+            "index": 8,
+            "url": "https://new.scalemodels.ru/media/images/albums/1488/watermarked/legacy_g2_193008_193027_1788356364417923_100_0834-wm-original.webp",
+            "page": "https://new.scalemodels.ru/albums/1488-polupritsep-chmzap-5524p-toplivozapravshchika/",
+            "anonymous": true,
+            "normal_TLS": true,
+            "status": 200,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-08.webp",
+            "sha256": "117783faf1454f59cdd0e8b75a171302c067cc156171d7723866298d570d3d3c",
+            "dimensions": [
+              1024,
+              768
+            ],
+            "format": "WEBP"
+          },
+          {
+            "index": 9,
+            "url": "https://new.scalemodels.ru/media/images/albums/1488/watermarked/legacy_g2_193008_193029_1788356367721145_100_0835-wm-original.webp",
+            "page": "https://new.scalemodels.ru/albums/1488-polupritsep-chmzap-5524p-toplivozapravshchika/",
+            "anonymous": true,
+            "normal_TLS": true,
+            "status": 200,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-09.webp",
+            "sha256": "26ba516afbbb94eb342a02e8a2cfef7c21be0b0c9e5b18821530965fa41df919",
+            "dimensions": [
+              1024,
+              768
+            ],
+            "format": "WEBP"
+          },
+          {
+            "index": 10,
+            "url": "https://new.scalemodels.ru/media/images/albums/1488/watermarked/legacy_g2_193008_193031_1788356369670575_100_0836-wm-original.webp",
+            "page": "https://new.scalemodels.ru/albums/1488-polupritsep-chmzap-5524p-toplivozapravshchika/",
+            "anonymous": true,
+            "normal_TLS": true,
+            "status": 200,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-10.webp",
+            "sha256": "46a49333b03df99c5ce3457dd3c3b48231698bf9dd979f01d79b5bab8b3b6108",
+            "dimensions": [
+              1024,
+              768
+            ],
+            "format": "WEBP"
+          },
+          {
+            "index": 11,
+            "url": "https://new.scalemodels.ru/media/images/albums/1488/watermarked/legacy_g2_193008_193033_1788356372103808_100_0837-wm-original.webp",
+            "page": "https://new.scalemodels.ru/albums/1488-polupritsep-chmzap-5524p-toplivozapravshchika/",
+            "anonymous": true,
+            "normal_TLS": true,
+            "status": 200,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-11.webp",
+            "sha256": "1dfa02625df88ab7ed65b20733a8ca0c09ac54bd0bd1cbc87f09ab93e07329e1",
+            "dimensions": [
+              1024,
+              768
+            ],
+            "format": "WEBP"
+          },
+          {
+            "index": 12,
+            "url": "https://new.scalemodels.ru/media/images/albums/1488/watermarked/legacy_g2_193008_193035_1788356374732307_100_0838-wm-original.webp",
+            "page": "https://new.scalemodels.ru/albums/1488-polupritsep-chmzap-5524p-toplivozapravshchika/",
+            "anonymous": true,
+            "normal_TLS": true,
+            "status": 200,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-12.webp",
+            "sha256": "eb583edbb1b9b790bec67e98652a0be9d0b92a1dbafee5bff1c0cdd0cdf21c7a",
+            "dimensions": [
+              1024,
+              768
+            ],
+            "format": "WEBP"
+          }
+        ]
+      }
+    },
+    "repairs-c/AI0168/r1b-technical.json": {
+      "original_file_sha256": "a2b70f2d3d6fd4e9540870cce902326bcb7b03ac250b750d64484a9182a53c39",
+      "content": {
+        "schema": "AIST_NATIVE_TECHNICAL_PIN_V1",
+        "key": "AI0168",
+        "sha256": "ba9655018821608de7239d5f9444d1b7becbff18b33f84b1db7e822f0acb2dc5",
+        "actual_master": {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/AI0168-r1b.png",
+          "sha256": "ba9655018821608de7239d5f9444d1b7becbff18b33f84b1db7e822f0acb2dc5",
+          "FULL": true,
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "PNG"
+        },
+        "canonical": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 3.57,
+          "border_p95_delta": 4,
+          "corner_patch_spread": 0.25,
+          "background_compliant": true,
+          "subject_bbox": [
+            208,
+            320,
+            1336,
+            776
+          ],
+          "subject_width_ratio": 0.7344,
+          "subject_height_ratio": 0.4453,
+          "margins": [
+            0.1354,
+            0.3125,
+            0.1302,
+            0.2422
+          ],
+          "passenger_car_target": "review",
+          "clipping": "pass",
+          "problems": [
+            "subject framing is outside the ordinary passenger-car calibration band"
+          ]
+        },
+        "receipt": {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-actual.json",
+          "sha256": "2f2d5b282729bca589c541418d22ed4ce3eec90e2ed584caceb680cd359cf2dd"
+        },
+        "native_bytes_unchanged": true
+      }
+    },
+    "repairs-c/AI0168/r1b-self-QA-v2.json": {
+      "original_file_sha256": "68f512cdacff75d0a7ded6a10d4ec6926bb303e032cb6641b510228c2ba2018b",
+      "content": {
+        "schema": "AIST_NATIVE_REPAIR_SELF_FULL_QA_V1",
+        "key": "AI0168",
+        "item_id": "90963a87-3171-49e4-88d0-bdb8ca0c250f",
+        "decision": "ACCEPT_WITH_LIMITS",
+        "actual_master": {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/AI0168-r1b.png",
+          "sha256": "ba9655018821608de7239d5f9444d1b7becbff18b33f84b1db7e822f0acb2dc5",
+          "FULL": true,
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "PNG"
+        },
+        "sources": [
+          {
+            "order": 2,
+            "path": "repo/work/aist-images-20261203/qa-c/refs/AI0168/photo_01.jpg",
+            "sha256": "a347dcf0c67e9be08e05a9cd1052a2ebe71eebff709537c7dacd19e6dc2ab938",
+            "role": "factual_exact_AIST_miniature_geometry_and_livery",
+            "FULL": true,
+            "input_id": "photo_01",
+            "url": "https://ritmonexx.ru/images/cache/main/800x600/polupricep-toplivozapravshchik-tz-22-41250.jpg",
+            "source_page": "https://ritmonexx.ru/product/polupricep-toplivozapravshchik-tz-22-41250",
+            "dimensions": [
+              800,
+              600
+            ],
+            "receipt_pin": {
+              "path": "repo/work/aist-images-20261203/qa-c/source-receipts.json",
+              "sha256": "b2e4530d17bbd189e18ae1dbccf17419705a1c7175d05ee16d8f5889becaecb3",
+              "pointer": "/rows/97"
+            },
+            "factual_reference": true
+          },
+          {
+            "order": 3,
+            "path": "repo/work/aist-images-20261203/qa-c/refs/AI0168/photo_02.jpg",
+            "sha256": "ab6ff8b5997a76629aaa09061d034e6d2b77c0c389662e05a71f4cd7b79fc661",
+            "role": "factual_exact_AIST_miniature_opposite_side_geometry",
+            "FULL": true,
+            "input_id": "photo_02",
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/polupricep-toplivozapravshchik-tz-22-41250-2.jpg",
+            "source_page": "https://ritmonexx.ru/product/polupricep-toplivozapravshchik-tz-22-41250",
+            "dimensions": [
+              800,
+              600
+            ],
+            "receipt_pin": {
+              "path": "repo/work/aist-images-20261203/qa-c/source-receipts.json",
+              "sha256": "b2e4530d17bbd189e18ae1dbccf17419705a1c7175d05ee16d8f5889becaecb3",
+              "pointer": "/rows/98"
+            },
+            "factual_reference": true
+          },
+          {
+            "order": 4,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-01.webp",
+            "sha256": "56cb649125f00fd48386fe5f24fc2048d55c21be7afaf35f6dfe4488887f1b01",
+            "role": "factual_fullsize_TZ22_support_position_only",
+            "FULL": true,
+            "input_id": "walk-01",
+            "url": "https://new.scalemodels.ru/media/images/albums/1488/watermarked/legacy_g2_193008_193010_1788356346447227_100_0850-wm-original.webp",
+            "source_page": "https://new.scalemodels.ru/albums/1488-polupritsep-chmzap-5524p-toplivozapravshchika/",
+            "dimensions": [
+              1024,
+              768
+            ],
+            "receipt_pin": {
+              "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-receipts-first12.json",
+              "sha256": "48e358cb28065c704d0ed661539249856a2020729467092295cfc26f373c6b97",
+              "pointer": "/rows/0"
+            },
+            "factual_reference": true
+          },
+          {
+            "order": 5,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-03.webp",
+            "sha256": "640fee7fae62ab8f55d04c665f782beea58c91295a6efd366260974e4f013c52",
+            "role": "factual_TZ22_support_leg_closeup_only",
+            "FULL": true,
+            "input_id": "walk-03",
+            "url": "https://new.scalemodels.ru/media/images/albums/1488/watermarked/legacy_g2_193008_193017_1788356352207974_100_0829-wm-original.webp",
+            "source_page": "https://new.scalemodels.ru/albums/1488-polupritsep-chmzap-5524p-toplivozapravshchika/",
+            "dimensions": [
+              1024,
+              768
+            ],
+            "receipt_pin": {
+              "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-receipts-first12.json",
+              "sha256": "48e358cb28065c704d0ed661539249856a2020729467092295cfc26f373c6b97",
+              "pointer": "/rows/2"
+            },
+            "factual_reference": true
+          }
+        ],
+        "edit_target": {
+          "order": 1,
+          "path": "repo/work/aist-images-20261203/archive/webp/AI0168.webp",
+          "sha256": "7f4ea3e9eaf7bd0e8ca4c585509aa101f5a079c88634856388baec421991ffe4",
+          "role": "edit_target",
+          "FULL": true
+        },
+        "positive_features": [
+          "Нос самостоятельного ТЗ-22 больше не висит: две штатные цилиндрические гидроопоры опущены на плоскость впереди задней тележки, обе имеют контактные тени, горизонтальный дублирующий сложенный узел отсутствует. Тип цилиндра/нижнего штока и шланг согласованы с фактическим крупным планом walk03; место/парность опор согласованы с общим walk01.",
+          "Сохранены длинная зелёная цистерна с округлым носом, верхняя центральная горловина, схема левых отсеков/ручек, ОГНЕОПАСНО, две задние оси с чёрными колёсами. Правая лестница не перенесена на видимый левый борт; точное исполнение миниатюры контролируют photo01/02.",
+          "Фактический native PNG 1536x1024 непрозрачен; полный низкий силуэт ориентирован носом влево, clipping pass и фон compliant. Ширина0.7344/высота0.4453 — естественная длинная цистерна, без деформации под легковую advisory band."
+        ],
+        "limits": [
+          "Точная форма/диаметр нижней пятки, крепёж и разводка гидролиний на full-size фото частично скрыты камнями; изображение передаёт их консервативно, не сертифицирует точную микрогеометрию.",
+          "Full-size ТЗ-22/ЧМЗАП-5524П использован только для конструкции/разложенного положения гидроопор. Его ржавчина, дополнительные верхние перила и другая окраска не перенесены в исполнение миниатюры АИСТ.",
+          "Предварительный термин колёсная опора в исходной HOLD QA и resolution.json не подтверждён: новые фактические фотографии устанавливают гидроцилиндрическую опору, не выдуманные ролики. Исходная immutable HOLD QA не переписана.",
+          "Это self-QA нового фактически полученного built-in вывода; ROOT должен отдельно FULL принять перед публикацией. Внешние оригинальные PNG/исторический dispatch архивного master не сертифицированы."
+        ],
+        "blockers": [],
+        "canonical": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 3.57,
+          "border_p95_delta": 4,
+          "corner_patch_spread": 0.25,
+          "background_compliant": true,
+          "subject_bbox": [
+            208,
+            320,
+            1336,
+            776
+          ],
+          "subject_width_ratio": 0.7344,
+          "subject_height_ratio": 0.4453,
+          "margins": [
+            0.1354,
+            0.3125,
+            0.1302,
+            0.2422
+          ],
+          "passenger_car_target": "review",
+          "clipping": "pass",
+          "problems": [
+            "subject framing is outside the ordinary passenger-car calibration band"
+          ]
+        },
+        "generation_receipt": {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-actual.json",
+          "sha256": "2f2d5b282729bca589c541418d22ed4ce3eec90e2ed584caceb680cd359cf2dd"
+        },
+        "actual_tool_invocations": 2,
+        "actual_argument_validation_failures": 1,
+        "successful_image_outputs": 1,
+        "at_utc": "2026-12-03T20:15:57.692897+00:00",
+        "external_pixel_processing": false,
+        "adapter_note": {
+          "metadata_only_version": 2,
+          "supersedes_for_schema_metadata": {
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-self-QA.json",
+            "sha256": "a23bc8ae1536554194cb0e461b6b070782f61a5b42b6f01c39ab36e3a2e0931b"
+          },
+          "facts_limits_native_bytes_unchanged": true,
+          "added_fields": "Actual input_id,url,source_page,dimensions and receipt pins from existing fetched-byte receipts; no new viewing or historical dispatch attestation."
+        }
+      }
+    },
+    "repairs-c/AI0168/root-direct-FULL-acceptance.json": {
+      "original_file_sha256": "9c6a203f5a4df95b8ffaceb83e9c6546b52f621802ecaa906d8fb26f0abb4720",
+      "content": {
+        "schema": "AIST_REPORTED_ROOT_DIRECT_FULL_ACCEPTANCE_V1",
+        "key": "AI0168",
+        "item_id": "90963a87-3171-49e4-88d0-bdb8ca0c250f",
+        "decision": "ACCEPT_WITH_LIMITS",
+        "actual_master": {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/AI0168-r1b.png",
+          "sha256": "ba9655018821608de7239d5f9444d1b7becbff18b33f84b1db7e822f0acb2dc5",
+          "FULL": true,
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "PNG"
+        },
+        "ROOT_direct_FULL": true,
+        "recorded_at_utc": "2026-12-03T20:21:36.735540+00:00",
+        "timestamp_semantics": "Acceptance record time; ROOT completed the stated FULL views before reporting approval in this task, exact per-image wall time was not supplied.",
+        "evidence_origin": "Explicit parent /root message in current task; recorded by generating agent, not a second independent review by this agent.",
+        "reported_viewed_inputs": [
+          {
+            "path": "repo/work/aist-images-20261203/qa-c/refs/AI0168/photo_01.jpg",
+            "sha256": "a347dcf0c67e9be08e05a9cd1052a2ebe71eebff709537c7dacd19e6dc2ab938",
+            "FULL": true
+          },
+          {
+            "path": "repo/work/aist-images-20261203/qa-c/refs/AI0168/photo_02.jpg",
+            "sha256": "ab6ff8b5997a76629aaa09061d034e6d2b77c0c389662e05a71f4cd7b79fc661",
+            "FULL": true
+          },
+          {
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-01.webp",
+            "sha256": "56cb649125f00fd48386fe5f24fc2048d55c21be7afaf35f6dfe4488887f1b01",
+            "FULL": true
+          },
+          {
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-03.webp",
+            "sha256": "640fee7fae62ab8f55d04c665f782beea58c91295a6efd366260974e4f013c52",
+            "FULL": true
+          }
+        ],
+        "reported_ROOT_positive_facts": [
+          "Correct cylindrical support type, position and ground contact.",
+          "Exact miniature tanker geometry and livery coherent; native output and miniature01/02 plus walk01/03 personally FULL viewed by ROOT."
+        ],
+        "reported_ROOT_limits": [
+          "Exact foot form and fasteners remain unconfirmed."
+        ],
+        "publication_scope": "ROOT alone dispatches/publishes; native adoption authorized by ROOT after its direct view."
+      }
+    },
+    "repairs-a/AI0060/exact-104196-source-receipts.json": {
+      "original_file_sha256": "6124ce8a52e345d04959ca8fffd88286edfedab48781208b95ffb1f722d6d7bc",
+      "content": {
+        "photos": [
+          {
+            "input_id": "exact_104196_01",
+            "url": "https://ritmonexx.ru/images/cache/main/800x600/zil-133gya-655275.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "role": "exact_photographic_vehicle_reference_AIST_104196",
+            "FULL": false,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-01.jpg",
+            "sha256": "e16f86236259b0b99f651037da306bd228dc6463c65c29ffa6ca7aee7eab7a17",
+            "dimensions": [
+              800,
+              600
+            ],
+            "http_status": 200,
+            "mime": "image/jpeg",
+            "bytes": 31416
+          },
+          {
+            "input_id": "exact_104196_02",
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-2.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "role": "exact_photographic_vehicle_reference_AIST_104196",
+            "FULL": false,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-02.jpg",
+            "sha256": "ee953a9aca424d1ee5108efe6b488ea187ff91163dff4e6365e9d0edc8124fc8",
+            "dimensions": [
+              800,
+              600
+            ],
+            "http_status": 200,
+            "mime": "image/jpeg",
+            "bytes": 32598
+          },
+          {
+            "input_id": "exact_104196_03",
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-3.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "role": "exact_photographic_vehicle_reference_AIST_104196",
+            "FULL": false,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-03.jpg",
+            "sha256": "6f6e57db8cfadda032b1ca18da3097d1d17e29da92a1ae151b4a201795b86f74",
+            "dimensions": [
+              800,
+              600
+            ],
+            "http_status": 200,
+            "mime": "image/jpeg",
+            "bytes": 31819
+          },
+          {
+            "input_id": "exact_104196_04",
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-4.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "role": "exact_photographic_vehicle_reference_AIST_104196",
+            "FULL": false,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-04.jpg",
+            "sha256": "5a80479d140b69917cc052450162bb173f53bd8862714098215ba86dec8f1ff5",
+            "dimensions": [
+              800,
+              600
+            ],
+            "http_status": 200,
+            "mime": "image/jpeg",
+            "bytes": 32848
+          }
+        ],
+        "product_page_sha256": "9448007480f891f7b28a5ff10024bfe4949f3c7bba736819c16baac5cd70b1a0",
+        "anonymous_GET": true,
+        "tls_verification": true
+      }
+    },
+    "repairs-a/AI0060/repair-results-r2.json": {
+      "original_file_sha256": "11831d417e8188d513cba5511899415a1f286492620ae2f770943ddfe7ac5155",
+      "content": {
+        "schema": "AIST_AI0060_COMPOSITION_REPAIR_R2_V1",
+        "key": "AI0060",
+        "status": "READY_FOR_ROOT_DIRECT_FULL",
+        "publication_authorized_by_this_report": false,
+        "actual_generation_calls_this_stage": 1,
+        "asset_cumulative_actual_generation_calls": 2,
+        "original_HOLD_QA": {
+          "path": "repo/work/aist-images-20261203/qa-a/reviews/AI0060.json",
+          "sha256": "c38df7b0a35e5e71e0333c333a45913e33a228ebdc77b5c52c194565b7776e2b"
+        },
+        "original_QA55_aggregate": {
+          "path": "repo/work/aist-images-20261203/qa-a/independent-QA.json",
+          "sha256": "2826dcacb54526294f8a27ff9633376f77ea8e38fe328ac949e5d4c61dc4dc5d"
+        },
+        "r1_report": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/repair-results.json",
+          "sha256": "df8a660de15037406eaf07f4ccd073115482c7c43af580aa5ba4551fec715b43"
+        },
+        "r1_retained_unmodified": true,
+        "r2_generation_receipt": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r2-generation-receipt.json",
+          "sha256": "6eaf65ec6bd6ac5a22c05ccc8d782a86885a6ee8439cf8fcb09029dff13de33a"
+        },
+        "r2_self_QA": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r2-self-QA.json",
+          "sha256": "aa8ac8c091202063fb4ffa43f34f7d93d98fe10889feb37fa7c3e48e0f609dfe"
+        },
+        "r2_canonical": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 3.38,
+          "border_p95_delta": 4,
+          "corner_patch_spread": 0.54,
+          "background_compliant": true,
+          "subject_bbox": [
+            216,
+            320,
+            1328,
+            736
+          ],
+          "subject_width_ratio": 0.724,
+          "subject_height_ratio": 0.4062,
+          "margins": [
+            0.1406,
+            0.3125,
+            0.1354,
+            0.2812
+          ],
+          "passenger_car_target": "review",
+          "clipping": "pass",
+          "problems": [
+            "subject framing is outside the ordinary passenger-car calibration band"
+          ]
+        },
+        "all_input_roles_explicit": true,
+        "Git_writes": 0,
+        "production_writes": 0,
+        "external_pixel_changes": 0,
+        "limits": [
+          "Новый фактический источник — АИСТ104196 в хаки, он отличается от исходно выбранного короткокапотного выпуска100275.гз. Factory article карточки не подтверждается этим выбором.",
+          "Ширина силуэта72,40% входит в рекомендованный диапазон65–73%, но не ровно69%; высота40,62% естественна для длинного грузовика. Целый силуэт/зеркала/бампер в кадре; legkovoy height advisory не достигался деформацией.",
+          "Мелкие шарниры/крепёж бортов, решётка и эмблема, рисунок шин, точная разводка подкузовных труб/выпуска иллюстративны; скрытая механика не сертифицирована.",
+          "Это self FULL QA генерировавшего агента, не независимая финальная приёмка. Перед публикацией требуется ROOT direct FULL по R2 и четырём фактическим фото.",
+          "Не сертифицируются внешние исходные PNG, исторические dispatch и ArchivePro/авторские обзоры."
+        ]
+      }
+    },
+    "repairs-a/AI0060/r2-self-QA.json": {
+      "original_file_sha256": "aa8ac8c091202063fb4ffa43f34f7d93d98fe10889feb37fa7c3e48e0f609dfe",
+      "content": {
+        "schema": "AIST_NATIVE_REPAIR_SELF_FULL_QA_V1",
+        "key": "AI0060",
+        "item_id": "d352f601-177b-46a8-ac5e-a42707e2f9c0",
+        "decision": "ACCEPT_WITH_LIMITS",
+        "actual_master": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/AI0060-r2-native.png",
+          "sha256": "493a5be3dc018cd11a10e4ff2531aaf5505464863fae18dafb40299d08e40d00",
+          "FULL": true,
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ]
+        },
+        "sources": [
+          {
+            "input_id": "exact_104196_01",
+            "url": "https://ritmonexx.ru/images/cache/main/800x600/zil-133gya-655275.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "role": "exact_photographic_vehicle_reference_AIST_104196",
+            "FULL": true,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-01.jpg",
+            "sha256": "e16f86236259b0b99f651037da306bd228dc6463c65c29ffa6ca7aee7eab7a17",
+            "dimensions": [
+              800,
+              600
+            ],
+            "http_status": 200,
+            "mime": "image/jpeg",
+            "bytes": 31416
+          },
+          {
+            "input_id": "exact_104196_02",
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-2.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "role": "exact_photographic_vehicle_reference_AIST_104196",
+            "FULL": true,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-02.jpg",
+            "sha256": "ee953a9aca424d1ee5108efe6b488ea187ff91163dff4e6365e9d0edc8124fc8",
+            "dimensions": [
+              800,
+              600
+            ],
+            "http_status": 200,
+            "mime": "image/jpeg",
+            "bytes": 32598
+          },
+          {
+            "input_id": "exact_104196_03",
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-3.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "role": "exact_photographic_vehicle_reference_AIST_104196",
+            "FULL": true,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-03.jpg",
+            "sha256": "6f6e57db8cfadda032b1ca18da3097d1d17e29da92a1ae151b4a201795b86f74",
+            "dimensions": [
+              800,
+              600
+            ],
+            "http_status": 200,
+            "mime": "image/jpeg",
+            "bytes": 31819
+          },
+          {
+            "input_id": "exact_104196_04",
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-4.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "role": "exact_photographic_vehicle_reference_AIST_104196",
+            "FULL": true,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-04.jpg",
+            "sha256": "5a80479d140b69917cc052450162bb173f53bd8862714098215ba86dec8f1ff5",
+            "dimensions": [
+              800,
+              600
+            ],
+            "http_status": 200,
+            "mime": "image/jpeg",
+            "bytes": 32848
+          }
+        ],
+        "positive_features": [
+          "Длинный округлый капот дизельного ГЯ и новая облицовка с четырьмя широкими чёрными горизонтальными проёмами сохранены; круглые основные фары ниже указателей поворота соответствуют фактическому104196.",
+          "Три оси с задним тандемом, длинная трёхсекционная четырёхдосочная бортовая платформа, два базовых дворника и три крышевых огня сохраняют подтверждённое бортовое шасси.",
+          "Левый бак под передней частью платформы сохранён; правосторонняя запаска не перенесена на видимый левый борт; окраска кабины/кузова хаки.",
+          "Фрейминг исправлен с84,90% на72,40% ширины, поля слева14,06% и справа13,54%, весь силуэт целый и горизонтально центрирован без растяжения."
+        ],
+        "limits": [
+          "Новый фактический источник — АИСТ104196 в хаки, он отличается от исходно выбранного короткокапотного выпуска100275.гз. Factory article карточки не подтверждается этим выбором.",
+          "Ширина силуэта72,40% входит в рекомендованный диапазон65–73%, но не ровно69%; высота40,62% естественна для длинного грузовика. Целый силуэт/зеркала/бампер в кадре; legkovoy height advisory не достигался деформацией.",
+          "Мелкие шарниры/крепёж бортов, решётка и эмблема, рисунок шин, точная разводка подкузовных труб/выпуска иллюстративны; скрытая механика не сертифицирована.",
+          "Это self FULL QA генерировавшего агента, не независимая финальная приёмка. Перед публикацией требуется ROOT direct FULL по R2 и четырём фактическим фото.",
+          "Не сертифицируются внешние исходные PNG, исторические dispatch и ArchivePro/авторские обзоры."
+        ],
+        "blockers": [],
+        "generating_agent_self_QA": true,
+        "ROOT_direct_FULL": false,
+        "canonical": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r2-canonical.json",
+          "sha256": "e6c8aeb65c502a4f7e2b89bd07ade71942b99d72d1c021c3906a5555d171e9c8"
+        },
+        "original_HOLD_QA": {
+          "path": "repo/work/aist-images-20261203/qa-a/reviews/AI0060.json",
+          "sha256": "c38df7b0a35e5e71e0333c333a45913e33a228ebdc77b5c52c194565b7776e2b"
+        },
+        "r1_prior_self_QA": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r1-self-QA.json",
+          "sha256": "e1a68250c26aa6ee16f0e19ad851d4f0d740f1c5fd8c4829c28eada21b25d927"
+        }
+      }
+    },
+    "repairs-a/AI0060/r1-self-QA.json": {
+      "original_file_sha256": "e1a68250c26aa6ee16f0e19ad851d4f0d740f1c5fd8c4829c28eada21b25d927",
+      "content": {
+        "schema": "AIST_NATIVE_REPAIR_SELF_FULL_QA_V1",
+        "key": "AI0060",
+        "item_id": "d352f601-177b-46a8-ac5e-a42707e2f9c0",
+        "decision": "ACCEPT_WITH_LIMITS",
+        "actual_master": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/AI0060-r1-native.png",
+          "sha256": "622adec158ebb4d36f879ac80899b94cabf026eb1daeb0466436a2bc20e6ba80",
+          "FULL": true,
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ]
+        },
+        "sources": [
+          {
+            "input_id": "exact_104196_01",
+            "url": "https://ritmonexx.ru/images/cache/main/800x600/zil-133gya-655275.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "role": "exact_photographic_vehicle_reference_AIST_104196",
+            "FULL": true,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-01.jpg",
+            "sha256": "e16f86236259b0b99f651037da306bd228dc6463c65c29ffa6ca7aee7eab7a17",
+            "dimensions": [
+              800,
+              600
+            ],
+            "http_status": 200,
+            "mime": "image/jpeg",
+            "bytes": 31416
+          },
+          {
+            "input_id": "exact_104196_02",
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-2.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "role": "exact_photographic_vehicle_reference_AIST_104196",
+            "FULL": true,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-02.jpg",
+            "sha256": "ee953a9aca424d1ee5108efe6b488ea187ff91163dff4e6365e9d0edc8124fc8",
+            "dimensions": [
+              800,
+              600
+            ],
+            "http_status": 200,
+            "mime": "image/jpeg",
+            "bytes": 32598
+          },
+          {
+            "input_id": "exact_104196_03",
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-3.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "role": "exact_photographic_vehicle_reference_AIST_104196",
+            "FULL": true,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-03.jpg",
+            "sha256": "6f6e57db8cfadda032b1ca18da3097d1d17e29da92a1ae151b4a201795b86f74",
+            "dimensions": [
+              800,
+              600
+            ],
+            "http_status": 200,
+            "mime": "image/jpeg",
+            "bytes": 31819
+          },
+          {
+            "input_id": "exact_104196_04",
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-4.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "role": "exact_photographic_vehicle_reference_AIST_104196",
+            "FULL": true,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-04.jpg",
+            "sha256": "5a80479d140b69917cc052450162bb173f53bd8862714098215ba86dec8f1ff5",
+            "dimensions": [
+              800,
+              600
+            ],
+            "http_status": 200,
+            "mime": "image/jpeg",
+            "bytes": 32848
+          }
+        ],
+        "positive_features": [
+          "Длинный округлый капот дизельного ГЯ и новая облицовка с четырьмя широкими чёрными горизонтальными проёмами заменили неверный короткий капот/белый передок; круглые основные фары ниже указателей поворота совпадают с фактическим104196.",
+          "Три оси с задним тандемом, длинная трёхсекционная четырёхдосочная бортовая платформа, два базовых дворника и три крышевых огня воспроизводят подтверждённое бортовое шасси.",
+          "Левый бак под передней частью платформы сохранён; правосторонняя запаска не перенесена на видимый левый борт; окраска кабины/кузова взята из новых хаки фотографий."
+        ],
+        "limits": [
+          "Новый фактический источник — АИСТ104196 в хаки, он отличается от исходно выбранного короткокапотного выпуска100275.гз. Factory article карточки не подтверждается этим выбором.",
+          "Ширина силуэта84,90%, выше69% advisory: целый силуэт/зеркала/бампер в кадре, естественные пропорции сохранены; фрейминг требует личного решения ROOT. Высота47,66% естественна для длинного бортового грузовика.",
+          "Мелкие шарниры/крепёж бортов, решётка и эмблема, рисунок шин, точная разводка подкузовных труб/выпуска иллюстративны; скрытая механика не сертифицирована.",
+          "Это self FULL QA генерировавшего агента, не независимая финальная приёмка. Перед публикацией требуется ROOT direct FULL по результату и четырём фактическим фото.",
+          "Не сертифицируются внешние исходные PNG, исторические dispatch и ArchivePro/авторские обзоры."
+        ],
+        "blockers": [],
+        "generating_agent_self_QA": true,
+        "ROOT_direct_FULL": false,
+        "canonical": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r1-canonical.json",
+          "sha256": "d7dad08b6bb5f4fe1004740d4cb7747e8916873a4a9b828b550e046b57e61993"
+        },
+        "original_HOLD_QA": {
+          "path": "repo/work/aist-images-20261203/qa-a/reviews/AI0060.json",
+          "sha256": "c38df7b0a35e5e71e0333c333a45913e33a228ebdc77b5c52c194565b7776e2b"
+        }
+      }
+    },
+    "repairs-a/AI0060/r1-canonical.json": {
+      "original_file_sha256": "d7dad08b6bb5f4fe1004740d4cb7747e8916873a4a9b828b550e046b57e61993",
+      "content": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.73,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.41,
+        "background_compliant": true,
+        "subject_bbox": [
+          128,
+          288,
+          1432,
+          776
+        ],
+        "subject_width_ratio": 0.849,
+        "subject_height_ratio": 0.4766,
+        "margins": [
+          0.0833,
+          0.2812,
+          0.0677,
+          0.2422
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    "repairs-a/AI0060/r2-canonical.json": {
+      "original_file_sha256": "e6c8aeb65c502a4f7e2b89bd07ade71942b99d72d1c021c3906a5555d171e9c8",
+      "content": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.38,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.54,
+        "background_compliant": true,
+        "subject_bbox": [
+          216,
+          320,
+          1328,
+          736
+        ],
+        "subject_width_ratio": 0.724,
+        "subject_height_ratio": 0.4062,
+        "margins": [
+          0.1406,
+          0.3125,
+          0.1354,
+          0.2812
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      }
+    },
+    "repairs-a/AI0060/r2-generation-receipt.json": {
+      "original_file_sha256": "6eaf65ec6bd6ac5a22c05ccc8d782a86885a6ee8439cf8fcb09029dff13de33a",
+      "content": {
+        "schema": "AIST_NATIVE_GENERATION_RECEIPT_V1",
+        "key": "AI0060",
+        "item_id": "d352f601-177b-46a8-ac5e-a42707e2f9c0",
+        "attempt": 2,
+        "actual_call_count": 1,
+        "current_asset_cumulative_call_count": 2,
+        "tool": "built_in_image_gen",
+        "native_output_path": "repo/work/aist-images-20261203/repairs-a/AI0060/AI0060-r2-native.png",
+        "native_output_sha256": "493a5be3dc018cd11a10e4ff2531aaf5505464863fae18dafb40299d08e40d00",
+        "native_original_path": "native-tool-output/01a23893-8279-7a71-83a3-1daac5131062/exec-9f2eff9d-4db7-43cb-bd0f-c7e4bb462dfc.png",
+        "native_original_sha256": "493a5be3dc018cd11a10e4ff2531aaf5505464863fae18dafb40299d08e40d00",
+        "native_copy_byte_identical": true,
+        "argsfile": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r2-args.json",
+          "sha256": "15fd61686f2e137198f061f24be7c999a6ca868a5761ee81bee34d0a64e38ac5"
+        },
+        "precall": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r2-precall.json",
+          "sha256": "2136ff2ba80b59780e78ecc8fde25c3d021725d260d9a9ba35200587bc50710d"
+        },
+        "ordered_inputs": [
+          {
+            "order": 1,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/AI0060-r1-native.png",
+            "sha256": "622adec158ebb4d36f879ac80899b94cabf026eb1daeb0466436a2bc20e6ba80",
+            "FULL": true,
+            "role": "r1_factual_vehicle_edit_target_composition_only"
+          },
+          {
+            "order": 2,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-01.jpg",
+            "sha256": "e16f86236259b0b99f651037da306bd228dc6463c65c29ffa6ca7aee7eab7a17",
+            "FULL": true,
+            "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+            "input_id": "exact_104196_01",
+            "url": "https://ritmonexx.ru/images/cache/main/800x600/zil-133gya-655275.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "dimensions": [
+              800,
+              600
+            ]
+          },
+          {
+            "order": 3,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-02.jpg",
+            "sha256": "ee953a9aca424d1ee5108efe6b488ea187ff91163dff4e6365e9d0edc8124fc8",
+            "FULL": true,
+            "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+            "input_id": "exact_104196_02",
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-2.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "dimensions": [
+              800,
+              600
+            ]
+          },
+          {
+            "order": 4,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-03.jpg",
+            "sha256": "6f6e57db8cfadda032b1ca18da3097d1d17e29da92a1ae151b4a201795b86f74",
+            "FULL": true,
+            "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+            "input_id": "exact_104196_03",
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-3.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "dimensions": [
+              800,
+              600
+            ]
+          },
+          {
+            "order": 5,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-04.jpg",
+            "sha256": "5a80479d140b69917cc052450162bb173f53bd8862714098215ba86dec8f1ff5",
+            "FULL": true,
+            "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+            "input_id": "exact_104196_04",
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-4.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "dimensions": [
+              800,
+              600
+            ]
+          }
+        ],
+        "actual_tool_return_metadata": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r2-tool-return-metadata.json",
+          "sha256": "919f2acc020a96fa36a09fe5acde5b407d482196a7e689edb0c89ee7b8d3e0bd"
+        },
+        "native_dimensions": [
+          1536,
+          1024
+        ],
+        "native_format": "PNG",
+        "native_mode": "RGB",
+        "external_pixel_edits_resizes_mirrors": false,
+        "self_QA": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r2-self-QA.json",
+          "sha256": "aa8ac8c091202063fb4ffa43f34f7d93d98fe10889feb37fa7c3e48e0f609dfe"
+        },
+        "canonical": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r2-canonical.json",
+          "sha256": "e6c8aeb65c502a4f7e2b89bd07ade71942b99d72d1c021c3906a5555d171e9c8"
+        },
+        "prior_generation_receipt": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r1-generation-receipt.json",
+          "sha256": "1a5f748ffd650414515a3424a923ecbe4d6597963ad710d443ea6db2910a1655"
+        }
+      }
+    },
+    "repairs-a/AI0060/r1-generation-receipt.json": {
+      "original_file_sha256": "1a5f748ffd650414515a3424a923ecbe4d6597963ad710d443ea6db2910a1655",
+      "content": {
+        "schema": "AIST_NATIVE_GENERATION_RECEIPT_V1",
+        "key": "AI0060",
+        "item_id": "d352f601-177b-46a8-ac5e-a42707e2f9c0",
+        "attempt": 1,
+        "actual_call_count": 1,
+        "tool": "built_in_image_gen",
+        "native_output_path": "repo/work/aist-images-20261203/repairs-a/AI0060/AI0060-r1-native.png",
+        "native_output_sha256": "622adec158ebb4d36f879ac80899b94cabf026eb1daeb0466436a2bc20e6ba80",
+        "native_original_path": "native-tool-output/01a23893-8279-7a71-83a3-1daac5131062/exec-ce629db5-395d-4c37-b7b7-149baa8b4a74.png",
+        "native_original_sha256": "622adec158ebb4d36f879ac80899b94cabf026eb1daeb0466436a2bc20e6ba80",
+        "native_copy_byte_identical": true,
+        "argsfile": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r1-args.json",
+          "sha256": "85bacdd5ea87103892efb87ef5b2272771bc07e4d13c6fbf42e9a814bdcddb51"
+        },
+        "precall": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r1-precall.json",
+          "sha256": "d1e87b711eca966feff51e6669638adb6b6a341b356c71be292c83897f58768f"
+        },
+        "ordered_inputs": [
+          {
+            "order": 1,
+            "path": "repo/work/aist-images-20261203/archive/webp/AI0060.webp",
+            "sha256": "3c10f5464ce949f3a53d4203ecc1aae1c5b222d11c7aa5ad327a2bf51b0b9456",
+            "FULL": true,
+            "role": "rejected_edit_target_style_and_composition_only_not_geometry"
+          },
+          {
+            "order": 2,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-01.jpg",
+            "sha256": "e16f86236259b0b99f651037da306bd228dc6463c65c29ffa6ca7aee7eab7a17",
+            "FULL": true,
+            "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+            "input_id": "exact_104196_01",
+            "url": "https://ritmonexx.ru/images/cache/main/800x600/zil-133gya-655275.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "dimensions": [
+              800,
+              600
+            ]
+          },
+          {
+            "order": 3,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-02.jpg",
+            "sha256": "ee953a9aca424d1ee5108efe6b488ea187ff91163dff4e6365e9d0edc8124fc8",
+            "FULL": true,
+            "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+            "input_id": "exact_104196_02",
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-2.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "dimensions": [
+              800,
+              600
+            ]
+          },
+          {
+            "order": 4,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-03.jpg",
+            "sha256": "6f6e57db8cfadda032b1ca18da3097d1d17e29da92a1ae151b4a201795b86f74",
+            "FULL": true,
+            "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+            "input_id": "exact_104196_03",
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-3.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "dimensions": [
+              800,
+              600
+            ]
+          },
+          {
+            "order": 5,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-04.jpg",
+            "sha256": "5a80479d140b69917cc052450162bb173f53bd8862714098215ba86dec8f1ff5",
+            "FULL": true,
+            "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+            "input_id": "exact_104196_04",
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-4.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "dimensions": [
+              800,
+              600
+            ]
+          }
+        ],
+        "actual_tool_return_metadata": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r1-tool-return-metadata.json",
+          "sha256": "f11e3653096dff1798695bb9a5f11e41ee938459005cb3fe3e8d3bd9eab2ebe7"
+        },
+        "native_dimensions": [
+          1536,
+          1024
+        ],
+        "native_format": "PNG",
+        "native_mode": "RGB",
+        "external_pixel_edits_resizes_mirrors": false,
+        "self_QA": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r1-self-QA.json",
+          "sha256": "e1a68250c26aa6ee16f0e19ad851d4f0d740f1c5fd8c4829c28eada21b25d927"
+        },
+        "canonical": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r1-canonical.json",
+          "sha256": "d7dad08b6bb5f4fe1004740d4cb7747e8916873a4a9b828b550e046b57e61993"
+        }
+      }
+    },
+    "repairs-a/AI0060/r1-tool-return-metadata.json": {
+      "original_file_sha256": "f11e3653096dff1798695bb9a5f11e41ee938459005cb3fe3e8d3bd9eab2ebe7",
+      "content": {
+        "tool": "built_in_image_gen",
+        "actual_return_keys": [
+          "image_url",
+          "output_hint"
+        ],
+        "returned_image_uri_scheme": "data:image/png;base64",
+        "output_hint": "Generated images are saved to native-tool-output/01a23893-8279-7a71-83a3-1daac5131062 as native-tool-output/01a23893-8279-7a71-83a3-1daac5131062/exec-ce629db5-395d-4c37-b7b7-149baa8b4a74.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+      }
+    },
+    "repairs-a/AI0060/r1-precall.json": {
+      "original_file_sha256": "d1e87b711eca966feff51e6669638adb6b6a341b356c71be292c83897f58768f",
+      "content": {
+        "schema": "AIST_NATIVE_REPAIR_PRECALL_V1",
+        "key": "AI0060",
+        "item_id": "d352f601-177b-46a8-ac5e-a42707e2f9c0",
+        "at_utc": "2026-12-03T20:11:48.612288+00:00",
+        "authorization": "User authorized immediate factual corrections; ROOT directed one native edit after exact photograph confirmation",
+        "tool": "built_in_image_gen",
+        "attempt": 1,
+        "argsfile": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r1-args.json",
+          "sha256": "85bacdd5ea87103892efb87ef5b2272771bc07e4d13c6fbf42e9a814bdcddb51"
+        },
+        "ordered_inputs": [
+          {
+            "order": 1,
+            "path": "repo/work/aist-images-20261203/archive/webp/AI0060.webp",
+            "sha256": "3c10f5464ce949f3a53d4203ecc1aae1c5b222d11c7aa5ad327a2bf51b0b9456",
+            "FULL": true,
+            "role": "rejected_edit_target_style_and_composition_only_not_geometry"
+          },
+          {
+            "order": 2,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-01.jpg",
+            "sha256": "e16f86236259b0b99f651037da306bd228dc6463c65c29ffa6ca7aee7eab7a17",
+            "FULL": true,
+            "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+            "input_id": "exact_104196_01",
+            "url": "https://ritmonexx.ru/images/cache/main/800x600/zil-133gya-655275.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "dimensions": [
+              800,
+              600
+            ]
+          },
+          {
+            "order": 3,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-02.jpg",
+            "sha256": "ee953a9aca424d1ee5108efe6b488ea187ff91163dff4e6365e9d0edc8124fc8",
+            "FULL": true,
+            "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+            "input_id": "exact_104196_02",
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-2.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "dimensions": [
+              800,
+              600
+            ]
+          },
+          {
+            "order": 4,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-03.jpg",
+            "sha256": "6f6e57db8cfadda032b1ca18da3097d1d17e29da92a1ae151b4a201795b86f74",
+            "FULL": true,
+            "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+            "input_id": "exact_104196_03",
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-3.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "dimensions": [
+              800,
+              600
+            ]
+          },
+          {
+            "order": 5,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-04.jpg",
+            "sha256": "5a80479d140b69917cc052450162bb173f53bd8862714098215ba86dec8f1ff5",
+            "FULL": true,
+            "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+            "input_id": "exact_104196_04",
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-4.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "dimensions": [
+              800,
+              600
+            ]
+          }
+        ],
+        "rejected_original_QA": {
+          "path": "repo/work/aist-images-20261203/qa-a/reviews/AI0060.json",
+          "sha256": "c38df7b0a35e5e71e0333c333a45913e33a228ebdc77b5c52c194565b7776e2b"
+        },
+        "confirmed_geometry": [
+          "long diesel bonnet and new horizontal-opening front grille",
+          "three axles with rear tandem, long empty three-section wooden flatbed",
+          "khaki paint; left fuel tank and opposite spare wheel"
+        ],
+        "excluded_research_inputs": [
+          "all short-bonnet photographs from retailer product22618",
+          "damaged DEF104196-11 photographs and packaging",
+          "firefighting body from AI0031"
+        ],
+        "external_historical_PNG_and_dispatch_identity_certified": false
+      }
+    },
+    "repairs-a/AI0060/r1-args.json": {
+      "original_file_sha256": "85bacdd5ea87103892efb87ef5b2272771bc07e4d13c6fbf42e9a814bdcddb51",
+      "content": {
+        "prompt": "Use case: precise-object-edit. Asset type: catalogue prototype vehicle illustration, not a toy product photograph. Correct AI0060 to the actual long-bonnet ZIL-133GYa flatbed truck shown in reference photographs 2–5. Image 1 is the rejected prior illustration: use ONLY its clean detailed realistic catalogue illustration style, warm background, and nose-left front-three-quarter composition, NOT its short bonnet or white ZIL-130 fascia. Images 2–5 are actual photographs of the intact AIST104196 ZIL-133GYa from both front and rear sides: they alone control the vehicle geometry, equipment, proportions, and khaki paint. Rebuild the cab nose to the visibly longer rounded diesel bonnet, with the tall rounded body-coloured front grille and four broad dark horizontal openings; two round headlights are low at the outer grille sides with smaller amber indicator lamps above. Keep the two windscreen wipers at the windscreen base, the wide rounded windscreen, projecting side mirrors on thin angled supports, and three small amber roof marker lights. Show the real three-axle 6x4 truck with one front axle, close rear tandem, black wheel discs and tyres, long open khaki wooden flatbed with three separately hinged side sections and four horizontal boards, rear mudflaps, the left-side fuel tank, and the spare wheel on the opposite right side as shown. Preserve left/right asymmetry; do not mirror the vehicle. Use the actual all-khaki cab and bed from photographs rather than the rejected illustration's blue/green/white palette. The platform is empty. The whole realistic vehicle including mirrors, bumper and rear body must fit, naturally proportioned, no flattening or stretching to meet a passenger-car height. Opaque landscape 1536 by 1024 pixels. Uniform warm cream #F3EAD8 background to the edges, subtle grounded soft shadow only, crisp realistic detailed catalogue illustration, nose points left, slightly elevated front three-quarter view showing left driver side. Overall silhouette about 69% canvas width, advisory, use remaining negative space. No pedestal, no packaging, no watermark, no detached parts, no firefighting equipment, no invented lamps, no decorative labels, no white grille and no short petrol bonnet. Retain the prototype character rather than miniature casting defects. Exact micro fasteners are not to be invented as defining equipment.",
+        "referenced_image_paths": [
+          "repo/work/aist-images-20261203/archive/webp/AI0060.webp",
+          "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-01.jpg",
+          "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-02.jpg",
+          "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-03.jpg",
+          "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-04.jpg"
+        ],
+        "transparent_background": false
+      }
+    },
+    "repairs-a/AI0060/r2-tool-return-metadata.json": {
+      "original_file_sha256": "919f2acc020a96fa36a09fe5acde5b407d482196a7e689edb0c89ee7b8d3e0bd",
+      "content": {
+        "tool": "built_in_image_gen",
+        "actual_return_keys": [
+          "image_url",
+          "output_hint"
+        ],
+        "returned_image_uri_scheme": "data:image/png;base64",
+        "output_hint": "Generated images are saved to native-tool-output/01a23893-8279-7a71-83a3-1daac5131062 as native-tool-output/01a23893-8279-7a71-83a3-1daac5131062/exec-9f2eff9d-4db7-43cb-bd0f-c7e4bb462dfc.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+      }
+    },
+    "repairs-a/AI0060/r2-precall.json": {
+      "original_file_sha256": "2136ff2ba80b59780e78ecc8fde25c3d021725d260d9a9ba35200587bc50710d",
+      "content": {
+        "schema": "AIST_NATIVE_REPAIR_PRECALL_V1",
+        "key": "AI0060",
+        "item_id": "d352f601-177b-46a8-ac5e-a42707e2f9c0",
+        "at_utc": "2026-12-03T20:19:59.538927+00:00",
+        "authorization": "User authorized factual corrections; ROOT personally FULL reviewed r1 and all4 exact photos and requested one composition-only correction to approximately69% width",
+        "tool": "built_in_image_gen",
+        "attempt": 2,
+        "actual_calls_before": 1,
+        "argsfile": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r2-args.json",
+          "sha256": "15fd61686f2e137198f061f24be7c999a6ca868a5761ee81bee34d0a64e38ac5"
+        },
+        "ordered_inputs": [
+          {
+            "order": 1,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/AI0060-r1-native.png",
+            "sha256": "622adec158ebb4d36f879ac80899b94cabf026eb1daeb0466436a2bc20e6ba80",
+            "FULL": true,
+            "role": "r1_factual_vehicle_edit_target_composition_only"
+          },
+          {
+            "order": 2,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-01.jpg",
+            "sha256": "e16f86236259b0b99f651037da306bd228dc6463c65c29ffa6ca7aee7eab7a17",
+            "FULL": true,
+            "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+            "input_id": "exact_104196_01",
+            "url": "https://ritmonexx.ru/images/cache/main/800x600/zil-133gya-655275.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "dimensions": [
+              800,
+              600
+            ]
+          },
+          {
+            "order": 3,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-02.jpg",
+            "sha256": "ee953a9aca424d1ee5108efe6b488ea187ff91163dff4e6365e9d0edc8124fc8",
+            "FULL": true,
+            "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+            "input_id": "exact_104196_02",
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-2.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "dimensions": [
+              800,
+              600
+            ]
+          },
+          {
+            "order": 4,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-03.jpg",
+            "sha256": "6f6e57db8cfadda032b1ca18da3097d1d17e29da92a1ae151b4a201795b86f74",
+            "FULL": true,
+            "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+            "input_id": "exact_104196_03",
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-3.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "dimensions": [
+              800,
+              600
+            ]
+          },
+          {
+            "order": 5,
+            "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-04.jpg",
+            "sha256": "5a80479d140b69917cc052450162bb173f53bd8862714098215ba86dec8f1ff5",
+            "FULL": true,
+            "role": "exact_vehicle_geometry_and_colour_reference_AIST104196",
+            "input_id": "exact_104196_04",
+            "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-4.jpg",
+            "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+            "dimensions": [
+              800,
+              600
+            ]
+          }
+        ],
+        "r1_selfQA": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r1-self-QA.json",
+          "sha256": "e1a68250c26aa6ee16f0e19ad851d4f0d740f1c5fd8c4829c28eada21b25d927"
+        },
+        "change_scope": "Only uniform whole-truck framing; all factual geometry/palette/asymmetry must remain",
+        "target_canvas": [
+          1536,
+          1024
+        ],
+        "target_background": "#F3EAD8",
+        "target_width_ratio": 0.69,
+        "external_pixel_edits_resizes_mirrors": false
+      }
+    },
+    "repairs-a/AI0060/r2-args.json": {
+      "original_file_sha256": "15fd61686f2e137198f061f24be7c999a6ca868a5761ee81bee34d0a64e38ac5",
+      "content": {
+        "prompt": "Use case: precise-object-edit. Make ONLY a composition/scale correction to the whole truck in image 1. Image 1 is the accepted factual vehicle rendering but rejected oversized framing: keep its complete ZIL-133GYa exactly as drawn, its long diesel bonnet with four broad dark horizontal grille openings, separate low round headlamps and upper amber lamps, cab, black wheels, all three axles, rear tandem spacing, empty khaki three-section wooden flatbed, mirrors, roof lights, windscreen wipers, left-side fuel tank, mudguards and all equipment. Images 2–5 are the exact actual AIST104196 truck photographs, factual geometry support only; do not change the vehicle based on camera angle. Correct the framing ONLY: make the entire truck from front bumper and projecting mirror to rear corner occupy approximately 69% of the 1536-pixel canvas width, about 1060 pixels wide, with about 238 pixels of horizontal breathing room on EACH side. It currently occupies 85% and is too large. Reduce the complete truck uniformly in both dimensions, without stretching, flattening, cropping, mirroring, changing its angle or redesigning any part. Keep it horizontally centered, naturally grounded around the vertical middle, with a small soft shadow directly underneath. Preserve the same realistic detailed catalogue illustration style, nose-left front-three-quarter view showing its left driver side, natural proportions and exact all-khaki palette. Canvas must remain native opaque 1536 by 1024 landscape pixels, uniform warm cream #F3EAD8 background to all edges. The composition should visibly have generous quiet space above, below, left and right of the whole complete truck. No pedestal, no watermark, no new text or equipment, no photographic frame. This is a whole-object placement/scale edit, not a crop or a new truck design.",
+        "referenced_image_paths": [
+          "repo/work/aist-images-20261203/repairs-a/AI0060/AI0060-r1-native.png",
+          "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-01.jpg",
+          "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-02.jpg",
+          "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-03.jpg",
+          "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-04.jpg"
+        ],
+        "transparent_background": false
+      }
+    },
+    "repairs-a/AI0060/repair-results.json": {
+      "original_file_sha256": "df8a660de15037406eaf07f4ccd073115482c7c43af580aa5ba4551fec715b43",
+      "content": {
+        "schema": "AIST_AI0060_SOURCE_RESEARCH_AND_REPAIR_V1",
+        "key": "AI0060",
+        "original_HOLD_preserved": {
+          "path": "repo/work/aist-images-20261203/qa-a/reviews/AI0060.json",
+          "sha256": "c38df7b0a35e5e71e0333c333a45913e33a228ebdc77b5c52c194565b7776e2b"
+        },
+        "findings": [
+          "Original exact two inputs depict short-bonnet petrol-family133 and are incompatible with the133GYa card.",
+          "Five further observed22618gallery photographs03–07 were actually retrieved and FULL viewed, also short-bonnet, not used for generation.",
+          "Actual DEF104196-11 gallery retrieved and FULL viewed: three physical photographs and three packaging/context photographs; damage/detached wheels disclosed, not used for generation.",
+          "Actual ordinary AIST104196 product655275 and four intact physical vehicle photographs independently retrieved/FULL viewed. First photograph byte-identical to DEF listing main image, but normal product binding explicit. Four ordinary product photos control geometry/colour."
+        ],
+        "source_product_article": "104196",
+        "source_product_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+        "normal_product_page_inert": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/normal-product-page-inert.html",
+          "sha256": "9448007480f891f7b28a5ff10024bfe4949f3c7bba736819c16baac5cd70b1a0"
+        },
+        "exact_source_receipts": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/exact-104196-source-receipts.json",
+          "sha256": "6124ce8a52e345d04959ca8fffd88286edfedab48781208b95ffb1f722d6d7bc"
+        },
+        "new_conditioning_photo_count": 4,
+        "research_actual_photo_occurrences_FULL": 15,
+        "research_context_packaging_count": 3,
+        "actual_generation_calls": 1,
+        "generation_receipt": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r1-generation-receipt.json",
+          "sha256": "1a5f748ffd650414515a3424a923ecbe4d6597963ad710d443ea6db2910a1655"
+        },
+        "self_QA": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/r1-self-QA.json",
+          "sha256": "e1a68250c26aa6ee16f0e19ad851d4f0d740f1c5fd8c4829c28eada21b25d927"
+        },
+        "publication_writes": 0,
+        "Git_writes": 0,
+        "external_pixel_changes": 0,
+        "status": "READY_FOR_ROOT_DIRECT_FULL",
+        "limits": [
+          "Новый фактический источник — АИСТ104196 в хаки, он отличается от исходно выбранного короткокапотного выпуска100275.гз. Factory article карточки не подтверждается этим выбором.",
+          "Ширина силуэта84,90%, выше69% advisory: целый силуэт/зеркала/бампер в кадре, естественные пропорции сохранены; фрейминг требует личного решения ROOT. Высота47,66% естественна для длинного бортового грузовика.",
+          "Мелкие шарниры/крепёж бортов, решётка и эмблема, рисунок шин, точная разводка подкузовных труб/выпуска иллюстративны; скрытая механика не сертифицирована.",
+          "Это self FULL QA генерировавшего агента, не независимая финальная приёмка. Перед публикацией требуется ROOT direct FULL по результату и четырём фактическим фото.",
+          "Не сертифицируются внешние исходные PNG, исторические dispatch и ArchivePro/авторские обзоры."
+        ]
+      }
+    },
+    "repairs-a/AI0060/root-direct-FULL-acceptance-r2.json": {
+      "original_file_sha256": "ffb722745de55439874422f122d866ba1a98860030a11e5763224106de297d9b",
+      "content": {
+        "schema": "AIST_ROOT_DIRECT_FULL_ACCEPTANCE_V1",
+        "key": "AI0060",
+        "item_id": "d352f601-177b-46a8-ac5e-a42707e2f9c0",
+        "decision": "ACCEPT_WITH_LIMITS",
+        "actual_master": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/AI0060-r2-native.png",
+          "sha256": "493a5be3dc018cd11a10e4ff2531aaf5505464863fae18dafb40299d08e40d00",
+          "FULL": true,
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ]
+        },
+        "ROOT_direct_FULL": true,
+        "ROOT_personal_review_scope": {
+          "r2_output_FULL": true,
+          "four_exact_AIST104196_photographs_FULL_confirmed_in_prior_ROOT_review": true,
+          "references": [
+            {
+              "input_id": "exact_104196_01",
+              "url": "https://ritmonexx.ru/images/cache/main/800x600/zil-133gya-655275.jpg",
+              "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+              "role": "exact_photographic_vehicle_reference_AIST_104196",
+              "FULL": true,
+              "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-01.jpg",
+              "sha256": "e16f86236259b0b99f651037da306bd228dc6463c65c29ffa6ca7aee7eab7a17",
+              "dimensions": [
+                800,
+                600
+              ],
+              "http_status": 200,
+              "mime": "image/jpeg",
+              "bytes": 31416,
+              "receipt_pin": {
+                "path": "repo/work/aist-images-20261203/repairs-a/AI0060/exact-104196-source-receipts.json",
+                "sha256": "6124ce8a52e345d04959ca8fffd88286edfedab48781208b95ffb1f722d6d7bc",
+                "pointer": "/photos/0"
+              }
+            },
+            {
+              "input_id": "exact_104196_02",
+              "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-2.jpg",
+              "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+              "role": "exact_photographic_vehicle_reference_AIST_104196",
+              "FULL": true,
+              "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-02.jpg",
+              "sha256": "ee953a9aca424d1ee5108efe6b488ea187ff91163dff4e6365e9d0edc8124fc8",
+              "dimensions": [
+                800,
+                600
+              ],
+              "http_status": 200,
+              "mime": "image/jpeg",
+              "bytes": 32598,
+              "receipt_pin": {
+                "path": "repo/work/aist-images-20261203/repairs-a/AI0060/exact-104196-source-receipts.json",
+                "sha256": "6124ce8a52e345d04959ca8fffd88286edfedab48781208b95ffb1f722d6d7bc",
+                "pointer": "/photos/1"
+              }
+            },
+            {
+              "input_id": "exact_104196_03",
+              "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-3.jpg",
+              "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+              "role": "exact_photographic_vehicle_reference_AIST_104196",
+              "FULL": true,
+              "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-03.jpg",
+              "sha256": "6f6e57db8cfadda032b1ca18da3097d1d17e29da92a1ae151b4a201795b86f74",
+              "dimensions": [
+                800,
+                600
+              ],
+              "http_status": 200,
+              "mime": "image/jpeg",
+              "bytes": 31819,
+              "receipt_pin": {
+                "path": "repo/work/aist-images-20261203/repairs-a/AI0060/exact-104196-source-receipts.json",
+                "sha256": "6124ce8a52e345d04959ca8fffd88286edfedab48781208b95ffb1f722d6d7bc",
+                "pointer": "/photos/2"
+              }
+            },
+            {
+              "input_id": "exact_104196_04",
+              "url": "https://ritmonexx.ru/images/cache/additional/800x600/zil-133gya-655275-4.jpg",
+              "source_page": "https://ritmonexx.ru/product/zil-133gya-655275",
+              "role": "exact_photographic_vehicle_reference_AIST_104196",
+              "FULL": true,
+              "path": "repo/work/aist-images-20261203/repairs-a/AI0060/refs/exact-104196-04.jpg",
+              "sha256": "5a80479d140b69917cc052450162bb173f53bd8862714098215ba86dec8f1ff5",
+              "dimensions": [
+                800,
+                600
+              ],
+              "http_status": 200,
+              "mime": "image/jpeg",
+              "bytes": 32848,
+              "receipt_pin": {
+                "path": "repo/work/aist-images-20261203/repairs-a/AI0060/exact-104196-source-receipts.json",
+                "sha256": "6124ce8a52e345d04959ca8fffd88286edfedab48781208b95ffb1f722d6d7bc",
+                "pointer": "/photos/3"
+              }
+            }
+          ]
+        },
+        "facts": [
+          "ROOT personally FULL confirmed the correct long diesel GYa bonnet, four broad horizontal grille openings and low round headlights with upper amber indicators.",
+          "ROOT personally FULL confirmed three axles, three wooden bed sections and the left-side fuel tank; factual geometry remains coherent with the four actual AIST104196 photographs.",
+          "ROOT personally FULL accepted R2 composition at72.4% silhouette width with the complete truck in frame; R1 at84.9% was rejected for framing and remains non-selected."
+        ],
+        "limits": [
+          "Новый фактический источник — АИСТ104196 в хаки, он отличается от исходно выбранного короткокапотного выпуска100275.гз. Factory article карточки не подтверждается этим выбором.",
+          "Ширина силуэта72,40% входит в рекомендованный диапазон65–73%, но не ровно69%; высота40,62% естественна для длинного грузовика. Целый силуэт/зеркала/бампер в кадре; legkovoy height advisory не достигался деформацией.",
+          "Мелкие шарниры/крепёж бортов, решётка и эмблема, рисунок шин, точная разводка подкузовных труб/выпуска иллюстративны; скрытая механика не сертифицирована.",
+          "Это self FULL QA генерировавшего агента, не независимая финальная приёмка. Перед публикацией требуется ROOT direct FULL по R2 и четырём фактическим фото.",
+          "Не сертифицируются внешние исходные PNG, исторические dispatch и ArchivePro/авторские обзоры."
+        ],
+        "acceptance_source": "Explicit ROOT collaboration instruction: ROOT personally FULL r2 just viewed; correct long GYa hood/four wide grille openings/three axles/three bed sections/left tank; composition72.4% acceptable; ACCEPT_WITH_LIMITS r2 SHA493a...d00.",
+        "record_created_at_utc": "2026-12-03T20:24:10.953887+00:00",
+        "actual_ROOT_view_at_utc": null,
+        "timestamp_semantics": "record_created_at_utc is the local preparation time after receiving the explicit ROOT acceptance message. It is not asserted as the exact time of ROOT viewing, generation or publication.",
+        "prepared_by": "/root/icv85_qa",
+        "prepared_from_explicit_ROOT_direct_review_acceptance": true,
+        "preparer_is_generating_agent": true,
+        "preparer_native_QA_is_independent": false,
+        "production_publication_receipt": false
+      }
+    },
+    "repairs-a/AI0060/r2-technical.json": {
+      "original_file_sha256": "26413b154665c98e5aad5e22e58dc8a8c64a33c4ac9a4fcbe71039871b2261c2",
+      "content": {
+        "schema": "AIST_NATIVE_TECHNICAL_V1",
+        "key": "AI0060",
+        "item_id": "d352f601-177b-46a8-ac5e-a42707e2f9c0",
+        "sha256": "493a5be3dc018cd11a10e4ff2531aaf5505464863fae18dafb40299d08e40d00",
+        "actual_master": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/AI0060-r2-native.png",
+          "sha256": "493a5be3dc018cd11a10e4ff2531aaf5505464863fae18dafb40299d08e40d00",
+          "FULL": true,
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ]
+        },
+        "format": "PNG",
+        "mode": "RGB",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "single_frame": true,
+        "opaque": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "native_copy_identity": true,
+        "external_pixel_edits_resizes_mirrors": false,
+        "canonical": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 3.38,
+          "border_p95_delta": 4,
+          "corner_patch_spread": 0.54,
+          "background_compliant": true,
+          "subject_bbox": [
+            216,
+            320,
+            1328,
+            736
+          ],
+          "subject_width_ratio": 0.724,
+          "subject_height_ratio": 0.4062,
+          "margins": [
+            0.1406,
+            0.3125,
+            0.1354,
+            0.2812
+          ],
+          "passenger_car_target": "review",
+          "clipping": "pass",
+          "problems": [
+            "subject framing is outside the ordinary passenger-car calibration band"
+          ]
+        }
+      }
+    },
+    "repairs-c/AI0168/AI0168-root-adoption.json": {
+      "original_file_sha256": "e35b7c9b6a904bceefef7bc490e2aa9ab75a084781a1f074f747beb04ca4b0fd",
+      "content": {
+        "schema": "AIST_ROOT_ADOPTION_V1",
+        "key": "AI0168",
+        "item_id": "90963a87-3171-49e4-88d0-bdb8ca0c250f",
+        "actual_master": {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/AI0168-r1b.png",
+          "sha256": "ba9655018821608de7239d5f9444d1b7becbff18b33f84b1db7e822f0acb2dc5",
+          "FULL": true,
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "PNG"
+        },
+        "selection_kind": "native_png",
+        "native_repair": true,
+        "publication_authorized": true,
+        "compatible_base_vehicle": true,
+        "blockers": [],
+        "QA_basis": "generating_agent_self_FULL_plus_ROOT_personal_direct_FULL_against_four_actual_references",
+        "ROOT_direct_FULL": true,
+        "ROOT_acceptance_recorded_at_utc": "2026-12-03T20:21:36.735540+00:00",
+        "ROOT_acceptance_record": {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/root-direct-FULL-acceptance.json",
+          "sha256": "9c6a203f5a4df95b8ffaceb83e9c6546b52f621802ecaa906d8fb26f0abb4720"
+        },
+        "prepared_by": "/root/icv_hold_research",
+        "prepared_from_explicit_ROOT_direct_review_acceptance": true,
+        "independent_native_second_review_by_preparer": false,
+        "facts": [
+          "ROOT personally confirmed: correct cylindrical hydraulic support type, deployed position and contact with ground.",
+          "ROOT personally confirmed: exact miniature tanker geometry and livery remain coherent; two rear axles, left side without right ladder, top fittings and inscription preserved."
+        ],
+        "limitations": [
+          "Точная форма/диаметр нижней пятки, крепёж и разводка гидролиний на full-size фото частично скрыты камнями; изображение передаёт их консервативно, не сертифицирует точную микрогеометрию.",
+          "Full-size ТЗ-22/ЧМЗАП-5524П использован только для конструкции/разложенного положения гидроопор. Его ржавчина, дополнительные верхние перила и другая окраска не перенесены в исполнение миниатюры АИСТ.",
+          "Предварительный термин колёсная опора в исходной HOLD QA и resolution.json не подтверждён: новые фактические фотографии устанавливают гидроцилиндрическую опору, не выдуманные ролики. Исходная immutable HOLD QA не переписана.",
+          "Это self-QA нового фактически полученного built-in вывода; ROOT должен отдельно FULL принять перед публикацией. Внешние оригинальные PNG/исторический dispatch архивного master не сертифицированы.",
+          "ROOT direct FULL confirmed subject acceptance; exact foot form and fasteners remain unconfirmed."
+        ],
+        "generating_agent_self_QA": {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-self-QA-v2.json",
+          "sha256": "68f512cdacff75d0a7ded6a10d4ec6926bb303e032cb6641b510228c2ba2018b"
+        },
+        "prior_independent_QA": {
+          "path": "repo/work/aist-images-20261203/qa-c/reviews/AI0168.json",
+          "sha256": "0d4d34fb7d7f6ab0374a4cf5c8b62a9a9592258e1b47a73411e4a450a0bdf78f"
+        },
+        "technical": {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-technical.json",
+          "sha256": "a2b70f2d3d6fd4e9540870cce902326bcb7b03ac250b750d64484a9182a53c39"
+        },
+        "native_lineage": {
+          "arguments": {
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-arguments.json",
+            "sha256": "2de2f8391f064850f8b80d53303d0ae60bd4b891c82f790f62632d5abaa98c09"
+          },
+          "precall": {
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-pre-call.json",
+            "sha256": "ec1a98c60deb4a241ea0be7a0e46002015eafb2439dda41d5f69b3961012085e"
+          },
+          "receipt": {
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-actual.json",
+            "sha256": "2f2d5b282729bca589c541418d22ed4ce3eec90e2ed584caceb680cd359cf2dd"
+          },
+          "input_paths_pointer": "/referenced_image_paths",
+          "ordered_inputs": [
+            {
+              "order": 1,
+              "path": "repo/work/aist-images-20261203/archive/webp/AI0168.webp",
+              "sha256": "7f4ea3e9eaf7bd0e8ca4c585509aa101f5a079c88634856388baec421991ffe4",
+              "role": "edit_target",
+              "FULL": true,
+              "factual_reference": false
+            },
+            {
+              "order": 2,
+              "path": "repo/work/aist-images-20261203/qa-c/refs/AI0168/photo_01.jpg",
+              "sha256": "a347dcf0c67e9be08e05a9cd1052a2ebe71eebff709537c7dacd19e6dc2ab938",
+              "role": "factual_exact_AIST_miniature_geometry_and_livery",
+              "FULL": true,
+              "input_id": "photo_01",
+              "url": "https://ritmonexx.ru/images/cache/main/800x600/polupricep-toplivozapravshchik-tz-22-41250.jpg",
+              "source_page": "https://ritmonexx.ru/product/polupricep-toplivozapravshchik-tz-22-41250",
+              "dimensions": [
+                800,
+                600
+              ],
+              "receipt_pin": {
+                "path": "repo/work/aist-images-20261203/qa-c/source-receipts.json",
+                "sha256": "b2e4530d17bbd189e18ae1dbccf17419705a1c7175d05ee16d8f5889becaecb3",
+                "pointer": "/rows/97"
+              },
+              "factual_reference": true
+            },
+            {
+              "order": 3,
+              "path": "repo/work/aist-images-20261203/qa-c/refs/AI0168/photo_02.jpg",
+              "sha256": "ab6ff8b5997a76629aaa09061d034e6d2b77c0c389662e05a71f4cd7b79fc661",
+              "role": "factual_exact_AIST_miniature_opposite_side_geometry",
+              "FULL": true,
+              "input_id": "photo_02",
+              "url": "https://ritmonexx.ru/images/cache/additional/800x600/polupricep-toplivozapravshchik-tz-22-41250-2.jpg",
+              "source_page": "https://ritmonexx.ru/product/polupricep-toplivozapravshchik-tz-22-41250",
+              "dimensions": [
+                800,
+                600
+              ],
+              "receipt_pin": {
+                "path": "repo/work/aist-images-20261203/qa-c/source-receipts.json",
+                "sha256": "b2e4530d17bbd189e18ae1dbccf17419705a1c7175d05ee16d8f5889becaecb3",
+                "pointer": "/rows/98"
+              },
+              "factual_reference": true
+            },
+            {
+              "order": 4,
+              "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-01.webp",
+              "sha256": "56cb649125f00fd48386fe5f24fc2048d55c21be7afaf35f6dfe4488887f1b01",
+              "role": "factual_fullsize_TZ22_support_position_only",
+              "FULL": true,
+              "input_id": "walk-01",
+              "url": "https://new.scalemodels.ru/media/images/albums/1488/watermarked/legacy_g2_193008_193010_1788356346447227_100_0850-wm-original.webp",
+              "source_page": "https://new.scalemodels.ru/albums/1488-polupritsep-chmzap-5524p-toplivozapravshchika/",
+              "dimensions": [
+                1024,
+                768
+              ],
+              "receipt_pin": {
+                "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-receipts-first12.json",
+                "sha256": "48e358cb28065c704d0ed661539249856a2020729467092295cfc26f373c6b97",
+                "pointer": "/rows/0"
+              },
+              "factual_reference": true
+            },
+            {
+              "order": 5,
+              "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-03.webp",
+              "sha256": "640fee7fae62ab8f55d04c665f782beea58c91295a6efd366260974e4f013c52",
+              "role": "factual_TZ22_support_leg_closeup_only",
+              "FULL": true,
+              "input_id": "walk-03",
+              "url": "https://new.scalemodels.ru/media/images/albums/1488/watermarked/legacy_g2_193008_193017_1788356352207974_100_0829-wm-original.webp",
+              "source_page": "https://new.scalemodels.ru/albums/1488-polupritsep-chmzap-5524p-toplivozapravshchika/",
+              "dimensions": [
+                1024,
+                768
+              ],
+              "receipt_pin": {
+                "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-receipts-first12.json",
+                "sha256": "48e358cb28065c704d0ed661539249856a2020729467092295cfc26f373c6b97",
+                "pointer": "/rows/2"
+              },
+              "factual_reference": true
+            }
+          ],
+          "native_origin": {
+            "path": "native-tool-output/01a23894-1b41-7050-a871-ea9281096191/exec-4aad25b5-ecd0-454f-9700-52cb6bec7ca9.png",
+            "sha256": "ba9655018821608de7239d5f9444d1b7becbff18b33f84b1db7e822f0acb2dc5"
+          },
+          "native_path_pointer": "/native_origin_path",
+          "native_sha_pointer": "/native_origin_sha256",
+          "receipt_arguments_pin_pointer": "/argsfile",
+          "receipt_precall_pin_pointer": "/precall",
+          "tool_return_metadata": {
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-tool-return-metadata.json",
+            "sha256": "5485f0032b92d1fe5c22facebd57c5c9d5943218f498ab9d4db2866cb511fb95"
+          }
+        },
+        "supplied_reference_qualification": "photographic_reference",
+        "supplied_notes_ru": "Перерисовка выполнена с входными фотографиями модели; источники перечислены в source_photos.",
+        "supplied_variant_selection_note": "Выбрана реальная карточка АИСТ, соответствующая названию модели; окраска и детали определяются фактическими фотографиями, без текстовой реконструкции.",
+        "chosen_reference_article": "101227",
+        "article_number_unchanged": null,
+        "external_original_PNG_and_historical_dispatch_certified": false,
+        "publication_content_kind": "prototype_illustration",
+        "publication_granularity": "base_vehicle",
+        "support_resolution_erratum": {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/resolution-v2-foot-limits.json",
+          "sha256": "8a6fd602e3f9480413ade47bb81f8ff26aacf94a3dcf0f5d4865a6207ae4de92"
+        }
+      }
+    },
+    "repairs-c/AI0168/r1-pre-call.json": {
+      "original_file_sha256": "33ebd0b870dacdb17c181a3c3bb11b10d3b8cbdd3aa1eacf2c4f7d303bac405c",
+      "content": {
+        "schema": "ACTUAL_BUILTIN_IMAGEGEN_PRECALL_V1",
+        "key": "AI0168",
+        "at_utc": "2026-12-03T20:13:59.554609+00:00",
+        "invocation_ordinal": 1,
+        "argsfile": {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1-arguments.json",
+          "sha256": "cb2485888e483a307c1e517c68d7de6d54fcdd48dc55721ffc12f9c34503cf18"
+        },
+        "ordered_inputs": [
+          {
+            "order": 1,
+            "path": "repo/work/aist-images-20261203/archive/webp/AI0168.webp",
+            "sha256": "7f4ea3e9eaf7bd0e8ca4c585509aa101f5a079c88634856388baec421991ffe4",
+            "role": "edit_target",
+            "FULL": true
+          },
+          {
+            "order": 2,
+            "path": "repo/work/aist-images-20261203/qa-c/refs/AI0168/photo_01.jpg",
+            "sha256": "a347dcf0c67e9be08e05a9cd1052a2ebe71eebff709537c7dacd19e6dc2ab938",
+            "role": "factual_exact_AIST_miniature_geometry_and_livery",
+            "FULL": true
+          },
+          {
+            "order": 3,
+            "path": "repo/work/aist-images-20261203/qa-c/refs/AI0168/photo_02.jpg",
+            "sha256": "ab6ff8b5997a76629aaa09061d034e6d2b77c0c389662e05a71f4cd7b79fc661",
+            "role": "factual_exact_AIST_miniature_opposite_side_geometry",
+            "FULL": true
+          },
+          {
+            "order": 4,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-01.webp",
+            "sha256": "56cb649125f00fd48386fe5f24fc2048d55c21be7afaf35f6dfe4488887f1b01",
+            "role": "factual_fullsize_TZ22_support_position_only",
+            "FULL": true
+          },
+          {
+            "order": 5,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-02.webp",
+            "sha256": "2f73c80f29bd31254f48f2fcfe5e8b86895f8b10c62bc9851f931748b3b951ae",
+            "role": "factual_fullsize_TZ22_opposite_support_position_only",
+            "FULL": true
+          },
+          {
+            "order": 6,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-03.webp",
+            "sha256": "640fee7fae62ab8f55d04c665f782beea58c91295a6efd366260974e4f013c52",
+            "role": "factual_TZ22_support_leg_closeup_only",
+            "FULL": true
+          },
+          {
+            "order": 7,
+            "path": "repo/work/aist-images-20261203/repairs-c/AI0168/source-research/walk-04.webp",
+            "sha256": "5eaa5dc61faaca0740fdbfd95bdc389019f2414bf9a421097f9b11d28d24e2b6",
+            "role": "factual_TZ22_support_leg_closeup_only",
+            "FULL": true
+          }
+        ],
+        "source_resolution_limit": "Earlier wheel/roundfoot assumption withdrawn: actual closeups confirm original cylindrical hydraulic support, exact foot outline/fasteners partly obscured by stones. Full-size photos are support-component donors only.",
+        "actual_call_count_before": 0
+      }
+    }
+  },
+  "omitted_historical_normalization_metadata": {
+    "repairs-c/AI0168/generation-receipts-normalized.json": {
+      "original_file_sha256": "a22af17a2e2b3d4a85db793cc9a36ec5beeb841d92e5185b102ecd94a0dfcf3f",
+      "reason": "Superseded normalization metadata only, not current actual call arguments. Current arguments, precall, validation error, actual return, native receipt and self-QA are separately proof-bound and retained. This omitted historical document is not treated as an actual current proof input."
+    }
+  }
+}

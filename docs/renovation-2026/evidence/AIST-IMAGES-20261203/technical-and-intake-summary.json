@@ -1,0 +1,136 @@
+{
+  "intake": {
+    "archive": "host-resource/Desktop/Каталог/Новые изображения/OMA_VERSTAS_AIST_163_WebP.zip",
+    "bytes": 140876332,
+    "sha256": "08179df2d7f07c5fdaa3ddd52886d967c480f53ea00b711805803a921a6bddce",
+    "members": 169,
+    "image_count": 163,
+    "CRC_verified": true,
+    "paths_symlinks_checked": true,
+    "archive_code_executed": false,
+    "mapping_sha256": "93e2085335452aa9ab02a11497ffdc9ce77bc280c0338cf39868fc882e4ea164"
+  },
+  "archive_raster_count": 163,
+  "framing_counts": {
+    "fail": 26,
+    "review": 102,
+    "pass": 35
+  },
+  "archive_original_PNG_dispatch_verified": false,
+  "native_technical": [
+    {
+      "key": "AI0060",
+      "evidence": {
+        "schema": "AIST_NATIVE_TECHNICAL_V1",
+        "key": "AI0060",
+        "item_id": "d352f601-177b-46a8-ac5e-a42707e2f9c0",
+        "sha256": "493a5be3dc018cd11a10e4ff2531aaf5505464863fae18dafb40299d08e40d00",
+        "actual_master": {
+          "path": "repo/work/aist-images-20261203/repairs-a/AI0060/AI0060-r2-native.png",
+          "sha256": "493a5be3dc018cd11a10e4ff2531aaf5505464863fae18dafb40299d08e40d00",
+          "FULL": true,
+          "format": "PNG",
+          "dimensions": [
+            1536,
+            1024
+          ]
+        },
+        "format": "PNG",
+        "mode": "RGB",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "single_frame": true,
+        "opaque": true,
+        "no_EXIF": true,
+        "no_XMP": true,
+        "native_copy_identity": true,
+        "external_pixel_edits_resizes_mirrors": false,
+        "canonical": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 3.38,
+          "border_p95_delta": 4,
+          "corner_patch_spread": 0.54,
+          "background_compliant": true,
+          "subject_bbox": [
+            216,
+            320,
+            1328,
+            736
+          ],
+          "subject_width_ratio": 0.724,
+          "subject_height_ratio": 0.4062,
+          "margins": [
+            0.1406,
+            0.3125,
+            0.1354,
+            0.2812
+          ],
+          "passenger_car_target": "review",
+          "clipping": "pass",
+          "problems": [
+            "subject framing is outside the ordinary passenger-car calibration band"
+          ]
+        }
+      }
+    },
+    {
+      "key": "AI0168",
+      "evidence": {
+        "schema": "AIST_NATIVE_TECHNICAL_PIN_V1",
+        "key": "AI0168",
+        "sha256": "ba9655018821608de7239d5f9444d1b7becbff18b33f84b1db7e822f0acb2dc5",
+        "actual_master": {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/AI0168-r1b.png",
+          "sha256": "ba9655018821608de7239d5f9444d1b7becbff18b33f84b1db7e822f0acb2dc5",
+          "FULL": true,
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "PNG"
+        },
+        "canonical": {
+          "standard_version": "catalogue-illustration-visual-standard-v2",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 3.57,
+          "border_p95_delta": 4,
+          "corner_patch_spread": 0.25,
+          "background_compliant": true,
+          "subject_bbox": [
+            208,
+            320,
+            1336,
+            776
+          ],
+          "subject_width_ratio": 0.7344,
+          "subject_height_ratio": 0.4453,
+          "margins": [
+            0.1354,
+            0.3125,
+            0.1302,
+            0.2422
+          ],
+          "passenger_car_target": "review",
+          "clipping": "pass",
+          "problems": [
+            "subject framing is outside the ordinary passenger-car calibration band"
+          ]
+        },
+        "receipt": {
+          "path": "repo/work/aist-images-20261203/repairs-c/AI0168/r1b-actual.json",
+          "sha256": "2f2d5b282729bca589c541418d22ed4ce3eec90e2ed584caceb680cd359cf2dd"
+        },
+        "native_bytes_unchanged": true
+      }
+    }
+  ]
+}

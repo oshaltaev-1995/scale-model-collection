@@ -1,0 +1,55 @@
+{
+  "checked_at_utc": "2026-12-02T21:06:09.164201+00:00",
+  "repository": "oshaltaev-1995/scale-model-collection",
+  "branch": "codex/nashi-gruzoviki-images-20261201",
+  "head": "78f825cc35abacd7b949f598f488e53d1d212a70",
+  "tree": "89a645f9061b47975ca4945a4815b02a5e88b416",
+  "check_method": "Fresh GitHub branch ref GET confirmed unchanged HEAD; fresh recursive tree GET at that immutable HEAD returned3567 untruncatedentries. All copied factoryfiles match freshly observed Git blob SHA-1.",
+  "tree_truncated": false,
+  "tree_entries": 3567,
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "local_path": "REPORTED_EXTERNAL_CONTEXT_PATH_SHA256/85edad48db679574f645532d96cadf29f1988a7917401c3ac2cd88e92ae080ce",
+      "sha256": "d62904ae736197a5377e858de05ec8848d8b7542fbf15d829606b5ed93fe3a5c",
+      "git_blob_sha": "4233436c665975e4e5d0722219cec0793b01ed13",
+      "byte_exact_git_blob_verified": true,
+      "url": "https://github.com/oshaltaev-1995/scale-model-collection/blob/78f825cc35abacd7b949f598f488e53d1d212a70/AGENTS.md"
+    },
+    {
+      "path": "backend/src/scale_model_collection/catalogue_illustration_visual_standard.py",
+      "local_path": "REPORTED_EXTERNAL_CONTEXT_PATH_SHA256/a52135c70a1ea7c231784fa2f3ce19cd5bb6cfe3714e04b20a2cf495ba20b859",
+      "sha256": "e219b06dd364957a93bb0e1a30bcb6e3982359ea73d4c8688ed7230111bf0939",
+      "git_blob_sha": "fdb02473fd7fe7f45a531bdeb106d7419247d216",
+      "byte_exact_git_blob_verified": true,
+      "url": "https://github.com/oshaltaev-1995/scale-model-collection/blob/78f825cc35abacd7b949f598f488e53d1d212a70/backend/src/scale_model_collection/catalogue_illustration_visual_standard.py"
+    },
+    {
+      "path": "docs/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md",
+      "local_path": "REPORTED_EXTERNAL_CONTEXT_PATH_SHA256/88e17ad0b448bdcd15e543eb96963030d2f250c02c9462de73309ed848a4b8ed",
+      "sha256": "52c896559f95944d6c87a8432f7d6757dc7903b23f14d2d8441f4c0d16cee5a0",
+      "git_blob_sha": "49076c89768e8643a1bef5f025a6b9a0b0de5325",
+      "byte_exact_git_blob_verified": true,
+      "url": "https://github.com/oshaltaev-1995/scale-model-collection/blob/78f825cc35abacd7b949f598f488e53d1d212a70/docs/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md"
+    },
+    {
+      "path": "docs/renovation-2026/reports/2026-11-30-FACTORY-QUALITY-REVALIDATION.md",
+      "local_path": "REPORTED_EXTERNAL_CONTEXT_PATH_SHA256/be6f44d6d2efaa3408aac2e997287e363049773f12ea346207394ca94add0d80",
+      "sha256": "11813d426734e6053b452b3ed696a8e4938ee9e35289f8fe0ba8378bfdb25930",
+      "git_blob_sha": "c4092c78931f328f4295ca077f634682834bc955",
+      "byte_exact_git_blob_verified": true,
+      "url": "https://github.com/oshaltaev-1995/scale-model-collection/blob/78f825cc35abacd7b949f598f488e53d1d212a70/docs/renovation-2026/reports/2026-11-30-FACTORY-QUALITY-REVALIDATION.md"
+    },
+    {
+      "path": "docs/renovation-2026/reports/2026-12-01-NASHI-GRUZOVIKI-ILLUSTRATIONS.md",
+      "local_path": "REPORTED_EXTERNAL_CONTEXT_PATH_SHA256/b2670ed8eb7724ec00624bc7f7e3415ee5c5c17a484e727ef7eb13b8505a0764",
+      "sha256": "1df407b541bf412d310a7980a47832b42054e5dfb5962efd0774388216d0df36",
+      "git_blob_sha": "63c2c1cde0a735170eb7f06c754f50895e1a9214",
+      "byte_exact_git_blob_verified": true,
+      "url": "https://github.com/oshaltaev-1995/scale-model-collection/blob/78f825cc35abacd7b949f598f488e53d1d212a70/docs/renovation-2026/reports/2026-12-01-NASHI-GRUZOVIKI-ILLUSTRATIONS.md"
+    }
+  ],
+  "production_mutations": 0,
+  "generation_calls": 0,
+  "tree_response_sha": "78f825cc35abacd7b949f598f488e53d1d212a70"
+}

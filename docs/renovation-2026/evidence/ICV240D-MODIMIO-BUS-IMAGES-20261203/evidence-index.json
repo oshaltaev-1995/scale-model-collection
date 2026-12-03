@@ -1,0 +1,3470 @@
+{
+  "schema": "MODIMIO_ROOT_REVIEW_TEXT_EVIDENCE_V1",
+  "created_utc": "2026-12-03T04:43:07.191368+00:00",
+  "text_only": true,
+  "network_calls": 0,
+  "production_writes": 0,
+  "ledger_writes": 0,
+  "Git_writes": 0,
+  "scope": {
+    "expected_new_primary": 81,
+    "expected_replacements": 0,
+    "current_generation_calls": 0,
+    "observed_global_total": 4045,
+    "observed_global_primary_count": 2462,
+    "manufacturer_coverage": {
+      "modimio": {
+        "cards": 232,
+        "images": 110
+      },
+      "icv": {
+        "cards": 88,
+        "images": 87
+      }
+    },
+    "series_coverage": {
+      "main": {
+        "cards": 85,
+        "images": 85
+      },
+      "special": {
+        "cards": 19,
+        "images": 19
+      }
+    },
+    "publications": 81,
+    "missing": 1583,
+    "provided_ready_WebP": 81,
+    "reported_external_prompt_records": 148,
+    "adopted_physical_photos": 238,
+    "adopted_context_images": 2,
+    "external_original_PNG_identity_and_dispatch_verified": false
+  },
+  "original_input_pins": [
+    {
+      "path": "TASK/final-public-verification-actual.json",
+      "sha256": "0af2b5957407871e821ffa437be5a429fb0594a5d9d6460803116d774810c918",
+      "bytes": 730870,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/support/verify-final.py",
+      "sha256": "bea7553b87eebd88642f273674007dbe0b526da8e24619577d5753f9d95afaba",
+      "bytes": 26827,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/production-mutation-ledger.json",
+      "sha256": "84556ddca37e1168fa887bfc618827913fc431b47231e74f64be03693b9a66e8",
+      "bytes": 148077,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "REPO/work/icv-ist-images-20261202/support/verify-final.py",
+      "sha256": "74f766711dafef85cac3b38b02bce20ea29cec210d89d0f5fc380621ecad0514",
+      "bytes": 41127,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/actual-before-public.json",
+      "sha256": "6c9284b8739391d94cc191ac2519ed7b81a3ca68a7bd695664332931b3bdd54c",
+      "bytes": 10480657,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "ARCHIVE/OMA_VERSTAS_Modimio_Nashi_Avtobusy_and_Specials_81_WEBP.zip",
+      "sha256": "8c6ac35b35c0ad5d4fd16b3d06df68c926a008d0539ce9a8988f8c8b3ace0887",
+      "bytes": 72499490,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/README.md",
+      "sha256": "8bde60aa59cb5bc285e2e07fa088ef95a7d42af75a310c19e97ddb70afdcd302",
+      "bytes": 4518,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/catalogue_mapping.csv",
+      "sha256": "19b3fd0056e588e6b3abae72850f2f43729136a59abd7518b4fb3eba27f08fc2",
+      "bytes": 42422,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/factory/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md",
+      "sha256": "52c896559f95944d6c87a8432f7d6757dc7903b23f14d2d8441f4c0d16cee5a0",
+      "bytes": 14628,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/factory/catalogue_illustration_visual_standard.py",
+      "sha256": "e219b06dd364957a93bb0e1a30bcb6e3982359ea73d4c8688ed7230111bf0939",
+      "bytes": 12947,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/factory/current_verification.json",
+      "sha256": "80c3894d2ed7cb5d7fc79fb8ddcd00a8c2ec42fe31d2d0590204020df697d754",
+      "bytes": 3706,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/manifest.json",
+      "sha256": "2c049b22b4c977dba4cfc6ef98bf9ca91f026fa8db7c57f2f6cc5db7a5ec9822",
+      "bytes": 1404331,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/package_buses.py",
+      "sha256": "54a93a111594e78f5a46cf97cf54b2fbe1b254b05c1dbee48f41acc98ee805a3",
+      "bytes": 25087,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/review.html",
+      "sha256": "6bed7a6b67a01e5b18f6a19579bdbcaee44df576da8d157f545cdfea6e09e90a",
+      "bytes": 112526,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/validation.json",
+      "sha256": "0a8e3c470fbe2d7c63fe44815f51093f4ba22240404f751ee40190a04139878b",
+      "bytes": 96457,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/publication-plan.json",
+      "sha256": "b05afd22639893bca7967cf602e130a88d52a0a24f8e48bca0f43e999aeaaa85",
+      "bytes": 66685,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "REPO/work/five-new-datasets-20261128/companion-review/verification-draft/verify-final-five-actual-v2.py",
+      "sha256": "d581d9f79cab8671f3f6b91e89f87e2dc718e2601c093bf8ee2daa18d2afa11b",
+      "bytes": 40248,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "REPO/backend/src/scale_model_collection/catalogue_illustration_visual_standard.py",
+      "sha256": "e219b06dd364957a93bb0e1a30bcb6e3982359ea73d4c8688ed7230111bf0939",
+      "bytes": 12947,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA002_PAZ_3205_6ac3b7f8.webp",
+      "sha256": "162809c3234faa25dd2dcdb948b45609522460bd78ac9bf449a209d22d29c1e5",
+      "bytes": 960492,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA002.webp",
+      "sha256": "162809c3234faa25dd2dcdb948b45609522460bd78ac9bf449a209d22d29c1e5",
+      "bytes": 960492,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA002.json",
+      "sha256": "bced3fde4647a1328b6fdd5051685c3fdc0aeacd3da61bd613dcbbbc70032332",
+      "bytes": 5956,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA002/gallery_11.jpg",
+      "sha256": "73dc3c59a91418b1f717b23471c66bf3a52b3e3cd7ba05edff82e5479462b158",
+      "bytes": 74997,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA002/gallery_08.jpg",
+      "sha256": "8f4313c0fd693237be6396f5a222b1d48eab64a8e1a4e4474744686318590916",
+      "bytes": 98538,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA002/gallery_10.jpg",
+      "sha256": "d2e13275022ef14c61106859e3783323694b3dc06ee1e2a98e71f117fd1b64f9",
+      "bytes": 81039,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/checkpoint-02.json",
+      "sha256": "45ae937c6d68cd394a4b8f5f6a5832e4f43de0d0d3f7f7fd303e613bbdbe2b06",
+      "bytes": 128491,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-first6-actual.json",
+      "sha256": "ec4fcd5b15cf2cd702f9e96595be917aab6b3889a99e1b40f9353e50f575b20d",
+      "bytes": 2677,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA003_Kuban_G1A1_02_71cbb99f.webp",
+      "sha256": "09ebb85d150fd26c8d7636f7d58855e2dfcd57d8b6a14ded377c6b5a13cf1924",
+      "bytes": 836624,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA003.webp",
+      "sha256": "09ebb85d150fd26c8d7636f7d58855e2dfcd57d8b6a14ded377c6b5a13cf1924",
+      "bytes": 836624,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA003.json",
+      "sha256": "148c3f0034c27ecf97dff6c63a44f3dd69abdc2ef024fdaaf27eee22f8474509",
+      "bytes": 5891,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA003/gallery_04.jpg",
+      "sha256": "e96243ee46e00ae8064c101d13b9161aacd40ef26e402f59efeecf7d5c540228",
+      "bytes": 62431,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA003/gallery_03.jpg",
+      "sha256": "9cf1f11fd1229786d31e55c05f06c18fdb562b20eb2ac1d93ac4ade0e76bd951",
+      "bytes": 58367,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA003/gallery_05.jpg",
+      "sha256": "eb28c1230929d6c2c7a31a84da180edb36c7bdd2158ba35ffe57482145bfef76",
+      "bytes": 65620,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA006_Ikarus_66_d3797bb9.webp",
+      "sha256": "ea6d42a16e131a1cbc43e116b14fd6540a00b0c3cbe9eede37b3d1ebf1ee5092",
+      "bytes": 857420,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA006.webp",
+      "sha256": "ea6d42a16e131a1cbc43e116b14fd6540a00b0c3cbe9eede37b3d1ebf1ee5092",
+      "bytes": 857420,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA006.json",
+      "sha256": "3c5725f36c74c6f058f3e665a1ed4985166c3c18b70ab36f771c80f4bff463f7",
+      "bytes": 5994,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA006/gallery_14.jpg",
+      "sha256": "05c625532364d7079d83f1c533d9fb8ef13bd6c97525df6091cd69055aacc990",
+      "bytes": 75514,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA006/gallery_16.jpg",
+      "sha256": "ca97f0fd4a17fa1430b2f431b4efa6984c6f72ef8ac1635d6e4c595c3f0eef03",
+      "bytes": 65872,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA006/gallery_12.jpg",
+      "sha256": "bdce7d47f9ab3c1515398fa81072f6d93275627ebde9a7c13046d9c21db46220",
+      "bytes": 104027,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA010_KAvZ_3976_aa1b6eed.webp",
+      "sha256": "5562c2886b5f17c5befc60260d455809b72b802e48be66a780e758a96feff4b8",
+      "bytes": 917168,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA010.webp",
+      "sha256": "5562c2886b5f17c5befc60260d455809b72b802e48be66a780e758a96feff4b8",
+      "bytes": 917168,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA010.json",
+      "sha256": "7f39c27f9236dddcf1510139f30ee0ae1bdf439dcdfe0c88cab86b91af5ddd3f",
+      "bytes": 6087,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA010/gallery_05.jpg",
+      "sha256": "213059af94b533e633d0a0a7e8346dabb49677c9c9a78117ca2f174b7b49fe1d",
+      "bytes": 72322,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA010/gallery_04.jpg",
+      "sha256": "b69c3df63fe21b543a7adb87325a08ed75b4474b71163664b0e9a916214d44a1",
+      "bytes": 67670,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA010/gallery_08.jpg",
+      "sha256": "6b24d6d30a8c1ef8395c90d71837dc250b24329ed382fe845172f63c17d9184d",
+      "bytes": 114391,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-personal/NA010.json",
+      "sha256": "124c81ed3120413e6b8246eda29b589aeff4fe37bb719f461be7e1822eab9a74",
+      "bytes": 1975,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA017_APP_66_3b19aaf8.webp",
+      "sha256": "1f5b6056f62e20dc77127af183c49601fc3a941f513fe773a0b511fee46238aa",
+      "bytes": 931832,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA017.webp",
+      "sha256": "1f5b6056f62e20dc77127af183c49601fc3a941f513fe773a0b511fee46238aa",
+      "bytes": 931832,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA017.json",
+      "sha256": "59f54b85b3fa32430adbbaecdab8191935d5e9b1068e3ccc554adb5963a0d77b",
+      "bytes": 6297,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA017/gallery_16.jpg",
+      "sha256": "b67f4b35cda8bb0d995f1880c3189e9a53740578e67e854426e5c43b4357ee4b",
+      "bytes": 73106,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA017/gallery_18.jpg",
+      "sha256": "68e3809e402bcb8979e10abafffc551b4593b8617cbfb1624667e0267b86cb29",
+      "bytes": 69413,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA017/gallery_15.jpg",
+      "sha256": "8dcf68c96f9bff01604cd12f4f98eada7d08d399a11bef911c95e2c72051b8f5",
+      "bytes": 84558,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-personal/NA017.json",
+      "sha256": "685001310c986d3ab183397d75f84eef33fcf1ff5ec6c1a845ddabff6792bf1e",
+      "bytes": 2040,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA018_Ikarus_250_59_a0840286.webp",
+      "sha256": "7586b0c3ba8c508eee0a6f1e84a2b976822a9576ab512427033db86912d666e9",
+      "bytes": 861644,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA018.webp",
+      "sha256": "7586b0c3ba8c508eee0a6f1e84a2b976822a9576ab512427033db86912d666e9",
+      "bytes": 861644,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA018.json",
+      "sha256": "6a001b0fd12e82773d0a5125df7b7ddca6eb22802700fcfac9bcaaa39d8080f3",
+      "bytes": 6178,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA018/gallery_07.jpg",
+      "sha256": "1c627bf01a59c550e4ba06d61daf825ead90ac087ef45b568a7763f7c1f47bfb",
+      "bytes": 75186,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA018/gallery_10.jpg",
+      "sha256": "a68ade76c0cea877e7180d98d6bc3da9d4bef375963d0da509a3d518afc1f2ec",
+      "bytes": 72882,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA018/gallery_08.jpg",
+      "sha256": "035d04a353102a47f561dddaded903df5f5d5a852bb3619390212334490dac2f",
+      "bytes": 79174,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA021_ZIS_127_1815e1a8.webp",
+      "sha256": "9c6666caa38a25c5c2321eaa79b915e378a7c330b573741cd0cd60839349ccda",
+      "bytes": 916488,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA021.webp",
+      "sha256": "9c6666caa38a25c5c2321eaa79b915e378a7c330b573741cd0cd60839349ccda",
+      "bytes": 916488,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA021.json",
+      "sha256": "f7fdd96dab420492dae4c75277178f5b310d01b14ed914bb2928af1cefc2103b",
+      "bytes": 6154,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA021/gallery_04.jpg",
+      "sha256": "48527c37bdb3fc3c55dce154a245fe19a5e8cb536a4d3b164190073411fe3b49",
+      "bytes": 70173,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA021/gallery_05.jpg",
+      "sha256": "4906a75818b35d4b05fae8f42f2708c22a153a433fde2136fa22f1f10c545bd8",
+      "bytes": 66481,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA021/gallery_06.jpg",
+      "sha256": "4e775d642d82bea0bf480ce68eaa28330d483b47463c764ce2872badef0ed10a",
+      "bytes": 82242,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-next18-actual.json",
+      "sha256": "72e5347c73d09064af362d6516cd6210027db888dd05c7ac84c32432fae04e29",
+      "bytes": 7717,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA022_RAF_976_f4fc3cb5.webp",
+      "sha256": "a8e7ae2b1b32eabebb7a54c596ea14ec2f073db1f161920e87e5facf44acbad8",
+      "bytes": 955290,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA022.webp",
+      "sha256": "a8e7ae2b1b32eabebb7a54c596ea14ec2f073db1f161920e87e5facf44acbad8",
+      "bytes": 955290,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA022.json",
+      "sha256": "b1639865ad1b121ef3b8d541834f568b6f8cacf0e661c92f1b88e47a3b33ed4e",
+      "bytes": 5978,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA022/gallery_12.jpg",
+      "sha256": "a7d4c6dab04b734fb59381d069beea18c9121854178e98d35d3278f256bc6ad5",
+      "bytes": 68909,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA022/gallery_17.jpg",
+      "sha256": "e0b6b753b089815da878af5e6ec18baa0c2ea762459a479f43d4bbe620ea81d4",
+      "bytes": 64532,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA022/gallery_10.jpg",
+      "sha256": "62f505175ef29f1778a160b7a80b386225fd5623ec960240a8b4727b11a27b04",
+      "bytes": 66521,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA023_LAZ_695M_3e27a7ff.webp",
+      "sha256": "802b3157e9bc1fe3bc89eeb28e08322d25ebc937a7d11ff2fa4db65ed97498b8",
+      "bytes": 907876,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA023.webp",
+      "sha256": "802b3157e9bc1fe3bc89eeb28e08322d25ebc937a7d11ff2fa4db65ed97498b8",
+      "bytes": 907876,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA023.json",
+      "sha256": "a859dd58ae9db6b56735565be061a93e2ec189c06e83d230ebda42a332febc27",
+      "bytes": 6089,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA023/gallery_05.jpg",
+      "sha256": "7c00a714b1499a3f0796410a2ebbff1abfc64af7a63ca599b73f38ad71990e97",
+      "bytes": 70471,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA023/gallery_04.jpg",
+      "sha256": "99d83993a7ddbeaa1ab03acc3591ab325b5e40fbf0912fd8cee0881266d2d6ca",
+      "bytes": 65144,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA023/gallery_02.jpg",
+      "sha256": "1f104906dd0199c4abae506fc132df94787d9f5f1a908ede3d28c733dc1243d5",
+      "bytes": 72569,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA024_LK_1_6c3073ec.webp",
+      "sha256": "a90cefb7907d5efff5dec7478c50ea4e225fa475d54d2cc7fb7be6e5ecb24c67",
+      "bytes": 958376,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA024.webp",
+      "sha256": "a90cefb7907d5efff5dec7478c50ea4e225fa475d54d2cc7fb7be6e5ecb24c67",
+      "bytes": 958376,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA024.json",
+      "sha256": "c3d4295584e85a0f8ac2ac2c3c884b28ec9a93ae494066b0ab4e3d8ac5a10ab4",
+      "bytes": 6153,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA024/gallery_17.jpg",
+      "sha256": "669d93af8e03feb843d815a36bf4dca690a5da6dbf67bbec59cb78d86cbb8d0e",
+      "bytes": 72269,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA024/gallery_18.jpg",
+      "sha256": "2a1b5175f0a6a2a8637fd343234f9051ef132d5fa84670037f3a37bed3ed3ee7",
+      "bytes": 62101,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA024/gallery_13.jpg",
+      "sha256": "2a2da78ee9d5624f5ba596014922e400351ecd7253aaec82fed9f16b5c76e37c",
+      "bytes": 92252,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA026_PAZ_4230_423c01b9.webp",
+      "sha256": "1472f4c630db2e3ceffd3fe03cf8ee66570c53329885c0001f6d9c3e3b752684",
+      "bytes": 880492,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA026.webp",
+      "sha256": "1472f4c630db2e3ceffd3fe03cf8ee66570c53329885c0001f6d9c3e3b752684",
+      "bytes": 880492,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA026.json",
+      "sha256": "d776a78b08a921490ee261674ccb8f2404a21dc5a63016a598a07564c1c0cbd5",
+      "bytes": 5123,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA026/gallery_09.jpg",
+      "sha256": "88bb2068f6b68fd575e76bc3b705805b695fb4b1a5c0cfb0cb9f443a57d2ace6",
+      "bytes": 65951,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA026/gallery_10.jpg",
+      "sha256": "303d07428a37017f4785c7e13ca0512e190819995e6d19d4fba0f94538e8ad9d",
+      "bytes": 66708,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA027_38AS_b2f2cf9f.webp",
+      "sha256": "da463038f68a71c4c96b28161f3317d6abcddd68cbf16e224630add66e2ee982",
+      "bytes": 1011988,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA027.webp",
+      "sha256": "da463038f68a71c4c96b28161f3317d6abcddd68cbf16e224630add66e2ee982",
+      "bytes": 1011988,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA027.json",
+      "sha256": "96b7f3eac0495ba397dcb032ba06016e0ef2625e22b54e40f64c9fdd09e44d6c",
+      "bytes": 6869,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA027/gallery_04.jpg",
+      "sha256": "38aeea6b599d18d3df0f74336e66cf4fa79df61a7f41e321c5ef679bba45a860",
+      "bytes": 68355,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA027/gallery_07.jpg",
+      "sha256": "f9f6b5cb8d09b5ca36408050c77bfe3fb86182c32b996aecebc3ae3d90cb69aa",
+      "bytes": 62272,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA027/gallery_02.jpg",
+      "sha256": "dc7fdac04f74fbdd5fc7749acfc261ae5100f8ce390de59cc82579bad0a34791",
+      "bytes": 69762,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-personal/NA027.json",
+      "sha256": "f83c7956bc80b1c159db6774dea6381d80d0e6e3b7f595d8f790a7bcd75a7d1f",
+      "bytes": 2368,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA028_LiAZ_677_86e0d2d7.webp",
+      "sha256": "fd6814be7083c1f3ac1ee1b9e94898c1f5d5e6e7f432a0821371b83f53d18323",
+      "bytes": 867904,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA028.webp",
+      "sha256": "fd6814be7083c1f3ac1ee1b9e94898c1f5d5e6e7f432a0821371b83f53d18323",
+      "bytes": 867904,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA028.json",
+      "sha256": "1b0687765be8cc3f401e668a508146d0d846ab39db9ea5bd146d371bfb1d5fd7",
+      "bytes": 5835,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA028/secondary_01.jpg",
+      "sha256": "b8cd702473b239ee17ea99b3233b89f2f8b55c3aac45be9e3c50d112f88d94f1",
+      "bytes": 41833,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA028/secondary_04.jpg",
+      "sha256": "024bb2c087591c3e7ab6a81fa71e29f2ed9bef5058a92229b4c9735cd95684c0",
+      "bytes": 37738,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA028/secondary_05.jpg",
+      "sha256": "240401502569aba3bbb151cfdc73c3ecf6004dd23c31a5d8e86dc149016f7551",
+      "bytes": 54564,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA030_PAZ_651_90fa20ad.webp",
+      "sha256": "5b539a5f6d2d189b1af2190f3956d702283c6d589eee8e32dfc5b694d566d30f",
+      "bytes": 912740,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA030.webp",
+      "sha256": "5b539a5f6d2d189b1af2190f3956d702283c6d589eee8e32dfc5b694d566d30f",
+      "bytes": 912740,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA030.json",
+      "sha256": "90382107a1e09d75f7e42d7d54bff00f11a1a1491b04aedb1b9f142af2964e30",
+      "bytes": 6115,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA030/gallery_02.jpg",
+      "sha256": "19b6a83c9602e181e42c28c57213a70474904cf19dd8e123eed2f900f86e6e94",
+      "bytes": 72368,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA030/gallery_05.jpg",
+      "sha256": "6243fd8253c24a4d49cbf3c4360e9c570b0c9dddf8708509ce4c7751e83cc6fc",
+      "bytes": 62211,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA030/gallery_03.jpg",
+      "sha256": "a9aa8933037fa67cca860feda379b5334bb99127945399cfb8fe804f541f1a81",
+      "bytes": 64269,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA032_PAZ_3201S_03182319.webp",
+      "sha256": "36e6fbb3bf35feb639e7d54dc4f04e1d6522da87ca02430c6429edd0e05eb306",
+      "bytes": 1020370,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA032.webp",
+      "sha256": "36e6fbb3bf35feb639e7d54dc4f04e1d6522da87ca02430c6429edd0e05eb306",
+      "bytes": 1020370,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA032.json",
+      "sha256": "17e612f7e77950686ecaf98926d4de4175ff718785f552c2483d3fb1ead6e3fb",
+      "bytes": 6225,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA032/gallery_05.jpg",
+      "sha256": "98a6801871c72c9bba6431801711d37c13b016a1ffbded9bb2cab3ed0fdd02f5",
+      "bytes": 72684,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA032/gallery_04.jpg",
+      "sha256": "bc4f37fe59b59466e3881404007e4fbb866243506388fbb9ba068e925b7eae0e",
+      "bytes": 69931,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA032/gallery_02.jpg",
+      "sha256": "789a8dee8fd20ec0ffddfb10de6d1355230af0ae2ec60bc7b1d39b84ca0778b7",
+      "bytes": 77812,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA035_koda_706_RTO_29c5ea98.webp",
+      "sha256": "0b85288c06e4a1ee6b1497bb6921f28022e84147bed35f29db8343af7212acec",
+      "bytes": 866166,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA035.webp",
+      "sha256": "0b85288c06e4a1ee6b1497bb6921f28022e84147bed35f29db8343af7212acec",
+      "bytes": 866166,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA035.json",
+      "sha256": "d0414cbd8b33ff05a7674c1872273b118784194d30c08b44da0c8bbb7fb651fc",
+      "bytes": 6169,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA035/gallery_05.jpg",
+      "sha256": "45606223802d2f1156032b618988b89185264b8c6a7aae1c14167a13df06dceb",
+      "bytes": 69833,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA035/gallery_04.jpg",
+      "sha256": "d731abbe74006a6ea5750f1ec869599ba23ff98ef7146086556609c1295435a2",
+      "bytes": 66804,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA035/gallery_08.jpg",
+      "sha256": "f44bdb0056845a2949f554e316ec22c0d554015bb1818b85ca315b55367a3a48",
+      "bytes": 79436,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA036_LiAZ_677E_3202cd99.webp",
+      "sha256": "04b15aec8c18750af5cda1bcc386adb64064ea6f1607336061dcecf97567ea35",
+      "bytes": 897094,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA036.webp",
+      "sha256": "04b15aec8c18750af5cda1bcc386adb64064ea6f1607336061dcecf97567ea35",
+      "bytes": 897094,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA036.json",
+      "sha256": "3e7edf1c0b02abe9f8aa199cd39a92df706caf8a9386179995248103b998843e",
+      "bytes": 5973,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA036/secondary_01.jpg",
+      "sha256": "1b5c3d9aa641b0196683089f57e8c014ff387292c8675d39497993551be54342",
+      "bytes": 64851,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA036/secondary_03.jpg",
+      "sha256": "204e1a1269aca9a3677e9a3d0542cb1599831f88ee2deb7fa580adbcc2a501a9",
+      "bytes": 39823,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA036/secondary_02.jpg",
+      "sha256": "f60bc162f2dfd76b9c7cff77068a673361033cd1de75949a818fa01e43845400",
+      "bytes": 43036,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA037_Ya_6_77fbb86c.webp",
+      "sha256": "3fd4adf394d37c4d8d81ea5c05ad5292e4eb0841e5143fe058fe3f1a28a6f586",
+      "bytes": 929396,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA037.webp",
+      "sha256": "3fd4adf394d37c4d8d81ea5c05ad5292e4eb0841e5143fe058fe3f1a28a6f586",
+      "bytes": 929396,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA037.json",
+      "sha256": "45ea133743252954ef556cc79b7a9977f7632c5339e33f8944c3e6c753948c82",
+      "bytes": 6154,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA037/gallery_16.jpg",
+      "sha256": "4868e27d1a6b4e9ac298451591d2446b26152034643f2764e3fe2a91671a349c",
+      "bytes": 71203,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA037/gallery_17.jpg",
+      "sha256": "f548ec1e0ef0e39f458f5dfc9621ed5aa4a3b999c678e533fcc6350f920092f1",
+      "bytes": 75174,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA037/gallery_15.jpg",
+      "sha256": "76fab109338239f5058833de8150ec19a107ffb9200880e57cb9a17cb227844d",
+      "bytes": 74004,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA039_ZIS_16_36b5acce.webp",
+      "sha256": "16b510162fbaadf6fae7d6be8f8a798f7200d5eecfddd74d18d7f3d1507e1cab",
+      "bytes": 917050,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA039.webp",
+      "sha256": "16b510162fbaadf6fae7d6be8f8a798f7200d5eecfddd74d18d7f3d1507e1cab",
+      "bytes": 917050,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA039.json",
+      "sha256": "ee15c69147db9231c9620ed8bf40cf6dc694f5d6974e05fefeb37ec5944b8f68",
+      "bytes": 6139,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA039/gallery_12.jpg",
+      "sha256": "91602acf82bed9c8b1e2bfa95f708f99414a2dee7ac2cdc04c354436c5946f89",
+      "bytes": 63977,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA039/gallery_17.jpg",
+      "sha256": "7cc806aa9fdf86eaa8a50e6d96c928e426400dd91275a66b2c3f910405ea48d6",
+      "bytes": 61938,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA039/gallery_15.jpg",
+      "sha256": "88a505fa299d2cfefa0291ad826786d11c1545caab28480e14af83babc9653bb",
+      "bytes": 69243,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA040_KAvZ_685_a3455e89.webp",
+      "sha256": "bd1f5120fece9552406d840e4f5b0137fe1e038fc7b4aa57f10991df59d06d34",
+      "bytes": 903838,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA040.webp",
+      "sha256": "bd1f5120fece9552406d840e4f5b0137fe1e038fc7b4aa57f10991df59d06d34",
+      "bytes": 903838,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA040.json",
+      "sha256": "2ca0a95f3403d057575c31cd5639e9b21048b4c10ab00a5789540a73b963bc9e",
+      "bytes": 6172,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA040/gallery_14.jpg",
+      "sha256": "14b8003806bb0155f0f51b8d342e3540910c6910feb9784140bb235e8b9dc911",
+      "bytes": 74064,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA040/gallery_15.jpg",
+      "sha256": "8e71673d4327fc69c303041b37119aa17e7d7b1f470621518dcb160934f2f3da",
+      "bytes": 70376,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA040/gallery_13.jpg",
+      "sha256": "81249a7c03fb1fcc10e77f46f933fed38435a28f4f0ddcda20d93b30c8e3181d",
+      "bytes": 75859,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA041_GolAZ_4242_4a8a1252.webp",
+      "sha256": "e58ab66f861d961e3d6a98b34efc118a42d746178f76c53a4a0358017043682d",
+      "bytes": 831090,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA041.webp",
+      "sha256": "e58ab66f861d961e3d6a98b34efc118a42d746178f76c53a4a0358017043682d",
+      "bytes": 831090,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA041.json",
+      "sha256": "665253cd607bd4053cd70384456c8ba781144c7011f648d066111a8ba119e9d6",
+      "bytes": 6063,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA041/gallery_13.jpg",
+      "sha256": "1c953b62612fc30a6032779b484a5354af1f70448792f10b6da98a5c77e79de4",
+      "bytes": 64317,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA041/gallery_16.jpg",
+      "sha256": "f75d1fbb15b2e8f41c2b5d37ecb714d931a4ac90ca4bca0ff855ef16a2508d88",
+      "bytes": 57203,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA041/gallery_14.jpg",
+      "sha256": "e87ebdf699ea016b27d5a805cf86b222aadf23860455fc856cc00e4fb7b891d3",
+      "bytes": 64353,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/independent-QA.json",
+      "sha256": "882ea82a83fe9eb11d43a743b7b905a89e87aa1a36e8872063c005a5562aecb4",
+      "bytes": 250451,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA042_MAZ_203_3d37db4f.webp",
+      "sha256": "ccfbc7abed1edb278cac44876b9313734192e234d567396f11ecf3a404ff3261",
+      "bytes": 804098,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA042.webp",
+      "sha256": "ccfbc7abed1edb278cac44876b9313734192e234d567396f11ecf3a404ff3261",
+      "bytes": 804098,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA042.json",
+      "sha256": "0d12077dba91f29a2da9a865bce7b61cca22ff4a36f741aa7dbf6b8a98e0ed42",
+      "bytes": 6211,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA042/gallery_05.jpg",
+      "sha256": "d92837efa65a0fe4bf20e65bc9161215346eae1eecff6510e317ab97952c0882",
+      "bytes": 63996,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA042/gallery_04.jpg",
+      "sha256": "c6e4bd1c3c44ec2294967ed2da963eca63d3202cc9cc1a64e6792b2cef100638",
+      "bytes": 62289,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA042/gallery_02.jpg",
+      "sha256": "a31b2a9ce45fed206a563cdfbb8c090c6e39f336fd56a9bf985f7cabf4c8847f",
+      "bytes": 73324,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA044_SVARZ_MTBES_cb0cbc0c.webp",
+      "sha256": "a7f740dfc8cfacc9f85374b181142b43cfdc685cb59047fc4af8d416dec9b402",
+      "bytes": 908826,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA044.webp",
+      "sha256": "a7f740dfc8cfacc9f85374b181142b43cfdc685cb59047fc4af8d416dec9b402",
+      "bytes": 908826,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA044.json",
+      "sha256": "43e37f1d990a94045d84b2a0dd766d601c4b95cc40cf3ece747b6334822b2bf7",
+      "bytes": 5112,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA044/gallery_03.jpg",
+      "sha256": "22038ddeed1c998abf807e0e1b950c3647bbcdb9b1dc6b4107a2fa7b58c70e04",
+      "bytes": 78275,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA044/gallery_02.jpg",
+      "sha256": "275f44d98410403a39264a130ccd5e9be5e86caa8182a4c8100eb22f8ae3453d",
+      "bytes": 81781,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA046_Ikarus_55_39a3164e.webp",
+      "sha256": "dc53159eae8808577a9bb33b2401ef7350d0fa0c67a2db46d891cbf565f37fe9",
+      "bytes": 897210,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA046.webp",
+      "sha256": "dc53159eae8808577a9bb33b2401ef7350d0fa0c67a2db46d891cbf565f37fe9",
+      "bytes": 897210,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA046.json",
+      "sha256": "83b2ae520926c1c5e778824794588efbb0e6497e53357a312e9fd94252ac288a",
+      "bytes": 6319,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA046/gallery_02.jpg",
+      "sha256": "6029d5678b3a2b8bfe0c82f3c4aaf5e75af567a22acd1a9b1bbf884bc480acbc",
+      "bytes": 85738,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA046/gallery_05.jpg",
+      "sha256": "45c729be963597f90a98e4bf649b088cef4931fc0f33e2b3290eafea081d0ee8",
+      "bytes": 81372,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA046/gallery_04.jpg",
+      "sha256": "e058cd71b934b553aa37f0658cfa84e8d70ce56209134cb1da5d355e81621b52",
+      "bytes": 81876,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA047_Tajikistan_3205_c7728772.webp",
+      "sha256": "bc8411bd38f13ca274e6831289c38a83ed75471126b877889c4381232ddf2609",
+      "bytes": 878832,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA047.webp",
+      "sha256": "bc8411bd38f13ca274e6831289c38a83ed75471126b877889c4381232ddf2609",
+      "bytes": 878832,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA047.json",
+      "sha256": "874883b09da8269ea81e69bf8d95f798f09c351b06244e9d97944320b62afc16",
+      "bytes": 5085,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA047/gallery_06.jpg",
+      "sha256": "2ab5a55c5a7fa33e366eb3807a65fbcd7f3c3ff86ba4e2a34c6310f52431a2e8",
+      "bytes": 41827,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA047/gallery_07.jpg",
+      "sha256": "aeb6f53d10127193c8f63e95640057ed96da9e7c09ab8489b53382835f6c651b",
+      "bytes": 40307,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-second18-actual.json",
+      "sha256": "fbf10efaa85d0af659f8866cf4d116ed3b18470d63b828585229759cfb0f0954",
+      "bytes": 7717,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA048_LiAZ_677V_624aa0f6.webp",
+      "sha256": "feb157b4ead17828cf1c5d7a7b14773e9fac18d04bab7c7a16c6c726cff8d267",
+      "bytes": 862258,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA048.webp",
+      "sha256": "feb157b4ead17828cf1c5d7a7b14773e9fac18d04bab7c7a16c6c726cff8d267",
+      "bytes": 862258,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA048.json",
+      "sha256": "f6712897955bc876322b97f64f268e212cf6dc5d9c5dbb80d098aa5964568a8c",
+      "bytes": 4931,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA048/alternative_01.jpg",
+      "sha256": "aa49ee4f477cbf76de1f01ed84fce5ac3940074bae6d0f05beaf75cf958a9773",
+      "bytes": 71741,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA048/alternative_03.jpg",
+      "sha256": "356cde11d1c5faae0001425705e051622ebd2c364b2446c8154f69810a49bf4a",
+      "bytes": 48011,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA049_Karosa_B732_517f6a4f.webp",
+      "sha256": "b426d48154abb45544f43375b42e2949e32beb4a5428af14dd1a7f8582e0f18b",
+      "bytes": 844872,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA049.webp",
+      "sha256": "b426d48154abb45544f43375b42e2949e32beb4a5428af14dd1a7f8582e0f18b",
+      "bytes": 844872,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA049.json",
+      "sha256": "7c5f3a643758dc74145e2401d4d2ab90da43292e21ae04001dc680ef1368b860",
+      "bytes": 5044,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA049/gallery_02.jpg",
+      "sha256": "4ac32137d45abd94001ea6ed058c2be9dc577ada356e59bfab61c8375302e3d1",
+      "bytes": 56459,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA049/gallery_04.jpg",
+      "sha256": "ad05f2b48f39e92b9f6fcec473ff6e5bc7d6ee9f398e50f83c4e2c13ec4f8568",
+      "bytes": 58214,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA050_LAZ_697N_5920b727.webp",
+      "sha256": "40f201c8fa1e35d93fa8192f34f790ff503f85216f8340ec770a322c0af47572",
+      "bytes": 873954,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA050.webp",
+      "sha256": "40f201c8fa1e35d93fa8192f34f790ff503f85216f8340ec770a322c0af47572",
+      "bytes": 873954,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA050.json",
+      "sha256": "4f67041d79af3d1e6f523b64ff0e0b7b8888dc2aaca6ce415ede2b5c2d343dff",
+      "bytes": 5050,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA050/gallery_07.jpg",
+      "sha256": "de5cc64bb3e7897e7b49007cecffab12c96cd91a86ae73c6b31731f832501080",
+      "bytes": 77415,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA050/gallery_09.jpg",
+      "sha256": "15bfea977bd8c2bee846c3a6c930bd7135c0fa0887851f2147ee3299a8cbbec5",
+      "bytes": 73468,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA051_MAN_SL200_96c18559.webp",
+      "sha256": "8acfdfdf74b3028bac1ab99a1b1017cacb6a07882f50629b0667f306a5d465d5",
+      "bytes": 783622,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA051.webp",
+      "sha256": "8acfdfdf74b3028bac1ab99a1b1017cacb6a07882f50629b0667f306a5d465d5",
+      "bytes": 783622,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA051.json",
+      "sha256": "2cdecd9df371f2f2780719e1c4b0a5ff67447ad59c77439e410e8fd14075332c",
+      "bytes": 4993,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA051/gallery_05.jpg",
+      "sha256": "241c67ce7b94ac79c1da1acff81c2a63e4862687f9447441d884ec82457ecab2",
+      "bytes": 66669,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA051/gallery_08.jpg",
+      "sha256": "c985ae6a70175b047238d86617b27eee904416353a93e510b0e73c32e7d108ea",
+      "bytes": 58349,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA052_Ikarus_60_252d480c.webp",
+      "sha256": "8571f6a10720fcaf73a28f9672b2fbfcb40c65b473b071eaf34ee891bdc48e95",
+      "bytes": 933388,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA052.webp",
+      "sha256": "8571f6a10720fcaf73a28f9672b2fbfcb40c65b473b071eaf34ee891bdc48e95",
+      "bytes": 933388,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA052.json",
+      "sha256": "8ba7e74555f54f91597381ce231db3d3015f428860c70cbc7089498661decc4f",
+      "bytes": 5123,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA052/gallery_05.jpg",
+      "sha256": "48578bdb6306b3a5dfce6cbbe443abd0caef6210a97eb78c0682b2990179f852",
+      "bytes": 70244,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA052/gallery_08.jpg",
+      "sha256": "2ed34f6d081868edf9f392ddf52dd35f3d2c2acab15cc9e0eabe1bceb4238a0d",
+      "bytes": 62422,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA053_PAZ_652_c38005aa.webp",
+      "sha256": "fb7eac8f9e007319407d191b5cd785fba1cda477e753ff68da6ce8de9f12676c",
+      "bytes": 1037522,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA053.webp",
+      "sha256": "fb7eac8f9e007319407d191b5cd785fba1cda477e753ff68da6ce8de9f12676c",
+      "bytes": 1037522,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA053.json",
+      "sha256": "0ebc7b1dba839ce3b7b76aa027f3746c77dfcacde9fcca724fb113e317c4dbef",
+      "bytes": 4951,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA053/gallery_06.jpg",
+      "sha256": "a18335fd35328db1fa100a45302e3b1aaa6fb10a45c18e5ec79bf17788eccfab",
+      "bytes": 97506,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA053/gallery_07.jpg",
+      "sha256": "bbaa154a183aa0f5b3cdebb6102c154c032da70045e995ad9a49c4b2e9264514",
+      "bytes": 87304,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA054_Kiev_4_8145fbcb.webp",
+      "sha256": "675fe850d9bdc0639cc414ec3f3657b25a717d75eed96815118474eaf77c3a2b",
+      "bytes": 880916,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA054.webp",
+      "sha256": "675fe850d9bdc0639cc414ec3f3657b25a717d75eed96815118474eaf77c3a2b",
+      "bytes": 880916,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA054.json",
+      "sha256": "5b34b819a1a3917a37e25906806afe8dc0080bb5f1565edf8ed5460ceec85b47",
+      "bytes": 5072,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA054/gallery_05.jpg",
+      "sha256": "4c8192b0ad0ebae46af159215908b662cdc57acc02d715ba067e51ef949bc6b1",
+      "bytes": 81587,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA054/gallery_08.jpg",
+      "sha256": "d25a21b66992fcf05738b4ab1ea6d2d914271e53cf91b924f4e9d2025f605e6b",
+      "bytes": 77094,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA055_LAZ_695_526318f2.webp",
+      "sha256": "971c1b1af7a1a4625b87cab39cfc2b3d6bf403c7974b0fef9212ec9799b33624",
+      "bytes": 918874,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA055.webp",
+      "sha256": "971c1b1af7a1a4625b87cab39cfc2b3d6bf403c7974b0fef9212ec9799b33624",
+      "bytes": 918874,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA055.json",
+      "sha256": "3505c3af21c5ddd0509ebc9240f529d6c124b4f67d2e27ff81f756fe33104461",
+      "bytes": 5094,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA055/gallery_05.jpg",
+      "sha256": "171f496c60297addb61282f1d1aebfd98f9d7881b29713707712996183e4a2d9",
+      "bytes": 90515,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA055/gallery_08.jpg",
+      "sha256": "6dbcdf6b19843da0d012296d6b3430bfab90f01f66764c361d9adf051fcabf35",
+      "bytes": 79747,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA056_SVARZ_TBE_S_f4523427.webp",
+      "sha256": "7b3000098344e57426a0a3d88bf6457bdd4534e1b8683ce953423938e8a87609",
+      "bytes": 929218,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA056.webp",
+      "sha256": "7b3000098344e57426a0a3d88bf6457bdd4534e1b8683ce953423938e8a87609",
+      "bytes": 929218,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA056.json",
+      "sha256": "3bee6ddd201e7020f425cab4df77a613914eb6b505efc453ec967624b6b912b6",
+      "bytes": 5126,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA056/gallery_05.jpg",
+      "sha256": "6944164ba6b1b5a640a559c0251ccb61647749c614fb52d45d12379d5b43fc47",
+      "bytes": 89793,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA056/gallery_08.jpg",
+      "sha256": "13b8ae03288e5663b546caa6559ff9b32991f5f9948aa77469bbc9593809f535",
+      "bytes": 73963,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA057_PAG_2M_2cb3ed29.webp",
+      "sha256": "e0fb5fb20b53854eacc949f3d32c7cd6fbc4ab084331be2cde2934277c272dc9",
+      "bytes": 839772,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA057.webp",
+      "sha256": "e0fb5fb20b53854eacc949f3d32c7cd6fbc4ab084331be2cde2934277c272dc9",
+      "bytes": 839772,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA057.json",
+      "sha256": "2195525daaac723c439408ba617cd24009ca301cf61aa4cce71fecf1d9a5dd9b",
+      "bytes": 6036,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA057/gallery_06.jpg",
+      "sha256": "1a6ad10a597509407c3ca540f8d7d645ea5aa2ae25c9ed4c6c876353171bbf0b",
+      "bytes": 67028,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA057/gallery_08.jpg",
+      "sha256": "c27e1d00578d48cb690e1225397e9e29ea4d0feaa56d6597b17fe400f1ded3d3",
+      "bytes": 56468,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA057/gallery_05.jpg",
+      "sha256": "d4fdcbb2da2ac748933685464c4bd3b4746f2827304e292bf208e5a281f76e02",
+      "bytes": 65052,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA058_ZIS_129_705a5ab8.webp",
+      "sha256": "780d0a5d1ef2e978215459eb78abc7cf096e2ffaa8d60487525befe187216c34",
+      "bytes": 948288,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA058.webp",
+      "sha256": "780d0a5d1ef2e978215459eb78abc7cf096e2ffaa8d60487525befe187216c34",
+      "bytes": 948288,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA058.json",
+      "sha256": "47b9227f7e99fa5f4096890817e722c9ab92a17bc7c250a0427ecfd571671761",
+      "bytes": 6120,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA058/gallery_06.jpg",
+      "sha256": "0e8b79ae0e3fb4c8b175ed4cfcc73bead1a913161eaf2e3ef27cdfed0ead5520",
+      "bytes": 75803,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA058/gallery_09.jpg",
+      "sha256": "ffa23b3cf83999b98ef6267ddb5e4ed192c3f3cb8bfab93b610a86244e132d68",
+      "bytes": 74744,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA058/gallery_07.jpg",
+      "sha256": "4529c6ab9f3394f5f292f807825343a6b4530722162046f7f59e131ab353785e",
+      "bytes": 79064,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA059_PAZ_3206_36d4abd9.webp",
+      "sha256": "0f42d1b4949bc7d6660fca156ce1b05efc201f74a9c431de4f907155fed978fe",
+      "bytes": 1008906,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA059.webp",
+      "sha256": "0f42d1b4949bc7d6660fca156ce1b05efc201f74a9c431de4f907155fed978fe",
+      "bytes": 1008906,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA059.json",
+      "sha256": "5c7f3493701d1ee62225b6141c7d5936872897be44b917fa875b8760249882e8",
+      "bytes": 5087,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA059/alternative_01.jpg",
+      "sha256": "cece71efbb47076194ab58dd05625c51911e6c385862c51e99b54f4aba3186fc",
+      "bytes": 55918,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA059/alternative_02.jpg",
+      "sha256": "deb2251a44749dc946e052b5f1a4e67e183294b6e0659723bfb3e828f83d6c22",
+      "bytes": 50423,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA060_LAZ_695N_35c026d7.webp",
+      "sha256": "b5c8742c3fab80e4bd48b5fbde30df41517c72ae59b078fa86f44a8989113b33",
+      "bytes": 860226,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA060.webp",
+      "sha256": "b5c8742c3fab80e4bd48b5fbde30df41517c72ae59b078fa86f44a8989113b33",
+      "bytes": 860226,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA060.json",
+      "sha256": "b680f572f87b255bd43553501382911aa7848e9c827ff67311c4fff788ed1996",
+      "bytes": 6258,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA060/gallery_05.jpg",
+      "sha256": "c90e6c7e1a840c48771b4bca552f66a005e7b05dbc07d6d6b9fc82a93b153694",
+      "bytes": 74597,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA060/gallery_08.jpg",
+      "sha256": "73701ef9c6087b24c5bd4ee539d3728c4a74c1d7cfe729e8ca8cf6c7afd02880",
+      "bytes": 68224,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA060/gallery_06.jpg",
+      "sha256": "bc607183a43106732a452b86bf9836fe41cf7e115e93420ccf9c914ce1695385",
+      "bytes": 76865,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA061_ZiU_682B_7fc23b8c.webp",
+      "sha256": "0087398ed422b471cd393aebbb69b5f73adfb27ec4aba74391ef4728ca450642",
+      "bytes": 842030,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA061.webp",
+      "sha256": "0087398ed422b471cd393aebbb69b5f73adfb27ec4aba74391ef4728ca450642",
+      "bytes": 842030,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA061.json",
+      "sha256": "743a2076ee6fdabacceab62ee6db236247b785c00e92e32e16b48a110866459d",
+      "bytes": 6173,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA061/gallery_05.jpg",
+      "sha256": "844335bd23c00d73330710ccff4abdbf454ed86a0691a9e2a5a6c57bc0e5bfce",
+      "bytes": 72374,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA061/gallery_08.jpg",
+      "sha256": "ce569387fa7c15460c0e7d9a3d81963438f5d0337d5a17dd1ce0d4c49c5671ef",
+      "bytes": 68471,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA061/gallery_06.jpg",
+      "sha256": "48c50d9484d75ed828ed94bad24d019014abb804e840b33e7e7aab2416515a26",
+      "bytes": 71230,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA062_LAZ_699A_d5787c88.webp",
+      "sha256": "cda30be98cc4ec35a47886fd36f91ecf3449182c8153bc80ae3a23aa4976211b",
+      "bytes": 872770,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA062.webp",
+      "sha256": "cda30be98cc4ec35a47886fd36f91ecf3449182c8153bc80ae3a23aa4976211b",
+      "bytes": 872770,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA062.json",
+      "sha256": "21173dc2dbaf65ec929e8cdcdb08801b46a73a79546ffb3b9574151d98c4c8da",
+      "bytes": 6358,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA062/gallery_06.jpg",
+      "sha256": "ff93634daee6b82e25a755ba094155dbe35f6b9537975819738ed77063a18ad3",
+      "bytes": 85519,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA062/gallery_08.jpg",
+      "sha256": "bb9e1f61683b272bdfc2063da7d6b159a148ac34c50e32189efa1e38d46d89f7",
+      "bytes": 78652,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA062/gallery_05.jpg",
+      "sha256": "512e8e966d57af2f248d902974a9fb19e41d270f88bd3f1b1d6811546bf1bbff",
+      "bytes": 82916,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA063_KAvZ_3275_2e2fd279.webp",
+      "sha256": "f44e9fffcbe3dff8516b2bd81d2345c3b50dc483568cd3c7ce20b4c847ba1dfb",
+      "bytes": 889022,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA063.webp",
+      "sha256": "f44e9fffcbe3dff8516b2bd81d2345c3b50dc483568cd3c7ce20b4c847ba1dfb",
+      "bytes": 889022,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA063.json",
+      "sha256": "7d5eac5b040d40fda5b641a12e0ed0d62c3416999ef7cd54f37e82a4688fe597",
+      "bytes": 6307,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA063/gallery_06.jpg",
+      "sha256": "3e304ae1e92891eb3833367903835557562847ee3ed76d770099de972696d207",
+      "bytes": 85661,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA063/gallery_08.jpg",
+      "sha256": "554f931b2a57255773b1fc88943de2cbe203afa28ea197deb13e0efbc2ec6bd8",
+      "bytes": 79069,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-a/references/NA063/gallery_05.jpg",
+      "sha256": "81b72fbf66eb10c2dd944b5f47e290f6622a2b9d4e1b75d6a80ebc842a8bb636",
+      "bytes": 86784,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA064_koda_9Tr_3db26aef.webp",
+      "sha256": "17e5a832a4d2790d5109d49d2a8a08c8b91a8684d9b512d95da2690e19e357dc",
+      "bytes": 909954,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA064.webp",
+      "sha256": "17e5a832a4d2790d5109d49d2a8a08c8b91a8684d9b512d95da2690e19e357dc",
+      "bytes": 909954,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA064.json",
+      "sha256": "c9a534a90ae48544369e7df080c649d5c2c64ec480c5346cf8e61839ca504f18",
+      "bytes": 5920,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA064/gallery_06.jpg",
+      "sha256": "8c87e3311910c0c2ee90e0c8a681c8de20ffa45b2657834ca5b66199ddd5b4bf",
+      "bytes": 90823,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA064/gallery_08.jpg",
+      "sha256": "7f1b2cf2cd2519026f299eda85e6581ee59169fb2f8a558cf02dfab4af4c6abc",
+      "bytes": 86814,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA064/gallery_05.jpg",
+      "sha256": "638327aece2da0f4a85f089f548b54eb8c1b151edf26234b8edfae8ebdb2ee37",
+      "bytes": 100459,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/checkpoint-01.json",
+      "sha256": "8ea5ed361986ee7f0e60dd950e2b0c0dc40dd38d6e1eca8569aafe29e8d162bc",
+      "bytes": 69099,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA065_ZIL_325000_1fc5633a.webp",
+      "sha256": "d62b44d1a3af8e7b652739a3b35e5a93965782c80df5b9e33ce8f9c7400a6f06",
+      "bytes": 897018,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA065.webp",
+      "sha256": "d62b44d1a3af8e7b652739a3b35e5a93965782c80df5b9e33ce8f9c7400a6f06",
+      "bytes": 897018,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA065.json",
+      "sha256": "8f4c7976471269b7fe7b979feca92f3b71a51ce3da6161f92c3dd0008080ed72",
+      "bytes": 5825,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA065/ref_06.jpg",
+      "sha256": "eacb3abe22def7e3f2b462c5a85ccc7554734009a32c4324eed1ac1f50b1a601",
+      "bytes": 85592,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA065/ref_08.jpg",
+      "sha256": "d751be64487080138c4b6a8858cc29af5b2fa7ea6da1f8898d253ce5de083c32",
+      "bytes": 82891,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA065/ref_05.jpg",
+      "sha256": "79651fe3f6de054bff496edbb4a6870c1028fb0efa8763fbd464706e5419e692",
+      "bytes": 84961,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-third18-actual.json",
+      "sha256": "8451be6fdf4d9aa92641b0e5c759f341e6cc21a5561a3f92906700fa3a092355",
+      "bytes": 7717,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA066_MAZ_103_ddebfe69.webp",
+      "sha256": "835cf783063c0d6f1b73d94913fb80e5257ae58f4d1340e2ad2bc14900bab651",
+      "bytes": 868000,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA066.webp",
+      "sha256": "835cf783063c0d6f1b73d94913fb80e5257ae58f4d1340e2ad2bc14900bab651",
+      "bytes": 868000,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA066.json",
+      "sha256": "ade01b1642ebc8b81b0dd8034a086261c92e2fd27319c5200b66494f9ba60113",
+      "bytes": 5955,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA066/ref_06.jpg",
+      "sha256": "104054f567ca2cffd14a015b34d8b901ab8e1034b1975524ecd85b0cf906034b",
+      "bytes": 74468,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA066/ref_08.jpg",
+      "sha256": "09421ab6af5492e176e3bdbfa90efb7e78f411db27668766bc63679c798b817a",
+      "bytes": 72128,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA066/ref_05.jpg",
+      "sha256": "43fb51a79190171348ae6e7e2e50926d2f60b6f6005f0f29156cba0ea8ca868d",
+      "bytes": 84740,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA067_Uralets_66_29bce837.webp",
+      "sha256": "099e7ac76a50a4ac6f8e3c75db583100669b537d98296f92a7a417dcb9a9f467",
+      "bytes": 921908,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA067.webp",
+      "sha256": "099e7ac76a50a4ac6f8e3c75db583100669b537d98296f92a7a417dcb9a9f467",
+      "bytes": 921908,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA067.json",
+      "sha256": "01977a0eef7b4fefe6ba4850837ec9738cceddbe0cf59d8a4e9893cb0a4fe249",
+      "bytes": 5962,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA067/ref_06.jpg",
+      "sha256": "1bf676d7b35249350ec7452a129886458e20c9b8fd3b5526a0eecb8b31acb191",
+      "bytes": 68080,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA067/ref_08.jpg",
+      "sha256": "d28abea33937d0ab847f0c47501e3a2db5688e28750aaaed34ecb229f58770d5",
+      "bytes": 56717,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA067/ref_05.jpg",
+      "sha256": "e20f96db4672fc71a04c1b8e1a1e73da01caca8885dc08a1221a96638671ef46",
+      "bytes": 72484,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA068_LAZ_52523_fe349889.webp",
+      "sha256": "84b328fa29fe2592be7b87dc807c95da1ad56f6d09f3ee1dbaae310a5e40812a",
+      "bytes": 828354,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA068.webp",
+      "sha256": "84b328fa29fe2592be7b87dc807c95da1ad56f6d09f3ee1dbaae310a5e40812a",
+      "bytes": 828354,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA068.json",
+      "sha256": "1b34019b5baab08ba2bd6099cddfd7e51d11e920b486fd68c1c1fd2a74e0a399",
+      "bytes": 5990,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA068/ref_04.jpg",
+      "sha256": "df320f56695c39803bba626b463065ffd1d784e047ef434d7e2cb9bf15d329e9",
+      "bytes": 81978,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA068/ref_06.jpg",
+      "sha256": "5f54be6d59e375906543de171061f2261bc6458b2e5cf9c84cc0900d7b30ab7b",
+      "bytes": 80970,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA068/ref_03.jpg",
+      "sha256": "90f189310891bd584957afcfadaffab7435aa41c016cf289e3d62bc561efa6b0",
+      "bytes": 88652,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA069_Mercedes_Benz_O345_d56a9d1b.webp",
+      "sha256": "1f9d9b88b36170cd07a491c04164c27d8bdac839c8ca680442a5ab56e3395ed4",
+      "bytes": 758024,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA069.webp",
+      "sha256": "1f9d9b88b36170cd07a491c04164c27d8bdac839c8ca680442a5ab56e3395ed4",
+      "bytes": 758024,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA069.json",
+      "sha256": "c32b2cfef2f3354fa01e0d5b99d60a37ab2a520b9c89e477ea19fe2d79c37655",
+      "bytes": 6438,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA069/ref_12.jpg",
+      "sha256": "a1b2aeb8538e075f05ad1c020df56638574e5841cc55f9c4865504d4fcf9142a",
+      "bytes": 64879,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA069/ref_11.jpg",
+      "sha256": "0e09c9c093cb945af88f342b6c30015595059ec29e65764114607ea80ce571af",
+      "bytes": 67706,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA069/ref_10.jpg",
+      "sha256": "49bca98305e72cbf5f84b0c6606d76c6565575ad9ffde2bfba79792480c7e95f",
+      "bytes": 76122,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA070_PAZ_Turist_Lyuks_8_5_1beb946a.webp",
+      "sha256": "c57ddafaed218ee6b1b95fca51e787d1cd638df5885d743b60e391d1e7663379",
+      "bytes": 857886,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA070.webp",
+      "sha256": "c57ddafaed218ee6b1b95fca51e787d1cd638df5885d743b60e391d1e7663379",
+      "bytes": 857886,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA070.json",
+      "sha256": "a51d96811e1e8d56bfb8d37f64234c8ea3a930c0efd513aa4c580a37d32244ae",
+      "bytes": 6089,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA070/ref_04.jpg",
+      "sha256": "5b0e6cd2abebb3b282d72e0abbbed34f872c0f8c5fee193f6bf2e8a1638e95c2",
+      "bytes": 57306,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA070/ref_06.jpg",
+      "sha256": "2229f5a987735cd0e7fb11ced2bb80f0a9f37aa3816279d55de0a3610302226c",
+      "bytes": 59576,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA070/ref_03.jpg",
+      "sha256": "be6a05962862ab374844115f2591aa37b17b2de98043d39606ffa250e84a8952",
+      "bytes": 64468,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA072_LAZ_4207_57b7db0c.webp",
+      "sha256": "03fe77d8da446b4f500123e5829eae742d3f6643b56441f9485dbc79a464f232",
+      "bytes": 839696,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA072.webp",
+      "sha256": "03fe77d8da446b4f500123e5829eae742d3f6643b56441f9485dbc79a464f232",
+      "bytes": 839696,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA072.json",
+      "sha256": "0dd8d3b810c97f5f2553c1c81ef2b6b98be4cb4c896c8c248d059b9358f6a873",
+      "bytes": 5873,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA072/ref_08.jpg",
+      "sha256": "687bdfb23283067b1b0b5dd194eb9ca0b1153f52209a58f559bcf9825564ba87",
+      "bytes": 80051,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA072/ref_10.jpg",
+      "sha256": "0b76dad6179787da5441b9928341ae183b79c7fad4d4d477ddf13dc20e061d40",
+      "bytes": 80742,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA072/ref_07.jpg",
+      "sha256": "542d69ab1c59860235464a696ef97a4c415153fe808bd64de6dd4c5e0ee298ed",
+      "bytes": 82998,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA073_Ikarus_55_14_9d29f583.webp",
+      "sha256": "7f00099f161e097a70161713d469746a3df6e7890e816f342e4ef45cfe73fa07",
+      "bytes": 861838,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA073.webp",
+      "sha256": "7f00099f161e097a70161713d469746a3df6e7890e816f342e4ef45cfe73fa07",
+      "bytes": 861838,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA073.json",
+      "sha256": "b4c8e37d5cdddca7df98aced271d7298fa8416477851f991d2c066529954481c",
+      "bytes": 6030,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA073/ref_07.jpg",
+      "sha256": "7c2bede4493e1678bec4cad14ac47e515bacca409e402e72dee9c79668664e5f",
+      "bytes": 58488,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA073/ref_10.jpg",
+      "sha256": "fa0fcaa8fbf0d27be413dab21d4e319bda694388e5668b30751b2c2b1b29c896",
+      "bytes": 57350,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA073/ref_08.jpg",
+      "sha256": "60e64e381682505ec8693b11b23e6afd81d763c9550da9b53d4048fef6f42e2d",
+      "bytes": 58777,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA074_Alterna_4216_de7752a8.webp",
+      "sha256": "b0066781ed0991d1288ac9fa8f05a324802128eea42a22e3344334801b129dce",
+      "bytes": 782652,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA074.webp",
+      "sha256": "b0066781ed0991d1288ac9fa8f05a324802128eea42a22e3344334801b129dce",
+      "bytes": 782652,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA074.json",
+      "sha256": "89b3c31004c8482bb630367fcc904b8d23f4487c186b7219979ce4f975fbe22c",
+      "bytes": 5980,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA074/ref_07.jpg",
+      "sha256": "ced54aee8eb1363b2849a778a178938d06d152cb15ca8b548cf8c805bc89245d",
+      "bytes": 62057,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA074/ref_10.jpg",
+      "sha256": "1c24ad8b050546d6dc0395ea29763142924cc9dd404f4415f2808e99e8fde7bc",
+      "bytes": 62478,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA074/ref_08.jpg",
+      "sha256": "87ae5f919d30da544965fee3a262049b937309ef379a4abb66d4285072e484c8",
+      "bytes": 69786,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA075_LAZ_697E_81c0e8fd.webp",
+      "sha256": "36256d4eaf39cb0bafd8ee34e2ef1143ff4ca703979698af26ad3cec826e2a8b",
+      "bytes": 871920,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA075.webp",
+      "sha256": "36256d4eaf39cb0bafd8ee34e2ef1143ff4ca703979698af26ad3cec826e2a8b",
+      "bytes": 871920,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA075.json",
+      "sha256": "c577a3891cfd7cc5e024c419b84d44312c09d73c10633fa3786acaa7dced6ce0",
+      "bytes": 6011,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA075/ref_07.jpg",
+      "sha256": "f35bf99179e64e936ed14cae5dc6778bb88ecb50f50579b2c4d5ab575a8496bf",
+      "bytes": 79399,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA075/ref_10.jpg",
+      "sha256": "7330ef4932fd9f0a502750dbcbb41439510f553a88f6769bc977e76c92264f58",
+      "bytes": 76538,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA075/ref_08.jpg",
+      "sha256": "3086d1cb30eed38ca3e8414f137a83cbe38ce88b99146b2b1f0ae360bc8b72d7",
+      "bytes": 77519,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA076_ZIS_8A_e777c68f.webp",
+      "sha256": "285f07cf44c5e6526abd48a0d2eda5c50a9d34213ab861e684ef39788822fb47",
+      "bytes": 872430,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA076.webp",
+      "sha256": "285f07cf44c5e6526abd48a0d2eda5c50a9d34213ab861e684ef39788822fb47",
+      "bytes": 872430,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA076.json",
+      "sha256": "e5ca4a1d4dd72e51e7def55053ba627a2eff931fa662b0068742c5cf2f7b390d",
+      "bytes": 5958,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA076/ref_06.jpg",
+      "sha256": "ca003ce8ebcea4f567eb0182a28ce073af4148e3bcd945c3175c5d1bdcea7f94",
+      "bytes": 57639,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA076/ref_10.jpg",
+      "sha256": "3a95c58c57f2da563ddeb1d7056bc10db986e689977e1069ce7c917aeeef6b06",
+      "bytes": 52252,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA076/ref_07.jpg",
+      "sha256": "2f5897caffa39f5347ff0e04f18eeaf741ada1246594d4a7f90bc8bfc993d2d7",
+      "bytes": 62067,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA077_Ikarus_415_33_6098940f.webp",
+      "sha256": "676132f450791d7bf0510673a43b66534fa13d846e396b02d00308b7ebd86631",
+      "bytes": 813386,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA077.webp",
+      "sha256": "676132f450791d7bf0510673a43b66534fa13d846e396b02d00308b7ebd86631",
+      "bytes": 813386,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA077.json",
+      "sha256": "fc278b5d562f4c53af3e8d07dde5a87ffa29258066d2b79371a2e51499342e79",
+      "bytes": 6875,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA077/ref_07.jpg",
+      "sha256": "65b3baaf90268e0f5656182d663c0089e3c2f34ab1ca21044d8fdcc1c29e5476",
+      "bytes": 70410,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA077/ref_10.jpg",
+      "sha256": "1f30205870b0e8d40c40cad8b9737a67fde382d71263e2044f726b1fc1cac4c7",
+      "bytes": 73183,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA077/ref_08.jpg",
+      "sha256": "e7d5d113b13da67f2c76f19dd897d4533f07b77cdc058d074d4d991d57236acc",
+      "bytes": 69836,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/independent-QA.json",
+      "sha256": "6e4011bc7f1a827b963c23b662492e91c9e41271ac5eabb1ad2aa85f3dda9625",
+      "bytes": 401817,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA078_MArZ_52661_0d8b6b8e.webp",
+      "sha256": "d611b47f484045e58e80f43158c496d954235baae52b53efcdf3c49a384f6b2f",
+      "bytes": 825168,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA078.webp",
+      "sha256": "d611b47f484045e58e80f43158c496d954235baae52b53efcdf3c49a384f6b2f",
+      "bytes": 825168,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA078.json",
+      "sha256": "0a73c620d45d6e434a533ad9b19fdf4ff3776d4d296bcaadab80f6929ab16470",
+      "bytes": 6838,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA078/ref_07.jpg",
+      "sha256": "3c2b28a6ec498feb8af5001d114014453d422a867203ec02f4dd5a6e2f08403f",
+      "bytes": 62623,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA078/ref_10.jpg",
+      "sha256": "71b0bc7d6e22b605aff77c8c0a47d71b115c245c5f4c6d2c0213ff63bbf2afd4",
+      "bytes": 57741,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA078/ref_08.jpg",
+      "sha256": "1b81b9871aab71d76d51ea86627132604cac9b47b7e2600c6b73bcfb93155e2d",
+      "bytes": 67678,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA079_Volzhanin_6270_a818ddbd.webp",
+      "sha256": "f6e1adb5d0b6ef3274523e1e98cfe3047d4614cfa4a746f16759a2696a067b90",
+      "bytes": 818512,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA079.webp",
+      "sha256": "f6e1adb5d0b6ef3274523e1e98cfe3047d4614cfa4a746f16759a2696a067b90",
+      "bytes": 818512,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA079.json",
+      "sha256": "c69fe36e4112fd850184b4e709bf0b2235f841df4e68e0d89adf5a82fa77d2cc",
+      "bytes": 6691,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA079/ref_12.jpg",
+      "sha256": "415e45f421e45b95963014a54ceafa6f5a50ace940c7d62a80cd6c959080a27d",
+      "bytes": 119596,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA079/ref_11.jpg",
+      "sha256": "335650135bdbfe608eb6d6d40fe2621ae457cf34e21ad0801d2327f400603dbf",
+      "bytes": 124807,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA079/ref_10.jpg",
+      "sha256": "f77a135cb262a9860634f6768e3183c5dc4821b9d779e559e75939b5c4e52dbf",
+      "bytes": 125747,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA080_KAvZ_39766_d9446b74.webp",
+      "sha256": "07392863124e29bedfad7d73fe42a1e2a80c0ce63d9d484e0b7be1ece4660a68",
+      "bytes": 874288,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA080.webp",
+      "sha256": "07392863124e29bedfad7d73fe42a1e2a80c0ce63d9d484e0b7be1ece4660a68",
+      "bytes": 874288,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA080.json",
+      "sha256": "7f4eac4db500c2ba986abfcf25f011c4fb186fc04d4728820c16ca33cdaed959",
+      "bytes": 6863,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA080/ref_07.jpg",
+      "sha256": "ba12ffe85622b28f0532ca3f47f7a1f4b8bb496f2a1cf6214605d8baa2800f84",
+      "bytes": 68537,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA080/ref_10.jpg",
+      "sha256": "e8a9711301509cefae1d50365fd9b98ba08e68021e2b91d2b053d90d6a971ea1",
+      "bytes": 67925,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA080/ref_08.jpg",
+      "sha256": "88987ed23257f8742ee95af4a3c62636d9f6c7e626e7cd1b2a7ee5c0e4a7859b",
+      "bytes": 68230,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA081_Ikarus_260_51_dc2a29fc.webp",
+      "sha256": "f84f01dc223d754f6e785452e9e4d3545bf78b59e8e2b3fb8581fadeae4a74f5",
+      "bytes": 859642,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA081.webp",
+      "sha256": "f84f01dc223d754f6e785452e9e4d3545bf78b59e8e2b3fb8581fadeae4a74f5",
+      "bytes": 859642,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA081.json",
+      "sha256": "33094cc7911a0d91ae39952ad075f70aa06476fa3a34a114e834a9800298b368",
+      "bytes": 6908,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA081/ref_07.jpg",
+      "sha256": "6119a0b489b8e53c3491cd73fc492b6fc38e0609ce79a5ce80bb649aaa1c7bce",
+      "bytes": 62821,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA081/ref_10.jpg",
+      "sha256": "686686a179c78cdef287675f689716fcd2d5bfc3a33382058de42872e23881ea",
+      "bytes": 65873,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA081/ref_08.jpg",
+      "sha256": "8d143c23fdaf42cd1ff7af50eaaf5f98827bdb5ebfa943192620f337051ccccd",
+      "bytes": 72962,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA082_LAZ_695BT_3f355227.webp",
+      "sha256": "3304bad07e4fe345b3637e4ca2a5df61401c442fd3373fd72189955500239880",
+      "bytes": 899224,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA082.webp",
+      "sha256": "3304bad07e4fe345b3637e4ca2a5df61401c442fd3373fd72189955500239880",
+      "bytes": 899224,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA082.json",
+      "sha256": "3da3d6b14949b1ee0cdbbb3b69f20d602a1bffdec7dd40d89805dd0fe0c54026",
+      "bytes": 6862,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA082/ref_07.jpg",
+      "sha256": "27e1cc906da0fc040d4ebcb064ecc6fbc9c40165a71982030d517da465f89c01",
+      "bytes": 73611,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA082/ref_10.jpg",
+      "sha256": "715b02928e7c1a9557aaede4656500b22471445375e5a17b50c7e3474cdce632",
+      "bytes": 73252,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA082/ref_08.jpg",
+      "sha256": "1de0d9c05fdc9735b8e172d4d9f7541a1138869debe9827bd2e829e38d1c0cda",
+      "bytes": 74922,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA083_ZiU_5G_0cd22e22.webp",
+      "sha256": "ef1f2a80bf38ba92ca89a958c719fa15240c8ff4a927aecca6b551a5c879b325",
+      "bytes": 871310,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA083.webp",
+      "sha256": "ef1f2a80bf38ba92ca89a958c719fa15240c8ff4a927aecca6b551a5c879b325",
+      "bytes": 871310,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA083.json",
+      "sha256": "b9783e134cc31d6febd61c4ebc70c14ed956ca05ef090d3c36a1969a8317aaa8",
+      "bytes": 6733,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA083/ref_07.jpg",
+      "sha256": "68fef8c4091c02395d3edaa12feb8ffc7e6a368c15e30b568707ed84d59b832f",
+      "bytes": 71875,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA083/ref_10.jpg",
+      "sha256": "f140563300f68296017202fcad8a5b8b3134955d97ff5c77d783f19a2f514bf4",
+      "bytes": 71241,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA083/ref_08.jpg",
+      "sha256": "0d8713c7d97fe708bba427212a6b963e587380ffa7f639d6ee937941c73b4326",
+      "bytes": 73990,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA084_Setra_S215UL_0cf1fc75.webp",
+      "sha256": "d6553189d646c1d33f251fb042b8bcaf9b26c6104d0af585ec8fdd2c8d089906",
+      "bytes": 792604,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA084.webp",
+      "sha256": "d6553189d646c1d33f251fb042b8bcaf9b26c6104d0af585ec8fdd2c8d089906",
+      "bytes": 792604,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA084.json",
+      "sha256": "7dc670d59783a2cf3a892e2d8d679b75d44901f6ba1b81db6c57a001629a2e96",
+      "bytes": 5504,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA084/ref_07.jpg",
+      "sha256": "281171a9cf67cca593137ff104237800e3380718ca2d674ca80b609896a6c06b",
+      "bytes": 72699,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA084/ref_10.jpg",
+      "sha256": "7f8dcce7dfaac3613b94e27d9144268602cdc15b9b7501bbef160316d5e19ec9",
+      "bytes": 74731,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/owner-ui-final21-actual.json",
+      "sha256": "c02786b7e55a3505b039b0ee2121b019fa60cebe89fd83444950a68bc8bf4713",
+      "bytes": 8977,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/nashi_avtobusy/NA085_Skoda_14Tr_5f4142e4.webp",
+      "sha256": "7cc8f0a2162055d9fa50aba414e9107958cb32360505cacdea471b36260baa76",
+      "bytes": 841416,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/NA085.webp",
+      "sha256": "7cc8f0a2162055d9fa50aba414e9107958cb32360505cacdea471b36260baa76",
+      "bytes": 841416,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/NA085.json",
+      "sha256": "e74bdad90c95e7d08098b1e0c5bfb49aa4ede22dfe3a7a08f578198b267be2c5",
+      "bytes": 6916,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA085/ref_07.jpg",
+      "sha256": "09ccf9f799a15119ece2c8711f1cb9fef7106a090a87558d1563a2d7474b4b67",
+      "bytes": 73055,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA085/ref_10.jpg",
+      "sha256": "c941993b564c9208ecd9c5c69bc23066e4ba11b2b3d89cb864197462fb7e88fa",
+      "bytes": 70591,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/NA085/ref_08.jpg",
+      "sha256": "834a0c2a5009b61adf7242a26ceba7ca305fb2ecc1442426c08aba690dd7be11",
+      "bytes": 72905,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/specials/SNA001_LAZ_695B_818fdac0.webp",
+      "sha256": "a6fe0dd0bf8c627327021c138ea0e3b54b4a13b50503e21c777570943119e4a5",
+      "bytes": 902434,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/SNA001.webp",
+      "sha256": "a6fe0dd0bf8c627327021c138ea0e3b54b4a13b50503e21c777570943119e4a5",
+      "bytes": 902434,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/SNA001.json",
+      "sha256": "b11a73f6ecb69cc3213762133af1a6e4d175cfb8e4b7f740363120e76995b12b",
+      "bytes": 7155,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA001/official_04.jpg",
+      "sha256": "11b8d99caf0113836b886ab0d111c173786d8651999409519be61db8ba916d09",
+      "bytes": 59404,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA001/official_02.jpg",
+      "sha256": "33f3533d9f3ec7d69379c87613a75e8ecac9edb92830e4136e2d596373a122d1",
+      "bytes": 60906,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA001/official_03.jpg",
+      "sha256": "ad71a4489b0de2d50b5b57e45dc10e7e46365848a55e1349a183368102742bdc",
+      "bytes": 59295,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/specials/SNA002_AG_12_PAZ_3205_8944ba9a.webp",
+      "sha256": "dc1d1663feef73c9da03f01045c1ccd368e7d62e7518e33145fb8be2c7750bb8",
+      "bytes": 1043806,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/SNA002.webp",
+      "sha256": "dc1d1663feef73c9da03f01045c1ccd368e7d62e7518e33145fb8be2c7750bb8",
+      "bytes": 1043806,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/SNA002.json",
+      "sha256": "d5fa65b5436e610d09d186bd3878ac09782372c4df3c66e21fdda6887ab9da45",
+      "bytes": 6996,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA002/official_06.jpg",
+      "sha256": "7ec919e87b8500e63e21e42e2b813a1acb7781948e9193b9f5751609e95efb7f",
+      "bytes": 88854,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA002/official_04.jpg",
+      "sha256": "b1b62dd437cf986bbcb68d659f2bdb639b5233c11adf3ec80c9ce3a9639a2507",
+      "bytes": 98948,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA002/official_07.jpg",
+      "sha256": "01cfb3daaf386abc3eac682e7b2756562e51420b1089471ee8a88cbcda9f96e4",
+      "bytes": 102709,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/specials/SNA003_KAvZ_3976_AZ_01b2ad8c.webp",
+      "sha256": "39d4d1cd923aabf50a5b59239132231669908d1ea1f67a016bbd13b37ef35f88",
+      "bytes": 933188,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/SNA003.webp",
+      "sha256": "39d4d1cd923aabf50a5b59239132231669908d1ea1f67a016bbd13b37ef35f88",
+      "bytes": 933188,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/SNA003.json",
+      "sha256": "df309c75963fa9308b065b1565a846e0b911c32c08cfbcc832f04b7b735bb10c",
+      "bytes": 7033,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA003/official_02.jpg",
+      "sha256": "bbd6f14c09d5cc3c64b22b68c65cd8b083a0fb81c6b437139a0318c43cbd9cb8",
+      "bytes": 66549,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA003/official_04.jpg",
+      "sha256": "f818a0c991ae4bd6e6379f54fd69931779011aa040cab4eaab6135091e73be5d",
+      "bytes": 58214,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA003/official_03.jpg",
+      "sha256": "6cd6341775a4da422700cac27b62a5db4ffd6c08a304028379d3fe749a635328",
+      "bytes": 60544,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/specials/SNA004_PTS_TsT_Magnoliya_5932_449b4547.webp",
+      "sha256": "7d4f14c03fd0bdde8fd8983666822d80f791f57fe8e4ddc942fbf81241791e4c",
+      "bytes": 918746,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/SNA004.webp",
+      "sha256": "7d4f14c03fd0bdde8fd8983666822d80f791f57fe8e4ddc942fbf81241791e4c",
+      "bytes": 918746,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/SNA004.json",
+      "sha256": "8bd2f73e8d7c9bb679a374c2dba6f0d4b7f3246da6575d09d01cc123f16b05a5",
+      "bytes": 7229,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA004/fallback_04.jpg",
+      "sha256": "9367d674b2b64f73adfbfbadbec42ad5a56bbe6eed16ab508c1de7a8571e7ad7",
+      "bytes": 80364,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA004/fallback_06.jpg",
+      "sha256": "01be2a313024784a16c56b2e3a14cecb1fb3596d628cdf8bb0b416afaee58f31",
+      "bytes": 72889,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA004/fallback_07.jpg",
+      "sha256": "eb4bd18ea9f3b2189a340f46cacf4a5af4a7384076f7c8e615864d3e12444ea9",
+      "bytes": 80662,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/specials/SNA005_AS_5_LAZ_695N_ff66f54d.webp",
+      "sha256": "ce833aa15c4abe1df0d59955d52199cfc575fecf99e6f9d36f6486c3ad5aa508",
+      "bytes": 943744,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/SNA005.webp",
+      "sha256": "ce833aa15c4abe1df0d59955d52199cfc575fecf99e6f9d36f6486c3ad5aa508",
+      "bytes": 943744,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/SNA005.json",
+      "sha256": "c5a5ca1d3fa9f30ccb7cb41f3e04972e49abbdc38ac517559f98879eca69171f",
+      "bytes": 7057,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA005/official_04.jpg",
+      "sha256": "89750977cdd78d0ece021a22104e20004373af4d48f33c51c6c2641d9ca57bc0",
+      "bytes": 79301,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA005/official_07.jpg",
+      "sha256": "e43361704e78b64a1c3393a8b53edbba6382bd3fdf928d002a4acee829e890e5",
+      "bytes": 80079,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA005/official_08.jpg",
+      "sha256": "28b915a1179580b45c7fb693720f48e4cb007633e6c9a06a62823a84b0041392",
+      "bytes": 76341,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/specials/SNA006_ZIL_158V_c8cf7b29.webp",
+      "sha256": "9d92632ad41222acaabbdc8caa7b0ee158302125cfb77c99e15d8a03ac1bc259",
+      "bytes": 924394,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/SNA006.webp",
+      "sha256": "9d92632ad41222acaabbdc8caa7b0ee158302125cfb77c99e15d8a03ac1bc259",
+      "bytes": 924394,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/SNA006.json",
+      "sha256": "609f9861ae7d3797f22416e65ff997365c396975b1f5b1f3f176f7c37d962b60",
+      "bytes": 7066,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA006/official_08.jpg",
+      "sha256": "0dce97ae4f456f1292effa711a8ef5166775cbfa969a2347df084cd819c520b6",
+      "bytes": 70955,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA006/official_06.jpg",
+      "sha256": "249c87b7cdd608f46e63f5603f1a61f45db51dcf094f45775aa7641b6dd2404b",
+      "bytes": 78454,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA006/official_03.jpg",
+      "sha256": "8b4ab09fabbe2a4eba55fae68ccdc8c645b20c736c5c20799c6dd24349e0a1a8",
+      "bytes": 79322,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/specials/SNA007_PAZ_3742_ff2f5a71.webp",
+      "sha256": "f0f0d42319233c3fea86cb251f033394a81446842e1bf157d2977c950d3014c8",
+      "bytes": 985490,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/SNA007.webp",
+      "sha256": "f0f0d42319233c3fea86cb251f033394a81446842e1bf157d2977c950d3014c8",
+      "bytes": 985490,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/SNA007.json",
+      "sha256": "f68245550b741977a2ba1aa36f5877410f7b0617cbea8d910b9e33177d04d0d5",
+      "bytes": 7047,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA007/official_03.jpg",
+      "sha256": "6d8cb973ce3d527ef7e52e540938d45582f46dbff08b173f43f32144c501abf5",
+      "bytes": 98203,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA007/official_02.jpg",
+      "sha256": "3515181b7406dd5194887f31ff71d68f99ec3b7a24128379f0bc1dbbf18853a8",
+      "bytes": 93289,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA007/official_04.jpg",
+      "sha256": "daad4fa85c3d6caeb01b5707b4e8f1febbc23750cbc8189df31a299ef248e60d",
+      "bytes": 79792,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/specials/SNA008_ZIS_155_d755185c.webp",
+      "sha256": "8d45757a1b983eae663e81851a7f04725034b46b0a136c811e191ad79f1df55f",
+      "bytes": 955274,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/SNA008.webp",
+      "sha256": "8d45757a1b983eae663e81851a7f04725034b46b0a136c811e191ad79f1df55f",
+      "bytes": 955274,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/SNA008.json",
+      "sha256": "a493784653d3fb41794e314aeeab16ac4d4d90c9ac503eed50d9b5505f87019a",
+      "bytes": 7152,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA008/official_02.jpg",
+      "sha256": "ebd776a58c7901ca497b529c71dd2340a15834c048d34214fd5f802b8573fc61",
+      "bytes": 58991,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA008/official_05.jpg",
+      "sha256": "1f76723e0655786d19a6460b5d49a96324e8e13047cbd555ff3d38361e8ee623",
+      "bytes": 49842,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA008/official_03.jpg",
+      "sha256": "ed9d917c248b3ba510fad0f9a2318b51c8707785a6c09e18293f5902b629e924",
+      "bytes": 54248,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/specials/SNA009_LAZ_4969_3dacc6b6.webp",
+      "sha256": "ede4fb0f9e65533788e7eaead7502e5a4c3da04500de6e1b2b4dea791d6c59bc",
+      "bytes": 885428,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/SNA009.webp",
+      "sha256": "ede4fb0f9e65533788e7eaead7502e5a4c3da04500de6e1b2b4dea791d6c59bc",
+      "bytes": 885428,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/SNA009.json",
+      "sha256": "7a4000c03bf25ca85c648ffa594e16233e297c563fc6b06e47c614d5faa7e76e",
+      "bytes": 7006,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA009/official_07.jpg",
+      "sha256": "96b7111cd146bd7322a2047cd419666e3f89d56d7a471a883bfddc3c9eb8eb9b",
+      "bytes": 83949,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA009/official_08.jpg",
+      "sha256": "e193bdc09fa5e9ff07dfaed4dce015280877c6be994fae8a026cecc3a7e9df46",
+      "bytes": 76870,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA009/official_06.jpg",
+      "sha256": "ec92a26f1764ce3f8ec4c996425bb6bbf4a5440dd390831c8eb067cfb9057336",
+      "bytes": 84253,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/specials/SNA010_LiAZ_5919_5765abde.webp",
+      "sha256": "41b89e046eb1342a85600bebf6568e295e4c964844af1dc44f12b15dbc30059d",
+      "bytes": 793030,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/SNA010.webp",
+      "sha256": "41b89e046eb1342a85600bebf6568e295e4c964844af1dc44f12b15dbc30059d",
+      "bytes": 793030,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/SNA010.json",
+      "sha256": "a80890c4e97f7d6a7bf6da530e9b6754b0031730f6058054ca42ec2770e7d356",
+      "bytes": 7073,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA010/official_05.jpg",
+      "sha256": "89528f3637a9f85376e90b6dd56bf578b391ca46a074f608258128720f6c5fb7",
+      "bytes": 70353,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA010/official_08.jpg",
+      "sha256": "6046c179244e0a58b875cdf381979f2033ab2c6d0e5bedc228590c0ec169e215",
+      "bytes": 66863,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA010/official_07.jpg",
+      "sha256": "0ea3da10cb9cfe9d15c288dc15c49b87180aa4d3db704417380ba9decaebe4df",
+      "bytes": 68305,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/specials/SNA011_TG_3_ae9d288e.webp",
+      "sha256": "dc89b1c523113a3bb458dfe103adaec9818c077269ad45ff0a8c09cac6d4d8b8",
+      "bytes": 997944,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/SNA011.webp",
+      "sha256": "dc89b1c523113a3bb458dfe103adaec9818c077269ad45ff0a8c09cac6d4d8b8",
+      "bytes": 997944,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/SNA011.json",
+      "sha256": "0c5b0406fca9cea4cffff5d66b9f39af321f8a56431064a914e50c2dd7a8244f",
+      "bytes": 7045,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA011/official_05.jpg",
+      "sha256": "aa796ca8c48c914f7057fb3e0c3422affabfffbc48d30a75fc8b3f8f9228ab30",
+      "bytes": 75217,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA011/official_08.jpg",
+      "sha256": "191ac1593412f1cf609e636d02981ea2664b0d16018ed34ea42004cc513403b6",
+      "bytes": 69192,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA011/official_06.jpg",
+      "sha256": "ecefd25ded5b4e73f60a1cef90323efde282e4e3d8de7673e525c9eed0ffe191",
+      "bytes": 72616,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/specials/SNA012_PAZ_659_f71f366a.webp",
+      "sha256": "07ec461bca80a17685366980bbf93ab89bed8633c993e52bce4cad5e1605c193",
+      "bytes": 993852,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/SNA012.webp",
+      "sha256": "07ec461bca80a17685366980bbf93ab89bed8633c993e52bce4cad5e1605c193",
+      "bytes": 993852,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/SNA012.json",
+      "sha256": "11d61ac2d9fa819b147eac3bd3cb0c8bd1c4fc88f3e0b0a042bc6fff9a09d0ca",
+      "bytes": 6973,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA012/official_05.jpg",
+      "sha256": "27411dd3949a05d6136ff0dfbcf620bacc061e9c78ffa5f262ed89fc5a56a1d3",
+      "bytes": 87597,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA012/official_06.jpg",
+      "sha256": "1457a19c5f187bfcf9721f9321ca76f7d2454b3c1a247c947b45b83033ca56f7",
+      "bytes": 90879,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA012/official_08.jpg",
+      "sha256": "f596d62545a7313950c777328d1b386e48b7d4f8828b40d99255aa93986f604e",
+      "bytes": 77873,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/specials/SNA013_LAZ_699P_2d202854.webp",
+      "sha256": "ef8e52949788cf78d200190f7b6c4256768822b22645e93bc379dfd4326d40af",
+      "bytes": 848992,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/SNA013.webp",
+      "sha256": "ef8e52949788cf78d200190f7b6c4256768822b22645e93bc379dfd4326d40af",
+      "bytes": 848992,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/SNA013.json",
+      "sha256": "424c885fbf01e3ca5c938937be5cfef618ead3bc07a2a490769937fa2773d83c",
+      "bytes": 7078,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA013/official_06.jpg",
+      "sha256": "59d9ea8e15355987514f92f9a382e5523346fa45542fb93036f3c0d64200a41b",
+      "bytes": 83938,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA013/official_08.jpg",
+      "sha256": "cf04f9c9c09a2eab68121b09fde436b4b119ec24954e8bd84b944647d9e0fac6",
+      "bytes": 87757,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA013/official_05.jpg",
+      "sha256": "a70c18a1dff44677c9c286cd706a6bb6071e7aa3566704b7ed1c49c0fa3e5b38",
+      "bytes": 93024,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/specials/SNA014_KAvZ_685_8695981f.webp",
+      "sha256": "9e7807cedad0fb6f4350e03db978a8642575867aea755546635a9d285e3cdbf8",
+      "bytes": 968416,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/SNA014.webp",
+      "sha256": "9e7807cedad0fb6f4350e03db978a8642575867aea755546635a9d285e3cdbf8",
+      "bytes": 968416,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/SNA014.json",
+      "sha256": "7d4e75c218a92057e736ae1e0d1f9670bbdd23ee56fdf814fb9e594d7b28fa8b",
+      "bytes": 7046,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA014/official_06.jpg",
+      "sha256": "a70c37ac2aeee189eed40241b9813f352da66466fbab64215fc79785a121c45a",
+      "bytes": 86856,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA014/official_08.jpg",
+      "sha256": "3d86678a6392258de352b09c2e8a34344788f2f5ab618418d930ccd1a0ffd1ad",
+      "bytes": 79030,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA014/official_05.jpg",
+      "sha256": "860d07c87c2ca2b33725c5e1c02457cc1d050fd5c3734af660c575c3fef1f25c",
+      "bytes": 86240,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/specials/SNA015_LiAZ_677P_ee8d2ef1.webp",
+      "sha256": "6654b18b62a6e4a6900f2c72ad730fb361cb50b5be786f9b77ca28516d7e38a9",
+      "bytes": 908540,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/SNA015.webp",
+      "sha256": "6654b18b62a6e4a6900f2c72ad730fb361cb50b5be786f9b77ca28516d7e38a9",
+      "bytes": 908540,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/SNA015.json",
+      "sha256": "e0103a9206eea14f5f6cca659e43657dc16a6861c8989bd2bae071477202aaca",
+      "bytes": 17585,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA015/current_article_00.jpg",
+      "sha256": "f3427fff67c4c65727bca0db793281499b9337e3e076c993c9181f5b692e1b53",
+      "bytes": 63825,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA015/current_article_01.jpg",
+      "sha256": "2b8d2cb6cc3a92f2309efe6f5dfdadbe0731e9a5a6ee3dd13d1cadd99575bcbd",
+      "bytes": 62311,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA015/supplemental_article_01.jpg",
+      "sha256": "fc16ed3009ea9423b17254668b7aa1d69041b1def3fa1077da25966e5d37721b",
+      "bytes": 45419,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA015/supplemental_article_02.jpg",
+      "sha256": "1a5a251e223fd83bd3fb0a16aa8f49c55cbf92d7ce5d7f345f02aa06f472b352",
+      "bytes": 44806,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA015/supplemental_article_03.jpg",
+      "sha256": "ec7e40ab8a298d834970cb974f72a9a8328f5958dd69ae23c9d34e56f3384251",
+      "bytes": 45037,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA015/supplemental_article_04.jpg",
+      "sha256": "4feb33ff3523587dbd4f2d6e74374b57c5fd337e71abca3e87a038c0f42db284",
+      "bytes": 46102,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA015/supplemental_article_05.jpg",
+      "sha256": "9a4f054e6ad33719cad919d63b596f429aa9ca82c333ae464a6f886e990e0307",
+      "bytes": 41932,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA015/current_article_02.jpg",
+      "sha256": "ad4b477b3a29677d175c17d9672507f883fa7d54d9b03b061af1cca82a4438cf",
+      "bytes": 30449,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA015/supplemental_article_06.jpg",
+      "sha256": "538106d015cb339e18c908f4fcef2343c95cffb7848d7b7fbec471c4bcc780c8",
+      "bytes": 65690,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-personal/SNA015.json",
+      "sha256": "00b6c72134ea0431394a3e8cae3038183194b087ea562a36a3a19da48b8ffd1d",
+      "bytes": 7453,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/specials/SNA016_PAZ_3916_PVS_4_3f414820.webp",
+      "sha256": "a48a028b881ccae94edd567636e9e1a346eae8689751fc418629352411cf3919",
+      "bytes": 932102,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/SNA016.webp",
+      "sha256": "a48a028b881ccae94edd567636e9e1a346eae8689751fc418629352411cf3919",
+      "bytes": 932102,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/SNA016.json",
+      "sha256": "644651ce21c9f824493a90d500e3cd5ab90dca639c5ebbba9d5f2e205822b9c8",
+      "bytes": 7154,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA016/official_07.jpg",
+      "sha256": "a46116024171e0aea3a7a377fc82670a4ef63654594ee8cc32b483633ca46451",
+      "bytes": 73494,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA016/official_10.jpg",
+      "sha256": "50716760615fd2425e4980f055a668dd7bf6c9a3211ab81d2910cc3f8f0ca1ee",
+      "bytes": 69068,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA016/official_08.jpg",
+      "sha256": "502e00febb7d196fe70e58308e4db0ab0c2d61f1fd4820d692df9ba817257187",
+      "bytes": 70270,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/specials/SNA017_Ikarus_630_6d74eb31.webp",
+      "sha256": "ba54bd32e8d1541b268201cb8e4483144cb71389c50927b9413924f9bd50e356",
+      "bytes": 865992,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/SNA017.webp",
+      "sha256": "ba54bd32e8d1541b268201cb8e4483144cb71389c50927b9413924f9bd50e356",
+      "bytes": 865992,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/SNA017.json",
+      "sha256": "d1635b98d6ed7bcd821fb3bfee673d1d20ebc94dcd002268f509bca513a7ffbe",
+      "bytes": 7522,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA017/official_07.jpg",
+      "sha256": "2353710a9c3bb8b15f1af0fe43202d466296145e052e0b5d90e2928edcfce986",
+      "bytes": 62546,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA017/official_10.jpg",
+      "sha256": "72430b5d34cf8fd593912cc74bbb77c68f7c1cdb534d406731710349f9373a6c",
+      "bytes": 60500,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA017/official_08.jpg",
+      "sha256": "4bc200f347015242c225f84e239a1abc6418a546958431e2ddcfbdafb5ceb8a5",
+      "bytes": 60788,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-personal/SNA017.json",
+      "sha256": "7d1d57348aae1d3e9043e91f448638dc3c03e0e3fb7e90c19ad49859982a89cf",
+      "bytes": 5771,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/specials/SNA018_PAZ_3205_30K_9a5bb943.webp",
+      "sha256": "5d7cfac243f97e9c03f527b2ea28c4dc3691e72fbb026c79676c7b29d0e8964f",
+      "bytes": 846714,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/SNA018.webp",
+      "sha256": "5d7cfac243f97e9c03f527b2ea28c4dc3691e72fbb026c79676c7b29d0e8964f",
+      "bytes": 846714,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/SNA018.json",
+      "sha256": "69d6fad902a4a17fa7416a0e77c84d41c7052bf0f0aab8484f82c3c6f341feac",
+      "bytes": 17087,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA018/current_article_00.jpg",
+      "sha256": "3c27bad9ecb455e14d71eed09dff9832f2a452358374b83490b5f2e991b63d5e",
+      "bytes": 88505,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA018/current_article_01.jpg",
+      "sha256": "1be458578ab5c311712727e547e403e792f2eee2f8b37b7a1b8a5d538e9e4c1a",
+      "bytes": 96338,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA018/supplemental_article_01.jpg",
+      "sha256": "8116c59a0363d5e3ed930daf36bcd55dda5c173937abfd66683059d57e7d3b00",
+      "bytes": 50524,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA018/supplemental_article_02.jpg",
+      "sha256": "1d5b3e4b96091aa6b98936b03ac45b1c3f0c046bfa055dadfc374cea1833d885",
+      "bytes": 40103,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA018/supplemental_article_03.jpg",
+      "sha256": "98040dbce9ff720024607195174cf21e10ac35f336ba3f758cad6b63c5c95a13",
+      "bytes": 48817,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA018/supplemental_article_04.jpg",
+      "sha256": "c523319db3b4b7a286997a8c589b91fc8c514ceefa3cd5d7f817faec86da935e",
+      "bytes": 43581,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA018/supplemental_article_05.jpg",
+      "sha256": "a3fa0c3b5966aaf24bad15b2b4080213dd7c5fdd996a9cd8761e4d0311d9d6fe",
+      "bytes": 44781,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA018/supplemental_article_06.jpg",
+      "sha256": "db4474be3f8bab7d5b45ff693c5ec69a58691e6a287e0643f5c86630d0d22a28",
+      "bytes": 46775,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-personal/SNA018.json",
+      "sha256": "80e9be5264128bab7ed0d04c8e380ef95057ab22309f403f27ab07098668987d",
+      "bytes": 10099,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/archive/webp/specials/SNA019_KTG_1_989b6a18.webp",
+      "sha256": "6567736a5402f5c22ecd629a34cf7e033c91c076b69fe8a486c51a446147867d",
+      "bytes": 805502,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/upload/SNA019.webp",
+      "sha256": "6567736a5402f5c22ecd629a34cf7e033c91c076b69fe8a486c51a446147867d",
+      "bytes": 805502,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/root-adoptions/SNA019.json",
+      "sha256": "936d50c837d0145f56eaadb11ae5ceda0f195efd172ad23de607039650ebec91",
+      "bytes": 7077,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA019/official_07.jpg",
+      "sha256": "abfdc7b7a04764b5f8243004cebecc1e6a3ef67d131a9bcfb605768adb022ff3",
+      "bytes": 57762,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA019/official_10.jpg",
+      "sha256": "f5d312eb3bb34019c8a8f58d18f2d272cbad3678091b1c5da70e553c39b50455",
+      "bytes": 54665,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/modimio/qa-b/references/SNA019/official_08.jpg",
+      "sha256": "9141a5ff5ae499395f4948e061bb099a4cee52a37f0b2291b990780b8188cd88",
+      "bytes": 58035,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "REPO/docs/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md",
+      "sha256": "52c896559f95944d6c87a8432f7d6757dc7903b23f14d2d8441f4c0d16cee5a0",
+      "bytes": 14628,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/technical-raster81.json",
+      "sha256": "662a7931ee568c6354b448e27fcc2102c8263a9a0c4c7dbdf78477f7fc98cdde",
+      "bytes": 101795,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/icv240d-research/research.json",
+      "sha256": "d03c34d2c48281e645dcaee5deb9e337e99ca3053965a224e88134141c0ebb2c",
+      "bytes": 14560,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/icv240d-research/ICV240D-bechet-exact-photo-0.jpg",
+      "sha256": "83932412c49e272df7dd468f747f8a7d09df976b5536258918f0c28f7b40a3c2",
+      "bytes": 82913,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "REPO/work/icv-ist-images-20261202/icv-hold-research/research.json",
+      "sha256": "b51fdb63582ef219b90516d61a95ffcc9c6f94c8d98588002f1f06ea29e0d089",
+      "bytes": 52360,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/icv240d-research/actual-photo-downloads.json",
+      "sha256": "df4cbc0e52fe1dc5ec54d82c974a4bb1dee7eb0c898617b61f7ec6d495f7dbbc",
+      "bytes": 920,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/icv240d-research/autohobbi-exact-search.html",
+      "sha256": "2f27a53963df001420db96b95e4575c6ef16cc375c822f0e82ba2360eb6e7d81",
+      "bytes": 163015,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/icv240d-research/autohobbi-icv.html",
+      "sha256": "14c05b011621a8a49e32ad1c27bc671652dd7bb6aff5a94b152a24390937c7d1",
+      "bytes": 246541,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/icv240d-research/bechet-exact-product.html",
+      "sha256": "13bc2819bc9d61ad9ef4f90cb303169bf84ce37d1177d69590efcaf4bc7ab705",
+      "bytes": 104151,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/icv240d-research/model-car-exact-filter.html",
+      "sha256": "db8eef401e2d371d63da49f3cf2c4a6a662b917572585590eb99540f54bda3cf",
+      "bytes": 502679,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/icv240d-research/model-car-index.html",
+      "sha256": "457ba7444f2ad0d2e87553eaa9f2809113605a7803e04949f21d18e63a150f94",
+      "bytes": 558411,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/icv240d-research/scalebay-catalog-client.js",
+      "sha256": "e581de8d0e0e21e366095cf0ea66ce6cd1c5a706fbc423dbd95da1ece300c169",
+      "bytes": 521,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/icv240d-research/scalebay-index.html",
+      "sha256": "7df3c747725ef7bc29b8d050f3acf79c7ef6d61494d4de6ae2ef457b72f3958f",
+      "bytes": 257263,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/icv240d-research/scalebay-public-app.js",
+      "sha256": "2bf29f87b91ab61df4a177e2be80c210931a7efb1ae5c5b412e657462adc2b1b",
+      "bytes": 944460,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/icv240d-research/scalebay-seller-public-catalog.html",
+      "sha256": "9367636875b0d8bad1dfaca259ba3afe8c666b6c629b08345c06b4fe5c63a4e8",
+      "bytes": 57797,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/icv240d-research/scalebay-sibling-archive.html",
+      "sha256": "b0b4ebd0522491faf4482c76eb29adb44385760bc03633095000a3bacee06d14",
+      "bytes": 128100,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/icv240d-research/wayback-bechet-image-index.http.txt",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/icv240d-research/write_research.py",
+      "sha256": "cff6de9ddbb6b312bec82508fdb629900a4a3bc6256d34edf1d5e56b36542c84",
+      "bytes": 8792,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/icv240d-research/root-chrome-search-supplement.json",
+      "sha256": "6d9a5d65fbda9c9bc8beb3c76ecfb892e34c938ced10f0341c7a22a530010640",
+      "bytes": 1179,
+      "pinned_in_final_proof": true
+    },
+    {
+      "path": "TASK/evidence-draft/build_evidence.py",
+      "sha256": "19ee8b213a8f22ff2f4ba9e29eb2cd61e9bdd3402b4bda316318b509a0cdef0e",
+      "bytes": 21268,
+      "pinned_in_final_proof": false
+    }
+  ],
+  "unbound_input_exceptions": [
+    {
+      "path": "TASK/final-public-verification-actual.json",
+      "sha256": "0af2b5957407871e821ffa437be5a429fb0594a5d9d6460803116d774810c918",
+      "bytes": 730870,
+      "pinned_in_final_proof": false
+    },
+    {
+      "path": "TASK/evidence-draft/build_evidence.py",
+      "sha256": "19ee8b213a8f22ff2f4ba9e29eb2cd61e9bdd3402b4bda316318b509a0cdef0e",
+      "bytes": 21268,
+      "pinned_in_final_proof": false
+    }
+  ],
+  "provided_privacy_audit": [
+    {
+      "original_pin": {
+        "path": "TASK/modimio/archive/README.md",
+        "sha256": "8bde60aa59cb5bc285e2e07fa088ef95a7d42af75a310c19e97ddb70afdcd302",
+        "bytes": 4518,
+        "pinned_in_final_proof": true
+      },
+      "payload_path": "provided/README.md",
+      "payload_sha256": "8bde60aa59cb5bc285e2e07fa088ef95a7d42af75a310c19e97ddb70afdcd302",
+      "original_bytes_exact": true,
+      "claim_status": "Provided claims; no external PNG/dispatch certification."
+    },
+    {
+      "original_pin": {
+        "path": "TASK/modimio/archive/catalogue_mapping.csv",
+        "sha256": "19b3fd0056e588e6b3abae72850f2f43729136a59abd7518b4fb3eba27f08fc2",
+        "bytes": 42422,
+        "pinned_in_final_proof": true
+      },
+      "payload_path": "provided-normalized/catalogue_mapping.csv",
+      "payload_sha256": "a7d25ef55be7a25eaf167634c57610e3558003332718918351e6c7916d099ba4",
+      "original_bytes_exact": false,
+      "claim_status": "Provided claims; no external PNG/dispatch certification."
+    },
+    {
+      "original_pin": {
+        "path": "TASK/modimio/archive/manifest.json",
+        "sha256": "2c049b22b4c977dba4cfc6ef98bf9ca91f026fa8db7c57f2f6cc5db7a5ec9822",
+        "bytes": 1404331,
+        "pinned_in_final_proof": true
+      },
+      "payload_path": "provided-normalized/manifest.json",
+      "payload_sha256": "d0502d62710520325c82f68699d3ea2622e303fdb977ba61ac589ac496dc4882",
+      "original_bytes_exact": false,
+      "claim_status": "Provided claims; no external PNG/dispatch certification."
+    },
+    {
+      "original_pin": {
+        "path": "TASK/modimio/archive/validation.json",
+        "sha256": "0a8e3c470fbe2d7c63fe44815f51093f4ba22240404f751ee40190a04139878b",
+        "bytes": 96457,
+        "pinned_in_final_proof": true
+      },
+      "payload_path": "provided/validation.json",
+      "payload_sha256": "0a8e3c470fbe2d7c63fe44815f51093f4ba22240404f751ee40190a04139878b",
+      "original_bytes_exact": true,
+      "claim_status": "Provided claims; no external PNG/dispatch certification."
+    },
+    {
+      "original_pin": {
+        "path": "TASK/modimio/archive/factory/current_verification.json",
+        "sha256": "80c3894d2ed7cb5d7fc79fb8ddcd00a8c2ec42fe31d2d0590204020df697d754",
+        "bytes": 3706,
+        "pinned_in_final_proof": true
+      },
+      "payload_path": "provided-normalized/factory/current_verification.json",
+      "payload_sha256": "ad27f75690739525a62fcc7ea90d3ef8993a8a5b6b5c23290fc1fea2e2162059",
+      "original_bytes_exact": false,
+      "claim_status": "Provided claims; no external PNG/dispatch certification."
+    },
+    {
+      "original_pin": {
+        "path": "TASK/modimio/archive/factory/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md",
+        "sha256": "52c896559f95944d6c87a8432f7d6757dc7903b23f14d2d8441f4c0d16cee5a0",
+        "bytes": 14628,
+        "pinned_in_final_proof": true
+      },
+      "payload_path": "provided/factory/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md",
+      "payload_sha256": "52c896559f95944d6c87a8432f7d6757dc7903b23f14d2d8441f4c0d16cee5a0",
+      "original_bytes_exact": true,
+      "claim_status": "Provided claims; no external PNG/dispatch certification."
+    }
+  ],
+  "archive_code_and_HTML_hashes_only": [
+    {
+      "original_pin": {
+        "path": "TASK/modimio/archive/review.html",
+        "sha256": "6bed7a6b67a01e5b18f6a19579bdbcaee44df576da8d157f545cdfea6e09e90a",
+        "bytes": 112526,
+        "pinned_in_final_proof": true
+      },
+      "copied_into_payload": false,
+      "executed": false
+    },
+    {
+      "original_pin": {
+        "path": "TASK/modimio/archive/package_buses.py",
+        "sha256": "54a93a111594e78f5a46cf97cf54b2fbe1b254b05c1dbee48f41acc98ee805a3",
+        "bytes": 25087,
+        "pinned_in_final_proof": true
+      },
+      "copied_into_payload": false,
+      "executed": false
+    },
+    {
+      "original_pin": {
+        "path": "TASK/modimio/archive/factory/catalogue_illustration_visual_standard.py",
+        "sha256": "e219b06dd364957a93bb0e1a30bcb6e3982359ea73d4c8688ed7230111bf0939",
+        "bytes": 12947,
+        "pinned_in_final_proof": true
+      },
+      "copied_into_payload": false,
+      "executed": false
+    }
+  ],
+  "payload_files": [
+    {
+      "path": "README.md",
+      "sha256": "f555b311bac98a76416400f7d5f18abec54480bf82df77160dbadfe7760f48fb",
+      "bytes": 1173
+    },
+    {
+      "path": "ROOT-adoptions.json",
+      "sha256": "bd8829433fcefcea735fe09bb794504e19aaed4c5716eaf1d0899535922e2dae",
+      "bytes": 649058
+    },
+    {
+      "path": "actual-owner-UI-five-values.json",
+      "sha256": "4600f41b06c82831abb51a798191a6c89b888bd2998b461007ca52e11c89fe16",
+      "bytes": 34039
+    },
+    {
+      "path": "baseline-summary.json",
+      "sha256": "cea5633d7dea26c525de34174df515f155cc3540e0aec09182609aa5275226b5",
+      "bytes": 315
+    },
+    {
+      "path": "final-PASS-summary-and-derivatives.json",
+      "sha256": "ef11d91ae9b15dcf465a9a63073dd6bf484fddc9379311f5c6e79425e594af39",
+      "bytes": 235313
+    },
+    {
+      "path": "provided-normalized/.gitattributes",
+      "sha256": "f597dbb38405d6da79135e0129e01082bf048d95dd8b5e8ad4a43785409e096f",
+      "bytes": 51
+    },
+    {
+      "path": "provided-normalized/catalogue_mapping.csv",
+      "sha256": "a7d25ef55be7a25eaf167634c57610e3558003332718918351e6c7916d099ba4",
+      "bytes": 41948
+    },
+    {
+      "path": "provided-normalized/factory/current_verification.json",
+      "sha256": "ad27f75690739525a62fcc7ea90d3ef8993a8a5b6b5c23290fc1fea2e2162059",
+      "bytes": 3583
+    },
+    {
+      "path": "provided-normalized/manifest.json",
+      "sha256": "d0502d62710520325c82f68699d3ea2622e303fdb977ba61ac589ac496dc4882",
+      "bytes": 1395400
+    },
+    {
+      "path": "provided/.gitattributes",
+      "sha256": "f597dbb38405d6da79135e0129e01082bf048d95dd8b5e8ad4a43785409e096f",
+      "bytes": 51
+    },
+    {
+      "path": "provided/README.md",
+      "sha256": "8bde60aa59cb5bc285e2e07fa088ef95a7d42af75a310c19e97ddb70afdcd302",
+      "bytes": 4518
+    },
+    {
+      "path": "provided/factory/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md",
+      "sha256": "52c896559f95944d6c87a8432f7d6757dc7903b23f14d2d8441f4c0d16cee5a0",
+      "bytes": 14628
+    },
+    {
+      "path": "provided/validation.json",
+      "sha256": "0a8e3c470fbe2d7c63fe44815f51093f4ba22240404f751ee40190a04139878b",
+      "bytes": 96457
+    },
+    {
+      "path": "source-QA-a.json",
+      "sha256": "64b2efdc7249b96ebef649324cde5344fb50c391343e9124ba5417b5026df30d",
+      "bytes": 236866
+    },
+    {
+      "path": "source-QA-b.json",
+      "sha256": "4e2ed544d416619d6ce21f00924e70a4bbed43a3ccd6e27dd10fc8e747abe7ff",
+      "bytes": 388512
+    },
+    {
+      "path": "summary.json",
+      "sha256": "1295984998083f28c9adc589396137e7007d16332b463c949f359aeb5fca969a",
+      "bytes": 1043
+    },
+    {
+      "path": "supporting-evidence.json",
+      "sha256": "fa7d361214d034ac154b3748dce005814f2071db0f6ac6277259afea24abab8c",
+      "bytes": 772611
+    }
+  ],
+  "payload_sha256": "531af959b68a8e964cc0a34690c51548d68f63960ab62dd58a08efbd0a9ff621",
+  "payload_digest_contract": "Canonical UTF8 JSON sorted files array; excludes evidence-index.json; original input/output hashes distinct."
+}

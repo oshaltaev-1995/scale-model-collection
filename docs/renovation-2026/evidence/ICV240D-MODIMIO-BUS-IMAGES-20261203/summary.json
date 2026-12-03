@@ -1,0 +1,45 @@
+{
+  "schema": "MODIMIO_FINAL_SCOPE_V1",
+  "scope": {
+    "expected_new_primary": 81,
+    "expected_replacements": 0,
+    "current_generation_calls": 0,
+    "observed_global_total": 4045,
+    "observed_global_primary_count": 2462,
+    "manufacturer_coverage": {
+      "modimio": {
+        "cards": 232,
+        "images": 110
+      },
+      "icv": {
+        "cards": 88,
+        "images": 87
+      }
+    },
+    "series_coverage": {
+      "main": {
+        "cards": 85,
+        "images": 85
+      },
+      "special": {
+        "cards": 19,
+        "images": 19
+      }
+    },
+    "publications": 81,
+    "missing": 1583,
+    "provided_ready_WebP": 81,
+    "reported_external_prompt_records": 148,
+    "adopted_physical_photos": 238,
+    "adopted_context_images": 2,
+    "external_original_PNG_identity_and_dispatch_verified": false
+  },
+  "status": "PASS",
+  "expected_public_image": {
+    "content_kind": "prototype_illustration",
+    "prototype_granularity": "base_vehicle"
+  },
+  "hold_ids": [
+    "f1557305-afa4-4278-843d-a85ec0a7c9a1"
+  ]
+}

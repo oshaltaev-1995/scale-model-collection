@@ -1,0 +1,638 @@
+{
+  "schema": "AL_NAP_10_TEXT_OR_RELEASE_SOURCE_COLOUR_CORRECTIONS_V1",
+  "explicit_text_conflict_pin": {
+    "path": "work/catalogue-colour-geometry-audit-20261204/al-nap-text-correction-list.json",
+    "sha256": "111e7019989709bcf8223c67227f705c342304a6794bcddd03442cd4713f4726"
+  },
+  "explicit_text_rows": [
+    {
+      "item_id": "15edf8c2-4798-57f3-8ccd-990601d40437",
+      "scope": "AUTOLEGENDS_SERIES",
+      "name_ru": "ГАЗ-13 «Чайка»",
+      "name_en": "ГАЗ-13 «Чайка»",
+      "colour_name_ru": "бежево-бордовый",
+      "colour_name_en": "бежево-бордовый",
+      "article_number": null,
+      "issue_number": "5",
+      "series_ru": "Автолегенды СССР — Лучшее",
+      "primary_media_id": "2e3a8044-e97b-5d5c-8835-4dee02460f3f",
+      "untouched_raw_text_fields": {
+        "name_ru": "ГАЗ-13 «Чайка»",
+        "name_en": "ГАЗ-13 «Чайка»",
+        "colour_name_ru": "бежево-бордовый",
+        "colour_name_en": "бежево-бордовый",
+        "aliases_ru": [],
+        "aliases_en": []
+      },
+      "lexical_colours": [
+        "beige",
+        "burgundy_cherry"
+      ],
+      "lexical_relation": "MULTI_COLOUR_RELATION_REQUIRES_REVIEW",
+      "group_index": 0,
+      "work_index": null,
+      "actual_gallery_body": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/research-c/gallery960-sha256/9f36c6e265a73f9c28046fcde30f32d0e972c823df95407fb1fd787cc96bc600.webp",
+        "sha256": "9f36c6e265a73f9c28046fcde30f32d0e972c823df95407fb1fd787cc96bc600",
+        "dimensions": [
+          960,
+          640
+        ],
+        "FULL": true,
+        "representation": "actual_received_gallery960_not1536master"
+      },
+      "observed_main_paint": "black",
+      "decision": "CONFIRMED_TEXT_COLOUR_CONFLICT",
+      "evidence": "Сохранённый поштучный FULL-вывод повторно связан с нынешним gallery body; девять прежних detail-only случаев дополнительно просмотрены ROOT как gallery960.",
+      "prior_review": {
+        "file": {
+          "path": "work/catalogue-colour-geometry-audit-20261204/research-c/shared-priority8-current-image-review.json",
+          "sha256": "1d48ba497733cd8fae2b5f1de8ae591e36c132e5309b3a5ee5042406c699ae31"
+        },
+        "pointer": "/reviews/5/bindings/0",
+        "kind": "actual_gallery960_FULL",
+        "actual_FULL_body": {
+          "path": "work/catalogue-colour-geometry-audit-20261204/research-c/gallery960-sha256/9f36c6e265a73f9c28046fcde30f32d0e972c823df95407fb1fd787cc96bc600.webp",
+          "sha256": "9f36c6e265a73f9c28046fcde30f32d0e972c823df95407fb1fd787cc96bc600",
+          "bytes": 27714,
+          "dimensions": [
+            960,
+            640
+          ],
+          "MIME": "image/webp",
+          "format": "WEBP",
+          "opaque": true,
+          "frames": 1,
+          "FULL": true
+        },
+        "observed_paint": "black",
+        "decision": "CONFIRMED_TEXT_COLOUR_CONFLICT",
+        "evidence": [
+          "Long four-door limousine with rear fins and wraparound bright body trim.",
+          "Broad patterned grille, round headlamps and large bright bumper."
+        ]
+      },
+      "ROOT_gallery_addendum": null,
+      "historical_geometry_certified": false,
+      "limits": [
+        "Широкая основная цветовая семья; точная схема, оттенок/блеск и геометрия выпуска этим сравнением не приняты."
+      ]
+    },
+    {
+      "item_id": "31c2db81-b778-562e-8c42-10ec33d631de",
+      "scope": "AUTOLEGENDS_SERIES",
+      "name_ru": "Москвич-407",
+      "name_en": "Москвич-407",
+      "colour_name_ru": "серо-белый",
+      "colour_name_en": "серо-белый",
+      "article_number": null,
+      "issue_number": "4",
+      "series_ru": "Автолегенды СССР — Лучшее",
+      "primary_media_id": "46f168a8-47cc-5a7a-a1c0-6763eeca9a71",
+      "untouched_raw_text_fields": {
+        "name_ru": "Москвич-407",
+        "name_en": "Москвич-407",
+        "colour_name_ru": "серо-белый",
+        "colour_name_en": "серо-белый",
+        "aliases_ru": [],
+        "aliases_en": []
+      },
+      "lexical_colours": [
+        "grey",
+        "white"
+      ],
+      "lexical_relation": "MULTI_COLOUR_RELATION_REQUIRES_REVIEW",
+      "group_index": 9,
+      "work_index": 1,
+      "actual_gallery_body": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/research-c/gallery960-sha256/e22274ea7979ce0c50a907cc9a67fd1e35c1777a2b40cfc657f32b451bd8ed14.webp",
+        "sha256": "e22274ea7979ce0c50a907cc9a67fd1e35c1777a2b40cfc657f32b451bd8ed14",
+        "dimensions": [
+          960,
+          640
+        ],
+        "FULL": true,
+        "representation": "actual_received_gallery960_not1536master"
+      },
+      "observed_main_paint": "red upper body and cream-white lower panels",
+      "decision": "CONFIRMED_TEXT_COLOUR_CONFLICT",
+      "evidence": "Main roof/hood are red, contradicting named grey-white.",
+      "visible_contract_observation": "Complete silhouette, nose left, visible driver side, natural proportions and ivory studio background.",
+      "historical_geometry_certified": false,
+      "limits": [
+        "Broad main-body paint comparison only; exact issued miniature/release and calibrated paint/finish remain source-unverified.",
+        "Slash or compound wording does not certify alternatives or a particular issued two-tone scheme.",
+        "No original native image, external dispatch or author review certification."
+      ]
+    },
+    {
+      "item_id": "43a44f77-c5bf-5323-80e4-092c5b8f86fb",
+      "scope": "AUTOLEGENDS_SERIES",
+      "name_ru": "ГАЗ-М20В «Победа»",
+      "name_en": "GAZ-M20V «Pobeda»",
+      "colour_name_ru": "сине-белый",
+      "colour_name_en": "сине-белый",
+      "article_number": null,
+      "issue_number": "1",
+      "series_ru": "Автолегенды СССР — Лучшее",
+      "primary_media_id": "9656f15a-9786-5927-b658-435095a849c8",
+      "untouched_raw_text_fields": {
+        "name_ru": "ГАЗ-М20В «Победа»",
+        "name_en": "GAZ-M20V «Pobeda»",
+        "colour_name_ru": "сине-белый",
+        "colour_name_en": "сине-белый",
+        "aliases_ru": [],
+        "aliases_en": []
+      },
+      "lexical_colours": [
+        "blue",
+        "white"
+      ],
+      "lexical_relation": "MULTI_COLOUR_RELATION_REQUIRES_REVIEW",
+      "group_index": 4,
+      "work_index": null,
+      "actual_gallery_body": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/research-c/gallery960-sha256/0dff6a5af032a9781b3b9c9e4edc9621e09d72771f8343df117b3bab9f025d71.webp",
+        "sha256": "0dff6a5af032a9781b3b9c9e4edc9621e09d72771f8343df117b3bab9f025d71",
+        "dimensions": [
+          960,
+          640
+        ],
+        "FULL": true,
+        "representation": "actual_received_gallery960_not1536master"
+      },
+      "observed_main_paint": "sand/beige",
+      "decision": "CONFIRMED_TEXT_COLOUR_CONFLICT",
+      "evidence": "Сохранённый поштучный FULL-вывод повторно связан с нынешним gallery body; девять прежних detail-only случаев дополнительно просмотрены ROOT как gallery960.",
+      "prior_review": {
+        "file": {
+          "path": "work/catalogue-colour-geometry-audit-20261204/research-c/shared-priority8-current-image-review.json",
+          "sha256": "1d48ba497733cd8fae2b5f1de8ae591e36c132e5309b3a5ee5042406c699ae31"
+        },
+        "pointer": "/reviews/2/bindings/0",
+        "kind": "actual_gallery960_FULL",
+        "actual_FULL_body": {
+          "path": "work/catalogue-colour-geometry-audit-20261204/research-c/gallery960-sha256/0dff6a5af032a9781b3b9c9e4edc9621e09d72771f8343df117b3bab9f025d71.webp",
+          "sha256": "0dff6a5af032a9781b3b9c9e4edc9621e09d72771f8343df117b3bab9f025d71",
+          "bytes": 23426,
+          "dimensions": [
+            960,
+            640
+          ],
+          "MIME": "image/webp",
+          "format": "WEBP",
+          "opaque": true,
+          "frames": 1,
+          "FULL": true
+        },
+        "observed_paint": "sand/beige",
+        "decision": "CONFIRMED_TEXT_COLOUR_CONFLICT",
+        "evidence": [
+          "Four-door fastback saloon with sloping rear body.",
+          "Three broad front grille bars, round headlamps and bumper with guards."
+        ]
+      },
+      "ROOT_gallery_addendum": null,
+      "historical_geometry_certified": false,
+      "limits": [
+        "Широкая основная цветовая семья; точная схема, оттенок/блеск и геометрия выпуска этим сравнением не приняты."
+      ]
+    },
+    {
+      "item_id": "5711bef7-e132-575f-8329-b56a576a9d8b",
+      "scope": "AUTOLEGENDS_SERIES",
+      "name_ru": "ИЖ-27156",
+      "name_en": "ИЖ-27156",
+      "colour_name_ru": "бирюзовый",
+      "colour_name_en": "бирюзовый",
+      "article_number": null,
+      "issue_number": "14",
+      "series_ru": "Автолегенды СССР — Лучшее",
+      "primary_media_id": "77daabbd-05f4-57da-bef8-25a585b1c9c5",
+      "untouched_raw_text_fields": {
+        "name_ru": "ИЖ-27156",
+        "name_en": "ИЖ-27156",
+        "colour_name_ru": "бирюзовый",
+        "colour_name_en": "бирюзовый",
+        "aliases_ru": [],
+        "aliases_en": []
+      },
+      "lexical_colours": [
+        "turquoise"
+      ],
+      "lexical_relation": "ONE_EXPLICIT_COLOUR",
+      "group_index": 8,
+      "work_index": null,
+      "actual_gallery_body": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/research-c/gallery960-sha256/69595a00a556f450b1ba56c760d94e28c03c8295e5aa0961d815e695ad912741.webp",
+        "sha256": "69595a00a556f450b1ba56c760d94e28c03c8295e5aa0961d815e695ad912741",
+        "dimensions": [
+          960,
+          640
+        ],
+        "FULL": true,
+        "representation": "actual_received_gallery960_not1536master"
+      },
+      "observed_main_paint": "orange",
+      "decision": "CONFIRMED_TEXT_COLOUR_CONFLICT",
+      "evidence": "Сохранённый поштучный FULL-вывод повторно связан с нынешним gallery body; девять прежних detail-only случаев дополнительно просмотрены ROOT как gallery960.",
+      "prior_review": {
+        "file": {
+          "path": "work/catalogue-colour-geometry-audit-20261204/research-c/shared-priority8-current-image-review.json",
+          "sha256": "1d48ba497733cd8fae2b5f1de8ae591e36c132e5309b3a5ee5042406c699ae31"
+        },
+        "pointer": "/reviews/4/bindings/0",
+        "kind": "actual_gallery960_FULL",
+        "actual_FULL_body": {
+          "path": "work/catalogue-colour-geometry-audit-20261204/research-c/gallery960-sha256/69595a00a556f450b1ba56c760d94e28c03c8295e5aa0961d815e695ad912741.webp",
+          "sha256": "69595a00a556f450b1ba56c760d94e28c03c8295e5aa0961d815e695ad912741",
+          "bytes": 29704,
+          "dimensions": [
+            960,
+            640
+          ],
+          "MIME": "image/webp",
+          "format": "WEBP",
+          "opaque": true,
+          "frames": 1,
+          "FULL": true
+        },
+        "observed_paint": "orange",
+        "decision": "CONFIRMED_TEXT_COLOUR_CONFLICT",
+        "evidence": [
+          "Raised rear passenger/cargo body with rectangular left-side window.",
+          "Upright front with round lamps, vertical-slat grille and two axles."
+        ]
+      },
+      "ROOT_gallery_addendum": null,
+      "historical_geometry_certified": false,
+      "limits": [
+        "Широкая основная цветовая семья; точная схема, оттенок/блеск и геометрия выпуска этим сравнением не приняты."
+      ]
+    },
+    {
+      "item_id": "ab612ada-8add-5592-b159-e88f3751d11b",
+      "scope": "AUTOLEGENDS_SERIES",
+      "name_ru": "ЗИС-101",
+      "name_en": "ЗИС-101",
+      "colour_name_ru": "синий",
+      "colour_name_en": "синий",
+      "article_number": null,
+      "issue_number": "18",
+      "series_ru": "Автолегенды СССР — Лучшее",
+      "primary_media_id": "a924782c-022d-5521-a9af-8216fc3760ba",
+      "untouched_raw_text_fields": {
+        "name_ru": "ЗИС-101",
+        "name_en": "ЗИС-101",
+        "colour_name_ru": "синий",
+        "colour_name_en": "синий",
+        "aliases_ru": [],
+        "aliases_en": []
+      },
+      "lexical_colours": [
+        "blue"
+      ],
+      "lexical_relation": "ONE_EXPLICIT_COLOUR",
+      "group_index": 6,
+      "work_index": null,
+      "actual_gallery_body": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/research-c/gallery960-sha256/47ecc0dddb147bc5dc6a31081cc94f7ef09f89ce48fcbadfadc675aa98fc88df.webp",
+        "sha256": "47ecc0dddb147bc5dc6a31081cc94f7ef09f89ce48fcbadfadc675aa98fc88df",
+        "dimensions": [
+          960,
+          640
+        ],
+        "FULL": true,
+        "representation": "actual_received_gallery960_not1536master"
+      },
+      "observed_main_paint": "black",
+      "decision": "CONFIRMED_TEXT_COLOUR_CONFLICT",
+      "evidence": "Сохранённый поштучный FULL-вывод повторно связан с нынешним gallery body; девять прежних detail-only случаев дополнительно просмотрены ROOT как gallery960.",
+      "prior_review": {
+        "file": {
+          "path": "work/catalogue-colour-geometry-audit-20261204/research-c/bounded10-current-image-review.json",
+          "sha256": "d4bb5aa9e61518253fe9cd94c295106fd8f34b77cd6704e2d02cd66b319980e6"
+        },
+        "pointer": "/rows/7",
+        "kind": "actual_detail1536_FULL",
+        "actual_FULL_body": {
+          "path": "work/catalogue-colour-geometry-audit-20261204/research-c/priority10-public-bodies/ab612ada-8add-5592-b159-e88f3751d11b.webp",
+          "sha256": "85e760aa90b430033bc39bf4b28a774d5887304503a0176a03545c51ca2d6633",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "WEBP",
+          "opaque": true,
+          "FULL": true,
+          "receipt": {
+            "label": "AL_NAP colourgeometry ab612ada-8add-5592-b159-e88f3751d11b",
+            "locale": "ru",
+            "at_utc": "2026-12-04T09:48:39.126862+00:00",
+            "status": 200,
+            "bytes": 63090,
+            "content_type": "image/webp",
+            "sha256": "85e760aa90b430033bc39bf4b28a774d5887304503a0176a03545c51ca2d6633",
+            "authenticated": false
+          }
+        },
+        "observed_paint": "black",
+        "decision": "CONFIRMED_TEXT_COLOUR_CONFLICT",
+        "evidence": [
+          "Long-hood four-door limousine with three side glazing bays and running board.",
+          "Tall oval grille, separate circular lamps and left wing-mounted spare."
+        ]
+      },
+      "ROOT_gallery_addendum": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/research-c/ROOT-prior9-gallery-FULL-addendum.json",
+        "sha256": "18eb97b899b94953b1ae9cc50f779bf64b845c53ccfe4aacf95ccaf9e795202e"
+      },
+      "historical_geometry_certified": false,
+      "limits": [
+        "Широкая основная цветовая семья; точная схема, оттенок/блеск и геометрия выпуска этим сравнением не приняты."
+      ]
+    },
+    {
+      "item_id": "b6585115-e956-56b5-a058-2e632c0fba2a",
+      "scope": "AUTOLEGENDS_SERIES",
+      "name_ru": "ГАЗ-24-02 «Волга»",
+      "name_en": "ГАЗ-24-02 «Волга»",
+      "colour_name_ru": "красный",
+      "colour_name_en": "красный",
+      "article_number": null,
+      "issue_number": "13",
+      "series_ru": "Автолегенды СССР — Лучшее",
+      "primary_media_id": "6aacfd59-6b38-51a5-8f87-8b43c3299cc3",
+      "untouched_raw_text_fields": {
+        "name_ru": "ГАЗ-24-02 «Волга»",
+        "name_en": "ГАЗ-24-02 «Волга»",
+        "colour_name_ru": "красный",
+        "colour_name_en": "красный",
+        "aliases_ru": [],
+        "aliases_en": []
+      },
+      "lexical_colours": [
+        "red"
+      ],
+      "lexical_relation": "ONE_EXPLICIT_COLOUR",
+      "group_index": 3,
+      "work_index": null,
+      "actual_gallery_body": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/research-c/gallery960-sha256/1fdc10b7959650215ea084a403cf9db2cf3bc67fbe82f845f9ee93de3fbb45ac.webp",
+        "sha256": "1fdc10b7959650215ea084a403cf9db2cf3bc67fbe82f845f9ee93de3fbb45ac",
+        "dimensions": [
+          960,
+          640
+        ],
+        "FULL": true,
+        "representation": "actual_received_gallery960_not1536master"
+      },
+      "observed_main_paint": "white",
+      "decision": "CONFIRMED_TEXT_COLOUR_CONFLICT",
+      "evidence": "Сохранённый поштучный FULL-вывод повторно связан с нынешним gallery body; девять прежних detail-only случаев дополнительно просмотрены ROOT как gallery960.",
+      "prior_review": {
+        "file": {
+          "path": "work/catalogue-colour-geometry-audit-20261204/research-c/bounded10-current-image-review.json",
+          "sha256": "d4bb5aa9e61518253fe9cd94c295106fd8f34b77cd6704e2d02cd66b319980e6"
+        },
+        "pointer": "/rows/6",
+        "kind": "actual_detail1536_FULL",
+        "actual_FULL_body": {
+          "path": "work/catalogue-colour-geometry-audit-20261204/research-c/priority10-public-bodies/b6585115-e956-56b5-a058-2e632c0fba2a.webp",
+          "sha256": "c0e56f85153eadf7881e957409b1bf7ca28c3267b80c73d702a5f3d6d3f66e6c",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "format": "WEBP",
+          "opaque": true,
+          "FULL": true,
+          "receipt": {
+            "label": "AL_NAP colourgeometry b6585115-e956-56b5-a058-2e632c0fba2a",
+            "locale": "ru",
+            "at_utc": "2026-12-04T09:48:38.637011+00:00",
+            "status": 200,
+            "bytes": 56536,
+            "content_type": "image/webp",
+            "sha256": "c0e56f85153eadf7881e957409b1bf7ca28c3267b80c73d702a5f3d6d3f66e6c",
+            "authenticated": false
+          }
+        },
+        "observed_paint": "white",
+        "decision": "CONFIRMED_TEXT_COLOUR_CONFLICT",
+        "evidence": [
+          "Long closed estate roof with rear cargo-quarter glazing and two axles.",
+          "Broad vertical-slat grille, round headlights and bright front bumper with guards."
+        ]
+      },
+      "ROOT_gallery_addendum": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/research-c/ROOT-prior9-gallery-FULL-addendum.json",
+        "sha256": "18eb97b899b94953b1ae9cc50f779bf64b845c53ccfe4aacf95ccaf9e795202e"
+      },
+      "historical_geometry_certified": false,
+      "limits": [
+        "Широкая основная цветовая семья; точная схема, оттенок/блеск и геометрия выпуска этим сравнением не приняты."
+      ]
+    },
+    {
+      "item_id": "ba15e225-27e4-410d-9afc-b86a5d26cb15",
+      "scope": "OUR_AUTOPROM_MANUFACTURER",
+      "name_ru": "ЗиС 101А Спорт откр.верх, черный",
+      "name_en": "ЗиС 101А Спорт откр.верх, черный",
+      "colour_name_ru": null,
+      "colour_name_en": null,
+      "article_number": "H452c",
+      "issue_number": null,
+      "series_ru": null,
+      "primary_media_id": "73339533-75bf-5d23-8d93-a4de5f16bbd9",
+      "untouched_raw_text_fields": {
+        "name_ru": "ЗиС 101А Спорт откр.верх, черный",
+        "name_en": "ЗиС 101А Спорт откр.верх, черный",
+        "colour_name_ru": null,
+        "colour_name_en": null,
+        "aliases_ru": [],
+        "aliases_en": []
+      },
+      "lexical_colours": [
+        "black"
+      ],
+      "lexical_relation": "ONE_EXPLICIT_COLOUR",
+      "group_index": 237,
+      "work_index": 221,
+      "actual_gallery_body": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/research-c/gallery960-sha256/fa6630332980a25dc6255cbb53fd3b92880a494a344109e254a9b36d08f7620e.webp",
+        "sha256": "fa6630332980a25dc6255cbb53fd3b92880a494a344109e254a9b36d08f7620e",
+        "dimensions": [
+          960,
+          640
+        ],
+        "FULL": true,
+        "representation": "actual_received_gallery960_not1536master"
+      },
+      "observed_main_paint": "dark navy blue",
+      "decision": "CONFIRMED_TEXT_COLOUR_CONFLICT",
+      "evidence": "Main body visibly blue, including doors/hood/wings, contradicting title black.",
+      "visible_contract_observation": "Complete silhouette, nose left, visible driver side, natural proportions and ivory studio background.",
+      "historical_geometry_certified": false,
+      "limits": [
+        "Broad main-body paint comparison only; exact issued miniature/release and calibrated paint/finish remain source-unverified.",
+        "Slash or compound wording does not certify alternatives or a particular issued two-tone scheme.",
+        "No original native image, external dispatch or author review certification."
+      ]
+    },
+    {
+      "item_id": "bbe70513-f2b8-5e7b-b9b7-c5bd50cf78f6",
+      "scope": "AUTOLEGENDS_SERIES",
+      "name_ru": "ГАЗ-24 «Волга»",
+      "name_en": "ГАЗ-24 «Волга»",
+      "colour_name_ru": "чёрный",
+      "colour_name_en": "чёрный",
+      "article_number": null,
+      "issue_number": "16",
+      "series_ru": "Автолегенды СССР — Лучшее",
+      "primary_media_id": "21dcf6ac-8a4a-5787-95dc-0a9c3d3fe340",
+      "untouched_raw_text_fields": {
+        "name_ru": "ГАЗ-24 «Волга»",
+        "name_en": "ГАЗ-24 «Волга»",
+        "colour_name_ru": "чёрный",
+        "colour_name_en": "чёрный",
+        "aliases_ru": [],
+        "aliases_en": []
+      },
+      "lexical_colours": [
+        "black"
+      ],
+      "lexical_relation": "ONE_EXPLICIT_COLOUR",
+      "group_index": 2,
+      "work_index": null,
+      "actual_gallery_body": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/research-c/gallery960-sha256/c436bdd9fb0ef3e39b5acfac74014bb2e60a232b6998aaa870dccba3462ecabc.webp",
+        "sha256": "c436bdd9fb0ef3e39b5acfac74014bb2e60a232b6998aaa870dccba3462ecabc",
+        "dimensions": [
+          960,
+          640
+        ],
+        "FULL": true,
+        "representation": "actual_received_gallery960_not1536master"
+      },
+      "observed_main_paint": "white/ivory",
+      "decision": "CONFIRMED_TEXT_COLOUR_CONFLICT",
+      "evidence": "Сохранённый поштучный FULL-вывод повторно связан с нынешним gallery body; девять прежних detail-only случаев дополнительно просмотрены ROOT как gallery960.",
+      "prior_review": {
+        "file": {
+          "path": "work/catalogue-colour-geometry-audit-20261204/research-c/shared-priority8-current-image-review.json",
+          "sha256": "1d48ba497733cd8fae2b5f1de8ae591e36c132e5309b3a5ee5042406c699ae31"
+        },
+        "pointer": "/reviews/7/bindings/1",
+        "kind": "actual_gallery960_FULL",
+        "actual_FULL_body": {
+          "path": "work/catalogue-colour-geometry-audit-20261204/research-c/gallery960-sha256/c436bdd9fb0ef3e39b5acfac74014bb2e60a232b6998aaa870dccba3462ecabc.webp",
+          "sha256": "c436bdd9fb0ef3e39b5acfac74014bb2e60a232b6998aaa870dccba3462ecabc",
+          "bytes": 27284,
+          "dimensions": [
+            960,
+            640
+          ],
+          "MIME": "image/webp",
+          "format": "WEBP",
+          "opaque": true,
+          "frames": 1,
+          "FULL": true
+        },
+        "observed_paint": "white/ivory",
+        "decision": "CONFIRMED_TEXT_COLOUR_CONFLICT",
+        "evidence": [
+          "Four-door sedan with long horizontal belt line and two axles.",
+          "Broad vertical-slat grille, two round front lamps and bright bumpers."
+        ]
+      },
+      "ROOT_gallery_addendum": null,
+      "historical_geometry_certified": false,
+      "limits": [
+        "Широкая основная цветовая семья; точная схема, оттенок/блеск и геометрия выпуска этим сравнением не приняты."
+      ]
+    }
+  ],
+  "release_source_rows": [
+    {
+      "item_id": "490e754c-f35c-57ea-a92d-0665a004c285",
+      "name_ru": "ВАЗ-1111 «Ока»",
+      "manufacturer_ru": "DeAgostini",
+      "series_ru": "Автолегенды СССР — Лучшее",
+      "issue_number": "72",
+      "article_number": null,
+      "colour_name_ru": null,
+      "prototype_model_ru": "ВАЗ-1111 «Ока»",
+      "body_sha256": "d51ec1b1c11bd09e97586bc1b008562e5eaa3d2de77eac3875c872cd1696c3bb",
+      "body_path": "work/catalogue-colour-geometry-audit-20261204/research-c/gallery960-sha256/d51ec1b1c11bd09e97586bc1b008562e5eaa3d2de77eac3875c872cd1696c3bb.webp",
+      "status": "CONFIRMED_GREY_IMAGE_VS_RED_RELEASE_SOURCE",
+      "all_geometry_or_colour_FULL_acceptance": false,
+      "released_colour": "red",
+      "observed_current_colour": "grey",
+      "actual_gallery960_ROOT_FULL": true,
+      "actual_detail1536_body": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/oka/490e754c-f35c-57ea-a92d-0665a004c285.webp",
+        "sha256": "5bc9a97878ad15cac021aa90cf315cd246877e0731daa6655ee7706655c2cfd7",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "format": "WEBP",
+        "ROOT_FULL": false
+      },
+      "source_findings": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/oka/ROOT-findings.json",
+        "sha256": "31760d303b2c1d6467d0aeddc8bb356cdd1767440f6f8c95b7e3c3984425073b"
+      },
+      "viewpoint_qualification": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/oka/ROOT-viewpoint-qualification.json",
+        "sha256": "816d646bb002aa82e882663baceb93dcceb3b32113029c54b08234c173b923f3"
+      },
+      "angle_alone_hard_contract_violation": false,
+      "limits": [
+        "Красный цвет AL55/Best72 установлен источниками конкретных выпусков. Точная миниатюра передка лично просмотрена для AL55; Best72 отдельным фронтальным фото здесь не аттестован."
+      ]
+    },
+    {
+      "item_id": "63ce15e5-2cc5-4765-a018-542b5867e9cb",
+      "name_ru": "ВАЗ-1111 «Ока»",
+      "manufacturer_ru": "DeAgostini",
+      "series_ru": "Автолегенды СССР",
+      "issue_number": "55",
+      "article_number": null,
+      "colour_name_ru": null,
+      "prototype_model_ru": null,
+      "body_sha256": "d51ec1b1c11bd09e97586bc1b008562e5eaa3d2de77eac3875c872cd1696c3bb",
+      "body_path": "work/catalogue-colour-geometry-audit-20261204/research-c/gallery960-sha256/d51ec1b1c11bd09e97586bc1b008562e5eaa3d2de77eac3875c872cd1696c3bb.webp",
+      "status": "CONFIRMED_GREY_IMAGE_VS_RED_RELEASE_SOURCE",
+      "all_geometry_or_colour_FULL_acceptance": false,
+      "released_colour": "red",
+      "observed_current_colour": "grey",
+      "actual_gallery960_ROOT_FULL": true,
+      "actual_detail1536_body": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/oka/63ce15e5-2cc5-4765-a018-542b5867e9cb.webp",
+        "sha256": "5bc9a97878ad15cac021aa90cf315cd246877e0731daa6655ee7706655c2cfd7",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "format": "WEBP",
+        "ROOT_FULL": false
+      },
+      "source_findings": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/oka/ROOT-findings.json",
+        "sha256": "31760d303b2c1d6467d0aeddc8bb356cdd1767440f6f8c95b7e3c3984425073b"
+      },
+      "viewpoint_qualification": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/oka/ROOT-viewpoint-qualification.json",
+        "sha256": "816d646bb002aa82e882663baceb93dcceb3b32113029c54b08234c173b923f3"
+      },
+      "angle_alone_hard_contract_violation": false,
+      "limits": [
+        "Красный цвет AL55/Best72 установлен источниками конкретных выпусков. Точная миниатюра передка лично просмотрена для AL55; Best72 отдельным фронтальным фото здесь не аттестован."
+      ]
+    }
+  ],
+  "count": 10,
+  "no_new_generations": true
+}

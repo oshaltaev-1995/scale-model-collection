@@ -1,0 +1,16 @@
+{
+  "schema": "OKA_ROOT_VIEWPOINT_QUALIFICATION_V1",
+  "qualifies": {
+    "path": "work/catalogue-colour-geometry-audit-20261204/oka/ROOT-findings.json",
+    "sha256": "31760d303b2c1d6467d0aeddc8bb356cdd1767440f6f8c95b7e3c3984425073b"
+  },
+  "actual_contract": "The canonical document requires front three-quarter at headlamp height, noseLEFT, rearRIGHT, driver longitudinal side visible and natural perspective. It does not impose a numerical yaw or explicit longitudinal-side-dominance threshold.",
+  "conclusion": "Current Oka is more frontal than the common style anchor, but noseLEFT and driver side are visible. Do not label its angle alone a proven hard-contract violation. Record a framing/perspective review request and use a clearer longitudinal-side view when the already-required colour/fascia correction is eventually generated.",
+  "unchanged_confirmed_findings": [
+    "Three actual1536WebP response bodies are byte-identical despite three different mediaUUIDs.",
+    "Grey currentbody conflicts with explicit MiniGrad red text; both AL55 and ALBest72 have red release-list evidence.",
+    "Exact AL55 physical miniature fascia differs from the generated full-width slatted grille/central badge arrangement."
+  ],
+  "generation_performed": false,
+  "production_mutations": 0
+}

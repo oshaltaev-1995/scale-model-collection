@@ -1,0 +1,160 @@
+{
+  "schema": "LEGACY_ILLUSTRATION_AUDIT_TEXT_EVIDENCE_INDEX_V1",
+  "created_at_utc": "2026-12-04T11:05:18.545793+00:00",
+  "source_inputs": [
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/sova-full/individual-audit-v3.json",
+      "sha256": "84d768e672513f9a64ad50ea3e8daa15f13969b674d07962469a557a45adb16a"
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/elecon-full/independent-audit.json",
+      "sha256": "4323e5e2c6b5d4b18ef715c1bc914a9d15d4d4ccc20012c1c6f833f1bf1f0189"
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/individual-audit.json",
+      "sha256": "4d6afaf7011cb468d59f95ddc64f4bcb97d8a881cdaa54568a41c49f4002c0ec"
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/classicbus-full/independent-audit.json",
+      "sha256": "74b6eb2f8fa7df30e93f5d0650acc099683ac0695ebf4241facf0bf7a413f870"
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/ultra-full/independent-audit-v2.json",
+      "sha256": "6b0581288d5b5b19bf9f547984c2ab797837ea9abf9493918ae8b4967a72a333"
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/soviet-remakes-full/individual-audit-v2.json",
+      "sha256": "e8fbb5083caea16b7ccc48fbdea3574f6c254b09f192d488ba70bccd6cd79605"
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/other-early-bindings/independent-audit.json",
+      "sha256": "668679442b89862fab02a319a08147c574f1304900f42d682cd0935e2e843f76"
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/research-a/documentary-audit-summary.json",
+      "sha256": "517775526a12ba7b829472b57f50d548894071e68ed3415a8dd9439376ba4427"
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/sova-full/geometry-clarifications.json",
+      "sha256": "709570afa5d15a66ccde41936dc14469a63c9c3eecbfb171f16cd3f79ed5fddb"
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/sova-full/three-slash-exact-source-resolution.json",
+      "sha256": "718267037e14c246d7290d1c10c98a600f87dc348b82c165b3aa842704b48ea4"
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/ultra-full/independent-qualification.json",
+      "sha256": "fa41b98421e637496ae81c2fdbbf69eae25b8edb91ac6518320ee418e2ae28fc"
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/oka/ROOT-viewpoint-qualification.json",
+      "sha256": "816d646bb002aa82e882663baceb93dcceb3b32113029c54b08234c173b923f3"
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/scope-union-ROOT-check.json",
+      "sha256": "e40703f1d1d2fa903d178d00570b51853a47a44e31f8861de51e35689b08bbf6"
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/al-nap-explicit-colour-final.json",
+      "sha256": "85228a88392b16c10cd35fbde4d7d0aca8e78cffc48495cbb7f017fde02bcfc3"
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/al-nap-source-colour-queue635.json",
+      "sha256": "32be04aad25b9a36495afae28c24c695d4f8661870b46d4afef4808d0dce992c"
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/al-nap-coverage-qualified.json",
+      "sha256": "43761b0c5aac4f3f8fb84b5ee5e31d1cb3228b2a37b558893026734cba110ea8"
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/al-nap-correction-list-combined10.json",
+      "sha256": "cbd326ebb6ca85640c840e140705d6d1b0f727d8b9b705685d79e7eac9c2d346"
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/oka/ROOT-findings.json",
+      "sha256": "31760d303b2c1d6467d0aeddc8bb356cdd1767440f6f8c95b7e3c3984425073b"
+    },
+    {
+      "path": "docs/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md",
+      "sha256": "52c896559f95944d6c87a8432f7d6757dc7903b23f14d2d8441f4c0d16cee5a0"
+    },
+    {
+      "path": "backend/src/scale_model_collection/catalogue_illustration_visual_standard.py",
+      "sha256": "e219b06dd364957a93bb0e1a30bcb6e3982359ea73d4c8688ed7230111bf0939"
+    }
+  ],
+  "files": [
+    {
+      "path": "early447-audit.json",
+      "sha256": "2ba3491f1e91b8ae2611b3e47296ce3d6685da785ff66afdcb1184bc9413e1ce",
+      "bytes": 999987
+    },
+    {
+      "path": "early447-correction-list.json",
+      "sha256": "0fa37cbe3a4556339c0a458897dfb206bd5109ff138f5e142b4e6318bd639480",
+      "bytes": 530717
+    },
+    {
+      "path": "al-nap471-colour-audit.json",
+      "sha256": "7584bb57aed122fc27228ab24d74fbc4f991cfa0fd0b9c595c0d10f17ccd2041",
+      "bytes": 929009
+    },
+    {
+      "path": "al-nap635-source-queue.json",
+      "sha256": "8dd9a64f9694c4d02560a1c8e40d49376052a7cfd84a24a08b2d1ebd96cea2ae",
+      "bytes": 460419
+    },
+    {
+      "path": "al-nap-qualified-coverage.json",
+      "sha256": "bfa02797c946219e087f811bf580836150aa2da66316f6bb4fd0b213d9a69f7e",
+      "bytes": 1646
+    },
+    {
+      "path": "al-nap-combined10-correction-list.json",
+      "sha256": "0ca4671b9491b61ce1422272ec982d5dfec406c3e41cc7365d19c7b24327c7d8",
+      "bytes": 28998
+    },
+    {
+      "path": "oka-qualified-correction-cases.json",
+      "sha256": "20caef3df7626b6ec735f1714995551ae22c814f21b560c4fa5b299c0c69f48c",
+      "bytes": 7101
+    },
+    {
+      "path": "qualification-research-a-documentary-audit-summary.json",
+      "sha256": "d2e094551aeec98b05aefa1495039e04e7e907c016a8c4e356980f47c6edeb4c",
+      "bytes": 366771
+    },
+    {
+      "path": "qualification-sova-full-geometry-clarifications.json",
+      "sha256": "30281d0f83b7e1f57f4776cf8a96cf47edb836f3b5a1b25554013008032bb261",
+      "bytes": 3137
+    },
+    {
+      "path": "qualification-sova-full-three-slash-exact-source-resolution.json",
+      "sha256": "0df2b4f7d027b6bb0536777ec3572b71bd53173390fb94a139f7843c2a88d97f",
+      "bytes": 5927
+    },
+    {
+      "path": "qualification-ultra-full-independent-qualification.json",
+      "sha256": "d2cafb5576246a4eeb252030815942de5cbe3e8234c872354539d55286928cac",
+      "bytes": 41644
+    },
+    {
+      "path": "qualification-oka-ROOT-viewpoint-qualification.json",
+      "sha256": "67d6dfa996d1d8f75b33e69714f781180556ec764afa6941b57d5cee2607515d",
+      "bytes": 1292
+    },
+    {
+      "path": "qualification-catalogue-colour-geometry-audit-20261204-scope-union-ROOT-check.json",
+      "sha256": "052c805e597dab2faa0249bc37f413b0392e1c75b37c1b8d924c20a6c61b67d0",
+      "bytes": 2225
+    },
+    {
+      "path": "validation-summary.json",
+      "sha256": "7cd896a44e6fab4568e1df5338947a4d11f2da8ebed8895f3ce085599f152c4c",
+      "bytes": 965
+    }
+  ],
+  "derivation": "Purpose-selected JSON fields and normalized repo-relative local paths; exported bytes are derivatives, not claimed identical to source JSON. Raster originals/current bodies/source photos stay outside Git.",
+  "payload_sha256": "83ff4a817ddc3b48d232bafe8b96b21672a6b3a4d027d8372ee8341f8d3385ea"
+}

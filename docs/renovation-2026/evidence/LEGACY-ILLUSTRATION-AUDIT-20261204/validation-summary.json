@@ -1,0 +1,27 @@
+{
+  "schema": "LEGACY_AUDIT_TEXT_EXPORT_VALIDATION_V1",
+  "status": "PASS_OFFLINE_DERIVED_COUNTS_AND_CURRENT_BODY_PINS",
+  "early_unique_UUIDs": 447,
+  "legacy440_exactly_covered": true,
+  "outside_legacy": 7,
+  "early_actions": {
+    "CORRECTION_REQUIRED": 238,
+    "NO_CONFIRMED_VISIBLE_MISMATCH_WITH_LIMITS": 46,
+    "SOURCE_OR_EXECUTION_REVIEW_REQUIRED": 163
+  },
+  "AL_NAP_explicit_card_UUIDs": 471,
+  "AL_NAP_initial_source_queue_UUIDs": 637,
+  "AL_NAP_remaining_source_queue_UUIDs": 635,
+  "AL_NAP_source_queue_resolved_Oka": 2,
+  "AL_NAP_confirmed_colour_correction_bindings": 10,
+  "AL_NAP_text_decisions": {
+    "VISIBLE_NAMED_COLOUR_FAMILIES_PRESENT": 397,
+    "CONFIRMED_TEXT_COLOUR_CONFLICT": 8,
+    "NEEDS_PALETTE_OR_EXACT_SOURCE": 66
+  },
+  "canonical_factory_doc_and_module_unchanged": true,
+  "product_code_changes": 0,
+  "audit_generation_calls": 0,
+  "audit_production_mutations": 0,
+  "evidence_export_does_not_certify_all1108_geometry": true
+}

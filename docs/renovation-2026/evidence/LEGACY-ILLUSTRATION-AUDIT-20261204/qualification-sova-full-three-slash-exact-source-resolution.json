@@ -1,0 +1,100 @@
+{
+  "schema": "SOVA74_THREE_SLASH_CASES_EXACT_SOURCE_RESOLUTION_V1",
+  "record_created_at_utc": "2026-12-04T10:11:47.768054+00:00",
+  "status": "THREE_SIMULTANEOUS_TWO_COLOUR_SCHEMES_CONFIRMED",
+  "supersedes_three_colour_classifications_only": {
+    "path": "work/catalogue-colour-geometry-audit-20261204/sova-full/individual-audit-v2.json",
+    "sha256": "df7a472580ce971fdfd1e0bd263c3daed8f4936003b3c16ddaa6ded0baf91a54"
+  },
+  "reason_for_correction": "A slash alone did not establish alternatives. Exact retained product photos were located and personallyFULL viewed; all3show simultaneous colour layouts. Originalv2 remains unchanged.",
+  "rows": [
+    {
+      "item_id": "971148bd-ee74-40f1-8a17-2cdbe755b8c9",
+      "prior_status": "TEXT_COLOUR_ALTERNATIVE_SHOWN_OTHER_NOT_REPRESENTED",
+      "corrected_status": "CONFIRMED_COLOUR_MISMATCH",
+      "both_colours_simultaneous": true,
+      "documented_alternative_colour_choice": false,
+      "reason": "Точная миниатюра одновременно жёлтая сверху/по дверям и красная по нижним бортам/передку; current полностью жёлтый. Это двухцветная схема, не жёлтый ИЛИ красный.",
+      "actual_source": {
+        "path": "work/sova-pilot-20261127/normal-source-facts-only/SOVA-C-0E87D6F37A4A-photo01.native",
+        "sha256": "75dc7cf0e4c55a75380f84730aea97c11c9800bcf60c20ce491b501dbb84f172",
+        "FULL_in_this_followup": true,
+        "dimensions": [
+          800,
+          600
+        ],
+        "source_image_URL": "https://ritmonexx.ru/images/cache/main/800x600/ikarus-260-zhyolto-krasnyy-82975.jpg?48e4c19278d9c048324949acae7fb4ae",
+        "source_product_URL": "https://ritmonexx.ru/product/ikarus-260-zhyolto-krasnyy-82975"
+      },
+      "dossier": {
+        "path": "work/sova-pilot-20261127/curated-staging/docs/renovation-2026/evidence/SOVA-PILOT-20261127/selected74-factual-source-evidence.json",
+        "sha256": "48ae9e1b7d1c1bbab571b794a7f9dbae7d453ba6c7823daaf633641a8136b259",
+        "pointer": "/rows/39"
+      },
+      "source_product_HTML_pin": {
+        "path": "work/sova-pilot-20261127/normal-source-facts-only/SOVA-C-0E87D6F37A4A-detail.html",
+        "sha256": "8f9c9bb4e1800d6503190d1fd5ac157c91d38a4ed687809de42aaf8b5cfa5653"
+      }
+    },
+    {
+      "item_id": "ceb6ef74-84f4-4b16-8e95-17cbb80203c0",
+      "prior_status": "TEXT_COLOUR_ALTERNATIVE_SHOWN_OTHER_NOT_REPRESENTED",
+      "corrected_status": "CONFIRMED_COLOUR_MISMATCH",
+      "both_colours_simultaneous": true,
+      "documented_alternative_colour_choice": false,
+      "reason": "Точная миниатюра одновременно имеет белые крышу/оконный верх/двери и жёлтые нижние поля/передок; current верх/крыша жёлтые. Это двухцветная схема, не свободные альтернативы.",
+      "actual_source": {
+        "path": "work/sova-pilot-20261127/normal-source-facts-only/SOVA-C-EA0F9E7FA3F5-photo01.native",
+        "sha256": "c5a2af62e2e7d3e1c7dac5ff34e86baa19c278d0d77bad48d36c7d2340583eeb",
+        "FULL_in_this_followup": true,
+        "dimensions": [
+          800,
+          600
+        ],
+        "source_image_URL": "https://ritmonexx.ru/images/cache/main/800x600/ikarus-260-zhyolto-belyy-82689.jpg?a754a221707bde36bac41ac2cd10157a",
+        "source_product_URL": "https://ritmonexx.ru/product/ikarus-260-zhyolto-belyy-82689"
+      },
+      "dossier": {
+        "path": "work/sova-pilot-20261127/curated-staging/docs/renovation-2026/evidence/SOVA-PILOT-20261127/selected74-factual-source-evidence.json",
+        "sha256": "48ae9e1b7d1c1bbab571b794a7f9dbae7d453ba6c7823daaf633641a8136b259",
+        "pointer": "/rows/41"
+      },
+      "source_product_HTML_pin": {
+        "path": "work/sova-pilot-20261127/normal-source-facts-only/SOVA-C-EA0F9E7FA3F5-detail.html",
+        "sha256": "040de53c34aa2564863b45ced661b8d04c822eb73815c89da70833ec2048b59a"
+      }
+    },
+    {
+      "item_id": "2564c335-419a-4285-b9c8-a6763695dbc0",
+      "prior_status": "TEXT_COLOUR_ALTERNATIVE_SHOWN_OTHER_NOT_REPRESENTED",
+      "corrected_status": "CONFIRMED_COLOUR_MISMATCH",
+      "both_colours_simultaneous": true,
+      "documented_alternative_colour_choice": false,
+      "reason": "Точная миниатюра одновременно белая в верхней части и горчично-жёлтая в нижних полях; current основной верх жёлтый. Один белый бампер не воспроизводит эту двухцветную схему.",
+      "actual_source": {
+        "path": "work/sova-pilot-20261127/hold-research/SOVA-C-F80D356574EA-0e01500-PHOTO01.native",
+        "sha256": "5cb37cbe73244880f0e0c36637a40d351a06a1d75048add80b49cfcf5f47514c",
+        "FULL_in_this_followup": true,
+        "dimensions": [
+          800,
+          600
+        ],
+        "source_image_URL": "https://ritmonexx.ru/images/cache/main/800x600/likinskiy-avtobus-677m-gorodskoy-1990-g-13393.JPG?f1af56c10b2ab768d1ab0a37f79f080f",
+        "source_product_URL": "https://ritmonexx.ru/product/likinskiy-avtobus-677m-gorodskoy-1990-g-13393"
+      },
+      "dossier": {
+        "path": "work/sova-pilot-20261127/curated-staging/docs/renovation-2026/evidence/SOVA-PILOT-20261127/selected74-factual-source-evidence.json",
+        "sha256": "48ae9e1b7d1c1bbab571b794a7f9dbae7d453ba6c7823daaf633641a8136b259",
+        "pointer": "/rows/32"
+      },
+      "source_product_HTML_pin": {
+        "path": "work/sova-pilot-20261127/hold-research/SOVA-C-F80D356574EA-SOURCE05.html",
+        "sha256": "a251643046744be643961fa6e1f25f5a035d07fe2a37782c29a702af8e7ece69"
+      }
+    }
+  ],
+  "additional_actual_source_files_FULL": 3,
+  "new_HTTP_requests": 0,
+  "new_generations": 0,
+  "production_writes": 0
+}

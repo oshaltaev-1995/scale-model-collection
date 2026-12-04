@@ -1,0 +1,600 @@
+{
+  "schema": "ULTRA_TARGETED_INDEPENDENT_QUALIFICATION_V1",
+  "record_created_at_utc": "2026-12-04T10:49:49.859127+00:00",
+  "status": "COMPLETE_READ_ONLY_TARGETED_QUALIFICATION",
+  "requested_ultra_groups": [
+    4,
+    5,
+    8,
+    12,
+    13
+  ],
+  "reviewed_Ultra_cards": 6,
+  "actual_Ultra_bodies_personally_FULL_viewed": 5,
+  "actual_Ultra_source_photos_personally_FULL_viewed": 10,
+  "additional_targeted_colour_cards": 1,
+  "plan_pin": {
+    "path": "work/catalogue-colour-geometry-audit-20261204/ultra-full/review-plan.json",
+    "sha256": "a67fa469d226daf0c6c235690e4003bf6b7709a3f57f00d6619f49a83b881608"
+  },
+  "ROOT_notes_pin": {
+    "path": "work/catalogue-colour-geometry-audit-20261204/ultra-full/ROOT-review-notes.json",
+    "sha256": "31f3bd33661eded1ce1acea38618f61e6ce994c00759b71e1b59e5d852625346"
+  },
+  "rows": [
+    {
+      "number": 4,
+      "geometry_decision": "DEMOTE_HOOD_LENGTH_TO_NEEDS_MATCHED_VIEW",
+      "geometry_finding": "Тезис о заметно удлинённом капоте не доказан этим набором. Рендер показан низко и сильнее со стороны передка, точные фотографии — сверху и ближе к боковому/заднему ракурсу. Носовая часть в низком ракурсе занимает большую долю проекции; одинаковых опорных проекций/масштабных размеров нет.",
+      "recommended_geometry_text": "Три оси и общая капотная компоновка видны. Точная относительная длина капота остаётся непроверенной: нужен сопоставимый боковой либо передний ракурс; удлинение не считать самостоятельным CONFIRMED blocker.",
+      "other_geometry_qualification": "Разница прямого бампера и более сложного блестящего бампера миниатюры визуально подозрительна, но мелкий верхний ракурс не даёт столь же сильной независимой оценки сечения/вылета. Оставить отдельным NEEDS_REVIEW, не усиливать тезисом о капоте.",
+      "colour_decision": "CONFIRMED_WHEEL_PAINT_DIFFERENCE",
+      "colour_finding": "На обеих физических фотографиях диски синие; текущие диски светло-серые/металлические. Основные синий корпус и серебристая крыша присутствуют. Итоговый per-card CONFIRMED может сохраняться по конкретной окраске дисков, без доказанного удлинения капота.",
+      "group_id": "ULTRA-BUS-YAA2-SMOOTH-HEADER",
+      "cards": [
+        {
+          "item_id": "aa1c735e-4526-4e48-b956-b1e03d385720",
+          "name": "ЯА-2 «Гигант», автобус, синий",
+          "colour_name": "синий"
+        }
+      ],
+      "actual_current_body": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/ultra-full/bodies/dcb76faf37a92cc63c461e99a50b832e1ce0a2fded970e57ed59663754e331f1.webp",
+        "sha256": "dcb76faf37a92cc63c461e99a50b832e1ce0a2fded970e57ed59663754e331f1",
+        "receipt": {
+          "label": "Ultra current detail aa1c735e-4526-4e48-b956-b1e03d385720",
+          "locale": "ru",
+          "at_utc": "2026-12-04T10:20:07.159749+00:00",
+          "status": 200,
+          "bytes": 61784,
+          "content_type": "image/webp",
+          "sha256": "dcb76faf37a92cc63c461e99a50b832e1ce0a2fded970e57ed59663754e331f1",
+          "authenticated": false
+        },
+        "technical": {
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "opaque": true,
+          "frames": 1,
+          "no_EXIF_XMP": true
+        },
+        "FULL_reviewed_by_this_capture": false,
+        "actual_dimensions": [
+          1536,
+          1024
+        ],
+        "independent_personally_FULL_viewed": true
+      },
+      "actual_sources": [
+        {
+          "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-006-PHOTO01.native",
+          "sha256": "b7cb75c34c22d86dbd1bbc3818dbd802c91f31ce83d2d3fda1a81416a2892774",
+          "source_json_pointer": "/source_factual_photos/0",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "actual_dimensions": [
+            1020,
+            680
+          ],
+          "independent_personally_FULL_viewed": true,
+          "role": "cached_exact_miniature_photograph_for_visible_comparison_not_historical_dispatch_certification"
+        },
+        {
+          "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-006-OBSERVED-PHOTO02.native",
+          "sha256": "94da7468217b43c1c524fe735c427f543466b983eb075c4d14a27b8d455f21b1",
+          "source_json_pointer": "/source_factual_photos/1",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "actual_dimensions": [
+            1020,
+            680
+          ],
+          "independent_personally_FULL_viewed": true,
+          "role": "cached_exact_miniature_photograph_for_visible_comparison_not_historical_dispatch_certification"
+        }
+      ],
+      "prior_ROOT_claims_inert": {
+        "n": 4,
+        "body": true,
+        "refs": [
+          0,
+          1
+        ],
+        "percard": [
+          {
+            "status": "CONFIRMED_MISMATCH",
+            "reason": "Синий корпус и серебристая крыша сохранены, но диски вместо синих серые; передний бампер упрощён до прямого бруса и заметно удлинён капот относительно кабины точной миниатюры."
+          }
+        ],
+        "geometry": "Три оси и сплошной передний верх кузова присутствуют. Капот занимает заметно большую долю передней части, чем на двух точных фото; бампер другой формы. Скрытая задняя запаска не сертифицирована по переднему ракурсу.",
+        "composition": "Нос влево, водительский борт, front3/4, полный силуэт видим."
+      }
+    },
+    {
+      "number": 5,
+      "geometry_decision": "DEMOTE_HOOD_AND_GRILLE_PROPORTION_TO_NEEDS_MATCHED_VIEW",
+      "geometry_finding": "Разницу проекционной величины капота/высокой решётки видно, но фотографии миниатюры сняты сверху, а рендер — с низкой точки. Перспективное увеличение носа и меньшее вертикальное укорочение решётки объясняют часть эффекта. Этот набор не отделяет реальное удлинение/увеличение от камеры.",
+      "recommended_geometry_text": "Три оси и выступающий козырёк подтверждены. Точные длина капота, высота/ширина решётки и форма бампера остаются NEEDS_REVIEW по сопоставимому боковому/переднему ракурсу; не считать их доказанной геометрической причиной обязательной перерисовки.",
+      "other_geometry_qualification": "Наличие предметных источников не равнозначно строгому сравнению пропорций при разных высотах камеры. Отдельные мелкие различия облицовки не возводить в полный передок CONFIRMED без лучшего вида.",
+      "colour_decision": "CONFIRMED_FENDER_PAINT_DIFFERENCE",
+      "colour_finding": "На обеих физических фотографиях передние и задние крылья чёрные, у текущего изображения красные. Это независимый от камеры цветовой конфликт; красно-бежевые основные зоны в целом присутствуют. Итоговый per-card CONFIRMED можно сохранить по окраске крыльев.",
+      "group_id": "ULTRA-BUS-YAA2-PROJECTING-VISOR",
+      "cards": [
+        {
+          "item_id": "9d475e58-e228-498f-b5f1-89b8582d1c57",
+          "name": "ЯА-2 «Гигант», автобус, красный/бежевый",
+          "colour_name": "красный/бежевый"
+        }
+      ],
+      "actual_current_body": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/ultra-full/bodies/e423f55ef101e4ac0b2395f6a8dcdf937c54a6a907bf37a8fbb3ab064446139a.webp",
+        "sha256": "e423f55ef101e4ac0b2395f6a8dcdf937c54a6a907bf37a8fbb3ab064446139a",
+        "receipt": {
+          "label": "Ultra current detail 9d475e58-e228-498f-b5f1-89b8582d1c57",
+          "locale": "ru",
+          "at_utc": "2026-12-04T10:20:06.596613+00:00",
+          "status": 200,
+          "bytes": 63218,
+          "content_type": "image/webp",
+          "sha256": "e423f55ef101e4ac0b2395f6a8dcdf937c54a6a907bf37a8fbb3ab064446139a",
+          "authenticated": false
+        },
+        "technical": {
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "opaque": true,
+          "frames": 1,
+          "no_EXIF_XMP": true
+        },
+        "FULL_reviewed_by_this_capture": false,
+        "actual_dimensions": [
+          1536,
+          1024
+        ],
+        "independent_personally_FULL_viewed": true
+      },
+      "actual_sources": [
+        {
+          "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-007-PHOTO01.native",
+          "sha256": "1f3eed20cac7b9674bbbae4a7395defd28e95c772250dbd1ff1c2314faa38e80",
+          "source_json_pointer": "/source_factual_photos/0",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "actual_dimensions": [
+            1020,
+            680
+          ],
+          "independent_personally_FULL_viewed": true,
+          "role": "cached_exact_miniature_photograph_for_visible_comparison_not_historical_dispatch_certification"
+        },
+        {
+          "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-007-OBSERVED-PHOTO02.native",
+          "sha256": "3c8fbf1f8ec2a147c4532838b271a9e31b2f72f8bf6417021ce3538ed4e72a58",
+          "source_json_pointer": "/source_factual_photos/1",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "actual_dimensions": [
+            1020,
+            680
+          ],
+          "independent_personally_FULL_viewed": true,
+          "role": "cached_exact_miniature_photograph_for_visible_comparison_not_historical_dispatch_certification"
+        }
+      ],
+      "prior_ROOT_claims_inert": {
+        "n": 5,
+        "body": true,
+        "refs": [
+          0,
+          1
+        ],
+        "percard": [
+          {
+            "status": "CONFIRMED_MISMATCH",
+            "reason": "Красно-бежевое оформление в целом есть, но чёрные крылья точной миниатюры стали красными. Капот и высокая узкая решётка заметно крупнее относительно салона; передняя облицовка и бампер другой формы."
+          }
+        ],
+        "geometry": "Три оси и выступающий козырёк присутствуют. Передняя часть и бампер требуют перерисовки по конкретной миниатюре; детали заднего борта скрыты текущим углом.",
+        "composition": "Нос влево, водительский борт, front3/4, полный силуэт видим."
+      }
+    },
+    {
+      "number": 8,
+      "geometry_decision": "RETAIN_FLAT_TOP_ARCH_CONFLICT_DEMOTE_LAMP_SHAPE_AND_SIZE",
+      "geometry_finding": "На обеих физических миниатюрах, на обоих бортах, верхние участки передних и задних колёсных вырезов отчётливо прямые/приплюснутые с угловыми переходами. На текущем кузове вырезы непрерывно округлые. Этот локальный признак подтверждается четырьмя фото и слабее зависит от высоты камеры, чем общие пропорции носа.",
+      "recommended_geometry_text": "Сохранить конкретный конфликт профиля арок: плоский верх с угловыми переходами заменён округлым. Фары везде круглые; тезис о другой форме фар убрать, а увеличенный размер оставить NEEDS_MATCHED_VIEW из-за сильной разницы высоты/угла съёмки.",
+      "other_geometry_qualification": "Полированные гладкие купольные колпаки текущего рисунка отличаются от мелкорадиальных почти полных колпаков точных миниатюр; это видимое оформление колёс, не доказательство размеров всего кузова. Кресла/воздухозаборник не получают новой геометрической оценки этим узким review.",
+      "colour_decision": "CONFIRMED_TWO_SPECIFIC_SIDE_LIVERY_CONFLICTS",
+      "colour_finding": "У Стрелы реальная широкая синяя зона под окнами и синее оформление передней оконной рамки отсутствуют/заменены тонкой восходящей полосой. У Кометы отсутствуют многолинейная комета и длинные лучи; вместо них одна тонкая линия. Обе исходные per-card CONFIRMED можно сохранить по ливрее и профилю арок, без тезиса о другой форме круглых фар.",
+      "group_id": "ULTRA-BUS-LAZ695B-TOURING-RACK",
+      "cards": [
+        {
+          "item_id": "18a6074d-2427-4497-9ec6-df0936be38f9",
+          "name": "ЛАЗ-695Б, туристический автобус «Стрела», белый/синий",
+          "colour_name": "белый/синий"
+        },
+        {
+          "item_id": "9c9c2324-42d6-45a4-bef8-754e63d69e4d",
+          "name": "ЛАЗ-695Б, туристический автобус «Комета», белый/голубой",
+          "colour_name": "белый/голубой"
+        }
+      ],
+      "actual_current_body": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/ultra-full/bodies/879dda2166f17a6e914ed670b8d0240d9b86aaf3f582e7a95008fc2d7d16929a.webp",
+        "sha256": "879dda2166f17a6e914ed670b8d0240d9b86aaf3f582e7a95008fc2d7d16929a",
+        "receipt": {
+          "label": "Ultra current detail 9c9c2324-42d6-45a4-bef8-754e63d69e4d",
+          "locale": "ru",
+          "at_utc": "2026-12-04T10:20:02.759892+00:00",
+          "status": 200,
+          "bytes": 69330,
+          "content_type": "image/webp",
+          "sha256": "879dda2166f17a6e914ed670b8d0240d9b86aaf3f582e7a95008fc2d7d16929a",
+          "authenticated": false
+        },
+        "technical": {
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "opaque": true,
+          "frames": 1,
+          "no_EXIF_XMP": true
+        },
+        "FULL_reviewed_by_this_capture": false,
+        "actual_dimensions": [
+          1536,
+          1024
+        ],
+        "independent_personally_FULL_viewed": true
+      },
+      "actual_sources": [
+        {
+          "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-024-PHOTO01.native",
+          "sha256": "b8d3b7372c2de75753e21136ab00043ff3157b66e2e83d86c7199e4422ce29ef",
+          "source_json_pointer": "/source_factual_photos/0",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "actual_dimensions": [
+            1020,
+            680
+          ],
+          "independent_personally_FULL_viewed": true,
+          "role": "cached_exact_miniature_photograph_for_visible_comparison_not_historical_dispatch_certification"
+        },
+        {
+          "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-024-OBSERVED-PHOTO02.native",
+          "sha256": "8c1620a3096776f68bdd8e7a1b13adb8e61dbfd0cb402c1419ea8e59ced6f0fd",
+          "source_json_pointer": "/source_factual_photos/1",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "actual_dimensions": [
+            1020,
+            680
+          ],
+          "independent_personally_FULL_viewed": true,
+          "role": "cached_exact_miniature_photograph_for_visible_comparison_not_historical_dispatch_certification"
+        },
+        {
+          "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-025-PHOTO01.native",
+          "sha256": "12a1e399c7f79d004055c985d08034c510bec729f040e7c2a5a4c97c44d99aa6",
+          "source_json_pointer": "/source_factual_photos/2",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "actual_dimensions": [
+            1020,
+            680
+          ],
+          "independent_personally_FULL_viewed": true,
+          "role": "cached_exact_miniature_photograph_for_visible_comparison_not_historical_dispatch_certification"
+        },
+        {
+          "path": "work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-025-OBSERVED-PHOTO02.native",
+          "sha256": "2bf54293434b1631b156f0ad1c22cf5681f11f100d072b8fc1233c81818fbd7b",
+          "source_json_pointer": "/source_factual_photos/3",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "actual_dimensions": [
+            1020,
+            680
+          ],
+          "independent_personally_FULL_viewed": true,
+          "role": "cached_exact_miniature_photograph_for_visible_comparison_not_historical_dispatch_certification"
+        }
+      ],
+      "prior_ROOT_claims_inert": {
+        "n": 8,
+        "body": true,
+        "refs": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "percard": [
+          {
+            "status": "CONFIRMED_MISMATCH",
+            "reason": "У «Стрелы» точная широкая синяя боковая зона заменена тонкой восходящей полосой; отсутствуют характерные передние синие обводки и точные колпаки. Колёсные арки и фары имеют другую форму/пропорции."
+          },
+          {
+            "status": "CONFIRMED_MISMATCH",
+            "reason": "У «Кометы» пропала многополосная боковая эмблема кометы и её длинные лучи; вместо неё однотонкая линия. Фары, арки и колпаки отличаются от точной миниатюры."
+          }
+        ],
+        "geometry": "Две оси, верхнее остекление и передний багажник сохранены. Вместо арок с плоской верхней частью нарисованы округлые, крупнее фары; высокие кресла и форма воздухозаборника требуют сверки. Источники с двух сторон каждой миниатюры просмотрены.",
+        "composition": "Нос влево, водительский борт, front3/4, полный силуэт видим."
+      }
+    },
+    {
+      "number": 12,
+      "geometry_decision": "RETAIN_ONE_EXTRA_INTERNAL_SIDE_RIB",
+      "geometry_finding": "На видимой левой боковине фактической миниатюры различимы три внутренних вертикальных усилителя между передней и задней угловыми стойками: четыре широких боковых поля. На текущем изображении — четыре внутренних усилителя и пять полей. Угловые стойки не включены в счёт. Это топологическое различие, которое смена высоты камеры не объясняет.",
+      "recommended_geometry_text": "Сохранить конкретное замечание: на видимой левой боковине лишний один внутренний вертикальный усилитель/лишнее поле относительно фактического фото. Высоту кузова и скрытый правый борт этим видом не сертифицировать.",
+      "other_geometry_qualification": "Нижние маленькие упоры/петли и переднюю стенку не смешивать со счётом полных вертикальных усилителей. Заявления об общей высоте/пропорциях кузова по несовпадающей камере не добавлять.",
+      "colour_decision": "QUALIFY_GREEN_VERSUS_OLIVE_AS_SHADE_SOURCE_ISSUE",
+      "colour_finding": "Источник показывает яркий зелёный, рендер — приглушённый оливково-зелёный; голубая кабина/зелёная семья в широком смысле есть у обоих. Без калиброванной краски это отдельное ограничение оттенка, не самостоятельный явный конфликт отсутствующей названной семьи. Per-card CONFIRMED сохраняется по конкретному лишнему ребру.",
+      "group_id": "ULTRA-TRUCK-MMZ4502-EARLY-RIBBED",
+      "cards": [
+        {
+          "item_id": "a9a15bb4-c9db-41f3-83a3-83ae2976d905",
+          "name": "ЗИЛ-ММЗ-4502, самосвал с ранней решёткой, голубой/зелёный",
+          "colour_name": "голубой/зелёный"
+        }
+      ],
+      "actual_current_body": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/ultra-full/bodies/3eed63772c78316241e594866011c37a412e6bbfcb42460012de56eeeae5e467.webp",
+        "sha256": "3eed63772c78316241e594866011c37a412e6bbfcb42460012de56eeeae5e467",
+        "receipt": {
+          "label": "Ultra current detail a9a15bb4-c9db-41f3-83a3-83ae2976d905",
+          "locale": "ru",
+          "at_utc": "2026-12-04T10:19:59.922733+00:00",
+          "status": 200,
+          "bytes": 56478,
+          "content_type": "image/webp",
+          "sha256": "3eed63772c78316241e594866011c37a412e6bbfcb42460012de56eeeae5e467",
+          "authenticated": false
+        },
+        "technical": {
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "opaque": true,
+          "frames": 1,
+          "no_EXIF_XMP": true
+        },
+        "FULL_reviewed_by_this_capture": false,
+        "actual_dimensions": [
+          1536,
+          1024
+        ],
+        "independent_personally_FULL_viewed": true
+      },
+      "actual_sources": [
+        {
+          "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-013-PHOTO01.native",
+          "sha256": "3451fdabd87a8ce6272c6008d0b85d265ebe50ba32b820148b830e34ce428472",
+          "source_json_pointer": "/source_factual_photos/0",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "actual_dimensions": [
+            1020,
+            680
+          ],
+          "independent_personally_FULL_viewed": true,
+          "role": "cached_exact_miniature_photograph_for_visible_comparison_not_historical_dispatch_certification"
+        }
+      ],
+      "prior_ROOT_claims_inert": {
+        "n": 12,
+        "body": true,
+        "refs": [
+          0
+        ],
+        "percard": [
+          {
+            "status": "CONFIRMED_MISMATCH",
+            "reason": "Расположение и число вертикальных усилителей боковины самосвального кузова не совпадают с точной миниатюрой; яркий зелёный кузов источника показан оливковым. Ранняя светлая облицовка и голубая кабина в целом присутствуют."
+          }
+        ],
+        "geometry": "Две оси и ранний тип передней облицовки есть. Требуется исправление боковины кузова; по одному верхнему левому фото скрытая сторона и точная компоновка днища не подтверждены.",
+        "composition": "Нос влево, водительский борт, front3/4, полный силуэт видим."
+      }
+    },
+    {
+      "number": 13,
+      "geometry_decision": "RETAIN_TWO_EXTRA_INTERNAL_SIDE_RIBS_DEMOTE_HEIGHT",
+      "geometry_finding": "На фактическом фото видимая левая боковина имеет три внутренних вертикальных усилителя между угловыми стойками: четыре широких поля. На текущем изображении различимы пять внутренних усилителей: шесть полей. Концевые стойки не включены. Разницу в числе/разбиении полей можно подтвердить, но разницу общей высоты кузова по несовпадающей камере нельзя надёжно доказать.",
+      "recommended_geometry_text": "Сохранить конкретный конфликт: пять внутренних усилителей вместо трёх на видимой левой боковине. Утверждение об иной высоте кузова понизить до NEEDS_MATCHED_VIEW; невидимый правый борт не сертифицировать.",
+      "other_geometry_qualification": "Небольшие нижние петли и переднюю стенку не считать вертикальными усилителями боковины. Другая высота камеры меняет видимую высоту/пропорции, но не превращает три внутренних ребра в пять.",
+      "colour_decision": "CONFIRMED_BLACK_VERSUS_OLIVE_WHEELS_SHADE_LIMITS_ON_BODY",
+      "colour_finding": "У фактической миниатюры диски чёрные, у текущего изображения оливковые — видимое различие окраски деталей. Основные оливковая кабина/зелёный кузов в широком смысле присутствуют; точные оттенки кабины/кузова без калиброванного источника не объявляются отдельным clear mismatch. Итоговый per-card CONFIRMED можно сохранить по рёбрам и дискам.",
+      "group_id": "ULTRA-TRUCK-MMZ4502-LATE-RIBBED",
+      "cards": [
+        {
+          "item_id": "c4ef9cb8-d6ce-4f2e-b8b2-e9430153b49f",
+          "name": "ЗИЛ-ММЗ-4502, самосвал с новой решёткой, оливковый/зелёный",
+          "colour_name": "оливковый/зелёный"
+        }
+      ],
+      "actual_current_body": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/ultra-full/bodies/1d993b23b3a29b633ef72f79dbb4f3aae3984ee39455af04f9983c60b3cfab52.webp",
+        "sha256": "1d993b23b3a29b633ef72f79dbb4f3aae3984ee39455af04f9983c60b3cfab52",
+        "receipt": {
+          "label": "Ultra current detail c4ef9cb8-d6ce-4f2e-b8b2-e9430153b49f",
+          "locale": "ru",
+          "at_utc": "2026-12-04T10:19:59.130943+00:00",
+          "status": 200,
+          "bytes": 56364,
+          "content_type": "image/webp",
+          "sha256": "1d993b23b3a29b633ef72f79dbb4f3aae3984ee39455af04f9983c60b3cfab52",
+          "authenticated": false
+        },
+        "technical": {
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "opaque": true,
+          "frames": 1,
+          "no_EXIF_XMP": true
+        },
+        "FULL_reviewed_by_this_capture": false,
+        "actual_dimensions": [
+          1536,
+          1024
+        ],
+        "independent_personally_FULL_viewed": true
+      },
+      "actual_sources": [
+        {
+          "path": "work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-014-PHOTO01.native",
+          "sha256": "563615a2f439bfab3dae76f4994a41eb4646c5f3b6dfb5b03e6056f93535c965",
+          "source_json_pointer": "/source_factual_photos/0",
+          "dimensions": [
+            1020,
+            680
+          ],
+          "actual_dimensions": [
+            1020,
+            680
+          ],
+          "independent_personally_FULL_viewed": true,
+          "role": "cached_exact_miniature_photograph_for_visible_comparison_not_historical_dispatch_certification"
+        }
+      ],
+      "prior_ROOT_claims_inert": {
+        "n": 13,
+        "body": true,
+        "refs": [
+          0
+        ],
+        "percard": [
+          {
+            "status": "CONFIRMED_MISMATCH",
+            "reason": "У точной миниатюры чёрные колёсные диски, у рисунка — оливковые; схема вертикальных усилителей боковины кузова другая. Основные оливковая кабина/зелёный кузов видны, точные оттенки без дополнительного источника не сертифицированы."
+          }
+        ],
+        "geometry": "Две оси и новая решётка присутствуют, но боковина самосвального кузова имеет другую схему рёбер и высоту. Скрытая сторона не подтверждена.",
+        "composition": "Нос влево, водительский борт, front3/4, полный силуэт видим."
+      }
+    }
+  ],
+  "additional_C_colour_qualification": {
+    "item_id": "ba15e225-27e4-410d-9afc-b86a5d26cb15",
+    "name_ru": "ЗиС 101А Спорт откр.верх, черный",
+    "article_number_provenance_only": "H452c",
+    "untouched_raw_text_fields": {
+      "name_ru": "ЗиС 101А Спорт откр.верх, черный",
+      "name_en": "ЗиС 101А Спорт откр.верх, черный",
+      "colour_name_ru": null,
+      "colour_name_en": null,
+      "aliases_ru": [],
+      "aliases_en": []
+    },
+    "actual_gallery_body": {
+      "path": "work/catalogue-colour-geometry-audit-20261204/research-c/gallery960-sha256/fa6630332980a25dc6255cbb53fd3b92880a494a344109e254a9b36d08f7620e.webp",
+      "sha256": "fa6630332980a25dc6255cbb53fd3b92880a494a344109e254a9b36d08f7620e",
+      "dimensions": [
+        960,
+        640
+      ],
+      "FULL": true,
+      "representation": "actual_received_gallery960_not1536master"
+    },
+    "registry_pin": {
+      "path": "work/catalogue-colour-geometry-audit-20261204/research-c/all1108-gallery-body-registry-v2.json",
+      "sha256": "e7e00c6ffe44a63930baa0643161471ff771b09e14f6f12351d610f1b1900a9a"
+    },
+    "registry_pointer": "/rows/790",
+    "original_C_review_pin": {
+      "path": "work/catalogue-colour-geometry-audit-20261204/research-c/explicit471-checkpoints/checkpoint-0175-0224.json",
+      "sha256": "fbf2d7c9e341ed87d81e589c5ae5b189746a4fa07be0bf9399f6edbe24f561cb"
+    },
+    "original_C_review_pointer": "/rows/46",
+    "decision": "CONFIRMED_TEXT_COLOUR_CONFLICT",
+    "prior_C_verdict_retained": true,
+    "observed_main_paint": "Глубокий тёмно-синий/navy основной кузов.",
+    "independent_evidence": "Синий тон устойчиво виден на широких плоских участках двери, боковине капота, крыльях и рамке лобового стекла. Синий не ограничен узкими бликами; самые тёмные участки основных панелей также имеют синюю окраску в визуальном восприятии. Резина, чёрные элементы и хром оцениваются отдельно. По фактическому рендеру это navy, а в исходном названии явно черный.",
+    "qualification": "Это визуальный конфликт изображённой основной цветовой семьи с явным текстом карточки. Он не устанавливает физическую краску конкретного выпуска, лицензию, исторический input или правильную заводскую схему; для этих утверждений нужен точный источник.",
+    "limits": [
+      "Только фактическое gallery960, не исходный native/1536-мастер.",
+      "Без среднего RGB, пиксельного цветового классификатора, пересветления или изменения изображения.",
+      "Геометрия, оборудование и соответствие физическому H452c не сертифицированы этим точечным цветовым review."
+    ]
+  },
+  "summary": {
+    "demote": [
+      "4: apparent hood length; bumper fine shape remains review-only.",
+      "5: apparent hood/grille proportions and generic front remake demand.",
+      "8: other headlamp shape; headlamp size requires matched view.",
+      "12: green-vs-olive shade not a clear absent-family diagnosis.",
+      "13: body height and exact body-paint shades."
+    ],
+    "retain": [
+      "4: gray versus actual blue wheel paint.",
+      "5: red versus actual black fenders.",
+      "8: rounded arches versus actual flat-top arches; specific Strela/Kometa livery.",
+      "12: four internal side ribs versus actual three.",
+      "13: five internal side ribs versus actual three; olive versus actual black wheels.",
+      "C ba15e225: rendered navy versus title black."
+    ]
+  },
+  "comparison_limits": [
+    "Длина/высота/масштаб деталей не доказываются сравнением низкого рендера с высокими верхними фото без сопоставимой проекции.",
+    "Счёт внутренних полных вертикальных усилителей не включает угловые стойки, маленькие нижние петли или переднюю стенку.",
+    "Источники — реальные ранее сохранённые фотографии; новой сетевой проверки страниц и исторического dispatch не было.",
+    "Подтверждённые цветовые детали и ливреи отделены от геометрических тезисов. Численный yaw не применяется.",
+    "FULL означает индивидуальный фактический просмотр каждого из16 файлов через view_image; контактные листы не использовались, максимум3 image outputs за вызов.",
+    "Исходные reviews/архивы не переписаны; этот файл — append-only квалификация, не новое принятие всех Ultra/AL/NAP."
+  ],
+  "actual_input_file_pins": {
+    "/Users/olegshaltaev/Code/scale-model-collection/work/catalogue-colour-geometry-audit-20261204/research-c/all1108-gallery-body-registry-v2.json": "e7e00c6ffe44a63930baa0643161471ff771b09e14f6f12351d610f1b1900a9a",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/catalogue-colour-geometry-audit-20261204/research-c/explicit471-checkpoints/checkpoint-0175-0224.json": "fbf2d7c9e341ed87d81e589c5ae5b189746a4fa07be0bf9399f6edbe24f561cb",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/catalogue-colour-geometry-audit-20261204/research-c/gallery960-sha256/fa6630332980a25dc6255cbb53fd3b92880a494a344109e254a9b36d08f7620e.webp": "fa6630332980a25dc6255cbb53fd3b92880a494a344109e254a9b36d08f7620e",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/catalogue-colour-geometry-audit-20261204/ultra-full/ROOT-review-notes.json": "31f3bd33661eded1ce1acea38618f61e6ce994c00759b71e1b59e5d852625346",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/catalogue-colour-geometry-audit-20261204/ultra-full/bodies/1d993b23b3a29b633ef72f79dbb4f3aae3984ee39455af04f9983c60b3cfab52.webp": "1d993b23b3a29b633ef72f79dbb4f3aae3984ee39455af04f9983c60b3cfab52",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/catalogue-colour-geometry-audit-20261204/ultra-full/bodies/3eed63772c78316241e594866011c37a412e6bbfcb42460012de56eeeae5e467.webp": "3eed63772c78316241e594866011c37a412e6bbfcb42460012de56eeeae5e467",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/catalogue-colour-geometry-audit-20261204/ultra-full/bodies/879dda2166f17a6e914ed670b8d0240d9b86aaf3f582e7a95008fc2d7d16929a.webp": "879dda2166f17a6e914ed670b8d0240d9b86aaf3f582e7a95008fc2d7d16929a",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/catalogue-colour-geometry-audit-20261204/ultra-full/bodies/dcb76faf37a92cc63c461e99a50b832e1ce0a2fded970e57ed59663754e331f1.webp": "dcb76faf37a92cc63c461e99a50b832e1ce0a2fded970e57ed59663754e331f1",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/catalogue-colour-geometry-audit-20261204/ultra-full/bodies/e423f55ef101e4ac0b2395f6a8dcdf937c54a6a907bf37a8fbb3ab064446139a.webp": "e423f55ef101e4ac0b2395f6a8dcdf937c54a6a907bf37a8fbb3ab064446139a",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/catalogue-colour-geometry-audit-20261204/ultra-full/review-plan.json": "a67fa469d226daf0c6c235690e4003bf6b7709a3f57f00d6619f49a83b881608",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-006-OBSERVED-PHOTO02.native": "94da7468217b43c1c524fe735c427f543466b983eb075c4d14a27b8d455f21b1",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-007-OBSERVED-PHOTO02.native": "3c8fbf1f8ec2a147c4532838b271a9e31b2f72f8bf6417021ce3538ed4e72a58",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-024-OBSERVED-PHOTO02.native": "8c1620a3096776f68bdd8e7a1b13adb8e61dbfd0cb402c1419ea8e59ced6f0fd",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/ultra-models-images-20261128/source-angles-facts-only/ULTRA-CAND-025-OBSERVED-PHOTO02.native": "2bf54293434b1631b156f0ad1c22cf5681f11f100d072b8fc1233c81818fbd7b",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-006-PHOTO01.native": "b7cb75c34c22d86dbd1bbc3818dbd802c91f31ce83d2d3fda1a81416a2892774",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-007-PHOTO01.native": "1f3eed20cac7b9674bbbae4a7395defd28e95c772250dbd1ff1c2314faa38e80",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-013-PHOTO01.native": "3451fdabd87a8ce6272c6008d0b85d265ebe50ba32b820148b830e34ce428472",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-014-PHOTO01.native": "563615a2f439bfab3dae76f4994a41eb4646c5f3b6dfb5b03e6056f93535c965",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-024-PHOTO01.native": "b8d3b7372c2de75753e21136ab00043ff3157b66e2e83d86c7199e4422ce29ef",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/ultra-models-pilot-20261128/normal-source-facts-only/ULTRA-CAND-025-PHOTO01.native": "12a1e399c7f79d004055c985d08034c510bec729f040e7c2a5a4c97c44d99aa6"
+  },
+  "offline_actual_SHA_dimensions_check": "PASS",
+  "HTTP_calls": 0,
+  "new_generations": 0,
+  "production_mutations": 0,
+  "Git_changes": 0
+}

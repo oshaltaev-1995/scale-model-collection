@@ -1,0 +1,101 @@
+{
+  "schema": "OKA_QUALIFIED_COLOUR_AND_FASCIA_FINDINGS_V1",
+  "rows": [
+    {
+      "item_id": "490e754c-f35c-57ea-a92d-0665a004c285",
+      "actual_media_id": "30cb475f-b271-5503-8b07-23824172e880",
+      "name": "ВАЗ-1111 «Ока»",
+      "series": {
+        "id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+        "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "name": "Автолегенды СССР — Лучшее"
+      },
+      "issue_number": "72",
+      "body_ROOT_direct_FULL": true,
+      "text_colour": null,
+      "released_colour_observation": "red",
+      "colour_finding": "CONFIRMED_GREY_IMAGE_VS_RED_RELEASE_SOURCE",
+      "geometry_finding": "Exact AL55 miniature front has an offset slotted grille opening and adjacent plain badge panel. Current render has uninterrupted slats across the fascia with a central badge. MiniGrad exact release is not independently photographed in this slice.",
+      "future_action": "Queue correction; no new generation or publication in this audit.",
+      "actual_body_sha256": "5bc9a97878ad15cac021aa90cf315cd246877e0731daa6655ee7706655c2cfd7",
+      "composition_qualified": "Current Oka is more frontal than the common style anchor, but noseLEFT and driver side are visible. Do not label its angle alone a proven hard-contract violation. Record a framing/perspective review request and use a clearer longitudinal-side view when the already-required colour/fascia correction is eventually generated."
+    },
+    {
+      "item_id": "63ce15e5-2cc5-4765-a018-542b5867e9cb",
+      "actual_media_id": "129be103-a16e-5a9d-961a-ba2d7f8a5903",
+      "name": "ВАЗ-1111 «Ока»",
+      "series": {
+        "id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+        "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+        "name": "Автолегенды СССР"
+      },
+      "issue_number": "55",
+      "body_ROOT_direct_FULL": true,
+      "text_colour": null,
+      "released_colour_observation": "red",
+      "colour_finding": "CONFIRMED_GREY_IMAGE_VS_RED_RELEASE_SOURCE",
+      "geometry_finding": "Exact AL55 miniature front has an offset slotted grille opening and adjacent plain badge panel. Current render has uninterrupted slats across the fascia with a central badge. MiniGrad exact release is not independently photographed in this slice.",
+      "future_action": "Queue correction; no new generation or publication in this audit.",
+      "actual_body_sha256": "5bc9a97878ad15cac021aa90cf315cd246877e0731daa6655ee7706655c2cfd7",
+      "composition_qualified": "Current Oka is more frontal than the common style anchor, but noseLEFT and driver side are visible. Do not label its angle alone a proven hard-contract violation. Record a framing/perspective review request and use a clearer longitudinal-side view when the already-required colour/fascia correction is eventually generated."
+    },
+    {
+      "item_id": "fc4a6ddf-4b7d-46c2-bf43-eda268b6c6d4",
+      "actual_media_id": "4ad68d79-69a5-5a4e-8898-4e498889c01f",
+      "name": "ВАЗ-1111 «Ока», красный",
+      "series": null,
+      "issue_number": null,
+      "body_ROOT_direct_FULL": true,
+      "text_colour": "красный",
+      "released_colour_observation": "red",
+      "colour_finding": "CONFIRMED_GREY_IMAGE_VS_RED_TEXT",
+      "geometry_finding": "Exact AL55 miniature front has an offset slotted grille opening and adjacent plain badge panel. Current render has uninterrupted slats across the fascia with a central badge. MiniGrad exact release is not independently photographed in this slice.",
+      "future_action": "Queue correction; no new generation or publication in this audit.",
+      "actual_body_sha256": "5bc9a97878ad15cac021aa90cf315cd246877e0731daa6655ee7706655c2cfd7",
+      "composition_qualified": "Current Oka is more frontal than the common style anchor, but noseLEFT and driver side are visible. Do not label its angle alone a proven hard-contract violation. Record a framing/perspective review request and use a clearer longitudinal-side view when the already-required colour/fascia correction is eventually generated."
+    }
+  ],
+  "qualification": {
+    "schema": "OKA_ROOT_VIEWPOINT_QUALIFICATION_V1",
+    "qualifies": {
+      "path": "work/catalogue-colour-geometry-audit-20261204/oka/ROOT-findings.json",
+      "sha256": "31760d303b2c1d6467d0aeddc8bb356cdd1767440f6f8c95b7e3c3984425073b"
+    },
+    "actual_contract": "The canonical document requires front three-quarter at headlamp height, noseLEFT, rearRIGHT, driver longitudinal side visible and natural perspective. It does not impose a numerical yaw or explicit longitudinal-side-dominance threshold.",
+    "conclusion": "Current Oka is more frontal than the common style anchor, but noseLEFT and driver side are visible. Do not label its angle alone a proven hard-contract violation. Record a framing/perspective review request and use a clearer longitudinal-side view when the already-required colour/fascia correction is eventually generated.",
+    "unchanged_confirmed_findings": [
+      "Three actual1536WebP response bodies are byte-identical despite three different mediaUUIDs.",
+      "Grey currentbody conflicts with explicit MiniGrad red text; both AL55 and ALBest72 have red release-list evidence.",
+      "Exact AL55 physical miniature fascia differs from the generated full-width slatted grille/central badge arrangement."
+    ],
+    "generation_performed": false,
+    "production_mutations": 0
+  },
+  "release_sources": [
+    {
+      "url": "https://car43.su/grafik_vihoda_avtolegendi_sssr.html",
+      "observation": "Retailer release list identifies AL USSR55 VAZ1111 Oka as red.",
+      "retrieved_with": "web open/find",
+      "raw_HTML_SHA_not_claimed": true
+    },
+    {
+      "url": "https://car43.su/grafik_avtolegendi_best.html",
+      "observation": "Retailer release list identifies AL Best72 VAZ1111 Oka as red.",
+      "retrieved_with": "web open/find",
+      "raw_HTML_SHA_not_claimed": true
+    },
+    {
+      "url": "https://rudiecast.wordpress.com/2011/03/16/%D0%B0%D0%B2%D1%82%D0%BE%D0%BB%D0%B5%D0%B3%D0%B5%D0%BD%D0%B4%D1%8B-%D1%81%D1%81%D1%81%D1%80-%D0%B2%D1%8B%D0%BF%D1%83%D1%81%D0%BA-%D0%BD%D0%BE%D0%BC%D0%B5%D1%80-55-%D0%B2%D0%B0%D0%B7-1111/",
+      "observation": "Firsthand collector article explicitly identifies physical AL USSR55 model and embeds photographs; photo2 shows red miniature and offset grille/badge panel.",
+      "retrieved_with": "web open/click +actual anonymous photoGET",
+      "raw_HTML_SHA_not_claimed": true
+    }
+  ],
+  "limits": [
+    "Published shared-body comparison and explicit MiniGrad text-colour mismatch are current facts.",
+    "AL55 physical miniature comparison is not an independent full-size prototype geometry attestation.",
+    "ALBest72 colour is corroborated by the matching release list; exact Best72 specimen not independently photographed here.",
+    "Matching a future red master to all3 cards requires confirming visible modification/equipment compatibility.",
+    "Primary-image duplicates do not by themselves prove false catalogue identity."
+  ]
+}

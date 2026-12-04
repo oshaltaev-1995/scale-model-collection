@@ -1,0 +1,39 @@
+{
+  "schema": "AL_NAP_1108_QUALIFIED_COLOUR_SCREEN_COVERAGE_V1",
+  "created_at_utc": "2026-12-04T11:01:04.770661+00:00",
+  "captured_card_bodies": 1108,
+  "explicit_text_screened": 471,
+  "named_families_present_not_factory_PASS": 397,
+  "explicit_palette_or_source_review": 66,
+  "confirmed_explicit_text_conflicts": 8,
+  "colour_unspecified_at_initial_inventory": 637,
+  "subsequently_resolved_Oka_release_colour_conflicts": 2,
+  "remaining_colour_unspecified_source_queue": 635,
+  "confirmed_correction_bindings_total": 10,
+  "source_gap_or_palette_review_total": 701,
+  "all1108_geometry_revalidated": false,
+  "inputs": [
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/al-nap-explicit-colour-final.json",
+      "sha256": "85228a88392b16c10cd35fbde4d7d0aca8e78cffc48495cbb7f017fde02bcfc3"
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/al-nap-source-colour-queue635.json",
+      "sha256": "32be04aad25b9a36495afae28c24c695d4f8661870b46d4afef4808d0dce992c"
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/al-nap-correction-list-combined10.json",
+      "sha256": "cbd326ebb6ca85640c840e140705d6d1b0f727d8b9b705685d79e7eac9c2d346"
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/oka/ROOT-findings.json",
+      "sha256": "31760d303b2c1d6467d0aeddc8bb356cdd1767440f6f8c95b7e3c3984425073b"
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/oka/ROOT-viewpoint-qualification.json",
+      "sha256": "816d646bb002aa82e882663baceb93dcceb3b32113029c54b08234c173b923f3"
+    }
+  ],
+  "production_writes": 0,
+  "new_generations": 0
+}

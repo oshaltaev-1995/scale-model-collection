@@ -1,0 +1,59 @@
+{
+  "schema": "EARLY440_TO447_ROOT_SCOPE_UNION_CHECK_V1",
+  "status": "PASS",
+  "reviewer": "ROOT_NOT_INDEPENDENT",
+  "created_at_utc": "2026-12-04T11:05:17.861089+00:00",
+  "groups": [
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/sova-full/individual-audit-v3.json",
+      "sha256": "84d768e672513f9a64ad50ea3e8daa15f13969b674d07962469a557a45adb16a",
+      "count": 74
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/elecon-full/independent-audit.json",
+      "sha256": "4323e5e2c6b5d4b18ef715c1bc914a9d15d4d4ccc20012c1c6f833f1bf1f0189",
+      "count": 62
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/individual-audit.json",
+      "sha256": "4d6afaf7011cb468d59f95ddc64f4bcb97d8a881cdaa54568a41c49f4002c0ec",
+      "count": 38
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/classicbus-full/independent-audit.json",
+      "sha256": "74b6eb2f8fa7df30e93f5d0650acc099683ac0695ebf4241facf0bf7a413f870",
+      "count": 67
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/ultra-full/independent-audit-v2.json",
+      "sha256": "6b0581288d5b5b19bf9f547984c2ab797837ea9abf9493918ae8b4967a72a333",
+      "count": 27
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/soviet-remakes-full/individual-audit-v2.json",
+      "sha256": "e8fbb5083caea16b7ccc48fbdea3574f6c254b09f192d488ba70bccd6cd79605",
+      "count": 54
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/other-early-bindings/independent-audit.json",
+      "sha256": "668679442b89862fab02a319a08147c574f1304900f42d682cd0935e2e843f76",
+      "count": 125
+    }
+  ],
+  "legacy_count": 440,
+  "current_union_count": 447,
+  "pairwise_overlaps": 0,
+  "missing_legacy_UUIDs": [],
+  "outside_legacy_UUIDs": [
+    "1a046871-758b-4ee6-98ed-a6e15648e040",
+    "4085811a-9925-49ce-ba39-eb81a25730c6",
+    "499c87d4-e6f8-46ac-8487-f11d64d49153",
+    "703b822b-98f5-4713-a0aa-06aca3bc1581",
+    "7228fe56-9030-4f34-b855-51889a326bd7",
+    "877e5d6a-a737-4199-9a73-8ec84baabb47",
+    "fc4a6ddf-4b7d-46c2-bf43-eda268b6c6d4"
+  ],
+  "HTTP": 0,
+  "generation_calls": 0,
+  "production_mutations": 0
+}

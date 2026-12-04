@@ -1,0 +1,54 @@
+{
+  "schema": "SOVA74_APPEND_ONLY_GEOMETRY_EVIDENCE_CLARIFICATION_V1",
+  "record_created_at_utc": "2026-12-04T10:02:29.140403+00:00",
+  "rows": [
+    {
+      "index": 20,
+      "superseded_group_pin": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/sova-full/group-20.json",
+        "sha256": "647ea8a572f9b4c96ced0c9eb5e9ec03a843f2c7187d48131f80977797558fbc"
+      },
+      "supersedes_fields": [
+        "geometry_status",
+        "confirmed_geometry_defects"
+      ],
+      "effective_geometry_status": "EXACT_GEOMETRY_DETAIL_SOURCE_NEEDED_NOT_CONFIRMED_DEFECT",
+      "effective_confirmed_geometry_defects": [],
+      "reason": "Поперечные линии в окнах могут оказаться внутренними поручнями/видимой противоположной стороной, а не стекольными фрамугами. Без точного крупного левого источника это не подтверждённая ошибка конструкции.",
+      "colour_and_livery_findings_unchanged": true
+    },
+    {
+      "index": 22,
+      "superseded_group_pin": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/sova-full/group-22.json",
+        "sha256": "2ee1b4df760501cc04582670520b3e1339b502902d2c1a868322399797281b20"
+      },
+      "supersedes_fields": [
+        "geometry_status",
+        "confirmed_geometry_defects"
+      ],
+      "effective_geometry_status": "EXACT_GEOMETRY_DETAIL_SOURCE_NEEDED_NOT_CONFIRMED_DEFECT",
+      "effective_confirmed_geometry_defects": [],
+      "reason": "Поперечные линии могут быть внутренними поручнями; различие передних верхних панелей также требует крупного точного ракурса. Снято с подтверждённых геометрических дефектов, оставлено предметным source-needed.",
+      "colour_and_livery_findings_unchanged": true
+    },
+    {
+      "index": 25,
+      "superseded_group_pin": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/sova-full/group-25.json",
+        "sha256": "c61cc836bf8f96ff7d77a596df6f3ebb26af954fe21eb1e6a18aa655bedc4a0b"
+      },
+      "supersedes_fields": [
+        "geometry_status",
+        "confirmed_geometry_defects"
+      ],
+      "effective_geometry_status": "EXACT_GEOMETRY_DETAIL_SOURCE_NEEDED_NOT_CONFIRMED_DEFECT",
+      "effective_confirmed_geometry_defects": [],
+      "reason": "Различие округлой хромированной и окрашенной прямоугольной передней отделки может включать ракурс/материал миниатюры. Нужен более точный передний ракурс для вывода о конструкции; цвет колёс остаётся отдельным подтверждённым расхождением.",
+      "colour_and_livery_findings_unchanged": true
+    }
+  ],
+  "prior_group_files_unchanged": true,
+  "new_HTTP_requests": 0,
+  "new_generations": 0
+}

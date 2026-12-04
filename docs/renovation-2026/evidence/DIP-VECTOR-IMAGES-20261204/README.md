@@ -1,0 +1,3 @@
+## DiP и Vector: текстовые доказательства
+
+Пакет собран только после фактического финального PASS. См. summary.json, individual-FULL-QA-414.json и ROOT-adoptions-and-publication.json. Original-file SHA в index/input отделён от SHA очищенных derived payload. Фото, бинарные архивы, HTML, base64 и полный census не включены. Точные локальные user-prefix заменены метками task/repo/native-tool-output/host-resource; имена агентов /root не переписаны. Публичные ID источников сохранены, auth/session/cache параметры удалены с originalURLSHA. Архивные тексты — внешние claims, не аттестация исторических PNG/dispatch.

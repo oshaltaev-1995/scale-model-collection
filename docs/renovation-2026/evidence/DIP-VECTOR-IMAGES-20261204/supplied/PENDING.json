@@ -1,0 +1,101 @@
+{
+  "accepted_ready_count": 414,
+  "complete": false,
+  "draft_count": 2,
+  "expected_ready_total": 417,
+  "items": [
+    {
+      "accepted": false,
+      "article_number": null,
+      "catalogue_id": "38eb1751-01e6-4444-89d7-941f87a615a2",
+      "catalogue_url": "https://omaverstas.com/ru/catalogue/items/38eb1751-01e6-4444-89d7-941f87a615a2",
+      "decision_ru": "Допустить явно отмеченную реконструкцию по реальным фотографиям близких вариантов либо дождаться точного референса.",
+      "draft_filename": null,
+      "exact_reference_photo_available": false,
+      "issue_number": null,
+      "key": "DI0056",
+      "name": "АМУР-531310 — «Горгаз», Ростов",
+      "prototype_model": null,
+      "reason_ru": "Точное фото АМУР-531310 «Горгаз», Ростов пока не найдено. Восстановление исполнения по родственным машинам требует отдельной пометки и решения пользователя; точное совпадение без фото не заявляется.",
+      "reference_article": "113052",
+      "series": "ДИП / DiP Models",
+      "series_id": "dip",
+      "source_pages": [
+        {
+          "role": "text_only_release_mention_not_photo",
+          "url": "https://modellux.kiev.ua/en/blog/novoe-postuplenie-dip-models-i-knig-v-modellux"
+        },
+        {
+          "role": "indexed_release_and_colour_listing_not_exact_photo",
+          "url": "https://modelavto.ru/shop/spectekhnika%3B13"
+        }
+      ],
+      "status": "awaiting_reconstruction_decision"
+    },
+    {
+      "accepted": false,
+      "article_number": null,
+      "catalogue_id": "0905aa24-3ac1-4445-9baf-e91e60a69d75",
+      "catalogue_url": "https://omaverstas.com/ru/catalogue/items/0905aa24-3ac1-4445-9baf-e91e60a69d75",
+      "decision_ru": "Сохранить нос влево с явным исключением из требования водительского борта либо показать водительский правый борт и развернуть нос вправо.",
+      "draft_filename": "review_drafts/DI0111.webp",
+      "exact_reference_photo_available": true,
+      "issue_number": null,
+      "key": "DI0111",
+      "name": "ЗАЗ-965С — «Связь»",
+      "prototype_model": null,
+      "reason_ru": "ЗАЗ-965С «Связь» — праворульный. Подготовлен черновик с носом влево; в этом ракурсе виден левый борт, а водитель находится на противоположной стороне. Авторская и независимая приёмка не завершены.",
+      "reference_article": "196505",
+      "series": "ДИП / DiP Models",
+      "series_id": "dip",
+      "source_pages": [
+        {
+          "role": "exact_model_photographs_showing_right_hand_drive",
+          "url": "https://ritmonexx.ru/product/zaz-965s-svyaz-1962-g-83312"
+        }
+      ],
+      "status": "awaiting_camera_exception_decision"
+    },
+    {
+      "accepted": false,
+      "article_number": null,
+      "catalogue_id": "fb1b8d87-31a9-4a36-a0a9-a6ea3f201071",
+      "catalogue_url": "https://omaverstas.com/ru/catalogue/items/fb1b8d87-31a9-4a36-a0a9-a6ea3f201071",
+      "decision_ru": "Допустить явно отмеченную реконструкцию неподтверждённой надписи по реальным источникам либо дождаться незакрытого точного фото.",
+      "draft_filename": "review_drafts/DI0213.webp",
+      "exact_unmasked_front_lettering_photo_available": false,
+      "issue_number": null,
+      "key": "DI0213",
+      "name": "УАЗ-450, авиационная реклама — бирюзовый / жёлтый",
+      "prototype_model": null,
+      "reason_ru": "УАЗ-450 с авиационной рекламой, бирюзовый/жёлтый: найдено точное исполнение модели, но крупные надписи на торговых фотографиях закрыты пикселизацией. Историческое фото на сертификате подтверждает боковую надпись «АЭРОФЛОТ»; точная носовая надпись остаётся неподтверждённой.",
+      "reconstructed_details_ru": [
+        "Передняя надпись АЭРОФЛОТ восстановлена предположительно: на точных фото модели она скрыта, а на историческом фото слишком мелкая для проверки всех букв.",
+        "Боковое слово АЭРОФЛОТ читается на историческом фото прототипа в сертификате; точный шрифт, оттенок и исполнение на левом борту модели реконструированы, поскольку надпись на фото самой модели закрыта."
+      ],
+      "reference_article": "145033",
+      "series": "ДИП / DiP Models",
+      "series_id": "dip",
+      "source_pages": [
+        {
+          "role": "exact145033_model_gallery_with_masked_large_lettering_and_certificate_prototype_photo",
+          "url": "https://model-car.ru/catalog/builders/dip_models/sovetskiy_avtomobil_tip_450_furgon_1959_g_aero/"
+        },
+        {
+          "role": "additional_public_listing_with_same_masked_front_lettering",
+          "url": "https://7models.ru/product/1-43-sovetskiy-avtomobil-tip-450-furgon-aeroflot-1959-g/"
+        }
+      ],
+      "status": "awaiting_reconstruction_decision"
+    }
+  ],
+  "pending_count": 3,
+  "pending_keys": [
+    "DI0056",
+    "DI0111",
+    "DI0213"
+  ],
+  "published": false,
+  "schema": "oma-verstas-dip-vector-pending-v1",
+  "user_decisions_recorded": false
+}

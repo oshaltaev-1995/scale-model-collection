@@ -84,6 +84,18 @@ Do not introduce microservices, Kubernetes, Redis, RabbitMQ or another major inf
 - Users must be able to export their data.
 - Portable export includes original accepted photos and supports multiple collections.
 
+## Catalogue Illustration Matching
+
+- Match the card's chosen colour, livery, body, modification and equipment. Historical permission
+  to ignore ordinary colour differences is superseded by the Owner's 4 December 2026 instruction.
+- Reuse an illustration only when those documented requirements agree. For a card with several
+  documented executions, retain separate image-to-execution bindings; one image does not cover
+  conflicting colours.
+- Preserve existing Catalogue UUIDs and personal links. A shared prototype is not sufficient
+  evidence for merging distinct base Items. Follow `DOMAIN_MODEL.md` for Item/Variant identity.
+- See `docs/CATALOGUE_ILLUSTRATION_COLOUR_POLICY.md` for the transition and audit rules, alongside
+  the existing visual standard and actual-reference-input requirements.
+
 ## Security Rules
 
 - Never trust frontend authorisation.

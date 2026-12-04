@@ -1,0 +1,96 @@
+"""Read-only closeout of three actual image publications, not the superseded thirteen-card plan."""
+import argparse,hashlib,importlib.util,json,sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from PIL import Image
+G=Path(__file__).resolve().parent;R=G.parents[1]
+EXPECTED={'GZ2705','GZ32214','G-155-FIRE-EARLY'}
+META='b965e337-b547-41b6-a107-556d5491ca0d'
+OWNER5={'item_id','media_id','original_sha256','selection_fingerprint','publication_fingerprint'}
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def need(ok,msg):
+ if not ok:raise ValueError(msg)
+def main():
+ a=argparse.ArgumentParser();a.add_argument('--run',action='store_true',required=True);a.add_argument('--output',required=True);arg=a.parse_args();out=Path(arg.output);need(not out.exists(),'Refuse overwrite')
+ pins={}
+ def pin(p,expected=None):
+  p=Path(p).resolve();need(p.is_relative_to(R/'work') or p.is_relative_to(Path.home()/'.codex/generated_images') or p in (R/'backend/src/scale_model_collection/catalogue_illustration_visual_standard.py',R/'docs/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md'),'Allowed work/native/contract input root');need(p.is_file() and p.stat().st_size<64*1024*1024,'Bounded local input');d=sha(p);need(expected is None or d==expected,'Changed input '+str(p));pins[str(p)]=d;return p
+ def read(p,expected=None):return json.loads(pin(p,expected).read_bytes())
+ def ref(v):return pin(v['path'],v['sha256'])
+ def load(name,p,expected):
+  p=pin(p,expected);sp=importlib.util.spec_from_file_location(name,p);m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m);return m
+ pin(__file__)
+ pin(R/'backend/src/scale_model_collection/catalogue_illustration_visual_standard.py','e219b06dd364957a93bb0e1a30bcb6e3982359ea73d4c8688ed7230111bf0939')
+ pin(R/'docs/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md','52c896559f95944d6c87a8432f7d6757dc7903b23f14d2d8441f4c0d16cee5a0')
+ h=load('gz_checkpoint_get',R/'work/five-new-datasets-20261128/companion-review/verification-draft/verify-final-five-actual-v2.py','d581d9f79cab8671f3f6b91e89f87e2dc718e2601c093bf8ee2daa18d2afa11b')
+ s=load('gz_checkpoint_body',R/'work/dip-vector-images-20261204/support/verify-final.py','457bcab27860a96ce5b95b519e2c575902fd4258e51931e71405a49f5fffb43b')
+ b=read(G/'actual-before-public.json','a17daae5bb75be925544ca882d2360fbe0875df9e96aa73b94b7e4060d74c1ec');scope=read(G/'scope.json','eb3e1c1b3c159cf8fdbc702db37693265141b3f02ab1ed159ed1cb650f48fdc0');amend=read(G/'scope-amendment-variant-preparation.json');meta=read(G/'metadata-correction-final.json');ref(meta['actual_owner_metadata_readback']);ref(meta['actual_image_reconfirmation'])
+ need(meta['item_id']==META and meta['original_name_unchanged'] is True,'Metadata correction actual UI identity')
+ md={v['locale']:v['projection'] for v in meta['actual_detail_rows']};need(set(md)=={'ru','en'},'Metadata RUEN')
+ old_detail={(r['item_id'],r['locale']):r['projection'] for r in b['actual_detail_rows']};old_body={(r['item_id'],r['locale']):r['sha256'] for r in b['actual_old_primary_bodies']}
+ for loc in ('ru','en'):
+  old=old_detail[META,loc];cur=md[loc];need(cur['name']==('ГАЗ-2705 «ГАЗель» Комби' if loc=='ru' else 'GAZ-2705 Gazelle Combi') and cur['prototype_model']=='ГАЗ-2705','Explicit correction fields')
+  need({k:v for k,v in old.items() if k not in ('name','prototype_model','updated_at','primary_image')}=={k:v for k,v in cur.items() if k not in ('name','prototype_model','updated_at','primary_image')},'Only explicit metadata changed')
+  need(dict(cur['primary_image'],alt_text=old['primary_image']['alt_text'])==old['primary_image'] and cur['primary_image']['alt_text']=='Агат '+cur['name'],'Same retained media, derived alt text')
+ sys.path.insert(0,str(R/'backend/src'))
+ from scale_model_collection.catalogue_illustration_visual_standard import inspect_visual_standard_raster,generation_instruction_block
+ selected={};local_checks=[];need({p.stem for p in (G/'actual-Owner5').glob('*.json')}==EXPECTED,'Only actual three publications')
+ for key in sorted(EXPECTED):
+  ui=read(G/'actual-Owner5'/(key+'.json'));p=read(G/'dispatch-plans'/(key+'.json'));ad=read(ref(p['adoption']));q=read(ref(ad['generating_agent_self_QA']));r=read(ref(ad['native_lineage']['receipt']));master=ref(p);args=read(ref(r['argsfile']));pre=read(ref(r['precall']))
+  need(set(ui)==OWNER5 and ui['item_id']==p['item_id']==ad['item_id'] and ui['original_sha256']==p['sha256']==sha(master),'Literal Owner5/master identity')
+  need(ad['ROOT_direct_FULL'] and ad['independent_ROOT_review'] and not ad['blockers'] and len(ad['facts'])>=3 and q['decision'] in ('ACCEPT','ACCEPT_WITH_LIMITS') and not q['blockers'],'Separate ROOT/self acceptance')
+  need(ad['actual_master']['sha256']==p['sha256']==q['actual_master']['sha256'] and ad['actual_master']['FULL'] and q['actual_master']['FULL'],'Actual selected master FULL')
+  need(r['native_output_sha256']==p['sha256']==sha(r['native_origin_path']) and r['native_output_path']==str(master),'Native origin/copy');pin(r['native_origin_path'],p['sha256'])
+  need(args['referenced_image_paths']==[v['path'] for v in r['ordered_inputs']] and r['ordered_inputs']==pre['ordered_inputs'] and generation_instruction_block() in args['prompt'],'Actual ordered canonical inputs')
+  factual=[v for v in r['ordered_inputs'] if v['factual_reference']];need(len(factual)>=2 and [(v['path'],v['sha256']) for v in factual]==[(v['path'],v['sha256']) for v in q['sources']],'Factual source coverage')
+  need({(v['path'],v['sha256']) for v in ad['ROOT_direct_FULL_compared_factual_inputs']}=={(v['path'],v['sha256']) for v in factual} and all(v['ROOT_direct_FULL'] for v in ad['ROOT_direct_FULL_compared_factual_inputs']),'ROOT actual source comparison')
+  for v in r['ordered_inputs']:ref(v);need(v['FULL'] is True,'Actual input FULL')
+  metric=inspect_visual_standard_raster(master).model_dump(mode='json');need(all(metric[k] for k in ('exact_canvas','opaque_canvas','background_compliant')) and metric['clipping']=='pass','Raster hard gates')
+  if key=='G-155-FIRE-EARLY':
+   bind=read(ref(ad['actual_card_creation_binding']));plan=read(ref(bind['creation_plan']));need(bind['key']==key and bind['item_id']==p['item_id'] and r['item_id'] is None,'Prospective generation → actual created UUID')
+  else:need(r['item_id']==p['item_id'] and p['operation']=='replace','Existing replacement identity')
+  selected[p['item_id']]={**p,'receipt':ui};local_checks.append({'key':key,'master_sha256':p['sha256'],'canonical':metric,'limitations':ad['limitations']})
+ calls=[]
+ for path in sorted(G.glob('gen-*/*/r*-actual.json')):
+  r=read(path);args=read(ref(r['argsfile']));pre=read(ref(r['precall']));ref(r['tool_return_metadata']);pin(r['native_origin_path'],r['native_origin_sha256']);pin(r['native_output_path'],r['native_output_sha256'])
+  need(r['actual_call_count']==r['actual_tool_invocations']==1 and r['native_origin_sha256']==r['native_output_sha256'] and args['referenced_image_paths']==[v['path'] for v in r['ordered_inputs']]==[v['path'] for v in pre['ordered_inputs']],'Actual generation record')
+  need(generation_instruction_block() in args['prompt'] and args['transparent_background'] is False,'Actual canonical call')
+  for v in r['ordered_inputs']:ref(v);need(v['FULL'] is True,'Actual attempt input FULL')
+  calls.append({'key':r['key'],'path':str(path),'sha256':sha(path),'actual_call_count':1})
+ need(len(calls)==20 and all(sum(v['key']==k for v in calls)<=3 for k in {v['key'] for v in calls}),'Twenty actual calls, bounded attempts')
+ receipts=[];bodies=[];recoveries=[];listed={};summaries=[];new=selected[next(u for u,r in selected.items() if r['key']=='G-155-FIRE-EARLY')];newid=new['item_id']
+ for loc in ('ru','en'):
+  raw,rs=h.paged('/items',loc,recoveries);receipts.extend(rs);cur={v['id']:h.projection(v) for v in raw};old={v['id']:v for v in b['global_census'][loc]}
+  need(set(cur)==set(old)|{newid} and len(cur)==4046 and sum(bool(v['primary_image']) for v in cur.values())==3336,'Amended global cardinality')
+  for u,v in old.items():
+   if u in selected:need(s.no_image(cur[u])==s.no_image(v),'Replacement gallery metadata');s.public_image(cur[u]['primary_image'],selected[u],(960,640))
+   elif u==META:need(cur[u]==dict(md[loc],primary_image=dict(md[loc]['primary_image'],width=960,height=640)),'Corrected gallery exact')
+   else:need(cur[u]==v,'Unselected global metadata/image unchanged')
+  v=cur[newid];need(v['name']==plan['name_ru' if loc=='ru' else 'name_en'] and v['manufacturer_id']=='a7d1aa6b-a7c5-4cd4-92ad-d41f78c5e778' and v['brand']['id']=='4dd2dc51-0742-4d4f-894b-13595d469923' and v['scale']['denominator']==43 and v['prototype_model']=='ГАЗ-2705' and all(v[k] is None for k in ('article_number','issue_number','release_date','colour_name','series')),'New card explicit fields')
+  s.public_image(v['primary_image'],new,(960,640));group,gr=h.get_json('/items',loc,{'manufacturer_group':'saratov-lineage','page':1,'page_size':100},recoveries);receipts.append(gr);need({v['id'] for v in group['items']}==set(b['cohort_ids'])|{newid},'Explicit Saratov group54')
+  listed[loc]=cur;summaries.append({'locale':loc,'cards':4046,'images':3336,'Saratov_cards':54})
+ def one(pair):
+  u,loc=pair;raw,rec=h.get_json('/items/'+u,loc,None,recoveries);d=h.projection(raw);rs=[rec];bs=[]
+  if u in selected:
+   row=selected[u]
+   if u!=newid:need(s.no_image(d)==s.no_image(old_detail[u,loc]),'Replacement DETAIL metadata')
+   else:need(s.no_image(d)==s.no_image(listed[loc][u]),'New DETAIL metadata')
+   s.public_image(d['primary_image'],row,(1536,1024));br=s.body(h,raw['primary_image']['url'],'Gazelle selected detail '+u,loc,(1536,1024),recoveries,Path(row['path']));bs.append(br)
+   gallery,gr=h.get_json('/items',loc,{'manufacturer_id':'a7d1aa6b-a7c5-4cd4-92ad-d41f78c5e778','q':d['name'],'page':1,'page_size':100},recoveries);rs.append(gr);match=[v for v in gallery['items'] if v['id']==u];need(len(match)==1 and h.projection(match[0])==listed[loc][u],'Fresh selected gallery')
+   s.public_image(h.projection(match[0])['primary_image'],row,(960,640));gb=s.body(h,match[0]['primary_image']['url'],'Gazelle selected gallery '+u,loc,(960,640),recoveries,Path(row['path']));bs.append(gb)
+   return {'item_id':u,'locale':loc,'selected':True,'detail':br,'gallery':gb},rs,bs
+  need(d==(md[loc] if u==META else old_detail[u,loc]),'Protected DETAIL exact')
+  if (u,loc) in old_body:
+   br=s.body(h,raw['primary_image']['url'],'Protected Gazelle '+u,loc,(1536,1024),recoveries);need(br['sha256']==old_body[u,loc],'Protected actual body SHA');bs.append(br)
+  return {'item_id':u,'locale':loc,'selected':False,'protected_DETAIL_exact':True},rs,bs
+ checks=[]
+ with ThreadPoolExecutor(max_workers=2) as pool:
+  for c,rs,bs in pool.map(one,[(u,l) for u in sorted(set(b['cohort_ids'])|{newid}) for l in ('ru','en')]):checks.append(c);receipts.extend(rs);bodies.extend(bs)
+ need(len(receipts)==200 and len(bodies)==20 and len(checks)==108,'Amended actual read counts')
+ for u in selected:
+  pair=[v for v in checks if v['item_id']==u];need(len(pair)==2 and all(pair[0][k]['sha256']==pair[1][k]['sha256'] for k in ('detail','gallery')),'Selected RUEN body equality')
+ for p,d in pins.items():need(sha(p)==d,'Input changed during readback')
+ result={'schema':'GAZELLE_AMENDED_PUBLIC_CLOSEOUT_V1','status':'PASS_AMENDED_PUBLIC_SCOPE','published_native_count':3,'new_cards':1,'replacement_images':2,'metadata_corrections':1,'retained_existing_media_reconfirmed':1,'unpublished_execution_count':10,'all_original13_published':False,'original_flat_scope_superseded':True,'global_summary':summaries,'JSON_GET_count':len(receipts),'decoded_body_GET_count':len(bodies),'JSON_GET_receipts':receipts,'image_body_receipts':bodies,'actual_DETAIL_checks':checks,'local_input_pins':pins,'selected_local_checks':local_checks,'generation_receipts_all20':calls,'current_generation_calls':20,'maximum_MAE_RGB_0_255':max(v.get('MAE_RGB_0_255',0) for v in bodies),'transport_recoveries':recoveries,'authentication_or_cookies_used':False,'production_mutations':0,'signed_urls_persisted':False,'atomic_snapshot_claim':False,'finished_at_utc':h.now()}
+ with out.open('x') as f:json.dump(result,f,ensure_ascii=False,indent=2);f.write('\n')
+ print(json.dumps({k:result[k] for k in ('status','published_native_count','unpublished_execution_count','JSON_GET_count','decoded_body_GET_count','current_generation_calls','maximum_MAE_RGB_0_255')}),flush=True)
+if __name__=='__main__':main()

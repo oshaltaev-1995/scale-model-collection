@@ -1,0 +1,122 @@
+{
+  "schema": "READY_ASSET_FINITE_REVIEW_NO_GENERATION_V1",
+  "created_at_utc": "2026-12-04T14:54:39.736002+00:00",
+  "safe_replacements_found": 0,
+  "status": "NO_EXACT_READY_REPLACEMENT_CONFIRMED_IN_FINITE_SLICE",
+  "production_mutations": 0,
+  "generation_calls": 0,
+  "scope": "Finite metadata/native-manifest donor screening for AL/NAP10 and other125 early-bindings corrections; not an exhaustive manual review of all prepared raster assets. Four candidate/current gallery images manually FULL viewed below.",
+  "sources": [
+    {
+      "path": "work/modimio-trucks-pro-replacements-20261203/prior-archive-audit/candidate-matrix-final.json",
+      "sha256": "e456d9070095cd30c7d539056e2ff3df3356661a74f856ea5ae5e96372955ce3",
+      "bytes": 1395587
+    },
+    {
+      "path": "work/ist-models-pilot-20261126/media-upload-plan-v2-sealed.json",
+      "sha256": "f7a8f7f4c6f2ad7f7536ed7ec710f7dd91ef28ab081804302e8dcbc9ff5bc6fb",
+      "bytes": 76631
+    },
+    {
+      "path": "work/dip-models-pilot-20261127/DIP_MATCH_MATRIX.csv",
+      "sha256": "4bf1672e6e5da66bff281138f1f2581abd80c07b551d657901db0d0a6090f68f",
+      "bytes": 152477
+    },
+    {
+      "path": "work/dip-vector-images-20261204/archive/mapping.csv",
+      "sha256": "731f44b9786bab7a95d355cbfca3701eab3b5f3665074e9d18c2db6fae59bddb",
+      "bytes": 663622
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/al-nap-correction-list-combined10.json",
+      "sha256": "cbd326ebb6ca85640c840e140705d6d1b0f727d8b9b705685d79e7eac9c2d346",
+      "bytes": 30486
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/other-early-bindings/correction-list.json",
+      "sha256": "50acf78ec7f4782df1a06511bf8c1e706e84ae63f30c463dcd7e2e491ff9f073",
+      "bytes": 102452
+    }
+  ],
+  "rejected_or_pending_candidates": [
+    {
+      "target_item_id": "bbe70513-f2b8-5e7b-b9b7-c5bd50cf78f6",
+      "target": "AL Best16 GAZ24 black",
+      "candidate_item_id": "c4e44114-2133-4d80-83d6-7b70912ae3bc",
+      "candidate": "IST009B GAZ24 black",
+      "decision": "NOT_A_NEW_CORRECT_MASTER",
+      "reason": "Prior-archive matrix explicitly unchanged, native_masters=[]; IST old upload is AL Best016 white original f48f81068979b250612681488b78c1d361bc686d5792747e26313e4bfe3c2ce2. A black card title does not prove a black raster exists."
+    },
+    {
+      "target_item_id": "ba15e225-27e4-410d-9afc-b86a5d26cb15",
+      "target": "NAP H452c ZIS101A Sport black",
+      "candidate_item_id": "0a56f077-aa9c-4bfc-8f7f-c0da2665040b",
+      "candidate": "AL Sport2 ZIS101A Sport",
+      "decision": "WRONG_COLOUR",
+      "candidate_gallery_pin": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/research-c/gallery960-sha256/fa6630332980a25dc6255cbb53fd3b92880a494a344109e254a9b36d08f7620e.webp",
+        "sha256": "fa6630332980a25dc6255cbb53fd3b92880a494a344109e254a9b36d08f7620e",
+        "bytes": 43146
+      },
+      "FULL": true,
+      "reason": "Visible broad body paint is dark navy; not a black donor."
+    },
+    {
+      "target_item_id": "43a44f77-c5bf-5323-80e4-092c5b8f86fb",
+      "target": "AL Best1 Pobeda M20V blue/white",
+      "candidate_item_id": "04b55aa1-8eb6-45e9-9ee7-5d37accc5c63",
+      "candidate": "AL23 M20V",
+      "decision": "WRONG_BODY_AND_COLOUR",
+      "candidate_gallery_pin": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/research-c/gallery960-sha256/5eaecbaa11d89ebd71f724f2e6c9ebdc8d666b3617c1f9d57978a72df177f106.webp",
+        "sha256": "5eaecbaa11d89ebd71f724f2e6c9ebdc8d666b3617c1f9d57978a72df177f106",
+        "bytes": 25146
+      },
+      "FULL": true,
+      "reason": "Grey open/rolled soft-top four-door car, not required closed blue-white sedan."
+    },
+    {
+      "target_item_id": "31c2db81-b778-562e-8c42-10ec33d631de",
+      "target": "AL Best4 Moskvich407 grey/white",
+      "candidate_item_id": "4755cf0f-9953-4884-930d-6effb040da1d",
+      "candidate": "AL1 Moskvich407",
+      "decision": "WRONG_COLOUR",
+      "candidate_gallery_pin": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/research-c/gallery960-sha256/7a78f8c9c8c417129cd1c0725d81d10894b3c9597aeb981699cab2d1ee0a232e.webp",
+        "sha256": "7a78f8c9c8c417129cd1c0725d81d10894b3c9597aeb981699cab2d1ee0a232e",
+        "bytes": 30910
+      },
+      "FULL": true,
+      "reason": "Uniform turquoise body with cream/yellow wheels, not grey-white two-tone."
+    },
+    {
+      "target_item_id": "0d9142e0-57c8-44f1-9f3b-049db602b2de",
+      "target": "DiP ZIL130 green/white",
+      "target_source_article_as_reported": "113001, May1974",
+      "candidate_item_id": "e37b0c1a-25fc-4b1c-8ce6-5e0052a91045",
+      "candidate": "PRO DI0136 exact DiP113028 1982 sea-wave green",
+      "decision": "HOLD_EXACT_EXECUTION_NOT_CONFIRMED",
+      "candidate_pin": {
+        "path": "work/dip-vector-images-20261204/archive/DIP/webp/DI0136.webp",
+        "sha256": "c19e4ffbb8b61b1503815aa6058d51ba91dcd46dac9359857603f5b98b2573b9",
+        "bytes": 856154
+      },
+      "FULL": true,
+      "reason": "The prepared raster is dark green flatbed with white early grille, three amber roof lamps and specific large mirrors. Original target came from research article113001 May1974; PRO sources prove113028 1982 sea-wave. No exact113001 photo/body equipment comparison was completed. Do not equate paint families or replace silently. Potential geometry donor for future reference-driven correction only.",
+      "candidate_source_pages": [
+        "https://bechet.su/katalog/moskovskij_avtomobil_130_bortovoj_1982_g_1_43/"
+      ],
+      "target_research_source_pages": [
+        "https://www.modelcarsheritage.ru/model/dip-models5.php",
+        "https://www.mini-koleso.ru/dip_models/"
+      ]
+    }
+  ],
+  "other_manifest_screening": "Read-only inventory searches for GAZ60, ZIL131 camouflage/flatbed, GAZ66 Aeroflot and relevant bus families across provided ALF/LOMO/AIST/SarLab/Kimmeria/DIP Vector manifests did not establish a safe exact target replacement in this bounded pass. Their full raster sets were not independently inspected. Other AL10 family variants often share same wrong current SHA; that does not supply corrected colour assets.",
+  "limitations": [
+    "No production readback performed here; existing audit/census pins used for candidate discovery. Parent must refresh actual target state before any write.",
+    "No pixel edits, archive full extraction, generation, private API or auth access.",
+    "No exact-release acceptance from broad colour/name coincidence.",
+    "This file is a research result, not a publication receipt or comprehensive absence proof."
+  ]
+}

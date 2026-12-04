@@ -1,0 +1,41 @@
+{
+  "schema": "NON_GENERATION_CORRECTION_EVIDENCE_INDEX_V1",
+  "status": "PREPARATION_COMPLETED_NO_PRODUCTION_FIX_CLAIM",
+  "new_generation_calls": 0,
+  "production_mutations": 0,
+  "derived_text_only": true,
+  "files": [
+    {
+      "path": "pro-preparation-seven-with-one-hold.json",
+      "sha256": "07000e95c8a59807b8a9591abb3cf66e7a8f927e0a0689f2e2c51f3dafb4ca1c",
+      "bytes": 39121,
+      "input_path": "work/non-generation-corrections-20261204/pro-handoff/batch.json",
+      "input_sha256": "370482806955ac3223782ef59fab4248fa770092d720ed128836f95782f1f705",
+      "normalization": "repo absolute prefix removed; original input SHA refers to original bytes"
+    },
+    {
+      "path": "metadata-screening.json",
+      "sha256": "2e588a5ebc6e89ae45263d03313bf403eeab6f000e07bd4a8d61c5b5ceb54f77",
+      "bytes": 13399,
+      "input_path": "work/non-generation-corrections-20261204/research-metadata/result.json",
+      "input_sha256": "da0d52fd2f1982e86977d12cdcfae8426c4c7ae9708a4fae2ee295c8fcfdcc6a",
+      "normalization": "repo absolute prefix removed; original input SHA refers to original bytes"
+    },
+    {
+      "path": "ready-asset-screening.json",
+      "sha256": "5b95066c204d03e354aa2ebf1dd6ecd1ba13173370ec45aa2722547cceb836fa",
+      "bytes": 6635,
+      "input_path": "work/non-generation-corrections-20261204/research-assets/result.json",
+      "input_sha256": "2de5d297a8c656c4fe9e065b2a14d911ecf882cf47a745ff51cf7726993240b0",
+      "normalization": "repo absolute prefix removed; original input SHA refers to original bytes"
+    },
+    {
+      "path": "portable-package-verification.json",
+      "sha256": "59ff6aa1556702800dc3580be944b162f64d997e2c723029cada02b4621c79a0",
+      "bytes": 6289,
+      "input_path": "work/non-generation-corrections-20261204/portable-package-verification.json",
+      "input_sha256": "cd9f34a1d2c77c0e7c729b8fc98b32a310e7f9472f7516d78ac374d479604d0e",
+      "normalization": "repo absolute prefix removed; original input SHA refers to original bytes"
+    }
+  ]
+}

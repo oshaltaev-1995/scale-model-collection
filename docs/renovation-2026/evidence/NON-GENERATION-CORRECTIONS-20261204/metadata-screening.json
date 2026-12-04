@@ -1,0 +1,257 @@
+{
+  "schema": "NON_GENERATION_METADATA_OFFLINE_REVIEW_V1",
+  "created_at_utc": "2026-12-04T14:51:48.166923+00:00",
+  "status": "NO_NEW_SAFE_METADATA_MUTATION_IDENTIFIED_IN_REVIEWED_SCOPE",
+  "eligible_new_metadata_changes": [],
+  "eligible_new_metadata_changes_count": 0,
+  "reviewed_scopes": [
+    "all 447 final audit rows metadata identity findings",
+    "ALF18 PMG-8 prior correction",
+    "LOMO45 trailer prior correction",
+    "LOMO080/097 prior closeout report",
+    "ModelPro0002/0034 prior title qualification"
+  ],
+  "already_completed_do_not_count_as_new": [
+    {
+      "key": "ALF18",
+      "item_id": "a118938d-d7cb-40d9-92f2-3d1b22532e9f",
+      "status": "ALREADY_CORRECTED_NOT_NEW_WORK",
+      "evidence": {
+        "path": "work/companion-closure-alf-lomo-images-20261202/metadata/ALF18-actual.json",
+        "sha256": "a23dec2a7a3c239a6d1dba035ae5c741cc63d1212557fe5a0743911e913c2cff",
+        "bytes": 2859
+      },
+      "before": {
+        "workspace-name-ru": "ГАЗ-АА ПМГ-8, пожарный автомобиль",
+        "workspace-name-en": "GAZ-AA PMG-8 fire engine",
+        "workspace-prototype": "GAZ-AA PMG-8"
+      },
+      "after": {
+        "workspace-name-ru": "ГАЗ-ААА ПМГ-8, пожарный автомобиль",
+        "workspace-name-en": "GAZ-AAA PMG-8 fire engine",
+        "workspace-prototype": "GAZ-AAA PMG-8"
+      },
+      "canonical_source_name_preserved": true
+    },
+    {
+      "key": "LOMO45",
+      "item_id": "4779a4a8-497b-4f08-9bd5-2dee28490ed7",
+      "status": "ALREADY_CORRECTED_NOT_NEW_WORK",
+      "evidence": {
+        "path": "work/companion-closure-alf-lomo-images-20261202/metadata/LOMO45-actual.json",
+        "sha256": "3e2f2b645afce451ec3a1b156ed26fd0d7cc63cc7f8864927c3ee87ccb7debd9",
+        "bytes": 3189
+      },
+      "before": {
+        "workspace-name-en": "ZIS-5V timber truck with two-axle pole trailer and log load",
+        "workspace-name-ru": "ЗИС-5В, лесовоз с двухосным роспуском и лесом",
+        "workspace-prototype": "ZIS-5V"
+      },
+      "after": {
+        "workspace-name-en": "ZIS-5V timber truck with single-axle pole trailer and log load",
+        "workspace-name-ru": "ЗИС-5В, лесовоз с одноосным роспуском и лесом",
+        "workspace-prototype": "ZIS-5V"
+      },
+      "canonical_source_name_preserved": true
+    },
+    {
+      "key": "COM10",
+      "item_id": "8147c9e0-526c-4d40-a2bc-329d9796ae28",
+      "status": "ALREADY_CORRECTED_NOT_NEW_WORK",
+      "evidence": {
+        "path": "work/companion-closure-alf-lomo-images-20261202/metadata/COM10-actual.json",
+        "sha256": "d38443d3f77a03c3725cd7eecf4a0ab6ff52bb6b5df3d8d8fefbff338b587db1",
+        "bytes": 3194
+      },
+      "before": {
+        "workspace-name-en": "GAZ-3307 flatbed truck with high side extensions",
+        "workspace-name-ru": "ГАЗ-3307, бортовой грузовик с высокими надставными бортами",
+        "workspace-prototype": "GAZ-3307"
+      },
+      "after": {
+        "workspace-name-en": "GAZ-3307 flatbed truck with solid cargo sides",
+        "workspace-name-ru": "ГАЗ-3307, бортовой грузовик со сплошными бортами",
+        "workspace-prototype": "GAZ-3307"
+      },
+      "canonical_source_name_preserved": true
+    },
+    {
+      "key": "COM53",
+      "item_id": "b0198d65-7e79-4ab3-88a1-633e76cbf26e",
+      "status": "ALREADY_CORRECTED_NOT_NEW_WORK",
+      "evidence": {
+        "path": "work/companion-closure-alf-lomo-images-20261202/metadata/COM53-actual.json",
+        "sha256": "1119b586d0beaa6985bd9b78e67385f1c4ee797216baf093ec6e368bc2e18af0",
+        "bytes": 3321
+      },
+      "before": {
+        "workspace-name-en": "KAvZ-3976 fire service bus, Duty Fire Station 02",
+        "workspace-name-ru": "КАвЗ-3976, пожарный автобус «Дежурная пожарная часть-02»",
+        "workspace-prototype": "KAvZ-3976"
+      },
+      "after": {
+        "workspace-name-en": "KAvZ-3270 fire service bus",
+        "workspace-name-ru": "КАвЗ-3270, пожарный автобус",
+        "workspace-prototype": "KAvZ-3270"
+      },
+      "canonical_source_name_preserved": true
+    },
+    {
+      "key": "MP0002",
+      "item_id": "f07f0152-c969-4ee5-9fd8-caa7abf8208f",
+      "status": "ALREADY_QUALIFIED_NOT_NEW_WORK",
+      "name_ru": "133ГЯ бортовой (со следами эксплуатации)",
+      "name_en": "133GYa flatbed truck, weathered finish",
+      "source_url": "https://model-car.ru/catalog/builders/modelpro/masshtabnaya_model_zil_133gya_bortovoy_so_sledami_ekspluatatsii/",
+      "evidence": {
+        "path": "docs/renovation-2026/reports/2026-12-04-MODELPRO-BATCH01-ILLUSTRATIONS.md",
+        "sha256": "feec165e5c318af17d857a188c3f1edbabd91a3459b5a4774e28ce39df4daabf",
+        "bytes": 4399
+      },
+      "note": "Already published with bilingual short-hood/title discrepancy; not a new text fix. No automatic transfer to other manufacturers."
+    },
+    {
+      "key": "MP0034",
+      "item_id": "f03aa0fd-c649-48f0-9889-abf8aa0efc44",
+      "status": "ALREADY_QUALIFIED_NOT_NEW_WORK",
+      "name_ru": "Автомобиль комбинированного тушения АКТ-3/2,5 (133ГЯ)",
+      "name_en": "AKT-3/2.5 combined-agent fire engine on 133GYa chassis",
+      "source_url": "https://ritmonexx.ru/product/avtomobil-kombinirovannogo-tusheniya-akt-325-133gya-72106",
+      "evidence": {
+        "path": "docs/renovation-2026/reports/2026-12-04-MODELPRO-BATCH01-ILLUSTRATIONS.md",
+        "sha256": "feec165e5c318af17d857a188c3f1edbabd91a3459b5a4774e28ce39df4daabf",
+        "bytes": 4399
+      },
+      "note": "Already published with bilingual short-hood/title discrepancy; not a new text fix. No automatic transfer to other manufacturers."
+    }
+  ],
+  "held_identity_cases": [
+    {
+      "item_id": "2174aec4-23fa-4a82-bd91-02563b0aba59",
+      "name_ru": "5846 (ЕА-17), экскаватор в военном исполнении",
+      "after_ru": null,
+      "after_en": null,
+      "status": "DO_NOT_RENAME_TO_FIT_BAD_IMAGE",
+      "reason": "CONFIRMED_BASE_CARRIER_IDENTITY_MISMATCH",
+      "limits": [
+        "Одного точного фото недостаточно для скрытого монтажа экскаватора, но видимого различия базовой кабины/капота достаточно для очереди исправления.",
+        "Exact index of the current alternative carrier is not proven; ZIL resemblance is qualified by append-only final record."
+      ],
+      "sources": [
+        {
+          "path": "work/minigrad-pilot-20261127/hold-research/MIN-C0037-2c3d404-PHOTO01.native",
+          "sha256": "b9dd6e0ae863eaa28a6cab70ebafc7be7ba8a0a60fb86cb24d3dad86a34a24b8",
+          "bytes": 42805,
+          "product_url": null,
+          "image_url": "https://ritmonexx.ru/images/cache/main/800x600/model-ekskavatora-5846ea-17-v-voennom-ispolnenii-4132.jpg?72f1e766ad4a028442a546d35347ebf2"
+        }
+      ]
+    },
+    {
+      "item_id": "3a1c906b-98e7-434b-a5d2-fc6617dfaceb",
+      "name_ru": "ЗИЛ-133ГЯ, автокран КС-3575А",
+      "after_ru": null,
+      "after_en": null,
+      "status": "DO_NOT_RENAME_TO_FIT_BAD_IMAGE",
+      "reason": "CARD_VS_PHOTOGRAPHED_EXECUTION_IDENTITY_RESEARCH_REQUIRED",
+      "limits": [
+        "Название карточки «133ГЯ» требует отдельного разрешения конфликта с фактически сфотографированным короткокапотным исполнением. Эта проверка не аттестует, что короткий капот является точным полноразмерным 133ГЯ.",
+        "Масштабные надписи и мелкий крепёж не сертифицированы; другие пользовательские исключения не распространяются автоматически на эту карточку."
+      ],
+      "sources": [
+        {
+          "path": "work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0039-SCALE102482-angle01-6b9e427dfe00.native",
+          "sha256": "bf76e48bd8614488e88027c7c81c7ff6564a449b6e4b5b8a1ff19585a8b1a389",
+          "bytes": 67476,
+          "product_url": "https://scalebay.ru/listing/102482",
+          "image_url": "https://scalebay.ru/static/old/user/v/i/vict70_2618/fullsizerender-27-09-19-09-44-3.jpg"
+        },
+        {
+          "path": "work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0039-SCALE102482-angle02-f9b84b39e0b0.native",
+          "sha256": "dbaf38b330678dc5ce7b1f9ef16188134430ad5691ddf2fae732059cf1d2547b",
+          "bytes": 60331,
+          "product_url": "https://scalebay.ru/listing/102482",
+          "image_url": "https://scalebay.ru/static/old/user/v/i/vict70_2618/fullsizerender-27-09-19-09-44-7.jpg"
+        }
+      ]
+    },
+    {
+      "item_id": "1efbae53-a269-4ca0-b63a-f6eb02e90e72",
+      "name_ru": "Урал-4320, самосвал",
+      "after_ru": null,
+      "after_en": null,
+      "status": "DO_NOT_RENAME_TO_FIT_BAD_IMAGE",
+      "reason": "CONFIRMED_VISIBLE_BASE_CARRIER_FASCIA_MISMATCH",
+      "limits": [
+        "Прежняя ошибка вертикальных рёбер кузова исправлена и не включена как текущая.",
+        "Точный индекс альтернативного шасси текущей иллюстрации по одному изображению не устанавливается; подтверждённое расхождение относится к видимому передку."
+      ],
+      "sources": [
+        {
+          "path": "work/minigrad-pilot-20261127/hold-research/MIN-C0045-7d90a8c-PHOTO01.native",
+          "sha256": "8acaadd4098d5458acb48cf80a0586ce553aee29c0672f993fd8bf4b4931683d",
+          "bytes": 295536,
+          "product_url": null,
+          "image_url": "https://www.autohobbi.com/upload/iblock/2a0/2a0780715cb4316d15955a2a0cd3041f.JPG"
+        }
+      ]
+    },
+    {
+      "item_id": "efeb0ac0-bcf6-42fc-ba8a-ec3e2b191130",
+      "name_ru": "ЛАЗ-695Р, автобус «Спорткомитет СССР»",
+      "after_ru": null,
+      "after_en": null,
+      "status": "EXACT_IDENTITY_SOURCE_REQUIRED",
+      "reason": "EXACT_695R_IDENTITY_AND_SERVICE_EXECUTION_SOURCE_NEEDED",
+      "limits": [
+        "Связанные фактические фото — Classicbus695Н, а обе карточки названы695Р. Они не удостоверяют точную695Р модификацию и оформление Спорткомитета.",
+        "По отсутствию точного источника не утверждается доказанная геометрическая ошибка, но прежнее семейное принятие не заменяет точного исполнения."
+      ]
+    },
+    {
+      "item_id": "85855e22-6510-472b-9fe2-0d97e203e367",
+      "name_ru": "ЛАЗ-695Р, автобус, белый/зелёный",
+      "after_ru": null,
+      "after_en": null,
+      "status": "EXACT_IDENTITY_SOURCE_REQUIRED",
+      "reason": "EXACT_695R_IDENTITY_AND_SERVICE_EXECUTION_SOURCE_NEEDED",
+      "limits": [
+        "Связанные фактические фото — Classicbus695Н, а обе карточки названы695Р. Они не удостоверяют точную695Р модификацию и оформление Спорткомитета.",
+        "По отсутствию точного источника не утверждается доказанная геометрическая ошибка, но прежнее семейное принятие не заменяет точного исполнения."
+      ]
+    }
+  ],
+  "invariants": [
+    "Do not edit correct colour text to match wrong render",
+    "Preserve catalogue UUID and canonical source names",
+    "Actual photo can identify wrong illustration without proving exact replacement model index",
+    "No production or network reads performed: source pins and prior production receipts are local historical evidence, not fresh current-state readback"
+  ],
+  "actions": {
+    "generation_calls": 0,
+    "production_mutations": 0,
+    "new_product_code": false
+  },
+  "report_pins": [
+    {
+      "path": "docs/renovation-2026/reports/2026-12-02-COMPANION-ALF-LOMO-ILLUSTRATIONS.md",
+      "sha256": "e92751061f3e8eacf84fa01746f1bfa1c78219b8cff96ce0b2ed7f9529c9c27e",
+      "bytes": 16240
+    },
+    {
+      "path": "docs/renovation-2026/reports/2026-12-04-LEGACY-ILLUSTRATION-COLOUR-GEOMETRY-AUDIT.md",
+      "sha256": "79f0967feb537db490ba2fbfbb91a3855e4a547a4dcca001a81ee7a0fe1a703f",
+      "bytes": 17059
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/individual-audit.json",
+      "sha256": "4d6afaf7011cb468d59f95ddc64f4bcb97d8a881cdaa54568a41c49f4002c0ec",
+      "bytes": 195955
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/sova-full/individual-audit-v3.json",
+      "sha256": "84d768e672513f9a64ad50ea3e8daa15f13969b674d07962469a557a45adb16a",
+      "bytes": 532692
+    }
+  ]
+}

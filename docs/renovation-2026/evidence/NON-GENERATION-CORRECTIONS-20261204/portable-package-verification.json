@@ -1,0 +1,131 @@
+{
+  "schema": "SIX_CORRECTION_PORTABLE_PACKAGE_CHECK_V1",
+  "status": "PASS",
+  "archive_path": "/Users/olegshaltaev/Desktop/Каталог/OMA_MINIGRAD_FIXES_06_PRO_20261204.zip",
+  "archive_sha256": "e883c1b213cbc0ee7551a20c204c0e7d9638724cdf959aceb73c9227b72433fe",
+  "archive_bytes": 887716,
+  "members": 28,
+  "task_count": 6,
+  "reference_images": 11,
+  "comparison_images": 6,
+  "byte_identical_source_copies": true,
+  "CRC_and_member_SHA_check": true,
+  "new_generation_calls": 0,
+  "production_mutations": 0,
+  "origin_pins": [
+    {
+      "origin_path": "docs/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md",
+      "archive_path": "contracts/VISUAL_STANDARD.md",
+      "sha256": "52c896559f95944d6c87a8432f7d6757dc7903b23f14d2d8441f4c0d16cee5a0",
+      "bytes": 14628
+    },
+    {
+      "origin_path": "docs/CATALOGUE_ILLUSTRATION_COLOUR_POLICY.md",
+      "archive_path": "contracts/COLOUR_POLICY.md",
+      "sha256": "4210e5b8623962ed7777200564681c6515aafad937a23458ca2fddbe7fbde3a3",
+      "bytes": 3365
+    },
+    {
+      "origin_path": "/Users/olegshaltaev/Desktop/Каталог/исправления/уаз пожар.jpg",
+      "archive_path": "tasks/MIN-FIX-01/reference-01.jpg",
+      "sha256": "2b5ce2f77b7b45112c7e50b92dcc637cac19dad3b4fc2843b0412e83b83fe988",
+      "bytes": 45274
+    },
+    {
+      "origin_path": "/Users/olegshaltaev/Desktop/Каталог/исправления/уаз пожар 2.jpg",
+      "archive_path": "tasks/MIN-FIX-01/reference-02.jpg",
+      "sha256": "5a54b103fbfea18d19e8a6bd9e45c58054495840c7343c58e6bf361418ad93d6",
+      "bytes": 45805
+    },
+    {
+      "origin_path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/bodies/0b2380871a12bcfb5218c660bfb07ffec1d382239dd790c2f6a0cbab7c92e44c.webp",
+      "archive_path": "tasks/MIN-FIX-01/current-error.webp",
+      "sha256": "0b2380871a12bcfb5218c660bfb07ffec1d382239dd790c2f6a0cbab7c92e44c",
+      "bytes": 66902
+    },
+    {
+      "origin_path": "work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0017-MC-angle01-309b04eaae85.native",
+      "archive_path": "tasks/MIN-FIX-02/reference-01.jpg",
+      "sha256": "36340d6c78a30d2a0c877cfddf19730fd78a721ecc296b920c611d9f07c7a131",
+      "bytes": 39215
+    },
+    {
+      "origin_path": "work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0017-MC-angle02-06f71ab1596c.native",
+      "archive_path": "tasks/MIN-FIX-02/reference-02.jpg",
+      "sha256": "aeb4320dbcb3cff72f35d4b09a6caafd415459549f917c1157cbeeb4c4e383ad",
+      "bytes": 37462
+    },
+    {
+      "origin_path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/bodies/fd07faf9584fc4bdd8155ef94d8bad68827a583fc8c1a43e5346686ba822add2.webp",
+      "archive_path": "tasks/MIN-FIX-02/current-error.webp",
+      "sha256": "fd07faf9584fc4bdd8155ef94d8bad68827a583fc8c1a43e5346686ba822add2",
+      "bytes": 56200
+    },
+    {
+      "origin_path": "work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0007-MC-angle01-2649ed8261bb.native",
+      "archive_path": "tasks/MIN-FIX-03/reference-01.jpg",
+      "sha256": "b3cd93820d865d5de71782b778d719513e6fbf20b42c5574d9d72c410ff72a24",
+      "bytes": 41556
+    },
+    {
+      "origin_path": "work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0007-MC-angle02-c56a85525ec8.native",
+      "archive_path": "tasks/MIN-FIX-03/reference-02.jpg",
+      "sha256": "508e3006aa91c4135ed8b2fc023df2fa44fe74768ed17b04015270579a4d6b05",
+      "bytes": 42870
+    },
+    {
+      "origin_path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/bodies/332ff9076ae3ce680ff4dbde13d53c4e88de5b2663d184090c1e445057c5dc1d.webp",
+      "archive_path": "tasks/MIN-FIX-03/current-error.webp",
+      "sha256": "332ff9076ae3ce680ff4dbde13d53c4e88de5b2663d184090c1e445057c5dc1d",
+      "bytes": 49748
+    },
+    {
+      "origin_path": "work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0015-MC-angle01-a33df4f2b098.native",
+      "archive_path": "tasks/MIN-FIX-04/reference-01.jpg",
+      "sha256": "159d9c5dbb110ed49a545524e7c9d19de52549bd8b81b028c9e79972496b60a3",
+      "bytes": 40187
+    },
+    {
+      "origin_path": "work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0015-MC-angle02-35c8a7279ca8.native",
+      "archive_path": "tasks/MIN-FIX-04/reference-02.jpg",
+      "sha256": "a31bf5bed970a7fdc4fb54f8ece433ad648e14367ebd92de4a014e681deafaff",
+      "bytes": 33021
+    },
+    {
+      "origin_path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/bodies/63f3b29d6fbd5895310c80cff83d986d11be6908d39cc4b6f7831f983fa0b6ae.webp",
+      "archive_path": "tasks/MIN-FIX-04/current-error.webp",
+      "sha256": "63f3b29d6fbd5895310c80cff83d986d11be6908d39cc4b6f7831f983fa0b6ae",
+      "bytes": 52432
+    },
+    {
+      "origin_path": "work/minigrad-pilot-20261127/hold-research/MIN-C0043-4d0ced2-PHOTO01.native",
+      "archive_path": "tasks/MIN-FIX-05/reference-01.jpg",
+      "sha256": "1c18219319a4cbc71b9129f82e5aa0b6190c0a82d646b811bd7556567615d6eb",
+      "bytes": 100498
+    },
+    {
+      "origin_path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/bodies/2143d0548bd95ef17f001667c0d32e179acaed5a5e45c7b4f1e73267163449a7.webp",
+      "archive_path": "tasks/MIN-FIX-05/current-error.webp",
+      "sha256": "2143d0548bd95ef17f001667c0d32e179acaed5a5e45c7b4f1e73267163449a7",
+      "bytes": 56612
+    },
+    {
+      "origin_path": "work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0006-MC-angle01-3121cbe197db.native",
+      "archive_path": "tasks/MIN-FIX-06/reference-01.jpg",
+      "sha256": "15cd39b10f295ddb915cb5121a330eebdd233377a4b9e370a590a9332ce8399b",
+      "bytes": 59942
+    },
+    {
+      "origin_path": "work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0006-MC-angle02-f46a51752382.native",
+      "archive_path": "tasks/MIN-FIX-06/reference-02.jpg",
+      "sha256": "3bed050b02604bb67bf36041f773e16e413b108c099ca171891f05c8515f69a2",
+      "bytes": 62406
+    },
+    {
+      "origin_path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/bodies/8b5382ce0481c2c3ca9bfc4c5e004def9756a5cb8c4e566b9eaeb1198f50c091.webp",
+      "archive_path": "tasks/MIN-FIX-06/current-error.webp",
+      "sha256": "8b5382ce0481c2c3ca9bfc4c5e004def9756a5cb8c4e566b9eaeb1198f50c091",
+      "bytes": 66398
+    }
+  ]
+}

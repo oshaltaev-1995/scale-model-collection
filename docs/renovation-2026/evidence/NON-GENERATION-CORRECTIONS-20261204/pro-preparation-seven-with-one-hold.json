@@ -1,0 +1,621 @@
+{
+  "schema": "NON_GENERATION_PREPARATION_MINIGRAD_PRO_BATCH_V1",
+  "prepared_for_client_date": "2026-12-04",
+  "status": "PREPARATION_ONLY_NO_GENERATION_NO_PUBLICATION",
+  "task_count": 7,
+  "reference_prepared_task_count": 6,
+  "exact_execution_source_hold_count": 1,
+  "new_generation_calls": 0,
+  "production_mutations": 0,
+  "raster_files_copied_or_modified": 0,
+  "suitable_for_direct_attachment_without_materialising_source_files": false,
+  "scope": "Адресная подготовительная очередь из подтверждённого аудита; не полная проверка/исправление Миниграда и не разрешение на генерацию АЛ/НАП.",
+  "canonical_visual_contract": {
+    "path": "docs/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md",
+    "sha256": "52c896559f95944d6c87a8432f7d6757dc7903b23f14d2d8441f4c0d16cee5a0",
+    "bytes": 14628
+  },
+  "colour_policy": {
+    "path": "docs/CATALOGUE_ILLUSTRATION_COLOUR_POLICY.md",
+    "sha256": "4210e5b8623962ed7777200564681c6515aafad937a23458ca2fddbe7fbde3a3",
+    "bytes": 3365
+  },
+  "qualified_audit": {
+    "path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/individual-audit.json",
+    "sha256": "4d6afaf7011cb468d59f95ddc64f4bcb97d8a881cdaa54568a41c49f4002c0ec",
+    "bytes": 195955
+  },
+  "qualifications": [
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/scope-and-geometry-qualifications.json",
+      "sha256": "e60e4a16a40f04fb3bacb5cf2c247abc5b4c63d5a2ad49e6df93dfafeaa2e896",
+      "bytes": 2108
+    },
+    {
+      "path": "work/catalogue-colour-geometry-audit-20261204/oka/ROOT-viewpoint-qualification.json",
+      "sha256": "816d646bb002aa82e882663baceb93dcceb3b32113029c54b08234c173b923f3",
+      "bytes": 1340
+    }
+  ],
+  "future_generation_requirements": {
+    "actual_photo_attachments": "Передать выбранные реальные изображения в генератор; факт чтения текста/просмотра фото не доказывает image-conditioning. Сохранить фактический состав входов, их роли и SHA.",
+    "own_current_render": "Дополнительный материал для сравнения/сохранения стиля, не единственное доказательство геометрии.",
+    "master": "1536x1024 opaque PNG; uniform #F3EAD8; nose-left, rear-right, front three-quarter at headlamp height, driver longitudinal side visible; no raster mirror.",
+    "scale": "Approximately69%width56%height ordinary passenger cars; preserve complete silhouette/equipment/natural proportions; no blind resizing of engineering vehicles.",
+    "colour": "Exact chosen paint/livery/arrangement; null colour field does not approve any paint.",
+    "unknowns": "Do not invent hidden sides, markings or equipment; obtain additional exact views or retain HOLD.",
+    "qa": "Compare actual full output with full source images, name matching defining features and unresolved details, measure whole silhouette and verify source master dimensions/opacity/background. For Owner-reported identity failures, perform independent second comparison before publication.",
+    "delivery": "Return selected PNG masters, optional WebP derivatives, task/UUID binding manifest, source-input receipts and honest QA/holds. No site publication by PRO.",
+    "retry_economy": "One considered first attempt per ready task; assess the result before spending another call. No promise of one accepted master per call."
+  },
+  "tasks": [
+    {
+      "task_id": "MIN-FIX-01",
+      "target_item_id": "d446709e-518b-422b-be9c-5ff07445393e",
+      "manufacturer": "Миниград",
+      "target_text_ru": {
+        "name": "УАЗ-452В, пожарный автомобиль",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "UAZ-452V",
+        "colour_name": null
+      },
+      "current_media_id": "ad259803-1afe-53b9-9b48-64581210d731",
+      "current_actual_image": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/bodies/0b2380871a12bcfb5218c660bfb07ffec1d382239dd790c2f6a0cbab7c92e44c.webp",
+        "sha256": "0b2380871a12bcfb5218c660bfb07ffec1d382239dd790c2f6a0cbab7c92e44c",
+        "bytes": 66902,
+        "role": "ERROR_COMPARISON_AND_STYLE_ONLY_NOT_A_FACTUAL_GEOMETRY_REFERENCE"
+      },
+      "confirmed_corrections": [
+        "На белых дверях точной миниатюры крупное красное «01»; текущая белая дверь пустая. Это видимая часть пожарного исполнения."
+      ],
+      "instruction_ru": "Вернуть красное «01» на белой левой двери; сохранить уже исправленные компактный кузов, оконную последовательность и решётку. Не делать новую длинную буханку.",
+      "sources": [
+        {
+          "path": "/Users/olegshaltaev/Desktop/Каталог/исправления/уаз пожар.jpg",
+          "sha256": "2b5ce2f77b7b45112c7e50b92dcc637cac19dad3b4fc2843b0412e83b83fe988",
+          "dimensions": [
+            800,
+            533
+          ],
+          "actual_format": "JPEG",
+          "image_url": "https://model-car.ru/upload/resize_cache/iblock/165/800_533_10f21af4af7a050b36c8dbcbe5151bda2/165be11b3041755dda9bed35fd9c14a4.jpg",
+          "product_url": "https://model-car.ru/catalog/builders/minigrad/uaz_452v_fire/",
+          "candidate_id": "MIN-C0013",
+          "attachment_order": 1,
+          "proposed_role": "EXACT_MINIATURE_GEOMETRY_AND_EXECUTION",
+          "historical_dispatch_attested": false,
+          "future_actual_attachment_required": true,
+          "generation_input_eligibility": "RECHECK_EXISTING_SOURCE_RIGHTS_POLICY_BEFORE_DISPATCH",
+          "bytes": 45274
+        },
+        {
+          "path": "/Users/olegshaltaev/Desktop/Каталог/исправления/уаз пожар 2.jpg",
+          "sha256": "5a54b103fbfea18d19e8a6bd9e45c58054495840c7343c58e6bf361418ad93d6",
+          "dimensions": [
+            800,
+            533
+          ],
+          "actual_format": "JPEG",
+          "image_url": "https://model-car.ru/upload/resize_cache/iblock/ad5/800_533_10f21af4af7a050b36c8dbcbe5151bda2/ad5777a0dee5f9e21e723594444db710.jpg",
+          "product_url": "https://model-car.ru/catalog/builders/minigrad/uaz_452v_fire/",
+          "candidate_id": "MIN-C0013",
+          "attachment_order": 2,
+          "proposed_role": "EXACT_MINIATURE_GEOMETRY_AND_EXECUTION",
+          "historical_dispatch_attested": false,
+          "future_actual_attachment_required": true,
+          "generation_input_eligibility": "RECHECK_EXISTING_SOURCE_RIGHTS_POLICY_BEFORE_DISPATCH",
+          "bytes": 45805
+        }
+      ],
+      "limitations": [
+        "Задняя лестница источника на текущем переднем ракурсе не просматривается; отсутствие лестницы не объявляется доказанным дефектом.",
+        "Опоры бочки, конструкция ствола и мелкая отделка требуют подробного сопоставления при будущем исправлении, но отдельная ошибка конструкции здесь не доказана."
+      ],
+      "positive_features_to_preserve": [
+        "Красный УАЗ с белыми передними дверями, одним синим маяком и металлической бочкой на крыше соответствует основной комплектации.",
+        "Длинный боковой оконный ряд и передний ствол на крыше сохранены."
+      ],
+      "status": "REFERENCE_PACKET_PREPARED_AWAITING_FUTURE_GENERATION_AND_QA",
+      "audit_group": 34,
+      "audit_source": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/individual-audit.json",
+        "sha256": "4d6afaf7011cb468d59f95ddc64f4bcb97d8a881cdaa54568a41c49f4002c0ec",
+        "bytes": 195955
+      },
+      "new_visual_acceptance_performed_in_preparation": false,
+      "production_publication_authorized_by_this_packet": false,
+      "target_uuid_must_remain_unchanged": true,
+      "target_route_template": "/catalogue/items/{target_item_id}",
+      "route_status": "SOURCE_ROUTE_CHECKED_NOT_FETCHED_IN_THIS_PREPARATION"
+    },
+    {
+      "task_id": "MIN-FIX-02",
+      "target_item_id": "3cf2149b-e66f-4964-ad78-36a661247bc0",
+      "manufacturer": "Миниград",
+      "target_text_ru": {
+        "name": "Т-170Г, бульдозер",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "T-170G",
+        "colour_name": null
+      },
+      "current_media_id": "e9f473e0-84a6-5fab-9c90-36d574c8ea83",
+      "current_actual_image": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/bodies/fd07faf9584fc4bdd8155ef94d8bad68827a583fc8c1a43e5346686ba822add2.webp",
+        "sha256": "fd07faf9584fc4bdd8155ef94d8bad68827a583fc8c1a43e5346686ba822add2",
+        "bytes": 56200,
+        "role": "ERROR_COMPARISON_AND_STYLE_ONLY_NOT_A_FACTUAL_GEOMETRY_REFERENCE"
+      },
+      "confirmed_corrections": [
+        "На точной миниатюре две круглые рабочие фары расположены на переднем крае крыши кабины. В текущем изображении этих характерных передних фар нет."
+      ],
+      "instruction_ru": "Воспроизвести две круглые рабочие фары на переднем крае крыши кабины по двум точным фотографиям. Остальное сверить заново, не переносить неподтверждённое число рёбер/оттенок.",
+      "sources": [
+        {
+          "path": "work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0017-MC-angle01-309b04eaae85.native",
+          "sha256": "36340d6c78a30d2a0c877cfddf19730fd78a721ecc296b920c611d9f07c7a131",
+          "dimensions": [
+            700,
+            525
+          ],
+          "actual_format": "JPEG",
+          "image_url": "https://model-car.ru/upload/resize_cache/iblock/93b/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/93bd41cb7e08c1e752cf7189eeeb00be.jpg",
+          "product_url": "https://model-car.ru/catalog/builders/minigrad/buddozer_t_170_g/",
+          "candidate_id": "MIN-C0017",
+          "attachment_order": 1,
+          "proposed_role": "EXACT_MINIATURE_GEOMETRY_AND_EXECUTION",
+          "historical_dispatch_attested": false,
+          "future_actual_attachment_required": true,
+          "generation_input_eligibility": "RECHECK_EXISTING_SOURCE_RIGHTS_POLICY_BEFORE_DISPATCH",
+          "bytes": 39215
+        },
+        {
+          "path": "work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0017-MC-angle02-06f71ab1596c.native",
+          "sha256": "aeb4320dbcb3cff72f35d4b09a6caafd415459549f917c1157cbeeb4c4e383ad",
+          "dimensions": [
+            700,
+            525
+          ],
+          "actual_format": "JPEG",
+          "image_url": "https://model-car.ru/upload/resize_cache/iblock/9c8/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/9c8aff42c7f534a523e1b7be46d6d805.jpg",
+          "product_url": "https://model-car.ru/catalog/builders/minigrad/buddozer_t_170_g/",
+          "candidate_id": "MIN-C0017",
+          "attachment_order": 2,
+          "proposed_role": "EXACT_MINIATURE_GEOMETRY_AND_EXECUTION",
+          "historical_dispatch_attested": false,
+          "future_actual_attachment_required": true,
+          "generation_input_eligibility": "RECHECK_EXISTING_SOURCE_RIGHTS_POLICY_BEFORE_DISPATCH",
+          "bytes": 37462
+        }
+      ],
+      "limitations": [
+        "Точное число рёбер решётки, оттенок и мелкие элементы гусениц не аттестованы."
+      ],
+      "positive_features_to_preserve": [
+        "Гусеничный ход, передний чёрный отвал и светлый корпус присутствуют.",
+        "Горизонтальная передняя решётка и отдельная задняя коробка соответствуют общему облику."
+      ],
+      "status": "REFERENCE_PACKET_PREPARED_AWAITING_FUTURE_GENERATION_AND_QA",
+      "audit_group": 6,
+      "audit_source": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/individual-audit.json",
+        "sha256": "4d6afaf7011cb468d59f95ddc64f4bcb97d8a881cdaa54568a41c49f4002c0ec",
+        "bytes": 195955
+      },
+      "new_visual_acceptance_performed_in_preparation": false,
+      "production_publication_authorized_by_this_packet": false,
+      "target_uuid_must_remain_unchanged": true,
+      "target_route_template": "/catalogue/items/{target_item_id}",
+      "route_status": "SOURCE_ROUTE_CHECKED_NOT_FETCHED_IN_THIS_PREPARATION"
+    },
+    {
+      "task_id": "MIN-FIX-03",
+      "target_item_id": "7228fe56-9030-4f34-b855-51889a326bd7",
+      "manufacturer": "Миниград",
+      "target_text_ru": {
+        "name": "ГАЗ-13С «Чёрный доктор», санитарный автомобиль",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "GAZ-13S",
+        "colour_name": null
+      },
+      "current_media_id": "f9b88f5f-4d33-528e-bf43-0e7665ab13fe",
+      "current_actual_image": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/bodies/332ff9076ae3ce680ff4dbde13d53c4e88de5b2663d184090c1e445057c5dc1d.webp",
+        "sha256": "332ff9076ae3ce680ff4dbde13d53c4e88de5b2663d184090c1e445057c5dc1d",
+        "bytes": 49748,
+        "role": "ERROR_COMPARISON_AND_STYLE_ONLY_NOT_A_FACTUAL_GEOMETRY_REFERENCE"
+      },
+      "confirmed_corrections": [
+        "Точная санитарная миниатюра имеет непрозрачные молочно-белые задние боковые окна и заднее стекло. Текущее изображение показывает прозрачное пассажирское остекление с рядами сидений.",
+        "Хромированный треугольный боковой элемент точной миниатюры расположен на задней пассажирской двери; в текущем изображении он перенесён назад к зоне задней колёсной арки."
+      ],
+      "instruction_ru": "Воспроизвести непрозрачные молочно-белые задние боковые окна и заднее стекло; расположить хромированный треугольный боковой элемент на задней пассажирской двери, а не у задней арки. Не выдумывать медицинский интерьер.",
+      "sources": [
+        {
+          "path": "work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0007-MC-angle01-2649ed8261bb.native",
+          "sha256": "b3cd93820d865d5de71782b778d719513e6fbf20b42c5574d9d72c410ff72a24",
+          "dimensions": [
+            1024,
+            683
+          ],
+          "actual_format": "JPEG",
+          "image_url": "https://model-car.ru/upload/resize_cache/iblock/0df/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/7qitrt3v9vmp7wbutb0ppkemxc8yraej.jpg",
+          "product_url": "https://model-car.ru/catalog/builders/minigrad/gorkiy_13s_chernyy_doktor_minigrad/",
+          "candidate_id": "MIN-C0007",
+          "attachment_order": 1,
+          "proposed_role": "EXACT_MINIATURE_GEOMETRY_AND_EXECUTION",
+          "historical_dispatch_attested": false,
+          "future_actual_attachment_required": true,
+          "generation_input_eligibility": "RECHECK_EXISTING_SOURCE_RIGHTS_POLICY_BEFORE_DISPATCH",
+          "bytes": 41556
+        },
+        {
+          "path": "work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0007-MC-angle02-c56a85525ec8.native",
+          "sha256": "508e3006aa91c4135ed8b2fc023df2fa44fe74768ed17b04015270579a4d6b05",
+          "dimensions": [
+            1024,
+            683
+          ],
+          "actual_format": "JPEG",
+          "image_url": "https://model-car.ru/upload/resize_cache/iblock/1cb/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/4nfcm6dmn43daec1f8trejg4nxsw641p.jpg",
+          "product_url": "https://model-car.ru/catalog/builders/minigrad/gorkiy_13s_chernyy_doktor_minigrad/",
+          "candidate_id": "MIN-C0007",
+          "attachment_order": 2,
+          "proposed_role": "EXACT_MINIATURE_GEOMETRY_AND_EXECUTION",
+          "historical_dispatch_attested": false,
+          "future_actual_attachment_required": true,
+          "generation_input_eligibility": "RECHECK_EXISTING_SOURCE_RIGHTS_POLICY_BEFORE_DISPATCH",
+          "bytes": 42870
+        }
+      ],
+      "limitations": [
+        "Название «Чёрный доктор» не доказывает состав медицинского оборудования; скрытый интерьер не реконструируется.",
+        "Два точных ракурса модели подтверждают окраску и обработку окон, но не полноразмерный клинический прототип."
+      ],
+      "positive_features_to_preserve": [
+        "Чёрный удлинённый универсал ГАЗ-13 с хромированным передком и двухосным шасси соответствует общему облику.",
+        "Характерные задние плавники и высокий длинный кузов сохранены."
+      ],
+      "status": "REFERENCE_PACKET_PREPARED_AWAITING_FUTURE_GENERATION_AND_QA",
+      "audit_group": 37,
+      "audit_source": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/individual-audit.json",
+        "sha256": "4d6afaf7011cb468d59f95ddc64f4bcb97d8a881cdaa54568a41c49f4002c0ec",
+        "bytes": 195955
+      },
+      "new_visual_acceptance_performed_in_preparation": false,
+      "production_publication_authorized_by_this_packet": false,
+      "target_uuid_must_remain_unchanged": true,
+      "target_route_template": "/catalogue/items/{target_item_id}",
+      "route_status": "SOURCE_ROUTE_CHECKED_NOT_FETCHED_IN_THIS_PREPARATION"
+    },
+    {
+      "task_id": "MIN-FIX-04",
+      "target_item_id": "0b6fa2f8-1f02-4a59-90f8-0a461bb500c5",
+      "manufacturer": "Миниград",
+      "target_text_ru": {
+        "name": "ЗИЛ-131 АР-1, рукавный автомобиль",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-131 AR-1",
+        "colour_name": null
+      },
+      "current_media_id": "a41ee5ba-6b39-552a-963f-aa4651a75ddf",
+      "current_actual_image": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/bodies/63f3b29d6fbd5895310c80cff83d986d11be6908d39cc4b6f7831f983fa0b6ae.webp",
+        "sha256": "63f3b29d6fbd5895310c80cff83d986d11be6908d39cc4b6f7831f983fa0b6ae",
+        "bytes": 52432,
+        "role": "ERROR_COMPARISON_AND_STYLE_ONLY_NOT_A_FACTUAL_GEOMETRY_REFERENCE"
+      },
+      "confirmed_corrections": [
+        "На фото вся кабина красная; на текущей иллюстрации большая левая дверь белая. Это не окраска выбранного экземпляра.",
+        "На видимой левой передней части точного кузова два расположенных по высоте люка/служебных поля; текущая нижняя боковина упрощена до единственной прямоугольной дверцы."
+      ],
+      "instruction_ru": "Воспроизвести всю красную кабину без большой белой левой двери; по двум точным фото сохранить два расположенных по высоте служебных поля/люка на левой передней части надстройки.",
+      "sources": [
+        {
+          "path": "work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0015-MC-angle01-a33df4f2b098.native",
+          "sha256": "159d9c5dbb110ed49a545524e7c9d19de52549bd8b81b028c9e79972496b60a3",
+          "dimensions": [
+            700,
+            525
+          ],
+          "actual_format": "JPEG",
+          "image_url": "https://model-car.ru/upload/resize_cache/iblock/2de/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/2debda9a51f64bc5432731a5106bfceb.jpg",
+          "product_url": "https://model-car.ru/catalog/builders/minigrad/zil_131_ar_1/",
+          "candidate_id": "MIN-C0015",
+          "attachment_order": 1,
+          "proposed_role": "EXACT_MINIATURE_GEOMETRY_AND_EXECUTION",
+          "historical_dispatch_attested": false,
+          "future_actual_attachment_required": true,
+          "generation_input_eligibility": "RECHECK_EXISTING_SOURCE_RIGHTS_POLICY_BEFORE_DISPATCH",
+          "bytes": 40187
+        },
+        {
+          "path": "work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0015-MC-angle02-35c8a7279ca8.native",
+          "sha256": "a31bf5bed970a7fdc4fb54f8ece433ad648e14367ebd92de4a014e681deafaff",
+          "dimensions": [
+            700,
+            525
+          ],
+          "actual_format": "JPEG",
+          "image_url": "https://model-car.ru/upload/resize_cache/iblock/539/700_525_18f996d4dc610e1a3b18ad7ab57294d1c/539160af600c4f4483e308cfe6e69222.jpg",
+          "product_url": "https://model-car.ru/catalog/builders/minigrad/zil_131_ar_1/",
+          "candidate_id": "MIN-C0015",
+          "attachment_order": 2,
+          "proposed_role": "EXACT_MINIATURE_GEOMETRY_AND_EXECUTION",
+          "historical_dispatch_attested": false,
+          "future_actual_attachment_required": true,
+          "generation_input_eligibility": "RECHECK_EXISTING_SOURCE_RIGHTS_POLICY_BEFORE_DISPATCH",
+          "bytes": 33021
+        }
+      ],
+      "limitations": [
+        "Микрокрепёж и невидимые элементы рукавного оборудования не аттестованы."
+      ],
+      "positive_features_to_preserve": [
+        "Трёхосный ЗИЛ-131 с высоким рукавным кузовом, поручнем и лафетным стволом на крыше сохранён.",
+        "Основной красный цвет и два синих маяка согласуются с миниатюрой."
+      ],
+      "status": "REFERENCE_PACKET_PREPARED_AWAITING_FUTURE_GENERATION_AND_QA",
+      "audit_group": 12,
+      "audit_source": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/individual-audit.json",
+        "sha256": "4d6afaf7011cb468d59f95ddc64f4bcb97d8a881cdaa54568a41c49f4002c0ec",
+        "bytes": 195955
+      },
+      "new_visual_acceptance_performed_in_preparation": false,
+      "production_publication_authorized_by_this_packet": false,
+      "target_uuid_must_remain_unchanged": true,
+      "target_route_template": "/catalogue/items/{target_item_id}",
+      "route_status": "SOURCE_ROUTE_CHECKED_NOT_FETCHED_IN_THIS_PREPARATION"
+    },
+    {
+      "task_id": "MIN-FIX-05",
+      "target_item_id": "5dcbaa6b-b4ae-4ad0-85d0-6f89d273118a",
+      "manufacturer": "Миниград",
+      "target_text_ru": {
+        "name": "ЗИЛ-131, бортовой с тентом, камуфляж",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ZIL-131",
+        "colour_name": "камуфляж"
+      },
+      "current_media_id": "9f4576ea-4494-58bb-8398-b9490317a2fb",
+      "current_actual_image": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/bodies/2143d0548bd95ef17f001667c0d32e179acaed5a5e45c7b4f1e73267163449a7.webp",
+        "sha256": "2143d0548bd95ef17f001667c0d32e179acaed5a5e45c7b4f1e73267163449a7",
+        "bytes": 56612,
+        "role": "ERROR_COMPARISON_AND_STYLE_ONLY_NOT_A_FACTUAL_GEOMETRY_REFERENCE"
+      },
+      "confirmed_corrections": [
+        "В названии и colour_name — камуфляж; текущее изображение однотонное оливковое с бежевым тентом, без камуфляжных пятен. Точная миниатюра имеет пятнистую окраску кабины и тента.",
+        "На видимой левой стороне за кабиной у точной миниатюры расположен высокий прямоугольный ящик; на текущем изображении там открытая запаска."
+      ],
+      "instruction_ru": "Воспроизвести камуфляж кабины и высокого арочного тента с точной фотографии; за кабиной на видимой левой стороне высокий прямоугольный ящик вместо открытой запаски. Не зеркалить фото и не переносить ящик на противоположную сторону.",
+      "sources": [
+        {
+          "path": "work/minigrad-pilot-20261127/hold-research/MIN-C0043-4d0ced2-PHOTO01.native",
+          "sha256": "1c18219319a4cbc71b9129f82e5aa0b6190c0a82d646b811bd7556567615d6eb",
+          "dimensions": [
+            2008,
+            1268
+          ],
+          "actual_format": "JPEG",
+          "image_url": "https://www.autohobbi.com/upload/iblock/805/80546acbe13f7ca68c69a7599a9dc57d.JPG",
+          "candidate_id": "MIN-C0043",
+          "attachment_order": 1,
+          "proposed_role": "EXACT_MINIATURE_GEOMETRY_AND_EXECUTION",
+          "historical_dispatch_attested": false,
+          "future_actual_attachment_required": true,
+          "generation_input_eligibility": "RECHECK_EXISTING_SOURCE_RIGHTS_POLICY_BEFORE_DISPATCH",
+          "bytes": 100498
+        }
+      ],
+      "limitations": [
+        "Единственный точный ракурс не подтверждает противоположную сторону и скрытую арматуру."
+      ],
+      "positive_features_to_preserve": [
+        "Три оси, вертикальная решётка и защитные решётки круглых фар соответствуют семейству ЗИЛ-131.",
+        "Бортовой кузов с высоким арочным тентом сохранён."
+      ],
+      "status": "REFERENCE_PACKET_PREPARED_AWAITING_FUTURE_GENERATION_AND_QA",
+      "audit_group": 1,
+      "audit_source": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/individual-audit.json",
+        "sha256": "4d6afaf7011cb468d59f95ddc64f4bcb97d8a881cdaa54568a41c49f4002c0ec",
+        "bytes": 195955
+      },
+      "new_visual_acceptance_performed_in_preparation": false,
+      "production_publication_authorized_by_this_packet": false,
+      "target_uuid_must_remain_unchanged": true,
+      "target_route_template": "/catalogue/items/{target_item_id}",
+      "route_status": "SOURCE_ROUTE_CHECKED_NOT_FETCHED_IN_THIS_PREPARATION"
+    },
+    {
+      "task_id": "MIN-FIX-06",
+      "target_item_id": "adfbe0c5-101e-42bc-ad07-1b451c91ad3c",
+      "manufacturer": "Миниград",
+      "target_text_ru": {
+        "name": "Т-100МГП, трактор с отвалом и рыхлителем",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "T-100MGP",
+        "colour_name": null
+      },
+      "current_media_id": "65dc7f19-f09a-58d5-a4b2-ac7039124f1b",
+      "current_actual_image": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/bodies/8b5382ce0481c2c3ca9bfc4c5e004def9756a5cb8c4e566b9eaeb1198f50c091.webp",
+        "sha256": "8b5382ce0481c2c3ca9bfc4c5e004def9756a5cb8c4e566b9eaeb1198f50c091",
+        "bytes": 66398,
+        "role": "ERROR_COMPARISON_AND_STYLE_ONLY_NOT_A_FACTUAL_GEOMETRY_REFERENCE"
+      },
+      "confirmed_corrections": [
+        "Точная миниатюра имеет характерное гранёное лобовое остекление с узкими наклонными угловыми секциями; текущая кабина сведена к другой прямоугольной схеме с широким единым передним стеклом."
+      ],
+      "instruction_ru": "Воспроизвести гранёное лобовое остекление с узкими наклонными угловыми секциями по двум фото; сохранить передний отвал и задний трёхзубый рыхлитель. Точную краску не объявлять установленной по тёплому освещению.",
+      "sources": [
+        {
+          "path": "work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0006-MC-angle01-3121cbe197db.native",
+          "sha256": "15cd39b10f295ddb915cb5121a330eebdd233377a4b9e370a590a9332ce8399b",
+          "dimensions": [
+            1024,
+            683
+          ],
+          "actual_format": "JPEG",
+          "image_url": "https://model-car.ru/upload/resize_cache/iblock/0fc/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/445nvyb788ryerggeeszlbbb7qmbrfqq.jpg",
+          "product_url": "https://model-car.ru/catalog/builders/minigrad/tractor_t_100_ihl_with_buldozerno_rykhlitelnym_device/",
+          "candidate_id": "MIN-C0006",
+          "attachment_order": 1,
+          "proposed_role": "EXACT_MINIATURE_GEOMETRY_AND_EXECUTION",
+          "historical_dispatch_attested": false,
+          "future_actual_attachment_required": true,
+          "generation_input_eligibility": "RECHECK_EXISTING_SOURCE_RIGHTS_POLICY_BEFORE_DISPATCH",
+          "bytes": 59942
+        },
+        {
+          "path": "work/minigrad-pilot-20261127/normal-source-facts-only/MIN-C0006-MC-angle02-f46a51752382.native",
+          "sha256": "3bed050b02604bb67bf36041f773e16e413b108c099ca171891f05c8515f69a2",
+          "dimensions": [
+            1024,
+            683
+          ],
+          "actual_format": "JPEG",
+          "image_url": "https://model-car.ru/upload/resize_cache/iblock/b87/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/3l7hrprkcg6uq0qzsfc6byhzj4nwcs1i.jpg",
+          "product_url": "https://model-car.ru/catalog/builders/minigrad/tractor_t_100_ihl_with_buldozerno_rykhlitelnym_device/",
+          "candidate_id": "MIN-C0006",
+          "attachment_order": 2,
+          "proposed_role": "EXACT_MINIATURE_GEOMETRY_AND_EXECUTION",
+          "historical_dispatch_attested": false,
+          "future_actual_attachment_required": true,
+          "generation_input_eligibility": "RECHECK_EXISTING_SOURCE_RIGHTS_POLICY_BEFORE_DISPATCH",
+          "bytes": 62406
+        }
+      ],
+      "limitations": [
+        "Серый текущий и тёплый серо-бежевый цвет фото могут зависеть от освещения; точный цветовой код не установлен.",
+        "Подсчёт мелких катков и крепежа по этим фото не аттестован."
+      ],
+      "positive_features_to_preserve": [
+        "Передний отвал и задний трёхзубый рыхлитель присутствуют.",
+        "Гусеничное шасси и капотный трактор с задней кабиной узнаваемы."
+      ],
+      "status": "REFERENCE_PACKET_PREPARED_AWAITING_FUTURE_GENERATION_AND_QA",
+      "audit_group": 2,
+      "audit_source": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/individual-audit.json",
+        "sha256": "4d6afaf7011cb468d59f95ddc64f4bcb97d8a881cdaa54568a41c49f4002c0ec",
+        "bytes": 195955
+      },
+      "new_visual_acceptance_performed_in_preparation": false,
+      "production_publication_authorized_by_this_packet": false,
+      "target_uuid_must_remain_unchanged": true,
+      "target_route_template": "/catalogue/items/{target_item_id}",
+      "route_status": "SOURCE_ROUTE_CHECKED_NOT_FETCHED_IN_THIS_PREPARATION"
+    },
+    {
+      "task_id": "MIN-FIX-07",
+      "target_item_id": "fc4a6ddf-4b7d-46c2-bf43-eda268b6c6d4",
+      "manufacturer": "Миниград",
+      "target_text_ru": {
+        "name": "ВАЗ-1111 «Ока», красный",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "VAZ-1111",
+        "colour_name": "красный"
+      },
+      "current_media_id": "4ad68d79-69a5-5a4e-8898-4e498889c01f",
+      "current_actual_image": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/bodies/5bc9a97878ad15cac021aa90cf315cd246877e0731daa6655ee7706655c2cfd7.webp",
+        "sha256": "5bc9a97878ad15cac021aa90cf315cd246877e0731daa6655ee7706655c2cfd7",
+        "bytes": 51818,
+        "role": "ERROR_COMPARISON_AND_STYLE_ONLY_NOT_A_FACTUAL_GEOMETRY_REFERENCE"
+      },
+      "confirmed_corrections": [
+        "Карточка и colour_name прямо указывают красный цвет; свежая текущая иллюстрация серая."
+      ],
+      "instruction_ru": "Запланировать красную Оку. Перед генерацией Миниграда получить точный источник его исполнения; текущие два фото относятся к АЛ СССР №55. Для АЛ55 исправить смещённую прорезную зону решётки и соседнюю панель эмблемы; перенос на Миниград/Лучшее72 допускается только после подтверждения совместимости.",
+      "sources": [
+        {
+          "path": "work/catalogue-colour-geometry-audit-20261204/oka/AL55-miniature-photo-1.jpg",
+          "sha256": "fc1edcd3d613046aa1add10129a992f07df6d3121621d741b36d982d3f1d9771",
+          "dimensions": [
+            849,
+            497
+          ],
+          "actual_format": "WEBP",
+          "attachment_order": 1,
+          "proposed_role": "AL55_GEOMETRY_AND_RED_RELEASE_ONLY_NOT_EXACT_MINIGRAD_SOURCE",
+          "historical_dispatch_attested": false,
+          "future_actual_attachment_required": true,
+          "generation_input_eligibility": "RECHECK_EXISTING_SOURCE_RIGHTS_POLICY_BEFORE_DISPATCH",
+          "bytes": 25980
+        },
+        {
+          "path": "work/catalogue-colour-geometry-audit-20261204/oka/AL55-miniature-photo-2.jpg",
+          "sha256": "519ab2f6575abdd204603098d16cf742b2546f5a66f96951aab814b06f656ce4",
+          "dimensions": [
+            849,
+            528
+          ],
+          "actual_format": "WEBP",
+          "attachment_order": 2,
+          "proposed_role": "AL55_GEOMETRY_AND_RED_RELEASE_ONLY_NOT_EXACT_MINIGRAD_SOURCE",
+          "historical_dispatch_attested": false,
+          "future_actual_attachment_required": true,
+          "generation_input_eligibility": "RECHECK_EXISTING_SOURCE_RIGHTS_POLICY_BEFORE_DISPATCH",
+          "bytes": 26696
+        }
+      ],
+      "limitations": [
+        "Лично FULL просмотрены две фотографии миниатюры АЛ55, а не точного выпуска Миниграда. Они показывают смещённую решётку/соседнюю панель эмблемы в отличие от полной решётки с центральной эмблемой текущего изображения; перенос этого вывода на точное исполнение Миниграда требует собственного источника.",
+        "Более фронтальный ракурс — рекомендация при будущей коррекции, не доказанный hard angle fail: численного yaw/side dominance порога нет.",
+        "ROOT отдельный Ока-срез и уточнение ракурса используются как documentary supporting evidence; внешний поиск не повторялся."
+      ],
+      "positive_features_to_preserve": [
+        "Трёхдверный короткий хэтчбек с прямоугольными фарами и двухосным шасси узнаваем как семейство Ока.",
+        "Нос направлен влево, водительский борт виден и силуэт целый."
+      ],
+      "status": "HOLD_EXACT_MINIGRAD_EXECUTION_SOURCE",
+      "audit_group": 36,
+      "audit_source": {
+        "path": "work/catalogue-colour-geometry-audit-20261204/minigrad-full/individual-audit.json",
+        "sha256": "4d6afaf7011cb468d59f95ddc64f4bcb97d8a881cdaa54568a41c49f4002c0ec",
+        "bytes": 195955
+      },
+      "new_visual_acceptance_performed_in_preparation": false,
+      "production_publication_authorized_by_this_packet": false,
+      "target_uuid_must_remain_unchanged": true,
+      "conditional_cross_catalogue_targets": [
+        {
+          "item_id": "63ce15e5-2cc5-4765-a018-542b5867e9cb",
+          "series": "Автолегенды СССР",
+          "issue_number": "55",
+          "colour_evidence": "red confirmed by exact miniature photos and release list",
+          "binding_gate": "independent visible modification/equipment compatibility review of accepted master"
+        },
+        {
+          "item_id": "490e754c-f35c-57ea-a92d-0665a004c285",
+          "series": "Автолегенды СССР — Лучшее",
+          "issue_number": "72",
+          "colour_evidence": "red confirmed by release list; exact specimen photographs NOT obtained",
+          "binding_gate": "obtain exact release geometry/execution evidence before binding"
+        }
+      ],
+      "angle_qualification": "Current nose-left/driver-side-visible front three-quarter image has no proven angle-only hard-contract failure. Clearer longitudinal-side framing is advisory during the required colour/fascia correction; numerical yaw or side-dominance thresholds must not be invented.",
+      "target_route_template": "/catalogue/items/{target_item_id}",
+      "route_status": "SOURCE_ROUTE_CHECKED_NOT_FETCHED_IN_THIS_PREPARATION"
+    }
+  ],
+  "validation": {
+    "all_7_current_bodies_sha_match": true,
+    "reference_occurrences": 13,
+    "distinct_reference_files": 13,
+    "all_reference_SHA_dimensions_format_match": true,
+    "source_image_FULL_reinspection_in_this_preparation": false,
+    "uses_previously_qualified_full_image_audit": true
+  }
+}

@@ -1,0 +1,173 @@
+"""Anonymous ModelPro readback; local validation/help never make HTTP requests."""
+import argparse, hashlib, importlib.util, json, re, sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from uuid import UUID
+from PIL import Image
+
+W=Path(__file__).resolve().parent; R=W.parents[1]
+HELPER=R/'work/five-new-datasets-20261128/companion-review/verification-draft/verify-final-five-actual-v2.py'
+BODY=R/'work/dip-vector-images-20261204/support/verify-final.py'
+HELPER_SHA='d581d9f79cab8671f3f6b91e89f87e2dc718e2601c093bf8ee2daa18d2afa11b'
+BODY_SHA='457bcab27860a96ce5b95b519e2c575902fd4258e51931e71405a49f5fffb43b'
+BEFORE_SHA='d21be9105be21ea79676677306eb2fc2480baeed728ca3d4ee6fc38e9c314115'
+CANONICAL_MODULE=R/'backend/src/scale_model_collection/catalogue_illustration_visual_standard.py'
+CANONICAL_DOC=R/'docs/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md'
+CANONICAL_MODULE_SHA='e219b06dd364957a93bb0e1a30bcb6e3982359ea73d4c8688ed7230111bf0939'
+CANONICAL_DOC_SHA='52c896559f95944d6c87a8432f7d6757dc7903b23f14d2d8441f4c0d16cee5a0'
+# Exact observed ROOT review conditions only; remaining substantive fragments stay in proof.
+ROOT_CONDITIONS={
+ 'Generating-agent self-FULL review; subsequent ROOT direct-FULL review is required before publication.':[],
+ 'Естественный короткий высокий кузов сохранён; масштаб вкадре немного выше69%advisory, требуется ROOT directFULL. Микрошрифт маршрута не удостоверен.':['Микрошрифт маршрута не удостоверен.'],
+ '74.48%width/65.62%height above ordinary-car advisory retain naturally tall integrated furniture body; ROOT framing review required.':['74.48%width/65.62%height above ordinary-car advisory retain naturally tall integrated furniture body.'],
+}
+OWNER5={'item_id','media_id','original_sha256','selection_fingerprint','publication_fingerprint'}
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def need(ok,label):
+ if not ok:raise ValueError(label)
+def local():
+ pins={};expanded=set();json_bytes=0
+ allowed_work=(R/'work').resolve();native_root=(Path.home()/'.codex/generated_images').resolve()
+ def pin(p,expected=None):
+  p=Path(p).resolve();need(p.is_relative_to(allowed_work) or p.is_relative_to(native_root) or p in (CANONICAL_DOC,CANONICAL_MODULE),'Unapproved local pin root '+str(p))
+  need(p.is_file() and p.stat().st_size<=64*1024*1024,'Local pin file/size '+str(p));d=sha(p)
+  need(expected is None or d==expected,'Pinned file changed '+str(p));need(str(p) not in pins or pins[str(p)]==d,'Conflicting input pin '+str(p))
+  pins[str(p)]=d;need(len(pins)<=4096,'Bounded pin graph exceeded');return p
+ def walk(v,depth=0):
+  need(depth<=64,'Bounded JSON depth exceeded')
+  if isinstance(v,dict):
+   if 'path' in v and 'sha256' in v:
+    need(isinstance(v['path'],str) and isinstance(v['sha256'],str) and re.fullmatch('[0-9a-f]{64}',v['sha256']),'Typed pin shape');ref(v)
+   for x in v.values():walk(x,depth+1)
+  elif isinstance(v,list):
+   for x in v:walk(x,depth+1)
+ def expand(p):
+  nonlocal json_bytes
+  # Historical style/cache documents outside this task are pinned as context, not re-audited transitively.
+  if p.suffix!='.json' or not p.is_relative_to(W) or p in expanded:return
+  expanded.add(p);raw=p.read_bytes();json_bytes+=len(raw);need(len(raw)<=32*1024*1024 and json_bytes<=100*1024*1024,'Bounded JSON bytes exceeded');walk(json.loads(raw))
+ def ref(v):
+  p=pin(v['path'],v['sha256']);expand(p);return p
+ def read(p,expected=None):
+  p=pin(p,expected);expand(p);return json.loads(p.read_bytes())
+ def pairs(rows):return [(str(Path(x['path']).resolve()),x['sha256']) for x in rows]
+ def photo(v):
+  need(v.get('FULL') is True and v.get('input_id') and v.get('role') and v.get('url') and v.get('source_page'),'Factual FULL/ID/role/URL')
+  need('style' not in v['role'].lower() and 'edit_target' not in v['role'].lower(),'Factual/style role partition');p=ref(v)
+  with Image.open(p) as im:im.load();need(im.format in ('JPEG','PNG','WEBP') and list(im.size)==v['dimensions'],'Actual source decode/dimensions')
+  for sidecar in (p.with_name(p.stem+'-receipt.json'),p.parent/'current-product-page-receipt.json'):
+   if sidecar.exists():read(sidecar)
+ def dispatched(c):
+  need(c['key'] in bykey and c['item_id']==bykey[c['key']]['item_id'],'Generation item identity');args=read(ref(c['argsfile']));pre=read(ref(c['precall']))
+  need(pre['key']==c['key'] and pre.get('item_id',c['item_id'])==c['item_id'] and pre['argsfile']==c['argsfile'],'Precall/args identity')
+  ins=c['ordered_inputs'];need(2<=len(ins)<=4 and all(x.get('FULL') is True and x.get('role') and isinstance(x.get('factual_reference'),bool) for x in ins),'All actual input FULL/roles')
+  need(args['referenced_image_paths']==[x['path'] for x in ins] and ins==pre['ordered_inputs'],'Actual order/roles binding')
+  need(args.get('transparent_background') is False and args.get('num_last_images_to_include') in (None,0) and generation_instruction_block() in args['prompt'],'Canonical local-image request')
+  for x in ins:
+   ref(x)
+   if x['factual_reference']:photo(x)
+  return args,pre
+ def limits(q,ad):
+  need(isinstance(q['limits'],list) and all(isinstance(v,str) for v in q['limits']) and isinstance(ad['limitations'],list),'Limit arrays')
+  fulfilled=ad.get('fulfilled_review_conditions',[]);missing=set(q['limits'])-set(ad['limitations'])
+  need(set(fulfilled)<=set(q['limits']) and all(v in ROOT_CONDITIONS for v in fulfilled),'Only exact reviewed ROOT conditions discharged')
+  need(missing<=set(fulfilled) and ad['ROOT_direct_FULL'] and ad['independent_ROOT_review'],'Substantive self-QA limits omitted')
+  return list(dict.fromkeys(ad['limitations']+[x for v in fulfilled for x in ROOT_CONDITIONS[v]]))
+ def load(name,p,expected):
+  p=pin(p,expected);sp=importlib.util.spec_from_file_location(name,p);m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m);return m
+ pin(__file__);pin(CANONICAL_MODULE,CANONICAL_MODULE_SHA);pin(CANONICAL_DOC,CANONICAL_DOC_SHA);h=load('mp_actual_anonymous_get',HELPER,HELPER_SHA);support=load('mp_actual_body_check',BODY,BODY_SHA)
+ b=read(W/'actual-before-public.json',BEFORE_SHA);mapping=read(W/'mapping50.json');ref(b['mapping_pin']);ref(b['UI_order_pin'])
+ need(len(mapping['rows'])==50 and len(b['cohort_ids'])==283 and len(b['target_ids'])==50,'Scope 50/283')
+ need({r['item_id'] for r in mapping['rows']}==set(b['target_ids']),'Mapping target coverage')
+ need(len(b['actual_detail_rows'])==566 and len(b['actual_old_primary_bodies'])==2 and len(b['old_image_ids'])==1,'Baseline DETAIL/old-body coverage')
+ bykey={m['key']:m for m in mapping['rows']};selected={};checks=[]
+ need(len(bykey)==50 and set(b['target_ids']).isdisjoint(b['old_image_ids']),'Unique keys/protected old image')
+ need(all(r['projection']['primary_image'] is None for r in b['actual_detail_rows'] if r['item_id'] in b['target_ids']),'Fills start empty')
+ # Pin finite current-source records, not archive executable code or arbitrary reported paths.
+ for base in (W/'research-a',W/'research-b'):
+  for f in sorted(base.glob('*.json')):read(f)
+ for f in (W/'gen-c/source-index.json',W/'style-anchor.json',W/'gen-a/self-QA-auxiliary-role-label-clarification.json'):
+  if f.exists():read(f)
+ sys.path.insert(0,str(R/'backend/src'))
+ from scale_model_collection.catalogue_illustration_visual_standard import inspect_visual_standard_raster,generation_instruction_block
+ for op in sorted((W/'actual-Owner5').glob('MP*.json')):
+  key=op.stem;m=bykey[key];ui=read(op);p=read(W/'dispatch-plans'/op.name);ad=read(ref(p['adoption']));master=ref(p)
+  need(p['key']==ad['key']==key and ad['baseline']['sha256']==BEFORE_SHA and ad['mapping']==b['mapping_pin'],'Selected key/baseline/mapping identity')
+  need(set(ui)==OWNER5 and ui['item_id']==m['item_id']==p['item_id']==ad['item_id'] and ui['original_sha256']==p['sha256'],'Literal Owner5 identity')
+  need(str(UUID(ui['media_id']))==ui['media_id'] and all(re.fullmatch('[0-9a-f]{64}',ui[k]) for k in OWNER5-{'item_id','media_id'}),'Owner5 shape')
+  need(ad['schema']=='MODELPRO_NATIVE_ROOT_ADOPTION_V1' and ad['publication_authorized'] and ad['ROOT_direct_FULL'] and ad['independent_ROOT_review'] and not ad['blockers'] and len(ad['facts'])>=3,'ROOT acceptance')
+  need(ad['actual_master']['path']==str(master) and ad['actual_master']['sha256']==p['sha256'] and ad['actual_master']['FULL'] and ad['public_note']==p['public_note'],'Accepted master/note binding')
+  need(p['operation']=='fill' and p['selection_kind']=='native_png' and ad['publication_content_kind']=='prototype_illustration' and ad['publication_granularity']=='base_vehicle','Fill semantics')
+  ref(ad['baseline']);ref(ad['mapping']);q=read(ref(ad['generating_agent_self_QA']));r=read(ref(ad['native_lineage']['receipt']));args=read(ref(r['argsfile']));pre=read(ref(r['precall']))
+  need(q['schema']=='MODELPRO_NATIVE_GENERATION_SELF_QA_V1' and q['key']==key and q['item_id']==m['item_id'],'Self-QA schema/item identity')
+  need(q['actual_master']['sha256']==p['sha256'] and Path(q['actual_master']['path']).resolve()==master and q['actual_master']['FULL'] is True and not q['blockers'] and q['decision'] in ('ACCEPT','ACCEPT_WITH_LIMITS') and len(q['positive_features'])>=3,'Separate self FULL QA')
+  need(q.get('generating_agent_self_QA',True) is True and q.get('independent_native_QA',False) is False and q.get('independent_FULL_QA',False) is False,'Self/ROOT review distinction')
+  effective_limits=limits(q,ad);dispatched(r);n=ad['native_lineage']
+  need(n['argsfile']==r['argsfile'] and n['precall']==r['precall'] and n['ordered_inputs']==r['ordered_inputs'] and n['native_origin_path']==r['native_origin_path'] and n['native_origin_sha256']==p['sha256'],'ROOT lineage/actual receipt binding')
+  need(r['key']==key and r['item_id']==m['item_id'] and r['native_output_sha256']==p['sha256'] and str(Path(r['native_output_path']))==str(master),'Actual native receipt identity')
+  pin(r['native_origin_path'],p['sha256']);ref(r['tool_return_metadata']);need(args['referenced_image_paths']==[s['path'] for s in r['ordered_inputs']] and r['ordered_inputs']==pre['ordered_inputs'],'Actual dispatched inputs/order')
+  need(generation_instruction_block() in args['prompt'] and args['transparent_background'] is False,'Canonical actual prompt')
+  need(2<=len(r['ordered_inputs'])<=4,'Attached input bounds')
+  for s in r['ordered_inputs']:ref(s)
+  factual=[s for s in r['ordered_inputs'] if s.get('factual_reference')]
+  need(len(factual)>=2 and all(s.get('FULL') and s.get('url') and s.get('source_page') for s in factual),'Actual exact photo inputs')
+  need(pairs(q['sources'])==pairs(factual) and all(x.get('FULL') is True for x in q['sources']),'Self-QA exact factual-source coverage')
+  need(all(x.get('FULL') is True and x.get('ROOT_direct_FULL') is True for x in ad['ROOT_direct_FULL_compared_factual_inputs']),'ROOT actual photo FULL flags')
+  need({(s['path'],s['sha256']) for s in ad['ROOT_direct_FULL_compared_factual_inputs']}=={(s['path'],s['sha256']) for s in factual},'ROOT direct photo coverage')
+  ref(ad['technical']);metric=inspect_visual_standard_raster(master).model_dump(mode='json');need(all(metric[k] for k in ('exact_canvas','opaque_canvas','background_compliant')) and metric['clipping']=='pass','Canonical raster')
+  with Image.open(master) as im:im.load();need(im.format=='PNG' and im.size==(1536,1024) and getattr(im,'n_frames',1)==1 and not im.getexif(),'Native raster')
+  if key in ('MP0002','MP0034'):ex=read(ref(ad['user_authorized_exception']));need(ex['key']==key and ex['item_id']==m['item_id'] and p['public_note']==ex['public_note'] and bool(p['public_note']),'Explicit visible name qualification')
+  else:need(p['public_note'] is None,'Unexpected public qualification')
+  row={**p,'receipt':ui,'actual_receipt':{'path':str(op),'sha256':sha(op)},'dispatch_plan':{'path':str(W/'dispatch-plans'/op.name),'sha256':sha(W/'dispatch-plans'/op.name)}}
+  selected[m['item_id']]=row;checks.append({'key':key,'item_id':m['item_id'],'sha256':p['sha256'],'canonical':metric,'facts':ad['facts'],'limitations':effective_limits,'original_ROOT_limitations':ad['limitations'],'self_QA_limits':q['limits'],'fulfilled_ROOT_review_conditions':ad.get('fulfilled_review_conditions',[]),'public_note':p['public_note']})
+ need(len(selected)==len(checks) and len({r['receipt']['media_id'] for r in selected.values()})==len(selected),'Unique selection/media')
+ calls=[]
+ for p in sorted(W.glob('gen-*/MP*/r*-actual.json')):
+  c=read(p);need(c['actual_call_count']==1 and c['key'] in bykey,'Actual successful call count');pin(c['native_origin_path'],c['native_origin_sha256']);pin(c['native_output_path'],c['native_output_sha256']);need(c['native_origin_sha256']==c['native_output_sha256'],'Native copy bytes')
+  dispatched(c)
+  for f in ('argsfile','precall','tool_return_metadata'):ref(c[f])
+  for f in sorted(p.parent.glob('r*-*.json')):read(f)
+  calls.append({'path':str(p),'sha256':sha(p),'key':c['key'],'actual_call_count':c['actual_call_count'],'actual_tool_invocations':c['actual_tool_invocations'],'actual_argument_validation_failures':c.get('actual_argument_validation_failures',c.get('tool_errors',0))})
+ need(all(sum(c['actual_call_count'] for c in calls if c['key']==k)<=3 for k in bykey),'Maximum three attempts')
+ return h,support,b,selected,pins,checks,calls
+def verify(h,s,b,selected):
+ receipts=[];bodies=[];recoveries=[];listed={};summaries=[];N=len(selected)
+ for loc in ('ru','en'):
+  raw,rs=h.paged('/items',loc,recoveries);receipts.extend(rs);cur={r['id']:h.projection(r) for r in raw};old={r['id']:r for r in b['global_census'][loc]}
+  need(set(cur)==set(old) and len(cur)==4045,'Global UUID coverage')
+  for u,v in old.items():
+   if u in selected:need(s.no_image(cur[u])==s.no_image(v),'Selected gallery metadata');s.public_image(cur[u]['primary_image'],selected[u],(960,640))
+   else:need(cur[u]==v,'Unselected global metadata/primary changed')
+  need(sum(bool(v['primary_image']) for v in cur.values())==3285+N,'Global image count')
+  cohort={u:v for u,v in cur.items() if v['manufacturer_id']==b['manufacturer_id']};need(set(cohort)==set(b['cohort_ids']) and sum(bool(v['primary_image']) for v in cohort.values())==1+N,'Manufacturer coverage')
+  listed[loc]=cur;summaries.append({'locale':loc,'cards':4045,'images':3285+N,'ModelPro_cards':283,'ModelPro_images':1+N});print(json.dumps(summaries[-1]),flush=True)
+ before={(r['item_id'],r['locale']):r['projection'] for r in b['actual_detail_rows']};oldb={(r['item_id'],r['locale']):r['sha256'] for r in b['actual_old_primary_bodies']}
+ def one(pair):
+  u,loc=pair;raw,rec=h.get_json('/items/'+u,loc,None,recoveries);d=h.projection(raw);rs=[rec];bs=[]
+  if u not in selected:
+   need(d==before[pair],'Protected DETAIL metadata/primary')
+   if pair in oldb:
+    br=s.body(h,raw['primary_image']['url'],'Protected ModelPro '+u,loc,(1536,1024),recoveries);need(br['sha256']==oldb[pair],'Old image body changed');bs.append(br)
+   return {'item_id':u,'locale':loc,'protected_DETAIL_exact':True},rs,bs
+  row=selected[u];need(s.no_image(d)==s.no_image(before[pair]),'Selected DETAIL metadata');s.public_image(d['primary_image'],row,(1536,1024));db=s.body(h,raw['primary_image']['url'],'ModelPro detail '+u,loc,(1536,1024),recoveries,Path(row['path']));bs.append(db)
+  gallery,gr=h.get_json('/items',loc,{'manufacturer_id':b['manufacturer_id'],'q':d['name'],'page':1,'page_size':100},recoveries);rs.append(gr);exact=[r for r in gallery['items'] if r['id']==u];need(len(exact)==1 and h.projection(exact[0])==listed[loc][u],'Fresh gallery projection')
+  need(dict(d['primary_image'],width=960,height=640)==h.projection(exact[0])['primary_image'],'Gallery/DETAIL media semantics');gb=s.body(h,exact[0]['primary_image']['url'],'ModelPro gallery '+u,loc,(960,640),recoveries,Path(row['path']));bs.append(gb)
+  return {'key':row['key'],'item_id':u,'locale':loc,'metadata_exact':True,'image_bodies':{'detail':db,'gallery':gb}},rs,bs
+ selected_checks=[];protected=[]
+ with ThreadPoolExecutor(max_workers=2) as pool:
+  for i,(c,rs,bs) in enumerate(pool.map(one,[(u,l) for u in sorted(b['cohort_ids']) for l in ('ru','en')]),1):
+   (selected_checks if c['item_id'] in selected else protected).append(c);receipts.extend(rs);bodies.extend(bs)
+   if i%50==0:print(json.dumps({'DETAIL_pairs':i,'of':566}),flush=True)
+ for u in selected:
+  pair=[r['image_bodies'] for r in selected_checks if r['item_id']==u];need(len(pair)==2 and all(pair[0][k]['sha256']==pair[1][k]['sha256'] for k in ('detail','gallery')),'RUEN bytes differ')
+ need(len(receipts)==650+2*N and len(bodies)==2+4*N and len(selected_checks)==2*N and len(protected)==566-2*N,'Actual GET/check counts')
+ return {'status':'PASS','global_census_summary':summaries,'JSON_GET_receipts':receipts,'image_body_receipts':bodies,'selected_checks':selected_checks,'protected_DETAIL_checks':protected,'JSON_GET_count':len(receipts),'decoded_image_body_GET_count':len(bodies),'maximum_MAE_RGB_0_255':max(r.get('MAE_RGB_0_255',0) for r in bodies),'transport_recoveries':recoveries,'RUEN_body_identity':True,'old1_body_SHA_exact_RUEN':True,'all_global_unselected_metadata_and_images_exact_RUEN':True}
+def main():
+ p=argparse.ArgumentParser(description=__doc__);mode=p.add_mutually_exclusive_group(required=True);mode.add_argument('--check-local',action='store_true');mode.add_argument('--run',action='store_true');p.add_argument('--output');a=p.parse_args();need(not a.run or a.output,'Run requires output');out=Path(a.output) if a.output else None;need(not out or not out.exists(),'Refuse overwrite')
+ h,s,b,selected,pins,checks,calls=local();result=verify(h,s,b,selected) if a.run else {'status':'PASS_LOCAL_ONLY'}
+ for f,d in pins.items():need(sha(f)==d,'Input changed during verification')
+ result.update(schema='MODELPRO_FINAL_ANONYMOUS_VERIFICATION_V1',finished_at_utc=h.now(),selected_count=len(selected),target_count=50,all_requested_50_published=len(selected)==50,remaining_target_ids=sorted(set(b['target_ids'])-set(selected)),local_input_pins=pins,local_asset_checks=checks,actual_generation_receipts=calls,current_generation_calls=sum(c['actual_call_count'] for c in calls),production_mutations=0,authentication_or_cookies_used=False,signed_urls_persisted=False,atomic_snapshot_claim=False)
+ if out:
+  with out.open('x') as f:json.dump(result,f,ensure_ascii=False,indent=2);f.write('\n')
+ print(json.dumps({'status':result['status'],'selected':len(selected),'calls':result['current_generation_calls'],'output':str(out) if out else None}),flush=True)
+if __name__=='__main__':main()

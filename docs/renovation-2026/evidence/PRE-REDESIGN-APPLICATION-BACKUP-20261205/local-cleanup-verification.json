@@ -1,0 +1,31 @@
+{
+  "schema": "APP_BACKUP_LOCAL_TASK_CLEANUP_V1",
+  "status": "PASS",
+  "only_generated_task_copies_removed": true,
+  "original_repository_preserved": true,
+  "native_masters_datasets_history_untouched": true,
+  "removed": [
+    {
+      "path": "work/pre-redesign-backup-20261205/source/application.git.bundle",
+      "logical_bytes": 116894305
+    },
+    {
+      "path": "work/pre-redesign-backup-20261205/source/deployed-source-2d7afe9.tar.gz",
+      "logical_bytes": 94574205
+    },
+    {
+      "path": "work/pre-redesign-backup-20261205/source/current-source-4700bfe.tar.gz",
+      "logical_bytes": 115570498
+    },
+    {
+      "path": "work/pre-redesign-backup-20261205/source-verification/restored.git",
+      "logical_bytes": 117504879
+    },
+    {
+      "path": "work/pre-redesign-backup-20261205/private/journal-manifest.json",
+      "logical_bytes": 1541
+    }
+  ],
+  "logical_bytes_removed": 444545428,
+  "physical_disk_reclaim_not_equal_to_logical_size_claim": true
+}

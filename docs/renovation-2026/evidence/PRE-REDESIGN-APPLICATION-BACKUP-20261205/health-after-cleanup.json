@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "application_services_running": 4,
+  "reported_health_ok": true,
+  "daily_backup_timer_active": true
+}

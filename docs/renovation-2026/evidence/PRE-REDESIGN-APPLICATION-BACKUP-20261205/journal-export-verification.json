@@ -1,0 +1,12 @@
+{
+  "schema": "JOURNAL_EXPORT_ARCHIVE_BINDING_V1",
+  "status": "PASS",
+  "authenticated_mandates": 4,
+  "inventory_sha256": "ac629858ecab2770a9fb9a4d0764f1811ee11a8b90869dec0af1927e412f5119",
+  "journal_manifest_sha256": "bfcc5208701fb0f168bec3333cdc859eaac097d472a1b2b2be47a30dc5004e64",
+  "provider_contract_verified_at_export": true,
+  "source_exporter_sha256": "d3cc93f391545ccf7764fdbb51b47ca847dd5e7f799af7e7abd50d9eb8843f69",
+  "all_exported_mandate_file_SHA_match_remote_verified_archive": true,
+  "source_mutations": 0,
+  "private_mandate_rows_in_this_receipt": false
+}

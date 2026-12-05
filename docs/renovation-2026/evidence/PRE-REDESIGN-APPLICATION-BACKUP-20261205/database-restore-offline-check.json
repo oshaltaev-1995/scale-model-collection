@@ -1,0 +1,24 @@
+{
+  "schema": "ISOLATED_DATABASE_RESTORE_OFFLINE_CHECK_V1",
+  "created_at_utc": "2026-12-05T17:34:54.844304+00:00",
+  "status": "PASS",
+  "tests_run": 7,
+  "test_cases": [
+    "test_success_isolated_restore_and_private_aggregate_evidence",
+    "test_dump_checksum_gate_before_any_docker_operation",
+    "test_existing_named_container_never_started_stopped_or_removed",
+    "test_unsafe_created_container_never_started_or_removed",
+    "test_revision_mismatch_fails_and_only_owned_container_cleaned",
+    "test_count_mismatch_fails",
+    "test_missing_object_reference_fails_without_exposing_key"
+  ],
+  "script_lines": 131,
+  "script_sha256": "3c1d630dc75c8824dad5d57b4da7898e90b0af6edfaacedcfa66b6c9b15149bf",
+  "tests_sha256": "00468014cc19ea6344baf311e9a32503d445236a3ca65cc2c98831a91b3522df",
+  "real_Docker_calls": 0,
+  "real_SSH_calls": 0,
+  "real_database_access": false,
+  "fixture_data_only": true,
+  "actual_production_restore_proven": false,
+  "execution_note": "Observed preceding unittest execution: Ran 7 tests; OK. Test setup path corrected before successful run."
+}

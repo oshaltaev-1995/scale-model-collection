@@ -1,0 +1,49 @@
+{
+  "schema": "ONE_SHOT_CAPTURE_OFFLINE_VALIDATION_V1",
+  "client_date": "2026-12-05",
+  "status": "PASS_OFFLINE_ONLY",
+  "source_pins": [
+    {
+      "path": "work/pre-redesign-backup-20261205/support/capture_production.py",
+      "sha256": "78be08448458378eeb215f07b8612d7b1444a4a7ba12a4779087cca9bcd4cc6e",
+      "bytes": 7831
+    },
+    {
+      "path": "work/pre-redesign-backup-20261205/support/test_capture_production.py",
+      "sha256": "aaae570b30ced47d6a9736b229facbb58fd66bee377a99e88e04b9e35aa8f162",
+      "bytes": 7092
+    },
+    {
+      "path": "infra/backup/backup_tool.py",
+      "sha256": "e279eb0f61281f70ce5b8446464ca7013b296308670cd9dfe7ff67953f807354",
+      "bytes": 35294
+    }
+  ],
+  "scope": "Single standard P7.13 full_bucket set, code reviewed locally; root responsible for deployment/run",
+  "checks": [
+    "py_compile PASS",
+    "4 unittest methods PASS",
+    "synthetic success through original AST-extracted P7.13 _read_manifest/_verify_files/_reconcile_database_references/verify_set",
+    "3-object concurrent download reached >=2 active workers",
+    "missing DB reference fails before copying",
+    "bucket inventory race fails",
+    "S3 download failure fails",
+    "post-download content corruption fails actual P7.13 file checks",
+    "all failure paths leave no COMPLETE and delete only own temporary pgpass",
+    "pre-existing destination remains byte-for-byte unchanged",
+    "invalid commit/workers create no destination"
+  ],
+  "production_runs": 0,
+  "ssh_calls": 0,
+  "external_provider_calls": 0,
+  "real_secret_values_read": false,
+  "restic_calls": 0,
+  "retention_or_prune": false,
+  "caveats": [
+    "Offline fake pg_dump/pg_restore is a flow test, not a real database restore drill.",
+    "Full bucket scope deliberately retains existing quarantine/temporary/orphan objects; privacy/expiry reconciliation mandatory before serving restored state.",
+    "DB transaction provides authoritative snapshot; object inventory stability does not imply atomic DB/S3 snapshot.",
+    "External signed erasure journal and protected configuration/export handled separately by root.",
+    "Runtime backup-tool source/hash must be recorded and checked by operator; source validator AST here came from repository code."
+  ]
+}

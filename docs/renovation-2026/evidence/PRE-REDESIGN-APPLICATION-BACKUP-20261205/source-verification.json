@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "current_commit": "4700bfe36304d60f9bad50ed8e8588e4fb286f14",
+  "deployed_commit": "2d7afe9a438d82ca4dfa04a5f419412d177c2cb1",
+  "bundle_independent_clone_fsck_and_both_commits": true,
+  "archive_all_members_read": true,
+  "files": [
+    {
+      "name": "application.git.bundle",
+      "bytes": 116894305,
+      "sha256": "466a0e7b49895aa088be4fded7da5930b26022f0ca5a17eef5eda5d58d8f03b3"
+    },
+    {
+      "name": "deployed-source-2d7afe9.tar.gz",
+      "bytes": 94574205,
+      "sha256": "ae82ba32f6035f1dc0779571b5a38af00fa20b786ec8ae323dbfb7e8e573b2a4"
+    },
+    {
+      "name": "current-source-4700bfe.tar.gz",
+      "bytes": 115570498,
+      "sha256": "8ed59795c3897273c6a7acd8131e27ab784e9619d9c6adc3c9baf8f6ce488a59"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "schema": "PRE_REDESIGN_APP_BACKUP_TEXT_EVIDENCE_V1",
+  "scope": "APPLICATION_NOT_CHAT_HISTORY",
+  "status": "COMPLETE_REMOTE_VERIFIED_PUBLISHED",
+  "release_id": 470512068,
+  "files": [
+    {
+      "path": "final-delivery.json",
+      "sha256": "5594911cabc49681a3d1904414c09d9590caf806c653e5f6c20b17f6bd749575",
+      "bytes": 1858,
+      "input_path": "work/pre-redesign-backup-20261205/delivery/FINAL-DELIVERY.json",
+      "input_sha256": "5594911cabc49681a3d1904414c09d9590caf806c653e5f6c20b17f6bd749575",
+      "normalization": "repo absolute prefix removed; original input SHA refers to original bytes"
+    },
+    {
+      "path": "encrypted-stream-manifest.json",
+      "sha256": "25907fcd9b89a51d96ff5775c0935a9c9038c2752af0ae4028e5759e228bff33",
+      "bytes": 4438,
+      "input_path": "work/pre-redesign-backup-20261205/delivery/encrypted-stream-manifest.json",
+      "input_sha256": "25907fcd9b89a51d96ff5775c0935a9c9038c2752af0ae4028e5759e228bff33",
+      "normalization": "repo absolute prefix removed; original input SHA refers to original bytes"
+    },
+    {
+      "path": "remote-verification.json",
+      "sha256": "96e4fc9cfc173e34d9f6d2866e343671135407c48a2ee6dbbba99fffd4ea6e6f",
+      "bytes": 616,
+      "input_path": "work/pre-redesign-backup-20261205/delivery/remote-verification.json",
+      "input_sha256": "96e4fc9cfc173e34d9f6d2866e343671135407c48a2ee6dbbba99fffd4ea6e6f",
+      "normalization": "repo absolute prefix removed; original input SHA refers to original bytes"
+    },
+    {
+      "path": "capture-verification.json",
+      "sha256": "03d6c8573be422e3266745f628b5085cff0574c9bb6e3b987799523870ce1c07",
+      "bytes": 1443,
+      "input_path": "work/pre-redesign-backup-20261205/delivery/capture-verification.json",
+      "input_sha256": "6fab19714f5dfe1b27801e80c2cbd593bc7c0226e62b5e20bc39fc2271b15780",
+      "normalization": "repo absolute prefix removed; original input SHA refers to original bytes"
+    },
+    {
+      "path": "database-restore-verification.json",
+      "sha256": "b1a8497b5b41c589c41dafa5f7ba2224fa5734ec65853c7dbecd6c18a54d5c81",
+      "bytes": 768,
+      "input_path": "work/pre-redesign-backup-20261205/delivery/database-restore-verification.json",
+      "input_sha256": "14972d01a29d38b534d772d4787eefb91127e943aa08539ae55f4f0388c030bb",
+      "normalization": "repo absolute prefix removed; original input SHA refers to original bytes"
+    },
+    {
+      "path": "journal-export-verification.json",
+      "sha256": "10142479aa8dcffe616863e62cc836c7ba193373854b107352da6bde631893ce",
+      "bytes": 579,
+      "input_path": "work/pre-redesign-backup-20261205/delivery/journal-export-verification.json",
+      "input_sha256": "10142479aa8dcffe616863e62cc836c7ba193373854b107352da6bde631893ce",
+      "normalization": "repo absolute prefix removed; original input SHA refers to original bytes"
+    },
+    {
+      "path": "source-verification.json",
+      "sha256": "b3111d99bdfa5444eff584fd5d4d8e1757ab372f95084d4997baf00f8503d606",
+      "bytes": 763,
+      "input_path": "work/pre-redesign-backup-20261205/delivery/source-verification.json",
+      "input_sha256": "b3111d99bdfa5444eff584fd5d4d8e1757ab372f95084d4997baf00f8503d606",
+      "normalization": "repo absolute prefix removed; original input SHA refers to original bytes"
+    },
+    {
+      "path": "publication-verification.json",
+      "sha256": "1649e6a4d7a229aabc43a5715a9f871621c914ad79705bc191d4bd7b6ad1abe0",
+      "bytes": 4503,
+      "input_path": "work/pre-redesign-backup-20261205/publication-verification.json",
+      "input_sha256": "1649e6a4d7a229aabc43a5715a9f871621c914ad79705bc191d4bd7b6ad1abe0",
+      "normalization": "repo absolute prefix removed; original input SHA refers to original bytes"
+    },
+    {
+      "path": "remote-cleanup-verification.json",
+      "sha256": "21921b76ed856dfe6fae85f62b983800aa989e704e0a76288194de5733522d22",
+      "bytes": 544,
+      "input_path": "work/pre-redesign-backup-20261205/remote-cleanup-verification.json",
+      "input_sha256": "21921b76ed856dfe6fae85f62b983800aa989e704e0a76288194de5733522d22",
+      "normalization": "repo absolute prefix removed; original input SHA refers to original bytes"
+    },
+    {
+      "path": "local-cleanup-verification.json",
+      "sha256": "eeec34a42c74165b8e9ed03a62c67beecb9b82b824ba0d33b0c4f5830effc404",
+      "bytes": 980,
+      "input_path": "work/pre-redesign-backup-20261205/local-cleanup-verification.json",
+      "input_sha256": "eeec34a42c74165b8e9ed03a62c67beecb9b82b824ba0d33b0c4f5830effc404",
+      "normalization": "repo absolute prefix removed; original input SHA refers to original bytes"
+    },
+    {
+      "path": "health-during-upload.json",
+      "sha256": "13f64a158875bfb6a84ebbd6fb72b060ee985c32310647565c62b894666e7e35",
+      "bytes": 151,
+      "input_path": "work/pre-redesign-backup-20261205/application-health-during-upload.json",
+      "input_sha256": "c9e2b3e7c286dee7171d19c36d2007a5c05a04a2e09b3af090d4d737374245a5",
+      "normalization": "repo absolute prefix removed; original input SHA refers to original bytes"
+    },
+    {
+      "path": "health-after-cleanup.json",
+      "sha256": "5a8f76f835bc59e12827d2b9c29a8d3b1f4b5c0e8cc19a5d139929a5091aca10",
+      "bytes": 127,
+      "input_path": "work/pre-redesign-backup-20261205/application-health-after-cleanup.json",
+      "input_sha256": "5553709e7fd8da8b58a81bad96787fbaf3709366fba37ddee1f3ac8e1ec2f0f7",
+      "normalization": "repo absolute prefix removed; original input SHA refers to original bytes"
+    },
+    {
+      "path": "capture-offline-validation.json",
+      "sha256": "831770e4eee4ead840dc48509ca0673aa34aeec70a536150dc9762032f94f52a",
+      "bytes": 2262,
+      "input_path": "work/pre-redesign-backup-20261205/research/capture-offline-validation.json",
+      "input_sha256": "831770e4eee4ead840dc48509ca0673aa34aeec70a536150dc9762032f94f52a",
+      "normalization": "repo absolute prefix removed; original input SHA refers to original bytes"
+    },
+    {
+      "path": "database-restore-offline-check.json",
+      "sha256": "d836b35eac5f54826d725d9cf2b9eed03e2904cda3df2311f2122accd7900fc0",
+      "bytes": 1082,
+      "input_path": "work/pre-redesign-backup-20261205/support/database-restore-offline-check.json",
+      "input_sha256": "d836b35eac5f54826d725d9cf2b9eed03e2904cda3df2311f2122accd7900fc0",
+      "normalization": "repo absolute prefix removed; original input SHA refers to original bytes"
+    },
+    {
+      "path": "ephemeral-credentials-offline-review.json",
+      "sha256": "7259e15469787666a21d3f444078e3ba1307a4ae1ef32ec84186786b642d97e4",
+      "bytes": 1651,
+      "input_path": "work/pre-redesign-backup-20261205/research/run-transfer-offline-review.json",
+      "input_sha256": "7259e15469787666a21d3f444078e3ba1307a4ae1ef32ec84186786b642d97e4",
+      "normalization": "repo absolute prefix removed; original input SHA refers to original bytes"
+    },
+    {
+      "path": "restore-script-offline-verification.json",
+      "sha256": "daaa3ae0df56d4c0dd74f697159eb84fab07237b11375bf71940426b6c64a68d",
+      "bytes": 1702,
+      "input_path": "work/pre-redesign-backup-20261205/delivery/restore-script-offline-verification.json",
+      "input_sha256": "a627b048af9d575328ec840e9415f8a69c70be954b8ba5fc6a0ea5efdf153cbe",
+      "normalization": "repo absolute prefix removed; original input SHA refers to original bytes"
+    },
+    {
+      "path": "previous-release-baseline.json",
+      "sha256": "376cf4f8f3b2853f0e5430e3ecebb5c85d71e523539401fc6b27432716d24a57",
+      "bytes": 7566,
+      "input_path": "work/pre-redesign-backup-20261205/previous-release-baseline.json",
+      "input_sha256": "376cf4f8f3b2853f0e5430e3ecebb5c85d71e523539401fc6b27432716d24a57",
+      "normalization": "repo absolute prefix removed; original input SHA refers to original bytes"
+    },
+    {
+      "path": "actual-helper-pins.json",
+      "sha256": "ffebf081fa1e36929c7eedf2ab0f8272f5390ae97b3593afdd8791a6c61668f5",
+      "bytes": 2803,
+      "derivation": "Current bytes of ten actually used task helpers; no credentials"
+    }
+  ],
+  "privacy": "Aggregates, checksums and safe metadata only; no dump, secrets, private mandate rows or source-object key inventory.",
+  "large_release_manifests": {
+    "source_files": 19885,
+    "source_logical_bytes": 9673512069,
+    "source_manifest_sha256": "21958b0efaea17bd667c2cd0ab182da7b0df9b41f5f4eac6656a74a72de79126",
+    "ciphertext_sha256": "643c6fbf9416fd5699ab5b02d5d47b563ae5bfb9d970bf4c46da0ec9a65aa1b3",
+    "raw_private_payloads_not_copied_to_Git": true
+  }
+}

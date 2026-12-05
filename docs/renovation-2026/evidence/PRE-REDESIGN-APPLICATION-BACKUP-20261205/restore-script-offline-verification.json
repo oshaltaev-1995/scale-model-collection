@@ -1,0 +1,47 @@
+{
+  "schema": "APPLICATION_RESTORE_SCRIPT_MINIMAL_SUBSTITUTION_V1",
+  "status": "PASS_OFFLINE_BYTE_COMPARISON_ONLY",
+  "source_script_path": "/Users/olegshaltaev/Code/OMA-VERSTAS-TRANSFER-20261126/Restore-Backup.ps1",
+  "source_sha256": "bfef07d88d0466ace5d2dc43b9db7164a8e4c2694553388942cf173185d77204",
+  "result_script_path": "work/pre-redesign-backup-20261205/delivery/Restore-Backup.ps1",
+  "result_sha256": "29f247bfdfe62aee4a1afa50170bb5ffc68c5aba39a62cbe0fc45ed6f3188ad2",
+  "exact_substitution_count": 3,
+  "substitutions": [
+    {
+      "before": "Restore the private OMA VERSTAS handoff to a separate Windows drive.",
+      "after": "Restore the private OMA VERSTAS application backup to a separate Windows drive.",
+      "count": 1
+    },
+    {
+      "before": "$Tag = 'handoff-20261126'",
+      "after": "$Tag = 'application-preredesign-20261205'",
+      "count": 1
+    },
+    {
+      "before": "$ExpectedRoot = 'OMA-VERSTAS-HANDOFF-20261126'",
+      "after": "$ExpectedRoot = 'app-preredesign-20261205'",
+      "count": 1
+    }
+  ],
+  "repository_line_unchanged": true,
+  "remaining_bytes_unchanged_proved_by_reverse_substitutions": true,
+  "algorithm_changed": false,
+  "Windows_execution_tested": false,
+  "files": [
+    {
+      "name": "RESTORE-APPLICATION.md",
+      "sha256": "ff6500644213796cd6052f1fd51f8461013cb212e65e7d041840092345edb401",
+      "bytes": 8474
+    },
+    {
+      "name": "RESTORE-WINDOWS.md",
+      "sha256": "fa60d17d500165fa8d2cc69d009220e609b77b3c11385c65ab3d5e71476ae701",
+      "bytes": 7769
+    },
+    {
+      "name": "Restore-Backup.ps1",
+      "sha256": "29f247bfdfe62aee4a1afa50170bb5ffc68c5aba39a62cbe0fc45ed6f3188ad2",
+      "bytes": 20616
+    }
+  ]
+}

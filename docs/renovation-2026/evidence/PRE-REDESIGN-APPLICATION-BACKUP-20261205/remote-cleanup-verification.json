@@ -1,0 +1,14 @@
+{
+  "schema": "APP_BACKUP_TEMPORARY_SOURCE_CLEANUP_V1",
+  "status": "PASS",
+  "verified_remote_release_id": 470512068,
+  "snapshot_files_rehashed_before_removal": 19885,
+  "snapshot_logical_bytes_removed": 9673512069,
+  "extra_task_copy_bytes_removed": 368650432,
+  "source_snapshot_removed": true,
+  "ephemeral_credentials_absent": true,
+  "production_database_or_media_removed": false,
+  "original_working_repository_removed": false,
+  "receipt_and_transfer_metadata_retained": true,
+  "finished_at_utc": "2026-12-05T18:03:56.883410+00:00"
+}

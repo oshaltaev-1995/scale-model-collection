@@ -1,0 +1,18 @@
+{
+  "alembic_revision": "20261117_0080",
+  "cleanup": "PASS",
+  "count_fields_verified": 9,
+  "dump_sha256": "7651ee01ee32d82f9568f3b2cafb814b4a60f92225cf96adce07671c63cd98bb",
+  "finished_at_utc": "2026-12-05T17:35:04.609493+00:00",
+  "host_data_mounts": 0,
+  "image_id": "sha256:77f585114c32fbca283dc835b0596f4e52b51b4c6662d7810b2f4084f60a1873",
+  "manifest_sha256": "30c32945f7b54e1c18da54936680d98e74882a05c8099a1321d8d438a85d7cb7",
+  "network": "none",
+  "object_keys_or_private_rows_printed": false,
+  "object_references_verified": 18232,
+  "published_ports": 0,
+  "queries_sha256": "e279eb0f61281f70ce5b8446464ca7013b296308670cd9dfe7ff67953f807354",
+  "real_database_restore": true,
+  "schema": "PRE_REDESIGN_ISOLATED_DATABASE_RESTORE_V1",
+  "status": "PASS"
+}

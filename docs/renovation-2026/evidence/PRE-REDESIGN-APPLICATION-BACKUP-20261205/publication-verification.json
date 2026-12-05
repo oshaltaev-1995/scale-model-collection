@@ -1,0 +1,123 @@
+{
+  "status": "PASS",
+  "release_id": 470512068,
+  "repo_private": true,
+  "release_published": true,
+  "assets": 31,
+  "metadata_download_verified": [
+    {
+      "name": "README-APP-BACKUP.txt",
+      "size": 4507,
+      "sha256": "2482a03cf32ef4c52e8545e7ba12bcffa6f71bfede1bf6a314c34ecf72dcac18",
+      "asset_id": 837670467,
+      "verified_at_utc": "2026-12-05T18:00:54.372290+00:00",
+      "verification_method": "github_server_sha256"
+    },
+    {
+      "name": "RESTORE-WINDOWS.md",
+      "size": 7952,
+      "sha256": "94e558d38f99fe6b6748e6f18d1bf7253753876993fff2370d78c3df4c40af31",
+      "asset_id": 837670773,
+      "verified_at_utc": "2026-12-05T18:00:59.286827+00:00",
+      "verification_method": "github_server_sha256"
+    },
+    {
+      "name": "RESTORE-APPLICATION.md",
+      "size": 8474,
+      "sha256": "ff6500644213796cd6052f1fd51f8461013cb212e65e7d041840092345edb401",
+      "asset_id": 837671092,
+      "verified_at_utc": "2026-12-05T18:01:04.217182+00:00",
+      "verification_method": "github_server_sha256"
+    },
+    {
+      "name": "Restore-Backup.ps1",
+      "size": 20616,
+      "sha256": "29f247bfdfe62aee4a1afa50170bb5ffc68c5aba39a62cbe0fc45ed6f3188ad2",
+      "asset_id": 837671358,
+      "verified_at_utc": "2026-12-05T18:01:08.720753+00:00",
+      "verification_method": "github_server_sha256"
+    },
+    {
+      "name": "restore-script-offline-verification.json",
+      "size": 1750,
+      "sha256": "a627b048af9d575328ec840e9415f8a69c70be954b8ba5fc6a0ea5efdf153cbe",
+      "asset_id": 837671571,
+      "verified_at_utc": "2026-12-05T18:01:13.316792+00:00",
+      "verification_method": "github_server_sha256"
+    },
+    {
+      "name": "source-files-manifest.json",
+      "size": 5035289,
+      "sha256": "21958b0efaea17bd667c2cd0ab182da7b0df9b41f5f4eac6656a74a72de79126",
+      "asset_id": 837671920,
+      "verified_at_utc": "2026-12-05T18:01:20.483749+00:00",
+      "verification_method": "github_server_sha256"
+    },
+    {
+      "name": "encrypted-stream-manifest.json",
+      "size": 4438,
+      "sha256": "25907fcd9b89a51d96ff5775c0935a9c9038c2752af0ae4028e5759e228bff33",
+      "asset_id": 837672376,
+      "verified_at_utc": "2026-12-05T18:01:26.217938+00:00",
+      "verification_method": "github_server_sha256"
+    },
+    {
+      "name": "remote-verification.json",
+      "size": 616,
+      "sha256": "96e4fc9cfc173e34d9f6d2866e343671135407c48a2ee6dbbba99fffd4ea6e6f",
+      "asset_id": 837672641,
+      "verified_at_utc": "2026-12-05T18:01:30.688166+00:00",
+      "verification_method": "github_server_sha256"
+    },
+    {
+      "name": "database-restore-verification.json",
+      "size": 734,
+      "sha256": "14972d01a29d38b534d772d4787eefb91127e943aa08539ae55f4f0388c030bb",
+      "asset_id": 837672954,
+      "verified_at_utc": "2026-12-05T18:01:36.153390+00:00",
+      "verification_method": "github_server_sha256"
+    },
+    {
+      "name": "capture-verification.json",
+      "size": 1293,
+      "sha256": "6fab19714f5dfe1b27801e80c2cbd593bc7c0226e62b5e20bc39fc2271b15780",
+      "asset_id": 837673267,
+      "verified_at_utc": "2026-12-05T18:01:40.455860+00:00",
+      "verification_method": "github_server_sha256"
+    },
+    {
+      "name": "source-verification.json",
+      "size": 763,
+      "sha256": "b3111d99bdfa5444eff584fd5d4d8e1757ab372f95084d4997baf00f8503d606",
+      "asset_id": 837673550,
+      "verified_at_utc": "2026-12-05T18:01:44.701268+00:00",
+      "verification_method": "github_server_sha256"
+    },
+    {
+      "name": "journal-export-verification.json",
+      "size": 579,
+      "sha256": "10142479aa8dcffe616863e62cc836c7ba193373854b107352da6bde631893ce",
+      "asset_id": 837673849,
+      "verified_at_utc": "2026-12-05T18:01:49.310730+00:00",
+      "verification_method": "github_server_sha256"
+    },
+    {
+      "name": "CHECKSUMS.sha256",
+      "size": 2903,
+      "sha256": "1ddc375583228cb2a30ddc42090a6a61f280d987f0a35dfa91666a713e183d71",
+      "asset_id": 837674189,
+      "verified_at_utc": "2026-12-05T18:01:54.176314+00:00",
+      "verification_method": "github_server_sha256"
+    },
+    {
+      "name": "FINAL-DELIVERY.json",
+      "size": 1858,
+      "sha256": "5594911cabc49681a3d1904414c09d9590caf806c653e5f6c20b17f6bd749575",
+      "asset_id": 837674627,
+      "verified_at_utc": "2026-12-05T18:02:02.574625+00:00",
+      "verification_method": "github_server_sha256"
+    }
+  ],
+  "encrypted_asset_identity_matches_full_remote_verify": true,
+  "checked_at_utc": "2026-12-05T18:02:04.209772+00:00"
+}

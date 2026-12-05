@@ -1,0 +1,128 @@
+{
+  "schema": "OMA_ENCRYPTED_STREAM_V1",
+  "archive_id": "oma-20261205T173720Z-624aff6e",
+  "root_directory": "app-preredesign-20261205",
+  "created_at_utc": "2026-12-05T17:37:20.707020+00:00",
+  "repo": "oshaltaev-1995/oma-verstas-handoff-20261126",
+  "tag": "application-preredesign-20261205",
+  "release_id": 470512068,
+  "compression": "gzip-1",
+  "encryption": "GnuPG RFC4880 symmetric AES256+MDC, compression disabled",
+  "part_size_bytes": 536870912,
+  "source_manifest_sha256": "21958b0efaea17bd667c2cd0ab182da7b0df9b41f5f4eac6656a74a72de79126",
+  "parts": [
+    {
+      "name": "oma-20261205T173720Z-624aff6e.part0001",
+      "size": 536870912,
+      "sha256": "b0c0bd5ca392a0fd32d87c4d279b6672726411d32609dafb66515d0461f41147",
+      "asset_id": 837598343
+    },
+    {
+      "name": "oma-20261205T173720Z-624aff6e.part0002",
+      "size": 536870912,
+      "sha256": "f038bfec5585de333cf3afb113ac8f4670bee586d2d0f980fd402f692d307ea5",
+      "asset_id": 837600737
+    },
+    {
+      "name": "oma-20261205T173720Z-624aff6e.part0003",
+      "size": 536870912,
+      "sha256": "bcffe2f541fe596341cc85e47715b7c15f4c45554083676f06ff456e51396039",
+      "asset_id": 837603772
+    },
+    {
+      "name": "oma-20261205T173720Z-624aff6e.part0004",
+      "size": 536870912,
+      "sha256": "86a0a271e67bd376f145010d830b77e25903d4e5b60477de995f781a2703569f",
+      "asset_id": 837606622
+    },
+    {
+      "name": "oma-20261205T173720Z-624aff6e.part0005",
+      "size": 536870912,
+      "sha256": "47774e90140a6b8b4d6b38c0d91b2815d9363247bb6a3cd6913aa51224ea5c18",
+      "asset_id": 837609736
+    },
+    {
+      "name": "oma-20261205T173720Z-624aff6e.part0006",
+      "size": 536870912,
+      "sha256": "ee04974f33d73d2c5abaf7d2042717b9098251bfb9874cea84e759713c6e8959",
+      "asset_id": 837612621
+    },
+    {
+      "name": "oma-20261205T173720Z-624aff6e.part0007",
+      "size": 536870912,
+      "sha256": "8f54b135e4b55cdf49f1e05de06f793b12b410273e8507c639c496a0f521dee5",
+      "asset_id": 837615647
+    },
+    {
+      "name": "oma-20261205T173720Z-624aff6e.part0008",
+      "size": 536870912,
+      "sha256": "dadbb64df27916338db11a16d62f32e6dbd26be95f1e7d76c027160d78833e4e",
+      "asset_id": 837619031
+    },
+    {
+      "name": "oma-20261205T173720Z-624aff6e.part0009",
+      "size": 536870912,
+      "sha256": "437ed4a7c283f72aebec14f129c02ae623e33bf205e0992afd49949a67b8f3ad",
+      "asset_id": 837622401
+    },
+    {
+      "name": "oma-20261205T173720Z-624aff6e.part0010",
+      "size": 536870912,
+      "sha256": "057729e7eb8afecdcd2eff2e83fbabcd05a75d4045f05ac6ea1d67fc3540877b",
+      "asset_id": 837625494
+    },
+    {
+      "name": "oma-20261205T173720Z-624aff6e.part0011",
+      "size": 536870912,
+      "sha256": "c36d4c490aede8e7e99da7f34cc5acb5888207995e06c5c0cfdef344ce2f44e2",
+      "asset_id": 837628652
+    },
+    {
+      "name": "oma-20261205T173720Z-624aff6e.part0012",
+      "size": 536870912,
+      "sha256": "e57a626ced1efecaf136b1c9889d0439ab5d63f01e97d3a224817ab75e6f93a4",
+      "asset_id": 837631590
+    },
+    {
+      "name": "oma-20261205T173720Z-624aff6e.part0013",
+      "size": 536870912,
+      "sha256": "20993ca29bda4876166d588d2e927dce7a2cd981b172d1f97de80ac82ab69a1b",
+      "asset_id": 837634742
+    },
+    {
+      "name": "oma-20261205T173720Z-624aff6e.part0014",
+      "size": 536870912,
+      "sha256": "f19ec1c5361c47ad3f368059752fadd055da6cbded23297a6f73d887425934fa",
+      "asset_id": 837637754
+    },
+    {
+      "name": "oma-20261205T173720Z-624aff6e.part0015",
+      "size": 536870912,
+      "sha256": "757f830d2f67574b070142aa17579c5132e8377d90ba599c7f0531aa719f4ba3",
+      "asset_id": 837640723
+    },
+    {
+      "name": "oma-20261205T173720Z-624aff6e.part0016",
+      "size": 536870912,
+      "sha256": "7b59a90017242ff7639ddd43c582abbe98a534a1e548c0c414ff1f664d3483b7",
+      "asset_id": 837643822
+    },
+    {
+      "name": "oma-20261205T173720Z-624aff6e.part0017",
+      "size": 381182757,
+      "sha256": "d194909314654947f7bb2c4fba76155a1c1bc96341502d44cf69dbb0a7264b1c",
+      "asset_id": 837646221
+    }
+  ],
+  "complete": true,
+  "ciphertext_bytes": 8971117349,
+  "ciphertext_sha256": "643c6fbf9416fd5699ab5b02d5d47b563ae5bfb9d970bf4c46da0ec9a65aa1b3",
+  "state": "archive_complete",
+  "updated_at_utc": "2026-12-05T17:53:24.237793+00:00",
+  "completed_at_utc": "2026-12-05T17:53:26.426929+00:00",
+  "pipeline_exit_codes": {
+    "tar": 0,
+    "gzip": 0,
+    "gpg": 0
+  }
+}

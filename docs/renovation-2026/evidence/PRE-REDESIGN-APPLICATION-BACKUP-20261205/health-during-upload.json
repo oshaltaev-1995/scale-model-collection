@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "unchanged_running_services": 4,
+  "same_images": true,
+  "same_start_times_no_restarts": true,
+  "reported_health_ok": true
+}

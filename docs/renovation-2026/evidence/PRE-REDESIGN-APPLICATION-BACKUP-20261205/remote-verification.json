@@ -1,0 +1,15 @@
+{
+  "schema": "OMA_REMOTE_VERIFY_V1",
+  "status": "PASS",
+  "at_utc": "2026-12-05T17:59:54.556492+00:00",
+  "archive_id": "oma-20261205T173720Z-624aff6e",
+  "release_id": 470512068,
+  "parts_verified": 17,
+  "files_verified": 19885,
+  "logical_bytes_verified": 9673512069,
+  "ciphertext_sha256": "643c6fbf9416fd5699ab5b02d5d47b563ae5bfb9d970bf4c46da0ec9a65aa1b3",
+  "source_manifest_sha256": "21958b0efaea17bd667c2cd0ab182da7b0df9b41f5f4eac6656a74a72de79126",
+  "gpg_exit_code": 0,
+  "gpg_integrity": "GOODMDC/DECRYPTION_OKAY",
+  "method": "remote binary stdout -> GPG -> gzip -> TAR member hashes; no extraction"
+}

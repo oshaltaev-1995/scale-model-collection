@@ -1,0 +1,68 @@
+{
+  "schema": "APP_BACKUP_ACTUAL_SUPPORT_PINS_V1",
+  "files": [
+    {
+      "path": "work/pre-redesign-backup-20261205/support/capture_production.py",
+      "sha256": "78be08448458378eeb215f07b8612d7b1444a4a7ba12a4779087cca9bcd4cc6e",
+      "bytes": 7831,
+      "role": "ACTUALLY_USED_TASK_HELPER"
+    },
+    {
+      "path": "work/pre-redesign-backup-20261205/support/prepare_host.py",
+      "sha256": "274b6ee768812aba8f5ac106d215c23c6ca78c7f918a10dcaebf0950bc51c2c1",
+      "bytes": 3583,
+      "role": "ACTUALLY_USED_TASK_HELPER"
+    },
+    {
+      "path": "work/pre-redesign-backup-20261205/support/verify_database_restore.py",
+      "sha256": "3c1d630dc75c8824dad5d57b4da7898e90b0af6edfaacedcfa66b6c9b15149bf",
+      "bytes": 8658,
+      "role": "ACTUALLY_USED_TASK_HELPER"
+    },
+    {
+      "path": "work/pre-redesign-backup-20261205/support/export_journal.py",
+      "sha256": "d3cc93f391545ccf7764fdbb51b47ca847dd5e7f799af7e7abd50d9eb8843f69",
+      "bytes": 2124,
+      "role": "ACTUALLY_USED_TASK_HELPER"
+    },
+    {
+      "path": "work/pre-redesign-backup-20261205/support/install_task_cli.py",
+      "sha256": "ed346cb7f9ffec6a422daaf685ae35fd1a6fca94bc167b8f3dbafe06f0fb4853",
+      "bytes": 1177,
+      "role": "ACTUALLY_USED_TASK_HELPER"
+    },
+    {
+      "path": "work/pre-redesign-backup-20261205/support/run_transfer.py",
+      "sha256": "1ee7d63d7032e2ccba0dd41c0bdcfe5ba8b462c741fc77d5dcee6e757c484545",
+      "bytes": 2820,
+      "role": "ACTUALLY_USED_TASK_HELPER"
+    },
+    {
+      "path": "work/pre-redesign-backup-20261205/support/invoke_transfer.py",
+      "sha256": "df328f06479a396e5e5c18cccdc8df150539d9e22ac72bec43d06938eb5208f2",
+      "bytes": 1212,
+      "role": "ACTUALLY_USED_TASK_HELPER"
+    },
+    {
+      "path": "work/pre-redesign-backup-20261205/support/fetch_receipts.py",
+      "sha256": "ec1678a7217190ffde19e808e7e09dda3822ff93392549b93c8673e004d6f3b2",
+      "bytes": 3689,
+      "role": "ACTUALLY_USED_TASK_HELPER"
+    },
+    {
+      "path": "work/pre-redesign-backup-20261205/support/publish_backup.py",
+      "sha256": "b6320357e959923e9aaabd5eb7f45f235a0780b3505d13966ab52c0e00c49509",
+      "bytes": 10525,
+      "role": "ACTUALLY_USED_TASK_HELPER"
+    },
+    {
+      "path": "work/pre-redesign-backup-20261205/support/cleanup_verified_source.py",
+      "sha256": "766c948d34ed14d56ae34084ee648bda999e3a424d1dcc21c6194e0db779617a",
+      "bytes": 3620,
+      "role": "ACTUALLY_USED_TASK_HELPER"
+    }
+  ],
+  "actual_transfer": "Unmodified frozen safe_transfer.py + transfer_backup.py on server; the separately prepared remote-stream fallback was not used",
+  "frozen_transfer_sha256": "6f2057774efbba77df5b6512fbb8faa9a09516742135fdf949fa6a3c21693723",
+  "frozen_wrapper_sha256": "e569b6271a82be2d4a4270a06586ccea4b354daa57ecb88d112e98974c85032a"
+}

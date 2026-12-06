@@ -1,0 +1,1324 @@
+{
+  "schema": "STORAGE_SAFE_REPRODUCIBLE_CACHE_CLEANUP_V1",
+  "at_utc": "2026-12-06T18:51:02.787965+00:00",
+  "scope": "/Users/olegshaltaev/Code/scale-model-collection",
+  "before": {
+    "filesystem_available_bytes": 3863212032,
+    "eligible_cache_allocated_bytes": 148885504
+  },
+  "after": {
+    "filesystem_available_bytes": 4048654336,
+    "deleted_cache_remaining_allocated_bytes": 0
+  },
+  "deleted_allocated_bytes": 148885504,
+  "filesystem_available_delta_bytes": 185442304,
+  "deleted_path_count": 136,
+  "deleted_paths": [
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/Homebrew",
+      "before_allocated_bytes": 40779776,
+      "after_allocated_bytes": 0,
+      "criteria": "Homebrew bootsnap compiled Ruby cache and public package API response cache; no installation files",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/RKN-OPEN-SIGNUP-PASS1-20261117/baseline/frontend/.angular/cache",
+      "before_allocated_bytes": 4075520,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS1-20261115/baseline/frontend/.angular/cache",
+      "before_allocated_bytes": 4055040,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-PASS1-20261111/baseline/frontend/.angular/cache",
+      "before_allocated_bytes": 3973120,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/com.apple.python",
+      "before_allocated_bytes": 3399680,
+      "after_allocated_bytes": 0,
+      "criteria": "Python cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/pip-audit",
+      "before_allocated_bytes": 1363968,
+      "after_allocated_bytes": 0,
+      "criteria": "pip audit response cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/com.apple.dt.Xcode",
+      "before_allocated_bytes": 929792,
+      "after_allocated_bytes": 0,
+      "criteria": "IDE cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/org.swift.swiftpm",
+      "before_allocated_bytes": 753664,
+      "after_allocated_bytes": 0,
+      "criteria": "package manager cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/com.apple.dt.xcodebuild",
+      "before_allocated_bytes": 716800,
+      "after_allocated_bytes": 0,
+      "criteria": "build-tool cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/org.python.python",
+      "before_allocated_bytes": 675840,
+      "after_allocated_bytes": 0,
+      "criteria": "Python app cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/publication-operator100-draft/__pycache__",
+      "before_allocated_bytes": 348160,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/dip-vector-images-20261204/support/__pycache__",
+      "before_allocated_bytes": 344064,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/aist-pilot-20261127/__pycache__",
+      "before_allocated_bytes": 253952,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/five-new-datasets-20261128/companion-review/verification-draft/__pycache__",
+      "before_allocated_bytes": 241664,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/AUTOLEGENDS-26-50-20261112/__pycache__",
+      "before_allocated_bytes": 229376,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/NAP-ILLUSTRATIONS-151-300-20261118/correction-operator-v2-draft/__pycache__",
+      "before_allocated_bytes": 204800,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/icv-ist-images-20261202/verification-draft/__pycache__",
+      "before_allocated_bytes": 200704,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/PROD-UAT-CLOSEOUT-20261110/__pycache__",
+      "before_allocated_bytes": 184320,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/icv-ist-images-20261202/support/__pycache__",
+      "before_allocated_bytes": 180224,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/NAP-OWNER-REFERENCES-CLOSEOUT-20261122/validation-tools/__pycache__",
+      "before_allocated_bytes": 172032,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/MILA-UX-16-11-PASS2/catalogue-titles/__pycache__",
+      "before_allocated_bytes": 155648,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/nashi-gruzoviki-pilot-20261128/__pycache__",
+      "before_allocated_bytes": 155648,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/vector-models-pilot-20261128/__pycache__",
+      "before_allocated_bytes": 143360,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/companion-closure-alf-lomo-images-20261202/evidence-draft/__pycache__",
+      "before_allocated_bytes": 143360,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/closure-draft/__pycache__",
+      "before_allocated_bytes": 139264,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/minigrad-pilot-20261127/__pycache__",
+      "before_allocated_bytes": 135168,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/ultra-models-pilot-20261128/__pycache__",
+      "before_allocated_bytes": 135168,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/modelpro-pilot-20261127/__pycache__",
+      "before_allocated_bytes": 135168,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/R7B-20261101-01/contracts/__pycache__",
+      "before_allocated_bytes": 131072,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/sova-pilot-20261127/__pycache__",
+      "before_allocated_bytes": 131072,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/next-two-images-20261129/__pycache__",
+      "before_allocated_bytes": 131072,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/progress-pilot-20261128/__pycache__",
+      "before_allocated_bytes": 126976,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/elecon-arek-pilot-20261127/__pycache__",
+      "before_allocated_bytes": 114688,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/R7C-20261102-01/repository-snapshot/backend/tests/integration/__pycache__",
+      "before_allocated_bytes": 110592,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/backend/src/scale_model_collection/__pycache__",
+      "before_allocated_bytes": 110592,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/nashi-gruzoviki-images-20261201/support-draft/__pycache__",
+      "before_allocated_bytes": 110592,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/R4D-20261031-01/source/__pycache__",
+      "before_allocated_bytes": 106496,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/AUTOLEGENDS-SOC-51-100-20261116/__pycache__",
+      "before_allocated_bytes": 102400,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/ssm-pilot-20261127/__pycache__",
+      "before_allocated_bytes": 102400,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/kimmeriya-pilot-20261127/__pycache__",
+      "before_allocated_bytes": 98304,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/soviet-remakes-images-20261128/verification-draft/__pycache__",
+      "before_allocated_bytes": 98304,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/modimio-pilot-20261127/__pycache__",
+      "before_allocated_bytes": 94208,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/RKN-PASS2-20261117/catalogue-editorial/__pycache__",
+      "before_allocated_bytes": 90112,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/AUTOLEGENDS-SOC-01-50-20261116/__pycache__",
+      "before_allocated_bytes": 86016,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/AUTOLEGENDS-SOC-PRIOR-CORRECTIONS-20261116/__pycache__",
+      "before_allocated_bytes": 86016,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/PROD-IMAGE-AUDIT-CLOSEOUT-20261111/__pycache__",
+      "before_allocated_bytes": 86016,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/icv-models-pilot-20261128/__pycache__",
+      "before_allocated_bytes": 86016,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/dosug-images-20261201/__pycache__",
+      "before_allocated_bytes": 86016,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/eight-fixes-miniclassic-20261130/__pycache__",
+      "before_allocated_bytes": 81920,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/__pycache__",
+      "before_allocated_bytes": 77824,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/pre-redesign-backup-20261205/support/__pycache__",
+      "before_allocated_bytes": 77824,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/lomo-avm-pilot-20261127/__pycache__",
+      "before_allocated_bytes": 77824,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/special/__pycache__",
+      "before_allocated_bytes": 69632,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/companion-closure-alf-lomo-images-20261202/support/__pycache__",
+      "before_allocated_bytes": 69632,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/companion-closure-alf-lomo-images-20261202/verification-draft/__pycache__",
+      "before_allocated_bytes": 69632,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/ko502-companion-images-20261202/support/__pycache__",
+      "before_allocated_bytes": 69632,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/ko502-companion-images-20261202/support-draft/__pycache__",
+      "before_allocated_bytes": 69632,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/PROD-UAT-CLOSEOUT-20261110/production-drafts/__pycache__",
+      "before_allocated_bytes": 65536,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/AUTOLEGENDS-01-25-20261111/__pycache__",
+      "before_allocated_bytes": 65536,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/nashi-gruzoviki-images-20261201/__pycache__",
+      "before_allocated_bytes": 65536,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/ko502-companion-images-20261202/evidence-draft/__pycache__",
+      "before_allocated_bytes": 61440,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/infra/backup/__pycache__",
+      "before_allocated_bytes": 57344,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/ultra-models-images-20261128/__pycache__",
+      "before_allocated_bytes": 57344,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-PASS3-20261111/ops/__pycache__",
+      "before_allocated_bytes": 53248,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/NAP-ILLUSTRATIONS-151-300-20261118/__pycache__",
+      "before_allocated_bytes": 53248,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/alf-pilot-20261127/__pycache__",
+      "before_allocated_bytes": 53248,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/aist-images-20261203/support/__pycache__",
+      "before_allocated_bytes": 53248,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/soviet-remakes-images-20261128/generation-c/review/__pycache__",
+      "before_allocated_bytes": 49152,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/CATALOGUE-LIVE-FOLLOWUP-20261116/__pycache__",
+      "before_allocated_bytes": 45056,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/CATALOGUE-LIVE-FOLLOWUP-20261116/evidence/edge-release/__pycache__",
+      "before_allocated_bytes": 45056,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/NAP-VISUAL16-RETRY2-20261120/evidence-draft/__pycache__",
+      "before_allocated_bytes": 45056,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/dip-models-pilot-20261127/__pycache__",
+      "before_allocated_bytes": 45056,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/NAP-IDENTITY-AUDIT-20261117/__pycache__",
+      "before_allocated_bytes": 36864,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/MILA-UX-16-11-PASS1/names/__pycache__",
+      "before_allocated_bytes": 36864,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/evidence-draft/__pycache__",
+      "before_allocated_bytes": 36864,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/gazelles-saratov-20261204/__pycache__",
+      "before_allocated_bytes": 36864,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/R6E3-20261101-01/harness/__pycache__",
+      "before_allocated_bytes": 32768,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/NAP-ILLUSTRATIONS-101-150-20261118/evidence-preparation/__pycache__",
+      "before_allocated_bytes": 32768,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/MILA-UX-16-11-PASS1/evidence/__pycache__",
+      "before_allocated_bytes": 32768,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/anonymous-delivery/__pycache__",
+      "before_allocated_bytes": 32768,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/modelpro-batch01-images-20261204/__pycache__",
+      "before_allocated_bytes": 32768,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/final-storage-draft-v2/__pycache__",
+      "before_allocated_bytes": 28672,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/PROD-UAT-CLOSEOUT-20261110/release/__pycache__",
+      "before_allocated_bytes": 28672,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/R6E2-20261101-01/harness/__pycache__",
+      "before_allocated_bytes": 28672,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/AUTOLEGENDS-NEW-ERA-1-39-20261117/1-13/__pycache__",
+      "before_allocated_bytes": 28672,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/russkaya-miniatyura-pilot-20261127/__pycache__",
+      "before_allocated_bytes": 28672,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/MILA-UX-16-11-PASS2/catalogue-titles/live-cua/__pycache__",
+      "before_allocated_bytes": 24576,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/NAP-EXPANSION-PAIRS-NEXT50-20261118/production/__pycache__",
+      "before_allocated_bytes": 24576,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap-remainder47/__pycache__",
+      "before_allocated_bytes": 24576,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/NAP-FIRST50-AUDIT-20261117/__pycache__",
+      "before_allocated_bytes": 24576,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/AUTOLEGENDS-01-25-CONT-20261112/__pycache__",
+      "before_allocated_bytes": 24576,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/side-audit-AL13-20261119/__pycache__",
+      "before_allocated_bytes": 24576,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/AUTOLEGENDS-BEST-20261117/__pycache__",
+      "before_allocated_bytes": 24576,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/five-new-datasets-20261128/companion-review/__pycache__",
+      "before_allocated_bytes": 24576,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-PASS2-20261111/__pycache__",
+      "before_allocated_bytes": 20480,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap-remainder47/root-helper-drafts/__pycache__",
+      "before_allocated_bytes": 20480,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/autolegends/__pycache__",
+      "before_allocated_bytes": 20480,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/closure100-draft/__pycache__",
+      "before_allocated_bytes": 20480,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/dip-vector-images-20261204/qa-b/__pycache__",
+      "before_allocated_bytes": 20480,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/MILA-UX-16-11-PASS2/__pycache__",
+      "before_allocated_bytes": 16384,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/NAP-ILLUSTRATIONS-151-300-20261118/wave3/__pycache__",
+      "before_allocated_bytes": 16384,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/NAP-EXPANSION-PAIRS-NEXT50-20261118/final-audit/__pycache__",
+      "before_allocated_bytes": 16384,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/CATALOGUE-TITLE-CLOSEOUT-20261117/__pycache__",
+      "before_allocated_bytes": 16384,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/NAP-VISUAL16-RETRY2-20261120/thumbnail-witness-draft/__pycache__",
+      "before_allocated_bytes": 16384,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/AUTO-NA-SLUZHBE-1-80-20261117/sources/__pycache__",
+      "before_allocated_bytes": 16384,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/thumbnail-witness-draft/__pycache__",
+      "before_allocated_bytes": 16384,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/MILA-UX-CLOSEOUT-20261115/__pycache__",
+      "before_allocated_bytes": 16384,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/icv240d-modimio-images-20261203/modimio/qa-b/__pycache__",
+      "before_allocated_bytes": 16384,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/RKN-OPEN-SHOWCASE-PASS2-20261117/__pycache__",
+      "before_allocated_bytes": 12288,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS1-20261115/__pycache__",
+      "before_allocated_bytes": 12288,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/AUTOLEGENDS-51-100-20261115/__pycache__",
+      "before_allocated_bytes": 12288,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/AUTOLEGENDS-TRUCKS-1-56-20261116/__pycache__",
+      "before_allocated_bytes": 12288,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/nap-passenger484-500-root/child-prep15/__pycache__",
+      "before_allocated_bytes": 12288,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/AL-CLOSEOUT-NAP-REMAINDER-20261119/al-authority/__pycache__",
+      "before_allocated_bytes": 12288,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/NAP-VISUAL16-RETRY2-20261120/__pycache__",
+      "before_allocated_bytes": 12288,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/AUTO-NA-SLUZHBE-1-80-20261117/__pycache__",
+      "before_allocated_bytes": 12288,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/AUTOLEGENDS-SOC-101-133-20261116/sources/illustrations-259-267/__pycache__",
+      "before_allocated_bytes": 12288,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/RKN-OPEN-SIGNUP-PASS1-20261117/catalogue-data/__pycache__",
+      "before_allocated_bytes": 12288,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/NAP-ILLUSTRATIONS-301-400-20261119/final-preservation100-draft/__pycache__",
+      "before_allocated_bytes": 12288,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/AUTOLEGENDS-NEW-ERA-1-39-20261117/__pycache__",
+      "before_allocated_bytes": 12288,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/minigrad-images-20261129/__pycache__",
+      "before_allocated_bytes": 12288,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/minigrad-corrections-20261130/__pycache__",
+      "before_allocated_bytes": 12288,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/dip-vector-images-20261204/qa-a/__pycache__",
+      "before_allocated_bytes": 12288,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/R7C-20261102-01/repository-snapshot/backend/tests/unit/__pycache__",
+      "before_allocated_bytes": 8192,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/NAP-FINAL-CLOSEOUT-20261120/__pycache__",
+      "before_allocated_bytes": 8192,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/gazelles-saratov-20261204/research-c/__pycache__",
+      "before_allocated_bytes": 8192,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/modelpro-batch01-images-20261204/gen-c/__pycache__",
+      "before_allocated_bytes": 8192,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/icv-ist-images-20261202/icv/qa/__pycache__",
+      "before_allocated_bytes": 8192,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/eight-fixes-miniclassic-20261130/correction-independent-qa/Mini-nonbus-r1/__pycache__",
+      "before_allocated_bytes": 8192,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/PROD-UAT-CLOSEOUT-20261110/ci/__pycache__",
+      "before_allocated_bytes": 4096,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/MILA-UX-CLOSEOUT-20261115/production/__pycache__",
+      "before_allocated_bytes": 4096,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "<repo>/work/eight-fixes-miniclassic-20261130/Mini-first-five-camera-r2-proposals/producer-reviews/__pycache__",
+      "before_allocated_bytes": 4096,
+      "after_allocated_bytes": 0,
+      "criteria": "reproducible project Python/test/build cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/pip",
+      "before_allocated_bytes": 4096,
+      "after_allocated_bytes": 0,
+      "criteria": "Python package download cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/pnpm",
+      "before_allocated_bytes": 4096,
+      "after_allocated_bytes": 0,
+      "criteria": "pnpm cache; inspect before deletion",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "/Users/olegshaltaev/.cache/fontconfig",
+      "before_allocated_bytes": 79740928,
+      "after_allocated_bytes": 0,
+      "criteria": "Rebuildable fontconfig compiled font metadata cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    },
+    {
+      "path": "/Users/olegshaltaev/.cache/gh",
+      "before_allocated_bytes": 196608,
+      "after_allocated_bytes": 0,
+      "criteria": "GitHub CLI cached API response bodies; credentials live in config, not this cache",
+      "no_open_paths_at_check": true,
+      "all_files_older_than24h": true
+    }
+  ],
+  "skipped_paths": [
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/sqlalchemy/orm/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/sqlalchemy/sql/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/sqlalchemy/engine/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/pydantic/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/sqlalchemy/dialects/postgresql/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/pydantic/_internal/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/fastapi/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/mako/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/PIL/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/anyio/_core/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/sqlalchemy/util/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/starlette/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/sqlalchemy/ext/asyncio/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/alembic/operations/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/alembic/ddl/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/pydantic_core/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/alembic/script/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/alembic/runtime/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/sqlalchemy/pool/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/sqlalchemy/event/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/alembic/autogenerate/compare/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/alembic/autogenerate/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/anyio/abc/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/fastapi/openapi/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/alembic/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/alembic/util/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/sqlalchemy/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/fastapi/security/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/idna/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/fastapi/dependencies/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/anyio/streams/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/email_validator/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/anyio/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/starlette/middleware/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/fastapi/_compat/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/typing_inspection/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/sqlalchemy/connectors/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/markupsafe/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/sqlalchemy/ext/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/pydantic/plugin/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/annotated_types/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/mako/ext/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/sqlalchemy/dialects/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/sqlalchemy/future/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/annotated_doc/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/fastapi/middleware/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/sqlalchemy/cyextension/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/artifacts/renovation-2026/UX-DEMO-PASS3-20261115/preflight-venv/lib/python3.14/site-packages/greenlet/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "<repo>/work/elecon-arek-pilot-20261127/modelecon-harvest/__pycache__",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    },
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/swift-frontend",
+      "reason": "ineligible: virtual environment, recent/open cache, empty or inspection error"
+    }
+  ],
+  "errors": [],
+  "no_user_data_deleted": true,
+  "user_data_preservation": [
+    "Active W masters/references/ZIP/QA/receipt files untouched by deletion. Only requested inventory/report JSON added within W.",
+    "All node_modules packages and every venv retained.",
+    "All generated_images, codex sessions, active codex-runtimes retained.",
+    "Docker daemon/raw disk/volumes/databases and all application/user document stores untouched.",
+    "No browser cache or broad Library/Caches purge."
+  ],
+  "method": "Measured du allocated bytes before deletion; exact reproducible cache allowlist; excluded symlinks, active open paths via lsof, every environment and files newer than24h. Post-delete absence checked. File-system free-space delta is observational and may include concurrent active generation.",
+  "production_mutations": 0,
+  "permission_escalations": 0
+}

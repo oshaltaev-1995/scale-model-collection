@@ -1,0 +1,1721 @@
+{
+  "schema": "STORAGE_EXTRA_EXACT_CACHE_CLEANUP_V1",
+  "status": "COMPLETE",
+  "at_utc": "2026-12-06T18:57:44.357341+00:00",
+  "before": {
+    "filesystem_available_bytes": 2886713344,
+    "eligible_cache_allocated_bytes": 1648304128,
+    "eligible_project_derivative_allocated_bytes": 149254144
+  },
+  "deleted_paths": [
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/Adobe/CCX Welcome/learn/assets",
+      "before_allocated_bytes": 241295360,
+      "file_count": 984,
+      "newest_file_utc": "2026-12-05T18:04:31.271212+00:00",
+      "why_safe_to_regenerate": "Adobe generic Welcome learn/tutorial media cache, re-downloadable; not user documents",
+      "lsof_no_open_paths": true,
+      "lsof_return_code": 1,
+      "checked_at_utc": "2026-12-06T18:55:09.180734+00:00",
+      "after_allocated_bytes": 0,
+      "removed_at_utc": "2026-12-06T18:55:09.280447+00:00"
+    },
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/Adobe/CCX Welcome/discover_panel/assets",
+      "before_allocated_bytes": 141950976,
+      "file_count": 495,
+      "newest_file_utc": "2026-12-05T18:04:21.739197+00:00",
+      "why_safe_to_regenerate": "Adobe generic Discover panel downloaded media cache",
+      "lsof_no_open_paths": true,
+      "lsof_return_code": 1,
+      "checked_at_utc": "2026-12-06T18:55:09.366545+00:00",
+      "after_allocated_bytes": 0,
+      "removed_at_utc": "2026-12-06T18:55:09.414512+00:00"
+    },
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/Adobe/CCX Welcome/stock/assets",
+      "before_allocated_bytes": 80691200,
+      "file_count": 370,
+      "newest_file_utc": "2026-11-26T17:44:38.024783+00:00",
+      "why_safe_to_regenerate": "Adobe Welcome Stock recommendation/thumbnail cache, not user project media",
+      "lsof_no_open_paths": true,
+      "lsof_return_code": 1,
+      "checked_at_utc": "2026-12-06T18:55:09.501274+00:00",
+      "after_allocated_bytes": 0,
+      "removed_at_utc": "2026-12-06T18:55:09.544831+00:00"
+    },
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/Mozilla/updates/Applications/Firefox",
+      "before_allocated_bytes": 574205952,
+      "file_count": 118,
+      "newest_file_utc": "2026-12-03T18:44:52.996374+00:00",
+      "why_safe_to_regenerate": "Inactive downloaded/staged Firefox updater cache, separate from installed /Applications/Firefox.app and all browser profiles",
+      "lsof_no_open_paths": true,
+      "lsof_return_code": 1,
+      "checked_at_utc": "2026-12-06T18:55:09.637345+00:00",
+      "after_allocated_bytes": 0,
+      "removed_at_utc": "2026-12-06T18:55:09.917195+00:00"
+    },
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/Firefox/Profiles/q5va3es4.default-release/cache2",
+      "before_allocated_bytes": 182128640,
+      "file_count": 2529,
+      "newest_file_utc": "2026-12-06T18:27:17.684522+00:00",
+      "why_safe_to_regenerate": "Firefox HTTP response disk cache only; no Firefox process or open file; cookies/history/profile untouched",
+      "lsof_no_open_paths": true,
+      "lsof_return_code": 1,
+      "checked_at_utc": "2026-12-06T18:55:10.099022+00:00",
+      "after_allocated_bytes": 0,
+      "removed_at_utc": "2026-12-06T18:55:10.974659+00:00"
+    },
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/Firefox/Profiles/q5va3es4.default-release/startupCache",
+      "before_allocated_bytes": 20713472,
+      "file_count": 5,
+      "newest_file_utc": "2026-12-03T18:01:11.047405+00:00",
+      "why_safe_to_regenerate": "Firefox compiled startup cache, regenerated automatically",
+      "lsof_no_open_paths": true,
+      "lsof_return_code": 1,
+      "checked_at_utc": "2026-12-06T18:55:11.047986+00:00",
+      "after_allocated_bytes": 0,
+      "removed_at_utc": "2026-12-06T18:55:11.062980+00:00"
+    },
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/com.operasoftware.OperaGX/Default/Cache",
+      "before_allocated_bytes": 391614464,
+      "file_count": 2932,
+      "newest_file_utc": "2026-12-06T14:52:27.925739+00:00",
+      "why_safe_to_regenerate": "Inactive Opera GX HTTP response disk cache only",
+      "lsof_no_open_paths": true,
+      "lsof_return_code": 1,
+      "checked_at_utc": "2026-12-06T18:55:11.229355+00:00",
+      "after_allocated_bytes": 0,
+      "removed_at_utc": "2026-12-06T18:55:11.842752+00:00"
+    },
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/com.operasoftware.OperaGX/Default/Code Cache",
+      "before_allocated_bytes": 15593472,
+      "file_count": 416,
+      "newest_file_utc": "2026-12-06T14:50:24.603170+00:00",
+      "why_safe_to_regenerate": "Inactive Opera GX compiled JavaScript/WebAssembly cache",
+      "lsof_no_open_paths": true,
+      "lsof_return_code": 1,
+      "checked_at_utc": "2026-12-06T18:55:11.917283+00:00",
+      "after_allocated_bytes": 0,
+      "removed_at_utc": "2026-12-06T18:55:11.947567+00:00"
+    },
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/com.operasoftware.OperaGX/Default/System Cache",
+      "before_allocated_bytes": 110592,
+      "file_count": 11,
+      "newest_file_utc": "2026-12-06T14:52:13.995216+00:00",
+      "why_safe_to_regenerate": "Inactive Opera GX HTTP system disk cache",
+      "lsof_no_open_paths": true,
+      "lsof_return_code": 1,
+      "checked_at_utc": "2026-12-06T18:55:12.012997+00:00",
+      "after_allocated_bytes": 0,
+      "removed_at_utc": "2026-12-06T18:55:12.014577+00:00"
+    },
+    {
+      "path": "<repo>/work/wave-k/contact-sheet.png",
+      "before_allocated_bytes": 7942144,
+      "sha256": "d306f77bfbba2e0de1a5ce0d4da78aac920d73c948ffec69854944b5ef062adc",
+      "dimensions": [
+        1000,
+        1835
+      ],
+      "mtime_utc": "2026-09-27T15:37:36.999574+00:00",
+      "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+      "lsof_no_open_paths": true,
+      "after_allocated_bytes": 0
+    },
+    {
+      "path": "<repo>/work/wave-l/contact-sheet.png",
+      "before_allocated_bytes": 3182592,
+      "sha256": "26e33c55d3ef1267ad5403b4718e82d5d8807d5fb573be99097d5398ff17b1bc",
+      "dimensions": [
+        1000,
+        734
+      ],
+      "mtime_utc": "2026-09-27T16:51:38.565305+00:00",
+      "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+      "lsof_no_open_paths": true,
+      "after_allocated_bytes": 0
+    },
+    {
+      "path": "<repo>/work/recovery-r2/recovery-r2-approved-contact-sheet.png",
+      "before_allocated_bytes": 9818112,
+      "sha256": "6cda200a13821178396712b93bea726f301100c5cbb1c6efa59985cff962f454",
+      "dimensions": [
+        1896,
+        1296
+      ],
+      "mtime_utc": "2026-09-28T14:22:09.612961+00:00",
+      "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+      "lsof_no_open_paths": true,
+      "after_allocated_bytes": 0
+    },
+    {
+      "path": "<repo>/work/wave-m/wave-m-contact-sheet.png",
+      "before_allocated_bytes": 7548928,
+      "sha256": "31d96c2cd68cb56c4797d703e59f5fd5fa9283663f02892d634250c4e30a973f",
+      "dimensions": [
+        1668,
+        1149
+      ],
+      "mtime_utc": "2026-09-27T17:31:08.399427+00:00",
+      "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+      "lsof_no_open_paths": true,
+      "after_allocated_bytes": 0
+    },
+    {
+      "path": "<repo>/work/deep-r3/deep-r3-approved-contact-sheet.png",
+      "before_allocated_bytes": 6066176,
+      "sha256": "3cdda5f983021c69944a3dde963a0d1b3f68feadccc89479f02820dd15d6db2c",
+      "dimensions": [
+        1824,
+        948
+      ],
+      "mtime_utc": "2026-09-28T15:57:00.243046+00:00",
+      "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+      "lsof_no_open_paths": true,
+      "after_allocated_bytes": 0
+    },
+    {
+      "path": "<repo>/work/deep-r2/deep-r2-approved-contact-sheet.png",
+      "before_allocated_bytes": 20013056,
+      "sha256": "e0259d0491c56553fce9358b3c32e643287996953ce13a5f8a99a5f9a0f29159",
+      "dimensions": [
+        2220,
+        2220
+      ],
+      "mtime_utc": "2026-09-28T14:49:06.756062+00:00",
+      "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+      "lsof_no_open_paths": true,
+      "after_allocated_bytes": 0
+    },
+    {
+      "path": "<repo>/work/end-of-day-r1/end-of-day-contact-sheet.png",
+      "before_allocated_bytes": 6557696,
+      "sha256": "cd5a237ec5e4436248eefdaa34d3eb257898912dfba52ad2bf757ce9eff4b45d",
+      "dimensions": [
+        1084,
+        1584
+      ],
+      "mtime_utc": "2026-09-28T19:29:45.146870+00:00",
+      "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+      "lsof_no_open_paths": true,
+      "after_allocated_bytes": 0
+    },
+    {
+      "path": "<repo>/work/wave-u/wave-u-contact-sheet.png",
+      "before_allocated_bytes": 13635584,
+      "sha256": "6b9dad4afef9048c5632d08c2d193d03ef93c507a1267b4010ef0f18369f798f",
+      "dimensions": [
+        2480,
+        1260
+      ],
+      "mtime_utc": "2026-09-29T18:25:04.324986+00:00",
+      "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+      "lsof_no_open_paths": true,
+      "after_allocated_bytes": 0
+    },
+    {
+      "path": "<repo>/work/wave-j/contact-sheet.png",
+      "before_allocated_bytes": 7294976,
+      "sha256": "3eb9a4c155aa9e7ffcf1a0f9870f0c44384b44b654c64001492fe1e12fdf0f87",
+      "dimensions": [
+        1000,
+        1700
+      ],
+      "mtime_utc": "2026-09-27T15:27:43.303878+00:00",
+      "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+      "lsof_no_open_paths": true,
+      "after_allocated_bytes": 0
+    },
+    {
+      "path": "<repo>/work/wave-j/retry-contact-sheet.png",
+      "before_allocated_bytes": 2949120,
+      "sha256": "a164a03943af82f424e3b960d054116fe978407046bc3663d398eba8550ecdad",
+      "dimensions": [
+        724,
+        982
+      ],
+      "mtime_utc": "2026-09-27T15:03:54.931115+00:00",
+      "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+      "lsof_no_open_paths": true,
+      "after_allocated_bytes": 0
+    },
+    {
+      "path": "<repo>/work/deep-r4/deep-r4-approved-contact-sheet.png",
+      "before_allocated_bytes": 19550208,
+      "sha256": "4fef62e6b1e05a7bfc58e9dfb4d61c05441ae93c53c824d06008df47bb7ef05f",
+      "dimensions": [
+        1896,
+        2592
+      ],
+      "mtime_utc": "2026-09-28T17:46:52.649875+00:00",
+      "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+      "lsof_no_open_paths": true,
+      "after_allocated_bytes": 0
+    },
+    {
+      "path": "<repo>/work/deep-r4/deep-r4-first-pass-contact-sheet.png",
+      "before_allocated_bytes": 7127040,
+      "sha256": "7978db0b07cbd04fcf51b8b2ae4f24513924df5844e164d260751656d51fae33",
+      "dimensions": [
+        1008,
+        1720
+      ],
+      "mtime_utc": "2026-09-28T17:31:29.431020+00:00",
+      "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+      "lsof_no_open_paths": true,
+      "after_allocated_bytes": 0
+    },
+    {
+      "path": "<repo>/work/dual-track-r2/dual-track-r2-contact-sheet.png",
+      "before_allocated_bytes": 8110080,
+      "sha256": "e98bd6f1c229b0a7774201afd426fffeb9227c5c95bbdb24515b64dee23446b8",
+      "dimensions": [
+        1084,
+        1980
+      ],
+      "mtime_utc": "2026-09-28T19:00:48.327435+00:00",
+      "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+      "lsof_no_open_paths": true,
+      "after_allocated_bytes": 0
+    },
+    {
+      "path": "<repo>/work/wave-i/contact-sheet.png",
+      "before_allocated_bytes": 11304960,
+      "sha256": "938fb7cedc2725ad1ec5fb75e095e0b55a542574e16bf9b0068c4b4902967579",
+      "dimensions": [
+        1880,
+        1545
+      ],
+      "mtime_utc": "2026-09-27T13:46:13.401845+00:00",
+      "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+      "lsof_no_open_paths": true,
+      "after_allocated_bytes": 0
+    },
+    {
+      "path": "<repo>/work/wave-i/contact-sheet-final.png",
+      "before_allocated_bytes": 11153408,
+      "sha256": "f9ab14048b00a8b6108d51ced460c53a4eb9eb1f6df84de87db07ff8f94bf6c3",
+      "dimensions": [
+        1880,
+        1545
+      ],
+      "mtime_utc": "2026-09-27T14:18:13.932373+00:00",
+      "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+      "lsof_no_open_paths": true,
+      "after_allocated_bytes": 0
+    },
+    {
+      "path": "<repo>/work/wave-t/wave-t-contact-sheet.png",
+      "before_allocated_bytes": 7000064,
+      "sha256": "46fdd6bc2dfab21fd74ac2f0e58f40c14daf6ccda9b16de5a18ff166a64dc327",
+      "dimensions": [
+        1616,
+        1420
+      ],
+      "mtime_utc": "2026-09-29T16:53:52.046128+00:00",
+      "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+      "lsof_no_open_paths": true,
+      "after_allocated_bytes": 0
+    }
+  ],
+  "skipped_paths": [
+    {
+      "path": "<repo>/work/source-release-reaudit-r1/contact-sheet.png",
+      "reason": "contact-sheet retained: individual source PNGs not locally established, or tracked/symlink"
+    }
+  ],
+  "protected": [
+    "All Google/Chrome profile/cache/ServiceWorker during active publication",
+    "Codex/ChatGPT sessions/runtime/auth/IndexedDB/local storage and active cache files",
+    "All generated_images, project master/candidate PNGs, references and unique input ZIPs",
+    "All venv/node_modules packages, backups, Docker.raw and every Docker image/container/volume"
+  ],
+  "docker": {
+    "initial": "stopped",
+    "started_with": "docker desktop start --detach --timeout30",
+    "system_df_before": "Images8/2.124GB; Containers13/0running/22.22MB; LocalVolumes26/5.082GB; BuildCache0B",
+    "prune_performed": false,
+    "reason": "Build cache empty; images/containers/volumes protected",
+    "system_df_verbose": "Images space usage:\n\nREPOSITORY                          TAG                  IMAGE ID       CREATED        SIZE      SHARED SIZE   UNIQUE SIZE   CONTAINERS\nhusky-p13g-backend                  candidate            bb49cc697958   2 weeks ago    478MB     0B            477.6MB       1\noma-verstas-ux-demo-pass1-backend   candidate            79d33c4888ef   2 weeks ago    895MB     0B            894.9MB       4\npython                              3.13-alpine          9ef1a599f863   4 weeks ago    73.9MB    9.31MB        64.61MB       0\npostgres                            18.6-alpine          9ba53c7d41ea   4 weeks ago    425MB     9.31MB        415.5MB       3\nnginx                               1.30.6-alpine-slim   e2355aa95529   4 weeks ago    21.3MB    9.31MB        12.01MB       0\naxllent/mailpit                     v1.31.0              c96991d9bef7   3 months ago   50.3MB    0B            50.32MB       2\ndxflrs/garage                       v2.3.0               866bd13ed203   7 months ago   93.4MB    0B            93.44MB       2\nnginx                               1.29-alpine          5616878291a2   7 months ago   91.8MB    0B            91.76MB       1\n\nContainers space usage:\n\nCONTAINER ID   IMAGE                                         COMMAND                  LOCAL VOLUMES   SIZE      CREATED       STATUS                     NAMES\n6da616ed53a0   nginx:1.29-alpine                             \"/docker-entrypoint.…\"   0               61.4kB    2 weeks ago   Exited (0) 13 days ago     husky-p14d-review-web-1\nf029ab4af064   postgres:18.6-alpine                          \"docker-entrypoint.s…\"   1               16.4kB    2 weeks ago   Exited (0) 13 days ago     husky-p14d-review-db-1\n7a92c9a09a43   husky-p13g-backend:candidate                  \"/opt/venv/bin/pytho…\"   0               8.19kB    2 weeks ago   Exited (0) 13 days ago     husky-p14d-review-backend-1\n56656719d530   oma-verstas-ux-demo-pass1-backend:candidate   \"uv run python -m sc…\"   0               3.34MB    2 weeks ago   Exited (255) 2 weeks ago   oma-verstas-rkn-pass1-worker-1\n718b5a99b5e1   oma-verstas-ux-demo-pass1-backend:candidate   \"uv run uvicorn scal…\"   0               3.4MB     2 weeks ago   Exited (255) 2 weeks ago   oma-verstas-rkn-pass1-backend-1\n5f6b52ecf702   postgres:18.6-alpine                          \"docker-entrypoint.s…\"   1               20.5kB    2 weeks ago   Exited (255) 2 weeks ago   oma-verstas-rkn-pass1-postgres-1\n0e8c9ee2fd08   axllent/mailpit:v1.31.0                       \"/mailpit\"               1               8.19kB    2 weeks ago   Exited (255) 2 weeks ago   oma-verstas-rkn-pass1-mailpit-1\n8c95984772bd   dxflrs/garage:v2.3.0                          \"/garage server --si…\"   1               20.5kB    2 weeks ago   Exited (255) 2 weeks ago   oma-verstas-rkn-pass1-garage-1\na45176ad75b6   oma-verstas-ux-demo-pass1-backend:candidate   \"uv run python -m sc…\"   0               6.09MB    2 weeks ago   Exited (0) 2 weeks ago     oma-verstas-ux-pass1-worker-1\n10df95b790e2   oma-verstas-ux-demo-pass1-backend:candidate   \"uv run uvicorn scal…\"   0               9.22MB    2 weeks ago   Exited (143) 2 weeks ago   oma-verstas-ux-pass1-backend-1\n4c9817d2841d   dxflrs/garage:v2.3.0                          \"/garage server --si…\"   1               20.5kB    3 weeks ago   Exited (0) 2 weeks ago     oma-verstas-ux-pass1-garage-1\nb681f0008811   postgres:18.6-alpine                          \"docker-entrypoint.s…\"   1               16.4kB    3 weeks ago   Exited (0) 2 weeks ago     oma-verstas-ux-pass1-postgres-1\nfc632ae92c2b   axllent/mailpit:v1.31.0                       \"/mailpit\"               1               8.19kB    3 weeks ago   Exited (0) 2 weeks ago     oma-verstas-ux-pass1-mailpit-1\n\nLocal Volumes space usage:\n\nVOLUME NAME                                                        LINKS     SIZE\nadb88cae9bd743b30e69e107054ccf4e4ffdf691feaac297ce0b34711618f2c7   0         120.7MB\ncyber-durak-game_kiba-postgres-data                                0         65.34MB\nhusky-p14d-review_postgres-data                                    1         113.8MB\nhusky-tracking-platform_postgres-data                              0         220.4MB\noma-verstas-rkn-pass1_postgres-data                                1         129MB\nscale-model-collection_postgres-data                               0         183.3MB\nbike-4-you_auth_db                                                 0         16.38kB\nbike-4-you_pgdata                                                  0         88.38MB\ndf5cc5f279129fa142c82847376b98bca3145a63d5ee82ec39162ac01f861501   0         77.7MB\ne54fdde3da344e8acceb86aeb52d1af3826284d81157db76df16acdeaf2ad247   0         95.52MB\nhusky-tracking-ai_postgres_data                                    0         189.8MB\nkenneloperations_postgres_data                                     0         418.9MB\noma-verstas-ux-pass1_postgres-data                                 1         131.2MB\nprojekti3_db_data                                                  0         142.4MB\n6b5d2ed806d92b8fe2df36c68e6b4d879f634a36d58ca5848687a49cc8cdcfd9   0         120.8MB\nbd9bc48527d1e8ca2b096ae60c94399dfe58037fe48991b9d6187c8e7d6fc0d9   0         114MB\nbike-4-you_inventory_db                                            0         12.29kB\ncyber-durak-game_frontend-node-modules                             0         286.2MB\noma-verstas-rkn-pass1_garage-data                                  1         5.624MB\noma-verstas-rkn-pass1_mailpit-data                                 1         2.542MB\nscale-model-collection_garage-data                                 0         2.483GB\nscale-model-collection_mailpit-data                                0         127kB\nbike-4-you_rental_db                                               0         12.29kB\noma-verstas-ux-pass1_garage-data                                   1         17.18MB\noma-verstas-ux-pass1_mailpit-data                                  1         90.11kB\nac71e0a5e416c418ee42209a656f2594e8da1d543d8eb34108570c394da83851   0         75.73MB\n\nBuild cache usage: 0B\n\nCACHE ID   CACHE TYPE   SIZE      CREATED   LAST USED   USAGE     SHARED\n",
+    "system_df_verbose_stderr": "",
+    "system_df_verbose_exit": 0,
+    "raw_disk_observation": [
+      {
+        "path": "/Users/olegshaltaev/Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw",
+        "logical_bytes": 1099511627776,
+        "allocated_bytes_after_start": 10037686272,
+        "action": "stat only; never deleted/replaced/shrunk",
+        "allocated_bytes_after_stop": 10037686272
+      }
+    ],
+    "final": "stopped",
+    "stop_command": "docker desktop stop --timeout30",
+    "verified_after_stop": "docker ps cannot connect to stopped daemon; no running workloads were stopped (all13 containers already exited).",
+    "buildcache_prune": "Not performed because measured build cache0B."
+  },
+  "method": "du allocated bytes, exact cache allowlist, no symlinks, no overlap previous cleanup, lsof per path immediately before removal. Firefox/Opera browser processes absent; no history/cookies/auth/profile stores touched. Adobe files older24h.",
+  "errors": [],
+  "after": {
+    "filesystem_available_bytes": 4662546432,
+    "deleted_paths_remaining_allocated_bytes": 0
+  },
+  "deleted_allocated_bytes": 1797558272,
+  "filesystem_available_delta_bytes": 1775833088,
+  "codex_cache_readonly_findings": [
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/Codex/Default/Cache",
+      "allocated_KiB": 194224,
+      "lsof": "active Codex helper PID81359 journal.baj; preserved",
+      "cache_latest_dir_utc": "2026-12-06T18:53:12.626728Z"
+    },
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/Codex/Default/Code Cache",
+      "allocated_KiB": 100560,
+      "newest_file_utc": "2026-12-06T14:52:53.252202Z",
+      "file_count": 2416,
+      "lsof": "no open file in this subdirectory at checked instant; readonly pending root decision"
+    },
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/Codex/Default/Partitions/codex-browser-app",
+      "allocated_KiB": 132588,
+      "lsof": "active Codex helper PID81359 cache journal; preserved"
+    },
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/com.openai.codex/org.sparkle-project.Sparkle/Installation/QJjNMJz3T",
+      "allocated_KiB": 1611736,
+      "newest_file_utc": "2026-12-05T17:24:57.018935Z",
+      "file_count": 3257,
+      "lsof": "Updater PID55911 running from sibling Sparkle Launcher/HcWzmmsTD; entire update stage preserved"
+    },
+    {
+      "path": "/Users/olegshaltaev/Library/Caches/com.openai.codex/Cache.db",
+      "allocated_KiB": 1240,
+      "lsof": "ChatGPT PID81324 holds db/wal/shm; preserved"
+    }
+  ],
+  "project_derivative_cleanup": {
+    "criteria": "Only untracked contact-sheet PNG review grids older30days, outside active W. At least2 preserved individual PNGs in same group, JSON review metadata untouched. No master/candidate/reference PNG deleted. Exact grid layout can be reconstructed from preserved files; deleted files SHA recorded.",
+    "candidate_count": 16,
+    "before_allocated_bytes": 149254144,
+    "deleted": [
+      {
+        "path": "<repo>/work/wave-k/contact-sheet.png",
+        "before_allocated_bytes": 7942144,
+        "sha256": "d306f77bfbba2e0de1a5ce0d4da78aac920d73c948ffec69854944b5ef062adc",
+        "dimensions": [
+          1000,
+          1835
+        ],
+        "mtime_utc": "2026-09-27T15:37:36.999574+00:00",
+        "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+        "lsof_no_open_paths": true,
+        "preserved_individual_sources": [
+          {
+            "path": "<repo>/work/wave-k/candidates/kraz-252.png",
+            "sha256": "381d0ee681f660b6de866d194924cf6fc1dabcc3a5f6d23f7916983172a8d0b8"
+          },
+          {
+            "path": "<repo>/work/wave-k/candidates/kraz-258b1.png",
+            "sha256": "6685bff933c5fa23cd9fb51591a47abb0e350dc53192246e80a3b3cd0c52f87a"
+          },
+          {
+            "path": "<repo>/work/wave-k/candidates/kraz-222b.png",
+            "sha256": "4acc0d996830d9b44c9ca0faf7b33b4a75a345e2ed626d1d7371f95eb04073a1"
+          },
+          {
+            "path": "<repo>/work/wave-k/candidates/kraz-214b.png",
+            "sha256": "3c2873f3db959f7e72a7e43792b1f5486547430f45de2102cb5720b07e7c81dc"
+          },
+          {
+            "path": "<repo>/work/wave-k/candidates/kraz-6444.png",
+            "sha256": "8e857a09677e741df64fc3ab1e66a9c0551c585d8d457188bfca0cbcd627378a"
+          }
+        ],
+        "after_allocated_bytes": 0
+      },
+      {
+        "path": "<repo>/work/wave-l/contact-sheet.png",
+        "before_allocated_bytes": 3182592,
+        "sha256": "26e33c55d3ef1267ad5403b4718e82d5d8807d5fb573be99097d5398ff17b1bc",
+        "dimensions": [
+          1000,
+          734
+        ],
+        "mtime_utc": "2026-09-27T16:51:38.565305+00:00",
+        "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+        "lsof_no_open_paths": true,
+        "preserved_individual_sources": [
+          {
+            "path": "<repo>/work/wave-l/candidates/zis-101a-recovery-v2.png",
+            "sha256": "c3f6a7ff5ff861e0042947ffd48bb7a055f0a327c6e9512c264609775c706382"
+          },
+          {
+            "path": "<repo>/work/wave-l/candidates/ural-4320-recovery.png",
+            "sha256": "e996725958b22000b03bcf7007bb80672d34d6de9ee1e393e7de39e04d3bf4d4"
+          },
+          {
+            "path": "<repo>/work/wave-l/candidates/izh-2126-orbita-recovery.png",
+            "sha256": "bdbe25e6e317104b9390d8c1ebae9356a861f4f01d614fa9ef0b7d293dc9dd58"
+          },
+          {
+            "path": "<repo>/work/wave-l/candidates/avtokam-2160-recovery.png",
+            "sha256": "ff1903c6c26ab3ea3b1c0c4658b714439d0ce0bfe6b20585951257b8f7645d29"
+          },
+          {
+            "path": "<repo>/work/wave-l/candidates/ural-4320-recovery-v2.png",
+            "sha256": "b261af34e8368186343756fc5230c1eebd9d61a9315da7ba26a84b0d0c2eacd3"
+          },
+          {
+            "path": "<repo>/work/wave-l/candidates/zis-101a-recovery.png",
+            "sha256": "a18b765cf76125b28ef7d7fe447dc2b6bf094d52937df55c3c22bd57600e1425"
+          }
+        ],
+        "after_allocated_bytes": 0
+      },
+      {
+        "path": "<repo>/work/recovery-r2/recovery-r2-approved-contact-sheet.png",
+        "before_allocated_bytes": 9818112,
+        "sha256": "6cda200a13821178396712b93bea726f301100c5cbb1c6efa59985cff962f454",
+        "dimensions": [
+          1896,
+          1296
+        ],
+        "mtime_utc": "2026-09-28T14:22:09.612961+00:00",
+        "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+        "lsof_no_open_paths": true,
+        "preserved_individual_sources": [
+          {
+            "path": "<repo>/work/recovery-r2/candidates/vaz-bronto-march-1-attempt3.png",
+            "sha256": "7e01637505e99bd08035de7c0292770359fca5f57d3b1fc3d94fc2a6b3c312ff"
+          },
+          {
+            "path": "<repo>/work/recovery-r2/candidates/moskvich-412-attempt3.png",
+            "sha256": "7ab3d37403105d886854e7bdd797b3ab0ec874c2788f4d6f98e6c7090d779474"
+          },
+          {
+            "path": "<repo>/work/recovery-r2/candidates/izh-21251-attempt3.png",
+            "sha256": "6b398e2f70a66b17a207a7ebb7aac53e03dfdf5551391c9c05555aa68fe9434d"
+          },
+          {
+            "path": "<repo>/work/recovery-r2/candidates/moskvich-411-attempt4.png",
+            "sha256": "01c8603eec5bcf978a2a46bd460f3b1e0d7dd442f7442b8a8c98cbddf5c15e47"
+          }
+        ],
+        "after_allocated_bytes": 0
+      },
+      {
+        "path": "<repo>/work/wave-m/wave-m-contact-sheet.png",
+        "before_allocated_bytes": 7548928,
+        "sha256": "31d96c2cd68cb56c4797d703e59f5fd5fa9283663f02892d634250c4e30a973f",
+        "dimensions": [
+          1668,
+          1149
+        ],
+        "mtime_utc": "2026-09-27T17:31:08.399427+00:00",
+        "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+        "lsof_no_open_paths": true,
+        "preserved_individual_sources": [
+          {
+            "path": "<repo>/work/wave-m/candidates/maz-504-9380-attempt1.png",
+            "sha256": "b353f51cf03166a19b0d64962769b3c362b3b7add4cdb860640453dd3607837d"
+          },
+          {
+            "path": "<repo>/work/wave-m/candidates/maz-504-9380-attempt2.png",
+            "sha256": "95a3b2738157f2962ca64ce3994abcbb476fcb91667310b1e0c006239a26615e"
+          },
+          {
+            "path": "<repo>/work/wave-m/candidates/maz-509b-attempt1.png",
+            "sha256": "14c506c659ebca3c1dc3f0b4d2d731d8162c6b51f38dee77a1eb73e56f622cbf"
+          },
+          {
+            "path": "<repo>/work/wave-m/candidates/yag-10-tent-attempt1.png",
+            "sha256": "54ceed8003592c7b2a8666c1b5076caf12f39e2b014decb693145a34c1c27b25"
+          },
+          {
+            "path": "<repo>/work/wave-m/candidates/maz-504v-5205a-attempt1.png",
+            "sha256": "fd1e358660ed6c6fad699b8eebe46ee310aaa933f9c095630985ea1e35e9b3c2"
+          },
+          {
+            "path": "<repo>/work/wave-m/candidates/yag-10-tent-attempt2.png",
+            "sha256": "164735c15d35cacc32d0936f5d3c9a4d861f56467523e3a4fc3470e16acc88e4"
+          },
+          {
+            "path": "<repo>/work/wave-m/candidates/zis-36-attempt1.png",
+            "sha256": "8c6f8776da8545aebf34d854c605b10cbdb564b8ce00bfcf4be32638c9cae572"
+          },
+          {
+            "path": "<repo>/work/wave-m/candidates/yag-6-attempt1.png",
+            "sha256": "dafa35986dfd0bbb15a11c67fc07b96eda40361ccbadb05e4ebfc8bdae766027"
+          },
+          {
+            "path": "<repo>/work/wave-m/candidates/zis-101a-sport-attempt2.png",
+            "sha256": "0faeb82368c1ae80bf01e2ed991afa95e93372f6d8f6671b8a23e78243574e51"
+          },
+          {
+            "path": "<repo>/work/wave-m/candidates/zis-101a-sport-attempt1.png",
+            "sha256": "bddcb7580d07be844f3cf9de7b26e92b56dfd65955a122d94b78a6c3763fd0f3"
+          },
+          {
+            "path": "<repo>/work/wave-m/candidates/yag-6-tent-attempt1.png",
+            "sha256": "e72aab5cd1a40caa63a3f242846705c05bf923d42939b8608be68dd241f7fc07"
+          }
+        ],
+        "after_allocated_bytes": 0
+      },
+      {
+        "path": "<repo>/work/deep-r3/deep-r3-approved-contact-sheet.png",
+        "before_allocated_bytes": 6066176,
+        "sha256": "3cdda5f983021c69944a3dde963a0d1b3f68feadccc89479f02820dd15d6db2c",
+        "dimensions": [
+          1824,
+          948
+        ],
+        "mtime_utc": "2026-09-28T15:57:00.243046+00:00",
+        "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+        "lsof_no_open_paths": true,
+        "preserved_individual_sources": [
+          {
+            "path": "<repo>/work/deep-r3/candidates/smz-s1l.png",
+            "sha256": "00fecf0297d84d71a4bb45ff9454c0c5716da33e29aad9c305a3a166eb60b7cd"
+          },
+          {
+            "path": "<repo>/work/deep-r3/candidates/gaz-62.png",
+            "sha256": "b28d1ed498a6f74bc0828d5d138e4529d7ce522b93b1c84cde0b231d4cbe78b2"
+          },
+          {
+            "path": "<repo>/work/deep-r3/candidates/nami-1-attempt2.png",
+            "sha256": "bbed2f1d7338df282e149f35de4a2981eafdf2f8f843995a3a060971aa342e6a"
+          },
+          {
+            "path": "<repo>/work/deep-r3/candidates/moskvich-c3-meridian.png",
+            "sha256": "30d2a2edfb3cba5c74f9bc5496d9fb546d11519cc38ca4320ac4ef17d7912918"
+          },
+          {
+            "path": "<repo>/work/deep-r3/candidates/raf-10-festival.png",
+            "sha256": "fcd03615baaf82413553e78906481d20bc8dbc166d2ad3cefae8a4736de69598"
+          },
+          {
+            "path": "<repo>/work/deep-r3/candidates/vaz-2802-02-pony-attempt2.png",
+            "sha256": "c2d5a4c09e2fe84420c7bba783d8d2d117582bb94747a342b8667e02f1898fa1"
+          },
+          {
+            "path": "<repo>/work/deep-r3/candidates/zis-102a-attempt2.png",
+            "sha256": "ac6b91dc130f8f95bcdbe47ccf1d90426d49d843932e0b39e81eb8ce9140078d"
+          },
+          {
+            "path": "<repo>/work/deep-r3/candidates/leningrad-1.png",
+            "sha256": "a49a1e438b9a80434ad2c86bc745a0cd92bb57e96683123c1f3906e9ac7e18a1"
+          },
+          {
+            "path": "<repo>/work/deep-r3/candidates/zis-102a.png",
+            "sha256": "ec232d2962f4993b3696fd853a437bd4565ff036f2bf573b68bdb675c738db87"
+          },
+          {
+            "path": "<repo>/work/deep-r3/candidates/moskvich-444-attempt2.png",
+            "sha256": "060427e5675a225e801f55fb02806839ee935ea9ddb013d9c404f8c1a5a7e005"
+          },
+          {
+            "path": "<repo>/work/deep-r3/candidates/moskvich-444.png",
+            "sha256": "589fd58d26a5fb89a24443bc3c60aaba8b1078a7120f1da1ac527a0947b8510b"
+          },
+          {
+            "path": "<repo>/work/deep-r3/candidates/raf-10-festival-attempt2.png",
+            "sha256": "1c12768d9bb54568b3f94538e50494a02feac268a606435b965aff7d0746f63d"
+          },
+          {
+            "path": "<repo>/work/deep-r3/candidates/vaz-2802-02-pony.png",
+            "sha256": "a50aa4e152fd526e5a6dd3bb15d6f41ed8559d8561286c1001c4f5e996a36b28"
+          },
+          {
+            "path": "<repo>/work/deep-r3/candidates/moskvich-c1-meridian.png",
+            "sha256": "9d01b35ac66c196f6d1b074f5ba74cff9de7515144036dfe9f0200ef597ac7e1"
+          },
+          {
+            "path": "<repo>/work/deep-r3/candidates/nami-1.png",
+            "sha256": "8cd59f02c52517bc93de933c10db5927863ccd3eab4511e45cf2fa6d9594f21a"
+          },
+          {
+            "path": "<repo>/work/deep-r3/candidates/gaz-m20-sport-sg1.png",
+            "sha256": "8af21ed8e8c6c40f6661fbfef66ef84c054a18f88b329ab0d99251b9f76b1b70"
+          }
+        ],
+        "after_allocated_bytes": 0
+      },
+      {
+        "path": "<repo>/work/deep-r2/deep-r2-approved-contact-sheet.png",
+        "before_allocated_bytes": 20013056,
+        "sha256": "e0259d0491c56553fce9358b3c32e643287996953ce13a5f8a99a5f9a0f29159",
+        "dimensions": [
+          2220,
+          2220
+        ],
+        "mtime_utc": "2026-09-28T14:49:06.756062+00:00",
+        "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+        "lsof_no_open_paths": true,
+        "preserved_individual_sources": [
+          {
+            "path": "<repo>/work/deep-r2/candidates/vaz-1801-pony.png",
+            "sha256": "0b9b0333837f059d9a3b85c218aa03846021651c78ab3e9715d887bb0505fc34"
+          },
+          {
+            "path": "<repo>/work/deep-r2/candidates/zil-4102.png",
+            "sha256": "e13e4d9cf1afb8a84bea4b274e03373b9ad5577b3219217b3c8db2355f4a9040"
+          },
+          {
+            "path": "<repo>/work/deep-r2/candidates/uaz-3972.png",
+            "sha256": "30b98c85f6ea76bab2145031d2a5b3f399093884a6c4f6c0461e73a71eb0ad1e"
+          },
+          {
+            "path": "<repo>/work/deep-r2/candidates/izh-14.png",
+            "sha256": "0f816189e737389717066b0b79daa0ebc5ec43749eee42879c2decae974882a7"
+          },
+          {
+            "path": "<repo>/work/deep-r2/candidates/uaz-3171-held.png",
+            "sha256": "8a7fd76f9481c09195c25d48620fbd9ecc7eb4c51dfedc4c619bf35fe1778107"
+          },
+          {
+            "path": "<repo>/work/deep-r2/candidates/moskvich-2142-prince-vladimir.png",
+            "sha256": "acab9ad56412aa6a8e4b2e6bbca8fe692352b47eb421918d564ae5bd2cf62ad5"
+          },
+          {
+            "path": "<repo>/work/deep-r2/candidates/moskvich-2139-arbat.png",
+            "sha256": "3ea038737048934a22639b84b105b7aed134e07777176985b758f8d15b2b0d86"
+          },
+          {
+            "path": "<repo>/work/deep-r2/candidates/vaz-2122-reka.png",
+            "sha256": "d7c027f3d38321b4dcb45af5fef9ba0e431a45d9f97d4cca97ba63c62c185907"
+          },
+          {
+            "path": "<repo>/work/deep-r2/candidates/moskvich-2142-prince-vladimir-attempt2.png",
+            "sha256": "6303e471bf4871277d2d0813e432ff80504b2b61d4c7a0191669d099885cf4e8"
+          },
+          {
+            "path": "<repo>/work/deep-r2/candidates/moskvich-2143-yauza-attempt2.png",
+            "sha256": "237133b723d1ce1e6542372c1754a52cde44311923b82eb0bade9b5e45abef23"
+          },
+          {
+            "path": "<repo>/work/deep-r2/candidates/moskvich-2143-yauza.png",
+            "sha256": "75838f9adea0b32b2f48aa66e194bccb1cf357a440f6acbf8713fc513d0bfbfd"
+          },
+          {
+            "path": "<repo>/work/deep-r2/candidates/vaz-2122-reka-attempt2.png",
+            "sha256": "f015d2a0cbbe82107aada35f10914323728f6d958b57bff7f8bc4ea0b9c55628"
+          },
+          {
+            "path": "<repo>/work/deep-r2/candidates/vaz-2702-pony.png",
+            "sha256": "95383f1d4ff6d7aed0d0fb0441d1ac613bd306506ba6dd89b9a79033d6579906"
+          },
+          {
+            "path": "<repo>/work/deep-r2/candidates/moskvich-2139-arbat-attempt2.png",
+            "sha256": "29b2c8df5aee44b8355a2b04bf5cef8ba9ea06c810a7d770295126317b586e94"
+          },
+          {
+            "path": "<repo>/work/deep-r2/candidates/zil-4102-attempt2.png",
+            "sha256": "c5036c02153e7bb0135ec3fc156d57d547b35b51fd811873e3d7d97d8ea4783f"
+          }
+        ],
+        "after_allocated_bytes": 0
+      },
+      {
+        "path": "<repo>/work/end-of-day-r1/end-of-day-contact-sheet.png",
+        "before_allocated_bytes": 6557696,
+        "sha256": "cd5a237ec5e4436248eefdaa34d3eb257898912dfba52ad2bf757ce9eff4b45d",
+        "dimensions": [
+          1084,
+          1584
+        ],
+        "mtime_utc": "2026-09-28T19:29:45.146870+00:00",
+        "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+        "lsof_no_open_paths": true,
+        "preserved_individual_sources": [
+          {
+            "path": "<repo>/work/end-of-day-r1/candidates/08-spm2-tigr.png",
+            "sha256": "3da12b9a470dcc1457675ad1fa5333eacad849dbd39a5a25725940790496ca46"
+          },
+          {
+            "path": "<repo>/work/end-of-day-r1/candidates/06-robur-ld3000.png",
+            "sha256": "4562653d4daacdb02fec9dbfa195347a84023d8c1ecbbd5fe6935b010f5cd4cb"
+          },
+          {
+            "path": "<repo>/work/end-of-day-r1/candidates/01-uaz-3741-post.png",
+            "sha256": "0c1faa429d0cda4d36cf2ba1897d4404e81f17f558f59d8ca59bc034aa9e2234"
+          },
+          {
+            "path": "<repo>/work/end-of-day-r1/candidates/02-uaz-3909-gas.png",
+            "sha256": "d939493b163e3247e464dd52e632594d02ed3e6d3b98d9d37d60b7fa5cddfb29"
+          },
+          {
+            "path": "<repo>/work/end-of-day-r1/candidates/05-multicar-m25.png",
+            "sha256": "ec8be5b0d7fead27fa7f2fc3d42f7fd9d2aecc307d61d9312d65b6c7e71e1798"
+          },
+          {
+            "path": "<repo>/work/end-of-day-r1/candidates/07-ford-crown-victoria-dps-attempt2.png",
+            "sha256": "dd3f9d1e3e633822ca1c7608e5da36ca65de03cac30609087b5bc642adf33f76"
+          },
+          {
+            "path": "<repo>/work/end-of-day-r1/candidates/03-uaz-patriot-forest.png",
+            "sha256": "38dd6d2bcc432ee8a03fd6bcf3a10b4adffdce9a0b3c41fdad6f9d8a1991e14c"
+          },
+          {
+            "path": "<repo>/work/end-of-day-r1/candidates/07-ford-crown-victoria-dps.png",
+            "sha256": "d511acd3fd9238944a34a7ca76d9ace3a2a683487837b46a4480458beb86d61d"
+          },
+          {
+            "path": "<repo>/work/end-of-day-r1/candidates/04-raf-22031.png",
+            "sha256": "aaa77f2bc569ef9616380476c9f748ab3acd564d7aff1107dc08009dea40d6da"
+          },
+          {
+            "path": "<repo>/work/end-of-day-r1/final/08-spm2-tigr.png",
+            "sha256": "3da12b9a470dcc1457675ad1fa5333eacad849dbd39a5a25725940790496ca46"
+          },
+          {
+            "path": "<repo>/work/end-of-day-r1/final/06-robur-ld3000.png",
+            "sha256": "4562653d4daacdb02fec9dbfa195347a84023d8c1ecbbd5fe6935b010f5cd4cb"
+          },
+          {
+            "path": "<repo>/work/end-of-day-r1/final/01-uaz-3741-post.png",
+            "sha256": "0c1faa429d0cda4d36cf2ba1897d4404e81f17f558f59d8ca59bc034aa9e2234"
+          },
+          {
+            "path": "<repo>/work/end-of-day-r1/final/02-uaz-3909-gas.png",
+            "sha256": "d939493b163e3247e464dd52e632594d02ed3e6d3b98d9d37d60b7fa5cddfb29"
+          },
+          {
+            "path": "<repo>/work/end-of-day-r1/final/05-multicar-m25.png",
+            "sha256": "ec8be5b0d7fead27fa7f2fc3d42f7fd9d2aecc307d61d9312d65b6c7e71e1798"
+          },
+          {
+            "path": "<repo>/work/end-of-day-r1/final/03-uaz-patriot-forest.png",
+            "sha256": "38dd6d2bcc432ee8a03fd6bcf3a10b4adffdce9a0b3c41fdad6f9d8a1991e14c"
+          },
+          {
+            "path": "<repo>/work/end-of-day-r1/final/07-ford-crown-victoria-dps.png",
+            "sha256": "dd3f9d1e3e633822ca1c7608e5da36ca65de03cac30609087b5bc642adf33f76"
+          },
+          {
+            "path": "<repo>/work/end-of-day-r1/final/04-raf-22031.png",
+            "sha256": "aaa77f2bc569ef9616380476c9f748ab3acd564d7aff1107dc08009dea40d6da"
+          }
+        ],
+        "after_allocated_bytes": 0
+      },
+      {
+        "path": "<repo>/work/wave-u/wave-u-contact-sheet.png",
+        "before_allocated_bytes": 13635584,
+        "sha256": "6b9dad4afef9048c5632d08c2d193d03ef93c507a1267b4010ef0f18369f798f",
+        "dimensions": [
+          2480,
+          1260
+        ],
+        "mtime_utc": "2026-09-29T18:25:04.324986+00:00",
+        "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+        "lsof_no_open_paths": true,
+        "preserved_individual_sources": [
+          {
+            "path": "<repo>/work/wave-u/candidates/zis-5v-vmz.png",
+            "sha256": "6cc92913fc692c1534e11497b8b6f8dc09eea1c10019d448ac2704b510ca575c"
+          },
+          {
+            "path": "<repo>/work/wave-u/candidates/gaz-51a-flatbed.png",
+            "sha256": "827a3fc6f2c6039c3e306b1239302cc43feae7cc68c801236c8fc1e6582cab09"
+          },
+          {
+            "path": "<repo>/work/wave-u/candidates/gaz-51t-highside.png",
+            "sha256": "78d205a4cea0840e0c83e6a27560128e13764fe0c2e32e49d49ddff56be5739b"
+          },
+          {
+            "path": "<repo>/work/wave-u/candidates/zis-5-vmz-attempt1-rejected.png",
+            "sha256": "080d8f329f2862bbede25052c88e17d7c7b13263e982753dc5e4e82bd77e6797"
+          },
+          {
+            "path": "<repo>/work/wave-u/candidates/gaz-11-40-tent.png",
+            "sha256": "6efb1e18a64f92d5c4a0f1edc0746626c4b488ae57d93e38c404329e1ff8cf90"
+          },
+          {
+            "path": "<repo>/work/wave-u/candidates/zis-5-parm.png",
+            "sha256": "5013da82a3effdd41ebe1f7e4268beada1ebfea29339f9536ad989a068313f63"
+          },
+          {
+            "path": "<repo>/work/wave-u/candidates/uralzis-355-flatbed-attempt1-tight.png",
+            "sha256": "c7b58fa528aa3f0a453698974e5d29c172d956e435a27af7b039414e963de433"
+          },
+          {
+            "path": "<repo>/work/wave-u/candidates/zis-5v-parm.png",
+            "sha256": "1a8cf3ee7414f0ed602a8ffed5565d2a95173a6f2f13289d9427f3b83fa41442"
+          },
+          {
+            "path": "<repo>/work/wave-u/candidates/gaz-11-40-open.png",
+            "sha256": "a8a20c9ea0568c13391df2bb5a6f5cc3cf4e1ae130a45401b67869a73d6fbdba"
+          },
+          {
+            "path": "<repo>/work/wave-u/candidates/zis-5-vmz-attempt2-rejected-cylindrical.png",
+            "sha256": "086d012916ffbf8ff32c213e5da56dc861c8f5a2929e4785e6c504b6840ec89b"
+          },
+          {
+            "path": "<repo>/work/wave-u/candidates/zis-6-parm.png",
+            "sha256": "1cb548f1268ddc1bd3a0019452d46a294babc321500bcdc35277bc2d39712080"
+          },
+          {
+            "path": "<repo>/work/wave-u/candidates/uralzis-355-fire.png",
+            "sha256": "0c5a4ded3004aab9f622cb570dae842954f31e9ac17441536f9b354e7c1e182b"
+          },
+          {
+            "path": "<repo>/work/wave-u/candidates/zis-5-vmz.png",
+            "sha256": "a8f863726c529916f2bf89a6bb4dc0fe8f467964c957b7294a47229923b9bb63"
+          },
+          {
+            "path": "<repo>/work/wave-u/candidates/uralzis-355-flatbed.png",
+            "sha256": "3a3dd86cd5aed6e83c86df33fb0fc63523b65d19b3b24132a7039f7b4ce25164"
+          },
+          {
+            "path": "<repo>/work/wave-u/final/zis-5v-vmz.png",
+            "sha256": "6cc92913fc692c1534e11497b8b6f8dc09eea1c10019d448ac2704b510ca575c"
+          },
+          {
+            "path": "<repo>/work/wave-u/final/gaz-51a-flatbed.png",
+            "sha256": "827a3fc6f2c6039c3e306b1239302cc43feae7cc68c801236c8fc1e6582cab09"
+          },
+          {
+            "path": "<repo>/work/wave-u/final/gaz-51t-highside.png",
+            "sha256": "78d205a4cea0840e0c83e6a27560128e13764fe0c2e32e49d49ddff56be5739b"
+          },
+          {
+            "path": "<repo>/work/wave-u/final/gaz-11-40-tent.png",
+            "sha256": "6efb1e18a64f92d5c4a0f1edc0746626c4b488ae57d93e38c404329e1ff8cf90"
+          },
+          {
+            "path": "<repo>/work/wave-u/final/zis-5-parm.png",
+            "sha256": "5013da82a3effdd41ebe1f7e4268beada1ebfea29339f9536ad989a068313f63"
+          },
+          {
+            "path": "<repo>/work/wave-u/final/zis-5v-parm.png",
+            "sha256": "1a8cf3ee7414f0ed602a8ffed5565d2a95173a6f2f13289d9427f3b83fa41442"
+          },
+          {
+            "path": "<repo>/work/wave-u/final/gaz-11-40-open.png",
+            "sha256": "a8a20c9ea0568c13391df2bb5a6f5cc3cf4e1ae130a45401b67869a73d6fbdba"
+          },
+          {
+            "path": "<repo>/work/wave-u/final/zis-6-parm.png",
+            "sha256": "1cb548f1268ddc1bd3a0019452d46a294babc321500bcdc35277bc2d39712080"
+          },
+          {
+            "path": "<repo>/work/wave-u/final/uralzis-355-fire.png",
+            "sha256": "0c5a4ded3004aab9f622cb570dae842954f31e9ac17441536f9b354e7c1e182b"
+          },
+          {
+            "path": "<repo>/work/wave-u/final/zis-5-vmz.png",
+            "sha256": "a8f863726c529916f2bf89a6bb4dc0fe8f467964c957b7294a47229923b9bb63"
+          },
+          {
+            "path": "<repo>/work/wave-u/final/uralzis-355-flatbed.png",
+            "sha256": "3a3dd86cd5aed6e83c86df33fb0fc63523b65d19b3b24132a7039f7b4ce25164"
+          }
+        ],
+        "after_allocated_bytes": 0
+      },
+      {
+        "path": "<repo>/work/wave-j/contact-sheet.png",
+        "before_allocated_bytes": 7294976,
+        "sha256": "3eb9a4c155aa9e7ffcf1a0f9870f0c44384b44b654c64001492fe1e12fdf0f87",
+        "dimensions": [
+          1000,
+          1700
+        ],
+        "mtime_utc": "2026-09-27T15:27:43.303878+00:00",
+        "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+        "lsof_no_open_paths": true,
+        "preserved_individual_sources": [
+          {
+            "path": "<repo>/work/wave-j/candidates/luaz-969m.png",
+            "sha256": "059c05a10d21e5de88bc0389bad723db1b52e71cce74d2e1bb31e0e4aed84246"
+          },
+          {
+            "path": "<repo>/work/wave-j/candidates/lada-largus.png",
+            "sha256": "79f32ef4f9f595867761af915df9bcfa64687a19015fcbac458c6be2b1efd98e"
+          },
+          {
+            "path": "<repo>/work/wave-j/candidates/luaz-969a.png",
+            "sha256": "e90642ff1effd230faf0bfe8a212eda9a42f911be444d64dc63bc48cf8677ede"
+          },
+          {
+            "path": "<repo>/work/wave-j/candidates/gaz-saz-3507.png",
+            "sha256": "fa6bc1fbe7ec62fe125a7850cdae942ee940f2609d8b13a8aa9e1e2524e3e7c7"
+          },
+          {
+            "path": "<repo>/work/wave-j/candidates/ba-27.png",
+            "sha256": "adf87929a5b6d44d3665de3087075b9d0610928dc7fa072d2e96b5904729c336"
+          },
+          {
+            "path": "<repo>/work/wave-j/candidates/luaz-967m.png",
+            "sha256": "22ade7996866486d537f6870cb33684c459a4c150ff421cecb8e02e81da404dc"
+          },
+          {
+            "path": "<repo>/work/wave-j/candidates/gaz-2705.png",
+            "sha256": "e1e5003e3c1448c20b493f77e3b777b80e66c13dd3631b78fb5f73c52f646732"
+          },
+          {
+            "path": "<repo>/work/wave-j/candidates/gaz-69.png",
+            "sha256": "ba406ab49d4e011793057b059b8e2f4d1f8199a9d33f448b5cc5df86035a7277"
+          },
+          {
+            "path": "<repo>/work/wave-j/candidates/izh-27156.png",
+            "sha256": "ef4c93e543259fba711cc35a058965f39421b75d04a5c202c4c25ce830e0c78d"
+          }
+        ],
+        "after_allocated_bytes": 0
+      },
+      {
+        "path": "<repo>/work/wave-j/retry-contact-sheet.png",
+        "before_allocated_bytes": 2949120,
+        "sha256": "a164a03943af82f424e3b960d054116fe978407046bc3663d398eba8550ecdad",
+        "dimensions": [
+          724,
+          982
+        ],
+        "mtime_utc": "2026-09-27T15:03:54.931115+00:00",
+        "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+        "lsof_no_open_paths": true,
+        "preserved_individual_sources": [
+          {
+            "path": "<repo>/work/wave-j/candidates/luaz-969m.png",
+            "sha256": "059c05a10d21e5de88bc0389bad723db1b52e71cce74d2e1bb31e0e4aed84246"
+          },
+          {
+            "path": "<repo>/work/wave-j/candidates/lada-largus.png",
+            "sha256": "79f32ef4f9f595867761af915df9bcfa64687a19015fcbac458c6be2b1efd98e"
+          },
+          {
+            "path": "<repo>/work/wave-j/candidates/luaz-969a.png",
+            "sha256": "e90642ff1effd230faf0bfe8a212eda9a42f911be444d64dc63bc48cf8677ede"
+          },
+          {
+            "path": "<repo>/work/wave-j/candidates/gaz-saz-3507.png",
+            "sha256": "fa6bc1fbe7ec62fe125a7850cdae942ee940f2609d8b13a8aa9e1e2524e3e7c7"
+          },
+          {
+            "path": "<repo>/work/wave-j/candidates/ba-27.png",
+            "sha256": "adf87929a5b6d44d3665de3087075b9d0610928dc7fa072d2e96b5904729c336"
+          },
+          {
+            "path": "<repo>/work/wave-j/candidates/luaz-967m.png",
+            "sha256": "22ade7996866486d537f6870cb33684c459a4c150ff421cecb8e02e81da404dc"
+          },
+          {
+            "path": "<repo>/work/wave-j/candidates/gaz-2705.png",
+            "sha256": "e1e5003e3c1448c20b493f77e3b777b80e66c13dd3631b78fb5f73c52f646732"
+          },
+          {
+            "path": "<repo>/work/wave-j/candidates/gaz-69.png",
+            "sha256": "ba406ab49d4e011793057b059b8e2f4d1f8199a9d33f448b5cc5df86035a7277"
+          },
+          {
+            "path": "<repo>/work/wave-j/candidates/izh-27156.png",
+            "sha256": "ef4c93e543259fba711cc35a058965f39421b75d04a5c202c4c25ce830e0c78d"
+          }
+        ],
+        "after_allocated_bytes": 0
+      },
+      {
+        "path": "<repo>/work/deep-r4/deep-r4-approved-contact-sheet.png",
+        "before_allocated_bytes": 19550208,
+        "sha256": "4fef62e6b1e05a7bfc58e9dfb4d61c05441ae93c53c824d06008df47bb7ef05f",
+        "dimensions": [
+          1896,
+          2592
+        ],
+        "mtime_utc": "2026-09-28T17:46:52.649875+00:00",
+        "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+        "lsof_no_open_paths": true,
+        "preserved_individual_sources": [
+          {
+            "path": "<repo>/work/deep-r4/candidates/zis-22-attempt2.png",
+            "sha256": "f74fc1aa5cbc29b9bc6a99cd4faf18cb348671ea40db93b75ff501e4bf5f05ed"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/gaz-21-rally-monte-carlo.png",
+            "sha256": "c84a23a4fdc7878af31af07c642ad9da1e9c716c7939d3f487212420c7021a88"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/gaz-1405-chaika-phaeton-attempt2.png",
+            "sha256": "d4bd6786ab9e6a74c451e247114e8c783635fa1c58da8b65b0e9b0df16a23670"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/gaz-21-rally-monte-carlo-attempt2.png",
+            "sha256": "b0409899d4d87839e5e7a43626a5cda686a70461ad4fd2f44d9c1680b9ff5d76"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/nami-012-attempt2.png",
+            "sha256": "b42cf38e0337c3455ffb711069a5ba0e64d5d26535cfdff6202ee10b5c8222ac"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/nami-012.png",
+            "sha256": "6a5a1be72a02e46954f35805ec311e54f921eccc66b038decdb557e273e019b0"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/moskvich-2142r5-prince-vladimir.png",
+            "sha256": "9dd5322ad269375c207b1fc16b2c66f85e9fdd04e3681806c7008cd8912d1af5"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/luaz-2403-aeroflot.png",
+            "sha256": "f389ac50a1986774e8a27357b7dbe34e01d8b0c24b1003a8cebada2ceb045ca2"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/gaz-1405-chaika-phaeton.png",
+            "sha256": "7c4a942d47f17fb7a91a5861b57a2f8b657e253b13c735cd04c180d6cfe58e84"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/gaz-230810-ataman-ermak.png",
+            "sha256": "4c60ce8a0c5528372a229b2e6778164ac312844b71e30c6c5397a511aab453f7"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/yag-10.png",
+            "sha256": "3fd6d5b69568376252819dd19c4665b42d37c600af931e3eaf4327e474a4413a"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/moskvich-g5.png",
+            "sha256": "eeb5dd3af7bdaf95c0c9e2232a264c99372c36c7f82276d667d00a15094f0e1f"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/zis-22m-attempt2.png",
+            "sha256": "8d0ad85fd0edf998349f077bcb4d944264ad714f9d74cba09575598484eb2436"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/zis-22.png",
+            "sha256": "36282979c71fd1a3407e27793f34fbb75b3743d8f151a249c7eff8436eb04687"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/zis-22m.png",
+            "sha256": "d7631b05bd1c582029f8defc9c910d28178a8b006ebf523aae3f13b579cce764"
+          }
+        ],
+        "after_allocated_bytes": 0
+      },
+      {
+        "path": "<repo>/work/deep-r4/deep-r4-first-pass-contact-sheet.png",
+        "before_allocated_bytes": 7127040,
+        "sha256": "7978db0b07cbd04fcf51b8b2ae4f24513924df5844e164d260751656d51fae33",
+        "dimensions": [
+          1008,
+          1720
+        ],
+        "mtime_utc": "2026-09-28T17:31:29.431020+00:00",
+        "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+        "lsof_no_open_paths": true,
+        "preserved_individual_sources": [
+          {
+            "path": "<repo>/work/deep-r4/candidates/zis-22-attempt2.png",
+            "sha256": "f74fc1aa5cbc29b9bc6a99cd4faf18cb348671ea40db93b75ff501e4bf5f05ed"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/gaz-21-rally-monte-carlo.png",
+            "sha256": "c84a23a4fdc7878af31af07c642ad9da1e9c716c7939d3f487212420c7021a88"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/gaz-1405-chaika-phaeton-attempt2.png",
+            "sha256": "d4bd6786ab9e6a74c451e247114e8c783635fa1c58da8b65b0e9b0df16a23670"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/gaz-21-rally-monte-carlo-attempt2.png",
+            "sha256": "b0409899d4d87839e5e7a43626a5cda686a70461ad4fd2f44d9c1680b9ff5d76"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/nami-012-attempt2.png",
+            "sha256": "b42cf38e0337c3455ffb711069a5ba0e64d5d26535cfdff6202ee10b5c8222ac"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/nami-012.png",
+            "sha256": "6a5a1be72a02e46954f35805ec311e54f921eccc66b038decdb557e273e019b0"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/moskvich-2142r5-prince-vladimir.png",
+            "sha256": "9dd5322ad269375c207b1fc16b2c66f85e9fdd04e3681806c7008cd8912d1af5"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/luaz-2403-aeroflot.png",
+            "sha256": "f389ac50a1986774e8a27357b7dbe34e01d8b0c24b1003a8cebada2ceb045ca2"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/gaz-1405-chaika-phaeton.png",
+            "sha256": "7c4a942d47f17fb7a91a5861b57a2f8b657e253b13c735cd04c180d6cfe58e84"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/gaz-230810-ataman-ermak.png",
+            "sha256": "4c60ce8a0c5528372a229b2e6778164ac312844b71e30c6c5397a511aab453f7"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/yag-10.png",
+            "sha256": "3fd6d5b69568376252819dd19c4665b42d37c600af931e3eaf4327e474a4413a"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/moskvich-g5.png",
+            "sha256": "eeb5dd3af7bdaf95c0c9e2232a264c99372c36c7f82276d667d00a15094f0e1f"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/zis-22m-attempt2.png",
+            "sha256": "8d0ad85fd0edf998349f077bcb4d944264ad714f9d74cba09575598484eb2436"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/zis-22.png",
+            "sha256": "36282979c71fd1a3407e27793f34fbb75b3743d8f151a249c7eff8436eb04687"
+          },
+          {
+            "path": "<repo>/work/deep-r4/candidates/zis-22m.png",
+            "sha256": "d7631b05bd1c582029f8defc9c910d28178a8b006ebf523aae3f13b579cce764"
+          }
+        ],
+        "after_allocated_bytes": 0
+      },
+      {
+        "path": "<repo>/work/dual-track-r2/dual-track-r2-contact-sheet.png",
+        "before_allocated_bytes": 8110080,
+        "sha256": "e98bd6f1c229b0a7774201afd426fffeb9227c5c95bbdb24515b64dee23446b8",
+        "dimensions": [
+          1084,
+          1980
+        ],
+        "mtime_utc": "2026-09-28T19:00:48.327435+00:00",
+        "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+        "lsof_no_open_paths": true,
+        "preserved_individual_sources": [
+          {
+            "path": "<repo>/work/dual-track-r2/candidates/kombat-t98-attempt2.png",
+            "sha256": "5b9e9fd3ad11eec4d2cf2f200a4ebbeb90cd854c6ef78f4482833f911a441590"
+          },
+          {
+            "path": "<repo>/work/dual-track-r2/candidates/kombat-t98-attempt3.png",
+            "sha256": "e11449517ea8f317f011d31f661f5ed966dfd4edcdd7ff17b0cc63bcf9691213"
+          },
+          {
+            "path": "<repo>/work/dual-track-r2/candidates/maz-503b-dump.png",
+            "sha256": "e97d5cfa64f8fc412e0c5cd102b235c82103bc14728d43e110b721cfe75c6aec"
+          },
+          {
+            "path": "<repo>/work/dual-track-r2/candidates/maz-500a-flatbed-attempt2.png",
+            "sha256": "38a35cfeade6cc0e4a55cdeddba5b18848d8d203c5a66fb2b8a78bd1a300b9ac"
+          },
+          {
+            "path": "<repo>/work/dual-track-r2/candidates/lada-vesta-wtcc.png",
+            "sha256": "c6295c9c9556b5540e8af6da17e9c02565ef86fdfa92ed2faedcf588699e6fc4"
+          },
+          {
+            "path": "<repo>/work/dual-track-r2/candidates/lada-vesta-wtcc-attempt2.png",
+            "sha256": "37d340c6cbb9abe5371427d92e40384aefe17e315bf002121f9e05890d5ada1c"
+          },
+          {
+            "path": "<repo>/work/dual-track-r2/candidates/maz-500a-avtoexport.png",
+            "sha256": "4d7161337f30f14c4065e3ffb7ad48e713901bfa9dff05ce773c2aaf1b75040b"
+          },
+          {
+            "path": "<repo>/work/dual-track-r2/candidates/kombat-t98.png",
+            "sha256": "d2e1e9c879556a7d3de1601060eba9c0c9ad0a940f287cf3cdba518c61c9288d"
+          },
+          {
+            "path": "<repo>/work/dual-track-r2/candidates/gaz-a22r22.png",
+            "sha256": "37fc51cfc1825544e5979a1f75e3b57a7226816e591668e74025bdcd7edd58cb"
+          },
+          {
+            "path": "<repo>/work/dual-track-r2/candidates/lada-samara-t3.png",
+            "sha256": "c07e58e7cb8aff794f00b7dd790f60603ddfe31b3855188634d1f77eb045891f"
+          },
+          {
+            "path": "<repo>/work/dual-track-r2/candidates/maz-500a-flatbed.png",
+            "sha256": "20a24a57fcc93ba1eb8b239e5ae304a8ee1f1576ccda1fc5a2df74cee7602717"
+          },
+          {
+            "path": "<repo>/work/dual-track-r2/candidates/maz-500a-avtoexport-attempt2.png",
+            "sha256": "f72930172cc4d910a87c7132c387ef830c3679df697dec0b71de054324913806"
+          },
+          {
+            "path": "<repo>/work/dual-track-r2/candidates/gaz-3110-taxi.png",
+            "sha256": "7175a5edda4db1ed0d3847d315975ba75635ed8fa21d952c80d46d3b019c648a"
+          },
+          {
+            "path": "<repo>/work/dual-track-r2/final/05-maz-503b.png",
+            "sha256": "e97d5cfa64f8fc412e0c5cd102b235c82103bc14728d43e110b721cfe75c6aec"
+          },
+          {
+            "path": "<repo>/work/dual-track-r2/final/03-maz-500a-avtoexport.png",
+            "sha256": "f72930172cc4d910a87c7132c387ef830c3679df697dec0b71de054324913806"
+          },
+          {
+            "path": "<repo>/work/dual-track-r2/final/08-samara-t3.png",
+            "sha256": "c07e58e7cb8aff794f00b7dd790f60603ddfe31b3855188634d1f77eb045891f"
+          },
+          {
+            "path": "<repo>/work/dual-track-r2/final/07-vesta-wtcc.png",
+            "sha256": "37d340c6cbb9abe5371427d92e40384aefe17e315bf002121f9e05890d5ada1c"
+          },
+          {
+            "path": "<repo>/work/dual-track-r2/final/06-gaz-3110-taxi.png",
+            "sha256": "7175a5edda4db1ed0d3847d315975ba75635ed8fa21d952c80d46d3b019c648a"
+          },
+          {
+            "path": "<repo>/work/dual-track-r2/final/09-kombat-t98.png",
+            "sha256": "e11449517ea8f317f011d31f661f5ed966dfd4edcdd7ff17b0cc63bcf9691213"
+          },
+          {
+            "path": "<repo>/work/dual-track-r2/final/02-maz-500a.png",
+            "sha256": "38a35cfeade6cc0e4a55cdeddba5b18848d8d203c5a66fb2b8a78bd1a300b9ac"
+          },
+          {
+            "path": "<repo>/work/dual-track-r2/final/10-gaz-a22r22.png",
+            "sha256": "37fc51cfc1825544e5979a1f75e3b57a7226816e591668e74025bdcd7edd58cb"
+          }
+        ],
+        "after_allocated_bytes": 0
+      },
+      {
+        "path": "<repo>/work/wave-i/contact-sheet.png",
+        "before_allocated_bytes": 11304960,
+        "sha256": "938fb7cedc2725ad1ec5fb75e095e0b55a542574e16bf9b0068c4b4902967579",
+        "dimensions": [
+          1880,
+          1545
+        ],
+        "mtime_utc": "2026-09-27T13:46:13.401845+00:00",
+        "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+        "lsof_no_open_paths": true,
+        "preserved_individual_sources": [
+          {
+            "path": "<repo>/work/wave-i/candidates/gaz-69a.png",
+            "sha256": "e2103b1e69182466c5b44ae97d401a3bcd835306ff5c8756171d9f9b5027263d"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/ba-64.png",
+            "sha256": "4693179aed131e19fa16abdcf9d38fde831565482023bd7df26e757656ef0c9f"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/amo-f-15.png",
+            "sha256": "ac51fcae0147267b3fe21d59d1789882ac8a409a9f67de2c04b653440cf059d8"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/zil-157k.png",
+            "sha256": "1a742c03b1c2ce1782b46fc3c15c85026859ff09d66baf8bd10dba97d79600f5"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/nysa-n59.png",
+            "sha256": "33fc33547064ff5b4b24f118ab47d5c475ff7b0c1edca0fd5655994be1bc5906"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/aro-243.png",
+            "sha256": "c021793ab08db16ff53a04c295b2547e9004c3da75844cb195f40e5cbdd194d6"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/btr-40.png",
+            "sha256": "38efbb67bc6a8f1626d684e4fc6f583d317b3f99e379b708624004d0c7051455"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/skoda-100.png",
+            "sha256": "998288d943254b5bee9b88a0a3b8627474b248cb8296b412c7a63a31e85bf3fd"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/gaz-3309.png",
+            "sha256": "2aa1599e311110c7e60db83e9d929d4dc04d2f057f9c9c8c466063876cc19f68"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/eraz-3730.png",
+            "sha256": "82334dcf94530de1d28995d2831503697619da3c79d82300a284e359959c4543"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/raf-22038.png",
+            "sha256": "3df8dd330d2a0f1acc30c4aafcc78203d54ced0ae2cad1d05cd8e94bbbcf961f"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/tatra-t600.png",
+            "sha256": "1ce4db44b20a5a9e2a48cff699de5d534827df8759c3898d7f71abd45c4eaf0a"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/gaz-m72.png",
+            "sha256": "2b6c6ce3988e1618458f45f3c4c787358e568958d0e89ce96f2953592d05de6d"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/zil-111g.png",
+            "sha256": "d0413dec96185db1eb969c8aebc05dff57c11d79e08c12b916b2d43de751670b"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/moskvich-400-401.png",
+            "sha256": "671991e209aae2f713617d59719f5fcd1ac4eb7313c6594d925c2e5bfa1bba36"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/gaz-55.png",
+            "sha256": "1fb98fd5eca04d6f9d98ed6ff1c9c675953999641e864b91f381d77e962093cd"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/gaz-51a.png",
+            "sha256": "fa0e08c7ab110218c8b9276115526f2ca9c2745343f87c4a26b4b09ba80c9ef3"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/gaz-a.png",
+            "sha256": "1edf92c33e7ea182d4f94e5a6b073d825a43b46d9957be834162a751b68e2ff2"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/fiat-126p.png",
+            "sha256": "0092603b8cbdf6c1bd44c078a1f3b6ef6683c0401326f2a9353906e8a58ea1e8"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/maz-5551.png",
+            "sha256": "c8fdb13c1ce34a3068c6a20d666b05f5732af0da27a32c3bc2e0229f9574eddc"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/moskvich-430.png",
+            "sha256": "ae75f6e32b0188a7c81a7990565f48b0059137b20fdbae9c299ddac164601469"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/lada-riva-estate.png",
+            "sha256": "3896850a9a6ec0c3bb19f1d15211989ccb75e29d764afaa8a6ffb498507a0a43"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/maz-205.png",
+            "sha256": "1ae96c8056fd14aed9cc1f7fe8e486852aa049c91b30f7662e54c4b07a9c910f"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/maz-5432.png",
+            "sha256": "4701c957789551d8c4c49d3e8f338b258d283c301c2ea46e56aea10011a59865"
+          },
+          {
+            "path": "<repo>/work/wave-i/rejected-first-pass/eraz-3730-rectangular-lamps.png",
+            "sha256": "d0e8284e4956a1712acb2f9999f63697cdac9b1f09ac1372a70fe27feadc4863"
+          },
+          {
+            "path": "<repo>/work/wave-i/rejected-first-pass/gaz-69a-extra-door.png",
+            "sha256": "852047e77e54699b910d4fa59fbc53a851fdaca607592706360a0730ec6fb33b"
+          },
+          {
+            "path": "<repo>/work/wave-i/rejected-first-pass/skoda-100-random-lettering.png",
+            "sha256": "d885a83093079134f430c52610252ba822b131bdd564e3d9bd28a41da6d5c837"
+          },
+          {
+            "path": "<repo>/work/wave-i/rejected-framing/gaz-55-attempt-1.png",
+            "sha256": "2adaa29c81350bae7c644ee4f82940d06575dc5db43aeb096698d2c0790d776b"
+          },
+          {
+            "path": "<repo>/work/wave-i/rejected-framing/raf-22038-attempt-1.png",
+            "sha256": "d0ad60fa3272a4474b6bc878125aab7cbcf8658e2bfc85e6cf67a7cc8a70c400"
+          },
+          {
+            "path": "<repo>/work/wave-i/rejected-framing/maz-205-attempt-1.png",
+            "sha256": "53dc57d90bce12f638c6fa85bed4198f1c76b003b011100e82c9104912074e8c"
+          },
+          {
+            "path": "<repo>/work/wave-i/rejected-framing/gaz-03-30-attempt-1.png",
+            "sha256": "13bafec48a3ab543621ca640786e9ed4a4c717e58a34a7ce081b94833a4cf00f"
+          },
+          {
+            "path": "<repo>/work/wave-i/rejected-framing/lada-riva-estate-attempt-1.png",
+            "sha256": "c000116983755797f3a9fe21e6b8d82094e0587197690d01de3b8d25633a7b6b"
+          },
+          {
+            "path": "<repo>/work/wave-i/rejected-framing/gaz-a-attempt-1.png",
+            "sha256": "6c41ee27cc0a2716edcbf6edfdeb67fafdf5478b2bacb04d34f0627a35bd1cc9"
+          },
+          {
+            "path": "<repo>/work/wave-i/rejected-framing/zil-111g-attempt-1.png",
+            "sha256": "004b7bc1ff92bd7ccbbf6bb8220700413e23178265747e346ca635288139ef67"
+          }
+        ],
+        "after_allocated_bytes": 0
+      },
+      {
+        "path": "<repo>/work/wave-i/contact-sheet-final.png",
+        "before_allocated_bytes": 11153408,
+        "sha256": "f9ab14048b00a8b6108d51ced460c53a4eb9eb1f6df84de87db07ff8f94bf6c3",
+        "dimensions": [
+          1880,
+          1545
+        ],
+        "mtime_utc": "2026-09-27T14:18:13.932373+00:00",
+        "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+        "lsof_no_open_paths": true,
+        "preserved_individual_sources": [
+          {
+            "path": "<repo>/work/wave-i/candidates/gaz-69a.png",
+            "sha256": "e2103b1e69182466c5b44ae97d401a3bcd835306ff5c8756171d9f9b5027263d"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/ba-64.png",
+            "sha256": "4693179aed131e19fa16abdcf9d38fde831565482023bd7df26e757656ef0c9f"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/amo-f-15.png",
+            "sha256": "ac51fcae0147267b3fe21d59d1789882ac8a409a9f67de2c04b653440cf059d8"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/zil-157k.png",
+            "sha256": "1a742c03b1c2ce1782b46fc3c15c85026859ff09d66baf8bd10dba97d79600f5"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/nysa-n59.png",
+            "sha256": "33fc33547064ff5b4b24f118ab47d5c475ff7b0c1edca0fd5655994be1bc5906"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/aro-243.png",
+            "sha256": "c021793ab08db16ff53a04c295b2547e9004c3da75844cb195f40e5cbdd194d6"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/btr-40.png",
+            "sha256": "38efbb67bc6a8f1626d684e4fc6f583d317b3f99e379b708624004d0c7051455"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/skoda-100.png",
+            "sha256": "998288d943254b5bee9b88a0a3b8627474b248cb8296b412c7a63a31e85bf3fd"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/gaz-3309.png",
+            "sha256": "2aa1599e311110c7e60db83e9d929d4dc04d2f057f9c9c8c466063876cc19f68"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/eraz-3730.png",
+            "sha256": "82334dcf94530de1d28995d2831503697619da3c79d82300a284e359959c4543"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/raf-22038.png",
+            "sha256": "3df8dd330d2a0f1acc30c4aafcc78203d54ced0ae2cad1d05cd8e94bbbcf961f"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/tatra-t600.png",
+            "sha256": "1ce4db44b20a5a9e2a48cff699de5d534827df8759c3898d7f71abd45c4eaf0a"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/gaz-m72.png",
+            "sha256": "2b6c6ce3988e1618458f45f3c4c787358e568958d0e89ce96f2953592d05de6d"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/zil-111g.png",
+            "sha256": "d0413dec96185db1eb969c8aebc05dff57c11d79e08c12b916b2d43de751670b"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/moskvich-400-401.png",
+            "sha256": "671991e209aae2f713617d59719f5fcd1ac4eb7313c6594d925c2e5bfa1bba36"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/gaz-55.png",
+            "sha256": "1fb98fd5eca04d6f9d98ed6ff1c9c675953999641e864b91f381d77e962093cd"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/gaz-51a.png",
+            "sha256": "fa0e08c7ab110218c8b9276115526f2ca9c2745343f87c4a26b4b09ba80c9ef3"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/gaz-a.png",
+            "sha256": "1edf92c33e7ea182d4f94e5a6b073d825a43b46d9957be834162a751b68e2ff2"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/fiat-126p.png",
+            "sha256": "0092603b8cbdf6c1bd44c078a1f3b6ef6683c0401326f2a9353906e8a58ea1e8"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/maz-5551.png",
+            "sha256": "c8fdb13c1ce34a3068c6a20d666b05f5732af0da27a32c3bc2e0229f9574eddc"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/moskvich-430.png",
+            "sha256": "ae75f6e32b0188a7c81a7990565f48b0059137b20fdbae9c299ddac164601469"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/lada-riva-estate.png",
+            "sha256": "3896850a9a6ec0c3bb19f1d15211989ccb75e29d764afaa8a6ffb498507a0a43"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/maz-205.png",
+            "sha256": "1ae96c8056fd14aed9cc1f7fe8e486852aa049c91b30f7662e54c4b07a9c910f"
+          },
+          {
+            "path": "<repo>/work/wave-i/candidates/maz-5432.png",
+            "sha256": "4701c957789551d8c4c49d3e8f338b258d283c301c2ea46e56aea10011a59865"
+          },
+          {
+            "path": "<repo>/work/wave-i/rejected-first-pass/eraz-3730-rectangular-lamps.png",
+            "sha256": "d0e8284e4956a1712acb2f9999f63697cdac9b1f09ac1372a70fe27feadc4863"
+          },
+          {
+            "path": "<repo>/work/wave-i/rejected-first-pass/gaz-69a-extra-door.png",
+            "sha256": "852047e77e54699b910d4fa59fbc53a851fdaca607592706360a0730ec6fb33b"
+          },
+          {
+            "path": "<repo>/work/wave-i/rejected-first-pass/skoda-100-random-lettering.png",
+            "sha256": "d885a83093079134f430c52610252ba822b131bdd564e3d9bd28a41da6d5c837"
+          },
+          {
+            "path": "<repo>/work/wave-i/rejected-framing/gaz-55-attempt-1.png",
+            "sha256": "2adaa29c81350bae7c644ee4f82940d06575dc5db43aeb096698d2c0790d776b"
+          },
+          {
+            "path": "<repo>/work/wave-i/rejected-framing/raf-22038-attempt-1.png",
+            "sha256": "d0ad60fa3272a4474b6bc878125aab7cbcf8658e2bfc85e6cf67a7cc8a70c400"
+          },
+          {
+            "path": "<repo>/work/wave-i/rejected-framing/maz-205-attempt-1.png",
+            "sha256": "53dc57d90bce12f638c6fa85bed4198f1c76b003b011100e82c9104912074e8c"
+          },
+          {
+            "path": "<repo>/work/wave-i/rejected-framing/gaz-03-30-attempt-1.png",
+            "sha256": "13bafec48a3ab543621ca640786e9ed4a4c717e58a34a7ce081b94833a4cf00f"
+          },
+          {
+            "path": "<repo>/work/wave-i/rejected-framing/lada-riva-estate-attempt-1.png",
+            "sha256": "c000116983755797f3a9fe21e6b8d82094e0587197690d01de3b8d25633a7b6b"
+          },
+          {
+            "path": "<repo>/work/wave-i/rejected-framing/gaz-a-attempt-1.png",
+            "sha256": "6c41ee27cc0a2716edcbf6edfdeb67fafdf5478b2bacb04d34f0627a35bd1cc9"
+          },
+          {
+            "path": "<repo>/work/wave-i/rejected-framing/zil-111g-attempt-1.png",
+            "sha256": "004b7bc1ff92bd7ccbbf6bb8220700413e23178265747e346ca635288139ef67"
+          }
+        ],
+        "after_allocated_bytes": 0
+      },
+      {
+        "path": "<repo>/work/wave-t/wave-t-contact-sheet.png",
+        "before_allocated_bytes": 7000064,
+        "sha256": "46fdd6bc2dfab21fd74ac2f0e58f40c14daf6ccda9b16de5a18ff166a64dc327",
+        "dimensions": [
+          1616,
+          1420
+        ],
+        "mtime_utc": "2026-09-29T16:53:52.046128+00:00",
+        "why_safe_to_regenerate": "Old contact-sheet review grid, preserved sibling individual model images and review JSON; no unique master/source discarded",
+        "lsof_no_open_paths": true,
+        "preserved_individual_sources": [
+          {
+            "path": "<repo>/work/wave-t/candidates/tsarm-ritsa-gaz51.png",
+            "sha256": "2a49b36ee8acb294617e65b8a6b3be6eed6f119231b03e1e17630803f70a4897"
+          },
+          {
+            "path": "<repo>/work/wave-t/candidates/kubanets-t12-02.png",
+            "sha256": "aebafc098a5fd58d8d2ce09d5f47d81e24a767d374f02782e12dc59b186b8621"
+          },
+          {
+            "path": "<repo>/work/wave-t/candidates/gaz51a-tsarm-tourist.png",
+            "sha256": "2a49b36ee8acb294617e65b8a6b3be6eed6f119231b03e1e17630803f70a4897"
+          },
+          {
+            "path": "<repo>/work/wave-t/candidates/yaa-4-flatbed.png",
+            "sha256": "1efff36bdc60db2af0dd7166525309a6b4000876540f9780735f0c3656b9942e"
+          },
+          {
+            "path": "<repo>/work/wave-t/candidates/zis-5v-bz-39.png",
+            "sha256": "3adfa15f9616053a3b6124e2bdd6fe982c663913342e1a4ec7c1835be10a4b33"
+          },
+          {
+            "path": "<repo>/work/wave-t/candidates/uaz3303-t12-02-kubanets.png",
+            "sha256": "aebafc098a5fd58d8d2ce09d5f47d81e24a767d374f02782e12dc59b186b8621"
+          },
+          {
+            "path": "<repo>/work/wave-t/candidates/apa-7-moskvich-400-airfield.png",
+            "sha256": "0aa62324382c7e4ee43271228dc0909fd250321b5825ac134d2afbc9ed25bf18"
+          },
+          {
+            "path": "<repo>/work/wave-t/candidates/amo-f-15-bus.png",
+            "sha256": "d6cdc6e598841ba11b1e1af4a860262287d504b1678a1ab1e0891399c2846d84"
+          },
+          {
+            "path": "<repo>/work/wave-t/candidates/moskvich-407-coupe.png",
+            "sha256": "a865038b01d684cf57191d4c2d99eec909fb77db3a213a8cebd8f68991480279"
+          },
+          {
+            "path": "<repo>/work/wave-t/candidates/moskvich-400-apa-7.png",
+            "sha256": "0aa62324382c7e4ee43271228dc0909fd250321b5825ac134d2afbc9ed25bf18"
+          },
+          {
+            "path": "<repo>/work/wave-t/candidates/uaz-3171.png",
+            "sha256": "3a2c5a01cf7f48931478cfa77dc5b4c1e1691b12cd56b74b76bc6972560df8bd"
+          },
+          {
+            "path": "<repo>/work/wave-t/candidates/amo-f15-ambulance.png",
+            "sha256": "921a160afdca4a54a922df1d340ba92a9940c75ef709fe049e787e1b0b15df87"
+          },
+          {
+            "path": "<repo>/work/wave-t/candidates/zis-5v-bz-generic.png",
+            "sha256": "3adfa15f9616053a3b6124e2bdd6fe982c663913342e1a4ec7c1835be10a4b33"
+          },
+          {
+            "path": "<repo>/work/wave-t/candidates/yaag-5-flatbed.png",
+            "sha256": "6296127624d56a5a2f4e1f6b4fec87c650556e89d32eb2b5d28c0c469e9be97a"
+          },
+          {
+            "path": "<repo>/work/wave-t/candidates/asm-zis-5.png",
+            "sha256": "544dc82609f4a927e4166e728a5beafdf3fbf29c348d4c810350e13e2691a44f"
+          },
+          {
+            "path": "<repo>/work/wave-t/final/tsarm-ritsa-gaz51.png",
+            "sha256": "2a49b36ee8acb294617e65b8a6b3be6eed6f119231b03e1e17630803f70a4897"
+          },
+          {
+            "path": "<repo>/work/wave-t/final/kubanets-t12-02.png",
+            "sha256": "aebafc098a5fd58d8d2ce09d5f47d81e24a767d374f02782e12dc59b186b8621"
+          },
+          {
+            "path": "<repo>/work/wave-t/final/gaz51a-tsarm-tourist.png",
+            "sha256": "2a49b36ee8acb294617e65b8a6b3be6eed6f119231b03e1e17630803f70a4897"
+          },
+          {
+            "path": "<repo>/work/wave-t/final/yaa-4-flatbed.png",
+            "sha256": "1efff36bdc60db2af0dd7166525309a6b4000876540f9780735f0c3656b9942e"
+          },
+          {
+            "path": "<repo>/work/wave-t/final/zis-5v-bz-39.png",
+            "sha256": "3adfa15f9616053a3b6124e2bdd6fe982c663913342e1a4ec7c1835be10a4b33"
+          },
+          {
+            "path": "<repo>/work/wave-t/final/uaz3303-t12-02-kubanets.png",
+            "sha256": "aebafc098a5fd58d8d2ce09d5f47d81e24a767d374f02782e12dc59b186b8621"
+          },
+          {
+            "path": "<repo>/work/wave-t/final/apa-7-moskvich-400-airfield.png",
+            "sha256": "0aa62324382c7e4ee43271228dc0909fd250321b5825ac134d2afbc9ed25bf18"
+          },
+          {
+            "path": "<repo>/work/wave-t/final/amo-f-15-bus.png",
+            "sha256": "d6cdc6e598841ba11b1e1af4a860262287d504b1678a1ab1e0891399c2846d84"
+          },
+          {
+            "path": "<repo>/work/wave-t/final/moskvich-407-coupe.png",
+            "sha256": "a865038b01d684cf57191d4c2d99eec909fb77db3a213a8cebd8f68991480279"
+          },
+          {
+            "path": "<repo>/work/wave-t/final/moskvich-400-apa-7.png",
+            "sha256": "0aa62324382c7e4ee43271228dc0909fd250321b5825ac134d2afbc9ed25bf18"
+          },
+          {
+            "path": "<repo>/work/wave-t/final/uaz-3171.png",
+            "sha256": "3a2c5a01cf7f48931478cfa77dc5b4c1e1691b12cd56b74b76bc6972560df8bd"
+          },
+          {
+            "path": "<repo>/work/wave-t/final/amo-f15-ambulance.png",
+            "sha256": "921a160afdca4a54a922df1d340ba92a9940c75ef709fe049e787e1b0b15df87"
+          },
+          {
+            "path": "<repo>/work/wave-t/final/zis-5v-bz-generic.png",
+            "sha256": "3adfa15f9616053a3b6124e2bdd6fe982c663913342e1a4ec7c1835be10a4b33"
+          },
+          {
+            "path": "<repo>/work/wave-t/final/yaag-5-flatbed.png",
+            "sha256": "6296127624d56a5a2f4e1f6b4fec87c650556e89d32eb2b5d28c0c469e9be97a"
+          },
+          {
+            "path": "<repo>/work/wave-t/final/asm-zis-5.png",
+            "sha256": "544dc82609f4a927e4166e728a5beafdf3fbf29c348d4c810350e13e2691a44f"
+          }
+        ],
+        "after_allocated_bytes": 0
+      }
+    ]
+  },
+  "filesystem_available_delta_note": "Observational delta during concurrent image generation and Docker Desktop startup/shutdown; actual exact allocated bytes removed are separately summed. Initial read-only df was4,043,436,032B available before Docker startup; cleanup before snapshot was captured after Docker startup.",
+  "deleted_path_count": 25,
+  "all_deleted_paths_verified_absent": true,
+  "no_overlap_previous_cleanup": true,
+  "no_unique_user_input_or_active_data_deleted": true,
+  "prior_cleanup_report": "<repo>/work/fixes248-publication-20261206/storage-cleanup.json",
+  "combined_with_prior_deleted_allocated_bytes": 1946443776
+}

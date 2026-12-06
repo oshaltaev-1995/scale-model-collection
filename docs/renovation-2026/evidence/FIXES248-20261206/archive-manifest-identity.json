@@ -1,0 +1,2485 @@
+{
+  "source_sha256": "cd7ea01363293552164286b8e8776a05e9291afab4884f7069fb2a5d19cf777e",
+  "rows": [
+    {
+      "n": 1,
+      "item_id": "1346297f-fe74-4c3a-ace5-09c1413d23b4",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "МТБ-82Д, троллейбус, бежевый/зелёный",
+      "old_media_id": "f1534c79-e90e-5097-bcac-64809c817874",
+      "old_body_sha256": "2f99ee90e6eb94fc6d0aa0b89e45e93b9eee15aa7b9d6ab663bfbbc4e49d2ad4",
+      "provided_master": "masters/sova/1346297f-fe74-4c3a-ace5-09c1413d23b4.png",
+      "provided_master_sha256": "f2fe30c66535acd148e564249a4d8bf21f759b8942d3ce5efc9fe7fdf0654e7f"
+    },
+    {
+      "n": 2,
+      "item_id": "4b3632ed-f36c-4916-bdc0-ea649559c93a",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "МТБ-82Д, троллейбус, оранжевый/бежевый",
+      "old_media_id": "d3468581-f286-5a8d-bcfa-8838dcd87566",
+      "old_body_sha256": "2f99ee90e6eb94fc6d0aa0b89e45e93b9eee15aa7b9d6ab663bfbbc4e49d2ad4",
+      "provided_master": "masters/sova/4b3632ed-f36c-4916-bdc0-ea649559c93a.png",
+      "provided_master_sha256": "d38729987fe34d6f98255b7abf43e7d5234d16b7a657205741ccf9c5425fe0c5"
+    },
+    {
+      "n": 3,
+      "item_id": "6eea8713-52dd-42ad-a9ac-6524541fee32",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ЛАЗ-695Н, автобус «Орлёнок»",
+      "old_media_id": "7051db7b-ea77-50bd-829f-3ead192a1171",
+      "old_body_sha256": "da01e96b260c3d54f6015aef26a114ea1f83ebb0ba8d5d6b707e678e30fabb59",
+      "provided_master": "masters/sova/6eea8713-52dd-42ad-a9ac-6524541fee32.png",
+      "provided_master_sha256": "f09fb9af19b6916b1c7e78823a0c46af5710ee436cf99ca50755c3bf732922ac"
+    },
+    {
+      "n": 4,
+      "item_id": "9fdcb462-7e61-4dfa-a15f-0037bd374ea8",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ЛАЗ-695Н, автобус «Артек»",
+      "old_media_id": "29cd4388-0e03-54bb-9f2f-2031fa00ceac",
+      "old_body_sha256": "da01e96b260c3d54f6015aef26a114ea1f83ebb0ba8d5d6b707e678e30fabb59",
+      "provided_master": "masters/sova/9fdcb462-7e61-4dfa-a15f-0037bd374ea8.png",
+      "provided_master_sha256": "6752de8bd89602c47ef98437b4e17d21e25bc517c41b3b50b4b023072f073e9d"
+    },
+    {
+      "n": 5,
+      "item_id": "43388e4c-56f3-4753-8d7e-08e4745ec00a",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-260, автобус, белый",
+      "old_media_id": "cadea4cb-3657-58ce-a513-1076a446c6af",
+      "old_body_sha256": "ca1e8936f080df2f0c354fcda16a39edf8f6fa10ce4fd0fa3999b46d86de8dee",
+      "provided_master": "masters/sova/43388e4c-56f3-4753-8d7e-08e4745ec00a.png",
+      "provided_master_sha256": "12cc235dd3b14a190096dcb0902f025fdd76e9f5f473a68ec0f56df47187ea29"
+    },
+    {
+      "n": 6,
+      "item_id": "6881b50b-6a07-4cb9-97ec-f6c796682d70",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-260, автобус, белый/синий",
+      "old_media_id": "c07fb6cd-8b57-55ca-bd19-18b318aa9b87",
+      "old_body_sha256": "ca1e8936f080df2f0c354fcda16a39edf8f6fa10ce4fd0fa3999b46d86de8dee",
+      "provided_master": "masters/sova/6881b50b-6a07-4cb9-97ec-f6c796682d70.png",
+      "provided_master_sha256": "0605ee63b73ccb22cd5942b04294fb9d096333198acdfc9499cbe46711880515"
+    },
+    {
+      "n": 7,
+      "item_id": "a5929ebb-b1a9-4897-b7dd-ca4b595b6069",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-260, автобус, белый/красный, красный низ кузова",
+      "old_media_id": "e44516bb-445a-51ed-b6fa-1390545a91a3",
+      "old_body_sha256": "ca1e8936f080df2f0c354fcda16a39edf8f6fa10ce4fd0fa3999b46d86de8dee",
+      "provided_master": "masters/sova/a5929ebb-b1a9-4897-b7dd-ca4b595b6069.png",
+      "provided_master_sha256": "55cb7f35827013d362695f96c17ed58a0dd94d91f051f2915cf7359f6bef6208"
+    },
+    {
+      "n": 8,
+      "item_id": "971148bd-ee74-40f1-8a17-2cdbe755b8c9",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-260, автобус, жёлтый/красный",
+      "old_media_id": "3d27ace8-752f-5811-abd0-f9d81ef18698",
+      "old_body_sha256": "ca1e8936f080df2f0c354fcda16a39edf8f6fa10ce4fd0fa3999b46d86de8dee",
+      "provided_master": "masters/sova/971148bd-ee74-40f1-8a17-2cdbe755b8c9.png",
+      "provided_master_sha256": "d22cd26324890b083836f2f2e641e42cb326643b8f2af0c7bc208e06cb889299"
+    },
+    {
+      "n": 9,
+      "item_id": "5d837f5c-913f-4ac6-b7e8-d8a9465efb16",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-260, автобус, жёлтый, белые диски",
+      "old_media_id": "7a82b40c-743c-5497-b46d-5b614dc4f07d",
+      "old_body_sha256": "ca1e8936f080df2f0c354fcda16a39edf8f6fa10ce4fd0fa3999b46d86de8dee",
+      "provided_master": "masters/sova/5d837f5c-913f-4ac6-b7e8-d8a9465efb16.png",
+      "provided_master_sha256": "58a47a319da117c866db8ceb70aef25877ccdc57cf099366908a23a246f561ba"
+    },
+    {
+      "n": 10,
+      "item_id": "ceb6ef74-84f4-4b16-8e95-17cbb80203c0",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-260, автобус, жёлтый/белый",
+      "old_media_id": "ca654f2f-b370-5ffb-b506-efb48e9f1e65",
+      "old_body_sha256": "ca1e8936f080df2f0c354fcda16a39edf8f6fa10ce4fd0fa3999b46d86de8dee",
+      "provided_master": "masters/sova/ceb6ef74-84f4-4b16-8e95-17cbb80203c0.png",
+      "provided_master_sha256": "44937fcf201d330e228098ecc824d16de67619e400c7c0f3d1cc59d36809c640"
+    },
+    {
+      "n": 11,
+      "item_id": "c4675d86-2a2b-413b-8afa-3f8fb5c8668e",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-260, автобус, жёлтый, жёлтые диски",
+      "old_media_id": "03077597-7181-57f6-b6eb-c6a836299e39",
+      "old_body_sha256": "ca1e8936f080df2f0c354fcda16a39edf8f6fa10ce4fd0fa3999b46d86de8dee",
+      "provided_master": "masters/sova/c4675d86-2a2b-413b-8afa-3f8fb5c8668e.png",
+      "provided_master_sha256": "931d5841fadbb3fc7bd8fdcdf9370e0923c518b611946b48aaedd56a3aff1414"
+    },
+    {
+      "n": 12,
+      "item_id": "65be1eaa-ab53-45d5-bdce-8a2627a3e774",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-260, автобус, белый/красный, широкая средняя полоса",
+      "old_media_id": "a0ee3d6f-85e2-59c5-a171-2ca5fcde211b",
+      "old_body_sha256": "ca1e8936f080df2f0c354fcda16a39edf8f6fa10ce4fd0fa3999b46d86de8dee",
+      "provided_master": "masters/sova/65be1eaa-ab53-45d5-bdce-8a2627a3e774.png",
+      "provided_master_sha256": "f3153256d5b1eea007f9a507f276e57a6f2e20ce1514f5f5ca4e165e59228848"
+    },
+    {
+      "n": 13,
+      "item_id": "d8fd9807-2295-4889-a937-b619f1a9fedc",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-260, автобус с планетарными дверями, серый/синий",
+      "old_media_id": "71476da5-ac8a-52d9-b87b-1cb18a60ca50",
+      "old_body_sha256": "ca1e8936f080df2f0c354fcda16a39edf8f6fa10ce4fd0fa3999b46d86de8dee",
+      "provided_master": "masters/sova/d8fd9807-2295-4889-a937-b619f1a9fedc.png",
+      "provided_master_sha256": "a429a4961b047efa381f4395db58d721172f26a58b0e985bb4ed33eb1f186d49"
+    },
+    {
+      "n": 14,
+      "item_id": "1cf8edc8-d233-4d44-9a56-8352b74de573",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-260.06, укороченный автобус, синий/белый",
+      "old_media_id": "46ab4733-504f-5594-aedb-0190749bc6cb",
+      "old_body_sha256": "ca1e8936f080df2f0c354fcda16a39edf8f6fa10ce4fd0fa3999b46d86de8dee",
+      "provided_master": "masters/sova/1cf8edc8-d233-4d44-9a56-8352b74de573.png",
+      "provided_master_sha256": "842a9882d0bc4777c28c775a378cd56683e7ee9940a9234db5d5230dc4fd58d9"
+    },
+    {
+      "n": 15,
+      "item_id": "21098b79-684c-482c-a42a-40e422c59e5e",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ЛиАЗ-677М, автобус, красный/белый, белый низ передка",
+      "old_media_id": "9f05525e-c4d1-5192-95aa-57a0bb422c88",
+      "old_body_sha256": "bcfcee508b6e5e0aaf5f64c77b0f8ae65328da0290cb0b3c172e164d350725b5",
+      "provided_master": "masters/sova/21098b79-684c-482c-a42a-40e422c59e5e.png",
+      "provided_master_sha256": "4f64f494dd630346f9fad1ed600d748e94edbd584d20d487a271eef18dd3a441"
+    },
+    {
+      "n": 16,
+      "item_id": "26a02fb4-8ea5-4b43-8991-b9c38dc491d0",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ЛиАЗ-677М, автобус, жёлтый, белые двери, жёлтый передний бампер",
+      "old_media_id": "f1e2e64e-997d-5cc7-89cd-71cceb7a7df1",
+      "old_body_sha256": "bcfcee508b6e5e0aaf5f64c77b0f8ae65328da0290cb0b3c172e164d350725b5",
+      "provided_master": "masters/sova/26a02fb4-8ea5-4b43-8991-b9c38dc491d0.png",
+      "provided_master_sha256": "6608183ef1ca4b528bbf2f7054e7ce5913539e86aff68b64021e1f6f9202c844"
+    },
+    {
+      "n": 17,
+      "item_id": "c8e7cf6e-e988-4861-aba1-d3354d5d8570",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ЛиАЗ-677М, автобус, белый/зелёный",
+      "old_media_id": "0f64fe93-da8d-5671-82b3-58c34fe40212",
+      "old_body_sha256": "bcfcee508b6e5e0aaf5f64c77b0f8ae65328da0290cb0b3c172e164d350725b5",
+      "provided_master": "masters/sova/c8e7cf6e-e988-4861-aba1-d3354d5d8570.png",
+      "provided_master_sha256": "e80e73cb4a44c1844633b7f35d20a5740fed8841445af450c61d2c9d16944900"
+    },
+    {
+      "n": 18,
+      "item_id": "47333005-2fe2-4e17-bf35-3df7b866a14a",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ЛиАЗ-677М, автобус, красный/белый, красный передок",
+      "old_media_id": "3cdd2963-2c46-5b1d-b0a0-51bdb1dab88c",
+      "old_body_sha256": "bcfcee508b6e5e0aaf5f64c77b0f8ae65328da0290cb0b3c172e164d350725b5",
+      "provided_master": "masters/sova/47333005-2fe2-4e17-bf35-3df7b866a14a.png",
+      "provided_master_sha256": "7e07b478dec8a5e500d857ccdeea7d7fb3251fb8e135e6a54d5a92ab567a433a"
+    },
+    {
+      "n": 19,
+      "item_id": "5dd82e38-d94c-4f74-a2cb-b5356b28bd0a",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ЛиАЗ-677М, автобус, белый/красный, красный низ кузова",
+      "old_media_id": "6412e52e-7bd1-5b5b-a143-f4239a6aff4e",
+      "old_body_sha256": "bcfcee508b6e5e0aaf5f64c77b0f8ae65328da0290cb0b3c172e164d350725b5",
+      "provided_master": "masters/sova/5dd82e38-d94c-4f74-a2cb-b5356b28bd0a.png",
+      "provided_master_sha256": "beccbe703de2192eafe8066b5856f4105536b425b3dd57cfa8b047057e4265fa"
+    },
+    {
+      "n": 20,
+      "item_id": "8c39e988-f88c-4dd1-a8b2-bfcb93576307",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ЛиАЗ-677М, автобус, белый/синий, белая крыша",
+      "old_media_id": "c38f5568-98f6-592f-bfc5-5034de98e83c",
+      "old_body_sha256": "bcfcee508b6e5e0aaf5f64c77b0f8ae65328da0290cb0b3c172e164d350725b5",
+      "provided_master": "masters/sova/8c39e988-f88c-4dd1-a8b2-bfcb93576307.png",
+      "provided_master_sha256": "69ec6aa35f7cdb24b7b4d0aee72a2194acc15c7fa536d04dd49b448a50a2d6c3"
+    },
+    {
+      "n": 21,
+      "item_id": "1bba939f-eba4-41ca-97fd-4cde6258628f",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ЛиАЗ-677М, городской автобус, белый/голубой, синяя крыша",
+      "old_media_id": "aadd7547-39cf-530f-95d7-fb1b39f893f5",
+      "old_body_sha256": "bcfcee508b6e5e0aaf5f64c77b0f8ae65328da0290cb0b3c172e164d350725b5",
+      "provided_master": "masters/sova/1bba939f-eba4-41ca-97fd-4cde6258628f.png",
+      "provided_master_sha256": "64d20294a42e56683614a675a6f41169f89f020838f1162c2eee7b6ef21f61fe"
+    },
+    {
+      "n": 22,
+      "item_id": "2564c335-419a-4285-b9c8-a6763695dbc0",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ЛиАЗ-677М, городской автобус, белый/жёлтый",
+      "old_media_id": "c6597ec6-e70e-5c02-86a5-fc94371ce0f1",
+      "old_body_sha256": "bcfcee508b6e5e0aaf5f64c77b0f8ae65328da0290cb0b3c172e164d350725b5",
+      "provided_master": "masters/sova/2564c335-419a-4285-b9c8-a6763695dbc0.png",
+      "provided_master_sha256": "6c9d65d797dbb9eaeaddecb2db35dbb22eeeb998b54b5d85137d6a450b43e45a"
+    },
+    {
+      "n": 23,
+      "item_id": "26842801-aa08-4538-aa9f-3d34b232c29d",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-556, автобус, белый/красный",
+      "old_media_id": "4a2339f6-c774-5740-9f28-402515e5931f",
+      "old_body_sha256": "605dd74b66a1239356682cc7dc5066d5d8d75d14db51ef339aa9f5c0f851c013",
+      "provided_master": "masters/sova/26842801-aa08-4538-aa9f-3d34b232c29d.png",
+      "provided_master_sha256": "a2b35485afabaf38fdc096dd8f908889f0457553f56c6ea588d0755eb6500fb5"
+    },
+    {
+      "n": 24,
+      "item_id": "791a11c0-4adc-4a28-bb13-401a5c278742",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-556, автобус, серебристый/синий",
+      "old_media_id": "4884c0ba-c05f-5095-8b3f-85833ba7a3bf",
+      "old_body_sha256": "605dd74b66a1239356682cc7dc5066d5d8d75d14db51ef339aa9f5c0f851c013",
+      "provided_master": "masters/sova/791a11c0-4adc-4a28-bb13-401a5c278742.png",
+      "provided_master_sha256": "1096106016422204754728d7846c5f19d5417922013c38c67a5b690b1b539297"
+    },
+    {
+      "n": 25,
+      "item_id": "eec3691b-f14c-4d42-80c5-e4461d0215f1",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-280, сочленённый автобус, красный/жёлтый",
+      "old_media_id": "8afadca7-b167-5f14-9573-de4d56c87581",
+      "old_body_sha256": "f44cae02223a3aeb80cb894d78951855f888abe6cfb1fe3bbd88b08890834b8d",
+      "provided_master": "masters/sova/eec3691b-f14c-4d42-80c5-e4461d0215f1.png",
+      "provided_master_sha256": "f8cdc029780cf17d48a3585cd813c3443849fe1b05b87a7ecc67eab4fc365911"
+    },
+    {
+      "n": 26,
+      "item_id": "5725ba35-0a47-4382-82d5-ec37fbd60ec2",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-280, сочленённый автобус, белый/синий",
+      "old_media_id": "cd8d535f-8dc3-5572-aa85-b6a2ef77ef21",
+      "old_body_sha256": "f44cae02223a3aeb80cb894d78951855f888abe6cfb1fe3bbd88b08890834b8d",
+      "provided_master": "masters/sova/5725ba35-0a47-4382-82d5-ec37fbd60ec2.png",
+      "provided_master_sha256": "515a152556a2f6ddf7c74093287d00351bea1ab2fcade0dbf1e1ada2758278d6"
+    },
+    {
+      "n": 27,
+      "item_id": "f2e7dd56-7926-47f1-968a-d83867497c5c",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-280.33, сочленённый автобус, красный/белый, широкая красная полоса",
+      "old_media_id": "ad7e6c80-e16f-518e-a191-896810dbf66c",
+      "old_body_sha256": "f44cae02223a3aeb80cb894d78951855f888abe6cfb1fe3bbd88b08890834b8d",
+      "provided_master": "masters/sova/f2e7dd56-7926-47f1-968a-d83867497c5c.png",
+      "provided_master_sha256": "c836a1c0bc28a64305c10bdfc7f162a4b58e44ed2f841d88f0a001b306963ed0"
+    },
+    {
+      "n": 28,
+      "item_id": "037ddc2b-b5cb-41f1-bf42-a0e32b04a6bc",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-280.33, сочленённый автобус, белый/зелёный",
+      "old_media_id": "65b742f9-5f24-5663-806a-a1d4aa9de309",
+      "old_body_sha256": "f44cae02223a3aeb80cb894d78951855f888abe6cfb1fe3bbd88b08890834b8d",
+      "provided_master": "masters/sova/037ddc2b-b5cb-41f1-bf42-a0e32b04a6bc.png",
+      "provided_master_sha256": "3dd046179a4b88621f11f23780decb64b9d616b15b6ba97de02179da08c15466"
+    },
+    {
+      "n": 29,
+      "item_id": "35ae0004-8f5a-40ea-abad-32e6bee6ac0b",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-280.33, сочленённый автобус, белый/красный, узкая средняя полоса",
+      "old_media_id": "d93f35d1-f4a4-52bc-9e79-8001379bff7b",
+      "old_body_sha256": "f44cae02223a3aeb80cb894d78951855f888abe6cfb1fe3bbd88b08890834b8d",
+      "provided_master": "masters/sova/35ae0004-8f5a-40ea-abad-32e6bee6ac0b.png",
+      "provided_master_sha256": "1ab723946616aacfff9f35e704c0034d3c6e179fde0aa132dceeae16c38d63ca"
+    },
+    {
+      "n": 30,
+      "item_id": "88f5a321-140b-45b4-870d-ff0783bb4bac",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-280.33, сочленённый автобус, красный",
+      "old_media_id": "d05b5b0e-d708-574e-be2c-6d2e25eb0761",
+      "old_body_sha256": "f44cae02223a3aeb80cb894d78951855f888abe6cfb1fe3bbd88b08890834b8d",
+      "provided_master": "masters/sova/88f5a321-140b-45b4-870d-ff0783bb4bac.png",
+      "provided_master_sha256": "96734d6ca500805da28e0c0e0ceca40c08b31c708b76f0a7d950b0e1198953f1"
+    },
+    {
+      "n": 31,
+      "item_id": "79924262-3762-4f23-8bf3-edeaa99202a9",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-280.64, сочленённый автобус с планетарными дверями, белый/зелёный",
+      "old_media_id": "7d9f9af1-f820-545f-b537-2b35347a56f9",
+      "old_body_sha256": "f44cae02223a3aeb80cb894d78951855f888abe6cfb1fe3bbd88b08890834b8d",
+      "provided_master": "masters/sova/79924262-3762-4f23-8bf3-edeaa99202a9.png",
+      "provided_master_sha256": "1738ec210048f9de1ff7eed9f0ffe62ef0ac8747b3e33c3e14dbccf4efe50df2"
+    },
+    {
+      "n": 32,
+      "item_id": "55d47609-bb96-4ee2-b823-fb7c07ee9501",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-280.64, сочленённый автобус с планетарными дверями, белый/синий",
+      "old_media_id": "adb37928-d222-50b4-97be-1c4ee7d021a5",
+      "old_body_sha256": "f44cae02223a3aeb80cb894d78951855f888abe6cfb1fe3bbd88b08890834b8d",
+      "provided_master": "masters/sova/55d47609-bb96-4ee2-b823-fb7c07ee9501.png",
+      "provided_master_sha256": "082002cef73e1f6a2b36c5244a8ea499945e385faad7b86a7e59916e7fc4012f"
+    },
+    {
+      "n": 33,
+      "item_id": "c82a0c17-8cf2-4656-a01d-d7941964eb5d",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-280.64, сочленённый автобус с планетарными дверями, белый/красный",
+      "old_media_id": "4af8e94f-dd01-520c-aa13-635e5d620595",
+      "old_body_sha256": "f44cae02223a3aeb80cb894d78951855f888abe6cfb1fe3bbd88b08890834b8d",
+      "provided_master": "masters/sova/c82a0c17-8cf2-4656-a01d-d7941964eb5d.png",
+      "provided_master_sha256": "f976cfe27983810847aaccceb9201a2bed7eeab3718ce1f74fb64736fa185c24"
+    },
+    {
+      "n": 34,
+      "item_id": "342fbc11-afc2-4892-aa31-70e5956857c9",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ЛАЗ-699Р, автобус, белый/зелёный",
+      "old_media_id": "c9a246c2-8b6f-54b3-9d4c-665e976e623a",
+      "old_body_sha256": "d2f945ead98cef33e44af20d4d8281079bed78035c2d2f7824a23053f6275d2e",
+      "provided_master": "masters/sova/342fbc11-afc2-4892-aa31-70e5956857c9.png",
+      "provided_master_sha256": "71a8440d33498a577fc9c9d4ab6b74071198e9343463a8d1ce923c6764284116"
+    },
+    {
+      "n": 35,
+      "item_id": "97e64327-c6fd-438e-ae3f-c34eb530fd88",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-250.59, автобус «Совтрансавто»",
+      "old_media_id": "015ad914-a570-5b09-a36c-aff3280ff6f9",
+      "old_body_sha256": "271541e868dbdb30b0bfa68b9d851e0db3e10d20314ed8f1b20d623b23f90cc1",
+      "provided_master": "masters/sova/97e64327-c6fd-438e-ae3f-c34eb530fd88.png",
+      "provided_master_sha256": "c7bf62049c60cf2a16001c23c7cc9f06a1cbdf22de32aacd29c5895688beaa39"
+    },
+    {
+      "n": 36,
+      "item_id": "9950d225-06ca-4d40-b5b4-61212f40d55f",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-250.59, автобус Intourist, красный/белый",
+      "old_media_id": "73f39604-06e1-50fa-98fb-805c3abca201",
+      "old_body_sha256": "271541e868dbdb30b0bfa68b9d851e0db3e10d20314ed8f1b20d623b23f90cc1",
+      "provided_master": "masters/sova/9950d225-06ca-4d40-b5b4-61212f40d55f.png",
+      "provided_master_sha256": "3fc5241db676efbda4d1819a19c54900585acf5052fc626e8f47e613828cefb6"
+    },
+    {
+      "n": 37,
+      "item_id": "efa64ba9-02f7-4ad3-856c-0fdc04df437d",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-250.59, автобус, синий/белый",
+      "old_media_id": "a3d80101-84f3-5fc6-972a-452efc38f45d",
+      "old_body_sha256": "271541e868dbdb30b0bfa68b9d851e0db3e10d20314ed8f1b20d623b23f90cc1",
+      "provided_master": "masters/sova/efa64ba9-02f7-4ad3-856c-0fdc04df437d.png",
+      "provided_master_sha256": "c9debc9ec2ae8421c3e2fd34392f3974862a92e3086d6cf87fee839cf924850e"
+    },
+    {
+      "n": 38,
+      "item_id": "c80255c3-40a7-4cf6-a179-ba175efac24e",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ЛиАЗ-5256, городской автобус, белый с оранжевыми полосами",
+      "old_media_id": "ced46458-f4b6-5731-b3ff-6a667e201a70",
+      "old_body_sha256": "06fc70a570df51f7b571949ef16129f45df476da2df8dea11329307df4bc978b",
+      "provided_master": "masters/sova/c80255c3-40a7-4cf6-a179-ba175efac24e.png",
+      "provided_master_sha256": "d4aae111615e1b0c4ad902303dc7dfb67c72aa81e701b747aa5da3dd4225f73c"
+    },
+    {
+      "n": 39,
+      "item_id": "85855e22-6510-472b-9fe2-0d97e203e367",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ЛАЗ-695Р, автобус, белый/зелёный",
+      "old_media_id": "9ca0ca20-7767-565c-bd7f-5d901de90afa",
+      "old_body_sha256": "2a26c16b1388ade5772ff227b31647781312d08f9513b2d6e9f0065e4dde3536",
+      "provided_master": "masters/sova/85855e22-6510-472b-9fe2-0d97e203e367.png",
+      "provided_master_sha256": "a7515985ecd2e42efac145004fc88e9cd756774bd4feeb3abeff4c71b11d2108"
+    },
+    {
+      "n": 40,
+      "item_id": "860e6b5e-f8ad-4d46-a569-37fd8c5b5c64",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-180, сочленённый автобус, белый/красный",
+      "old_media_id": "c535ec5a-2c7d-5e59-8b22-0c198888a894",
+      "old_body_sha256": "0b13736cd7116665b611f773571376ad695e63568d5da86417763994481f0eeb",
+      "provided_master": "masters/sova/860e6b5e-f8ad-4d46-a569-37fd8c5b5c64.png",
+      "provided_master_sha256": "ba4a1fb2f8615f00bda7ecfcdc2ac5115e398369c50fb0cf3f19b4b732f37052"
+    },
+    {
+      "n": 41,
+      "item_id": "2ddc8c47-638f-4d79-bd0c-f4762f02e9d7",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-180, сочленённый автобус, красный/чёрный",
+      "old_media_id": "0f3f9654-a4d6-5761-b9b0-7906983ec0b6",
+      "old_body_sha256": "0b13736cd7116665b611f773571376ad695e63568d5da86417763994481f0eeb",
+      "provided_master": "masters/sova/2ddc8c47-638f-4d79-bd0c-f4762f02e9d7.png",
+      "provided_master_sha256": "05f6be69a1bf45cadcc2b39982619ba2dd02d7af84df1a6745ac19a6876c90b0"
+    },
+    {
+      "n": 42,
+      "item_id": "2a41b548-356e-4e28-a801-206805fe9f15",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ПАЗ-672М, автобус, красный",
+      "old_media_id": "b885a396-b3ef-5a0d-979c-5f1141ab2680",
+      "old_body_sha256": "29c1b263b7d3e6075875f600de30ff62df76369b52c340c02857d73ef99aead0",
+      "provided_master": "masters/sova/2a41b548-356e-4e28-a801-206805fe9f15.png",
+      "provided_master_sha256": "eb61791c2839d6008f0f0e5c3b70e2465d24667a0e10b537122219daf4422a88"
+    },
+    {
+      "n": 43,
+      "item_id": "e2d26466-e769-402b-a0cc-20004c9a49b4",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ПАЗ-672М, автобус, белый/зелёный",
+      "old_media_id": "c2d93650-f9cf-574b-a765-0119a4c0c961",
+      "old_body_sha256": "29c1b263b7d3e6075875f600de30ff62df76369b52c340c02857d73ef99aead0",
+      "provided_master": "masters/sova/e2d26466-e769-402b-a0cc-20004c9a49b4.png",
+      "provided_master_sha256": "54ff812011e999ee4b82507cb973839bf83bda39098ac1f2c4626cec21aa987e"
+    },
+    {
+      "n": 44,
+      "item_id": "932865f7-30e7-4638-9425-11e85d5d329a",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ПАЗ-672М, автобус, белый/оранжевый",
+      "old_media_id": "caf70ccb-ef8f-5470-a764-d8f069ddd326",
+      "old_body_sha256": "29c1b263b7d3e6075875f600de30ff62df76369b52c340c02857d73ef99aead0",
+      "provided_master": "masters/sova/932865f7-30e7-4638-9425-11e85d5d329a.png",
+      "provided_master_sha256": "eca37bba5d2250a2163b68fe0fe4821312f52cb6e7058c9c396e1a7ac4b13b6b"
+    },
+    {
+      "n": 45,
+      "item_id": "77477ea8-5f58-40e6-963b-dfd8924cca1e",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ПАЗ-672М, милицейский автобус",
+      "old_media_id": "2d31324a-fb00-50bf-94c8-a870fb11a604",
+      "old_body_sha256": "29c1b263b7d3e6075875f600de30ff62df76369b52c340c02857d73ef99aead0",
+      "provided_master": "masters/sova/77477ea8-5f58-40e6-963b-dfd8924cca1e.png",
+      "provided_master_sha256": "51294eb72b197df2eba31e05bf00f637a356965b516919ab1d234ea5b0c38a8e"
+    },
+    {
+      "n": 46,
+      "item_id": "b95a3122-29af-42e4-a61d-0e6da2790ede",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "КАвЗ-3270, автобус",
+      "old_media_id": "083763d3-1ae0-5420-919a-890319151746",
+      "old_body_sha256": "535e7de0ea46e895f7fcb072bf074f700c0e3d7950c3c59e1fb27e044cd6d4ae",
+      "provided_master": "masters/sova/b95a3122-29af-42e4-a61d-0e6da2790ede.png",
+      "provided_master_sha256": "cd54556274b849a7f3379bc782c09a46d6aadfdddc3325dcc9e4ab3c07f8a852"
+    },
+    {
+      "n": 47,
+      "item_id": "f22e4be3-c563-46f1-b257-e8aee5245ff5",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ЗиУ-9, троллейбус, розовый",
+      "old_media_id": "e930bd73-7c4e-52c9-9d9e-01c4089f6144",
+      "old_body_sha256": "bf5409705b336f9a4f90b26bec7e4a98c5e76a113f58a1eda99d76f56ddbf882",
+      "provided_master": "masters/sova/f22e4be3-c563-46f1-b257-e8aee5245ff5.png",
+      "provided_master_sha256": "e8d021ab0d57329f6a2b7f766dda8269623bf3263083584913915887b346686f"
+    },
+    {
+      "n": 48,
+      "item_id": "eb467af1-a573-4a02-afeb-0ccda216c170",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ЗИС-8, автобус",
+      "old_media_id": "b9d5e12f-a7cf-5ff1-ac3d-68cf89a43062",
+      "old_body_sha256": "a543beaab52a522e274009d558765cdb07da363cbd48831d78f20c000cfbbc7f",
+      "provided_master": "masters/sova/eb467af1-a573-4a02-afeb-0ccda216c170.png",
+      "provided_master_sha256": "281e8b062fd21418bc998ac39cc772574d312abd0d9d742c58e98ef0ff0c635c"
+    },
+    {
+      "n": 49,
+      "item_id": "e435232b-1914-422c-a8bb-cb4850055fab",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ПАЗ-3205, автобус, белый/зелёный",
+      "old_media_id": "58d0bdc8-48cf-5b7f-bc54-e89f1795dc1e",
+      "old_body_sha256": "a0676a9e554d18b9a574be0991710db71328e9715f99d458b34212d1309dd47e",
+      "provided_master": "masters/sova/e435232b-1914-422c-a8bb-cb4850055fab.png",
+      "provided_master_sha256": "0f4b415928466509611e90b4d1ac874715c1a4281e6699845bb18d6ed161f1dd"
+    },
+    {
+      "n": 50,
+      "item_id": "15d8b70b-2311-463c-bf0a-28cf9c54fb97",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ПАЗ-3201, полноприводный автобус",
+      "old_media_id": "480acbda-a138-54a9-9b58-1860d44fce63",
+      "old_body_sha256": "5feb9e36eced4183d6d33c20a34b6312b909629a1c7c074de0c3a14da473a70f",
+      "provided_master": "masters/sova/15d8b70b-2311-463c-bf0a-28cf9c54fb97.png",
+      "provided_master_sha256": "6af5f2fff365a76bc5d716d219b6623b19133e24808b8e9b3b472c59484c4e7e"
+    },
+    {
+      "n": 51,
+      "item_id": "ed46ca38-a02a-41f5-8bf2-b96ca88e03f9",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-620, автобус, красный/жёлтый",
+      "old_media_id": "09a037f2-75d0-5669-bbae-c783d5c4194d",
+      "old_body_sha256": "89415521353cd4dcdd5208b87ea1235330a9183e8c0113d5b489d1bc089b9514",
+      "provided_master": "masters/sova/ed46ca38-a02a-41f5-8bf2-b96ca88e03f9.png",
+      "provided_master_sha256": "380751cf6dec98d5e3afb1f6cf08e9efc2aefcff764f3303655d827b2bfa35d6"
+    },
+    {
+      "n": 52,
+      "item_id": "3bf5a56c-6fc1-4b34-b184-3c339f03122b",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ЯТБ-1, троллейбус",
+      "old_media_id": "0a268dd9-1bcf-5c24-b1cb-23806cd9d966",
+      "old_body_sha256": "5e4da139145dcdc7b45604863e6c17f89f2b0df9d850fdcc8076f7a93b993f30",
+      "provided_master": "masters/sova/3bf5a56c-6fc1-4b34-b184-3c339f03122b.png",
+      "provided_master_sha256": "4d10dc1fe1106519b5f8efa40d1174a836f4ee0540e3b4b87c312d28c1c86720"
+    },
+    {
+      "n": 53,
+      "item_id": "bf6f1d5b-3cd8-469b-9251-04961b145bde",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ЛАЗ-4202, автобус, серый/голубой",
+      "old_media_id": "24796c0e-5a21-56f1-9821-cd513f456d11",
+      "old_body_sha256": "b04983092f7037d1aa33e451a3dad7d2a4daa004ec8fb7b211c140908779a0aa",
+      "provided_master": "masters/sova/bf6f1d5b-3cd8-469b-9251-04961b145bde.png",
+      "provided_master_sha256": "91462c56dc000e7474fb2901911c2d5c6c6de123bb70905dcb5e4e444f36118f"
+    },
+    {
+      "n": 54,
+      "item_id": "31dcc176-917b-49ec-a37d-0fd3b38ae5e2",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ЛК-2, троллейбус",
+      "old_media_id": "1ccf1aa0-1214-5192-87f5-408e710a4a84",
+      "old_body_sha256": "2f31b581b09905da2dce0c86affccacd73c1bb768aa9794d55c8e9dd55d98eda",
+      "provided_master": "masters/sova/31dcc176-917b-49ec-a37d-0fd3b38ae5e2.png",
+      "provided_master_sha256": "29af15564946d581be01f722b38a3786a6dc0202bcf5c2f8f61bf52d355def50"
+    },
+    {
+      "n": 55,
+      "item_id": "a6283a09-4887-4cfc-b358-021038eb13d8",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ЗИЛ-158А, экскурсионный автобус",
+      "old_media_id": "b5c9f4d7-51bc-5b61-8ed2-de8ef434621e",
+      "old_body_sha256": "34fa5dcfc9436ec708307eb5716256ff6ce3fab9ea07db891db820a1958f1582",
+      "provided_master": "masters/sova/a6283a09-4887-4cfc-b358-021038eb13d8.png",
+      "provided_master_sha256": "9ecc425bf3dee7242630c071152c2613d0275a485d6092b62cbb6d148310e7cb"
+    },
+    {
+      "n": 56,
+      "item_id": "13708db5-bcd5-4eac-8681-726f72f38b4a",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ЗиУ-10, сочленённый троллейбус, жёлтый/синий",
+      "old_media_id": "af1fa44a-3260-505c-9bd8-3c5833b1a595",
+      "old_body_sha256": "ccd9d041a6bea0069f74c26cd44c3b8cd989b45b7c13652685e539463eaf3d22",
+      "provided_master": "masters/sova/13708db5-bcd5-4eac-8681-726f72f38b4a.png",
+      "provided_master_sha256": "c68a99edcd4c056ffec171cb978d1b0c5c9ed03edbd9334ca81eaef0b12da2fc"
+    },
+    {
+      "n": 57,
+      "item_id": "81694abf-32cd-40b7-8a66-92fe30bed030",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "КТБ-4, троллейбус",
+      "old_media_id": "8f0273b7-ae39-52da-b51b-0843d0316801",
+      "old_body_sha256": "0212c0d4e30e9f38d3582db303922ea1630a275d647d08d40e6082a262a20487",
+      "provided_master": "masters/sova/81694abf-32cd-40b7-8a66-92fe30bed030.png",
+      "provided_master_sha256": "4adb88fd75299bfc890f1717c70a79f6a20850557dd9932eba33d03069b4539d"
+    },
+    {
+      "n": 58,
+      "item_id": "a47118e9-5f7f-417c-b4da-cfdff524ea0b",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Магнолия-5932, передвижная телевизионная станция",
+      "old_media_id": "0f34d5f6-7dce-5039-aaf5-36479a65b225",
+      "old_body_sha256": "b8d47ff7aa60e39a52865278a03131e7868b525bfaef8df6c1a70cfab7476c6a",
+      "provided_master": "masters/sova/a47118e9-5f7f-417c-b4da-cfdff524ea0b.png",
+      "provided_master_sha256": "1bb00af94c1cb7559bf749864c7f77e2ba33907400150a28eb054a59b9dc58d2"
+    },
+    {
+      "n": 59,
+      "item_id": "b3adbc24-0266-4856-919e-b2109f43260f",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "Икарус-293, трёхсекционный автобус, белый/синий",
+      "old_media_id": "db97b38d-d411-55c6-ba99-00308d4fff50",
+      "old_body_sha256": "d8b55e1b14464f2a51f9a568766b40669681fcd030f9a3dfa1a33db1fd1d2001",
+      "provided_master": "masters/sova/b3adbc24-0266-4856-919e-b2109f43260f.png",
+      "provided_master_sha256": "a18b745fd26f518b3669b18601d8ea9e069477341732c35deb0f86a5d3df2e69"
+    },
+    {
+      "n": 60,
+      "item_id": "8ba474c0-5fcd-4a97-b26b-96d731dc1a69",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ПАЗ-672М, пожарный штабной автобус",
+      "old_media_id": "2a6bb843-40de-5250-a7e9-99bfa1e36ef3",
+      "old_body_sha256": "0f8827d244cdbfcb3a95006382616eeb34f2722873b6878bfeed1eb4cc83a4cf",
+      "provided_master": "masters/sova/8ba474c0-5fcd-4a97-b26b-96d731dc1a69.png",
+      "provided_master_sha256": "ea3c6502b75aefc9dc67d04635ca533c30611aa51468b400c501d67fa56815a2"
+    },
+    {
+      "n": 61,
+      "item_id": "b3c7486a-1cb3-49d0-8d9f-b4ab6839eecd",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ПАЗ-672М, санитарный автобус",
+      "old_media_id": "e6262e95-d9be-5fd4-9887-f1a2afc6cdb6",
+      "old_body_sha256": "a4c1a7745427bd4e5eee43fd78ab90728117b289cb5a1a3b352ae18fccfe2853",
+      "provided_master": "masters/sova/b3c7486a-1cb3-49d0-8d9f-b4ab6839eecd.png",
+      "provided_master_sha256": "7b4f2f979dc5130659c6aeb02221bb30e91334736fa4e6b5722e592a8f6875d2"
+    },
+    {
+      "n": 62,
+      "item_id": "98b985c4-04c9-4c3d-a40c-0ed9194fbef4",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ПАЗ-3742, рефрижератор «Продукты»",
+      "old_media_id": "7ba2d8f0-e523-5072-8313-b5626e150167",
+      "old_body_sha256": "f3c1e54da290021be2b52ce25a121d57e109ef233140fb795b3c7269d4209547",
+      "provided_master": "masters/sova/98b985c4-04c9-4c3d-a40c-0ed9194fbef4.png",
+      "provided_master_sha256": "c895fcd2d39ba7298714934a5e9b01b853a86154a0d6e7cfceda63cd525e951a"
+    },
+    {
+      "n": 63,
+      "item_id": "28c4bb42-ab36-4e63-9fb6-01b12356766e",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ЛиАЗ-677М, автобус технической помощи",
+      "old_media_id": "6da3f5a5-8946-51b2-8ed6-48cdca36a762",
+      "old_body_sha256": "f8c50192a9787ce732ab91192bf1e33bc7c9978d695ec540b6ef3749f412ad66",
+      "provided_master": "masters/sova/28c4bb42-ab36-4e63-9fb6-01b12356766e.png",
+      "provided_master_sha256": "d2d2b67c6a6790a73dfb546ead1c6c49b5e17fdcfad89fd2faf4adeb795522cb"
+    },
+    {
+      "n": 64,
+      "item_id": "2686f0bf-66d1-464c-a84d-b27fe7ce4f1d",
+      "catalogue": "Советский Автобус (СОВА)",
+      "name": "ЛиАЗ-677М, автобус «Безопасность движения»",
+      "old_media_id": "de191e17-5c85-5106-9da2-e566ee20dc7e",
+      "old_body_sha256": "f8c50192a9787ce732ab91192bf1e33bc7c9978d695ec540b6ef3749f412ad66",
+      "provided_master": "masters/sova/2686f0bf-66d1-464c-a84d-b27fe7ce4f1d.png",
+      "provided_master_sha256": "ea064abb5d4ee7839be7035f7c861ef58a338cc0671be984cc016d63e387c224"
+    },
+    {
+      "n": 65,
+      "item_id": "e22e2f2e-cff3-4bb2-acca-885f1c020575",
+      "catalogue": "Элекон (АРЕК)",
+      "name": "МАЗ-7310 «Ураган», бортовой грузовик",
+      "old_media_id": "f799eb37-0d6a-5360-8b4a-f311a84bb9b8",
+      "old_body_sha256": "25264951a3d7232c349875c866b433af750578a245a5e6d9129cf1283f8f1416",
+      "provided_master": "masters/elecon/e22e2f2e-cff3-4bb2-acca-885f1c020575.png",
+      "provided_master_sha256": "7bc5b2863b74ab0ae7e28ee119ffcac0bd56bb7ebe4b6aa8a781bd6a4543e0da"
+    },
+    {
+      "n": 66,
+      "item_id": "31b9998d-e1dc-455b-b894-52195fe5aa11",
+      "catalogue": "Элекон (АРЕК)",
+      "name": "МАЗ-7310 «Ураган», аэродромный пожарный автомобиль",
+      "old_media_id": "180b140e-3202-5571-8633-7f7df7a4ae8a",
+      "old_body_sha256": "3f91b2d5acc704cbe83b2529a46ca5455a039e57a49fc992b3cf97db292059a0",
+      "provided_master": "masters/elecon/31b9998d-e1dc-455b-b894-52195fe5aa11.png",
+      "provided_master_sha256": "088b926e65648d39774ca86c9ca130fad84d9c114df44b3534669ae75e5cac74"
+    },
+    {
+      "n": 67,
+      "item_id": "e26f1ca8-c50e-458b-8c4d-fb11e33f8990",
+      "catalogue": "Элекон (АРЕК)",
+      "name": "КамАЗ-4310, фургон КУНГ",
+      "old_media_id": "9c84461f-6f2d-5b7d-b0f0-3922513d98bb",
+      "old_body_sha256": "14f6c666928c0ab2a91750f3d582b057a65763c364ecae7d0c18af18c37225a9",
+      "provided_master": "masters/elecon/e26f1ca8-c50e-458b-8c4d-fb11e33f8990.png",
+      "provided_master_sha256": "8e3d18daa2dd5c65c4263064d82f10486354c64c245c145e5bfff8e6180c51cb"
+    },
+    {
+      "n": 68,
+      "item_id": "add56337-3092-4c50-9a95-980b2fb800f7",
+      "catalogue": "Элекон (АРЕК)",
+      "name": "КамАЗ-55102, сельскохозяйственный самосвал",
+      "old_media_id": "2687fa61-d483-5948-976b-944ce2509378",
+      "old_body_sha256": "b3d684467ebbc0b15a16b0cdfa56878adafc0bd863aa4e6aa4295c68e5ebbc94",
+      "provided_master": "masters/elecon/add56337-3092-4c50-9a95-980b2fb800f7.png",
+      "provided_master_sha256": "af660a0b4da7dd272be2253aa07b9c55914849d58f87cae83390a7b205f90ec9"
+    },
+    {
+      "n": 69,
+      "item_id": "62b3e8ad-2ed2-4f9e-8f70-457605d0ceef",
+      "catalogue": "Элекон (АРЕК)",
+      "name": "КамАЗ-55105, сельскохозяйственный самосвал",
+      "old_media_id": "bd5db40e-447f-58a2-b4bf-fa94283b5cfd",
+      "old_body_sha256": "2ed4ff49f99771b469388a0f0e3d7a7204b5580c31080a263e1d46f65d578eb9",
+      "provided_master": "masters/elecon/62b3e8ad-2ed2-4f9e-8f70-457605d0ceef.png",
+      "provided_master_sha256": "9e65f9be511bf262af8658e4cf90442cc29b2390f4e0f157c9015481aa681ba4"
+    },
+    {
+      "n": 70,
+      "item_id": "fab262cd-eaa2-4eed-b51c-d1237e95660e",
+      "catalogue": "Элекон (АРЕК)",
+      "name": "КамАЗ-53212, кабина-шасси",
+      "old_media_id": "ebcf8b29-023e-5db2-a4bd-9e9e75c27284",
+      "old_body_sha256": "1bda260645685690a082ec87075813eb5d137ece2a17a8ee4ff4b4b85b5faab2",
+      "provided_master": "masters/elecon/fab262cd-eaa2-4eed-b51c-d1237e95660e.png",
+      "provided_master_sha256": "a4115de2c25fbeb2157459916bf4066a07bd787fdf794b738491652c4581d4bd"
+    },
+    {
+      "n": 71,
+      "item_id": "78063981-fad8-45d9-a610-5fe1746609d0",
+      "catalogue": "Элекон (АРЕК)",
+      "name": "Урал-5557, сельскохозяйственный самосвал",
+      "old_media_id": "6d4c1977-e5a6-5822-b20f-4884c7aca973",
+      "old_body_sha256": "7068788fb7de4b8779f3dcbe5134697f557b281f3012a8f16793d4540e037cad",
+      "provided_master": "masters/elecon/78063981-fad8-45d9-a610-5fe1746609d0.png",
+      "provided_master_sha256": "73b8c47d0cedcb1837f705673df0d74f1cd3bc50978d9e2279a4116f1c41eb06"
+    },
+    {
+      "n": 72,
+      "item_id": "3ab33f46-5300-46c5-8d47-e715df8d772d",
+      "catalogue": "Элекон (АРЕК)",
+      "name": "ЗИЛ-131, бортовой грузовик",
+      "old_media_id": "e3fd6303-d1f4-53c7-bc8f-a0b0ef4ca855",
+      "old_body_sha256": "6418b444516245ef27626bfa21a27d83b1f233185588f539afd33a8b91027510",
+      "provided_master": "masters/elecon/3ab33f46-5300-46c5-8d47-e715df8d772d.png",
+      "provided_master_sha256": "5915ce3c59e07d985cfec96f98215e16edc21dfcb14213d4eb09868629bc8e16"
+    },
+    {
+      "n": 73,
+      "item_id": "c1d49e96-e4f8-4c34-939b-582e4ea2b6de",
+      "catalogue": "Элекон (АРЕК)",
+      "name": "КамАЗ-4911 «Мастер», раллийный грузовик",
+      "old_media_id": "6a4bdc99-8a3f-5df1-a356-f86c4182ff38",
+      "old_body_sha256": "5c7cbe61d526cbc349c9f32b83143d7046de5ee27fa8741ee84106ad359d6ea9",
+      "provided_master": "masters/elecon/c1d49e96-e4f8-4c34-939b-582e4ea2b6de.png",
+      "provided_master_sha256": "901ac1ef9b81ba0ab60f81b2fbf18db692b93046c0d6999b2ea41c62e7540330"
+    },
+    {
+      "n": 74,
+      "item_id": "0caf608d-ee6d-4d2a-9cfc-5121d0d21308",
+      "catalogue": "Элекон (АРЕК)",
+      "name": "КамАЗ-4925 «Мастер», раллийный грузовик",
+      "old_media_id": "445a6aef-8401-5e6b-b922-cbe5bd64ef2a",
+      "old_body_sha256": "66048418f71b41807a344f8430de217850d0d411845dcc6df271ef9ddcffc70e",
+      "provided_master": "masters/elecon/0caf608d-ee6d-4d2a-9cfc-5121d0d21308.png",
+      "provided_master_sha256": "df4b5a2cd0f0e21964718582dec713a15b8e2bd50fe810003bec03147ce117d6"
+    },
+    {
+      "n": 75,
+      "item_id": "e327dd9a-2c0f-4b99-af44-c7db0a612b50",
+      "catalogue": "Элекон (АРЕК)",
+      "name": "КамАЗ-53213 АП-5, пожарный автомобиль порошкового тушения",
+      "old_media_id": "33d068ab-bf12-51d9-8b35-65e008f70564",
+      "old_body_sha256": "c444e4af4cc7b33b8041ff8f22c4d80035da3450a4cf4f6bd59aad11ed03a494",
+      "provided_master": "masters/elecon/e327dd9a-2c0f-4b99-af44-c7db0a612b50.png",
+      "provided_master_sha256": "08e8b60e9cb4093c75c3e6bce12ae92a82ccb304b37ccec6000736b2e9edd56c"
+    },
+    {
+      "n": 76,
+      "item_id": "b68c9bd4-fce8-4f4a-9458-3d0f64b44e43",
+      "catalogue": "Элекон (АРЕК)",
+      "name": "Урал-4320, фургон КУНГ",
+      "old_media_id": "ed015033-ff96-52d8-b349-b4b0092dc63c",
+      "old_body_sha256": "882b3213136f18d801fc2dece76e4e37d8e066aa8343b648b49bd92f65fbd1d6",
+      "provided_master": "masters/elecon/b68c9bd4-fce8-4f4a-9458-3d0f64b44e43.png",
+      "provided_master_sha256": "6efa90bb1ea46fe2bc88e6bc4ec380f07eb32db125a479de75ac22f3032ebfe0"
+    },
+    {
+      "n": 77,
+      "item_id": "0aa18287-5b12-4d86-8b92-8a2255bed2e0",
+      "catalogue": "Элекон (АРЕК)",
+      "name": "ЗИЛ-131, топливозаправщик",
+      "old_media_id": "7f4142da-54bc-5920-8bdd-e28e56a9eda8",
+      "old_body_sha256": "036ede9c1c46a9ce86f11c962b343888029a9d9a2b545026742479046796f8f4",
+      "provided_master": "masters/elecon/0aa18287-5b12-4d86-8b92-8a2255bed2e0.png",
+      "provided_master_sha256": "314663cd60cdf1e6b370ea8a4e3d00e4c833d52c5306076fa946f0e67228b267"
+    },
+    {
+      "n": 78,
+      "item_id": "948dd72d-c4ea-4847-9eec-a0066a6f32ca",
+      "catalogue": "Элекон (АРЕК)",
+      "name": "КамАЗ-4310, фургон КУНГ с защитным каркасом кабины",
+      "old_media_id": "68ded0c2-4129-5861-a11c-4a6904ed6b18",
+      "old_body_sha256": "40fdbe8f8f98a1f8cd219f42d379ee41883ac84ec95ba40cb375e74fcd8edea2",
+      "provided_master": "masters/elecon/948dd72d-c4ea-4847-9eec-a0066a6f32ca.png",
+      "provided_master_sha256": "eb432750895ddd56a945618d8bcaa76ec1c6bac9f20ca4c6083ec054d99667f9"
+    },
+    {
+      "n": 79,
+      "item_id": "57f11d03-bc1c-43e1-af88-60729ca1a051",
+      "catalogue": "Элекон (АРЕК)",
+      "name": "КамАЗ-4310, раллийный грузовик с кузовом-фургоном",
+      "old_media_id": "daa6403c-96ed-5f06-83b1-3af4cfe75709",
+      "old_body_sha256": "ce0583b2bb52ae91bb49e16dd3e4f6452adc2cebfc7dd22278f89f1db31e54b8",
+      "provided_master": "masters/elecon/57f11d03-bc1c-43e1-af88-60729ca1a051.png",
+      "provided_master_sha256": "050c46eae74a3238c5b2f0bb653b34b57a7caa4493bc08e180d0f91c92206883"
+    },
+    {
+      "n": 80,
+      "item_id": "499c87d4-e6f8-46ac-8487-f11d64d49153",
+      "catalogue": "Элекон (АРЕК)",
+      "name": "ЗИЛ-131, бортовой грузовик с тентом",
+      "old_media_id": "205c890d-714f-5808-ab24-0d957b6a2c9e",
+      "old_body_sha256": "2143d0548bd95ef17f001667c0d32e179acaed5a5e45c7b4f1e73267163449a7",
+      "provided_master": "masters/elecon/499c87d4-e6f8-46ac-8487-f11d64d49153.png",
+      "provided_master_sha256": "2e4e678ecb5b25553b08a6bb13d61997519d75c9318a86528bc59b7335411f99"
+    },
+    {
+      "n": 81,
+      "item_id": "703b822b-98f5-4713-a0aa-06aca3bc1581",
+      "catalogue": "Элекон (АРЕК)",
+      "name": "КамАЗ-5320, бортовой грузовик",
+      "old_media_id": "872bccc7-8081-5a27-bcfa-2be15ab2d877",
+      "old_body_sha256": "21762a0efb67654b12cdfcd2a85bb95e3319d7300c85f10a368a2610c61c6936",
+      "provided_master": "masters/elecon/703b822b-98f5-4713-a0aa-06aca3bc1581.png",
+      "provided_master_sha256": "fb3e413344f55e18d4ac22e53091568c80918b6a81594e2e34d5b0ad6df4dcc7"
+    },
+    {
+      "n": 82,
+      "item_id": "5dcbaa6b-b4ae-4ad0-85d0-6f89d273118a",
+      "catalogue": "Миниград",
+      "name": "ЗИЛ-131, бортовой с тентом, камуфляж",
+      "old_media_id": "9f4576ea-4494-58bb-8398-b9490317a2fb",
+      "old_body_sha256": "2143d0548bd95ef17f001667c0d32e179acaed5a5e45c7b4f1e73267163449a7",
+      "provided_master": "masters/minigrad/5dcbaa6b-b4ae-4ad0-85d0-6f89d273118a.png",
+      "provided_master_sha256": "b04961f0840471d24b58365740b9cd574a18b2e3e1ce06980df074d6e461824a"
+    },
+    {
+      "n": 83,
+      "item_id": "adfbe0c5-101e-42bc-ad07-1b451c91ad3c",
+      "catalogue": "Миниград",
+      "name": "Т-100МГП, трактор с отвалом и рыхлителем",
+      "old_media_id": "65dc7f19-f09a-58d5-a4b2-ac7039124f1b",
+      "old_body_sha256": "8b5382ce0481c2c3ca9bfc4c5e004def9756a5cb8c4e566b9eaeb1198f50c091",
+      "provided_master": "masters/minigrad/adfbe0c5-101e-42bc-ad07-1b451c91ad3c.png",
+      "provided_master_sha256": "80f4581c6567a0bfa3a3bef72f2db0c8d1314bfa1a8fe109c68f30944f585fa8"
+    },
+    {
+      "n": 84,
+      "item_id": "206d2e64-76d0-4dce-9573-6606ea308431",
+      "catalogue": "Миниград",
+      "name": "К-700 «Кировец», трактор",
+      "old_media_id": "5a0f1763-1dde-5881-a14c-ee3878ad0546",
+      "old_body_sha256": "219ce7b888e58bf6300efdf991b3ecfd4db1d2308e772f4ee76e89bf7ec76fea",
+      "provided_master": "masters/minigrad/206d2e64-76d0-4dce-9573-6606ea308431.png",
+      "provided_master_sha256": "742909fb46abe5f1b578cef1820914e225ff1c8e062f64ca6949669448924869"
+    },
+    {
+      "n": 85,
+      "item_id": "b86f72b0-fe0c-47df-84e4-6da4d90bddb7",
+      "catalogue": "Миниград",
+      "name": "МАЗ-7910, бортовой грузовик, хаки",
+      "old_media_id": "cccaf0c4-8cea-56f0-93ff-ac811912a432",
+      "old_body_sha256": "d3cfae21c78b570560e698f798f7cb7f52e4daa892b323f24b23a5401316568c",
+      "provided_master": "masters/minigrad/b86f72b0-fe0c-47df-84e4-6da4d90bddb7.png",
+      "provided_master_sha256": "36b2010079f866a5085205d2042d50a0ffc0d9d6262a7ff144c981ffd6f1357c"
+    },
+    {
+      "n": 86,
+      "item_id": "3cf2149b-e66f-4964-ad78-36a661247bc0",
+      "catalogue": "Миниград",
+      "name": "Т-170Г, бульдозер",
+      "old_media_id": "e9f473e0-84a6-5fab-9c90-36d574c8ea83",
+      "old_body_sha256": "fd07faf9584fc4bdd8155ef94d8bad68827a583fc8c1a43e5346686ba822add2",
+      "provided_master": "masters/minigrad/3cf2149b-e66f-4964-ad78-36a661247bc0.png",
+      "provided_master_sha256": "a6bc4709e76c9047fecb7d3d07cf2e65503f1295c345ffceec12ecfa22c239bf"
+    },
+    {
+      "n": 87,
+      "item_id": "f69e26f5-616e-44f5-a710-44d466fd20f8",
+      "catalogue": "Миниград",
+      "name": "ТО-16 на базе Т-130, трубоукладчик",
+      "old_media_id": "29bb1396-088d-52bf-a38c-6d7d5921188f",
+      "old_body_sha256": "6740ea6e4882e63c07ca942647bd074d570b705aa0a3a7ef6c047d14dccae1cd",
+      "provided_master": "masters/minigrad/f69e26f5-616e-44f5-a710-44d466fd20f8.png",
+      "provided_master_sha256": "ca1aba8ac00de73b6c71f6ecf5bfe1a87d76c3432da738b6ee3e412d8d376fae"
+    },
+    {
+      "n": 88,
+      "item_id": "31144ac1-8d1c-4ba4-81a6-c3ba37cb359d",
+      "catalogue": "Миниград",
+      "name": "Т-125 с плугом ПН-5-35",
+      "old_media_id": "3650be24-e48b-5b43-b7ed-e15a78a84bfc",
+      "old_body_sha256": "8244437858b1f08843b964dc3109e52b50c279d03530f6d2f6d5e3acfbefccc4",
+      "provided_master": "masters/minigrad/31144ac1-8d1c-4ba4-81a6-c3ba37cb359d.png",
+      "provided_master_sha256": "16af51ea14e07699b53275fd4200c4c64a249e8220e35eda459626931b5ec08f"
+    },
+    {
+      "n": 89,
+      "item_id": "9dfd48d6-4bb7-4ee6-b978-bd5caaa965dc",
+      "catalogue": "Миниград",
+      "name": "ГАЗ-33081 «Садко», грузовик с тентом, хаки",
+      "old_media_id": "8c9ffe8c-e27c-55d4-9078-5968fa1e2784",
+      "old_body_sha256": "11d672b962020d2b17829d6185c89a88ca36c63319ed98e714ebb6eb70a72308",
+      "provided_master": "masters/minigrad/9dfd48d6-4bb7-4ee6-b978-bd5caaa965dc.png",
+      "provided_master_sha256": "5bda696cd644e383056598945487eaae0d06c9ee2e6194c5da54ef869e89b816"
+    },
+    {
+      "n": 90,
+      "item_id": "0b6fa2f8-1f02-4a59-90f8-0a461bb500c5",
+      "catalogue": "Миниград",
+      "name": "ЗИЛ-131 АР-1, рукавный автомобиль",
+      "old_media_id": "a41ee5ba-6b39-552a-963f-aa4651a75ddf",
+      "old_body_sha256": "63f3b29d6fbd5895310c80cff83d986d11be6908d39cc4b6f7831f983fa0b6ae",
+      "provided_master": "masters/minigrad/0b6fa2f8-1f02-4a59-90f8-0a461bb500c5.png",
+      "provided_master_sha256": "362abdeea69392e600bf980b30b48cf53d7fabc2981e3f2d71b422b78904d45f"
+    },
+    {
+      "n": 91,
+      "item_id": "f83f934a-8d9b-43b1-9d09-caa8eb1ed9a6",
+      "catalogue": "Миниград",
+      "name": "К-700, бульдозер Д-661",
+      "old_media_id": "7ec96382-7102-501c-9050-8b2fb8392889",
+      "old_body_sha256": "aec77908ae83e848a386300bf165e6d58aef535707533609c673af22ad28ab78",
+      "provided_master": "masters/minigrad/f83f934a-8d9b-43b1-9d09-caa8eb1ed9a6.png",
+      "provided_master_sha256": "fd34bdf59a84376c4da457df6af4265113ba286fe8d830d8aca4a39c229878ce"
+    },
+    {
+      "n": 92,
+      "item_id": "8438d184-a46e-409f-8724-6f3117821c73",
+      "catalogue": "Миниград",
+      "name": "К-700, бульдозер с отвалом со стороны капота",
+      "old_media_id": "41dc7d86-cf5e-57d9-b65c-ff1d95a26e1c",
+      "old_body_sha256": "01489032f52a4f63abe690fc656956b6f131edaca07bd53cc4e95a49880a7fa3",
+      "provided_master": "masters/minigrad/8438d184-a46e-409f-8724-6f3117821c73.png",
+      "provided_master_sha256": "a15361a25be19492b4b1166c3f7dc2a98473b1c6dd497eda0c5de66c5d09c938"
+    },
+    {
+      "n": 93,
+      "item_id": "ac0b5c28-dc20-4f25-aae7-8b88010e4e04",
+      "catalogue": "Миниград",
+      "name": "ЭО-3322, экскаватор",
+      "old_media_id": "c154770b-30f3-5f53-8f62-8fe423b31b65",
+      "old_body_sha256": "e73796ac9974dd04ae06cfa30ac908b6dc04c859ba4f9f659420644db59e1a81",
+      "provided_master": "masters/minigrad/ac0b5c28-dc20-4f25-aae7-8b88010e4e04.png",
+      "provided_master_sha256": "493c8bae38d93c29867a08dc15e484b404a2056bd13d4c39a5e19b14c771057a"
+    },
+    {
+      "n": 94,
+      "item_id": "2174aec4-23fa-4a82-bd91-02563b0aba59",
+      "catalogue": "Миниград",
+      "name": "5846 (ЕА-17), экскаватор в военном исполнении",
+      "old_media_id": "b8d1caf3-0e9c-510b-979f-5b7aa394b903",
+      "old_body_sha256": "ecef6a7405cd5f0c42702abe2d6086aebeb09674adaefcb748af1566bf90b71c",
+      "provided_master": "masters/minigrad/2174aec4-23fa-4a82-bd91-02563b0aba59.png",
+      "provided_master_sha256": "8badeac07c31a333e716ea34a50240b7114282283c52a1cc812c196530f784d1"
+    },
+    {
+      "n": 95,
+      "item_id": "df8edd0a-4cc0-4dc9-baa5-4e61996f9f34",
+      "catalogue": "Миниград",
+      "name": "Урал-4320, пожарная автолестница АЛ-30/40",
+      "old_media_id": "f232410f-691e-51f1-ba01-fa18ca1cf14a",
+      "old_body_sha256": "1d71c19af644263493fe21747ab0ee6fc99cd70e8e365c9e2a28ece59a2e4dc8",
+      "provided_master": "masters/minigrad/df8edd0a-4cc0-4dc9-baa5-4e61996f9f34.png",
+      "provided_master_sha256": "9d7acc85a2bce6b6ea1fd509baf4d28b28aa591131a7f7af289dae89a2c192cd"
+    },
+    {
+      "n": 96,
+      "item_id": "55016575-90db-4621-9d3a-e818b60ff1d0",
+      "catalogue": "Миниград",
+      "name": "Studebaker US6, самосвал",
+      "old_media_id": "9e0f0358-b886-5a04-bdf8-223eb871d6ea",
+      "old_body_sha256": "9fa08baa487031687d3a95491391f4e328ea99dc348d26e03dc389dd514669f7",
+      "provided_master": "masters/minigrad/55016575-90db-4621-9d3a-e818b60ff1d0.png",
+      "provided_master_sha256": "d05bfe0edb99a6e9ef24d55ff21f454a67bf0e76514ac3674755528bc70ded17"
+    },
+    {
+      "n": 97,
+      "item_id": "959458a6-f181-4eff-906f-d1cb1dc2b8b1",
+      "catalogue": "Миниград",
+      "name": "МАЗ-525, самосвал, хаки",
+      "old_media_id": "045007c6-ee63-54e1-8b2a-e9a72491b877",
+      "old_body_sha256": "2890f06830fdc05ce4dffc3d2a30517518d16ac5519917a7cfc225bdf2676f80",
+      "provided_master": "masters/minigrad/959458a6-f181-4eff-906f-d1cb1dc2b8b1.png",
+      "provided_master_sha256": "82f231aac84ca41efe19038c8d8692af3322a0be49378b5e1d902fec5041a5b8"
+    },
+    {
+      "n": 98,
+      "item_id": "06acffcf-b63e-44c1-8a77-b3eeaa8cf283",
+      "catalogue": "Миниград",
+      "name": "Studebaker US6 ТЗ-200, топливозаправщик",
+      "old_media_id": "7899cbf1-2a8e-563e-91eb-c58f0fa6b75e",
+      "old_body_sha256": "cd3debd2d1ded4d8aa5689711f5f504f5097a8e94d7181d304a707e7f831e4cf",
+      "provided_master": "masters/minigrad/06acffcf-b63e-44c1-8a77-b3eeaa8cf283.png",
+      "provided_master_sha256": "f2bce9a46809c4ba31fd2ccaf6e7feb7226f0ccd7bf30d67b6a33bc97996c9a2"
+    },
+    {
+      "n": 99,
+      "item_id": "6674b0f8-131c-4547-ab71-6fb597ec9c86",
+      "catalogue": "Миниград",
+      "name": "Урал-43204-31, трубовоз с прицепом-роспуском, оранжевый",
+      "old_media_id": "10250849-0f5e-5acf-bafe-d8c6ba128f87",
+      "old_body_sha256": "67c92bdab6844da9ae957d6dda49cd7cd62caced632aa105c08eece729a1d165",
+      "provided_master": "masters/minigrad/6674b0f8-131c-4547-ab71-6fb597ec9c86.png",
+      "provided_master_sha256": "f7028a52d8c6483c2dc01338bdc09f06d0f9e53eed70df732cf5b555406f417e"
+    },
+    {
+      "n": 100,
+      "item_id": "3a1c906b-98e7-434b-a5d2-fc6617dfaceb",
+      "catalogue": "Миниград",
+      "name": "ЗИЛ-133ГЯ, автокран КС-3575А",
+      "old_media_id": "47b3d392-f8c0-5ba3-bf0d-3b84abb1c855",
+      "old_body_sha256": "10d0bfb5cdfd6175dc97ed299adc61314f8e44f18955aec61c2894d6d10c655a",
+      "provided_master": "masters/minigrad/3a1c906b-98e7-434b-a5d2-fc6617dfaceb.png",
+      "provided_master_sha256": "c4b88f018183434fc1b8071b2e8e531fb110d44eb83fd0deccac63e16ab5c259"
+    },
+    {
+      "n": 101,
+      "item_id": "342af8e7-9909-45fd-988f-050707b9326e",
+      "catalogue": "Миниград",
+      "name": "ЗИЛ-131, автоцистерна «Аэрофлот»",
+      "old_media_id": "64b8ae7c-991d-539c-a577-ea9ddb5f5641",
+      "old_body_sha256": "97b6ae991989e04e036bd234e30e42fd31418ebd36ae621bd78256158ee321f6",
+      "provided_master": "masters/minigrad/342af8e7-9909-45fd-988f-050707b9326e.png",
+      "provided_master_sha256": "18c26b52a8c1c900f1d84b843b379a02291a4321eaf62b588bd6b893a601598f"
+    },
+    {
+      "n": 102,
+      "item_id": "1efbae53-a269-4ca0-b63a-f6eb02e90e72",
+      "catalogue": "Миниград",
+      "name": "Урал-4320, самосвал",
+      "old_media_id": "6523838c-4499-571d-8f6a-b9c880bb0211",
+      "old_body_sha256": "0ecc3105465a816013431df9e6d38e10c1e04297700e19fab5987538d88e8533",
+      "provided_master": "masters/minigrad/1efbae53-a269-4ca0-b63a-f6eb02e90e72.png",
+      "provided_master_sha256": "79dcb77e4bd3579571bdd36cb1f7cb3e900878af1eba808d35396cb9d64a39f2"
+    },
+    {
+      "n": 103,
+      "item_id": "cdbaa8d9-1b5f-40d7-a76c-1e8110850c9a",
+      "catalogue": "Миниград",
+      "name": "КамАЗ-4326, автолестница АЛ-30-160",
+      "old_media_id": "46d5c3ba-ae7e-5f5a-b806-94af07818324",
+      "old_body_sha256": "e78fb2098435d097818cdb11f99c70a5394e21bec3bc99e5acc7c92c2ac28783",
+      "provided_master": "masters/minigrad/cdbaa8d9-1b5f-40d7-a76c-1e8110850c9a.png",
+      "provided_master_sha256": "28c975ed3ac534372761cb6a57cab8cd1c9ede98fce4399261b9a2896ef0c301"
+    },
+    {
+      "n": 104,
+      "item_id": "19e0a12a-9378-4760-94a2-5419d0077c03",
+      "catalogue": "Миниград",
+      "name": "МАЗ-7910, трубовоз, бежевый",
+      "old_media_id": "d93265f3-ea21-5afc-b718-2786d241dd8e",
+      "old_body_sha256": "369eb14b3f7ea8b59259bce3d60dc4cf11ba46e9291bc4dfe4ca4cf51bd31b83",
+      "provided_master": "masters/minigrad/19e0a12a-9378-4760-94a2-5419d0077c03.png",
+      "provided_master_sha256": "b693b8f4a6cb960482e20d609dea8824ef0c819ce409445d4a0c87e75b58e276"
+    },
+    {
+      "n": 105,
+      "item_id": "30acfa20-dddd-4f90-9ca5-fbeaf913aab9",
+      "catalogue": "Миниград",
+      "name": "ЗИЛ-131, автоцистерна «Татнефтепродукт»",
+      "old_media_id": "c72b2caf-1ab5-5127-a4a3-22875b53e22f",
+      "old_body_sha256": "74107f136c7352c566dbffef99934b6a1e8f69271afcc49dccccc3a6104facfa",
+      "provided_master": "masters/minigrad/30acfa20-dddd-4f90-9ca5-fbeaf913aab9.png",
+      "provided_master_sha256": "5928fc8e7edcbca2e4fa539e2abbab916739f86ca79067921c22c6b00ff59873"
+    },
+    {
+      "n": 106,
+      "item_id": "fcdf831a-3aa4-4fa5-a60e-598a00543196",
+      "catalogue": "Миниград",
+      "name": "ЗИЛ-131, специальная цистерна",
+      "old_media_id": "29f1a2b8-ad02-5ee5-b2cc-c9a031a1e3c7",
+      "old_body_sha256": "74107f136c7352c566dbffef99934b6a1e8f69271afcc49dccccc3a6104facfa",
+      "provided_master": "masters/minigrad/fcdf831a-3aa4-4fa5-a60e-598a00543196.png",
+      "provided_master_sha256": "fcad57289509359d3aea9bedc5f378e8f4242b3a8bee60ce30844733edd87aa3"
+    },
+    {
+      "n": 107,
+      "item_id": "007f4b4b-583c-4c17-83b7-909b5dedefe6",
+      "catalogue": "Миниград",
+      "name": "ЗИЛ-5301 «Бычок», фургон, бежевый",
+      "old_media_id": "a2f6bd53-4a2a-5964-8e9b-d696874cb622",
+      "old_body_sha256": "6530ba2495609407ec692bce75c70846765227449c48c402e6703e3ae6e74676",
+      "provided_master": "masters/minigrad/007f4b4b-583c-4c17-83b7-909b5dedefe6.png",
+      "provided_master_sha256": "8c518abeab0013a0530eb80acc0563bf8c099d710b60bc423a7a20701666f07c"
+    },
+    {
+      "n": 108,
+      "item_id": "d446709e-518b-422b-be9c-5ff07445393e",
+      "catalogue": "Миниград",
+      "name": "УАЗ-452В, пожарный автомобиль",
+      "old_media_id": "ad259803-1afe-53b9-9b48-64581210d731",
+      "old_body_sha256": "0b2380871a12bcfb5218c660bfb07ffec1d382239dd790c2f6a0cbab7c92e44c",
+      "provided_master": "masters/minigrad/d446709e-518b-422b-be9c-5ff07445393e.png",
+      "provided_master_sha256": "bcf643259275f2d33f808c39a512fae6f0034c95c84e1307b7c8446e1f1bf17a"
+    },
+    {
+      "n": 109,
+      "item_id": "fc4a6ddf-4b7d-46c2-bf43-eda268b6c6d4",
+      "catalogue": "Миниград",
+      "name": "ВАЗ-1111 «Ока», красный",
+      "old_media_id": "4ad68d79-69a5-5a4e-8898-4e498889c01f",
+      "old_body_sha256": "5bc9a97878ad15cac021aa90cf315cd246877e0731daa6655ee7706655c2cfd7",
+      "provided_master": "masters/minigrad/fc4a6ddf-4b7d-46c2-bf43-eda268b6c6d4.png",
+      "provided_master_sha256": "cb8e1f0d1d7c710dcc777b8e325400857f48714b09a8e6d328955deb1a6a3eea"
+    },
+    {
+      "n": 110,
+      "item_id": "7228fe56-9030-4f34-b855-51889a326bd7",
+      "catalogue": "Миниград",
+      "name": "ГАЗ-13С «Чёрный доктор», санитарный автомобиль",
+      "old_media_id": "f9b88f5f-4d33-528e-bf43-0e7665ab13fe",
+      "old_body_sha256": "332ff9076ae3ce680ff4dbde13d53c4e88de5b2663d184090c1e445057c5dc1d",
+      "provided_master": "masters/minigrad/7228fe56-9030-4f34-b855-51889a326bd7.png",
+      "provided_master_sha256": "c909ed532b1441ae0a5d01d3a4ed7e69596033a88ded30839eb9c1a82693bef5"
+    },
+    {
+      "n": 111,
+      "item_id": "0b62012b-44ff-4c1e-93e5-b73d12451bf9",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 250.58 — «Совтрансавто» — белый / красный",
+      "old_media_id": "7855c860-cc86-5a55-9311-8925751076c5",
+      "old_body_sha256": "9c737b61405244d8555e76d34b3b294b7d1be812c25c575246a4d6b44e562ded",
+      "provided_master": "masters/classicbus/0b62012b-44ff-4c1e-93e5-b73d12451bf9.png",
+      "provided_master_sha256": "7aeb342edd29cd854a4838dd0b4064fed43dd285cfd5cfaf71cc24594534c1d9"
+    },
+    {
+      "n": 112,
+      "item_id": "ab54eae3-8fb4-48a5-9cda-c75616f8d4cc",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 250.58 — «Интурист» — белый / красный",
+      "old_media_id": "49eabb2a-9ab6-5dd4-96d5-6cf0e981a915",
+      "old_body_sha256": "9c737b61405244d8555e76d34b3b294b7d1be812c25c575246a4d6b44e562ded",
+      "provided_master": "masters/classicbus/ab54eae3-8fb4-48a5-9cda-c75616f8d4cc.png",
+      "provided_master_sha256": "ce6a47e71e0bdfa2eaea3a3b32c53baac444da94be091fa98a2a5a7d7eacee19"
+    },
+    {
+      "n": 113,
+      "item_id": "e633e949-0175-452f-8b8a-353da2390449",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 250.58 — «Для авиапассажиров» — белый / красный",
+      "old_media_id": "df8cab74-9e61-5003-ae7d-bc0baccfdd92",
+      "old_body_sha256": "9c737b61405244d8555e76d34b3b294b7d1be812c25c575246a4d6b44e562ded",
+      "provided_master": "masters/classicbus/e633e949-0175-452f-8b8a-353da2390449.png",
+      "provided_master_sha256": "da255425c1c3797fbf904769b021ae5b8bc8c9dac753eee38c0979b2f90215a6"
+    },
+    {
+      "n": 114,
+      "item_id": "e63617d1-77cf-4b0d-b9b9-d8eacc9fb6f6",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 250.59 «Совтрансавто» — красный / белый",
+      "old_media_id": "aa315794-5456-517f-a613-d68bbb1c8cdb",
+      "old_body_sha256": "271541e868dbdb30b0bfa68b9d851e0db3e10d20314ed8f1b20d623b23f90cc1",
+      "provided_master": "masters/classicbus/e63617d1-77cf-4b0d-b9b9-d8eacc9fb6f6.png",
+      "provided_master_sha256": "e548e78cb888d296ba987e8d8ad9a34d602ee0260c64180d07930cc0edcc390b"
+    },
+    {
+      "n": 115,
+      "item_id": "57d6a57f-dafe-47ea-b89f-69f7c8a8180d",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 256.51 — белый / синий",
+      "old_media_id": "aca11db6-77b8-5e5a-87c3-9885d970e076",
+      "old_body_sha256": "7b6c5a6446490c896e5c7237e66112cf973831bc21307a719e7cb3921929263b",
+      "provided_master": "masters/classicbus/57d6a57f-dafe-47ea-b89f-69f7c8a8180d.png",
+      "provided_master_sha256": "625a8b072a3c42f09af40e89f2233870f1499f41b5bd959144bcc40d4b9aa1a4"
+    },
+    {
+      "n": 116,
+      "item_id": "af8059dd-09e5-4e61-aef5-2faccf8fb832",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 256.54 — красный / белый",
+      "old_media_id": "18c1e242-3db5-553a-8fa9-5db3c47d9855",
+      "old_body_sha256": "7b6c5a6446490c896e5c7237e66112cf973831bc21307a719e7cb3921929263b",
+      "provided_master": "masters/classicbus/af8059dd-09e5-4e61-aef5-2faccf8fb832.png",
+      "provided_master_sha256": "ebbb1463dbb7795d05ac4c66baea8b1187b9fc143840f80594aeb717a5df02a1"
+    },
+    {
+      "n": 117,
+      "item_id": "f25fe1b6-e41c-4a54-b9a2-9e24dc38afd1",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 256.51 — бордовый / белый",
+      "old_media_id": "0cb36a74-e02c-562e-a23a-aa89e28d03fb",
+      "old_body_sha256": "cff0a8da570a3af66ffa5f612df0146b3a858c75e15eabd5f61b864907950d87",
+      "provided_master": "masters/classicbus/f25fe1b6-e41c-4a54-b9a2-9e24dc38afd1.png",
+      "provided_master_sha256": "4f4616ff4b91bf68b6ae5ba18c697371eb31ecc3e07792cfb5f897dcd2a9f0b1"
+    },
+    {
+      "n": 118,
+      "item_id": "180a17b1-0357-472a-93b6-6f0bf71c0be1",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 260 — охра",
+      "old_media_id": "0cfe6590-463e-53b3-b6c3-60a2d926f70c",
+      "old_body_sha256": "ca1e8936f080df2f0c354fcda16a39edf8f6fa10ce4fd0fa3999b46d86de8dee",
+      "provided_master": "masters/classicbus/180a17b1-0357-472a-93b6-6f0bf71c0be1.png",
+      "provided_master_sha256": "47b964fb6bbbc6cf00f908c067ab351e1c0134756d0a2e8ca418c75a05d2b063"
+    },
+    {
+      "n": 119,
+      "item_id": "514bc7c9-f62c-433a-9631-d03231995def",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 260 — оранжевый",
+      "old_media_id": "26e2d1ce-6be6-576f-9037-86305d053196",
+      "old_body_sha256": "ca1e8936f080df2f0c354fcda16a39edf8f6fa10ce4fd0fa3999b46d86de8dee",
+      "provided_master": "masters/classicbus/514bc7c9-f62c-433a-9631-d03231995def.png",
+      "provided_master_sha256": "8edbc2f9918416a94736bc7c88498f0038b2230a7c49846b53a61883756899d2"
+    },
+    {
+      "n": 120,
+      "item_id": "5ec345d2-64fe-42f5-a5ae-84d8b380292f",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 260 «Аэрофлот» — охра",
+      "old_media_id": "69038862-720a-59bf-b6bb-54761315938a",
+      "old_body_sha256": "ca1e8936f080df2f0c354fcda16a39edf8f6fa10ce4fd0fa3999b46d86de8dee",
+      "provided_master": "masters/classicbus/5ec345d2-64fe-42f5-a5ae-84d8b380292f.png",
+      "provided_master_sha256": "40f507608f2fc243ca9baaf0f90a86cddcdfef183bdcf499323dc47bd923cfef"
+    },
+    {
+      "n": 121,
+      "item_id": "6255bcac-12fd-430c-8e1a-f6623d1a67f2",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 260.01 — охра",
+      "old_media_id": "6615effd-56cd-5eec-b56d-f53ce919d323",
+      "old_body_sha256": "ca1e8936f080df2f0c354fcda16a39edf8f6fa10ce4fd0fa3999b46d86de8dee",
+      "provided_master": "masters/classicbus/6255bcac-12fd-430c-8e1a-f6623d1a67f2.png",
+      "provided_master_sha256": "a4cd99462b447dd5839c27c1c6e730242aed9df7a4dd5c714b7165549b49e1a4"
+    },
+    {
+      "n": 122,
+      "item_id": "6d9d67e5-9e21-44b4-a577-e923447530c9",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 260 — Прибалтика — белый / красный",
+      "old_media_id": "65fd712e-2a4e-5bad-9a0b-c3dddc93f6ae",
+      "old_body_sha256": "ca1e8936f080df2f0c354fcda16a39edf8f6fa10ce4fd0fa3999b46d86de8dee",
+      "provided_master": "masters/classicbus/6d9d67e5-9e21-44b4-a577-e923447530c9.png",
+      "provided_master_sha256": "5c8550191a9935e0585865af3489c363aabba210d3f80968423d4f12a7a63e6a"
+    },
+    {
+      "n": 123,
+      "item_id": "87eb5bcf-3f66-46f3-b414-70d6939d32b4",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 260 — Volan — охра",
+      "old_media_id": "dd42c194-9728-5ec4-a773-ae1d420e12ab",
+      "old_body_sha256": "ca1e8936f080df2f0c354fcda16a39edf8f6fa10ce4fd0fa3999b46d86de8dee",
+      "provided_master": "masters/classicbus/87eb5bcf-3f66-46f3-b414-70d6939d32b4.png",
+      "provided_master_sha256": "82c91a6b0c1729768888ac552a5606b15456955a359c44760aba7ab65f794ecf"
+    },
+    {
+      "n": 124,
+      "item_id": "b55d945b-65de-423f-9918-d661e761a0fe",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 260 — Венгрия — синий / белый",
+      "old_media_id": "eca3c720-ce10-5a18-9055-976ea50b6ca9",
+      "old_body_sha256": "ca1e8936f080df2f0c354fcda16a39edf8f6fa10ce4fd0fa3999b46d86de8dee",
+      "provided_master": "masters/classicbus/b55d945b-65de-423f-9918-d661e761a0fe.png",
+      "provided_master_sha256": "6da4f5885567a0198e57e688430d08b355c155bc203927139aa486c491bb9fae"
+    },
+    {
+      "n": 125,
+      "item_id": "e8cb6251-816d-4f67-992b-3fcc9b0e3712",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 260.05 — красный / белый",
+      "old_media_id": "cfd0c365-d7a5-5800-9f1e-b1717092c89a",
+      "old_body_sha256": "ca1e8936f080df2f0c354fcda16a39edf8f6fa10ce4fd0fa3999b46d86de8dee",
+      "provided_master": "masters/classicbus/e8cb6251-816d-4f67-992b-3fcc9b0e3712.png",
+      "provided_master_sha256": "cf7b4a41b88002de172ba0e75041b07619d994e391b26395a80a36fd09ab8f32"
+    },
+    {
+      "n": 126,
+      "item_id": "06c95812-e91e-49f2-84de-6037d93c0e00",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 280.33M — белый / синий",
+      "old_media_id": "e8cb8241-f798-5a0d-bccb-d46fa00adef4",
+      "old_body_sha256": "f44cae02223a3aeb80cb894d78951855f888abe6cfb1fe3bbd88b08890834b8d",
+      "provided_master": "masters/classicbus/06c95812-e91e-49f2-84de-6037d93c0e00.png",
+      "provided_master_sha256": "d1cb7f535d253c8191d63c312c601870f785f44618cc3381e5760b1c839800de"
+    },
+    {
+      "n": 127,
+      "item_id": "68985341-e1c4-4a10-9b5c-76206c845f7e",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 280.33M — охра",
+      "old_media_id": "f709c0e0-f6b4-5820-ae77-6dc518a0a132",
+      "old_body_sha256": "f44cae02223a3aeb80cb894d78951855f888abe6cfb1fe3bbd88b08890834b8d",
+      "provided_master": "masters/classicbus/68985341-e1c4-4a10-9b5c-76206c845f7e.png",
+      "provided_master_sha256": "bf0f70e322f2ce9f628a6857c3dc7dddf6985c60df5dd787ec28e79955b77da3"
+    },
+    {
+      "n": 128,
+      "item_id": "6f6e9768-1120-46b0-9ec1-8393cc5c43e4",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 280.33 «ТольяттиАзот» — белый",
+      "old_media_id": "c3d1d5b8-452b-5811-b3b9-5e87eda97b5b",
+      "old_body_sha256": "f44cae02223a3aeb80cb894d78951855f888abe6cfb1fe3bbd88b08890834b8d",
+      "provided_master": "masters/classicbus/6f6e9768-1120-46b0-9ec1-8393cc5c43e4.png",
+      "provided_master_sha256": "119c3e50506ccf6eb9199cbc4baa3d470224e65376c00aafa8a8e7bded001860"
+    },
+    {
+      "n": 129,
+      "item_id": "9a4e6358-c551-41e7-952d-09ee46791b5f",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 280.33M — с маршрутной табличкой — белый / зелёный",
+      "old_media_id": "77046f9e-6c4f-5b74-aecf-3bb21b01aa30",
+      "old_body_sha256": "f44cae02223a3aeb80cb894d78951855f888abe6cfb1fe3bbd88b08890834b8d",
+      "provided_master": "masters/classicbus/9a4e6358-c551-41e7-952d-09ee46791b5f.png",
+      "provided_master_sha256": "81e283e345c9898553874412605431612b91b01dca118fb243016559430b2fd7"
+    },
+    {
+      "n": 130,
+      "item_id": "afde89e3-e3ee-4289-94ce-02a3e7af5ba1",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 280.33M — белый / зелёный",
+      "old_media_id": "9caafb5a-0783-5a71-9bf0-0b760eecca39",
+      "old_body_sha256": "f44cae02223a3aeb80cb894d78951855f888abe6cfb1fe3bbd88b08890834b8d",
+      "provided_master": "masters/classicbus/afde89e3-e3ee-4289-94ce-02a3e7af5ba1.png",
+      "provided_master_sha256": "de0464fc875c6a4618dbc673bbd6358e602e9ab9fab796b20e1259c6e73a7ea0"
+    },
+    {
+      "n": 131,
+      "item_id": "bc2e0e0e-bcdc-4fee-9fc6-757212d5604c",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 280 — белый",
+      "old_media_id": "760c8343-4e08-55c9-bba0-de4e96e53252",
+      "old_body_sha256": "f44cae02223a3aeb80cb894d78951855f888abe6cfb1fe3bbd88b08890834b8d",
+      "provided_master": "masters/classicbus/bc2e0e0e-bcdc-4fee-9fc6-757212d5604c.png",
+      "provided_master_sha256": "f119492cb5a22b97ef384d843fb14610dcdb2434414d7b0d7f730c65c60b0f78"
+    },
+    {
+      "n": 132,
+      "item_id": "be4f5d45-a963-4b76-a8ef-2c7adfbd2b10",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 280, белые колёса — охра",
+      "old_media_id": "7015bcb2-c1c7-5925-9d6b-91e44f58e8dd",
+      "old_body_sha256": "f44cae02223a3aeb80cb894d78951855f888abe6cfb1fe3bbd88b08890834b8d",
+      "provided_master": "masters/classicbus/be4f5d45-a963-4b76-a8ef-2c7adfbd2b10.png",
+      "provided_master_sha256": "ce7eead556f24ab2f73e7c8ec80aa72f71a1778868eb521be327330ed0c21b12"
+    },
+    {
+      "n": 133,
+      "item_id": "e115c4c1-7ef4-4c03-abe1-3878588bd2b5",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 280.33 — с регистрационными номерами — белый / серый",
+      "old_media_id": "9f7e2a7c-2566-5655-8b95-b73cae53c4b3",
+      "old_body_sha256": "f44cae02223a3aeb80cb894d78951855f888abe6cfb1fe3bbd88b08890834b8d",
+      "provided_master": "masters/classicbus/e115c4c1-7ef4-4c03-abe1-3878588bd2b5.png",
+      "provided_master_sha256": "e6974c24c348d946fe77513b46c89a7aa9aebd4ae60a724a448e267561b771ee"
+    },
+    {
+      "n": 134,
+      "item_id": "6472e1a2-2161-44a5-b20d-38402aa2caad",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 55 — красный / белый",
+      "old_media_id": "16bc8107-a45e-510d-8bc4-0a1af0d99bb3",
+      "old_body_sha256": "5b8f38fa4627afeb673346e74b9e80dddcd6698e19a1cf3a1a2cde3cb1aee1d7",
+      "provided_master": "masters/classicbus/6472e1a2-2161-44a5-b20d-38402aa2caad.png",
+      "provided_master_sha256": "1ce924212b198b1ae591e5e173efa666f2ac22386340a1c4a1df90a6c33661be"
+    },
+    {
+      "n": 135,
+      "item_id": "8fac7e68-33ac-49c5-98ae-2e193e03b1a0",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 55.14 — белый / бордовый",
+      "old_media_id": "d8a70a23-0c12-5be0-aefa-a7a1142db84b",
+      "old_body_sha256": "5b8f38fa4627afeb673346e74b9e80dddcd6698e19a1cf3a1a2cde3cb1aee1d7",
+      "provided_master": "masters/classicbus/8fac7e68-33ac-49c5-98ae-2e193e03b1a0.png",
+      "provided_master_sha256": "2e5eceed69f714a8d215324f50f504d45bbbc81acbbd702b07a70b9f4a403205"
+    },
+    {
+      "n": 136,
+      "item_id": "eabe0f08-c653-45a5-8227-a47a25a7e4c5",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 55 — голубой / белый",
+      "old_media_id": "ae21a8f1-dedb-588e-ab46-827550332fb7",
+      "old_body_sha256": "5b8f38fa4627afeb673346e74b9e80dddcd6698e19a1cf3a1a2cde3cb1aee1d7",
+      "provided_master": "masters/classicbus/eabe0f08-c653-45a5-8227-a47a25a7e4c5.png",
+      "provided_master_sha256": "9cf79263d3c28593067ab0267f8b48424d8af5c9645fce482da4a8a4ab5c3b61"
+    },
+    {
+      "n": 137,
+      "item_id": "160f27fb-9078-4bf3-9d18-ef260e8ed238",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 556.10 — белый / бордовый",
+      "old_media_id": "a2c259aa-dc28-5619-8ae1-63104fba77dd",
+      "old_body_sha256": "605dd74b66a1239356682cc7dc5066d5d8d75d14db51ef339aa9f5c0f851c013",
+      "provided_master": "masters/classicbus/160f27fb-9078-4bf3-9d18-ef260e8ed238.png",
+      "provided_master_sha256": "ef66e3b811ca65d0cdd70df2d9af04c112cca02c1b6334d8987d4500a61274b9"
+    },
+    {
+      "n": 138,
+      "item_id": "94bd02d9-d1d2-4374-bb9d-c51a34ce4605",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 556.10 — белый",
+      "old_media_id": "4b907757-cff0-5521-9546-86b892db78b3",
+      "old_body_sha256": "605dd74b66a1239356682cc7dc5066d5d8d75d14db51ef339aa9f5c0f851c013",
+      "provided_master": "masters/classicbus/94bd02d9-d1d2-4374-bb9d-c51a34ce4605.png",
+      "provided_master_sha256": "486c753e66047e2bad561859d202afda3bcce42af874b450726aef8f0a49926b"
+    },
+    {
+      "n": 139,
+      "item_id": "c30177fa-be8b-4ca5-bc34-eb7d23b9ac9e",
+      "catalogue": "Classicbus",
+      "name": "Ikarus 556.10 — с номерами и указателями «Вход»/«Выход» — белый / бордовый",
+      "old_media_id": "8abf3820-86cd-50fa-a2df-fcb847ac3b2c",
+      "old_body_sha256": "605dd74b66a1239356682cc7dc5066d5d8d75d14db51ef339aa9f5c0f851c013",
+      "provided_master": "masters/classicbus/c30177fa-be8b-4ca5-bc34-eb7d23b9ac9e.png",
+      "provided_master_sha256": "7923e261407509f4dd09de52731ecbf968a78aee0d542d167aff505abdbf10d8"
+    },
+    {
+      "n": 140,
+      "item_id": "75ad0ccb-2993-4b2f-87af-dff960509a26",
+      "catalogue": "Classicbus",
+      "name": "ЗИЛ-158 — белый / синий",
+      "old_media_id": "c8e6fd3c-d54e-5cf8-8aeb-616f818f1edd",
+      "old_body_sha256": "2b3b20996c6c8caeef5b99deb0c4eef258348c38d16c824602cc0a8474d396bf",
+      "provided_master": "masters/classicbus/75ad0ccb-2993-4b2f-87af-dff960509a26.png",
+      "provided_master_sha256": "0de66c02c4948ca4f5ec218463d015384eed9c91149859e50560dc789c7fea2b"
+    },
+    {
+      "n": 141,
+      "item_id": "24d0cfb7-fe28-4eca-9872-2d0414268174",
+      "catalogue": "Classicbus",
+      "name": "ЗИС-154 — бежевый / красный",
+      "old_media_id": "aba239c8-6763-572d-a6fa-9e691aebf95a",
+      "old_body_sha256": "a9f404a50a92cfc111678cae95e11949d588c4919ae189e7ea2ab90208ba6322",
+      "provided_master": "masters/classicbus/24d0cfb7-fe28-4eca-9872-2d0414268174.png",
+      "provided_master_sha256": "a80a803167934e1f154900f6606446968d2aea033a32747ee34c9d026352c0c2"
+    },
+    {
+      "n": 142,
+      "item_id": "91050b39-958b-4fdc-8d7d-b03fee0e24c3",
+      "catalogue": "Classicbus",
+      "name": "ЗИС-155 — бежевый / красный",
+      "old_media_id": "5a501559-33d6-5b58-aec7-444a5e16d6de",
+      "old_body_sha256": "a1e643dc24329ca1f5e8b9f092b9b4d75867ef78191c2bea2d3dafb7044d56e7",
+      "provided_master": "masters/classicbus/91050b39-958b-4fdc-8d7d-b03fee0e24c3.png",
+      "provided_master_sha256": "8c4351add3833a45930d5f992d2ca28e6386d55eee95721645af33279f4786f4"
+    },
+    {
+      "n": 143,
+      "item_id": "daa5d3fd-7ba4-4fdb-9987-2a24efdc8425",
+      "catalogue": "Classicbus",
+      "name": "ЗИС-155 — бежевый / синий",
+      "old_media_id": "3f3849d1-1643-5432-af88-dfd2a770f2ac",
+      "old_body_sha256": "a1e643dc24329ca1f5e8b9f092b9b4d75867ef78191c2bea2d3dafb7044d56e7",
+      "provided_master": "masters/classicbus/daa5d3fd-7ba4-4fdb-9987-2a24efdc8425.png",
+      "provided_master_sha256": "93d8f98ec5b764650c52e58b65ce1a47012b9dfbb70e4eef095f758009dcd6a9"
+    },
+    {
+      "n": 144,
+      "item_id": "15f30129-635a-49f0-9cbf-adba10029d58",
+      "catalogue": "Classicbus",
+      "name": "ЗиУ-5 — красный / белый",
+      "old_media_id": "8bbe0c32-4b7b-58e6-935f-6aa4ca1c0e95",
+      "old_body_sha256": "13144ccc9943e7548012ab80f8a809e40f3dbcb805969ce7d47b61a8f47f0e27",
+      "provided_master": "masters/classicbus/15f30129-635a-49f0-9cbf-adba10029d58.png",
+      "provided_master_sha256": "87efb5fc9eddf9389e8fcc40b8dfbb747db0fc3b5d2f0c2c6a5ca43ccc2e4b55"
+    },
+    {
+      "n": 145,
+      "item_id": "21648493-4831-4dee-8d4b-00d731af1612",
+      "catalogue": "Classicbus",
+      "name": "ЗиУ-5 — «Музейный» — синий / жёлтый",
+      "old_media_id": "447c3a38-ab16-5914-a955-bdd4c1d926ac",
+      "old_body_sha256": "13144ccc9943e7548012ab80f8a809e40f3dbcb805969ce7d47b61a8f47f0e27",
+      "provided_master": "masters/classicbus/21648493-4831-4dee-8d4b-00d731af1612.png",
+      "provided_master_sha256": "87f14ccc937e803c29a62b90a2c9eb835d4d97abc9c8c566b3303949cee748e5"
+    },
+    {
+      "n": 146,
+      "item_id": "4481e993-9b69-4daa-8076-2632bfb4f3be",
+      "catalogue": "Classicbus",
+      "name": "ЗиУ-5 — аквамарин / белый",
+      "old_media_id": "6e055859-214e-55d1-ac22-d739548b43cd",
+      "old_body_sha256": "13144ccc9943e7548012ab80f8a809e40f3dbcb805969ce7d47b61a8f47f0e27",
+      "provided_master": "masters/classicbus/4481e993-9b69-4daa-8076-2632bfb4f3be.png",
+      "provided_master_sha256": "edb9d081d15525128dd6071ff233b5c55ae056810adf7bb834e83086e186db0e"
+    },
+    {
+      "n": 147,
+      "item_id": "5018ba26-9885-4244-a606-62e19f00ccc7",
+      "catalogue": "Classicbus",
+      "name": "ЗиУ-5 — белый / зелёный",
+      "old_media_id": "76f6a975-13ee-5027-875e-1f56590696de",
+      "old_body_sha256": "13144ccc9943e7548012ab80f8a809e40f3dbcb805969ce7d47b61a8f47f0e27",
+      "provided_master": "masters/classicbus/5018ba26-9885-4244-a606-62e19f00ccc7.png",
+      "provided_master_sha256": "a087dd3bfb8204b1feaf7c57bce284159a3abb78ba67281abcc41f8c52557176"
+    },
+    {
+      "n": 148,
+      "item_id": "90a46c8b-8a82-4d5d-a6ad-e847af004e31",
+      "catalogue": "Classicbus",
+      "name": "ЗиУ-5 — синий / белый",
+      "old_media_id": "42653ae2-c894-5c05-a47f-6473ad36ea38",
+      "old_body_sha256": "13144ccc9943e7548012ab80f8a809e40f3dbcb805969ce7d47b61a8f47f0e27",
+      "provided_master": "masters/classicbus/90a46c8b-8a82-4d5d-a6ad-e847af004e31.png",
+      "provided_master_sha256": "f802876d496515619fcacf2cf27f699c74e67ebf430507d7bedb040b56227419"
+    },
+    {
+      "n": 149,
+      "item_id": "b61bbcaa-aa2b-4a26-b98c-234a6b692fdc",
+      "catalogue": "Classicbus",
+      "name": "ЗиУ-5 — синий / белый",
+      "old_media_id": "bd2587e5-6e83-5e6a-8bac-989a1fab5c21",
+      "old_body_sha256": "13144ccc9943e7548012ab80f8a809e40f3dbcb805969ce7d47b61a8f47f0e27",
+      "provided_master": "masters/classicbus/b61bbcaa-aa2b-4a26-b98c-234a6b692fdc.png",
+      "provided_master_sha256": "f4d79dd3b6f79b4114459654621918f350fdac36677920bf48de0f01b30180a4"
+    },
+    {
+      "n": 150,
+      "item_id": "e832dd07-dae2-4880-8d30-00da5335540a",
+      "catalogue": "Classicbus",
+      "name": "ЗиУ-5 — голубой / белый",
+      "old_media_id": "d0428a26-b04c-5b65-ad7a-e779b7f4b967",
+      "old_body_sha256": "13144ccc9943e7548012ab80f8a809e40f3dbcb805969ce7d47b61a8f47f0e27",
+      "provided_master": "masters/classicbus/e832dd07-dae2-4880-8d30-00da5335540a.png",
+      "provided_master_sha256": "97c076abc0a368a5db56b5b4ac213d616d4ccd2c3290e21c3fa97fc96546a3e9"
+    },
+    {
+      "n": 151,
+      "item_id": "271f6536-7182-415e-a2ee-d0cb74839542",
+      "catalogue": "Classicbus",
+      "name": "КАвЗ-651 — белый / голубой",
+      "old_media_id": "68e05ea4-1ce0-574a-a2f5-22eb284dd6b8",
+      "old_body_sha256": "8056ead1a180e572d211efe2c7a554f2a73a51c8bed5f4db323c858a9d63af7f",
+      "provided_master": "masters/classicbus/271f6536-7182-415e-a2ee-d0cb74839542.png",
+      "provided_master_sha256": "52c5f5e27ac10e32beb43fc817b360dad9ffa261588f245029bbb455afbc9ed5"
+    },
+    {
+      "n": 152,
+      "item_id": "606f32c8-c4d9-464e-a101-df6ca6d2b80d",
+      "catalogue": "Classicbus",
+      "name": "КАвЗ-651 — белый / коричневый",
+      "old_media_id": "df43064b-f3a2-5b62-ab13-18a6e4b6a58f",
+      "old_body_sha256": "8056ead1a180e572d211efe2c7a554f2a73a51c8bed5f4db323c858a9d63af7f",
+      "provided_master": "masters/classicbus/606f32c8-c4d9-464e-a101-df6ca6d2b80d.png",
+      "provided_master_sha256": "99195cb17dc308b0b272927ea27aa7f50893135e9aa12d0bb3539c4133d0db76"
+    },
+    {
+      "n": 153,
+      "item_id": "9f6f3819-59f0-4869-bd4e-8e121ae93cb5",
+      "catalogue": "Classicbus",
+      "name": "КАвЗ-651 — бежевый / зелёный",
+      "old_media_id": "f7b12b54-7f27-54c6-843f-2f93c3306fbe",
+      "old_body_sha256": "8056ead1a180e572d211efe2c7a554f2a73a51c8bed5f4db323c858a9d63af7f",
+      "provided_master": "masters/classicbus/9f6f3819-59f0-4869-bd4e-8e121ae93cb5.png",
+      "provided_master_sha256": "68cf360cedece1c42269929857c8edfd9d52f032b0e85337743a54880c5631a3"
+    },
+    {
+      "n": 154,
+      "item_id": "98dd4a73-2c72-4f16-ba89-53ef313d6eb6",
+      "catalogue": "Classicbus",
+      "name": "ЛАЗ-695Е — белый / красный",
+      "old_media_id": "7ab652de-daaa-5f6b-aaf9-66a15973e6d6",
+      "old_body_sha256": "92f591db9e5670a73faf994fc63a0e881c72eadc3e6f66c36575b156acd0767e",
+      "provided_master": "masters/classicbus/98dd4a73-2c72-4f16-ba89-53ef313d6eb6.png",
+      "provided_master_sha256": "809cce5f70360df2cad34b07fe0c302633a7e4cfbd560791b5551068f105c2a6"
+    },
+    {
+      "n": 155,
+      "item_id": "e8056aca-7257-413c-8900-1f677cf5ea4e",
+      "catalogue": "Classicbus",
+      "name": "ЛАЗ-695Е — белый / голубой",
+      "old_media_id": "f24446ff-6492-5eb7-9165-cc98ea001129",
+      "old_body_sha256": "92f591db9e5670a73faf994fc63a0e881c72eadc3e6f66c36575b156acd0767e",
+      "provided_master": "masters/classicbus/e8056aca-7257-413c-8900-1f677cf5ea4e.png",
+      "provided_master_sha256": "a1c1b289f7821e01bb7c0b84434310931d3362cf1e86bcbb36a526abac43d219"
+    },
+    {
+      "n": 156,
+      "item_id": "1f17f05a-beef-4eac-948a-391bda6376a9",
+      "catalogue": "Classicbus",
+      "name": "ЛАЗ-695Н — белый / красный",
+      "old_media_id": "e0bc4811-8130-55f6-bde1-f4be2210c389",
+      "old_body_sha256": "2a26c16b1388ade5772ff227b31647781312d08f9513b2d6e9f0065e4dde3536",
+      "provided_master": "masters/classicbus/1f17f05a-beef-4eac-948a-391bda6376a9.png",
+      "provided_master_sha256": "68d094bd451aa360dcfc23b8bacc709f228d907c4263722b7f32754a0cfdf958"
+    },
+    {
+      "n": 157,
+      "item_id": "7c3db064-ea84-411b-9144-9c54ff4a3718",
+      "catalogue": "Classicbus",
+      "name": "ЛАЗ-695Н — «Никель» — белый / голубой",
+      "old_media_id": "ad794281-596b-580f-8589-422304e95a1e",
+      "old_body_sha256": "2a26c16b1388ade5772ff227b31647781312d08f9513b2d6e9f0065e4dde3536",
+      "provided_master": "masters/classicbus/7c3db064-ea84-411b-9144-9c54ff4a3718.png",
+      "provided_master_sha256": "894102c4b4b1dd1c446bc25e2594e3eff805c3484b12259bceaf97a01e1d911f"
+    },
+    {
+      "n": 158,
+      "item_id": "881e4944-34d7-4798-8d2a-6c25a33f5c15",
+      "catalogue": "Classicbus",
+      "name": "ЛАЗ-695Н — белый / голубой",
+      "old_media_id": "bad60330-ba83-5185-89aa-b0486d109b56",
+      "old_body_sha256": "2a26c16b1388ade5772ff227b31647781312d08f9513b2d6e9f0065e4dde3536",
+      "provided_master": "masters/classicbus/881e4944-34d7-4798-8d2a-6c25a33f5c15.png",
+      "provided_master_sha256": "40bf42426f2d307a1b7975f099697933fa1688efb8ef12880711fc8f04cc7f89"
+    },
+    {
+      "n": 159,
+      "item_id": "37f0d6e6-6ec6-4296-9972-d85a02f144e5",
+      "catalogue": "Classicbus",
+      "name": "ЛАЗ-697Е «Турист», эмблема «Интурист» — белый / синий",
+      "old_media_id": "1c177bb3-0023-5b9b-b2eb-f79bf6452317",
+      "old_body_sha256": "038905b497684ce7fa0c4cffb9c843c29160f3c5d16acdb17796853cdf97f9cd",
+      "provided_master": "masters/classicbus/37f0d6e6-6ec6-4296-9972-d85a02f144e5.png",
+      "provided_master_sha256": "e57d9cebd0a3c24a62f42ce8502a0045b1330ad14d9232cad8137b4ddde1665f"
+    },
+    {
+      "n": 160,
+      "item_id": "5ee97da5-1eff-4e5a-905e-55032e8fa94a",
+      "catalogue": "Classicbus",
+      "name": "ЛАЗ-697Е — «Турист» — белый / красный",
+      "old_media_id": "c60ba868-3e0d-5212-b94b-18af539f0d4d",
+      "old_body_sha256": "038905b497684ce7fa0c4cffb9c843c29160f3c5d16acdb17796853cdf97f9cd",
+      "provided_master": "masters/classicbus/5ee97da5-1eff-4e5a-905e-55032e8fa94a.png",
+      "provided_master_sha256": "3c2439f3f906f59e2f295d625575666c2b332318057503204b5a1b2b33e1e2a7"
+    },
+    {
+      "n": 161,
+      "item_id": "e3ecf4fa-ee69-466a-bde7-65a8501e4677",
+      "catalogue": "Classicbus",
+      "name": "ЛАЗ-697Е — «Турист» — белый / бирюзовый",
+      "old_media_id": "d89585cc-440e-53bd-8aa6-ba164ef2bddc",
+      "old_body_sha256": "038905b497684ce7fa0c4cffb9c843c29160f3c5d16acdb17796853cdf97f9cd",
+      "provided_master": "masters/classicbus/e3ecf4fa-ee69-466a-bde7-65a8501e4677.png",
+      "provided_master_sha256": "a57c56f5c5482686b2c50429e331542d3cbcdfdebaba6a2a33fdeacd7cdd4b25"
+    },
+    {
+      "n": 162,
+      "item_id": "274d3cf4-3e04-4591-9359-473836a9e249",
+      "catalogue": "Classicbus",
+      "name": "ЛАЗ-699Р — белый / красный",
+      "old_media_id": "97f2f3da-b33a-55a2-81c6-3e71270aacd8",
+      "old_body_sha256": "d2f945ead98cef33e44af20d4d8281079bed78035c2d2f7824a23053f6275d2e",
+      "provided_master": "masters/classicbus/274d3cf4-3e04-4591-9359-473836a9e249.png",
+      "provided_master_sha256": "c32c6fa5e2930db546c2594fb0b977486e00bca4b22c82e43385a6314232bf6c"
+    },
+    {
+      "n": 163,
+      "item_id": "2c682d77-ddee-4d93-8927-486d8f56ed27",
+      "catalogue": "Classicbus",
+      "name": "ЛАЗ-699Р, круглые фары — белый / оранжевый",
+      "old_media_id": "9b9c6447-1ac1-56d6-8268-7777b9a542be",
+      "old_body_sha256": "d2f945ead98cef33e44af20d4d8281079bed78035c2d2f7824a23053f6275d2e",
+      "provided_master": "masters/classicbus/2c682d77-ddee-4d93-8927-486d8f56ed27.png",
+      "provided_master_sha256": "069da29c254266ad3951e92498292951c2fb4afe7a4b73b66deb1834e842cc99"
+    },
+    {
+      "n": 164,
+      "item_id": "7b1c6f56-c5a5-49d1-944c-a9083e128110",
+      "catalogue": "Classicbus",
+      "name": "ЛАЗ-699Р, круглые фары — белый / синий",
+      "old_media_id": "d00f7a4c-146a-5d22-bffa-ca5249248106",
+      "old_body_sha256": "d2f945ead98cef33e44af20d4d8281079bed78035c2d2f7824a23053f6275d2e",
+      "provided_master": "masters/classicbus/7b1c6f56-c5a5-49d1-944c-a9083e128110.png",
+      "provided_master_sha256": "812862571abd556fe1514c6e1f4904ce86ae93af79bae57b477a550617be314e"
+    },
+    {
+      "n": 165,
+      "item_id": "191cec03-66b7-4808-ae60-447e1d9d830b",
+      "catalogue": "Classicbus",
+      "name": "ЛАЗ-699Р, прямоугольные фары — белый / жёлтый",
+      "old_media_id": "6c700cc1-78f9-5572-b6dc-bc1fc4549026",
+      "old_body_sha256": "73ee6071bfadabb7901ef94011205bbd29bb9a6e2c7b42e4f84afecb7dae1039",
+      "provided_master": "masters/classicbus/191cec03-66b7-4808-ae60-447e1d9d830b.png",
+      "provided_master_sha256": "53b6e4106ec5ed68008ceffece1d75183c2d4d5c12b65ecc745bdb77aba0db55"
+    },
+    {
+      "n": 166,
+      "item_id": "81668a71-1182-459a-bc98-b7b8649aca1e",
+      "catalogue": "Classicbus",
+      "name": "ЛАЗ-699Р, прямоугольные фары — белый / голубой",
+      "old_media_id": "ded96248-fab0-5228-9259-03abae69df4f",
+      "old_body_sha256": "73ee6071bfadabb7901ef94011205bbd29bb9a6e2c7b42e4f84afecb7dae1039",
+      "provided_master": "masters/classicbus/81668a71-1182-459a-bc98-b7b8649aca1e.png",
+      "provided_master_sha256": "a18ea5e5186a5fac805a149a14384688ecd30b068f4da7d13e6edef28a95996b"
+    },
+    {
+      "n": 167,
+      "item_id": "f3d7dbfd-ab57-47da-b320-d6082f599be0",
+      "catalogue": "Classicbus",
+      "name": "ЛиАЗ-677 — экспортный — красный / белый",
+      "old_media_id": "3ec6e00b-8cc9-55b4-a314-8cca3111a727",
+      "old_body_sha256": "bfb770e460f11948a23f685700ab794da1a14723ca67300b4c2f6a6e40aa7733",
+      "provided_master": "masters/classicbus/f3d7dbfd-ab57-47da-b320-d6082f599be0.png",
+      "provided_master_sha256": "afa60e7fbf2bc464807e84c9934dcf8635c4b3b99838074ad8fe4a7461174c4a"
+    },
+    {
+      "n": 168,
+      "item_id": "7251eced-fd26-4693-825e-557a214de58a",
+      "catalogue": "Classicbus",
+      "name": "ЛиАЗ-677М — 3-й автобусный парк — охра",
+      "old_media_id": "9d419c9c-98bb-5eae-9f88-63744a968408",
+      "old_body_sha256": "23b89de66118aa348db389a0adf72fa354e92e4b03b3c4c18d10585f4193234f",
+      "provided_master": "masters/classicbus/7251eced-fd26-4693-825e-557a214de58a.png",
+      "provided_master_sha256": "2b099c6f3314c5813858d33842ea2d5309a53ff322ef97a4d9331c831a5d8ee7"
+    },
+    {
+      "n": 169,
+      "item_id": "0b689a09-f167-42b3-9f83-0095570f6cd0",
+      "catalogue": "Classicbus",
+      "name": "ЛиАЗ-677М, заднее запасное колесо — бежевый / жёлтый",
+      "old_media_id": "3e781a10-7ca3-5542-bb58-95ce04156337",
+      "old_body_sha256": "5795de3c8753cd7b0a3ea7f28acd0d5e88ff8121010222470a10755c5121f5e5",
+      "provided_master": "masters/classicbus/0b689a09-f167-42b3-9f83-0095570f6cd0.png",
+      "provided_master_sha256": "5846170465e6ef03fdcefa6148b9bd6335bc9c8e3b689c0e3c69f39437f5e4fc"
+    },
+    {
+      "n": 170,
+      "item_id": "25cce92d-cb11-4de1-be25-fafc8c1f0890",
+      "catalogue": "Classicbus",
+      "name": "ПАЗ-672 — белый / синий",
+      "old_media_id": "ac08d220-59b7-56ef-b738-9158ecd205cd",
+      "old_body_sha256": "39a88896430919765fe51069423dd365f64387b59b9a7f247fd9fc8a23f1c495",
+      "provided_master": "masters/classicbus/25cce92d-cb11-4de1-be25-fafc8c1f0890.png",
+      "provided_master_sha256": "efdb698eb524c3fbe484dbb6cb432a4e8d6a200e806c80b487105b7d89cd2deb"
+    },
+    {
+      "n": 171,
+      "item_id": "87cea6c6-9eeb-46b1-bd4f-2905dd95555e",
+      "catalogue": "Classicbus",
+      "name": "ПАЗ-672 — охра / белый",
+      "old_media_id": "dbecfe78-7cc6-5e71-9760-c1d2c5f1c17a",
+      "old_body_sha256": "39a88896430919765fe51069423dd365f64387b59b9a7f247fd9fc8a23f1c495",
+      "provided_master": "masters/classicbus/87cea6c6-9eeb-46b1-bd4f-2905dd95555e.png",
+      "provided_master_sha256": "90215e32b8b6c3dc5052d9c28119bdc3af88bb0f9b8b02a62e215b5d3e5321dc"
+    },
+    {
+      "n": 172,
+      "item_id": "a8100e35-6062-4191-809b-54198b4b21e4",
+      "catalogue": "Classicbus",
+      "name": "ПАЗ-672 — белый / зелёный",
+      "old_media_id": "c7ba86f3-3437-54aa-a586-14a3bd98992c",
+      "old_body_sha256": "39a88896430919765fe51069423dd365f64387b59b9a7f247fd9fc8a23f1c495",
+      "provided_master": "masters/classicbus/a8100e35-6062-4191-809b-54198b4b21e4.png",
+      "provided_master_sha256": "3e9b615ebad170c32c776c26710f26772d3311335287146ee56e9bda1dfc621d"
+    },
+    {
+      "n": 173,
+      "item_id": "3115c661-641d-46c9-82d8-1a6f97fc0d05",
+      "catalogue": "Classicbus",
+      "name": "ПАЗ-672, пожарное оформление — красный / белый",
+      "old_media_id": "4d69614b-170f-579d-b0b8-a5ef98516adc",
+      "old_body_sha256": "d5b1ad53f923613875e8dcff6df7cc4957cc5a52a4f50d02246d9d2c998133d9",
+      "provided_master": "masters/classicbus/3115c661-641d-46c9-82d8-1a6f97fc0d05.png",
+      "provided_master_sha256": "dcdaa37edc88ee3c34c81096aaa89eef1c3ebb4cd3037ebe61586269e16fb69c"
+    },
+    {
+      "n": 174,
+      "item_id": "61d75264-2d1b-4e61-9e7f-5ce9fbb189f7",
+      "catalogue": "Classicbus",
+      "name": "ПАЗ-672М, белые двери — жёлтый",
+      "old_media_id": "ea8484b3-2dd5-535f-890f-8c7b1bd804af",
+      "old_body_sha256": "29c1b263b7d3e6075875f600de30ff62df76369b52c340c02857d73ef99aead0",
+      "provided_master": "masters/classicbus/61d75264-2d1b-4e61-9e7f-5ce9fbb189f7.png",
+      "provided_master_sha256": "7dfa10233ac7d5a73b8278a34429b9e8b5e33de39bb622d03c5337d5713e5288"
+    },
+    {
+      "n": 175,
+      "item_id": "6d10b306-83d8-4566-af55-aeecb677e0c9",
+      "catalogue": "Ultra Models",
+      "name": "МТБ-82Д, троллейбус, бежевый/синий",
+      "old_media_id": "5977dd1b-e018-5ca9-b11c-c4b34c9b5e7c",
+      "old_body_sha256": "2f99ee90e6eb94fc6d0aa0b89e45e93b9eee15aa7b9d6ab663bfbbc4e49d2ad4",
+      "provided_master": "masters/ultra/6d10b306-83d8-4566-af55-aeecb677e0c9.png",
+      "provided_master_sha256": "59e9ce5d936128a26cb62db66c9543864243a3972dc25db4efb0b5f96109c341"
+    },
+    {
+      "n": 176,
+      "item_id": "518b7902-6a97-493b-966e-2bff9c233169",
+      "catalogue": "Ultra Models",
+      "name": "МТБ-82Д, троллейбус, жёлтый/синий",
+      "old_media_id": "de06f662-12a2-5b51-b4b3-d82ebad75771",
+      "old_body_sha256": "2f99ee90e6eb94fc6d0aa0b89e45e93b9eee15aa7b9d6ab663bfbbc4e49d2ad4",
+      "provided_master": "masters/ultra/518b7902-6a97-493b-966e-2bff9c233169.png",
+      "provided_master_sha256": "9e93bf342e8f86b60f664acda8d6ef4db7f806e595ebe485470525d97b879834"
+    },
+    {
+      "n": 177,
+      "item_id": "152c7148-ebf2-416b-962e-9bada3f12a6f",
+      "catalogue": "Ultra Models",
+      "name": "ТБУ-1, троллейбус, жёлтый/зелёный",
+      "old_media_id": "9eee63c1-683e-50a6-9b4e-54b5ee855ef5",
+      "old_body_sha256": "d68a8a73c940f4afcf6dde3a6926e85e56e9d662bf83a3d457fd7d532e71e153",
+      "provided_master": "masters/ultra/152c7148-ebf2-416b-962e-9bada3f12a6f.png",
+      "provided_master_sha256": "4de7736af3c609d68e6dd95cff84a042915961ba02b89d55581f07bfff6f8bd5"
+    },
+    {
+      "n": 178,
+      "item_id": "6e9bab21-a3af-4861-a349-2bcb8d70471b",
+      "catalogue": "Ultra Models",
+      "name": "НАТИ-А, опытный автобус, тёмно-синий",
+      "old_media_id": "9ffd1403-202c-563f-b24b-a6f66304e759",
+      "old_body_sha256": "b3bc265448da5f5b1f89c044ed10ee6dac1dcf1bdc48af2458502383d4350e60",
+      "provided_master": "masters/ultra/6e9bab21-a3af-4861-a349-2bcb8d70471b.png",
+      "provided_master_sha256": "5b19d40ca1b923923e8f868742218ec9b85ae5f3e37e10cbe08545de99baaae9"
+    },
+    {
+      "n": 179,
+      "item_id": "7703fd08-264e-4104-a59c-d9d4160985f7",
+      "catalogue": "Ultra Models",
+      "name": "НАТИ-А, опытный автобус, зелёный",
+      "old_media_id": "c5a9be2e-bc74-5608-b736-e6c1fccf4d25",
+      "old_body_sha256": "b3bc265448da5f5b1f89c044ed10ee6dac1dcf1bdc48af2458502383d4350e60",
+      "provided_master": "masters/ultra/7703fd08-264e-4104-a59c-d9d4160985f7.png",
+      "provided_master_sha256": "d280364d10887c5a3f180be188b0a85f5cd91fa58bc0bb238804c3a949192696"
+    },
+    {
+      "n": 180,
+      "item_id": "aa1c735e-4526-4e48-b956-b1e03d385720",
+      "catalogue": "Ultra Models",
+      "name": "ЯА-2 «Гигант», автобус, синий",
+      "old_media_id": "a086eceb-4462-5801-880d-ac11d383c31b",
+      "old_body_sha256": "dcb76faf37a92cc63c461e99a50b832e1ce0a2fded970e57ed59663754e331f1",
+      "provided_master": "masters/ultra/aa1c735e-4526-4e48-b956-b1e03d385720.png",
+      "provided_master_sha256": "20c17bea5b26d74cff8662c3cd0208aa5db96cb1fdc0be07a2c8f585276b3fb6"
+    },
+    {
+      "n": 181,
+      "item_id": "9d475e58-e228-498f-b5f1-89b8582d1c57",
+      "catalogue": "Ultra Models",
+      "name": "ЯА-2 «Гигант», автобус, красный/бежевый",
+      "old_media_id": "01462261-65e0-55ee-bbc0-c6d4eb08379d",
+      "old_body_sha256": "e423f55ef101e4ac0b2395f6a8dcdf937c54a6a907bf37a8fbb3ab064446139a",
+      "provided_master": "masters/ultra/9d475e58-e228-498f-b5f1-89b8582d1c57.png",
+      "provided_master_sha256": "78035bdceb139d95376a9042bccd6e111b67bda5858ecf89e6b91da4489b3a4e"
+    },
+    {
+      "n": 182,
+      "item_id": "6cb920ac-c414-4884-883e-fc792199b86e",
+      "catalogue": "Ultra Models",
+      "name": "ЯТБ-3, двухэтажный троллейбус, голубой/бежевый",
+      "old_media_id": "669c4d99-818c-5808-ab73-07e4eaa9e776",
+      "old_body_sha256": "dbba1af6fb4a79ef2194f707be5c63b2b467732a1c973ad3dfb4c0a94fa3f417",
+      "provided_master": "masters/ultra/6cb920ac-c414-4884-883e-fc792199b86e.png",
+      "provided_master_sha256": "a3f42ee54fa3e3f05390bb884974cd373b19167d91d2f4494996c8388a8691ad"
+    },
+    {
+      "n": 183,
+      "item_id": "cdba81cb-ebdf-4fe4-9f23-10a4412eb22e",
+      "catalogue": "Ultra Models",
+      "name": "ЯТБ-3, двухэтажный двухдверный троллейбус, синий/кремовый",
+      "old_media_id": "0c45f250-d0de-5cb3-9c71-edd0c8895026",
+      "old_body_sha256": "c55ae805ad7817791d24576f0fc886346509f03e8b05d7baad855236fc2f4733",
+      "provided_master": "masters/ultra/cdba81cb-ebdf-4fe4-9f23-10a4412eb22e.png",
+      "provided_master_sha256": "cc04a254702c7c74bd53f081d5f1c46ceb1ef7eefa22635a205217218a0eeae8"
+    },
+    {
+      "n": 184,
+      "item_id": "18a6074d-2427-4497-9ec6-df0936be38f9",
+      "catalogue": "Ultra Models",
+      "name": "ЛАЗ-695Б, туристический автобус «Стрела», белый/синий",
+      "old_media_id": "ada7044b-8720-57de-8950-013f9db0bd10",
+      "old_body_sha256": "879dda2166f17a6e914ed670b8d0240d9b86aaf3f582e7a95008fc2d7d16929a",
+      "provided_master": "masters/ultra/18a6074d-2427-4497-9ec6-df0936be38f9.png",
+      "provided_master_sha256": "3f9e1b647a9b4b1a8070c3b2a6c986370b91edd987821d7862f256f05793bf17"
+    },
+    {
+      "n": 185,
+      "item_id": "9c9c2324-42d6-45a4-bef8-754e63d69e4d",
+      "catalogue": "Ultra Models",
+      "name": "ЛАЗ-695Б, туристический автобус «Комета», белый/голубой",
+      "old_media_id": "7e4ae9c8-b432-5b66-9b89-65606f820d1d",
+      "old_body_sha256": "879dda2166f17a6e914ed670b8d0240d9b86aaf3f582e7a95008fc2d7d16929a",
+      "provided_master": "masters/ultra/9c9c2324-42d6-45a4-bef8-754e63d69e4d.png",
+      "provided_master_sha256": "cf81d7169c4712633533b34738a132898adc1805a37f4f8a3782271168356e28"
+    },
+    {
+      "n": 186,
+      "item_id": "39784eaa-8499-4810-a35b-7507e642c8cc",
+      "catalogue": "Ultra Models",
+      "name": "ЯГ-5Д «Коджу», грузовик с тентом, бежевый",
+      "old_media_id": "3fc4f4a0-7113-50c9-a90c-65058f47be5d",
+      "old_body_sha256": "4f0836a6c17f0b538a9f27b2fc85b10fe1c39eeba0f564ce33134ab653d50643",
+      "provided_master": "masters/ultra/39784eaa-8499-4810-a35b-7507e642c8cc.png",
+      "provided_master_sha256": "8979042d462b8c468e6a6655cd2aeebfb335de42887969253c7fc723530846e9"
+    },
+    {
+      "n": 187,
+      "item_id": "ddf9e895-82f6-4f2f-a290-60a6a51a27c4",
+      "catalogue": "Ultra Models",
+      "name": "ЯГ-10Д НАТИ, грузовик с тентом, песочный",
+      "old_media_id": "163a288a-932e-574c-b2ed-85c52aa89bb2",
+      "old_body_sha256": "b451d47186b6b8dd885cdc64fd5dd7964bad3f11d4642cb2848c08accec9a8ee",
+      "provided_master": "masters/ultra/ddf9e895-82f6-4f2f-a290-60a6a51a27c4.png",
+      "provided_master_sha256": "0f9ea80dffff96a2a78cf8853a0239f6f5aefe162b836397a61ee36ba8666f19"
+    },
+    {
+      "n": 188,
+      "item_id": "a9a15bb4-c9db-41f3-83a3-83ae2976d905",
+      "catalogue": "Ultra Models",
+      "name": "ЗИЛ-ММЗ-4502, самосвал с ранней решёткой, голубой/зелёный",
+      "old_media_id": "b3383e09-7526-566b-ba6a-f9053d35630e",
+      "old_body_sha256": "3eed63772c78316241e594866011c37a412e6bbfcb42460012de56eeeae5e467",
+      "provided_master": "masters/ultra/a9a15bb4-c9db-41f3-83a3-83ae2976d905.png",
+      "provided_master_sha256": "c98d2af8a09379a82be7c730a661d28efed3f5e97a4430a88d3ff67c7e5ef559"
+    },
+    {
+      "n": 189,
+      "item_id": "c4ef9cb8-d6ce-4f2e-b8b2-e9430153b49f",
+      "catalogue": "Ultra Models",
+      "name": "ЗИЛ-ММЗ-4502, самосвал с новой решёткой, оливковый/зелёный",
+      "old_media_id": "d299e009-ef68-5ca4-9172-5e5195d23308",
+      "old_body_sha256": "1d993b23b3a29b633ef72f79dbb4f3aae3984ee39455af04f9983c60b3cfab52",
+      "provided_master": "masters/ultra/c4ef9cb8-d6ce-4f2e-b8b2-e9430153b49f.png",
+      "provided_master_sha256": "500a3bc1147717ff0cd9f381e1f599592dcf8b65df6b212665c96e753c1e15f4"
+    },
+    {
+      "n": 190,
+      "item_id": "0057f8c3-dbf1-45ac-9d67-e56ea0b09934",
+      "catalogue": "Ultra Models",
+      "name": "ЗИЛ-ММЗ-4502, поздний самосвал, голубой/серый",
+      "old_media_id": "76dee41f-0b8f-59e2-8ab7-3a4594719edb",
+      "old_body_sha256": "ab90c9bcca225500ad2d3041bf012dd7ffadb9dc93758a081f006ee9f5a2885e",
+      "provided_master": "masters/ultra/0057f8c3-dbf1-45ac-9d67-e56ea0b09934.png",
+      "provided_master_sha256": "4b6177247dbdc69661d359bbb8a870bbb45fc67d5f9e06275d104e2b97299235"
+    },
+    {
+      "n": 191,
+      "item_id": "cb15a036-26dc-47fe-bac8-1a105473e4d4",
+      "catalogue": "Ultra Models",
+      "name": "ЗИЛ-130, бортовой грузовик с ранней решёткой, морская волна",
+      "old_media_id": "841bd3f1-82eb-51bb-9247-baf17d834619",
+      "old_body_sha256": "a4916238ae7951e22069992618e7e9aa0bdab5b634e1af100c027f6efd5ddb52",
+      "provided_master": "masters/ultra/cb15a036-26dc-47fe-bac8-1a105473e4d4.png",
+      "provided_master_sha256": "772d490844bc38116b0513260b6ac15ba3efc7ded52dc21ab8bd10e0a7dbf97d"
+    },
+    {
+      "n": 192,
+      "item_id": "6c2aec26-249e-4358-8ee5-83d0ff0eb18b",
+      "catalogue": "Ultra Models",
+      "name": "ЗИЛ-130-76, бортовой грузовик, защитный зелёный",
+      "old_media_id": "05973d82-97dd-5e73-b22e-18d4bc02d082",
+      "old_body_sha256": "8f455f34b6acc12700c08c02843def18faeef8b786718c4cab0a6516374489a2",
+      "provided_master": "masters/ultra/6c2aec26-249e-4358-8ee5-83d0ff0eb18b.png",
+      "provided_master_sha256": "de1daf7a4b25c3f04b7b77dd398fc963bb1572fa24609100ecaac4d8495f4387"
+    },
+    {
+      "n": 193,
+      "item_id": "57f7f471-71bf-4ba0-9f4e-a2b5fa855550",
+      "catalogue": "Ultra Models",
+      "name": "ЛАЗ-695, пригородный автобус, синий/серый",
+      "old_media_id": "5b613ad4-f7ec-515d-aece-5f37ea9a60b0",
+      "old_body_sha256": "bfc42f4acaba1924b1f7c63f3791039ee35fd8ee568b3374e578c70393bd8fd5",
+      "provided_master": "masters/ultra/57f7f471-71bf-4ba0-9f4e-a2b5fa855550.png",
+      "provided_master_sha256": "57c7b543964e153f6670eba48f5133c63f4e7174cddc488f689b19c5336935b3"
+    },
+    {
+      "n": 194,
+      "item_id": "727a67c7-9640-441f-b1b3-e32cb9c143eb",
+      "catalogue": "Ultra Models",
+      "name": "ЛАЗ-695, пригородный автобус «Опытный», красный/бежевый",
+      "old_media_id": "e42647f7-5e80-5e6c-a5c6-83d163862377",
+      "old_body_sha256": "bfc42f4acaba1924b1f7c63f3791039ee35fd8ee568b3374e578c70393bd8fd5",
+      "provided_master": "masters/ultra/727a67c7-9640-441f-b1b3-e32cb9c143eb.png",
+      "provided_master_sha256": "400c879cdff3ddf361120d4cedc938ee0475ffd81c112a78d45c08d04f1c8015"
+    },
+    {
+      "n": 195,
+      "item_id": "c878b7ec-ebf8-487e-a1ba-5175f5ea961a",
+      "catalogue": "Ultra Models",
+      "name": "ЛАЗ-695, городской автобус, тёмно-зелёный",
+      "old_media_id": "5fa7aec1-8aaa-5df7-9919-5926f5c3fa83",
+      "old_body_sha256": "efc77c3fd9e691c646c332e89fecd6da494ed82ef2b21e5876b6bfaa383d5213",
+      "provided_master": "masters/ultra/c878b7ec-ebf8-487e-a1ba-5175f5ea961a.png",
+      "provided_master_sha256": "8525380e10c408b8d17b579acc34e166dc2b2a61587165f2ad12926974924a7b"
+    },
+    {
+      "n": 196,
+      "item_id": "1a06ae30-0886-4bff-afc6-39f60f0f02f7",
+      "catalogue": "Ultra Models",
+      "name": "ЛАЗ-695, городской автобус «Фестивальный», красный",
+      "old_media_id": "7bf411af-8a51-516d-8202-cbc94ed4754e",
+      "old_body_sha256": "efc77c3fd9e691c646c332e89fecd6da494ed82ef2b21e5876b6bfaa383d5213",
+      "provided_master": "masters/ultra/1a06ae30-0886-4bff-afc6-39f60f0f02f7.png",
+      "provided_master_sha256": "739c8e00f6454e2d83f0a7bca4acc247d8e5475b86d9bb5f4304f02aab89ecd8"
+    },
+    {
+      "n": 197,
+      "item_id": "bba1b107-31d4-48ff-8c05-8dc8c432d984",
+      "catalogue": "Ultra Models",
+      "name": "ЛАЗ-695Б, городской автобус, бежевый/красный",
+      "old_media_id": "7ea13dbf-8da6-522c-ae1c-59841a1d010c",
+      "old_body_sha256": "a927291bb850ef8c6c8dee30dc9ba22219eb20da7e80c6da6af400d521738881",
+      "provided_master": "masters/ultra/bba1b107-31d4-48ff-8c05-8dc8c432d984.png",
+      "provided_master_sha256": "05b987f16d2932a1be038c9a49dfadc0c85773c657a4f3390cdaff144378337f"
+    },
+    {
+      "n": 198,
+      "item_id": "256e003c-6f2c-4144-b1d6-e2b4bcd4cf2c",
+      "catalogue": "Ultra Models",
+      "name": "ЛАЗ-695Б, городской автобус «Ультрамарин»",
+      "old_media_id": "debb38de-2f8e-5a09-b9d2-f3bf61d8fdce",
+      "old_body_sha256": "a927291bb850ef8c6c8dee30dc9ba22219eb20da7e80c6da6af400d521738881",
+      "provided_master": "masters/ultra/256e003c-6f2c-4144-b1d6-e2b4bcd4cf2c.png",
+      "provided_master_sha256": "e06513a33afaab63e77e0bbb93a93fe48577486af4a7c408d2d2267e6ef61c08"
+    },
+    {
+      "n": 199,
+      "item_id": "90c80f01-7901-4af4-af6a-16a2f9c90f78",
+      "catalogue": "Советские ремейки",
+      "name": "Chaparral 2J",
+      "old_media_id": "c6e1c598-57d7-5f01-8570-97c352695593",
+      "old_body_sha256": "98bf9ada6ec6405022e6b3e869bf0166203216b13c847db4d4ac0444f8cd4e40",
+      "provided_master": "masters/soviet-remakes/90c80f01-7901-4af4-af6a-16a2f9c90f78.png",
+      "provided_master_sha256": "6576574d2beefa7db8a1d5fd8eb8f1f83051f2da9fa57740ef81006e92adcee0"
+    },
+    {
+      "n": 200,
+      "item_id": "12e5a4ca-81c8-47ff-950f-57910eaddc53",
+      "catalogue": "Советские ремейки",
+      "name": "Toyota 2000GT",
+      "old_media_id": "bc16269c-9100-5141-a0af-af4331ee5a69",
+      "old_body_sha256": "17f8732d4b53eab7d7239fcf1f00326ff4c6481deef0db0b7a49161eaa64ee72",
+      "provided_master": "masters/soviet-remakes/12e5a4ca-81c8-47ff-950f-57910eaddc53.png",
+      "provided_master_sha256": "54131d1d37c57f59e9c6fdbb7186e101469fcc6c06814ebf1e5c578372bb8c8a"
+    },
+    {
+      "n": 201,
+      "item_id": "917424d1-9f45-4d54-8371-21f9ee924303",
+      "catalogue": "Советские ремейки",
+      "name": "Alfa Romeo Iguana",
+      "old_media_id": "e5e4775d-4244-56c5-8a55-6078ddedafd8",
+      "old_body_sha256": "bcfee69b8f8335b432699e8b676b9ef5f598b22ab0a009a60ae2dab5e0679208",
+      "provided_master": "masters/soviet-remakes/917424d1-9f45-4d54-8371-21f9ee924303.png",
+      "provided_master_sha256": "e903c85503b3cdd8a3852070ccc363ea5f7c8deada2d56072fef74b978337097"
+    },
+    {
+      "n": 202,
+      "item_id": "ab7d3c67-4101-4ba9-a9b1-9343add3716c",
+      "catalogue": "Советские ремейки",
+      "name": "Alfa Romeo 33/3 — пластик",
+      "old_media_id": "7203280c-16c7-5fd0-ad0e-82286f05a64c",
+      "old_body_sha256": "e0173c40a9490d892cbf0f62ec083ecce7723b7be57324d7e1d08099b5391d02",
+      "provided_master": "masters/soviet-remakes/ab7d3c67-4101-4ba9-a9b1-9343add3716c.png",
+      "provided_master_sha256": "10714dc4a06c82c5f231c3ff2bf15841ef347bc005800b96b5d2248e0164748a"
+    },
+    {
+      "n": 203,
+      "item_id": "171ffbcd-a244-4606-a301-fa1b5c8e34f4",
+      "catalogue": "Советские ремейки",
+      "name": "Ferrari 312 P Can-Am",
+      "old_media_id": "d0cdd318-bf65-598c-bdba-b7bd6c95f27a",
+      "old_body_sha256": "dba9a4ee334c7c2282801b61cd5bd920e735e9c9f07900743dc8518dad0c40d3",
+      "provided_master": "masters/soviet-remakes/171ffbcd-a244-4606-a301-fa1b5c8e34f4.png",
+      "provided_master_sha256": "7e7a62d24acd0af72b2f6d69c33e3728b23b564c92067e1d26ff4cd8d7beef9d"
+    },
+    {
+      "n": 204,
+      "item_id": "6c2516c6-241f-4459-933a-0feb0739fb2a",
+      "catalogue": "Советские ремейки",
+      "name": "Chevrolet Corvette Rondine",
+      "old_media_id": "349dd90d-1b91-51f6-9af9-b93e779bb66f",
+      "old_body_sha256": "516134368f7a2cc53ffd63162d0db14c67a26ad7b0f5a055dcb659ee6d0f89f5",
+      "provided_master": "masters/soviet-remakes/6c2516c6-241f-4459-933a-0feb0739fb2a.png",
+      "provided_master_sha256": "1d06934cc5c726f628fcc410954dbba48774e2019fa3b2331943a0f780a24a40"
+    },
+    {
+      "n": 205,
+      "item_id": "d4313250-192d-4885-a831-b64481f09374",
+      "catalogue": "Двигатель",
+      "name": "ГАЗ-60",
+      "old_media_id": "5754b6eb-6d1c-5aa3-ab36-38365dc4ed0f",
+      "old_body_sha256": "40cf11b25459e462624feab6c59a2d6338651751b70fcc71df565fa4c1f3cc62",
+      "provided_master": "masters/other-early/d4313250-192d-4885-a831-b64481f09374.png",
+      "provided_master_sha256": "91c2b17d3f6c0904f33243edea19527b490b7ca60a4836c89fce636312a36de3"
+    },
+    {
+      "n": 206,
+      "item_id": "e7c37a0b-0df7-4d14-8dc6-7fd8e898e36e",
+      "catalogue": "Русская миниатюра",
+      "name": "ГАЗ-66, топливозаправщик «Аэрофлот»",
+      "old_media_id": "7d3f4843-e706-57f0-90ba-19cd0430931e",
+      "old_body_sha256": "b0bcd705a0648e8564c3c1a2b4bf22c1a5767cfd0f94fa48f9305812ad01b1da",
+      "provided_master": "masters/other-early/e7c37a0b-0df7-4d14-8dc6-7fd8e898e36e.png",
+      "provided_master_sha256": "a7436eda8b4d70d437ad5c26271bc1755b571e0753775a5c53daf809701064d0"
+    },
+    {
+      "n": 207,
+      "item_id": "8227becb-8337-433b-beef-c02e0edac1aa",
+      "catalogue": "Start Scale Models (SSM)",
+      "name": "ЗИЛ-ММЗ-4502, самосвал",
+      "old_media_id": "e5320efe-444f-52a0-875c-cd34781e732c",
+      "old_body_sha256": "3eed63772c78316241e594866011c37a412e6bbfcb42460012de56eeeae5e467",
+      "provided_master": "masters/other-early/8227becb-8337-433b-beef-c02e0edac1aa.png",
+      "provided_master_sha256": "df0f56b0b2a71b6ac2ee6b8f518a7a8d2552c5b9cfd569dfc3ecbec76b4cd333"
+    },
+    {
+      "n": 208,
+      "item_id": "b07f7ae0-8c82-4eab-99f6-12e2a4209304",
+      "catalogue": "Start Scale Models (SSM)",
+      "name": "ЗИЛ-130, бортовой грузовик, хаки",
+      "old_media_id": "dcc1cd1e-06f5-5f58-859c-1d89335a78b8",
+      "old_body_sha256": "a4916238ae7951e22069992618e7e9aa0bdab5b634e1af100c027f6efd5ddb52",
+      "provided_master": "masters/other-early/b07f7ae0-8c82-4eab-99f6-12e2a4209304.png",
+      "provided_master_sha256": "a171e85335bd0a847b0483ed6258403a7bbb5f53edfa8965d674d74c30a3ad2e"
+    },
+    {
+      "n": 209,
+      "item_id": "0d9142e0-57c8-44f1-9f3b-049db602b2de",
+      "catalogue": "DiP Models",
+      "name": "ЗИЛ-130, бортовой — зелёный",
+      "old_media_id": "e996bb09-88da-5888-b0a2-67dfaf677538",
+      "old_body_sha256": "a4916238ae7951e22069992618e7e9aa0bdab5b634e1af100c027f6efd5ddb52",
+      "provided_master": "masters/other-early/0d9142e0-57c8-44f1-9f3b-049db602b2de.png",
+      "provided_master_sha256": "8ad2db1b2aa491f25c2de17c1a1e8252df0bbfd3bac5c8111175a55fe1d69d51"
+    },
+    {
+      "n": 210,
+      "item_id": "1c5d9898-eb6f-4b5f-b471-b73b3055a6f6",
+      "catalogue": "Start Scale Models (SSM)",
+      "name": "ЗИЛ-130-76, бортовой грузовик, хаки",
+      "old_media_id": "13146dae-0ee0-58cb-a3a3-3835781733b3",
+      "old_body_sha256": "8f455f34b6acc12700c08c02843def18faeef8b786718c4cab0a6516374489a2",
+      "provided_master": "masters/other-early/1c5d9898-eb6f-4b5f-b471-b73b3055a6f6.png",
+      "provided_master_sha256": "30a8c240581333458f54cb1dc2839168b9aea2ca2e31694d78b061f474a85dd1"
+    },
+    {
+      "n": 211,
+      "item_id": "f632f813-0e4c-4219-b165-f916f8f49230",
+      "catalogue": "Технопарк",
+      "name": "Аурус Сенат",
+      "old_media_id": "f60e3bf4-c955-55d9-8477-b673409ca14f",
+      "old_body_sha256": "e5477d78deec0b45dfe07d07abb487b2656a2e1ef4be4e32e5c8a5cff982aa57",
+      "provided_master": "masters/other-early/f632f813-0e4c-4219-b165-f916f8f49230.png",
+      "provided_master_sha256": "4a4a1b563b96b8bf3101765c46dcec9376c619134ecbbe0e3c6b35939ff0d668"
+    },
+    {
+      "n": 212,
+      "item_id": "043c7f55-ffc5-4893-8f3a-4f916cfc9d72",
+      "catalogue": "Технопарк",
+      "name": "Аурус Арсенал",
+      "old_media_id": "e73af4ea-9fb5-5c61-a6a0-62d7fed3b170",
+      "old_body_sha256": "6c87fe6a809230e4e5fdb258a0a2bc1a8d309e9c6ca58f9c81ac98433d711529",
+      "provided_master": "masters/other-early/043c7f55-ffc5-4893-8f3a-4f916cfc9d72.png",
+      "provided_master_sha256": "afe3a80d41019108fd386751bdce5cd7e952a7819217709346640440adce8f17"
+    },
+    {
+      "n": 213,
+      "item_id": "c4022f04-4976-4bd0-9970-dd38c4aca83b",
+      "catalogue": "Start Scale Models (SSM)",
+      "name": "ЗИЛ-ММЗ-4505, самосвал",
+      "old_media_id": "d97725a1-1db8-547f-8ba8-e8a173dc4c8a",
+      "old_body_sha256": "917b0e83ff31490fa07f6aaabdfc0d025adca55898a8bcf1255993e36367a1ef",
+      "provided_master": "masters/other-early/c4022f04-4976-4bd0-9970-dd38c4aca83b.png",
+      "provided_master_sha256": "aa27f87c86bc99397e1ad4015f78aeddff4c1fd0b64221fa71a8c6ebc97a7f28"
+    },
+    {
+      "n": 214,
+      "item_id": "6e5678f3-016b-4287-8d04-3109c329b49c",
+      "catalogue": "ФиНоКо",
+      "name": "ЛАЗ-695Н, пожарный штабной автобус",
+      "old_media_id": "b2371e39-d1bf-5cf4-ab8b-6a4c498744ca",
+      "old_body_sha256": "da01e96b260c3d54f6015aef26a114ea1f83ebb0ba8d5d6b707e678e30fabb59",
+      "provided_master": "masters/other-early/6e5678f3-016b-4287-8d04-3109c329b49c.png",
+      "provided_master_sha256": "0dc9e362caf18c342cd6accbffa1bddc256fb26a8619a7f05dfd823e1073e5f8"
+    },
+    {
+      "n": 215,
+      "item_id": "5af161cd-a270-48ed-99f4-eccfc43f6b5a",
+      "catalogue": "ФиНоКо",
+      "name": "ПАЗ-652Б, автобус",
+      "old_media_id": "475f0017-9b09-5293-aab2-498c715bbeb7",
+      "old_body_sha256": "9d1f8f2b251673dcf2b5a43666515ca2580a078a52b39fa18da267f2f4f94391",
+      "provided_master": "masters/other-early/5af161cd-a270-48ed-99f4-eccfc43f6b5a.png",
+      "provided_master_sha256": "04409ed2f34997a4fb5dbf726907169ac3fd422a179f282fbaab745013ebb546"
+    },
+    {
+      "n": 216,
+      "item_id": "05db1d3b-14f2-4d05-9393-a879b1524f55",
+      "catalogue": "Vector Models",
+      "name": "ПАЗ-652Б местного сообщения",
+      "old_media_id": "e3921cfa-50e1-5339-a5be-7bd284a1fc8f",
+      "old_body_sha256": "9d1f8f2b251673dcf2b5a43666515ca2580a078a52b39fa18da267f2f4f94391",
+      "provided_master": "masters/other-early/05db1d3b-14f2-4d05-9393-a879b1524f55.png",
+      "provided_master_sha256": "a71b5e77d42e117b15e6246872b5178f065969c65866d599620b2b2ce51d6856"
+    },
+    {
+      "n": 217,
+      "item_id": "f32e5e78-ee00-4ca2-9ec3-ff05d0ace240",
+      "catalogue": "Vector Models",
+      "name": "ПАЗ-652Б двухцветный",
+      "old_media_id": "992f4e8c-16f0-5480-b649-a05dd0891e28",
+      "old_body_sha256": "9d1f8f2b251673dcf2b5a43666515ca2580a078a52b39fa18da267f2f4f94391",
+      "provided_master": "masters/other-early/f32e5e78-ee00-4ca2-9ec3-ff05d0ace240.png",
+      "provided_master_sha256": "1f7e8057043c5521307ffe32bec52f901d1895b026cf9823a7db5132372b0580"
+    },
+    {
+      "n": 218,
+      "item_id": "053407c8-414a-4742-9643-d11fd29f50c4",
+      "catalogue": "ФиНоКо",
+      "name": "ПАЗ-32051, автобус",
+      "old_media_id": "c1ace3c2-1deb-5d1b-974b-630b6ba7c152",
+      "old_body_sha256": "1d83e1068e0814296c4d69b64360438d9041f852db3605f7e28c313138cee0cc",
+      "provided_master": "masters/other-early/053407c8-414a-4742-9643-d11fd29f50c4.png",
+      "provided_master_sha256": "a61aa9cba34dec5e9f4cd0c9e456069baed4c686a068bde45d4570c843af4b6e"
+    },
+    {
+      "n": 219,
+      "item_id": "be6adf03-a2e1-4d3c-b44c-14efe091cb79",
+      "catalogue": "MODIMIO",
+      "name": "ПАЗ-32051",
+      "old_media_id": "b3366d9b-d709-5828-a295-20fbbcd441e2",
+      "old_body_sha256": "1d83e1068e0814296c4d69b64360438d9041f852db3605f7e28c313138cee0cc",
+      "provided_master": "masters/other-early/be6adf03-a2e1-4d3c-b44c-14efe091cb79.png",
+      "provided_master_sha256": "8effc9a65ad9ef561e2152a864e3d3bd07a55b668da919db9f4d6db44d5d0f35"
+    },
+    {
+      "n": 220,
+      "item_id": "4fca37e5-c5b2-4cd3-b220-c35ef7c3d830",
+      "catalogue": "ФиНоКо",
+      "name": "ЛАЗ-697Р «Турист», автобус",
+      "old_media_id": "9898df80-40e7-56ae-bc5d-0fee6d189e38",
+      "old_body_sha256": "cae95a29865ed0aa1226e35fb2edf07eb2ac48fd2566484d704f307353ab3920",
+      "provided_master": "masters/other-early/4fca37e5-c5b2-4cd3-b220-c35ef7c3d830.png",
+      "provided_master_sha256": "c060908bd78e5a84a676f3f51c3a4ee96441f637aacb3b06c96e8c875ff378f8"
+    },
+    {
+      "n": 221,
+      "item_id": "f6afab43-4864-4492-88cc-3f28ed25e69d",
+      "catalogue": "Vector Models",
+      "name": "ЛиАЗ-677М городской оранжево-белый",
+      "old_media_id": "ef09320b-78cc-59bd-82ce-e8739a9b6899",
+      "old_body_sha256": "bcfcee508b6e5e0aaf5f64c77b0f8ae65328da0290cb0b3c172e164d350725b5",
+      "provided_master": "masters/other-early/f6afab43-4864-4492-88cc-3f28ed25e69d.png",
+      "provided_master_sha256": "b04b50e75b0f938ab704a2ffe7a6a1800f157701fd06a6b14bad4f330f3b72aa"
+    },
+    {
+      "n": 222,
+      "item_id": "af19c019-74a1-4c27-9602-ce0afe83265c",
+      "catalogue": "Vector Models",
+      "name": "ЛиАЗ-677М, красный/белый",
+      "old_media_id": "ddb93b6f-7b31-50fa-8706-5eab88862f9b",
+      "old_body_sha256": "bcfcee508b6e5e0aaf5f64c77b0f8ae65328da0290cb0b3c172e164d350725b5",
+      "provided_master": "masters/other-early/af19c019-74a1-4c27-9602-ce0afe83265c.png",
+      "provided_master_sha256": "c0753120464d503252e3c9b9fef3e05fa75d6c45ca91f608b6149785344aa96f"
+    },
+    {
+      "n": 223,
+      "item_id": "f6e49176-6130-449a-9db5-2a1f275d5c1a",
+      "catalogue": "Vector Models",
+      "name": "ЛиАЗ-677М, белый/оранжевый",
+      "old_media_id": "0e1fbe37-9478-5f94-9bf5-a490956c486c",
+      "old_body_sha256": "bcfcee508b6e5e0aaf5f64c77b0f8ae65328da0290cb0b3c172e164d350725b5",
+      "provided_master": "masters/other-early/f6e49176-6130-449a-9db5-2a1f275d5c1a.png",
+      "provided_master_sha256": "b09ed03d261b236bf53ba281697c07d8221b729de75d6dee9abd5d39b0d80705"
+    },
+    {
+      "n": 224,
+      "item_id": "b682ccd7-38a1-44ca-b2f4-5bbdc251c5f2",
+      "catalogue": "Vector Models",
+      "name": "Икарус 556 BKV Budapest сине-серебристый",
+      "old_media_id": "cff2c763-3939-5463-bf44-2ca4e541105b",
+      "old_body_sha256": "605dd74b66a1239356682cc7dc5066d5d8d75d14db51ef339aa9f5c0f851c013",
+      "provided_master": "masters/other-early/b682ccd7-38a1-44ca-b2f4-5bbdc251c5f2.png",
+      "provided_master_sha256": "a6075051f3a9fb5156444e3f50ba48c2b0890010f24bf8414b14dbf168b53c16"
+    },
+    {
+      "n": 225,
+      "item_id": "9344d402-c15d-4673-8390-822f81bef35b",
+      "catalogue": "ФиНоКо",
+      "name": "ЗИЛ-158, автобус, белый/синий",
+      "old_media_id": "fc900e21-d1dc-52e8-ba70-91508de43df7",
+      "old_body_sha256": "2b3b20996c6c8caeef5b99deb0c4eef258348c38d16c824602cc0a8474d396bf",
+      "provided_master": "masters/other-early/9344d402-c15d-4673-8390-822f81bef35b.png",
+      "provided_master_sha256": "ae84973379117d5d40b003c767c736bdd95871317ace8647a7ede9cc11392ed4"
+    },
+    {
+      "n": 226,
+      "item_id": "9522f0a2-0173-4545-90b4-1556557f7ca5",
+      "catalogue": "ФиНоКо",
+      "name": "ЛиАЗ-158В, автобус, бежевый/синий",
+      "old_media_id": "34281e85-9910-5faa-92d7-dff0e65c1e86",
+      "old_body_sha256": "2b3b20996c6c8caeef5b99deb0c4eef258348c38d16c824602cc0a8474d396bf",
+      "provided_master": "masters/other-early/9522f0a2-0173-4545-90b4-1556557f7ca5.png",
+      "provided_master_sha256": "6c9790a2cbe6a260682716f25756a5d9428a030eb97c819218f79723b5f4e8f4"
+    },
+    {
+      "n": 227,
+      "item_id": "aa195067-05f4-411a-bfa7-23f06c62b6ea",
+      "catalogue": "MODIMIO",
+      "name": "ЗИЛ-158",
+      "old_media_id": "0ac2c283-3552-5097-b8fe-72474ea5255d",
+      "old_body_sha256": "2b3b20996c6c8caeef5b99deb0c4eef258348c38d16c824602cc0a8474d396bf",
+      "provided_master": "masters/other-early/aa195067-05f4-411a-bfa7-23f06c62b6ea.png",
+      "provided_master_sha256": "a351269bdd701504be717068123f2a9262ce98f5891d8ecb11246b142e70b5d7"
+    },
+    {
+      "n": 228,
+      "item_id": "bfb79862-28d8-4368-8d07-7fe7da1d1956",
+      "catalogue": "Vector Models",
+      "name": "ЗИЛ-158 городской автобус",
+      "old_media_id": "1f9c36b7-36de-571a-bade-401b3d6b3213",
+      "old_body_sha256": "2b3b20996c6c8caeef5b99deb0c4eef258348c38d16c824602cc0a8474d396bf",
+      "provided_master": "masters/other-early/bfb79862-28d8-4368-8d07-7fe7da1d1956.png",
+      "provided_master_sha256": "b842cdb1f12fbcd68db48ca2f08d4073bfbd69d9a72cf622a19d54f2c157d7f6"
+    },
+    {
+      "n": 229,
+      "item_id": "cae221e2-12c7-4b54-931e-b0c57ffdfde9",
+      "catalogue": "Vector Models",
+      "name": "ЗИЛ-158, городской автобус, Москва",
+      "old_media_id": "bc38829e-577c-553d-acab-ac646a54e42c",
+      "old_body_sha256": "2b3b20996c6c8caeef5b99deb0c4eef258348c38d16c824602cc0a8474d396bf",
+      "provided_master": "masters/other-early/cae221e2-12c7-4b54-931e-b0c57ffdfde9.png",
+      "provided_master_sha256": "4252d45c0c058331ceb92cb0f5f726a6bba66e6dfd8e27a8fda54a98fb146d13"
+    },
+    {
+      "n": 230,
+      "item_id": "99bdbcbc-4693-497a-8c26-56c277c49835",
+      "catalogue": "Vector Models",
+      "name": "ЛиАЗ-158В, городской автобус",
+      "old_media_id": "17ee9a29-df74-57ce-905d-cb967c6d066c",
+      "old_body_sha256": "2b3b20996c6c8caeef5b99deb0c4eef258348c38d16c824602cc0a8474d396bf",
+      "provided_master": "masters/other-early/99bdbcbc-4693-497a-8c26-56c277c49835.png",
+      "provided_master_sha256": "852891c8b95705f58facdbee9a330477a383c843e476e220a331f2ce8d4ecf48"
+    },
+    {
+      "n": 231,
+      "item_id": "cd985bc8-fa1e-4e3c-816b-0d2765641017",
+      "catalogue": "Vector Models",
+      "name": "ЛиАЗ-158В, городской автобус, белый/синий",
+      "old_media_id": "5429e5da-7a23-5da2-9247-5c3523581d73",
+      "old_body_sha256": "2b3b20996c6c8caeef5b99deb0c4eef258348c38d16c824602cc0a8474d396bf",
+      "provided_master": "masters/other-early/cd985bc8-fa1e-4e3c-816b-0d2765641017.png",
+      "provided_master_sha256": "290201cbd7bb11183d63547ffd49691b02e073b16618219ba5c27a81c93506d9"
+    },
+    {
+      "n": 232,
+      "item_id": "29ddba53-1a01-4e95-9736-e0f18a5e692f",
+      "catalogue": "ФиНоКо",
+      "name": "ПАЗ-672, пожарный штабной автобус",
+      "old_media_id": "bd459caf-7c6c-5ff3-9aab-be77a0f6ea18",
+      "old_body_sha256": "29c1b263b7d3e6075875f600de30ff62df76369b52c340c02857d73ef99aead0",
+      "provided_master": "masters/other-early/29ddba53-1a01-4e95-9736-e0f18a5e692f.png",
+      "provided_master_sha256": "e9d3d26c5a3514dd10f28c2e5a3056ce06e5ad569c2dc9409d7f558eded72493"
+    },
+    {
+      "n": 233,
+      "item_id": "c3b58d01-24a1-4a4a-aab9-abe2fb396e4d",
+      "catalogue": "Миниклассик",
+      "name": "ЗИС-8, штабной автобус, камуфляж",
+      "old_media_id": "8ec43a61-a011-5920-bb49-ac7f1ee85178",
+      "old_body_sha256": "a543beaab52a522e274009d558765cdb07da363cbd48831d78f20c000cfbbc7f",
+      "provided_master": "masters/other-early/c3b58d01-24a1-4a4a-aab9-abe2fb396e4d.png",
+      "provided_master_sha256": "ed6f2bc884da82dabcaca7e1fda9482e71142c54efceb37211488a1007c87ba3"
+    },
+    {
+      "n": 234,
+      "item_id": "3d43d55e-4cc1-46a1-8b26-74072f928107",
+      "catalogue": "Start Scale Models (SSM)",
+      "name": "КамАЗ-53212, бортовой грузовик с тентом",
+      "old_media_id": "10efba20-9071-5198-9f2f-882b3a5e8a96",
+      "old_body_sha256": "600988a8a3dc6d7bd68d04506333d6adeabea0e9aad1e610338b4e77f5eed341",
+      "provided_master": "masters/other-early/3d43d55e-4cc1-46a1-8b26-74072f928107.png",
+      "provided_master_sha256": "3710867c22be4aef1b9498d040ae520c20cbfebc1602e1b9915c158ec8091d01"
+    },
+    {
+      "n": 235,
+      "item_id": "e163755d-fbd4-469f-ad56-3af3e4a6b0ad",
+      "catalogue": "Start Scale Models (SSM)",
+      "name": "ЗИЛ-131, бортовой грузовик «Автоэкспорт»",
+      "old_media_id": "760311f0-2c0d-5d65-a7a6-6afe1d0d15bd",
+      "old_body_sha256": "6418b444516245ef27626bfa21a27d83b1f233185588f539afd33a8b91027510",
+      "provided_master": "masters/other-early/e163755d-fbd4-469f-ad56-3af3e4a6b0ad.png",
+      "provided_master_sha256": "c198dccf7ec5f224b11156fa5d600e0902d01526e1a22d48e6b9bdd434a8fba8"
+    },
+    {
+      "n": 236,
+      "item_id": "d500250d-8a1e-4902-978f-1473540b1e3c",
+      "catalogue": "Start Scale Models (SSM)",
+      "name": "ЗИЛ-131 АЦ-40, военная пожарная автоцистерна",
+      "old_media_id": "469332af-7bd0-5735-9d3b-007845eebc07",
+      "old_body_sha256": "8739e2fde65493d07af45d7f98e6a12c202c071c0feffd92690ea1cd932bda0c",
+      "provided_master": "masters/other-early/d500250d-8a1e-4902-978f-1473540b1e3c.png",
+      "provided_master_sha256": "ba092b17930a4b031f9681bbbf6849e8822bfbdd92910ac3e2c64342e8a63687"
+    },
+    {
+      "n": 237,
+      "item_id": "4646060b-fb66-4ff5-8bea-9de8be29abeb",
+      "catalogue": "Start Scale Models (SSM)",
+      "name": "ЗИЛ-133ГЯ КС-3575А, автокран",
+      "old_media_id": "90758e50-4233-5217-a07b-6476b86119f9",
+      "old_body_sha256": "10d0bfb5cdfd6175dc97ed299adc61314f8e44f18955aec61c2894d6d10c655a",
+      "provided_master": "masters/other-early/4646060b-fb66-4ff5-8bea-9de8be29abeb.png",
+      "provided_master_sha256": "aef32789ef9a34ec3201336ff673f06dc0209eb64bf5d89c567cb5cabed956fe"
+    },
+    {
+      "n": 238,
+      "item_id": "06cab756-64f9-44bd-abe8-0d608e9d431c",
+      "catalogue": "Start Scale Models (SSM)",
+      "name": "ЗИЛ-133ГЯ КС-3575А, автокран аварийной службы",
+      "old_media_id": "cf313ad5-d89d-5854-9ca0-2dded9f1ec79",
+      "old_body_sha256": "10d0bfb5cdfd6175dc97ed299adc61314f8e44f18955aec61c2894d6d10c655a",
+      "provided_master": "masters/other-early/06cab756-64f9-44bd-abe8-0d608e9d431c.png",
+      "provided_master_sha256": "1d5b8f37809828a5b4dfe19d018e7d7d2ac22de1210e7e933ead7f4595fdf35a"
+    },
+    {
+      "n": 239,
+      "item_id": "15edf8c2-4798-57f3-8ccd-990601d40437",
+      "catalogue": "Автолегенды СССР — Лучшее",
+      "name": "ГАЗ-13 «Чайка»",
+      "old_media_id": "2e3a8044-e97b-5d5c-8835-4dee02460f3f",
+      "old_body_sha256": "9f36c6e265a73f9c28046fcde30f32d0e972c823df95407fb1fd787cc96bc600",
+      "provided_master": "masters/al-nap/15edf8c2-4798-57f3-8ccd-990601d40437.png",
+      "provided_master_sha256": "07f8b8f62bc510446902688e0eaa8e99dde2934bf2a3fd29224c94bbf479638e"
+    },
+    {
+      "n": 240,
+      "item_id": "31c2db81-b778-562e-8c42-10ec33d631de",
+      "catalogue": "Автолегенды СССР — Лучшее",
+      "name": "Москвич-407",
+      "old_media_id": "46f168a8-47cc-5a7a-a1c0-6763eeca9a71",
+      "old_body_sha256": "e22274ea7979ce0c50a907cc9a67fd1e35c1777a2b40cfc657f32b451bd8ed14",
+      "provided_master": "masters/al-nap/31c2db81-b778-562e-8c42-10ec33d631de.png",
+      "provided_master_sha256": "8cb34ec1299687ca30673475939993776864dadc86fc4ce5b539fcecd6aa057d"
+    },
+    {
+      "n": 241,
+      "item_id": "43a44f77-c5bf-5323-80e4-092c5b8f86fb",
+      "catalogue": "Автолегенды СССР — Лучшее",
+      "name": "ГАЗ-М20В «Победа»",
+      "old_media_id": "9656f15a-9786-5927-b658-435095a849c8",
+      "old_body_sha256": "0dff6a5af032a9781b3b9c9e4edc9621e09d72771f8343df117b3bab9f025d71",
+      "provided_master": "masters/al-nap/43a44f77-c5bf-5323-80e4-092c5b8f86fb.png",
+      "provided_master_sha256": "ae10d3063d22330132b35a43cd21c6b03147cd667b195dfc7a4f373b0ca2e72b"
+    },
+    {
+      "n": 242,
+      "item_id": "5711bef7-e132-575f-8329-b56a576a9d8b",
+      "catalogue": "Автолегенды СССР — Лучшее",
+      "name": "ИЖ-27156",
+      "old_media_id": "77daabbd-05f4-57da-bef8-25a585b1c9c5",
+      "old_body_sha256": "69595a00a556f450b1ba56c760d94e28c03c8295e5aa0961d815e695ad912741",
+      "provided_master": "masters/al-nap/5711bef7-e132-575f-8329-b56a576a9d8b.png",
+      "provided_master_sha256": "3f3ed003266f9a998ab688e5179fd732ff4dbc0e56705170bdd65f527e3403a9"
+    },
+    {
+      "n": 243,
+      "item_id": "ab612ada-8add-5592-b159-e88f3751d11b",
+      "catalogue": "Автолегенды СССР — Лучшее",
+      "name": "ЗИС-101",
+      "old_media_id": "a924782c-022d-5521-a9af-8216fc3760ba",
+      "old_body_sha256": "47ecc0dddb147bc5dc6a31081cc94f7ef09f89ce48fcbadfadc675aa98fc88df",
+      "provided_master": "masters/al-nap/ab612ada-8add-5592-b159-e88f3751d11b.png",
+      "provided_master_sha256": "67ef5fee63879a48f62bc8e4b37c45134e6a72c2b88f4915bcf63a39457977f3"
+    },
+    {
+      "n": 244,
+      "item_id": "b6585115-e956-56b5-a058-2e632c0fba2a",
+      "catalogue": "Автолегенды СССР — Лучшее",
+      "name": "ГАЗ-24-02 «Волга»",
+      "old_media_id": "6aacfd59-6b38-51a5-8f87-8b43c3299cc3",
+      "old_body_sha256": "1fdc10b7959650215ea084a403cf9db2cf3bc67fbe82f845f9ee93de3fbb45ac",
+      "provided_master": "masters/al-nap/b6585115-e956-56b5-a058-2e632c0fba2a.png",
+      "provided_master_sha256": "dd813002a41ed742bfc98d7c67c3a31063ddfa8a3595c6bfef773f0e18fe321a"
+    },
+    {
+      "n": 245,
+      "item_id": "ba15e225-27e4-410d-9afc-b86a5d26cb15",
+      "catalogue": "Наш Автопром",
+      "name": "ЗиС 101А Спорт откр.верх, черный",
+      "old_media_id": "73339533-75bf-5d23-8d93-a4de5f16bbd9",
+      "old_body_sha256": "fa6630332980a25dc6255cbb53fd3b92880a494a344109e254a9b36d08f7620e",
+      "provided_master": "masters/al-nap/ba15e225-27e4-410d-9afc-b86a5d26cb15.png",
+      "provided_master_sha256": "5ffb90b66bd7cf12de8612f83972cbb0dfc501e8c69bf0af4fe590c33c6e194d"
+    },
+    {
+      "n": 246,
+      "item_id": "bbe70513-f2b8-5e7b-b9b7-c5bd50cf78f6",
+      "catalogue": "Автолегенды СССР — Лучшее",
+      "name": "ГАЗ-24 «Волга»",
+      "old_media_id": "21dcf6ac-8a4a-5787-95dc-0a9c3d3fe340",
+      "old_body_sha256": "c436bdd9fb0ef3e39b5acfac74014bb2e60a232b6998aaa870dccba3462ecabc",
+      "provided_master": "masters/al-nap/bbe70513-f2b8-5e7b-b9b7-c5bd50cf78f6.png",
+      "provided_master_sha256": "e87114aa405dd56fac249452053eeb6b7b9fc136d9884e86f1a26edf310a14ca"
+    },
+    {
+      "n": 247,
+      "item_id": "490e754c-f35c-57ea-a92d-0665a004c285",
+      "catalogue": "Автолегенды СССР — Лучшее",
+      "name": "ВАЗ-1111 «Ока»",
+      "old_media_id": "30cb475f-b271-5503-8b07-23824172e880",
+      "old_body_sha256": "d51ec1b1c11bd09e97586bc1b008562e5eaa3d2de77eac3875c872cd1696c3bb",
+      "provided_master": "masters/al-nap/490e754c-f35c-57ea-a92d-0665a004c285.png",
+      "provided_master_sha256": "187e9a180c4d2b7302f54db7037d6bc13aad679485377df2dc4e717fb08ae8f6"
+    },
+    {
+      "n": 248,
+      "item_id": "63ce15e5-2cc5-4765-a018-542b5867e9cb",
+      "catalogue": "Автолегенды СССР",
+      "name": "ВАЗ-1111 «Ока»",
+      "old_media_id": "129be103-a16e-5a9d-961a-ba2d7f8a5903",
+      "old_body_sha256": "d51ec1b1c11bd09e97586bc1b008562e5eaa3d2de77eac3875c872cd1696c3bb",
+      "provided_master": "masters/al-nap/63ce15e5-2cc5-4765-a018-542b5867e9cb.png",
+      "provided_master_sha256": "d149b036f9818a0909548fc86ac194707715143b197d5ba37fda23c3747181a9"
+    }
+  ]
+}

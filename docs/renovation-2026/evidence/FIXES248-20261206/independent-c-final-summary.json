@@ -1,0 +1,30 @@
+{
+  "schema": "FIX248_FINAL_CORRECTION_QA_C_SUMMARY_V1",
+  "at_utc": "2026-12-06T20:11:08.602899+00:00",
+  "report_status": "ROOT_FINAL_QA_FROZEN",
+  "current_candidate_count": 19,
+  "ACCEPT_WITH_LIMITS": 18,
+  "HOLD": 1,
+  "HOLD_n": [
+    5
+  ],
+  "accepted_original_secondary_n": [
+    131
+  ],
+  "accepted_corrected_count": 17,
+  "history_versions": 26,
+  "n5_latest_attempt": 5,
+  "n5_latest_sha256": "0a7d48849d809c5cd275a4aac06aaf79a2618172901deeb7b136fce9bcab4c3e",
+  "n5_reason": "Ambiguous small designation glyph; nativeFULL cannot confidently establish260. Do not assert definite230.",
+  "root_publication_selected_count": 247,
+  "current_ledger": "<repo>/work/fixes248-publication-20261206/corrections/independent-qa-c-current.json",
+  "current_ledger_sha256": "3293fa65221af18181e3a48120d3ede123151fc8a5e97becf3925a0e65da2239",
+  "history_file": "<repo>/work/fixes248-publication-20261206/corrections/independent-qa-c.json",
+  "history_sha256": "288228e5fcb64648a8eab10323465cc92056f66b15a1d6ea08fd159e8598e635",
+  "full_source_and_master_SHA_recheck": "Actual full sources and master SHA checked during each recorded review; no new generation/test/publication performed at freeze.",
+  "actual_master_png_1536x1024_opaque_static": "all19 current; actual05 personallychecked",
+  "network_public_readback_performed": false,
+  "production_mutations": 0,
+  "generation_calls": 0,
+  "no_QA_file_changes_until_root_final_PASS": true
+}

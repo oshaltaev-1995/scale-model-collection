@@ -1,0 +1,24 @@
+{
+  "deleted_allocated_bytes": 1946443776,
+  "deleted_allocated_GiB": 1.812767,
+  "inputs": [
+    {
+      "sha256": "31bc802f240ed22e538de79d884fa79660a6797d39044b1aefbd4a66dd432852",
+      "bytes": 64425,
+      "local_path": "<repo>/work/fixes248-publication-20261206/storage-cleanup.json",
+      "name": "storage-cleanup.json"
+    },
+    {
+      "sha256": "667d29f028a58675ff839d242cce53bcb1749bad99e38d12107681d81eb7c0c5",
+      "bytes": 97078,
+      "local_path": "<repo>/work/fixes248-publication-20261206/storage-cleanup-extra.json",
+      "name": "storage-cleanup-extra.json"
+    }
+  ],
+  "final_disk_observation": {
+    "at_utc": "2026-12-06T20:09:15.618872+00:00",
+    "filesystem_available_bytes": 5141561344,
+    "source": "os.statvfs(/).f_bavail * f_frsize after completed targeted cache cleanups; point-in-time filesystem observation"
+  },
+  "scope": "Allocated bytes removed and filesystem available bytes are different measurements."
+}

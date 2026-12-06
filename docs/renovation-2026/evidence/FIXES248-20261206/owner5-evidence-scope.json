@@ -1,0 +1,42 @@
+{
+  "schema": "FIX248_OWNER5_EVIDENCE_SCOPE_V1",
+  "receipt_fields": [
+    "item_id",
+    "media_id",
+    "original_sha256",
+    "selection_fingerprint",
+    "publication_fingerprint"
+  ],
+  "final_wrapper_shape": "{n, receipt:{exactly the five Owner5 fields}}",
+  "global_rights_basis_display_scope": {
+    "normalized_value": "Сгенерированная иллюстрация",
+    "classification": "workflow-generated selection metadata",
+    "part_of_Owner5_receipt": false,
+    "literal_in_array_output": false,
+    "claim": "The legacy normalized label records the workflow's generated-illustration selection. It is not a sixth Owner5 field and is not evidence that the array printed that rights label literally.",
+    "final_wrapper_omits_this_field": true,
+    "applies_to": "All existing and future normalized publication-owner5.json rows and owner-ui-output-witnesses.json entries. Existing normalized row values remain unchanged for capture idempotence."
+  },
+  "Owner5_value_scope": {
+    "source": "Actual function_call_output text matched to this task's own mcp__cua_repl.js call IDs and turn, never reconstructed from function-call arguments.",
+    "array_representation": "[n, media_id, original_sha256, selection_fingerprint, publication_fingerprint]",
+    "literal_array_values": [
+      "media_id",
+      "original_sha256",
+      "selection_fingerprint",
+      "publication_fingerprint"
+    ],
+    "array_item_id_binding": "The actual Owner UI helper reads and guards the item UUID before printing the array. Capture binds its printed n to the manifest UUID and preserves the exact array plus call/output hashes. The UUID is not itself a printed array element.",
+    "literal_object_representation": "When the UI output prints a receipt object, its five Owner5 values are retained with the exact object text.",
+    "opaque_values_are_not_recomputed": true
+  },
+  "witness_scope": {
+    "exact_output_preserved": true,
+    "bounded_trace_tail_bytes": 67108864,
+    "fixed_object_parser": "Only n, item_id, media_id, original_sha256, selection_fingerprint, publication_fingerprint and optional rights_basis_display. JSON objects or unquoted fixed keys with plain single/double-quoted values; no eval or arbitrary JavaScript execution.",
+    "capture_idempotence": "Recaptured Owner5 fields must exactly equal the existing five values and n. Existing normalized row metadata is preserved unchanged; only missing witnesses/rows are added.",
+    "argument_sha256_purpose": "Identify the producing CUA call; arguments are not used as receipt values.",
+    "existing_witnesses_are_covered_by_this_global_scope": true,
+    "new_witnesses_link_this_scope_file": true
+  }
+}

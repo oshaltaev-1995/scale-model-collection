@@ -1,0 +1,1226 @@
+[
+  {
+    "n": 203,
+    "item_id": "171ffbcd-a244-4606-a301-fa1b5c8e34f4",
+    "name": "Ferrari 312 P Can-Am",
+    "status": "ACCEPT_WITH_LIMITS",
+    "tool": "image_gen__imagegen",
+    "attempt": 1,
+    "prompt": "Use case: precise-object-edit. Asset type: OMA VERSTAS catalogue illustration of the documented miniature execution.\nInput image 1 is the edit target. Images 2 and 3 are actual photographs of the exact Soviet remake release, for racing number evidence only.\nSINGLE LOCAL CORRECTION: On the target replace the incorrect racing number 15 in the white number roundel on the visible driver's side with exactly 10 (one zero). Correct any other copied 15 racing-number roundels to the same documented 10. Match the existing green/grey number ink, placement, roundel outline and Ferrari wordmark underneath. Preserve all sponsor decals, logos and other typography. Do not copy the packaging or background from source photos.\nKeep image 1 otherwise unchanged: same grey-green body, red wheels, open red cockpit, front perforated panel and rectangular nose opening, upright wing, body proportions, mirrors, lighting, full silhouette, nose-left front-left three-quarter camera, ivory background #F3EAD8, centred margins. Do not repaint or redesign anything. Output one opaque RGB PNG exactly 1536 by 1024, 3:2.",
+    "inputs": [
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/archive/masters/soviet-remakes/171ffbcd-a244-4606-a301-fa1b5c8e34f4.png",
+        "sha256": "7e7a62d24acd0af72b2f6d69c33e3728b23b564c92067e1d26ff4cd8d7beef9d",
+        "role": "edit target"
+      },
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/qa-c/references/171ffbcd-a244-4606-a301-fa1b5c8e34f4-01.jpg",
+        "sha256": "ff007176c77df330baf7d8989730f41de24d34ebad0bdb1de47f76a3ca79ff47",
+        "image_url": "https://remakes.car.blog/wp-content/uploads/2022/10/0ac2cc066f6c19087c23ece29430ee12.jpg",
+        "product_url": "https://remakes.car.blog/2022/10/13/6601-ferrari-312p-can-am/",
+        "role": "exact release photograph; livery number evidence"
+      },
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/qa-c/references/171ffbcd-a244-4606-a301-fa1b5c8e34f4-02.jpg",
+        "sha256": "143464c41cf6deb2fa82b9d2b9609e7e20c0f3535d4873dba01eeb22ca974b9a",
+        "image_url": "https://remakes.car.blog/wp-content/uploads/2022/10/ad13e6f9457ac5f1f00d0c8c759a4dad.jpg",
+        "product_url": "https://remakes.car.blog/2022/10/13/6601-ferrari-312p-can-am/",
+        "role": "exact release photograph; livery number evidence"
+      }
+    ],
+    "output_path": "<repo>/work/fixes248-publication-20261206/corrections/171ffbcd-a244-4606-a301-fa1b5c8e34f4.png",
+    "native_output_path": "<CODEX_HOME>/generated_images/01a24c82-fcf0-7760-91b4-8f3d42c6a02d/exec-8ceff36c-f9d8-4552-8323-33db6ed0fcf5.png",
+    "positive_feature_matches": [
+      "Visible side racing roundel now reads10, matching exact side photograph; remaining racing roundels use10.",
+      "Grey-green body, red wheels/cockpit, perforated front hatch, rectangular nose opening, upright wing and sponsor decal arrangement preserved."
+    ],
+    "resolved": [
+      "Incorrect15 racing number corrected to10."
+    ],
+    "source_FULL_recompared_after_generation": [
+      1
+    ],
+    "limits": [
+      "Illustrates documented miniature livery; no historical full-size racing livery claim. Tiny sponsor typography not certified."
+    ],
+    "pose_background_framing": "Nose-left front-left three-quarter; full silhouette/wing/mirrors retained, centred ivory studio background and soft contact shadow.",
+    "reviewed_at_utc": "2026-12-06T18:23:17.065814+00:00",
+    "output_sha256": "5ff80dbe230b0829d75a5124921d85f34d106f16bbaa3812a25b7cca3c79b3ff",
+    "raster": {
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "exact_canvas": true,
+      "opaque": true,
+      "corner_rgba": [
+        [
+          239,
+          230,
+          212,
+          255
+        ],
+        [
+          239,
+          229,
+          210,
+          255
+        ],
+        [
+          239,
+          229,
+          214,
+          255
+        ],
+        [
+          238,
+          228,
+          208,
+          255
+        ]
+      ],
+      "advisory_bbox": [
+        235,
+        251,
+        1297,
+        777
+      ],
+      "width_ratio": 0.6914,
+      "height_ratio": 0.5137
+    },
+    "FULL_personally_reviewed_after_generation": true,
+    "old_target_path": "<repo>/work/fixes248-publication-20261206/archive/masters/soviet-remakes/171ffbcd-a244-4606-a301-fa1b5c8e34f4.png",
+    "old_target_sha256": "7e7a62d24acd0af72b2f6d69c33e3728b23b564c92067e1d26ff4cd8d7beef9d",
+    "independent_C": {
+      "status": "ACCEPT_WITH_LIMITS",
+      "record_path": "<repo>/work/fixes248-publication-20261206/corrections/independent-qa-c.json",
+      "reviewed_actual_current_output": true
+    }
+  },
+  {
+    "n": 148,
+    "item_id": "90a46c8b-8a82-4d5d-a6ad-e847af004e31",
+    "name": "ЗиУ-5 — синий / белый",
+    "status": "ACCEPT_WITH_LIMITS",
+    "tool": "image_gen__imagegen",
+    "attempt": 2,
+    "prompt": "Use case: precise-object-edit. Image1 is the edit target, Images2-3 exact release photographs for two identification markings only. SINGLE LOCAL CORRECTION to markings: replace the yellow front fleet number 8498 with exactly 2498. Replace the centre roof route character 5 with Cyrillic capital В (one character, shaped like Latin B), matching the exact photos. Keep side route destination names and all other lettering as they are; do not copy any shop watermark. Preserve every other detail and paint area: same smooth blue nose with red ZIU badge, white roof/window zone, blue lower body, grey wheel discs, silver multi-bar bumper, seven side windows, silver poles and roof equipment, mirrors, composition, natural perspective, centred full silhouette on uniform warm ivory #F3EAD8, nose LEFT and long LEFT DRIVER flank visible. No raster mirroring. Only fleet number and central route character change. One opaque PNG exactly1536x1024.",
+    "inputs": [
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/archive/masters/classicbus/90a46c8b-8a82-4d5d-a6ad-e847af004e31.png",
+        "sha256": "f802876d496515619fcacf2cf27f699c74e67ebf430507d7bedb040b56227419",
+        "role": "edit target"
+      },
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/54-00-b8009450bc42.native",
+        "sha256": "b8009450bc423672c2816b8af5c714c8b44494401ca70d08bb908b19ecc95bb7",
+        "image_url": "https://unomag.ru/image/cache/data/products/wm/a01/33a/bf2/a0133abf2e474716f25c0b372a2f20ff-1020x680.jpg",
+        "product_url": "https://unomag.ru/cb04006d-ziu-5-trolleybus-belo-siniy",
+        "role": "exact release markings evidence"
+      },
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/54-01-cfa44c104d41.native",
+        "sha256": "cfa44c104d418d51e567d838a77f9bf8332eb46f9f6d2b6d4395617bd4850a05",
+        "image_url": "https://unomag.ru/image/cache/data/products/wm/eca/5dc/de7/eca5dcde7a2f5f87bfa2e891cf852d34-1020x680.jpg",
+        "product_url": "https://unomag.ru/cb04006d-ziu-5-trolleybus-belo-siniy",
+        "role": "exact release markings evidence"
+      }
+    ],
+    "output_path": "<repo>/work/fixes248-publication-20261206/corrections/90a46c8b-8a82-4d5d-a6ad-e847af004e31.png",
+    "native_output_path": "<CODEX_HOME>/generated_images/01a24c82-fcf0-7760-91b4-8f3d42c6a02d/exec-98d034df-29a7-433d-9def-9004d6745aa7.png",
+    "positive_feature_matches": [
+      "Exact front roof destination panels now read САДОВОЕ | В | КОЛЬЦО; fleet2498 remains correct.",
+      "Seven side windows, blue/white body, grey discs, thin silver bumper bars, twin raised poles and dark roof aggregates retained."
+    ],
+    "resolved": [
+      "8498 corrected to2498; route5 corrected toВ; residual destination lettering corrected to САДОВОЕ КОЛЬЦО."
+    ],
+    "source_FULL_recompared_after_generation": [
+      0
+    ],
+    "limits": [
+      "Small badge typography not certified; hidden rear markings unmodified."
+    ],
+    "pose_background_framing": "Front-left nose-left driver side, full silhouette and poles, centred warm ivory studio background.",
+    "reviewed_at_utc": "2026-12-06T18:47:47.583004+00:00",
+    "output_sha256": "89505c1c2ea5279ae49ea91a95ded50b7428f42ce8ccd416687825b23c80ade9",
+    "raster": {
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "exact_canvas": true,
+      "opaque": true,
+      "corner_rgba": [
+        [
+          237,
+          226,
+          206,
+          255
+        ],
+        [
+          238,
+          227,
+          206,
+          255
+        ],
+        [
+          238,
+          224,
+          206,
+          255
+        ],
+        [
+          236,
+          223,
+          203,
+          255
+        ]
+      ],
+      "advisory_bbox": [
+        223,
+        255,
+        1297,
+        776
+      ],
+      "width_ratio": 0.6992,
+      "height_ratio": 0.5088
+    },
+    "FULL_personally_reviewed_after_generation": true,
+    "old_target_path": "<repo>/work/fixes248-publication-20261206/archive/masters/classicbus/90a46c8b-8a82-4d5d-a6ad-e847af004e31.png",
+    "old_target_sha256": "f802876d496515619fcacf2cf27f699c74e67ebf430507d7bedb040b56227419",
+    "attempts": [
+      {
+        "attempt": 1,
+        "prompt": "Use case: precise-object-edit. Image1 is the edit target, Images2-3 exact release photographs for two identification markings only. SINGLE LOCAL CORRECTION to markings: replace the yellow front fleet number 8498 with exactly 2498. Replace the centre roof route character 5 with Cyrillic capital В (one character, shaped like Latin B), matching the exact photos. Keep side route destination names and all other lettering as they are; do not copy any shop watermark. Preserve every other detail and paint area: same smooth blue nose with red ZIU badge, white roof/window zone, blue lower body, grey wheel discs, silver multi-bar bumper, seven side windows, silver poles and roof equipment, mirrors, composition, natural perspective, centred full silhouette on uniform warm ivory #F3EAD8, nose LEFT and long LEFT DRIVER flank visible. No raster mirroring. Only fleet number and central route character change. One opaque PNG exactly1536x1024.",
+        "inputs": [
+          {
+            "path": "<repo>/work/fixes248-publication-20261206/archive/masters/classicbus/90a46c8b-8a82-4d5d-a6ad-e847af004e31.png",
+            "sha256": "f802876d496515619fcacf2cf27f699c74e67ebf430507d7bedb040b56227419",
+            "role": "edit target"
+          },
+          {
+            "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/54-00-b8009450bc42.native",
+            "sha256": "b8009450bc423672c2816b8af5c714c8b44494401ca70d08bb908b19ecc95bb7",
+            "image_url": "https://unomag.ru/image/cache/data/products/wm/a01/33a/bf2/a0133abf2e474716f25c0b372a2f20ff-1020x680.jpg",
+            "product_url": "https://unomag.ru/cb04006d-ziu-5-trolleybus-belo-siniy",
+            "role": "exact release markings evidence"
+          },
+          {
+            "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/54-01-cfa44c104d41.native",
+            "sha256": "cfa44c104d418d51e567d838a77f9bf8332eb46f9f6d2b6d4395617bd4850a05",
+            "image_url": "https://unomag.ru/image/cache/data/products/wm/eca/5dc/de7/eca5dcde7a2f5f87bfa2e891cf852d34-1020x680.jpg",
+            "product_url": "https://unomag.ru/cb04006d-ziu-5-trolleybus-belo-siniy",
+            "role": "exact release markings evidence"
+          }
+        ],
+        "output_path": "<repo>/work/fixes248-publication-20261206/corrections/90a46c8b-8a82-4d5d-a6ad-e847af004e31-v1.png",
+        "output_sha256": "f7e068bcb2ebd954a10510469e0495b58b13c433ede22305fbacb8ce914eaff9",
+        "native_output_path": "<CODEX_HOME>/generated_images/01a24c82-fcf0-7760-91b4-8f3d42c6a02d/exec-63b04309-7012-4946-a133-64e27ed6c870.png",
+        "positive_feature_matches": [
+          "Front fleet number2498 and central routeВ now agree with full exact source.",
+          "Seven side windows, blue/white body, grey discs, thin silver bumper bars, twin raised poles and dark roof aggregates retained."
+        ],
+        "resolved": [
+          "8498 corrected to2498; route5 corrected toВ."
+        ],
+        "raster": {
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "exact_canvas": true,
+          "opaque": true,
+          "corner_rgba": [
+            [
+              239,
+              228,
+              209,
+              255
+            ],
+            [
+              239,
+              228,
+              207,
+              255
+            ],
+            [
+              239,
+              227,
+              210,
+              255
+            ],
+            [
+              238,
+              226,
+              205,
+              255
+            ]
+          ],
+          "advisory_bbox": [
+            223,
+            256,
+            1296,
+            776
+          ],
+          "width_ratio": 0.6986,
+          "height_ratio": 0.5078
+        }
+      }
+    ],
+    "residual": "exact destination КОЛЬЦО missing",
+    "independent_C": {
+      "status": "ACCEPT_WITH_LIMITS",
+      "record_path": "<repo>/work/fixes248-publication-20261206/corrections/independent-qa-c.json",
+      "reviewed_actual_current_output": true
+    }
+  },
+  {
+    "n": 131,
+    "item_id": "bc2e0e0e-bcdc-4fee-9fc6-757212d5604c",
+    "name": "Ikarus 280 — белый",
+    "status": "ACCEPT_WITH_LIMITS",
+    "tool": null,
+    "attempt": 0,
+    "generation_calls": 0,
+    "output_path": "<repo>/work/fixes248-publication-20261206/archive/masters/classicbus/bc2e0e0e-bcdc-4fee-9fc6-757212d5604c.png",
+    "output_sha256": "f119492cb5a22b97ef384d843fb14610dcdb2434414d7b0d7f730c65c60b0f78",
+    "inputs": [
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/archive/masters/classicbus/bc2e0e0e-bcdc-4fee-9fc6-757212d5604c.png",
+        "sha256": "f119492cb5a22b97ef384d843fb14610dcdb2434414d7b0d7f730c65c60b0f78",
+        "role": "unchanged supplied master"
+      },
+      {
+        "path": "<repo>/work/classicbus-pilot-20261126/supplementary-physical-facts/04005E-main-c0f76fa586.jpg",
+        "sha256": "eb6658d85c178514db873234a92c005bbadf28a29b7fbf3696d52c0de6f0226d",
+        "image_url": "https://model-car.ru/upload/resize_cache/iblock/d7b/700_430_18f996d4dc610e1a3b18ad7ab57294d1c/d7bed8630ca0a46a91bfb7f423cc8bcb.jpg",
+        "product_url": "https://model-car.ru/catalog/builders/classicbus/ikarus_280_3_m_1994_1996_white/",
+        "role": "exact release comparison"
+      },
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/37-01-41a5c22434c3.native",
+        "sha256": "41a5c22434c36dc9f6aad960f78df8b206a72b1a7d4ff75831bdff321c416cf9",
+        "image_url": "https://model-car.ru/upload/resize_cache/iblock/b54/700_447_18f996d4dc610e1a3b18ad7ab57294d1c/b54109ceb5268b320bae3ab8493b93bb.jpg",
+        "product_url": "https://model-car.ru/catalog/builders/classicbus/ikarus_280_3_m_1994_1996_white/",
+        "role": "exact release comparison"
+      }
+    ],
+    "FULL_personally_reviewed": true,
+    "positive_feature_matches": [
+      "Original full master has separate driver window followed by FIVE outer-framed passenger window bays before bellows, matching exact left/front source; rear section has four bays. Internal red rails are not body window mullions.",
+      "White body/discs/bumper, black waist strip and joint, red interior rails, three axles and roof hatches match."
+    ],
+    "withdrawn_QA_hold": "qa-b claim of seven main pre-bellows passenger windows is not reproduced by independent direct full-image count. No generation made.",
+    "pose_background_framing": "Full nose-left driver-side three-quarter on warm ivory; width74.48% is advisory for long bus.",
+    "limits": [
+      "Fine lettering/casting dimensions not certified. Root independently rechecks original count before publication."
+    ],
+    "reviewed_at_utc": "2026-12-06T18:25:32.071969+00:00",
+    "independent_C": {
+      "status": "ACCEPT_WITH_LIMITS",
+      "record_path": "<repo>/work/fixes248-publication-20261206/corrections/independent-qa-c.json",
+      "reviewed_actual_current_output": true
+    }
+  },
+  {
+    "n": 168,
+    "item_id": "7251eced-fd26-4693-825e-557a214de58a",
+    "name": "ЛиАЗ-677М — 3-й автобусный парк — охра",
+    "status": "ACCEPT_WITH_LIMITS",
+    "tool": "image_gen__imagegen",
+    "attempt": 1,
+    "prompt": "Use case: precise-object-edit. Image1 is the edit target. Image2 is the exact miniature's LEFT DRIVER SIDE viewed from rear; Image3 same release front/right photo for invariant paint/equipment.\nSINGLE STRUCTURAL CORRECTION: redivide only the long passenger glazing on the visible LEFT DRIVER flank to match image2. The target currently has FIVE large passenger window bays. It must have exactly SIX separate large rectangular passenger windows AFTER the separate small driver's/cab window, followed by the separate narrow curved rear-corner window. Count six outer body window frames, not interior handrails. Use the same overall side glazing length: make each bay naturally a little narrower; do NOT stretch or shorten the entire bus. Preserve separate cab door/window, curved rear-corner glass, roof height, three roof hatches, body panels, wheel positions and original full vehicle proportions. Match source2 transom divisions as visible.\nAll else unchanged from image1: ochre roof/body, black wheels, fleet33 23, black3rd-park emblem, chrome thin waist strips, low circular headlights and small fog lamps, mirrors, front fascia, white right doors hidden on opposite side. No folding passenger doors on left. Same nose-left front-left3/4 camera, full silhouette, centred margins, warm uniform ivory #F3EAD8 and soft contact shadow. One opaque PNG exactly1536x1024.",
+    "inputs": [
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/archive/masters/classicbus/7251eced-fd26-4693-825e-557a214de58a.png",
+        "sha256": "2b099c6f3314c5813858d33842ea2d5309a53ff322ef97a4d9331c831a5d8ee7",
+        "role": "edit target"
+      },
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/74-01-dc07b91d962e.native",
+        "sha256": "dc07b91d962eb9c4a84b0e5b2e4f9d2688781fead89250eb50a64c0d9b37aa3a",
+        "image_url": "https://avtomix143.ru/thumb/2/Df0_gblwq3dcdgliPirndg/r/d/04018f_2.jpg",
+        "product_url": "https://avtomix143.ru/shop/product/avtobus-677m-3-y-avtobusnyy-park-okhra-classicbus",
+        "role": "exact release left-side window sequence"
+      },
+      {
+        "path": "<repo>/work/classicbus-pilot-20261126/normal-product-facts-only/04018F-1-4cea009358.jpg",
+        "sha256": "52e7934b663e42eac49755cbcdbea85d9e4e8f218f4e94b925d38537127bc552",
+        "image_url": "https://avtomix143.ru/thumb/2/sp1oJ0eqLijsn4z_N49COA/r/d/04018f_1.jpg",
+        "product_url": "https://avtomix143.ru/shop/product/avtobus-677m-3-y-avtobusnyy-park-okhra-classicbus",
+        "role": "exact release front paint/equipment"
+      }
+    ],
+    "output_path": "<repo>/work/fixes248-publication-20261206/corrections/7251eced-fd26-4693-825e-557a214de58a.png",
+    "native_output_path": "<CODEX_HOME>/generated_images/01a24c82-fcf0-7760-91b4-8f3d42c6a02d/exec-1668f372-9722-41b9-b1aa-6bba7d7bef69.png",
+    "positive_feature_matches": [
+      "Separate cab window followed by exactly SIX outer-framed large passenger windows and narrow curved rear corner window, counted directly against exact left/rear photo.",
+      "Ochre roof/body, fleet33 23, black discs, park emblem, three roof hatches, round main/fog lamps and thin silver waist strips retained."
+    ],
+    "resolved": [
+      "Five widened passenger bays redivided to six within same bus length."
+    ],
+    "source_FULL_recompared_after_generation": [
+      1
+    ],
+    "limits": [
+      "Fine transom/rail details and casting dimensions not certified."
+    ],
+    "pose_background_framing": "Front-left nose-left driver side, full silhouette and natural proportions retained; ivory studio background and soft contact shadow.",
+    "reviewed_at_utc": "2026-12-06T18:26:48.187542+00:00",
+    "output_sha256": "07baf4d73f1711929962bf3fba181dbf2ac8229a6920a17255028a81becb2eb6",
+    "raster": {
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "exact_canvas": true,
+      "opaque": true,
+      "corner_rgba": [
+        [
+          240,
+          229,
+          210,
+          255
+        ],
+        [
+          240,
+          229,
+          209,
+          255
+        ],
+        [
+          240,
+          229,
+          213,
+          255
+        ],
+        [
+          239,
+          228,
+          208,
+          255
+        ]
+      ],
+      "advisory_bbox": [
+        235,
+        286,
+        1297,
+        745
+      ],
+      "width_ratio": 0.6914,
+      "height_ratio": 0.4482
+    },
+    "FULL_personally_reviewed_after_generation": true,
+    "old_target_path": "<repo>/work/fixes248-publication-20261206/archive/masters/classicbus/7251eced-fd26-4693-825e-557a214de58a.png",
+    "old_target_sha256": "2b099c6f3314c5813858d33842ea2d5309a53ff322ef97a4d9331c831a5d8ee7",
+    "independent_C": {
+      "status": "ACCEPT_WITH_LIMITS",
+      "record_path": "<repo>/work/fixes248-publication-20261206/corrections/independent-qa-c.json",
+      "reviewed_actual_current_output": true
+    }
+  },
+  {
+    "n": 173,
+    "item_id": "3115c661-641d-46c9-82d8-1a6f97fc0d05",
+    "name": "ПАЗ-672, пожарное оформление — красный / белый",
+    "status": "ACCEPT_WITH_LIMITS",
+    "tool": "image_gen__imagegen",
+    "attempt": 2,
+    "prompt": "Use case: precise-object-edit. Image1 is already corrected edit target; image2 is exact physical release LEFT DRIVER SIDE photo and decides the door paint.\nSINGLE LOCAL PAINT CORRECTION: paint the ENTIRE solid lower panel of the driver's door WHITE, from immediately below its cab window down to the bottom sill, bounded by the door seams. In image1 only a small white rectangular ventilation insert is present on a red door; the exact left source has the entire lower driver door white. Keep the existing white vent relief inside the newly white door naturally; no new symbols or text. Do not paint neighbouring red body panels or the front fender white. The driver's cab door is the narrow door immediately behind the windshield, before the five passenger windows.\nPreserve all other pixels/features: five passenger windows and curved rear corner window, NO rear boarding door, continuous wide white flank stripe, red body/roof/discs, chrome caps, five skylights, twin round plus rectangular floodlights, blue beacon, white-red-white front central stripes, white bumper, mirrors. Same noseLEFT driver-side front-left3/4, full silhouette/equipment and margins, warm uniform ivory #F3EAD8, soft contact shadow. One opaque PNG exactly1536x1024.",
+    "inputs": [
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/3115c661-641d-46c9-82d8-1a6f97fc0d05-v1.png",
+        "sha256": "78c8955d8b7ebe5d6477e9adab5664e04855a65dd4dde2bfe4f613311962b4cf",
+        "role": "edit target accepted correction v1"
+      },
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/79-01-a4ed9ebbcf2a.native",
+        "sha256": "a4ed9ebbcf2a450adc2fd4c40119a3ed82884f66af59a35dc023951f13518c6a",
+        "image_url": "https://ritmonexx.ru/images/cache/additional/800x600/paz-672-pozharnyy-11313-2.jpg?3d493711490c6b03b635740817f13db5",
+        "product_url": "https://ritmonexx.ru/product/paz-672-pozharnyy-11313",
+        "role": "exact LEFT driver door full white lower paint"
+      }
+    ],
+    "output_path": "<repo>/work/fixes248-publication-20261206/corrections/3115c661-641d-46c9-82d8-1a6f97fc0d05.png",
+    "native_output_path": "<CODEX_HOME>/generated_images/01a24c82-fcf0-7760-91b4-8f3d42c6a02d/exec-8218ae29-9a13-49b7-b434-d3273ed76801.png",
+    "positive_feature_matches": [
+      "Left driver cab door now has wholly white solid lower panel matching exact left/rear source, not a small white insert on red.",
+      "Five main passenger bays plus curved rear corner window, continuous white side belt and solid red rear flank with no passenger door remain.",
+      "Red discs/chrome caps, white-red-white front panel, five skylights, blue beacon and three floodlights preserved."
+    ],
+    "resolved": [
+      "Wrong left rear folding door removed; fifth main window/white belt restored.",
+      "Residual lower driver-door paint corrected to whole white door."
+    ],
+    "source_FULL_recompared_after_generation": [
+      1
+    ],
+    "limits": [
+      "Fine casting/lettering not certified; hidden right doors not assessed."
+    ],
+    "pose_background_framing": "Front-left nose-left driver side, complete roof equipment/vehicle, warm ivory studio background and soft contact shadow.",
+    "reviewed_at_utc": "2026-12-06T18:50:37.402716+00:00",
+    "output_sha256": "5f143620100dd3cc35953ff1a88296099782da377477deef42d5d356de352e58",
+    "raster": {
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "exact_canvas": true,
+      "opaque": true,
+      "corner_rgba": [
+        [
+          241,
+          230,
+          212,
+          255
+        ],
+        [
+          239,
+          228,
+          209,
+          255
+        ],
+        [
+          239,
+          228,
+          210,
+          255
+        ],
+        [
+          237,
+          224,
+          203,
+          255
+        ]
+      ],
+      "advisory_bbox": [
+        235,
+        206,
+        1304,
+        829
+      ],
+      "width_ratio": 0.696,
+      "height_ratio": 0.6084
+    },
+    "FULL_personally_reviewed_after_generation": true,
+    "old_target_path": "<repo>/work/fixes248-publication-20261206/archive/masters/classicbus/3115c661-641d-46c9-82d8-1a6f97fc0d05.png",
+    "old_target_sha256": "dcdaa37edc88ee3c34c81096aaa89eef1c3ebb4cd3037ebe61586269e16fb69c",
+    "attempts": [
+      {
+        "attempt": 1,
+        "prompt": "Use case: precise-object-edit. Image1 is edit target; Image2 shows the exact miniature LEFT DRIVER flank from rear; Image3 exact same release front/right photo.\nSINGLE SIDEDNESS CORRECTION to visible LEFT DRIVER flank: remove the erroneous full-height four-leaf folding passenger door at the rear. This side must have no passenger folding doors. Reconstruct the rear area as one more rectangular passenger window above continuous solid red body, using exact image2. The complete left sequence is the separate cab door/window, then exactly FIVE main passenger windows, then the narrow curved rear-corner window. Continue the wide white horizontal flank stripe smoothly through the former rear door location and into the rear-corner section. Continue red lower sheet metal, thin silver mouldings and body seam naturally. Do not copy right-side folding doors onto the left side.\nPreserve all other pixels/features of image1 as closely as possible: red roof/body/discs, chrome hubcaps, five skylights, white front bumper, white-red-white front central stripes, roof beacon and two round plus one rectangular floodlights, mirrors, front fascia, wheel positions, original vehicle size and proportions. No new text or insignia. Canonical nose LEFT, genuine left DRIVER flank, front-left3/4; never mirror. One complete centred vehicle, plain warm ivory #F3EAD8, subtle contact shadow; no scenery. One opaque PNG exactly1536x1024.",
+        "inputs": [
+          {
+            "path": "<repo>/work/fixes248-publication-20261206/archive/masters/classicbus/3115c661-641d-46c9-82d8-1a6f97fc0d05.png",
+            "sha256": "dcdaa37edc88ee3c34c81096aaa89eef1c3ebb4cd3037ebe61586269e16fb69c",
+            "role": "edit target"
+          },
+          {
+            "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/79-01-a4ed9ebbcf2a.native",
+            "sha256": "a4ed9ebbcf2a450adc2fd4c40119a3ed82884f66af59a35dc023951f13518c6a",
+            "image_url": "https://ritmonexx.ru/images/cache/additional/800x600/paz-672-pozharnyy-11313-2.jpg?3d493711490c6b03b635740817f13db5",
+            "product_url": "https://ritmonexx.ru/product/paz-672-pozharnyy-11313",
+            "role": "exact release left-side window/door geometry"
+          },
+          {
+            "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/79-00-026f59025322.native",
+            "sha256": "026f5902532204cd2daf88b3fec9f52a87db2911bcc543d97b18312f99c31660",
+            "image_url": "https://ritmonexx.ru/images/cache/main/800x600/paz-672-pozharnyy-11313.jpg?3d493711490c6b03b635740817f13db5",
+            "product_url": "https://ritmonexx.ru/product/paz-672-pozharnyy-11313",
+            "role": "exact release front paint/equipment"
+          }
+        ],
+        "output_path": "<repo>/work/fixes248-publication-20261206/corrections/3115c661-641d-46c9-82d8-1a6f97fc0d05-v1.png",
+        "output_sha256": "78c8955d8b7ebe5d6477e9adab5664e04855a65dd4dde2bfe4f613311962b4cf",
+        "native_output_path": "<CODEX_HOME>/generated_images/01a24c82-fcf0-7760-91b4-8f3d42c6a02d/exec-9f60deca-2475-4183-a49b-379b30c30c78.png",
+        "positive_feature_matches": [
+          "Separate cab door/window followed by five main rectangular windows and curved rear corner window, with continuous solid driver-side body and no rear boarding door, now matches exact left/rear source.",
+          "Red discs/chrome caps, wide white stripe, white-red-white front panel, five skylights, blue beacon and three floodlights preserved."
+        ],
+        "resolved": [
+          "Erroneous rear folding passenger door on left removed; fifth main window/continuous white stripe restored."
+        ],
+        "raster": {
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "exact_canvas": true,
+          "opaque": true,
+          "corner_rgba": [
+            [
+              239,
+              229,
+              210,
+              255
+            ],
+            [
+              239,
+              228,
+              209,
+              255
+            ],
+            [
+              240,
+              228,
+              210,
+              255
+            ],
+            [
+              238,
+              227,
+              206,
+              255
+            ]
+          ],
+          "advisory_bbox": [
+            235,
+            205,
+            1304,
+            829
+          ],
+          "width_ratio": 0.696,
+          "height_ratio": 0.6094
+        }
+      }
+    ],
+    "residual": "exact left driver lower door must be wholly white",
+    "independent_C": {
+      "status": "ACCEPT_WITH_LIMITS",
+      "record_path": "<repo>/work/fixes248-publication-20261206/corrections/independent-qa-c.json",
+      "reviewed_actual_current_output": true
+    }
+  },
+  {
+    "n": 149,
+    "item_id": "b61bbcaa-aa2b-4a26-b98c-234a6b692fdc",
+    "name": "ЗиУ-5 — синий / белый",
+    "status": "ACCEPT_WITH_LIMITS",
+    "tool": "image_gen.imagegen",
+    "attempt": 2,
+    "prompt": "Use case: precise-object-edit. Input 1 is the edit target, current corrected catalogue illustration of Classicbus 04006G blue/white ZiU-5. Its visible driver LEFT flank geometry is already corrected. Input 2 is the exact SAME 04006G miniature LEFT side, authoritative for visible flank markings and window sequence. Input 3 is the exact SAME 04006G front-right photo, authoritative ONLY for front markings. Input 4 is a second exact 04006G left-rear view confirming no plaque. Do not copy right-side passenger doors.\nMake this final narrowly scoped release-marking correction:\n1. Remove the blank white rectangular plaque above the visible LEFT rear wheel. Exact LEFT Inputs2/4 show plain blue there. Fill seamlessly with existing blue body paint; preserve nearby mouldings and windows.\n2. On front face add the documented yellow-green fleet number \"2405\" below the appropriate headlamp, positioned and styled like exact front Input3. The four digits must read 2 4 0 5.\n3. Replace only the central blue circular ZiU logo with the exact source's red winged emblem: a red shield with white star, red horizontal wings edged in pale silver/white. Keep it at the same front centre location and scale as the badge area.\n4. Fill the three existing roof front route indicators from exact source: front LEFT long box reads \"стад. ЛОКОМОТИВ\", centre small black route panel reads \"41\" in light digits, front RIGHT long box reads \"пл. ДЗЕРЖИНСКОГО\". Cyrillic labels must retain these words; no invented destinations or blank boxes. Copy label arrangement from Input3 without mirroring the text.\nPreserve all other pixels/features as closely as possible from Input1: exactly SEVEN exterior LEFT side window bays, no folding passenger doors on driver side, continuous solid blue flank, off-white upper window band and rounded roof edges, grey roof centre, blue wheel discs, chrome wheel hub detail, original silver-grey lower mouldings, black tires, split windscreen with wipers and visible steering wheel, mirrors, existing rounded nose, round headlights and slim chrome bumper bands, all roof hatches, twin grey raised trolley poles and complete equipment. Do not change body length, height, natural perspective, colour arrangement, camera or framing.\nOutput one opaque PNG exactly1536x1024. Nose canvas LEFT, driver's LEFT longitudinal side visible, front three-quarter at headlamp height, complete silhouette uncropped, existing scale near69% canvas width, warm uniform ivory #F3EAD8, restrained museum catalogue illustration lighting and soft contact shadow. No scenery, horizon or gradient. No other changes.",
+    "inputs": [
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/b61bbcaa-aa2b-4a26-b98c-234a6b692fdc-v1.png",
+        "role": "edit_target_previous_corrected_master",
+        "sha256": "b2912db217db59f537503358f0b12dfda01c3522a0412cb9ed91d6a6872f520b"
+      },
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/references/149-seven-32189.jpg",
+        "role": "exact_same_release_LEFT_geometry_and_markings",
+        "sha256": "f78080cf7b7ea9cdd142ef8f38651e0188da4c92990c30a9d083899e7ee78cc9"
+      },
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/references/149-seven-32184.jpg",
+        "role": "exact_same_release_FRONT_markings",
+        "sha256": "ccf8f15760fc652776e3134aa5c006857aaada1c074f1b6a57195d3dbbebecd8"
+      },
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/references/149-seven-32190.jpg",
+        "role": "exact_same_release_LEFT_REAR_markings",
+        "sha256": "94f8091f33bdd121552abcaec957f7b7bcaab91119fe696688a2742d73dd94d1"
+      }
+    ],
+    "output_path": "<repo>/work/fixes248-publication-20261206/corrections/b61bbcaa-aa2b-4a26-b98c-234a6b692fdc.png",
+    "native_output_path": "<CODEX_HOME>/generated_images/01a24c82-fcf0-7760-91b4-8f3d42c6a02d/exec-f5f782c8-49e1-4ed0-bc56-d8aa25f83e9e.png",
+    "positive_feature_matches": [
+      "Exact 04006G LEFT shows seven exterior side window frames with no boarding doors; new master preserves those seven bays",
+      "Exact 04006G LEFT plain blue panel above rear wheel now matches, inherited white plaque removed",
+      "Front yellow-green fleet2405 matches exact04006G front source",
+      "Red winged front shield and white star replace erroneous blue circular badge",
+      "Roof route indicators now read стад.ЛОКОМОТИВ /41/пл.ДЗЕРЖИНСКОГО as exact release source",
+      "Blue wheel discs, blue lower/off-white upper body, grey roof centre and twin raised grey trolley poles preserved"
+    ],
+    "resolved": [
+      "wrong LEFT front/rear passenger folding doors removed in first correction",
+      "blank RIGHT plaque transfer removed from LEFT",
+      "missing fleet2405 restored",
+      "front badge corrected to red winged shield/star",
+      "blank roof indicators corrected to exact release route41 and destinations"
+    ],
+    "source_FULL_recompared_after_generation": [
+      "<repo>/work/fixes248-publication-20261206/corrections/references/149-seven-32189.jpg",
+      "<repo>/work/fixes248-publication-20261206/corrections/references/149-seven-32184.jpg",
+      "<repo>/work/fixes248-publication-20261206/corrections/references/149-seven-32190.jpg"
+    ],
+    "limits": [
+      "Tiny front destination glyphs constrained by catalogue raster scale; words and route visually compared at FULL",
+      "No certification of unseen underside or exact factory paint code",
+      "Independent second FULL review requested before root publication",
+      "Independent C notes simplified minor front/lower-side vent slots retained as illustrative detail limit; no major blocker"
+    ],
+    "pose_background_framing": "Nose LEFT, driver LEFT side, complete silhouette including both grey poles, unchanged proportions and warm ivory background with soft contact shadow",
+    "reviewed_at_utc": "2026-12-06T19:15:17.701845+00:00",
+    "output_sha256": "82cfba9d4db095c432067bbb5d7e18899c23dc0a0261fd3e862eb3d3b28780a5",
+    "raster": {
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "exact_canvas": true,
+      "opaque": true,
+      "corner_rgba": [
+        [
+          239,
+          228,
+          210,
+          255
+        ],
+        [
+          240,
+          228,
+          208,
+          255
+        ],
+        [
+          239,
+          227,
+          210,
+          255
+        ],
+        [
+          239,
+          227,
+          206,
+          255
+        ]
+      ],
+      "advisory_bbox": [
+        235,
+        251,
+        1308,
+        777
+      ],
+      "width_ratio": 0.6986,
+      "height_ratio": 0.5137
+    },
+    "FULL_personally_reviewed_after_generation": true,
+    "old_target_path": "<repo>/work/fixes248-publication-20261206/archive/masters/classicbus/b61bbcaa-aa2b-4a26-b98c-234a6b692fdc.png",
+    "old_target_sha256": "f4d79dd3b6f79b4114459654621918f350fdac36677920bf48de0f01b30180a4",
+    "holds": [],
+    "additional_reference_found": {
+      "path": "<repo>/work/fixes248-publication-20261206/corrections/references/149-ural-front.jpg",
+      "sha256": "77cd3e7a5f05e0721fca3b74145181f0938b4dec7d55069c6d3f91cc45b8ecff",
+      "identity": "Classicbus04006G on actual product HTML",
+      "positive": "front fleet2405 legible"
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "prompt": "Use case: precise-object-edit. Image1 is the edit target. Image2 is the exact blue-wheel ZiU5 miniature release for paint/front/roof details; it shows the RIGHT entrance side. Image3 is a different Classicbus ZiU5 execution, supplied ONLY as actual LEFT DRIVER SIDE geometry reference. Never copy its grey wheels, route signs, fleet number or red badge.\nSINGLE SIDEDNESS CORRECTION: On image1 visible LEFT DRIVER flank remove BOTH incorrectly copied folding passenger door sets: the narrow glass front leaves immediately behind windshield AND the full-height four-leaf rear boarding door. Replace each door-glass group with one normal broad rectangular side window matching the neighbouring windows. Make the lower panels continuous solid blue body; continue pale horizontal side mouldings through former doorway positions. The resulting visible left side has SEVEN broad rectangular side window bays in total after front windshield: first at driver's compartment then six following; no full-height boarding doors anywhere on this left flank, as actual geometry image3. Do not copy right boarding-side doors from image2.\nPreserve everything else from image1: exact blue lower body, white window zone, grey roof, blue wheel discs, smooth blue front with circular ZIU badge, round lamps, twin thin silver bumper bars, silver poles and grey roof base equipment, mirrors, side blank small plaque. Do not add fleet numbers or destination text. Same nose LEFT and long DRIVER side, front-left3/4, full vehicle equipment visible, same natural proportions and margins, plain uniform warm ivory #F3EAD8, soft contact shadow. One opaque PNG exactly1536x1024.",
+        "inputs": [
+          {
+            "path": "<repo>/work/fixes248-publication-20261206/archive/masters/classicbus/b61bbcaa-aa2b-4a26-b98c-234a6b692fdc.png",
+            "sha256": "f4d79dd3b6f79b4114459654621918f350fdac36677920bf48de0f01b30180a4",
+            "role": "edit target"
+          },
+          {
+            "path": "<repo>/work/classicbus-pilot-20261126/normal-product-facts-only/04006G-full-1-c8d24a4b67.jpg",
+            "sha256": "5ac908d4bcdd2e23a69eaa2c6636dddf5d60c47d70a740f36dbbe3d4462d3e23",
+            "image_url": "https://unomag.ru/image/cache/data/products/wm/ba3/4ca/95d/ba34ca95df740fc167564863ccadbdc7-1020x733.jpg",
+            "product_url": "https://unomag.ru/cb04006g-ziu-5-trolleybus-siniy-belyy",
+            "role": "exact selected release paint/front/roof reference; right entrance side"
+          },
+          {
+            "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/54-00-b8009450bc42.native",
+            "sha256": "b8009450bc423672c2816b8af5c714c8b44494401ca70d08bb908b19ecc95bb7",
+            "image_url": "https://unomag.ru/image/cache/data/products/wm/a01/33a/bf2/a0133abf2e474716f25c0b372a2f20ff-1020x680.jpg",
+            "product_url": "https://unomag.ru/cb04006d-ziu-5-trolleybus-belo-siniy",
+            "role": "different execution same ZiU5 actual left flank geometry ONLY; no paint/markings transfer"
+          }
+        ],
+        "status": "HOLD",
+        "output_path": "<repo>/work/fixes248-publication-20261206/corrections/b61bbcaa-aa2b-4a26-b98c-234a6b692fdc-v1.png",
+        "output_sha256": "b2912db217db59f537503358f0b12dfda01c3522a0412cb9ed91d6a6872f520b",
+        "holds": [
+          "Exact 04006G LEFT flank needed to qualify inherited blank left rear plaque",
+          "Front fleet2405 now readable in larger same-release source; correction pending exact-left geometry/markings review"
+        ]
+      }
+    ],
+    "source_photos": [
+      {
+        "url": "https://cdn.7models.ru/wa-data/public/shop/products/86/23/12386/images/32184/32184.970.JPG",
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/references/149-seven-32184.jpg",
+        "sha256": "ccf8f15760fc652776e3134aa5c006857aaada1c074f1b6a57195d3dbbebecd8",
+        "bytes": 122474,
+        "content_type": "image/jpeg",
+        "dimensions": [
+          970,
+          567
+        ],
+        "product_url": "https://7models.ru/product/143-ziu-5-belo-siniy/",
+        "identity": "Classicbus04006G explicit product SKU"
+      },
+      {
+        "url": "https://cdn.7models.ru/wa-data/public/shop/products/86/23/12386/images/32185/32185.970.JPG",
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/references/149-seven-32185.jpg",
+        "sha256": "03f1f252003be33e75c9fe8ac62fcb1a94feaee813563a4912ead33a586e1ed0",
+        "bytes": 141600,
+        "content_type": "image/jpeg",
+        "dimensions": [
+          970,
+          569
+        ],
+        "product_url": "https://7models.ru/product/143-ziu-5-belo-siniy/",
+        "identity": "Classicbus04006G explicit product SKU"
+      },
+      {
+        "url": "https://cdn.7models.ru/wa-data/public/shop/products/86/23/12386/images/32186/32186.970.JPG",
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/references/149-seven-32186.jpg",
+        "sha256": "ecf860114bfb811e02cfd8fc28936df2b10121d201becc23430bbc2872d6098f",
+        "bytes": 224794,
+        "content_type": "image/jpeg",
+        "dimensions": [
+          970,
+          696
+        ],
+        "product_url": "https://7models.ru/product/143-ziu-5-belo-siniy/",
+        "identity": "Classicbus04006G explicit product SKU"
+      },
+      {
+        "url": "https://cdn.7models.ru/wa-data/public/shop/products/86/23/12386/images/32189/32189.970.JPG",
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/references/149-seven-32189.jpg",
+        "sha256": "f78080cf7b7ea9cdd142ef8f38651e0188da4c92990c30a9d083899e7ee78cc9",
+        "bytes": 122113,
+        "content_type": "image/jpeg",
+        "dimensions": [
+          970,
+          528
+        ],
+        "product_url": "https://7models.ru/product/143-ziu-5-belo-siniy/",
+        "identity": "Classicbus04006G explicit product SKU"
+      },
+      {
+        "url": "https://cdn.7models.ru/wa-data/public/shop/products/86/23/12386/images/32190/32190.970.JPG",
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/references/149-seven-32190.jpg",
+        "sha256": "94f8091f33bdd121552abcaec957f7b7bcaab91119fe696688a2742d73dd94d1",
+        "bytes": 99820,
+        "content_type": "image/jpeg",
+        "dimensions": [
+          970,
+          556
+        ],
+        "product_url": "https://7models.ru/product/143-ziu-5-belo-siniy/",
+        "identity": "Classicbus04006G explicit product SKU"
+      },
+      {
+        "url": "https://cdn.7models.ru/wa-data/public/shop/products/86/23/12386/images/32191/32191.970.JPG",
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/references/149-seven-32191.jpg",
+        "sha256": "940a5f52ec86449169775efa5564c0a3348d65696f8aab87238381deadaa9140",
+        "bytes": 84274,
+        "content_type": "image/jpeg",
+        "dimensions": [
+          970,
+          710
+        ],
+        "product_url": "https://7models.ru/product/143-ziu-5-belo-siniy/",
+        "identity": "Classicbus04006G explicit product SKU"
+      }
+    ],
+    "independent_source_confirmation": "C personally FULL confirmed same04006G LEFT7 bays/no plaque and FRONT2405/red winged badge/стад.ЛОКОМОТИВ41пл.ДЗЕРЖИНСКОГО",
+    "colour_comparison": "Exact04006G blue lowerbody/discs, off-white upper and greyroof arrangement matches; photographic shade uncertainty retained",
+    "independent_C": {
+      "status": "ACCEPT_WITH_LIMITS",
+      "record_path": "<repo>/work/fixes248-publication-20261206/corrections/independent-qa-c.json",
+      "reviewed_actual_current_output": true
+    }
+  },
+  {
+    "n": 155,
+    "item_id": "e8056aca-7257-413c-8900-1f677cf5ea4e",
+    "name": "ЛАЗ-695Е — белый / голубой",
+    "status": "ACCEPT_WITH_LIMITS",
+    "attempt": 1,
+    "tool": "image_gen.imagegen",
+    "prompt": "Use case: precise-object-edit. Edit target is Input 1, the existing catalogue illustration of Classicbus 04003D LAZ-695E white/blue. Input 2 is the exact same 04003D miniature LEFT rear view, authoritative for the visible driver-side doors/windows and colour layout. Input 3 is the exact same release frontal view for preserving front identity.\nChange ONLY the wrong left-side passenger boarding doors in Input 1. This is the driver's LEFT longitudinal flank, with nose pointing canvas LEFT. The two narrow upright boarding door leaves directly behind the driver's window and the full-height folding door near the rear are erroneous transfers from the opposite boarding flank. Remove those boarding door leaves. Match Input 2's left flank: a single normal driver cab door/window, then FOUR broad rectangular passenger window bays with upper opening lights, then ONE shorter rectangular rear passenger window, then the small curved/triangular rear corner glass. The shorter rear rectangle occupies the former rear boarding-door area; under all passenger windows is continuous solid white bodywork, continuous blue waist stripe, fine dark lower trim, and blue skirt. Do not retain vertical folding-door leaves, steps, or door seams there.\nPreserve everything else from Input 1: complete silhouette and natural bus length/height, nose-left front three-quarter perspective at headlamp height, white/off-white roof and body, same saturated blue waist band and lower skirt, white wheels with silver hubs, exact front triangular blue LAZ badge, two round headlights, small lamps, chrome trim, bumper, mirrors, split windscreen with wipers, all four panoramic roof glazing sections and rear roof intake. Do not add fleet numbers or other markings. Keep same composition and restrained museum illustration lighting and soft contact shadow.\nOutput one opaque PNG exactly1536x1024, full vehicle uncropped, warm museum ivory background #F3EAD8, no horizon/scenery/gradient. Preserve current framing near69% canvas width without stretching bus. No other changes.",
+    "inputs": [
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/archive/masters/classicbus/e8056aca-7257-413c-8900-1f677cf5ea4e.png",
+        "role": "edit_target",
+        "sha256": "a1c1b289f7821e01bb7c0b84434310931d3362cf1e86bcbb36a526abac43d219"
+      },
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/references/155-left3.jpg",
+        "role": "exact_same_release_LEFT_geometry_and_livery",
+        "sha256": "a4f2efa37caeadec9ea293641afd386a7bf94cb44715751c7d4786636dd9b0b4"
+      },
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/61-02-28b602b4dd3e.native",
+        "role": "exact_same_release_FRONT_identity",
+        "sha256": "28b602b4dd3e5e8cb9886455ca0c5d0559b43c9d22b8ab0e1b8b4f0b78d7cbb0"
+      }
+    ],
+    "source_identity": "Classicbus 04003D exact white/blue LAZ-695E",
+    "source_photos": [
+      {
+        "path": "<repo>/work/classicbus-pilot-20261126/normal-product-facts-only/04003D-1-a88d24b44d.JPG",
+        "sha256": "786c28a0a00f76ef3cbe7ebf0e29f20a15bd44f908e392ef607b67c4394a48b2",
+        "image_url": "https://unomag.ru/image/cache/data/products/wm/0a3/505/8e8/0a35058e862515a497cecf2bd23c0d14-1020x680.JPG",
+        "product_url": "https://unomag.ru/cb04003d-laz-695e-1961-1969-belo-goluboy"
+      },
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/61-01-0356c615e8c1.native",
+        "sha256": "0356c615e8c1d674d4492fe5d5e31494b1a49bd958d457b92549df5498ff2edf",
+        "image_url": "https://unomag.ru/image/cache/data/products/wm/1ea/8aa/a87/1ea8aaa87fce350880b9862010312d8b-1020x680.JPG",
+        "product_url": "https://unomag.ru/cb04003d-laz-695e-1961-1969-belo-goluboy"
+      },
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/61-02-28b602b4dd3e.native",
+        "sha256": "28b602b4dd3e5e8cb9886455ca0c5d0559b43c9d22b8ab0e1b8b4f0b78d7cbb0",
+        "image_url": "https://unomag.ru/image/cache/data/products/wm/824/529/1f8/8245291f81c9dd9b0ae8443e0fc26699-1020x680.JPG",
+        "product_url": "https://unomag.ru/cb04003d-laz-695e-1961-1969-belo-goluboy"
+      },
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/references/155-left3.jpg",
+        "image_url": "https://ritmonexx.ru/images/cache/additional/800x600/laz-695e-belo-goluboy-35655-3.jpg?c72428d302d67743e0fbad7cd62556c5",
+        "product_url": "https://ritmonexx.ru/product/laz-695e-belo-goluboy-35655",
+        "sha256": "a4f2efa37caeadec9ea293641afd386a7bf94cb44715751c7d4786636dd9b0b4"
+      }
+    ],
+    "original_master": {
+      "path": "<repo>/work/fixes248-publication-20261206/archive/masters/classicbus/e8056aca-7257-413c-8900-1f677cf5ea4e.png",
+      "sha256": "a1c1b289f7821e01bb7c0b84434310931d3362cf1e86bcbb36a526abac43d219",
+      "declared_sha_matches": true,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "opaque": true,
+      "content_type": "image/png",
+      "FULL_personally_reviewed": true
+    },
+    "native_output_path": "<CODEX_HOME>/generated_images/01a24c82-fcf0-7760-91b4-8f3d42c6a02d/exec-d85ee4d6-69ac-4703-b828-6b0084198952.png",
+    "positive_feature_matches": [
+      "Exact left 04003D: normal narrow single driver door with handle, four large passenger bays, one shorter rear rectangle and small curved rear corner",
+      "No left rear folding boarding door or front folding leaves; white side body, continuous blue waist band and blue skirt",
+      "Four panoramic roof glass bays and raised rear roof intake preserved",
+      "White wheel covers, blue triangular LAZ emblem, two circular headlights and small lamps, chrome trim, split windscreen with wipers and both mirrors preserved"
+    ],
+    "resolved": [
+      "wrong LEFT boarding door leaves immediately behind windscreen replaced by single driver door",
+      "wrong LEFT rear folding boarding door replaced by short rectangular passenger bay and continuous body"
+    ],
+    "colour_comparison": "Exact white/blue 04003D layout matches; shade is photographic and no factory code is claimed",
+    "source_FULL_recompared_after_generation": [
+      "<repo>/work/fixes248-publication-20261206/corrections/references/155-left3.jpg",
+      "<repo>/work/fixes248-publication-20261206/qa-b/references/61-02-28b602b4dd3e.native"
+    ],
+    "pose_background_framing": "Nose LEFT, driver LEFT side, complete silhouette and equipment retained, same warm ivory and soft contact shadow; proportions unaltered",
+    "limits": [
+      "Illustrative exact-release comparison; no factory paint code or unseen underside certification",
+      "Independent second review requested before root publication"
+    ],
+    "reviewed_at_utc": "2026-12-06T19:00:20.048147+00:00",
+    "output_path": "<repo>/work/fixes248-publication-20261206/corrections/e8056aca-7257-413c-8900-1f677cf5ea4e.png",
+    "output_sha256": "7ca9ceb5ba495b71d6d947cde641119f8343ca2d44529b37ecfe9c7b731f30c5",
+    "raster": {
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "exact_canvas": true,
+      "opaque": true,
+      "corner_rgba": [
+        [
+          239,
+          228,
+          209,
+          255
+        ],
+        [
+          239,
+          227,
+          208,
+          255
+        ],
+        [
+          239,
+          227,
+          211,
+          255
+        ],
+        [
+          238,
+          226,
+          206,
+          255
+        ]
+      ],
+      "advisory_bbox": [
+        227,
+        260,
+        1300,
+        749
+      ],
+      "width_ratio": 0.6986,
+      "height_ratio": 0.4775
+    },
+    "FULL_personally_reviewed_after_generation": true,
+    "old_target_path": "<repo>/work/fixes248-publication-20261206/archive/masters/classicbus/e8056aca-7257-413c-8900-1f677cf5ea4e.png",
+    "old_target_sha256": "a1c1b289f7821e01bb7c0b84434310931d3362cf1e86bcbb36a526abac43d219",
+    "independent_C": {
+      "status": "ACCEPT_WITH_LIMITS",
+      "record_path": "<repo>/work/fixes248-publication-20261206/corrections/independent-qa-c.json",
+      "reviewed_actual_current_output": true
+    }
+  },
+  {
+    "n": 96,
+    "item_id": "55016575-90db-4621-9d3a-e818b60ff1d0",
+    "name": "Studebaker US6, самосвал",
+    "status": "ACCEPT_WITH_LIMITS",
+    "attempt": 1,
+    "tool": "image_gen.imagegen",
+    "prompt": "Use case: precise-object-edit. Input 1 is the edit target, existing MiniGrad Studebaker US6 dump truck catalogue illustration. Inputs 2 and 3 are exact same release LEFT-side miniature photographs, authoritative for equipment sidedness. Input 2 shows the bed DOWN from rear-left; Input 3 shows the bed raised only to reveal LEFT chassis equipment. Do not copy the raised-bed pose.\nChange ONLY the wrong visible spare wheel and corresponding left-side equipment. Remove the large vertical spare tire and rim currently attached behind the cab on the visible LEFT driver flank. That spare belongs to the opposite RIGHT side. As clearly shown in the exact LEFT photos, keep a clean narrow gap immediately behind the cab and the plain front bed wall above, and provide the flat green rectangular chassis box/tank below the front of the dump body and just behind the cab step. The box is modest and low at chassis height, aligned longitudinally; it is not a tire and does not rise behind the cab. Match the two source photos. Any hidden opposite-side spare must not be copied onto this visible left side.\nPreserve everything else exactly from Input 1: the bright medium green paint on cab, wheels, chassis and dump bed; green wheel rims and hubs; six-wheel three-axle arrangement; short open low dump body DOWN with upright plain front headboard, no over-cab canopy or visor; exact body ribs, board proportions, tie-down loops, rear gate, wheelbase, tire tread, rounded Studebaker cab and split windshield, twin wipers, green mirror, narrow vertical grille with STUD EBAKER/Studebaker badge as existing, round protected headlamps, bumper and running step. Preserve the existing nose LEFT front three-quarter viewpoint with driver LEFT side visible, the full silhouette and natural proportions, all margins, lighting and soft contact shadow.\nOutput one opaque PNG exactly1536x1024. Keep restrained premium museum catalogue illustration and warm ivory #F3EAD8 background with no horizon/scenery/gradient. Keep current vehicle size/framing without stretching. Do not make any other changes.",
+    "inputs": [
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/archive/masters/minigrad/55016575-90db-4621-9d3a-e818b60ff1d0.png",
+        "sha256": "d05bfe0edb99a6e9ef24d55ff21f454a67bf0e76514ac3674755528bc70ded17",
+        "declared_sha_matches": true,
+        "role": "edit_target"
+      },
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/additional-refs/96-extra-2.jpg",
+        "sha256": "1a0a7961edbfd9a27bab9ae9a4e57e59596b3dbf27ec0a21b57f048a074a6a42",
+        "image_url": "https://model-car.ru/upload/resize_cache/iblock/e24/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/e244e389b4f0c72665dc4ebcf9731688.jpg",
+        "product_url": "https://model-car.ru/catalog/builders/minigrad/studebaker_us_6_truck/",
+        "role": "exact_same_release_LEFT_equipment_geometry_and_livery"
+      },
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/additional-refs/96-extra-3.jpg",
+        "sha256": "5db6016416840186be02dff50f155d848f6fc2badfaf6e16430926ff2f01dc2b",
+        "image_url": "https://model-car.ru/upload/resize_cache/iblock/628/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/62836865cd36f563124ee03830c60022.jpg",
+        "product_url": "https://model-car.ru/catalog/builders/minigrad/studebaker_us_6_truck/",
+        "role": "exact_same_release_LEFT_equipment_geometry_and_livery"
+      }
+    ],
+    "source_photos": [
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/additional-refs/96-extra-2.jpg",
+        "sha256": "1a0a7961edbfd9a27bab9ae9a4e57e59596b3dbf27ec0a21b57f048a074a6a42",
+        "image_url": "https://model-car.ru/upload/resize_cache/iblock/e24/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/e244e389b4f0c72665dc4ebcf9731688.jpg",
+        "product_url": "https://model-car.ru/catalog/builders/minigrad/studebaker_us_6_truck/",
+        "role": "exact_release_LEFT_geometry_and_livery"
+      },
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/additional-refs/96-extra-3.jpg",
+        "sha256": "5db6016416840186be02dff50f155d848f6fc2badfaf6e16430926ff2f01dc2b",
+        "image_url": "https://model-car.ru/upload/resize_cache/iblock/628/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/62836865cd36f563124ee03830c60022.jpg",
+        "product_url": "https://model-car.ru/catalog/builders/minigrad/studebaker_us_6_truck/",
+        "role": "exact_release_LEFT_geometry_and_livery"
+      }
+    ],
+    "original_master": {
+      "path": "<repo>/work/fixes248-publication-20261206/archive/masters/minigrad/55016575-90db-4621-9d3a-e818b60ff1d0.png",
+      "sha256": "d05bfe0edb99a6e9ef24d55ff21f454a67bf0e76514ac3674755528bc70ded17",
+      "declared_sha_matches": true
+    },
+    "native_output_path": "<CODEX_HOME>/generated_images/01a24c82-fcf0-7760-91b4-8f3d42c6a02d/exec-ad2fead8-100c-4e61-a09c-0c10c5248784.png",
+    "positive_feature_matches": [
+      "Exact LEFT lowered and raised source photos show no visible vertical spare immediately behind cab; new master removes it",
+      "Green low rectangular chassis box immediately behind cab step and below body front matches exact LEFT equipment",
+      "Green three-axle cab/chassis/discs, open lowered tipper bed with plain upright headboard and body ribs preserved",
+      "Rounded split-windscreen cab, grille, protected round headlights, mirrors, bumper, step and tire tread preserved"
+    ],
+    "resolved": [
+      "wrong-side vertical spare copied from RIGHT to LEFT removed",
+      "LEFT rectangular green chassis equipment represented from exact LEFT photos"
+    ],
+    "colour_comparison": "Original bright medium green on cab/body/discs preserved and within exact miniature photographic green uncertainty",
+    "source_FULL_recompared_after_generation": [
+      "<repo>/work/fixes248-publication-20261206/additional-refs/96-extra-2.jpg",
+      "<repo>/work/fixes248-publication-20261206/additional-refs/96-extra-3.jpg"
+    ],
+    "pose_background_framing": "Nose LEFT, driver LEFT side, complete silhouette, body down, natural proportions and original warm ivory with soft shadow retained",
+    "limits": [
+      "Opposite RIGHT spare not independently relocated or certified; source supports absence on visible LEFT",
+      "Photographic paint shade uncertainty",
+      "Independent second FULL review requested"
+    ],
+    "reviewed_at_utc": "2026-12-06T19:03:30.222611+00:00",
+    "output_path": "<repo>/work/fixes248-publication-20261206/corrections/55016575-90db-4621-9d3a-e818b60ff1d0.png",
+    "output_sha256": "8c57062340ddde3e1f4e1072be94fd87f4a90e3af2e05c269d95074a34523356",
+    "raster": {
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "exact_canvas": true,
+      "opaque": true,
+      "corner_rgba": [
+        [
+          241,
+          229,
+          210,
+          255
+        ],
+        [
+          241,
+          228,
+          207,
+          255
+        ],
+        [
+          241,
+          229,
+          211,
+          255
+        ],
+        [
+          240,
+          226,
+          205,
+          255
+        ]
+      ],
+      "advisory_bbox": [
+        203,
+        252,
+        1342,
+        798
+      ],
+      "width_ratio": 0.7415,
+      "height_ratio": 0.5332
+    },
+    "FULL_personally_reviewed_after_generation": true,
+    "old_target_path": "<repo>/work/fixes248-publication-20261206/archive/masters/minigrad/55016575-90db-4621-9d3a-e818b60ff1d0.png",
+    "old_target_sha256": "d05bfe0edb99a6e9ef24d55ff21f454a67bf0e76514ac3674755528bc70ded17",
+    "independent_C": {
+      "status": "ACCEPT_WITH_LIMITS",
+      "record_path": "<repo>/work/fixes248-publication-20261206/corrections/independent-qa-c.json",
+      "reviewed_actual_current_output": true
+    }
+  },
+  {
+    "n": 98,
+    "item_id": "06acffcf-b63e-44c1-8a77-b3eeaa8cf283",
+    "name": "Studebaker US6 ТЗ-200, топливозаправщик",
+    "status": "ACCEPT_WITH_LIMITS",
+    "attempt": 1,
+    "tool": "image_gen.imagegen",
+    "prompt": "Use case: precise-object-edit. Input 1 is the edit target, existing MiniGrad Studebaker US6 TZ-200 fuel tanker catalogue illustration. Inputs 2 and 3 are exact same release LEFT-side miniature photographs, authoritative for visible equipment sidedness.\nChange ONLY the wrong horizontal spare wheel on the visible LEFT driver flank behind the cab. Remove that horizontal spare tire and rim, which belongs on the opposite RIGHT side. As the exact LEFT photos clearly show, replace its local equipment area with the small green rectangular chassis box/tank directly behind the cab running step and below the front of the cylindrical tank, just ahead of the ladder. It is a plain low rectangular green box with a few fasteners, not a tire. Match the exact source area and do not add another visible spare.\nPreserve the visible LEFT tank ladder and railing in their current position and the large white Cyrillic side lettering exactly \"ОГНЕОПАСНО\". Preserve every other detail and paint from Input 1: complete bright medium green rounded Studebaker cab, green tank and wheel discs, three axles, six wheels and black treaded tires, cylindrical tank geometry, top manhole and piping, long side pipe, rear green equipment cabinets, split windscreen with twin wipers, mirrors, front narrow vertical grille, badge, round protected headlamps, bumper, step, chassis and wheelbase. Do not remove the ladder or white lettering while correcting the wheel. Do not change body proportions, pose or crop.\nKeep nose canvas LEFT and driver LEFT longitudinal side visible, front three-quarter at headlamp height, same restrained premium museum illustration, neutral lighting, soft contact shadow and complete silhouette. Output opaque PNG exactly1536x1024 on uniform warm ivory #F3EAD8, no horizon/scenery/gradient. Preserve existing vehicle scale and all margins without stretching. No other changes.",
+    "inputs": [
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/archive/masters/minigrad/06acffcf-b63e-44c1-8a77-b3eeaa8cf283.png",
+        "sha256": "f2bce9a46809c4ba31fd2ccaf6e7feb7226f0ccd7bf30d67b6a33bc97996c9a2",
+        "declared_sha_matches": true,
+        "role": "edit_target"
+      },
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/additional-refs/98-extra-2.jpg",
+        "sha256": "c97f466e506fed50a2b7afde6e1744d1b7aedd97f7274b6315597378a7af4c66",
+        "image_url": "https://model-car.ru/upload/resize_cache/iblock/0ea/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/0ea251c4074c6791ade7cc1a31faf54c.jpg",
+        "product_url": "https://model-car.ru/catalog/builders/minigrad/studebaker_us_6_tk_200/",
+        "role": "exact_same_release_LEFT_equipment_geometry_and_livery"
+      },
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/additional-refs/98-extra-3.jpg",
+        "sha256": "77d383b5b043cdefaa7cfa1556d3cd16ceb53ed1ab560682a21f126dc3764963",
+        "image_url": "https://model-car.ru/upload/resize_cache/iblock/fd8/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/fd8eca1e05324dd08f7f015918948e14.jpg",
+        "product_url": "https://model-car.ru/catalog/builders/minigrad/studebaker_us_6_tk_200/",
+        "role": "exact_same_release_LEFT_equipment_geometry_and_livery"
+      }
+    ],
+    "source_photos": [
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/additional-refs/98-extra-2.jpg",
+        "sha256": "c97f466e506fed50a2b7afde6e1744d1b7aedd97f7274b6315597378a7af4c66",
+        "image_url": "https://model-car.ru/upload/resize_cache/iblock/0ea/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/0ea251c4074c6791ade7cc1a31faf54c.jpg",
+        "product_url": "https://model-car.ru/catalog/builders/minigrad/studebaker_us_6_tk_200/",
+        "role": "exact_release_LEFT_geometry_and_livery"
+      },
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/additional-refs/98-extra-3.jpg",
+        "sha256": "77d383b5b043cdefaa7cfa1556d3cd16ceb53ed1ab560682a21f126dc3764963",
+        "image_url": "https://model-car.ru/upload/resize_cache/iblock/fd8/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/fd8eca1e05324dd08f7f015918948e14.jpg",
+        "product_url": "https://model-car.ru/catalog/builders/minigrad/studebaker_us_6_tk_200/",
+        "role": "exact_release_LEFT_geometry_and_livery"
+      }
+    ],
+    "original_master": {
+      "path": "<repo>/work/fixes248-publication-20261206/archive/masters/minigrad/06acffcf-b63e-44c1-8a77-b3eeaa8cf283.png",
+      "sha256": "f2bce9a46809c4ba31fd2ccaf6e7feb7226f0ccd7bf30d67b6a33bc97996c9a2",
+      "declared_sha_matches": true
+    },
+    "native_output_path": "<CODEX_HOME>/generated_images/01a24c82-fcf0-7760-91b4-8f3d42c6a02d/exec-03444b46-acfb-4b2f-837d-ecef537c88cb.png",
+    "positive_feature_matches": [
+      "Exact LEFT photos show plain green rectangular chassis box immediately behind cab step ahead of ladder; output matches this equipment instead of horizontal spare",
+      "LEFT ladder and top railing retained; large white Cyrillic ОГНЕОПАСНО lettering retained",
+      "Green cylindrical tank with top manhole, long side pipe, rear green cabinets, three-axle arrangement and green wheel discs preserved",
+      "Rounded split-windscreen cab, protected round headlights, grille badge, mirrors, bumper and running step preserved"
+    ],
+    "resolved": [
+      "horizontal spare wheel copied from RIGHT to visible LEFT removed",
+      "LEFT rectangular green chassis equipment represented from exact LEFT photos"
+    ],
+    "colour_comparison": "Original medium green cab/tank/wheel paint and white warning lettering preserved; source photographic shade uncertainty recorded",
+    "source_FULL_recompared_after_generation": [
+      "<repo>/work/fixes248-publication-20261206/additional-refs/98-extra-2.jpg",
+      "<repo>/work/fixes248-publication-20261206/additional-refs/98-extra-3.jpg"
+    ],
+    "pose_background_framing": "Nose LEFT, driver LEFT side, full silhouette and natural proportions preserved on original warm ivory with soft shadow",
+    "limits": [
+      "Opposite RIGHT spare not independently relocated or certified; source supports absence on visible LEFT",
+      "Photographic paint shade uncertainty",
+      "Independent second FULL review requested"
+    ],
+    "reviewed_at_utc": "2026-12-06T19:05:32.654855+00:00",
+    "output_path": "<repo>/work/fixes248-publication-20261206/corrections/06acffcf-b63e-44c1-8a77-b3eeaa8cf283.png",
+    "output_sha256": "be660bed13f0e89f50a860f23694a0744d27e86081234f6a7fd2b1ae6127cd21",
+    "raster": {
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "exact_canvas": true,
+      "opaque": true,
+      "corner_rgba": [
+        [
+          240,
+          229,
+          207,
+          255
+        ],
+        [
+          239,
+          227,
+          205,
+          255
+        ],
+        [
+          240,
+          227,
+          209,
+          255
+        ],
+        [
+          239,
+          227,
+          203,
+          255
+        ]
+      ],
+      "advisory_bbox": [
+        232,
+        229,
+        1306,
+        808
+      ],
+      "width_ratio": 0.6992,
+      "height_ratio": 0.5654
+    },
+    "FULL_personally_reviewed_after_generation": true,
+    "old_target_path": "<repo>/work/fixes248-publication-20261206/archive/masters/minigrad/06acffcf-b63e-44c1-8a77-b3eeaa8cf283.png",
+    "old_target_sha256": "f2bce9a46809c4ba31fd2ccaf6e7feb7226f0ccd7bf30d67b6a33bc97996c9a2",
+    "independent_C": {
+      "status": "ACCEPT_WITH_LIMITS",
+      "record_path": "<repo>/work/fixes248-publication-20261206/corrections/independent-qa-c.json",
+      "reviewed_actual_current_output": true
+    }
+  }
+]

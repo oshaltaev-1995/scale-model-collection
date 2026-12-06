@@ -1,0 +1,1607 @@
+{
+  "schema": "FIX248_FINAL_AVAILABLE_CORRECTION_QA_C_CURRENT_V1",
+  "finalized_at_utc": "2026-12-06T20:11:08.602899+00:00",
+  "report_status": "ROOT_FINAL_QA_FROZEN",
+  "root_final_qa_freeze": {
+    "status": "ROOT_FINAL_QA_FROZEN",
+    "at_utc": "2026-12-06T20:11:08.602899+00:00",
+    "publication_selected_count": 247,
+    "n5_status": "HOLD",
+    "n5_latest_attempt": 5,
+    "n5_latest_sha256": "0a7d48849d809c5cd275a4aac06aaf79a2618172901deeb7b136fce9bcab4c3e",
+    "n5_reason": "Ambiguous small designation glyph; nativeFULL cannot confidently establish260. Do not assert definite230.",
+    "no_changes_until_root_final_PASS": true
+  },
+  "rows": [
+    {
+      "n": 5,
+      "item_id": "43388e4c-56f3-4753-8d7e-08e4745ec00a",
+      "name": "Икарус-260, автобус, белый",
+      "status": "HOLD",
+      "subject_status": "HOLD_UNCONFIRMED_DESIGNATION",
+      "framing_status": "ACCEPT_WITH_LIMITS",
+      "resolved": [
+        "Whole vehicle contained to65.17%width, within65–73%width band; generous balanced ivory margins and complete unclipped equipment."
+      ],
+      "positive_features": [
+        "Seven longitudinal LEFT exterior frames remain one driver plus six passenger; white roof/body/bumper/discs, perforated front disc and rear hub, black headlamp fascia/mirrors/wipers/pads, amber indicators and rigid two-axle solid driver flank retained."
+      ],
+      "regression_check": "Actual FULL attempt05 viewed twice, actual correct260 parent03 and both actual exact source photographs viewedFULL. Geometry, paint and framing match; tiny embossed middle designation digit cannot be securely read as6.",
+      "hold_reason": "ExactIKARUS260 hard-read is not established in native full attempt05. C visual reading is unstable between260/230; additional independent A rawFULL reading is rather230 with moderate confidence and does not confirm260. Do not claim definite230 solely from this ambiguity, but do not approve exact260. No selected/publication promotion.",
+      "limits": [
+        "Attempt05 actual visual input wasONLY the correct260 completed parent03 artwork. The two physical photographs were independently re-viewed for lineage and wereNOT dispatched as inputs to05.",
+        "No crop, upscale, OCR, raster editing, browser action, generation or publication performed by this independent reviewer."
+      ],
+      "framing_style_limit": {
+        "advisory_width_ratio": 0.6517,
+        "advisory_height_ratio": 0.4619,
+        "complete_unclipped": true,
+        "root_target65to73percent_met": true
+      },
+      "additional_FULL_lineage_sources": [
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/qa-a/references/005-1-56c950f4a20f.jpg",
+          "sha256": "56c950f4a20f43dc21c744387e67c116c98b287ce758e679c9983c773b64104c",
+          "image_url": "https://ritmonexx.ru/images/cache/additional/800x600/ikarus-260-belyy-72442-6.jpg?d6a9e4643cfd4fa9c935f32fa8021805",
+          "product_url": "https://ritmonexx.ru/product/ikarus-260-belyy-72442",
+          "FULL_personally_reviewed": true,
+          "dispatched_in_attempt05": false,
+          "role": "Actual exact photos supplied to parent03 reconstruction; lineage comparison only for05"
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/corrections/references/n5-exact-photo3.jpg",
+          "sha256": "38a13aa339789b6e94aa2e5e5044b916af01e1fb371ddfa702bad9adf4bc9d8e",
+          "image_url": "https://ritmonexx.ru/images/cache/additional/800x600/ikarus-260-belyy-72442-3.jpg?d6a9e4643cfd4fa9c935f32fa8021805",
+          "product_url": "https://ritmonexx.ru/product/ikarus-260-belyy-72442",
+          "FULL_personally_reviewed": true,
+          "dispatched_in_attempt05": false,
+          "role": "Actual exact photos supplied to parent03 reconstruction; lineage comparison only for05"
+        }
+      ],
+      "peer_independent_raw_FULL": {
+        "agent": "/root/fix248_sova_ultra_qa",
+        "reading": "ratherIKARUS230",
+        "confidence": "moderate;260notconfirmed",
+        "no_crop_upscale_OCR": true
+      },
+      "reviewed_sha256": "0a7d48849d809c5cd275a4aac06aaf79a2618172901deeb7b136fce9bcab4c3e",
+      "reviewed_witness_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/0a7d48849d809c5cd275a4aac06aaf79a2618172901deeb7b136fce9bcab4c3e.png",
+      "actual_master": {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/0a7d48849d809c5cd275a4aac06aaf79a2618172901deeb7b136fce9bcab4c3e.png",
+        "sha256": "0a7d48849d809c5cd275a4aac06aaf79a2618172901deeb7b136fce9bcab4c3e",
+        "expected_reviewed_sha256": "0a7d48849d809c5cd275a4aac06aaf79a2618172901deeb7b136fce9bcab4c3e",
+        "reviewed_file_sha_still_matches": true,
+        "FULL_personally_reviewed": true,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true
+      },
+      "actual_FULL_inputs": [
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/corrections/43388e4c-56f3-4753-8d7e-08e4745ec00a-from-refs-attempt03.png",
+          "role": "ONLY_VISUAL_INPUT_correct260_finished_artwork_for_whole_raster_plane_contain_padding",
+          "sha256": "a0c5c2f101baf9e001f3169e760e95996f215126c930ae166d6cb5aa69ebbf14",
+          "actual_dimensions": [
+            1536,
+            1024
+          ],
+          "actual_format": "PNG",
+          "FULL_personally_reviewed_before_dispatch": true,
+          "actual_sha256": "a0c5c2f101baf9e001f3169e760e95996f215126c930ae166d6cb5aa69ebbf14",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1536,
+            1024
+          ]
+        }
+      ],
+      "publication_candidate_path": "<repo>/work/fixes248-publication-20261206/corrections/43388e4c-56f3-4753-8d7e-08e4745ec00a-attempt05.png",
+      "generating_ledger": "<repo>/work/fixes248-publication-20261206/corrections/ledger-secondaryfixes.json",
+      "selected_attempt": 5,
+      "pose_background_framing": "Nose-left driver-left front3/4, complete natural silhouette and all visible equipment, warm ivory, balanced margins.",
+      "review_scope": "Independent actual FULL output, actual FULL prior target and all listed actual input photographs. No raster edits, generation or publication by this reviewer.",
+      "at_utc": "2026-12-06T20:08:17.459090+00:00",
+      "master_sha256": "0a7d48849d809c5cd275a4aac06aaf79a2618172901deeb7b136fce9bcab4c3e",
+      "master_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/0a7d48849d809c5cd275a4aac06aaf79a2618172901deeb7b136fce9bcab4c3e.png"
+    },
+    {
+      "n": 7,
+      "item_id": "a5929ebb-b1a9-4897-b7dd-ca4b595b6069",
+      "name": "Икарус-260, автобус, белый/красный, красный низ кузова",
+      "status": "ACCEPT_WITH_LIMITS",
+      "resolved": [
+        "Headlamp-and-grille fascia now continuous black including both round lamp surrounds; red patches removed."
+      ],
+      "positive_features": [
+        "White upper/red low body, white discs, white bumper/black blocks and six driver-side passenger bays match exact source views.",
+        "Two round main headlamps, black centre grille with legible260 designation, original window/body proportions and full vehicle framing preserved."
+      ],
+      "regression_check": "No visible new colour, structural, sidedness or equipment change in full comparison to old target and both exact release views.",
+      "limits": [
+        "Tiny raised upper front script is not typographically certified at this scale; legible lower grille260 is corroborated. Do not claim exact microscopic lettering."
+      ],
+      "reviewed_sha256": "062f202bcfa8a004717cb12f2c6e22ac04986ea32a8eff3983b0c0a6d9ba949e",
+      "reviewed_witness_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/062f202bcfa8a004717cb12f2c6e22ac04986ea32a8eff3983b0c0a6d9ba949e.png",
+      "actual_master": {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/062f202bcfa8a004717cb12f2c6e22ac04986ea32a8eff3983b0c0a6d9ba949e.png",
+        "sha256": "062f202bcfa8a004717cb12f2c6e22ac04986ea32a8eff3983b0c0a6d9ba949e",
+        "expected_reviewed_sha256": "062f202bcfa8a004717cb12f2c6e22ac04986ea32a8eff3983b0c0a6d9ba949e",
+        "reviewed_file_sha_still_matches": true,
+        "FULL_personally_reviewed": true,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true
+      },
+      "actual_FULL_inputs": [
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/archive/masters/sova/a5929ebb-b1a9-4897-b7dd-ca4b595b6069.png",
+          "role": "edit_target_existing_master",
+          "sha256": "55cb7f35827013d362695f96c17ed58a0dd94d91f051f2915cf7359f6bef6208",
+          "actual_sha256": "55cb7f35827013d362695f96c17ed58a0dd94d91f051f2915cf7359f6bef6208",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "<repo>/work/sova-pilot-20261127/normal-source-facts-only/SOVA-C-5760985B42D1-photo01.native",
+          "role": "actual_exact_release_geometry_colour_reference",
+          "sha256": "fc9608f4330c9654c5d6233831b9db0cdd21e5e2bacc4515674edc3ea9d4c08d",
+          "actual_sha256": "fc9608f4330c9654c5d6233831b9db0cdd21e5e2bacc4515674edc3ea9d4c08d",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            800,
+            600
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/qa-a/references/007-1-47974a298fb2.jpg",
+          "role": "actual_exact_release_geometry_colour_reference",
+          "sha256": "47974a298fb2e55dd3c830008f23caad5f7d415595d62fb86fbcefced129b7fe",
+          "actual_sha256": "47974a298fb2e55dd3c830008f23caad5f7d415595d62fb86fbcefced129b7fe",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            800,
+            600
+          ]
+        }
+      ],
+      "publication_candidate_path": "<repo>/work/fixes248-publication-20261206/corrections/a5929ebb-b1a9-4897-b7dd-ca4b595b6069.png",
+      "generating_ledger": "<repo>/work/fixes248-publication-20261206/corrections/ledger-secondaryfixes.json",
+      "selected_attempt": 1,
+      "pose_background_framing": "Nose-left driver-left front3/4, complete natural silhouette and all visible equipment, warm ivory, balanced margins.",
+      "review_scope": "Independent actual FULL output, actual FULL prior target and all listed actual input photographs. No raster edits, generation or publication by this reviewer.",
+      "at_utc": "2026-12-06T20:08:16.735289+00:00",
+      "master_sha256": "062f202bcfa8a004717cb12f2c6e22ac04986ea32a8eff3983b0c0a6d9ba949e",
+      "master_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/062f202bcfa8a004717cb12f2c6e22ac04986ea32a8eff3983b0c0a6d9ba949e.png"
+    },
+    {
+      "n": 16,
+      "item_id": "26a02fb4-8ea5-4b43-8991-b9c38dc491d0",
+      "name": "ЛиАЗ-677М, автобус, жёлтый, белые двери, жёлтый передний бампер",
+      "status": "ACCEPT_WITH_LIMITS",
+      "resolved": [
+        "Six full exterior passenger window bays retained; transom sequence after the separate driver window now O,O,S,O,S,O before the curved corner, agreeing with the actual left release. O denotes horizontal transom with central split of its upper portion; S uninterrupted exterior pane."
+      ],
+      "positive_features": [
+        "Yellow body/roof/bumper, black discs and bumper blocks, three roof hatches, paired low headlamps and black-edged pale waist mouldings preserved.",
+        "Actual new master, attempt1, original archive and both exact left/right photographs personally reviewed FULL."
+      ],
+      "regression_check": "Compared against both prior targets: no new visible colour, side, equipment, outer-frame or nose defect; the second attempt fixes the sequence retained incorrectly by attempt1.",
+      "limits": [
+        "Interior/opposite-side railings visible through glazing are not counted as exterior pillars; hidden interiors and calibrated yellow paint code not certified."
+      ],
+      "reviewed_sha256": "dbdd0b278c42ab360cc81f6c50be8a32047e120eef24ec68de514750d76d547d",
+      "reviewed_witness_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/dbdd0b278c42ab360cc81f6c50be8a32047e120eef24ec68de514750d76d547d.png",
+      "additional_FULL_prior_original": {
+        "path": "<repo>/work/fixes248-publication-20261206/archive/masters/sova/26a02fb4-8ea5-4b43-8991-b9c38dc491d0.png",
+        "sha256": "6608183ef1ca4b528bbf2f7054e7ce5913539e86aff68b64021e1f6f9202c844",
+        "FULL_personally_reviewed": true
+      },
+      "actual_master": {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/dbdd0b278c42ab360cc81f6c50be8a32047e120eef24ec68de514750d76d547d.png",
+        "sha256": "dbdd0b278c42ab360cc81f6c50be8a32047e120eef24ec68de514750d76d547d",
+        "expected_reviewed_sha256": "dbdd0b278c42ab360cc81f6c50be8a32047e120eef24ec68de514750d76d547d",
+        "reviewed_file_sha_still_matches": true,
+        "FULL_personally_reviewed": true,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true
+      },
+      "actual_FULL_inputs": [
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/corrections/26a02fb4-8ea5-4b43-8991-b9c38dc491d0-attempt01.png",
+          "role": "edit_target_first_attempt",
+          "sha256": "a618cd34ff7b8f78438628a01147877a5e64ab01c7f12e2be5bb5805c650b62e",
+          "actual_sha256": "a618cd34ff7b8f78438628a01147877a5e64ab01c7f12e2be5bb5805c650b62e",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/qa-a/references/016-1-15b1c698476e.jpg",
+          "role": "actual_exact_release_geometry_colour_reference",
+          "sha256": "15b1c698476ea19fc9e73d5fc0ff08c2bf2782b941cfe5291a241a19ddbe8969",
+          "actual_sha256": "15b1c698476ea19fc9e73d5fc0ff08c2bf2782b941cfe5291a241a19ddbe8969",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            800,
+            600
+          ]
+        },
+        {
+          "path": "<repo>/work/sova-pilot-20261127/normal-source-facts-only/SOVA-C-77C4F892B886-photo01.native",
+          "role": "actual_exact_release_geometry_colour_reference",
+          "sha256": "81a73c6e16c3eb2fcb04c7763b9dbc52cbf42d277182d934e64bc260ec5d4e40",
+          "actual_sha256": "81a73c6e16c3eb2fcb04c7763b9dbc52cbf42d277182d934e64bc260ec5d4e40",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            800,
+            600
+          ]
+        }
+      ],
+      "publication_candidate_path": "<repo>/work/fixes248-publication-20261206/corrections/26a02fb4-8ea5-4b43-8991-b9c38dc491d0.png",
+      "generating_ledger": "<repo>/work/fixes248-publication-20261206/corrections/ledger-secondaryfixes.json",
+      "selected_attempt": 2,
+      "pose_background_framing": "Nose-left driver-left front3/4, complete natural silhouette and all visible equipment, warm ivory, balanced margins.",
+      "review_scope": "Independent actual FULL output, actual FULL prior target and all listed actual input photographs. No raster edits, generation or publication by this reviewer.",
+      "at_utc": "2026-12-06T20:08:16.916730+00:00",
+      "master_sha256": "dbdd0b278c42ab360cc81f6c50be8a32047e120eef24ec68de514750d76d547d",
+      "master_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/dbdd0b278c42ab360cc81f6c50be8a32047e120eef24ec68de514750d76d547d.png"
+    },
+    {
+      "n": 22,
+      "item_id": "2564c335-419a-4285-b9c8-a6763695dbc0",
+      "name": "ЛиАЗ-677М, городской автобус, белый/жёлтый",
+      "status": "ACCEPT_WITH_LIMITS",
+      "resolved": [
+        "Both trapezoidal headlamp-platform panels changed from yellow to neutral silver-grey as exact source shows."
+      ],
+      "positive_features": [
+        "White upper/central nose, yellow skirt, white bumper with black divisions and black discs preserved.",
+        "Six passenger bays after separate driver window, three roof hatches, low round lamps and grey grille panels retained."
+      ],
+      "regression_check": "Full new/old/reference comparison shows targeted panel paint correction and no new visible geometry, window, side or equipment defect.",
+      "limits": [
+        "Source chiefly opposite front/right; fine hidden left hardware and exact factory shade not certified."
+      ],
+      "reviewed_sha256": "c232f61dc09f2daff10d97804822562a23e409dc1e8f30669248c2dc4adc1fa2",
+      "reviewed_witness_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/c232f61dc09f2daff10d97804822562a23e409dc1e8f30669248c2dc4adc1fa2.png",
+      "actual_master": {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/c232f61dc09f2daff10d97804822562a23e409dc1e8f30669248c2dc4adc1fa2.png",
+        "sha256": "c232f61dc09f2daff10d97804822562a23e409dc1e8f30669248c2dc4adc1fa2",
+        "expected_reviewed_sha256": "c232f61dc09f2daff10d97804822562a23e409dc1e8f30669248c2dc4adc1fa2",
+        "reviewed_file_sha_still_matches": true,
+        "FULL_personally_reviewed": true,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true
+      },
+      "actual_FULL_inputs": [
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/archive/masters/sova/2564c335-419a-4285-b9c8-a6763695dbc0.png",
+          "role": "edit_target_existing_master",
+          "sha256": "6c9d65d797dbb9eaeaddecb2db35dbb22eeeb998b54b5d85137d6a450b43e45a",
+          "actual_sha256": "6c9d65d797dbb9eaeaddecb2db35dbb22eeeb998b54b5d85137d6a450b43e45a",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "<repo>/work/sova-pilot-20261127/hold-research/SOVA-C-F80D356574EA-0e01500-PHOTO01.native",
+          "role": "actual_exact_release_geometry_colour_reference",
+          "sha256": "5cb37cbe73244880f0e0c36637a40d351a06a1d75048add80b49cfcf5f47514c",
+          "actual_sha256": "5cb37cbe73244880f0e0c36637a40d351a06a1d75048add80b49cfcf5f47514c",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            800,
+            600
+          ]
+        }
+      ],
+      "publication_candidate_path": "<repo>/work/fixes248-publication-20261206/corrections/2564c335-419a-4285-b9c8-a6763695dbc0.png",
+      "generating_ledger": "<repo>/work/fixes248-publication-20261206/corrections/ledger-secondaryfixes.json",
+      "selected_attempt": 1,
+      "pose_background_framing": "Nose-left driver-left front3/4, complete natural silhouette and all visible equipment, warm ivory, balanced margins.",
+      "review_scope": "Independent actual FULL output, actual FULL prior target and all listed actual input photographs. No raster edits, generation or publication by this reviewer.",
+      "at_utc": "2026-12-06T20:08:16.775130+00:00",
+      "master_sha256": "c232f61dc09f2daff10d97804822562a23e409dc1e8f30669248c2dc4adc1fa2",
+      "master_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/c232f61dc09f2daff10d97804822562a23e409dc1e8f30669248c2dc4adc1fa2.png"
+    },
+    {
+      "n": 60,
+      "item_id": "8ba474c0-5fcd-4a97-b26b-96d731dc1a69",
+      "name": "ПАЗ-672М, пожарный штабной автобус",
+      "status": "ACCEPT_WITH_LIMITS",
+      "resolved": [
+        "Identifiable tree trunks/branches removed from windscreen and roof-glass highlights; clear dark neutral studio glazing replaces outdoor reflections."
+      ],
+      "positive_features": [
+        "All-red roof/body/discs, complete white driver door marked12 and КИРОВ, white ПОЖАРНАЯ ОХРАНА waist strip, white bumper and two vertical nose strips match exact left/right sources.",
+        "Five curtained passenger bays plus curved rear corner, two blue beacons, black horn and roof floodlight preserved."
+      ],
+      "regression_check": "Full old/new and both exact source comparisons show the reflection correction without a new visible geometry, paint, equipment or sidedness defect.",
+      "limits": [
+        "Hidden interior details and calibrated factory shades not certified."
+      ],
+      "reviewed_sha256": "0fb2f99cebe19d75cbc842f16bca691a0fd55535ed0a30e6d193e5b18712d26c",
+      "reviewed_witness_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/0fb2f99cebe19d75cbc842f16bca691a0fd55535ed0a30e6d193e5b18712d26c.png",
+      "actual_master": {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/0fb2f99cebe19d75cbc842f16bca691a0fd55535ed0a30e6d193e5b18712d26c.png",
+        "sha256": "0fb2f99cebe19d75cbc842f16bca691a0fd55535ed0a30e6d193e5b18712d26c",
+        "expected_reviewed_sha256": "0fb2f99cebe19d75cbc842f16bca691a0fd55535ed0a30e6d193e5b18712d26c",
+        "reviewed_file_sha_still_matches": true,
+        "FULL_personally_reviewed": true,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true
+      },
+      "actual_FULL_inputs": [
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/archive/masters/sova/8ba474c0-5fcd-4a97-b26b-96d731dc1a69.png",
+          "role": "edit_target_existing_master",
+          "sha256": "ea3c6502b75aefc9dc67d04635ca533c30611aa51468b400c501d67fa56815a2",
+          "actual_sha256": "ea3c6502b75aefc9dc67d04635ca533c30611aa51468b400c501d67fa56815a2",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "<repo>/work/sova-pilot-20261127/normal-source-facts-only/SOVA-C-5031243E0227-photo01.native",
+          "role": "actual_exact_release_geometry_colour_reference",
+          "sha256": "bc86e99c562d53b073f80c6963b2a5da64e2aee0d9452cf2eb9225c48612a440",
+          "actual_sha256": "bc86e99c562d53b073f80c6963b2a5da64e2aee0d9452cf2eb9225c48612a440",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            800,
+            600
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/qa-a/references/060-2-82a90bccf65b.jpg",
+          "role": "actual_exact_release_geometry_colour_reference",
+          "sha256": "82a90bccf65b3dc11faf1418180ea42c37eb07a87f9c64021e9d6047c4f9d8e8",
+          "actual_sha256": "82a90bccf65b3dc11faf1418180ea42c37eb07a87f9c64021e9d6047c4f9d8e8",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            800,
+            600
+          ]
+        }
+      ],
+      "publication_candidate_path": "<repo>/work/fixes248-publication-20261206/corrections/8ba474c0-5fcd-4a97-b26b-96d731dc1a69.png",
+      "generating_ledger": "<repo>/work/fixes248-publication-20261206/corrections/ledger-secondaryfixes.json",
+      "selected_attempt": 1,
+      "pose_background_framing": "Nose-left driver-left front3/4, complete natural silhouette and all visible equipment, warm ivory, balanced margins.",
+      "review_scope": "Independent actual FULL output, actual FULL prior target and all listed actual input photographs. No raster edits, generation or publication by this reviewer.",
+      "at_utc": "2026-12-06T20:08:16.811405+00:00",
+      "master_sha256": "0fb2f99cebe19d75cbc842f16bca691a0fd55535ed0a30e6d193e5b18712d26c",
+      "master_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/0fb2f99cebe19d75cbc842f16bca691a0fd55535ed0a30e6d193e5b18712d26c.png"
+    },
+    {
+      "n": 61,
+      "item_id": "b3c7486a-1cb3-49d0-8d9f-b4ab6839eecd",
+      "name": "ПАЗ-672М, санитарный автобус",
+      "status": "ACCEPT_WITH_LIMITS",
+      "resolved": [
+        "Identifiable forest reflections removed from both windscreens and driver glazing; neutral studio glass and restrained roof highlights now match the requested presentation."
+      ],
+      "positive_features": [
+        "Olive body, roof and wheel discs, red cross in white circle, five curtained passenger bays plus curved rear corner match exact left source.",
+        "Five roof skylights, ribbed roof, low round white/yellow lamps, paired mesh panels and continuous left body preserved."
+      ],
+      "regression_check": "Full old/new and both exact left/right releases preserve structure, medical markings, colour family and equipment; no visible new defect.",
+      "limits": [
+        "Curtained hidden interior and calibrated shade values not certified."
+      ],
+      "reviewed_sha256": "4f8307d7c1ec7ee8f969d2d7b2e7b8dde3ef3ffd35b9b33fb61ab75ae4072502",
+      "reviewed_witness_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/4f8307d7c1ec7ee8f969d2d7b2e7b8dde3ef3ffd35b9b33fb61ab75ae4072502.png",
+      "actual_master": {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/4f8307d7c1ec7ee8f969d2d7b2e7b8dde3ef3ffd35b9b33fb61ab75ae4072502.png",
+        "sha256": "4f8307d7c1ec7ee8f969d2d7b2e7b8dde3ef3ffd35b9b33fb61ab75ae4072502",
+        "expected_reviewed_sha256": "4f8307d7c1ec7ee8f969d2d7b2e7b8dde3ef3ffd35b9b33fb61ab75ae4072502",
+        "reviewed_file_sha_still_matches": true,
+        "FULL_personally_reviewed": true,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true
+      },
+      "actual_FULL_inputs": [
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/archive/masters/sova/b3c7486a-1cb3-49d0-8d9f-b4ab6839eecd.png",
+          "role": "edit_target_existing_master",
+          "sha256": "7b4f2f979dc5130659c6aeb02221bb30e91334736fa4e6b5722e592a8f6875d2",
+          "actual_sha256": "7b4f2f979dc5130659c6aeb02221bb30e91334736fa4e6b5722e592a8f6875d2",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "<repo>/work/sova-pilot-20261127/normal-source-facts-only/SOVA-C-7AEF9047B667-photo01.native",
+          "role": "actual_exact_release_geometry_colour_reference",
+          "sha256": "13e859241a0fec86e5497ae4ff609c5188684f7c5d302cdfb5f5083f47ddb482",
+          "actual_sha256": "13e859241a0fec86e5497ae4ff609c5188684f7c5d302cdfb5f5083f47ddb482",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            800,
+            600
+          ]
+        },
+        {
+          "path": "<repo>/work/sova-pilot-20261127/normal-source-facts-only/SOVA-C-7AEF9047B667-photo02.native",
+          "role": "actual_exact_release_geometry_colour_reference",
+          "sha256": "1b170d9872d588ba2a8307aec8328d65e83a0ef3fafea17c47aa7330ac96aee5",
+          "actual_sha256": "1b170d9872d588ba2a8307aec8328d65e83a0ef3fafea17c47aa7330ac96aee5",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            800,
+            600
+          ]
+        }
+      ],
+      "publication_candidate_path": "<repo>/work/fixes248-publication-20261206/corrections/b3c7486a-1cb3-49d0-8d9f-b4ab6839eecd.png",
+      "generating_ledger": "<repo>/work/fixes248-publication-20261206/corrections/ledger-secondaryfixes.json",
+      "selected_attempt": 1,
+      "pose_background_framing": "Nose-left driver-left front3/4, complete natural silhouette and all visible equipment, warm ivory, balanced margins.",
+      "review_scope": "Independent actual FULL output, actual FULL prior target and all listed actual input photographs. No raster edits, generation or publication by this reviewer.",
+      "at_utc": "2026-12-06T20:08:16.846465+00:00",
+      "master_sha256": "4f8307d7c1ec7ee8f969d2d7b2e7b8dde3ef3ffd35b9b33fb61ab75ae4072502",
+      "master_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/4f8307d7c1ec7ee8f969d2d7b2e7b8dde3ef3ffd35b9b33fb61ab75ae4072502.png"
+    },
+    {
+      "n": 96,
+      "item_id": "55016575-90db-4621-9d3a-e818b60ff1d0",
+      "name": "Studebaker US6, самосвал",
+      "status": "ACCEPT_WITH_LIMITS",
+      "resolved": [
+        "Wrong large vertical spare transferred to visibleLEFT behind cab removed.",
+        "Low green rectangular equipment box/tank restored below front of dump bed behind driver step, matching exactLEFT extra2/3."
+      ],
+      "positive_features": [
+        "Dump bed remainsDOWN, green cab/body/discs, ribbed side panels, three axles, tall narrow grille and headlamp guards, straight front bumper retained.",
+        "Full actual new/old and both actual exactLEFT photographs reviewed; raised-bed source used for left equipment authority only, not copied into final pose."
+      ],
+      "regression_check": "Point equipment correction preserves original complete vehicle silhouette, paint family, bed state, cab/wheels/chassis and nose-left true driver-left composition; no visible new defect.",
+      "limits": [
+        "Specific paint code, hidden underside and material engineering not certified; photographs establish visible box/tank presence/placement rather than its internal function."
+      ],
+      "reviewed_sha256": "8c57062340ddde3e1f4e1072be94fd87f4a90e3af2e05c269d95074a34523356",
+      "reviewed_witness_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/8c57062340ddde3e1f4e1072be94fd87f4a90e3af2e05c269d95074a34523356.png",
+      "actual_master": {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/8c57062340ddde3e1f4e1072be94fd87f4a90e3af2e05c269d95074a34523356.png",
+        "sha256": "8c57062340ddde3e1f4e1072be94fd87f4a90e3af2e05c269d95074a34523356",
+        "expected_reviewed_sha256": "8c57062340ddde3e1f4e1072be94fd87f4a90e3af2e05c269d95074a34523356",
+        "reviewed_file_sha_still_matches": true,
+        "FULL_personally_reviewed": true,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true
+      },
+      "actual_FULL_inputs": [
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/archive/masters/minigrad/55016575-90db-4621-9d3a-e818b60ff1d0.png",
+          "sha256": "d05bfe0edb99a6e9ef24d55ff21f454a67bf0e76514ac3674755528bc70ded17",
+          "declared_sha_matches": true,
+          "role": "edit_target",
+          "actual_sha256": "d05bfe0edb99a6e9ef24d55ff21f454a67bf0e76514ac3674755528bc70ded17",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/additional-refs/96-extra-2.jpg",
+          "sha256": "1a0a7961edbfd9a27bab9ae9a4e57e59596b3dbf27ec0a21b57f048a074a6a42",
+          "image_url": "https://model-car.ru/upload/resize_cache/iblock/e24/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/e244e389b4f0c72665dc4ebcf9731688.jpg",
+          "product_url": "https://model-car.ru/catalog/builders/minigrad/studebaker_us_6_truck/",
+          "role": "exact_same_release_LEFT_equipment_geometry_and_livery",
+          "actual_sha256": "1a0a7961edbfd9a27bab9ae9a4e57e59596b3dbf27ec0a21b57f048a074a6a42",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            700,
+            467
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/additional-refs/96-extra-3.jpg",
+          "sha256": "5db6016416840186be02dff50f155d848f6fc2badfaf6e16430926ff2f01dc2b",
+          "image_url": "https://model-car.ru/upload/resize_cache/iblock/628/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/62836865cd36f563124ee03830c60022.jpg",
+          "product_url": "https://model-car.ru/catalog/builders/minigrad/studebaker_us_6_truck/",
+          "role": "exact_same_release_LEFT_equipment_geometry_and_livery",
+          "actual_sha256": "5db6016416840186be02dff50f155d848f6fc2badfaf6e16430926ff2f01dc2b",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            700,
+            467
+          ]
+        }
+      ],
+      "publication_candidate_path": "<repo>/work/fixes248-publication-20261206/corrections/55016575-90db-4621-9d3a-e818b60ff1d0.png",
+      "generating_ledger": "<repo>/work/fixes248-publication-20261206/corrections/ledger-qa-bfixes.json",
+      "selected_attempt": 1,
+      "pose_background_framing": "Nose-left driver-left front3/4, complete natural silhouette and all visible equipment, warm ivory, balanced margins.",
+      "review_scope": "Independent actual FULL output, actual FULL prior target and all listed actual input photographs. No raster edits, generation or publication by this reviewer.",
+      "at_utc": "2026-12-06T20:08:17.282787+00:00",
+      "master_sha256": "8c57062340ddde3e1f4e1072be94fd87f4a90e3af2e05c269d95074a34523356",
+      "master_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/8c57062340ddde3e1f4e1072be94fd87f4a90e3af2e05c269d95074a34523356.png"
+    },
+    {
+      "n": 98,
+      "item_id": "06acffcf-b63e-44c1-8a77-b3eeaa8cf283",
+      "name": "Studebaker US6 ТЗ-200, топливозаправщик",
+      "status": "ACCEPT_WITH_LIMITS",
+      "resolved": [
+        "Wrong horizontal spare on visibleLEFT behind cab removed.",
+        "Low rectangular green equipment box/tank restored behind driver step and ahead of left ladder, matching exactLEFT extras2/3."
+      ],
+      "positive_features": [
+        "LEFT ladder and ОГНЕОПАСНО inscription retained, both positively confirmed by exactLEFT.",
+        "Green cab/body/discs, curved tank, top filler, side hose tube, rear equipment housing, three axles, grille/headlamp guards and full complete silhouette retained."
+      ],
+      "regression_check": "Actual full new/original plus exactLEFTrear and pureLEFTside photos personally reviewed. Targeted left box/tank correction preserves all other visible livery, body/equipment, cab and pose; no visible new defect.",
+      "limits": [
+        "Specific paint code, hidden construction and internal function of the rectangular box/tank not certified."
+      ],
+      "reviewed_sha256": "be660bed13f0e89f50a860f23694a0744d27e86081234f6a7fd2b1ae6127cd21",
+      "reviewed_witness_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/be660bed13f0e89f50a860f23694a0744d27e86081234f6a7fd2b1ae6127cd21.png",
+      "actual_master": {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/be660bed13f0e89f50a860f23694a0744d27e86081234f6a7fd2b1ae6127cd21.png",
+        "sha256": "be660bed13f0e89f50a860f23694a0744d27e86081234f6a7fd2b1ae6127cd21",
+        "expected_reviewed_sha256": "be660bed13f0e89f50a860f23694a0744d27e86081234f6a7fd2b1ae6127cd21",
+        "reviewed_file_sha_still_matches": true,
+        "FULL_personally_reviewed": true,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true
+      },
+      "actual_FULL_inputs": [
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/archive/masters/minigrad/06acffcf-b63e-44c1-8a77-b3eeaa8cf283.png",
+          "sha256": "f2bce9a46809c4ba31fd2ccaf6e7feb7226f0ccd7bf30d67b6a33bc97996c9a2",
+          "declared_sha_matches": true,
+          "role": "edit_target",
+          "actual_sha256": "f2bce9a46809c4ba31fd2ccaf6e7feb7226f0ccd7bf30d67b6a33bc97996c9a2",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/additional-refs/98-extra-2.jpg",
+          "sha256": "c97f466e506fed50a2b7afde6e1744d1b7aedd97f7274b6315597378a7af4c66",
+          "image_url": "https://model-car.ru/upload/resize_cache/iblock/0ea/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/0ea251c4074c6791ade7cc1a31faf54c.jpg",
+          "product_url": "https://model-car.ru/catalog/builders/minigrad/studebaker_us_6_tk_200/",
+          "role": "exact_same_release_LEFT_equipment_geometry_and_livery",
+          "actual_sha256": "c97f466e506fed50a2b7afde6e1744d1b7aedd97f7274b6315597378a7af4c66",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            700,
+            467
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/additional-refs/98-extra-3.jpg",
+          "sha256": "77d383b5b043cdefaa7cfa1556d3cd16ceb53ed1ab560682a21f126dc3764963",
+          "image_url": "https://model-car.ru/upload/resize_cache/iblock/fd8/700_467_18f996d4dc610e1a3b18ad7ab57294d1c/fd8eca1e05324dd08f7f015918948e14.jpg",
+          "product_url": "https://model-car.ru/catalog/builders/minigrad/studebaker_us_6_tk_200/",
+          "role": "exact_same_release_LEFT_equipment_geometry_and_livery",
+          "actual_sha256": "77d383b5b043cdefaa7cfa1556d3cd16ceb53ed1ab560682a21f126dc3764963",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            700,
+            467
+          ]
+        }
+      ],
+      "publication_candidate_path": "<repo>/work/fixes248-publication-20261206/corrections/06acffcf-b63e-44c1-8a77-b3eeaa8cf283.png",
+      "generating_ledger": "<repo>/work/fixes248-publication-20261206/corrections/ledger-qa-bfixes.json",
+      "selected_attempt": 1,
+      "pose_background_framing": "Nose-left driver-left front3/4, complete natural silhouette and all visible equipment, warm ivory, balanced margins.",
+      "review_scope": "Independent actual FULL output, actual FULL prior target and all listed actual input photographs. No raster edits, generation or publication by this reviewer.",
+      "at_utc": "2026-12-06T20:08:17.318878+00:00",
+      "master_sha256": "be660bed13f0e89f50a860f23694a0744d27e86081234f6a7fd2b1ae6127cd21",
+      "master_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/be660bed13f0e89f50a860f23694a0744d27e86081234f6a7fd2b1ae6127cd21.png"
+    },
+    {
+      "n": 104,
+      "item_id": "19e0a12a-9378-4760-94a2-5419d0077c03",
+      "name": "МАЗ-7910, трубовоз, бежевый",
+      "status": "ACCEPT_WITH_LIMITS",
+      "resolved": [
+        "Cream cab/body/pipe platform corrected to salmon-coral, agreeing with both exact neutral-grey-background release photos."
+      ],
+      "positive_features": [
+        "Off-white paired long pipes, salmon platform, tall ribbed headboard and supports, four black wheel axles and black chassis preserved.",
+        "Asymmetric single-side cab, low wide front nose/grille, cab light, side tank/boxes and complete load silhouette match exact source views."
+      ],
+      "regression_check": "Full old/new and both source views show the intended body-colour correction without a new visible equipment, geometry or sidedness change.",
+      "limits": [
+        "Colour is supported as salmon/coral execution, not a calibrated paint code; micro surface wear and hidden underside not certified."
+      ],
+      "reviewed_sha256": "8736c8920685ff2a80acebaf01c9abd07a0d10d2989ff2be5a3e49d97f38381b",
+      "reviewed_witness_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/8736c8920685ff2a80acebaf01c9abd07a0d10d2989ff2be5a3e49d97f38381b.png",
+      "actual_master": {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/8736c8920685ff2a80acebaf01c9abd07a0d10d2989ff2be5a3e49d97f38381b.png",
+        "sha256": "8736c8920685ff2a80acebaf01c9abd07a0d10d2989ff2be5a3e49d97f38381b",
+        "expected_reviewed_sha256": "8736c8920685ff2a80acebaf01c9abd07a0d10d2989ff2be5a3e49d97f38381b",
+        "reviewed_file_sha_still_matches": true,
+        "FULL_personally_reviewed": true,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true
+      },
+      "actual_FULL_inputs": [
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/archive/masters/minigrad/19e0a12a-9378-4760-94a2-5419d0077c03.png",
+          "role": "edit_target_existing_master",
+          "sha256": "b693b8f4a6cb960482e20d609dea8824ef0c819ce409445d4a0c87e75b58e276",
+          "actual_sha256": "b693b8f4a6cb960482e20d609dea8824ef0c819ce409445d4a0c87e75b58e276",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/qa-c/references/19e0a12a-9378-4760-94a2-5419d0077c03-01.jpg",
+          "role": "actual_exact_release_geometry_colour_reference",
+          "sha256": "5c50df93fe191c41ef2e201c591930ba16bf5df30434078d53b02fed8bbb79d5",
+          "actual_sha256": "5c50df93fe191c41ef2e201c591930ba16bf5df30434078d53b02fed8bbb79d5",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1020,
+            680
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/qa-c/references/19e0a12a-9378-4760-94a2-5419d0077c03-02.jpg",
+          "role": "actual_exact_release_geometry_colour_reference",
+          "sha256": "d0791c6368bcbbbafcc99a05d5dd439aa658cd6dac541c142155f3d812ad1f48",
+          "actual_sha256": "d0791c6368bcbbbafcc99a05d5dd439aa658cd6dac541c142155f3d812ad1f48",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1020,
+            680
+          ]
+        }
+      ],
+      "publication_candidate_path": "<repo>/work/fixes248-publication-20261206/corrections/19e0a12a-9378-4760-94a2-5419d0077c03.png",
+      "generating_ledger": "<repo>/work/fixes248-publication-20261206/corrections/ledger-secondaryfixes.json",
+      "selected_attempt": 1,
+      "pose_background_framing": "Nose-left driver-left front3/4, complete natural silhouette and all visible equipment, warm ivory, balanced margins.",
+      "review_scope": "Independent actual FULL output, actual FULL prior target and all listed actual input photographs. No raster edits, generation or publication by this reviewer.",
+      "at_utc": "2026-12-06T20:08:16.882625+00:00",
+      "master_sha256": "8736c8920685ff2a80acebaf01c9abd07a0d10d2989ff2be5a3e49d97f38381b",
+      "master_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/8736c8920685ff2a80acebaf01c9abd07a0d10d2989ff2be5a3e49d97f38381b.png"
+    },
+    {
+      "n": 117,
+      "item_id": "f25fe1b6-e41c-4a54-b9a2-9e24dc38afd1",
+      "name": "Ikarus 256.51 — бордовый / белый",
+      "status": "ACCEPT_WITH_LIMITS",
+      "resolved": [
+        "Front grille badge changed from erroneous255.51 to256.51; now agrees with visible side256.51 badge and release identity."
+      ],
+      "positive_features": [
+        "White roof/skirt/discs and red waist, five broad passenger bays plus separate driver and narrow rear corner, burgundy seats, luggage hatches and rear vent preserved.",
+        "Black full headlamp fascia, black bumper with paired lower foglamps, cream curtains and complete low coach silhouette retained."
+      ],
+      "regression_check": "Full new/old and exact release comparison shows the targeted front designation correction without a new visible structural, paint, equipment or sidedness change.",
+      "limits": [
+        "Front small label is read as256.51 in native full master; microscopic embossed type shape and hidden side hardware not certified."
+      ],
+      "reviewed_sha256": "f71fb37377f9677e48f0a148a0d201d848f914f46808e1cdf1f170f45d6990ad",
+      "reviewed_witness_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/f71fb37377f9677e48f0a148a0d201d848f914f46808e1cdf1f170f45d6990ad.png",
+      "actual_master": {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/f71fb37377f9677e48f0a148a0d201d848f914f46808e1cdf1f170f45d6990ad.png",
+        "sha256": "f71fb37377f9677e48f0a148a0d201d848f914f46808e1cdf1f170f45d6990ad",
+        "expected_reviewed_sha256": "f71fb37377f9677e48f0a148a0d201d848f914f46808e1cdf1f170f45d6990ad",
+        "reviewed_file_sha_still_matches": true,
+        "FULL_personally_reviewed": true,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true
+      },
+      "actual_FULL_inputs": [
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/archive/masters/classicbus/f25fe1b6-e41c-4a54-b9a2-9e24dc38afd1.png",
+          "role": "edit_target_existing_master",
+          "sha256": "4f4616ff4b91bf68b6ae5ba18c697371eb31ecc3e07792cfb5f897dcd2a9f0b1",
+          "FULL_personally_reviewed_before_dispatch": true,
+          "actual_dimensions": [
+            1536,
+            1024
+          ],
+          "actual_format": "PNG",
+          "actual_sha256": "4f4616ff4b91bf68b6ae5ba18c697371eb31ecc3e07792cfb5f897dcd2a9f0b1",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/23-00-689f58f3bd8a.native",
+          "role": "actual_exact_release_geometry_colour_reference",
+          "sha256": "689f58f3bd8a59b0cd0f8700d8a6c2d3122f1ed5fd69dcca425466c9bcaae96f",
+          "FULL_personally_reviewed_before_dispatch": true,
+          "actual_dimensions": [
+            680,
+            503
+          ],
+          "actual_format": "JPEG",
+          "actual_sha256": "689f58f3bd8a59b0cd0f8700d8a6c2d3122f1ed5fd69dcca425466c9bcaae96f",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            680,
+            503
+          ]
+        }
+      ],
+      "publication_candidate_path": "<repo>/work/fixes248-publication-20261206/corrections/f25fe1b6-e41c-4a54-b9a2-9e24dc38afd1.png",
+      "generating_ledger": "<repo>/work/fixes248-publication-20261206/corrections/ledger-secondaryfixes.json",
+      "selected_attempt": 1,
+      "pose_background_framing": "Nose-left driver-left front3/4, complete natural silhouette and all visible equipment, warm ivory, balanced margins.",
+      "review_scope": "Independent actual FULL output, actual FULL prior target and all listed actual input photographs. No raster edits, generation or publication by this reviewer.",
+      "at_utc": "2026-12-06T20:08:16.986914+00:00",
+      "master_sha256": "f71fb37377f9677e48f0a148a0d201d848f914f46808e1cdf1f170f45d6990ad",
+      "master_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/f71fb37377f9677e48f0a148a0d201d848f914f46808e1cdf1f170f45d6990ad.png"
+    },
+    {
+      "n": 131,
+      "item_id": "bc2e0e0e-bcdc-4fee-9fc6-757212d5604c",
+      "name": "Ikarus 280 — белый",
+      "status": "ACCEPT_WITH_LIMITS",
+      "resolved": [
+        "No generation: original seven-versus-five window HOLD withdrawn after independent actual FULL count."
+      ],
+      "positive_features": [
+        "Separate driver window then FIVE framed passenger bays before black bellows; FOUR bays in rear section, matching exact LEFT source.",
+        "White body/wheels/bumper, black waist band, red interior rails and complete three-axle articulated geometry agree."
+      ],
+      "regression_check": "Original archive master unchanged; interior red rails must not be counted as extra exterior window pillars.",
+      "counts": {
+        "front_after_driver_before_bellows_master": 5,
+        "front_after_driver_before_bellows_reference": 5,
+        "rear_master": 4,
+        "rear_reference": 4
+      },
+      "limits": [
+        "See root-secondary-c.json for second independent FULL source review. Hidden joint mechanics and tiny fittings not certified."
+      ],
+      "reviewed_sha256": "f119492cb5a22b97ef384d843fb14610dcdb2434414d7b0d7f730c65c60b0f78",
+      "reviewed_witness_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/f119492cb5a22b97ef384d843fb14610dcdb2434414d7b0d7f730c65c60b0f78.png",
+      "actual_master": {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/f119492cb5a22b97ef384d843fb14610dcdb2434414d7b0d7f730c65c60b0f78.png",
+        "sha256": "f119492cb5a22b97ef384d843fb14610dcdb2434414d7b0d7f730c65c60b0f78",
+        "expected_reviewed_sha256": "f119492cb5a22b97ef384d843fb14610dcdb2434414d7b0d7f730c65c60b0f78",
+        "reviewed_file_sha_still_matches": true,
+        "FULL_personally_reviewed": true,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true
+      },
+      "actual_FULL_inputs": [
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/archive/masters/classicbus/bc2e0e0e-bcdc-4fee-9fc6-757212d5604c.png",
+          "sha256": "f119492cb5a22b97ef384d843fb14610dcdb2434414d7b0d7f730c65c60b0f78",
+          "role": "unchanged supplied master",
+          "actual_sha256": "f119492cb5a22b97ef384d843fb14610dcdb2434414d7b0d7f730c65c60b0f78",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "<repo>/work/classicbus-pilot-20261126/supplementary-physical-facts/04005E-main-c0f76fa586.jpg",
+          "sha256": "eb6658d85c178514db873234a92c005bbadf28a29b7fbf3696d52c0de6f0226d",
+          "image_url": "https://model-car.ru/upload/resize_cache/iblock/d7b/700_430_18f996d4dc610e1a3b18ad7ab57294d1c/d7bed8630ca0a46a91bfb7f423cc8bcb.jpg",
+          "product_url": "https://model-car.ru/catalog/builders/classicbus/ikarus_280_3_m_1994_1996_white/",
+          "role": "exact release comparison",
+          "actual_sha256": "eb6658d85c178514db873234a92c005bbadf28a29b7fbf3696d52c0de6f0226d",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            700,
+            430
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/37-01-41a5c22434c3.native",
+          "sha256": "41a5c22434c36dc9f6aad960f78df8b206a72b1a7d4ff75831bdff321c416cf9",
+          "image_url": "https://model-car.ru/upload/resize_cache/iblock/b54/700_447_18f996d4dc610e1a3b18ad7ab57294d1c/b54109ceb5268b320bae3ab8493b93bb.jpg",
+          "product_url": "https://model-car.ru/catalog/builders/classicbus/ikarus_280_3_m_1994_1996_white/",
+          "role": "exact release comparison",
+          "actual_sha256": "41a5c22434c36dc9f6aad960f78df8b206a72b1a7d4ff75831bdff321c416cf9",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            700,
+            447
+          ]
+        }
+      ],
+      "publication_candidate_path": "<repo>/work/fixes248-publication-20261206/archive/masters/classicbus/bc2e0e0e-bcdc-4fee-9fc6-757212d5604c.png",
+      "generating_ledger": "<repo>/work/fixes248-publication-20261206/corrections/ledger-qa-bfixes.json",
+      "selected_attempt": 0,
+      "pose_background_framing": "Nose-left driver-left front3/4, complete natural silhouette and all visible equipment, warm ivory, balanced margins.",
+      "review_scope": "Independent actual FULL output, actual FULL prior target and all listed actual input photographs. No raster edits, generation or publication by this reviewer.",
+      "at_utc": "2026-12-06T20:08:16.620249+00:00",
+      "master_sha256": "f119492cb5a22b97ef384d843fb14610dcdb2434414d7b0d7f730c65c60b0f78",
+      "master_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/f119492cb5a22b97ef384d843fb14610dcdb2434414d7b0d7f730c65c60b0f78.png"
+    },
+    {
+      "n": 145,
+      "item_id": "21648493-4831-4dee-8d4b-00d731af1612",
+      "name": "ЗиУ-5 — «Музейный» — синий / жёлтый",
+      "status": "ACCEPT_WITH_LIMITS",
+      "resolved": [
+        "Missing front yellow fleet number now2323 at outer-left front blue face, left of red winged emblem and above far headlamp. Actual1020px exact front view clearly confirms2323 and actual left view confirms placement."
+      ],
+      "positive_features": [
+        "Yellow roof/window band/skirt, blue belt and elevated blue poles, grey roof deck/black aggregates, white bumper/red attachments and grey discs match both actual exact sources.",
+        "Seven continuous left glass bays, side pale mouldings, lower slotted grille, paired low headlamps and all extended poles remain complete."
+      ],
+      "regression_check": "Full new/old and both actual exact front sources preserve original geometry, equipment, windows and paint while restoring the exact fleet number.",
+      "limits": [
+        "Hidden rear details and calibrated paint shades not certified; number confirmation is based on actual larger source, not invented from earlier680px."
+      ],
+      "reviewed_sha256": "6d93f99718abe15d13696131e5f6e5722eb1522316413a7339bae1b74d7a4876",
+      "reviewed_witness_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/6d93f99718abe15d13696131e5f6e5722eb1522316413a7339bae1b74d7a4876.png",
+      "actual_master": {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/6d93f99718abe15d13696131e5f6e5722eb1522316413a7339bae1b74d7a4876.png",
+        "sha256": "6d93f99718abe15d13696131e5f6e5722eb1522316413a7339bae1b74d7a4876",
+        "expected_reviewed_sha256": "6d93f99718abe15d13696131e5f6e5722eb1522316413a7339bae1b74d7a4876",
+        "reviewed_file_sha_still_matches": true,
+        "FULL_personally_reviewed": true,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true
+      },
+      "actual_FULL_inputs": [
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/archive/masters/classicbus/21648493-4831-4dee-8d4b-00d731af1612.png",
+          "role": "edit_target_existing_master",
+          "sha256": "87f14ccc937e803c29a62b90a2c9eb835d4d97abc9c8c566b3303949cee748e5",
+          "FULL_personally_reviewed_before_dispatch": true,
+          "actual_dimensions": [
+            1536,
+            1024
+          ],
+          "actual_format": "PNG",
+          "actual_sha256": "87f14ccc937e803c29a62b90a2c9eb835d4d97abc9c8c566b3303949cee748e5",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/corrections/references/145-source-extra3.jpg",
+          "role": "actual_exact_release_geometry_colour_reference",
+          "sha256": "5ab363a9c1e1f5d1ccaddb0cc4a43d194bced23168b3d5d585710981195db00d",
+          "FULL_personally_reviewed_before_dispatch": true,
+          "actual_dimensions": [
+            1020,
+            680
+          ],
+          "actual_format": "JPEG",
+          "actual_sha256": "5ab363a9c1e1f5d1ccaddb0cc4a43d194bced23168b3d5d585710981195db00d",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1020,
+            680
+          ]
+        },
+        {
+          "path": "<repo>/work/classicbus-pilot-20261126/normal-product-facts-only/04006E-1-5077870969.jpg",
+          "role": "actual_exact_release_geometry_colour_reference",
+          "sha256": "0c3c9bc57ebf6e619778ca3396d114b6d98f7f00f9fb252fb3cc03c2d3e5221e",
+          "FULL_personally_reviewed_before_dispatch": true,
+          "actual_dimensions": [
+            1020,
+            680
+          ],
+          "actual_format": "JPEG",
+          "actual_sha256": "0c3c9bc57ebf6e619778ca3396d114b6d98f7f00f9fb252fb3cc03c2d3e5221e",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1020,
+            680
+          ]
+        }
+      ],
+      "publication_candidate_path": "<repo>/work/fixes248-publication-20261206/corrections/21648493-4831-4dee-8d4b-00d731af1612.png",
+      "generating_ledger": "<repo>/work/fixes248-publication-20261206/corrections/ledger-secondaryfixes.json",
+      "selected_attempt": 1,
+      "pose_background_framing": "Nose-left driver-left front3/4, complete natural silhouette and all visible equipment, warm ivory, balanced margins.",
+      "review_scope": "Independent actual FULL output, actual FULL prior target and all listed actual input photographs. No raster edits, generation or publication by this reviewer.",
+      "at_utc": "2026-12-06T20:08:17.025712+00:00",
+      "master_sha256": "6d93f99718abe15d13696131e5f6e5722eb1522316413a7339bae1b74d7a4876",
+      "master_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/6d93f99718abe15d13696131e5f6e5722eb1522316413a7339bae1b74d7a4876.png"
+    },
+    {
+      "n": 147,
+      "item_id": "5018ba26-9885-4244-a606-62e19f00ccc7",
+      "name": "ЗиУ-5 — белый / зелёный",
+      "status": "ACCEPT_WITH_LIMITS",
+      "resolved": [
+        "White LEFT patch removed and remains absent.",
+        "Second attempt restoresSEVEN full exterior left longitudinal window frames behind front windscreens: one driver-side bay plus six passenger bays, matching exactLEFTrear47fc..."
+      ],
+      "positive_features": [
+        "Plain green left lower body/discs, ivory roof/window band, front52/red winged badge, chromed bumper, grey stowed poles and paired black rooftop housings match exact views.",
+        "Outer chrome-frame count now7, distinct from interior/opposite railings; approximate native x544–649,657–757,767–860,872–959,970–1059,1066–1151,1157–1237."
+      ],
+      "regression_check": "Actual full attempt2, actual full unmarked-green attempt1 input and both exact left/right photographs reviewed; count correction preserves prior patch fix and introduces no visible new livery, equipment or pose defect.",
+      "limits": [
+        "Hidden underside and calibrated green code not certified."
+      ],
+      "reviewed_sha256": "99b5265212ab096aad94c8e79f23312c7566060c12017d693b6640532c667d00",
+      "reviewed_witness_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/99b5265212ab096aad94c8e79f23312c7566060c12017d693b6640532c667d00.png",
+      "actual_master": {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/99b5265212ab096aad94c8e79f23312c7566060c12017d693b6640532c667d00.png",
+        "sha256": "99b5265212ab096aad94c8e79f23312c7566060c12017d693b6640532c667d00",
+        "expected_reviewed_sha256": "99b5265212ab096aad94c8e79f23312c7566060c12017d693b6640532c667d00",
+        "reviewed_file_sha_still_matches": true,
+        "FULL_personally_reviewed": true,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true
+      },
+      "actual_FULL_inputs": [
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/corrections/5018ba26-9885-4244-a606-62e19f00ccc7-attempt01.png",
+          "role": "edit_target_first_attempt_unmarked_green",
+          "sha256": "32ddd274e3b8b26d79ef73192c7f3b8273925f063ea6ec627bffcd21c13294b5",
+          "actual_dimensions": [
+            1536,
+            1024
+          ],
+          "actual_format": "PNG",
+          "FULL_personally_reviewed_before_dispatch": true,
+          "actual_sha256": "32ddd274e3b8b26d79ef73192c7f3b8273925f063ea6ec627bffcd21c13294b5",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/53-02-47fc52dcac5a.native",
+          "role": "actual_exact_release_geometry_colour_reference",
+          "sha256": "47fc52dcac5a5ae81539e4fd8c79afd3a7d558891eebba992e2f3de36ecc5b45",
+          "actual_dimensions": [
+            1020,
+            567
+          ],
+          "actual_format": "JPEG",
+          "FULL_personally_reviewed_before_dispatch": true,
+          "actual_sha256": "47fc52dcac5a5ae81539e4fd8c79afd3a7d558891eebba992e2f3de36ecc5b45",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1020,
+            567
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/53-01-a2ce176de490.native",
+          "role": "actual_exact_release_geometry_colour_reference",
+          "sha256": "a2ce176de49071ff9839ed1b1a20b6a6d2140e81a8bc2b2861c9235c6794743f",
+          "actual_dimensions": [
+            1020,
+            526
+          ],
+          "actual_format": "JPEG",
+          "FULL_personally_reviewed_before_dispatch": true,
+          "actual_sha256": "a2ce176de49071ff9839ed1b1a20b6a6d2140e81a8bc2b2861c9235c6794743f",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1020,
+            526
+          ]
+        }
+      ],
+      "publication_candidate_path": "<repo>/work/fixes248-publication-20261206/corrections/5018ba26-9885-4244-a606-62e19f00ccc7.png",
+      "generating_ledger": "<repo>/work/fixes248-publication-20261206/corrections/ledger-secondaryfixes.json",
+      "selected_attempt": 2,
+      "pose_background_framing": "Nose-left driver-left front3/4, complete natural silhouette and all visible equipment, warm ivory, balanced margins.",
+      "review_scope": "Independent actual FULL output, actual FULL prior target and all listed actual input photographs. No raster edits, generation or publication by this reviewer.",
+      "at_utc": "2026-12-06T20:08:17.132165+00:00",
+      "master_sha256": "99b5265212ab096aad94c8e79f23312c7566060c12017d693b6640532c667d00",
+      "master_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/99b5265212ab096aad94c8e79f23312c7566060c12017d693b6640532c667d00.png"
+    },
+    {
+      "n": 148,
+      "item_id": "90a46c8b-8a82-4d5d-a6ad-e847af004e31",
+      "name": "ЗиУ-5 — синий / белый",
+      "status": "ACCEPT_WITH_LIMITS",
+      "resolved": [
+        "Original fleet8498 corrected to2498 and route5 to CyrillicВ remain correct.",
+        "Second version now reads САДОВОЕ / В / КОЛЬЦО across the three front destination boxes, matching exact left release; old САДОВАЯ/ВЛАДИМИРСКАЯ gone."
+      ],
+      "positive_features": [
+        "Seven full exterior left glass frames, smooth blue body, ivory roof/window band, grey discs, thin chromed bumper bars, twin raised grey poles and paired black roof aggregates preserve the exact selected execution."
+      ],
+      "regression_check": "Actual FULL new version, original archive, prior correctedv1, exact left/front and right/rear photographs reviewed. New destination correction retains2498/В and introduces no visible new frame, paint, side or equipment error.",
+      "limits": [
+        "Micro emblem glyphs and calibrated blue shade not certified."
+      ],
+      "reviewed_sha256": "89505c1c2ea5279ae49ea91a95ded50b7428f42ce8ccd416687825b23c80ade9",
+      "reviewed_witness_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/89505c1c2ea5279ae49ea91a95ded50b7428f42ce8ccd416687825b23c80ade9.png",
+      "additional_FULL_prior_v1": {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/90a46c8b-8a82-4d5d-a6ad-e847af004e31-v1.png",
+        "sha256": "f7e068bcb2ebd954a10510469e0495b58b13c433ede22305fbacb8ce914eaff9",
+        "FULL_personally_reviewed": true
+      },
+      "actual_master": {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/89505c1c2ea5279ae49ea91a95ded50b7428f42ce8ccd416687825b23c80ade9.png",
+        "sha256": "89505c1c2ea5279ae49ea91a95ded50b7428f42ce8ccd416687825b23c80ade9",
+        "expected_reviewed_sha256": "89505c1c2ea5279ae49ea91a95ded50b7428f42ce8ccd416687825b23c80ade9",
+        "reviewed_file_sha_still_matches": true,
+        "FULL_personally_reviewed": true,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true
+      },
+      "actual_FULL_inputs": [
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/archive/masters/classicbus/90a46c8b-8a82-4d5d-a6ad-e847af004e31.png",
+          "sha256": "f802876d496515619fcacf2cf27f699c74e67ebf430507d7bedb040b56227419",
+          "role": "edit target",
+          "actual_sha256": "f802876d496515619fcacf2cf27f699c74e67ebf430507d7bedb040b56227419",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/54-00-b8009450bc42.native",
+          "sha256": "b8009450bc423672c2816b8af5c714c8b44494401ca70d08bb908b19ecc95bb7",
+          "image_url": "https://unomag.ru/image/cache/data/products/wm/a01/33a/bf2/a0133abf2e474716f25c0b372a2f20ff-1020x680.jpg",
+          "product_url": "https://unomag.ru/cb04006d-ziu-5-trolleybus-belo-siniy",
+          "role": "exact release markings evidence",
+          "actual_sha256": "b8009450bc423672c2816b8af5c714c8b44494401ca70d08bb908b19ecc95bb7",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1020,
+            680
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/54-01-cfa44c104d41.native",
+          "sha256": "cfa44c104d418d51e567d838a77f9bf8332eb46f9f6d2b6d4395617bd4850a05",
+          "image_url": "https://unomag.ru/image/cache/data/products/wm/eca/5dc/de7/eca5dcde7a2f5f87bfa2e891cf852d34-1020x680.jpg",
+          "product_url": "https://unomag.ru/cb04006d-ziu-5-trolleybus-belo-siniy",
+          "role": "exact release markings evidence",
+          "actual_sha256": "cfa44c104d418d51e567d838a77f9bf8332eb46f9f6d2b6d4395617bd4850a05",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1020,
+            680
+          ]
+        }
+      ],
+      "publication_candidate_path": "<repo>/work/fixes248-publication-20261206/corrections/90a46c8b-8a82-4d5d-a6ad-e847af004e31.png",
+      "generating_ledger": "<repo>/work/fixes248-publication-20261206/corrections/ledger-qa-bfixes.json",
+      "selected_attempt": 2,
+      "pose_background_framing": "Nose-left driver-left front3/4, complete natural silhouette and all visible equipment, warm ivory, balanced margins.",
+      "review_scope": "Independent actual FULL output, actual FULL prior target and all listed actual input photographs. No raster edits, generation or publication by this reviewer.",
+      "at_utc": "2026-12-06T20:08:17.166260+00:00",
+      "master_sha256": "89505c1c2ea5279ae49ea91a95ded50b7428f42ce8ccd416687825b23c80ade9",
+      "master_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/89505c1c2ea5279ae49ea91a95ded50b7428f42ce8ccd416687825b23c80ade9.png"
+    },
+    {
+      "n": 149,
+      "item_id": "b61bbcaa-aa2b-4a26-b98c-234a6b692fdc",
+      "name": "ЗиУ-5 — синий / белый",
+      "status": "ACCEPT_WITH_LIMITS",
+      "resolved": [
+        "Previous wrongly mirrored LEFT front/rear folding passenger doors remain absent; seven full exterior LEFT longitudinal window frames match exact selected04006G left source.",
+        "Blank LEFT rear white plaque removed; visible flank is now plain blue as exactLEFT32189/32190.",
+        "Missing front yellow2405 restored, round blue ZIU emblem replaced with documented red winged star/shield badge.",
+        "All three front route boxes now read стад.ЛОКОМОТИВ /41/пл.ДЗЕРЖИНСКОГО as exact selectedG front32184."
+      ],
+      "positive_features": [
+        "Blue body/discs, ivory window band, grey roof and poles, paired black roof aggregates, rooftop stowage brackets, round headlamps and multi-bar pale/silver bumper retained.",
+        "Actual new master, actual priorv1 and three exact same04006G front/left/rear-left photographs personally viewedFULL; no different-release paint copied."
+      ],
+      "regression_check": "Corrected principal livery/identity now matches exact sameG photographs and preserves the earlier left-side door/window correction. No new visible major body-generation, colour, equipment or sidedness defect.",
+      "limits": [
+        "Very fine front and lower-side ventilation slots present on the miniature are simplified in the smooth illustrative panels; microscopic surface fittings, exact material and calibrated blue paint code are not certified.",
+        "Rear2405/41 cannot be read from this front-left pose; corresponding source is independently viewed but no claim that hidden rear typography is visible."
+      ],
+      "reviewed_sha256": "82cfba9d4db095c432067bbb5d7e18899c23dc0a0261fd3e862eb3d3b28780a5",
+      "reviewed_witness_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/82cfba9d4db095c432067bbb5d7e18899c23dc0a0261fd3e862eb3d3b28780a5.png",
+      "exact_source_identity": [
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/corrections/references/149-seven-32189.jpg",
+          "sha256": "f78080cf7b7ea9cdd142ef8f38651e0188da4c92990c30a9d083899e7ee78cc9",
+          "image_url": "https://cdn.7models.ru/wa-data/public/shop/products/86/23/12386/images/32189/32189.970.JPG",
+          "product_url": "https://7models.ru/product/143-ziu-5-belo-siniy/",
+          "identity": "Classicbus04006G explicit product SKU"
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/corrections/references/149-seven-32184.jpg",
+          "sha256": "ccf8f15760fc652776e3134aa5c006857aaada1c074f1b6a57195d3dbbebecd8",
+          "image_url": "https://cdn.7models.ru/wa-data/public/shop/products/86/23/12386/images/32184/32184.970.JPG",
+          "product_url": "https://7models.ru/product/143-ziu-5-belo-siniy/",
+          "identity": "Classicbus04006G explicit product SKU"
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/corrections/references/149-seven-32190.jpg",
+          "sha256": "94f8091f33bdd121552abcaec957f7b7bcaab91119fe696688a2742d73dd94d1",
+          "image_url": "https://cdn.7models.ru/wa-data/public/shop/products/86/23/12386/images/32190/32190.970.JPG",
+          "product_url": "https://7models.ru/product/143-ziu-5-belo-siniy/",
+          "identity": "Classicbus04006G explicit product SKU"
+        }
+      ],
+      "actual_master": {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/82cfba9d4db095c432067bbb5d7e18899c23dc0a0261fd3e862eb3d3b28780a5.png",
+        "sha256": "82cfba9d4db095c432067bbb5d7e18899c23dc0a0261fd3e862eb3d3b28780a5",
+        "expected_reviewed_sha256": "82cfba9d4db095c432067bbb5d7e18899c23dc0a0261fd3e862eb3d3b28780a5",
+        "reviewed_file_sha_still_matches": true,
+        "FULL_personally_reviewed": true,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true
+      },
+      "actual_FULL_inputs": [
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/corrections/b61bbcaa-aa2b-4a26-b98c-234a6b692fdc-v1.png",
+          "role": "edit_target_previous_corrected_master",
+          "sha256": "b2912db217db59f537503358f0b12dfda01c3522a0412cb9ed91d6a6872f520b",
+          "actual_sha256": "b2912db217db59f537503358f0b12dfda01c3522a0412cb9ed91d6a6872f520b",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/corrections/references/149-seven-32189.jpg",
+          "role": "exact_same_release_LEFT_geometry_and_markings",
+          "sha256": "f78080cf7b7ea9cdd142ef8f38651e0188da4c92990c30a9d083899e7ee78cc9",
+          "actual_sha256": "f78080cf7b7ea9cdd142ef8f38651e0188da4c92990c30a9d083899e7ee78cc9",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            970,
+            528
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/corrections/references/149-seven-32184.jpg",
+          "role": "exact_same_release_FRONT_markings",
+          "sha256": "ccf8f15760fc652776e3134aa5c006857aaada1c074f1b6a57195d3dbbebecd8",
+          "actual_sha256": "ccf8f15760fc652776e3134aa5c006857aaada1c074f1b6a57195d3dbbebecd8",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            970,
+            567
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/corrections/references/149-seven-32190.jpg",
+          "role": "exact_same_release_LEFT_REAR_markings",
+          "sha256": "94f8091f33bdd121552abcaec957f7b7bcaab91119fe696688a2742d73dd94d1",
+          "actual_sha256": "94f8091f33bdd121552abcaec957f7b7bcaab91119fe696688a2742d73dd94d1",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            970,
+            556
+          ]
+        }
+      ],
+      "publication_candidate_path": "<repo>/work/fixes248-publication-20261206/corrections/b61bbcaa-aa2b-4a26-b98c-234a6b692fdc.png",
+      "generating_ledger": "<repo>/work/fixes248-publication-20261206/corrections/ledger-qa-bfixes.json",
+      "selected_attempt": 2,
+      "pose_background_framing": "Nose-left driver-left front3/4, complete natural silhouette and all visible equipment, warm ivory, balanced margins.",
+      "review_scope": "Independent actual FULL output, actual FULL prior target and all listed actual input photographs. No raster edits, generation or publication by this reviewer.",
+      "at_utc": "2026-12-06T20:08:17.426930+00:00",
+      "master_sha256": "82cfba9d4db095c432067bbb5d7e18899c23dc0a0261fd3e862eb3d3b28780a5",
+      "master_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/82cfba9d4db095c432067bbb5d7e18899c23dc0a0261fd3e862eb3d3b28780a5.png"
+    },
+    {
+      "n": 155,
+      "item_id": "e8056aca-7257-413c-8900-1f677cf5ea4e",
+      "name": "ЛАЗ-695Е — белый / голубой",
+      "status": "ACCEPT_WITH_LIMITS",
+      "resolved": [
+        "Wrong front narrow multi-leaf and rear full-height folding passenger doors removed from visibleLEFT driver flank.",
+        "Single narrow driver door/window, four main rectangular passenger bays, one shorter rear rectangle and curved rear corner now match actual exactLEFT04003D photo."
+      ],
+      "positive_features": [
+        "White/ivory roof and middle body, blue waist band and skirt, white wheel discs/bumper, large blue frontLAZ emblem and smooth nose agree with exact release.",
+        "Four large roof skylights, raised rear roof intake, two round main lamps plus two small low lamps, chrome trim, mirrors, full complete silhouette retained."
+      ],
+      "regression_check": "Actual full new master, original target, exact same release LEFT35655/04003D photograph and exact frontal release photograph viewed. New geometry does not transfer right boarding doors; blue band/body and all major front/roof/wheel equipment remain unchanged.",
+      "limits": [
+        "Calibrated blue paint code, concealed rear/underside and interior construction not certified."
+      ],
+      "reviewed_sha256": "7ca9ceb5ba495b71d6d947cde641119f8343ca2d44529b37ecfe9c7b731f30c5",
+      "reviewed_witness_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/7ca9ceb5ba495b71d6d947cde641119f8343ca2d44529b37ecfe9c7b731f30c5.png",
+      "exact_source_identity": [
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/corrections/references/155-left3.jpg",
+          "sha256": "a4f2efa37caeadec9ea293641afd386a7bf94cb44715751c7d4786636dd9b0b4",
+          "image_url": "https://ritmonexx.ru/images/cache/additional/800x600/laz-695e-belo-goluboy-35655-3.jpg?c72428d302d67743e0fbad7cd62556c5",
+          "identity": "Ritmonexx same LAZ695E white-blue exact selected Classicbus04003D release, product35655",
+          "receipt": "<repo>/work/fixes248-publication-20261206/corrections/references/fetch-155-149.json"
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/61-02-28b602b4dd3e.native",
+          "sha256": "28b602b4dd3e5e8cb9886455ca0c5d0559b43c9d22b8ab0e1b8b4f0b78d7cbb0",
+          "image_url": "https://unomag.ru/image/cache/data/products/wm/824/529/1f8/8245291f81c9dd9b0ae8443e0fc26699-1020x680.JPG",
+          "product_url": "https://unomag.ru/cb04003d-laz-695e-1961-1969-belo-goluboy"
+        }
+      ],
+      "actual_master": {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/7ca9ceb5ba495b71d6d947cde641119f8343ca2d44529b37ecfe9c7b731f30c5.png",
+        "sha256": "7ca9ceb5ba495b71d6d947cde641119f8343ca2d44529b37ecfe9c7b731f30c5",
+        "expected_reviewed_sha256": "7ca9ceb5ba495b71d6d947cde641119f8343ca2d44529b37ecfe9c7b731f30c5",
+        "reviewed_file_sha_still_matches": true,
+        "FULL_personally_reviewed": true,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true
+      },
+      "actual_FULL_inputs": [
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/archive/masters/classicbus/e8056aca-7257-413c-8900-1f677cf5ea4e.png",
+          "role": "edit_target",
+          "sha256": "a1c1b289f7821e01bb7c0b84434310931d3362cf1e86bcbb36a526abac43d219",
+          "actual_sha256": "a1c1b289f7821e01bb7c0b84434310931d3362cf1e86bcbb36a526abac43d219",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/corrections/references/155-left3.jpg",
+          "role": "exact_same_release_LEFT_geometry_and_livery",
+          "sha256": "a4f2efa37caeadec9ea293641afd386a7bf94cb44715751c7d4786636dd9b0b4",
+          "actual_sha256": "a4f2efa37caeadec9ea293641afd386a7bf94cb44715751c7d4786636dd9b0b4",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            800,
+            600
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/61-02-28b602b4dd3e.native",
+          "role": "exact_same_release_FRONT_identity",
+          "sha256": "28b602b4dd3e5e8cb9886455ca0c5d0559b43c9d22b8ab0e1b8b4f0b78d7cbb0",
+          "actual_sha256": "28b602b4dd3e5e8cb9886455ca0c5d0559b43c9d22b8ab0e1b8b4f0b78d7cbb0",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1020,
+            680
+          ]
+        }
+      ],
+      "publication_candidate_path": "<repo>/work/fixes248-publication-20261206/corrections/e8056aca-7257-413c-8900-1f677cf5ea4e.png",
+      "generating_ledger": "<repo>/work/fixes248-publication-20261206/corrections/ledger-qa-bfixes.json",
+      "selected_attempt": 1,
+      "pose_background_framing": "Nose-left driver-left front3/4, complete natural silhouette and all visible equipment, warm ivory, balanced margins.",
+      "review_scope": "Independent actual FULL output, actual FULL prior target and all listed actual input photographs. No raster edits, generation or publication by this reviewer.",
+      "at_utc": "2026-12-06T20:08:17.244999+00:00",
+      "master_sha256": "7ca9ceb5ba495b71d6d947cde641119f8343ca2d44529b37ecfe9c7b731f30c5",
+      "master_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/7ca9ceb5ba495b71d6d947cde641119f8343ca2d44529b37ecfe9c7b731f30c5.png"
+    },
+    {
+      "n": 168,
+      "item_id": "7251eced-fd26-4693-825e-557a214de58a",
+      "name": "ЛиАЗ-677М — 3-й автобусный парк — охра",
+      "status": "ACCEPT_WITH_LIMITS",
+      "resolved": [
+        "Five passenger side bays corrected to SIX after separate driver window, before curved rear-corner glazing, matching exact LEFT photo."
+      ],
+      "positive_features": [
+        "Ochre body/roof, black wheels, fleet33 23 and black3rd-park emblem retained.",
+        "Three roof hatches, round main lamps and two low foglamps, wheel positions and original complete proportions preserved."
+      ],
+      "regression_check": "New6-bay sequence matches full left source; no new visible equipment, paint, fascia or framing regression against old target.",
+      "counts": {
+        "new_passenger_bays_after_cab_before_corner": 6,
+        "exact_left_source_passenger_bays": 6
+      },
+      "limits": [
+        "Exact paint code and tiny park-emblem wording not certified; hidden right doors retained only as documented opposite-side structure."
+      ],
+      "reviewed_sha256": "07baf4d73f1711929962bf3fba181dbf2ac8229a6920a17255028a81becb2eb6",
+      "reviewed_witness_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/07baf4d73f1711929962bf3fba181dbf2ac8229a6920a17255028a81becb2eb6.png",
+      "actual_master": {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/07baf4d73f1711929962bf3fba181dbf2ac8229a6920a17255028a81becb2eb6.png",
+        "sha256": "07baf4d73f1711929962bf3fba181dbf2ac8229a6920a17255028a81becb2eb6",
+        "expected_reviewed_sha256": "07baf4d73f1711929962bf3fba181dbf2ac8229a6920a17255028a81becb2eb6",
+        "reviewed_file_sha_still_matches": true,
+        "FULL_personally_reviewed": true,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true
+      },
+      "actual_FULL_inputs": [
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/archive/masters/classicbus/7251eced-fd26-4693-825e-557a214de58a.png",
+          "sha256": "2b099c6f3314c5813858d33842ea2d5309a53ff322ef97a4d9331c831a5d8ee7",
+          "role": "edit target",
+          "actual_sha256": "2b099c6f3314c5813858d33842ea2d5309a53ff322ef97a4d9331c831a5d8ee7",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/74-01-dc07b91d962e.native",
+          "sha256": "dc07b91d962eb9c4a84b0e5b2e4f9d2688781fead89250eb50a64c0d9b37aa3a",
+          "image_url": "https://avtomix143.ru/thumb/2/Df0_gblwq3dcdgliPirndg/r/d/04018f_2.jpg",
+          "product_url": "https://avtomix143.ru/shop/product/avtobus-677m-3-y-avtobusnyy-park-okhra-classicbus",
+          "role": "exact release left-side window sequence",
+          "actual_sha256": "dc07b91d962eb9c4a84b0e5b2e4f9d2688781fead89250eb50a64c0d9b37aa3a",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            800,
+            533
+          ]
+        },
+        {
+          "path": "<repo>/work/classicbus-pilot-20261126/normal-product-facts-only/04018F-1-4cea009358.jpg",
+          "sha256": "52e7934b663e42eac49755cbcdbea85d9e4e8f218f4e94b925d38537127bc552",
+          "image_url": "https://avtomix143.ru/thumb/2/sp1oJ0eqLijsn4z_N49COA/r/d/04018f_1.jpg",
+          "product_url": "https://avtomix143.ru/shop/product/avtobus-677m-3-y-avtobusnyy-park-okhra-classicbus",
+          "role": "exact release front paint/equipment",
+          "actual_sha256": "52e7934b663e42eac49755cbcdbea85d9e4e8f218f4e94b925d38537127bc552",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            800,
+            533
+          ]
+        }
+      ],
+      "publication_candidate_path": "<repo>/work/fixes248-publication-20261206/corrections/7251eced-fd26-4693-825e-557a214de58a.png",
+      "generating_ledger": "<repo>/work/fixes248-publication-20261206/corrections/ledger-qa-bfixes.json",
+      "selected_attempt": 1,
+      "pose_background_framing": "Nose-left driver-left front3/4, complete natural silhouette and all visible equipment, warm ivory, balanced margins.",
+      "review_scope": "Independent actual FULL output, actual FULL prior target and all listed actual input photographs. No raster edits, generation or publication by this reviewer.",
+      "at_utc": "2026-12-06T20:08:16.657629+00:00",
+      "master_sha256": "07baf4d73f1711929962bf3fba181dbf2ac8229a6920a17255028a81becb2eb6",
+      "master_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/07baf4d73f1711929962bf3fba181dbf2ac8229a6920a17255028a81becb2eb6.png"
+    },
+    {
+      "n": 173,
+      "item_id": "3115c661-641d-46c9-82d8-1a6f97fc0d05",
+      "name": "ПАЗ-672, пожарное оформление — красный / белый",
+      "status": "ACCEPT_WITH_LIMITS",
+      "resolved": [
+        "Wrong rear LEFT folding passenger door remains removed, leaving five large passenger windows after driver door plus narrow curved rear corner.",
+        "Entire LEFT driver door is now white around/below the window through the lower door, matching exactLEFTrear; old red door with small white square vent removed."
+      ],
+      "positive_features": [
+        "Red roof/body/discs, chrome caps, continuous white waist band, white front bumper and white-red-white front vertical strips retained.",
+        "Five roof skylights, blue beacon, paired round plus one rectangular roof floodlights and complete natural PAZ silhouette remain supported."
+      ],
+      "regression_check": "Actual FULL new, priorv1, original archive, exactLEFTrear and exactRIGHTfront reviewed. Door paint fix preserves corrected left-side geometry; no visible new colour, equipment or pose defect.",
+      "limits": [
+        "Fine hidden interior, exact shade and microscopic lamp construction not certified."
+      ],
+      "reviewed_sha256": "5f143620100dd3cc35953ff1a88296099782da377477deef42d5d356de352e58",
+      "reviewed_witness_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/5f143620100dd3cc35953ff1a88296099782da377477deef42d5d356de352e58.png",
+      "additional_FULL_prior_v1": {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/3115c661-641d-46c9-82d8-1a6f97fc0d05-v1.png",
+        "sha256": "78c8955d8b7ebe5d6477e9adab5664e04855a65dd4dde2bfe4f613311962b4cf",
+        "FULL_personally_reviewed": true
+      },
+      "additional_FULL_comparisons": [
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/archive/masters/classicbus/3115c661-641d-46c9-82d8-1a6f97fc0d05.png",
+          "sha256": "dcdaa37edc88ee3c34c81096aaa89eef1c3ebb4cd3037ebe61586269e16fb69c",
+          "FULL_personally_reviewed": true
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/79-00-026f59025322.native",
+          "sha256": "026f5902532204cd2daf88b3fec9f52a87db2911bcc543d97b18312f99c31660",
+          "FULL_personally_reviewed": true
+        }
+      ],
+      "actual_master": {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/5f143620100dd3cc35953ff1a88296099782da377477deef42d5d356de352e58.png",
+        "sha256": "5f143620100dd3cc35953ff1a88296099782da377477deef42d5d356de352e58",
+        "expected_reviewed_sha256": "5f143620100dd3cc35953ff1a88296099782da377477deef42d5d356de352e58",
+        "reviewed_file_sha_still_matches": true,
+        "FULL_personally_reviewed": true,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true
+      },
+      "actual_FULL_inputs": [
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/corrections/3115c661-641d-46c9-82d8-1a6f97fc0d05-v1.png",
+          "sha256": "78c8955d8b7ebe5d6477e9adab5664e04855a65dd4dde2bfe4f613311962b4cf",
+          "role": "edit target accepted correction v1",
+          "actual_sha256": "78c8955d8b7ebe5d6477e9adab5664e04855a65dd4dde2bfe4f613311962b4cf",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/qa-b/references/79-01-a4ed9ebbcf2a.native",
+          "sha256": "a4ed9ebbcf2a450adc2fd4c40119a3ed82884f66af59a35dc023951f13518c6a",
+          "image_url": "https://ritmonexx.ru/images/cache/additional/800x600/paz-672-pozharnyy-11313-2.jpg?3d493711490c6b03b635740817f13db5",
+          "product_url": "https://ritmonexx.ru/product/paz-672-pozharnyy-11313",
+          "role": "exact LEFT driver door full white lower paint",
+          "actual_sha256": "a4ed9ebbcf2a450adc2fd4c40119a3ed82884f66af59a35dc023951f13518c6a",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            800,
+            600
+          ]
+        }
+      ],
+      "publication_candidate_path": "<repo>/work/fixes248-publication-20261206/corrections/3115c661-641d-46c9-82d8-1a6f97fc0d05.png",
+      "generating_ledger": "<repo>/work/fixes248-publication-20261206/corrections/ledger-qa-bfixes.json",
+      "selected_attempt": 2,
+      "pose_background_framing": "Nose-left driver-left front3/4, complete natural silhouette and all visible equipment, warm ivory, balanced margins.",
+      "review_scope": "Independent actual FULL output, actual FULL prior target and all listed actual input photographs. No raster edits, generation or publication by this reviewer.",
+      "at_utc": "2026-12-06T20:08:17.209796+00:00",
+      "master_sha256": "5f143620100dd3cc35953ff1a88296099782da377477deef42d5d356de352e58",
+      "master_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/5f143620100dd3cc35953ff1a88296099782da377477deef42d5d356de352e58.png"
+    },
+    {
+      "n": 203,
+      "item_id": "171ffbcd-a244-4606-a301-fa1b5c8e34f4",
+      "name": "Ferrari 312 P Can-Am",
+      "status": "ACCEPT_WITH_LIMITS",
+      "resolved": [
+        "Visible door number15 corrected to10; other number roundels now10, matching exact side miniature photo."
+      ],
+      "positive_features": [
+        "Grey-green wedge body, red wheels and cockpit, large central perforated hatch and rectangular front opening retained.",
+        "Upright broad wing, mirrors, sponsor layout and complete nose-left front-left composition agree with old target and actual release photos."
+      ],
+      "regression_check": "No visible new geometry, equipment, side or paint regression against actual full old target and both actual full input photos.",
+      "limits": [
+        "Miniature execution only; exact historic full-size racing livery not claimed. Tiny sponsor typography not certified."
+      ],
+      "public_note_required": true,
+      "reviewed_sha256": "5ff80dbe230b0829d75a5124921d85f34d106f16bbaa3812a25b7cca3c79b3ff",
+      "reviewed_witness_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/5ff80dbe230b0829d75a5124921d85f34d106f16bbaa3812a25b7cca3c79b3ff.png",
+      "actual_master": {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/5ff80dbe230b0829d75a5124921d85f34d106f16bbaa3812a25b7cca3c79b3ff.png",
+        "sha256": "5ff80dbe230b0829d75a5124921d85f34d106f16bbaa3812a25b7cca3c79b3ff",
+        "expected_reviewed_sha256": "5ff80dbe230b0829d75a5124921d85f34d106f16bbaa3812a25b7cca3c79b3ff",
+        "reviewed_file_sha_still_matches": true,
+        "FULL_personally_reviewed": true,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "opaque": true
+      },
+      "actual_FULL_inputs": [
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/archive/masters/soviet-remakes/171ffbcd-a244-4606-a301-fa1b5c8e34f4.png",
+          "sha256": "7e7a62d24acd0af72b2f6d69c33e3728b23b564c92067e1d26ff4cd8d7beef9d",
+          "role": "edit target",
+          "actual_sha256": "7e7a62d24acd0af72b2f6d69c33e3728b23b564c92067e1d26ff4cd8d7beef9d",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/qa-c/references/171ffbcd-a244-4606-a301-fa1b5c8e34f4-01.jpg",
+          "sha256": "ff007176c77df330baf7d8989730f41de24d34ebad0bdb1de47f76a3ca79ff47",
+          "image_url": "https://remakes.car.blog/wp-content/uploads/2022/10/0ac2cc066f6c19087c23ece29430ee12.jpg",
+          "product_url": "https://remakes.car.blog/2022/10/13/6601-ferrari-312p-can-am/",
+          "role": "exact release photograph; livery number evidence",
+          "actual_sha256": "ff007176c77df330baf7d8989730f41de24d34ebad0bdb1de47f76a3ca79ff47",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            700,
+            467
+          ]
+        },
+        {
+          "path": "<repo>/work/fixes248-publication-20261206/qa-c/references/171ffbcd-a244-4606-a301-fa1b5c8e34f4-02.jpg",
+          "sha256": "143464c41cf6deb2fa82b9d2b9609e7e20c0f3535d4873dba01eeb22ca974b9a",
+          "image_url": "https://remakes.car.blog/wp-content/uploads/2022/10/ad13e6f9457ac5f1f00d0c8c759a4dad.jpg",
+          "product_url": "https://remakes.car.blog/2022/10/13/6601-ferrari-312p-can-am/",
+          "role": "exact release photograph; livery number evidence",
+          "actual_sha256": "143464c41cf6deb2fa82b9d2b9609e7e20c0f3535d4873dba01eeb22ca974b9a",
+          "FULL_personally_reviewed": true,
+          "dimensions": [
+            700,
+            467
+          ]
+        }
+      ],
+      "publication_candidate_path": "<repo>/work/fixes248-publication-20261206/corrections/171ffbcd-a244-4606-a301-fa1b5c8e34f4.png",
+      "generating_ledger": "<repo>/work/fixes248-publication-20261206/corrections/ledger-qa-bfixes.json",
+      "selected_attempt": 1,
+      "pose_background_framing": "Nose-left driver-left front3/4, complete natural silhouette and all visible equipment, warm ivory, balanced margins.",
+      "review_scope": "Independent actual FULL output, actual FULL prior target and all listed actual input photographs. No raster edits, generation or publication by this reviewer.",
+      "at_utc": "2026-12-06T20:08:16.545207+00:00",
+      "master_sha256": "5ff80dbe230b0829d75a5124921d85f34d106f16bbaa3812a25b7cca3c79b3ff",
+      "master_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/5ff80dbe230b0829d75a5124921d85f34d106f16bbaa3812a25b7cca3c79b3ff.png"
+    }
+  ],
+  "counts": {
+    "ACCEPT_WITH_LIMITS": 18,
+    "HOLD": 1,
+    "STALE_REVIEW_OUTPUT_CHANGED": 0
+  },
+  "history_file": "<repo>/work/fixes248-publication-20261206/corrections/independent-qa-c.json",
+  "history_sha256": "288228e5fcb64648a8eab10323465cc92056f66b15a1d6ea08fd159e8598e635",
+  "history_versions": 26,
+  "generator_ledger_pins": [
+    {
+      "path": "<repo>/work/fixes248-publication-20261206/corrections/ledger-qa-bfixes.json",
+      "sha256": "f40c08bda7dbbaee43b1227deb679ce0a8e5da3237f5d91d35b06ec2a5a9107b"
+    },
+    {
+      "path": "<repo>/work/fixes248-publication-20261206/corrections/ledger-secondaryfixes.json",
+      "sha256": "3cd2c830500383253c5b5c386ee1a14fb3c3d413772eeca300584846e1461a00"
+    }
+  ],
+  "limits": [
+    "Independent FULL QA of19 current correction/secondary candidates, not an anonymous-publication PASS. Root combines this with original248-item adoption evidence.",
+    "Every acceptance is bound to the exact actual master SHA and raw witness path. Superseded attempts remain history only.",
+    "n5attempt05 has accepted65.17%width framing and sevenLEFTframes, but its tiny designation glyph is ambiguous and260 cannot confidently be established. HOLD; no definite230 claim. Attempt03 remains root-rejected oversized framing;04 regressed to230. None is selected.",
+    "Original externalPRO historical dispatch is not independently certified by this reviewer."
+  ],
+  "production_mutations": 0,
+  "generation_calls": 0
+}

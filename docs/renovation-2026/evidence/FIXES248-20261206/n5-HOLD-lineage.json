@@ -1,0 +1,148 @@
+{
+  "status": "HOLD",
+  "latest_attempt": 5,
+  "latest_subject_finding": "Tiny native-full designation not reliably260;260/230 ambiguous. Do not assert exact230 in05.",
+  "attempt03_width": 0.8958,
+  "attempt04_width": 0.6882,
+  "attempt05_width": 0.6517,
+  "attempt03_sha256": "a0c5c2f101baf9e001f3169e760e95996f215126c930ae166d6cb5aa69ebbf14",
+  "attempt04_sha256": "82ab3a320ef9ef13ed15ccc71550ee654204d061d02fb3b3c7349fd73d5514d2",
+  "attempt05_sha256": "0a7d48849d809c5cd275a4aac06aaf79a2618172901deeb7b136fce9bcab4c3e",
+  "attempt05_actual_visual_inputs": [
+    {
+      "path": "<repo>/work/fixes248-publication-20261206/corrections/43388e4c-56f3-4753-8d7e-08e4745ec00a-from-refs-attempt03.png",
+      "role": "ONLY_VISUAL_INPUT_correct260_finished_artwork_for_whole_raster_plane_contain_padding",
+      "sha256": "a0c5c2f101baf9e001f3169e760e95996f215126c930ae166d6cb5aa69ebbf14",
+      "actual_dimensions": [
+        1536,
+        1024
+      ],
+      "actual_format": "PNG",
+      "FULL_personally_reviewed_before_dispatch": true
+    }
+  ],
+  "physical_photos_dispatched_in05": false,
+  "parent03_actual_photo_inputs": [
+    {
+      "path": "<repo>/work/fixes248-publication-20261206/qa-a/references/005-1-56c950f4a20f.jpg",
+      "role": "actual_exact_front_left_geometry_paint_designation_photo",
+      "sha256": "56c950f4a20f43dc21c744387e67c116c98b287ce758e679c9983c773b64104c",
+      "actual_dimensions": [
+        800,
+        600
+      ],
+      "ContentType": "image/jpeg",
+      "image_url": "https://ritmonexx.ru/images/cache/additional/800x600/ikarus-260-belyy-72442-6.jpg?d6a9e4643cfd4fa9c935f32fa8021805",
+      "product_url": "https://ritmonexx.ru/product/ikarus-260-belyy-72442",
+      "exact_release": "SOVA900117 Ikarus260 white",
+      "FULL_personally_reviewed_before_dispatch": true
+    },
+    {
+      "path": "<repo>/work/fixes248-publication-20261206/corrections/references/n5-exact-photo3.jpg",
+      "role": "actual_exact_rear_left_geometry_six_passenger_windows_photo",
+      "sha256": "38a13aa339789b6e94aa2e5e5044b916af01e1fb371ddfa702bad9adf4bc9d8e",
+      "actual_dimensions": [
+        800,
+        600
+      ],
+      "ContentType": "image/jpeg",
+      "image_url": "https://ritmonexx.ru/images/cache/additional/800x600/ikarus-260-belyy-72442-3.jpg?d6a9e4643cfd4fa9c935f32fa8021805",
+      "product_url": "https://ritmonexx.ru/product/ikarus-260-belyy-72442",
+      "exact_release": "SOVA900117 Ikarus260 white",
+      "FULL_personally_reviewed_before_dispatch": true
+    }
+  ],
+  "independent_current_review": {
+    "n": 5,
+    "item_id": "43388e4c-56f3-4753-8d7e-08e4745ec00a",
+    "name": "Икарус-260, автобус, белый",
+    "status": "HOLD",
+    "subject_status": "HOLD_UNCONFIRMED_DESIGNATION",
+    "framing_status": "ACCEPT_WITH_LIMITS",
+    "resolved": [
+      "Whole vehicle contained to65.17%width, within65–73%width band; generous balanced ivory margins and complete unclipped equipment."
+    ],
+    "positive_features": [
+      "Seven longitudinal LEFT exterior frames remain one driver plus six passenger; white roof/body/bumper/discs, perforated front disc and rear hub, black headlamp fascia/mirrors/wipers/pads, amber indicators and rigid two-axle solid driver flank retained."
+    ],
+    "regression_check": "Actual FULL attempt05 viewed twice, actual correct260 parent03 and both actual exact source photographs viewedFULL. Geometry, paint and framing match; tiny embossed middle designation digit cannot be securely read as6.",
+    "hold_reason": "ExactIKARUS260 hard-read is not established in native full attempt05. C visual reading is unstable between260/230; additional independent A rawFULL reading is rather230 with moderate confidence and does not confirm260. Do not claim definite230 solely from this ambiguity, but do not approve exact260. No selected/publication promotion.",
+    "limits": [
+      "Attempt05 actual visual input wasONLY the correct260 completed parent03 artwork. The two physical photographs were independently re-viewed for lineage and wereNOT dispatched as inputs to05.",
+      "No crop, upscale, OCR, raster editing, browser action, generation or publication performed by this independent reviewer."
+    ],
+    "framing_style_limit": {
+      "advisory_width_ratio": 0.6517,
+      "advisory_height_ratio": 0.4619,
+      "complete_unclipped": true,
+      "root_target65to73percent_met": true
+    },
+    "additional_FULL_lineage_sources": [
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/qa-a/references/005-1-56c950f4a20f.jpg",
+        "sha256": "56c950f4a20f43dc21c744387e67c116c98b287ce758e679c9983c773b64104c",
+        "image_url": "https://ritmonexx.ru/images/cache/additional/800x600/ikarus-260-belyy-72442-6.jpg?d6a9e4643cfd4fa9c935f32fa8021805",
+        "product_url": "https://ritmonexx.ru/product/ikarus-260-belyy-72442",
+        "FULL_personally_reviewed": true,
+        "dispatched_in_attempt05": false,
+        "role": "Actual exact photos supplied to parent03 reconstruction; lineage comparison only for05"
+      },
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/references/n5-exact-photo3.jpg",
+        "sha256": "38a13aa339789b6e94aa2e5e5044b916af01e1fb371ddfa702bad9adf4bc9d8e",
+        "image_url": "https://ritmonexx.ru/images/cache/additional/800x600/ikarus-260-belyy-72442-3.jpg?d6a9e4643cfd4fa9c935f32fa8021805",
+        "product_url": "https://ritmonexx.ru/product/ikarus-260-belyy-72442",
+        "FULL_personally_reviewed": true,
+        "dispatched_in_attempt05": false,
+        "role": "Actual exact photos supplied to parent03 reconstruction; lineage comparison only for05"
+      }
+    ],
+    "peer_independent_raw_FULL": {
+      "agent": "/root/fix248_sova_ultra_qa",
+      "reading": "ratherIKARUS230",
+      "confidence": "moderate;260notconfirmed",
+      "no_crop_upscale_OCR": true
+    },
+    "reviewed_sha256": "0a7d48849d809c5cd275a4aac06aaf79a2618172901deeb7b136fce9bcab4c3e",
+    "reviewed_witness_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/0a7d48849d809c5cd275a4aac06aaf79a2618172901deeb7b136fce9bcab4c3e.png",
+    "actual_master": {
+      "path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/0a7d48849d809c5cd275a4aac06aaf79a2618172901deeb7b136fce9bcab4c3e.png",
+      "sha256": "0a7d48849d809c5cd275a4aac06aaf79a2618172901deeb7b136fce9bcab4c3e",
+      "expected_reviewed_sha256": "0a7d48849d809c5cd275a4aac06aaf79a2618172901deeb7b136fce9bcab4c3e",
+      "reviewed_file_sha_still_matches": true,
+      "FULL_personally_reviewed": true,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "opaque": true
+    },
+    "actual_FULL_inputs": [
+      {
+        "path": "<repo>/work/fixes248-publication-20261206/corrections/43388e4c-56f3-4753-8d7e-08e4745ec00a-from-refs-attempt03.png",
+        "role": "ONLY_VISUAL_INPUT_correct260_finished_artwork_for_whole_raster_plane_contain_padding",
+        "sha256": "a0c5c2f101baf9e001f3169e760e95996f215126c930ae166d6cb5aa69ebbf14",
+        "actual_dimensions": [
+          1536,
+          1024
+        ],
+        "actual_format": "PNG",
+        "FULL_personally_reviewed_before_dispatch": true,
+        "actual_sha256": "a0c5c2f101baf9e001f3169e760e95996f215126c930ae166d6cb5aa69ebbf14",
+        "FULL_personally_reviewed": true,
+        "dimensions": [
+          1536,
+          1024
+        ]
+      }
+    ],
+    "publication_candidate_path": "<repo>/work/fixes248-publication-20261206/corrections/43388e4c-56f3-4753-8d7e-08e4745ec00a-attempt05.png",
+    "generating_ledger": "<repo>/work/fixes248-publication-20261206/corrections/ledger-secondaryfixes.json",
+    "selected_attempt": 5,
+    "pose_background_framing": "Nose-left driver-left front3/4, complete natural silhouette and all visible equipment, warm ivory, balanced margins.",
+    "review_scope": "Independent actual FULL output, actual FULL prior target and all listed actual input photographs. No raster edits, generation or publication by this reviewer.",
+    "at_utc": "2026-12-06T20:08:17.459090+00:00",
+    "master_sha256": "0a7d48849d809c5cd275a4aac06aaf79a2618172901deeb7b136fce9bcab4c3e",
+    "master_path": "<repo>/work/fixes248-publication-20261206/corrections/qa-c-reviewed/0a7d48849d809c5cd275a4aac06aaf79a2618172901deeb7b136fce9bcab4c3e.png"
+  }
+}

@@ -1,0 +1,496 @@
+[
+  {
+    "item_id": "15edf8c2-4798-57f3-8ccd-990601d40437",
+    "n": 239,
+    "photo": 1,
+    "url": "https://model-car.ru/upload/resize_cache/iblock/d7e/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/jukiwsirrrfxfukmaklh6o3vxlk7qcko.jpg",
+    "product_url": "https://model-car.ru/catalog/series/deagostini/avtolegendy_ussr_the_best/_5_gaz_13_chayka/",
+    "declared_sha256": "847a15a0c1d400a84d56fa721503c3b9a9a34d3b9f0a7964d4a7b2eef378ee80",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/239-photo-1.jpg",
+    "sha256": "847a15a0c1d400a84d56fa721503c3b9a9a34d3b9f0a7964d4a7b2eef378ee80",
+    "bytes": 54883,
+    "dimensions": [
+      1020,
+      680
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "15edf8c2-4798-57f3-8ccd-990601d40437",
+    "n": 239,
+    "photo": 2,
+    "url": "https://model-car.ru/upload/resize_cache/iblock/6e3/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/3wudfv6sr6ds0x1nl8568s4j9jgxtlwa.jpg",
+    "product_url": "https://model-car.ru/catalog/series/deagostini/avtolegendy_ussr_the_best/_5_gaz_13_chayka/",
+    "declared_sha256": "07d709c9a045c72778e28daddf5178e5db419d7c52a758f81817ae0c65e88dfe",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/239-photo-2.jpg",
+    "sha256": "07d709c9a045c72778e28daddf5178e5db419d7c52a758f81817ae0c65e88dfe",
+    "bytes": 55742,
+    "dimensions": [
+      1020,
+      680
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "15edf8c2-4798-57f3-8ccd-990601d40437",
+    "n": 239,
+    "photo": 3,
+    "url": "https://model-car.ru/upload/resize_cache/iblock/8bf/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/hs1riapwt640fdryjcpx8pppgdwhxz8o.jpg",
+    "product_url": "https://model-car.ru/catalog/series/deagostini/avtolegendy_ussr_the_best/_5_gaz_13_chayka/",
+    "declared_sha256": "e35c0ac6109b0cb21d440e3ddc411c360d42bb5ac39794b186af56f634fa4de1",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/239-photo-3.jpg",
+    "sha256": "e35c0ac6109b0cb21d440e3ddc411c360d42bb5ac39794b186af56f634fa4de1",
+    "bytes": 54782,
+    "dimensions": [
+      1020,
+      680
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "31c2db81-b778-562e-8c42-10ec33d631de",
+    "n": 240,
+    "photo": 1,
+    "url": "https://car43.su/images/shop_items/2543.jpg",
+    "product_url": "https://car43.su/shop/i2543.Moskvich-407_Avtolegendy_SSSR_luchshee_4.htm",
+    "declared_sha256": "fc7a03aa2d47cd8f0c5c1b506e3b9d0adaa722314f72e5d09336380627deceee",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/240-photo-1.jpg",
+    "sha256": "fc7a03aa2d47cd8f0c5c1b506e3b9d0adaa722314f72e5d09336380627deceee",
+    "bytes": 55937,
+    "dimensions": [
+      800,
+      600
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "31c2db81-b778-562e-8c42-10ec33d631de",
+    "n": 240,
+    "photo": 2,
+    "url": "https://car43.su/images/shop_items/2543-1.jpg",
+    "product_url": "https://car43.su/shop/i2543.Moskvich-407_Avtolegendy_SSSR_luchshee_4.htm",
+    "declared_sha256": "0faa4e0c3d5c9c74a4c583afdf10290ecc612513ef8e695c70849a9b2ea1ed9b",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/240-photo-2.jpg",
+    "sha256": "0faa4e0c3d5c9c74a4c583afdf10290ecc612513ef8e695c70849a9b2ea1ed9b",
+    "bytes": 50335,
+    "dimensions": [
+      800,
+      600
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "31c2db81-b778-562e-8c42-10ec33d631de",
+    "n": 240,
+    "photo": 3,
+    "url": "https://car43.su/images/shop_items/2543-2.jpg",
+    "product_url": "https://car43.su/shop/i2543.Moskvich-407_Avtolegendy_SSSR_luchshee_4.htm",
+    "declared_sha256": "1b746e681df7152bb5962ff7ff57811dbe77fec13791afde22af180e947422a5",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/240-photo-3.jpg",
+    "sha256": "1b746e681df7152bb5962ff7ff57811dbe77fec13791afde22af180e947422a5",
+    "bytes": 66081,
+    "dimensions": [
+      800,
+      600
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "43a44f77-c5bf-5323-80e4-092c5b8f86fb",
+    "n": 241,
+    "photo": 1,
+    "url": "https://car43.su/images/shop_items/2440.jpg",
+    "product_url": "https://car43.su/shop/i2440.GAZ_M-20_Pobeda_Avtolegendy_2.htm",
+    "declared_sha256": "a1014af523cb443c69dd804c538fb15cbf418bec3e415320a6d7bbcf668abd43",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/241-photo-1.jpg",
+    "sha256": "a1014af523cb443c69dd804c538fb15cbf418bec3e415320a6d7bbcf668abd43",
+    "bytes": 46376,
+    "dimensions": [
+      638,
+      437
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "43a44f77-c5bf-5323-80e4-092c5b8f86fb",
+    "n": 241,
+    "photo": 2,
+    "url": "https://car43.su/images/shop_items/2440-1.jpg",
+    "product_url": "https://car43.su/shop/i2440.GAZ_M-20_Pobeda_Avtolegendy_2.htm",
+    "declared_sha256": "e927ef9374a088062c5397b6021b199a3467990866586c9d0292b3a144baa7db",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/241-photo-2.jpg",
+    "sha256": "e927ef9374a088062c5397b6021b199a3467990866586c9d0292b3a144baa7db",
+    "bytes": 60054,
+    "dimensions": [
+      638,
+      441
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "5711bef7-e132-575f-8329-b56a576a9d8b",
+    "n": 242,
+    "photo": 1,
+    "url": "https://ritmonexx.ru/images/cache/main/800x600/avtolegendy-sssr-luchshee-14-izh-27156-zhurnalmodel-36555.jpg?f12b154b79879bb90838b196a0633f99",
+    "product_url": "https://ritmonexx.ru/product/avtolegendy-sssr-luchshee-14-izh-27156-zhurnalmodel-36555",
+    "declared_sha256": "4d96ad87cddaf956696e00399a96654cf96f3caa7dc836914a738e5252044214",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/242-photo-1.jpg",
+    "sha256": "4d96ad87cddaf956696e00399a96654cf96f3caa7dc836914a738e5252044214",
+    "bytes": 37568,
+    "dimensions": [
+      800,
+      600
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "5711bef7-e132-575f-8329-b56a576a9d8b",
+    "n": 242,
+    "photo": 2,
+    "url": "https://ritmonexx.ru/images/cache/additional/800x600/avtolegendy-sssr-luchshee-14-izh-27156-zhurnalmodel-36555-2.jpg?f12b154b79879bb90838b196a0633f99",
+    "product_url": "https://ritmonexx.ru/product/avtolegendy-sssr-luchshee-14-izh-27156-zhurnalmodel-36555",
+    "declared_sha256": "6882db4433ffcba60b8a3e560ebc3e71aaf44d4a3ecd62075def33c8154fce73",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/242-photo-2.jpg",
+    "sha256": "6882db4433ffcba60b8a3e560ebc3e71aaf44d4a3ecd62075def33c8154fce73",
+    "bytes": 36988,
+    "dimensions": [
+      800,
+      600
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "5711bef7-e132-575f-8329-b56a576a9d8b",
+    "n": 242,
+    "photo": 3,
+    "url": "https://ritmonexx.ru/images/cache/additional/800x600/avtolegendy-sssr-luchshee-14-izh-27156-zhurnalmodel-36555-3.jpg?f12b154b79879bb90838b196a0633f99",
+    "product_url": "https://ritmonexx.ru/product/avtolegendy-sssr-luchshee-14-izh-27156-zhurnalmodel-36555",
+    "declared_sha256": "92c805ce10426e7703193f3366b7392ab718db77f6f59f20da28a62acaf03da9",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/242-photo-3.jpg",
+    "sha256": "92c805ce10426e7703193f3366b7392ab718db77f6f59f20da28a62acaf03da9",
+    "bytes": 34979,
+    "dimensions": [
+      800,
+      600
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "ab612ada-8add-5592-b159-e88f3751d11b",
+    "n": 243,
+    "photo": 1,
+    "url": "https://avtomix143.ru/thumb/2/vBBbvDkxGX39YNgFlXT6bg/r/d/%D0%90%D0%9B%D0%9B018._%D0%97%D0%98%D0%A1-101.jpg",
+    "product_url": "https://avtomix143.ru/shop/product/zis-101-sinyy-avtolegendy-sssr-luchshee-18",
+    "declared_sha256": "075e51275ce144276993d70c4c5acc18cceafdbb6b6b53867dfa6b32c0b9d17f",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/243-photo-1.jpg",
+    "sha256": "075e51275ce144276993d70c4c5acc18cceafdbb6b6b53867dfa6b32c0b9d17f",
+    "bytes": 36769,
+    "dimensions": [
+      800,
+      600
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "ab612ada-8add-5592-b159-e88f3751d11b",
+    "n": 243,
+    "photo": 2,
+    "url": "https://avtomix143.ru/thumb/2/qWQW6YfdBsSfUK3Hms5VKA/r/d/%D0%90%D0%9B%D0%9B018._%D0%97%D0%98%D0%A1-101..jpg",
+    "product_url": "https://avtomix143.ru/shop/product/zis-101-sinyy-avtolegendy-sssr-luchshee-18",
+    "declared_sha256": "d0a6795444e657c7eca59601ed5405cf5b05d3d0a50d50c696177d97579ddfa6",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/243-photo-2.jpg",
+    "sha256": "d0a6795444e657c7eca59601ed5405cf5b05d3d0a50d50c696177d97579ddfa6",
+    "bytes": 35945,
+    "dimensions": [
+      800,
+      600
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "b6585115-e956-56b5-a058-2e632c0fba2a",
+    "n": 244,
+    "photo": 1,
+    "url": "https://model-car.ru/upload/resize_cache/iblock/0af/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/y8d17126jbbl8gl03ase1qn7xlvo7uve.jpg",
+    "product_url": "https://model-car.ru/catalog/series/deagostini/avtolegendy_ussr_the_best/13_gas_24_02_volga/",
+    "declared_sha256": "3361a07748ed856b368aa5b5e79a6edd5c635816083b7606b68038f151017ddf",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/244-photo-1.jpg",
+    "sha256": "3361a07748ed856b368aa5b5e79a6edd5c635816083b7606b68038f151017ddf",
+    "bytes": 47670,
+    "dimensions": [
+      1024,
+      683
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "b6585115-e956-56b5-a058-2e632c0fba2a",
+    "n": 244,
+    "photo": 2,
+    "url": "https://model-car.ru/upload/resize_cache/iblock/163/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/p74lnhvihe474s06imr4ke7sjrm77653.jpg",
+    "product_url": "https://model-car.ru/catalog/series/deagostini/avtolegendy_ussr_the_best/13_gas_24_02_volga/",
+    "declared_sha256": "349b6ded1d2bdeae5d28fd2d20801447998da735cdaea4058a2219ce576f559d",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/244-photo-2.jpg",
+    "sha256": "349b6ded1d2bdeae5d28fd2d20801447998da735cdaea4058a2219ce576f559d",
+    "bytes": 44651,
+    "dimensions": [
+      1024,
+      683
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "b6585115-e956-56b5-a058-2e632c0fba2a",
+    "n": 244,
+    "photo": 3,
+    "url": "https://model-car.ru/upload/resize_cache/iblock/d0c/1024_9999_1d98e13e52cf08fb758edfe663bf3a2bf/3nf96qd8lmgwosfbha414l2pbt58gh5w.jpg",
+    "product_url": "https://model-car.ru/catalog/series/deagostini/avtolegendy_ussr_the_best/13_gas_24_02_volga/",
+    "declared_sha256": "453e68b05cd5ac7c42a9d7dbe0eecbdeb4659053f0bb03050b1212cc2c51201b",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/244-photo-3.jpg",
+    "sha256": "453e68b05cd5ac7c42a9d7dbe0eecbdeb4659053f0bb03050b1212cc2c51201b",
+    "bytes": 45327,
+    "dimensions": [
+      1024,
+      683
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "ba15e225-27e4-410d-9afc-b86a5d26cb15",
+    "n": 245,
+    "photo": 1,
+    "url": "https://unomag.ru/image/cache/data/products/wm/969/d31/e8a/969d31e8ac7edb5f5f644e4a06586192-1020x680.jpg",
+    "product_url": "https://unomag.ru/h452c-x2-zis-101a-sport-otkr-verh-chernyy",
+    "declared_sha256": "d1e812e19a6d46ca3ac66564fb1a43a3a1fb0bdc8d76b54a142163b1d344c4f4",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/245-photo-1.jpg",
+    "sha256": "d1e812e19a6d46ca3ac66564fb1a43a3a1fb0bdc8d76b54a142163b1d344c4f4",
+    "bytes": 339075,
+    "dimensions": [
+      1020,
+      680
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "ba15e225-27e4-410d-9afc-b86a5d26cb15",
+    "n": 245,
+    "photo": 2,
+    "url": "https://unomag.ru/image/cache/data/products/wm/629/f58/e56/629f58e5635c4b8f421c05b9c7a4a901-1020x680.jpg",
+    "product_url": "https://unomag.ru/h452c-x2-zis-101a-sport-otkr-verh-chernyy",
+    "declared_sha256": "69351f4ec6d974a8213f0537dab755ca94908b948f0e9b06ee188c06ca91bb0e",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/245-photo-2.jpg",
+    "sha256": "69351f4ec6d974a8213f0537dab755ca94908b948f0e9b06ee188c06ca91bb0e",
+    "bytes": 342697,
+    "dimensions": [
+      1020,
+      680
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "ba15e225-27e4-410d-9afc-b86a5d26cb15",
+    "n": 245,
+    "photo": 3,
+    "url": "https://unomag.ru/image/cache/data/products/wm/c89/e06/917/c89e0691767b47402fd1eeb75cc3574a-1020x680.jpg",
+    "product_url": "https://unomag.ru/h452c-x2-zis-101a-sport-otkr-verh-chernyy",
+    "declared_sha256": "0861e69cbfccf03c6ff7cf655b6f8e5f915945849d8daedc78de7bb3a5a5682a",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/245-photo-3.jpg",
+    "sha256": "0861e69cbfccf03c6ff7cf655b6f8e5f915945849d8daedc78de7bb3a5a5682a",
+    "bytes": 351505,
+    "dimensions": [
+      1020,
+      680
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "bbe70513-f2b8-5e7b-b9b7-c5bd50cf78f6",
+    "n": 246,
+    "photo": 1,
+    "url": "https://car43.su/images/shop_items/3033.jpg",
+    "product_url": "https://car43.su/shop/i3033.24_Volga_Avtolegendy_SSSR_luchshee_16.htm",
+    "declared_sha256": "f0233d1cc3d9ac9030223973188ae79cb9a2088af735ed7798dc81fd9ff8ec53",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/246-photo-1.jpg",
+    "sha256": "f0233d1cc3d9ac9030223973188ae79cb9a2088af735ed7798dc81fd9ff8ec53",
+    "bytes": 54894,
+    "dimensions": [
+      800,
+      376
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "bbe70513-f2b8-5e7b-b9b7-c5bd50cf78f6",
+    "n": 246,
+    "photo": 2,
+    "url": "https://car43.su/images/shop_items/3033-1.jpg",
+    "product_url": "https://car43.su/shop/i3033.24_Volga_Avtolegendy_SSSR_luchshee_16.htm",
+    "declared_sha256": "dd91f3604bbbf96c3337bcef9a1e85c315ff0333f4bab6539e0a7d72c1f04522",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/246-photo-2.jpg",
+    "sha256": "dd91f3604bbbf96c3337bcef9a1e85c315ff0333f4bab6539e0a7d72c1f04522",
+    "bytes": 51722,
+    "dimensions": [
+      800,
+      404
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "490e754c-f35c-57ea-a92d-0665a004c285",
+    "n": 247,
+    "photo": 1,
+    "url": "https://car43.su/images/shop_items/5157.jpg",
+    "product_url": "https://car43.su/shop/i5157.VAZ-1111_Oka_Avtolegendy_SSSR_luchshee_72.htm",
+    "declared_sha256": "ce52377d11ab5b4c87bdd73c5c4471460a2316fad357a3bc00485f0498a492d3",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/247-photo-1.jpg",
+    "sha256": "ce52377d11ab5b4c87bdd73c5c4471460a2316fad357a3bc00485f0498a492d3",
+    "bytes": 153359,
+    "dimensions": [
+      849,
+      528
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "490e754c-f35c-57ea-a92d-0665a004c285",
+    "n": 247,
+    "photo": 2,
+    "url": "https://car43.su/images/shop_items/5157-1.jpg",
+    "product_url": "https://car43.su/shop/i5157.VAZ-1111_Oka_Avtolegendy_SSSR_luchshee_72.htm",
+    "declared_sha256": "867df87cc5e8bb4ca2f964bb64ab2588266d5b9a7dd6e0b55f37a5b4d9b91938",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/247-photo-2.jpg",
+    "sha256": "867df87cc5e8bb4ca2f964bb64ab2588266d5b9a7dd6e0b55f37a5b4d9b91938",
+    "bytes": 158477,
+    "dimensions": [
+      849,
+      547
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "63ce15e5-2cc5-4765-a018-542b5867e9cb",
+    "n": 248,
+    "photo": 1,
+    "url": "https://model-car.ru/upload/resize_cache/iblock/a00/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/yz3mw7v6ni1h1ym3rv0pxh6dxehg93mi.jpg",
+    "product_url": "https://model-car.ru/catalog/vaz/avtolegendy_sssr_no_55_vaz_1111_oka_/",
+    "declared_sha256": "ad14b83179e80d5ad839bf73cf5dba24fea481c040fefe2c249421216584ae2a",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/248-photo-1.jpg",
+    "sha256": "ad14b83179e80d5ad839bf73cf5dba24fea481c040fefe2c249421216584ae2a",
+    "bytes": 63257,
+    "dimensions": [
+      1020,
+      680
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "63ce15e5-2cc5-4765-a018-542b5867e9cb",
+    "n": 248,
+    "photo": 2,
+    "url": "https://model-car.ru/upload/resize_cache/iblock/ad6/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/ius1hk7x89atzuonq2g8mvq1b1x83gb4.jpg",
+    "product_url": "https://model-car.ru/catalog/vaz/avtolegendy_sssr_no_55_vaz_1111_oka_/",
+    "declared_sha256": "c0b4548f67e45288cac134f74c263dfab91171667d3900d11473a13765a12b98",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/248-photo-2.jpg",
+    "sha256": "c0b4548f67e45288cac134f74c263dfab91171667d3900d11473a13765a12b98",
+    "bytes": 63123,
+    "dimensions": [
+      1020,
+      680
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  },
+  {
+    "item_id": "63ce15e5-2cc5-4765-a018-542b5867e9cb",
+    "n": 248,
+    "photo": 3,
+    "url": "https://model-car.ru/upload/resize_cache/iblock/a19/1020_680_11ff741f1e017fa45fab4d99c0a98eb9e/7dpiq50o45sjcwp4auow038qe0v1yzyy.jpg",
+    "product_url": "https://model-car.ru/catalog/vaz/avtolegendy_sssr_no_55_vaz_1111_oka_/",
+    "declared_sha256": "b9724eb155275b6fca59a15646fdabb1b39c6982de905ba52be537cf46e48a54",
+    "status": "DOWNLOADED",
+    "path": "<repo>/work/fixes248-publication-20261206/root-qa/references/248-photo-3.jpg",
+    "sha256": "b9724eb155275b6fca59a15646fdabb1b39c6982de905ba52be537cf46e48a54",
+    "bytes": 64706,
+    "dimensions": [
+      1020,
+      680
+    ],
+    "format": "JPEG",
+    "MIME": "image/jpeg",
+    "declared_SHA_match": true
+  }
+]

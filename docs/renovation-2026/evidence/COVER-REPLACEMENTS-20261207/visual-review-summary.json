@@ -1,0 +1,28 @@
+{
+  "reviewed_masters": 328,
+  "complete_master_contact_pages": 14,
+  "paired_source_contact_pages": 28,
+  "image_box_width_px": 400,
+  "reference_photos_examined": 321,
+  "prior_cover_only": 7,
+  "confirmed_hold_uuids": [
+    "c9514b91-9733-55bd-9ec0-623a139c9081",
+    "9fb88eef-2c81-5779-904d-d009a0349ca8"
+  ],
+  "screen_pass_count": 319,
+  "limited_source_pass_count": 7,
+  "exact_subject_confirmed_count": 0,
+  "conclusion": "326 clear of observed blocking defects in this bounded visual screen, including 7 with only prior-cover comparison. 2 HOLD. This is not a blanket exact-subject certification or publication authorization.",
+  "holds": {
+    "c9514b91-9733-55bd-9ec0-623a139c9081": "Tiny hood lettering УЛЬЯНОВСК becomes black rectangular glyphs. Targeted edit pending.",
+    "9fb88eef-2c81-5779-904d-d009a0349ca8": "Confirmed livery/equipment mismatch versus actual UNS008 miniature: wrong stripe colours, omitted hood stripe, added window/antenna/spotlight, wheel colour."
+  },
+  "important_limitations": [
+    "All master rasters inspected as complete images; most reference checks at 400px image box, with high-risk full-size expansions.",
+    "Seven factory-only records have no real release photograph and remain exact-release unverified.",
+    "The #139 miniature is yellow although manifest says orange; #237 photo is blue although title says red.",
+    "AIST six selected executions cover one execution per shared UUID; other execution bindings must remain separate.",
+    "Hidden passenger doors and other hidden surfaces cannot be certified from driver-side renders.",
+    "Provider source_and_qa dispatch claims have not been independently attested."
+  ]
+}

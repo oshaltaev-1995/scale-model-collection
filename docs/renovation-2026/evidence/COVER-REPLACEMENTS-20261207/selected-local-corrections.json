@@ -1,0 +1,28 @@
+[
+  {
+    "n": 91,
+    "item_id": "c9514b91-9733-55bd-9ec0-623a139c9081",
+    "previous": {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/intake/replacements/masters/c9514b91-9733-55bd-9ec0-623a139c9081.png",
+      "sha256": "305235402a86476b1df75f2bba126d1c7cbb7dc2ccf8e549451c25098187f80c"
+    },
+    "selected": {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/qa/targeted-edits/91/output-native-v2.png",
+      "sha256": "2ce7cd6c8acd9c1a2a610b79c3a0898ec4b2d92571682be2b71bec021e0c2138"
+    },
+    "independent_review": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/qa/targeted-edits/91/recheck-independent-v2.json"
+  },
+  {
+    "n": 92,
+    "item_id": "9fb88eef-2c81-5779-904d-d009a0349ca8",
+    "previous": {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/intake/replacements/masters/9fb88eef-2c81-5779-904d-d009a0349ca8.png",
+      "sha256": "b92b450f018699749ac9dceb2d596b18433dadf680febd2a6b4c839520c43d42"
+    },
+    "selected": {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/qa/targeted-edits/92/output-native-v2.png",
+      "sha256": "c92eebe847ae93fd638ea7e52052c53dc4697b992955ad49bff0c2bd6de8269b"
+    },
+    "independent_review": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/qa/targeted-edits/92/recheck-independent-v2.json"
+  }
+]

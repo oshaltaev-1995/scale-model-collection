@@ -1,0 +1,151 @@
+{
+  "reviewed_at": "2026-12-07T21:01:00.238010+00:00",
+  "reviewer": "independent intake/public-GET verification agent",
+  "full_images_viewed": [
+    "output-native-v2.png",
+    "actual-release-reference.jpg"
+  ],
+  "original_master_full_view_reviewed_in_previous_pass": true,
+  "files": {
+    "target-original.png": {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/qa/targeted-edits/92/target-original.png",
+      "sha256": "b92b450f018699749ac9dceb2d596b18433dadf680febd2a6b4c839520c43d42"
+    },
+    "actual-release-reference.jpg": {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/qa/targeted-edits/92/actual-release-reference.jpg",
+      "sha256": "2aadb1de73eb8301fb5359cdeac2172c65161664df5bbfc47b1f98bb565848c4"
+    },
+    "output-native-v2.png": {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/qa/targeted-edits/92/output-native-v2.png",
+      "sha256": "c92eebe847ae93fd638ea7e52052c53dc4697b992955ad49bff0c2bd6de8269b"
+    },
+    "prompt-followup.txt": {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/qa/targeted-edits/92/prompt-followup.txt",
+      "sha256": "c0771a87534444456404dbe6c1b830c1bb7cb0c99308a9929241c133fcfdd3a2"
+    },
+    "inputs.json": {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/qa/targeted-edits/92/inputs.json",
+      "sha256": "c435c5ae4dede746e54d54b16cf236b78948cf2b81a06467cb4e001fa290aa30"
+    }
+  },
+  "verdict": "pass_for_targeted_subject_corrections_with_recorded_background_limitation",
+  "subject_verdict": "pass",
+  "subject_hold_remaining": false,
+  "publication_performed": false,
+  "blockers": [],
+  "scope": "Visible features and the requested corrections, against the supplied miniature photograph. This does not verify unseen sides or exact paint codes.",
+  "raster_metrics_advisory_only": {
+    "standard_version": "catalogue-illustration-visual-standard-v2",
+    "width": 1536,
+    "height": 1024,
+    "exact_canvas": true,
+    "opaque_canvas": true,
+    "border_mean_delta": 4.88,
+    "border_p95_delta": 6,
+    "corner_patch_spread": 0.45,
+    "background_compliant": true,
+    "subject_bbox": [
+      240,
+      168,
+      1288,
+      856
+    ],
+    "subject_width_ratio": 0.6823,
+    "subject_height_ratio": 0.6719,
+    "margins": [
+      0.1562,
+      0.1641,
+      0.1615,
+      0.1641
+    ],
+    "passenger_car_target": "review",
+    "clipping": "pass",
+    "problems": [
+      "subject framing is outside the ordinary passenger-car calibration band"
+    ]
+  },
+  "native_background": {
+    "full_view_observation": "Warm ivory free canvas appears coherent and visually uniform at full-image review size. No distinct rectangular inset, horizon, scenery or clearly visible directional gradient was identified. Low-level fine tonal/grain variation remains.",
+    "exact_solid_ivory_in_sampled_free_bands": false,
+    "sample_pixels": [
+      {
+        "xy": [
+          40,
+          40
+        ],
+        "rgb": [
+          242,
+          231,
+          212
+        ]
+      },
+      {
+        "xy": [
+          768,
+          40
+        ],
+        "rgb": [
+          242,
+          231,
+          213
+        ]
+      },
+      {
+        "xy": [
+          1495,
+          40
+        ],
+        "rgb": [
+          242,
+          230,
+          211
+        ]
+      },
+      {
+        "xy": [
+          40,
+          984
+        ],
+        "rgb": [
+          242,
+          231,
+          212
+        ]
+      },
+      {
+        "xy": [
+          768,
+          984
+        ],
+        "rgb": [
+          242,
+          231,
+          211
+        ]
+      },
+      {
+        "xy": [
+          1495,
+          984
+        ],
+        "rgb": [
+          242,
+          230,
+          211
+        ]
+      }
+    ],
+    "limitation": "The native bitmap is not an exact constant RGB(243,234,216) field. Record this limitation separately from subject identity. Passing perimeter metrics alone is not the reason for the subject verdict.",
+    "assessment": "No separate clear visual background blocker at full view; exact flat-pixel requirement is not met."
+  },
+  "positive_matches": [
+    "Both reference-visible small black round covered auxiliary lamps are now present as a pair above the front bumper, below the lower grille. This resolves the decisive equipment failure of v1.",
+    "The side and hood black-white diagonal livery with narrow red edging, white door circle with Cyrillic К and black wheel discs match the visible release scheme.",
+    "The canvas side panel is solid; the invented side window and tall antenna remain absent.",
+    "The two silver roof loudspeakers, main headlamps, small clear body lamps, overall UAZ-469 body and full vehicle framing remain."
+  ],
+  "limitations": [
+    "The precise function of the additional round black feature beside the windshield in the miniature view is not resolved by this single photograph; the requested removed side spotlight is not reintroduced.",
+    "No claim of exact physical paint tone from the uncalibrated source photograph."
+  ]
+}

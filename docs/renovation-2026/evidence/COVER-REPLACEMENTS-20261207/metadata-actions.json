@@ -1,0 +1,1270 @@
+[
+  {
+    "kind": "metadata-complete",
+    "item_id": "62bee43d-1615-4ddc-be4b-46d35da6d0fe",
+    "owner5_before": {
+      "item_id": "62bee43d-1615-4ddc-be4b-46d35da6d0fe",
+      "media_id": "17a1430b-2a29-536f-85f4-1f9b0c66548d",
+      "original_sha256": "c6e2e93751f1afa70164c4e8a520d34671d5b22e664b3f1b012e5c7e539c76c3",
+      "selection_fingerprint": "15ea66410cb9dd183913c4e42d1dadd71ff21fde8d5c002115f4c23ec60ef23f",
+      "publication_fingerprint": "64f960d1002cdd8ba9783deade1236b7fa627091bd8962650e5e579abb662f0c"
+    },
+    "owner5_after": {
+      "item_id": "62bee43d-1615-4ddc-be4b-46d35da6d0fe",
+      "media_id": "17a1430b-2a29-536f-85f4-1f9b0c66548d",
+      "original_sha256": "c6e2e93751f1afa70164c4e8a520d34671d5b22e664b3f1b012e5c7e539c76c3",
+      "selection_fingerprint": "15ea66410cb9dd183913c4e42d1dadd71ff21fde8d5c002115f4c23ec60ef23f",
+      "publication_fingerprint": "955a1552a2b70ec9e6cb239b3d48c0b445bef195469c8fc9d668a2bda1df8ae8"
+    },
+    "form_before": {
+      "name": "IST034 — Framo V901 Pick-up - Red and Black - 1957",
+      "display_name_ru": "Framo V901 пикап — красный / чёрный",
+      "display_name_en": "Framo V901 Pick-up — Red and Black",
+      "colour_name": "Red / Black"
+    },
+    "form_after": {
+      "name": "IST034 — Framo V901 Pick-up - Red and Black - 1957",
+      "display_name_ru": "Framo V901 пикап — красный / жёлтый / чёрный",
+      "display_name_en": "Framo V901 Pick-up — Red / Yellow / Black",
+      "colour_name": "Red / Yellow / Black"
+    },
+    "untouched_control_ids": [
+      "workspace-name",
+      "workspace-article",
+      "workspace-issue",
+      "workspace-prototype",
+      "workspace-prototype-years",
+      "workspace-description-en",
+      "workspace-description-ru",
+      "workspace-release-date",
+      "workspace-order",
+      "workspace-aliases"
+    ],
+    "non_target_controls_unchanged": true,
+    "terminal_heading": "Изображение опубликовано",
+    "public_before": {
+      "item_id": "62bee43d-1615-4ddc-be4b-46d35da6d0fe",
+      "checked_at": "2026-12-07T21:43:03.164588+00:00",
+      "ru": {
+        "id": "62bee43d-1615-4ddc-be4b-46d35da6d0fe",
+        "name": "Framo V901 пикап — красный / чёрный",
+        "article_number": "IST034",
+        "issue_number": null,
+        "colour_name": "Red / Black",
+        "prototype_model": "Framo V901 Pick-up",
+        "updated_at": "2026-11-26T20:40:32.080588Z",
+        "primary_image": {
+          "media_id": "17a1430b-2a29-536f-85f4-1f9b0c66548d",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "IST Models Framo V901 пикап — красный / чёрный",
+          "public_attribution": null
+        }
+      },
+      "en": {
+        "id": "62bee43d-1615-4ddc-be4b-46d35da6d0fe",
+        "name": "Framo V901 Pick-up — Red and Black",
+        "article_number": "IST034",
+        "issue_number": null,
+        "colour_name": "Red / Black",
+        "prototype_model": "Framo V901 Pick-up",
+        "updated_at": "2026-11-26T20:40:32.080588Z",
+        "primary_image": {
+          "media_id": "17a1430b-2a29-536f-85f4-1f9b0c66548d",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "IST Models Framo V901 Pick-up — Red and Black",
+          "public_attribution": null
+        }
+      }
+    },
+    "public_after": {
+      "ru": {
+        "id": "62bee43d-1615-4ddc-be4b-46d35da6d0fe",
+        "name": "Framo V901 пикап — красный / жёлтый / чёрный",
+        "colour_name": "Red / Yellow / Black",
+        "article_number": "IST034",
+        "issue_number": null,
+        "prototype_model": "Framo V901 Pick-up",
+        "media_id": "17a1430b-2a29-536f-85f4-1f9b0c66548d"
+      },
+      "en": {
+        "id": "62bee43d-1615-4ddc-be4b-46d35da6d0fe",
+        "name": "Framo V901 Pick-up — Red / Yellow / Black",
+        "colour_name": "Red / Yellow / Black",
+        "article_number": "IST034",
+        "issue_number": null,
+        "prototype_model": "Framo V901 Pick-up",
+        "media_id": "17a1430b-2a29-536f-85f4-1f9b0c66548d"
+      }
+    },
+    "public_diff": [
+      {
+        "item_id": "62bee43d-1615-4ddc-be4b-46d35da6d0fe",
+        "field": "name",
+        "before": "Framo V901 пикап — красный / чёрный",
+        "after": "Framo V901 пикап — красный / жёлтый / чёрный",
+        "locale": "ru"
+      },
+      {
+        "item_id": "62bee43d-1615-4ddc-be4b-46d35da6d0fe",
+        "field": "colour_name",
+        "before": "Red / Black",
+        "after": "Red / Yellow / Black",
+        "locale": "ru"
+      },
+      {
+        "item_id": "62bee43d-1615-4ddc-be4b-46d35da6d0fe",
+        "field": "name",
+        "before": "Framo V901 Pick-up — Red and Black",
+        "after": "Framo V901 Pick-up — Red / Yellow / Black",
+        "locale": "en"
+      },
+      {
+        "item_id": "62bee43d-1615-4ddc-be4b-46d35da6d0fe",
+        "field": "colour_name",
+        "before": "Red / Black",
+        "after": "Red / Yellow / Black",
+        "locale": "en"
+      }
+    ],
+    "verified_at": "2026-12-07T21:49:15.367257+00:00"
+  },
+  {
+    "kind": "metadata-complete",
+    "item_id": "ecd3ab6b-1790-47ff-89be-707658d7bebd",
+    "owner5_before": {
+      "item_id": "ecd3ab6b-1790-47ff-89be-707658d7bebd",
+      "media_id": "d0fe5453-8421-5aa6-a410-c924c9a2201f",
+      "original_sha256": "3409c6fe7afc6784751fb6de6ee6619a58ec0863ce586386c866cf5a6fa9897b",
+      "selection_fingerprint": "7f636005093e44e88eeb734eccbcfbf5d0cc1d7abab02cbf3f1c085397f01366",
+      "publication_fingerprint": "bc0b795479b4a31a947d4156b43535b8dd8f5927332dc2665978b67c805c4d07"
+    },
+    "owner5_after": {
+      "item_id": "ecd3ab6b-1790-47ff-89be-707658d7bebd",
+      "media_id": "d0fe5453-8421-5aa6-a410-c924c9a2201f",
+      "original_sha256": "3409c6fe7afc6784751fb6de6ee6619a58ec0863ce586386c866cf5a6fa9897b",
+      "selection_fingerprint": "7f636005093e44e88eeb734eccbcfbf5d0cc1d7abab02cbf3f1c085397f01366",
+      "publication_fingerprint": "c8273000400e041f80cb6b524b1aee676a3530e256a21396a757752c1fb78009"
+    },
+    "form_before": {
+      "name": "IST062 — Wartburg 353 W Kombi 1985 (New Grill) - Yellow - 1985",
+      "display_name_ru": "Wartburg 353 W универсал 1985 (New Grill) — жёлтый",
+      "display_name_en": "Wartburg 353 W Kombi 1985 (New Grill) — Yellow",
+      "colour_name": "Yellow"
+    },
+    "form_after": {
+      "name": "IST062 — Wartburg 353 W Kombi 1985 (New Grill) - Yellow - 1985",
+      "display_name_ru": "Wartburg 353 W универсал 1985 (New Grill) — салатовый",
+      "display_name_en": "Wartburg 353 W Kombi 1985 (New Grill) — Light Green",
+      "colour_name": "Light Green"
+    },
+    "untouched_control_ids": [
+      "workspace-name",
+      "workspace-article",
+      "workspace-issue",
+      "workspace-prototype",
+      "workspace-prototype-years",
+      "workspace-description-en",
+      "workspace-description-ru",
+      "workspace-release-date",
+      "workspace-order",
+      "workspace-aliases"
+    ],
+    "non_target_controls_unchanged": true,
+    "terminal_heading": "Изображение опубликовано",
+    "public_before": {
+      "item_id": "ecd3ab6b-1790-47ff-89be-707658d7bebd",
+      "checked_at": "2026-12-07T21:43:03.165007+00:00",
+      "ru": {
+        "id": "ecd3ab6b-1790-47ff-89be-707658d7bebd",
+        "name": "Wartburg 353 W универсал 1985 (New Grill) — жёлтый",
+        "article_number": "IST062",
+        "issue_number": null,
+        "colour_name": "Yellow",
+        "prototype_model": "Wartburg 353 W Kombi 1985 (New Grill)",
+        "updated_at": "2026-11-26T20:45:23.086448Z",
+        "primary_image": {
+          "media_id": "d0fe5453-8421-5aa6-a410-c924c9a2201f",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "IST Models Wartburg 353 W универсал 1985 (New Grill) — жёлтый",
+          "public_attribution": null
+        }
+      },
+      "en": {
+        "id": "ecd3ab6b-1790-47ff-89be-707658d7bebd",
+        "name": "Wartburg 353 W Kombi 1985 (New Grill) — Yellow",
+        "article_number": "IST062",
+        "issue_number": null,
+        "colour_name": "Yellow",
+        "prototype_model": "Wartburg 353 W Kombi 1985 (New Grill)",
+        "updated_at": "2026-11-26T20:45:23.086448Z",
+        "primary_image": {
+          "media_id": "d0fe5453-8421-5aa6-a410-c924c9a2201f",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "IST Models Wartburg 353 W Kombi 1985 (New Grill) — Yellow",
+          "public_attribution": null
+        }
+      }
+    },
+    "public_after": {
+      "ru": {
+        "id": "ecd3ab6b-1790-47ff-89be-707658d7bebd",
+        "name": "Wartburg 353 W универсал 1985 (New Grill) — салатовый",
+        "colour_name": "Light Green",
+        "article_number": "IST062",
+        "issue_number": null,
+        "prototype_model": "Wartburg 353 W Kombi 1985 (New Grill)",
+        "media_id": "d0fe5453-8421-5aa6-a410-c924c9a2201f"
+      },
+      "en": {
+        "id": "ecd3ab6b-1790-47ff-89be-707658d7bebd",
+        "name": "Wartburg 353 W Kombi 1985 (New Grill) — Light Green",
+        "colour_name": "Light Green",
+        "article_number": "IST062",
+        "issue_number": null,
+        "prototype_model": "Wartburg 353 W Kombi 1985 (New Grill)",
+        "media_id": "d0fe5453-8421-5aa6-a410-c924c9a2201f"
+      }
+    },
+    "public_diff": [
+      {
+        "item_id": "ecd3ab6b-1790-47ff-89be-707658d7bebd",
+        "field": "name",
+        "before": "Wartburg 353 W универсал 1985 (New Grill) — жёлтый",
+        "after": "Wartburg 353 W универсал 1985 (New Grill) — салатовый",
+        "locale": "ru"
+      },
+      {
+        "item_id": "ecd3ab6b-1790-47ff-89be-707658d7bebd",
+        "field": "colour_name",
+        "before": "Yellow",
+        "after": "Light Green",
+        "locale": "ru"
+      },
+      {
+        "item_id": "ecd3ab6b-1790-47ff-89be-707658d7bebd",
+        "field": "name",
+        "before": "Wartburg 353 W Kombi 1985 (New Grill) — Yellow",
+        "after": "Wartburg 353 W Kombi 1985 (New Grill) — Light Green",
+        "locale": "en"
+      },
+      {
+        "item_id": "ecd3ab6b-1790-47ff-89be-707658d7bebd",
+        "field": "colour_name",
+        "before": "Yellow",
+        "after": "Light Green",
+        "locale": "en"
+      }
+    ],
+    "verified_at": "2026-12-07T21:51:34.642763+00:00"
+  },
+  {
+    "kind": "metadata-complete",
+    "item_id": "d8291904-fe49-4522-bc48-2057e721851d",
+    "owner5_before": {
+      "item_id": "d8291904-fe49-4522-bc48-2057e721851d",
+      "media_id": "31be3022-2637-511e-9665-a40a6418b94e",
+      "original_sha256": "743acc704b2645d13e16ce532aa362eb0d34b0630b6bdc1b71cc862ef0319e11",
+      "selection_fingerprint": "d03477467192c89f0cdeaa347b565ef65b0cb4d7bf2f2d3674486f4e8a88e3a5",
+      "publication_fingerprint": "c82919790138f4130ee02cbb6a0f454c7be5a4af4d4219417b1522a5b791559b"
+    },
+    "owner5_after": {
+      "item_id": "d8291904-fe49-4522-bc48-2057e721851d",
+      "media_id": "31be3022-2637-511e-9665-a40a6418b94e",
+      "original_sha256": "743acc704b2645d13e16ce532aa362eb0d34b0630b6bdc1b71cc862ef0319e11",
+      "selection_fingerprint": "d03477467192c89f0cdeaa347b565ef65b0cb4d7bf2f2d3674486f4e8a88e3a5",
+      "publication_fingerprint": "ee1080fef2c26be4410cac5a2c01346d1f95fc34ce53f535895c98b0ad0f0f1e"
+    },
+    "form_before": {
+      "name": "IST160 — IFA F8 Kombi - Green and Black - 1955",
+      "display_name_ru": "IFA F8 универсал — зелёный / чёрный",
+      "display_name_en": "IFA F8 Kombi — Green and Black",
+      "colour_name": "Green / Black"
+    },
+    "form_after": {
+      "name": "IST160 — IFA F8 Kombi - Green and Black - 1955",
+      "display_name_ru": "IFA F8 универсал — зелёный / чёрный / кремовый / жёлтый",
+      "display_name_en": "IFA F8 Kombi — Green / Black / Cream / Yellow",
+      "colour_name": "Green / Black / Cream / Yellow"
+    },
+    "untouched_control_ids": [
+      "workspace-name",
+      "workspace-article",
+      "workspace-issue",
+      "workspace-prototype",
+      "workspace-prototype-years",
+      "workspace-description-en",
+      "workspace-description-ru",
+      "workspace-release-date",
+      "workspace-order",
+      "workspace-aliases"
+    ],
+    "non_target_controls_unchanged": true,
+    "terminal_heading": "Изображение опубликовано",
+    "public_before": {
+      "item_id": "d8291904-fe49-4522-bc48-2057e721851d",
+      "checked_at": "2026-12-07T21:43:03.165196+00:00",
+      "ru": {
+        "id": "d8291904-fe49-4522-bc48-2057e721851d",
+        "name": "IFA F8 универсал — зелёный / чёрный",
+        "article_number": "IST160",
+        "issue_number": null,
+        "colour_name": "Green / Black",
+        "prototype_model": "IFA F8 Kombi",
+        "updated_at": "2026-11-26T20:56:47.414642Z",
+        "primary_image": {
+          "media_id": "31be3022-2637-511e-9665-a40a6418b94e",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "IST Models IFA F8 универсал — зелёный / чёрный",
+          "public_attribution": null
+        }
+      },
+      "en": {
+        "id": "d8291904-fe49-4522-bc48-2057e721851d",
+        "name": "IFA F8 Kombi — Green and Black",
+        "article_number": "IST160",
+        "issue_number": null,
+        "colour_name": "Green / Black",
+        "prototype_model": "IFA F8 Kombi",
+        "updated_at": "2026-11-26T20:56:47.414642Z",
+        "primary_image": {
+          "media_id": "31be3022-2637-511e-9665-a40a6418b94e",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "IST Models IFA F8 Kombi — Green and Black",
+          "public_attribution": null
+        }
+      }
+    },
+    "public_after": {
+      "ru": {
+        "id": "d8291904-fe49-4522-bc48-2057e721851d",
+        "name": "IFA F8 универсал — зелёный / чёрный / кремовый / жёлтый",
+        "colour_name": "Green / Black / Cream / Yellow",
+        "article_number": "IST160",
+        "issue_number": null,
+        "prototype_model": "IFA F8 Kombi",
+        "media_id": "31be3022-2637-511e-9665-a40a6418b94e"
+      },
+      "en": {
+        "id": "d8291904-fe49-4522-bc48-2057e721851d",
+        "name": "IFA F8 Kombi — Green / Black / Cream / Yellow",
+        "colour_name": "Green / Black / Cream / Yellow",
+        "article_number": "IST160",
+        "issue_number": null,
+        "prototype_model": "IFA F8 Kombi",
+        "media_id": "31be3022-2637-511e-9665-a40a6418b94e"
+      }
+    },
+    "public_diff": [
+      {
+        "item_id": "d8291904-fe49-4522-bc48-2057e721851d",
+        "field": "name",
+        "before": "IFA F8 универсал — зелёный / чёрный",
+        "after": "IFA F8 универсал — зелёный / чёрный / кремовый / жёлтый",
+        "locale": "ru"
+      },
+      {
+        "item_id": "d8291904-fe49-4522-bc48-2057e721851d",
+        "field": "colour_name",
+        "before": "Green / Black",
+        "after": "Green / Black / Cream / Yellow",
+        "locale": "ru"
+      },
+      {
+        "item_id": "d8291904-fe49-4522-bc48-2057e721851d",
+        "field": "name",
+        "before": "IFA F8 Kombi — Green and Black",
+        "after": "IFA F8 Kombi — Green / Black / Cream / Yellow",
+        "locale": "en"
+      },
+      {
+        "item_id": "d8291904-fe49-4522-bc48-2057e721851d",
+        "field": "colour_name",
+        "before": "Green / Black",
+        "after": "Green / Black / Cream / Yellow",
+        "locale": "en"
+      }
+    ],
+    "verified_at": "2026-12-07T21:52:09.365334+00:00"
+  },
+  {
+    "kind": "metadata-complete",
+    "item_id": "a0840286-f768-4096-903d-8a62361107aa",
+    "owner5_before": {
+      "item_id": "a0840286-f768-4096-903d-8a62361107aa",
+      "media_id": "0fa5145d-e823-5806-962d-4ab4a090cd09",
+      "original_sha256": "7586b0c3ba8c508eee0a6f1e84a2b976822a9576ab512427033db86912d666e9",
+      "selection_fingerprint": "2281581c5e9e868bed5a73d917ee8e8012d782afd2ee04c92ea35f144a32c590",
+      "publication_fingerprint": "4c97f12069a268aa528e5b2d84108a926136354c11cd3024ede6d3c9ef40534f"
+    },
+    "owner5_after": {
+      "item_id": "a0840286-f768-4096-903d-8a62361107aa",
+      "media_id": "0fa5145d-e823-5806-962d-4ab4a090cd09",
+      "original_sha256": "7586b0c3ba8c508eee0a6f1e84a2b976822a9576ab512427033db86912d666e9",
+      "selection_fingerprint": "2281581c5e9e868bed5a73d917ee8e8012d782afd2ee04c92ea35f144a32c590",
+      "publication_fingerprint": "e75c65e2a391b25e2c59b7f46b5ebd59218dfde3a3711c413bb3a9f1e7cd6a31"
+    },
+    "form_before": {
+      "name": "MODIMIO — Наши автобусы № 18 — Икарус-250.59",
+      "display_name_ru": "Икарус-250.59",
+      "display_name_en": "Ikarus 250.59",
+      "colour_name": "Оранжевый"
+    },
+    "form_after": {
+      "name": "MODIMIO — Наши автобусы № 18 — Икарус-250.59",
+      "display_name_ru": "Икарус-250.59",
+      "display_name_en": "Ikarus 250.59",
+      "colour_name": "красный / белый"
+    },
+    "untouched_control_ids": [
+      "workspace-name",
+      "workspace-article",
+      "workspace-issue",
+      "workspace-prototype",
+      "workspace-prototype-years",
+      "workspace-description-en",
+      "workspace-description-ru",
+      "workspace-release-date",
+      "workspace-order",
+      "workspace-aliases"
+    ],
+    "non_target_controls_unchanged": true,
+    "terminal_heading": "Изображение опубликовано",
+    "public_before": {
+      "item_id": "a0840286-f768-4096-903d-8a62361107aa",
+      "checked_at": "2026-12-07T21:43:03.165378+00:00",
+      "ru": {
+        "id": "a0840286-f768-4096-903d-8a62361107aa",
+        "name": "Икарус-250.59",
+        "article_number": "NA018",
+        "issue_number": "18",
+        "colour_name": "Оранжевый",
+        "prototype_model": "Ikarus 250.59",
+        "updated_at": "2026-11-27T16:52:10.371770Z",
+        "primary_image": {
+          "media_id": "0fa5145d-e823-5806-962d-4ab4a090cd09",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "MODIMIO Икарус-250.59",
+          "public_attribution": null
+        }
+      },
+      "en": {
+        "id": "a0840286-f768-4096-903d-8a62361107aa",
+        "name": "Ikarus 250.59",
+        "article_number": "NA018",
+        "issue_number": "18",
+        "colour_name": "Оранжевый",
+        "prototype_model": "Ikarus 250.59",
+        "updated_at": "2026-11-27T16:52:10.371770Z",
+        "primary_image": {
+          "media_id": "0fa5145d-e823-5806-962d-4ab4a090cd09",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "MODIMIO Ikarus 250.59",
+          "public_attribution": null
+        }
+      }
+    },
+    "public_after": {
+      "ru": {
+        "id": "a0840286-f768-4096-903d-8a62361107aa",
+        "name": "Икарус-250.59",
+        "colour_name": "красный / белый",
+        "article_number": "NA018",
+        "issue_number": "18",
+        "prototype_model": "Ikarus 250.59",
+        "media_id": "0fa5145d-e823-5806-962d-4ab4a090cd09"
+      },
+      "en": {
+        "id": "a0840286-f768-4096-903d-8a62361107aa",
+        "name": "Ikarus 250.59",
+        "colour_name": "красный / белый",
+        "article_number": "NA018",
+        "issue_number": "18",
+        "prototype_model": "Ikarus 250.59",
+        "media_id": "0fa5145d-e823-5806-962d-4ab4a090cd09"
+      }
+    },
+    "public_diff": [
+      {
+        "item_id": "a0840286-f768-4096-903d-8a62361107aa",
+        "field": "colour_name",
+        "before": "Оранжевый",
+        "after": "красный / белый",
+        "locale": "ru"
+      },
+      {
+        "item_id": "a0840286-f768-4096-903d-8a62361107aa",
+        "field": "colour_name",
+        "before": "Оранжевый",
+        "after": "красный / белый",
+        "locale": "en"
+      }
+    ],
+    "verified_at": "2026-12-07T21:52:41.680844+00:00"
+  },
+  {
+    "kind": "metadata-complete",
+    "item_id": "8c32e44a-75e5-4d4e-852e-d7e968c88059",
+    "owner5_before": {
+      "item_id": "8c32e44a-75e5-4d4e-852e-d7e968c88059",
+      "media_id": "39ed4aae-b694-58ce-9852-36f22a406d9b",
+      "original_sha256": "f0fa80405a302ef716eb6d0e522bdce4d0a6a7dd5af943ee5430cf4ba7616313",
+      "selection_fingerprint": "83cb5c15e831eb45a13725bf9f8f738ceb62f4f06eee2aad6908dd38aa31c470",
+      "publication_fingerprint": "f18ee4baca286f8589791827d67b06feb923ba62e4b0daccd78bac05af7964ef"
+    },
+    "owner5_after": {
+      "item_id": "8c32e44a-75e5-4d4e-852e-d7e968c88059",
+      "media_id": "39ed4aae-b694-58ce-9852-36f22a406d9b",
+      "original_sha256": "f0fa80405a302ef716eb6d0e522bdce4d0a6a7dd5af943ee5430cf4ba7616313",
+      "selection_fingerprint": "83cb5c15e831eb45a13725bf9f8f738ceb62f4f06eee2aad6908dd38aa31c470",
+      "publication_fingerprint": "8ee944a3f295e6c541a38099a8b4d5348cde953b86238493d9f528c4411b9c15"
+    },
+    "form_before": {
+      "name": "Автоистория (АИСТ) — АСМ-3 на ГАЗ-51, ассенизационная машина",
+      "display_name_ru": "АСМ-3 на ГАЗ-51, ассенизационная машина",
+      "display_name_en": "GAZ-51 ASM-3 vacuum tanker",
+      "colour_name": "серый"
+    },
+    "form_after": {
+      "name": "Автоистория (АИСТ) — АСМ-3 на ГАЗ-51, ассенизационная машина",
+      "display_name_ru": "АСМ-3 на ГАЗ-51, ассенизационная машина",
+      "display_name_en": "GAZ-51 ASM-3 vacuum tanker",
+      "colour_name": "зелёный / серый"
+    },
+    "untouched_control_ids": [
+      "workspace-name",
+      "workspace-article",
+      "workspace-issue",
+      "workspace-prototype",
+      "workspace-prototype-years",
+      "workspace-description-en",
+      "workspace-description-ru",
+      "workspace-release-date",
+      "workspace-order",
+      "workspace-aliases"
+    ],
+    "non_target_controls_unchanged": true,
+    "terminal_heading": "Изображение опубликовано",
+    "public_before": {
+      "item_id": "8c32e44a-75e5-4d4e-852e-d7e968c88059",
+      "checked_at": "2026-12-07T21:43:03.165532+00:00",
+      "ru": {
+        "id": "8c32e44a-75e5-4d4e-852e-d7e968c88059",
+        "name": "АСМ-3 на ГАЗ-51, ассенизационная машина",
+        "article_number": null,
+        "issue_number": null,
+        "colour_name": "серый",
+        "prototype_model": "ASM-3 (GAZ-51)",
+        "updated_at": "2026-11-27T15:33:00.433553Z",
+        "primary_image": {
+          "media_id": "39ed4aae-b694-58ce-9852-36f22a406d9b",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "Автоистория (АИСТ) АСМ-3 на ГАЗ-51, ассенизационная машина",
+          "public_attribution": null
+        }
+      },
+      "en": {
+        "id": "8c32e44a-75e5-4d4e-852e-d7e968c88059",
+        "name": "GAZ-51 ASM-3 vacuum tanker",
+        "article_number": null,
+        "issue_number": null,
+        "colour_name": "серый",
+        "prototype_model": "ASM-3 (GAZ-51)",
+        "updated_at": "2026-11-27T15:33:00.433553Z",
+        "primary_image": {
+          "media_id": "39ed4aae-b694-58ce-9852-36f22a406d9b",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "Автоистория (АИСТ) GAZ-51 ASM-3 vacuum tanker",
+          "public_attribution": null
+        }
+      }
+    },
+    "public_after": {
+      "ru": {
+        "id": "8c32e44a-75e5-4d4e-852e-d7e968c88059",
+        "name": "АСМ-3 на ГАЗ-51, ассенизационная машина",
+        "colour_name": "зелёный / серый",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ASM-3 (GAZ-51)",
+        "media_id": "39ed4aae-b694-58ce-9852-36f22a406d9b"
+      },
+      "en": {
+        "id": "8c32e44a-75e5-4d4e-852e-d7e968c88059",
+        "name": "GAZ-51 ASM-3 vacuum tanker",
+        "colour_name": "зелёный / серый",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "ASM-3 (GAZ-51)",
+        "media_id": "39ed4aae-b694-58ce-9852-36f22a406d9b"
+      }
+    },
+    "public_diff": [
+      {
+        "item_id": "8c32e44a-75e5-4d4e-852e-d7e968c88059",
+        "field": "colour_name",
+        "before": "серый",
+        "after": "зелёный / серый",
+        "locale": "ru"
+      },
+      {
+        "item_id": "8c32e44a-75e5-4d4e-852e-d7e968c88059",
+        "field": "colour_name",
+        "before": "серый",
+        "after": "зелёный / серый",
+        "locale": "en"
+      }
+    ],
+    "verified_at": "2026-12-07T21:53:13.923713+00:00"
+  },
+  {
+    "kind": "metadata-complete",
+    "item_id": "74cf982c-3632-48b7-b8fe-295479c64dc6",
+    "owner5_before": {
+      "item_id": "74cf982c-3632-48b7-b8fe-295479c64dc6",
+      "media_id": "a24e2a2f-a741-53b9-a771-e345599402d5",
+      "original_sha256": "c357e500860a5078168078b9373279dcbdce6cbe38b42c8fed006d94bb011150",
+      "selection_fingerprint": "3364f49669b0abb08f373a3ba171602f19d8b7331563c50f871311ca8d4e9509",
+      "publication_fingerprint": "f56dd095d8c7e13878d4621a941504a674c0e3b26e13aefd125e561f15111e3a"
+    },
+    "owner5_after": {
+      "item_id": "74cf982c-3632-48b7-b8fe-295479c64dc6",
+      "media_id": "a24e2a2f-a741-53b9-a771-e345599402d5",
+      "original_sha256": "c357e500860a5078168078b9373279dcbdce6cbe38b42c8fed006d94bb011150",
+      "selection_fingerprint": "3364f49669b0abb08f373a3ba171602f19d8b7331563c50f871311ca8d4e9509",
+      "publication_fingerprint": "c07794fd203ed5d135f01dc1ef2442e4371151f498131b8ac2568f70f905f343"
+    },
+    "form_before": {
+      "name": "Автоистория (АИСТ) — МАЗ-5217, полуприцеп-фургон",
+      "display_name_ru": "МАЗ-5217, полуприцеп-фургон",
+      "display_name_en": "MAZ-5217 box semitrailer",
+      "colour_name": "серый"
+    },
+    "form_after": {
+      "name": "Автоистория (АИСТ) — МАЗ-5217, полуприцеп-фургон",
+      "display_name_ru": "МАЗ-5217, полуприцеп-фургон",
+      "display_name_en": "MAZ-5217 box semitrailer",
+      "colour_name": "серый / зелёный"
+    },
+    "untouched_control_ids": [
+      "workspace-name",
+      "workspace-article",
+      "workspace-issue",
+      "workspace-prototype",
+      "workspace-prototype-years",
+      "workspace-description-en",
+      "workspace-description-ru",
+      "workspace-release-date",
+      "workspace-order",
+      "workspace-aliases"
+    ],
+    "non_target_controls_unchanged": true,
+    "terminal_heading": "Изображение опубликовано",
+    "public_before": {
+      "item_id": "74cf982c-3632-48b7-b8fe-295479c64dc6",
+      "checked_at": "2026-12-07T21:43:03.854538+00:00",
+      "ru": {
+        "id": "74cf982c-3632-48b7-b8fe-295479c64dc6",
+        "name": "МАЗ-5217, полуприцеп-фургон",
+        "article_number": null,
+        "issue_number": null,
+        "colour_name": "серый",
+        "prototype_model": "MAZ-5217",
+        "updated_at": "2026-11-27T15:28:03.201665Z",
+        "primary_image": {
+          "media_id": "a24e2a2f-a741-53b9-a771-e345599402d5",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "Автоистория (АИСТ) МАЗ-5217, полуприцеп-фургон",
+          "public_attribution": null
+        }
+      },
+      "en": {
+        "id": "74cf982c-3632-48b7-b8fe-295479c64dc6",
+        "name": "MAZ-5217 box semitrailer",
+        "article_number": null,
+        "issue_number": null,
+        "colour_name": "серый",
+        "prototype_model": "MAZ-5217",
+        "updated_at": "2026-11-27T15:28:03.201665Z",
+        "primary_image": {
+          "media_id": "a24e2a2f-a741-53b9-a771-e345599402d5",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "base_vehicle",
+          "alt_text": "Автоистория (АИСТ) MAZ-5217 box semitrailer",
+          "public_attribution": null
+        }
+      }
+    },
+    "public_after": {
+      "ru": {
+        "id": "74cf982c-3632-48b7-b8fe-295479c64dc6",
+        "name": "МАЗ-5217, полуприцеп-фургон",
+        "colour_name": "серый / зелёный",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-5217",
+        "media_id": "a24e2a2f-a741-53b9-a771-e345599402d5"
+      },
+      "en": {
+        "id": "74cf982c-3632-48b7-b8fe-295479c64dc6",
+        "name": "MAZ-5217 box semitrailer",
+        "colour_name": "серый / зелёный",
+        "article_number": null,
+        "issue_number": null,
+        "prototype_model": "MAZ-5217",
+        "media_id": "a24e2a2f-a741-53b9-a771-e345599402d5"
+      }
+    },
+    "public_diff": [
+      {
+        "item_id": "74cf982c-3632-48b7-b8fe-295479c64dc6",
+        "field": "colour_name",
+        "before": "серый",
+        "after": "серый / зелёный",
+        "locale": "ru"
+      },
+      {
+        "item_id": "74cf982c-3632-48b7-b8fe-295479c64dc6",
+        "field": "colour_name",
+        "before": "серый",
+        "after": "серый / зелёный",
+        "locale": "en"
+      }
+    ],
+    "verified_at": "2026-12-07T21:53:44.323140+00:00"
+  },
+  {
+    "kind": "metadata-complete",
+    "item_id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+    "owner5_before": {
+      "item_id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+      "media_id": "7493b24b-59a4-53f1-b150-ae5b4c4e1ebc",
+      "original_sha256": "c0ce1c60aaeb63b16513d5137bbd7d9f6a645d81538db7e47da4769ed5ea281d",
+      "selection_fingerprint": "984df7fb2fd04f72a449dc8945a543640bcdb3a1210144ea9c58978a96321ed2",
+      "publication_fingerprint": "b1d1b2f9034b1f07cdf83cfa4dbf9aa18635e1b25f0974db63f4dabb9ccfb084"
+    },
+    "owner5_after": {
+      "item_id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+      "media_id": "7493b24b-59a4-53f1-b150-ae5b4c4e1ebc",
+      "original_sha256": "c0ce1c60aaeb63b16513d5137bbd7d9f6a645d81538db7e47da4769ed5ea281d",
+      "selection_fingerprint": "984df7fb2fd04f72a449dc8945a543640bcdb3a1210144ea9c58978a96321ed2",
+      "publication_fingerprint": "f4420cdc979fa592d8159e210a0ae5b9c22d447ff1eb22dcf6966bdc6d6918bc"
+    },
+    "form_before": {
+      "name": "БелАЗ-7527 (углевоз) - желтый",
+      "display_name_ru": "БелАЗ-7527 (углевоз) - желтый",
+      "display_name_en": "",
+      "colour_name": ""
+    },
+    "form_after": {
+      "name": "БелАЗ-7527 (углевоз) - желтый",
+      "display_name_ru": "БелАЗ-7527 (углевоз) — жёлтый / синий",
+      "display_name_en": "BelAZ-7527 coal dump truck — yellow / blue",
+      "colour_name": "жёлтый / синий"
+    },
+    "untouched_control_ids": [
+      "workspace-name",
+      "workspace-article",
+      "workspace-issue",
+      "workspace-prototype",
+      "workspace-prototype-years",
+      "workspace-description-en",
+      "workspace-description-ru",
+      "workspace-release-date",
+      "workspace-order",
+      "workspace-aliases"
+    ],
+    "non_target_controls_unchanged": true,
+    "terminal_heading": "Изображение опубликовано",
+    "public_before": {
+      "item_id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+      "checked_at": "2026-12-07T21:43:03.856143+00:00",
+      "ru": {
+        "id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+        "name": "БелАЗ-7527 (углевоз) - желтый",
+        "article_number": "H0122",
+        "issue_number": null,
+        "colour_name": null,
+        "prototype_model": null,
+        "updated_at": "2026-10-20T00:38:52.586689Z",
+        "primary_image": {
+          "media_id": "7493b24b-59a4-53f1-b150-ae5b4c4e1ebc",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "exact_modification",
+          "alt_text": "Наш Автопром БелАЗ-7527 (углевоз) - желтый",
+          "public_attribution": null
+        }
+      },
+      "en": {
+        "id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+        "name": "БелАЗ-7527 (углевоз) - желтый",
+        "article_number": "H0122",
+        "issue_number": null,
+        "colour_name": null,
+        "prototype_model": null,
+        "updated_at": "2026-10-20T00:38:52.586689Z",
+        "primary_image": {
+          "media_id": "7493b24b-59a4-53f1-b150-ae5b4c4e1ebc",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "exact_modification",
+          "alt_text": "Наш Автопром БелАЗ-7527 (углевоз) - желтый",
+          "public_attribution": null
+        }
+      }
+    },
+    "public_after": {
+      "ru": {
+        "id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+        "name": "БелАЗ-7527 (углевоз) — жёлтый / синий",
+        "colour_name": "жёлтый / синий",
+        "article_number": "H0122",
+        "issue_number": null,
+        "prototype_model": null,
+        "media_id": "7493b24b-59a4-53f1-b150-ae5b4c4e1ebc"
+      },
+      "en": {
+        "id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+        "name": "BelAZ-7527 coal dump truck — yellow / blue",
+        "colour_name": "жёлтый / синий",
+        "article_number": "H0122",
+        "issue_number": null,
+        "prototype_model": null,
+        "media_id": "7493b24b-59a4-53f1-b150-ae5b4c4e1ebc"
+      }
+    },
+    "public_diff": [
+      {
+        "item_id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+        "field": "name",
+        "before": "БелАЗ-7527 (углевоз) - желтый",
+        "after": "БелАЗ-7527 (углевоз) — жёлтый / синий",
+        "locale": "ru"
+      },
+      {
+        "item_id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+        "field": "colour_name",
+        "before": null,
+        "after": "жёлтый / синий",
+        "locale": "ru"
+      },
+      {
+        "item_id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+        "field": "name",
+        "before": "БелАЗ-7527 (углевоз) - желтый",
+        "after": "BelAZ-7527 coal dump truck — yellow / blue",
+        "locale": "en"
+      },
+      {
+        "item_id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+        "field": "colour_name",
+        "before": null,
+        "after": "жёлтый / синий",
+        "locale": "en"
+      }
+    ],
+    "verified_at": "2026-12-07T21:54:24.309973+00:00"
+  },
+  {
+    "kind": "metadata-complete",
+    "item_id": "aed05307-446c-478d-843c-83cd38a4e3a7",
+    "owner5_before": {
+      "item_id": "aed05307-446c-478d-843c-83cd38a4e3a7",
+      "media_id": "cc17bacf-b9f9-53ff-a5ad-b8c9a08411f0",
+      "original_sha256": "96b971526ae2864a54a91714234bd37e81746f1e5928017ff6d5f40157c1bc91",
+      "selection_fingerprint": "710446ea5f0db9db5c032a2b0182b6628cd2f15758e54c53c422c16df92e6aa9",
+      "publication_fingerprint": "e59a786e38eaf9052eb988715718a45005a3a08521ccca1c5f883df785d68fe1"
+    },
+    "owner5_after": {
+      "item_id": "aed05307-446c-478d-843c-83cd38a4e3a7",
+      "media_id": "cc17bacf-b9f9-53ff-a5ad-b8c9a08411f0",
+      "original_sha256": "96b971526ae2864a54a91714234bd37e81746f1e5928017ff6d5f40157c1bc91",
+      "selection_fingerprint": "710446ea5f0db9db5c032a2b0182b6628cd2f15758e54c53c422c16df92e6aa9",
+      "publication_fingerprint": "77f101497415f9312ca6e083e20c7ac94e62b2275de4fb7536cb020f40589377"
+    },
+    "form_before": {
+      "name": "КрАЗ-255Б1 бортовой тент - оранжевый",
+      "display_name_ru": "КрАЗ-255Б1 бортовой тент - оранжевый",
+      "display_name_en": "",
+      "colour_name": ""
+    },
+    "form_after": {
+      "name": "КрАЗ-255Б1 бортовой тент - оранжевый",
+      "display_name_ru": "КрАЗ-255Б1 бортовой с тентом — песочный / оранжевый",
+      "display_name_en": "KrAZ-255B1 flatbed truck with canvas cover — sand / orange",
+      "colour_name": "песочный / оранжевый / хаки"
+    },
+    "untouched_control_ids": [
+      "workspace-name",
+      "workspace-article",
+      "workspace-issue",
+      "workspace-prototype",
+      "workspace-prototype-years",
+      "workspace-description-en",
+      "workspace-description-ru",
+      "workspace-release-date",
+      "workspace-order",
+      "workspace-aliases"
+    ],
+    "non_target_controls_unchanged": true,
+    "terminal_heading": "Изображение опубликовано",
+    "public_before": {
+      "item_id": "aed05307-446c-478d-843c-83cd38a4e3a7",
+      "checked_at": "2026-12-07T21:43:03.858432+00:00",
+      "ru": {
+        "id": "aed05307-446c-478d-843c-83cd38a4e3a7",
+        "name": "КрАЗ-255Б1 бортовой тент - оранжевый",
+        "article_number": "H2892",
+        "issue_number": null,
+        "colour_name": null,
+        "prototype_model": null,
+        "updated_at": "2026-10-20T00:38:52.589696Z",
+        "primary_image": {
+          "media_id": "cc17bacf-b9f9-53ff-a5ad-b8c9a08411f0",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "exact_modification",
+          "alt_text": "Наш Автопром КрАЗ-255Б1 бортовой тент - оранжевый",
+          "public_attribution": null
+        }
+      },
+      "en": {
+        "id": "aed05307-446c-478d-843c-83cd38a4e3a7",
+        "name": "КрАЗ-255Б1 бортовой тент - оранжевый",
+        "article_number": "H2892",
+        "issue_number": null,
+        "colour_name": null,
+        "prototype_model": null,
+        "updated_at": "2026-10-20T00:38:52.589696Z",
+        "primary_image": {
+          "media_id": "cc17bacf-b9f9-53ff-a5ad-b8c9a08411f0",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "exact_modification",
+          "alt_text": "Наш Автопром КрАЗ-255Б1 бортовой тент - оранжевый",
+          "public_attribution": null
+        }
+      }
+    },
+    "public_after": {
+      "ru": {
+        "id": "aed05307-446c-478d-843c-83cd38a4e3a7",
+        "name": "КрАЗ-255Б1 бортовой с тентом — песочный / оранжевый",
+        "colour_name": "песочный / оранжевый / хаки",
+        "article_number": "H2892",
+        "issue_number": null,
+        "prototype_model": null,
+        "media_id": "cc17bacf-b9f9-53ff-a5ad-b8c9a08411f0"
+      },
+      "en": {
+        "id": "aed05307-446c-478d-843c-83cd38a4e3a7",
+        "name": "KrAZ-255B1 flatbed truck with canvas cover — sand / orange",
+        "colour_name": "песочный / оранжевый / хаки",
+        "article_number": "H2892",
+        "issue_number": null,
+        "prototype_model": null,
+        "media_id": "cc17bacf-b9f9-53ff-a5ad-b8c9a08411f0"
+      }
+    },
+    "public_diff": [
+      {
+        "item_id": "aed05307-446c-478d-843c-83cd38a4e3a7",
+        "field": "name",
+        "before": "КрАЗ-255Б1 бортовой тент - оранжевый",
+        "after": "КрАЗ-255Б1 бортовой с тентом — песочный / оранжевый",
+        "locale": "ru"
+      },
+      {
+        "item_id": "aed05307-446c-478d-843c-83cd38a4e3a7",
+        "field": "colour_name",
+        "before": null,
+        "after": "песочный / оранжевый / хаки",
+        "locale": "ru"
+      },
+      {
+        "item_id": "aed05307-446c-478d-843c-83cd38a4e3a7",
+        "field": "name",
+        "before": "КрАЗ-255Б1 бортовой тент - оранжевый",
+        "after": "KrAZ-255B1 flatbed truck with canvas cover — sand / orange",
+        "locale": "en"
+      },
+      {
+        "item_id": "aed05307-446c-478d-843c-83cd38a4e3a7",
+        "field": "colour_name",
+        "before": null,
+        "after": "песочный / оранжевый / хаки",
+        "locale": "en"
+      }
+    ],
+    "verified_at": "2026-12-07T21:54:57.282515+00:00"
+  },
+  {
+    "kind": "metadata-complete",
+    "item_id": "996af7fc-3664-4c7a-9b74-9da8070479db",
+    "owner5_before": {
+      "item_id": "996af7fc-3664-4c7a-9b74-9da8070479db",
+      "media_id": "23f80342-3e6f-5f5c-b518-933283c8c15a",
+      "original_sha256": "ad81dcd8c16fc3fea48b1431808dd4129eff3c329a6acd4331f279f66e71309d",
+      "selection_fingerprint": "6ace11cc925f724533076870f4249eb198a9fdee4eba54fa868190d2fe0488dc",
+      "publication_fingerprint": "ec874a253970f6f0d76527194a2b6fc80db7f5103e9d176f8f697261e8f5bf3f"
+    },
+    "owner5_after": {
+      "item_id": "996af7fc-3664-4c7a-9b74-9da8070479db",
+      "media_id": "23f80342-3e6f-5f5c-b518-933283c8c15a",
+      "original_sha256": "ad81dcd8c16fc3fea48b1431808dd4129eff3c329a6acd4331f279f66e71309d",
+      "selection_fingerprint": "6ace11cc925f724533076870f4249eb198a9fdee4eba54fa868190d2fe0488dc",
+      "publication_fingerprint": "c10e6136f52e09b612f91bee42e8b2f3ee787604b6a8d8076fb955e72741e89d"
+    },
+    "form_before": {
+      "name": "514 бортовой - жёлтый/синий",
+      "display_name_ru": "МАЗ-514 бортовой - жёлтый/синий",
+      "display_name_en": "",
+      "colour_name": ""
+    },
+    "form_after": {
+      "name": "514 бортовой - жёлтый/синий",
+      "display_name_ru": "МАЗ-514 бортовой — жёлтый / серый",
+      "display_name_en": "MAZ-514 flatbed truck — yellow / grey",
+      "colour_name": "жёлтый / серый"
+    },
+    "untouched_control_ids": [
+      "workspace-name",
+      "workspace-article",
+      "workspace-issue",
+      "workspace-prototype",
+      "workspace-prototype-years",
+      "workspace-description-en",
+      "workspace-description-ru",
+      "workspace-release-date",
+      "workspace-order",
+      "workspace-aliases"
+    ],
+    "non_target_controls_unchanged": true,
+    "terminal_heading": "Изображение опубликовано",
+    "public_before": {
+      "item_id": "996af7fc-3664-4c7a-9b74-9da8070479db",
+      "checked_at": "2026-12-07T21:43:03.859911+00:00",
+      "ru": {
+        "id": "996af7fc-3664-4c7a-9b74-9da8070479db",
+        "name": "МАЗ-514 бортовой - жёлтый/синий",
+        "article_number": "H2990",
+        "issue_number": null,
+        "colour_name": null,
+        "prototype_model": null,
+        "updated_at": "2026-11-17T21:21:25.896792Z",
+        "primary_image": {
+          "media_id": "23f80342-3e6f-5f5c-b518-933283c8c15a",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "exact_modification",
+          "alt_text": "Наш Автопром МАЗ-514 бортовой - жёлтый/синий",
+          "public_attribution": null
+        }
+      },
+      "en": {
+        "id": "996af7fc-3664-4c7a-9b74-9da8070479db",
+        "name": "514 бортовой - жёлтый/синий",
+        "article_number": "H2990",
+        "issue_number": null,
+        "colour_name": null,
+        "prototype_model": null,
+        "updated_at": "2026-11-17T21:21:25.896792Z",
+        "primary_image": {
+          "media_id": "23f80342-3e6f-5f5c-b518-933283c8c15a",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "exact_modification",
+          "alt_text": "Наш Автопром 514 бортовой - жёлтый/синий",
+          "public_attribution": null
+        }
+      }
+    },
+    "public_after": {
+      "ru": {
+        "id": "996af7fc-3664-4c7a-9b74-9da8070479db",
+        "name": "МАЗ-514 бортовой — жёлтый / серый",
+        "colour_name": "жёлтый / серый",
+        "article_number": "H2990",
+        "issue_number": null,
+        "prototype_model": null,
+        "media_id": "23f80342-3e6f-5f5c-b518-933283c8c15a"
+      },
+      "en": {
+        "id": "996af7fc-3664-4c7a-9b74-9da8070479db",
+        "name": "MAZ-514 flatbed truck — yellow / grey",
+        "colour_name": "жёлтый / серый",
+        "article_number": "H2990",
+        "issue_number": null,
+        "prototype_model": null,
+        "media_id": "23f80342-3e6f-5f5c-b518-933283c8c15a"
+      }
+    },
+    "public_diff": [
+      {
+        "item_id": "996af7fc-3664-4c7a-9b74-9da8070479db",
+        "field": "name",
+        "before": "МАЗ-514 бортовой - жёлтый/синий",
+        "after": "МАЗ-514 бортовой — жёлтый / серый",
+        "locale": "ru"
+      },
+      {
+        "item_id": "996af7fc-3664-4c7a-9b74-9da8070479db",
+        "field": "colour_name",
+        "before": null,
+        "after": "жёлтый / серый",
+        "locale": "ru"
+      },
+      {
+        "item_id": "996af7fc-3664-4c7a-9b74-9da8070479db",
+        "field": "name",
+        "before": "514 бортовой - жёлтый/синий",
+        "after": "MAZ-514 flatbed truck — yellow / grey",
+        "locale": "en"
+      },
+      {
+        "item_id": "996af7fc-3664-4c7a-9b74-9da8070479db",
+        "field": "colour_name",
+        "before": null,
+        "after": "жёлтый / серый",
+        "locale": "en"
+      }
+    ],
+    "verified_at": "2026-12-07T21:55:39.774449+00:00"
+  },
+  {
+    "kind": "metadata-complete",
+    "item_id": "5ea56229-a215-4cf5-89b6-83350ce8f8b2",
+    "owner5_before": {
+      "item_id": "5ea56229-a215-4cf5-89b6-83350ce8f8b2",
+      "media_id": "28722e04-73d2-5f2c-b9a4-049b846cf88c",
+      "original_sha256": "167aad4e8b2b04946392ca54dac57006e3dcd8ea2772103c6135ba7c6b34b1c9",
+      "selection_fingerprint": "0f64b96cde58ae3639da70337f2b14412a90b092f7a346c66dba8088dcde7dcd",
+      "publication_fingerprint": "2e74217af5242bfd7677f3a1b7d357859638072c51d02607282d90c5a51403a4"
+    },
+    "owner5_after": {
+      "item_id": "5ea56229-a215-4cf5-89b6-83350ce8f8b2",
+      "media_id": "28722e04-73d2-5f2c-b9a4-049b846cf88c",
+      "original_sha256": "167aad4e8b2b04946392ca54dac57006e3dcd8ea2772103c6135ba7c6b34b1c9",
+      "selection_fingerprint": "0f64b96cde58ae3639da70337f2b14412a90b092f7a346c66dba8088dcde7dcd",
+      "publication_fingerprint": "2a9fea6ef74b362bbf700ebf926f6a41758135ee9be4fe6ffd8165c4257c0528"
+    },
+    "form_before": {
+      "name": "Модель 5428 седельный тягач - белый",
+      "display_name_ru": "МАЗ-5428 седельный тягач - белый",
+      "display_name_en": "",
+      "colour_name": ""
+    },
+    "form_after": {
+      "name": "Модель 5428 седельный тягач - белый",
+      "display_name_ru": "МАЗ-5428 седельный тягач — светло-серый",
+      "display_name_en": "MAZ-5428 tractor unit — light grey",
+      "colour_name": "светло-серый"
+    },
+    "untouched_control_ids": [
+      "workspace-name",
+      "workspace-article",
+      "workspace-issue",
+      "workspace-prototype",
+      "workspace-prototype-years",
+      "workspace-description-en",
+      "workspace-description-ru",
+      "workspace-release-date",
+      "workspace-order",
+      "workspace-aliases"
+    ],
+    "non_target_controls_unchanged": true,
+    "terminal_heading": "Изображение опубликовано",
+    "public_before": {
+      "item_id": "5ea56229-a215-4cf5-89b6-83350ce8f8b2",
+      "checked_at": "2026-12-07T21:43:03.864080+00:00",
+      "ru": {
+        "id": "5ea56229-a215-4cf5-89b6-83350ce8f8b2",
+        "name": "МАЗ-5428 седельный тягач - белый",
+        "article_number": "H7000",
+        "issue_number": null,
+        "colour_name": null,
+        "prototype_model": null,
+        "updated_at": "2026-11-17T21:18:59.187101Z",
+        "primary_image": {
+          "media_id": "28722e04-73d2-5f2c-b9a4-049b846cf88c",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "exact_modification",
+          "alt_text": "Наш Автопром МАЗ-5428 седельный тягач - белый",
+          "public_attribution": null
+        }
+      },
+      "en": {
+        "id": "5ea56229-a215-4cf5-89b6-83350ce8f8b2",
+        "name": "Модель 5428 седельный тягач - белый",
+        "article_number": "H7000",
+        "issue_number": null,
+        "colour_name": null,
+        "prototype_model": null,
+        "updated_at": "2026-11-17T21:18:59.187101Z",
+        "primary_image": {
+          "media_id": "28722e04-73d2-5f2c-b9a4-049b846cf88c",
+          "content_kind": "prototype_illustration",
+          "prototype_granularity": "exact_modification",
+          "alt_text": "Наш Автопром Модель 5428 седельный тягач - белый",
+          "public_attribution": null
+        }
+      }
+    },
+    "public_after": {
+      "ru": {
+        "id": "5ea56229-a215-4cf5-89b6-83350ce8f8b2",
+        "name": "МАЗ-5428 седельный тягач — светло-серый",
+        "colour_name": "светло-серый",
+        "article_number": "H7000",
+        "issue_number": null,
+        "prototype_model": null,
+        "media_id": "28722e04-73d2-5f2c-b9a4-049b846cf88c"
+      },
+      "en": {
+        "id": "5ea56229-a215-4cf5-89b6-83350ce8f8b2",
+        "name": "MAZ-5428 tractor unit — light grey",
+        "colour_name": "светло-серый",
+        "article_number": "H7000",
+        "issue_number": null,
+        "prototype_model": null,
+        "media_id": "28722e04-73d2-5f2c-b9a4-049b846cf88c"
+      }
+    },
+    "public_diff": [
+      {
+        "item_id": "5ea56229-a215-4cf5-89b6-83350ce8f8b2",
+        "field": "name",
+        "before": "МАЗ-5428 седельный тягач - белый",
+        "after": "МАЗ-5428 седельный тягач — светло-серый",
+        "locale": "ru"
+      },
+      {
+        "item_id": "5ea56229-a215-4cf5-89b6-83350ce8f8b2",
+        "field": "colour_name",
+        "before": null,
+        "after": "светло-серый",
+        "locale": "ru"
+      },
+      {
+        "item_id": "5ea56229-a215-4cf5-89b6-83350ce8f8b2",
+        "field": "name",
+        "before": "Модель 5428 седельный тягач - белый",
+        "after": "MAZ-5428 tractor unit — light grey",
+        "locale": "en"
+      },
+      {
+        "item_id": "5ea56229-a215-4cf5-89b6-83350ce8f8b2",
+        "field": "colour_name",
+        "before": null,
+        "after": "светло-серый",
+        "locale": "en"
+      }
+    ],
+    "verified_at": "2026-12-07T21:56:40.009242+00:00"
+  }
+]

@@ -1,0 +1,268 @@
+[
+  {
+    "item_id": "6d1a1da4-e0bd-495b-8dee-87a76573595f",
+    "field": "name",
+    "before": "FSO Polonez — красный",
+    "after": "FSO Polonez — голубой",
+    "locale": "ru"
+  },
+  {
+    "item_id": "6d1a1da4-e0bd-495b-8dee-87a76573595f",
+    "field": "colour_name",
+    "before": "Red",
+    "after": "Light Blue",
+    "locale": "ru"
+  },
+  {
+    "item_id": "6d1a1da4-e0bd-495b-8dee-87a76573595f",
+    "field": "name",
+    "before": "FSO Polonez — Red",
+    "after": "FSO Polonez — Light Blue",
+    "locale": "en"
+  },
+  {
+    "item_id": "6d1a1da4-e0bd-495b-8dee-87a76573595f",
+    "field": "colour_name",
+    "before": "Red",
+    "after": "Light Blue",
+    "locale": "en"
+  },
+  {
+    "item_id": "62bee43d-1615-4ddc-be4b-46d35da6d0fe",
+    "field": "name",
+    "before": "Framo V901 пикап — красный / чёрный",
+    "after": "Framo V901 пикап — красный / жёлтый / чёрный",
+    "locale": "ru"
+  },
+  {
+    "item_id": "62bee43d-1615-4ddc-be4b-46d35da6d0fe",
+    "field": "colour_name",
+    "before": "Red / Black",
+    "after": "Red / Yellow / Black",
+    "locale": "ru"
+  },
+  {
+    "item_id": "62bee43d-1615-4ddc-be4b-46d35da6d0fe",
+    "field": "name",
+    "before": "Framo V901 Pick-up — Red and Black",
+    "after": "Framo V901 Pick-up — Red / Yellow / Black",
+    "locale": "en"
+  },
+  {
+    "item_id": "62bee43d-1615-4ddc-be4b-46d35da6d0fe",
+    "field": "colour_name",
+    "before": "Red / Black",
+    "after": "Red / Yellow / Black",
+    "locale": "en"
+  },
+  {
+    "item_id": "ecd3ab6b-1790-47ff-89be-707658d7bebd",
+    "field": "name",
+    "before": "Wartburg 353 W универсал 1985 (New Grill) — жёлтый",
+    "after": "Wartburg 353 W универсал 1985 (New Grill) — салатовый",
+    "locale": "ru"
+  },
+  {
+    "item_id": "ecd3ab6b-1790-47ff-89be-707658d7bebd",
+    "field": "colour_name",
+    "before": "Yellow",
+    "after": "Light Green",
+    "locale": "ru"
+  },
+  {
+    "item_id": "ecd3ab6b-1790-47ff-89be-707658d7bebd",
+    "field": "name",
+    "before": "Wartburg 353 W Kombi 1985 (New Grill) — Yellow",
+    "after": "Wartburg 353 W Kombi 1985 (New Grill) — Light Green",
+    "locale": "en"
+  },
+  {
+    "item_id": "ecd3ab6b-1790-47ff-89be-707658d7bebd",
+    "field": "colour_name",
+    "before": "Yellow",
+    "after": "Light Green",
+    "locale": "en"
+  },
+  {
+    "item_id": "d8291904-fe49-4522-bc48-2057e721851d",
+    "field": "name",
+    "before": "IFA F8 универсал — зелёный / чёрный",
+    "after": "IFA F8 универсал — зелёный / чёрный / кремовый / жёлтый",
+    "locale": "ru"
+  },
+  {
+    "item_id": "d8291904-fe49-4522-bc48-2057e721851d",
+    "field": "colour_name",
+    "before": "Green / Black",
+    "after": "Green / Black / Cream / Yellow",
+    "locale": "ru"
+  },
+  {
+    "item_id": "d8291904-fe49-4522-bc48-2057e721851d",
+    "field": "name",
+    "before": "IFA F8 Kombi — Green and Black",
+    "after": "IFA F8 Kombi — Green / Black / Cream / Yellow",
+    "locale": "en"
+  },
+  {
+    "item_id": "d8291904-fe49-4522-bc48-2057e721851d",
+    "field": "colour_name",
+    "before": "Green / Black",
+    "after": "Green / Black / Cream / Yellow",
+    "locale": "en"
+  },
+  {
+    "item_id": "a0840286-f768-4096-903d-8a62361107aa",
+    "field": "colour_name",
+    "before": "Оранжевый",
+    "after": "красный / белый",
+    "locale": "ru"
+  },
+  {
+    "item_id": "a0840286-f768-4096-903d-8a62361107aa",
+    "field": "colour_name",
+    "before": "Оранжевый",
+    "after": "красный / белый",
+    "locale": "en"
+  },
+  {
+    "item_id": "8c32e44a-75e5-4d4e-852e-d7e968c88059",
+    "field": "colour_name",
+    "before": "серый",
+    "after": "зелёный / серый",
+    "locale": "ru"
+  },
+  {
+    "item_id": "8c32e44a-75e5-4d4e-852e-d7e968c88059",
+    "field": "colour_name",
+    "before": "серый",
+    "after": "зелёный / серый",
+    "locale": "en"
+  },
+  {
+    "item_id": "74cf982c-3632-48b7-b8fe-295479c64dc6",
+    "field": "colour_name",
+    "before": "серый",
+    "after": "серый / зелёный",
+    "locale": "ru"
+  },
+  {
+    "item_id": "74cf982c-3632-48b7-b8fe-295479c64dc6",
+    "field": "colour_name",
+    "before": "серый",
+    "after": "серый / зелёный",
+    "locale": "en"
+  },
+  {
+    "item_id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+    "field": "name",
+    "before": "БелАЗ-7527 (углевоз) - желтый",
+    "after": "БелАЗ-7527 (углевоз) — жёлтый / синий",
+    "locale": "ru"
+  },
+  {
+    "item_id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+    "field": "colour_name",
+    "before": null,
+    "after": "жёлтый / синий",
+    "locale": "ru"
+  },
+  {
+    "item_id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+    "field": "name",
+    "before": "БелАЗ-7527 (углевоз) - желтый",
+    "after": "BelAZ-7527 coal dump truck — yellow / blue",
+    "locale": "en"
+  },
+  {
+    "item_id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+    "field": "colour_name",
+    "before": null,
+    "after": "жёлтый / синий",
+    "locale": "en"
+  },
+  {
+    "item_id": "aed05307-446c-478d-843c-83cd38a4e3a7",
+    "field": "name",
+    "before": "КрАЗ-255Б1 бортовой тент - оранжевый",
+    "after": "КрАЗ-255Б1 бортовой с тентом — песочный / оранжевый",
+    "locale": "ru"
+  },
+  {
+    "item_id": "aed05307-446c-478d-843c-83cd38a4e3a7",
+    "field": "colour_name",
+    "before": null,
+    "after": "песочный / оранжевый / хаки",
+    "locale": "ru"
+  },
+  {
+    "item_id": "aed05307-446c-478d-843c-83cd38a4e3a7",
+    "field": "name",
+    "before": "КрАЗ-255Б1 бортовой тент - оранжевый",
+    "after": "KrAZ-255B1 flatbed truck with canvas cover — sand / orange",
+    "locale": "en"
+  },
+  {
+    "item_id": "aed05307-446c-478d-843c-83cd38a4e3a7",
+    "field": "colour_name",
+    "before": null,
+    "after": "песочный / оранжевый / хаки",
+    "locale": "en"
+  },
+  {
+    "item_id": "996af7fc-3664-4c7a-9b74-9da8070479db",
+    "field": "name",
+    "before": "МАЗ-514 бортовой - жёлтый/синий",
+    "after": "МАЗ-514 бортовой — жёлтый / серый",
+    "locale": "ru"
+  },
+  {
+    "item_id": "996af7fc-3664-4c7a-9b74-9da8070479db",
+    "field": "colour_name",
+    "before": null,
+    "after": "жёлтый / серый",
+    "locale": "ru"
+  },
+  {
+    "item_id": "996af7fc-3664-4c7a-9b74-9da8070479db",
+    "field": "name",
+    "before": "514 бортовой - жёлтый/синий",
+    "after": "MAZ-514 flatbed truck — yellow / grey",
+    "locale": "en"
+  },
+  {
+    "item_id": "996af7fc-3664-4c7a-9b74-9da8070479db",
+    "field": "colour_name",
+    "before": null,
+    "after": "жёлтый / серый",
+    "locale": "en"
+  },
+  {
+    "item_id": "5ea56229-a215-4cf5-89b6-83350ce8f8b2",
+    "field": "name",
+    "before": "МАЗ-5428 седельный тягач - белый",
+    "after": "МАЗ-5428 седельный тягач — светло-серый",
+    "locale": "ru"
+  },
+  {
+    "item_id": "5ea56229-a215-4cf5-89b6-83350ce8f8b2",
+    "field": "colour_name",
+    "before": null,
+    "after": "светло-серый",
+    "locale": "ru"
+  },
+  {
+    "item_id": "5ea56229-a215-4cf5-89b6-83350ce8f8b2",
+    "field": "name",
+    "before": "Модель 5428 седельный тягач - белый",
+    "after": "MAZ-5428 tractor unit — light grey",
+    "locale": "en"
+  },
+  {
+    "item_id": "5ea56229-a215-4cf5-89b6-83350ce8f8b2",
+    "field": "colour_name",
+    "before": null,
+    "after": "светло-серый",
+    "locale": "en"
+  }
+]

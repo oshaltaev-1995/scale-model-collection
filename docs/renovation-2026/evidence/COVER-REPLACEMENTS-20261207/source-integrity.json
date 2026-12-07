@@ -1,0 +1,49 @@
+{
+  "archives": [
+    {
+      "archive": "OMA_VERSTAS_Catalogue_Audit_2026-12-07.zip",
+      "archive_sha256": "0bd9da745bc0f7222ffb903cb27dbb7a9da721532598fc833f3e771de79ec6de",
+      "archive_bytes": 20786552,
+      "member_count": 3756,
+      "uncompressed_bytes": 32613122,
+      "crc": "all_members_pass",
+      "extraction_root": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/intake/catalogue-audit",
+      "guards": [
+        "traversal",
+        "symlink",
+        "non_regular",
+        "duplicate_and_case_collision",
+        "member_size_100MB",
+        "total_size_1GB",
+        "decompression_ratio_1000"
+      ]
+    },
+    {
+      "archive": "OMA_VERSTAS_Cover_Replacements_V2R4.zip",
+      "archive_sha256": "4edd8b1da6d3862596d9b7e9965458022bc214e7d2ae3d7aabf064a153409369",
+      "archive_bytes": 227263704,
+      "member_count": 333,
+      "uncompressed_bytes": 229062162,
+      "crc": "all_members_pass",
+      "extraction_root": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/intake/replacements",
+      "guards": [
+        "traversal",
+        "symlink",
+        "non_regular",
+        "duplicate_and_case_collision",
+        "member_size_100MB",
+        "total_size_1GB",
+        "decompression_ratio_1000"
+      ]
+    }
+  ],
+  "catalogue_sha256sums": {
+    "entries": 3755,
+    "unique_entries": 3755,
+    "all_match": true,
+    "unlisted_files": [
+      "SHA256SUMS.txt"
+    ],
+    "missing_files": []
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "completed_at": "2026-12-07T21:57:29.250305+00:00",
+  "publication_status": "pass",
+  "expected": 328,
+  "verified": 328,
+  "passed": 328,
+  "flagged": 0,
+  "receipt_errors": [],
+  "new_media_id_count": 328,
+  "actual_webp_bodies": 656,
+  "max_actual_vs_process_image_decoded_mae": 0.0,
+  "max_actual_vs_png_resize_mae": 1.9099305555555555,
+  "global_en_status": "pass",
+  "global_ru_status": "pass",
+  "non_target_count": 3718,
+  "non_target_primary_media_changes": [],
+  "metadata_changed_items_en": 11,
+  "metadata_changed_items_ru": 11,
+  "all_metadata_changes_authorized": true,
+  "signed_url_pattern_hits": [],
+  "proof_boundary": "All 3718 non-target primary media bindings compared. Their image bodies were not downloaded in the baseline. Target derivatives are independently fetched and decoded.",
+  "source_photo_manifest_check": {
+    "manifest_sha256": "b3f8fe0dbc6d0d49037210ba9e6415411ac0bb8ad58767033ba95704111befcc",
+    "status": "pass",
+    "photo_bindings": 321,
+    "unique_photo_bodies": 320,
+    "decoded_formats": {
+      "JPEG": 294,
+      "PNG": 24,
+      "WEBP": 2
+    },
+    "excluded_prior_only_json_records": 7,
+    "native_generation_outputs": 4,
+    "checked_existing_paths": 687,
+    "old_temp_aliases_present": 321,
+    "old_temp_aliases_missing": 0,
+    "errors": [],
+    "claim_scope": "Byte/alias packaging verification only; source pixels are QA references and do not attest legacy external generation calls."
+  }
+}

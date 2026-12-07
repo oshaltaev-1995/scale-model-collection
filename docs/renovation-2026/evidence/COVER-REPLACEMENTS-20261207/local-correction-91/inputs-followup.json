@@ -1,0 +1,23 @@
+{
+  "uuid": "c9514b91-9733-55bd-9ec0-623a139c9081",
+  "builtin_tool": "image_gen.imagegen",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/qa/targeted-edits/91/target-original.png",
+      "role": "edit_target_preserve_composition",
+      "sha256": "305235402a86476b1df75f2bba126d1c7cbb7dc2ccf8e549451c25098187f80c"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/qa/targeted-edits/91/actual-release-reference.jpg",
+      "role": "actual_release_geometry_and_graphics_reference",
+      "origin": "https://avtomix143.ru/thumb/2/3MxI0mk523vN4mQF7GSLXg/r/d/uns005_1.jpg",
+      "sha256": "00a8bf8e23a51cb10fedd328361bfdec7635001709c50468102a0d2becc5239e"
+    }
+  ],
+  "authority": "Parent authorized bounded visible-error corrections; no original input overwritten.",
+  "followup_edit_input": {
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/qa/targeted-edits/91/output-native.png",
+    "role": "candidate_edit_target",
+    "sha256": "ff544d04d332eaf386492a6eb9d30132b29cfbc9d05049e74209370538bd0037"
+  }
+}

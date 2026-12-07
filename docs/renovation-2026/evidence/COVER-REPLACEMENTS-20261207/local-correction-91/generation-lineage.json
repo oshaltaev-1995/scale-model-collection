@@ -1,0 +1,37 @@
+{
+  "uuid": "c9514b91-9733-55bd-9ec0-623a139c9081",
+  "initial_inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/qa/targeted-edits/91/target-original.png",
+      "role": "edit_target_preserve_composition",
+      "sha256": "305235402a86476b1df75f2bba126d1c7cbb7dc2ccf8e549451c25098187f80c"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/qa/targeted-edits/91/actual-release-reference.jpg",
+      "role": "actual_release_geometry_and_graphics_reference",
+      "origin": "https://avtomix143.ru/thumb/2/3MxI0mk523vN4mQF7GSLXg/r/d/uns005_1.jpg",
+      "sha256": "00a8bf8e23a51cb10fedd328361bfdec7635001709c50468102a0d2becc5239e"
+    }
+  ],
+  "attempts": [
+    {
+      "native_path": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/qa/targeted-edits/91/output-native.png",
+      "sha256": "ff544d04d332eaf386492a6eb9d30132b29cfbc9d05049e74209370538bd0037",
+      "prompt_path": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/qa/targeted-edits/91/prompt.txt",
+      "tool": "builtin image_gen.imagegen",
+      "postprocessing": "none; copied native output bytes unchanged"
+    },
+    {
+      "native_path": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/qa/targeted-edits/91/output-native-v2.png",
+      "sha256": "2ce7cd6c8acd9c1a2a610b79c3a0898ec4b2d92571682be2b71bec021e0c2138",
+      "prompt_path": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/qa/targeted-edits/91/prompt-followup.txt",
+      "tool": "builtin image_gen.imagegen",
+      "postprocessing": "none; copied native output bytes unchanged"
+    }
+  ],
+  "latest_candidate": "output-native-v2.png",
+  "independent_review": "recheck-independent-v2.json pending",
+  "old_archive_master_preserved": true,
+  "generation_mode": "actual_reference_conditioned_edit",
+  "dispatch_evidence": "This agent passed both local target and actual release photograph paths in each built-in imagegen call; roles and input SHA recorded. No CLI/API fallback was used."
+}

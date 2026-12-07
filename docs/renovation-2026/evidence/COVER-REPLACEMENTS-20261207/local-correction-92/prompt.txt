@@ -1,0 +1,15 @@
+Use case: precise-object-edit.
+Asset type: OMA VERSTAS catalogue illustration, correction of the exact miniature execution.
+Input Image 1: the edit target, existing 1536 × 1024 catalogue master of UAZ-469 К commandant-service vehicle. Preserve its complete-vehicle position, silhouette, scale, camera and studio style.
+Input Image 2: actual photographed miniature, DeAgostini "УАЗ на службе" issue 8 / UNS008. This is the factual authority for livery, body, lights, canvas, wheels and equipment. Render it as a life-size vehicle with the exact visible release decoration.
+Correct the target's execution to Image 2. Specifically:
+1. Replace the red-and-white side diagonal stripe with alternating BLACK and WHITE diagonal segments bordered by a very thin RED line along both edges, as photographed. Keep the white circle with black Cyrillic "К" on the front door. Continue the same black-white stripe and thin red edging on the hood exactly in the arrangement shown by the actual photograph; do not leave the hood blank.
+2. Wheel steel discs must be BLACK, as photographed, not body-green. Preserve normal black tyres.
+3. The khaki canvas rear roof has SOLID side panels, with NO side window. Remove the invented canvas side window and match the actual canvas shape.
+4. Remove the invented tall radio antenna and the invented round exterior side spotlight. Use the actual reference's simple body-colour round door mirrors, not large black rectangular modern mirrors. Remove the pair of invented amber side/wing indicators; use the reference's period small round lights. Keep only the real paired silver roof loudspeakers and reference-verified equipment. Do not invent extra lamps, accessories, symbols, aerials or badges.
+5. The black-painted grille mesh, front bumper, body-colour olive-green hood and body, khaki canvas and black wheel discs must match Image 2. Do not include the removable display plate marked УАЗ, packaging, retailer marks or background.
+Create a genuine nose-LEFT front-three-quarter view at approximately headlamp height, driver's longitudinal side visible, rear RIGHT. The actual photo already shows the driver's side; preserve that configuration. NEVER mirror or flip any raster. Keep vehicle fully visible, balanced breathing room, natural perspective and full-size body proportions.
+Maintain the target's native opaque PNG exactly 1536 × 1024, 3:2 landscape. Maintain the target's subject size/position (roughly69% canvas width), all mirrors and roof loudspeakers visible, one soft contact shadow only.
+Background must be a perfectly visually uniform flat museum ivory RGB243,234,216 (#F3EAD8) over the whole free canvas, with no gradient, vignette, rectangle, floor, horizon or scenery. Neutral restrained archival studio light, no dramatic reflections or HDR.
+Canonical visual standard: catalogue-illustration-visual-standard-v2, checksum b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda.
+Do not change the vehicle into another UAZ generation. The replacement is this exact UNS008 miniature's livery and equipment.

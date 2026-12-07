@@ -1,0 +1,18 @@
+{
+  "uuid": "9fb88eef-2c81-5779-904d-d009a0349ca8",
+  "builtin_tool": "image_gen.imagegen",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/qa/targeted-edits/92/target-original.png",
+      "role": "edit_target_preserve_composition",
+      "sha256": "b92b450f018699749ac9dceb2d596b18433dadf680febd2a6b4c839520c43d42"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/qa/targeted-edits/92/actual-release-reference.jpg",
+      "role": "actual_release_geometry_and_graphics_reference",
+      "origin": "https://alfamodeli.ru/photo/UNS008.jpg",
+      "sha256": "2aadb1de73eb8301fb5359cdeac2172c65161664df5bbfc47b1f98bb565848c4"
+    }
+  ],
+  "authority": "Parent authorized bounded visible-error corrections; no original input overwritten."
+}

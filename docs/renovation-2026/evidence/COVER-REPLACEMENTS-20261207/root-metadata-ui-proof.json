@@ -1,0 +1,27 @@
+[
+  {
+    "item_id": "6d1a1da4-e0bd-495b-8dee-87a76573595f",
+    "form_before": {
+      "workspace-article": "IST069",
+      "workspace-colour": "Red",
+      "workspace-issue": "",
+      "workspace-name": "IST069 — FSO Polonez - Red - 1978",
+      "workspace-name-en": "FSO Polonez — Red",
+      "workspace-name-ru": "FSO Polonez — красный",
+      "workspace-prototype": "FSO Polonez"
+    },
+    "form_after": {
+      "workspace-article": "IST069",
+      "workspace-colour": "Light Blue",
+      "workspace-issue": "",
+      "workspace-name": "IST069 — FSO Polonez - Red - 1978",
+      "workspace-name-en": "FSO Polonez — Light Blue",
+      "workspace-name-ru": "FSO Polonez — голубой",
+      "workspace-prototype": "FSO Polonez"
+    },
+    "literal_CUA_output": "[\"metadata328\",\"6d1a1da4-e0bd-495b-8dee-87a76573595f\",{\"workspace-article\":\"IST069\",\"workspace-colour\":\"Red\",\"workspace-issue\":\"\",\"workspace-name\":\"IST069 — FSO Polonez - Red - 1978\",\"workspace-name-en\":\"FSO Polonez — Red\",\"workspace-name-ru\":\"FSO Polonez — красный\",\"workspace-prototype\":\"FSO Polonez\"},{\"workspace-article\":\"IST069\",\"workspace-colour\":\"Light Blue\",\"workspace-issue\":\"\",\"workspace-name\":\"IST069 — FSO Polonez - Red - 1978\",\"workspace-name-en\":\"FSO Polonez — Light Blue\",\"workspace-name-ru\":\"FSO Polonez — голубой\",\"workspace-prototype\":\"FSO Polonez\"}]",
+    "call_id": "call_2cb03058ee9141a3a9a7e6cdb9f2e2b6",
+    "source_timestamp": "2026-12-07T21:11:02.821Z",
+    "argument_sha256": "5186be0aa4600ae72b6734b3cc5b625b2baeee90b7c0ae421577e411a5aedbc2"
+  }
+]

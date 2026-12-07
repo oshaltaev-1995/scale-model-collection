@@ -1,0 +1,77 @@
+{
+  "native_output": "/Users/olegshaltaev/Code/scale-model-collection/work/cover-replacements-20261207/qa/targeted-edits/92/output-native-v2.png",
+  "sha256": "c92eebe847ae93fd638ea7e52052c53dc4697b992955ad49bff0c2bd6de8269b",
+  "raster_qa": {
+    "standard_version": "catalogue-illustration-visual-standard-v2",
+    "width": 1536,
+    "height": 1024,
+    "exact_canvas": true,
+    "opaque_canvas": true,
+    "border_mean_delta": 4.88,
+    "border_p95_delta": 6,
+    "corner_patch_spread": 0.45,
+    "background_compliant": true,
+    "subject_bbox": [
+      240,
+      168,
+      1288,
+      856
+    ],
+    "subject_width_ratio": 0.6823,
+    "subject_height_ratio": 0.6719,
+    "margins": [
+      0.1562,
+      0.1641,
+      0.1615,
+      0.1641
+    ],
+    "passenger_car_target": "review",
+    "clipping": "pass",
+    "problems": [
+      "subject framing is outside the ordinary passenger-car calibration band"
+    ]
+  },
+  "edge_rgb_samples": [
+    [
+      239,
+      227,
+      206
+    ],
+    [
+      242,
+      231,
+      212
+    ],
+    [
+      238,
+      226,
+      204
+    ],
+    [
+      241,
+      229,
+      211
+    ],
+    [
+      240,
+      229,
+      209
+    ],
+    [
+      238,
+      225,
+      207
+    ],
+    [
+      242,
+      231,
+      211
+    ],
+    [
+      237,
+      225,
+      202
+    ]
+  ],
+  "normalization_performed": false
+}

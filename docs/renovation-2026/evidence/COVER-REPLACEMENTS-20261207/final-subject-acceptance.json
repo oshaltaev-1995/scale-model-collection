@@ -1,0 +1,2314 @@
+{
+  "status": "ACCEPTED_VISIBLE_FEATURES_WITH_RECORDED_LIMITS",
+  "selected_masters": 328,
+  "actual_subject_photo_comparisons": 321,
+  "style_only_prior_cover_cases": 7,
+  "external_generation_independently_attested": false,
+  "original_prepublication_holds": [
+    91,
+    92
+  ],
+  "resolved_by_selected_independent_v2_reviews": [
+    91,
+    92
+  ],
+  "exact_subject_verified_count": 0,
+  "items": [
+    {
+      "n": 1,
+      "item_id": "bf8f9646-c92f-431d-954a-7573adfd78d9",
+      "selected_sha256": "c93e422b0c99cb4b8a149f02083745ef95f519de22644c34ca8122279f4f168f",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 2,
+      "item_id": "029cf697-5e94-4017-ae11-f3d77ad5ec28",
+      "selected_sha256": "d09b603b07ea62c466151325061b7bb109ae61308da1b5d186e0a8862b6220de",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 3,
+      "item_id": "9db2c4ae-da50-40f5-be8e-eeb7775c9cc8",
+      "selected_sha256": "6e974e8e08a63f3e91314aced426cac150771a0a9560ce4964d421a08a4c146b",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 4,
+      "item_id": "7fbabaac-d21b-4b5c-b115-1152866fb471",
+      "selected_sha256": "6236cc75d533933299abd18f3a49b34823652f4398cf2bdb3bea263f59ec2f9f",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 5,
+      "item_id": "3b10e4ba-b527-4e7c-bcc7-eda863a04802",
+      "selected_sha256": "1cd7dd7b1039d4746137af1a33bd725e3cf484561be663e73ffb4f755430c0c6",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 6,
+      "item_id": "c59b7b3c-39dc-4e1f-bc76-d44678b3ab34",
+      "selected_sha256": "9f203da1ff5201db626c1ad8a1c94288566f7d40680db5868f924130834a03c9",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 7,
+      "item_id": "6d648bf1-b578-4b69-a810-8fdd1341bbe0",
+      "selected_sha256": "9c2051e17769799ea1ef50dadb368a49a4b71e716ae56c9f48ad394ae0bee34f",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 8,
+      "item_id": "1fc60d78-f2c0-4616-99de-da9a467ae632",
+      "selected_sha256": "75d15b8e5a63ffdcc6d948476eda696f6dcfff3df5ef5376192db782d483fd4d",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 9,
+      "item_id": "e23a2877-31e9-4d02-b1b5-e7b4fe6213a1",
+      "selected_sha256": "cee9a7955930bc78155f77f675eedb25e203ab4528923fcb20f5a8a9dea0860f",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 10,
+      "item_id": "3491eafe-fb84-4688-b534-e9af8e830ec1",
+      "selected_sha256": "fd9624bed0adf0aa66da86af031e4a56b55c99af8fb3a72df88419efab7260de",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 11,
+      "item_id": "e0bfb562-edfc-41f0-a1f3-6380f5c9e9b2",
+      "selected_sha256": "40fbe01a25988acbcd9e973d408961cba5c40fd5400c79cab81ccf0938c69165",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 12,
+      "item_id": "2eb63360-d260-444a-9f78-1fefbda4a50b",
+      "selected_sha256": "46f2771013e4c35b98bdbcc1fee6f25d272ea8ec10743c736fbde94615687302",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 13,
+      "item_id": "17ddb937-d5ba-40d9-ba03-3ba323177f2e",
+      "selected_sha256": "b82243e523092acf5d8620b3f42fff0e400ac4dc7a64b5b23eef4733bf3f90b0",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 14,
+      "item_id": "d9e38300-961a-4908-ac18-e4adf564a851",
+      "selected_sha256": "601f257383cae4bc8923d1f962879607a675d725e4fb9f6cca7e5fb198a46b57",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 15,
+      "item_id": "ffb55a58-e17b-48e4-a21b-2652929e5f34",
+      "selected_sha256": "70bb1cf05aefc838193823b62aded87048f2b8a0f50fc09b60ccd9fbb413a59c",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 16,
+      "item_id": "dddfd076-7a62-48a2-af75-8871d71a095a",
+      "selected_sha256": "8666b0f5d50e9c029e250f91407929cbb053a07d33914f338d5dcdce89ac5869",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 17,
+      "item_id": "f5b42aec-d994-45a3-a99b-34d4d8e4cfc6",
+      "selected_sha256": "a806627b2f2eb288d114c2f7d6386865de5aad8189218913df5a9ebcdbaf67ed",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 18,
+      "item_id": "8042167f-b618-41ee-b23c-f1c4b481c92f",
+      "selected_sha256": "224938233a21401a2dcb066dc6ed1d58b03c5c4c66ad935d4a7a5c17a6191b8f",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 19,
+      "item_id": "60b593a1-db90-408a-bb33-fee3ca88b745",
+      "selected_sha256": "144300f435574990e997122b180aeeaddb538c6c9266b4f9d61272315032ba82",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 20,
+      "item_id": "7e55b64f-eb23-4d6a-a1d7-c1c947db2c0a",
+      "selected_sha256": "ed4a396198a02f2870f978b17df8e1d5ab7df51bc3f1c58f1af2d6c03b297395",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 21,
+      "item_id": "e8d90650-2269-4837-8691-0411c63d3974",
+      "selected_sha256": "2eebb15bf70d74a17b548bbb11209791172c7bdd0607c10454341605e965e30b",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 22,
+      "item_id": "2c939bde-245a-4ad7-9813-759f5b12e6d4",
+      "selected_sha256": "51f7033f4299b79bc3031d0888344f2cd9e1a0a2d33831dafbb358ac1dc3e56b",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 23,
+      "item_id": "b4d40f63-36ab-4193-901b-b4927cae3d2d",
+      "selected_sha256": "b723b8d8e3341207f4fb5cc8a7915ed27414b49c68b88f4ac35cd9bf339bd25c",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 24,
+      "item_id": "a9cb983d-a510-4d1b-8707-a0dd68942636",
+      "selected_sha256": "39241950812e941f8ba5016d3e478865b22351b071da65d634eaa976f79bf7e1",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 25,
+      "item_id": "45da4355-98a6-4f1c-ace8-376c6a03ccc1",
+      "selected_sha256": "37eb8107ad7b93bba6528ddd55b9bda5b07a4e45d92aebaa6c49d9df27e90578",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 26,
+      "item_id": "708a95a3-a615-4468-afd1-21e560daa136",
+      "selected_sha256": "c47d3e78762ab80aa1d8315812c72fa9aea535dddfb9766df0c6ec855a3b92ba",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 27,
+      "item_id": "6c800477-51bb-4e7e-a83c-b8c23b7a45b9",
+      "selected_sha256": "d660a6ae668232e976ad6e5f149c94c8ca4fde7957940ecbfc8fb5a35b369af0",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 28,
+      "item_id": "a2e96ffa-7ea8-4108-bd9b-be377fd1607f",
+      "selected_sha256": "2832d82efd7bc302fa88f1a6e2cc2cae027ffc14828cd85d7b26a5616d85b0a0",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 29,
+      "item_id": "503481e8-0166-4d7d-9c57-40eecdfd846f",
+      "selected_sha256": "9fa62edcf77e864e17544021d0cc419b115a41a8763cefc8d9b47835864f9387",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 30,
+      "item_id": "99a2e272-bf74-48e2-bf42-eb30ca99be78",
+      "selected_sha256": "6c9f600a9b42691be1b28ebb013280076a2a909da065c9b0f5fc9beca22a2163",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 31,
+      "item_id": "71085090-52a8-4a57-96f7-64392cf3e18c",
+      "selected_sha256": "41f900d7717b3f23ac54fa7722220fb8c1de47beed267ef43d65b8cb9eb8d280",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 32,
+      "item_id": "79958c5b-74b7-401b-a5d9-b2836027d62c",
+      "selected_sha256": "5ad0472736eb701b156dd5e9fe236fa27663411234a5fa6ba5d865a431e1bd4b",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 33,
+      "item_id": "317f8010-15dd-4504-a44a-824b6a8e58bd",
+      "selected_sha256": "3ed8c6cfce13e3d712776b76813feeab49fca38acb7d75c6edba82c74fb7ef08",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 34,
+      "item_id": "e219cf65-2f55-461b-b77c-05b2d914f063",
+      "selected_sha256": "d19520ad4d61c1c0f82a0e22d0dc2cafc43b8615c627e29707a3a1b62bf49cd6",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 35,
+      "item_id": "69ff5750-8cd3-485f-b3cc-773cb0962c32",
+      "selected_sha256": "ef48ebd734ba41ca3e755f1ca8c57559e63b77d610a7d2edae553fcebb169aac",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 36,
+      "item_id": "e1872699-3ca0-5536-98d5-c2d7d52c165c",
+      "selected_sha256": "88bebcb757916b5e9db9e0fd952c7bcfcd89b65c4443d77a22891a9d7bfd0ab3",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 37,
+      "item_id": "0df3f4a4-2bda-542c-a0df-0706130c257a",
+      "selected_sha256": "b38ad3b18ad301db8ce87ee42cd83cd1fce445dc62629e1cd1543e429e3d04d7",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 38,
+      "item_id": "a6dfaefc-52e9-5017-904f-971d3740db64",
+      "selected_sha256": "2bd6624343e17553d8940b9e345060dda695ff105618cce9c4e7d7be5b49c305",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 39,
+      "item_id": "5356fb61-1623-57c6-9c32-f7c0c73de2ce",
+      "selected_sha256": "bc87ca7b86e97594a779809a8c868d16a11258654f2a59b738bea2df212f5086",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 40,
+      "item_id": "1b0156d4-fca7-57e8-8e98-09ca144f2e09",
+      "selected_sha256": "64b9dea16f978ac42740a34972236d48eb33d0dd03aa027edfd5de47174e33fb",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 41,
+      "item_id": "d5898f4b-e98b-57cb-b04c-3eb95dc97920",
+      "selected_sha256": "7d6bbfc2a581ae7bab65f19d90648472c1961744a128e97880d541e39d95541b",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 42,
+      "item_id": "544597c6-b48d-5257-b2a4-cde20ae2021e",
+      "selected_sha256": "c320267946c1c520c7a853827744ddf48096ff1773a1b918811764ff05452f7a",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 43,
+      "item_id": "ba5f5fa7-5f7d-57d2-9d0f-c4f7370e5a3e",
+      "selected_sha256": "b2e24a464e5d9a23a2e9b52097a37186b6192423ad0b061f4172f4c53aba4851",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 44,
+      "item_id": "42a224b2-805e-5c7c-acae-28800edc97a6",
+      "selected_sha256": "0d5a2611c0b2053674a6fbb601ab329206b8da67cc3b7190fc2ac9faf1aa9c26",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 45,
+      "item_id": "45911157-c539-5534-9335-b386e23026a6",
+      "selected_sha256": "9a5e0ae42e4201632c9c8058e34a30eb63429ac44483b96064cd9ac2732c0eeb",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 46,
+      "item_id": "0c89a75f-37fc-530f-980c-7c1c2ef5e9f9",
+      "selected_sha256": "af824409f7c03fad5c941566861817526d2a28bf7fd9233203441eed9df5b61a",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 47,
+      "item_id": "a9c0fa54-7c00-5790-894e-70b5a2cb9a47",
+      "selected_sha256": "3c5a6f6b738a4a701182d21201b5693aa82a79241493d18b13ca1ab2a758166b",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 48,
+      "item_id": "553ff1c2-e280-5f9a-bcb7-ff39b61c5713",
+      "selected_sha256": "41161629092569e0704a60a8d244321447f61d54ed5fa3f2bfa5a5174338e73f",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 49,
+      "item_id": "47afa961-ed56-539c-bf8f-f762bcddf104",
+      "selected_sha256": "d5fa1b1aa8ec05bbfeded672bdf5edc85851389f08b524872fb3ce0c5c884f03",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 50,
+      "item_id": "dd189d6a-f10e-5349-b41d-0628e58ccad5",
+      "selected_sha256": "ccde50f512c7da3b96e96fff4dfe65380983b9ec259fe88b0b931d01bc2438b9",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 51,
+      "item_id": "436727d0-e518-5869-90fb-0422f4d999ea",
+      "selected_sha256": "9648270083d739bd6d32ca95086b1ee7893a3dbf28508aa21c8546741e300b0a",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 52,
+      "item_id": "4efed14f-74af-5b56-afef-0d5aebd4bb42",
+      "selected_sha256": "ed6ffc53c967fe303abdf36b6605f6e7114480ab8e1c6a8082eb2b494d9faf7f",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 53,
+      "item_id": "84ffa6bb-de60-546f-ba32-5c7fdb20c1cc",
+      "selected_sha256": "f47a2f2f4db96bf717b7f97f18262202ccfd9e86f723a015d714a1ef632353f7",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 54,
+      "item_id": "69e3502e-4791-5c55-bfb3-a38b2f828141",
+      "selected_sha256": "f4167333fcc3b7f596d0555ce6262f62dcfe287d01d7b43c33ed43f3d634baf8",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 55,
+      "item_id": "ba58612b-d933-57e2-b99f-4401107a9735",
+      "selected_sha256": "fda7aa498ad5bb021dd4297b0d3307ecca6348ac5046dafa0fec65bacfbcf8be",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 56,
+      "item_id": "316549c6-296b-560a-8613-aa5716a8410d",
+      "selected_sha256": "f75c5c44d8447f79bb0aa93771f63cfee56e45126ef56bceeefc100ca02d7f34",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 57,
+      "item_id": "8f600563-af03-5915-9f30-6c1df847a1bd",
+      "selected_sha256": "9f0ed804acec427a530fe9ebe5a68423571f72c3aa2ce1336f2725ce1ad76c00",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 58,
+      "item_id": "86d34f3e-b30d-5141-b3a9-3c78cb495748",
+      "selected_sha256": "961d67452e65f5ced9860d434190c636e414b640af34602a125614f4f39aebdf",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 59,
+      "item_id": "9cc102a9-2124-5c9e-b1ea-46e20cbf81b9",
+      "selected_sha256": "43c7d5d75f0e949c274c1ae007fa576b3e12f8d1b965347c9290d4a10d8361fa",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 60,
+      "item_id": "08f4053e-7397-5233-a817-3388639a99ab",
+      "selected_sha256": "45ac60c8e831dfa674630f41a33fb8c3a842cecf8490183890d3ad17db823fdc",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 61,
+      "item_id": "604e13c4-8e14-5f19-8619-165dbae135ad",
+      "selected_sha256": "e57854e4ce54d11e86be216c1ae5ebc320c3d0ab754d86801266421a169cf557",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 62,
+      "item_id": "7ec5064c-a991-561e-a9a4-e1bcac01965a",
+      "selected_sha256": "e25fdfd14dd282bb2051dceff7ed83da014b2357b391db1016f2f46ddd5c3a5d",
+      "status": "PASS_STYLE_ONLY_RELEASE_COLOUR_UNVERIFIED",
+      "source_photo_available": false
+    },
+    {
+      "n": 63,
+      "item_id": "e250cc42-3bdd-5ac2-8c8a-2999dd93a38e",
+      "selected_sha256": "2d4c5f19e9197971edd2a75d67dbe04a224428391fa60d913005570a3b938c7d",
+      "status": "PASS_STYLE_ONLY_RELEASE_COLOUR_UNVERIFIED",
+      "source_photo_available": false
+    },
+    {
+      "n": 64,
+      "item_id": "d057bcca-bd57-5183-8831-952998d4a234",
+      "selected_sha256": "ad56b48636ccaece58e7cf6514cd7434c7df37a9bb16ecbf8427bb668b66f1a8",
+      "status": "PASS_STYLE_ONLY_RELEASE_COLOUR_UNVERIFIED",
+      "source_photo_available": false
+    },
+    {
+      "n": 65,
+      "item_id": "ba4de938-c821-53fd-909a-29d2bcb796d1",
+      "selected_sha256": "4cf0a485cef3c8df89df3e7fddaf078aa1a3258477243801e233994254d1d311",
+      "status": "PASS_STYLE_ONLY_RELEASE_COLOUR_UNVERIFIED",
+      "source_photo_available": false
+    },
+    {
+      "n": 66,
+      "item_id": "8d56211b-7d92-507f-bafb-6e30e039ee19",
+      "selected_sha256": "5454956be4f0b6a27ea94386fca0ca178a7bb10779180507a26230c69325d3c2",
+      "status": "PASS_STYLE_ONLY_RELEASE_COLOUR_UNVERIFIED",
+      "source_photo_available": false
+    },
+    {
+      "n": 67,
+      "item_id": "94fec063-c8e9-5bd1-b05b-257f46e8f63c",
+      "selected_sha256": "37dd53962f5ad0aeca95d6eba3e7e0c751f8586f7365bb16f12795d67935df04",
+      "status": "PASS_STYLE_ONLY_RELEASE_COLOUR_UNVERIFIED",
+      "source_photo_available": false
+    },
+    {
+      "n": 68,
+      "item_id": "f7ada182-f12d-5bf2-975f-a37bff0b466e",
+      "selected_sha256": "c71791048299c3f15cf05a16c26922901932da45c38b55af89838e4b12dba2e4",
+      "status": "PASS_STYLE_ONLY_RELEASE_COLOUR_UNVERIFIED",
+      "source_photo_available": false
+    },
+    {
+      "n": 69,
+      "item_id": "8ac0a10f-5f9d-5d0f-a82d-b614b5bb631a",
+      "selected_sha256": "4fea6457314f47445fb04024bfd2c8c3fefebc8bbeb375db1c3681cad92252fb",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 70,
+      "item_id": "5de98de2-4266-5db3-b62a-7630016e3377",
+      "selected_sha256": "a92e2be05232670780a78faa2c303da81f57de69ada7de297695732835ae1ff1",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 71,
+      "item_id": "d41bfa93-dbfc-5b95-bae3-60bc35dbc9aa",
+      "selected_sha256": "cb47fd01b912e33e8185d32b8fb792a6776c84dd3fb1543ec5875a9a914958c2",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 72,
+      "item_id": "a3407329-fb4a-5aae-8088-b08cd3f109ad",
+      "selected_sha256": "715321db72ab0f57e370c438cdcb5a1384f04986832949619bdf622371ae95b8",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 73,
+      "item_id": "6ff9dbf7-98ad-5c3e-a030-d99c5ae39c02",
+      "selected_sha256": "39a8caa888422006a244ffe948eff4b02b5ee57e2c4446ae438b4fad62d629e9",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 74,
+      "item_id": "3f512841-fc5f-58bb-bf10-ddd5f00cecbe",
+      "selected_sha256": "a5a1dff699dea8489070814e0f03d7cdc11e596503bb9536ca478af1a6af8ed3",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 75,
+      "item_id": "c7ddf808-7250-51a9-98be-35f2b5a50dfd",
+      "selected_sha256": "66668e6dea078ac5ee241d539f5a88276a9653b8204a51e61b9de08263a1b423",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 76,
+      "item_id": "42b7229c-0951-5b15-a7d8-0b5090e0ec7e",
+      "selected_sha256": "b4c7faf77af1235925765eb0d32968dd6a452012691f63afe07c08c0db77e83f",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 77,
+      "item_id": "ce8cc400-e91c-4b99-8609-b14bc4080d6c",
+      "selected_sha256": "2df0f6bd85d7ede6867325c6e04acda87abd53a8e0f37af704cf539831e2c72a",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 78,
+      "item_id": "02066b0d-24cd-4092-a714-d99254fd5743",
+      "selected_sha256": "d0f94ef1d4dc94b7dd71668cd0a79547c983b7fd10eb006975f06e85628cf2d6",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 79,
+      "item_id": "f026531e-c074-4c7f-a658-14b18aabe480",
+      "selected_sha256": "70d2804512f49ed7cd7a166ac4df7b6088e4a836558672975ff047f771c865b8",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 80,
+      "item_id": "849c0aeb-1022-4514-bb08-42f0c66da134",
+      "selected_sha256": "403b3e204fb7aa7ea64f4b8fca85b99af8d057594588d611797217205382f074",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 81,
+      "item_id": "3d11887a-5401-455a-a0ef-0709400bbb32",
+      "selected_sha256": "932357c794e22874fac7e1bc732c3de7b1a1f77519ba522c262bb711d85e0593",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 82,
+      "item_id": "e7274c84-468e-404f-93bc-fffdf572d67e",
+      "selected_sha256": "d315b06fbb330a89d93c28fb5c30100cf73b487e15cb8d04562d4c0a7f9a6440",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 83,
+      "item_id": "431014fc-a6ba-4f6b-8cba-20a63f2d75d0",
+      "selected_sha256": "b1a42ef1f0d1d6c013383f3ef2731a34f9b68b676d445252e5a8ef9cb14906e6",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 84,
+      "item_id": "0a56f077-aa9c-4bfc-8f7f-c0da2665040b",
+      "selected_sha256": "ab652dbe34f0681a7ce1dd6f86900e1fdbb8812149ef118f974df6252fbd543b",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 85,
+      "item_id": "e88e3608-552b-4eba-8236-7a7ff5c58b5e",
+      "selected_sha256": "ae6bab8632e4f55a65f9656c0d1c48a8cb813c47b7212a010a7aba9ab053d6db",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 86,
+      "item_id": "fa077ef2-8314-4908-8b2e-4ef246d93b75",
+      "selected_sha256": "781bceb992cca9c20e4e75044b9d8cd01502259b24bd8f979908e4f60067b98d",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 87,
+      "item_id": "dc4cbd12-f65b-4e8d-8fc9-8365d11c5b6f",
+      "selected_sha256": "90e34aac658d57853056830680fa39a04717a16b358e8b0bff78b62aec400d2c",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 88,
+      "item_id": "3609eef3-2ae5-459d-81f8-6e960d276a04",
+      "selected_sha256": "108013f4c8834300287bb43583d2f387550e610e6ab09aede05ed1a8638aba08",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 89,
+      "item_id": "e8d680cd-b0df-56db-85a5-f336921a5eb9",
+      "selected_sha256": "412069f68a81fa87a5310d40e5acb1cf0285c67e269efcb14f44026cdcef7a5f",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 90,
+      "item_id": "9d8f6c13-eaec-5b37-a82d-c603e0a46270",
+      "selected_sha256": "d92b0af11caad4ea04a2edc146f49b619c4631276469868c43053f23f8586966",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 91,
+      "item_id": "c9514b91-9733-55bd-9ec0-623a139c9081",
+      "selected_sha256": "2ce7cd6c8acd9c1a2a610b79c3a0898ec4b2d92571682be2b71bec021e0c2138",
+      "status": "PASS_LOCALLY_CORRECTED_V2_WITH_NATIVE_GRAIN_CAVEAT",
+      "source_photo_available": true
+    },
+    {
+      "n": 92,
+      "item_id": "9fb88eef-2c81-5779-904d-d009a0349ca8",
+      "selected_sha256": "c92eebe847ae93fd638ea7e52052c53dc4697b992955ad49bff0c2bd6de8269b",
+      "status": "PASS_LOCALLY_CORRECTED_V2_WITH_NATIVE_GRAIN_CAVEAT",
+      "source_photo_available": true
+    },
+    {
+      "n": 93,
+      "item_id": "4755cf0f-9953-4884-930d-6effb040da1d",
+      "selected_sha256": "b876a2fc1417c707d40248f6d78f80808bd57dfaf413d28b11ec433607294cb5",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 94,
+      "item_id": "6ed78026-ea65-4579-8533-484c90324974",
+      "selected_sha256": "6f50259b6864a9900ca941c07e7b768018750710643b2296c7b0de50727411ec",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 95,
+      "item_id": "6c7b1e9d-fe7f-4b90-b1aa-0aa83a44466e",
+      "selected_sha256": "e559624ca4de502663537d216de44a792aaa337bffece87a203c2dc4027dc4a4",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 96,
+      "item_id": "c645c092-e88c-4b85-b02b-2e1f4a5238a2",
+      "selected_sha256": "8c8c320b07bc503cee55e62bef3f5bc75cef1b9ff029199776859401267283ba",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 97,
+      "item_id": "4a97c7f7-19d6-48c9-81ac-3fa84c51557e",
+      "selected_sha256": "1b7731c5f91efcfb065615f984f8285e2f2f178514c4f00986e40925de3f239b",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 98,
+      "item_id": "e1edfcdd-0417-4c4b-ab79-3a7093bade3c",
+      "selected_sha256": "7405dbb461917e31ba22e1f7ed7f6544db9bebad496f6b0593cc8bf0f2f031f3",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 99,
+      "item_id": "e5e3639e-ae9e-4630-ab43-de8a4ee18328",
+      "selected_sha256": "30746c790cb08b465e625d6b41d09ab9caa7aa35379807cde3040baf0b607ed8",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 100,
+      "item_id": "c008b112-9c79-4406-a582-bd2a559a823c",
+      "selected_sha256": "96c8376692755b2025e100fe2eec108f5161350d08c51bf86bc2e273572905d4",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 101,
+      "item_id": "8f2a350e-fac9-4129-affd-46869dbc8a36",
+      "selected_sha256": "f6a8244df94796212bdb8995f656c031a7f1a07525e9436791341497d72e45c1",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 102,
+      "item_id": "14884ea5-9d2b-4b68-bd9d-aa27bfe31fd8",
+      "selected_sha256": "1b65dac0c57b08ebc126caacd8938f6a21fd3b84a2c1f606fdddc025fcd185f5",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 103,
+      "item_id": "2267f98c-6e3a-4e0c-85b5-b94cb143d6ef",
+      "selected_sha256": "e44355ad8fbd1604f1fe607857779560c99079495735f527a6d5eff390d048a3",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 104,
+      "item_id": "9b4d46d5-d57c-4d39-87d6-29b294cdac0f",
+      "selected_sha256": "ee7a197bd2b10c579e82ed414ebcd0cb5565719feb99301793dfcec90ec251a1",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 105,
+      "item_id": "80540b10-dfa9-4451-936e-f6da1f07a0b9",
+      "selected_sha256": "bb646d92b0574555af4cfbaa44f8f4ba67454424a885ae67cde88f611f437171",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 106,
+      "item_id": "c0e330f3-180b-48e5-91d9-30b496e5bf37",
+      "selected_sha256": "3094150c6f7675adab3567c343524122bdfe28f10391adc93315f92b2b858511",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 107,
+      "item_id": "0ec87f86-7b87-4cf8-82b1-e7602a412751",
+      "selected_sha256": "903cd75ca7129f9ae1521eae880a6444bd4f2f8cf0a64828794661dc90ba9eb2",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 108,
+      "item_id": "148816ab-794f-4736-9313-a5e2f1d28c00",
+      "selected_sha256": "fb4b5b706768e7a60090ae1a8570badbd934ecb0b74d2d65ae08a5a9d66f042c",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 109,
+      "item_id": "a15db85d-a3fb-470e-9cb5-df9a16789fae",
+      "selected_sha256": "d62b9700fd10b14a1a83f400ad77d563a1621afe8ecf2e15ccec6478d41f28c1",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 110,
+      "item_id": "174b22c9-7fd9-4d4f-82d0-04bd44540c2b",
+      "selected_sha256": "cc9af8e4e4617fbbb0f7343cc5a5d78916f5a285b7407513ff867c6d7d38696f",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 111,
+      "item_id": "fec9f4cf-93ae-445c-812c-bc4d3651c769",
+      "selected_sha256": "c4d48f9cdad471495361e21b491eb9a6c299bd08c521d4bbff403b61fe36789b",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 112,
+      "item_id": "2443f5cc-5a4f-478a-b5c6-225b598174e5",
+      "selected_sha256": "de85cb65c927c3cbed0cedf86c2410c1ffaf65418e982f2fdef6b2ef38eb4983",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 113,
+      "item_id": "95abcace-b548-4e51-bd50-480641bc86e6",
+      "selected_sha256": "52d1a9b29a5649a2dcf1703a78b101ee58bd622ff588eba243476806582dbd41",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 114,
+      "item_id": "da25ccb0-5389-4097-be48-0540723dc6ac",
+      "selected_sha256": "82713090c85517c1b344af023d0289fb1ad9e463682afbb7710b376ea7911938",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 115,
+      "item_id": "e76611a4-af0e-4916-8f37-a2e2c9ecf82c",
+      "selected_sha256": "c6f7325a0f4069220ca1f3a93cd3c97c6623375946319be97adced393bff8792",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 116,
+      "item_id": "f74f482a-06d5-48e2-81e1-5042e9e62ba3",
+      "selected_sha256": "f9ffce31581c025feabd7d635d589f42ff07f58d6269265b26ee67a2e4d5efa4",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 117,
+      "item_id": "09e4d83f-43fa-402f-9dca-27c876b7852b",
+      "selected_sha256": "e6ecae9ae593036f0e559876260adef31be9d35c5ebdebbd7e26709c98cf4f2e",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 118,
+      "item_id": "99cc277f-1964-48c5-99e7-893870eeea43",
+      "selected_sha256": "fa8af6d937cf2d95e2b1d5ffbf377258af910ae2e76f132a789d66179844170d",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 119,
+      "item_id": "7e8bf4e1-6405-44d5-a295-6cdd045947be",
+      "selected_sha256": "aa1446e6029f5ff6f76998da77ae29b9f39bdcc66118f600ccbc2121f7574f1e",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 120,
+      "item_id": "74739917-d9be-4692-8bbc-cdf0026550d9",
+      "selected_sha256": "03b4d9aa53ebdf63295e3157c627c6df0315006e5e6a25035984455201a6815b",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 121,
+      "item_id": "60d39a70-2dce-4cc5-9b76-939a2fb89098",
+      "selected_sha256": "f64cd102c228c30d575f5aa70ab5ff0f7968e91f312f06d223981a441f35e2da",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 122,
+      "item_id": "e6a61d67-ef0c-4800-a0c4-da90c22f8c3f",
+      "selected_sha256": "d617c0690eba6c6fed7dd8197b1a81047aa518590608f37da7fdea2e32505f71",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 123,
+      "item_id": "15192c81-37c3-40a1-9d18-34cbadbd421b",
+      "selected_sha256": "423faf6643a11254233c65af5ade7eaad4536a893b662ff97db76944a1b3b343",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 124,
+      "item_id": "95d8c14a-0c02-4f48-bf0d-8433b91f2772",
+      "selected_sha256": "eb9a3440686bdabe25c31650f4b1ea29631e3b14fee505d0331d8f93ab5c361f",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 125,
+      "item_id": "050b3eec-f65b-46fd-8bd2-9991d23f44a3",
+      "selected_sha256": "1c98ee629eba279ef4723b87f2ae29c103a810ed8c891349c29fb51255271bc0",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 126,
+      "item_id": "ce098c04-6933-4117-a869-16cf7fb06a0b",
+      "selected_sha256": "1b55f1cc39c52733a1a2981e687210230a20c555d9dc6ebacbe009e6e73a191d",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 127,
+      "item_id": "a1190fdf-4938-41a0-b40e-d81104e4fb56",
+      "selected_sha256": "cb73315ca3be63995e7c3202d0fb5f299232cbbffe5c387fd10d29e47bae7fce",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 128,
+      "item_id": "868bfc3e-444d-4935-a56a-568b1cf7e014",
+      "selected_sha256": "e78e9d9681888be374936b07d212ff450fcd506822a3c1eae03ce344b0692c5a",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 129,
+      "item_id": "0a43cb0a-614f-434e-8a72-6ab3fce646d4",
+      "selected_sha256": "712745b5d949fc5c2fbc0c7f0d81849538da7d7d14be653ca9d8f12a3dd5eca4",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 130,
+      "item_id": "a833bfa8-cd95-43b8-833d-5a3dd6c136b2",
+      "selected_sha256": "e4d67bcc1b2487ec47901d928ace45177cbb973f23c8bf7764a4c0410dfa3ccf",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 131,
+      "item_id": "ff240d79-9e0f-48d2-b759-19e97582e7af",
+      "selected_sha256": "c12038f729fd8530d1dbffa3f279cdc60e8352fd86f766e3e9e943f8789cab05",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 132,
+      "item_id": "6aff58bb-d77f-4bf4-bbc1-5fe2af04b2a5",
+      "selected_sha256": "5ce92db9cb581f31acbe9cc38d61ff74d24c945771c7afe0963a8d0876589a18",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 133,
+      "item_id": "73abca66-9548-4938-b6cf-be108d9b0367",
+      "selected_sha256": "a688dddecbf8f507989327a71f5b79834156a499df53a003ec7206647f7ef2ff",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 134,
+      "item_id": "cbaaf929-9e62-42e0-85cb-a94bfcaacb26",
+      "selected_sha256": "c12fadd637209f75a7d3cc7384ee3959261803242f0dbee1a259daf1049efa5f",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 135,
+      "item_id": "2c61d00f-7a49-445a-9c14-1734ef2027f8",
+      "selected_sha256": "b20a5b85b50a8a000409bedcf3d0b2bece1ec4ade057556fd899feac88177571",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 136,
+      "item_id": "ab5875d9-b5b5-4782-bfcc-5e4b2c1313cd",
+      "selected_sha256": "d92e492d26f9d1c8b8b33cc6f29648bd7d5a6148db6ad14ab37c9bfa13deb5fb",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 137,
+      "item_id": "6725b6fc-3e86-46a7-9520-84bbdde77cc3",
+      "selected_sha256": "2eef6f4c4e3ebbfaa966ef350591542b295795a04537cc076073836b856db160",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 138,
+      "item_id": "24880c32-c73c-424d-8126-3e455df5ccbc",
+      "selected_sha256": "58bbe4f2c3cc502ac340c3052746630f6dcc49c32d9fe2d40441c3c2333925c1",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 139,
+      "item_id": "3e5ffc72-1728-4f24-9aad-215ea37db8af",
+      "selected_sha256": "c87a86feb22af9779ea8dd8ee71f3c7731395ab246388f95ad5e68e332fcb83c",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 140,
+      "item_id": "80a52e44-dee1-40cd-b477-03ed2bbb095b",
+      "selected_sha256": "a3fab02ccd82c638041ebad62b53c4570fdfed2b7ce5c59b696f0eff13c62971",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 141,
+      "item_id": "086c559a-1135-435a-a46a-a60b63b99fef",
+      "selected_sha256": "911e969b6d427afb4dc1e6211c1064700a80c5c77661f08861d37aa895fb7e3d",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 142,
+      "item_id": "a3c98ffe-f056-4dcb-9f77-781105b3d91b",
+      "selected_sha256": "49b431f3d5106fa1315d09d3f0c388acad5b903161328c13feb1b7d8aff038cd",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 143,
+      "item_id": "1850c3ed-b37b-47d0-9462-f6351b9ac094",
+      "selected_sha256": "3a47105be234094a7e18a758e24c435a2ba468143df39eca526d5d5ba61dfd51",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 144,
+      "item_id": "7aeb0789-48ea-414c-9cba-f93314749fad",
+      "selected_sha256": "e882963d0f6ce006cefbaba699cdc11da4d3dcac79951bd72e563014c1da4798",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 145,
+      "item_id": "6d0792bb-979d-4375-bf2d-3793aa628e75",
+      "selected_sha256": "b038930007dca42ad298a9784e18fed2ca9a398064991fdc82dcf971c6016168",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 146,
+      "item_id": "322128f9-e195-4dc0-9536-206f892c70b8",
+      "selected_sha256": "5b9ea36ff55941d95a5d15cc53c37c10c5e686d983a791fc408a898e1ada7a18",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 147,
+      "item_id": "2a225f56-d503-4d01-9d0a-c95d37824d03",
+      "selected_sha256": "15cc6056cb23dfac91ab29a71ca5ac2783c5cd8e1b8767f7022286690848195b",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 148,
+      "item_id": "e2ea5395-03f8-41ee-9bc6-296a644477e9",
+      "selected_sha256": "97ce151dae974e7cfb7716be1b3f959447affa90e99c38cba426c7eaa64663b4",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 149,
+      "item_id": "6af63a81-2df0-4f60-9988-f2d2d5df5c1f",
+      "selected_sha256": "935a844d36612ea5d28f5994e354af3620aa65d4dd66d43124ee1ebc94b772a4",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 150,
+      "item_id": "aa8befb0-5627-44e9-882b-0ed1063dec91",
+      "selected_sha256": "cec8cb104c48a18e33c6b0a97d281a0f020669f2e1d891cd0525665500fc34f7",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 151,
+      "item_id": "35ac0dba-d5b9-4b46-8158-078003e23322",
+      "selected_sha256": "448587f9cefa3681b98d645f41f173b7ec7b78334eefbbe4929bb7d51d08416c",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 152,
+      "item_id": "2ac2c3e9-5fac-47a7-8f36-a5f89c55c5b9",
+      "selected_sha256": "5b6f8d10ec5e7a99ea725fd34087b087046627e1c6a6968201ee548a3e246580",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 153,
+      "item_id": "d4e56c67-678c-4d61-86cf-4af897f658b4",
+      "selected_sha256": "dd2334b05de2b387d322b456da7697c6c5446c3343d2ceb284e234556765d3b5",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 154,
+      "item_id": "d654b6d4-663c-402a-8a7f-0ef39471f3ec",
+      "selected_sha256": "d7040101ccfc8107c12e0eef07dcf44a63f97e0315487366ff4e1f1adb1e2ba6",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 155,
+      "item_id": "3e252611-875a-4622-99d4-20dff09ed13a",
+      "selected_sha256": "6b93da80877d7c75bdc3831be19432c9986b94b877448d186d3720ddaad6202e",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 156,
+      "item_id": "2edad608-ae01-40d8-9813-f21a63bdd9f0",
+      "selected_sha256": "7f64f5052f1227d92f87fd179d0ca5c7048c445837781cf7702facb5b50330db",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 157,
+      "item_id": "a3df16b6-2ab3-462b-aed7-1895c9fb2ed7",
+      "selected_sha256": "33ef34ff0927d880797f16af37dbf373a4a8495c61fd15d7ede6d054733afc1a",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 158,
+      "item_id": "f992d162-ef4c-440b-ac1c-066eed5cec7d",
+      "selected_sha256": "a3f77aea82613630fdda3ac3a37d8596d4f9d415688130914a379b9b7aa3651b",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 159,
+      "item_id": "e75f5085-3ffa-4c3e-b90e-82fc127a1da3",
+      "selected_sha256": "b6631df4a7fec20b0c068c54277f4389e68a367f264fd15b008f87fad311daaf",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 160,
+      "item_id": "f7ab4e4a-0b9f-47f9-9651-ec9347bad975",
+      "selected_sha256": "acb08190e2619ddf506d1dcba8153b36b8e1960535cae5b689c1d5553de4f9f4",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 161,
+      "item_id": "faf8fc5c-024e-43b3-89d8-0fa6cea0681a",
+      "selected_sha256": "ab6cbdbb75d03f9cc81f785a87fddad70ec04638cce1ea5fb3627296395c0551",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 162,
+      "item_id": "7ba87bfa-31de-48d1-b6db-7d8c930a7ec6",
+      "selected_sha256": "6c739e1714dfe3b47193653afe3c4a93a49db01f9e9e1aac891940fba030baa2",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 163,
+      "item_id": "75097960-2f30-4ef9-84e2-9110801bd584",
+      "selected_sha256": "37978012d74ab540855018fb3be8c8179cc22670f271f181bda3c9768c755199",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 164,
+      "item_id": "a0b94b26-54ba-426a-ae27-70e746f0f651",
+      "selected_sha256": "53a938c8ee2cf8c2c5426190afd282ce53a134b476e3b632ba6a83015ef72261",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 165,
+      "item_id": "e883e193-040b-49f0-9e55-b44c16a75a9d",
+      "selected_sha256": "b990d5527fdf35b51ad955fc7dd1595fbc764660e3a730c4d826d2898ac84e9f",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 166,
+      "item_id": "3c24d952-cc9d-414f-9a0a-cda89126276c",
+      "selected_sha256": "e8725d17f89553bf46ef0d559b7523ebe35f85470fa38ef4d638acbd8b8d09aa",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 167,
+      "item_id": "599ba526-0f14-474a-8103-9ff80c5e2914",
+      "selected_sha256": "405e81a19b07248a440a910c832e029e404858c09811f0d48f75b5dd0c5795e9",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 168,
+      "item_id": "12a37189-a6b5-44bd-ad25-61e938bf6f8d",
+      "selected_sha256": "be32e246507a06e12a8b66f8b747fac45816944e7eb70bfa08e51802ba817798",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 169,
+      "item_id": "bb3f81ce-c55e-45d7-b913-54be63f6916a",
+      "selected_sha256": "12034e36a07babc6826f0c7b517d9966e6fbcd3b47dba76163919aea235ab39c",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 170,
+      "item_id": "d703938b-e7de-4128-889b-0769a441c1d4",
+      "selected_sha256": "f20f53fde46a247674b9425e754443113eea8858190f1b712201e92c4a9002e3",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 171,
+      "item_id": "bdfa2772-a6fb-4bbe-9de3-3363dc7c06ec",
+      "selected_sha256": "5d2403fcdae3415c53e3bd2ab76b8a2969b4db896e794cd4f781c3edca1d377f",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 172,
+      "item_id": "cd4654a4-991b-4673-b9f0-1b96ae3e2ae7",
+      "selected_sha256": "0f6c6564092cc1971367fe73c3c6d182c62ee4991791295716d47ab4ffb8252d",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 173,
+      "item_id": "0cfb5e8b-544f-46c6-a40e-c7de79e994b6",
+      "selected_sha256": "b77a16b740d6777d056568329cc233be378ec85c87f9a8e7382c0966cb607de1",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 174,
+      "item_id": "f830c801-9ff2-41c4-8747-460b003530fc",
+      "selected_sha256": "cb7eaf629c89ea750486ea3bd09e4a9d73e58eaafa4451a25a4e9eaf45e82f7b",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 175,
+      "item_id": "49c2fdb0-738d-4241-a016-ca03af4b7e80",
+      "selected_sha256": "132c395970524d7abb2b42c72b5fb975cf7c643ede83bb78e07bc5b0ceadeee2",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 176,
+      "item_id": "8d9d2e2b-fa83-4514-a5e1-3b0b53873b53",
+      "selected_sha256": "215629dd44b0e631f595579da60e6d713d3dc2f9f5aa266c740e3ea5fa521545",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 177,
+      "item_id": "8a83bc76-d730-4984-a2ac-2d5c98766c6e",
+      "selected_sha256": "11692c93ecd0738f569e128c6ac38d47e86946cd9f0fbe8e023e75994b5e21a3",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 178,
+      "item_id": "7d498fe0-fd46-44bc-9902-719093bc4a90",
+      "selected_sha256": "3c16e6e679bd4f44592a59090d5d8d92dc4991a15c835430cdcfaf0eda7d274f",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 179,
+      "item_id": "03f4cd99-72a9-4838-9589-f3269456594d",
+      "selected_sha256": "62c2a2defe71dda26bed12a3182bc9cd6cc7b2bd9036e626bee8f988e3246155",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 180,
+      "item_id": "fceafb5d-b614-41a3-9683-9e52a1ec6b17",
+      "selected_sha256": "c5a0740991724ed8b36aa7fbe903b87c053a7f89bd8b9db8eccc8079973a16bc",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 181,
+      "item_id": "936cfb12-9122-4c22-9fc5-88d56d87f60d",
+      "selected_sha256": "8eed6ae14388244d1f5c16f21d62e1d8528c52e77fa807b4feb43ee748ae4de4",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 182,
+      "item_id": "eed033fc-2cdb-44bf-8b23-f3ee9115b833",
+      "selected_sha256": "610e66158d6dad30ef0d8511650185ced3d74528dc528774b356c5273c1c57ee",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 183,
+      "item_id": "e6378fd9-48d7-4b2f-8605-a0ea8072a5bb",
+      "selected_sha256": "8d0e59198770a66da8ea872feaf8c51d9fc0406a813ce10981486d6a209d06b5",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 184,
+      "item_id": "71cc03cc-7a3b-48d3-b5fa-6ab268ce10ff",
+      "selected_sha256": "556891de7e030fd3529130861cffb1e11874991af52e4d3deea2beebe21e26b1",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 185,
+      "item_id": "8df627e8-847b-4236-9637-a611f2c4930a",
+      "selected_sha256": "4f76849ab292772881c2281c281c1f6ef52ca34d7e59035afb0e3fa6dd254e26",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 186,
+      "item_id": "1fc7fd61-670b-419d-a754-17b8e1220aa5",
+      "selected_sha256": "a0f46d109bb71e237362c700cb8142ebf1f18780d60ae457a8d231709943ee9f",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 187,
+      "item_id": "b1c60f79-1cec-4e4e-ba1e-c9195069590c",
+      "selected_sha256": "2ab6edd87a16e58d027f96ba4a5f964363b9e41aff598cd1f2701a5a79ffd854",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 188,
+      "item_id": "6e5e97c1-8163-47a1-8821-fd61dda27c32",
+      "selected_sha256": "774349cbd2f14079a8c87f1744fcd47c24d0adee3a7b91673362931ab155274a",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 189,
+      "item_id": "d7080387-8846-47a4-9d0d-20696de6d68f",
+      "selected_sha256": "24b474089138431bbba6295c3bca7e830412d02290d103b3dd25bbcaa17b2837",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 190,
+      "item_id": "7c3e3ef2-dfd4-4e81-8c3b-7c05f52a6421",
+      "selected_sha256": "9df56b611f4b3748b26ae0858bf5afa3804bf52fd62d6a0346f03b170d52467c",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 191,
+      "item_id": "bb444ac4-f57f-4b6d-ba73-c20deeac841c",
+      "selected_sha256": "db965e6bee1c95badc2abeb442d4688df25b952b3e1243ecdea99f680a40399c",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 192,
+      "item_id": "9a89db54-b764-437e-bad1-9df4873aa50c",
+      "selected_sha256": "290045513bd5c76096872029d2512583ad9ecb2db2a2e8c4d2b66391ede551a2",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 193,
+      "item_id": "ebacb5ca-86a0-48ab-8074-be8a88299341",
+      "selected_sha256": "fbddf1e6771f7b29e46eee7a85e408882f571065ef598c9e3b67a2a228bbceb2",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 194,
+      "item_id": "3b033a61-76cc-4502-bbb2-3aa3d5ff6bbf",
+      "selected_sha256": "5663c228246e0c8ad8f6b556f2ed7909cb606921575bb4313c51ffd2d9be9b36",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 195,
+      "item_id": "427e7360-b585-4d76-9701-3df43c77b942",
+      "selected_sha256": "e0b18ba8f01fa260d478cd2e72a3a49338674a4e6b5fba36aa544c4e7a6f361c",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 196,
+      "item_id": "66d81011-9049-4006-99f7-17019997f79e",
+      "selected_sha256": "03a3a56ca0272d52795b2ff0d8a032173e2c129cb8d46abba36ea82f835e8338",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 197,
+      "item_id": "09492bf8-8b45-41fe-8463-2916bf271956",
+      "selected_sha256": "fb7ef2482d376d4729abcdf634fbd9de370d3053d40ed32d3194fa5cc4b39848",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 198,
+      "item_id": "df303068-35a3-4446-8d61-49b8258b49da",
+      "selected_sha256": "4e3112f318ba1f6390bc47d03b29d2c27aedb5d3fed80b22d51e7d0e092b5436",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 199,
+      "item_id": "da02b6f3-3134-4624-86ed-9be3e2ebc41f",
+      "selected_sha256": "25e20fea8325b2cb5ad3614ee5c332e795931df7ef4fc4ff077ae27ebd5ccfda",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 200,
+      "item_id": "b47d2ebf-82ba-4b90-b985-ad1e467ac096",
+      "selected_sha256": "d4ddf8af5ac0008b89c6188cf4b9509f0ef6a39089ec1a9910958b5bf42899db",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 201,
+      "item_id": "cc385c3b-218c-4148-a316-4b54c20b0246",
+      "selected_sha256": "0a91b3ca64acc83e4ebe47351931340061455a7da41dd1d602a1beb3af91c3b8",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 202,
+      "item_id": "69e7b7a2-1b81-48b8-aa72-5d91514b5320",
+      "selected_sha256": "aa9fd5a2313be81a9db18025fc265c194572c68260068a27105dff1c47a46162",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 203,
+      "item_id": "63f58aed-1dfe-4a7a-9be3-4bd79cd60ad6",
+      "selected_sha256": "034fd39491219a34282a5c188ed14ef86621479bb9e477c2a4ba17a7fb6e633f",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 204,
+      "item_id": "c7f4c85a-b969-4171-b43e-e22684ee75d1",
+      "selected_sha256": "5bf06d21e03fa67efe4ed239190f8b9366ea784d0d58a1bb7464a1fd49f8e193",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 205,
+      "item_id": "4dbd1edc-b105-427f-b848-81ca0ff0a2af",
+      "selected_sha256": "29e6de700d0ae557e3fde99c2129465b6c3c7677d413b3926be61ead24270c4e",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 206,
+      "item_id": "87d07ba5-e136-44b7-bbc5-e9222df36b5c",
+      "selected_sha256": "321957b5b634b8111dff0cfc5b6bee7cee85f9750192e3bcdf36d55f1804dc19",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 207,
+      "item_id": "33755647-8042-432e-96ea-1bcdad00c19d",
+      "selected_sha256": "3f55a49a1fe7418239e16b3335571cee92bf2842c1101aa9e41a91b58cf71012",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 208,
+      "item_id": "5ada0487-1634-474c-a875-45f80c90d0ff",
+      "selected_sha256": "976b01a88f73abb3c6bef4adc737ba0abfa1d39bc6d04feb654145cfe7d2efe0",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 209,
+      "item_id": "7d4fb061-94d4-43cd-b4d7-52c9c3ccbe57",
+      "selected_sha256": "6d2df333d86f287705c84437ddcee686ead87fcde8f2f028a78c1eb9a7a228f2",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 210,
+      "item_id": "742a42be-a823-4e03-88d8-91a4297bf467",
+      "selected_sha256": "a46e012313b2b7d96f222b1a2e617fe98346c5edf22088fa64173d550e9ec2b7",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 211,
+      "item_id": "c7c17316-ebef-485b-b6b5-0007a2ba2dde",
+      "selected_sha256": "87dcbff34b4a3def6f6e3217d7f27020958b5dd92e3d727cbfc0e7368d925140",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 212,
+      "item_id": "fa94dcc9-e790-4ecd-b1ff-0b3441f5c0f9",
+      "selected_sha256": "2fd445306353dfbcd1c521fd0896a6c89ee3a07920e040f6f045ed53f3f3931f",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 213,
+      "item_id": "8309c0ee-5f2b-4af7-8cac-77c260cfcaba",
+      "selected_sha256": "70f3775af70c4628cea4e6df9bb3f7b65b6364ecaa315c7ecc4aa7280faba009",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 214,
+      "item_id": "07f5d98c-9e36-4b7e-8701-e4e309c45f54",
+      "selected_sha256": "fc937b7a299b8efd85a1cee20b986173e06d24404e2328c975ecff4c6ed9fda1",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 215,
+      "item_id": "1e3d4228-2517-4ec9-b219-5c6d1fe76216",
+      "selected_sha256": "b480e396e5572ea44c906aca8366fcd485e805fe0f69c68c47e3e16674072378",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 216,
+      "item_id": "ccd6f90d-be73-4f00-ba74-8c72775ca8d4",
+      "selected_sha256": "06bb51bc9d8a3c7aef73c66d85c2229520463ef1e79f6e61f0a181bedd1be132",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 217,
+      "item_id": "c5e8f301-b8a8-4826-a394-4fdc58c18abc",
+      "selected_sha256": "e92c4a428aa6b4fedc442fd6f2a7518edaa8eee262b1c8b82bad330881257d63",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 218,
+      "item_id": "7db02e74-1b1b-4ef0-8b9a-d5213f604366",
+      "selected_sha256": "cc1d1852690400891b10a84f7be86f9c846711d305cf0d9f4538e544b2c23737",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 219,
+      "item_id": "92674657-92ad-481c-8594-58965c0eab32",
+      "selected_sha256": "96b4e703024b979bfcf7e1ebc2ce6d0b921a2eb8e3209b849ebacb596c2ed52b",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 220,
+      "item_id": "ed57b2a1-b285-433a-ac9d-6b62b771ce4f",
+      "selected_sha256": "7861064d08ae28c35ba9e74263cb7b8e575cbe034f8cd794e6e53bf2cf506f98",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 221,
+      "item_id": "92cf6849-04b9-429f-be3e-81bc4d78e3f2",
+      "selected_sha256": "72296d1a1ec8077669454f705451f9fb94ec65ea5f5a5b9946502331bff534f5",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 222,
+      "item_id": "c4e44114-2133-4d80-83d6-7b70912ae3bc",
+      "selected_sha256": "582bc25254d42d084131b7dfd23c16445999b2ebf70b65099658fbdc97983216",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 223,
+      "item_id": "4d65fe6b-197f-4b03-9065-9b8f8fed4a6e",
+      "selected_sha256": "930bc782eea9a4a3918afdcf8cbeda0d0f0ce6999060f8897967e605df6dd0b6",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 224,
+      "item_id": "bf2aadde-3dc0-43de-85a2-aeaaf2bb0172",
+      "selected_sha256": "c14519f9322e7773e1172edc014c87fd6e473f55386b3e1017a2d65ea2b35a73",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 225,
+      "item_id": "67a74471-3dad-48d3-86fc-d74d9632951e",
+      "selected_sha256": "f76dc0d0eec1611d868be9fc47605d061537d7e087c438889684d64072172b4e",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 226,
+      "item_id": "2dd866d3-d23d-420f-8699-8013ee043018",
+      "selected_sha256": "f33a64008d08aa9a9cf97dff00d1a77d53b462f478364e63bc117127427092b3",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 227,
+      "item_id": "4c8e2386-0bb5-4b1d-ba27-0e724c3f04a7",
+      "selected_sha256": "cae3de4284ca0052d75e6b9979b99d5743d2d6695f1214eaace17e26070369a9",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 228,
+      "item_id": "0973c070-6442-4427-81c6-7a2156ff7ea0",
+      "selected_sha256": "8d89596aaab3813eea0a93b5ef24ec5458531c486058cc6d88d80e1aeac4abef",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 229,
+      "item_id": "2ee793ce-42d8-472d-8f97-6278f84c8ec3",
+      "selected_sha256": "80ace2281d27763d65091298864745e5e0c49d7aee765137561f030ed58b21aa",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 230,
+      "item_id": "20dd47e7-b8f6-4e57-9e8e-63946e1a3c46",
+      "selected_sha256": "2c4bab68614a029515a750ee255ac203423f16bf19ebc301cd4357fc280f1d24",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 231,
+      "item_id": "9a1e09ca-fa4f-4455-a439-8524a6dc0fe1",
+      "selected_sha256": "64172960cffe0fb503c2e2b950404bf873d0a7f04b21e1fbc11a78b1f6d870f6",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 232,
+      "item_id": "e65bca42-4f2d-4895-8dbd-8823fd857846",
+      "selected_sha256": "ce8d382d99ca21b1cc263f3416fc841875b2d8a6383ae5c45df67e2f87b8446f",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 233,
+      "item_id": "8ef78518-5512-46e5-bb20-0e5cacc32a03",
+      "selected_sha256": "b9fe3c4964b268ec4416821016b819e21bd521345db62ff34ec12138a2ef93ac",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 234,
+      "item_id": "a5ccefb8-dacc-4183-982d-1a81a44ffc18",
+      "selected_sha256": "455a287622f6ab2dc46ae744b01c3aca98a91b550be3e808e0c1db37e009e1cd",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 235,
+      "item_id": "f3a3c5b1-b68c-428c-9514-b48b629e1777",
+      "selected_sha256": "c486b08bbf137e9154a088484a44fa0ab1b36b2413c31944662cdfd2294aafcd",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 236,
+      "item_id": "d9a5f5d7-65c9-48dd-8e28-9861425aa85a",
+      "selected_sha256": "59179246ea300a617eb3664d916847e53b071d6158965a0eb81eadb3367abcc3",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 237,
+      "item_id": "6d1a1da4-e0bd-495b-8dee-87a76573595f",
+      "selected_sha256": "409c22dca6c872631641061d6130eff3180f79a0e140968f7962505d4b7b5992",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 238,
+      "item_id": "a6dfe2d1-e2a1-4f6a-9304-fda16148aafd",
+      "selected_sha256": "93d044876acc7d812e0d08ba19b5380bd23fe6edb38ac712127d52c1aaf8a478",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 239,
+      "item_id": "ba702de4-12fa-4e42-a20f-bf99e13efa07",
+      "selected_sha256": "1b74ed13e5541f07026a34910f1c9549c9ae7508b8b6ff22da9a11139fa306e7",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 240,
+      "item_id": "3aeffd5b-81d7-4d61-8b19-a3e6033389e1",
+      "selected_sha256": "5e55fb7dd6c87d951c17db7e8d0c6d07cbc106d4f83ec70cd8b6e0942f6903be",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 241,
+      "item_id": "824c3b29-9620-463a-9c58-102be1fbff5d",
+      "selected_sha256": "a6b2a57e0e7b7c2301fad7e085f08fa905a5056aa4e9463e3c9514704db87858",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 242,
+      "item_id": "4f2303dd-bb6d-47f3-abbe-11755169dec7",
+      "selected_sha256": "dfe0eef474039c3d7e645f26e32f3c00f097203a632d97d7010c98a127a1388a",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 243,
+      "item_id": "12859de9-a6f4-4d86-a72b-f24748a2727e",
+      "selected_sha256": "5fc451a7c1485484a69076a8b8cc954eb8219ca72194fdbe3bdcebeb29b662d9",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 244,
+      "item_id": "691db3db-7ce0-4f61-970b-d8d1e3fe75e5",
+      "selected_sha256": "20e294d7e0c915669b1d0e9953f33955bb712c1fc78d73bf3f0fd7a676c90e9f",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 245,
+      "item_id": "477131aa-74bd-42cc-8387-1ed4c340682d",
+      "selected_sha256": "346bc460a25cb0197a6750d43d241241fcfa0646ba2332d7b20cab8c5d136931",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 246,
+      "item_id": "90d2a357-9f72-4663-a8e7-5508c56b60b4",
+      "selected_sha256": "d8e94382c85d9f04f13a9aaa5a956a462016da4a5071dbd98a5dfdd5f6ac6f6c",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 247,
+      "item_id": "8567cd68-604a-4f0e-8f15-e35e86fa0058",
+      "selected_sha256": "ea99680d4f704e0a549478fc493d47fa9df329001fb56d8878b8042ccca8b1c7",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 248,
+      "item_id": "49e115bc-d7d0-40bb-a93a-f87d42317db3",
+      "selected_sha256": "c0ad0c83b72b2b51380bb3da94746d71ee350bf29e77bebe18dfc59262accbb0",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 249,
+      "item_id": "2c98005f-3191-42f4-8b83-4cf91a22a6d3",
+      "selected_sha256": "f4c18079f19aeb85454c1e723999ce53217f9ccbb476d9b89df3bbd191e0e81e",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 250,
+      "item_id": "032406c6-f52c-40f6-b520-a6d8c59aa54a",
+      "selected_sha256": "a51dd787c345223fe4a4d7e374d115791b5bc2f26f7c4aa5cfbffad5a9f2d03d",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 251,
+      "item_id": "48f43ed7-4b06-4011-be9f-71e705b08202",
+      "selected_sha256": "8839784afb00372a6550022e4ea208e1c23f28f8fb04b9206b0e7fe2edc577c0",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 252,
+      "item_id": "307c0e48-fa18-40a2-881b-3e0cfc6e3df9",
+      "selected_sha256": "9cd8214d021381b7041aabdfe72061adf8c8ca9fe82606a80f7030e9428ca003",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 253,
+      "item_id": "8bca0941-a090-4048-b05f-e6d92e566e29",
+      "selected_sha256": "7d268fdf9a7053019d8be2e91c3605ead1b0b750aeb116280577f85575e3dbee",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 254,
+      "item_id": "628066b4-23bd-4e14-8810-7e41ccc9184f",
+      "selected_sha256": "7171674672fb08ecee535e19223ee492f51842eee38b89c4aa5fb9f57c5e399c",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 255,
+      "item_id": "a2e93552-79bc-491b-b18f-a5c8112df14d",
+      "selected_sha256": "612747a22a1cdb127570112667c9aeaa062ac4dd8c184589509613ed66287600",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 256,
+      "item_id": "9b31b4ce-e5fa-4d9a-a99a-358b1abb8d91",
+      "selected_sha256": "01a41a02fa1851852d4f0203f0c30cd9ea8474bd01f2a9b479d2396f56d287d9",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 257,
+      "item_id": "28cb73bd-aaa6-4896-ad4a-1abe4eb37ba5",
+      "selected_sha256": "d46c6796b4803083fc7f390871b88eb5d0029090733a1be893992ae01f780bbc",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 258,
+      "item_id": "df1be038-cf3a-4010-852f-ba11ce3aa4af",
+      "selected_sha256": "ad7eefe32f3b73e3b90a7f2d9ec182807fb02c8ea0cf0c7e3224dbcbeb9d806b",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 259,
+      "item_id": "d4c64932-e060-45bc-b0f5-45c9f38c9f97",
+      "selected_sha256": "db525697c6993e533dc50af79f185bab27605713183d53eb6718fa3bbd33e16b",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 260,
+      "item_id": "7e9f4e2d-bda3-436a-9a3c-61632d223790",
+      "selected_sha256": "e6e0a207c462008afa8c8d9b1fe8a59bba52303f58b0001677daf0cfe9aa83e1",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 261,
+      "item_id": "f08dda78-80aa-4e7d-9ab9-c7131de80073",
+      "selected_sha256": "ed07aa7aced1ed1a9de488aeeb51c8d50244b1e267b67b40d00c6c221eaab06d",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 262,
+      "item_id": "2b8eacab-e7cb-4979-992b-b5e6cabf2724",
+      "selected_sha256": "0d42c9d74c823be3a3097cbf7a8627c3ab838d45f42f77330d3a85a1003238b0",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 263,
+      "item_id": "c90262cd-2b9e-4433-a631-1b49b5a28c86",
+      "selected_sha256": "8df75a5c4f11f37ffe6afe0ae7e5e065a74119eadee0aa67bd59af5f920ca489",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 264,
+      "item_id": "9cb02433-6b1b-45da-91c5-0e4de193b327",
+      "selected_sha256": "72642a952fcbd554f731f92b745fe48bc173665583106d90f3917c715330df66",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 265,
+      "item_id": "5112f7fe-4bb5-44f3-b3c9-c7a150f09637",
+      "selected_sha256": "4815d8283296c986ad62fc59d8ed5bd0ca46bb5ccd63ef56cf8d1badf381b490",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 266,
+      "item_id": "74d7e455-8312-431e-9b67-36fd23f86c8e",
+      "selected_sha256": "e29a027f3231906fbbbec49a0b1739768bdb36aecfaf022eae34f9af96ffa37d",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 267,
+      "item_id": "bf6cb571-e7fe-4f25-a4ee-18563fb674bf",
+      "selected_sha256": "f9e905b0e1ebdae840fe82326db7f6cafda7066e2c14b9584b8a102fde51e6c3",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 268,
+      "item_id": "64255868-80f5-4998-933b-caf9d73f7864",
+      "selected_sha256": "6de49f3094024303d157cd2f131e7204307dd765757de226d1e05238098b0be4",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 269,
+      "item_id": "7c73ef6f-2cb1-4de0-a399-6aabd35ea27f",
+      "selected_sha256": "195020919489d44963f40160915916d6bf1de78cfd73e9f577a6835a38a6f14d",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 270,
+      "item_id": "e166c19b-94e6-4156-beeb-ced2e8725cf9",
+      "selected_sha256": "249458d9a3331fe2bb1b4fddb30825dbccbcc3a66bde603a3f917cdf63bc1cdb",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 271,
+      "item_id": "a76edfc8-9c23-4ca6-95ca-a8724e4d2c1d",
+      "selected_sha256": "25c54ee6d2eba4743378c37a9ea01b28eff283bb0164377fb890b677f7b755e5",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 272,
+      "item_id": "7108b2f9-125a-4f81-8da4-23b5453c5d6d",
+      "selected_sha256": "6f6f96e652c0218a51dd6bcf2ae7549f738847aa655680ff7dbb169e31f5b81d",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 273,
+      "item_id": "ae91ff32-37e3-4c79-9bc0-3d0c6f3ee2e0",
+      "selected_sha256": "3027d349e0b75b9d8f6193f62fbfbdd2df38ae937e630b23193a8ddd8188ce5a",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 274,
+      "item_id": "00a5fae1-b7a0-4de8-b52f-6138314fd7e4",
+      "selected_sha256": "c86a44b24cb19448060272fb669f30571dc22c803f18e4e266c7190b8d52f685",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 275,
+      "item_id": "812e1373-9e95-48ce-92a3-ae773eb5b807",
+      "selected_sha256": "b01f264b437968d00d01c6a09c64373188f5f59f06849169bbec358d3227e2e8",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 276,
+      "item_id": "6b64816c-91b9-44eb-b02f-8f7e339a4b0a",
+      "selected_sha256": "c087326c7de9a176b55eb3e4a5d47e732ec3e6693bdaffeb3879b1d785e8a1bf",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 277,
+      "item_id": "85f83af3-fad2-44ae-9def-c2d8b2155014",
+      "selected_sha256": "e9ce042a122199dacdfe5991bd3b0772f875e501f40b082522768318ca0ae436",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 278,
+      "item_id": "bed52f03-9c6a-43dc-be01-165c397875d3",
+      "selected_sha256": "ca85898c3ef9ab451f55a16db06e76d95b2a5b92ae48c0418f5898f9ee672f69",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 279,
+      "item_id": "fb179c25-8164-449c-b3eb-cbded25a4563",
+      "selected_sha256": "18b320134f229bbd6b08a3c05244ee75243d842ce29dc5afc9cb6c7ae516720b",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 280,
+      "item_id": "453ddbeb-c67a-4476-bb12-30c2f1649617",
+      "selected_sha256": "22ea1f4286f7c6bf3a1b664d6fc3b5194e2ca45042ac12fcd5d91139a8296704",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 281,
+      "item_id": "2b7ab8e9-5407-4bac-8e72-093c23d24e17",
+      "selected_sha256": "d5ba5615d2717d78365cbb97d6762e0c090f6af88b667d70e26bba4d7bdc8d13",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 282,
+      "item_id": "91f9ebb6-6576-4357-8557-a7ac8733e665",
+      "selected_sha256": "75b60d6cd7633bee0c0b366f79a2c3a89e0b77b4f32c97972f13e07b0e97ca5b",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 283,
+      "item_id": "3ddcec33-fa58-4c65-b3c4-e047479c2731",
+      "selected_sha256": "f52a87d780a2b9d1b95046a41d9171f825de5f96ae000d5fecb18be2ae228777",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 284,
+      "item_id": "70e60d02-cead-4f6b-84b5-9af3eaf7760c",
+      "selected_sha256": "78e42284ff6d00b10c192da83205fb6298b647984bfc03def6650a8b2fc30eb0",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 285,
+      "item_id": "fc5b35d8-c10d-4f96-a734-97ba962601ef",
+      "selected_sha256": "c9b1aaa162a6057d04aebe0dcb3ed024bcd25b681e3e9acaf3c62e5b9f04ba96",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 286,
+      "item_id": "c213449d-75ac-4015-8c8c-00c8a2fda9b9",
+      "selected_sha256": "fc874b29acc4b160b9717063adc8b46cbe950c1162cb544fdc2c12efcbe49d22",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 287,
+      "item_id": "50d90b13-39d0-40df-8ad0-65885c92b807",
+      "selected_sha256": "cd23f43135314156ce9ca7fe8b71955f2da747af936b19e4ce36c74ee448d311",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 288,
+      "item_id": "50f5c117-c669-4b6b-826b-d372199515e4",
+      "selected_sha256": "158ef12625abe8a5b9dd2b4c912434c75f0882cb210ceacf1f3f5e5e8d834ad4",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 289,
+      "item_id": "3423d869-217a-4f63-b316-d50a130b0fef",
+      "selected_sha256": "641751134c4be8931d756707c77f18130e60f47dea6bada0a1a0a6d8614a1051",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 290,
+      "item_id": "75177b2e-ba46-4ed7-9faa-895bb5fe6ab0",
+      "selected_sha256": "8e8ba3ba97f053dbe9a45cd166c235ec492b9f8b0f948b89daa137b9f5b15eb0",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 291,
+      "item_id": "e4288959-da92-4554-9069-eaaa75cb7ec3",
+      "selected_sha256": "8cb8752619d85e58fd486f67e4d6ed276a67a268c172c0896a04d65ee5eb75ef",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 292,
+      "item_id": "3f33558e-fe92-4bc2-96ef-8efcacc5888a",
+      "selected_sha256": "38eda12c83a18b5ebd98935b963970439f87762e69265863e824b63fe1729a4b",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 293,
+      "item_id": "5380baa7-02ad-4e4e-ae77-7272d539e23d",
+      "selected_sha256": "15cf128ea21d4979114934a2a5dd3af3d471607beab7090ce5e01a231cc444c0",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 294,
+      "item_id": "d352f601-177b-46a8-ac5e-a42707e2f9c0",
+      "selected_sha256": "1c620aa874c10d5c368c3a062a6d0d8d6c3aec1b92274cb28679373f2fbc93d5",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 295,
+      "item_id": "24a9614c-5301-4628-9ce5-d83ab74aace7",
+      "selected_sha256": "5cd3dff3e7b9c6449bc257b6195197cc945d982e41d334060e06b1d251c9c430",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 296,
+      "item_id": "2af46421-c301-4955-90ec-6b8459dc0d52",
+      "selected_sha256": "c95723590ccaff3d79426ace2c8b88c2fce5b98f399e01822322815a6c731a7d",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 297,
+      "item_id": "f97f5da9-94a6-4488-97a8-ff4491063d30",
+      "selected_sha256": "1ad303717120bdc39244204810f2adf31503cd4c06fedd8d32f751615443c721",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 298,
+      "item_id": "9d100b54-f911-4b3d-8fe1-925b307fc47e",
+      "selected_sha256": "dae3d221f4cf9b580023b5fbe997196c3aaa05c93234a9fe7bd029ccf85a0349",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 299,
+      "item_id": "b1de7688-ebfb-424f-90fd-8b5f977e3642",
+      "selected_sha256": "4c07160eef94bba8292d1d520ff04cc3a1bb0f7214834c7a962418db313a01e2",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 300,
+      "item_id": "cc04e934-bc7e-4c61-bc7d-f7d3a763ba14",
+      "selected_sha256": "61104ab3606040af387843e735906da5aabb7e2a518d61be688e5916d4c78a63",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 301,
+      "item_id": "6de3741a-9a4a-4461-aa08-7ef30f1c89d6",
+      "selected_sha256": "7778695aa8f191fcc262402ef9044f853f836255343825f3476975f4b924330f",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 302,
+      "item_id": "60b29971-e7e0-42b9-a3a2-2cb8b1e57f43",
+      "selected_sha256": "135e44dbad42f08d8eaeeba4607d81698bacee1a94eea0a1ac5e6cc3be385b93",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 303,
+      "item_id": "e6873326-963b-458f-a6e7-fb7edf2fd70c",
+      "selected_sha256": "3a48912d83ac1f742dd68e64e7c5130815701face80ea5b73b5b3cbab2317b4c",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 304,
+      "item_id": "52ae38c5-31ee-4025-b42f-14368a2d259a",
+      "selected_sha256": "bb9f2467a2d3da1a5b1f48f7de031d90e14fb765c22d2ab2138338f20386adc4",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 305,
+      "item_id": "357c155d-c909-409c-9348-d5bc25500f51",
+      "selected_sha256": "5c544e87d6315b701f1a5fa90144bffb4ef9b6f099d94c449d61f04723513041",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 306,
+      "item_id": "4c8bd042-8134-4ba3-b931-dc8a74bc37a9",
+      "selected_sha256": "336f634ebc80ef03400a421bebc08efbe246c0f79836667716f917a71429efcd",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 307,
+      "item_id": "d3d50022-b3c5-4f3c-bc79-5b99654d0f15",
+      "selected_sha256": "e40797370eb030dc5f67a04cb09dbea2789e0c127769a1367ff5b0803ecee5ad",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 308,
+      "item_id": "64468447-b3a0-4690-ac38-e7fbd6776cdf",
+      "selected_sha256": "874b04d609d94c2b54b5edccbbd0d0577b4d5db839dd3d1bf49272009d7121ac",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 309,
+      "item_id": "7c858583-73f8-4985-b575-abb3ba6b28fd",
+      "selected_sha256": "6dbd2a7530a7eed6d388fdccf2aa81ad2916a1e5b445d3a6ea927a7cd8215e67",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 310,
+      "item_id": "27ec1282-77d6-45ec-9946-55372b157e8d",
+      "selected_sha256": "c5b322378271e94d33015ed587874e02af4d490630522016eb7337fa9ee99273",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 311,
+      "item_id": "22f3d885-d47b-4fe4-b3c2-af85fc8307f7",
+      "selected_sha256": "5e845c369f02fa5a504ed58ebe33df468e603e9dc6fdae78bb50f4012a9eef13",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 312,
+      "item_id": "9ff76228-3bd8-4f8c-aa95-188c5ec02cc6",
+      "selected_sha256": "674818ed8abfa3acdf44e2ff4b001be64be036ec8ab54666a1e30fc6758a024c",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 313,
+      "item_id": "2a3cba94-1c12-42ef-8a14-cf3b3adb0189",
+      "selected_sha256": "9ea5613f3acdf239127ee90f9959645fee4499921b5e217730d51b680b3df048",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 314,
+      "item_id": "5d1e7dc8-f7f5-4d0f-8013-04d1c2cc652e",
+      "selected_sha256": "f1cb4e2a0888548fcc6d79091c15dddc124637c8678fd4e9a06231139d38e8c5",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 315,
+      "item_id": "baa043c9-4a13-4d1d-8dca-2aa2e9f6fd6a",
+      "selected_sha256": "cdedaa0fd1e6468d6dd07f9a5fb494275d033830db29c687667e2386ef3cc1f1",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 316,
+      "item_id": "baad8f36-2df2-4e99-a23f-df758e1663aa",
+      "selected_sha256": "02992a11a01422609338cb5dca5d3509a9aac1c6b516fd27e151e6cbac3f37eb",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 317,
+      "item_id": "4636a37f-cb2d-48db-9523-227c37c23ffc",
+      "selected_sha256": "f68b6c3835d02671e9dba5c0337ce5ec46cee68aed4610142f409892adc9dc02",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 318,
+      "item_id": "77994bfc-967a-4d6e-a529-bbf34e441654",
+      "selected_sha256": "5cbbc6a61a1ed186ce135485d3b049d7ea55fdb2d9b49e01b774710026ce558d",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 319,
+      "item_id": "ccb74551-934d-4258-9f6c-149a3c181aad",
+      "selected_sha256": "d27fcd0b20ce0ec53f8d833e2eaeafc70975b5bc1a2bd42110365bf0f2c05b2b",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 320,
+      "item_id": "202b647a-3302-425e-a459-e4ad50366f95",
+      "selected_sha256": "45d9662d7a8489dffa06cd95dbf73ec9e4e69edb5a9f3c0b411eb4e32d0bb3b2",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 321,
+      "item_id": "a78c80c8-773c-433a-bdad-0d9e91afcc0c",
+      "selected_sha256": "cedbbe339d7bdb0dc3c7d197ec5105ceac5e2b6e98c7a02e637175c3c093e643",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 322,
+      "item_id": "96fbdd91-ea24-4954-a78d-f29a0e2b39bf",
+      "selected_sha256": "84db43d94bdc461c85125ade79375f04a028bd7b77defdd6208167e7b95522e8",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 323,
+      "item_id": "1183a99d-184e-4eed-a71f-7a4f4b3438a3",
+      "selected_sha256": "b69226ebeda261dbec7ddd6cee1aeb3f965309e46024990d326d44202c828e3f",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 324,
+      "item_id": "250e4f77-ac19-4fdd-aaa0-ab2a0ad15f65",
+      "selected_sha256": "52beb1a985949e0241c948966210742637a0000eee6b043409b48930af7322bf",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 325,
+      "item_id": "22a1f527-f9a3-4c1b-b778-6a725d8a243c",
+      "selected_sha256": "6cec39ba5899de0b017b47037b2abae6fe54a6882fc81a04fa75cd0c4decfdbe",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 326,
+      "item_id": "dbcec64b-8a4b-456b-8d50-4edeae0e322b",
+      "selected_sha256": "0d641f2e7e6d11873e66bd514bfa037f346f5f08295c2e00b4b46d1caf9eaa30",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 327,
+      "item_id": "33bdb310-fcfd-420b-a772-7d2588d527a8",
+      "selected_sha256": "418b473ebb9e0dcee2e3b0f3e5b7d302745a8343ae2ce9a635d41ed13db2905b",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    },
+    {
+      "n": 328,
+      "item_id": "efeb0ac0-bcf6-42fc-ba8a-ec3e2b191130",
+      "selected_sha256": "06c19eb181c2630471b505d5630039d0c2c69a7bc5a12f2dbea99b0fa69ac6a2",
+      "status": "PASS_VISIBLE_COLOUR_BODY_AND_EQUIPMENT",
+      "source_photo_available": true
+    }
+  ]
+}

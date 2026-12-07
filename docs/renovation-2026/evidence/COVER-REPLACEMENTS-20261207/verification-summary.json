@@ -1,0 +1,421 @@
+{
+  "status": "PASS",
+  "completed_at_utc": "2026-12-07T21:58:40.216197+00:00",
+  "published_images": 328,
+  "colour_targets": 214,
+  "factory_targets": 129,
+  "overlap": 15,
+  "locally_corrected_images": 2,
+  "builtin_image_generation_calls": 4,
+  "metadata_cards_corrected": 11,
+  "metadata_same_media_republications": 10,
+  "global_cards": 4046,
+  "global_cards_with_primary": 4046,
+  "global_non_target_bindings_compared": 3718,
+  "public_bodies_downloaded": 656,
+  "max_decoded_mae_against_process_image": 0.0,
+  "max_decoded_mae_against_png_resize": 1.9099305555555555,
+  "global_en": {
+    "checked_at": "2026-12-07T21:57:37.285016+00:00",
+    "locale": "en",
+    "before_total": 4046,
+    "after_total": 4046,
+    "target_count": 328,
+    "non_target_count": 3718,
+    "missing_ids": [],
+    "added_ids": [],
+    "non_target_primary_media_changes": [],
+    "target_primary_media_unchanged": [],
+    "metadata_changes": [
+      {
+        "item_id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+        "targeted": false,
+        "changes": [
+          {
+            "field": "name",
+            "before": "БелАЗ-7527 (углевоз) - желтый",
+            "after": "BelAZ-7527 coal dump truck — yellow / blue",
+            "authorized": true
+          },
+          {
+            "field": "colour_name",
+            "before": null,
+            "after": "жёлтый / синий",
+            "authorized": true
+          }
+        ]
+      },
+      {
+        "item_id": "5ea56229-a215-4cf5-89b6-83350ce8f8b2",
+        "targeted": false,
+        "changes": [
+          {
+            "field": "name",
+            "before": "Модель 5428 седельный тягач - белый",
+            "after": "MAZ-5428 tractor unit — light grey",
+            "authorized": true
+          },
+          {
+            "field": "colour_name",
+            "before": null,
+            "after": "светло-серый",
+            "authorized": true
+          }
+        ]
+      },
+      {
+        "item_id": "62bee43d-1615-4ddc-be4b-46d35da6d0fe",
+        "targeted": false,
+        "changes": [
+          {
+            "field": "name",
+            "before": "Framo V901 Pick-up — Red and Black",
+            "after": "Framo V901 Pick-up — Red / Yellow / Black",
+            "authorized": true
+          },
+          {
+            "field": "colour_name",
+            "before": "Red / Black",
+            "after": "Red / Yellow / Black",
+            "authorized": true
+          }
+        ]
+      },
+      {
+        "item_id": "6d1a1da4-e0bd-495b-8dee-87a76573595f",
+        "targeted": true,
+        "changes": [
+          {
+            "field": "name",
+            "before": "FSO Polonez — Red",
+            "after": "FSO Polonez — Light Blue",
+            "authorized": true
+          },
+          {
+            "field": "colour_name",
+            "before": "Red",
+            "after": "Light Blue",
+            "authorized": true
+          }
+        ]
+      },
+      {
+        "item_id": "74cf982c-3632-48b7-b8fe-295479c64dc6",
+        "targeted": false,
+        "changes": [
+          {
+            "field": "colour_name",
+            "before": "серый",
+            "after": "серый / зелёный",
+            "authorized": true
+          }
+        ]
+      },
+      {
+        "item_id": "8c32e44a-75e5-4d4e-852e-d7e968c88059",
+        "targeted": false,
+        "changes": [
+          {
+            "field": "colour_name",
+            "before": "серый",
+            "after": "зелёный / серый",
+            "authorized": true
+          }
+        ]
+      },
+      {
+        "item_id": "996af7fc-3664-4c7a-9b74-9da8070479db",
+        "targeted": false,
+        "changes": [
+          {
+            "field": "name",
+            "before": "514 бортовой - жёлтый/синий",
+            "after": "MAZ-514 flatbed truck — yellow / grey",
+            "authorized": true
+          },
+          {
+            "field": "colour_name",
+            "before": null,
+            "after": "жёлтый / серый",
+            "authorized": true
+          }
+        ]
+      },
+      {
+        "item_id": "a0840286-f768-4096-903d-8a62361107aa",
+        "targeted": false,
+        "changes": [
+          {
+            "field": "colour_name",
+            "before": "Оранжевый",
+            "after": "красный / белый",
+            "authorized": true
+          }
+        ]
+      },
+      {
+        "item_id": "aed05307-446c-478d-843c-83cd38a4e3a7",
+        "targeted": false,
+        "changes": [
+          {
+            "field": "name",
+            "before": "КрАЗ-255Б1 бортовой тент - оранжевый",
+            "after": "KrAZ-255B1 flatbed truck with canvas cover — sand / orange",
+            "authorized": true
+          },
+          {
+            "field": "colour_name",
+            "before": null,
+            "after": "песочный / оранжевый / хаки",
+            "authorized": true
+          }
+        ]
+      },
+      {
+        "item_id": "d8291904-fe49-4522-bc48-2057e721851d",
+        "targeted": false,
+        "changes": [
+          {
+            "field": "name",
+            "before": "IFA F8 Kombi — Green and Black",
+            "after": "IFA F8 Kombi — Green / Black / Cream / Yellow",
+            "authorized": true
+          },
+          {
+            "field": "colour_name",
+            "before": "Green / Black",
+            "after": "Green / Black / Cream / Yellow",
+            "authorized": true
+          }
+        ]
+      },
+      {
+        "item_id": "ecd3ab6b-1790-47ff-89be-707658d7bebd",
+        "targeted": false,
+        "changes": [
+          {
+            "field": "name",
+            "before": "Wartburg 353 W Kombi 1985 (New Grill) — Yellow",
+            "after": "Wartburg 353 W Kombi 1985 (New Grill) — Light Green",
+            "authorized": true
+          },
+          {
+            "field": "colour_name",
+            "before": "Yellow",
+            "after": "Light Green",
+            "authorized": true
+          }
+        ]
+      }
+    ],
+    "proof_boundary": "All 3718 non-target primary media bindings compared. Their image bodies were not downloaded in the baseline. Target derivatives are independently fetched and decoded.",
+    "status": "pass"
+  },
+  "global_ru": {
+    "checked_at": "2026-12-07T21:57:45.325795+00:00",
+    "locale": "ru",
+    "before_total": 4046,
+    "after_total": 4046,
+    "target_count": 328,
+    "non_target_count": 3718,
+    "missing_ids": [],
+    "added_ids": [],
+    "non_target_primary_media_changes": [],
+    "target_primary_media_unchanged": [],
+    "metadata_changes": [
+      {
+        "item_id": "289d9d78-6b47-4e22-a39c-79f93ad37fc1",
+        "targeted": false,
+        "changes": [
+          {
+            "field": "name",
+            "before": "БелАЗ-7527 (углевоз) - желтый",
+            "after": "БелАЗ-7527 (углевоз) — жёлтый / синий",
+            "authorized": true
+          },
+          {
+            "field": "colour_name",
+            "before": null,
+            "after": "жёлтый / синий",
+            "authorized": true
+          }
+        ]
+      },
+      {
+        "item_id": "5ea56229-a215-4cf5-89b6-83350ce8f8b2",
+        "targeted": false,
+        "changes": [
+          {
+            "field": "name",
+            "before": "МАЗ-5428 седельный тягач - белый",
+            "after": "МАЗ-5428 седельный тягач — светло-серый",
+            "authorized": true
+          },
+          {
+            "field": "colour_name",
+            "before": null,
+            "after": "светло-серый",
+            "authorized": true
+          }
+        ]
+      },
+      {
+        "item_id": "62bee43d-1615-4ddc-be4b-46d35da6d0fe",
+        "targeted": false,
+        "changes": [
+          {
+            "field": "name",
+            "before": "Framo V901 пикап — красный / чёрный",
+            "after": "Framo V901 пикап — красный / жёлтый / чёрный",
+            "authorized": true
+          },
+          {
+            "field": "colour_name",
+            "before": "Red / Black",
+            "after": "Red / Yellow / Black",
+            "authorized": true
+          }
+        ]
+      },
+      {
+        "item_id": "6d1a1da4-e0bd-495b-8dee-87a76573595f",
+        "targeted": true,
+        "changes": [
+          {
+            "field": "name",
+            "before": "FSO Polonez — красный",
+            "after": "FSO Polonez — голубой",
+            "authorized": true
+          },
+          {
+            "field": "colour_name",
+            "before": "Red",
+            "after": "Light Blue",
+            "authorized": true
+          }
+        ]
+      },
+      {
+        "item_id": "74cf982c-3632-48b7-b8fe-295479c64dc6",
+        "targeted": false,
+        "changes": [
+          {
+            "field": "colour_name",
+            "before": "серый",
+            "after": "серый / зелёный",
+            "authorized": true
+          }
+        ]
+      },
+      {
+        "item_id": "8c32e44a-75e5-4d4e-852e-d7e968c88059",
+        "targeted": false,
+        "changes": [
+          {
+            "field": "colour_name",
+            "before": "серый",
+            "after": "зелёный / серый",
+            "authorized": true
+          }
+        ]
+      },
+      {
+        "item_id": "996af7fc-3664-4c7a-9b74-9da8070479db",
+        "targeted": false,
+        "changes": [
+          {
+            "field": "name",
+            "before": "МАЗ-514 бортовой - жёлтый/синий",
+            "after": "МАЗ-514 бортовой — жёлтый / серый",
+            "authorized": true
+          },
+          {
+            "field": "colour_name",
+            "before": null,
+            "after": "жёлтый / серый",
+            "authorized": true
+          }
+        ]
+      },
+      {
+        "item_id": "a0840286-f768-4096-903d-8a62361107aa",
+        "targeted": false,
+        "changes": [
+          {
+            "field": "colour_name",
+            "before": "Оранжевый",
+            "after": "красный / белый",
+            "authorized": true
+          }
+        ]
+      },
+      {
+        "item_id": "aed05307-446c-478d-843c-83cd38a4e3a7",
+        "targeted": false,
+        "changes": [
+          {
+            "field": "name",
+            "before": "КрАЗ-255Б1 бортовой тент - оранжевый",
+            "after": "КрАЗ-255Б1 бортовой с тентом — песочный / оранжевый",
+            "authorized": true
+          },
+          {
+            "field": "colour_name",
+            "before": null,
+            "after": "песочный / оранжевый / хаки",
+            "authorized": true
+          }
+        ]
+      },
+      {
+        "item_id": "d8291904-fe49-4522-bc48-2057e721851d",
+        "targeted": false,
+        "changes": [
+          {
+            "field": "name",
+            "before": "IFA F8 универсал — зелёный / чёрный",
+            "after": "IFA F8 универсал — зелёный / чёрный / кремовый / жёлтый",
+            "authorized": true
+          },
+          {
+            "field": "colour_name",
+            "before": "Green / Black",
+            "after": "Green / Black / Cream / Yellow",
+            "authorized": true
+          }
+        ]
+      },
+      {
+        "item_id": "ecd3ab6b-1790-47ff-89be-707658d7bebd",
+        "targeted": false,
+        "changes": [
+          {
+            "field": "name",
+            "before": "Wartburg 353 W универсал 1985 (New Grill) — жёлтый",
+            "after": "Wartburg 353 W универсал 1985 (New Grill) — салатовый",
+            "authorized": true
+          },
+          {
+            "field": "colour_name",
+            "before": "Yellow",
+            "after": "Light Green",
+            "authorized": true
+          }
+        ]
+      }
+    ],
+    "proof_boundary": "All 3718 non-target primary media bindings compared. Their image bodies were not downloaded in the baseline. Target derivatives are independently fetched and decoded.",
+    "status": "pass"
+  },
+  "source_archive_deletions": 0,
+  "deployments": 0,
+  "application_code_changes": 0,
+  "source_limits": {
+    "actual_subject_photo_comparisons": 321,
+    "factory_only_prior_cover_cases": 7,
+    "independent_attestation_of_external_PRO_generation": false,
+    "metadata_shade_holds": 2,
+    "source_audit_open_colour_questions": 287,
+    "source_audit_additional_factory_review": 301
+  }
+}

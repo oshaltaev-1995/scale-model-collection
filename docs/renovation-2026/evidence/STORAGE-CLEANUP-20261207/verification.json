@@ -1,0 +1,128 @@
+{
+  "status": "PASS",
+  "scope": "Local storage only; no application code, generation, publication or deployment changes",
+  "evidence": {
+    "cache-cleanup-execution.json": {
+      "status": "PASS",
+      "at_utc": "2026-12-07T16:36:34.302786+00:00",
+      "removed_files": 974,
+      "skipped_changed_files": 0,
+      "logical_bytes": 732086956,
+      "free_before_bytes": 2371432448,
+      "free_after_bytes": 3109728256,
+      "directories_preserved": true,
+      "browser_profiles_history_cookies_untouched": true,
+      "application_settings_extensions_untouched": true,
+      "Codex_history_runtimes_untouched": true,
+      "observed_free_delta_bytes": 738295808
+    },
+    "project-cleanup-execution.json": {
+      "status": "PASS",
+      "at_utc": "2026-12-07T16:40:05.954724+00:00",
+      "offloaded_files": 23971,
+      "offloaded_logical_bytes": 17732873249,
+      "skipped_files": 0,
+      "empty_dirs_removed": 998,
+      "free_before_bytes": 3091652608,
+      "free_after_bytes": 20314734592,
+      "project_du_before_bytes": 28010840064,
+      "project_du_after_bytes": 10757664768,
+      "bytes_by_category": {
+        "archive_container": 3326124098,
+        "image_or_reference_role_unclassified": 7461108674,
+        "master_or_accepted_path_label_only": 3603460242,
+        "source_reference": 1844242875,
+        "derived_contact_or_preview": 212266021,
+        "rejected_or_invalid_path_label_only": 85292146,
+        "unpacked_archive_binary": 1198942804,
+        "superseded_or_rejected_generated_attempt": 1436389
+      },
+      "bytes_by_root": {
+        "artifacts": 11634695819,
+        "work": 4125796390,
+        "backend": 1972381040
+      },
+      "restore_map": "/Users/olegshaltaev/Code/OMA-VERSTAS-TRANSFER-20261126/storage-audit-20261207/safe-backed-binary-candidates-root-v3.jsonl",
+      "code_git_history_dependencies_databases_media_untouched": true,
+      "production_changes": 0,
+      "observed_free_delta_bytes": 17223081984
+    },
+    "preservation-verification.json": {
+      "status": "PASS",
+      "at_utc": "2026-12-07T16:40:43.518361+00:00",
+      "groups": {
+        "tracked_files": {
+          "checked": 3621,
+          "changed_or_missing": 0
+        },
+        "figma_files": {
+          "checked": 3,
+          "changed_or_missing": 0
+        },
+        "protected_files": {
+          "checked": 947,
+          "changed_or_missing": 0
+        }
+      },
+      "errors": [],
+      "head_unchanged": true,
+      "worktree_status_unchanged": true,
+      "backend_venv_python_present": true,
+      "frontend_dependencies_present": true,
+      "offloaded_paths_remaining": 0,
+      "code_diff_exit_code": 0
+    },
+    "factory-smoke-verification.json": {
+      "status": "PASS",
+      "at_utc": "2026-12-07T16:41:16.067850+00:00",
+      "command": "backend/.venv/bin/python -B; import existing visual standard and build canonical prompt",
+      "checks": [
+        "Existing project Python environment imports application module",
+        "Canonical background #F3EAD8 unchanged",
+        "Canonical 1536x1024 specification unchanged",
+        "generation_instruction_block constructs successfully"
+      ],
+      "database_connections": 0,
+      "image_generations": 0,
+      "publications": 0
+    },
+    "restore-helper-verification.json": {
+      "status": "PASS",
+      "at_utc": "2026-12-07T16:44:21.415617+00:00",
+      "checks": [
+        "Restore one verified member to isolated destination: PASS",
+        "Existing identical destination preserved: PASS",
+        "Different existing destination refused without overwrite: PASS",
+        "Traversal refused: PASS"
+      ],
+      "fixture_source_sha256": "1ed406431ff0f920f5b6fd1833fc70504f5e92b8013ec633ff386782805b511f",
+      "helper_sha256": "0cfd3252b6d6a30e5281cb4e4a9ffd725b50aac2428f6335135a3e29954b9d07",
+      "actual_project_restores": 0,
+      "temporary_fixture_removed": true,
+      "network_or_keys": false
+    },
+    "root-plan-summary.json": {
+      "status": "PINNED_GIT_IGNORED_ARCHIVED_BINARIES_ONLY",
+      "files": 23971,
+      "logical_bytes": 17732873249,
+      "sha256": "a59cd4087d742e1accf5170f3a317bf3ca2eb2c083f3ed95194c488bd919f32d",
+      "tracked_excluded_files": 64,
+      "parent_plan_sha256": "18b584cb190448b82453dfb02040a761918ca0b231fafc64318a2db264a5ed61"
+    },
+    "cleanup-audit-remote-verification.json": {
+      "status": "PASS",
+      "at_utc": "2026-12-07T16:45:34.876239+00:00",
+      "repo": "oshaltaev-1995/oma-verstas-handoff-20261126",
+      "visibility": "PRIVATE",
+      "tag": "storage-cleanup-20261207",
+      "release_id": 472604297,
+      "url": "https://github.com/oshaltaev-1995/oma-verstas-handoff-20261126/releases/tag/storage-cleanup-20261207",
+      "asset_id": 846479467,
+      "asset_name": "OMA_VERSTAS_STORAGE_CLEANUP_20261207.zip",
+      "bytes": 4753365,
+      "sha256": "86901ac21d177ec7fb78298ffe714cb53e670c60e4ba1bd0b0f3550c3778b632",
+      "actual_remote_body_verified": true,
+      "existing_backup_releases_modified": false
+    }
+  }
+}

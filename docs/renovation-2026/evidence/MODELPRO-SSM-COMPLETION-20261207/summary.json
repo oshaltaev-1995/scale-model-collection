@@ -1,0 +1,221 @@
+{
+  "schema": "OMA_MODELPRO_SSM_CATALOGUE_COMPLETION_V1",
+  "status": "COMPLETE_WITH_VERIFIED_BACKUP_AND_LOCAL_CLEANUP",
+  "created_at_utc": "2026-12-07T01:05:26.384219+00:00",
+  "counts": {
+    "catalogue_cards": 4046,
+    "cards_with_image": 4046,
+    "manufacturers": 34,
+    "manufacturers_fully_illustrated": 34,
+    "publication_targets": 748,
+    "new_attachments": 710,
+    "replacements": 38,
+    "actual_native_outputs": 54,
+    "selected_native_masters": 47,
+    "selected_corrections": 46,
+    "new_ICV_reconstruction": 1,
+    "actual_derivative_body_checks": 2992,
+    "maximum_MAE_RGB_0_255": 2.248534
+  },
+  "input_pins": {
+    "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/backup-release-plan/remote-body-verification.json": "500df30ff48a297b4d3b822400e16750d9f110e5274905730f998f9e8de46ad2",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/backup-release-plan/local-cleanup.json": "52bb3e11d6100902a2cb60daa442bf15bc50d766b928d17a9ef9eb8b7f5cd657",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/checkpoints/final-plan-748.json": "cfef031bdfa5d63fc92e8941ec0c6ac081b3d98cf8d05370e0621deae8aa5b4a",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/checkpoints/final-owner5-748.json": "8a90e49fc012fc333fafd637f03ccf492b6feec392f60b0cfdd7588c1cd0ea59",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/checkpoints/modelpro-readback-actual.json": "21d64050541340bc0b690e2589fb34b2f5bdff8eefe4017a2ffd19a0cceac5de",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/checkpoints/ssm-final-readback-actual.json": "0a917eee609ba2780c254fac1fb2a2d5e00e2b1736a05309e6d76f586c8fca09",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/checkpoints/icv-final-readback-actual.json": "85c3919bc698c86e68c7bcc2b7bb7768bb0b560c9bd97e16105c83847129a20e",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/evidence-supplement/final-ready/manifest.json": "ec02544a9cbcfb731af619cc00c22c9044c4e89a3d39400b7ad9e2490fede6ea",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/evidence-supplement/final-ready/generation-jobs.json": "f6f90006dcf233f38ba45612224dd19a83bf54647e9c0319c61cca75d4bb1465",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/evidence-supplement/final-ready/source-references.json": "9136617a71cbb7b58c9b348f7e1b8528d66a13a3ba892b14504429d3b03fec81",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/baseline/catalogue-before.json": "ea1626266fc60900a1be6e577e4f5261fa1a69135bd0787046bb3a4e1de31ff4",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/baseline/archive-inventory.json": "d906886b86413121ea7a47f13c83a1d7e89e0dd3245f6b5f5493cde7c3096f96",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/backup-release-plan/transfer-plan-final17.json": "35782e2c96c382a43c1b7027287d9d10c42750eebfcfea6813f09108aa1087ad",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/backup-release-plan/SHA256SUMS.txt": "6ff54f081b223006b18eea6de73f9f0977f23260118baea8c74b2e5c24b71977",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/backup-release-plan/RESTORE-WINDOWS.txt": "6976030cad67793bf758475807b65a193ce37874cd2bb087c42db3b6dbbee95f",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/backup-release-plan/prepare-final-report.py": "87b802af1147f6c4408416bbdffd164f33c88bc5d1386f01baa7c02fd00918ec"
+  },
+  "producer_coverage_and_this_publication": {
+    "ALF": {
+      "total": 69,
+      "kept": 69
+    },
+    "Classicbus": {
+      "total": 67,
+      "kept": 67
+    },
+    "DeAgostini": {
+      "total": 640,
+      "kept": 640
+    },
+    "DiP Models": {
+      "total": 225,
+      "kept": 225
+    },
+    "ICV Models": {
+      "total": 88,
+      "kept": 87,
+      "new": 1
+    },
+    "IST Models": {
+      "total": 150,
+      "kept": 150
+    },
+    "MODIMIO": {
+      "total": 232,
+      "kept": 232
+    },
+    "ModelPro": {
+      "total": 283,
+      "new": 232,
+      "kept": 51
+    },
+    "Start Scale Models (SSM)": {
+      "total": 524,
+      "new": 477,
+      "kept": 10,
+      "replaced": 37
+    },
+    "Ultra Models": {
+      "total": 27,
+      "kept": 27
+    },
+    "Vector Models": {
+      "total": 236,
+      "kept": 236
+    },
+    "Автоистория (АИСТ)": {
+      "total": 188,
+      "kept": 188
+    },
+    "Агат": {
+      "total": 10,
+      "kept": 10
+    },
+    "Аргон": {
+      "total": 1,
+      "kept": 1
+    },
+    "Двигатель": {
+      "total": 4,
+      "kept": 4
+    },
+    "Досуг": {
+      "total": 17,
+      "kept": 17
+    },
+    "Киммерия": {
+      "total": 47,
+      "kept": 47
+    },
+    "Компаньон": {
+      "total": 73,
+      "kept": 73
+    },
+    "ЛОМО / ЛОМО-АВМ": {
+      "total": 96,
+      "kept": 96
+    },
+    "Миниград": {
+      "total": 38,
+      "kept": 38
+    },
+    "Миниклассик": {
+      "total": 40,
+      "kept": 40
+    },
+    "Наш Автопром": {
+      "total": 548,
+      "kept": 548
+    },
+    "Наши Грузовики": {
+      "total": 45,
+      "kept": 45
+    },
+    "ПО «Тантал»": {
+      "total": 14,
+      "kept": 14
+    },
+    "Прогресс (Москва)": {
+      "total": 2,
+      "kept": 2
+    },
+    "Радон": {
+      "total": 29,
+      "kept": 29
+    },
+    "Русская миниатюра": {
+      "total": 9,
+      "kept": 9
+    },
+    "СарЛаб": {
+      "total": 125,
+      "kept": 125
+    },
+    "Советские ремейки": {
+      "total": 54,
+      "kept": 54
+    },
+    "Советский Автобус (СОВА)": {
+      "total": 74,
+      "kept": 73,
+      "replaced": 1
+    },
+    "Технопарк": {
+      "total": 2,
+      "kept": 2
+    },
+    "ФиНоКо": {
+      "total": 22,
+      "kept": 22
+    },
+    "Элекон (АРЕК)": {
+      "total": 62,
+      "kept": 62
+    },
+    "Электроприбор": {
+      "total": 5,
+      "kept": 5
+    }
+  },
+  "backup": {
+    "repo": "oshaltaev-1995/oma-verstas-handoff-20261126",
+    "visibility": "PRIVATE",
+    "release_id": 471655337,
+    "release_url": "https://github.com/oshaltaev-1995/oma-verstas-handoff-20261126/releases/tag/catalogue-illustration-archives-20261207",
+    "tag": "catalogue-illustration-archives-20261207",
+    "source_archives": 16,
+    "evidence_supplement_archives": 1,
+    "service_assets": 2,
+    "actual_remote_asset_count": 19,
+    "actual_remote_bytes_SHA_verified": 2744803232,
+    "supplement_bytes": 491958366,
+    "supplement_sha256": "648249971e6f333c9b1da750098cd5080e5fc8738cf21d200d8317607be33468",
+    "original_ZIPs_deleted": 16,
+    "own_staged_supplement_deleted": true,
+    "logical_archive_bytes_deleted": 2744799890,
+    "available_bytes_before": 1144455168,
+    "available_bytes_after": 3892527104,
+    "measured_free_space_change_bytes": 2748071936
+  },
+  "known_missing_source_photo": {
+    "item_id": "1fc57aad-b157-4db0-b28a-cb930d091245",
+    "article": "SSM7069",
+    "missing_gallery_position": 4,
+    "other_photos_preserved": 3
+  },
+  "scope_limits": [
+    "All current public cards have primary images; this does not prove complete historical manufacturer assortments.",
+    "Upload original SHA is attested by literal actual Owner5, independently of anonymous derivative byte hashes.",
+    "Three prior anonymous body-check receipts are consolidated without repeating old747 downloads.",
+    "Actual photo inputs/prompts/native outputs are attested for the47 selected built-in masters here; external PRO dispatch is not independently attested.",
+    "Earlier handoff and application-preredesign releases are separate backups and are not targets of this cleanup."
+  ],
+  "document_generator_actions": {
+    "new_HTTP_requests": 0,
+    "binary_images_or_ZIPs_read": 0,
+    "uploads": 0,
+    "Git_writes": 0,
+    "source_deletions": 0
+  }
+}

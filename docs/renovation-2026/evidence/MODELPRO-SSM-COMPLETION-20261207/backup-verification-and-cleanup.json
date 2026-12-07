@@ -1,0 +1,801 @@
+{
+  "schema": "OMA_BACKUP_VERIFICATION_AND_CLEANUP_V1",
+  "sealed_plan": {
+    "state": "SEALED",
+    "created_at_utc": "2026-12-07T00:44:36.075638+00:00",
+    "must_wait_for_parent_signal": "All publication queues and final RU/EN catalogue census completed; root explicitly starts backup stage",
+    "repo": "oshaltaev-1995/oma-verstas-handoff-20261126",
+    "require_visibility": "PRIVATE",
+    "tag": "catalogue-illustration-archives-20261207",
+    "title": "OMA VERSTAS illustration archives — 7 December 2026",
+    "release_initial_state": "draft",
+    "assets": [
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_ALF_69_WEBP.zip",
+        "name": "OMA_ALF_69_WEBP.zip",
+        "bytes": 73366197,
+        "sha256": "874370ce944c46c8aa218d54e4b47c1a9396e45518c59b5c50adaf544eccd466",
+        "zip_entries": 76,
+        "uncompressed_bytes": 76230540,
+        "image_entries": 70,
+        "unsafe_zip_paths": [],
+        "stat_mtime_ns": 1796227446057082528,
+        "role": "source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_COMPANION_72_WEBP.zip",
+        "name": "OMA_COMPANION_72_WEBP.zip",
+        "bytes": 74214021,
+        "sha256": "c8616c15835a42da48630c7d728cc6437be03096f8ed88c181190de00ad380ec",
+        "zip_entries": 79,
+        "uncompressed_bytes": 77616743,
+        "image_entries": 73,
+        "unsafe_zip_paths": [],
+        "stat_mtime_ns": 1796223748586960507,
+        "role": "source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_ICV_85_WEBP_REBUILT.zip",
+        "name": "OMA_ICV_85_WEBP_REBUILT.zip",
+        "bytes": 84557344,
+        "sha256": "80c37cef63f4a65efbd3869f3750d8f31246fb806ae93b709ea50eb418ee4d6a",
+        "zip_entries": 94,
+        "uncompressed_bytes": 88456934,
+        "image_entries": 86,
+        "unsafe_zip_paths": [],
+        "stat_mtime_ns": 1796245386636865251,
+        "role": "source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_IST_87_WEBP.zip",
+        "name": "OMA_IST_87_WEBP.zip",
+        "bytes": 86619510,
+        "sha256": "a35cdef91ba175c76b900cabac997aca5fd7829758c311316cc486ac5594a260",
+        "zip_entries": 95,
+        "uncompressed_bytes": 90201960,
+        "image_entries": 88,
+        "unsafe_zip_paths": [],
+        "stat_mtime_ns": 1796244893342299592,
+        "role": "source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_KIMMERIA_47_WEBP.zip",
+        "name": "OMA_KIMMERIA_47_WEBP.zip",
+        "bytes": 46229963,
+        "sha256": "1383028e3bab450987676cd2b934bc49281cfef819bdf8bc5ccf8165e663e013",
+        "zip_entries": 53,
+        "uncompressed_bytes": 47874705,
+        "image_entries": 48,
+        "unsafe_zip_paths": [],
+        "stat_mtime_ns": 1796184522040114872,
+        "role": "source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_LOMO_94_WEBP.zip",
+        "name": "OMA_LOMO_94_WEBP.zip",
+        "bytes": 101121966,
+        "sha256": "cff020e914c7de91a2dcda9e8bd3b021d6efd357bac22d4f10c5c59e0022164b",
+        "zip_entries": 102,
+        "uncompressed_bytes": 105361641,
+        "image_entries": 95,
+        "unsafe_zip_paths": [],
+        "stat_mtime_ns": 1796232769670307659,
+        "role": "source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_AIST_163_WebP.zip",
+        "name": "OMA_VERSTAS_AIST_163_WebP.zip",
+        "bytes": 140876332,
+        "sha256": "08179df2d7f07c5fdaa3ddd52886d967c480f53ea00b711805803a921a6bddce",
+        "zip_entries": 169,
+        "uncompressed_bytes": 145025096,
+        "image_entries": 163,
+        "unsafe_zip_paths": [],
+        "stat_mtime_ns": 1796327136315409017,
+        "role": "source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_DIP_VECTOR_414_ready_review.zip",
+        "name": "OMA_VERSTAS_DIP_VECTOR_414_ready_review.zip",
+        "bytes": 372753824,
+        "sha256": "bf61f32551759830ab58958ae4726afc8dba2a473814dc7aa63982d253c7da13",
+        "zip_entries": 1285,
+        "uncompressed_bytes": 387246554,
+        "image_entries": 416,
+        "unsafe_zip_paths": [],
+        "stat_mtime_ns": 1796353866872421403,
+        "role": "source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_FIXES_248.zip",
+        "name": "OMA_VERSTAS_FIXES_248.zip",
+        "bytes": 320402020,
+        "sha256": "5ad784f78d2843a374b9b4c3c66ffc2a81c6af14bdefaf275bf5ca234cf1bbbf",
+        "zip_entries": 253,
+        "uncompressed_bytes": 323056308,
+        "image_entries": 248,
+        "unsafe_zip_paths": [],
+        "stat_mtime_ns": 1796579705628391126,
+        "role": "source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_ModelPro_232.zip",
+        "name": "OMA_VERSTAS_ModelPro_232.zip",
+        "bytes": 171161155,
+        "sha256": "3a92c3793e60ec910b4423e9ab54095b9f18e8261f14062d49e6b02a1e96cb9c",
+        "zip_entries": 237,
+        "uncompressed_bytes": 173139734,
+        "image_entries": 232,
+        "unsafe_zip_paths": [],
+        "stat_mtime_ns": 1796584906264579483,
+        "role": "source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_ModelPro_batch01_PREFLIGHT_24.zip",
+        "name": "OMA_VERSTAS_ModelPro_batch01_PREFLIGHT_24.zip",
+        "bytes": 15467,
+        "sha256": "7a0a12fe2aec6cc47423f10b3529202fd089da663ca6eb34ca3e040f46cde88a",
+        "zip_entries": 7,
+        "uncompressed_bytes": 52992,
+        "image_entries": 0,
+        "unsafe_zip_paths": [],
+        "stat_mtime_ns": 1796370268079247734,
+        "role": "source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_Modimio_Legendary_Trucks_USSR_122_WEBP.zip",
+        "name": "OMA_VERSTAS_Modimio_Legendary_Trucks_USSR_122_WEBP.zip",
+        "bytes": 110765454,
+        "sha256": "03ae7fa56f7afa3aa6b8ba7e71f255bc310e2d15948925c459f34b09b08eaaeb",
+        "zip_entries": 130,
+        "uncompressed_bytes": 113789244,
+        "image_entries": 122,
+        "unsafe_zip_paths": [],
+        "stat_mtime_ns": 1796308396929000589,
+        "role": "source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_Modimio_Nashi_Avtobusy_and_Specials_81_WEBP.zip",
+        "name": "OMA_VERSTAS_Modimio_Nashi_Avtobusy_and_Specials_81_WEBP.zip",
+        "bytes": 72499490,
+        "sha256": "8c6ac35b35c0ad5d4fd16b3d06df68c926a008d0539ce9a8988f8c8b3ace0887",
+        "zip_entries": 90,
+        "uncompressed_bytes": 73991382,
+        "image_entries": 81,
+        "unsafe_zip_paths": [],
+        "stat_mtime_ns": 1796270529241728356,
+        "role": "source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_SarLab_121_WebP.zip",
+        "name": "OMA_VERSTAS_SarLab_121_WebP.zip",
+        "bytes": 114586690,
+        "sha256": "dfe1283bd8f2865a958d606a09d21d17f0f53df6979d9d6122fd539825b2bd05",
+        "zip_entries": 127,
+        "uncompressed_bytes": 117260926,
+        "image_entries": 121,
+        "unsafe_zip_paths": [],
+        "stat_mtime_ns": 1796318674924219333,
+        "role": "source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_Start_Scale_Models_001-200.zip",
+        "name": "OMA_VERSTAS_Start_Scale_Models_001-200.zip",
+        "bytes": 137518535,
+        "sha256": "e99896974627cc7d9240ac044c3254ad3afdfc0081a7fcb5bf4f6f9f4bb19a3c",
+        "zip_entries": 205,
+        "uncompressed_bytes": 139540617,
+        "image_entries": 200,
+        "unsafe_zip_paths": [],
+        "stat_mtime_ns": 1796587388752255144,
+        "role": "source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_Start_Scale_Models_524.zip",
+        "name": "OMA_VERSTAS_Start_Scale_Models_524.zip",
+        "bytes": 346153556,
+        "sha256": "1aac721d74a0017f124ce39a9bf2ac9f193bde2f4e4125c0d56ce011f701933e",
+        "zip_entries": 530,
+        "uncompressed_bytes": 351830645,
+        "image_entries": 524,
+        "unsafe_zip_paths": [],
+        "stat_mtime_ns": 1796590531599439532,
+        "role": "source_archive"
+      },
+      {
+        "role": "evidence_supplement",
+        "state": "PACKAGED_VERIFIED_CRC_SHA",
+        "name": "OMA_VERSTAS_PUBLICATION_EVIDENCE_20261207.zip",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/evidence-supplement/OMA_VERSTAS_PUBLICATION_EVIDENCE_20261207.zip",
+        "bytes": 491958366,
+        "sha256": "648249971e6f333c9b1da750098cd5080e5fc8738cf21d200d8317607be33468",
+        "deletion_by_verifier": false
+      }
+    ],
+    "asset_count_archives": 17,
+    "source_total_bytes": 2252841524,
+    "checksum_asset": "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/backup-release-plan/SHA256SUMS.txt",
+    "checksum_asset_sha256": "6ff54f081b223006b18eea6de73f9f0977f23260118baea8c74b2e5c24b71977",
+    "readme_asset": "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/backup-release-plan/RESTORE-WINDOWS.txt",
+    "release_body_file": "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/backup-release-plan/release-body.txt",
+    "strategy": "One private Release: sixteen original ZIPs plus one separately packaged evidence supplement ZIP, SHA256SUMS.txt for all17 archives and RESTORE-WINDOWS.txt. Direct file upload; actual remote bodies stream into SHA. No second large local copy.",
+    "working_memory_limit_bytes": 1048576,
+    "extra_disk_space": "Small receipts only; upload source file directly; remote verification streams into SHA256, never into another full on-disk archive.",
+    "expected_github_assets": 19,
+    "post_upload_checks": [
+      "Repository still private and release/tag/id exact",
+      "Exactly17 expected archive assets:16 immutable source_archive plus1 evidence_supplement; plus2 pinned service assets =19",
+      "Stream every actual authenticated asset body into SHA256 and compare all17 archive sizes/SHA and both service asset sizes/SHA",
+      "Keep remote-body-verification receipt including releaseID, assetIDs, names, actual bytes/SHA and plan/script pins",
+      "Re-hash original16 ZIPs before any root-authorized deletion; verifier contains no deletion operation",
+      "Publish prepared release only after remote readback verification, then verify private download links"
+    ],
+    "deletion_scope": "Verifier never deletes. After remote verification, root may delete only the exact16 original ZIP paths from immutable source allowlist, following local SHA/stat recheck. Evidence supplement is separate own work scratch and can be removed only by root after verification.",
+    "operations_executed": {
+      "github_create": false,
+      "github_upload": false,
+      "github_publish": false,
+      "source_delete": false
+    },
+    "source_inventory_sha256": "d906886b86413121ea7a47f13c83a1d7e89e0dd3245f6b5f5493cde7c3096f96",
+    "crc_report": "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/baseline/archive-crc-readback.json",
+    "free_bytes_now": 2368352256,
+    "readme_asset_sha256": "6976030cad67793bf758475807b65a193ce37874cd2bb087c42db3b6dbbee95f",
+    "release_body_sha256": "c7c88b5551ff627729d1de83aaaff75cc9137001db812ccba035271d44c5e1f4",
+    "prepared_readonly_remote_verifier": {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/backup-release-plan/verify-private-release.py",
+      "sha256": "75e7304bc6e1c5e1dfdd9e2d20a41a8b152135d0ec99c9ce77e36c146ee7a6aa",
+      "executed": false,
+      "local_validation": "Compile PASS; isolated mocked resolve_release tests under PYTHONOPTIMIZE=1 PASS; full verifier main and network not executed",
+      "required_argument": "--plan-file SEALED_PLAN --expected-plan-sha256 FINAL_SEALED_SHA",
+      "review": "Authenticated gh release view resolves private draft ID; REST lookup by exact ID cross-checks tag/ID/draft. Existing immutable17archive +2service body/SHA gates unchanged."
+    },
+    "source_archive_count": 16,
+    "evidence_supplement_count": 1,
+    "archive_count_planned": 17,
+    "source_archive_allowlist": {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/baseline/archive-inventory.json",
+      "sha256": "d906886b86413121ea7a47f13c83a1d7e89e0dd3245f6b5f5493cde7c3096f96",
+      "count": 16,
+      "directory": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения",
+      "immutable_match_fields": [
+        "name",
+        "path",
+        "bytes",
+        "sha256"
+      ]
+    },
+    "checksum_asset_state": "SEALED_17_ARCHIVES",
+    "readme_asset_state": "SEALED_17_ARCHIVES",
+    "archive_total_bytes": 2744799890,
+    "previous_plan": {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/backup-release-plan/transfer-plan-source16-v2.json",
+      "sha256": "a5eaeee3aa4edb6a6083d54826939f37406ccdbe567a7fd5e876bcd2883c360c"
+    },
+    "publication_stage_complete": true,
+    "sealing_steps": [
+      "Finish authorized publication stage and record actual catalogue coverage separately",
+      "Package evidence supplement once in its separate root work directory; record actual regular-file path/name/bytes/SHA; do not fabricate these fields",
+      "Replace supplement NOT_PACKAGED state with PACKAGED after ZIP CRC and input manifest checks",
+      "Write SHA256SUMS.txt for all17 actual archive entries, preserving16 original names/SHA exactly",
+      "Promote RESTORE-WINDOWS-17-DRAFT.txt to final RESTORE-WINDOWS.txt; hash both service assets",
+      "Set state SEALED and publication_stage_complete true only after parent confirms publication stage complete; preserve draft",
+      "Save final transfer-plan.json and print/pin actualSHA; invoke verifier only with that expected planSHA after upload"
+    ],
+    "draft_readme_file": "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/backup-release-plan/RESTORE-WINDOWS-17-DRAFT.txt",
+    "draft_release_body_file": "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/backup-release-plan/release-body-17-DRAFT.txt",
+    "draft_revision": 4,
+    "previous_draft": {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/backup-release-plan/transfer-plan-17-draft.json",
+      "sha256": "33a6c4aa39f75a6ee5aff81b5c3b3912ca2eaec99d725f474a6311e60e9e37ac",
+      "preserved_unchanged": true
+    },
+    "revision_scope": "Only verifier lookup changed from REST-by-tag to CLI tag→ID then REST-by-ID. Source16 immutable allowlist and unpackaged supplement remain unchanged. Other historical preparation fields are not a fresh remote-state receipt.",
+    "publication_proof": {
+      "status": "FINAL_748_CONSOLIDATED_LOCAL_BINDINGS_VERIFIED",
+      "scope": "SSM514_checkpoint_plus_ICV1_fresh_readback",
+      "planned_all_scopes": 748,
+      "selected_body_targets": 515,
+      "actual_SSM_body_checks": 2056,
+      "actual_ICV_body_checks": 4,
+      "reused_ModelPro_Ikarus_body_checks": 932,
+      "combined_actual_body_checks": 2992,
+      "JSON_GET_count": 2228,
+      "maximum_SSM_MAE": 2.248534,
+      "maximum_ICV_MAE": 1.211975,
+      "global_total": 4046,
+      "global_primary_count": 4046,
+      "global_missing_image_count": 0,
+      "global_catalogue_image_coverage_complete": true,
+      "global_image_coverage_percent": 100.0,
+      "global_missing_cards": {
+        "ru": [],
+        "en": []
+      },
+      "historical747_readback": {
+        "status": "FINAL_READBACK_LOCAL_BINDINGS_VERIFIED",
+        "scope": "ssm",
+        "planned_all_scopes": 747,
+        "selected_body_targets": 514,
+        "actual_SSM_body_checks": 2056,
+        "reused_ModelPro_Ikarus_body_checks": 932,
+        "combined_actual_body_checks": 2988,
+        "JSON_GET_count": 2140,
+        "maximum_SSM_MAE": 2.248534,
+        "global_total": 4046,
+        "global_primary_count": 4045,
+        "global_missing_image_count": 1,
+        "global_catalogue_image_coverage_complete": false,
+        "global_image_coverage_percent": 99.975,
+        "global_missing_cards": {
+          "ru": [
+            {
+              "item_id": "f1557305-afa4-4278-843d-a85ec0a7c9a1",
+              "name": "ГАЗ-24-24 «Волга», ГОН",
+              "article_number": null,
+              "source_article": "ICV240D"
+            }
+          ],
+          "en": [
+            {
+              "item_id": "f1557305-afa4-4278-843d-a85ec0a7c9a1",
+              "name": "GAZ-24-24 Volga, special-purpose garage",
+              "article_number": null,
+              "source_article": "ICV240D"
+            }
+          ]
+        },
+        "known_missing_ICV_does_not_block_archive": true,
+        "new_HTTP_checks_performed_by_builder": 0,
+        "receipt": {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/checkpoints/ssm-final-readback-actual.json",
+          "sha256": "0a917eee609ba2780c254fac1fb2a2d5e00e2b1736a05309e6d76f586c8fca09",
+          "bytes": 16572151,
+          "planned_member": "objects/sha256/0a/0a917eee609ba2780c254fac1fb2a2d5e00e2b1736a05309e6d76f586c8fca09",
+          "declared_sha256": "0a917eee609ba2780c254fac1fb2a2d5e00e2b1736a05309e6d76f586c8fca09",
+          "declared_sha_matches": true
+        }
+      },
+      "old747_body_downloads_repeated_by_consolidation": 0,
+      "checkpoint_reuse_scope": "Existing actual body receipts retained; fresh4046 census confirms unchanged historical747 public primary/source-SHA bindings. Those747 derivative bytes were not downloaded again.",
+      "new_HTTP_checks_performed_by_builder": 0,
+      "receipt": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/checkpoints/icv-final-readback-actual.json",
+        "sha256": "85c3919bc698c86e68c7bcc2b7bb7768bb0b560c9bd97e16105c83847129a20e",
+        "bytes": 11875850,
+        "planned_member": "objects/sha256/85/85c3919bc698c86e68c7bcc2b7bb7768bb0b560c9bd97e16105c83847129a20e",
+        "declared_sha256": "85c3919bc698c86e68c7bcc2b7bb7768bb0b560c9bd97e16105c83847129a20e",
+        "declared_sha_matches": true
+      },
+      "historical747_selected_plan": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/checkpoints/final-plan-747.json",
+        "sha256": "4d2fa8adabda3c27326c272108d5062a49efab0b635958282f11d40bf9f90338",
+        "bytes": 324909,
+        "planned_member": "objects/sha256/4d/4d2fa8adabda3c27326c272108d5062a49efab0b635958282f11d40bf9f90338",
+        "declared_sha256": "4d2fa8adabda3c27326c272108d5062a49efab0b635958282f11d40bf9f90338",
+        "declared_sha_matches": true
+      },
+      "historical747_actual_Owner5": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/checkpoints/final-owner5-747.json",
+        "sha256": "b57ff9cafd73537b7dded42381ed4d88dcb28ede1100e97f0901f45d98484dc6",
+        "bytes": 354279,
+        "planned_member": "objects/sha256/b5/b57ff9cafd73537b7dded42381ed4d88dcb28ede1100e97f0901f45d98484dc6",
+        "declared_sha256": "b57ff9cafd73537b7dded42381ed4d88dcb28ede1100e97f0901f45d98484dc6",
+        "declared_sha_matches": true
+      }
+    },
+    "sealed_at_utc": "2026-12-07T00:48:54.024105+00:00"
+  },
+  "actual_remote_verification": {
+    "status": "PASS",
+    "repo": "oshaltaev-1995/oma-verstas-handoff-20261126",
+    "visibility": "PRIVATE",
+    "tag": "catalogue-illustration-archives-20261207",
+    "release_id": 471655337,
+    "release_draft_at_verification": true,
+    "release_url": "https://github.com/oshaltaev-1995/oma-verstas-handoff-20261126/releases/tag/untagged-f489d62f2e27609cccf4",
+    "completed_at_utc": "2026-12-07T01:04:06.571668+00:00",
+    "plan_sha256": "35782e2c96c382a43c1b7027287d9d10c42750eebfcfea6813f09108aa1087ad",
+    "verifier_sha256": "75e7304bc6e1c5e1dfdd9e2d20a41a8b152135d0ec99c9ce77e36c146ee7a6aa",
+    "assets": [
+      {
+        "name": "OMA_ALF_69_WEBP.zip",
+        "asset_id": 843150271,
+        "bytes": 73366197,
+        "sha256": "874370ce944c46c8aa218d54e4b47c1a9396e45518c59b5c50adaf544eccd466",
+        "actual_remote_body": "PASS"
+      },
+      {
+        "name": "OMA_COMPANION_72_WEBP.zip",
+        "asset_id": 843152456,
+        "bytes": 74214021,
+        "sha256": "c8616c15835a42da48630c7d728cc6437be03096f8ed88c181190de00ad380ec",
+        "actual_remote_body": "PASS"
+      },
+      {
+        "name": "OMA_ICV_85_WEBP_REBUILT.zip",
+        "asset_id": 843154274,
+        "bytes": 84557344,
+        "sha256": "80c37cef63f4a65efbd3869f3750d8f31246fb806ae93b709ea50eb418ee4d6a",
+        "actual_remote_body": "PASS"
+      },
+      {
+        "name": "OMA_IST_87_WEBP.zip",
+        "asset_id": 843156387,
+        "bytes": 86619510,
+        "sha256": "a35cdef91ba175c76b900cabac997aca5fd7829758c311316cc486ac5594a260",
+        "actual_remote_body": "PASS"
+      },
+      {
+        "name": "OMA_KIMMERIA_47_WEBP.zip",
+        "asset_id": 843159065,
+        "bytes": 46229963,
+        "sha256": "1383028e3bab450987676cd2b934bc49281cfef819bdf8bc5ccf8165e663e013",
+        "actual_remote_body": "PASS"
+      },
+      {
+        "name": "OMA_LOMO_94_WEBP.zip",
+        "asset_id": 843160121,
+        "bytes": 101121966,
+        "sha256": "cff020e914c7de91a2dcda9e8bd3b021d6efd357bac22d4f10c5c59e0022164b",
+        "actual_remote_body": "PASS"
+      },
+      {
+        "name": "OMA_VERSTAS_AIST_163_WebP.zip",
+        "asset_id": 843163006,
+        "bytes": 140876332,
+        "sha256": "08179df2d7f07c5fdaa3ddd52886d967c480f53ea00b711805803a921a6bddce",
+        "actual_remote_body": "PASS"
+      },
+      {
+        "name": "OMA_VERSTAS_DIP_VECTOR_414_ready_review.zip",
+        "asset_id": 843166311,
+        "bytes": 372753824,
+        "sha256": "bf61f32551759830ab58958ae4726afc8dba2a473814dc7aa63982d253c7da13",
+        "actual_remote_body": "PASS"
+      },
+      {
+        "name": "OMA_VERSTAS_FIXES_248.zip",
+        "asset_id": 843178672,
+        "bytes": 320402020,
+        "sha256": "5ad784f78d2843a374b9b4c3c66ffc2a81c6af14bdefaf275bf5ca234cf1bbbf",
+        "actual_remote_body": "PASS"
+      },
+      {
+        "name": "OMA_VERSTAS_ModelPro_232.zip",
+        "asset_id": 843185202,
+        "bytes": 171161155,
+        "sha256": "3a92c3793e60ec910b4423e9ab54095b9f18e8261f14062d49e6b02a1e96cb9c",
+        "actual_remote_body": "PASS"
+      },
+      {
+        "name": "OMA_VERSTAS_ModelPro_batch01_PREFLIGHT_24.zip",
+        "asset_id": 843190100,
+        "bytes": 15467,
+        "sha256": "7a0a12fe2aec6cc47423f10b3529202fd089da663ca6eb34ca3e040f46cde88a",
+        "actual_remote_body": "PASS"
+      },
+      {
+        "name": "OMA_VERSTAS_Modimio_Legendary_Trucks_USSR_122_WEBP.zip",
+        "asset_id": 843190213,
+        "bytes": 110765454,
+        "sha256": "03ae7fa56f7afa3aa6b8ba7e71f255bc310e2d15948925c459f34b09b08eaaeb",
+        "actual_remote_body": "PASS"
+      },
+      {
+        "name": "OMA_VERSTAS_Modimio_Nashi_Avtobusy_and_Specials_81_WEBP.zip",
+        "asset_id": 843193022,
+        "bytes": 72499490,
+        "sha256": "8c6ac35b35c0ad5d4fd16b3d06df68c926a008d0539ce9a8988f8c8b3ace0887",
+        "actual_remote_body": "PASS"
+      },
+      {
+        "name": "OMA_VERSTAS_SarLab_121_WebP.zip",
+        "asset_id": 843195231,
+        "bytes": 114586690,
+        "sha256": "dfe1283bd8f2865a958d606a09d21d17f0f53df6979d9d6122fd539825b2bd05",
+        "actual_remote_body": "PASS"
+      },
+      {
+        "name": "OMA_VERSTAS_Start_Scale_Models_001-200.zip",
+        "asset_id": 843199264,
+        "bytes": 137518535,
+        "sha256": "e99896974627cc7d9240ac044c3254ad3afdfc0081a7fcb5bf4f6f9f4bb19a3c",
+        "actual_remote_body": "PASS"
+      },
+      {
+        "name": "OMA_VERSTAS_Start_Scale_Models_524.zip",
+        "asset_id": 843203731,
+        "bytes": 346153556,
+        "sha256": "1aac721d74a0017f124ce39a9bf2ac9f193bde2f4e4125c0d56ce011f701933e",
+        "actual_remote_body": "PASS"
+      },
+      {
+        "name": "OMA_VERSTAS_PUBLICATION_EVIDENCE_20261207.zip",
+        "asset_id": 843239600,
+        "bytes": 491958366,
+        "sha256": "648249971e6f333c9b1da750098cd5080e5fc8738cf21d200d8317607be33468",
+        "actual_remote_body": "PASS"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "asset_id": 843239601,
+        "bytes": 1712,
+        "sha256": "6ff54f081b223006b18eea6de73f9f0977f23260118baea8c74b2e5c24b71977",
+        "actual_remote_body": "PASS"
+      },
+      {
+        "name": "RESTORE-WINDOWS.txt",
+        "asset_id": 843239597,
+        "bytes": 1630,
+        "sha256": "6976030cad67793bf758475807b65a193ce37874cd2bb087c42db3b6dbbee95f",
+        "actual_remote_body": "PASS"
+      }
+    ],
+    "actual_remote_bytes": 2744803232,
+    "archive_count": 17,
+    "source_archive_count": 16,
+    "evidence_supplement_count": 1,
+    "immutable_source_inventory_sha256": "d906886b86413121ea7a47f13c83a1d7e89e0dd3245f6b5f5493cde7c3096f96",
+    "local_sha_recheck": "PASS",
+    "local_stat": [
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_ALF_69_WEBP.zip",
+        "inode": 83352820,
+        "bytes": 73366197,
+        "mtime_ns": 1796227446057082528
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_COMPANION_72_WEBP.zip",
+        "inode": 83309733,
+        "bytes": 74214021,
+        "mtime_ns": 1796223748586960507
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_ICV_85_WEBP_REBUILT.zip",
+        "inode": 83427577,
+        "bytes": 84557344,
+        "mtime_ns": 1796245386636865251
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_IST_87_WEBP.zip",
+        "inode": 83426554,
+        "bytes": 86619510,
+        "mtime_ns": 1796244893342299592
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_KIMMERIA_47_WEBP.zip",
+        "inode": 83191651,
+        "bytes": 46229963,
+        "mtime_ns": 1796184522040114872
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_LOMO_94_WEBP.zip",
+        "inode": 83387200,
+        "bytes": 101121966,
+        "mtime_ns": 1796232769670307659
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_AIST_163_WebP.zip",
+        "inode": 83596084,
+        "bytes": 140876332,
+        "mtime_ns": 1796327136315409017
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_DIP_VECTOR_414_ready_review.zip",
+        "inode": 83678992,
+        "bytes": 372753824,
+        "mtime_ns": 1796353866872421403
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_FIXES_248.zip",
+        "inode": 83867676,
+        "bytes": 320402020,
+        "mtime_ns": 1796579705628391126
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_ModelPro_232.zip",
+        "inode": 83894254,
+        "bytes": 171161155,
+        "mtime_ns": 1796584906264579483
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_ModelPro_batch01_PREFLIGHT_24.zip",
+        "inode": 83716618,
+        "bytes": 15467,
+        "mtime_ns": 1796370268079247734
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_Modimio_Legendary_Trucks_USSR_122_WEBP.zip",
+        "inode": 83496662,
+        "bytes": 110765454,
+        "mtime_ns": 1796308396929000589
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_Modimio_Nashi_Avtobusy_and_Specials_81_WEBP.zip",
+        "inode": 83481040,
+        "bytes": 72499490,
+        "mtime_ns": 1796270529241728356
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_SarLab_121_WebP.zip",
+        "inode": 83540762,
+        "bytes": 114586690,
+        "mtime_ns": 1796318674924219333
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_Start_Scale_Models_001-200.zip",
+        "inode": 83904390,
+        "bytes": 137518535,
+        "mtime_ns": 1796587388752255144
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_Start_Scale_Models_524.zip",
+        "inode": 83910128,
+        "bytes": 346153556,
+        "mtime_ns": 1796590531599439532
+      },
+      {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/evidence-supplement/OMA_VERSTAS_PUBLICATION_EVIDENCE_20261207.zip",
+        "inode": 84000614,
+        "bytes": 491958366,
+        "mtime_ns": 1796604471377488248
+      },
+      {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/backup-release-plan/SHA256SUMS.txt",
+        "inode": 83945464,
+        "bytes": 1712,
+        "mtime_ns": 1796604534022872369
+      },
+      {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/backup-release-plan/RESTORE-WINDOWS.txt",
+        "inode": 83945467,
+        "bytes": 1630,
+        "mtime_ns": 1796604534023674333
+      }
+    ],
+    "source_deletions": 0,
+    "github_mutations": 0,
+    "signed_urls_persisted": false
+  },
+  "actual_local_cleanup": {
+    "status": "VERIFIED_BACKUP_AND_EXACT_LOCAL_CLEANUP_PASS",
+    "completed_at_utc": "2026-12-07T01:04:53.234013+00:00",
+    "release_id": 471655337,
+    "release_url": "https://github.com/oshaltaev-1995/oma-verstas-handoff-20261126/releases/tag/catalogue-illustration-archives-20261207",
+    "repo_visibility": "PRIVATE",
+    "plan_sha256": "35782e2c96c382a43c1b7027287d9d10c42750eebfcfea6813f09108aa1087ad",
+    "remote_verification_sha256": "500df30ff48a297b4d3b822400e16750d9f110e5274905730f998f9e8de46ad2",
+    "cleanup_script_sha256": "9cb3e453134078cd601010e0ac80939cc822670d9c28f15e71933ae5ab6549fb",
+    "incremental_journal": "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/backup-release-plan/local-cleanup-progress.json",
+    "deleted": [
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_ALF_69_WEBP.zip",
+        "name": "OMA_ALF_69_WEBP.zip",
+        "bytes": 73366197,
+        "sha256": "874370ce944c46c8aa218d54e4b47c1a9396e45518c59b5c50adaf544eccd466",
+        "role": "original_source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_COMPANION_72_WEBP.zip",
+        "name": "OMA_COMPANION_72_WEBP.zip",
+        "bytes": 74214021,
+        "sha256": "c8616c15835a42da48630c7d728cc6437be03096f8ed88c181190de00ad380ec",
+        "role": "original_source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_ICV_85_WEBP_REBUILT.zip",
+        "name": "OMA_ICV_85_WEBP_REBUILT.zip",
+        "bytes": 84557344,
+        "sha256": "80c37cef63f4a65efbd3869f3750d8f31246fb806ae93b709ea50eb418ee4d6a",
+        "role": "original_source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_IST_87_WEBP.zip",
+        "name": "OMA_IST_87_WEBP.zip",
+        "bytes": 86619510,
+        "sha256": "a35cdef91ba175c76b900cabac997aca5fd7829758c311316cc486ac5594a260",
+        "role": "original_source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_KIMMERIA_47_WEBP.zip",
+        "name": "OMA_KIMMERIA_47_WEBP.zip",
+        "bytes": 46229963,
+        "sha256": "1383028e3bab450987676cd2b934bc49281cfef819bdf8bc5ccf8165e663e013",
+        "role": "original_source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_LOMO_94_WEBP.zip",
+        "name": "OMA_LOMO_94_WEBP.zip",
+        "bytes": 101121966,
+        "sha256": "cff020e914c7de91a2dcda9e8bd3b021d6efd357bac22d4f10c5c59e0022164b",
+        "role": "original_source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_AIST_163_WebP.zip",
+        "name": "OMA_VERSTAS_AIST_163_WebP.zip",
+        "bytes": 140876332,
+        "sha256": "08179df2d7f07c5fdaa3ddd52886d967c480f53ea00b711805803a921a6bddce",
+        "role": "original_source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_DIP_VECTOR_414_ready_review.zip",
+        "name": "OMA_VERSTAS_DIP_VECTOR_414_ready_review.zip",
+        "bytes": 372753824,
+        "sha256": "bf61f32551759830ab58958ae4726afc8dba2a473814dc7aa63982d253c7da13",
+        "role": "original_source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_FIXES_248.zip",
+        "name": "OMA_VERSTAS_FIXES_248.zip",
+        "bytes": 320402020,
+        "sha256": "5ad784f78d2843a374b9b4c3c66ffc2a81c6af14bdefaf275bf5ca234cf1bbbf",
+        "role": "original_source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_ModelPro_232.zip",
+        "name": "OMA_VERSTAS_ModelPro_232.zip",
+        "bytes": 171161155,
+        "sha256": "3a92c3793e60ec910b4423e9ab54095b9f18e8261f14062d49e6b02a1e96cb9c",
+        "role": "original_source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_ModelPro_batch01_PREFLIGHT_24.zip",
+        "name": "OMA_VERSTAS_ModelPro_batch01_PREFLIGHT_24.zip",
+        "bytes": 15467,
+        "sha256": "7a0a12fe2aec6cc47423f10b3529202fd089da663ca6eb34ca3e040f46cde88a",
+        "role": "original_source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_Modimio_Legendary_Trucks_USSR_122_WEBP.zip",
+        "name": "OMA_VERSTAS_Modimio_Legendary_Trucks_USSR_122_WEBP.zip",
+        "bytes": 110765454,
+        "sha256": "03ae7fa56f7afa3aa6b8ba7e71f255bc310e2d15948925c459f34b09b08eaaeb",
+        "role": "original_source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_Modimio_Nashi_Avtobusy_and_Specials_81_WEBP.zip",
+        "name": "OMA_VERSTAS_Modimio_Nashi_Avtobusy_and_Specials_81_WEBP.zip",
+        "bytes": 72499490,
+        "sha256": "8c6ac35b35c0ad5d4fd16b3d06df68c926a008d0539ce9a8988f8c8b3ace0887",
+        "role": "original_source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_SarLab_121_WebP.zip",
+        "name": "OMA_VERSTAS_SarLab_121_WebP.zip",
+        "bytes": 114586690,
+        "sha256": "dfe1283bd8f2865a958d606a09d21d17f0f53df6979d9d6122fd539825b2bd05",
+        "role": "original_source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_Start_Scale_Models_001-200.zip",
+        "name": "OMA_VERSTAS_Start_Scale_Models_001-200.zip",
+        "bytes": 137518535,
+        "sha256": "e99896974627cc7d9240ac044c3254ad3afdfc0081a7fcb5bf4f6f9f4bb19a3c",
+        "role": "original_source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Desktop/Каталог/Новые изображения/OMA_VERSTAS_Start_Scale_Models_524.zip",
+        "name": "OMA_VERSTAS_Start_Scale_Models_524.zip",
+        "bytes": 346153556,
+        "sha256": "1aac721d74a0017f124ce39a9bf2ac9f193bde2f4e4125c0d56ce011f701933e",
+        "role": "original_source_archive"
+      },
+      {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/modelpro-ssm-publication-20261206/evidence-supplement/OMA_VERSTAS_PUBLICATION_EVIDENCE_20261207.zip",
+        "name": "OMA_VERSTAS_PUBLICATION_EVIDENCE_20261207.zip",
+        "bytes": 491958366,
+        "sha256": "648249971e6f333c9b1da750098cd5080e5fc8738cf21d200d8317607be33468",
+        "role": "own_disposable_supplement_staging"
+      }
+    ],
+    "original_zip_count_deleted": 16,
+    "original_logical_bytes_deleted": 2252841524,
+    "available_bytes_before": 1144455168,
+    "available_bytes_after": 3892527104,
+    "remaining_source_ZIPs": 0,
+    "application_masters_references_history_keys_or_Docker_deleted": false
+  },
+  "restore_windows_text": "OMA VERSTAS — illustration archive backup\n\n1. Sign in to the GitHub account that has access to the private repository oshaltaev-1995/oma-verstas-handoff-20261126.\n2. Open Releases and select catalogue-illustration-archives-20261207.\n3. Download all 17 ZIP files, SHA256SUMS.txt and this instruction file into one folder.\n4. Open PowerShell in that folder and run:\n\n$expected = Get-Content .\\SHA256SUMS.txt\nforeach ($line in $expected) {\n  $parts = $line -split \"  \", 2\n  $actual = (Get-FileHash -LiteralPath $parts[1] -Algorithm SHA256).Hash.ToLowerInvariant()\n  if ($actual -ne $parts[0]) { throw \"Checksum mismatch: $($parts[1])\" }\n  Write-Host \"PASS $($parts[1])\"\n}\n\n5. After 17 PASS, copy the ZIP files, SHA256SUMS.txt and this instruction file to the external drive. Run the same check in the drive folder after copying.\n6. Sixteen archives preserve the original supplied image files and manifests. The seventeenth archive OMA_VERSTAS_PUBLICATION_EVIDENCE_20261207.zip contains the separate publication evidence supplement: new corrected masters, generation inputs, source references and verification records.\n\nThe supplement uses content-addressed objects. file-objects.json maps original paths and roles to stored objects; generation-jobs.json records actual photographic inputs and accepted/rejected native outputs. The original sixteen ZIP archives retain their original file names and bytes.\n\nIf GitHub CLI is already installed and signed in on Windows, download all assets with:\ngh release download catalogue-illustration-archives-20261207 --repo oshaltaev-1995/oma-verstas-handoff-20261126 --dir .\\OMA-illustrations\n",
+  "restore_windows_sha256": "6976030cad67793bf758475807b65a193ce37874cd2bb087c42db3b6dbbee95f"
+}

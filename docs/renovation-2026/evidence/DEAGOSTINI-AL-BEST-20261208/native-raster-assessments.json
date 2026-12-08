@@ -1,0 +1,436 @@
+[
+  {
+    "n": 32,
+    "item_id": "4c0558b8-4c61-4c6f-a318-70efe3330d2d",
+    "selected_native": true,
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/4c0558b8-4c61-4c6f-a318-70efe3330d2d-grille-gray-v2.png",
+    "sha256": "7ef36b2be30425575ef530ffaad39f67435030a1f80ca8f377e7af85aa1a13c3",
+    "assessment": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.45,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.33,
+      "background_compliant": true,
+      "subject_bbox": [
+        240,
+        240,
+        1296,
+        816
+      ],
+      "subject_width_ratio": 0.6875,
+      "subject_height_ratio": 0.5625,
+      "margins": [
+        0.1562,
+        0.2344,
+        0.1562,
+        0.2031
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    }
+  },
+  {
+    "n": 61,
+    "item_id": "c94179a4-ade5-4f0e-ad6d-e04f0e9729c1",
+    "selected_native": true,
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/c94179a4-ade5-4f0e-ad6d-e04f0e9729c1-smooth-hood-v1.png",
+    "sha256": "9c102c944234422b3c8e7131b55c8718e3f87918e8ae836cdf662f0e47e7d3ca",
+    "assessment": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.84,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.43,
+      "background_compliant": true,
+      "subject_bbox": [
+        248,
+        224,
+        1280,
+        824
+      ],
+      "subject_width_ratio": 0.6719,
+      "subject_height_ratio": 0.5859,
+      "margins": [
+        0.1615,
+        0.2188,
+        0.1667,
+        0.1953
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    }
+  },
+  {
+    "n": 99,
+    "item_id": "542dec53-2cbc-410a-b251-6620d7b4ff92",
+    "selected_native": true,
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/542dec53-2cbc-410a-b251-6620d7b4ff92-livery-v1.png",
+    "sha256": "140c5c60600bd927b5fa7e146e9b556c190013c0a6cb6bd9c691d97227633814",
+    "assessment": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.6,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.36,
+      "background_compliant": true,
+      "subject_bbox": [
+        272,
+        216,
+        1248,
+        832
+      ],
+      "subject_width_ratio": 0.6354,
+      "subject_height_ratio": 0.6016,
+      "margins": [
+        0.1771,
+        0.2109,
+        0.1875,
+        0.1875
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "n": 128,
+    "item_id": "cc13ee8f-9b1d-5e79-b29d-d1b3d813c456",
+    "selected_native": true,
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/cc13ee8f-9b1d-5e79-b29d-d1b3d813c456-horizontal-grille-v1.png",
+    "sha256": "f16c4db8268e5bd2ef48a33a633f27e628904dad219f4d576c86851aa0bb8b7b",
+    "assessment": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.26,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.29,
+      "background_compliant": true,
+      "subject_bbox": [
+        208,
+        264,
+        1320,
+        784
+      ],
+      "subject_width_ratio": 0.724,
+      "subject_height_ratio": 0.5078,
+      "margins": [
+        0.1354,
+        0.2578,
+        0.1406,
+        0.2344
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "n": 154,
+    "item_id": "d057bcca-bd57-5183-8831-952998d4a234",
+    "selected_native": true,
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best106-v1.png",
+    "sha256": "202bcc180426710b79b8054713aa9e67ae059959c3a703b39bab9c6b7c454ae4",
+    "assessment": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.75,
+      "border_p95_delta": 5,
+      "corner_patch_spread": 0.66,
+      "background_compliant": true,
+      "subject_bbox": [
+        216,
+        264,
+        1328,
+        792
+      ],
+      "subject_width_ratio": 0.724,
+      "subject_height_ratio": 0.5156,
+      "margins": [
+        0.1406,
+        0.2578,
+        0.1354,
+        0.2266
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    }
+  },
+  {
+    "n": 174,
+    "item_id": "e250cc42-3bdd-5ac2-8c8a-2999dd93a38e",
+    "selected_native": true,
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best103-v1.png",
+    "sha256": "ec0e66dbc5c9055b182b35b32be247ddf06b3e87561df99353060d2a230e04bd",
+    "assessment": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.86,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.36,
+      "background_compliant": true,
+      "subject_bbox": [
+        208,
+        264,
+        1320,
+        776
+      ],
+      "subject_width_ratio": 0.724,
+      "subject_height_ratio": 0.5,
+      "margins": [
+        0.1354,
+        0.2578,
+        0.1406,
+        0.2422
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "n": 175,
+    "item_id": "54f64a90-9029-5439-b21e-3da94cbb3896",
+    "selected_native": true,
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best107-v1.png",
+    "sha256": "8f20e5ab00a43b531eaf60b74076cd011002cbff106823195c02805ed4583734",
+    "assessment": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.05,
+      "border_p95_delta": 4,
+      "corner_patch_spread": 0.43,
+      "background_compliant": true,
+      "subject_bbox": [
+        232,
+        280,
+        1296,
+        776
+      ],
+      "subject_width_ratio": 0.6927,
+      "subject_height_ratio": 0.4844,
+      "margins": [
+        0.151,
+        0.2734,
+        0.1562,
+        0.2422
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "n": 176,
+    "item_id": "f7ada182-f12d-5bf2-975f-a37bff0b466e",
+    "selected_native": true,
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best131-v1.png",
+    "sha256": "2e3826824bbb54efc6042ca085023081256815871c0940b819692cb942253155",
+    "assessment": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 4.15,
+      "border_p95_delta": 5,
+      "corner_patch_spread": 0.64,
+      "background_compliant": true,
+      "subject_bbox": [
+        232,
+        248,
+        1304,
+        816
+      ],
+      "subject_width_ratio": 0.6979,
+      "subject_height_ratio": 0.5547,
+      "margins": [
+        0.151,
+        0.2422,
+        0.151,
+        0.2031
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    }
+  },
+  {
+    "n": 177,
+    "item_id": "2a8ea547-4d62-5cb0-917e-cd32adc8cb48",
+    "selected_native": true,
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best101-v2.png",
+    "sha256": "c3eb6eaf91b59582a58861dafab5989e2f23bf116af324cb9caf930f7fc69b95",
+    "assessment": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.85,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.44,
+      "background_compliant": true,
+      "subject_bbox": [
+        296,
+        240,
+        1248,
+        816
+      ],
+      "subject_width_ratio": 0.6198,
+      "subject_height_ratio": 0.5625,
+      "margins": [
+        0.1927,
+        0.2344,
+        0.1875,
+        0.2031
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "n": 178,
+    "item_id": "053c60e0-b4ec-59d0-8865-960c39912ae7",
+    "selected_native": true,
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best102-spares-v3.png",
+    "sha256": "124e429e249ab4d9ccf8c6bdd5652ffe701b7e051d60348b517c4842ca3226d1",
+    "assessment": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 2.53,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.96,
+      "background_compliant": true,
+      "subject_bbox": [
+        240,
+        288,
+        1288,
+        792
+      ],
+      "subject_width_ratio": 0.6823,
+      "subject_height_ratio": 0.4922,
+      "margins": [
+        0.1562,
+        0.2812,
+        0.1615,
+        0.2266
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "n": 179,
+    "item_id": "627106c3-6475-5c19-bd6d-3ad61de26335",
+    "selected_native": true,
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best112-v1.png",
+    "sha256": "9a1d1cb55893c3872d3a219580ca9736748dc44844a5f616b6a551af62ab0fe1",
+    "assessment": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 1.73,
+      "border_p95_delta": 3,
+      "corner_patch_spread": 0.79,
+      "background_compliant": true,
+      "subject_bbox": [
+        256,
+        160,
+        1296,
+        864
+      ],
+      "subject_width_ratio": 0.6771,
+      "subject_height_ratio": 0.6875,
+      "margins": [
+        0.1667,
+        0.1562,
+        0.1562,
+        0.1562
+      ],
+      "passenger_car_target": "review",
+      "clipping": "pass",
+      "problems": [
+        "subject framing is outside the ordinary passenger-car calibration band"
+      ]
+    }
+  },
+  {
+    "n": 180,
+    "item_id": "a833bfa8-cd95-43b8-833d-5a3dd6c136b2",
+    "selected_native": true,
+    "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/al103.png",
+    "sha256": "447d48101eecefb6e7b5fc6f35407b826013e14394de5e93c1b2df341b2fa8a2",
+    "assessment": {
+      "standard_version": "catalogue-illustration-visual-standard-v2",
+      "width": 1536,
+      "height": 1024,
+      "exact_canvas": true,
+      "opaque_canvas": true,
+      "border_mean_delta": 3.57,
+      "border_p95_delta": 5,
+      "corner_patch_spread": 0.31,
+      "background_compliant": true,
+      "subject_bbox": [
+        224,
+        248,
+        1312,
+        776
+      ],
+      "subject_width_ratio": 0.7083,
+      "subject_height_ratio": 0.5156,
+      "margins": [
+        0.1458,
+        0.2422,
+        0.1458,
+        0.2422
+      ],
+      "passenger_car_target": "pass",
+      "clipping": "pass",
+      "problems": []
+    }
+  }
+]

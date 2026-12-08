@@ -1,0 +1,64 @@
+{
+  "task": "kim51-background-v2",
+  "mode": "built_in_image_gen",
+  "tool": "image_gen__imagegen",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/4c0558b8-4c61-4c6f-a318-70efe3330d2d-grille-gray-v1.png",
+      "role": "edit_target_preserve_corrected_gray_grille",
+      "sha256": "4f21b39915c4cb9209b67222adfc329eb893c2abd71706710138fc2c2b6824db"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/intake/masters/4c0558b8-4c61-4c6f-a318-70efe3330d2d.png",
+      "role": "original_flat_background_reference",
+      "sha256": "4b25605c6a14f015dafbf2ae9715e1ee1d570e4ecdf5d668160074d4dc0e4270"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/qa/references/4c0558b8-4c61-4c6f-a318-70efe3330d2d_0.img",
+      "role": "actual_miniature_geometry",
+      "sha256": "6c6453990ad7764e12ddd42658c9c86d3e7eca17a67d9c2576f6366e1ef8482f"
+    }
+  ],
+  "output_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/4c0558b8-4c61-4c6f-a318-70efe3330d2d-grille-gray-v2.png",
+  "output_sha256": "7ef36b2be30425575ef530ffaad39f67435030a1f80ca8f377e7af85aa1a13c3",
+  "output_size": [
+    1536,
+    1024
+  ],
+  "output_mode": "RGB",
+  "native_dimensions": true,
+  "prompt_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/kim51-background-v2-prompt.txt",
+  "status": "awaiting root independent QA",
+  "background_samples": {
+    "(0, 0)": [
+      239,
+      227,
+      208
+    ],
+    "(100, 100)": [
+      241,
+      231,
+      214
+    ],
+    "(1535, 0)": [
+      239,
+      228,
+      208
+    ],
+    "(0, 1023)": [
+      238,
+      227,
+      210
+    ],
+    "(1535, 1023)": [
+      237,
+      227,
+      206
+    ],
+    "(768, 0)": [
+      240,
+      231,
+      213
+    ]
+  }
+}

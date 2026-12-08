@@ -1,0 +1,1257 @@
+[
+  {
+    "uuid": "a833bfa8-cd95-43b8-833d-5a3dd6c136b2",
+    "issue": 103,
+    "series": "Автолегенды СССР",
+    "photos": [
+      {
+        "url": "https://ritmonexx.ru/images/cache/main/800x600/avtolegendy-sssr-103-izh-27151-model-zhurnal-12486.JPG?caa50ecdad0b7822dde8968d8ed1c8c8",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al103-ritmonexx-0.jpg",
+        "sha256": "5ebd92f45685199da1875fe03957048e2d2d1aa5454f080d153deed8eecb3f97",
+        "retrieved_at_utc": "2026-12-08T20:01:13.329871+00:00",
+        "role": "miniature_only_exact_retailer_article",
+        "pixels_visually_reviewed": true,
+        "notes": null,
+        "date": "2026-12-08"
+      },
+      {
+        "url": "https://ritmonexx.ru/images/cache/additional/800x600/avtolegendy-sssr-103-izh-27151-model-zhurnal-12486-2.JPG?caa50ecdad0b7822dde8968d8ed1c8c8",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al103-ritmonexx-1.jpg",
+        "sha256": "34f297e8e96c32ae47bc70621df3d41ffbc0403f66a87f4708bf817841a11111",
+        "retrieved_at_utc": "2026-12-08T20:01:13.329871+00:00",
+        "role": "miniature_only_exact_retailer_article",
+        "pixels_visually_reviewed": true,
+        "notes": null,
+        "date": "2026-12-08"
+      },
+      {
+        "url": "https://scalebay.ru/static/listing_media/ef/4c/35/be/bf/8d/18/a0/2f/0e/4f/f3/86/13/25/d6/large.webp",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al103-scalebay-10002330-0.jpg",
+        "sha256": "e28e86ed263be92735f7bd4360215f9a9a23729cce8e9fe0a0d9a4a36012e044",
+        "retrieved_at_utc": "2026-12-08T20:01:13.329871+00:00",
+        "role": "secondary_miniature_or_blister_only",
+        "pixels_visually_reviewed": true,
+        "notes": null,
+        "date": "2026-12-08"
+      },
+      {
+        "url": "https://scalebay.ru/static/listing_media/cc/f7/ee/0f/f0/3d/f2/fa/6d/32/2e/47/89/47/d3/f0/large.webp",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al103-scalebay-10000738-0.jpg",
+        "sha256": "d6227f2224ed1288e9750aa3fc5c076f3593fffe94de0457b9e36c62e507f6e1",
+        "retrieved_at_utc": "2026-12-08T20:01:13.329871+00:00",
+        "role": "secondary_miniature_or_blister_only",
+        "pixels_visually_reviewed": true,
+        "notes": null,
+        "date": "2026-12-08"
+      },
+      {
+        "url": "https://scalebay.ru/static/listing_media/71/65/5d/b5/29/99/b9/83/c6/63/53/3d/75/9f/46/b3/large.webp",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al103-scalebay-10007135-0.jpg",
+        "sha256": "74f992fad899409c1aedbea04b9d35e5bd3c34b69e3326878bf063b9f554f7d6",
+        "retrieved_at_utc": "2026-12-08T20:01:13.329871+00:00",
+        "role": "secondary_miniature_or_blister_only",
+        "pixels_visually_reviewed": true,
+        "notes": null,
+        "date": "2026-12-08"
+      },
+      {
+        "url": "https://scalebay.ru/static/listing_media/13/79/96/4c/a5/6b/6f/62/78/3e/7e/e8/5d/72/ba/7e/large.webp",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al103-scalebay-10018126-0.jpg",
+        "sha256": "a86d013221f49632f7eb85f6e9f6d54c33f1be23e0baf2ee612486fc535a4250",
+        "retrieved_at_utc": "2026-12-08T20:01:13.329871+00:00",
+        "role": "secondary_miniature_or_blister_only",
+        "pixels_visually_reviewed": true,
+        "notes": null,
+        "date": "2026-12-08"
+      },
+      {
+        "url": "https://scalebay.ru/static/old/user/a/l/alimchik76_800/img_20260121_184859.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al103-scalebay-9664600-0.jpg",
+        "sha256": "1f02d15c6bd0496381a8d6d62dbbff4b66f3aabe7de2cb69587c2603e0bb0a5d",
+        "retrieved_at_utc": "2026-12-08T20:01:13.329871+00:00",
+        "role": "secondary_miniature_or_blister_only",
+        "pixels_visually_reviewed": true,
+        "notes": "No journal. Listing9664600 has replacement registration plates and cannot prove exact livery.",
+        "date": "2026-12-08"
+      },
+      {
+        "url": "https://meshok.net/i/330570111.1.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al103-meshok-330570111.1.jpg",
+        "sha256": "e6ddc5490e51519a77ed8e7db8fa080e46652bff4d1c4285bb42b39a099c83ab",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          966
+        ],
+        "date": "2026-12-08T20:33:48.677161+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": true
+      },
+      {
+        "url": "https://meshok.net/i/330570111.0.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al103-meshok-330570111.0.jpg",
+        "sha256": "927e739338c4304c345920d929e57be5e436ab81431755070f95d460663d4f71",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1264
+        ],
+        "date": "2026-12-08T20:33:48.678664+00:00",
+        "role": "physical_original103_journal_and_miniature",
+        "pixels_reviewed": true
+      },
+      {
+        "url": "https://meshok.net/i/330570111.4.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al103-meshok-330570111.4.jpg",
+        "sha256": "6e7970cc2c1c40b778a688c08056b1ec37b6eb75a3108457369a75df60f3b77e",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1156
+        ],
+        "date": "2026-12-08T20:33:48.679910+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": true
+      },
+      {
+        "url": "https://meshok.net/i/330570111.3.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al103-meshok-330570111.3.jpg",
+        "sha256": "d5e41b932ebaf372d615d0bf03d0558c090698d33b494d0b718624d6a46e9f89",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          849
+        ],
+        "date": "2026-12-08T20:33:48.681022+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": false
+      },
+      {
+        "url": "https://meshok.net/i/330570111.2.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al103-meshok-330570111.2.jpg",
+        "sha256": "950a78e1d363c48f3d5d3234a3d3fb6f82939650ee5cafb4d38b6be740e2badb",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          962
+        ],
+        "date": "2026-12-08T20:33:48.681957+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": true
+      },
+      {
+        "url": "https://meshok.net/i/330570111.5.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al103-meshok-330570111.5.jpg",
+        "sha256": "36dbe0638818655e9660960e5a58ce366237e707d9df7f07dd18428c4aad4a6c",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1144
+        ],
+        "date": "2026-12-08T20:33:48.682976+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": true
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://ritmonexx.ru/product/avtolegendy-sssr-103-izh-27151-model-zhurnal-12486",
+        "role": "retailer_exact_original_issue_reference",
+        "proves": "DeA103(rus), two miniature product photos; gallery not journal proof."
+      },
+      {
+        "url": "https://rudiecast.wordpress.com/2013/11/26/%D0%B0%D0%B2%D1%82%D0%BE%D0%BB%D0%B5%D0%B3%D0%B5%D0%BD%D0%B4%D1%8B-%D1%81%D1%81%D1%81%D1%80-%D0%B2%D1%8B%D0%BF%D1%83%D1%81%D0%BA-%D0%BD%D0%BE%D0%BC%D0%B5%D1%80-103-%D0%B8%D0%B6-27151/",
+        "role": "contemporary_collector_review",
+        "proves": "Original issue103, release15Jan2013, mustard description."
+      },
+      {
+        "url": "https://scalebay.ru/listing/10000738",
+        "role": "physical_blister_secondary_reference",
+        "proves": "Miniature in labelled ИЖ-27151 blister; readable issue journal absent."
+      },
+      {
+        "url": "https://meshok.net/item/330570111",
+        "gallery_url": "https://meshok.net/pic.php?id=330570111",
+        "role": "physical_exact_original103_journal_with_miniature",
+        "proves": "Readable original-series №103 with the actual mustard-yellow miniature in sealed blister; side/front/top details from same lot."
+      }
+    ]
+  },
+  {
+    "uuid": "b7712c78-f58b-4869-8b9e-f17ad2f273f7",
+    "issue": 147,
+    "series": "Автолегенды СССР",
+    "photos": [
+      {
+        "url": "https://scalebay.ru/static/old/user/d/r/druid_10757/img_1281.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al147-scalebay-2412976-0.jpg",
+        "sha256": "7c6ea38c71afeec75136dcd4f7c4833aa68bb5306becd41a896ee7e4a97d415f",
+        "retrieved_at_utc": "2026-12-08T20:01:13.329871+00:00",
+        "role": "same_physical_miniature_detail",
+        "pixels_visually_reviewed": true,
+        "notes": null,
+        "date": "2026-12-08"
+      },
+      {
+        "url": "https://scalebay.ru/static/old/user/d/r/druid_10757/img_1280.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al147-scalebay-2412976-1.jpg",
+        "sha256": "593e1531a66bfe8efdba2f3641446ef19a85ff24b5b506c652980a60317310d9",
+        "retrieved_at_utc": "2026-12-08T20:01:13.329871+00:00",
+        "role": "same_physical_miniature_detail",
+        "pixels_visually_reviewed": true,
+        "notes": null,
+        "date": "2026-12-08"
+      },
+      {
+        "url": "https://scalebay.ru/static/old/user/d/r/druid_10757/img_6786.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al147-scalebay-2412976-2.jpg",
+        "sha256": "528f6b8a3af76ab3fafd4dbbe98d678e8a855484ebf4f78f6738aadc2485136d",
+        "retrieved_at_utc": "2026-12-08T20:01:13.329871+00:00",
+        "role": "same_physical_miniature_detail",
+        "pixels_visually_reviewed": true,
+        "notes": null,
+        "date": "2026-12-08"
+      },
+      {
+        "url": "https://scalebay.ru/static/old/user/d/r/druid_10757/img_6788.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al147-scalebay-2412976-3.jpg",
+        "sha256": "347706ba50ed7ed0a2acc36f13590565aaf905b9ed7d25c267a747c3d1707f8f",
+        "retrieved_at_utc": "2026-12-08T20:01:13.329871+00:00",
+        "role": "same_physical_miniature_detail",
+        "pixels_visually_reviewed": true,
+        "notes": null,
+        "date": "2026-12-08"
+      },
+      {
+        "url": "https://scalebay.ru/static/old/user/d/r/druid_10757/img_6783.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al147-scalebay-2412976-4.jpg",
+        "sha256": "0a034c35443bcb1326517c796f01f6d0da41e3f2c646b9c7633fe6b27cb3ccb8",
+        "retrieved_at_utc": "2026-12-08T20:01:13.329871+00:00",
+        "role": "miniature_with_readable_journal_issue147",
+        "pixels_visually_reviewed": true,
+        "notes": null,
+        "date": "2026-12-08"
+      },
+      {
+        "url": "https://scalebay.ru/static/old/user/d/r/druid_10757/img_6784.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al147-scalebay-2412976-5.jpg",
+        "sha256": "bf3cdd647e60d9632504d2a975a915e080a31058be40e07b514c2393e4e01f1f",
+        "retrieved_at_utc": "2026-12-08T20:01:13.329871+00:00",
+        "role": "journal_identity_only_not_paint_reference",
+        "pixels_visually_reviewed": true,
+        "notes": null,
+        "date": "2026-12-08"
+      },
+      {
+        "url": "https://static.auction.ru/offer_images/2015/08/12/08/big/6/66cFbMrLoY9/gaz_51a_gruzovik_bort_avtolegendy_sssr_147_al_ist_deagostini_dea_gaz_truck_51_deagostini_dea_1_43.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al147-auction-91660854491987-0.jpg",
+        "sha256": "0f112c349b807f22fcf551503ba432589dc1f8ddc04e3ad7751867723a29fe6c",
+        "retrieved_at_utc": "2026-12-08T20:01:13.329871+00:00",
+        "role": "independent_miniature_next_to_journal_2014_photo",
+        "pixels_visually_reviewed": true,
+        "notes": null,
+        "date": "2026-12-08"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://scalebay.ru/listing/2412976",
+        "role": "primary_physical_issue_proof",
+        "proves": "Gallery contains readable original-series journal№147 with actual miniature blister on top, plus 4 detail views."
+      },
+      {
+        "url": "https://auction.ru/offer/gaz_51a_gruzovik_bort_avtolegendy_sssr_147_al_ist_deagostini_dea_gaz_truck_51_deagostini_dea_1_43-i91660854491987.html",
+        "role": "independent_miniature_with_journal_secondary_photo",
+        "proves": "Original image shows olive miniature next to matching journal and embedded date2014/10/25. Offer now404; static image200; discovered via web image search."
+      }
+    ]
+  },
+  {
+    "uuid": "2a8ea547-4d62-5cb0-917e-cd32adc8cb48",
+    "issue": 101,
+    "series": "Автолегенды СССР — Лучшее",
+    "photos": [
+      {
+        "url": "https://cars.deagostini.ru/publications/USSR_Cars/9772071095995 00101.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best101-publisher-cover.jpg",
+        "http_status": 200,
+        "bytes": 274107,
+        "sha256": "8c3543c495e1c2eaa90bef7291562365d9ac046b42d65d73bde6b6275cd20c21",
+        "role": "publisher_cover_not_miniature_paint_proof",
+        "date": "2026-12-08"
+      },
+      {
+        "url": "https://meshok.net/i/293118377.2.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best101-meshok-293118377.2.jpg",
+        "sha256": "98e8db540ab462d5863986025528df200c508a38a1b5ad52668e55597a4e3147",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1152
+        ],
+        "date": "2026-12-08T20:29:15.722707+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": true
+      },
+      {
+        "url": "https://meshok.net/i/293118377.3.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best101-meshok-293118377.3.jpg",
+        "sha256": "c5497ccf9ffa3a4b1e9cc9aefb5b28e2723f53c49a2a5a70549bc17357eb0427",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1152
+        ],
+        "date": "2026-12-08T20:29:15.723945+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": false
+      },
+      {
+        "url": "https://meshok.net/i/293118377.4.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best101-meshok-293118377.4.jpg",
+        "sha256": "c57e87f69e1e92ac02af0fbd13519b9f704c1b13c188067b7c183f3151b497c4",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1152
+        ],
+        "date": "2026-12-08T20:29:15.724642+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": true
+      },
+      {
+        "url": "https://meshok.net/i/293118377.0.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best101-meshok-293118377.0.jpg",
+        "sha256": "3773fb5197743e5f6ea4f22bd6f464d1bb216d550847958f7dae1064b6804bb5",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1431
+        ],
+        "date": "2026-12-08T20:29:15.725669+00:00",
+        "role": "physical_best101_journal_and_miniature",
+        "pixels_reviewed": true
+      },
+      {
+        "url": "https://meshok.net/i/293118377.1.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best101-meshok-293118377.1.jpg",
+        "sha256": "4236f7ab818dda8ac9789b7a6c5a0a4d7de4f700306996837552f104e94c52c5",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1285
+        ],
+        "date": "2026-12-08T20:29:15.726662+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": false
+      },
+      {
+        "url": "https://meshok.net/i/293118377.5.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best101-meshok-293118377.5.jpg",
+        "sha256": "c87180f207398d09f147e2188acb5f5bef0aebd2c2cfb571a232a4e824006a25",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1152
+        ],
+        "date": "2026-12-08T20:29:15.727301+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": true
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://cars.deagostini.ru/ussr-best-grafik",
+        "role": "publisher_issue_schedule_support",
+        "proves": "Publisher row number/title/date; not released miniature paint or equipment."
+      },
+      {
+        "url": "https://meshok.net/item/293118377",
+        "gallery_url": "https://meshok.net/pic.php?id=293118377",
+        "role": "physical_exact_best101_journal_with_miniature",
+        "proves": "Оливковый кузов подтверждён, но тент фактической миниатюры чёрный; боковые полотнища подняты/открыты. У текущей иллюстрации светло-хаки закрытые боковины тента."
+      }
+    ]
+  },
+  {
+    "uuid": "053c60e0-b4ec-59d0-8865-960c39912ae7",
+    "issue": 102,
+    "series": "Автолегенды СССР — Лучшее",
+    "photos": [
+      {
+        "url": "https://cars.deagostini.ru/publications/USSR_Cars/9772071095995 00102.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best102-publisher-cover.jpg",
+        "http_status": 200,
+        "bytes": 347553,
+        "sha256": "1bbc54b9f41ea5e3aacee2c0684da06762e3004a607f8212484ca3be0579c56f",
+        "role": "publisher_cover_not_miniature_paint_proof",
+        "date": "2026-12-08"
+      },
+      {
+        "url": "https://meshok.net/i/293118863.0.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best102-meshok-293118863.0.jpg",
+        "sha256": "5187da885f099f0790754e3fac46927b3a8f031bd98043acd4115a5f652edfcc",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1399
+        ],
+        "date": "2026-12-08T20:29:15.728638+00:00",
+        "role": "physical_best102_journal_and_miniature",
+        "pixels_reviewed": true
+      },
+      {
+        "url": "https://meshok.net/i/293118863.2.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best102-meshok-293118863.2.jpg",
+        "sha256": "413bf3937d3366dcce3b10c61ec5d5ded224ed4812df50c0c5bd4ccf05455823",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1152
+        ],
+        "date": "2026-12-08T20:29:15.729406+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": true
+      },
+      {
+        "url": "https://meshok.net/i/293118863.4.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best102-meshok-293118863.4.jpg",
+        "sha256": "123da2d64ea6ea73039b616c1e46d24be3e6515f84541bdb547287c2bcddc14b",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1152
+        ],
+        "date": "2026-12-08T20:29:15.730367+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": true
+      },
+      {
+        "url": "https://meshok.net/i/293118863.5.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best102-meshok-293118863.5.jpg",
+        "sha256": "b8b3fd141d5a50062e8cc4044bc47ac9c65812ac001fae9303cc565005ad6d8e",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1152
+        ],
+        "date": "2026-12-08T20:29:15.731212+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": true
+      },
+      {
+        "url": "https://meshok.net/i/293118863.1.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best102-meshok-293118863.1.jpg",
+        "sha256": "7d816e4df9208abd2ac977ffcb84ddfe907676c2762d1f5ac5efccbac216e64f",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1243
+        ],
+        "date": "2026-12-08T20:29:15.732413+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": false
+      },
+      {
+        "url": "https://meshok.net/i/293118863.3.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best102-meshok-293118863.3.jpg",
+        "sha256": "e34e64e407f37fc3506aca77e28151cfabf3cf3cafb1925b4d33c31aaf149b51",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1152
+        ],
+        "date": "2026-12-08T20:29:15.734003+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://cars.deagostini.ru/ussr-best-grafik",
+        "role": "publisher_issue_schedule_support",
+        "proves": "Publisher row number/title/date; not released miniature paint or equipment."
+      },
+      {
+        "url": "https://meshok.net/item/293118863",
+        "gallery_url": "https://meshok.net/pic.php?id=293118863",
+        "role": "physical_exact_best102_journal_with_miniature",
+        "proves": "Чёрный ГАЗ-21 1937 года: у миниатюры плоская прямоугольная кабина, прямоугольное боковое окно, гладкие металлические борта с верхними рейками. Текущая иллюстрация имеет округлую кабину/окно и многодосочный кузов."
+      }
+    ]
+  },
+  {
+    "uuid": "e250cc42-3bdd-5ac2-8c8a-2999dd93a38e",
+    "issue": 103,
+    "series": "Автолегенды СССР — Лучшее",
+    "photos": [
+      {
+        "url": "https://cars.deagostini.ru/publications/USSR_Cars/9772071095995 00103.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best103-publisher-cover.jpg",
+        "http_status": 200,
+        "bytes": 297370,
+        "sha256": "ca4cbec5553125ba8666d92ccd205f73e422d0e36b231242ac97116ec619e153",
+        "role": "publisher_cover_not_miniature_paint_proof",
+        "date": "2026-12-08"
+      },
+      {
+        "contentType": "image/jpeg",
+        "id": "c6ea56c6cecd2e4c",
+        "kind": "image",
+        "name": "293119124.2.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best103-meshok-293119124.2.jpg",
+        "url": "https://meshok.net/i/293119124.2.jpg",
+        "sha256": "650c09bebd5fc7d44d61197491725f5ce88a7f95d3b36e3dbaa866af03b43ecc",
+        "retrieved_at_utc": "2026-12-08T20:07:10.048277+00:00",
+        "acquisition": "ordinary_chrome_pageAssets_bundle",
+        "role": "same_packaged_miniature_detail",
+        "pixels_visually_reviewed": true,
+        "date": "2026-12-08"
+      },
+      {
+        "contentType": "image/jpeg",
+        "id": "0df0457af03a4415",
+        "kind": "image",
+        "name": "293119124.0.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best103-meshok-293119124.0.jpg",
+        "url": "https://meshok.net/i/293119124.0.jpg",
+        "sha256": "aead422b8fc4e2ebd5402732c4f93cfaf45e620efa04828dbcb4a936c60c8d1a",
+        "retrieved_at_utc": "2026-12-08T20:07:10.049582+00:00",
+        "acquisition": "ordinary_chrome_pageAssets_bundle",
+        "role": "miniature_with_readable_exact_best_journal",
+        "pixels_visually_reviewed": true,
+        "date": "2026-12-08"
+      },
+      {
+        "contentType": "image/jpeg",
+        "id": "9b951d17991f4a69",
+        "kind": "image",
+        "name": "293119124.1.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best103-meshok-293119124.1.jpg",
+        "url": "https://meshok.net/i/293119124.1.jpg",
+        "sha256": "2dfae665e2aed189ff96b524a81d1ee0992b97d4319acd7f660528a83fcfe6f0",
+        "retrieved_at_utc": "2026-12-08T20:07:10.050593+00:00",
+        "acquisition": "ordinary_chrome_pageAssets_bundle",
+        "role": "full_size_prototype_in_journal_not_miniature_paint_proof",
+        "pixels_visually_reviewed": true,
+        "date": "2026-12-08"
+      },
+      {
+        "contentType": "image/jpeg",
+        "id": "a37e6534dbd8b9bc",
+        "kind": "image",
+        "name": "293119124.4.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best103-meshok-293119124.4.jpg",
+        "url": "https://meshok.net/i/293119124.4.jpg",
+        "sha256": "d682e6baec36a6eaa58f0c4ed32ef2c3966d27da3a6ba5de30ff530ba9fa8c34",
+        "retrieved_at_utc": "2026-12-08T20:07:10.051424+00:00",
+        "acquisition": "ordinary_chrome_pageAssets_bundle",
+        "role": "same_packaged_miniature_detail",
+        "pixels_visually_reviewed": true,
+        "date": "2026-12-08"
+      },
+      {
+        "contentType": "image/jpeg",
+        "id": "c0472e02050441ea",
+        "kind": "image",
+        "name": "293119124.3.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best103-meshok-293119124.3.jpg",
+        "url": "https://meshok.net/i/293119124.3.jpg",
+        "sha256": "2fb962f3cadf0e6f52bb21d6860ccc36efa2d5e4841027865f7d2cd7d2744c9c",
+        "retrieved_at_utc": "2026-12-08T20:07:10.052137+00:00",
+        "acquisition": "ordinary_chrome_pageAssets_bundle",
+        "role": "same_packaged_miniature_detail",
+        "pixels_visually_reviewed": true,
+        "date": "2026-12-08"
+      },
+      {
+        "contentType": "image/jpeg",
+        "id": "f05c1c3e42839e69",
+        "kind": "image",
+        "name": "293119124.5.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best103-meshok-293119124.5.jpg",
+        "url": "https://meshok.net/i/293119124.5.jpg",
+        "sha256": "e4f9cf23d8cd1f38f5f91ccd195edc53d0135ea3c4911b1aa27bea54e0c17a2c",
+        "retrieved_at_utc": "2026-12-08T20:07:10.052809+00:00",
+        "acquisition": "ordinary_chrome_pageAssets_bundle",
+        "role": "same_packaged_miniature_detail",
+        "pixels_visually_reviewed": true,
+        "date": "2026-12-08"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://cars.deagostini.ru/ussr-best-grafik",
+        "role": "publisher_issue_schedule_support",
+        "proves": "Publisher row number/title/date; not released miniature paint or equipment."
+      },
+      {
+        "url": "https://meshok.net/item/293119124",
+        "gallery_url": "https://meshok.net/pic.php?id=293119124",
+        "role": "physical_miniature_with_readable_exact_best_journal",
+        "proves": "Readable Best journal №103 together with miniature; original gallery downloaded via ordinary Chrome pageAssets after automatic site check completed. No bypass or CAPTCHA solve."
+      }
+    ]
+  },
+  {
+    "uuid": "d057bcca-bd57-5183-8831-952998d4a234",
+    "issue": 106,
+    "series": "Автолегенды СССР — Лучшее",
+    "photos": [
+      {
+        "url": "https://cars.deagostini.ru/publications/USSR_Cars/9772071095995 00106.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best106-publisher-cover.jpg",
+        "http_status": 200,
+        "bytes": 252590,
+        "sha256": "e74648003469d25c78588baf0bb7d44bc443f3325dea3cc3ae1517f168c59f81",
+        "role": "publisher_cover_not_miniature_paint_proof",
+        "date": "2026-12-08"
+      },
+      {
+        "url": "https://meshok.net/i/293119863.0.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best106-meshok-293119863.0.jpg",
+        "sha256": "86ec97d45b9e1232f8d37e16c9b9854c3f22a1913659a65027a413f40f0a4f81",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1417
+        ],
+        "date": "2026-12-08T20:25:22.549861+00:00",
+        "role": "physical_best106_journal_and_miniature",
+        "pixels_reviewed": true
+      },
+      {
+        "url": "https://meshok.net/i/293119863.1.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best106-meshok-293119863.1.jpg",
+        "sha256": "d0a546780a8bf7261590e8d00d09996f79231665d575291fa55e9de41ce48280",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1327
+        ],
+        "date": "2026-12-08T20:25:22.551620+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": true
+      },
+      {
+        "url": "https://meshok.net/i/293119863.2.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best106-meshok-293119863.2.jpg",
+        "sha256": "1a1702ac6237fa737262cc254d8b2a90e966426a2dc0270161f5794b77a019f9",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1152
+        ],
+        "date": "2026-12-08T20:25:22.552424+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": true
+      },
+      {
+        "url": "https://meshok.net/i/293119863.3.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best106-meshok-293119863.3.jpg",
+        "sha256": "84db0f519e574bad1082ade3148d1c56dc4429ac740815d9a2a0e078b649a5c8",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1152
+        ],
+        "date": "2026-12-08T20:25:22.553014+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": true
+      },
+      {
+        "url": "https://meshok.net/i/293119863.4.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best106-meshok-293119863.4.jpg",
+        "sha256": "c96a155fdef54f22f573f7bb621fe7dde5dd1002eb0bae67999f07da8350b3aa",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1152
+        ],
+        "date": "2026-12-08T20:25:22.553660+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": true
+      },
+      {
+        "url": "https://meshok.net/i/293119863.5.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best106-meshok-293119863.5.jpg",
+        "sha256": "2625aafd7eb96fe5d4830fdc4d0f168cfd9eeb9a4215810d58f6152de2d00971",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1152
+        ],
+        "date": "2026-12-08T20:25:22.554357+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": true
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://cars.deagostini.ru/ussr-best-grafik",
+        "role": "publisher_issue_schedule_support",
+        "proves": "Publisher row number/title/date; not released miniature paint or equipment."
+      },
+      {
+        "url": "https://meshok.net/item/293119863",
+        "gallery_url": "https://meshok.net/pic.php?id=293119863",
+        "role": "physical_exact_best106_journal_with_miniature",
+        "proves": "Best №106 journal readable beside actual miniature in sealed blister; six consistent detailed views identify black body, upright single round headlights, stepped chrome front/rear bumper and black sidewall tires."
+      }
+    ]
+  },
+  {
+    "uuid": "54f64a90-9029-5439-b21e-3da94cbb3896",
+    "issue": 107,
+    "series": "Автолегенды СССР — Лучшее",
+    "photos": [
+      {
+        "url": "https://cars.deagostini.ru/publications/USSR_Cars/9772071095995 00107.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best107-publisher-cover.jpg",
+        "http_status": 200,
+        "bytes": 297437,
+        "sha256": "ccf16b52d612a42c4cfacfe5ecf3d0dcd986ac9162a69a0adeec6841762d9d32",
+        "role": "publisher_cover_not_miniature_paint_proof",
+        "date": "2026-12-08"
+      },
+      {
+        "contentType": "image/avif",
+        "id": "6ba61ec10563a5bb",
+        "kind": "image",
+        "name": "293119954.0.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best107-meshok-293119954.0.jpg",
+        "url": "https://meshok.net/i/293119954.0.jpg",
+        "sha256": "71ee36570302c2cf7031683ae0d6c2eace0f7c01b29c62b71da0e1080ad3dacc",
+        "retrieved_at_utc": "2026-12-08T20:07:10.053801+00:00",
+        "acquisition": "ordinary_chrome_pageAssets_bundle",
+        "role": "miniature_with_readable_exact_best_journal",
+        "pixels_visually_reviewed": true,
+        "inspection_preview_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best107-meshok-293119954.0-view.png",
+        "original_bytes_unchanged": true,
+        "date": "2026-12-08"
+      },
+      {
+        "contentType": "image/avif",
+        "id": "ef4ef71c65dfccd8",
+        "kind": "image",
+        "name": "293119954.1.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best107-meshok-293119954.1.jpg",
+        "url": "https://meshok.net/i/293119954.1.jpg",
+        "sha256": "ab0beefd913e0583f529c987ad73ba122ab49f6399ad18815fccf78bc7a3470a",
+        "retrieved_at_utc": "2026-12-08T20:07:10.054296+00:00",
+        "acquisition": "ordinary_chrome_pageAssets_bundle",
+        "role": "full_size_prototype_in_journal_not_miniature_paint_proof",
+        "pixels_visually_reviewed": true,
+        "inspection_preview_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best107-meshok-293119954.1-view.png",
+        "original_bytes_unchanged": true,
+        "date": "2026-12-08"
+      },
+      {
+        "contentType": "image/avif",
+        "id": "ba23a30373e19d11",
+        "kind": "image",
+        "name": "293119954.2.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best107-meshok-293119954.2.jpg",
+        "url": "https://meshok.net/i/293119954.2.jpg",
+        "sha256": "67f3716b465b9ddd29e6c99085eb967822a2625e5b70476281d0dc15eef2ba80",
+        "retrieved_at_utc": "2026-12-08T20:07:10.054650+00:00",
+        "acquisition": "ordinary_chrome_pageAssets_bundle",
+        "role": "same_packaged_miniature_detail",
+        "pixels_visually_reviewed": true,
+        "inspection_preview_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best107-meshok-293119954.2-view.png",
+        "original_bytes_unchanged": true,
+        "date": "2026-12-08"
+      },
+      {
+        "contentType": "image/jpeg",
+        "id": "b4bd61487fd492d2",
+        "kind": "image",
+        "name": "293119954.5.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best107-meshok-293119954.5.jpg",
+        "url": "https://meshok.net/i/293119954.5.jpg",
+        "sha256": "099c9d92d15091be7e18ee6b188f092d26850e0c16a886e43d1e42b78e838138",
+        "retrieved_at_utc": "2026-12-08T20:07:10.055227+00:00",
+        "acquisition": "ordinary_chrome_pageAssets_bundle",
+        "role": "same_packaged_miniature_detail",
+        "pixels_visually_reviewed": true,
+        "date": "2026-12-08"
+      },
+      {
+        "contentType": "image/jpeg",
+        "id": "3e3891cdeedd077b",
+        "kind": "image",
+        "name": "293119954.4.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best107-meshok-293119954.4.jpg",
+        "url": "https://meshok.net/i/293119954.4.jpg",
+        "sha256": "cbdc8433881b8296d5d04b180f286fd62d1ecae49a11e955f92d99bdaa1c5573",
+        "retrieved_at_utc": "2026-12-08T20:07:10.055695+00:00",
+        "acquisition": "ordinary_chrome_pageAssets_bundle",
+        "role": "same_packaged_miniature_detail",
+        "pixels_visually_reviewed": true,
+        "date": "2026-12-08"
+      },
+      {
+        "contentType": "image/jpeg",
+        "id": "8f30e1ef0b69d6ed",
+        "kind": "image",
+        "name": "293119954.3.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best107-meshok-293119954.3.jpg",
+        "url": "https://meshok.net/i/293119954.3.jpg",
+        "sha256": "64674c7bee25fdd231d8711403cb6a92d8da0d999a7ad350bb8be534d13f1248",
+        "retrieved_at_utc": "2026-12-08T20:07:10.056161+00:00",
+        "acquisition": "ordinary_chrome_pageAssets_bundle",
+        "role": "same_packaged_miniature_detail",
+        "pixels_visually_reviewed": true,
+        "date": "2026-12-08"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://cars.deagostini.ru/ussr-best-grafik",
+        "role": "publisher_issue_schedule_support",
+        "proves": "Publisher row number/title/date; not released miniature paint or equipment."
+      },
+      {
+        "url": "https://meshok.net/item/293119954",
+        "gallery_url": "https://meshok.net/pic.php?id=293119954",
+        "role": "physical_miniature_with_readable_exact_best_journal",
+        "proves": "Readable Best journal №107 together with miniature; original gallery downloaded via ordinary Chrome pageAssets after automatic site check completed. No bypass or CAPTCHA solve."
+      }
+    ]
+  },
+  {
+    "uuid": "ae12b0fe-861a-5725-bd18-119c4f3dff60",
+    "issue": 108,
+    "series": "Автолегенды СССР — Лучшее",
+    "photos": [
+      {
+        "url": "https://cars.deagostini.ru/publications/USSR_Cars/9772071095995 00108.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best108-publisher-cover.jpg",
+        "http_status": 200,
+        "bytes": 309752,
+        "sha256": "13286b51ed0eb667e667dcf13a4e4004fa89a912e24e2fe02a7b905500ca98d3",
+        "role": "publisher_cover_not_miniature_paint_proof",
+        "date": "2026-12-08"
+      },
+      {
+        "url": "https://meshok.net/i/293120157.5.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best108-meshok-293120157.5.jpg",
+        "sha256": "b165a676d46ff6baf18453ab38b54519226128ca8f4b18ae6bcbc590b5749bfe",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1152
+        ],
+        "date": "2026-12-08T20:29:15.735068+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": true
+      },
+      {
+        "url": "https://meshok.net/i/293120157.3.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best108-meshok-293120157.3.jpg",
+        "sha256": "a15ca3043b493df0b4bc8e577ae3e67a7dac6838232efd83d4b228d3f4c52bee",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1152
+        ],
+        "date": "2026-12-08T20:29:15.735695+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": false
+      },
+      {
+        "url": "https://meshok.net/i/293120157.1.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best108-meshok-293120157.1.jpg",
+        "sha256": "ca4bfb2b298fb240f1fa1101c759d34ffb4cd539d8ce5a84bfb4aca1259af08c",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1290
+        ],
+        "date": "2026-12-08T20:29:15.737022+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": false
+      },
+      {
+        "url": "https://meshok.net/i/293120157.4.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best108-meshok-293120157.4.jpg",
+        "sha256": "6348d55eafeb0d71165ad3df4fe4006a2aa24a2546f69017830fd83f9794230d",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1152
+        ],
+        "date": "2026-12-08T20:29:15.737675+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": true
+      },
+      {
+        "url": "https://meshok.net/i/293120157.0.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best108-meshok-293120157.0.jpg",
+        "sha256": "ce2d782ad20545ee1864ed7c948fde3d6a2c9499e3674763177b872addb10fce",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1447
+        ],
+        "date": "2026-12-08T20:29:15.738577+00:00",
+        "role": "physical_best108_journal_and_miniature",
+        "pixels_reviewed": true
+      },
+      {
+        "url": "https://meshok.net/i/293120157.2.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best108-meshok-293120157.2.jpg",
+        "sha256": "e3160fe776e764995059e7f10ea52aad90cf0b2f20caa7c1314d92792e987353",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1152
+        ],
+        "date": "2026-12-08T20:29:15.739351+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": true
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://cars.deagostini.ru/ussr-best-grafik",
+        "role": "publisher_issue_schedule_support",
+        "proves": "Publisher row number/title/date; not released miniature paint or equipment."
+      },
+      {
+        "url": "https://meshok.net/item/293120157",
+        "gallery_url": "https://meshok.net/pic.php?id=293120157",
+        "role": "physical_exact_best108_journal_with_miniature",
+        "proves": "Физический Best108 с читаемым журналом: оливковые кабина и открытый бортовой кузов, чёрные колёса/шасси. Текущая иллюстрация соответствует основной окраске и конфигурации; новый оттенок из обложки не нужен."
+      }
+    ]
+  },
+  {
+    "uuid": "627106c3-6475-5c19-bd6d-3ad61de26335",
+    "issue": 112,
+    "series": "Автолегенды СССР — Лучшее",
+    "photos": [
+      {
+        "url": "https://cars.deagostini.ru/publications/USSR_Cars/9772071095995 00112.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best112-publisher-cover.jpg",
+        "http_status": 200,
+        "bytes": 273172,
+        "sha256": "f4486358c66e7ea64e678f16f1e1a0c8bcb0a254230e0b89e6a70cab6afc5161",
+        "role": "publisher_cover_not_miniature_paint_proof",
+        "date": "2026-12-08"
+      },
+      {
+        "url": "https://meshok.net/i/293120539.0.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best112-meshok-293120539.0.jpg",
+        "sha256": "09392770a639181c77b7c6db2c75fa7e9a39fa998fbc8746dbbe4140c08b6bc2",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1398
+        ],
+        "date": "2026-12-08T20:29:15.740965+00:00",
+        "role": "physical_best112_journal_and_miniature",
+        "pixels_reviewed": true
+      },
+      {
+        "url": "https://meshok.net/i/293120539.4.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best112-meshok-293120539.4.jpg",
+        "sha256": "dc11d8ea3e26d2c74cbb894537dc4ffdedd40275644a9cca26faa293ed7fac81",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1152
+        ],
+        "date": "2026-12-08T20:29:15.741614+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": true
+      },
+      {
+        "url": "https://meshok.net/i/293120539.1.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best112-meshok-293120539.1.jpg",
+        "sha256": "658f3ffe0af72a7fd467f8230e53fc7a149956344a3c243e38a9feea2efc36ef",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1287
+        ],
+        "date": "2026-12-08T20:29:15.742540+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": false
+      },
+      {
+        "url": "https://meshok.net/i/293120539.5.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best112-meshok-293120539.5.jpg",
+        "sha256": "1637dd136e6a3aac13fb2c733e9876eef1072d738f5585fc6257d42b7ac73628",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1152
+        ],
+        "date": "2026-12-08T20:29:15.743358+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": true
+      },
+      {
+        "url": "https://meshok.net/i/293120539.3.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best112-meshok-293120539.3.jpg",
+        "sha256": "7da9a7c5d42dd80843d64b05b813186b8af52e6566077473924ad98a66229967",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1152
+        ],
+        "date": "2026-12-08T20:29:15.744373+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": false
+      },
+      {
+        "url": "https://meshok.net/i/293120539.2.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best112-meshok-293120539.2.jpg",
+        "sha256": "0db11427a234dfcd8862ec710e2ef85408f9976e1ec208c000681db28a0004aa",
+        "format": "JPEG",
+        "pixels": [
+          1536,
+          1152
+        ],
+        "date": "2026-12-08T20:29:15.745436+00:00",
+        "role": "same_physical_miniature_details",
+        "pixels_reviewed": true
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://cars.deagostini.ru/ussr-best-grafik",
+        "role": "publisher_issue_schedule_support",
+        "proves": "Publisher row number/title/date; not released miniature paint or equipment."
+      },
+      {
+        "url": "https://www.toybytoy.com/toy_cars/Autolegend_USSR_Best",
+        "role": "contemporary_post_release_colour_text",
+        "proves": "01Feb2018 collector reports issue112 already on sale with green cab/grey flatbed; HTML saved. Physical photo not found."
+      },
+      {
+        "url": "https://meshok.net/item/293120539",
+        "gallery_url": "https://meshok.net/pic.php?id=293120539",
+        "role": "physical_exact_best112_journal_with_miniature",
+        "proves": "Цветовая пара зелёная кабина + светло-серый кузов подтверждена. Но у реальной миниатюры КРАСНЫЙ маяк и гладкий серый борт; текущий маяк янтарный, борт многорёберный."
+      }
+    ]
+  },
+  {
+    "uuid": "fd63a5ac-cb40-538e-a81f-5ae33e2f3c96",
+    "issue": 118,
+    "series": "Автолегенды СССР — Лучшее",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://cars.deagostini.ru/ussr-best-grafik",
+        "role": "publisher_issue_schedule_support_only",
+        "proves": "Publisher number/title/date; the illustration is a full-size vehicle cover, not released miniature paint proof."
+      }
+    ]
+  },
+  {
+    "uuid": "c1f3cdfa-3392-54ca-9470-225d701e8ccf",
+    "issue": 120,
+    "series": "Автолегенды СССР — Лучшее",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://cars.deagostini.ru/ussr-best-grafik",
+        "role": "publisher_issue_schedule_support_only",
+        "proves": "Publisher number/title/date; the illustration is a full-size vehicle cover, not released miniature paint proof."
+      }
+    ]
+  },
+  {
+    "uuid": "2d3f847c-ac47-5188-9579-6b7d4b43aed7",
+    "issue": 121,
+    "series": "Автолегенды СССР — Лучшее",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://cars.deagostini.ru/ussr-best-grafik",
+        "role": "publisher_issue_schedule_support_only",
+        "proves": "Publisher number/title/date; the illustration is a full-size vehicle cover, not released miniature paint proof."
+      },
+      {
+        "url": "https://dem.moy.su/index/mn_mash/0-28",
+        "image_url": "https://dem.moy.su/111/555/20140725_193730.jpg",
+        "role": "collector_colour_claim_temporally_ambiguous",
+        "proves": "Collector calls Best model grey, but filename dates photo to 2014 versus Best121 in 2018; cannot bind this miniature to Russian release121."
+      }
+    ]
+  },
+  {
+    "uuid": "8acfc010-ebbc-5937-8ffa-8365bac412a8",
+    "issue": 122,
+    "series": "Автолегенды СССР — Лучшее",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://cars.deagostini.ru/ussr-best-grafik",
+        "role": "publisher_issue_schedule_support_only",
+        "proves": "Publisher number/title/date; the illustration is a full-size vehicle cover, not released miniature paint proof."
+      },
+      {
+        "url": "https://meshok.net/item/264832451",
+        "role": "exact_best122_journal_only",
+        "proves": "Title specifies journal Best122 NYSA521522; listing is journal only, no miniature pairing. Not paint/equipment proof."
+      }
+    ]
+  },
+  {
+    "uuid": "a253cd90-15d7-5141-93de-321d2b8592a5",
+    "issue": 123,
+    "series": "Автолегенды СССР — Лучшее",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://cars.deagostini.ru/ussr-best-grafik",
+        "role": "publisher_issue_schedule_support_only",
+        "proves": "Publisher number/title/date; the illustration is a full-size vehicle cover, not released miniature paint proof."
+      },
+      {
+        "url": "https://www.toybytoy.com/toy_cars/Autolegend_USSR_Best",
+        "role": "prerelease_announcement_not_physical_release_proof",
+        "proves": "2018 pre-release colour/marking comment; cannot settle actual delivered miniature details."
+      },
+      {
+        "url": "https://scalecar.ru/models/deagostini-uaz-3972-prototip-furgona-khaki-daas123.html",
+        "role": "indexed_exact_retailer_article_page_unavailable",
+        "proves": "Search cache describes DAAS123 khaki UAZ3972 with six photos, but direct read-only HTTP returned404; no images from unrelated404 page accepted."
+      }
+    ]
+  },
+  {
+    "uuid": "8d56211b-7d92-507f-bafb-6e30e039ee19",
+    "issue": 124,
+    "series": "Автолегенды СССР — Лучшее",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://cars.deagostini.ru/ussr-best-grafik",
+        "role": "publisher_issue_schedule_support_only",
+        "proves": "Publisher number/title/date; the illustration is a full-size vehicle cover, not released miniature paint proof."
+      },
+      {
+        "url": "https://www.toybytoy.com/toy_cars/Autolegend_USSR_Best",
+        "role": "prerelease_announcement_not_physical_release_proof",
+        "proves": "2018 pre-release colour/marking comment; cannot settle actual delivered miniature details."
+      }
+    ]
+  },
+  {
+    "uuid": "94fec063-c8e9-5bd1-b05b-257f46e8f63c",
+    "issue": 125,
+    "series": "Автолегенды СССР — Лучшее",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://cars.deagostini.ru/ussr-best-grafik",
+        "role": "publisher_issue_schedule_support_only",
+        "proves": "Publisher number/title/date; the illustration is a full-size vehicle cover, not released miniature paint proof."
+      }
+    ]
+  },
+  {
+    "uuid": "cac267c3-27f4-56de-a02c-50acba24e182",
+    "issue": 126,
+    "series": "Автолегенды СССР — Лучшее",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://cars.deagostini.ru/ussr-best-grafik",
+        "role": "publisher_issue_schedule_support_only",
+        "proves": "Publisher number/title/date; the illustration is a full-size vehicle cover, not released miniature paint proof."
+      },
+      {
+        "url": "https://scalecar.ru/models/deagostini-ba-20-broneavtomobil-na-baze-m1-s-zhurnalom-daas126.html",
+        "role": "retailer_sitemap_identity_only_page_unavailable",
+        "proves": "DAAS126 identity supports issue association only; no available miniature photograph or paint proof."
+      }
+    ]
+  },
+  {
+    "uuid": "f26ad140-53bb-5b18-ba9d-01b6e07cf876",
+    "issue": 127,
+    "series": "Автолегенды СССР — Лучшее",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://cars.deagostini.ru/ussr-best-grafik",
+        "role": "publisher_issue_schedule_support_only",
+        "proves": "Publisher number/title/date; the illustration is a full-size vehicle cover, not released miniature paint proof."
+      }
+    ]
+  },
+  {
+    "uuid": "8157915a-e54e-5d72-b861-3336e3e83a38",
+    "issue": 129,
+    "series": "Автолегенды СССР — Лучшее",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://cars.deagostini.ru/ussr-best-grafik",
+        "role": "publisher_issue_schedule_support_only",
+        "proves": "Publisher number/title/date; the illustration is a full-size vehicle cover, not released miniature paint proof."
+      },
+      {
+        "url": "https://scalecar.ru/models/deagostini-moskvich-407-kupe-50-biriuzovyi-s-belym-daas129.html",
+        "role": "exact_retailer_colour_text_only",
+        "proves": "DAAS129 explicitly turquoise/white/#50. Gallery image is journal full-size car cover; does not establish miniature geometry."
+      }
+    ]
+  },
+  {
+    "uuid": "f7ada182-f12d-5bf2-975f-a37bff0b466e",
+    "issue": 131,
+    "series": "Автолегенды СССР — Лучшее",
+    "photos": [
+      {
+        "url": "https://meshok.net/i/188908373.0.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best131-meshok-188908373.0.jpg",
+        "sha256": "3e56f085c212da64e59aa3a196ed3a658212985b971e42c8ba79fbf9439e2ad8",
+        "format": "AVIF",
+        "pixels": [
+          640,
+          480
+        ],
+        "inspection_preview": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best131-meshok-188908373.0-view.png",
+        "date": "2026-12-08",
+        "role": "physical_best131_journal_and_miniature",
+        "pixels_reviewed": true,
+        "original_bytes_preserved": true
+      },
+      {
+        "url": "https://meshok.net/i/188908373.1.jpg",
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best131-meshok-188908373.1.jpg",
+        "sha256": "e0b45d1b0dc6dec48de68bcf1d77a728603f0f9614e85dfa4dc3c4269ddcae1e",
+        "format": "AVIF",
+        "pixels": [
+          640,
+          480
+        ],
+        "inspection_preview": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best131-meshok-188908373.1-view.png",
+        "date": "2026-12-08",
+        "role": "physical_best131_journal_and_miniature",
+        "pixels_reviewed": true,
+        "original_bytes_preserved": true
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://cars.deagostini.ru/ussr-best-grafik",
+        "role": "publisher_issue_schedule_support_only",
+        "proves": "Publisher number/title/date; the illustration is a full-size vehicle cover, not released miniature paint proof."
+      },
+      {
+        "url": "https://meshok.net/item/188908373",
+        "gallery_url": "https://meshok.net/pic.php?id=188908373",
+        "role": "physical_exact_best131_journal_with_miniature",
+        "proves": "Seller says unopened model with journal; actual photographs show readable131 journal together with consistent miniature in blister."
+      }
+    ]
+  }
+]

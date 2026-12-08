@@ -1,0 +1,22 @@
+{
+  "key": "best101",
+  "uuid": "2a8ea547-4d62-5cb0-917e-cd32adc8cb48",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best101-current.webp",
+      "role": "edit_target_composition_only_subject_details_require_correction",
+      "sha256": "1b9febd5348a349e3dde5467d15a2185584fa8cc39643e66936870ee4d7d1b5f"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best101-meshok-293118377.2.jpg",
+      "role": "exact_release_miniature_front_features",
+      "sha256": "98e8db540ab462d5863986025528df200c508a38a1b5ad52668e55597a4e3147"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best101-meshok-293118377.4.jpg",
+      "role": "exact_release_miniature_side_features",
+      "sha256": "c57e87f69e1e92ac02af0fbd13519b9f704c1b13c188067b7c183f3151b497c4"
+    }
+  ],
+  "prompt": "Use case: precise-object-edit. Make one corrected OMA VERSTAS illustration of the actual DeAgostini Autolegends USSR Best issue101. Input1 is existing OMA target; other inputs are actual photographs of the miniature in its transparent blister, whose exact issue number is confirmed with journal in another saved photo. Use actual small miniature as factual source, not the large car artwork on magazine, not text-only generic reconstruction. Correct the GAZ-69A four-door soft-top. The exact miniature has an olive/khaki body and a BLACK canvas ROOF with OPEN driver-side and rear side window openings: no beige closed canvas doors or clear plastic side curtains. The canvas roof remains fitted and curves down behind rear seat, black supporting pillars/rolls as visible. Preserve olive metal lower doors, black wheels and narrow black bumper. Match actual small amber wing sidelights, round main lamps and slim vertical-slot grille. Keep natural compact four-door proportions. Do not confuse transparent packaging reflections with window material. Ignore all blister distortion, plastic glare, plinth, packaging, watermark and photo backdrop; do not reproduce them. Output native opaque RGB PNG exactly1536x1024, full silhouette with mirrors/equipment about69% canvas width, natural proportions not stretched, centered generous margins. Low front-left three-quarter camera at headlamp height, nose LEFT, rearRIGHT, driver side visible. Visually uniform solid warm museum ivory #F3EAD8 backdrop, no noticeable vignette or gradient, no horizon/scenery/floor texture. Only restrained natural tyre contact shadow. One vehicle only, clean realistic catalogue illustration, no labels."
+}

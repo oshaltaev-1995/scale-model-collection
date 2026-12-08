@@ -1,0 +1,71 @@
+{
+  "reviewer": "albest_intake_preflight / publisherB",
+  "checked_at": "2026-12-08T20:29:47.471522+00:00",
+  "uuid": "d057bcca-bd57-5183-8831-952998d4a234",
+  "n": 154,
+  "native_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best106-v1.png",
+  "native_sha256": "202bcc180426710b79b8054713aa9e67ae059959c3a703b39bab9c6b7c454ae4",
+  "subject_status": "pass",
+  "background_visual_status": "pass",
+  "overall_qa_status": "pass",
+  "positive_feature_matches": [
+    "Полностью чёрные резиновые шины без белых боковых поясов, гладкие хромированные колпаки без цветных значков",
+    "Оба круглых зеркала на передних крыльях убраны: на фактической миниатюре крылья капота гладкие",
+    "Маленькая красная круглая эмблема посередине передней решётки",
+    "Широкие вертикальные корпуса круглых фар, прямоугольная хромированная решётка/бампер и нижние прямоугольные фонари",
+    "Длинный чёрный кузов, параллельный боковой хром с изгибом вниз за задней дверью и задние плавники соответствуют предметному фото"
+  ],
+  "limitations": [
+    "Блистер даёт блики; мелкая фактура отражающего хрома не оценивается как точное пиксельное совпадение.",
+    "Номер106 отдельно подтверждался исследовательским реестром; эта приёмка непосредственно сравнивает фактические фотографии предмета с новым PNG."
+  ],
+  "reference_files_actually_opened": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/intake/masters/d057bcca-bd57-5183-8831-952998d4a234.png",
+      "role": "edit_target_archive_candidate_with_correct_general_late_front_shape",
+      "sha256": "32476a22cf80852531169ebdd50270da90edd7b56d4badf92406b488b49a738e"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best106-meshok-293119863.2.jpg",
+      "role": "actual_exact_release106_front_grille_bumper_badge_black_tyres",
+      "sha256": "1a1702ac6237fa737262cc254d8b2a90e966426a2dc0270161f5794b77a019f9"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best106-meshok-293119863.4.jpg",
+      "role": "actual_exact_release106_side_trim_no_wing_mirrors_black_tyres",
+      "sha256": "c96a155fdef54f22f573f7bb621fe7dde5dd1002eb0bae67999f07da8350b3aa"
+    }
+  ],
+  "review_basis": "Opened both actual reference photographs .2/.4, archive target and new1536x1024 native PNG via view_image at full display.",
+  "background_visual_observation": "Warm visually uniform ivory, weak even fine grain; no pronounced gradient/vignette/floor/horizon. Exact constant RGB not claimed.",
+  "raster_inspector_read_only": {
+    "standard_version": "catalogue-illustration-visual-standard-v2",
+    "width": 1536,
+    "height": 1024,
+    "exact_canvas": true,
+    "opaque_canvas": true,
+    "border_mean_delta": 3.75,
+    "border_p95_delta": 5,
+    "corner_patch_spread": 0.66,
+    "background_compliant": true,
+    "subject_bbox": [
+      216,
+      264,
+      1328,
+      792
+    ],
+    "subject_width_ratio": 0.724,
+    "subject_height_ratio": 0.5156,
+    "margins": [
+      0.1406,
+      0.2578,
+      0.1354,
+      0.2266
+    ],
+    "passenger_car_target": "pass",
+    "clipping": "pass",
+    "problems": []
+  },
+  "image_processing_performed": false,
+  "publication_performed_by_this_review": false
+}

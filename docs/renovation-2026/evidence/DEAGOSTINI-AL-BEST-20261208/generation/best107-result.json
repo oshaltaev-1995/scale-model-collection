@@ -1,0 +1,55 @@
+{
+  "key": "best107",
+  "output_hint": "Generated images are saved to /Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827 as /Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827/exec-f7c862b1-7e10-498c-a9f7-cbc5fdba93cf.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "uuid": "54f64a90-9029-5439-b21e-3da94cbb3896",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best107-current.webp",
+      "role": "edit_target_existing_OMA_composition",
+      "sha256": "9b8644562caf7609e2c5d5c458574bc81b8dc3ed8c64728f127f97521fee6c36"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best107-meshok-293119954.4.jpg",
+      "role": "actual_exact_release_blue_paint_and_solid_chrome_hubcaps",
+      "sha256": "cbdc8433881b8296d5d04b180f286fd62d1ecae49a11e955f92d99bdaa1c5573"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best107-meshok-293119954.5.jpg",
+      "role": "actual_exact_release_second_view_wheels",
+      "sha256": "099c9d92d15091be7e18ee6b188f092d26850e0c16a886e43d1e42b78e838138"
+    }
+  ],
+  "prompt": "Use case: precise-object-edit. Correct only the WHEELS/HUBCAPS of this OMA VERSTAS blue IZH-412-028 catalogue illustration, DeAgostini Autolegends USSR Best issue107. Input1 is existing OMA target; preserve its blue body paint, four-door body, black horizontal grille with white ИЖ emblem, chrome bumper with black overriders, lights, mirror, left-facing low three-quarter camera and natural geometry. Inputs2 and3 are actual photographs of the miniature in its transparent blister. The miniature has plain FULL ROUND CHROME HUBCAPS, with a circular raised center, covering the wheel centers and most metal face. Replace both clearly visible current perforated sport-like silver wheels with black center badges with these smooth chrome hubcaps. Do not keep black center badges or radial/perforated wheel holes visible through the hubcaps. Preserve black tyres and realistic wheel alignment. Ignore packaging reflections and watermark. Output native opaque RGB PNG exactly1536x1024, complete vehicle silhouette about69% canvas width, no crop, nose LEFT, rearRIGHT, driver side visible, natural sedan proportions. Background must remain solid visually uniform warm museum ivory #F3EAD8, no gradients/vignettes or textures, only restrained realistic tyre contact shadow. No labels/new text, single car.",
+  "native_dimensions": [
+    1536,
+    1024
+  ],
+  "mode": "RGB",
+  "corners": [
+    [
+      238,
+      227,
+      208
+    ],
+    [
+      240,
+      229,
+      208
+    ],
+    [
+      239,
+      228,
+      211
+    ],
+    [
+      238,
+      227,
+      206
+    ]
+  ],
+  "output_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best107-v1.png",
+  "original_output_path": "/Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827/exec-f7c862b1-7e10-498c-a9f7-cbc5fdba93cf.png",
+  "output_sha256": "8f20e5ab00a43b531eaf60b74076cd011002cbff106823195c02805ed4583734",
+  "tool": "image_gen__imagegen",
+  "status": "subject independent QA pending; background technical hold"
+}

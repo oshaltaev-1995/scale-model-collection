@@ -1,0 +1,58 @@
+{
+  "key": "best101",
+  "output_hint": "Generated images are saved to /Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827 as /Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827/exec-08a41847-7cf5-4ad1-8b95-f3a76250281b.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "uuid": "2a8ea547-4d62-5cb0-917e-cd32adc8cb48",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best101-v1.png",
+      "role": "edit_target_verified_subject_reduce_overall_apparent_size_only",
+      "sha256": "70c5939a6b4a3f9a950d0da06f39f1607ecc7cc8b3e78f00d36cddefdd4eb420"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best101-meshok-293118377.4.jpg",
+      "role": "exact_release_miniature_side_features",
+      "sha256": "c57e87f69e1e92ac02af0fbd13519b9f704c1b13c188067b7c183f3151b497c4"
+    }
+  ],
+  "prompt": "Use case: precise-object-edit. Change ONLY composition/scale of input1, the already corrected own OMA VERSTAS illustration. Input2 is the actual miniature side view, supporting identity/colour/proportions. Keep ALL vehicle features, paint, body, tyres, mirrors, equipment and exact low left-facing three-quarter perspective unchanged. GAZ-69A: keep khaki body, black canvas roof with open side apertures, black wheels. Reduce the ENTIRE vehicle including tyres and canvas uniformly by about8%, centered; target complete silhouette spans x238 to1298 of a1536wide canvas (~69% width), retaining its natural tall jeep proportions. Native opaque RGB PNG exactly1536x1024. Do NOT enlarge vehicle relative to input1; more empty ivory margin is needed. No stretching, distortion or cropping. NoseLEFT driver-side visible. Keep visually uniform warm museum ivory #F3EAD8, no horizon/scenery/gradient/vignette, restrained contact shadow scaled with vehicle. No other changes, no labels.",
+  "native_dimensions": [
+    1536,
+    1024
+  ],
+  "mode": "RGB",
+  "output_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best101-v2.png",
+  "original_output_path": "/Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827/exec-08a41847-7cf5-4ad1-8b95-f3a76250281b.png",
+  "output_sha256": "c3eb6eaf91b59582a58861dafab5989e2f23bf116af324cb9caf930f7fc69b95",
+  "tool": "image_gen__imagegen",
+  "status": "Independent QA pending",
+  "raster": {
+    "standard_version": "catalogue-illustration-visual-standard-v2",
+    "width": 1536,
+    "height": 1024,
+    "exact_canvas": true,
+    "opaque_canvas": true,
+    "border_mean_delta": 1.85,
+    "border_p95_delta": 3,
+    "corner_patch_spread": 0.44,
+    "background_compliant": true,
+    "subject_bbox": [
+      296,
+      240,
+      1248,
+      816
+    ],
+    "subject_width_ratio": 0.6198,
+    "subject_height_ratio": 0.5625,
+    "margins": [
+      0.1927,
+      0.2344,
+      0.1875,
+      0.2031
+    ],
+    "passenger_car_target": "review",
+    "clipping": "pass",
+    "problems": [
+      "subject framing is outside the ordinary passenger-car calibration band"
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "task": "amo87-smooth-hood-v1",
+  "mode": "built_in_image_gen",
+  "tool": "image_gen__imagegen",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/intake/masters/c94179a4-ade5-4f0e-ad6d-e04f0e9729c1.png",
+      "role": "edit_target",
+      "sha256": "96dcde42f3e57cc11d6cc3b5fb50d76d273a46d5cf3717b6fa4349fdd6ab8c4d"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/qa/references/c94179a4-ade5-4f0e-ad6d-e04f0e9729c1_0.img",
+      "role": "actual_miniature_smooth_hood_no_mirror",
+      "sha256": "28389516c07872fa44107ae37f147a1360841a2f014c6c45bdf344ef29a86f9d"
+    }
+  ],
+  "output_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/c94179a4-ade5-4f0e-ad6d-e04f0e9729c1-smooth-hood-v1.png",
+  "output_sha256": "9c102c944234422b3c8e7131b55c8718e3f87918e8ae836cdf662f0e47e7d3ca",
+  "output_size": [
+    1536,
+    1024
+  ],
+  "output_mode": "RGB",
+  "native_dimensions": true,
+  "prompt_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/amo87-smooth-hood-v1-prompt.txt",
+  "status": "awaiting root independent QA",
+  "background_samples": {
+    "(0, 0)": [
+      238,
+      228,
+      209
+    ],
+    "(100, 100)": [
+      242,
+      231,
+      213
+    ],
+    "(1535, 0)": [
+      238,
+      227,
+      206
+    ],
+    "(0, 1023)": [
+      239,
+      228,
+      211
+    ],
+    "(1535, 1023)": [
+      237,
+      227,
+      205
+    ],
+    "(768, 0)": [
+      242,
+      232,
+      213
+    ]
+  }
+}

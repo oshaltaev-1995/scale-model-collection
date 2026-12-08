@@ -1,0 +1,283 @@
+{
+  "reviewer": "albest_intake_preflight / publisherB",
+  "checked_at": "2026-12-08T20:24:44.743542+00:00",
+  "scope": "Independent subject review of KIMv2/AMOv1/GL1v1/Ponyv1 only; no raster processing, publication or generation",
+  "subject_pass_count": 4,
+  "overall_publication_approved": false,
+  "rows": [
+    {
+      "uuid": "4c0558b8-4c61-4c6f-a318-70efe3330d2d",
+      "review_index": 31,
+      "n": 32,
+      "native_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/4c0558b8-4c61-4c6f-a318-70efe3330d2d-grille-gray-v2.png",
+      "native_sha256": "7ef36b2be30425575ef530ffaad39f67435030a1f80ca8f377e7af85aa1a13c3",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "subject_status": "pass",
+      "positive_feature_matches": [
+        "КИМ-10-50: горизонтальные перекладины решётки окрашены в серый цвет кузова",
+        "Круглые фары, две боковые капотные полосы, двухдверный кузов и характерная задняя дуга крыла",
+        "Серые перфорированные диски с маленькими хромированными колпаками; чёрная выставочная табличка убрана"
+      ],
+      "limitations": [],
+      "reference_files_actually_opened": [
+        {
+          "role": "primary_release_reference",
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/qa/references/4c0558b8-4c61-4c6f-a318-70efe3330d2d_0.img",
+          "sha256": "6c6453990ad7764e12ddd42658c9c86d3e7eca17a67d9c2576f6366e1ef8482f",
+          "url": "https://moyakollektsiya.ru/wp-content/uploads/2026/06/2026-04-29-21-58-44-34_result.jpg",
+          "width": 900,
+          "height": 600
+        }
+      ],
+      "review_basis": "Independent direct full-size view_image of native result and actual reference files; source photos were opened, not solely prompt/readme claims.",
+      "raster_inspector_read_only": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.45,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.33,
+        "background_compliant": true,
+        "subject_bbox": [
+          240,
+          240,
+          1296,
+          816
+        ],
+        "subject_width_ratio": 0.6875,
+        "subject_height_ratio": 0.5625,
+        "margins": [
+          0.1562,
+          0.2344,
+          0.1562,
+          0.2031
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      },
+      "background_gate": "pass_visually_uniform",
+      "overall_publication_status": "qa_pass_ready_for_ordinary_owner_ui",
+      "generation_action_attestation": "This review independently compares resulting subject bytes; tool dispatch and generation history are recorded by generating agents separately.",
+      "background_visual_observation": "Warm ivory appears visually uniform across canvas with weak even fine grain. No pronounced gradient, vignette, horizon, floor surface or scenery observed. Exact constant RGB is not asserted or required.",
+      "image_processing_performed": false
+    },
+    {
+      "uuid": "c94179a4-ade5-4f0e-ad6d-e04f0e9729c1",
+      "review_index": 60,
+      "n": 61,
+      "native_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/c94179a4-ade5-4f0e-ad6d-e04f0e9729c1-smooth-hood-v1.png",
+      "native_sha256": "9c102c944234422b3c8e7131b55c8718e3f87918e8ae836cdf662f0e47e7d3ca",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "subject_status": "pass",
+      "positive_feature_matches": [
+        "АМО-Ф15: ряд капотных щелей заменён гладким прямоугольным лючком с чёрной маркировкой АМО",
+        "Добавленное ранее боковое зеркало убрано; плоская чёрная крыша и открытые боковые проёмы сохранены",
+        "Сплошные зелёные диски, латунный радиатор, оливковый бортовой кузов и тёмная подножка соответствуют предметному фото"
+      ],
+      "limitations": [
+        "Невидимая с этого ракурса противоположная сторона и запаска отдельно не аттестуются."
+      ],
+      "reference_files_actually_opened": [
+        {
+          "role": "primary_release_reference",
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/qa/references/c94179a4-ade5-4f0e-ad6d-e04f0e9729c1_0.img",
+          "sha256": "28389516c07872fa44107ae37f147a1360841a2f014c6c45bdf344ef29a86f9d",
+          "url": "https://moyakollektsiya.ru/wp-content/uploads/2026/07/2026-06-22-19-21-33-9_result.jpg",
+          "width": 800,
+          "height": 600
+        }
+      ],
+      "review_basis": "Independent direct full-size view_image of native result and actual reference files; source photos were opened, not solely prompt/readme claims.",
+      "raster_inspector_read_only": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.84,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.43,
+        "background_compliant": true,
+        "subject_bbox": [
+          248,
+          224,
+          1280,
+          824
+        ],
+        "subject_width_ratio": 0.6719,
+        "subject_height_ratio": 0.5859,
+        "margins": [
+          0.1615,
+          0.2188,
+          0.1667,
+          0.1953
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      },
+      "background_gate": "pass_visually_uniform",
+      "overall_publication_status": "qa_pass_ready_for_ordinary_owner_ui",
+      "generation_action_attestation": "This review independently compares resulting subject bytes; tool dispatch and generation history are recorded by generating agents separately.",
+      "background_visual_observation": "Warm ivory appears visually uniform across canvas with weak even fine grain. No pronounced gradient, vignette, horizon, floor surface or scenery observed. Exact constant RGB is not asserted or required.",
+      "image_processing_performed": false
+    },
+    {
+      "uuid": "cc13ee8f-9b1d-5e79-b29d-d1b3d813c456",
+      "review_index": 127,
+      "n": 128,
+      "native_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/cc13ee8f-9b1d-5e79-b29d-d1b3d813c456-horizontal-grille-v1.png",
+      "native_sha256": "f16c4db8268e5bd2ef48a33a633f27e628904dad219f4d576c86851aa0bb8b7b",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "subject_status": "pass",
+      "positive_feature_matches": [
+        "ГЛ-1: передняя решётка исправлена на частые горизонтальные перекладины, соответствующие обоим фактически полученным фото",
+        "Серебристый обтекаемый закрытый кокпит, горизонтальные капотные жалюзи и крупная светлая надпись ГЛ-1 сохранены",
+        "Малые отдельные передние серебристые крылья, гладкие металлические колпаки и низкий полный силуэт сохранены"
+      ],
+      "limitations": [
+        "Точная фактура металлизированной краски не определяется по низкому разрешению предметных фотографий."
+      ],
+      "reference_files_actually_opened": [
+        {
+          "role": "primary_release_reference",
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/qa/references/cc13ee8f-9b1d-5e79-b29d-d1b3d813c456_0.img",
+          "sha256": "80c352d09130eb0b2fe9fa99087b491ff116462e75592f765ffd426aaaec4151",
+          "url": "http://car43.su/images/shop_items/4777.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "role": "additional_reference",
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/qa/references/cc13ee8f-9b1d-5e79-b29d-d1b3d813c456_1.img",
+          "sha256": "fe0508cd8a96dd402fd42e13adc6ab5bb0d4e300cd8f90c9102fcd91ae239127",
+          "url": "https://smodels.kz/grafics/auto/img/2017/2606/25b28da85cc371fa5dd5ac8307d661d0(2).jpeg",
+          "width": 600,
+          "height": 450
+        }
+      ],
+      "review_basis": "Independent direct full-size view_image of native result and actual reference files; source photos were opened, not solely prompt/readme claims.",
+      "raster_inspector_read_only": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.26,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.29,
+        "background_compliant": true,
+        "subject_bbox": [
+          208,
+          264,
+          1320,
+          784
+        ],
+        "subject_width_ratio": 0.724,
+        "subject_height_ratio": 0.5078,
+        "margins": [
+          0.1354,
+          0.2578,
+          0.1406,
+          0.2344
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      },
+      "background_gate": "pass_visually_uniform",
+      "overall_publication_status": "qa_pass_ready_for_ordinary_owner_ui",
+      "generation_action_attestation": "This review independently compares resulting subject bytes; tool dispatch and generation history are recorded by generating agents separately.",
+      "background_visual_observation": "Warm ivory appears visually uniform across canvas with weak even fine grain. No pronounced gradient, vignette, horizon, floor surface or scenery observed. Exact constant RGB is not asserted or required.",
+      "image_processing_performed": false
+    },
+    {
+      "uuid": "542dec53-2cbc-410a-b251-6620d7b4ff92",
+      "review_index": 98,
+      "n": 99,
+      "native_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/542dec53-2cbc-410a-b251-6620d7b4ff92-livery-v1.png",
+      "native_sha256": "140c5c60600bd927b5fa7e146e9b556c190013c0a6cb6bd9c691d97227633814",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "subject_status": "pass",
+      "positive_feature_matches": [
+        "ВАЗ2702: текст двери исправлен на СЛУЖБА БЫТА / ТОЛЬЯТТИ т.52-62-52, соответствующий предметному фото",
+        "Красная прямоугольная зона и красный круглый знак перед дверью сохранены",
+        "Серебристый рифлёный грузовой короб, чёрный нижний пояс, один дворник и светлые перфорированные диски соответствуют фото"
+      ],
+      "limitations": [
+        "Вёрстка мелкого текста переведена в читаемый полноразмерный масштаб; не аттестуется точное совпадение шрифта до пикселя."
+      ],
+      "reference_files_actually_opened": [
+        {
+          "role": "primary_release_reference",
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/qa/references/542dec53-2cbc-410a-b251-6620d7b4ff92_0.img",
+          "sha256": "56f8afef2def5acd184ad7ecbb11c4a59856b04fdfee462661902a68440908b8",
+          "url": "https://moyakollektsiya.ru/wp-content/uploads/2026/07/b7ece21a-28b4-43f6-a0ba-8f18ced62b0e_result.jpg",
+          "width": 901,
+          "height": 600
+        }
+      ],
+      "review_basis": "Independent direct full-size view_image of native result and actual reference files; source photos were opened, not solely prompt/readme claims.",
+      "raster_inspector_read_only": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.6,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.36,
+        "background_compliant": true,
+        "subject_bbox": [
+          272,
+          216,
+          1248,
+          832
+        ],
+        "subject_width_ratio": 0.6354,
+        "subject_height_ratio": 0.6016,
+        "margins": [
+          0.1771,
+          0.2109,
+          0.1875,
+          0.1875
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      },
+      "background_gate": "pass_visually_uniform",
+      "overall_publication_status": "qa_pass_ready_for_ordinary_owner_ui",
+      "generation_action_attestation": "This review independently compares resulting subject bytes; tool dispatch and generation history are recorded by generating agents separately.",
+      "background_visual_observation": "Warm ivory appears visually uniform across canvas with weak even fine grain. No pronounced gradient, vignette, horizon, floor surface or scenery observed. Exact constant RGB is not asserted or required.",
+      "image_processing_performed": false
+    }
+  ],
+  "background_reviewed_at": "2026-12-08T20:26:58.696538+00:00",
+  "background_visual_pass_count": 4,
+  "background_review_basis": "docs/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md:37–38: visually uniform warm museum ivory; no pronounced gradient/vignette/floor texture. No additional exact-RGB condition was applied.",
+  "prior_background_gate_note": "Initial hold represented inherited unresolved gate. Independent visual review establishes pass under canonical visually-uniform rule; no technical normalization is needed or performed."
+}

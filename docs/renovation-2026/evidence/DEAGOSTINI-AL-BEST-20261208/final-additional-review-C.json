@@ -1,0 +1,126 @@
+{
+  "reviewer": "albest_visual_qa / publisherC",
+  "date": "2026-12-08",
+  "independent_review": true,
+  "method": "Opened the selected original PNGs and actual full reference photos with view_image; images were visually compared, not accepted from result declarations or bbox values. No generation or target edit performed in this review.",
+  "rows": [
+    {
+      "key": "best102-spares-v3",
+      "uuid": "053c60e0-b4ec-59d0-8865-960c39912ae7",
+      "verdict": "pass",
+      "reviewed_scope": "Full corrected subject, equipment and framing, with specific far-side spare-wheel contour check",
+      "selected": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best102-spares-v3.png",
+        "role": "reviewed_output",
+        "sha256": "124e429e249ab4d9ccf8c6bdd5652ffe701b7e051d60348b517c4842ca3226d1",
+        "dimensions": [
+          1536,
+          1024
+        ]
+      },
+      "references": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best102-meshok-293118863.2.jpg",
+          "role": "actual_miniature_front_features",
+          "sha256": "413bf3937d3366dcce3b10c61ec5d5ded224ed4812df50c0c5bd4ccf05455823",
+          "dimensions": [
+            1536,
+            1152
+          ]
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best102-meshok-293118863.3.jpg",
+          "role": "actual_miniature_rear_two_spares",
+          "sha256": "e34e64e407f37fc3506aca77e28151cfabf3cf3cafb1925b4d33c31aaf149b51",
+          "dimensions": [
+            1536,
+            1152
+          ]
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best102-meshok-293118863.4.jpg",
+          "role": "actual_miniature_near_side_body",
+          "sha256": "123da2d64ea6ea73039b616c1e46d24be3e6515f84541bdb547287c2bcddc14b",
+          "dimensions": [
+            1536,
+            1152
+          ]
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best102-meshok-293118863.5.jpg",
+          "role": "actual_miniature_bed_and_spare_mount_positions",
+          "sha256": "b8b3fd141d5a50062e8cc4044bc47ac9c65812ac001fae9303cc565005ad6d8e",
+          "dimensions": [
+            1536,
+            1152
+          ]
+        }
+      ],
+      "positive_feature_matches": [
+        "Коробчатая кабина с плоской крышей, коротким козырьком и почти прямоугольным боковым окном соответствует предметным фото; нет округлой седанной кабины прежнего target.",
+        "Гладкие чёрные боковые грузовые панели и низкая открытая верхняя рейка, длинный узкий капот с вертикальными боковыми жалюзи, высокая узкая решётка и отдельные круглые фары совпадают.",
+        "Три основных оси и три полных видимых дорожных колеса на ближнем борту; дополнительного малого бокового ролика не добавлено.",
+        "Сзади сохранена большая ближняя запаска снаружи борта; над дальним бортом за рейкой отчётливо виден верхний чёрный дугообразный контур второй запаски. Это согласуется с задним фото .3 и положением креплений на .5; второй контур не принят за новую дорожную ось.",
+        "Чёрный кузов, чёрные перфорированные диски с малыми серебристыми колпаками и общая длинная узкая трёхосная компоновка соответствуют miniature."
+      ],
+      "orientation": "pass: нос слева, зад справа, водительский борт виден, низкий передний три четверти ракурс",
+      "background": "pass visually: тёплый музейный ivory, без заметного градиента/горизонта/сцены; сдержанная контактная тень. Точное равенство каждого фонового пикселя #F3EAD8 этой визуальной приёмкой не утверждается.",
+      "framing": "pass visually: полный центрированный автомобиль с сохранёнными фарами, крыльями, бампером, крышей и обеими запасками. Длинные естественные пропорции без заметного растяжения; reported width68.2%/height49.2% — отдельная advisory-информация, а не основание геометрического одобрения.",
+      "limitations": [
+        "Предметные фото сделаны через блистер; мелкие скрытые крепления и внутренняя механика не аттестованы.",
+        "Дальняя запаска закономерно частично закрыта бортом; подтверждается её видимый верхний контур и расположение, а не полностью открытая геометрия дальнего диска."
+      ],
+      "regeneration_performed_by_this_reviewer": false
+    },
+    {
+      "key": "al103",
+      "uuid": "a833bfa8-cd95-43b8-833d-5a3dd6c136b2",
+      "verdict": "pass_scoped_edit",
+      "reviewed_scope": "Only round-to-rectangular fender mirror-head correction, preserving existing colour/body/composition",
+      "selected": {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/al103.png",
+        "role": "reviewed_output",
+        "sha256": "447d48101eecefb6e7b5fc6f35407b826013e14394de5e93c1b2df341b2fa8a2",
+        "dimensions": [
+          1536,
+          1024
+        ]
+      },
+      "references": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al103-meshok-330570111.2.jpg",
+          "role": "actual_original_issue103_rectangular_mirror_heads",
+          "sha256": "950a78e1d363c48f3d5d3234a3d3fb6f82939650ee5cafb4d38b6be740e2badb",
+          "dimensions": [
+            1536,
+            962
+          ]
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al103-current.webp",
+          "role": "own_prior_target_colour_body_composition",
+          "sha256": "6583567cfb1f9a8684a698dd16902370fdb88969a291277ba2a2123bf4887606",
+          "dimensions": [
+            1536,
+            1024
+          ]
+        }
+      ],
+      "positive_feature_matches": [
+        "Оба хромированных зеркальных элемента на коротких крыльевых стойках изменены с круглых на небольшие прямоугольные со скруглёнными углами; форма совпадает с видимыми зеркалами фактической миниатюры.",
+        "Положение коротких стоек и зеркал над передними крыльями сохранено.",
+        "Горчично-жёлто-зелёное семейство окраски, решётка с частыми вертикальными прорезями и средней горизонтальной полосой, круглые фары и окрашенный бампер сохранены относительно собственного прежнего изображения.",
+        "Однокабинный пикап, короткая открытая платформа с верхними дугами, серебристые колпаки, чёрные шины и основные кузовные пропорции сохранены."
+      ],
+      "orientation": "pass: нос слева, зад справа, водительский борт виден, передний три четверти ракурс сохранён",
+      "background": "pass visually: тёплый музейный ivory без заметного градиента/сцены/горизонта, мягкая контактная тень; exact pixel colour не аттестуется",
+      "framing": "pass: целая машина, зеркала/бампер/колёса/кузов полностью в кадре; естественные пропорции и balanced margins; reported70.8%width/51.6%height не заменяют предметную проверку",
+      "limitations": [
+        "На фактическом фронтальном фото заметен маленький синий центральный знак решётки; он отсутствует и на прежнем собственном target, и на выбранном локальном зеркальном edit. Символ/микроэмблема по фото недостаточно разборчивы для точного воспроизведения. Это сохранённый предел точности прежнего изображения, не новый дефект зеркальной правки; полное посимвольное соответствие эмблемы не аттестовано.",
+        "Приёмка узкая: форма зеркал и сохранение существующих цвета/геометрии/кадрирования; она не утверждает исчерпывающее совпадение всех мелких декалей и заводской оттенок по коду."
+      ],
+      "blue_badge_assessment": "visible minor existing limitation, not substantial to acceptance of the requested mirror-only edit",
+      "regeneration_performed_by_this_reviewer": false
+    }
+  ]
+}

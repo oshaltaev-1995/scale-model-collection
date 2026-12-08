@@ -1,0 +1,68 @@
+[
+  {
+    "key": "best103",
+    "uuid": "e250cc42-3bdd-5ac2-8c8a-2999dd93a38e",
+    "inputs": [
+      {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best103-current.webp",
+        "role": "edit_target_existing_OMA_composition",
+        "sha256": "ed6c1b2c645a5f61921b352b5ede60fcb6fa601318e2ce2b4ddebbdca83151cf"
+      },
+      {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best103-meshok-293119124.2.jpg",
+        "role": "actual_exact_release_front_mirrors_grille_colour",
+        "sha256": "650c09bebd5fc7d44d61197491725f5ce88a7f95d3b36e3dbaa866af03b43ecc"
+      },
+      {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best103-meshok-293119124.5.jpg",
+        "role": "actual_exact_release_bed_four_hoops_colour",
+        "sha256": "e4f9cf23d8cd1f38f5f91ccd195edc53d0135ea3c4911b1aa27bea54e0c17a2c"
+      }
+    ],
+    "prompt": "Use case: precise-object-edit. Make one corrected OMA VERSTAS catalogue illustration of the actual IZH-27151 miniature in DeAgostini Autolegends USSR Best issue103. Input1 is the existing OMA illustration, edit target: preserve correct small pickup body, low front-left three-quarter camera, nose left, driver side visible, realistic natural proportions and chrome wheel hubcaps. Inputs2 and3 are PHOTOGRAPHS of the exact miniature inside its blister; use ONLY the actual small mustard-yellow vehicle as factual reference, ignore blister distortions, plastic reflections, plinth and any packaging. Correct the existing illustration to show FOUR low painted U-shaped attachment hoops above the bed's side walls, two on each side, as visible in input3, not a high cargo rack. Add the TWO small chrome mirrors on upright stalks attached to the front wings near the windshield exactly as input2. Match actual mustard yellow paint from miniature, not metallic full-size car magazine artwork. Preserve vertical-slat body-colour grille with horizontal bright middle strip and tiny blue central IZH badge. Do not copy watermark, packaging or photo background. Output native opaque RGB PNG exactly1536x1024, full silhouette including mirrors about69% of width; maintain natural pickup height, centered with generous margins; solid visually uniform museum ivory #F3EAD8, no gradient/vignette, no horizon/texture; only soft restrained contact shadow beneath tyres. Clean realistic illustration, all wheels intact, no labels or added text. Single vehicle only."
+  },
+  {
+    "key": "best107",
+    "uuid": "54f64a90-9029-5439-b21e-3da94cbb3896",
+    "inputs": [
+      {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best107-current.webp",
+        "role": "edit_target_existing_OMA_composition",
+        "sha256": "9b8644562caf7609e2c5d5c458574bc81b8dc3ed8c64728f127f97521fee6c36"
+      },
+      {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best107-meshok-293119954.4.jpg",
+        "role": "actual_exact_release_blue_paint_and_solid_chrome_hubcaps",
+        "sha256": "cbdc8433881b8296d5d04b180f286fd62d1ecae49a11e955f92d99bdaa1c5573"
+      },
+      {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best107-meshok-293119954.5.jpg",
+        "role": "actual_exact_release_second_view_wheels",
+        "sha256": "099c9d92d15091be7e18ee6b188f092d26850e0c16a886e43d1e42b78e838138"
+      }
+    ],
+    "prompt": "Use case: precise-object-edit. Correct only the WHEELS/HUBCAPS of this OMA VERSTAS blue IZH-412-028 catalogue illustration, DeAgostini Autolegends USSR Best issue107. Input1 is existing OMA target; preserve its blue body paint, four-door body, black horizontal grille with white ИЖ emblem, chrome bumper with black overriders, lights, mirror, left-facing low three-quarter camera and natural geometry. Inputs2 and3 are actual photographs of the miniature in its transparent blister. The miniature has plain FULL ROUND CHROME HUBCAPS, with a circular raised center, covering the wheel centers and most metal face. Replace both clearly visible current perforated sport-like silver wheels with black center badges with these smooth chrome hubcaps. Do not keep black center badges or radial/perforated wheel holes visible through the hubcaps. Preserve black tyres and realistic wheel alignment. Ignore packaging reflections and watermark. Output native opaque RGB PNG exactly1536x1024, complete vehicle silhouette about69% canvas width, no crop, nose LEFT, rearRIGHT, driver side visible, natural sedan proportions. Background must remain solid visually uniform warm museum ivory #F3EAD8, no gradients/vignettes or textures, only restrained realistic tyre contact shadow. No labels/new text, single car."
+  },
+  {
+    "key": "best131",
+    "uuid": "f7ada182-f12d-5bf2-975f-a37bff0b466e",
+    "inputs": [
+      {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best131-current.webp",
+        "role": "edit_target_existing_OMA_composition",
+        "sha256": "d45d29b67d61b3a0c66dcd30b09c8833cefeca692829d2d0b9f41c5be38732d3"
+      },
+      {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best131-meshok-188908373.0-view.png",
+        "role": "actual_release131_miniature_on_magazine_green_roof_and_front_paint",
+        "sha256": "2272f0839a5ff0e437c405ef3659e88a0155d95ae17ae6158a4c0913291e37bc"
+      },
+      {
+        "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best131-meshok-188908373.1-view.png",
+        "role": "actual_release131_second_view_colour_separation",
+        "sha256": "d854c78be758850a1585b709bd3de819cea073625f7e1b2ccf6df7854d47349f"
+      }
+    ],
+    "prompt": "Use case: precise-object-edit. Correct the PAINT LAYOUT only on this OMA VERSTAS RAF-2909 Latvia Olympic double-cab pickup with blue rear canvas. Input1 is existing OMA target. Inputs2 and3 are photographs of the exact miniature sitting on its DeAgostini Autolegends USSR Best magazine issue131, number131 readable. Look at the actual miniature, NOT the large prototype artwork on the magazine. Its CAB ROOF is BRIGHT GREEN, same green as doors/upper panels, NOT white. Its front face above the white mid-height band is green too. The narrow WHITE BELT at the middle continues around cabin and bed, as the actual miniature. Correct the currently broad white front panel and white cab roof accordingly. Keep dark blue rear canvas, green body/wheels, chrome hubcaps, black bumpers and grille, lights and Olympic/cycling emblems already present unless directly contradicted by miniature; do not invent new small details from low-resolution photos. Preserve exact existing natural double-cab pickup geometry and low front-left three-quarter camera, nose LEFT, rearRIGHT, driver side visible. No packaging/plinth/watermarks. Output native opaque RGB PNG exactly1536x1024, full silhouette including mirrors widthabout69% canvas, generous margins and no crop. Visually uniform solid warm museum ivory #F3EAD8 backdrop without vignette/gradient/horizon/texture, only restrained tyre contact shadow. Clean realistic catalogue illustration, one vehicle only, no labels."
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "key": "best112",
+  "uuid": "627106c3-6475-5c19-bd6d-3ad61de26335",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best112-current.webp",
+      "role": "edit_target_composition_only_subject_details_require_correction",
+      "sha256": "98f9a266966d410d063959e0e8765e2b5ec17fc25caa196f37df23544e10b8d7"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best112-meshok-293120539.2.jpg",
+      "role": "exact_release_miniature_front_features",
+      "sha256": "0db11427a234dfcd8862ec710e2ef85408f9976e1ec208c000681db28a0004aa"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best112-meshok-293120539.4.jpg",
+      "role": "exact_release_miniature_side_features",
+      "sha256": "dc11d8ea3e26d2c74cbb894537dc4ffdedd40275644a9cca26faa293ed7fac81"
+    }
+  ],
+  "prompt": "Use case: precise-object-edit. Make one corrected OMA VERSTAS illustration of the actual DeAgostini Autolegends USSR Best issue112. Input1 is existing OMA target; other inputs are actual photographs of the miniature in its transparent blister, whose exact issue number is confirmed with journal in another saved photo. Use actual small miniature as factual source, not the large car artwork on magazine, not text-only generic reconstruction. Correct the Multicar M25 small green-cab grey flatbed truck to match exact miniature: beacon on roof is RED, not amber. Grey flatbed has broad SMOOTH FLAT SIDE PANEL with a thin raised rim/low seam, not three deeply embossed horizontal ribs of target. Match black visible spare wheel vertically behind cab, black simple steel wheels and black bumper. Windshield has ONE diagonal wiper, not two. Match the small black Multicar front badge between circular headlamps, green front panel with two fine horizontal raised seams and small amber corner indicators. Keep cabin naturally narrow and tall, same green colour and grey bed. No fantasy equipment; do not copy plinth registration label. Ignore all blister distortion, plastic glare, plinth, packaging, watermark and photo backdrop; do not reproduce them. Output native opaque RGB PNG exactly1536x1024, full silhouette with mirrors/equipment about69% canvas width, natural proportions not stretched, centered generous margins. Low front-left three-quarter camera at headlamp height, nose LEFT, rearRIGHT, driver side visible. Visually uniform solid warm museum ivory #F3EAD8 backdrop, no noticeable vignette or gradient, no horizon/scenery/floor texture. Only restrained natural tyre contact shadow. One vehicle only, clean realistic catalogue illustration, no labels."
+}

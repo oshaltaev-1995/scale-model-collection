@@ -1,0 +1,127 @@
+{
+  "status": "PASS",
+  "completed_at_utc": "2026-12-08T20:43:12.194019+00:00",
+  "published_images": 180,
+  "archive_replacements": 173,
+  "additional_open_case_replacements": 7,
+  "selected_builtin_masters": 12,
+  "metadata_cards_corrected": 2,
+  "global_cards": 4046,
+  "global_cards_with_primary": 4046,
+  "non_target_bindings_compared": 3866,
+  "public_webp_bodies": 360,
+  "max_decoded_mae_against_process_image": 0.0,
+  "max_decoded_mae_against_png_resize": 1.6184331597222223,
+  "comparisons": {
+    "en": {
+      "checked_at": "2026-12-08T20:41:32.338433+00:00",
+      "locale": "en",
+      "before_total": 4046,
+      "after_total": 4046,
+      "target_count": 180,
+      "non_target_count": 3866,
+      "missing_ids": [],
+      "added_ids": [],
+      "non_target_primary_media_changes": [],
+      "target_primary_media_unchanged": [],
+      "metadata_changes": [
+        {
+          "item_id": "04b55aa1-8eb6-45e9-9ee7-5d37accc5c63",
+          "targeted": true,
+          "changes": [
+            {
+              "field": "name",
+              "before": "GAZ-M20V «Pobeda»",
+              "after": "GAZ-M20B «Pobeda», convertible",
+              "authorized": true
+            }
+          ]
+        },
+        {
+          "item_id": "f11a8dda-b9de-5b32-8f24-95edd8b4a387",
+          "targeted": true,
+          "changes": [
+            {
+              "field": "name",
+              "before": "GAZ-21 (1937), 6×4",
+              "after": "NAMI-0288 «Kompakt»",
+              "authorized": true
+            },
+            {
+              "field": "colour_name",
+              "before": null,
+              "after": "Blue",
+              "authorized": true
+            },
+            {
+              "field": "prototype_model",
+              "before": "ГАЗ-21 (1937), 6×4",
+              "after": "NAMI-0288",
+              "authorized": true
+            }
+          ]
+        }
+      ],
+      "proof_boundary": "All non-target primary media bindings compared. Their image bodies were not downloaded in the baseline. Target derivatives are independently fetched and decoded.",
+      "status": "pass"
+    },
+    "ru": {
+      "checked_at": "2026-12-08T20:41:39.512946+00:00",
+      "locale": "ru",
+      "before_total": 4046,
+      "after_total": 4046,
+      "target_count": 180,
+      "non_target_count": 3866,
+      "missing_ids": [],
+      "added_ids": [],
+      "non_target_primary_media_changes": [],
+      "target_primary_media_unchanged": [],
+      "metadata_changes": [
+        {
+          "item_id": "04b55aa1-8eb6-45e9-9ee7-5d37accc5c63",
+          "targeted": true,
+          "changes": [
+            {
+              "field": "name",
+              "before": "ГАЗ-М20В «Победа»",
+              "after": "ГАЗ-М20Б «Победа», кабриолет",
+              "authorized": true
+            }
+          ]
+        },
+        {
+          "item_id": "f11a8dda-b9de-5b32-8f24-95edd8b4a387",
+          "targeted": true,
+          "changes": [
+            {
+              "field": "name",
+              "before": "ГАЗ-21 (1937), 6×4",
+              "after": "НАМИ-0288 «Компакт»",
+              "authorized": true
+            },
+            {
+              "field": "colour_name",
+              "before": null,
+              "after": "Blue",
+              "authorized": true
+            },
+            {
+              "field": "prototype_model",
+              "before": "ГАЗ-21 (1937), 6×4",
+              "after": "NAMI-0288",
+              "authorized": true
+            }
+          ]
+        }
+      ],
+      "proof_boundary": "All non-target primary media bindings compared. Their image bodies were not downloaded in the baseline. Target derivatives are independently fetched and decoded.",
+      "status": "pass"
+    }
+  },
+  "source_archive_sha256": "4bf2a29d0e7bf85c68a6570c0242065ded0751c0c71ce97b45bc7030c18800cb",
+  "external_PRO_generation_independently_attested": false,
+  "deployments": 0,
+  "application_source_changes": 0,
+  "original_archives_deleted": 0,
+  "old_media_deleted": 0
+}

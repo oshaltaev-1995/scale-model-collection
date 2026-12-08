@@ -1,0 +1,63 @@
+{
+  "key": "best112",
+  "output_hint": "Generated images are saved to /Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827 as /Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827/exec-4bfa875a-d3a7-45b7-8a85-fd56b32d3787.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "uuid": "627106c3-6475-5c19-bd6d-3ad61de26335",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best112-current.webp",
+      "role": "edit_target_composition_only_subject_details_require_correction",
+      "sha256": "98f9a266966d410d063959e0e8765e2b5ec17fc25caa196f37df23544e10b8d7"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best112-meshok-293120539.2.jpg",
+      "role": "exact_release_miniature_front_features",
+      "sha256": "0db11427a234dfcd8862ec710e2ef85408f9976e1ec208c000681db28a0004aa"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best112-meshok-293120539.4.jpg",
+      "role": "exact_release_miniature_side_features",
+      "sha256": "dc11d8ea3e26d2c74cbb894537dc4ffdedd40275644a9cca26faa293ed7fac81"
+    }
+  ],
+  "prompt": "Use case: precise-object-edit. Make one corrected OMA VERSTAS illustration of the actual DeAgostini Autolegends USSR Best issue112. Input1 is existing OMA target; other inputs are actual photographs of the miniature in its transparent blister, whose exact issue number is confirmed with journal in another saved photo. Use actual small miniature as factual source, not the large car artwork on magazine, not text-only generic reconstruction. Correct the Multicar M25 small green-cab grey flatbed truck to match exact miniature: beacon on roof is RED, not amber. Grey flatbed has broad SMOOTH FLAT SIDE PANEL with a thin raised rim/low seam, not three deeply embossed horizontal ribs of target. Match black visible spare wheel vertically behind cab, black simple steel wheels and black bumper. Windshield has ONE diagonal wiper, not two. Match the small black Multicar front badge between circular headlamps, green front panel with two fine horizontal raised seams and small amber corner indicators. Keep cabin naturally narrow and tall, same green colour and grey bed. No fantasy equipment; do not copy plinth registration label. Ignore all blister distortion, plastic glare, plinth, packaging, watermark and photo backdrop; do not reproduce them. Output native opaque RGB PNG exactly1536x1024, full silhouette with mirrors/equipment about69% canvas width, natural proportions not stretched, centered generous margins. Low front-left three-quarter camera at headlamp height, nose LEFT, rearRIGHT, driver side visible. Visually uniform solid warm museum ivory #F3EAD8 backdrop, no noticeable vignette or gradient, no horizon/scenery/floor texture. Only restrained natural tyre contact shadow. One vehicle only, clean realistic catalogue illustration, no labels.",
+  "native_dimensions": [
+    1536,
+    1024
+  ],
+  "mode": "RGB",
+  "output_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best112-v1.png",
+  "original_output_path": "/Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827/exec-4bfa875a-d3a7-45b7-8a85-fd56b32d3787.png",
+  "output_sha256": "9a1d1cb55893c3872d3a219580ca9736748dc44844a5f616b6a551af62ab0fe1",
+  "tool": "image_gen__imagegen",
+  "status": "Independent QA pending",
+  "raster": {
+    "standard_version": "catalogue-illustration-visual-standard-v2",
+    "width": 1536,
+    "height": 1024,
+    "exact_canvas": true,
+    "opaque_canvas": true,
+    "border_mean_delta": 1.73,
+    "border_p95_delta": 3,
+    "corner_patch_spread": 0.79,
+    "background_compliant": true,
+    "subject_bbox": [
+      256,
+      160,
+      1296,
+      864
+    ],
+    "subject_width_ratio": 0.6771,
+    "subject_height_ratio": 0.6875,
+    "margins": [
+      0.1667,
+      0.1562,
+      0.1562,
+      0.1562
+    ],
+    "passenger_car_target": "review",
+    "clipping": "pass",
+    "problems": [
+      "subject framing is outside the ordinary passenger-car calibration band"
+    ]
+  }
+}

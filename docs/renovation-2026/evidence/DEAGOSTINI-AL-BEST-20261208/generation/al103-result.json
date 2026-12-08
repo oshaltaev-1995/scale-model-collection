@@ -1,0 +1,56 @@
+{
+  "key": "al103",
+  "output_hint": "Generated images are saved to /Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827 as /Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827/exec-b75ae731-48b2-4652-9ef9-d9fbede57d16.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "uuid": "a833bfa8-cd95-43b8-833d-5a3dd6c136b2",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al103-current.webp",
+      "role": "edit_target_existing_OMA_original_issue103_maintain_current_colour_and_composition",
+      "sha256": "6583567cfb1f9a8684a698dd16902370fdb88969a291277ba2a2123bf4887606"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/al103-meshok-330570111.2.jpg",
+      "role": "actual_original_issue103_miniature_rectangular_chrome_mirrors",
+      "sha256": "950a78e1d363c48f3d5d3234a3d3fb6f82939650ee5cafb4d38b6be740e2badb"
+    }
+  ],
+  "prompt": "Use case: precise-object-edit. Correct ONLY the shape of the TWO chrome FENDER MIRROR HEADS on input1, the own OMA illustration of IZH-27151 pickup original Autolegends USSR issue103. Input2 is the actual miniature of the original release, separately photographed with original journal103; it clearly shows RECTANGULAR bright chrome mirror heads on short wing-mounted stalks. Input1 has ROUND chrome mirror heads. Replace the two round heads with small RECTANGULAR chrome mirror heads exactly like input2; retain stalk positions and scale. Preserve current mustard yellow-green body colour, grille, wheel hubcaps and tyres, cargo bed and attachment hoops, natural body geometry, low nose-LEFT front-three-quarter camera, full silhouette framing (~69%width), shadow and visually uniform warm ivory background. No global colour change, no other equipment or new text. Ignore plastic blister/watermark of reference2. Output native opaque RGB PNG exactly1536x1024, no crop/stretch/mirror, single complete vehicle, #F3EAD8 visually uniform backdrop without noticeable vignette/gradient. Precise local mirror edit only.",
+  "native_dimensions": [
+    1536,
+    1024
+  ],
+  "mode": "RGB",
+  "output_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/al103.png",
+  "original_output_path": "/Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827/exec-b75ae731-48b2-4652-9ef9-d9fbede57d16.png",
+  "output_sha256": "447d48101eecefb6e7b5fc6f35407b826013e14394de5e93c1b2df341b2fa8a2",
+  "tool": "image_gen__imagegen",
+  "status": "Independent QA pending",
+  "raster": {
+    "standard_version": "catalogue-illustration-visual-standard-v2",
+    "width": 1536,
+    "height": 1024,
+    "exact_canvas": true,
+    "opaque_canvas": true,
+    "border_mean_delta": 3.57,
+    "border_p95_delta": 5,
+    "corner_patch_spread": 0.31,
+    "background_compliant": true,
+    "subject_bbox": [
+      224,
+      248,
+      1312,
+      776
+    ],
+    "subject_width_ratio": 0.7083,
+    "subject_height_ratio": 0.5156,
+    "margins": [
+      0.1458,
+      0.2422,
+      0.1458,
+      0.2422
+    ],
+    "passenger_car_target": "pass",
+    "clipping": "pass",
+    "problems": []
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "reviewer": "albest_intake_preflight / publisherB",
+  "checked_at": "2026-12-08T20:37:49.071112+00:00",
+  "key": "best101-v2",
+  "uuid": "2a8ea547-4d62-5cb0-917e-cd32adc8cb48",
+  "native_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best101-v2.png",
+  "native_sha256": "c3eb6eaf91b59582a58861dafab5989e2f23bf116af324cb9caf930f7fc69b95",
+  "subject_status": "pass",
+  "background_visual_status": "pass",
+  "framing_visual_status": "pass_natural_compact_jeep",
+  "overall_qa_status": "pass",
+  "positive_feature_matches": [
+    "Чёрная крыша тента сохранена, оба видимых боковых оконных проёма остаются открытыми",
+    "Оливковые металлические нижние двери, чёрные колёса и узкий чёрный бампер сохранены",
+    "Круглые основные фары, малые янтарные крыльевые огни и узкие вертикальные прорези решётки соответствуют предметным фото",
+    "При уменьшении общего масштаба сохранены естественные пропорции четырёхдверного джипа, ракурс и полный силуэт"
+  ],
+  "reference_files_actually_opened": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best101-meshok-293118377.2.jpg",
+      "role": "exact_release_miniature_front_features",
+      "sha256": "98e8db540ab462d5863986025528df200c508a38a1b5ad52668e55597a4e3147"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best101-meshok-293118377.4.jpg",
+      "role": "exact_release_miniature_side_features",
+      "sha256": "c57e87f69e1e92ac02af0fbd13519b9f704c1b13c188067b7c183f3151b497c4"
+    }
+  ],
+  "review_basis": "Actual source front/side photographs were opened in prior independentv1 review; nativev2 opened full-size and directly checked against those observed reference features.",
+  "background_visual_observation": "Warm visually uniform ivory with weak even fine grain; no pronounced gradient/vignette, scenery, floor texture or horizon.",
+  "framing_rationale": "Compact naturally high jeep appears balanced with approximately equal left/right and top/bottom breathing room. Width about62% is below ordinary passenger-car advisory target; height about56% is within it. No stretching, clipping or geometry correction needed.",
+  "raster_inspector_read_only": {
+    "standard_version": "catalogue-illustration-visual-standard-v2",
+    "width": 1536,
+    "height": 1024,
+    "exact_canvas": true,
+    "opaque_canvas": true,
+    "border_mean_delta": 1.85,
+    "border_p95_delta": 3,
+    "corner_patch_spread": 0.44,
+    "background_compliant": true,
+    "subject_bbox": [
+      296,
+      240,
+      1248,
+      816
+    ],
+    "subject_width_ratio": 0.6198,
+    "subject_height_ratio": 0.5625,
+    "margins": [
+      0.1927,
+      0.2344,
+      0.1875,
+      0.2031
+    ],
+    "passenger_car_target": "review",
+    "clipping": "pass",
+    "problems": [
+      "subject framing is outside the ordinary passenger-car calibration band"
+    ]
+  },
+  "image_processing_performed": false,
+  "publication_performed": false
+}

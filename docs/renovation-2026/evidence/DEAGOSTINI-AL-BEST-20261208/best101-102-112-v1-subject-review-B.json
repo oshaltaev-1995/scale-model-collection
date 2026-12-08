@@ -1,0 +1,201 @@
+{
+  "reviewer": "albest_intake_preflight / publisherB",
+  "checked_at": "2026-12-08T20:34:46.519753+00:00",
+  "rows": [
+    {
+      "key": "best101",
+      "uuid": "2a8ea547-4d62-5cb0-917e-cd32adc8cb48",
+      "native_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best101-v1.png",
+      "native_sha256": "70c5939a6b4a3f9a950d0da06f39f1607ecc7cc8b3e78f00d36cddefdd4eb420",
+      "subject_status": "pass",
+      "positive_feature_matches": [
+        "ГАЗ69А: чёрная крыша тента при сохранённых открытых боковых проёмах передних и задних дверей",
+        "Оливковые металлические нижние двери, чёрные колёса, узкий чёрный бампер",
+        "Круглые основные фары, маленькие янтарные крыльевые огни и узкие вертикальные прорези решётки"
+      ],
+      "limitations": [
+        "Фото в блистере подтверждает открытые проёмы; прозрачная упаковка не интерпретируется как боковые шторки."
+      ],
+      "reference_files_actually_opened": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best101-meshok-293118377.2.jpg",
+          "role": "exact_release_miniature_front_features",
+          "sha256": "98e8db540ab462d5863986025528df200c508a38a1b5ad52668e55597a4e3147"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best101-meshok-293118377.4.jpg",
+          "role": "exact_release_miniature_side_features",
+          "sha256": "c57e87f69e1e92ac02af0fbd13519b9f704c1b13c188067b7c183f3151b497c4"
+        }
+      ],
+      "review_basis": "Opened primary front/side photographs and native PNG full-size; best102 rear reference.3 additionally opened.",
+      "raster_inspector_read_only": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.72,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.34,
+        "background_compliant": true,
+        "subject_bbox": [
+          200,
+          192,
+          1344,
+          880
+        ],
+        "subject_width_ratio": 0.7448,
+        "subject_height_ratio": 0.6719,
+        "margins": [
+          0.1302,
+          0.1875,
+          0.125,
+          0.1406
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      },
+      "background_visual_status": "pass",
+      "background_visual_observation": "Warm visually uniform ivory with weak even fine grain; no pronounced gradient/vignette, scenery, floor texture or horizon.",
+      "framing_status": "await_v2_reframing_requested_by_root",
+      "image_processing_performed": false,
+      "publication_performed": false
+    },
+    {
+      "key": "best102",
+      "uuid": "053c60e0-b4ec-59d0-8865-960c39912ae7",
+      "native_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best102-v1.png",
+      "native_sha256": "cbc98118ec4b4ea885a1af8f55165fc20b5ef6e70fcaaf388c1d71809750d71f",
+      "subject_status": "hold_second_rear_spare_not_visually_confirmed",
+      "positive_feature_matches": [
+        "ГАЗ21 1937: прямоугольная высокая кабина с плоской крышей, малым козырьком и прямоугольным боковым окном",
+        "Гладкий чёрный грузовой борт с низким открытым верхним ограждением",
+        "Три основных колеса на видимой стороне, длинный узкий капот и высокий хромированный радиатор"
+      ],
+      "limitations": [
+        "В заднем предметном фото.3 чётко две наружные запаски по противоположным углам. На новомv1 вижу только одну; второй контур не просматривается. До визуального подтверждения второй запаски не утверждать полное соответствие оснащения."
+      ],
+      "reference_files_actually_opened": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best102-meshok-293118863.2.jpg",
+          "role": "exact_release_miniature_front_features",
+          "sha256": "413bf3937d3366dcce3b10c61ec5d5ded224ed4812df50c0c5bd4ccf05455823"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best102-meshok-293118863.4.jpg",
+          "role": "exact_release_miniature_side_features",
+          "sha256": "123da2d64ea6ea73039b616c1e46d24be3e6515f84541bdb547287c2bcddc14b"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best102-meshok-293118863.3.jpg",
+          "role": "exact_release_miniature_rear_spares_geometry",
+          "sha256": "e34e64e407f37fc3506aca77e28151cfabf3cf3cafb1925b4d33c31aaf149b51"
+        }
+      ],
+      "review_basis": "Opened primary front/side photographs and native PNG full-size; best102 rear reference.3 additionally opened.",
+      "raster_inspector_read_only": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.06,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.54,
+        "background_compliant": true,
+        "subject_bbox": [
+          152,
+          248,
+          1368,
+          840
+        ],
+        "subject_width_ratio": 0.7917,
+        "subject_height_ratio": 0.5781,
+        "margins": [
+          0.099,
+          0.2422,
+          0.1094,
+          0.1797
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      },
+      "background_visual_status": "pass",
+      "background_visual_observation": "Warm visually uniform ivory with weak even fine grain; no pronounced gradient/vignette, scenery, floor texture or horizon.",
+      "framing_status": "await_v2_reframing_and_spare_visibility_review",
+      "image_processing_performed": false,
+      "publication_performed": false
+    },
+    {
+      "key": "best112",
+      "uuid": "627106c3-6475-5c19-bd6d-3ad61de26335",
+      "native_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best112-v1.png",
+      "native_sha256": "9a1d1cb55893c3872d3a219580ca9736748dc44844a5f616b6a551af62ab0fe1",
+      "subject_status": "pass",
+      "positive_feature_matches": [
+        "MulticarM25: красный маяк, один диагональный дворник и зелёная узкая высокая кабина",
+        "Чёрная вертикальная запаска позади кабины и простые чёрные колёса",
+        "Серый борт широкими гладкими панелями с тонкими краевыми швами, чёрный бампер",
+        "Круглые фары, янтарные угловые указатели и чёрный Multicar на передней панели"
+      ],
+      "limitations": [
+        "Естественно высокий и узкий малый грузовик: превышение ordinary-passenger-car высотного диапазона допустимо при ручной оценке, растяжение/сжатие не требуется."
+      ],
+      "reference_files_actually_opened": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best112-meshok-293120539.2.jpg",
+          "role": "exact_release_miniature_front_features",
+          "sha256": "0db11427a234dfcd8862ec710e2ef85408f9976e1ec208c000681db28a0004aa"
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best112-meshok-293120539.4.jpg",
+          "role": "exact_release_miniature_side_features",
+          "sha256": "dc11d8ea3e26d2c74cbb894537dc4ffdedd40275644a9cca26faa293ed7fac81"
+        }
+      ],
+      "review_basis": "Opened primary front/side photographs and native PNG full-size; best102 rear reference.3 additionally opened.",
+      "raster_inspector_read_only": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.73,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.79,
+        "background_compliant": true,
+        "subject_bbox": [
+          256,
+          160,
+          1296,
+          864
+        ],
+        "subject_width_ratio": 0.6771,
+        "subject_height_ratio": 0.6875,
+        "margins": [
+          0.1667,
+          0.1562,
+          0.1562,
+          0.1562
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      },
+      "background_visual_status": "pass",
+      "background_visual_observation": "Warm visually uniform ivory with weak even fine grain; no pronounced gradient/vignette, scenery, floor texture or horizon.",
+      "framing_status": "pass_natural_tall_truck",
+      "image_processing_performed": false,
+      "publication_performed": false
+    }
+  ]
+}

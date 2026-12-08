@@ -1,0 +1,55 @@
+{
+  "key": "best131",
+  "output_hint": "Generated images are saved to /Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827 as /Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827/exec-9a07d082-9e16-438e-adeb-7807d907bfac.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "uuid": "f7ada182-f12d-5bf2-975f-a37bff0b466e",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best131-current.webp",
+      "role": "edit_target_existing_OMA_composition",
+      "sha256": "d45d29b67d61b3a0c66dcd30b09c8833cefeca692829d2d0b9f41c5be38732d3"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best131-meshok-188908373.0-view.png",
+      "role": "actual_release131_miniature_on_magazine_green_roof_and_front_paint",
+      "sha256": "2272f0839a5ff0e437c405ef3659e88a0155d95ae17ae6158a4c0913291e37bc"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best131-meshok-188908373.1-view.png",
+      "role": "actual_release131_second_view_colour_separation",
+      "sha256": "d854c78be758850a1585b709bd3de819cea073625f7e1b2ccf6df7854d47349f"
+    }
+  ],
+  "prompt": "Use case: precise-object-edit. Correct the PAINT LAYOUT only on this OMA VERSTAS RAF-2909 Latvia Olympic double-cab pickup with blue rear canvas. Input1 is existing OMA target. Inputs2 and3 are photographs of the exact miniature sitting on its DeAgostini Autolegends USSR Best magazine issue131, number131 readable. Look at the actual miniature, NOT the large prototype artwork on the magazine. Its CAB ROOF is BRIGHT GREEN, same green as doors/upper panels, NOT white. Its front face above the white mid-height band is green too. The narrow WHITE BELT at the middle continues around cabin and bed, as the actual miniature. Correct the currently broad white front panel and white cab roof accordingly. Keep dark blue rear canvas, green body/wheels, chrome hubcaps, black bumpers and grille, lights and Olympic/cycling emblems already present unless directly contradicted by miniature; do not invent new small details from low-resolution photos. Preserve exact existing natural double-cab pickup geometry and low front-left three-quarter camera, nose LEFT, rearRIGHT, driver side visible. No packaging/plinth/watermarks. Output native opaque RGB PNG exactly1536x1024, full silhouette including mirrors widthabout69% canvas, generous margins and no crop. Visually uniform solid warm museum ivory #F3EAD8 backdrop without vignette/gradient/horizon/texture, only restrained tyre contact shadow. Clean realistic catalogue illustration, one vehicle only, no labels.",
+  "native_dimensions": [
+    1536,
+    1024
+  ],
+  "mode": "RGB",
+  "corners": [
+    [
+      239,
+      228,
+      208
+    ],
+    [
+      238,
+      226,
+      205
+    ],
+    [
+      238,
+      225,
+      208
+    ],
+    [
+      237,
+      225,
+      203
+    ]
+  ],
+  "output_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best131-v1.png",
+  "original_output_path": "/Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827/exec-9a07d082-9e16-438e-adeb-7807d907bfac.png",
+  "output_sha256": "2e3826824bbb54efc6042ca085023081256815871c0940b819692cb942253155",
+  "tool": "image_gen__imagegen",
+  "status": "subject independent QA pending; background technical hold"
+}

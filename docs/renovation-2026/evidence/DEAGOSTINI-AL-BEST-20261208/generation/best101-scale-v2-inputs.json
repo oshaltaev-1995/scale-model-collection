@@ -1,0 +1,17 @@
+{
+  "key": "best101",
+  "uuid": "2a8ea547-4d62-5cb0-917e-cd32adc8cb48",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best101-v1.png",
+      "role": "edit_target_verified_subject_reduce_overall_apparent_size_only",
+      "sha256": "70c5939a6b4a3f9a950d0da06f39f1607ecc7cc8b3e78f00d36cddefdd4eb420"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best101-meshok-293118377.4.jpg",
+      "role": "exact_release_miniature_side_features",
+      "sha256": "c57e87f69e1e92ac02af0fbd13519b9f704c1b13c188067b7c183f3151b497c4"
+    }
+  ],
+  "prompt": "Use case: precise-object-edit. Change ONLY composition/scale of input1, the already corrected own OMA VERSTAS illustration. Input2 is the actual miniature side view, supporting identity/colour/proportions. Keep ALL vehicle features, paint, body, tyres, mirrors, equipment and exact low left-facing three-quarter perspective unchanged. GAZ-69A: keep khaki body, black canvas roof with open side apertures, black wheels. Reduce the ENTIRE vehicle including tyres and canvas uniformly by about8%, centered; target complete silhouette spans x238 to1298 of a1536wide canvas (~69% width), retaining its natural tall jeep proportions. Native opaque RGB PNG exactly1536x1024. Do NOT enlarge vehicle relative to input1; more empty ivory margin is needed. No stretching, distortion or cropping. NoseLEFT driver-side visible. Keep visually uniform warm museum ivory #F3EAD8, no horizon/scenery/gradient/vignette, restrained contact shadow scaled with vehicle. No other changes, no labels."
+}

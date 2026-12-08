@@ -1,0 +1,42 @@
+[
+  {
+    "n": 32,
+    "uuid": "4c0558b8-4c61-4c6f-a318-70efe3330d2d",
+    "archive_master_sha256": "4b25605c6a14f015dafbf2ae9715e1ee1d570e4ecdf5d668160074d4dc0e4270",
+    "selected_native_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/4c0558b8-4c61-4c6f-a318-70efe3330d2d-grille-gray-v2.png",
+    "selected_native_sha256": "7ef36b2be30425575ef530ffaad39f67435030a1f80ca8f377e7af85aa1a13c3",
+    "change": "corrected subject under actual photographic inputs; original preserved"
+  },
+  {
+    "n": 61,
+    "uuid": "c94179a4-ade5-4f0e-ad6d-e04f0e9729c1",
+    "archive_master_sha256": "96dcde42f3e57cc11d6cc3b5fb50d76d273a46d5cf3717b6fa4349fdd6ab8c4d",
+    "selected_native_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/c94179a4-ade5-4f0e-ad6d-e04f0e9729c1-smooth-hood-v1.png",
+    "selected_native_sha256": "9c102c944234422b3c8e7131b55c8718e3f87918e8ae836cdf662f0e47e7d3ca",
+    "change": "corrected subject under actual photographic inputs; original preserved"
+  },
+  {
+    "n": 99,
+    "uuid": "542dec53-2cbc-410a-b251-6620d7b4ff92",
+    "archive_master_sha256": "1fc0ab71476284f358702084f05d7d553a3b344b571ff89daa436a1098f76bb2",
+    "selected_native_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/542dec53-2cbc-410a-b251-6620d7b4ff92-livery-v1.png",
+    "selected_native_sha256": "140c5c60600bd927b5fa7e146e9b556c190013c0a6cb6bd9c691d97227633814",
+    "change": "corrected subject under actual photographic inputs; original preserved"
+  },
+  {
+    "n": 128,
+    "uuid": "cc13ee8f-9b1d-5e79-b29d-d1b3d813c456",
+    "archive_master_sha256": "1fa155a7d85aefe60982e5e6047de007a6dc75ae7ec7db12b37fd2641053e7bd",
+    "selected_native_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/cc13ee8f-9b1d-5e79-b29d-d1b3d813c456-horizontal-grille-v1.png",
+    "selected_native_sha256": "f16c4db8268e5bd2ef48a33a633f27e628904dad219f4d576c86851aa0bb8b7b",
+    "change": "corrected subject under actual photographic inputs; original preserved"
+  },
+  {
+    "n": 154,
+    "uuid": "d057bcca-bd57-5183-8831-952998d4a234",
+    "archive_master_sha256": "32476a22cf80852531169ebdd50270da90edd7b56d4badf92406b488b49a738e",
+    "selected_native_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best106-v1.png",
+    "selected_native_sha256": "202bcc180426710b79b8054713aa9e67ae059959c3a703b39bab9c6b7c454ae4",
+    "change": "corrected subject under actual photographic inputs; original preserved"
+  }
+]

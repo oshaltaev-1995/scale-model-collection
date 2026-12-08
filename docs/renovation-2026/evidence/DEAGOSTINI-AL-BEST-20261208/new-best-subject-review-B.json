@@ -1,0 +1,269 @@
+{
+  "reviewer": "albest_intake_preflight / publisherB",
+  "checked_at": "2026-12-08T20:26:58.696538+00:00",
+  "scope": "Independent full-size visual review: actual source files + previous current illustration + new native PNG; no image processing, publication or generation",
+  "subject_pass_count": 3,
+  "background_visual_pass_count": 3,
+  "canonical_background_basis": "docs/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md:37–38: visually uniform warm museum ivory; no pronounced gradient/vignette/floor texture. No additional exact-RGB condition was applied.",
+  "rows": [
+    {
+      "key": "best103",
+      "uuid": "e250cc42-3bdd-5ac2-8c8a-2999dd93a38e",
+      "native_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best103-v1.png",
+      "native_sha256": "ec0e66dbc5c9055b182b35b32be247ddf06b3e87561df99353060d2a230e04bd",
+      "subject_status": "pass",
+      "positive_feature_matches": [
+        "Четыре низкие окрашенные U-образные скобы над грузовыми бортами: две с каждой стороны",
+        "Два маленьких хромированных зеркала на стойках передних крыльев",
+        "Горчично-жёлтый кузов, бортовой пикап, вертикальные ламели решётки с поперечной светлой полосой и синей эмблемой; гладкие хромированные колпаки"
+      ],
+      "limitations": [
+        "Блистер даёт блики и цветовой сдвиг: точный заводской код оттенка не установлен.",
+        "Привязка предмета к номеру выпуска опирается на отдельные исследовательские записи; эта проверка сравнивает непосредственно видимые изображения."
+      ],
+      "reference_files_actually_opened": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best103-current.webp",
+          "role": "edit_target_existing_OMA_composition",
+          "sha256": "ed6c1b2c645a5f61921b352b5ede60fcb6fa601318e2ce2b4ddebbdca83151cf",
+          "actual_sha256": "ed6c1b2c645a5f61921b352b5ede60fcb6fa601318e2ce2b4ddebbdca83151cf",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "actually_opened_for_review": true
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best103-meshok-293119124.2.jpg",
+          "role": "actual_exact_release_front_mirrors_grille_colour",
+          "sha256": "650c09bebd5fc7d44d61197491725f5ce88a7f95d3b36e3dbaa866af03b43ecc",
+          "actual_sha256": "650c09bebd5fc7d44d61197491725f5ce88a7f95d3b36e3dbaa866af03b43ecc",
+          "dimensions": [
+            1536,
+            1152
+          ],
+          "actually_opened_for_review": true
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best103-meshok-293119124.5.jpg",
+          "role": "actual_exact_release_bed_four_hoops_colour",
+          "sha256": "e4f9cf23d8cd1f38f5f91ccd195edc53d0135ea3c4911b1aa27bea54e0c17a2c",
+          "actual_sha256": "e4f9cf23d8cd1f38f5f91ccd195edc53d0135ea3c4911b1aa27bea54e0c17a2c",
+          "dimensions": [
+            1536,
+            1152
+          ],
+          "actually_opened_for_review": true
+        }
+      ],
+      "raster_inspector_read_only": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.86,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.36,
+        "background_compliant": true,
+        "subject_bbox": [
+          208,
+          264,
+          1320,
+          776
+        ],
+        "subject_width_ratio": 0.724,
+        "subject_height_ratio": 0.5,
+        "margins": [
+          0.1354,
+          0.2578,
+          0.1406,
+          0.2422
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      },
+      "background_visual_status": "pass",
+      "background_visual_observation": "Warm ivory appears visually uniform across canvas with weak even fine grain. No pronounced gradient, vignette, horizon, floor surface or scenery observed. Exact constant RGB is not asserted or required.",
+      "overall_qa_status": "pass",
+      "generation_action_attestation": "This review independently compares resulting subject bytes; tool dispatch and generation history are separately recorded by root.",
+      "image_processing_performed": false,
+      "publication_performed": false
+    },
+    {
+      "key": "best107",
+      "uuid": "54f64a90-9029-5439-b21e-3da94cbb3896",
+      "native_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best107-v1.png",
+      "native_sha256": "8f20e5ab00a43b531eaf60b74076cd011002cbff106823195c02805ed4583734",
+      "subject_status": "pass",
+      "positive_feature_matches": [
+        "Оба видимых колеса имеют полные гладкие круглые хромированные колпаки с круглым выступом посередине",
+        "Чёрные центральные значки и открытая перфорация прежних дисков убраны",
+        "Сохранены синий четырёхдверный кузов, чёрная горизонтальная решётка, ИЖ, светлый бампер с чёрными клыками и ракурс"
+      ],
+      "limitations": [
+        "Подтверждена конфигурация колпаков по двум предметным фото в блистере; отражения блистера не используются как форма детали."
+      ],
+      "reference_files_actually_opened": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best107-current.webp",
+          "role": "edit_target_existing_OMA_composition",
+          "sha256": "9b8644562caf7609e2c5d5c458574bc81b8dc3ed8c64728f127f97521fee6c36",
+          "actual_sha256": "9b8644562caf7609e2c5d5c458574bc81b8dc3ed8c64728f127f97521fee6c36",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "actually_opened_for_review": true
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best107-meshok-293119954.4.jpg",
+          "role": "actual_exact_release_blue_paint_and_solid_chrome_hubcaps",
+          "sha256": "cbdc8433881b8296d5d04b180f286fd62d1ecae49a11e955f92d99bdaa1c5573",
+          "actual_sha256": "cbdc8433881b8296d5d04b180f286fd62d1ecae49a11e955f92d99bdaa1c5573",
+          "dimensions": [
+            1536,
+            1152
+          ],
+          "actually_opened_for_review": true
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best107-meshok-293119954.5.jpg",
+          "role": "actual_exact_release_second_view_wheels",
+          "sha256": "099c9d92d15091be7e18ee6b188f092d26850e0c16a886e43d1e42b78e838138",
+          "actual_sha256": "099c9d92d15091be7e18ee6b188f092d26850e0c16a886e43d1e42b78e838138",
+          "dimensions": [
+            1536,
+            1152
+          ],
+          "actually_opened_for_review": true
+        }
+      ],
+      "raster_inspector_read_only": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.05,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.43,
+        "background_compliant": true,
+        "subject_bbox": [
+          232,
+          280,
+          1296,
+          776
+        ],
+        "subject_width_ratio": 0.6927,
+        "subject_height_ratio": 0.4844,
+        "margins": [
+          0.151,
+          0.2734,
+          0.1562,
+          0.2422
+        ],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      },
+      "background_visual_status": "pass",
+      "background_visual_observation": "Warm ivory appears visually uniform across canvas with weak even fine grain. No pronounced gradient, vignette, horizon, floor surface or scenery observed. Exact constant RGB is not asserted or required.",
+      "overall_qa_status": "pass",
+      "generation_action_attestation": "This review independently compares resulting subject bytes; tool dispatch and generation history are separately recorded by root.",
+      "image_processing_performed": false,
+      "publication_performed": false
+    },
+    {
+      "key": "best131",
+      "uuid": "f7ada182-f12d-5bf2-975f-a37bff0b466e",
+      "native_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best131-v1.png",
+      "native_sha256": "2e3826824bbb54efc6042ca085023081256815871c0940b819692cb942253155",
+      "subject_status": "pass_for_documented_paint_layout_correction",
+      "positive_feature_matches": [
+        "Крыша кабины и передняя лицевая панель выше средней белой полосы зелёные",
+        "Узкая белая полоса продолжается вокруг кабины и бортовой платформы",
+        "Синий задний тент, зелёный основной кузов и двойная кабина сохраняются"
+      ],
+      "limitations": [
+        "Фото640×480 позволяют уверенно проверить крупное цветоделение и наличие синего тента.",
+        "Мелкие олимпийские/велосипедные эмблемы и тонкие детали геометрии сохранены с прежней композиции; по этим фотографиям их точный вид отдельно не аттестуется.",
+        "Это приёмка ограниченной коррекции цветовой схемы, а не утверждение независимой полной геометрической верификации миниатюры."
+      ],
+      "reference_files_actually_opened": [
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best131-current.webp",
+          "role": "edit_target_existing_OMA_composition",
+          "sha256": "d45d29b67d61b3a0c66dcd30b09c8833cefeca692829d2d0b9f41c5be38732d3",
+          "actual_sha256": "d45d29b67d61b3a0c66dcd30b09c8833cefeca692829d2d0b9f41c5be38732d3",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "actually_opened_for_review": true
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best131-meshok-188908373.0-view.png",
+          "role": "actual_release131_miniature_on_magazine_green_roof_and_front_paint",
+          "sha256": "2272f0839a5ff0e437c405ef3659e88a0155d95ae17ae6158a4c0913291e37bc",
+          "actual_sha256": "2272f0839a5ff0e437c405ef3659e88a0155d95ae17ae6158a4c0913291e37bc",
+          "dimensions": [
+            640,
+            480
+          ],
+          "actually_opened_for_review": true
+        },
+        {
+          "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best131-meshok-188908373.1-view.png",
+          "role": "actual_release131_second_view_colour_separation",
+          "sha256": "d854c78be758850a1585b709bd3de819cea073625f7e1b2ccf6df7854d47349f",
+          "actual_sha256": "d854c78be758850a1585b709bd3de819cea073625f7e1b2ccf6df7854d47349f",
+          "dimensions": [
+            640,
+            480
+          ],
+          "actually_opened_for_review": true
+        }
+      ],
+      "raster_inspector_read_only": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.15,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.64,
+        "background_compliant": true,
+        "subject_bbox": [
+          232,
+          248,
+          1304,
+          816
+        ],
+        "subject_width_ratio": 0.6979,
+        "subject_height_ratio": 0.5547,
+        "margins": [
+          0.151,
+          0.2422,
+          0.151,
+          0.2031
+        ],
+        "passenger_car_target": "pass",
+        "clipping": "pass",
+        "problems": []
+      },
+      "background_visual_status": "pass",
+      "background_visual_observation": "Warm ivory appears visually uniform across canvas with weak even fine grain. No pronounced gradient, vignette, horizon, floor surface or scenery observed. Exact constant RGB is not asserted or required.",
+      "overall_qa_status": "pass_with_documented_scope_limits",
+      "generation_action_attestation": "This review independently compares resulting subject bytes; tool dispatch and generation history are separately recorded by root.",
+      "image_processing_performed": false,
+      "publication_performed": false
+    }
+  ]
+}

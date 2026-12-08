@@ -1,0 +1,55 @@
+{
+  "key": "best103",
+  "output_hint": "Generated images are saved to /Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827 as /Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827/exec-b711a424-2f06-429a-9b15-fc283aa5e33c.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "uuid": "e250cc42-3bdd-5ac2-8c8a-2999dd93a38e",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best103-current.webp",
+      "role": "edit_target_existing_OMA_composition",
+      "sha256": "ed6c1b2c645a5f61921b352b5ede60fcb6fa601318e2ce2b4ddebbdca83151cf"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best103-meshok-293119124.2.jpg",
+      "role": "actual_exact_release_front_mirrors_grille_colour",
+      "sha256": "650c09bebd5fc7d44d61197491725f5ce88a7f95d3b36e3dbaa866af03b43ecc"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best103-meshok-293119124.5.jpg",
+      "role": "actual_exact_release_bed_four_hoops_colour",
+      "sha256": "e4f9cf23d8cd1f38f5f91ccd195edc53d0135ea3c4911b1aa27bea54e0c17a2c"
+    }
+  ],
+  "prompt": "Use case: precise-object-edit. Make one corrected OMA VERSTAS catalogue illustration of the actual IZH-27151 miniature in DeAgostini Autolegends USSR Best issue103. Input1 is the existing OMA illustration, edit target: preserve correct small pickup body, low front-left three-quarter camera, nose left, driver side visible, realistic natural proportions and chrome wheel hubcaps. Inputs2 and3 are PHOTOGRAPHS of the exact miniature inside its blister; use ONLY the actual small mustard-yellow vehicle as factual reference, ignore blister distortions, plastic reflections, plinth and any packaging. Correct the existing illustration to show FOUR low painted U-shaped attachment hoops above the bed's side walls, two on each side, as visible in input3, not a high cargo rack. Add the TWO small chrome mirrors on upright stalks attached to the front wings near the windshield exactly as input2. Match actual mustard yellow paint from miniature, not metallic full-size car magazine artwork. Preserve vertical-slat body-colour grille with horizontal bright middle strip and tiny blue central IZH badge. Do not copy watermark, packaging or photo background. Output native opaque RGB PNG exactly1536x1024, full silhouette including mirrors about69% of width; maintain natural pickup height, centered with generous margins; solid visually uniform museum ivory #F3EAD8, no gradient/vignette, no horizon/texture; only soft restrained contact shadow beneath tyres. Clean realistic illustration, all wheels intact, no labels or added text. Single vehicle only.",
+  "native_dimensions": [
+    1536,
+    1024
+  ],
+  "mode": "RGB",
+  "corners": [
+    [
+      239,
+      228,
+      209
+    ],
+    [
+      239,
+      227,
+      207
+    ],
+    [
+      239,
+      227,
+      209
+    ],
+    [
+      240,
+      227,
+      205
+    ]
+  ],
+  "output_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best103-v1.png",
+  "original_output_path": "/Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827/exec-b711a424-2f06-429a-9b15-fc283aa5e33c.png",
+  "output_sha256": "ec0e66dbc5c9055b182b35b32be247ddf06b3e87561df99353060d2a230e04bd",
+  "tool": "image_gen__imagegen",
+  "status": "subject independent QA pending; background technical hold"
+}

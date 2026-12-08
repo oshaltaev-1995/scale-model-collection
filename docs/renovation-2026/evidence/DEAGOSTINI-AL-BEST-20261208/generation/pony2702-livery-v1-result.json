@@ -1,0 +1,54 @@
+{
+  "task": "pony2702-livery-v1",
+  "mode": "built_in_image_gen",
+  "tool": "image_gen__imagegen",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/intake/masters/542dec53-2cbc-410a-b251-6620d7b4ff92.png",
+      "role": "edit_target_preserve_geometry_composition",
+      "sha256": "1fc0ab71476284f358702084f05d7d553a3b344b571ff89daa436a1098f76bb2"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/qa/references/542dec53-2cbc-410a-b251-6620d7b4ff92_0.img",
+      "role": "actual_miniature_geometry_decoration_reference",
+      "sha256": "56f8afef2def5acd184ad7ecbb11c4a59856b04fdfee462661902a68440908b8"
+    }
+  ],
+  "output_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/542dec53-2cbc-410a-b251-6620d7b4ff92-livery-v1.png",
+  "output_sha256": "140c5c60600bd927b5fa7e146e9b556c190013c0a6cb6bd9c691d97227633814",
+  "output_size": [
+    1536,
+    1024
+  ],
+  "output_mode": "RGB",
+  "native_dimensions": true,
+  "prompt_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/pony2702-livery-v1-prompt.txt",
+  "status": "awaiting root independent QA",
+  "background_samples": {
+    "(0, 0)": [
+      239,
+      229,
+      211
+    ],
+    "(100, 100)": [
+      242,
+      232,
+      215
+    ],
+    "(1535, 0)": [
+      240,
+      230,
+      209
+    ],
+    "(0, 1023)": [
+      238,
+      228,
+      212
+    ],
+    "(1535, 1023)": [
+      237,
+      227,
+      207
+    ]
+  }
+}

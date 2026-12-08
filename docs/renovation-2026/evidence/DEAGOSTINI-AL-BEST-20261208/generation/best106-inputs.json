@@ -1,0 +1,22 @@
+{
+  "key": "best106",
+  "uuid": "d057bcca-bd57-5183-8831-952998d4a234",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/intake/masters/d057bcca-bd57-5183-8831-952998d4a234.png",
+      "role": "edit_target_archive_candidate_with_correct_general_late_front_shape",
+      "sha256": "32476a22cf80852531169ebdd50270da90edd7b56d4badf92406b488b49a738e"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best106-meshok-293119863.2.jpg",
+      "role": "actual_exact_release106_front_grille_bumper_badge_black_tyres",
+      "sha256": "1a1702ac6237fa737262cc254d8b2a90e966426a2dc0270161f5794b77a019f9"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best106-meshok-293119863.4.jpg",
+      "role": "actual_exact_release106_side_trim_no_wing_mirrors_black_tyres",
+      "sha256": "c96a155fdef54f22f573f7bb621fe7dde5dd1002eb0bae67999f07da8350b3aa"
+    }
+  ],
+  "prompt": "Use case: precise-object-edit. Correct this existing OMA VERSTAS black ZIL-111 catalogue illustration to match the EXACT miniature from DeAgostini Autolegends USSR Best issue106. Input1 is archive target, keep its broad upright headlamp pods, rectangular three-tier chrome grille/bumper, long black limousine body and horizontal chrome side decoration that bends down behind rear door, rear fins and realistic left-facing three-quarter composition. Inputs2 and3 are PHOTOGRAPHS OF THE EXACT MINIATURE INSIDE ITS BLISTER, its journal number106 has been separately confirmed. Do not copy blister distortions/reflections or the display plinth/watermark. Required corrections: tyres must be ENTIRELY BLACK RUBBER, REMOVE both WHITE SIDEWALL BANDS currently around hubcaps. Miniature has bright plain chrome hubcaps; no coloured wheel badges unless actually visible. REMOVE BOTH front wing/hood mounted round mirrors from input1: the miniature's bonnet wings are plain without those mirrors. Front grille has the small RED CIRCULAR central badge seen on reference2; match visible trim/grille and rectangular lower lamps of the miniature, without inventing ornaments. Body remains glossy BLACK; no two-tone paint. Keep natural limousine proportions and the correct body/molding, do not introduce the heavily slanted eyebrow headlamp fronts or large V grille emblem of a different ZIL. Output native opaque RGB PNG exactly1536x1024. Full vehicle including bumpers fits ~69%canvas width, front-left nose LEFT rearRIGHT, driver side visible, low camera at headlights, generous blank margins. Visually uniform solid warm museum ivory #F3EAD8, no vignette/gradient/horizon/texture or label. Only soft restrained contact shadow beneath tyres. Clean realistic illustration, one vehicle only."
+}

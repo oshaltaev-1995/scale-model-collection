@@ -1,0 +1,68 @@
+{
+  "key": "best102",
+  "output_hint": "Generated images are saved to /Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827 as /Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827/exec-5a4d4ff8-f696-4250-8512-02e1d94595c4.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "uuid": "053c60e0-b4ec-59d0-8865-960c39912ae7",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best102-current.webp",
+      "role": "edit_target_composition_only_subject_details_require_correction",
+      "sha256": "dea10beadf3b13e73c0242b4d41adb47351ea5fb4d547315a50ec84110349b01"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best102-meshok-293118863.2.jpg",
+      "role": "exact_release_miniature_front_features",
+      "sha256": "413bf3937d3366dcce3b10c61ec5d5ded224ed4812df50c0c5bd4ccf05455823"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best102-meshok-293118863.4.jpg",
+      "role": "exact_release_miniature_side_features",
+      "sha256": "123da2d64ea6ea73039b616c1e46d24be3e6515f84541bdb547287c2bcddc14b"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/research/best102-meshok-293118863.3.jpg",
+      "role": "exact_release_miniature_rear_spares_geometry",
+      "sha256": "e34e64e407f37fc3506aca77e28151cfabf3cf3cafb1925b4d33c31aaf149b51"
+    }
+  ],
+  "prompt": "Use case: precise-object-edit. Make one corrected OMA VERSTAS illustration of the actual DeAgostini Autolegends USSR Best issue102. Input1 is existing OMA target; other inputs are actual photographs of the miniature in its transparent blister, whose exact issue number is confirmed with journal in another saved photo. Use actual small miniature as factual source, not the large car artwork on magazine, not text-only generic reconstruction. Rebuild the black GAZ-21 experimental 1937 six-wheel pickup to match actual miniature geometry. The existing target has an incorrect round sedan-like CAB; actual miniature has a BOXIER upright rectangular CAB, nearly rectangular side window, flat roof with small projecting visor, straight-edged simple door. Cargo bed has SMOOTH BLACK SIDE PANELS and a low open horizontal upper rail, not many wooden plank stripes. Match the actual long narrow bonnet with thin side louvers, tall narrow chrome vertical grille, separate small round headlamps and black sweeping front fenders. Exactly THREE main axles with three main road wheels on the visible near side. Two large spare wheels sit at the rear outer corners of the bed, one on each side, as reference rear view. Do not retain the old invented miniature auxiliary side roller or round cab from target. Preserve black paint and chrome small hubs. Use actual photos as geometry authority, target for catalog composition only. Ignore all blister distortion, plastic glare, plinth, packaging, watermark and photo backdrop; do not reproduce them. Output native opaque RGB PNG exactly1536x1024, full silhouette with mirrors/equipment about69% canvas width, natural proportions not stretched, centered generous margins. Low front-left three-quarter camera at headlamp height, nose LEFT, rearRIGHT, driver side visible. Visually uniform solid warm museum ivory #F3EAD8 backdrop, no noticeable vignette or gradient, no horizon/scenery/floor texture. Only restrained natural tyre contact shadow. One vehicle only, clean realistic catalogue illustration, no labels.",
+  "native_dimensions": [
+    1536,
+    1024
+  ],
+  "mode": "RGB",
+  "output_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/best102-v1.png",
+  "original_output_path": "/Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827/exec-5a4d4ff8-f696-4250-8512-02e1d94595c4.png",
+  "output_sha256": "cbc98118ec4b4ea885a1af8f55165fc20b5ef6e70fcaaf388c1d71809750d71f",
+  "tool": "image_gen__imagegen",
+  "status": "Independent QA pending",
+  "raster": {
+    "standard_version": "catalogue-illustration-visual-standard-v2",
+    "width": 1536,
+    "height": 1024,
+    "exact_canvas": true,
+    "opaque_canvas": true,
+    "border_mean_delta": 4.06,
+    "border_p95_delta": 5,
+    "corner_patch_spread": 0.54,
+    "background_compliant": true,
+    "subject_bbox": [
+      152,
+      248,
+      1368,
+      840
+    ],
+    "subject_width_ratio": 0.7917,
+    "subject_height_ratio": 0.5781,
+    "margins": [
+      0.099,
+      0.2422,
+      0.1094,
+      0.1797
+    ],
+    "passenger_car_target": "review",
+    "clipping": "pass",
+    "problems": [
+      "subject framing is outside the ordinary passenger-car calibration band"
+    ]
+  }
+}

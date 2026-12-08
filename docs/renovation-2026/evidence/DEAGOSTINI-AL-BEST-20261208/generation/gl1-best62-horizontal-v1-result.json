@@ -1,0 +1,54 @@
+{
+  "task": "gl1-best62-horizontal-v1",
+  "mode": "built_in_image_gen",
+  "tool": "image_gen__imagegen",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/intake/masters/cc13ee8f-9b1d-5e79-b29d-d1b3d813c456.png",
+      "role": "edit_target_preserve_geometry_composition",
+      "sha256": "1fa155a7d85aefe60982e5e6047de007a6dc75ae7ec7db12b37fd2641053e7bd"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/qa/references/cc13ee8f-9b1d-5e79-b29d-d1b3d813c456_0.img",
+      "role": "actual_miniature_geometry_decoration_reference",
+      "sha256": "80c352d09130eb0b2fe9fa99087b491ff116462e75592f765ffd426aaaec4151"
+    }
+  ],
+  "output_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/cc13ee8f-9b1d-5e79-b29d-d1b3d813c456-horizontal-grille-v1.png",
+  "output_sha256": "f16c4db8268e5bd2ef48a33a633f27e628904dad219f4d576c86851aa0bb8b7b",
+  "output_size": [
+    1536,
+    1024
+  ],
+  "output_mode": "RGB",
+  "native_dimensions": true,
+  "prompt_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-al-best-20261208/native-fixes/gl1-best62-horizontal-v1-prompt.txt",
+  "status": "awaiting root independent QA",
+  "background_samples": {
+    "(0, 0)": [
+      239,
+      229,
+      210
+    ],
+    "(100, 100)": [
+      242,
+      233,
+      214
+    ],
+    "(1535, 0)": [
+      239,
+      228,
+      209
+    ],
+    "(0, 1023)": [
+      238,
+      227,
+      210
+    ],
+    "(1535, 1023)": [
+      237,
+      227,
+      205
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "item_id": "04b55aa1-8eb6-45e9-9ee7-5d37accc5c63",
+    "field": "name",
+    "locale": "ru",
+    "before": "ГАЗ-М20В «Победа»",
+    "after": "ГАЗ-М20Б «Победа», кабриолет",
+    "reason": "Correction confirmed by miniature photographs and issue identity; raw source name, UUID and issue preserved"
+  },
+  {
+    "item_id": "04b55aa1-8eb6-45e9-9ee7-5d37accc5c63",
+    "field": "name",
+    "locale": "en",
+    "before": "GAZ-M20V «Pobeda»",
+    "after": "GAZ-M20B «Pobeda», convertible",
+    "reason": "Correction confirmed by miniature photographs and issue identity; raw source name, UUID and issue preserved"
+  },
+  {
+    "item_id": "f11a8dda-b9de-5b32-8f24-95edd8b4a387",
+    "field": "name",
+    "locale": "ru",
+    "before": "ГАЗ-21 (1937), 6×4",
+    "after": "НАМИ-0288 «Компакт»",
+    "reason": "Correction confirmed by miniature photographs and issue identity; raw source name, UUID and issue preserved"
+  },
+  {
+    "item_id": "f11a8dda-b9de-5b32-8f24-95edd8b4a387",
+    "field": "name",
+    "locale": "en",
+    "before": "GAZ-21 (1937), 6×4",
+    "after": "NAMI-0288 «Kompakt»",
+    "reason": "Correction confirmed by miniature photographs and issue identity; raw source name, UUID and issue preserved"
+  },
+  {
+    "item_id": "f11a8dda-b9de-5b32-8f24-95edd8b4a387",
+    "field": "prototype_model",
+    "locale": "ru",
+    "before": "ГАЗ-21 (1937), 6×4",
+    "after": "NAMI-0288",
+    "reason": "Correction confirmed by miniature photographs and issue identity; raw source name, UUID and issue preserved"
+  },
+  {
+    "item_id": "f11a8dda-b9de-5b32-8f24-95edd8b4a387",
+    "field": "prototype_model",
+    "locale": "en",
+    "before": "ГАЗ-21 (1937), 6×4",
+    "after": "NAMI-0288",
+    "reason": "Correction confirmed by miniature photographs and issue identity; raw source name, UUID and issue preserved"
+  },
+  {
+    "item_id": "f11a8dda-b9de-5b32-8f24-95edd8b4a387",
+    "field": "colour_name",
+    "locale": "ru",
+    "before": null,
+    "after": "Blue",
+    "reason": "Correction confirmed by miniature photographs and issue identity; raw source name, UUID and issue preserved"
+  },
+  {
+    "item_id": "f11a8dda-b9de-5b32-8f24-95edd8b4a387",
+    "field": "colour_name",
+    "locale": "en",
+    "before": null,
+    "after": "Blue",
+    "reason": "Correction confirmed by miniature photographs and issue identity; raw source name, UUID and issue preserved"
+  }
+]

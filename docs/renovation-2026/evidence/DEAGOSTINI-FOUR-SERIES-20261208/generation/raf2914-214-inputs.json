@@ -1,0 +1,18 @@
+{
+  "key": "raf2914-214",
+  "n": 135,
+  "uuid": "6d100bd5-ae8f-4be4-835d-a8ebc0ccf29d",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/intake/masters/6d100bd5-ae8f-4be4-835d-a8ebc0ccf29d.png",
+      "role": "edit_target_own_archive_master_preserve_vehicle_composition",
+      "sha256": "4dc40f1795b85722b2216e26be143f2835ad2a3d36faa64441a19ce3e49bcb14"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/qa/D-references/135-6d100bd5-ae8f-4be4-835d-a8ebc0ccf29d-0.img",
+      "role": "actual_exact_miniature_RAF2914_issue214_hood_mirror_lettering_reference",
+      "sha256": "741cfe966ed3d5be7d00bd3fd79d814158c6855b28ed5d925bcaa54053cdc85e"
+    }
+  ],
+  "prompt": "Use case: precise-object-edit. Make only ONE precise livery correction to input1, the own OMA VERSTAS illustration of RAF-2914 Latviya ambulance, DeAgostini Autolegends USSR and socialist countries issue214. Input2 is the actual miniature. On the sloping front hood the actual RED emergency word is MIRROR WRITING of Cyrillic РЕАНИМАЦИЯ: both the order and handedness of each letter are horizontally reflected so a driver ahead can read it in their rear-view mirror. Input1 wrongly has ordinary forward-reading lettering. REPLACE ONLY THE RED HOOD WORD with the mirror-written word from the actual miniature in input2, carefully matching its painted sign without copying photo pixels or packaging. It must NOT read ordinary РЕАНИМАЦИЯ when viewed directly. Preserve every vehicle feature, ivory-white paint, red stripes/crosses, blue integrated roof lights, dark wheels/light rims, windows, bumpers, natural geometry, existing LOW front-left three-quarter perspective, noseLEFT driver-side visible, full silhouette and scale. Do NOT mirror the entire car, only reproduce this authentic mirror-written marking on the hood. No plinth, caption, watermark or registration labels. Native opaque RGB PNG exactly1536x1024, full silhouette~69%canvaswidth, warm museum ivory #F3EAD8 visually uniform backdrop, no noticeable vignette/gradient/horizon/scenery, restrained contact shadow. Keep all other text/emblems normal and unchanged. One vehicle only."
+}

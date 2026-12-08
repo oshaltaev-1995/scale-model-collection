@@ -1,0 +1,14 @@
+{
+  "n": 196,
+  "key": "patriot-196",
+  "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/native-fixes/patriot-196-v1.png",
+  "sha256": "ec6c81e28ac818855f741e0988eb25694570cec7ccbde8a67f72bd9531b20ac9",
+  "native_path": "/Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827/exec-29e85722-f170-4c4b-a91d-94da48012152.png",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "mode": "RGB",
+  "output_hint": "Generated images are saved to /Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827 as /Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827/exec-29e85722-f170-4c4b-a91d-94da48012152.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "root_subject_review": "Both rims fiveYspokes, natural wheel perspective retained"
+}

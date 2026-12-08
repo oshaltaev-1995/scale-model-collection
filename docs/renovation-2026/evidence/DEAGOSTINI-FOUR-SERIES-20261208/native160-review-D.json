@@ -1,0 +1,31 @@
+{
+  "n": 160,
+  "uuid": "8480683b-86db-4b9b-bdd1-741f623be7d9",
+  "status": "pass",
+  "reviewed_at_utc": "2026-12-08T21:23:44.128193+00:00",
+  "selected_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/native-fixes/brdm2u-160-v1.png",
+  "selected_sha256": "3abb307e8db2815e2edcf6b3be79a7625f398f7ff5a7d8d8f4f58a56546f2a24",
+  "prior_master_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/intake/masters/8480683b-86db-4b9b-bdd1-741f623be7d9.png",
+  "prior_master_sha256": "c73f138929ac44db9755c1fe46f13ee0a91030b67f5503c5b14c46db0aca9fe8",
+  "actual_reference_files_reviewed": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/qa/D-references/160-8480683b-86db-4b9b-bdd1-741f623be7d9-0.img",
+      "sha256": "d457a74af1bbd556bb70efc5ac5fd7c80ad9760980d803dcea3031c4a502da4f",
+      "role": "primary_release_reference",
+      "url": "https://moyakollektsiya.ru/wp-content/uploads/2026/07/9c90dd3b-ae13-491b-81fd-8ce37f3d9ebc_result.jpg"
+    }
+  ],
+  "method": "Independent fullsize actual primary miniature photograph versus fullsize revised native PNG viewed in current tool turn.",
+  "positive_feature_matches": [
+    "Длинная боковая рукоять теперь коричневая деревянная с тёмным концом, как на действительной миниатюре.",
+    "Сохранены меньшая лопата с коричневой рукоятью, белое401 и оливковый корпус.",
+    "Сохранены две поднятые антенны, открытые передние круглые крышки и одинаковый комплект оборудования."
+  ],
+  "limitations": [
+    "Подтверждены только видимые элементы; скрытые стороны и точный пигмент краски не аттестованы.",
+    "Исторический внешний dispatch PRO не подтверждался этой визуальной проверкой."
+  ],
+  "visual_background_status": "pass",
+  "framing_status": "pass",
+  "fullsize_review_completed": true
+}

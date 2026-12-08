@@ -1,0 +1,19 @@
+{
+  "key": "raf-labbe-43",
+  "n": 43,
+  "uuid": "8df627e8-847b-4236-9637-a611f2c4930a",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/intake/masters/8df627e8-847b-4236-9637-a611f2c4930a.png",
+      "role": "own_supplied_edit_target",
+      "sha256": "9c7d8eb5962f38e61b9abd1bd481cc6658532a7d8fb0ec32a062d83ee8c6ad45"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/qa/references/8df627e8-847b-4236-9637-a611f2c4930a_0.img",
+      "role": "actual_exact_release_miniature_photo",
+      "sha256": "4541bd147adc5e48549d3c78469e26451bc3d44fe46c393727ce0541edc2837d"
+    }
+  ],
+  "prompt": "Use case: precise-object-edit. Input1 is own OMA VERSTAS illustration of yellow-green RAF-Labbé armoured cash van, Avtomobil na sluzhbe issue43. Input2 is the actual exact miniature. Make two very specific corrections using the visible actual miniature: (1) Restore the SMALL forward-facing circular glass/silver lens/spotlight in its yellow circular support directly below and in front of the small yellow dome above the windscreen. The yellow dome remains; the little round lens sits on its forward slope as shown in input2, not on the bumper. (2) Replace the mistaken white 'Labbé 90' wording on the green band at the front and at the driver's door with the actual white stylised 'Latvija 10' lettering seen on input2. It is '10', not '90'; keep the original small size, location and green stripe. Accurately redraw, don't paste photo pixels. Retain the yellow body, black grille and bumper, square headlights, split sloping windshield with long silver wipers, small armoured side windows, silver wheel covers, blue-white lightbar and white roof equipment box. Preserve all unmentioned vehicle geometry, colours, livery, equipment, windows, wheels, lighting and the existing composition. Keep noseLEFT, low front-left three-quarter view with driver side visible; entire silhouette fits, native opaque1536×1024 landscape3:2, natural proportions and original approximately69% silhouette width. Keep visually uniform museum ivory background #F3EAD8 and subtle contact shadow, no added text, no packaging, no watermark. Do not flip the whole car, distort, crop or change viewpoint. Output only the finished precise edit.",
+  "mechanism": "builtin imagegen; actual target+photo attached; viewed before edit"
+}

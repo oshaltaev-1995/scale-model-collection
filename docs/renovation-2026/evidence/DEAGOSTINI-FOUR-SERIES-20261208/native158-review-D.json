@@ -1,0 +1,31 @@
+{
+  "n": 158,
+  "uuid": "c15f94d0-092a-49bb-9aeb-831da852bb05",
+  "status": "pass",
+  "reviewed_at_utc": "2026-12-08T21:23:43.952932+00:00",
+  "selected_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/native-fixes/ba27m-158-v1.png",
+  "selected_sha256": "96357af0c30a041fa8eadff425f5a9b842fa7f4a3267b78b6be1d3f4e053768f",
+  "prior_master_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/intake/masters/c15f94d0-092a-49bb-9aeb-831da852bb05.png",
+  "prior_master_sha256": "3d388c1f25199fba9dd40866fb298afcf5b5b4c578377c4d1c3bd27e051acd08",
+  "actual_reference_files_reviewed": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/qa/D-references/158-c15f94d0-092a-49bb-9aeb-831da852bb05-0.img",
+      "sha256": "4814ec027d299d4f983d1ae77a972eaf87ee55badc42098d3a56a52db7903007",
+      "role": "primary_release_reference",
+      "url": "https://moyakollektsiya.ru/wp-content/uploads/2026/07/2b4ea27d-3cb3-4575-a7c3-289c8443001a_result.jpg"
+    }
+  ],
+  "method": "Independent fullsize actual primary miniature photograph versus fullsize revised native PNG viewed in current tool turn.",
+  "positive_feature_matches": [
+    "Квадраты под красной полосой башни теперь жёлтые, как на действительной миниатюре.",
+    "Сохранены жёлтая рамка чёрной цифры2, оливковый клёпаный корпус и грибовидная крышка башни.",
+    "Сохранены три оси, боковое запасное колесо, чёрные колёса и отдельные передние фары."
+  ],
+  "limitations": [
+    "Подтверждены только видимые элементы; скрытые стороны и точный пигмент краски не аттестованы.",
+    "Исторический внешний dispatch PRO не подтверждался этой визуальной проверкой."
+  ],
+  "visual_background_status": "pass",
+  "framing_status": "pass",
+  "fullsize_review_completed": true
+}

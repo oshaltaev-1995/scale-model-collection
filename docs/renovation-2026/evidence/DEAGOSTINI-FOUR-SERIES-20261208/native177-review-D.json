@@ -1,0 +1,31 @@
+{
+  "n": 177,
+  "uuid": "40d3f375-c207-4a47-a3de-e7ad0b5196ed",
+  "status": "pass",
+  "reviewed_at_utc": "2026-12-08T21:25:06.574244+00:00",
+  "selected_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/native-fixes/azlk2142-177-v1.png",
+  "selected_sha256": "41418f858ce9e127c3b067ffbe2e1159b5ffb345c9b23e7451f4755dfd09ddc9",
+  "prior_master_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/intake/masters/40d3f375-c207-4a47-a3de-e7ad0b5196ed.png",
+  "prior_master_sha256": "721651978e071a41680e07459b6f284ba823ad809708ad7dbd8f95b49c533091",
+  "actual_reference_files_reviewed": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/qa/D-references/177-40d3f375-c207-4a47-a3de-e7ad0b5196ed-0.img",
+      "sha256": "7c8b1fac60845e37a523690aa701a69da1abf0bd78c3e748f6192aa5325a1eb2",
+      "role": "primary_release_reference",
+      "url": "https://moyakollektsiya.ru/wp-content/uploads/2026/07/a1128a3f-8806-496c-bf3d-e2acf9bbbc6b_result.jpg"
+    }
+  ],
+  "method": "Independent fullsize actual primary miniature photograph versus fullsize revised native PNG viewed in current tool turn.",
+  "positive_feature_matches": [
+    "Крупный Honda-style H удалён; на решётке теперь узкая эмблема АЗЛК, соответствующая действительной миниатюре.",
+    "Сохранены красно-вишнёвый длиннобазный четырёхдверный кузов и длинная задняя дверь.",
+    "Сохранены кузовные бамперы/решётка, прямоугольная оптика и светлые часторебристые колпаки."
+  ],
+  "limitations": [
+    "Подтверждены только видимые элементы; скрытые стороны и точный пигмент краски не аттестованы.",
+    "Исторический внешний dispatch PRO не подтверждался этой визуальной проверкой."
+  ],
+  "visual_background_status": "pass",
+  "framing_status": "pass",
+  "fullsize_review_completed": true
+}

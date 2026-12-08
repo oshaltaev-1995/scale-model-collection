@@ -1,0 +1,51 @@
+{
+  "key": "raf2914-214",
+  "n": 135,
+  "uuid": "6d100bd5-ae8f-4be4-835d-a8ebc0ccf29d",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/intake/masters/6d100bd5-ae8f-4be4-835d-a8ebc0ccf29d.png",
+      "role": "edit_target_own_archive_master_preserve_vehicle_composition",
+      "sha256": "4dc40f1795b85722b2216e26be143f2835ad2a3d36faa64441a19ce3e49bcb14"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/qa/D-references/135-6d100bd5-ae8f-4be4-835d-a8ebc0ccf29d-0.img",
+      "role": "actual_exact_miniature_RAF2914_issue214_hood_mirror_lettering_reference",
+      "sha256": "741cfe966ed3d5be7d00bd3fd79d814158c6855b28ed5d925bcaa54053cdc85e"
+    }
+  ],
+  "prompt": "Use case: precise-object-edit. Make only ONE precise livery correction to input1, the own OMA VERSTAS illustration of RAF-2914 Latviya ambulance, DeAgostini Autolegends USSR and socialist countries issue214. Input2 is the actual miniature. On the sloping front hood the actual RED emergency word is MIRROR WRITING of Cyrillic РЕАНИМАЦИЯ: both the order and handedness of each letter are horizontally reflected so a driver ahead can read it in their rear-view mirror. Input1 wrongly has ordinary forward-reading lettering. REPLACE ONLY THE RED HOOD WORD with the mirror-written word from the actual miniature in input2, carefully matching its painted sign without copying photo pixels or packaging. It must NOT read ordinary РЕАНИМАЦИЯ when viewed directly. Preserve every vehicle feature, ivory-white paint, red stripes/crosses, blue integrated roof lights, dark wheels/light rims, windows, bumpers, natural geometry, existing LOW front-left three-quarter perspective, noseLEFT driver-side visible, full silhouette and scale. Do NOT mirror the entire car, only reproduce this authentic mirror-written marking on the hood. No plinth, caption, watermark or registration labels. Native opaque RGB PNG exactly1536x1024, full silhouette~69%canvaswidth, warm museum ivory #F3EAD8 visually uniform backdrop, no noticeable vignette/gradient/horizon/scenery, restrained contact shadow. Keep all other text/emblems normal and unchanged. One vehicle only.",
+  "output_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/native-fixes/raf2914-214-v1.png",
+  "original_output_path": "/Users/olegshaltaev/.codex/generated_images/01a21823-007e-7e31-8c4b-02182f408827/exec-0c43fc92-2eb7-44a8-83be-d3df59a46a13.png",
+  "output_sha256": "bb58068b17f7be1c238fc5210f8494d7320024d634bdf256565023c41561389a",
+  "raster": {
+    "standard_version": "catalogue-illustration-visual-standard-v2",
+    "width": 1536,
+    "height": 1024,
+    "exact_canvas": true,
+    "opaque_canvas": true,
+    "border_mean_delta": 2.4,
+    "border_p95_delta": 3,
+    "corner_patch_spread": 0.58,
+    "background_compliant": true,
+    "subject_bbox": [
+      232,
+      232,
+      1304,
+      816
+    ],
+    "subject_width_ratio": 0.6979,
+    "subject_height_ratio": 0.5703,
+    "margins": [
+      0.151,
+      0.2266,
+      0.151,
+      0.2031
+    ],
+    "passenger_car_target": "pass",
+    "clipping": "pass",
+    "problems": []
+  },
+  "tool": "image_gen__imagegen",
+  "status": "Independent QA pending"
+}

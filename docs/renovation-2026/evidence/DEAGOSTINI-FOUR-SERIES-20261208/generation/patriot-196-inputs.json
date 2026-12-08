@@ -1,0 +1,24 @@
+{
+  "key": "patriot-196",
+  "n": 196,
+  "uuid": "7ba87bfa-31de-48d1-b6db-7d8c930a7ec6",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/intake/masters/7ba87bfa-31de-48d1-b6db-7d8c930a7ec6.png",
+      "role": "own_supplied_edit_target",
+      "sha256": "937369a990c9ca0ec7b80b88578cf645d22214aa5f778eb2c7dc20afc3fed0ee"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/qa/D-references/196-7ba87bfa-31de-48d1-b6db-7d8c930a7ec6-0.img",
+      "role": "actual_exact_release_photo_or_magnified_photo",
+      "sha256": "9d525ffef1849eb2c66459909037b0046db4ab824f8361a0b52b4e723c1db0ba"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/qa/D-wheel-source-inspection.png",
+      "role": "actual_exact_release_photo_or_magnified_photo",
+      "sha256": "affa85d0d2911bb965dd9b99c1aee451b6474c0d03fe31df5ffb002c09b82bcb"
+    }
+  ],
+  "prompt": "Use case: precise-object-edit. Input1 is own OMA VERSTAS illustration of silver facelift UAZ Patriot SUV. Input2 is actual miniature of the exact release; input3 magnifies the actual wheels (RIGHT panel is this Patriot196). Correct ONLY BOTH VISIBLE ALLOY RIMS: actual wheels have FIVE equally spaced main Y/paired spokes, i.e. FIVE large outside openings, not the SIX paired spokes incorrectly in input1. Carefully reproduce the actual FIVE-Y-spoke silver alloy design, same fivefold pattern on front and rear visible wheels, respecting elliptical perspective and hub/rim sizes. Leave tyre diameter, tread, ride height, all silver body, grille, windows, black/chrome side steps and antenna unchanged. Keep all unmentioned body geometry, exact release colour, wheels/equipment/livery, low noseLEFT front-left three-quarter perspective, driver-side view and whole composition unchanged. Native opaque1536×1024 landscape3:2, full silhouette, natural original approximately69% width; visually uniform #F3EAD8 ivory background and subtle contact shadow. No packaging, watermark or added display-name plates. Never mirror vehicle, crop, stretch or change viewpoint.",
+  "mechanism": "builtin imagegen; actual target+photos attached; viewed before edit"
+}

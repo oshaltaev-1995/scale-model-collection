@@ -1,0 +1,22 @@
+[
+  {
+    "local_path": "work/deagostini-four-series-20261208/before-global4046.json",
+    "sha256": "05043afce75cceca582d768e0dd1bc32dc235190a7ad5e0f55593d6fe6f58f0d"
+  },
+  {
+    "local_path": "work/deagostini-four-series-20261208/verification/global-before.json",
+    "sha256": "c213f3632fefd24351d1e25b58d2ef5d90237492ebcb7f6439e5419872aaf2ac"
+  },
+  {
+    "local_path": "work/deagostini-four-series-20261208/verification/global-before-ru.json",
+    "sha256": "aca0526b15b0fe0a21ead2f9f3f8018513388912500502f5553c3a761276ce96"
+  },
+  {
+    "local_path": "work/deagostini-four-series-20261208/verification/global-after.json",
+    "sha256": "b6a3bd0d81c6f5327f20f4f5ddedf1effab618257e67f1b7e63aeeda8d51e97a"
+  },
+  {
+    "local_path": "work/deagostini-four-series-20261208/verification/global-after-ru.json",
+    "sha256": "7fd6cb5f4b523cce75d2f55d204ffae12e8d1ccd9f46d6f0cca0ccf869f07c38"
+  }
+]

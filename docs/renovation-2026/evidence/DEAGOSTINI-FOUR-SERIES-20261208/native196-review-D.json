@@ -1,0 +1,31 @@
+{
+  "n": 196,
+  "uuid": "7ba87bfa-31de-48d1-b6db-7d8c930a7ec6",
+  "status": "pass",
+  "reviewed_at_utc": "2026-12-08T21:45:20.759829+00:00",
+  "selected_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/native-fixes/patriot-196-v1.png",
+  "selected_sha256": "ec6c81e28ac818855f741e0988eb25694570cec7ccbde8a67f72bd9531b20ac9",
+  "prior_master_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/intake/masters/7ba87bfa-31de-48d1-b6db-7d8c930a7ec6.png",
+  "prior_master_sha256": "937369a990c9ca0ec7b80b88578cf645d22214aa5f778eb2c7dc20afc3fed0ee",
+  "actual_reference_files_reviewed": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/qa/D-references/196-7ba87bfa-31de-48d1-b6db-7d8c930a7ec6-0.img",
+      "sha256": "9d525ffef1849eb2c66459909037b0046db4ab824f8361a0b52b4e723c1db0ba",
+      "role": "primary_release_reference",
+      "url": "https://mm93.ru/image/cache/data/products/11135-600x400.jpg"
+    }
+  ],
+  "method": "Independent fullsize actual primary miniature photograph versus fullsize revised native PNG viewed in current tool turn.",
+  "positive_feature_matches": [
+    "Оба видимых диска теперь имеют пять Y-образных пар спиц и пять больших внешних окон, как на действительной миниатюре.",
+    "Сохранены серебристый высокий пятидверный кузов и короткая передняя антенна.",
+    "Сохранены поздняя передняя облицовка, хромированные боковые ступени и кузовные зеркала."
+  ],
+  "limitations": [
+    "Подтверждены только видимые элементы; скрытые стороны и точный пигмент краски не аттестованы.",
+    "Исторический внешний dispatch PRO не подтверждался этой визуальной проверкой."
+  ],
+  "visual_background_status": "pass",
+  "framing_status": "pass",
+  "fullsize_review_completed": true
+}

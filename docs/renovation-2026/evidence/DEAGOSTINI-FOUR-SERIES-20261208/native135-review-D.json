@@ -1,0 +1,31 @@
+{
+  "n": 135,
+  "uuid": "6d100bd5-ae8f-4be4-835d-a8ebc0ccf29d",
+  "status": "pass",
+  "reviewed_at_utc": "2026-12-08T21:18:41.849727+00:00",
+  "selected_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/native-fixes/raf2914-214-v1.png",
+  "selected_sha256": "bb58068b17f7be1c238fc5210f8494d7320024d634bdf256565023c41561389a",
+  "prior_master_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/intake/masters/6d100bd5-ae8f-4be4-835d-a8ebc0ccf29d.png",
+  "prior_master_sha256": "4dc40f1795b85722b2216e26be143f2835ad2a3d36faa64441a19ce3e49bcb14",
+  "actual_reference_files_reviewed": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/qa/D-references/135-6d100bd5-ae8f-4be4-835d-a8ebc0ccf29d-0.img",
+      "sha256": "741cfe966ed3d5be7d00bd3fd79d814158c6855b28ed5d925bcaa54053cdc85e",
+      "role": "primary_release_reference",
+      "url": "https://moyakollektsiya.ru/wp-content/uploads/2026/07/6d38d787-495e-4502-9c9f-daf4ebe14eb1_result.jpg"
+    }
+  ],
+  "method": "Independent fullsize actual primary miniature photograph versus fullsize revised native PNG viewed in current tool turn.",
+  "positive_feature_matches": [
+    "Капотная красная РЕАНИМАЦИЯ теперь зеркальная, как на настоящей миниатюре; сам кузов не отражён.",
+    "Сохранены кремовый высокий кузов, красные полосы/кресты и синие блоки надстройки.",
+    "Сохранены чёрные колёса со светлыми наружными ободьями, передняя оптика и бамперы."
+  ],
+  "limitations": [
+    "Зафиксировано совпадение видимых элементов; скрытые стороны и точный пигмент краски не аттестованы.",
+    "Исторический внешний dispatch PRO не подтверждался этой визуальной проверкой."
+  ],
+  "visual_background_status": "pass",
+  "framing_status": "pass",
+  "fullsize_review_completed": true
+}

@@ -1,0 +1,19 @@
+{
+  "key": "ba27m-158",
+  "n": 158,
+  "uuid": "c15f94d0-092a-49bb-9aeb-831da852bb05",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/intake/masters/c15f94d0-092a-49bb-9aeb-831da852bb05.png",
+      "role": "own_supplied_edit_target",
+      "sha256": "3d388c1f25199fba9dd40866fb298afcf5b5b4c578377c4d1c3bd27e051acd08"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/qa/D-references/158-c15f94d0-092a-49bb-9aeb-831da852bb05-0.img",
+      "role": "actual_exact_release_miniature_photo",
+      "sha256": "4814ec027d299d4f983d1ae77a972eaf87ee55badc42098d3a56a52db7903007"
+    }
+  ],
+  "prompt": "Use case: precise-object-edit. Input1 is the own OMA VERSTAS illustration of BA-27M armoured car. Input2 is the actual miniature of the exact DeAgostini issue. Make only this paint correction: the small row of WHITE rectangular squares immediately below the RED stripe at the top of the turret must be YELLOW, exactly as visible on input2. Keep the red strip red, the olive turret olive and the black numeral2 on its yellow side square unchanged. Replace the white rectangles with yellow rectangles in the same positions and size; no other design changes. Preserve all unmentioned vehicle geometry, colours, livery, equipment, windows, wheels, lighting and the existing composition. Keep noseLEFT, low front-left three-quarter view with driver side visible; entire silhouette fits, native opaque1536×1024 landscape3:2, natural proportions and original approximately69% silhouette width. Keep visually uniform museum ivory background #F3EAD8 and subtle contact shadow, no added text, no packaging, no watermark. Do not flip the whole car, distort, crop or change viewpoint. Output only the finished precise edit.",
+  "mechanism": "builtin imagegen; actual target+photo attached; viewed before edit"
+}

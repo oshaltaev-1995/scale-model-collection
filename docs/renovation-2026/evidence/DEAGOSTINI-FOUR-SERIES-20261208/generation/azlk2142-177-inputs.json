@@ -1,0 +1,19 @@
+{
+  "key": "azlk2142-177",
+  "n": 177,
+  "uuid": "40d3f375-c207-4a47-a3de-e7ad0b5196ed",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/intake/masters/40d3f375-c207-4a47-a3de-e7ad0b5196ed.png",
+      "role": "own_supplied_edit_target",
+      "sha256": "721651978e071a41680e07459b6f284ba823ad809708ad7dbd8f95b49c533091"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/qa/D-references/177-40d3f375-c207-4a47-a3de-e7ad0b5196ed-0.img",
+      "role": "actual_exact_release_miniature_photo",
+      "sha256": "7c8b1fac60845e37a523690aa701a69da1abf0bd78c3e748f6192aa5325a1eb2"
+    }
+  ],
+  "prompt": "Use case: precise-object-edit. Input1 is own OMA VERSTAS illustration of red AZLK/Moskvich2142 Knyaz Vladimir saloon. Input2 is the actual exact miniature. Correct ONLY the tiny central grille emblem: input1 wrongly has a large Honda-style H. Remove that Honda H and accurately redraw the much smaller narrow vertical silver Moskvich/AZLK badge visible at the centre of the red grille on input2. This is a Moskvich, never Honda. Keep the grille slats, red paint, exact body shape, bumpers, headlights, wheels and whole composition unchanged. Do not add a number plate or text, since catalogue illustration intentionally omits the model-name display plaque. Preserve all unmentioned vehicle geometry, colours, livery, equipment, windows, wheels, lighting and the existing composition. Keep noseLEFT, low front-left three-quarter view with driver side visible; entire silhouette fits, native opaque1536×1024 landscape3:2, natural proportions and original approximately69% silhouette width. Keep visually uniform museum ivory background #F3EAD8 and subtle contact shadow, no added text, no packaging, no watermark. Do not flip the whole car, distort, crop or change viewpoint. Output only the finished precise edit.",
+  "mechanism": "builtin imagegen; actual target+photo attached; viewed before edit"
+}

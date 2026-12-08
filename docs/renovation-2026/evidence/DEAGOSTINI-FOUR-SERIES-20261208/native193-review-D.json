@@ -1,0 +1,31 @@
+{
+  "n": 193,
+  "uuid": "c5ee6f76-eb60-4e27-8b34-aaf65e77b1f0",
+  "status": "pass",
+  "reviewed_at_utc": "2026-12-08T21:45:20.576612+00:00",
+  "selected_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/native-fixes/vaz2131-193-v1.png",
+  "selected_sha256": "520d7ae22fb86e10e85e46b2bae09f5ccced82fd99d95976323b0c60fd52a65f",
+  "prior_master_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/intake/masters/c5ee6f76-eb60-4e27-8b34-aaf65e77b1f0.png",
+  "prior_master_sha256": "f689fbf3cf56d41a16da83f6891bfcb43c1254e7adc90227141790fe6a5729cd",
+  "actual_reference_files_reviewed": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/qa/D-references/193-c5ee6f76-eb60-4e27-8b34-aaf65e77b1f0-0.img",
+      "sha256": "65b23cdb42737e3eec958ce071e68881841e5ea7c38233766ce62c2f5c8f2a22",
+      "role": "primary_release_reference",
+      "url": "https://mm93.ru/image/cache/data/products/11027-600x400.jpg"
+    }
+  ],
+  "method": "Independent fullsize actual primary miniature photograph versus fullsize revised native PNG viewed in current tool turn.",
+  "positive_feature_matches": [
+    "Белая боковая надпись ВАЗ-2131 восстановлена на чёрном поясе у задней двери, как на действительной миниатюре.",
+    "Сохранены серебристый длинный пятидверный кузов Нивы и тонкие белые канты чёрного пояса.",
+    "Сохранены светлые простые диски, чёрные бамперы/зеркала и видимая передняя оптика."
+  ],
+  "limitations": [
+    "Подтверждены только видимые элементы; скрытые стороны и точный пигмент краски не аттестованы.",
+    "Исторический внешний dispatch PRO не подтверждался этой визуальной проверкой."
+  ],
+  "visual_background_status": "pass",
+  "framing_status": "pass",
+  "fullsize_review_completed": true
+}

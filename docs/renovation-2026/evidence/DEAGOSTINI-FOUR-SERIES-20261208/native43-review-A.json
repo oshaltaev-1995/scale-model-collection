@@ -1,0 +1,70 @@
+{
+  "n": 43,
+  "uuid": "8df627e8-847b-4236-9637-a611f2c4930a",
+  "selected_native_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/native-fixes/raf-labbe-43-v2.png",
+  "sha256": "e00ef901dfc7ed9d8edc007521b7ec33f9d07abac98f9f9b027d42d752ed5d81",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "mode": "RGB",
+  "status": "pass",
+  "review_basis": "Independent direct full-native view_image, compared with three actually downloaded miniature photos and analytical detail crops; no generation performed by reviewer.",
+  "actual_sources": [
+    {
+      "n": 43,
+      "uuid": "8df627e8-847b-4236-9637-a611f2c4930a",
+      "url": "https://moyakollektsiya.ru/wp-content/uploads/2026/10/330582b4-b31b-491c-b5be-a889ee00d39e_result.jpg",
+      "role": "evidence_photo",
+      "declared_sha256": "4994e5e6a7666fd4be22ecc92d9132e703d9256852f5cbc3da4fcb9a2515496a",
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/qa/references/8df627e8-847b-4236-9637-a611f2c4930a_0.img",
+      "sha256": "4541bd147adc5e48549d3c78469e26451bc3d44fe46c393727ce0541edc2837d",
+      "width": 900,
+      "height": 600,
+      "bytes": 75337,
+      "status": "downloaded"
+    },
+    {
+      "n": 43,
+      "uuid": "8df627e8-847b-4236-9637-a611f2c4930a",
+      "url": "https://moyakollektsiya.ru/wp-content/uploads/2026/10/d819fbb8-1007-421e-b516-8248ba13342c_result.jpg",
+      "role": "generation_visual_input",
+      "declared_sha256": "397958b95ca7eca97fa8e1010425d6f7cd449591d496205554117223ce9b0712",
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/qa/references/8df627e8-847b-4236-9637-a611f2c4930a_1.img",
+      "sha256": "5f7558a979a2e0dc83b2a76bc28c31c0c99bb2696c97e9d137433b9636ccd2d1",
+      "width": 901,
+      "height": 600,
+      "bytes": 39519,
+      "status": "downloaded"
+    },
+    {
+      "n": 43,
+      "uuid": "8df627e8-847b-4236-9637-a611f2c4930a",
+      "url": "https://moyakollektsiya.ru/wp-content/uploads/2026/10/47e004d8-b51d-4de3-97b3-3805c46564bb_result.jpg",
+      "role": "generation_visual_input",
+      "declared_sha256": "da88ef6bef8f9f6f74d76d625c954346c6098e426c62b0db96796307964f8022",
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/qa/references/8df627e8-847b-4236-9637-a611f2c4930a_2.img",
+      "sha256": "0fef71e306e276c8ed2ab3eefb727b2979f322ef5d13846961a9d3745abcf1f5",
+      "width": 901,
+      "height": 600,
+      "bytes": 39956,
+      "status": "downloaded"
+    }
+  ],
+  "detail_comparison_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/qa/full-A/n043-text-crops.jpg",
+  "named_matches": [
+    "Forward-facing round silver lens restored on roof dome above windscreen",
+    "Both visible green-panel labels end in 10; side Latvija 10 legible and front stylised Latvija 10 follows perspective",
+    "Pale cream-yellow armoured body and green belt preserved",
+    "Single driver-side rear viewing port, sloped armoured shell, split windscreens and external wipers preserved",
+    "Blue-white roof bar and rear white box, silver closed wheels and plain black grille/bumper preserved"
+  ],
+  "orientation": "Nose left, driver side visible; readable lettering not mirrored",
+  "composition": "Complete vehicle including roof equipment; natural armoured-van geometry, restrained contact shadow, visually uniform warm ivory background",
+  "limits": [
+    "Front logo is stylised miniature lettering at perspective; accepted visual reading and digits10, not exact vector facsimile",
+    "Fine background grain is visually unobtrusive and does not create a horizon or rectangular patch; no exact-RGB background gate inferred",
+    "Imported input-role declarations do not independently prove external generation dispatch"
+  ],
+  "publication_gate": "Independent visual pass; root must update selected plan path and SHA before upload"
+}

@@ -1,0 +1,31 @@
+{
+  "n": 204,
+  "uuid": "b71182c6-d81d-4898-8941-dccd505fe03f",
+  "status": "pass",
+  "reviewed_at_utc": "2026-12-08T21:45:36.274103+00:00",
+  "selected_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/native-fixes/vesta-wtcc-204-v1.png",
+  "selected_sha256": "016a569aa48add544dcf2f4a88b517fdb19d56947cc324e9b416a61649dea70d",
+  "prior_master_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/intake/masters/b71182c6-d81d-4898-8941-dccd505fe03f.png",
+  "prior_master_sha256": "b229cacd705602ea6597b5e9ec9477f88636a2a0c0f594d37b29620b9657d6d3",
+  "actual_reference_files_reviewed": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/qa/D-references/204-b71182c6-d81d-4898-8941-dccd505fe03f-0.img",
+      "sha256": "73fc7fc1860f0580456b92dd956c009c6befeb3c32e399e96eea711579e082cd",
+      "role": "primary_release_reference",
+      "url": "https://mm93.ru/image/cache/data/products/12750-600x400.jpg"
+    }
+  ],
+  "method": "Independent fullsize actual primary miniature photograph versus fullsize revised native PNG viewed in current tool turn.",
+  "positive_feature_matches": [
+    "Крыша теперь несёт две жёлтые VESTA, одна развёрнута на180 градусов, как на действительной миниатюре.",
+    "Сохранены жёлто-оранжевая ливрея, LADA SPORT ROSNEFT, номер2 и G.Tarquini с итальянским флагом.",
+    "Сохранены антикрыло LADA SPORT, сплиттер, колёса, кузов и оборудование."
+  ],
+  "limitations": [
+    "Подтверждены только видимые элементы; скрытые стороны и точный пигмент краски не аттестованы.",
+    "Исторический внешний dispatch PRO не подтверждался этой визуальной проверкой."
+  ],
+  "visual_background_status": "pass",
+  "framing_status": "pass",
+  "fullsize_review_completed": true
+}

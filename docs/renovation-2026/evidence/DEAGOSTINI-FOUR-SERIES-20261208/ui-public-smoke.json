@@ -1,0 +1,21 @@
+{
+  "checked_at_utc": "2026-12-08T22:04:24.354373+00:00",
+  "browser": "Chrome",
+  "tab_id": "575506395",
+  "url": "https://omaverstas.com/ru/catalogue/items/8df627e8-847b-4236-9637-a611f2c4930a",
+  "title": "РАФ-Лаббе, инкассация СССР",
+  "issue_number": "43",
+  "image": {
+    "complete": true,
+    "natural_width": 1536,
+    "natural_height": 1024,
+    "media_id": "f2e2e239-d7dc-5b8c-a4be-926d071f6e65",
+    "path": "/omaverstas-production-media/catalogue-media/derivatives/f2e2e239-d7dc-5b8c-a4be-926d071f6e65/v1/detail.webp"
+  },
+  "exchange_fund": {
+    "status": "error_after_one_retry",
+    "visible_message": "Не удалось загрузить данные об обмене. Повторите попытку.",
+    "scope": "Observed on this one public card; separate from image publication. Cause and preexistence not established. No app code or deployment changes."
+  },
+  "evidence_basis": "Actual CUA DOM results: image complete/natural dimensions/path and visible exchange region text; no hidden application state or fabricated network status"
+}

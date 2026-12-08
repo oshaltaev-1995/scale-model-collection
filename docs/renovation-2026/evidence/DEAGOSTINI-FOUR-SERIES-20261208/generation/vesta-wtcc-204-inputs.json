@@ -1,0 +1,19 @@
+{
+  "key": "vesta-wtcc-204",
+  "n": 204,
+  "uuid": "b71182c6-d81d-4898-8941-dccd505fe03f",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/intake/masters/b71182c6-d81d-4898-8941-dccd505fe03f.png",
+      "role": "own_supplied_edit_target",
+      "sha256": "b229cacd705602ea6597b5e9ec9477f88636a2a0c0f594d37b29620b9657d6d3"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/qa/D-references/204-b71182c6-d81d-4898-8941-dccd505fe03f-0.img",
+      "role": "actual_exact_release_photo_or_magnified_photo",
+      "sha256": "73fc7fc1860f0580456b92dd956c009c6befeb3c32e399e96eea711579e082cd"
+    }
+  ],
+  "prompt": "Use case: precise-object-edit. Input1 is own OMA VERSTAS illustration of yellow-orange LADA Vesta WTCC racing car with black roof. Input2 is real exact miniature photograph. Correct ONLY THE TWO YELLOW ROOF WORDS: actual roof has 'VESTA' and another 'VESTA' rotated180degrees relative to the first, so they read in OPPOSING directions on the black roof. Input1 wrongly says 'VESTA' above 'WTCC'. Replace that roof WTCC with a second yellow VESTA oriented180degrees from the remaining VESTA, matching input2. Two VESTA words, opposite directions, no WTCC on roof. Preserve all remaining complex livery, ROSNEFT hood logo and door words, LADA SPORT rear wing, number2, Tarquini name/Italian flag, wheels, roof antenna and silver rear roof panel. Keep all unmentioned body geometry, exact release colour, wheels/equipment/livery, low noseLEFT front-left three-quarter perspective, driver-side view and whole composition unchanged. Native opaque1536×1024 landscape3:2, full silhouette, natural original approximately69% width; visually uniform #F3EAD8 ivory background and subtle contact shadow. No packaging, watermark or added display-name plates. Never mirror vehicle, crop, stretch or change viewpoint.",
+  "mechanism": "builtin imagegen; actual target+photos attached; viewed before edit"
+}

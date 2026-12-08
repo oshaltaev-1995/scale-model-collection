@@ -1,0 +1,24 @@
+{
+  "key": "gaz51-fuel-228",
+  "n": 228,
+  "uuid": "2f746a88-4223-4bcc-84df-21a04a1c2731",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/intake/masters/2f746a88-4223-4bcc-84df-21a04a1c2731.png",
+      "role": "own_supplied_edit_target",
+      "sha256": "2672408f4279c12cbbf2e0a993c94f18728e7ff62aee1913f052eb70e1bd9fef"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/qa/D-references/228-2f746a88-4223-4bcc-84df-21a04a1c2731-0.img",
+      "role": "actual_exact_release_photo_or_magnified_photo",
+      "sha256": "b1eee07c449198e817b7f030d815c9b5a026158419c6b4e5da4a0da99af978b3"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/qa/D-references/228-2f746a88-4223-4bcc-84df-21a04a1c2731-2.img",
+      "role": "actual_exact_release_photo_or_magnified_photo",
+      "sha256": "6040defea227c86871ea8cf03a976ae2d8b604ded7400db685d7ec596a46baa0"
+    }
+  ],
+  "prompt": "Use case: precise-object-edit. Input1 is own OMA VERSTAS illustration of blue GAZ51A fuel tanker with lightgrey tank and grey wheels. Input2 is actual front-left release miniature photograph; input3 is rear view of the same exact release. Restore ONLY the large authentic WHITE Cyrillic 'ОГНЕОПАСНО' inscription on the long flat LIGHTGREY tank side panel above the rear wheel. This is actual body warning lettering visible in input2 and opposite side input3, not a removable display plaque. Use the same rather low-contrast white paint on palegrey panel, correctly centred, thin tall uppercase Cyrillic text. Keep panel seams, bolts, tank shape, filler tower, top rails/ladder, bluecab/wheels/equipment unchanged. Keep all unmentioned body geometry, exact release colour, wheels/equipment/livery, low noseLEFT front-left three-quarter perspective, driver-side view and whole composition unchanged. Native opaque1536×1024 landscape3:2, full silhouette, natural original approximately69% width; visually uniform #F3EAD8 ivory background and subtle contact shadow. No packaging, watermark or added display-name plates. Never mirror vehicle, crop, stretch or change viewpoint.",
+  "mechanism": "builtin imagegen; actual target+photos attached; viewed before edit"
+}

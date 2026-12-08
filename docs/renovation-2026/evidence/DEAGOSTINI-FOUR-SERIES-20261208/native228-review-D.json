@@ -1,0 +1,31 @@
+{
+  "n": 228,
+  "uuid": "2f746a88-4223-4bcc-84df-21a04a1c2731",
+  "status": "pass",
+  "reviewed_at_utc": "2026-12-08T21:45:36.466732+00:00",
+  "selected_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/native-fixes/gaz51-fuel-228-v1.png",
+  "selected_sha256": "209c7c98e4bbced4063a7d941243ef9db01bcd794a16771a0462bd83d507d047",
+  "prior_master_path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/intake/masters/2f746a88-4223-4bcc-84df-21a04a1c2731.png",
+  "prior_master_sha256": "2672408f4279c12cbbf2e0a993c94f18728e7ff62aee1913f052eb70e1bd9fef",
+  "actual_reference_files_reviewed": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/deagostini-four-series-20261208/qa/D-references/228-2f746a88-4223-4bcc-84df-21a04a1c2731-0.img",
+      "sha256": "b1eee07c449198e817b7f030d815c9b5a026158419c6b4e5da4a0da99af978b3",
+      "role": "primary_release_reference",
+      "url": "https://moyakollektsiya.ru/wp-content/uploads/2026/10/07e8fa13-2a0a-4058-8b31-34166f2004e9_result.jpg"
+    }
+  ],
+  "method": "Independent fullsize actual primary miniature photograph versus fullsize revised native PNG viewed in current tool turn.",
+  "positive_feature_matches": [
+    "Белая боковая ОГНЕОПАСНО восстановлена на светло-серой панели цистерны, как на действительной миниатюре.",
+    "Сохранены голубая кабина, светло-серая цистерна/боковые ящики и верхние поручни.",
+    "Сохранены серые колёса, чёрная рама/бампер, высокий люк и задняя лесенка."
+  ],
+  "limitations": [
+    "Подтверждены только видимые элементы; скрытые стороны и точный пигмент краски не аттестованы.",
+    "Исторический внешний dispatch PRO не подтверждался этой визуальной проверкой."
+  ],
+  "visual_background_status": "pass",
+  "framing_status": "pass",
+  "fullsize_review_completed": true
+}

@@ -1,0 +1,70 @@
+{
+  "checked_at": "2026-12-08T22:06:47.759427+00:00",
+  "locale": "en",
+  "before_total": 4046,
+  "after_total": 4046,
+  "target_count": 269,
+  "non_target_count": 3777,
+  "missing_ids": [],
+  "added_ids": [],
+  "non_target_primary_media_changes": [],
+  "target_primary_media_unchanged": [],
+  "metadata_changes": [
+    {
+      "item_id": "708a95a3-a615-4468-afd1-21e560daa136",
+      "targeted": true,
+      "changes": [
+        {
+          "field": "prototype_model",
+          "before": null,
+          "after": "VIS-294611",
+          "authorized": true
+        }
+      ]
+    },
+    {
+      "item_id": "b2696628-b166-499d-9997-191017668d49",
+      "targeted": true,
+      "changes": [
+        {
+          "field": "name",
+          "before": "GAZ-322133 Gazelle SemAR-3234 (2005-200)",
+          "after": "SemAR-3234 Gazelle, shared taxi (2005–2007)",
+          "authorized": true
+        },
+        {
+          "field": "prototype_model",
+          "before": null,
+          "after": "SemAR-3234",
+          "authorized": true
+        },
+        {
+          "field": "prototype_production_years",
+          "before": null,
+          "after": "2005–2007",
+          "authorized": true
+        }
+      ]
+    },
+    {
+      "item_id": "cc945188-fd25-4733-a783-bc71d74a36b5",
+      "targeted": true,
+      "changes": [
+        {
+          "field": "name",
+          "before": "Москвич 401 ОРУД",
+          "after": "Moskvich-400-420, ORUD traffic control",
+          "authorized": true
+        },
+        {
+          "field": "prototype_model",
+          "before": null,
+          "after": "Moskvich-400-420",
+          "authorized": true
+        }
+      ]
+    }
+  ],
+  "proof_boundary": "All non-target primary media bindings compared. Their image bodies were not downloaded in the baseline. Target derivatives are independently fetched and decoded.",
+  "status": "pass"
+}

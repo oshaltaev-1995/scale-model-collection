@@ -155,7 +155,7 @@ def anonymous_request(url: str, locale: str, image: bool = False) -> Request:
             "Accept": "image/webp,image/png,image/jpeg"
             if image
             else "application/json",
-            "X-App-Locale": locale if locale in {"ru", "en"} else "en",
+            "X-OMA-Locale": locale if locale in {"ru", "en"} else "en",
             "User-Agent": "OMA-Verstas-local-readonly-preview/1",
         },
     )
@@ -388,7 +388,7 @@ class PreviewHandler(BaseHTTPRequestHandler):
                 "http://localhost:28100",
             }:
                 raise PreviewError(403, "PREVIEW_ORIGIN_REJECTED")
-            locale = self.headers.get("X-App-Locale", "en")
+            locale = self.headers.get("X-OMA-Locale", "en").strip().lower()
             locale = locale if locale in {"ru", "en"} else "en"
             if self.path in {"/health", "/health/live", "/health/ready"}:
                 self._send(200, {"status": "ok", "read_only": True})

@@ -21,7 +21,7 @@
       }
     </app-catalogue-section-header>
   } @else {
-    <header class="catalogue-header ui-page-header">
+    <header class="catalogue-header">
       <div>
         <p class="ui-eyebrow" i18n="@@catalogueBrowseEyebrow">OMA VERSTAS reference library</p>
         <h1 i18n="@@catalogueBrowseTitle">Catalogue</h1>
@@ -32,19 +32,10 @@
             </p>
           } @else {
             <p class="catalogue-intro" i18n="@@catalogueBrowseIntro">
-              Explore the shared scale-model reference catalogue. Records describe models and their
-              provenance; this is not a shop or marketplace.
+              The catalogue brings together scale models of vehicles from different manufacturers
+              and collector series.
             </p>
           }
-          <app-info-disclosure
-            label="About Catalogue illustrations"
-            i18n-label="@@catalogueIllustrationDisclosureLabel"
-          >
-            <p i18n="@@catalogueIllustrationDisclosure">
-              The Catalogue uses generated illustrations of vehicle prototypes. They may differ from
-              a specific scale model.
-            </p>
-          </app-info-disclosure>
         </div>
       </div>
     </header>
@@ -54,7 +45,14 @@
         <div class="catalogue-results-heading">
           <div>
             <p class="ui-eyebrow" i18n="@@catalogueBrowseByMakerEyebrow">Browse the library</p>
-            <h2 id="catalogue-makers-title" i18n="@@catalogueBrowseByCatalogues">Catalogues</h2>
+            <h2
+              id="catalogue-makers-title"
+              #catalogueManufacturersHeading
+              tabindex="-1"
+              i18n="@@catalogueManufacturers"
+            >
+              Manufacturers
+            </h2>
           </div>
         </div>
         @if (!workspace.demo && auth.user()?.is_owner_admin) {
@@ -116,6 +114,18 @@
     (toggle)="searchOpen.set(modelBrowser.open)"
   >
     <summary i18n="@@catalogueSearchAndFilters">Search and filters</summary>
+    <div class="catalogue-illustration-note">
+      <span i18n="@@catalogueIllustrationDisclosureLabel">About Catalogue illustrations</span>
+      <app-info-disclosure
+        label="About Catalogue illustrations"
+        i18n-label="@@catalogueIllustrationDisclosureLabel"
+      >
+        <p i18n="@@catalogueIllustrationDisclosure">
+          The Catalogue uses generated illustrations of vehicle prototypes. They may differ from a
+          specific scale model.
+        </p>
+      </app-info-disclosure>
+    </div>
     <form class="catalogue-filters ui-surface" (ngSubmit)="applyFilters()">
       <div class="search-field">
         <label for="catalogue-query" i18n="@@catalogueSearchLabel">Search Catalogue</label>

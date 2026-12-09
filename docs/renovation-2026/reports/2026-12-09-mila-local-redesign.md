@@ -42,15 +42,47 @@ branding assets, without CSS inversion. The exact local hero source is copied un
 - The frontend runs a static localized build without an Angular watcher. PID/log files are
   under ignored `work/mila-redesign-20261209/`; the bridge documentation records restart steps.
 
-Chrome was opened on the stand and marked to remain available. The first visual review found
-an incorrect localized hero path and an unsuitable CSS-inverted logo; both were corrected.
-**Final browser verification at 1440/744/402 remains pending:** the Mac locked during work and
-manual control was requested. Unlock the Mac and return browser control, then reload the tab
-and complete this visual check. Do not treat build/tests as pixel-level Figma acceptance.
+Chrome review is complete after the Owner returned control. The stand remains open on the
+Russian homepage, with temporary viewport overrides reset. The original Figma file was read
+through the authorized Chrome session; no Figma design edits were made.
+
+## Responsive browser acceptance
+
+Actual Chrome CSS viewports: **1440×1000**, **744×1024**, **402×874**. Homepage, Catalogue,
+manufacturer and series were opened at each width (12 page/viewport checks). All had document
+width equal to viewport width and no broken visible images. Cards use four/two/one columns;
+the last three compact manufacturer cards are centered at desktop width.
+
+Browser review corrected the following concrete defects:
+
+- Catalogue titles/descriptions inherited an old two-column layout and were off-center.
+- Compact manufacturer cards had the series-card dark background instead of the design's
+  `#D3D6DA`; hierarchy labels and footer links were also aligned with the supplied design.
+- The preview adapter sent `X-App-Locale`; production and Angular require `X-OMA-Locale`.
+  Both directions now preserve the selected RU/EN language. Existing shared logos remain the
+  fallback until separate English assets are uploaded through the localized-logo foundation.
+- Local list pagination kept the viewer at the bottom of the next page. It now focuses and
+  scrolls to the corresponding results heading after the new rows render, without overriding
+  Back/Forward restoration.
+- The app's route-focus timer overrode the page's search-field autofocus. Search also ran before
+  the manufacturer overview finished loading. The app respects explicit in-page focus, the
+  search waits for the layout above it, and the scroll coordinator respects the imperative
+  search intent while retaining history restoration priority.
+
+Functional checks passed: mobile menu/closing/Escape/focus return; Catalogue → manufacturer →
+series; 15/15/1 manufacturer pages; 12-card series pages and the nine-card final page; Back
+restoration; both homepage carousels at all widths; English/Russian switching on the same
+page; real search for «Москвич» (137 results at verification). The repaired mobile search field
+was focused and visibly within y=413.8–460.6 of the 874-pixel viewport after data finished loading.
+
+Native JPEG screenshots and DOM measurements are in
+`docs/renovation-2026/evidence/MILA-RESPONSIVE-20261209/`; the ignored work folder retains all
+12 screenshots. `layout-checks.json` records page widths and rendered card geometry;
+`catalogue-centered-rows-1440.json` records the compact layout’s four/four/four/three rows.
 
 ## Verification
 
-- Frontend: 113 test files, **925 tests passed**; lint, formatting, i18n completeness and both
+- Frontend: 113 test files, **932 tests passed**; lint, formatting, i18n completeness and both
   production locale builds passed. Existing non-blocking stylesheet budget warnings remain;
   the homepage stylesheet is also 330 bytes above the advisory 4 kB threshold, below 8 kB error.
 - Discovery plus existing Catalogue integration: **16 passed** in separate `smc_discovery_test`.
@@ -60,7 +92,7 @@ and complete this visual check. Do not treat build/tests as pixel-level Figma ac
   merge and publication safety regression: **24 passed**. Domain/normalization: **29 passed**;
   schema/legacy/execution selection: **39 passed**. These overlap and are not additive totals.
 - Backend full mypy passed. Scoped Ruff/check/format and `git diff --check` passed.
-- Development bridge: **7 security tests passed**, including write/path/credential boundaries.
+- Development bridge: **9 security tests passed**, including write/path/credential boundaries.
 
 ## Separate Docker check
 

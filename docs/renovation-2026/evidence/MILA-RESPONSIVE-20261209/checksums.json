@@ -1,0 +1,38 @@
+{
+  "carousels.json": {
+    "sha256": "23fba1c9a0ca9ac6f1dd621f28b1131bc086aa321f4971fee8c46940d8014164",
+    "bytes": 214
+  },
+  "catalogue-centered-rows-1440.json": {
+    "sha256": "97f35c868770bf3040570737f2af83f19e7a108b621370e45a4ead3a5c9269d1",
+    "bytes": 1222
+  },
+  "layout-checks.json": {
+    "sha256": "1ce740fa2b4ef1f5ce8796888cefa265fdd935b99f4b45ede87f31c1007f4bf2",
+    "bytes": 9203
+  },
+  "pagination-focus-402.json": {
+    "sha256": "85812c1da85b7a672e72bad9c2654c3b7d4c8b46b6bf8ac5c32692266cfae532",
+    "bytes": 197
+  },
+  "responsive-carousels.json": {
+    "sha256": "ef9990c174502fe0284584d530be22d27a18c8c75be31ed137ce30ac4feb45aa",
+    "bytes": 200
+  },
+  "search-focus-402.json": {
+    "sha256": "d9e126d78462aec608a07730249c11338158ac6b5d48ecb1f6db6d91edce21b6",
+    "bytes": 217
+  },
+  "series-1440.jpg": {
+    "sha256": "32ce274e724b21edc937193b9b206ae539eb6ca9c5d52bede15b6f9f48ce5f03",
+    "bytes": 87189
+  },
+  "series-402.jpg": {
+    "sha256": "0b48cbe28147e7eef8687a74f228fb86400e38ca83f9dfd09977d403ed5745e8",
+    "bytes": 28877
+  },
+  "series-744.jpg": {
+    "sha256": "ae5b21e9d93077e30d7a33b27a15e16b49b7992b2bf535680d9f7fc02e432c56",
+    "bytes": 53162
+  }
+}

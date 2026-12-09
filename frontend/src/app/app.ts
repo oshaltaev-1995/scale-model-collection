@@ -152,9 +152,12 @@ export class App implements OnInit, OnDestroy {
         if (routePath === this.lastRoutePath) return;
         this.lastRoutePath = routePath;
         if (this.routeNavigationRestoresHistory) return;
-        setTimeout(() =>
-          document.querySelector<HTMLElement>('#main-content')?.focus({ preventScroll: true }),
-        );
+        setTimeout(() => {
+          const main = document.querySelector<HTMLElement>('#main-content');
+          const active = document.activeElement;
+          if (!main || (active !== main && main.contains(active))) return;
+          main.focus({ preventScroll: true });
+        });
       });
   }
 

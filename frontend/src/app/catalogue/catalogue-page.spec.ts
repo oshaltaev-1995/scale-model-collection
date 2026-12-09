@@ -5,6 +5,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
   ActivatedRoute,
   convertToParamMap,
+  Navigation,
   NavigationEnd,
   provideRouter,
   Router,
@@ -14,12 +15,14 @@ import { BehaviorSubject, filter, firstValueFrom, of, Subject, throwError } from
 import { vi } from 'vitest';
 
 import {
+  CatalogueBrandPage,
+  CatalogueOverview,
   CatalogueItemPage,
   CatalogueItemQuery,
   CataloguePrimaryImage,
   CatalogueService,
 } from '../core/catalogue.service';
-import { AuthService } from '../core/auth.service';
+import { AuthService, AuthUser } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
 import { CataloguePage } from './catalogue-page';
 import { routes } from '../app.routes';
@@ -135,10 +138,18 @@ describe('CataloguePage', () => {
                     created_at: '',
                     updated_at: '',
                   },
+                  ...Array.from({ length: 13 }, (_, index) => ({
+                    id: `additional-maker-${index}`,
+                    name: `Additional maker ${index}`,
+                    item_count: 1,
+                    series_count: 0,
+                    created_at: '',
+                    updated_at: '',
+                  })),
                 ],
                 page: 1,
                 page_size: 100,
-                total: 1,
+                total: 16,
               }),
             listItems,
             listBrands: () =>
@@ -192,6 +203,67 @@ describe('CataloguePage', () => {
     expect(document.activeElement).toBe(fixture.nativeElement.querySelector('#catalogue-query'));
   });
 
+  it('waits for overview and reference data before focusing and revealing header search', async () => {
+    fixture.destroy();
+    const api = TestBed.inject(CatalogueService);
+    const overview = new Subject<CatalogueOverview>();
+    const brands = new Subject<CatalogueBrandPage>();
+    api.getOverview = () => overview.asObservable();
+    api.listBrands = () => brands.asObservable();
+    queryParams.next(convertToParamMap({ focusSearch: 'true' }));
+    fixture = TestBed.createComponent(CataloguePage);
+    fixture.detectChanges();
+    const input = fixture.nativeElement.querySelector('#catalogue-query') as HTMLInputElement;
+    const focus = vi.spyOn(input, 'focus');
+    const scroll = vi.fn(() => {
+      expect(fixture.nativeElement.querySelectorAll('.catalogue-overview-grid > li')).toHaveLength(
+        15,
+      );
+    });
+    Object.defineProperty(input, 'scrollIntoView', { configurable: true, value: scroll });
+    expect(scroll).not.toHaveBeenCalled();
+    overview.next({
+      manufacturer_count: 16,
+      series_count: 0,
+      item_count: 20,
+      presentation_groups: [],
+    });
+    overview.complete();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(scroll).not.toHaveBeenCalled();
+    brands.next({ items: [], page: 1, page_size: 100, total: 0 });
+    brands.complete();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(focus).toHaveBeenCalledExactlyOnceWith({ preventScroll: true });
+    expect(scroll).toHaveBeenCalledExactlyOnceWith({ block: 'center', behavior: 'auto' });
+    expect(document.activeElement).toBe(input);
+  });
+
+  it('does not replace history restoration when authentication readiness arrives after navigation ends', async () => {
+    fixture.destroy();
+    const authReady = new Subject<AuthUser | null>();
+    TestBed.inject(AuthService).ensureInitialized = () => authReady.asObservable();
+    const currentNavigation = vi.spyOn(TestBed.inject(Router), 'currentNavigation');
+    currentNavigation.mockReturnValue({ trigger: 'popstate' } as Navigation);
+    queryParams.next(convertToParamMap({ focusSearch: 'true' }));
+    fixture = TestBed.createComponent(CataloguePage);
+    fixture.detectChanges();
+    currentNavigation.mockReturnValue(null);
+    const input = fixture.nativeElement.querySelector('#catalogue-query') as HTMLInputElement;
+    const focus = vi.spyOn(input, 'focus');
+    const scroll = vi.fn();
+    Object.defineProperty(input, 'scrollIntoView', { configurable: true, value: scroll });
+    authReady.next(null);
+    authReady.complete();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(focus).not.toHaveBeenCalled();
+    expect(scroll).not.toHaveBeenCalled();
+    currentNavigation.mockRestore();
+  });
+
   it('keeps ordinary model cards focused on favourites with collection actions on their detail page', () => {
     expect(
       fixture.nativeElement.querySelector('app-catalogue-collect-actions button.primary'),
@@ -200,6 +272,54 @@ describe('CataloguePage', () => {
     expect(
       fixture.nativeElement.querySelector('a[href="/catalogue/items/catalogue-a"]'),
     ).not.toBeNull();
+  });
+
+  it('uses the public manufacturer heading and plain catalogue introduction while keeping illustration information accessible', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('#catalogue-makers-title')?.textContent?.trim()).toBe(
+      'Manufacturers',
+    );
+    expect(root.querySelector('.catalogue-header')?.textContent).toContain(
+      'The catalogue brings together scale models of vehicles',
+    );
+    expect(root.querySelector('.catalogue-header')?.textContent).not.toContain('not a shop');
+    expect(root.querySelector('.catalogue-header app-info-disclosure')).toBeNull();
+    const disclosure = root.querySelector<HTMLButtonElement>(
+      '.catalogue-model-browser app-info-disclosure button',
+    )!;
+    expect(disclosure.getAttribute('aria-label')).toBe('About Catalogue illustrations');
+    disclosure.click();
+    fixture.detectChanges();
+    expect(root.querySelector('.catalogue-model-browser .info-popover')?.textContent).toContain(
+      'generated illustrations',
+    );
+  });
+
+  it('focuses and scrolls the manufacturer heading only after a locally selected catalogue page renders', async () => {
+    vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const root = fixture.nativeElement as HTMLElement;
+    const heading = root.querySelector<HTMLHeadingElement>('#catalogue-makers-title')!;
+    const scroll = vi.fn(() => {
+      expect(root.querySelector('.catalogue-overview-grid strong')?.textContent).toBe(
+        'Additional maker 9',
+      );
+    });
+    Object.defineProperty(heading, 'scrollIntoView', { configurable: true, value: scroll });
+    const focus = vi.spyOn(heading, 'focus');
+    root.querySelector<HTMLButtonElement>('.catalogue-overview button[aria-label="Next"]')!.click();
+    fixture.detectChanges();
+    expect(scroll).not.toHaveBeenCalled();
+    queryParams.next(convertToParamMap({ q: 'Москвич', page: '2', cataloguePage: '2' }));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(heading);
+    expect(focus).toHaveBeenCalledExactlyOnceWith({ preventScroll: true });
+    expect(scroll).toHaveBeenCalledExactlyOnceWith({ block: 'start', behavior: 'auto' });
+    queryParams.next(convertToParamMap({ q: 'Москвич', page: '2' }));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(focus).toHaveBeenCalledTimes(1);
+    expect(scroll).toHaveBeenCalledTimes(1);
   });
 
   it('renders reference records and uses URL-backed server pagination', () => {

@@ -12,12 +12,17 @@
 }
 .catalogue-header {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-height: 320px;
+  justify-content: center;
   place-items: center;
   padding: 48px 62px;
   background: #243447;
   color: #f5efe8;
   text-align: center;
+}
+.catalogue-header > div {
+  width: min(100%, 1100px);
 }
 .catalogue-header .ui-eyebrow {
   display: none;
@@ -33,6 +38,7 @@
 .catalogue-intro-row {
   display: flex;
   max-width: 740px;
+  margin-inline: auto;
   align-items: center;
   gap: 12px;
 }
@@ -82,6 +88,12 @@
 }
 .catalogue-overview-grid li {
   min-width: 0;
+  flex: 0 0 calc((100% - 48px) / 4);
+}
+.catalogue-overview-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 .catalogue-overview-grid a {
   display: grid;
@@ -92,9 +104,9 @@
   gap: 14px;
   border-radius: 20px;
   padding: 16px;
-  background: #243447;
+  background: #d3d6da;
   box-shadow: 0 3px 4px rgb(0 0 0 / 15%);
-  color: #f5efe8;
+  color: #243447;
   text-decoration: none;
 }
 .catalogue-overview-grid a:hover strong {
@@ -125,7 +137,7 @@
   overflow-wrap: anywhere;
 }
 .catalogue-overview-copy small {
-  color: #d3d6da;
+  color: #243447;
   font-size: 14px;
 }
 .catalogue-all-link {
@@ -143,6 +155,13 @@
   min-height: 44px;
   padding: 10px 0;
   font-size: 18px;
+}
+.catalogue-illustration-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block: 12px 20px;
+  font-size: 14px;
 }
 .catalogue-filters {
   display: grid;
@@ -265,9 +284,11 @@ summary:focus-visible {
   .catalogue-breadcrumb {
     padding-inline: 56px;
   }
-  .catalogue-overview-grid,
   .catalogue-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .catalogue-overview-grid li {
+    flex-basis: calc((100% - 16px) / 2);
   }
   .catalogue-results-heading h2 {
     font-size: 36px;
@@ -299,9 +320,11 @@ summary:focus-visible {
   .catalogue-breadcrumb {
     padding-inline: 26px;
   }
-  .catalogue-overview-grid,
   .catalogue-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .catalogue-overview-grid li {
+    flex-basis: 100%;
   }
   .catalogue-results-heading h2 {
     font-size: 32px;
@@ -312,4 +335,8 @@ summary:focus-visible {
   .filter-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+#catalogue-makers-title {
+  scroll-margin-block-start: 24px;
 }

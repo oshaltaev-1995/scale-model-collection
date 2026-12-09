@@ -1,7 +1,7 @@
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
-import { BehaviorSubject, of } from 'rxjs';
+import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
+import { BehaviorSubject, of, Subject } from 'rxjs';
 import { vi } from 'vitest';
 
 import { CatalogueService } from '../core/catalogue.service';
@@ -169,5 +169,64 @@ describe('CatalogueManufacturerPage', () => {
     expect(cards).toHaveLength(8);
     expect(cards[0].getAttribute('href')).toBe('/catalogue/series/page-series-12');
     expect(cards[7].getAttribute('href')).toBe('/catalogue/series/page-series-19');
+  });
+  it('waits for the new series cards to render before moving focus, and leaves history navigation alone', async () => {
+    const detail = {
+      manufacturer,
+      item_count: 20,
+      series: Array.from({ length: 20 }, (_, index) => ({
+        ...series,
+        id: `page-series-${index}`,
+        name: `Series ${index}`,
+      })),
+    };
+    TestBed.inject(CatalogueService).getManufacturer = vi.fn(() => of(detail));
+    query.next(convertToParamMap({ seriesPage: '1' }));
+    fixture.detectChanges();
+    const pending = new Subject<{
+      items: never[];
+      page: number;
+      page_size: number;
+      total: number;
+    }>();
+    listItems.mockReturnValueOnce(pending.asObservable());
+    vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const originalScroll = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView');
+    const scroll = vi.fn();
+    Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', {
+      configurable: true,
+      value: scroll,
+    });
+    const focus = vi.spyOn(HTMLElement.prototype, 'focus');
+    try {
+      const root = fixture.nativeElement as HTMLElement;
+      root.querySelector<HTMLButtonElement>('.maker-series button[aria-label="Next"]')!.click();
+      fixture.detectChanges();
+      expect(scroll).not.toHaveBeenCalled();
+      query.next(convertToParamMap({ seriesPage: '2' }));
+      fixture.detectChanges();
+      expect(root.querySelector('#maker-series-title')).toBeNull();
+      expect(scroll).not.toHaveBeenCalled();
+      pending.next({ items: [], page: 1, page_size: 12, total: 20 });
+      pending.complete();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(root.querySelector('.taxonomy-cards a')?.getAttribute('href')).toBe(
+        '/catalogue/series/page-series-12',
+      );
+      expect(document.activeElement).toBe(root.querySelector('#maker-series-title'));
+      expect(focus).toHaveBeenCalledExactlyOnceWith({ preventScroll: true });
+      expect(scroll).toHaveBeenCalledExactlyOnceWith({ block: 'start', behavior: 'auto' });
+      query.next(convertToParamMap({ seriesPage: '1' }));
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(focus).toHaveBeenCalledTimes(1);
+      expect(scroll).toHaveBeenCalledTimes(1);
+    } finally {
+      focus.mockRestore();
+      if (originalScroll)
+        Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', originalScroll);
+      else Reflect.deleteProperty(HTMLElement.prototype, 'scrollIntoView');
+    }
   });
 });

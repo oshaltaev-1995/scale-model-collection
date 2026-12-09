@@ -7556,8 +7556,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueBrowseIntro" datatype="html">
-        <source> Explore the shared scale-model reference catalogue. Records describe models and their provenance; this is not a shop or marketplace. </source>
-        <target state="final"> Изучайте общий справочный каталог масштабных моделей. Записи описывают модели и происхождение данных; это не магазин и не торговая площадка. </target>
+        <source>The catalogue brings together scale models of vehicles from different manufacturers and collector series.</source>
+        <target state="final">Каталог объединяет масштабные модели автомобилей разных производителей и коллекционных серий.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
           <context context-type="linenumber">8,11</context>

@@ -103,7 +103,7 @@ class PreviewSecurityTests(unittest.TestCase):
             {
                 "Cookie": "private-account=never-forward",
                 "Authorization": "Bearer never-forward",
-                "X-App-Locale": "ru",
+                "X-OMA-Locale": "ru",
                 "X-Forwarded-Host": "evil.example",
             },
         )
@@ -120,6 +120,38 @@ class PreviewSecurityTests(unittest.TestCase):
         self.assertNotIn("cookie", names)
         self.assertNotIn("authorization", names)
         self.assertEqual(request.get_method(), "GET")
+
+    def test_both_locales_use_the_frontend_and_public_api_header(self):
+        for locale in ("ru", "en"):
+            with self.subTest(locale=locale):
+                status, _, _ = self.request(
+                    "GET", API_PREFIX + "items/" + ITEM, {"X-OMA-Locale": locale}
+                )
+                self.assertEqual(status, 200)
+                self.assertEqual(self.source.calls[-1][1], locale)
+                request = anonymous_request(
+                    "https://omaverstas.com" + API_PREFIX + "items", locale
+                )
+                headers = {
+                    name.lower(): value for name, value in request.header_items()
+                }
+                self.assertEqual(headers["x-oma-locale"], locale)
+                self.assertNotIn("x-app-locale", headers)
+
+    def test_locale_validation_matches_public_api_fallback(self):
+        for supplied, expected in ((" RU ", "ru"), ("de", "en")):
+            with self.subTest(supplied=supplied):
+                self.assertEqual(
+                    self.request(
+                        "GET", API_PREFIX + "items", {"X-OMA-Locale": supplied}
+                    )[0],
+                    200,
+                )
+                self.assertEqual(self.source.calls[-1][1], expected)
+        self.request(
+            "GET", API_PREFIX + "items", {"X-App-Locale": "ru", "Accept-Language": "ru"}
+        )
+        self.assertEqual(self.source.calls[-1][1], "en")
 
     def test_upstream_media_allowlist_and_redirect_boundary(self):
         self.assertEqual(

@@ -1,28 +1,28 @@
-<header class="taxonomy-header ui-page-header" [class.compact]="compact()">
+<header class="taxonomy-header" [class.compact]="compact()">
   @if (logo()?.logo_url; as url) {
     <span class="taxonomy-logo" aria-hidden="true">
       <img [src]="url" alt="" decoding="async" />
     </span>
   }
   <div class="taxonomy-header-copy">
-    <ng-content select="[eyebrow]" />
+    <div class="taxonomy-eyebrow"><ng-content select="[eyebrow]" /></div>
     <div class="taxonomy-title">
       <h1>{{ title() }}</h1>
-      @if (details() || logo()?.logo_source_url) {
-        <app-info-disclosure class="taxonomy-info" [label]="detailsLabel()">
-          @if (details(); as text) {
-            <p>{{ text }}</p>
-          }
-          @if (logo()?.logo_source_url; as source) {
-            <p class="logo-credit">
-              <a [href]="source" target="_blank" rel="noopener noreferrer">
-                {{ logo()?.logo_attribution || logoSourceLabel }}
-              </a>
-            </p>
-          }
-        </app-info-disclosure>
-      }
     </div>
+    @if (details() || logo()?.logo_source_url) {
+      <app-info-disclosure class="taxonomy-info" [label]="detailsLabel()">
+        @if (details(); as text) {
+          <p>{{ text }}</p>
+        }
+        @if (logo()?.logo_source_url; as source) {
+          <p class="logo-credit">
+            <a [href]="source" target="_blank" rel="noopener noreferrer">
+              {{ logo()?.logo_attribution || logoSourceLabel }}
+            </a>
+          </p>
+        }
+      </app-info-disclosure>
+    }
     <ng-content />
   </div>
 </header>

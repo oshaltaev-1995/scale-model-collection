@@ -1,0 +1,455 @@
+[
+  {
+    "page": "home",
+    "brokenVisibleImages": [],
+    "grids": [],
+    "height": 1000,
+    "path": "/ru/",
+    "scrollWidth": 1440,
+    "title": "OMA VERSTAS",
+    "width": 1440
+  },
+  {
+    "page": "catalogue",
+    "brokenVisibleImages": [],
+    "grids": [
+      {
+        "children": 15,
+        "class": "catalogue-overview-grid",
+        "display": "flex",
+        "firstRow": [
+          {
+            "width": 317,
+            "x": 62,
+            "y": 578.59375
+          },
+          {
+            "width": 317,
+            "x": 395,
+            "y": 578.59375
+          },
+          {
+            "width": 317,
+            "x": 728,
+            "y": 578.59375
+          },
+          {
+            "width": 317,
+            "x": 1061,
+            "y": 578.59375
+          }
+        ]
+      }
+    ],
+    "height": 1000,
+    "path": "/ru/catalogue",
+    "scrollWidth": 1440,
+    "title": "Каталог",
+    "width": 1440
+  },
+  {
+    "page": "manufacturer",
+    "brokenVisibleImages": [],
+    "grids": [
+      {
+        "children": 10,
+        "class": "taxonomy-cards",
+        "display": "grid",
+        "firstRow": [
+          {
+            "width": 317,
+            "x": 62,
+            "y": 600.2890625
+          },
+          {
+            "width": 317,
+            "x": 395,
+            "y": 600.2890625
+          },
+          {
+            "width": 317,
+            "x": 728,
+            "y": 600.2890625
+          },
+          {
+            "width": 317,
+            "x": 1061,
+            "y": 600.2890625
+          }
+        ]
+      },
+      {
+        "children": 12,
+        "class": "item-grid",
+        "display": "grid",
+        "firstRow": [
+          {
+            "width": 317,
+            "x": 62,
+            "y": 2013.7578125
+          },
+          {
+            "width": 317,
+            "x": 395,
+            "y": 2013.7578125
+          },
+          {
+            "width": 317,
+            "x": 728,
+            "y": 2013.7578125
+          },
+          {
+            "width": 317,
+            "x": 1061,
+            "y": 2013.7578125
+          }
+        ]
+      }
+    ],
+    "height": 1000,
+    "path": "/ru/catalogue/manufacturers/b9f200e2-d4dd-4b82-801b-09b131384cfc",
+    "scrollWidth": 1440,
+    "title": "DeAgostini",
+    "width": 1440
+  },
+  {
+    "page": "series",
+    "brokenVisibleImages": [],
+    "grids": [
+      {
+        "children": 12,
+        "class": "item-grid",
+        "display": "grid",
+        "firstRow": [
+          {
+            "width": 317,
+            "x": 62,
+            "y": 676.1875
+          },
+          {
+            "width": 317,
+            "x": 395,
+            "y": 676.1875
+          },
+          {
+            "width": 317,
+            "x": 728,
+            "y": 676.1875
+          },
+          {
+            "width": 317,
+            "x": 1061,
+            "y": 676.1875
+          }
+        ]
+      }
+    ],
+    "height": 1000,
+    "path": "/ru/catalogue/series/9247bf3c-4983-4377-9e6b-b305c685d627",
+    "scrollWidth": 1440,
+    "title": "Автолегенды СССР",
+    "width": 1440
+  },
+  {
+    "page": "home",
+    "brokenVisibleImages": [],
+    "grids": [],
+    "height": 1024,
+    "path": "/ru/",
+    "scrollWidth": 744,
+    "title": "OMA VERSTAS",
+    "width": 744
+  },
+  {
+    "page": "catalogue",
+    "brokenVisibleImages": [],
+    "grids": [
+      {
+        "children": 15,
+        "class": "catalogue-overview-grid",
+        "display": "flex",
+        "firstRow": [
+          {
+            "width": 308,
+            "x": 56,
+            "y": 508.1953125
+          },
+          {
+            "width": 308,
+            "x": 380,
+            "y": 508.1953125
+          },
+          {
+            "width": 308,
+            "x": 56,
+            "y": 636.1953125
+          },
+          {
+            "width": 308,
+            "x": 380,
+            "y": 636.1953125
+          }
+        ]
+      }
+    ],
+    "height": 1024,
+    "path": "/ru/catalogue",
+    "scrollWidth": 744,
+    "title": "Каталог",
+    "width": 744
+  },
+  {
+    "page": "manufacturer",
+    "brokenVisibleImages": [],
+    "grids": [
+      {
+        "children": 10,
+        "class": "taxonomy-cards",
+        "display": "grid",
+        "firstRow": [
+          {
+            "width": 308,
+            "x": 56,
+            "y": 569.890625
+          },
+          {
+            "width": 308,
+            "x": 380,
+            "y": 569.890625
+          },
+          {
+            "width": 308,
+            "x": 56,
+            "y": 896.9609375
+          },
+          {
+            "width": 308,
+            "x": 380,
+            "y": 896.9609375
+          }
+        ]
+      },
+      {
+        "children": 12,
+        "class": "item-grid",
+        "display": "grid",
+        "firstRow": [
+          {
+            "width": 308,
+            "x": 56,
+            "y": 2668.828125
+          },
+          {
+            "width": 308,
+            "x": 380,
+            "y": 2668.828125
+          },
+          {
+            "width": 308,
+            "x": 56,
+            "y": 3017.640625
+          },
+          {
+            "width": 308,
+            "x": 380,
+            "y": 3017.640625
+          }
+        ]
+      }
+    ],
+    "height": 1024,
+    "path": "/ru/catalogue/manufacturers/b9f200e2-d4dd-4b82-801b-09b131384cfc",
+    "scrollWidth": 744,
+    "title": "DeAgostini",
+    "width": 744
+  },
+  {
+    "page": "series",
+    "brokenVisibleImages": [],
+    "grids": [
+      {
+        "children": 12,
+        "class": "item-grid",
+        "display": "grid",
+        "firstRow": [
+          {
+            "width": 308,
+            "x": 56,
+            "y": 645.7890625
+          },
+          {
+            "width": 308,
+            "x": 380,
+            "y": 645.7890625
+          },
+          {
+            "width": 308,
+            "x": 56,
+            "y": 1003.90625
+          },
+          {
+            "width": 308,
+            "x": 380,
+            "y": 1003.90625
+          }
+        ]
+      }
+    ],
+    "height": 1024,
+    "path": "/ru/catalogue/series/9247bf3c-4983-4377-9e6b-b305c685d627",
+    "scrollWidth": 744,
+    "title": "Автолегенды СССР",
+    "width": 744
+  },
+  {
+    "page": "home",
+    "brokenVisibleImages": [],
+    "grids": [],
+    "height": 874,
+    "path": "/ru/",
+    "scrollWidth": 402,
+    "title": "OMA VERSTAS",
+    "width": 402
+  },
+  {
+    "page": "catalogue",
+    "brokenVisibleImages": [],
+    "grids": [
+      {
+        "children": 15,
+        "class": "catalogue-overview-grid",
+        "display": "flex",
+        "firstRow": [
+          {
+            "width": 350,
+            "x": 26,
+            "y": 460.3984375
+          },
+          {
+            "width": 350,
+            "x": 26,
+            "y": 588.3984375
+          },
+          {
+            "width": 350,
+            "x": 26,
+            "y": 716.3984375
+          },
+          {
+            "width": 350,
+            "x": 26,
+            "y": 844.3984375
+          }
+        ]
+      }
+    ],
+    "height": 874,
+    "path": "/ru/catalogue",
+    "scrollWidth": 402,
+    "title": "Каталог",
+    "width": 402
+  },
+  {
+    "page": "manufacturer",
+    "brokenVisibleImages": [],
+    "grids": [
+      {
+        "children": 10,
+        "class": "taxonomy-cards",
+        "display": "grid",
+        "firstRow": [
+          {
+            "width": 350,
+            "x": 26,
+            "y": 510.09375
+          },
+          {
+            "width": 350,
+            "x": 26,
+            "y": 830.5859375
+          },
+          {
+            "width": 350,
+            "x": 26,
+            "y": 1181.078125
+          },
+          {
+            "width": 350,
+            "x": 26,
+            "y": 1531.5703125
+          }
+        ]
+      },
+      {
+        "children": 12,
+        "class": "item-grid",
+        "display": "grid",
+        "firstRow": [
+          {
+            "width": 350,
+            "x": 26,
+            "y": 4437.5
+          },
+          {
+            "width": 350,
+            "x": 26,
+            "y": 4798.828125
+          },
+          {
+            "width": 350,
+            "x": 26,
+            "y": 5160.15625
+          },
+          {
+            "width": 350,
+            "x": 26,
+            "y": 5521.484375
+          }
+        ]
+      }
+    ],
+    "height": 874,
+    "path": "/ru/catalogue/manufacturers/b9f200e2-d4dd-4b82-801b-09b131384cfc",
+    "scrollWidth": 402,
+    "title": "DeAgostini",
+    "width": 402
+  },
+  {
+    "page": "series",
+    "brokenVisibleImages": [],
+    "grids": [
+      {
+        "children": 12,
+        "class": "item-grid",
+        "display": "grid",
+        "firstRow": [
+          {
+            "width": 350,
+            "x": 26,
+            "y": 585.9921875
+          },
+          {
+            "width": 350,
+            "x": 26,
+            "y": 947.3203125
+          },
+          {
+            "width": 350,
+            "x": 26,
+            "y": 1308.6484375
+          },
+          {
+            "width": 350,
+            "x": 26,
+            "y": 1669.9765625
+          }
+        ]
+      }
+    ],
+    "height": 874,
+    "path": "/ru/catalogue/series/9247bf3c-4983-4377-9e6b-b305c685d627",
+    "scrollWidth": 402,
+    "title": "Автолегенды СССР",
+    "width": 402
+  }
+]

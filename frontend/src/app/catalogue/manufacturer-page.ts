@@ -1,4 +1,14 @@
-import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import {
+  afterRenderEffect,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  OnDestroy,
+  OnInit,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import {
@@ -50,6 +60,8 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   private request?: Subscription;
   private authRequest?: Subscription;
   private readonly reload = new BehaviorSubject(0);
+  private readonly seriesHeading = viewChild<ElementRef<HTMLHeadingElement>>('makerSeriesHeading');
+  private readonly paginationFocus = signal<{ page: number; manufacturerId: string } | null>(null);
   protected readonly manufacturer = signal<CatalogueManufacturerDetail | null>(null);
   protected readonly items = signal<CatalogueItemReference[]>([]);
   protected readonly itemsQuery = signal<CatalogueItemQuery>({});
@@ -70,6 +82,24 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   protected search = '';
   protected sort: 'catalogue' | 'title' | 'article' = 'catalogue';
 
+  constructor() {
+    afterRenderEffect(() => {
+      const request = this.paginationFocus();
+      if (
+        !request ||
+        this.loading() ||
+        this.seriesPage() !== request.page ||
+        this.manufacturer()?.manufacturer.id !== request.manufacturerId
+      )
+        return;
+      const heading = this.seriesHeading()?.nativeElement;
+      if (!heading) return;
+      this.paginationFocus.set(null);
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView?.({ block: 'start', behavior: 'auto' });
+    });
+  }
+
   ngOnInit(): void {
     if (this.workspace.demo) {
       this.initializePage();
@@ -87,6 +117,7 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
         }),
         switchMap(([params, query]) => {
           this.seriesPage.set(this.validPage(query.get('seriesPage')));
+          if (this.paginationFocus()?.page !== this.seriesPage()) this.paginationFocus.set(null);
           const requestedPage = this.validPage(query.get('page'));
           this.search = query.get('q') ?? '';
           const requestedSort = query.get('sort');
@@ -165,11 +196,22 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
 
   protected goToSeriesPage(page: number): void {
     if (page < 1 || page > this.seriesPageCount() || page === this.seriesPage()) return;
-    void this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: { seriesPage: page === 1 ? null : page },
-      queryParamsHandling: 'merge',
-    });
+    const request = { page, manufacturerId: this.manufacturer()?.manufacturer.id ?? '' };
+    this.paginationFocus.set(request);
+    void this.router
+      .navigate([], {
+        relativeTo: this.route,
+        queryParams: { seriesPage: page === 1 ? null : page },
+        queryParamsHandling: 'merge',
+      })
+      .then(
+        (navigated) => {
+          if (!navigated && this.paginationFocus() === request) this.paginationFocus.set(null);
+        },
+        () => {
+          if (this.paginationFocus() === request) this.paginationFocus.set(null);
+        },
+      );
   }
 
   private validPage(value: string | null): number {

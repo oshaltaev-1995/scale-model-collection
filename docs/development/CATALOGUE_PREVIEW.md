@@ -19,6 +19,9 @@ the frontend with `SMC_LOCALIZED_WATCH=false` and the same host/port/proxy varia
 the ready RU/EN build available without an Angular watcher. Refresh the browser after rebuilding.
 
 Every catalogue API request fetches current public data anonymously from `https://omaverstas.com`.
+Language follows the frontend and public API contract: the normalized `X-OMA-Locale` header is
+limited to `ru` or `en`, with English as the anonymous fallback. `Accept-Language` does not replace
+this explicit bundle locale.
 Only the explicit public catalogue lists, overview, and UUID detail routes are permitted. All write
 methods and private/account routes are blocked; `/api/v1/auth/me` returns anonymous 401. Messaging
 and community capabilities are disabled. Incoming cookies, authorization and other client headers

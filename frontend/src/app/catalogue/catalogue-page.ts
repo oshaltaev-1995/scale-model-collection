@@ -1,11 +1,10 @@
 import {
-  afterNextRender,
+  afterRenderEffect,
   Component,
   computed,
   DestroyRef,
   ElementRef,
   inject,
-  Injector,
   OnDestroy,
   OnInit,
   signal,
@@ -13,7 +12,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, NavigationStart, Router, RouterLink } from '@angular/router';
 import { catchError, finalize, forkJoin, of, Subscription } from 'rxjs';
 
 import {
@@ -60,9 +59,15 @@ export class CataloguePage implements OnInit, OnDestroy {
   protected readonly auth = inject(AuthService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly initialNavigationTrigger = this.router.currentNavigation()?.trigger;
   private readonly destroyRef = inject(DestroyRef);
-  private readonly injector = inject(Injector);
   private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('catalogueSearch');
+  private readonly searchFocusRequested = signal(false);
+  private readonly overviewLoading = signal(true);
+  private readonly manufacturersHeading = viewChild<ElementRef<HTMLHeadingElement>>(
+    'catalogueManufacturersHeading',
+  );
+  private readonly paginationFocus = signal<{ page: number } | null>(null);
   private routeSubscription?: Subscription;
   private authSubscription?: Subscription;
   private itemsRequest?: Subscription;
@@ -119,6 +124,37 @@ export class CataloguePage implements OnInit, OnDestroy {
   protected sort: 'catalogue' | 'title' | 'article' = 'catalogue';
   protected ownership: 'all' | 'owned' | 'missing' = 'all';
 
+  constructor() {
+    this.router.events.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((event) => {
+      if (event instanceof NavigationStart && event.navigationTrigger !== 'imperative') {
+        this.searchFocusRequested.set(false);
+      }
+    });
+    afterRenderEffect(() => {
+      if (
+        !this.searchFocusRequested() ||
+        this.overviewLoading() ||
+        this.filtersLoading() ||
+        !this.searchOpen()
+      )
+        return;
+      const input = this.searchInput()?.nativeElement;
+      if (!input) return;
+      this.searchFocusRequested.set(false);
+      input.focus({ preventScroll: true });
+      input.scrollIntoView?.({ block: 'center', behavior: 'auto' });
+    });
+    afterRenderEffect(() => {
+      const request = this.paginationFocus();
+      if (!request || this.currentCataloguePage() !== request.page) return;
+      const heading = this.manufacturersHeading()?.nativeElement;
+      if (!heading) return;
+      this.paginationFocus.set(null);
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView?.({ block: 'start', behavior: 'auto' });
+    });
+  }
+
   ngOnInit(): void {
     if (this.workspace.demo) {
       this.initializePage();
@@ -129,6 +165,7 @@ export class CataloguePage implements OnInit, OnDestroy {
 
   private initializePage(): void {
     this.loadReferenceData();
+    this.overviewLoading.set(true);
     forkJoin({
       overview:
         !this.sectionKey || this.sectionKey === 'saratov-lineage'
@@ -138,7 +175,10 @@ export class CataloguePage implements OnInit, OnDestroy {
         ? of(null)
         : this.api.listManufacturers().pipe(catchError(() => of(null))),
     })
-      .pipe(takeUntilDestroyed(this.destroyRef))
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.overviewLoading.set(false)),
+      )
       .subscribe((result) => {
         this.navigationManufacturers.set(result.manufacturers?.items ?? []);
         this.overviewGroups.set(result.overview?.presentation_groups ?? []);
@@ -166,6 +206,7 @@ export class CataloguePage implements OnInit, OnDestroy {
         requestedSort === 'title' || requestedSort === 'article' ? requestedSort : 'catalogue';
       this.page.set(this.validPage(params.get('page')));
       this.cataloguePage.set(this.validPage(params.get('cataloguePage')));
+      if (this.paginationFocus()?.page !== this.cataloguePage()) this.paginationFocus.set(null);
       this.searchOpen.set(
         Boolean(
           this.sectionKey ||
@@ -174,7 +215,10 @@ export class CataloguePage implements OnInit, OnDestroy {
           params.get('focusSearch') === 'true',
         ),
       );
-      if (params.get('focusSearch') === 'true') this.focusSearch();
+      const trigger = this.router.currentNavigation()?.trigger ?? this.initialNavigationTrigger;
+      this.searchFocusRequested.set(
+        params.get('focusSearch') === 'true' && trigger !== 'popstate' && trigger !== 'hashchange',
+      );
       this.loadSeries(this.manufacturerId || undefined, this.manufacturerGroup || undefined);
       this.loadItems();
     });
@@ -347,11 +391,22 @@ export class CataloguePage implements OnInit, OnDestroy {
   protected goToCataloguePage(page: number): void {
     if (page < 1 || page > this.cataloguePageCount() || page === this.currentCataloguePage())
       return;
-    void this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: { cataloguePage: page === 1 ? null : page },
-      queryParamsHandling: 'merge',
-    });
+    const request = { page };
+    this.paginationFocus.set(request);
+    void this.router
+      .navigate([], {
+        relativeTo: this.route,
+        queryParams: { cataloguePage: page === 1 ? null : page },
+        queryParamsHandling: 'merge',
+      })
+      .then(
+        (navigated) => {
+          if (!navigated && this.paginationFocus() === request) this.paginationFocus.set(null);
+        },
+        () => {
+          if (this.paginationFocus() === request) this.paginationFocus.set(null);
+        },
+      );
   }
 
   protected openSearch(): void {
@@ -360,7 +415,7 @@ export class CataloguePage implements OnInit, OnDestroy {
   }
 
   private focusSearch(): void {
-    afterNextRender(() => this.searchInput()?.nativeElement.focus(), { injector: this.injector });
+    this.searchFocusRequested.set(true);
   }
 
   protected retry(): void {

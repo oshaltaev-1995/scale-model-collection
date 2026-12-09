@@ -39,7 +39,9 @@
     </app-catalogue-section-header>
     @if (detail.series.length) {
       <section aria-labelledby="maker-series-title" class="maker-series">
-        <h2 id="maker-series-title" i18n="@@catalogueSeriesTitle">Series</h2>
+        <h2 id="maker-series-title" #makerSeriesHeading tabindex="-1" i18n="@@catalogueSeriesTitle">
+          Series
+        </h2>
         <ul class="taxonomy-cards">
           @for (series of visibleSeries(); track series.id) {
             <li>

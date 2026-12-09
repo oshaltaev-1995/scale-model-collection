@@ -2,6 +2,7 @@ import { DOCUMENT, ViewportScroller } from '@angular/common';
 import { inject, Injectable } from '@angular/core';
 import {
   NavigationEnd,
+  NavigationStart,
   NavigationSkipped,
   NavigationSkippedCode,
   Router,
@@ -23,6 +24,7 @@ export class NavigationScrollService {
   private lastRoutePath = '';
   private lastRouteUrl = '';
   private hasProcessedScroll = false;
+  private restoringHistory = false;
   private pendingRetry: ReturnType<typeof setTimeout> | undefined;
   private subscription?: Subscription;
 
@@ -33,11 +35,23 @@ export class NavigationScrollService {
     this.lastRouteFragment = routeFragment(this.router.url);
     this.lastRouteUrl = logicalRouteUrl(this.router.url);
     this.hasProcessedScroll = false;
+    this.restoringHistory = false;
     this.viewport.setHistoryScrollRestoration('manual');
     this.viewport.setOffset(() => this.stickyHeaderOffset());
     this.subscription = this.router.events
-      .pipe(filter((event): event is Scroll => event instanceof Scroll))
-      .subscribe((event) => this.restore(event));
+      .pipe(
+        filter(
+          (event): event is Scroll | NavigationStart =>
+            event instanceof Scroll || event instanceof NavigationStart,
+        ),
+      )
+      .subscribe((event) => {
+        if (event instanceof NavigationStart) {
+          this.restoringHistory = event.navigationTrigger !== 'imperative';
+          return;
+        }
+        this.restore(event);
+      });
   }
 
   stop(): void {
@@ -105,7 +119,13 @@ export class NavigationScrollService {
       return;
     }
 
-    if (pathChanged) this.viewport.scrollToPosition([0, 0]);
+    const catalogueSearchIntent =
+      nextPath === '/catalogue' &&
+      new URLSearchParams(logicalRouteUrl(eventUrl).split('?')[1]?.split('#')[0]).get(
+        'focusSearch',
+      ) === 'true';
+    if (pathChanged && (this.restoringHistory || !catalogueSearchIntent))
+      this.viewport.scrollToPosition([0, 0]);
   }
 
   private retry(ready: () => boolean, complete: () => void, expired: () => void): void {

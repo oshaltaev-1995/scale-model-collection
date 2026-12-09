@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { afterNextRender, Component, ElementRef, signal, viewChild } from '@angular/core';
 import {
   Event as RouterEvent,
   NavigationEnd,
@@ -26,6 +26,18 @@ class HomeTestPage {}
 
 @Component({ selector: 'app-collections-test', template: '<h1>Collections test page</h1>' })
 class CollectionsTestPage {}
+
+@Component({
+  selector: 'app-focused-search-test',
+  template: '<input #search id="explicit-route-search" aria-label="Search Catalogue" />',
+})
+class FocusedSearchTestPage {
+  private readonly search = viewChild<ElementRef<HTMLInputElement>>('search');
+
+  constructor() {
+    afterNextRender(() => this.search()?.nativeElement.focus());
+  }
+}
 
 describe('App', () => {
   const user = signal<AuthUser | null>(null);
@@ -63,6 +75,7 @@ describe('App', () => {
         provideRouter([
           { path: 'home', component: HomeTestPage },
           { path: 'collections', component: CollectionsTestPage },
+          { path: 'catalogue', component: FocusedSearchTestPage },
           { path: 'catalogue/media', component: HomeTestPage },
           { path: 'catalogue/media-review', component: HomeTestPage },
         ]),
@@ -211,6 +224,26 @@ describe('App', () => {
     await router.navigateByUrl('/collections?section=duplicate');
     await new Promise((resolve) => setTimeout(resolve));
     expect(focus).not.toHaveBeenCalled();
+  });
+
+  it('preserves a routed page input explicitly focused after render when the deferred main-focus task runs', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    fixture.detectChanges();
+    await router.navigateByUrl('/home');
+    fixture.detectChanges();
+    await router.navigateByUrl('/catalogue?focusSearch=true');
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    const main = root.querySelector<HTMLElement>('#main-content')!;
+    const input = main.querySelector<HTMLInputElement>('#explicit-route-search')!;
+    expect(input).not.toBeNull();
+    expect(document.activeElement).toBe(input);
+    const mainFocus = vi.spyOn(main, 'focus');
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(mainFocus).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(input);
   });
 
   it('starts and stops the root navigation scroll coordinator with the app shell', () => {

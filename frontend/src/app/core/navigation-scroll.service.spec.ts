@@ -2,6 +2,7 @@ import { DOCUMENT, ViewportScroller } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
 import {
   NavigationEnd,
+  NavigationStart,
   NavigationSkipped,
   NavigationSkippedCode,
   Router,
@@ -13,7 +14,7 @@ import { vi } from 'vitest';
 import { NavigationScrollService } from './navigation-scroll.service';
 
 describe('NavigationScrollService', () => {
-  const events = new Subject<Scroll>();
+  const events = new Subject<Scroll | NavigationStart>();
   const router = { url: '/catalogue?q=one', events };
   const viewport = {
     scrollToAnchor: vi.fn(),
@@ -61,6 +62,18 @@ describe('NavigationScrollService', () => {
     events.next(scroll('/wishlist'));
     expect(viewport.scrollToPosition).toHaveBeenCalledOnce();
     expect(viewport.scrollToPosition).toHaveBeenCalledWith([0, 0]);
+  });
+
+  it('lets imperative catalogue search reveal its field while keeping history restoration first', async () => {
+    router.url = '/catalogue/series/example';
+    service.start();
+    events.next(new NavigationStart(1, '/catalogue?focusSearch=true', 'imperative'));
+    events.next(scroll('/catalogue?focusSearch=true'));
+    expect(viewport.scrollToPosition).not.toHaveBeenCalled();
+    events.next(new NavigationStart(2, '/catalogue?focusSearch=true', 'popstate'));
+    events.next(scroll('/catalogue?focusSearch=true', [0, 0]));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(viewport.scrollToPosition).toHaveBeenCalledExactlyOnceWith([0, 0]);
   });
 
   it('keeps fragment targets below a visible sticky app header and resets the offset', () => {

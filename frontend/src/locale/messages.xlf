@@ -66,7 +66,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="adminSearchButton" datatype="html">
-        <source>Search</source>
+        <source> Search </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/admin-page.html</context>
           <context context-type="linenumber">41,43</context>
@@ -445,7 +445,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="collectionSelector" datatype="html">
-        <source>Collection</source>
+        <source> Collection </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
           <context context-type="linenumber">24,26</context>
@@ -811,7 +811,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="spendingDefinition" datatype="html">
-        <source> Only purchase acquisitions with a recorded price are spending. Gifts, exchanges and wishlist prices are excluded. </source>
+        <source> Only purchase acquisitions with a recorded price are spending. Gifts, exchanges and favourites prices are excluded. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
           <context context-type="linenumber">206,208</context>
@@ -1170,7 +1170,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="navWishlist" datatype="html">
-        <source>Wishlist</source>
+        <source>Favourites</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
           <context context-type="linenumber">504,505</context>
@@ -1188,14 +1188,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="analyticsWishlistDefinition" datatype="html">
-        <source> Wishlist maximum prices are planning data, not spending. </source>
+        <source> Favourites maximum prices are planning data, not spending. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
           <context context-type="linenumber">511,513</context>
         </context-group>
       </trans-unit>
       <trans-unit id="analyticsWishlistTargetCollectionDefinition" datatype="html">
-        <source> In selected-collection scope, these are Wishlist entries whose preferred target is this Collection. Wishlist entries do not belong to a Collection. </source>
+        <source> In selected-collection scope, these are Favourites entries whose preferred target is this Collection. Favourites entries do not belong to a Collection. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/analytics/analytics-page.html</context>
           <context context-type="linenumber">515,519</context>
@@ -1230,7 +1230,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="defaultCollectionInvariantError" datatype="html">
-        <source>No valid default collection is configured. Collection targets are unavailable until this is corrected.</source>
+        <source> No valid default collection is configured. Collection targets are unavailable until this is corrected. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/analytics/analytics-page.ts</context>
           <context context-type="linenumber">89</context>
@@ -2877,7 +2877,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="closedAlphaRegistrationBody" datatype="html">
-        <source>Use the email address from your invitation. We will send a verification email after registration.</source>
+        <source> Use the email address from your invitation. We will send a verification email after registration. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
           <context context-type="linenumber">41,44</context>
@@ -3031,14 +3031,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="loginAction" datatype="html">
-        <source>Sign in</source>
+        <source> Sign in </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
           <context context-type="linenumber">144,146</context>
         </context-group>
       </trans-unit>
       <trans-unit id="resendEmailLabel" datatype="html">
-        <source>Need a new link? Enter your email</source>
+        <source> Need a new link? Enter your email </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
           <context context-type="linenumber">153,155</context>
@@ -3256,7 +3256,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueInWishlist" datatype="html">
-        <source>In Wishlist</source>
+        <source>In Favourites</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-detail-page.html</context>
           <context context-type="linenumber">113,115</context>
@@ -3275,7 +3275,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueAddWishlist" datatype="html">
-        <source>Add to Wishlist</source>
+        <source>Add to Favourites</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-detail-page.html</context>
           <context context-type="linenumber">115,117</context>
@@ -3661,7 +3661,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWishlistError" datatype="html">
-        <source>Could not update this Wishlist item.</source>
+        <source>Could not update this Favourites item.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-detail-page.ts</context>
           <context context-type="linenumber">172</context>
@@ -3871,7 +3871,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceReadOnlyBody" datatype="html">
-        <source>You can inspect candidates, evidence and publication readiness. Only an Owner/Admin can change global Catalogue media.</source>
+        <source> You can inspect candidates, evidence and publication readiness. Only an Owner/Admin can change global Catalogue media. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">22,28</context>
@@ -4224,7 +4224,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceSaveDraft" datatype="html">
-        <source>Save draft</source>
+        <source> Save draft </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">241,243</context>
@@ -4464,7 +4464,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspacePublishImage" datatype="html">
-        <source> Publish public image </source>
+        <source>Publish public image</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">477,479</context>
@@ -4492,7 +4492,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceConfirmPublishImage" datatype="html">
-        <source> Publish image </source>
+        <source>Publish image</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">501,503</context>
@@ -4564,14 +4564,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceUploadIntro" datatype="html">
-        <source> Add a photograph or illustration. </source>
+        <source>Add a photograph or illustration.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">569,571</context>
         </context-group>
       </trans-unit>
       <trans-unit id="closeAction" datatype="html">
-        <source> Close </source>
+        <source>Close</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">578,579</context>
@@ -4597,7 +4597,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaContentKind" datatype="html">
-        <source>Image type</source>
+        <source>Image content</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">606,608</context>
@@ -4622,7 +4622,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaGranularity" datatype="html">
-        <source>Illustration granularity</source>
+        <source>Prototype coverage</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">624,626</context>
@@ -4719,7 +4719,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaRightsPermission" datatype="html">
-        <source> Rights-holder permission </source>
+        <source>Rights-holder permission</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">655,656</context>
@@ -4742,7 +4742,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaRightsPublicDomain" datatype="html">
-        <source> Public domain </source>
+        <source>Public domain</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">658,659</context>
@@ -4765,7 +4765,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaRightsGenerated" datatype="html">
-        <source> Generated illustration </source>
+        <source>Generated illustration</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">661,662</context>
@@ -4855,7 +4855,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaCaption" datatype="html">
-        <source>Caption</source>
+        <source>Public caption (optional)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">722,723</context>
@@ -4866,7 +4866,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaAttributionRequired" datatype="html">
-        <source>Public attribution is required</source>
+        <source>The licence requires public attribution.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">733,736</context>
@@ -4896,7 +4896,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaRightsConfirmation" datatype="html">
-        <source>I confirm that OMA VERSTAS may use this image in the global Catalogue under the evidence stated above.</source>
+        <source> I confirm that I have the right to submit this image for shared Catalogue use and that the rights evidence above is accurate. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">753,756</context>
@@ -5241,7 +5241,7 @@
         <source>Technical review repeated. Publication is a separate step.</source>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceRecheckCandidate" datatype="html">
-        <source>Repeat technical review</source>
+        <source> Repeat technical review </source>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceSelectedReplacementFile" datatype="html">
         <source>Selected replacement file</source>
@@ -6138,7 +6138,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueLogoChooseRights" datatype="html">
-        <source>Choose a documented basis</source>
+        <source> Choose a documented basis </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.html</context>
           <context context-type="linenumber">55,56</context>
@@ -6439,7 +6439,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="previous" datatype="html">
-        <source>Previous</source>
+        <source> Previous </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
           <context context-type="linenumber">143,144</context>
@@ -6480,7 +6480,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="next" datatype="html">
-        <source>Next</source>
+        <source> Next </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
           <context context-type="linenumber">151,152</context>
@@ -6503,7 +6503,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueBackToRecords" datatype="html">
-        <source> Back to list </source>
+        <source>Back to list</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
           <context context-type="linenumber">164,166</context>
@@ -6702,7 +6702,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="archiveAction" datatype="html">
-        <source> Archive </source>
+        <source>Archive</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
           <context context-type="linenumber">516,517</context>
@@ -6851,7 +6851,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueAllModelsLink" datatype="html">
-        <source>All models and search</source>
+        <source> All models and search </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
           <context context-type="linenumber">59,64</context>
@@ -7103,7 +7103,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueSignInWishlist" datatype="html">
-        <source>Sign in to use Wishlist</source>
+        <source>Sign in to use Favourites</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
           <context context-type="linenumber">242,245</context>
@@ -7710,7 +7710,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMergePreviewHeading" datatype="html">
-        <source>Reviewed merge plan</source>
+        <source> Reviewed merge plan </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
           <context context-type="linenumber">127,129</context>
@@ -8446,7 +8446,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaOpenSuitabilityReview" datatype="html">
-        <source>Open in editor</source>
+        <source> Open in editor </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-page.html</context>
           <context context-type="linenumber">290,292</context>
@@ -8527,7 +8527,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationNoSelectedMedia" datatype="html">
-        <source>No selected illustration</source>
+        <source> No selected illustration </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">40,45</context>
@@ -9082,7 +9082,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="items" datatype="html">
-        <source>Items</source>
+        <source>items</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
           <context context-type="linenumber">30,31</context>
@@ -9296,14 +9296,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="shareLinkDifference" datatype="html">
-        <source>Anyone with this link can view the collection. Creating a link does not change whether the collection is public. You can turn this link off at any time.</source>
+        <source> Anyone with this link can view the collection. Creating a link does not change whether the collection is public. You can turn this link off at any time. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
           <context context-type="linenumber">245,247</context>
         </context-group>
       </trans-unit>
       <trans-unit id="collectionLiveShareWarning" datatype="html">
-        <source>The link also shows active items you add later. It never shows personal photos, prices, purchase or seller details, or private notes. Turning off the link does not hide content you have made public separately.</source>
+        <source> The link also shows active items you add later. It never shows personal photos, prices, purchase or seller details, or private notes. Turning off the link does not hide content you have made public separately. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
           <context context-type="linenumber">249,252</context>
@@ -9567,7 +9567,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="archivedCollectionHelp" datatype="html">
-        <source> Items and history remain available. Restore this collection before adding new items, importing, or converting Wishlist entries into it. </source>
+        <source> Items and history remain available. Restore this collection before adding new items, importing, or converting Favourites entries into it. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
           <context context-type="linenumber">439,441</context>
@@ -10281,7 +10281,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="addFirstItem" datatype="html">
-        <source> Add an item </source>
+        <source>Add an item</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
           <context context-type="linenumber">797,798</context>
@@ -10460,7 +10460,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="close" datatype="html">
-        <source>Close</source>
+        <source> Close </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
           <context context-type="linenumber">1122</context>
@@ -11518,7 +11518,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="itemShareLinkDifference" datatype="html">
-        <source>Anyone with this link can view the item. The link does not make the item public. Personal photos, prices, purchase and seller details, private notes and a private parent collection stay hidden. Turning off this link does not hide an item that is public on its own.</source>
+        <source> Anyone with this link can view the item. The link does not make the item public. Personal photos, prices, purchase and seller details, private notes and a private parent collection stay hidden. Turning off this link does not hide an item that is public on its own. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">301,303</context>
@@ -11581,7 +11581,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="tagsTitle" datatype="html">
-        <source>Tags</source>
+        <source> Tags </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">455,456</context>
@@ -11947,7 +11947,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="cancel" datatype="html">
-        <source>Cancel</source>
+        <source> Cancel </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">892,893</context>
@@ -12052,7 +12052,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="resetColourShade" datatype="html">
-        <source> Reset shade </source>
+        <source>Reset shade</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">943,944</context>
@@ -12536,7 +12536,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="acquisitionTitle" datatype="html">
-        <source>Acquisition</source>
+        <source> Acquisition </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">1236,1237</context>
@@ -12743,7 +12743,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="packagingTitle" datatype="html">
-        <source>Packaging</source>
+        <source> Packaging </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">1362,1363</context>
@@ -13153,7 +13153,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="doneManagingPhotos" datatype="html">
-        <source>Close</source>
+        <source> Close </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">2113,2114</context>
@@ -13781,7 +13781,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueLinked" datatype="html">
-        <source>Catalogue reference linked.</source>
+        <source> Catalogue reference linked. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.ts</context>
           <context context-type="linenumber">786</context>
@@ -15104,7 +15104,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="communityFeedHeading" datatype="html">
-        <source>Community posts</source>
+        <source> Community posts </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
           <context context-type="linenumber">176,179</context>
@@ -19793,7 +19793,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="continueAction" datatype="html">
-        <source> Continue </source>
+        <source>Continue</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/onboarding/onboarding-page.html</context>
           <context context-type="linenumber">210,212</context>
@@ -20196,14 +20196,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="privacyWishlistHeading" datatype="html">
-        <source>Wishlist privacy</source>
+        <source>Favourites privacy</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/privacy/privacy-page.html</context>
           <context context-type="linenumber">391,393</context>
         </context-group>
       </trans-unit>
       <trans-unit id="privacyWishlistUnavailable" datatype="html">
-        <source> There is no public Wishlist page yet. This preference is preserved, but it does not publish Wishlist entries or maximum-price planning. </source>
+        <source> There is no public Favourites page yet. This preference is preserved, but it does not publish Favourites entries or maximum-price planning. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/privacy/privacy-page.html</context>
           <context context-type="linenumber">401,404</context>
@@ -20385,7 +20385,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="publicProfileIntro" datatype="html">
-        <source>Your account email and private information stay hidden. You choose models and photos for the public showcase separately.</source>
+        <source> Your account email and private information stay hidden. You choose models and photos for the public showcase separately. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/profile-page.html</context>
           <context context-type="linenumber">7,10</context>
@@ -21518,7 +21518,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="savedIntroduction" datatype="html">
-        <source> Items, Collections and Posts you want to return to. Wishlist remains for models you may want to acquire. </source>
+        <source> Items, Collections and Posts you want to return to. Favourites remain for models you may want to acquire. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/saved/saved-page.html</context>
           <context context-type="linenumber">7,10</context>
@@ -23228,14 +23228,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="allCollectionsWishlist" datatype="html">
-        <source>All collections and Wishlist</source>
+        <source>All collections and Favourites</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
           <context context-type="linenumber">1190,1192</context>
         </context-group>
       </trans-unit>
       <trans-unit id="oneCollection" datatype="html">
-        <source>One collection (Wishlist excluded)</source>
+        <source>One collection (Favourites excluded)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
           <context context-type="linenumber">1200,1202</context>
@@ -24585,7 +24585,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="restoreWishlistDuplicate" datatype="html">
-        <source>An already active Wishlist identity was not duplicated.</source>
+        <source>An already active Favourites identity was not duplicated.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.ts</context>
           <context context-type="linenumber">921</context>
@@ -24957,7 +24957,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="wishlistTitle" datatype="html">
-        <source>Wishlist</source>
+        <source>Favourites</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
           <context context-type="linenumber">5,6</context>
@@ -24971,14 +24971,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="wishlistStateTabs" datatype="html">
-        <source>Wishlist states</source>
+        <source>Favourites states</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
           <context context-type="linenumber">19,20</context>
         </context-group>
       </trans-unit>
       <trans-unit id="wishlistActive" datatype="html">
-        <source> Active Wishlist </source>
+        <source> Active Favourites </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
           <context context-type="linenumber">28,30</context>
@@ -24999,7 +24999,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="wishlistSearch" datatype="html">
-        <source>Search Wishlist</source>
+        <source>Search Favourites</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
           <context context-type="linenumber">67,69</context>
@@ -25083,14 +25083,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="wishlistLoading" datatype="html">
-        <source>Loading Wishlist…</source>
+        <source>Loading Favourites…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
           <context context-type="linenumber">105,106</context>
         </context-group>
       </trans-unit>
       <trans-unit id="wishlistEmpty" datatype="html">
-        <source>No Wishlist items in this view</source>
+        <source>No Favourites items in this view</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
           <context context-type="linenumber">113,114</context>
@@ -25176,7 +25176,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="wishlistSourceMode" datatype="html">
-        <source>Wishlist source</source>
+        <source>Favourites source</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
           <context context-type="linenumber">293,294</context>
@@ -25232,7 +25232,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="wishlistArchivedTargetReset" datatype="html">
-        <source> The previous target is archived or unavailable. Choose an active collection or leave this undecided; the Wishlist record is unchanged until you save. </source>
+        <source> The previous target is archived or unavailable. Choose an active collection or leave this undecided; the Favourites record is unchanged until you save. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
           <context context-type="linenumber">490,492</context>
@@ -25257,7 +25257,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="convertWishlistEyebrow" datatype="html">
-        <source>Wishlist → owned item</source>
+        <source>Favourites → owned item</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
           <context context-type="linenumber">540,541</context>
@@ -25450,7 +25450,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="wishlistLoadError" datatype="html">
-        <source>Could not load Wishlist.</source>
+        <source>Could not load Favourites.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.ts</context>
           <context context-type="linenumber">171</context>
@@ -25471,7 +25471,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="wishlistSaveError" datatype="html">
-        <source>Could not save Wishlist item.</source>
+        <source>Could not save Favourites item.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.ts</context>
           <context context-type="linenumber">280</context>
@@ -25482,28 +25482,28 @@
         </context-group>
       </trans-unit>
       <trans-unit id="wishlistDismissError" datatype="html">
-        <source>Could not dismiss this Wishlist item.</source>
+        <source>Could not dismiss this Favourites item.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.ts</context>
           <context context-type="linenumber">324</context>
         </context-group>
       </trans-unit>
       <trans-unit id="wishlistReactivateError" datatype="html">
-        <source>Could not reactivate this Wishlist item.</source>
+        <source>Could not reactivate this Favourites item.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.ts</context>
           <context context-type="linenumber">332</context>
         </context-group>
       </trans-unit>
       <trans-unit id="wishlistDeleteConfirm" datatype="html">
-        <source>Remove this Wishlist item?</source>
+        <source>Remove this Favourites item?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.ts</context>
           <context context-type="linenumber">338</context>
         </context-group>
       </trans-unit>
       <trans-unit id="wishlistRemoveError" datatype="html">
-        <source>Could not remove this Wishlist item.</source>
+        <source>Could not remove this Favourites item.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.ts</context>
           <context context-type="linenumber">342</context>
@@ -25535,7 +25535,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="moreWishlistActionsContext" datatype="html">
-        <source>More Wishlist actions for <x id="ITEM_NAME" equiv-text="itemName"/></source>
+        <source>More Favourites actions for <x id="ITEM_NAME" equiv-text="itemName"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.ts</context>
           <context context-type="linenumber">462</context>
@@ -25549,42 +25549,42 @@
         </context-group>
       </trans-unit>
       <trans-unit id="editWishlistContext" datatype="html">
-        <source>Edit Wishlist item <x id="ITEM_NAME" equiv-text="itemName"/></source>
+        <source>Edit Favourites item <x id="ITEM_NAME" equiv-text="itemName"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.ts</context>
           <context context-type="linenumber">470</context>
         </context-group>
       </trans-unit>
       <trans-unit id="dismissWishlistContext" datatype="html">
-        <source>Dismiss Wishlist item <x id="ITEM_NAME" equiv-text="itemName"/></source>
+        <source>Dismiss Favourites item <x id="ITEM_NAME" equiv-text="itemName"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.ts</context>
           <context context-type="linenumber">474</context>
         </context-group>
       </trans-unit>
       <trans-unit id="removeWishlistContext" datatype="html">
-        <source>Remove Wishlist item <x id="ITEM_NAME" equiv-text="itemName"/></source>
+        <source>Remove Favourites item <x id="ITEM_NAME" equiv-text="itemName"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.ts</context>
           <context context-type="linenumber">478</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reactivateWishlistContext" datatype="html">
-        <source>Reactivate Wishlist item <x id="ITEM_NAME" equiv-text="itemName"/></source>
+        <source>Reactivate Favourites item <x id="ITEM_NAME" equiv-text="itemName"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.ts</context>
           <context context-type="linenumber">482</context>
         </context-group>
       </trans-unit>
       <trans-unit id="wishlistEditTitle" datatype="html">
-        <source>Edit Wishlist item</source>
+        <source>Edit Favourites item</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.ts</context>
           <context context-type="linenumber">507</context>
         </context-group>
       </trans-unit>
       <trans-unit id="wishlistCreateTitle" datatype="html">
-        <source>Add to Wishlist</source>
+        <source>Add to Favourites</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.ts</context>
           <context context-type="linenumber">508</context>
@@ -25627,7 +25627,7 @@
         <source>Enlarge the image visible in the Catalogue</source>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceFactoryLineage" datatype="html">
-        <source>Selected from the factory lineage; reviewed as canonical Catalogue media.</source>
+        <source> Selected from the factory lineage; reviewed as canonical Catalogue media. </source>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceEnlargeCandidate" datatype="html">
         <source>Enlarge the prepared candidate</source>
@@ -25904,7 +25904,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationQueueProcessing" datatype="html">
-        <source> Processing </source>
+        <source>Processing</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">297,299</context>
@@ -25915,7 +25915,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationQueueNeedsReview" datatype="html">
-        <source> Needs review </source>
+        <source>Needs review</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">300,302</context>
@@ -25948,7 +25948,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationQueueReplacement" datatype="html">
-        <source> Replacement prepared </source>
+        <source>Replacement prepared</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">305,308</context>
@@ -25984,7 +25984,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationSourceFactory" datatype="html">
-        <source> Factory candidate </source>
+        <source>Factory candidate</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">317,319</context>
@@ -26062,7 +26062,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationPreviewTitle" datatype="html">
-        <source> Selected models </source>
+        <source>Selected models</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
           <context context-type="linenumber">416,418</context>
@@ -26450,7 +26450,7 @@
         <source>All filters</source>
       </trans-unit>
       <trans-unit id="catalogueIllustrationReadinessFingerprint" datatype="html">
-        <source> Publication fingerprint </source>
+        <source>Publication fingerprint</source>
       </trans-unit>
       <trans-unit id="catalogueBatchPublicationEyebrow" datatype="html">
         <source>Selective publication</source>
@@ -26498,7 +26498,7 @@
         <source> You can inspect readiness and batch history. Only the Owner can authorize publication. </source>
       </trans-unit>
       <trans-unit id="catalogueBatchConfirmTitle" datatype="html">
-        <source> Publish selected images? </source>
+        <source>Publish selected images?</source>
       </trans-unit>
       <trans-unit id="catalogueBatchConfirmReady" datatype="html">
         <source>Ready:</source>
@@ -26714,7 +26714,7 @@
         <source>About Catalogue logos</source>
       </trans-unit>
       <trans-unit id="catalogueLogoAbout" datatype="html">
-        <source>Logos are navigation identity assets, separate from vehicle images and personal collection photos. OMA VERSTAS-created artwork is identified as artwork, not as an official mark.</source>
+        <source> Logos are navigation identity assets, separate from vehicle images and personal collection photos. OMA VERSTAS-created artwork is identified as artwork, not as an official mark. </source>
       </trans-unit>
       <trans-unit id="catalogueLogoStepTarget" datatype="html">
         <source>1 · Catalogue target</source>
@@ -26729,7 +26729,7 @@
         <source>No logo</source>
       </trans-unit>
       <trans-unit id="catalogueLogoStaleExplanation" datatype="html">
-        <source>The public version was preserved. Review the current logo before starting again.</source>
+        <source> The current public logo was preserved. Review it before authorizing a new attempt. </source>
       </trans-unit>
       <trans-unit id="catalogueLogoProcessingExplanation" datatype="html">
         <source>This exact operation is durable; reloading the page will not create another activation.</source>
@@ -26759,13 +26759,13 @@
         <source>Current and proposed logo</source>
       </trans-unit>
       <trans-unit id="catalogueLogoCurrent" datatype="html">
-        <source>Current public logo</source>
+        <source>Current logo</source>
       </trans-unit>
       <trans-unit id="catalogueLogoStatusActive" datatype="html">
         <source>Active</source>
       </trans-unit>
       <trans-unit id="catalogueLogoPreviewTemporarilyUnavailable" datatype="html">
-        <source>Preview temporarily unavailable</source>
+        <source> Preview temporarily unavailable </source>
       </trans-unit>
       <trans-unit id="catalogueLogoStillActive" datatype="html">
         <source>The active logo remains recorded.</source>
@@ -26774,7 +26774,7 @@
         <source>Preview unavailable</source>
       </trans-unit>
       <trans-unit id="catalogueLogoTextFallbackActive" datatype="html">
-        <source>Public navigation currently uses the text name.</source>
+        <source> The Catalogue currently uses the text name. </source>
       </trans-unit>
       <trans-unit id="catalogueLogoProposed" datatype="html">
         <source>Proposed replacement</source>
@@ -26798,25 +26798,25 @@
         <source>About rights basis</source>
       </trans-unit>
       <trans-unit id="catalogueLogoRightsInfo" datatype="html">
-        <source>Choose the basis that actually applies to this file. The system does not infer rights from an image or URL.</source>
+        <source> Choose the basis that actually applies to this file. The system does not infer rights. </source>
       </trans-unit>
       <trans-unit id="catalogueLogoUsageInfoLabel" datatype="html">
         <source>About display context</source>
       </trans-unit>
       <trans-unit id="catalogueLogoUsageInfo" datatype="html">
-        <source>Describe where and how this exact file may appear in Catalogue navigation.</source>
+        <source> Describe where and how this file may appear in Catalogue navigation. </source>
       </trans-unit>
       <trans-unit id="catalogueLogoLegalInfoLabel" datatype="html">
         <source>About the legal note</source>
       </trans-unit>
       <trans-unit id="catalogueLogoLegalInfo" datatype="html">
-        <source>Record the review or permission that applies to this exact file and use. This note remains protected from public Catalogue responses.</source>
+        <source> Record the review or permission for this file. This note remains protected. </source>
       </trans-unit>
       <trans-unit id="catalogueLogoRightsConfirmation" datatype="html">
-        <source>I confirm that the documented basis permits this exact image to be used for this Catalogue target.</source>
+        <source> I confirm that this documented basis permits this image to be used for this Catalogue target. </source>
       </trans-unit>
       <trans-unit id="catalogueLogoActivationConsequence" datatype="html">
-        <source>On success this version replaces the current public logo. The previous version and its history are preserved.</source>
+        <source> On success, the new logo replaces the public version. Previous versions remain in history. </source>
       </trans-unit>
       <trans-unit id="catalogueLogoActivating" datatype="html">
         <source>Saving and activating…</source>
@@ -26834,7 +26834,7 @@
         <source>Dimensions</source>
       </trans-unit>
       <trans-unit id="catalogueLogoNoHistory" datatype="html">
-        <source>No logo versions have been recorded for this target.</source>
+        <source>No previous logo versions.</source>
       </trans-unit>
       <trans-unit id="catalogueLogoDisableTitle" datatype="html">
         <source>Disable the current logo</source>
@@ -26843,19 +26843,19 @@
         <source>Public Catalogue navigation will return to its text label. History remains available.</source>
       </trans-unit>
       <trans-unit id="catalogueLogoStartTitle" datatype="html">
-        <source>Choose a Catalogue target to begin</source>
+        <source>Choose a Catalogue target</source>
       </trans-unit>
       <trans-unit id="catalogueLogoStartText" datatype="html">
         <source>Search results are loaded in small pages; the browser does not preload the full Catalogue.</source>
       </trans-unit>
       <trans-unit id="catalogueLogoDisableConfirmTitle" datatype="html">
-        <source>Disable this exact logo?</source>
+        <source> Disable this logo? </source>
       </trans-unit>
       <trans-unit id="catalogueLogoDisableConfirmText" datatype="html">
-        <source>The public Catalogue will use the text label. A newer replacement will not be disabled by this command.</source>
+        <source> The public Catalogue will return to its text label. History is preserved. </source>
       </trans-unit>
       <trans-unit id="catalogueLogoDisableConfirm" datatype="html">
-        <source>Disable current logo</source>
+        <source> Disable current logo </source>
       </trans-unit>
       <trans-unit id="catalogueLogoTargetSearchPlaceholder" datatype="html">
         <source>Search by name</source>
@@ -26882,7 +26882,7 @@
         <source>Activation is verified.</source>
       </trans-unit>
       <trans-unit id="catalogueLogoStillProcessing" datatype="html">
-        <source>This exact operation is still processing.</source>
+        <source>Logo processing is still in progress.</source>
       </trans-unit>
       <trans-unit id="catalogueLogoStatusError" datatype="html">
         <source>Could not check this activation right now.</source>
@@ -26942,7 +26942,7 @@
         <source>Add or replace the logo shown beside a Catalogue name.</source>
       </trans-unit>
       <trans-unit id="catalogueLogoAddFirstHint" datatype="html">
-        <source>Choose a transparent PNG, JPEG or WebP file when it is ready.</source>
+        <source> Choose a transparent PNG, JPEG or WebP file when it is ready. </source>
       </trans-unit>
       <trans-unit id="catalogueLogoReplace" datatype="html">
         <source>Replace logo</source>
@@ -26954,10 +26954,10 @@
         <source>Check preview</source>
       </trans-unit>
       <trans-unit id="catalogueLogoRecoveryChooseFile" datatype="html">
-        <source>Select the same local file again. It will be checked against the saved checksum.</source>
+        <source> Select the same local file again. It will be checked against the saved checksum. </source>
       </trans-unit>
       <trans-unit id="catalogueLogoProcessingExplanationSimple" datatype="html">
-        <source>The saved operation can be checked without creating another activation.</source>
+        <source> The saved operation can be checked without creating another activation. </source>
       </trans-unit>
       <trans-unit id="catalogueLogoStartReviewedAttempt" datatype="html">
         <source>Review and try again</source>
@@ -26993,7 +26993,7 @@
         <source>Latest operation</source>
       </trans-unit>
       <trans-unit id="catalogueLogoStartTextSimple" datatype="html">
-        <source>Choose a Catalogue target to see its current logo.</source>
+        <source> Its current logo and available action will appear here. </source>
       </trans-unit>
       <trans-unit id="catalogueLogoReviewAgain" datatype="html">
         <source>Review the current logo and confirm the replacement again before saving.</source>
@@ -27011,7 +27011,7 @@
         <source>This saved operation belongs to another Catalogue target.</source>
       </trans-unit>
       <trans-unit id="catalogueLogoDetailMismatch" datatype="html">
-        <source>The loaded Catalogue target does not match your selection.</source>
+        <source>The Catalogue target response did not match the selected target.</source>
       </trans-unit>
       <trans-unit id="catalogueTimelineMergedStatus" datatype="html">
         <source>Merged</source>
@@ -27105,7 +27105,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueTimelineTechnicalDetails" datatype="html">
-        <source>Technical details</source>
+        <source> Technical details </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-timeline-panel.html</context>
           <context context-type="linenumber">118,120</context>
@@ -28445,7 +28445,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaAuditEmptyBody" datatype="html">
-        <source>Change the filters or open the review queue for models without images.</source>
+        <source> Change a filter or open the review queue for models without images. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.html</context>
           <context context-type="linenumber">404,408</context>
@@ -28508,7 +28508,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaAuditChipSearch" datatype="html">
-        <source>Search: <x id="PH" equiv-text="this.search"/></source>
+        <source>Search: <x id="PH" equiv-text="filters.search"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-media-audit-panel.ts</context>
           <context context-type="linenumber">78</context>
@@ -28744,7 +28744,7 @@
         <source>Image unavailable</source>
       </trans-unit>
       <trans-unit id="catalogueGalleryRetryImage" datatype="html">
-        <source>Retry image</source>
+        <source> Retry image </source>
       </trans-unit>
       <trans-unit id="ownerImageTemporarilyUnavailable" datatype="html">
         <source>Image temporarily unavailable.</source>
@@ -29087,7 +29087,7 @@
               </context-group>
             </trans-unit>
       <trans-unit id="navigatorCurrencyHelp" datatype="html">
-              <source> Prices are filtered and sorted only within one selected currency. No conversion is applied. </source>
+              <source>Prices are filtered and sorted only within one selected currency. No conversion is applied.</source>
               <context-group purpose="location">
                 <context context-type="sourcefile">src/app/collections/collections-page.html</context>
                 <context context-type="linenumber">935,937</context>
@@ -29285,7 +29285,7 @@
         <source>Browse</source>
       </trans-unit>
       <trans-unit id="chooseCollections" datatype="html">
-        <source>Choose Collections</source>
+        <source> Choose Collections </source>
       </trans-unit>
       <trans-unit id="selectedCollections" datatype="html">
         <source>Selected collections</source>
@@ -29294,7 +29294,7 @@
         <source>Search Collections</source>
       </trans-unit>
       <trans-unit id="applyScope" datatype="html">
-        <source>Apply scope</source>
+        <source> Apply scope </source>
       </trans-unit>
       <trans-unit id="collectionScopeLimit" datatype="html">
         <source> Choose no more than 50 collections. </source>
@@ -29327,7 +29327,7 @@
         <source> Choose no more than 50 Collections. </source>
       </trans-unit>
       <trans-unit id="analyticsWishlistTargetCollectionsDefinition" datatype="html">
-        <source> In selected-Collections scope, only Wishlist entries explicitly targeting one of these Collections are counted. Untargeted entries remain in All collections. </source>
+        <source> In selected-Collections scope, only Favourites entries explicitly targeting one of these Collections are counted. Untargeted entries remain in All collections. </source>
       </trans-unit>
       <trans-unit id="analyticsSelectedCollectionsCount" datatype="html">
         <source><x id="COLLECTION_COUNT" equiv-text="rows.length"/> collections selected</source>
@@ -29344,16 +29344,16 @@
       <trans-unit id="analyticsScopeInvalid" datatype="html">
         <source>The requested Analytics scope is invalid. Choose valid Collections.</source>
       </trans-unit>
-      <trans-unit id="removeItemAction" datatype="html"><source>Remove</source></trans-unit>
-      <trans-unit id="removeItemTitle" datatype="html"><source>Remove model</source></trans-unit>
+      <trans-unit id="removeItemAction" datatype="html"><source> Remove </source></trans-unit>
+      <trans-unit id="removeItemTitle" datatype="html"><source> Remove model </source></trans-unit>
       <trans-unit id="removeItemQuestion" datatype="html"><source>What happened to this model?</source></trans-unit>
-      <trans-unit id="removeNoLongerOwned" datatype="html"><source>I no longer own this model</source></trans-unit>
-      <trans-unit id="removeAddedByMistake" datatype="html"><source>I added it by mistake</source></trans-unit>
+      <trans-unit id="removeNoLongerOwned" datatype="html"><source> I no longer own this model </source></trans-unit>
+      <trans-unit id="removeAddedByMistake" datatype="html"><source> I added it by mistake </source></trans-unit>
       <trans-unit id="removeOutcomeHelp" datatype="html"><source> Record what happened. The model will remain in Former Items with its history. </source></trans-unit>
-      <trans-unit id="backAction" datatype="html"><source>Back</source></trans-unit>
+      <trans-unit id="backAction" datatype="html"><source> Back </source></trans-unit>
       <trans-unit id="mistakenRemovalRecovery" datatype="html"><source> The model will move to Recently Deleted. You can restore this same record for 30 days. </source></trans-unit>
       <trans-unit id="mistakenRemovalConsequences" datatype="html"><source> After that, the record, personal photos and history are permanently deleted. Existing public, share-link or Exchange access may become effective again after restore only if it is still valid; revoked access stays revoked. </source></trans-unit>
-      <trans-unit id="moveToRecentlyDeleted" datatype="html"><source>Move to Recently Deleted</source></trans-unit>
+      <trans-unit id="moveToRecentlyDeleted" datatype="html"><source> Move to Recently Deleted </source></trans-unit>
       <trans-unit id="deletedMistakenEntry" datatype="html"><source>Added by mistake</source></trans-unit>
       <trans-unit id="deletedFormerItem" datatype="html"><source>Former item</source></trans-unit>
       <trans-unit id="recoverUntil" datatype="html"><source>Recover until <x id="RECOVERY_DEADLINE" equiv-text="this.display.dateTime(item.purge_after)"/></source></trans-unit>
@@ -29449,29 +29449,29 @@
       <trans-unit id="r7MediaPending" datatype="html"><source>Ready for human review</source></trans-unit>
       <trans-unit id="r7MediaRejected" datatype="html"><source>Rejected</source></trans-unit>
       <trans-unit id="r7MediaUnavailable" datatype="html"><source>Needs a fresh review</source></trans-unit>
-      <trans-unit id="r7OwnerApprove" datatype="html"><source>Approve candidate</source></trans-unit>
+      <trans-unit id="r7OwnerApprove" datatype="html"><source> Approve candidate </source></trans-unit>
       <trans-unit id="r7OwnerDecisionApproved" datatype="html"><source>Approved by Owner</source></trans-unit>
       <trans-unit id="r7OwnerDecisionHeading" datatype="html"><source>Owner decision</source></trans-unit>
       <trans-unit id="r7OwnerDecisionHistory" datatype="html"><source>Owner decision</source></trans-unit>
       <trans-unit id="r7OwnerDecisionRejected" datatype="html"><source>Rejected by Owner</source></trans-unit>
-      <trans-unit id="r7OwnerNoPublication" datatype="html"><source>Approval does not select this image or publish it in the Catalogue.</source></trans-unit>
-      <trans-unit id="r7OwnerNoRecommendation" datatype="html"><source>No Reviewer recommendation has been recorded. You may still make an explicit decision after your own review.</source></trans-unit>
-      <trans-unit id="r7OwnerReject" datatype="html"><source>Reject candidate</source></trans-unit>
-      <trans-unit id="r7RecommendationApprove" datatype="html"><source>Recommend approval</source></trans-unit>
-      <trans-unit id="r7RecommendationHeading" datatype="html"><source>Reviewer recommendation</source></trans-unit>
-      <trans-unit id="r7RecommendationNoProductEffect" datatype="html"><source>This does not approve, select or publish the image.</source></trans-unit>
+      <trans-unit id="r7OwnerNoPublication" datatype="html"><source> Approval does not select this image or publish it in the Catalogue. </source></trans-unit>
+      <trans-unit id="r7OwnerNoRecommendation" datatype="html"><source> No Reviewer recommendation has been recorded. You may still make an explicit decision after your own review. </source></trans-unit>
+      <trans-unit id="r7OwnerReject" datatype="html"><source> Reject candidate </source></trans-unit>
+      <trans-unit id="r7RecommendationApprove" datatype="html"><source> Recommend approval </source></trans-unit>
+      <trans-unit id="r7RecommendationHeading" datatype="html"><source> Reviewer recommendation </source></trans-unit>
+      <trans-unit id="r7RecommendationNoProductEffect" datatype="html"><source> This does not approve, select or publish the image. </source></trans-unit>
       <trans-unit id="r7RecommendationNone" datatype="html"><source>No recommendation yet</source></trans-unit>
       <trans-unit id="r7RecommendationOutcome" datatype="html"><source>Recommendation</source></trans-unit>
-      <trans-unit id="r7RecommendationOwnerReview" datatype="html"><source>Needs Owner review</source></trans-unit>
-      <trans-unit id="r7RecommendationReject" datatype="html"><source>Recommend rejection</source></trans-unit>
-      <trans-unit id="r7RecommendationSave" datatype="html"><source>Save recommendation</source></trans-unit>
-      <trans-unit id="r7ReviewAll" datatype="html"><source>All</source></trans-unit>
+      <trans-unit id="r7RecommendationOwnerReview" datatype="html"><source> Needs Owner review </source></trans-unit>
+      <trans-unit id="r7RecommendationReject" datatype="html"><source> Recommend rejection </source></trans-unit>
+      <trans-unit id="r7RecommendationSave" datatype="html"><source> Save recommendation </source></trans-unit>
+      <trans-unit id="r7ReviewAll" datatype="html"><source> All </source></trans-unit>
       <trans-unit id="r7ReviewApproved" datatype="html"><source>The candidate was approved. It was not selected or published.</source></trans-unit>
       <trans-unit id="r7ReviewBack" datatype="html"><source>Back to candidates</source></trans-unit>
       <trans-unit id="r7ReviewCandidateCount" datatype="html"><source>Candidates:</source></trans-unit>
-      <trans-unit id="r7ReviewChanged" datatype="html"><source>The candidate or its evidence changed. Reload before making a decision.</source></trans-unit>
+      <trans-unit id="r7ReviewChanged" datatype="html"><source> The candidate or its evidence changed. Reload before making a decision. </source></trans-unit>
       <trans-unit id="r7ReviewCurrentRecommendation" datatype="html"><source>Current recommendation</source></trans-unit>
-      <trans-unit id="r7ReviewDecided" datatype="html"><source>Decided</source></trans-unit>
+      <trans-unit id="r7ReviewDecided" datatype="html"><source> Decided </source></trans-unit>
       <trans-unit id="r7ReviewDetailLoading" datatype="html"><source>Loading candidate…</source></trans-unit>
       <trans-unit id="r7ReviewDimensions" datatype="html"><source>Dimensions</source></trans-unit>
       <trans-unit id="r7ReviewEmptyBody" datatype="html"><source>Prepared candidates will appear here after processing.</source></trans-unit>
@@ -29482,20 +29482,20 @@
       <trans-unit id="r7ReviewErrorStale" datatype="html"><source>The candidate or its evidence changed. Reload and review the current version.</source></trans-unit>
       <trans-unit id="r7ReviewFileSize" datatype="html"><source>File size</source></trans-unit>
       <trans-unit id="r7ReviewHistory" datatype="html"><source>Review history</source></trans-unit>
-      <trans-unit id="r7ReviewLoadMore" datatype="html"><source>Load more</source></trans-unit>
+      <trans-unit id="r7ReviewLoadMore" datatype="html"><source> Load more </source></trans-unit>
       <trans-unit id="r7ReviewMediaId" datatype="html"><source>Media ID</source></trans-unit>
-      <trans-unit id="r7ReviewOpenCandidate" datatype="html"><source>Review candidate</source></trans-unit>
+      <trans-unit id="r7ReviewOpenCandidate" datatype="html"><source> Review candidate </source></trans-unit>
       <trans-unit id="r7ReviewPassed" datatype="html"><source>Passed</source></trans-unit>
-      <trans-unit id="r7ReviewPending" datatype="html"><source>To review</source></trans-unit>
-      <trans-unit id="r7ReviewPreviewUnavailable" datatype="html"><source>Preview is unavailable. Review details remain readable.</source></trans-unit>
+      <trans-unit id="r7ReviewPending" datatype="html"><source> To review </source></trans-unit>
+      <trans-unit id="r7ReviewPreviewUnavailable" datatype="html"><source> Preview is unavailable. Review details remain readable. </source></trans-unit>
       <trans-unit id="r7ReviewPublicCredit" datatype="html"><source>Public credit:</source></trans-unit>
-      <trans-unit id="r7ReviewQueueChanged" datatype="html"><source>Evidence changed; reload before reviewing.</source></trans-unit>
+      <trans-unit id="r7ReviewQueueChanged" datatype="html"><source> Evidence changed; reload before reviewing. </source></trans-unit>
       <trans-unit id="r7ReviewQueueLoading" datatype="html"><source>Loading candidates…</source></trans-unit>
       <trans-unit id="r7ReviewReason" datatype="html"><source>Review note</source></trans-unit>
-      <trans-unit id="r7ReviewReasonHelp" datatype="html"><source>Required. Describe what you checked or why the Owner should inspect it again.</source></trans-unit>
+      <trans-unit id="r7ReviewReasonHelp" datatype="html"><source> Required. Describe what you checked or why the Owner should inspect it again. </source></trans-unit>
       <trans-unit id="r7ReviewRecommendationSaved" datatype="html"><source>Recommendation saved. The Owner still makes the decision.</source></trans-unit>
       <trans-unit id="r7ReviewReferences" datatype="html"><source>Qualified references</source></trans-unit>
-      <trans-unit id="r7ReviewRefresh" datatype="html"><source>Refresh</source></trans-unit>
+      <trans-unit id="r7ReviewRefresh" datatype="html"><source> Refresh </source></trans-unit>
       <trans-unit id="r7ReviewRejected" datatype="html"><source>The candidate was rejected. Its review history was preserved.</source></trans-unit>
       <trans-unit id="r7ReviewRetry" datatype="html"><source>Try again</source></trans-unit>
       <trans-unit id="r7ReviewStateFilter" datatype="html"><source>Candidate state</source></trans-unit>
@@ -29509,12 +29509,12 @@
       <trans-unit id="catalogueLinkItem" datatype="html"><source>Link to Catalogue</source></trans-unit>
       <trans-unit id="exchangeLegalRequired" datatype="html"><source>Review and confirm the current Terms and Privacy Policy to use Exchange.</source></trans-unit>
       <trans-unit id="exchangeReviewDocuments" datatype="html"><source>Review documents</source></trans-unit>
-      <trans-unit id="exchangeReturnToItem" datatype="html"><source>Return to item</source></trans-unit>
+      <trans-unit id="exchangeReturnToItem" datatype="html"><source> Return to item </source></trans-unit>
       <trans-unit id="catalogueReplaceImage" datatype="html"><source>Replace image</source></trans-unit>
       <trans-unit id="catalogueAddImage" datatype="html"><source>Add image</source></trans-unit>
       <trans-unit id="catalogueSearchLoading" datatype="html"><source>Searching Catalogue…</source></trans-unit>
-      <trans-unit id="catalogueSearchEmpty" datatype="html"><source>No models found. Try another name or article.</source></trans-unit>
-      <trans-unit id="r7ReviewPreparedOnly" datatype="html"><source>This queue contains candidates prepared through the R7 workflow.</source></trans-unit>
+      <trans-unit id="catalogueSearchEmpty" datatype="html"><source> No models found. Try another name or article. </source></trans-unit>
+      <trans-unit id="r7ReviewPreparedOnly" datatype="html"><source> This queue contains candidates prepared through the R7 workflow. </source></trans-unit>
       <trans-unit id="r7ReviewManualImages" datatype="html"><source>View manual uploads in Images</source></trans-unit>
       <trans-unit id="catalogueWorkspaceBackToModel" datatype="html"><source>Back to model</source></trans-unit>
       <trans-unit id="catalogueManageImage" datatype="html">
@@ -29748,7 +29748,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueDeleteFromCatalogue" datatype="html">
-        <source>Delete from Catalogue</source>
+        <source> Delete from Catalogue </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">356,358</context>
@@ -29787,7 +29787,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueContextCreateManufacturer" datatype="html">
-        <source> Create manufacturer </source>
+        <source>Create manufacturer</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
           <context context-type="linenumber">23,25</context>
@@ -29901,7 +29901,7 @@
         <source> You do not have a current copy of this model. </source>
       </trans-unit>
       <trans-unit id="catalogueCollectOpenCopies" datatype="html">
-        <source> Open my copies </source>
+        <source>Open my copies</source>
       </trans-unit>
       <trans-unit id="catalogueCollectSaving" datatype="html">
         <source>Adding…</source>
@@ -29961,7 +29961,7 @@
         <source>Sign in to add to your collection</source>
       </trans-unit>
       <trans-unit id="catalogueCopyAddedAt" datatype="html">
-        <source>Added <x id="INTERPOLATION" equiv-text=" copy.created_at | date: 'medium' "/></source>
+        <source>Added <x id="INTERPOLATION" equiv-text="{{ copy.created_at | date: &apos;medium&apos; }}"/></source>
       </trans-unit>
       <trans-unit id="acquisitionSimpleDate" datatype="html">
         <source>Acquisition date</source>
@@ -30000,7 +30000,7 @@
         <source>Back to your account</source>
       </trans-unit>
       <trans-unit id="demoCatalogueSelection" datatype="html">
-        <source>A selection of models from the OMA VERSTAS catalogue.</source>
+        <source> A selection of models from the OMA VERSTAS catalogue. </source>
       </trans-unit>
       <trans-unit id="demoExit" datatype="html">
         <source>Leave demo</source>
@@ -30012,10 +30012,10 @@
         <source>The demo was updated in another tab.</source>
       </trans-unit>
       <trans-unit id="demoRefreshChanges" datatype="html">
-        <source>Refresh demo</source>
+        <source> Refresh demo </source>
       </trans-unit>
       <trans-unit id="demoMemoryOnly" datatype="html">
-        <source>Changes last until you close this page.</source>
+        <source> Changes last until you close this page. </source>
       </trans-unit>
       <trans-unit id="demoMode" datatype="html">
         <source>Demo</source>
@@ -30030,13 +30030,13 @@
         <source>Language and theme</source>
       </trans-unit>
       <trans-unit id="demoResetBody" datatype="html">
-        <source>Restore the original demo collections and discard your demo changes.</source>
+        <source> Restore the original demo collections and discard your demo changes. </source>
       </trans-unit>
       <trans-unit id="demoResetFailed" datatype="html">
         <source>Could not reset the demo. Try again.</source>
       </trans-unit>
       <trans-unit id="demoStartOver" datatype="html">
-        <source>Start over</source>
+        <source> Start over </source>
       </trans-unit>
       <trans-unit id="demoTry" datatype="html">
         <source>Try the demo</source>
@@ -30096,7 +30096,7 @@
         <source> Save packaging </source>
       </trans-unit>
       <trans-unit id="demoCollectionOptions" datatype="html">
-        <source>Sort &amp; filter</source>
+        <source> Sort &amp; filter </source>
       </trans-unit>
       <trans-unit id="earlierImports" datatype="html">
         <source>Earlier imports</source>
@@ -30244,16 +30244,16 @@
         <source>Choose a supported packaging condition.</source>
       </trans-unit>
       <trans-unit id="transferPreserveExtras" datatype="html">
-        <source>Keep extra columns</source>
+        <source> Keep extra columns </source>
       </trans-unit>
       <trans-unit id="transferCombinedPackaging" datatype="html">
-        <source>Packaging presence and description</source>
+        <source> Packaging presence and description </source>
       </trans-unit>
       <trans-unit id="transferFindCatalogueLinks" datatype="html">
-        <source>Find Catalogue matches</source>
+        <source> Find Catalogue matches </source>
       </trans-unit>
       <trans-unit id="transferImportWithoutCatalogue" datatype="html">
-        <source>Import without Catalogue links</source>
+        <source> Import without Catalogue links </source>
       </trans-unit>
       <trans-unit id="transferPasteSource" datatype="html">
         <source>Or paste a model list</source>
@@ -30262,7 +30262,7 @@
         <source> Enter one model per line. Example: GAZ-69, green, bought for 20 EUR. Review or correct the suggested fields before adding. For tab-separated columns, put headers on the first line. </source>
       </trans-unit>
       <trans-unit id="transferTemplate" datatype="html">
-        <source>Download optional CSV template</source>
+        <source> Download optional CSV template </source>
       </trans-unit>
       <trans-unit id="transferExplicitExclusions" datatype="html">
         <source>Excluded by you</source>
@@ -30271,7 +30271,7 @@
         <source>Review queue filters</source>
       </trans-unit>
       <trans-unit id="catalogueMediaQueueByModel" datatype="html">
-        <source>By model</source>
+        <source> By model </source>
       </trans-unit>
       <trans-unit id="catalogueMediaLibraryScope" datatype="html">
         <source>Image library scope</source>
@@ -30286,10 +30286,10 @@
         <source>Action code</source>
       </trans-unit>
       <trans-unit id="adminAuditShowRecent" datatype="html">
-        <source>Show latest three</source>
+        <source> Show latest three </source>
       </trans-unit>
       <trans-unit id="adminAuditShowAll" datatype="html">
-        <source>Show all</source>
+        <source> Show all </source>
       </trans-unit>
       <trans-unit id="adminAuditRolesUpdated" datatype="html">
         <source>Capabilities updated</source>
@@ -30376,7 +30376,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="registrationVerificationNote" datatype="html">
-        <source>After you register, we will send an email to verify your address.</source>
+        <source> After you register, we will send an email to verify your address. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
           <context context-type="linenumber">50,52</context>
@@ -30390,7 +30390,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="contactsRegistry" datatype="html">
-        <source> Roskomnadzor registry entry <x id="START_LINK" ctype="x-a" equiv-text="&lt;a [href]=&quot;registryUrl&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ registryNumber }}"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </source>
+        <source> Roskomnadzor registry entry <x id="START_LINK" ctype="x-a" equiv-text="&lt;a [href]=&quot;registryUrl&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ registryNumber }}"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a
+        &gt;"/>. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/legal/legal-page.html</context>
           <context context-type="linenumber">175,178</context>
@@ -30415,7 +30416,7 @@
         <source> In my collection: <x id="INTERPOLATION" equiv-text="{{ seriesProgress.owned_positions }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ seriesProgress.total_positions }}"/> </source>
       </trans-unit>
       <trans-unit id="catalogueManufacturerBeingFilled" datatype="html">
-        <source> This manufacturer's models will appear as the Catalogue grows. </source>
+        <source> This manufacturer&apos;s models will appear as the Catalogue grows. </source>
       </trans-unit>
       <trans-unit id="catalogueEditorSourcesAndVersion" datatype="html">
         <source>Sources and version</source>
@@ -30427,7 +30428,7 @@
         <source>This verification link or code is invalid. Request a new email.</source>
       </trans-unit>
       <trans-unit id="verificationOpenEmail" datatype="html">
-        <source>Open the link in your verification email to confirm your address.</source>
+        <source> Open the link in your verification email to confirm your address. </source>
       </trans-unit>
       <trans-unit id="verificationManualOption" datatype="html">
         <source>Enter a code manually</source>
@@ -30436,7 +30437,7 @@
         <source>Code from the verification link</source>
       </trans-unit>
       <trans-unit id="verificationRequestLink" datatype="html">
-        <source>Request a verification email</source>
+        <source> Request a verification email </source>
       </trans-unit>
       <trans-unit id="showcaseBackToSettings" datatype="html">
         <source> Back to showcase settings </source>
@@ -30448,7 +30449,7 @@
         <source>View photo <x id="INTERPOLATION" equiv-text="{{ position + 1 }}"/></source>
       </trans-unit>
       <trans-unit id="privacyPolicyShowcasePhotos" datatype="html">
-        <source>Personal photos are visible only to you until you choose them for public display. In a public showcase, only selected processed photos can appear, and only while the collection, item and profile are public. Prices, purchase dates, seller details and private notes stay private. Access links never include these personal photos.</source>
+        <source> Personal photos are visible only to you until you choose them for public display. In a public showcase, only selected processed photos can appear, and only while the collection, item and profile are public. Prices, purchase dates, seller details and private notes stay private. Access links never include these personal photos. </source>
       </trans-unit>
       <trans-unit id="collectionShowcase" datatype="html">
         <source> Public showcase </source>
@@ -30553,7 +30554,7 @@
         <source>Loading showcase settings…</source>
       </trans-unit>
       <trans-unit id="showcaseManageLinks" datatype="html">
-        <source> Manage share links </source>
+        <source>Manage share links</source>
       </trans-unit>
       <trans-unit id="showcaseManageProfile" datatype="html">
         <source>Manage your public profile</source>
@@ -30565,7 +30566,7 @@
         <source>View as a visitor</source>
       </trans-unit>
       <trans-unit id="showcaseRefresh" datatype="html">
-        <source>Refresh</source>
+        <source> Refresh </source>
       </trans-unit>
       <trans-unit id="showcaseRefreshError" datatype="html">
         <source>Settings saved. Refresh to see the latest showcase.</source>
@@ -30611,6 +30612,226 @@
       </trans-unit>
       <trans-unit id="unsavedSaveError" datatype="html">
         <source>Some changes could not be saved. Review the remaining changes and try again.</source>
+      </trans-unit>
+      <trans-unit id="catalogueSearchAndFilters" datatype="html">
+        <source>Search and filters</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
+          <context context-type="linenumber">118,119</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/series-page.html</context>
+          <context context-type="linenumber">63,64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="discoveryTagline" datatype="html">
+        <source>Your collection. Your diecast world.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/discovery/home-page.html</context>
+          <context context-type="linenumber">5,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="discoveryDescription" datatype="html">
+        <source> An independent catalogue of Soviet vehicle scale models from different manufacturers. We bring together models, series and variations in one place, making it easy to discover new releases, build your personal collection and save models to your favourites. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/discovery/home-page.html</context>
+          <context context-type="linenumber">7,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="discoverySupport" datatype="html">
+        <source>Support project</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/discovery/home-page.html</context>
+          <context context-type="linenumber">12,13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="discoveryUnavailable" datatype="html">
+        <source>The catalogue could not be loaded. Please try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/discovery/home-page.html</context>
+          <context context-type="linenumber">22,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="discoveryManufacturers" datatype="html">
+        <source>Manufacturers</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/discovery/home-page.html</context>
+          <context context-type="linenumber">28,29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="discoveryLoading" datatype="html">
+        <source>Loading catalogue…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/discovery/home-page.html</context>
+          <context context-type="linenumber">30,31</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/discovery/home-page.html</context>
+          <context context-type="linenumber">105,106</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="discoveryPreviousManufacturers" datatype="html">
+        <source>Previous manufacturers</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/discovery/home-page.html</context>
+          <context context-type="linenumber">36,37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="discoveryNextManufacturers" datatype="html">
+        <source>Next manufacturers</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/discovery/home-page.html</context>
+          <context context-type="linenumber">85,86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="discoveryNoManufacturers" datatype="html">
+        <source> Published manufacturers will appear here. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/discovery/home-page.html</context>
+          <context context-type="linenumber">97,102</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="discoveryPopularModels" datatype="html">
+        <source>Popular models</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/discovery/home-page.html</context>
+          <context context-type="linenumber">103,104</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="discoveryPreviousModels" datatype="html">
+        <source>Previous models</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/discovery/home-page.html</context>
+          <context context-type="linenumber">111,112</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="discoveryNextModels" datatype="html">
+        <source>Next models</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/discovery/home-page.html</context>
+          <context context-type="linenumber">135,136</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="discoveryNoModels" datatype="html">
+        <source>Published models will appear here.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/discovery/home-page.html</context>
+          <context context-type="linenumber">146,150</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="discoverySingleModel" datatype="html">
+        <source>1 model in catalogue</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/discovery/home-page.ts</context>
+          <context context-type="linenumber">102</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="discoveryModelCount" datatype="html">
+        <source><x id="MODEL_COUNT" equiv-text="count"/> models in catalogue</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/discovery/home-page.ts</context>
+          <context context-type="linenumber">103</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="milaMainNavigation" datatype="html">
+        <source>Main navigation</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+          <context context-type="linenumber">2</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="milaNavHome" datatype="html">
+        <source>Home</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="milaOpenNavigation" datatype="html">
+        <source>Open navigation</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="milaBrandHome" datatype="html">
+        <source>OMA VERSTAS home</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+          <context context-type="linenumber">42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="milaUtilityNavigation" datatype="html">
+        <source>Your account and catalogue search</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+          <context context-type="linenumber">12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="milaSearchCatalogue" datatype="html">
+        <source>Search catalogue</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="milaSupportProject" datatype="html">
+        <source>Support project</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+          <context context-type="linenumber">32,35</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+          <context context-type="linenumber">43,45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="milaFooterNavigation" datatype="html">
+        <source>Footer navigation</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="milaInformationNavigation" datatype="html">
+        <source>Information</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="milaContacts" datatype="html">
+        <source>Contacts</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+          <context context-type="linenumber">46,47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="milaPrivacyPolicy" datatype="html">
+        <source>Privacy policy</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+          <context context-type="linenumber">47,48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="milaDesignCredit" datatype="html">
+        <source>© 2026. Designed and developed by Oleg Shaltaev and Mila Shaltaeva.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+          <context context-type="linenumber">54,56</context>
+        </context-group>
       </trans-unit>
     </body>
   </file>

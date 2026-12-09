@@ -181,7 +181,7 @@ export class WishlistPage implements OnInit, OnDestroy {
         },
         error: () => {
           if (requestGeneration !== this.wishlistRequestGeneration) return;
-          this.listError.set($localize`:@@wishlistLoadError:Could not load Wishlist.`);
+          this.listError.set($localize`:@@wishlistLoadError:Could not load Favourites.`);
         },
       });
   }
@@ -343,7 +343,7 @@ export class WishlistPage implements OnInit, OnDestroy {
             this.load();
           },
           error: () =>
-            this.dialogError.set($localize`:@@wishlistSaveError:Could not save Wishlist item.`),
+            this.dialogError.set($localize`:@@wishlistSaveError:Could not save Favourites item.`),
         });
       return;
     }
@@ -379,7 +379,7 @@ export class WishlistPage implements OnInit, OnDestroy {
         this.load();
       },
       error: () =>
-        this.dialogError.set($localize`:@@wishlistSaveError:Could not save Wishlist item.`),
+        this.dialogError.set($localize`:@@wishlistSaveError:Could not save Favourites item.`),
     });
   }
 
@@ -387,7 +387,7 @@ export class WishlistPage implements OnInit, OnDestroy {
     this.mutateRow(
       item,
       this.api.dismissWishlist(item.id),
-      $localize`:@@wishlistDismissError:Could not dismiss this Wishlist item.`,
+      $localize`:@@wishlistDismissError:Could not dismiss this Favourites item.`,
     );
   }
 
@@ -395,17 +395,18 @@ export class WishlistPage implements OnInit, OnDestroy {
     this.mutateRow(
       item,
       this.api.reactivateWishlist(item.id),
-      $localize`:@@wishlistReactivateError:Could not reactivate this Wishlist item.`,
+      $localize`:@@wishlistReactivateError:Could not reactivate this Favourites item.`,
     );
   }
 
   protected remove(item: WishlistItem): void {
     if (this.isRowPending(item.id)) return;
-    if (!globalThis.confirm($localize`:@@wishlistDeleteConfirm:Remove this Wishlist item?`)) return;
+    if (!globalThis.confirm($localize`:@@wishlistDeleteConfirm:Remove this Favourites item?`))
+      return;
     this.mutateRow(
       item,
       this.api.deleteWishlist(item.id),
-      $localize`:@@wishlistRemoveError:Could not remove this Wishlist item.`,
+      $localize`:@@wishlistRemoveError:Could not remove this Favourites item.`,
     );
   }
 
@@ -525,7 +526,7 @@ export class WishlistPage implements OnInit, OnDestroy {
   }
 
   protected moreWishlistActionsLabel(itemName: string): string {
-    return $localize`:@@moreWishlistActionsContext:More Wishlist actions for ${itemName}:ITEM_NAME:`;
+    return $localize`:@@moreWishlistActionsContext:More Favourites actions for ${itemName}:ITEM_NAME:`;
   }
 
   protected convertWishlistLabel(itemName: string): string {
@@ -533,19 +534,19 @@ export class WishlistPage implements OnInit, OnDestroy {
   }
 
   protected editWishlistLabel(itemName: string): string {
-    return $localize`:@@editWishlistContext:Edit Wishlist item ${itemName}:ITEM_NAME:`;
+    return $localize`:@@editWishlistContext:Edit Favourites item ${itemName}:ITEM_NAME:`;
   }
 
   protected dismissWishlistLabel(itemName: string): string {
-    return $localize`:@@dismissWishlistContext:Dismiss Wishlist item ${itemName}:ITEM_NAME:`;
+    return $localize`:@@dismissWishlistContext:Dismiss Favourites item ${itemName}:ITEM_NAME:`;
   }
 
   protected removeWishlistLabel(itemName: string): string {
-    return $localize`:@@removeWishlistContext:Remove Wishlist item ${itemName}:ITEM_NAME:`;
+    return $localize`:@@removeWishlistContext:Remove Favourites item ${itemName}:ITEM_NAME:`;
   }
 
   protected reactivateWishlistLabel(itemName: string): string {
-    return $localize`:@@reactivateWishlistContext:Reactivate Wishlist item ${itemName}:ITEM_NAME:`;
+    return $localize`:@@reactivateWishlistContext:Reactivate Favourites item ${itemName}:ITEM_NAME:`;
   }
 
   protected isRowPending(itemId: string): boolean {
@@ -570,8 +571,8 @@ export class WishlistPage implements OnInit, OnDestroy {
 
   protected formTitle(): string {
     return this.editingId()
-      ? $localize`:@@wishlistEditTitle:Edit Wishlist item`
-      : $localize`:@@wishlistCreateTitle:Add to Wishlist`;
+      ? $localize`:@@wishlistEditTitle:Edit Favourites item`
+      : $localize`:@@wishlistCreateTitle:Add to Favourites`;
   }
 
   protected chooseCreateMode(mode: 'catalogue' | 'manual'): void {

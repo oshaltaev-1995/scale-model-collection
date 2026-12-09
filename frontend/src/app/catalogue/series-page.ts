@@ -25,6 +25,7 @@ import {
 import { AuthService } from '../core/auth.service';
 import { catalogueModelCount, localizedCountNoun } from '../core/localized-count';
 import { CatalogueCard } from './catalogue-card';
+import { CataloguePagination } from './catalogue-pagination';
 import { CatalogueSectionActions } from './catalogue-section-actions';
 import { CatalogueSectionHeader } from './catalogue-section-header';
 
@@ -33,6 +34,7 @@ import { WorkspaceScope } from '../core/workspace-scope';
 @Component({
   imports: [
     CatalogueCard,
+    CataloguePagination,
     CatalogueSectionActions,
     CatalogueSectionHeader,
     FormsModule,
@@ -60,7 +62,7 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
   protected readonly error = signal('');
   protected readonly page = signal(1);
   protected readonly total = signal(0);
-  protected readonly pageSize = 24;
+  protected readonly pageSize = 12;
   protected readonly modelCount = catalogueModelCount;
   protected search = '';
   protected sort: 'catalogue' | 'title' | 'article' = 'catalogue';

@@ -1198,7 +1198,7 @@ export class TransfersPage implements OnInit, OnDestroy {
       RESTORE_PRIVACY_SETTINGS_NOT_APPLIED: $localize`:@@restorePrivacyNotApplied:Existing account privacy settings are preserved and are not overwritten by collection restore.`,
       RESTORE_CATALOGUE_IDENTITY_CHANGED: $localize`:@@restoreCatalogueChanged:A Catalogue identity changed, so its restored item is safely left unlinked.`,
       RESTORE_CATALOGUE_IDENTITY_MISSING: $localize`:@@restoreCatalogueMissing:A Catalogue identity is unavailable, so its restored item is safely left unlinked.`,
-      RESTORE_WISHLIST_DUPLICATE_SKIPPED: $localize`:@@restoreWishlistDuplicate:An already active Wishlist identity was not duplicated.`,
+      RESTORE_WISHLIST_DUPLICATE_SKIPPED: $localize`:@@restoreWishlistDuplicate:An already active Favourites identity was not duplicated.`,
       IMPORT_APPLY_WORKER_FAILED: $localize`:@@errorImportApplyWorker:Atomic apply could not finish after safe retries. No partial import was committed; build and approve a new preview.`,
       IMPORT_TAG_PREVIEW_STALE: $localize`:@@errorImportTagPreviewStale:A reviewed existing Tag changed or was deleted. No partial import was committed; build and review a new preview.`,
       IMPORT_TAG_CONFLICT: $localize`:@@errorImportTagConflict:Tag definitions changed during apply and could not be resolved safely. No partial import was committed; build a new preview.`,

@@ -1341,7 +1341,7 @@
           <legend i18n="@@exportScope">Export scope</legend>
           <label class="check">
             <input type="radio" name="scope" value="all" [(ngModel)]="exportScope" />
-            <span i18n="@@allCollectionsWishlist">All collections and Wishlist</span>
+            <span i18n="@@allCollectionsWishlist">All collections and Favourites</span>
           </label>
           <label class="check">
             <input
@@ -1351,7 +1351,7 @@
               [(ngModel)]="exportScope"
               [disabled]="exportKind === 'account_data'"
             />
-            <span i18n="@@oneCollection">One collection (Wishlist excluded)</span>
+            <span i18n="@@oneCollection">One collection (Favourites excluded)</span>
           </label>
         </fieldset>
         @if (exportScope === 'collection') {

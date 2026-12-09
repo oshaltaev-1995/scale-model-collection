@@ -48,7 +48,7 @@ describe('CatalogueManufacturerPage', () => {
 
   beforeEach(async () => {
     query = new BehaviorSubject(convertToParamMap({ page: '4' }));
-    listItems = vi.fn(() => of({ items: [], page: 4, page_size: 24, total: 310 }));
+    listItems = vi.fn(() => of({ items: [], page: 4, page_size: 12, total: 310 }));
     await TestBed.configureTestingModule({
       imports: [CatalogueManufacturerPage],
       providers: [
@@ -92,14 +92,14 @@ describe('CatalogueManufacturerPage', () => {
       q: '',
       sort: 'catalogue',
       page: 4,
-      pageSize: 24,
+      pageSize: 12,
     });
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('app-catalogue-section-header h1')?.textContent).toBe('DeAgostini');
     expect(root.querySelector('.taxonomy-logo img')?.getAttribute('src')).toBe(
       manufacturer.logo_url,
     );
-    expect(root.textContent).toContain('Page 4 of 13');
+    expect(root.textContent).toContain('Page 4 of 26');
     expect(root.textContent).toContain('In the Catalogue: 310 models');
   });
 
@@ -111,7 +111,7 @@ describe('CatalogueManufacturerPage', () => {
       series,
       primary_image: { url: '/manufacturer-stale.webp', alt_text: 'Model A' },
     };
-    const page = { items: [record], page: 4, page_size: 24, total: 310 };
+    const page = { items: [record], page: 4, page_size: 12, total: 310 };
     listItems.mockReturnValueOnce(of(page)).mockReturnValueOnce(
       of({
         ...page,
@@ -129,12 +129,12 @@ describe('CatalogueManufacturerPage', () => {
       q: 'published model',
       sort: 'title',
       page: 4,
-      pageSize: 24,
+      pageSize: 12,
     });
     expect(root.querySelector('.item-grid img[loading="lazy"]')?.getAttribute('src')).toBe(
       '/maker-new.webp',
     );
-    expect(root.textContent).toContain('Page 4 of 13');
+    expect(root.textContent).toContain('Page 4 of 26');
   });
 
   it('renders all six expanded series with managed logos and exact counts', () => {
@@ -147,5 +147,27 @@ describe('CatalogueManufacturerPage', () => {
       expect(card?.querySelector('img')?.src).toBe(expected.logo_url);
       expect(card?.textContent).toContain(String(expected.item_count));
     }
+  });
+  it('paginates all series without truncating later catalogues', () => {
+    const api = TestBed.inject(CatalogueService);
+    api.getManufacturer = vi.fn(() =>
+      of({
+        manufacturer,
+        item_count: 20,
+        series: Array.from({ length: 20 }, (_, index) => ({
+          ...series,
+          id: `page-series-${index}`,
+          name: `Series ${index}`,
+        })),
+      }),
+    );
+    query.next(convertToParamMap({ seriesPage: '2' }));
+    fixture.detectChanges();
+    const cards = [
+      ...fixture.nativeElement.querySelectorAll('.taxonomy-cards a'),
+    ] as HTMLAnchorElement[];
+    expect(cards).toHaveLength(8);
+    expect(cards[0].getAttribute('href')).toBe('/catalogue/series/page-series-12');
+    expect(cards[7].getAttribute('href')).toBe('/catalogue/series/page-series-19');
   });
 });

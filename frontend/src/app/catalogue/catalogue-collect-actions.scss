@@ -39,6 +39,34 @@
 .wishlist-action.active .wishlist-heart {
   color: var(--smc-accent-strong);
 }
+.favourites-only .wishlist-action {
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  color: #f5efe8;
+}
+.favourites-only .wishlist-action:hover,
+.favourites-only .wishlist-action:focus-visible {
+  background: rgb(245 239 232 / 12%);
+}
+.favourites-only .wishlist-heart {
+  color: #f5efe8;
+  font-size: 2rem;
+}
+.favourites-only .wishlist-action.active .wishlist-heart {
+  color: #f5efe8;
+}
+.favourites-only + .collect-followup:has(.inline-error) {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  width: min(16rem, 75vw);
+  border: 1px solid var(--smc-border);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  background: var(--smc-surface);
+}
 .add-another {
   background: transparent;
   border-color: transparent;

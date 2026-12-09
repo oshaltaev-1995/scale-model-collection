@@ -137,7 +137,11 @@ export const communityNetworkGuard: CanActivateFn = () => {
 };
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'login' },
+  {
+    path: '',
+    pathMatch: 'full',
+    loadComponent: () => import('./discovery/home-page').then((module) => module.DiscoveryHomePage),
+  },
   {
     path: 'demo',
     loadChildren: () => import('./demo/demo.routes').then((module) => module.demoRoutes),

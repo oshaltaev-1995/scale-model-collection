@@ -31,7 +31,7 @@ describe('CatalogueSeriesPage', () => {
 
   beforeEach(async () => {
     query = new BehaviorSubject(convertToParamMap({ page: '2' }));
-    listItems = vi.fn(() => of({ items: [], page: 2, page_size: 24, total: 153 }));
+    listItems = vi.fn(() => of({ items: [], page: 2, page_size: 12, total: 153 }));
     await TestBed.configureTestingModule({
       imports: [CatalogueSeriesPage],
       providers: [
@@ -89,14 +89,14 @@ describe('CatalogueSeriesPage', () => {
       sort: 'catalogue',
       ownership: 'all',
       page: 2,
-      pageSize: 24,
+      pageSize: 12,
     });
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('app-catalogue-section-header h1')?.textContent).toBe(
       series.display_name,
     );
     expect(root.querySelector('.taxonomy-logo img')?.getAttribute('src')).toBe(series.logo_url);
-    expect(root.textContent).toContain('Page 2 of 7');
+    expect(root.textContent).toContain('Page 2 of 13');
     expect(root.querySelector('.section-count')?.textContent).toContain(
       'In the Catalogue: 153 models',
     );
@@ -122,7 +122,7 @@ describe('CatalogueSeriesPage', () => {
       series,
       primary_image: { url: '/series-stale.webp', alt_text: 'Model A' },
     };
-    const page = { items: [record], page: 2, page_size: 24, total: 38 };
+    const page = { items: [record], page: 2, page_size: 12, total: 38 };
     listItems.mockReturnValueOnce(of(page)).mockReturnValueOnce(
       of({
         ...page,
@@ -143,12 +143,12 @@ describe('CatalogueSeriesPage', () => {
       sort: 'article',
       ownership: 'owned',
       page: 2,
-      pageSize: 24,
+      pageSize: 12,
     });
     expect(root.querySelector('.item-grid img[loading="lazy"]')?.getAttribute('src')).toBe(
       '/series-new.webp',
     );
-    expect(root.textContent).toContain('Page 2 of 2');
+    expect(root.textContent).toContain('Page 2 of 4');
     expect(root.querySelector('.series-progress')?.textContent).toContain(
       'In my collection: 2 of 153',
     );
@@ -157,7 +157,7 @@ describe('CatalogueSeriesPage', () => {
   it('keeps paging in the route query state', () => {
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     const next = [...fixture.nativeElement.querySelectorAll('button')].find(
-      (button: HTMLButtonElement) => button.textContent?.trim() === 'Next',
+      (button: HTMLButtonElement) => button.getAttribute('aria-label') === 'Next',
     ) as HTMLButtonElement;
     next.click();
     expect(navigate).toHaveBeenCalledWith(

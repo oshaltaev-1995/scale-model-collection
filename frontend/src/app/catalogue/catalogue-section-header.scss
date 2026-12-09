@@ -2,68 +2,82 @@
   display: block;
   min-width: 0;
 }
-
 .taxonomy-header {
-  align-items: center;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: var(--ov-space-3) var(--ov-space-5);
-  justify-content: start;
-}
-
-.taxonomy-logo {
-  align-items: center;
   display: flex;
-  flex: 0 0 auto;
-  height: clamp(4rem, 8vw, 6rem);
-  justify-content: start;
-  max-width: 100%;
-  width: clamp(8rem, 17vw, 13rem);
+  min-height: 280px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  margin: 0;
+  padding: 48px max(62px, calc((100% - 1316px) / 2));
+  background: #243447;
+  color: #f5efe8;
+  font-family: 'IBM Plex Sans Variable', 'IBM Plex Sans', sans-serif;
 }
-
+.taxonomy-logo {
+  display: grid;
+  width: 160px;
+  height: 120px;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+}
 .taxonomy-logo img {
-  max-height: 100%;
   max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
 }
-
 .taxonomy-header-copy {
   display: grid;
-  flex: 1 1 min(100%, 16rem);
-  gap: var(--ov-space-1);
   min-width: 0;
+  gap: 8px;
 }
-
 .taxonomy-title {
-  align-items: center;
   display: flex;
-  gap: var(--ov-space-2);
+  align-items: center;
+  gap: 12px;
 }
-
 .taxonomy-title h1 {
   margin: 0;
   min-width: 0;
+  color: #a8393c;
+  font:
+    400 clamp(40px, 5vw, 72px)/1.15 'Russo One',
+    sans-serif;
   overflow-wrap: anywhere;
+  text-transform: uppercase;
 }
-
 .logo-credit {
-  font-size: var(--ov-text-sm);
-  margin-block: var(--ov-space-2) 0;
+  margin-block: 12px 0;
+  font-size: 14px;
 }
-
-@media (max-width: 38rem) {
-  .taxonomy-header.compact {
-    display: grid;
-    gap: var(--ov-space-2);
-    grid-template-columns: minmax(0, 1fr);
+@media (width <= 1000px) {
+  .taxonomy-header {
+    gap: 24px;
+    padding: 40px 56px;
   }
-
-  .taxonomy-header.compact .taxonomy-logo {
-    height: 5rem;
-    width: clamp(8.5rem, 43vw, 11rem);
+  .taxonomy-logo {
+    width: 120px;
+    height: 100px;
   }
-
-  .taxonomy-header.compact .taxonomy-title {
-    align-items: flex-end;
+  .taxonomy-title h1 {
+    font-size: 48px;
+  }
+}
+@media (width <= 540px) {
+  .taxonomy-header {
+    min-height: 260px;
+    flex-direction: column;
+    align-items: start;
+    gap: 20px;
+    padding: 32px 26px;
+  }
+  .taxonomy-logo {
+    width: 110px;
+    height: 72px;
+  }
+  .taxonomy-title h1 {
+    font-size: 36px;
   }
 }

@@ -202,7 +202,7 @@ describe('WishlistPage collection targets', () => {
     const titleId = dialog.getAttribute('aria-labelledby');
     expect(titleId).toBe('wishlist-form-title');
     expect(fixture.nativeElement.querySelector(`#${titleId}`)?.textContent).toContain(
-      'Add to Wishlist',
+      'Add to Favourites',
     );
 
     page.save();
@@ -246,7 +246,7 @@ describe('WishlistPage collection targets', () => {
     expect(catalogueApi.listItems).not.toHaveBeenCalled();
   });
 
-  it('renews the applied Wishlist page once for simultaneous image errors and bounds retries', () => {
+  it('renews the applied Favourites page once for simultaneous image errors and bounds retries', () => {
     const preview = exactWish.catalogue_preview!;
     const second = {
       ...exactWish,
@@ -347,7 +347,7 @@ describe('WishlistPage collection targets', () => {
     });
   });
 
-  it('persists every editable Catalogue-linked Wishlist preference', () => {
+  it('persists every editable Catalogue-linked Favourites preference', () => {
     page.newItem();
     page.chooseCreateMode('catalogue');
     page.selectCatalogueItem(catalogueItem);
@@ -369,7 +369,7 @@ describe('WishlistPage collection targets', () => {
     );
   });
 
-  it('cancels stale Wishlist requests and separates loading, failure, and empty states', () => {
+  it('cancels stale Favourites requests and separates loading, failure, and empty states', () => {
     const stale = new Subject<{
       items: WishlistItem[];
       page: number;
@@ -388,7 +388,7 @@ describe('WishlistPage collection targets', () => {
     page.load();
     fixture.detectChanges();
     expect(page.loading()).toBe(true);
-    expect(fixture.nativeElement.textContent).toContain('Loading Wishlist');
+    expect(fixture.nativeElement.textContent).toContain('Loading Favourites');
 
     stale.next({ items: [wishlistItem], page: 1, page_size: 24, total: 1 });
     expect(page.items()).toEqual([]);
@@ -396,8 +396,8 @@ describe('WishlistPage collection targets', () => {
     fixture.detectChanges();
 
     expect(page.loading()).toBe(false);
-    expect(page.listError()).toContain('Could not load Wishlist');
-    expect(fixture.nativeElement.textContent).not.toContain('No Wishlist items in this view');
+    expect(page.listError()).toContain('Could not load Favourites');
+    expect(fixture.nativeElement.textContent).not.toContain('No Favourites items in this view');
     expect(fixture.nativeElement.textContent).toContain('Retry');
   });
 });

@@ -74,7 +74,7 @@ describe('SavedPage', () => {
     expect(text).toContain('This content is currently unavailable');
     expect(text).not.toContain('private title');
     expect(text).not.toContain('private owner');
-    expect(text).toContain('Wishlist remains');
+    expect(text).toContain('Favourites remain');
   });
 
   it('uses compact text-first rows when Saved content has no image', async () => {

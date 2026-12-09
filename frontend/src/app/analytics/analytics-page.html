@@ -352,7 +352,7 @@
         >
           <p i18n="@@spendingDefinition">
             Only purchase acquisitions with a recorded price are spending. Gifts, exchanges and
-            wishlist prices are excluded.
+            favourites prices are excluded.
           </p>
         </app-info-disclosure>
         <h3 i18n="@@acquisitionTypes">Acquisition types</h3>
@@ -670,24 +670,24 @@
         </ul>
       </details>
       <details class="panel ui-surface analytics-section" open aria-labelledby="wishlist-title">
-        <summary><h2 id="wishlist-title" i18n="@@navWishlist">Wishlist</h2></summary>
+        <summary><h2 id="wishlist-title" i18n="@@navWishlist">Favourites</h2></summary>
         <app-info-disclosure
           class="section-info"
-          label="About Wishlist analytics"
+          label="About Favourites analytics"
           i18n-label="@@aboutWishlistAnalytics"
         >
           <p i18n="@@analyticsWishlistDefinition">
-            Wishlist maximum prices are planning data, not spending.
+            Favourites maximum prices are planning data, not spending.
           </p>
           @if (data.overview.wishlist.scope === 'target_collection') {
             <p i18n="@@analyticsWishlistTargetCollectionDefinition">
-              In selected-collection scope, these are Wishlist entries whose preferred target is
-              this Collection. Wishlist entries do not belong to a Collection.
+              In selected-collection scope, these are Favourites entries whose preferred target is
+              this Collection. Favourites entries do not belong to a Collection.
             </p>
           } @else if (data.overview.wishlist.scope === 'target_collections') {
             <p i18n="@@analyticsWishlistTargetCollectionsDefinition">
-              In selected-Collections scope, only Wishlist entries explicitly targeting one of these
-              Collections are counted. Untargeted entries remain in All collections.
+              In selected-Collections scope, only Favourites entries explicitly targeting one of
+              these Collections are counted. Untargeted entries remain in All collections.
             </p>
           }
         </app-info-disclosure>

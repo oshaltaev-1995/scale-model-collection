@@ -1,0 +1,146 @@
+<header class="mila-header" [attr.inert]="menuOpen() ? '' : null">
+  <nav class="main-navigation" aria-label="Main navigation" i18n-aria-label="@@milaMainNavigation">
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      i18n="@@milaNavHome"
+      >Home</a
+    >
+    <a routerLink="/catalogue" routerLinkActive="active" i18n="@@navCatalogueBrowse">Catalogue</a>
+  </nav>
+  <button
+    class="menu-toggle"
+    type="button"
+    (click)="menuOpen.set(true)"
+    aria-label="Open navigation"
+    i18n-aria-label="@@milaOpenNavigation"
+    aria-haspopup="dialog"
+    [attr.aria-controls]="menuOpen() ? 'mila-public-navigation' : null"
+    [attr.aria-expanded]="menuOpen()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+  </button>
+  <a
+    class="project-logo"
+    routerLink="/"
+    aria-label="OMA VERSTAS home"
+    i18n-aria-label="@@milaBrandHome"
+  >
+    <img src="brand/oma-verstas-primary-monochrome-light.svg" width="166" height="95" alt="" />
+  </a>
+  <nav
+    class="utility-navigation"
+    aria-label="Your account and catalogue search"
+    i18n-aria-label="@@milaUtilityNavigation"
+  >
+    <a
+      [routerLink]="auth.user() ? '/home' : '/login'"
+      aria-label="Account"
+      i18n-aria-label="@@navAccount"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="7" r="4" />
+        <path d="M4 22v-3a8 8 0 0 1 16 0v3Z" />
+      </svg>
+    </a>
+    <a routerLink="/wishlist" aria-label="Favourites" i18n-aria-label="@@navWishlist">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"
+        />
+      </svg>
+    </a>
+    <a
+      routerLink="/catalogue"
+      [queryParams]="{ focusSearch: true }"
+      aria-label="Search catalogue"
+      i18n-aria-label="@@milaSearchCatalogue"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 7 7" />
+      </svg>
+    </a>
+  </nav>
+</header>
+@if (menuOpen()) {
+  <div class="menu-scrim" (click)="menuOpen.set(false)" aria-hidden="true"></div>
+  <nav
+    id="mila-public-navigation"
+    appDialogFocus
+    class="mobile-navigation"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Navigate"
+    i18n-aria-label="@@navigationTitle"
+    (keydown.escape)="menuOpen.set(false)"
+  >
+    <button
+      class="close-menu"
+      type="button"
+      (click)="menuOpen.set(false)"
+      aria-label="Close navigation"
+      i18n-aria-label="@@closeNavigation"
+    >
+      ×
+    </button>
+    <a routerLink="/" (click)="menuOpen.set(false)" i18n="@@milaNavHome">Home</a>
+    <a routerLink="/catalogue" (click)="menuOpen.set(false)" i18n="@@navCatalogueBrowse"
+      >Catalogue</a
+    >
+    <a routerLink="/wishlist" (click)="menuOpen.set(false)" i18n="@@navWishlist">Favourites</a>
+    <a
+      [routerLink]="auth.user() ? '/home' : '/login'"
+      (click)="menuOpen.set(false)"
+      i18n="@@navAccount"
+      >Account</a
+    >
+    <a routerLink="/support-project" (click)="menuOpen.set(false)" i18n="@@milaSupportProject"
+      >Support project</a
+    >
+  </nav>
+}
+<div class="mila-content" [attr.inert]="menuOpen() ? '' : null"><ng-content /></div>
+<footer class="mila-footer" [attr.inert]="menuOpen() ? '' : null">
+  <nav class="footer-main" aria-label="Footer navigation" i18n-aria-label="@@milaFooterNavigation">
+    <a routerLink="/" i18n="@@milaNavHome">Home</a>
+    <a routerLink="/catalogue" i18n="@@navCatalogueBrowse">Catalogue</a>
+  </nav>
+  <div class="footer-brand">
+    <a routerLink="/" aria-label="OMA VERSTAS home" i18n-aria-label="@@milaBrandHome"
+      ><img src="brand/oma-verstas-primary-monochrome-light.svg" width="205" height="117" alt=""
+    /></a>
+    <a class="support-button" routerLink="/support-project" i18n="@@milaSupportProject"
+      >Support project</a
+    >
+  </div>
+  <nav
+    class="footer-information"
+    aria-label="Information"
+    i18n-aria-label="@@milaInformationNavigation"
+  >
+    <a routerLink="/contacts" i18n="@@milaContacts">Contacts</a>
+    <a routerLink="/privacy-policy" i18n="@@milaPrivacyPolicy">Privacy policy</a>
+    <span class="languages">
+      <a
+        [href]="locale.url('en')"
+        lang="en"
+        [attr.aria-current]="locale.current === 'en' ? 'true' : null"
+        (click)="changeLocale($event, 'en')"
+        >EN</a
+      >
+      <span aria-hidden="true"> / </span>
+      <a
+        [href]="locale.url('ru')"
+        lang="ru"
+        [attr.aria-current]="locale.current === 'ru' ? 'true' : null"
+        (click)="changeLocale($event, 'ru')"
+        >RU</a
+      >
+    </span>
+  </nav>
+  <p class="design-credit" i18n="@@milaDesignCredit">
+    © 2026. Designed and developed by Oleg Shaltaev and Mila Shaltaeva.
+  </p>
+</footer>

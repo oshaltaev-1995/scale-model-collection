@@ -2,6 +2,9 @@
 @use 'app/app-shell.global';
 @use 'app/catalogue/catalogue-item-workspace.global';
 @use 'app/human-surfaces.global';
+@use '../node_modules/@fontsource/russo-one/latin-400.css';
+@use '../node_modules/@fontsource/russo-one/cyrillic-400.css';
+@use '../node_modules/@fontsource-variable/ibm-plex-sans/wght.css';
 
 @font-face {
   font-display: swap;
@@ -144,7 +147,7 @@ app-onboarding-page .devices-link {
  * the canvas repaint deterministic while the rest of the palette stays tokenized.
  */
 html[data-theme='light'] body {
-  background: #f7f4ed;
+  background: #f5efe8;
 }
 
 html[data-theme='dark'] body {

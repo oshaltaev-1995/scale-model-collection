@@ -73,7 +73,7 @@ describe('CataloguePage', () => {
   beforeEach(async () => {
     queryParams = new BehaviorSubject(convertToParamMap({ q: 'Москвич', page: '2' }));
     listItems = vi.fn(() =>
-      of({ items: [item], page: 2, page_size: 24, total: 25 } as CatalogueItemPage),
+      of({ items: [item], page: 2, page_size: 12, total: 25 } as CatalogueItemPage),
     );
     await TestBed.configureTestingModule({
       imports: [CataloguePage],
@@ -184,12 +184,30 @@ describe('CataloguePage', () => {
 
   afterEach(() => TestBed.resetTestingModule());
 
+  it('opens the preserved search panel and focuses its field from header navigation', async () => {
+    queryParams.next(convertToParamMap({ focusSearch: 'true' }));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelector('#catalogue-model-browser').open).toBe(true);
+    expect(document.activeElement).toBe(fixture.nativeElement.querySelector('#catalogue-query'));
+  });
+
+  it('keeps ordinary model cards focused on favourites with collection actions on their detail page', () => {
+    expect(
+      fixture.nativeElement.querySelector('app-catalogue-collect-actions button.primary'),
+    ).toBeNull();
+    expect(fixture.nativeElement.querySelector('.wishlist-action')).not.toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('a[href="/catalogue/items/catalogue-a"]'),
+    ).not.toBeNull();
+  });
+
   it('renders reference records and uses URL-backed server pagination', () => {
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).toContain('Москвич-426');
-    expect(root.textContent).toContain('Page 2 of 2');
+    expect(root.textContent).toContain('Page 2 of 3');
     expect(listItems).toHaveBeenCalledWith(
-      expect.objectContaining({ q: 'Москвич', page: 2, pageSize: 24 }),
+      expect.objectContaining({ q: 'Москвич', page: 2, pageSize: 12 }),
     );
     expect(root.querySelector('a[href="/catalogue/items/catalogue-a"]')).not.toBeNull();
     expect(root.textContent).toContain('No Catalogue image yet');
@@ -203,7 +221,7 @@ describe('CataloguePage', () => {
       of({
         items: [{ ...item, primary_image: galleryImage }],
         page: 1,
-        page_size: 24,
+        page_size: 12,
         total: 1,
       } as CatalogueItemPage),
     );
@@ -233,7 +251,7 @@ describe('CataloguePage', () => {
     const displayedPage = {
       items: [{ ...item, primary_image: galleryImage }, second],
       page: 2,
-      page_size: 24,
+      page_size: 12,
       total: 26,
     };
     listItems.mockReturnValueOnce(of(displayedPage)).mockReturnValueOnce(pending);
@@ -266,7 +284,7 @@ describe('CataloguePage', () => {
       img.getAttribute('src'),
     );
     expect(urls).toEqual(['/renewed-a.webp', '/renewed-b.webp']);
-    expect(root.textContent).toContain('Page 2 of 2');
+    expect(root.textContent).toContain('Page 2 of 3');
     expect(navigate).not.toHaveBeenCalled();
   });
 
@@ -274,7 +292,7 @@ describe('CataloguePage', () => {
     const displayedPage = {
       items: [{ ...item, primary_image: galleryImage }],
       page: 2,
-      page_size: 24,
+      page_size: 12,
       total: 25,
     };
     listItems
@@ -323,7 +341,7 @@ describe('CataloguePage', () => {
     const displayedPage = {
       items: [{ ...item, primary_image: galleryImage }],
       page: 2,
-      page_size: 24,
+      page_size: 12,
       total: 25,
     };
     listItems
@@ -339,7 +357,7 @@ describe('CataloguePage', () => {
     expect(root.querySelector('.card-image [role="status"]')?.textContent).toBe(
       'Image unavailable',
     );
-    expect(root.textContent).toContain('Page 2 of 2');
+    expect(root.textContent).toContain('Page 2 of 3');
     const retry = [...root.querySelectorAll('button')].find(
       (button) => button.textContent?.trim() === 'Retry image',
     );
@@ -357,7 +375,7 @@ describe('CataloguePage', () => {
     const pageOne = {
       items: [{ ...item, primary_image: galleryImage }],
       page: 1,
-      page_size: 24,
+      page_size: 12,
       total: 26,
     };
     listItems
@@ -383,7 +401,7 @@ describe('CataloguePage', () => {
     fixture.detectChanges();
 
     expect(root.querySelector('.card-image img')?.getAttribute('src')).toBe('/page-two.webp');
-    expect(root.textContent).toContain('Page 2 of 2');
+    expect(root.textContent).toContain('Page 2 of 3');
   });
 
   it('asks guests to sign in from a chosen action instead of repeating invitations on cards', () => {
@@ -395,11 +413,11 @@ describe('CataloguePage', () => {
 
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('#catalogue-ownership')).toBeNull();
-    expect(root.textContent).not.toContain('Sign in to use Wishlist');
+    expect(root.textContent).not.toContain('Sign in to use Favourites');
     (root.querySelector('.wishlist-action') as HTMLButtonElement).click();
     fixture.detectChanges();
     const prompt = root.querySelector('[role="dialog"]')!;
-    expect(prompt.textContent).toContain('Sign in to use Wishlist');
+    expect(prompt.textContent).toContain('Sign in to use Favourites');
     expect(prompt.querySelector('a')?.getAttribute('href')).toMatch(/^\/login\?returnUrl=/);
   });
 
@@ -418,6 +436,12 @@ describe('CataloguePage', () => {
   });
 
   it('creates one linked copy in the shown collection and keeps browsing available', async () => {
+    const route = TestBed.inject(ActivatedRoute) as unknown as {
+      snapshot: { queryParamMap: ReturnType<typeof convertToParamMap> };
+    };
+    route.snapshot.queryParamMap = convertToParamMap({ addToCollection: 'garage' });
+    queryParams.next(convertToParamMap({ q: 'Москвич', page: '2', addToCollection: 'garage' }));
+    fixture.detectChanges();
     const api = TestBed.inject(CollectionService);
     api.listCollections = vi.fn(() =>
       of([
@@ -454,17 +478,25 @@ describe('CataloguePage', () => {
     (dialog.querySelector('.dialog-actions button') as HTMLButtonElement).click();
     fixture.detectChanges();
     expect(root.querySelector('[role="dialog"]')).toBeNull();
-    expect(root.querySelector('a[href="/catalogue/items/catalogue-a"]')).not.toBeNull();
+    expect(
+      root.querySelector('a[href="/catalogue/items/catalogue-a?addToCollection=garage"]'),
+    ).not.toBeNull();
     expect(
       root.querySelector('app-catalogue-collect-actions button.primary')?.textContent,
     ).toContain('Open my copies');
   });
 
   it('discards a pending owned-copy result when the account changes', () => {
+    const route = TestBed.inject(ActivatedRoute) as unknown as {
+      snapshot: { queryParamMap: ReturnType<typeof convertToParamMap> };
+    };
+    route.snapshot.queryParamMap = convertToParamMap({ addToCollection: 'garage' });
+    queryParams.next(convertToParamMap({ q: 'Москвич', page: '2', addToCollection: 'garage' }));
+    fixture.detectChanges();
     listItems.mockReturnValueOnce(
-      of({ items: [{ ...item, owned: true }], page: 1, page_size: 24, total: 1 }),
+      of({ items: [{ ...item, owned: true }], page: 1, page_size: 12, total: 1 }),
     );
-    queryParams.next(convertToParamMap({ q: item.name }));
+    queryParams.next(convertToParamMap({ q: item.name, addToCollection: 'garage' }));
     const api = TestBed.inject(CatalogueService);
     const response = new Subject<import('../core/catalogue.service').OwnedCatalogueCopies>();
     api.listOwnedCopies = vi.fn(() => response);
@@ -506,12 +538,12 @@ describe('CataloguePage', () => {
 
     queryParams.next(convertToParamMap({ q: 'first' }));
     queryParams.next(convertToParamMap({ q: 'second' }));
-    second.next({ items: [item], page: 1, page_size: 24, total: 1 });
+    second.next({ items: [item], page: 1, page_size: 12, total: 1 });
     second.complete();
     first.next({
       items: [{ ...item, id: 'stale', name: 'Stale record' }],
       page: 1,
-      page_size: 24,
+      page_size: 12,
       total: 1,
     });
     first.complete();
@@ -532,7 +564,7 @@ describe('CataloguePage', () => {
       'Loading Catalogue records',
     );
 
-    pending.next({ items: [], page: 1, page_size: 24, total: 0 });
+    pending.next({ items: [], page: 1, page_size: 12, total: 0 });
     pending.complete();
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('No matching records');
@@ -550,7 +582,7 @@ describe('CataloguePage', () => {
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Catalogue unavailable');
 
     listItems.mockReturnValueOnce(
-      of({ items: [item], page: 1, page_size: 24, total: 1 } as CatalogueItemPage),
+      of({ items: [item], page: 1, page_size: 12, total: 1 } as CatalogueItemPage),
     );
     const retry = [...fixture.nativeElement.querySelectorAll('button')].find(
       (button: HTMLButtonElement) => button.textContent?.trim() === 'Retry',
@@ -567,7 +599,7 @@ describe('CataloguePage', () => {
     );
 
     listItems.mockReturnValueOnce(
-      of({ items: [], page: 1, page_size: 24, total: 0 } as CatalogueItemPage),
+      of({ items: [], page: 1, page_size: 12, total: 0 } as CatalogueItemPage),
     );
     queryParams.next(convertToParamMap({}));
     fixture.detectChanges();
@@ -658,7 +690,7 @@ describe('Catalogue section routes', () => {
           },
         ],
         page: query.page ?? 1,
-        page_size: 24,
+        page_size: 12,
         total: groups.find((group) => group.key === query.manufacturerGroup)?.item_count ?? 89,
       }),
     );
@@ -737,18 +769,19 @@ describe('Catalogue section routes', () => {
     const harness = await RouterTestingHarness.create(`${sectionUrl}?q=Moskvich&page=2`);
     const router = TestBed.inject(Router);
     const root = harness.routeNativeElement!;
-    expect(root.textContent).toContain('Page 2 of 3');
+    expect(root.textContent).toContain('Page 2 of 5');
     expect(root.textContent).not.toContain('Editorial preparation details');
     root.querySelector<HTMLButtonElement>('app-info-disclosure button')!.click();
     harness.detectChanges();
     expect(root.textContent).toContain('Editorial preparation details');
 
-    const pageButtons = root.querySelectorAll<HTMLButtonElement>('.catalogue-pagination button');
-    pageButtons[1].click();
+    root
+      .querySelector<HTMLButtonElement>('app-catalogue-pagination button[aria-label="Next"]')!
+      .click();
     await harness.fixture.whenStable();
     harness.detectChanges();
     expect(router.url).toBe(`${sectionUrl}?q=Moskvich&page=3`);
-    expect(root.textContent).toContain('Page 3 of 3');
+    expect(root.textContent).toContain('Page 3 of 5');
     const clear = Array.from(root.querySelectorAll('button')).find(
       (button) => button.textContent?.trim() === 'Clear filters',
     )!;
@@ -756,7 +789,7 @@ describe('Catalogue section routes', () => {
     await harness.fixture.whenStable();
     harness.detectChanges();
     expect(router.url).toBe(sectionUrl);
-    expect(root.textContent).toContain('Page 1 of 3');
+    expect(root.textContent).toContain('Page 1 of 5');
     expect(listItems).toHaveBeenLastCalledWith(
       expect.objectContaining({ manufacturerGroup: 'saratov-lineage', q: '', page: 1 }),
     );

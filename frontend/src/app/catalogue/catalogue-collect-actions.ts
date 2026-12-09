@@ -48,6 +48,7 @@ export class CatalogueCollectActions {
   protected readonly workspace = inject(WorkspaceScope);
   readonly item = input.required<CatalogueItemReference>();
   readonly compact = input(false);
+  readonly favouritesOnly = input(false);
   readonly created = output<void>();
   protected readonly auth = inject(AuthService);
   protected readonly router = inject(Router);
@@ -99,8 +100,8 @@ export class CatalogueCollectActions {
   protected readonly wishlistError = this.scoped('');
   protected readonly wishlistLabel = computed(() =>
     this.wishlistActive()
-      ? $localize`:@@catalogueInWishlist:In Wishlist`
-      : $localize`:@@catalogueAddWishlist:Add to Wishlist`,
+      ? $localize`:@@catalogueInWishlist:In Favourites`
+      : $localize`:@@catalogueAddWishlist:Add to Favourites`,
   );
 
   private scoped<T>(initial: T) {
@@ -148,7 +149,7 @@ export class CatalogueCollectActions {
         error: () => {
           if (this.isCurrent(context)) {
             this.wishlistError.set(
-              $localize`:@@catalogueWishlistError:Could not update this Wishlist item.`,
+              $localize`:@@catalogueWishlistError:Could not update this Favourites item.`,
             );
           }
         },

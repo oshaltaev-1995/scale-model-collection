@@ -34,7 +34,7 @@ import { RuntimeCapabilityService } from './core/runtime-capability.service';
 import { isDemoPath } from './core/workspace-scope';
 import { ThemeService } from './core/theme.service';
 import { DialogFocusDirective } from './ui/dialog-focus.directive';
-import { ThemeSelector } from './ui/theme-selector';
+import { PublicShell } from './ui/public-shell';
 
 @Component({
   imports: [
@@ -43,7 +43,7 @@ import { ThemeSelector } from './ui/theme-selector';
     RouterLink,
     RouterLinkActive,
     RouterOutlet,
-    ThemeSelector,
+    PublicShell,
   ],
   selector: 'app-root',
   styleUrl: './app.scss',
@@ -68,6 +68,16 @@ export class App implements OnInit, OnDestroy {
   protected readonly publicMenuOpen = signal(false);
   protected readonly canManageCatalogue = canManageCatalogue;
   private readonly router = inject(Router);
+  private readonly routePath = signal(this.router.url.split(/[?#]/u, 1)[0]);
+  protected readonly publicDesign = computed(() => {
+    const path = this.routePath();
+    return (
+      !this.native.isNative &&
+      (path === '/' ||
+        path === '/catalogue' ||
+        /^\/catalogue\/(?:manufacturers|manufacturer-groups|sections|series)\/[^/]+$/u.test(path))
+    );
+  });
   protected readonly catalogueMediaSection = computed(() => {
     const url =
       this.router.lastSuccessfulNavigation()?.finalUrl ?? this.router.parseUrl(this.router.url);
@@ -114,6 +124,7 @@ export class App implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    if (!this.native.isNative) this.theme.setPreference('light');
     this.initializeWebOutsideDemo();
     this.navigationScroll.start();
     this.lastRoutePath = this.router.url.split(/[?#]/u, 1)[0];
@@ -130,6 +141,7 @@ export class App implements OnInit, OnDestroy {
           return;
         }
         const routePath = event.urlAfterRedirects.split(/[?#]/u, 1)[0];
+        this.routePath.set(routePath);
         this.demoActive.set(isDemoPath(routePath));
         this.initializeWebOutsideDemo();
         if (!this.routeNavigationSeen) {

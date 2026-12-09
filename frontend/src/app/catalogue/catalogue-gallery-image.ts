@@ -29,10 +29,13 @@ class CatalogueGalleryGrants {
   private readonly api = inject(CatalogueService);
   private readonly requests = new WeakMap<CatalogueItemQuery, Observable<CatalogueItemPage>>();
 
-  refresh(query: CatalogueItemQuery): Observable<CatalogueItemPage> {
+  refresh(
+    query: CatalogueItemQuery,
+    load?: (() => Observable<CatalogueItemPage>) | null,
+  ): Observable<CatalogueItemPage> {
     const active = this.requests.get(query);
     if (active) return active;
-    const request = defer(() => this.api.listItems(query)).pipe(
+    const request = defer(() => (load ? load() : this.api.listItems(query))).pipe(
       finalize(() => this.requests.delete(query)),
       shareReplay({ bufferSize: 1, refCount: true }),
     );
@@ -86,6 +89,7 @@ export class CatalogueGalleryImage {
   readonly itemId = input.required<string>();
   readonly initialImage = input<CataloguePrimaryImage | null>();
   readonly query = input.required<CatalogueItemQuery>();
+  readonly refreshItems = input<(() => Observable<CatalogueItemPage>) | null>(null);
 
   protected readonly state = linkedSignal({
     source: () => ({ itemId: this.itemId(), image: this.initialImage(), query: this.query() }),
@@ -112,7 +116,7 @@ export class CatalogueGalleryImage {
     const pending: ImageState = { kind: 'refreshing' };
     this.state.set(pending);
     this.grants
-      .refresh(this.query())
+      .refresh(this.query(), this.refreshItems())
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: ({ items }) => {

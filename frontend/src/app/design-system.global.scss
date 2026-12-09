@@ -1,23 +1,22 @@
 :root {
   /* OMA VERSTAS brand palette */
-  --ov-forest-950: #072a22;
-  --ov-forest-900: #0b352b;
-  --ov-forest-800: #16483d;
-  --ov-forest-700: #286357;
-  --ov-rust-700: #a84d3c;
-  --ov-rust-600: #c35f49;
+  --ov-forest-950: #192431;
+  --ov-forest-900: #243447;
+  --ov-forest-800: #344b66;
+  --ov-forest-700: #45617f;
+  --ov-rust-700: #a8393c;
+  --ov-rust-600: #a8393c;
   --ov-rust-100: #f8e9e3;
-  --ov-ivory-100: #f7f4ed;
-  --ov-ivory-50: #fbfaf6;
+  --ov-ivory-100: #f5efe8;
+  --ov-ivory-50: #fefefb;
   --ov-white: #fffefa;
-  --ov-graphite-900: #1f2926;
-  --ov-graphite-700: #46514d;
-  --ov-graphite-500: #55615c;
+  --ov-graphite-900: #192431;
+  --ov-graphite-700: #344b66;
+  --ov-graphite-500: #536171;
 
   /* Typography */
-  --ov-font-ui:
-    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --ov-font-editorial: 'Literata Variable', 'PT Serif', Georgia, ui-serif, serif;
+  --ov-font-ui: 'IBM Plex Sans Variable', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --ov-font-editorial: 'Russo One', ui-sans-serif, sans-serif;
   --ov-text-xs: 0.75rem;
   --ov-text-sm: 0.875rem;
   --ov-text-md: 1rem;

@@ -751,7 +751,7 @@ describe('AnalyticsPage', () => {
     expect(harness.routeNativeElement?.textContent).toContain('Left Analytics');
   });
 
-  it('shows selected-Wishlist meaning and distinguishes same-name Collection choices', async () => {
+  it('shows selected-Favourites meaning and distinguishes same-name Collection choices', async () => {
     const sameNameB = { ...archivedCollection, name: defaultCollection.name };
     const selected = analyticsReport({
       scope: {
@@ -777,12 +777,12 @@ describe('AnalyticsPage', () => {
     expect(harness.routeNativeElement?.textContent).toContain(COLLECTION_B.slice(0, 8));
 
     const info = harness.routeNativeElement?.querySelector<HTMLButtonElement>(
-      'button[aria-label="About Wishlist analytics"]',
+      'button[aria-label="About Favourites analytics"]',
     );
     info?.click();
     harness.detectChanges();
     expect(harness.routeNativeElement?.textContent).toContain(
-      'only Wishlist entries explicitly targeting one of these Collections',
+      'only Favourites entries explicitly targeting one of these Collections',
     );
   });
 

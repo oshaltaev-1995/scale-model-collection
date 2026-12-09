@@ -38,10 +38,10 @@
       }
     </app-catalogue-section-header>
     @if (detail.series.length) {
-      <section aria-labelledby="maker-series-title">
+      <section aria-labelledby="maker-series-title" class="maker-series">
         <h2 id="maker-series-title" i18n="@@catalogueSeriesTitle">Series</h2>
         <ul class="taxonomy-cards">
-          @for (series of detail.series; track series.id) {
+          @for (series of visibleSeries(); track series.id) {
             <li>
               <a
                 [routerLink]="workspace.link('/catalogue/series', series.public_slug || series.id)"
@@ -66,68 +66,61 @@
             </li>
           }
         </ul>
+        <app-catalogue-pagination
+          [page]="seriesPage()"
+          [pageCount]="seriesPageCount()"
+          (pageChange)="goToSeriesPage($event)"
+        />
       </section>
     }
     @if (!detail.manufacturer.is_catalogue_placeholder || detail.item_count) {
-      <section aria-labelledby="maker-records-title">
-        <h2 id="maker-records-title" i18n="@@catalogueRecordsTitle">Catalogue records</h2>
-        <form class="taxonomy-filters ui-surface" (ngSubmit)="applyFilters()">
-          <label for="manufacturer-search"
-            ><span i18n="@@catalogueSearchLabel">Search Catalogue</span
-            ><input
-              id="manufacturer-search"
-              name="manufacturerSearch"
-              type="search"
-              [(ngModel)]="search"
-              autocomplete="off"
-          /></label>
-          <label for="manufacturer-sort"
-            ><span i18n="@@catalogueSortLabel">Order</span
-            ><select
-              id="manufacturer-sort"
-              name="manufacturerSort"
-              [ngModel]="sort"
-              (ngModelChange)="sort = $event; applyFilters()"
-            >
-              <option value="catalogue" i18n="@@catalogueSortDefault">Catalogue order</option>
-              <option value="title" i18n="@@catalogueSortTitle">Title, A–Z</option>
-              <option value="article" i18n="@@catalogueSortArticle">Article / issue number</option>
-            </select></label
-          ><button class="primary" type="submit" i18n="@@searchAction">Search</button>
-        </form>
-        <ul class="item-grid">
-          @for (item of items(); track item.id) {
-            <li><app-catalogue-card [item]="item" [query]="itemsQuery()" /></li>
-          } @empty {
-            <li class="empty" i18n="@@catalogueNoPublishedRecords">No published records yet.</li>
-          }
-        </ul>
-        @if (pageCount() > 1) {
-          <nav
-            class="taxonomy-pagination"
-            aria-label="Manufacturer Catalogue pages"
-            i18n-aria-label="@@catalogueManufacturerPagesLabel"
-          >
-            <button
-              type="button"
-              [disabled]="page() === 1"
-              (click)="goToPage(page() - 1)"
-              i18n="@@previousPage"
-            >
-              Previous
-            </button>
-            <span i18n="@@cataloguePageStatus">Page {{ page() }} of {{ pageCount() }}</span>
-            <button
-              type="button"
-              [disabled]="page() === pageCount()"
-              (click)="goToPage(page() + 1)"
-              i18n="@@nextPage"
-            >
-              Next
-            </button>
-          </nav>
-        }
-      </section>
+      <details
+        class="model-browser"
+        [open]="!detail.series.length || !!search || sort !== 'catalogue' || page() > 1"
+      >
+        <summary i18n="@@catalogueAllModelsLink">All models and search</summary>
+        <section aria-labelledby="maker-records-title">
+          <h2 id="maker-records-title" i18n="@@catalogueRecordsTitle">Catalogue records</h2>
+          <form class="taxonomy-filters ui-surface" (ngSubmit)="applyFilters()">
+            <label for="manufacturer-search"
+              ><span i18n="@@catalogueSearchLabel">Search Catalogue</span
+              ><input
+                id="manufacturer-search"
+                name="manufacturerSearch"
+                type="search"
+                [(ngModel)]="search"
+                autocomplete="off"
+            /></label>
+            <label for="manufacturer-sort"
+              ><span i18n="@@catalogueSortLabel">Order</span
+              ><select
+                id="manufacturer-sort"
+                name="manufacturerSort"
+                [ngModel]="sort"
+                (ngModelChange)="sort = $event; applyFilters()"
+              >
+                <option value="catalogue" i18n="@@catalogueSortDefault">Catalogue order</option>
+                <option value="title" i18n="@@catalogueSortTitle">Title, A–Z</option>
+                <option value="article" i18n="@@catalogueSortArticle">
+                  Article / issue number
+                </option>
+              </select></label
+            ><button class="primary" type="submit" i18n="@@searchAction">Search</button>
+          </form>
+          <ul class="item-grid">
+            @for (item of items(); track item.id) {
+              <li><app-catalogue-card [item]="item" [query]="itemsQuery()" /></li>
+            } @empty {
+              <li class="empty" i18n="@@catalogueNoPublishedRecords">No published records yet.</li>
+            }
+          </ul>
+          <app-catalogue-pagination
+            [page]="page()"
+            [pageCount]="pageCount()"
+            (pageChange)="goToPage($event)"
+          />
+        </section>
+      </details>
     }
   }
 </section>

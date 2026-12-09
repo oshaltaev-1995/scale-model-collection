@@ -21,10 +21,10 @@ import { NotificationService } from './core/notification.service';
 import { PwaStatusService } from './core/pwa-status.service';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
 
-@Component({ template: '<h1>Home test page</h1>' })
+@Component({ selector: 'app-home-test', template: '<h1>Home test page</h1>' })
 class HomeTestPage {}
 
-@Component({ template: '<h1>Collections test page</h1>' })
+@Component({ selector: 'app-collections-test', template: '<h1>Collections test page</h1>' })
 class CollectionsTestPage {}
 
 describe('App', () => {
@@ -105,48 +105,27 @@ describe('App', () => {
     }).compileComponents();
   });
 
-  it('creates the responsive identity shell', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('shows the designed public navigation without replacing the private dashboard route', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
-
-    expect(fixture.componentInstance).toBeTruthy();
-    expect(fixture.nativeElement.querySelector('.site-brand-full')?.textContent).toContain(
-      'OMA VERSTAS',
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.project-logo')?.getAttribute('routerlink')).toBe('/');
+    expect(root.querySelector('.main-navigation a[routerlink="/catalogue"]')).not.toBeNull();
+    expect(
+      root
+        .querySelector('.utility-navigation a[routerlink="/wishlist"]')
+        ?.getAttribute('aria-label'),
+    ).toBe('Favourites');
+    expect(
+      root.querySelector('.utility-navigation a[aria-label="Account"]')?.getAttribute('href'),
+    ).toBe('/login');
+    expect(root.querySelector('app-theme-selector')).toBeNull();
+    expect(root.querySelector('footer a[routerlink="/support-project"]')?.textContent).toContain(
+      'Support project',
     );
-    expect(fixture.nativeElement.querySelector('.site-brand-full img')?.getAttribute('src')).toBe(
-      'brand/oma-verstas-wordmark-dark.svg',
-    );
-    expect(fixture.nativeElement.querySelector('.site-brand-short')?.textContent).toContain(
-      'OMA VERSTAS',
-    );
-    expect(fixture.nativeElement.textContent).toContain('Log in');
-    expect(fixture.nativeElement.querySelector('.skip-link')?.textContent).toContain(
-      'Skip to main content',
-    );
-    expect(
-      fixture.nativeElement.querySelector('footer a[routerlink="/support-project"]')?.textContent,
-    ).toContain('Support OMA VERSTAS');
-    expect(
-      fixture.nativeElement.querySelector('header a[routerlink="/apps"]')?.textContent,
-    ).toContain('Apps');
-    expect(
-      fixture.nativeElement.querySelector('footer a[routerlink="/apps"]')?.textContent,
-    ).toContain('Apps');
-    expect(
-      [...fixture.nativeElement.querySelectorAll('.site-footer nav a')].map((link: Element) =>
-        link.getAttribute('routerlink'),
-      ),
-    ).toEqual([
-      '/apps',
-      '/terms',
-      '/privacy-policy',
-      '/community-guidelines',
-      '/contacts',
-      '/support-project',
-    ]);
-    expect(
-      fixture.nativeElement.querySelector('.footer-support-link > span:first-child')?.textContent,
-    ).toBe('♥');
+    expect(root.querySelector('.skip-link')?.textContent).toContain('Skip to main content');
   });
 
   it('announces bounded offline and update states without changing shell destinations', () => {
@@ -167,31 +146,23 @@ describe('App', () => {
     expect(activateUpdate).toHaveBeenCalledOnce();
   });
 
-  it('opens the public mobile navigation and closes it with Escape', async () => {
+  it('opens the public mobile navigation, traps focus and restores it on Escape', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
-    const menu = fixture.nativeElement.querySelector('#public-menu-button') as HTMLButtonElement;
-    expect(menu.getAttribute('aria-controls')).toBeNull();
+    const menu = fixture.nativeElement.querySelector('.menu-toggle') as HTMLButtonElement;
+    menu.focus();
     menu.click();
     fixture.detectChanges();
     await fixture.whenStable();
-    expect(menu.getAttribute('aria-controls')).toBe('public-navigation');
-    expect(fixture.nativeElement.querySelector('#public-navigation')).not.toBeNull();
-    expect(fixture.nativeElement.querySelector('.site-header')?.hasAttribute('inert')).toBe(true);
-    expect(fixture.nativeElement.querySelector('#main-content')?.hasAttribute('inert')).toBe(true);
-    expect(
-      fixture.nativeElement.querySelector('#public-navigation a[routerlink="/catalogue"]'),
-    ).not.toBeNull();
-    expect(
-      fixture.nativeElement.querySelector('#public-navigation a[routerlink="/apps"]'),
-    ).not.toBeNull();
-
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    const dialog = fixture.nativeElement.querySelector('#mila-public-navigation') as HTMLElement;
+    expect(menu.getAttribute('aria-controls')).toBe('mila-public-navigation');
+    expect(dialog.querySelector('a[routerlink="/catalogue"]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.mila-header')?.hasAttribute('inert')).toBe(true);
+    expect(fixture.nativeElement.querySelector('.mila-content')?.hasAttribute('inert')).toBe(true);
+    dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     fixture.detectChanges();
     await fixture.whenStable();
-    await new Promise((resolve) => setTimeout(resolve));
-    expect(fixture.nativeElement.querySelector('#public-navigation')).toBeNull();
-    expect(fixture.nativeElement.querySelector('.site-header')?.hasAttribute('inert')).toBe(false);
+    expect(fixture.nativeElement.querySelector('#mila-public-navigation')).toBeNull();
     expect(menu.getAttribute('aria-controls')).toBeNull();
     expect(document.activeElement).toBe(menu);
   });
@@ -223,7 +194,7 @@ describe('App', () => {
     fixture.detectChanges();
 
     const main = fixture.nativeElement.querySelector('#main-content') as HTMLElement;
-    const focus = vi.spyOn(main, 'focus');
+    const focus = vi.spyOn(HTMLElement.prototype, 'focus');
     const skip = fixture.nativeElement.querySelector('.skip-link') as HTMLAnchorElement;
     skip.click();
     expect(document.activeElement).toBe(main);
@@ -233,7 +204,7 @@ describe('App', () => {
     await router.navigateByUrl('/collections');
     fixture.detectChanges();
     await new Promise((resolve) => setTimeout(resolve));
-    expect(document.activeElement).toBe(main);
+    expect(document.activeElement).toBe(fixture.nativeElement.querySelector('#main-content'));
     expect(focus).toHaveBeenLastCalledWith({ preventScroll: true });
 
     focus.mockClear();
@@ -269,7 +240,7 @@ describe('App', () => {
     expect(focus).not.toHaveBeenCalled();
   });
 
-  it('provides a deliberate short product label for the authenticated mobile header', () => {
+  it('provides a deliberate short product label for the authenticated mobile header', async () => {
     user.set({
       id: 'owner-a',
       email: 'collector@example.test',
@@ -280,6 +251,7 @@ describe('App', () => {
       default_collection_name: 'My Collection',
       is_catalogue_reviewer: false,
     });
+    await TestBed.inject(Router).navigateByUrl('/home');
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
 
@@ -323,7 +295,7 @@ describe('App', () => {
     ]);
   });
 
-  it('places Messages before Notifications and caps its unread badge visibly at 99+', () => {
+  it('places Messages before Notifications and caps its unread badge visibly at 99+', async () => {
     user.set({
       id: 'owner-a',
       email: 'collector@example.test',
@@ -335,6 +307,7 @@ describe('App', () => {
       is_catalogue_reviewer: false,
     });
     unreadConversations.set(127);
+    await TestBed.inject(Router).navigateByUrl('/home');
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const community = [...fixture.nativeElement.querySelectorAll('.app-sidebar .nav-group')].at(2);
@@ -351,7 +324,7 @@ describe('App', () => {
     ]);
   });
 
-  it('omits Messages navigation and unread work when the capability is off', () => {
+  it('omits Messages navigation and unread work when the capability is off', async () => {
     extensionEnabled.set(false);
     user.set({
       id: 'owner-a',
@@ -363,12 +336,13 @@ describe('App', () => {
       default_collection_name: 'My Collection',
       is_catalogue_reviewer: false,
     });
+    await TestBed.inject(Router).navigateByUrl('/home');
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('a[routerlink="/messages"]')).toBeNull();
   });
 
-  it('exposes the exact Catalogue workspace directions allowed for each role', () => {
+  it('exposes the exact Catalogue workspace directions allowed for each role', async () => {
     user.set({
       id: 'collector-a',
       email: 'collector@example.test',
@@ -380,6 +354,7 @@ describe('App', () => {
       is_catalogue_reviewer: false,
       is_owner_admin: false,
     });
+    await TestBed.inject(Router).navigateByUrl('/home');
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const catalogueLinks = () =>

@@ -265,7 +265,7 @@ describe('CatalogueDetailPage', () => {
     expect(root.querySelector('.image-kind-label')).toBeNull();
   });
 
-  it('keeps the Wishlist heart separate from its label in neutral and active states', async () => {
+  it('keeps the Favourites heart separate from its label in neutral and active states', async () => {
     await configure(record);
     fixture.detectChanges();
     await fixture.whenStable();
@@ -273,7 +273,7 @@ describe('CatalogueDetailPage', () => {
 
     const root = fixture.nativeElement as HTMLElement;
     const button = [...root.querySelectorAll('.detail-actions button')].find((candidate) =>
-      candidate.textContent?.includes('Add to Wishlist'),
+      candidate.textContent?.includes('Add to Favourites'),
     ) as HTMLButtonElement;
     expect(button).toBeTruthy();
     expect(button.querySelectorAll(':scope > span')).toHaveLength(2);
@@ -287,7 +287,7 @@ describe('CatalogueDetailPage', () => {
     fixture.detectChanges();
 
     expect(button.querySelector('span[aria-hidden="true"]')?.textContent).toBe('♥');
-    expect(button.textContent).toContain('In Wishlist');
+    expect(button.textContent).toContain('In Favourites');
     expect(button.classList.contains('active')).toBe(true);
     expect(button.getAttribute('aria-pressed')).toBe('true');
   });

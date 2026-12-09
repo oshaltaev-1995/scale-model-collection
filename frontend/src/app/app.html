@@ -59,7 +59,7 @@
       ariaCurrentWhenActive="page"
       (click)="mobile && closeMobileMenu(false)"
       ><span class="nav-icon" aria-hidden="true"></span
-      ><span i18n="@@navWishlist">Wishlist</span></a
+      ><span i18n="@@navWishlist">Favourites</span></a
     >
     <a
       data-nav-icon="analytics"
@@ -300,6 +300,10 @@
 
 @if (demoActive()) {
   <main id="main-content" tabindex="-1"><router-outlet /></main>
+} @else if (publicDesign()) {
+  <app-public-shell
+    ><main id="main-content" class="mila-main" tabindex="-1"><router-outlet /></main
+  ></app-public-shell>
 } @else if (auth.user()) {
   <div class="app-shell">
     <aside class="app-sidebar">
@@ -334,7 +338,6 @@
             <small>{{ auth.user()?.email }}</small>
           </span>
         </a>
-        <app-theme-selector />
         <div class="shell-utilities">
           <div
             class="languages"
@@ -447,7 +450,6 @@
               <small>{{ auth.user()?.email }}</small>
             </span>
           </a>
-          <app-theme-selector [compact]="true" />
           <div class="shell-utilities">
             <div
               class="languages"
@@ -566,7 +568,6 @@
             >RU</a
           >
         </div>
-        <app-theme-selector [compact]="true" [iconOnly]="true" />
       </div>
     </div>
     <nav
@@ -649,7 +650,6 @@
         (click)="changeLocale($event, 'ru')"
         >RU</a
       >
-      <app-theme-selector [compact]="true" [iconOnly]="true" />
     </nav>
     <button
       id="public-menu-button"
@@ -734,7 +734,6 @@
             >RU</a
           >
         </div>
-        <app-theme-selector [compact]="true" />
       </div>
     </aside>
   }

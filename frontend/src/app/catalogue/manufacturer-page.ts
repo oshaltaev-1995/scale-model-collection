@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import {
@@ -22,6 +22,7 @@ import {
 import { AuthService } from '../core/auth.service';
 import { catalogueModelCount } from '../core/localized-count';
 import { CatalogueCard } from './catalogue-card';
+import { CataloguePagination } from './catalogue-pagination';
 import { CatalogueSectionActions } from './catalogue-section-actions';
 import { CatalogueSectionHeader } from './catalogue-section-header';
 
@@ -30,6 +31,7 @@ import { WorkspaceScope } from '../core/workspace-scope';
 @Component({
   imports: [
     CatalogueCard,
+    CataloguePagination,
     CatalogueSectionActions,
     CatalogueSectionHeader,
     FormsModule,
@@ -55,7 +57,15 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   protected readonly error = signal('');
   protected readonly page = signal(1);
   protected readonly total = signal(0);
-  protected readonly pageSize = 24;
+  protected readonly pageSize = 12;
+  protected readonly seriesPage = signal(1);
+  protected readonly seriesPageCount = computed(() =>
+    Math.max(1, Math.ceil((this.manufacturer()?.series.length ?? 0) / 12)),
+  );
+  protected readonly visibleSeries = computed(() => {
+    const page = Math.min(this.seriesPage(), this.seriesPageCount());
+    return this.manufacturer()?.series.slice((page - 1) * 12, page * 12) ?? [];
+  });
   protected readonly modelCount = catalogueModelCount;
   protected search = '';
   protected sort: 'catalogue' | 'title' | 'article' = 'catalogue';
@@ -76,6 +86,7 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
           this.error.set('');
         }),
         switchMap(([params, query]) => {
+          this.seriesPage.set(this.validPage(query.get('seriesPage')));
           const requestedPage = this.validPage(query.get('page'));
           this.search = query.get('q') ?? '';
           const requestedSort = query.get('sort');
@@ -148,6 +159,15 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
     void this.router.navigate([], {
       relativeTo: this.route,
       queryParams: { page: page === 1 ? null : page },
+      queryParamsHandling: 'merge',
+    });
+  }
+
+  protected goToSeriesPage(page: number): void {
+    if (page < 1 || page > this.seriesPageCount() || page === this.seriesPage()) return;
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { seriesPage: page === 1 ? null : page },
       queryParamsHandling: 'merge',
     });
   }

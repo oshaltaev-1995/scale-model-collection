@@ -1,0 +1,150 @@
+<div class="discovery-home">
+  <section class="discovery-hero" aria-labelledby="discovery-title">
+    <div class="hero-copy">
+      <h1 id="discovery-title" i18n="@@applicationBrand">OMA VERSTAS</h1>
+      <p class="hero-tagline" i18n="@@discoveryTagline">Your collection. Your diecast world.</p>
+      <p class="hero-description" i18n="@@discoveryDescription">
+        An independent catalogue of Soviet vehicle scale models from different manufacturers. We
+        bring together models, series and variations in one place, making it easy to discover new
+        releases, build your personal collection and save models to your favourites.
+      </p>
+      <a class="hero-support" routerLink="/support-project">
+        <span i18n="@@discoverySupport">Support project</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  @if (error()) {
+    <div class="discovery-error" role="alert">
+      <p i18n="@@discoveryUnavailable">The catalogue could not be loaded. Please try again.</p>
+      <button type="button" (click)="load()" i18n="@@retryAction">Retry</button>
+    </div>
+  }
+
+  <section class="discovery-section" aria-labelledby="discovery-makers-title">
+    <h2 id="discovery-makers-title" i18n="@@discoveryManufacturers">Manufacturers</h2>
+    @if (loading() && !data()) {
+      <p class="discovery-loading" role="status" i18n="@@discoveryLoading">Loading catalogue…</p>
+    } @else if (catalogues().length) {
+      <div class="carousel">
+        <button
+          class="carousel-arrow previous"
+          type="button"
+          aria-label="Previous manufacturers"
+          i18n-aria-label="@@discoveryPreviousManufacturers"
+          aria-controls="discovery-manufacturers"
+          (click)="scroll(manufacturersTrack, -1)"
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </button>
+        <ul
+          class="manufacturer-track carousel-track"
+          id="discovery-manufacturers"
+          #manufacturersTrack
+        >
+          @for (catalogue of catalogues(); track catalogue.key) {
+            <li>
+              <a class="manufacturer-card" [routerLink]="catalogueLink(catalogue)">
+                <span class="manufacturer-image">
+                  @if (catalogue.value.logo_url && !unavailableLogos().has(catalogue.key)) {
+                    <img
+                      [src]="catalogue.value.logo_url"
+                      [alt]="catalogueName(catalogue)"
+                      (error)="logoUnavailable(catalogue)"
+                      loading="lazy"
+                    />
+                  } @else {
+                    <span class="manufacturer-initial" aria-hidden="true">{{
+                      catalogueName(catalogue).slice(0, 1)
+                    }}</span>
+                  }
+                </span>
+                <strong>{{ catalogueName(catalogue) }}</strong>
+                @if (catalogue.value.item_count !== undefined) {
+                  <span class="manufacturer-count">{{
+                    modelCount(catalogue.value.item_count!)
+                  }}</span>
+                }
+                @if (catalogue.value.logo_attribution) {
+                  <small class="manufacturer-attribution">{{
+                    catalogue.value.logo_attribution
+                  }}</small>
+                }
+              </a>
+            </li>
+          }
+        </ul>
+        <button
+          class="carousel-arrow next"
+          type="button"
+          aria-label="Next manufacturers"
+          i18n-aria-label="@@discoveryNextManufacturers"
+          aria-controls="discovery-manufacturers"
+          (click)="scroll(manufacturersTrack, 1)"
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </button>
+      </div>
+    } @else if (!error()) {
+      <p class="discovery-loading" i18n="@@discoveryNoManufacturers">
+        Published manufacturers will appear here.
+      </p>
+    }
+  </section>
+
+  <section class="discovery-section popular-models" aria-labelledby="discovery-models-title">
+    <h2 id="discovery-models-title" i18n="@@discoveryPopularModels">Popular models</h2>
+    @if (loading() && !data()) {
+      <p class="discovery-loading" role="status" i18n="@@discoveryLoading">Loading catalogue…</p>
+    } @else if (data()?.popular_models?.length) {
+      <div class="carousel">
+        <button
+          class="carousel-arrow previous"
+          type="button"
+          aria-label="Previous models"
+          i18n-aria-label="@@discoveryPreviousModels"
+          aria-controls="discovery-models"
+          (click)="scroll(modelsTrack, -1)"
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </button>
+        <ul class="model-track carousel-track" id="discovery-models" #modelsTrack>
+          @for (model of data()!.popular_models; track model.id) {
+            <li>
+              <app-catalogue-card
+                [item]="model"
+                [query]="itemQuery"
+                [refreshItems]="refreshPopularModels"
+                [showSeries]="false"
+                (created)="load()"
+              />
+            </li>
+          }
+        </ul>
+        <button
+          class="carousel-arrow next"
+          type="button"
+          aria-label="Next models"
+          i18n-aria-label="@@discoveryNextModels"
+          aria-controls="discovery-models"
+          (click)="scroll(modelsTrack, 1)"
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </button>
+      </div>
+    } @else if (!error()) {
+      <p class="discovery-loading" i18n="@@discoveryNoModels">Published models will appear here.</p>
+    }
+  </section>
+</div>

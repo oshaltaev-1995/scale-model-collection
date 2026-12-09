@@ -1,4 +1,16 @@
-import { Component, computed, DestroyRef, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  computed,
+  DestroyRef,
+  ElementRef,
+  inject,
+  Injector,
+  OnDestroy,
+  OnInit,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -21,6 +33,7 @@ import { catalogueModelCount } from '../core/localized-count';
 import { InfoDisclosure } from '../ui/info-disclosure';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
 import { CatalogueCard } from './catalogue-card';
+import { CataloguePagination } from './catalogue-pagination';
 import { CatalogueSectionActions } from './catalogue-section-actions';
 import { CatalogueSectionHeader } from './catalogue-section-header';
 
@@ -29,6 +42,7 @@ import { WorkspaceScope } from '../core/workspace-scope';
 @Component({
   imports: [
     CatalogueCard,
+    CataloguePagination,
     CatalogueSectionActions,
     CatalogueSectionHeader,
     FormsModule,
@@ -47,6 +61,8 @@ export class CataloguePage implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly injector = inject(Injector);
+  private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('catalogueSearch');
   private routeSubscription?: Subscription;
   private authSubscription?: Subscription;
   private itemsRequest?: Subscription;
@@ -69,7 +85,19 @@ export class CataloguePage implements OnInit, OnDestroy {
   protected readonly paginationFailure = signal(false);
   protected readonly total = signal(0);
   protected readonly page = signal(1);
-  protected readonly pageSize = 24;
+  protected readonly pageSize = 12;
+  protected readonly searchOpen = signal(false);
+  protected readonly cataloguePage = signal(1);
+  protected readonly cataloguePageCount = computed(() =>
+    Math.max(1, Math.ceil(this.catalogueSections().length / 15)),
+  );
+  protected readonly currentCataloguePage = computed(() =>
+    Math.min(this.cataloguePage(), this.cataloguePageCount()),
+  );
+  protected readonly visibleCatalogues = computed(() => {
+    const page = this.currentCataloguePage();
+    return this.catalogueSections().slice((page - 1) * 15, page * 15);
+  });
   protected readonly modelCount = catalogueModelCount;
   protected readonly saratovGroupKey = SARATOV_HISTORICAL_LINEAGE_GROUP;
   protected readonly sectionKey = catalogueSectionKey(this.route.snapshot.data?.['sectionKey']);
@@ -137,6 +165,16 @@ export class CataloguePage implements OnInit, OnDestroy {
       this.sort =
         requestedSort === 'title' || requestedSort === 'article' ? requestedSort : 'catalogue';
       this.page.set(this.validPage(params.get('page')));
+      this.cataloguePage.set(this.validPage(params.get('cataloguePage')));
+      this.searchOpen.set(
+        Boolean(
+          this.sectionKey ||
+          this.hasFilters() ||
+          params.get('page') ||
+          params.get('focusSearch') === 'true',
+        ),
+      );
+      if (params.get('focusSearch') === 'true') this.focusSearch();
       this.loadSeries(this.manufacturerId || undefined, this.manufacturerGroup || undefined);
       this.loadItems();
     });
@@ -304,6 +342,25 @@ export class CataloguePage implements OnInit, OnDestroy {
       queryParams: { page: page === 1 ? null : page },
       queryParamsHandling: 'merge',
     });
+  }
+
+  protected goToCataloguePage(page: number): void {
+    if (page < 1 || page > this.cataloguePageCount() || page === this.currentCataloguePage())
+      return;
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { cataloguePage: page === 1 ? null : page },
+      queryParamsHandling: 'merge',
+    });
+  }
+
+  protected openSearch(): void {
+    this.searchOpen.set(true);
+    this.focusSearch();
+  }
+
+  private focusSearch(): void {
+    afterNextRender(() => this.searchInput()?.nativeElement.focus(), { injector: this.injector });
   }
 
   protected retry(): void {

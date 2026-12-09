@@ -2,7 +2,7 @@
   <header class="page-header ui-page-header">
     <div>
       <p class="eyebrow ui-eyebrow" i18n="@@wishlistEyebrow">Pre-ownership planning</p>
-      <h1 i18n="@@wishlistTitle">Wishlist</h1>
+      <h1 i18n="@@wishlistTitle">Favourites</h1>
       <p i18n="@@wishlistPrivacy">Desired models are private and separate from owned items.</p>
     </div>
     <button class="primary" type="button" (click)="newItem()" i18n="@@wishlistAdd">
@@ -16,7 +16,7 @@
 
   <nav
     class="state-tabs ui-tabs"
-    aria-label="Wishlist states"
+    aria-label="Favourites states"
     i18n-aria-label="@@wishlistStateTabs"
   >
     <button
@@ -25,7 +25,7 @@
       (click)="chooseState('active')"
       i18n="@@wishlistActive"
     >
-      Active Wishlist
+      Active Favourites
     </button>
     <button
       type="button"
@@ -64,7 +64,7 @@
   @if (filtersOpen()) {
     <form id="wishlist-filters" class="filters ui-surface" (ngSubmit)="applyFilters()">
       <label>
-        <span i18n="@@wishlistSearch">Search Wishlist</span>
+        <span i18n="@@wishlistSearch">Search Favourites</span>
         <input
           name="wishlistSearch"
           [(ngModel)]="search"
@@ -102,7 +102,7 @@
   }
 
   @if (loading()) {
-    <p class="operation-status" role="status" i18n="@@wishlistLoading">Loading Wishlist…</p>
+    <p class="operation-status" role="status" i18n="@@wishlistLoading">Loading Favourites…</p>
   } @else if (listError()) {
     <div class="alert" role="alert">
       <span>{{ listError() }}</span>
@@ -110,7 +110,7 @@
     </div>
   } @else if (items().length === 0) {
     <div class="empty-state ui-empty-state">
-      <h2 i18n="@@wishlistEmpty">No Wishlist items in this view</h2>
+      <h2 i18n="@@wishlistEmpty">No Favourites items in this view</h2>
       @if (state() === 'active') {
         <p i18n="@@wishlistEmptyHint">
           Use the primary action above to choose an exact Catalogue record or add a model manually.
@@ -306,7 +306,7 @@
           <div
             class="wishlist-mode-tabs"
             role="group"
-            aria-label="Wishlist source"
+            aria-label="Favourites source"
             i18n-aria-label="@@wishlistSourceMode"
           >
             <button
@@ -504,7 +504,7 @@
             @if (unavailableTargetReset()) {
               <small class="notice" role="status" i18n="@@wishlistArchivedTargetReset">
                 The previous target is archived or unavailable. Choose an active collection or leave
-                this undecided; the Wishlist record is unchanged until you save.
+                this undecided; the Favourites record is unchanged until you save.
               </small>
             }
           </label>
@@ -553,7 +553,7 @@
       >
         <header>
           <div>
-            <p class="eyebrow" i18n="@@convertWishlistEyebrow">Wishlist → owned item</p>
+            <p class="eyebrow" i18n="@@convertWishlistEyebrow">Favourites → owned item</p>
             <h2 id="wishlist-conversion-title">
               <span i18n="@@convertToOwnedItemTitle">Convert to owned item</span>:
               {{ wanted.name }}

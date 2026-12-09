@@ -1,0 +1,102 @@
+<section id="mila-catalogue-menu" aria-label="Catalogue" i18n-aria-label="@@navCatalogueBrowse">
+  <div class="catalogue-menu-top">
+    <h2 i18n="@@catalogueManufacturers">Manufacturers</h2>
+    <nav aria-label="Catalogue shortcuts" i18n-aria-label="@@catalogueNavigationShortcuts">
+      <a routerLink="/catalogue" (click)="dismissed.emit()" i18n="@@catalogueAllManufacturers"
+        >All manufacturers</a
+      >
+      <a routerLink="/catalogue/search" (click)="dismissed.emit()" i18n="@@catalogueOwnershipAll"
+        >All models</a
+      >
+    </nav>
+  </div>
+  @if (loading()) {
+    <p role="status" i18n="@@catalogueNavigationLoading">Loading Catalogue…</p>
+  } @else if (error()) {
+    <div role="alert">
+      <p i18n="@@catalogueNavigationUnavailable">Catalogue navigation is unavailable.</p>
+      <button type="button" (click)="load()" i18n="@@retryAction">Retry</button>
+    </div>
+  } @else if (!entries().length) {
+    <p i18n="@@catalogueNavigationEmpty">No manufacturers are available yet.</p>
+  } @else {
+    <div class="catalogue-menu-layout" [class.has-selection]="selected()">
+      <div class="manufacturer-list-panel">
+        <ul class="manufacturer-list">
+          @for (entry of entries(); track entry.key) {
+            <li [class.selected]="selected()?.key === entry.key">
+              <a [routerLink]="entry.link" [queryParams]="entry.query" (click)="dismissed.emit()">
+                {{ entry.label }}
+                @if (entry.placeholder) {
+                  <small i18n="@@catalogueComingSoon">Coming soon</small>
+                }
+              </a>
+              @if (entry.expandable) {
+                <button
+                  #sectionToggle
+                  type="button"
+                  class="section-toggle"
+                  [attr.data-section-key]="entry.key"
+                  [attr.aria-label]="expandLabel(entry)"
+                  [attr.aria-expanded]="selected()?.key === entry.key"
+                  [attr.aria-controls]="
+                    selected()?.key === entry.key ? 'catalogue-menu-series' : null
+                  "
+                  (click)="select(entry)"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+                </button>
+              }
+            </li>
+          }
+        </ul>
+      </div>
+      @if (selected(); as entry) {
+        <section
+          id="catalogue-menu-series"
+          class="series-panel"
+          aria-labelledby="catalogue-menu-series-heading"
+        >
+          <button
+            #backToManufacturers
+            type="button"
+            class="back-to-manufacturers"
+            (click)="back()"
+            i18n="@@catalogueBackToManufacturers"
+          >
+            Back to manufacturers
+          </button>
+          <h3 id="catalogue-menu-series-heading">{{ entry.label }}</h3>
+          <a
+            class="all-selected-models"
+            [routerLink]="entry.link"
+            [queryParams]="entry.query"
+            (click)="dismissed.emit()"
+            i18n="@@catalogueOwnershipAll"
+            >All models</a
+          >
+          @if (seriesLoading()) {
+            <p role="status" i18n="@@catalogueSeriesLoading">Loading series…</p>
+          } @else if (seriesError()) {
+            <div role="alert">
+              <p i18n="@@catalogueNavigationSeriesUnavailable">Series are unavailable.</p>
+              <button type="button" (click)="loadSeries()" i18n="@@retryAction">Retry</button>
+            </div>
+          } @else if (series().length) {
+            <ul class="series-list">
+              @for (series of series(); track series.id) {
+                <li>
+                  <a [routerLink]="seriesLink(series)" (click)="dismissed.emit()">{{
+                    seriesName(series)
+                  }}</a>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p i18n="@@catalogueNoSeries">No series</p>
+          }
+        </section>
+      }
+    </div>
+  }
+</section>

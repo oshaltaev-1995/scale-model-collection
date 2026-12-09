@@ -1,0 +1,205 @@
+:host {
+  display: block;
+  width: 100%;
+  background: #f5efe8;
+  color: #192431;
+  font-family: 'IBM Plex Sans Variable', 'IBM Plex Sans', sans-serif;
+  font-size: 16px;
+  text-align: left;
+}
+
+section#mila-catalogue-menu {
+  padding: 28px clamp(20px, 4vw, 56px) 36px;
+}
+
+.catalogue-menu-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 20px;
+}
+
+h2,
+h3 {
+  margin: 0;
+  font-family: 'Russo One', sans-serif;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+h2 {
+  font-size: 24px;
+}
+h3 {
+  font-size: 20px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+a,
+button {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  text-align: left;
+}
+
+a:hover,
+button:hover {
+  color: #a8393c;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #a8393c;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+button {
+  border: 0;
+  padding: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.manufacturer-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px 24px;
+  align-items: start;
+}
+
+.manufacturer-list li {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  border-radius: 6px;
+}
+
+.manufacturer-list a {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 6px;
+  overflow-wrap: anywhere;
+}
+
+.manufacturer-list li.selected {
+  background: rgb(25 36 49 / 7%);
+  color: #243447;
+}
+
+small {
+  display: block;
+  font-size: 12px;
+  color: #526170;
+}
+
+.section-toggle {
+  flex: 0 0 40px;
+  min-height: 44px;
+  border-radius: 6px;
+}
+
+.section-toggle svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.has-selection {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(240px, 1fr);
+  gap: 24px;
+}
+
+.has-selection .manufacturer-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.series-panel {
+  position: sticky;
+  top: 20px;
+  align-self: start;
+  min-width: 0;
+  padding-left: 24px;
+  border-left: 1px solid rgb(25 36 49 / 20%);
+}
+
+.all-selected-models {
+  display: inline-block;
+  margin-block: 12px;
+  font-weight: 600;
+}
+
+.series-list a {
+  display: block;
+  padding-block: 8px;
+  overflow-wrap: anywhere;
+}
+
+.back-to-manufacturers {
+  display: none;
+}
+p {
+  line-height: 1.5;
+}
+
+@media (width <= 1000px) {
+  .manufacturer-list,
+  .has-selection .manufacturer-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .has-selection {
+    grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+  }
+  .catalogue-menu-top {
+    flex-wrap: wrap;
+  }
+}
+
+@media (width <= 600px) {
+  section#mila-catalogue-menu {
+    padding: 20px;
+  }
+  .manufacturer-list,
+  .has-selection .manufacturer-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .has-selection {
+    display: block;
+  }
+  .has-selection .manufacturer-list-panel {
+    display: none;
+  }
+  .series-panel {
+    position: static;
+    border: 0;
+    padding: 0;
+  }
+  .back-to-manufacturers {
+    display: block;
+    margin: 0 0 12px -8px;
+  }
+  h2 {
+    font-size: 22px;
+  }
+}

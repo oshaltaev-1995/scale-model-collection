@@ -34836,6 +34836,46 @@
           <context context-type="linenumber">54,56</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="milaBrowseCatalogue" datatype="html">
+        <source>Browse Catalogue</source>
+        <target state="final">Открыть меню каталога</target>
+      </trans-unit>
+      <trans-unit id="milaBackToMenu" datatype="html">
+        <source>Back to menu</source>
+        <target state="final">Назад в меню</target>
+      </trans-unit>
+      <trans-unit id="milaSearchTitle" datatype="html">
+        <source>Search</source>
+        <target state="final">Поиск</target>
+      </trans-unit>
+      <trans-unit id="catalogueNavigationShortcuts" datatype="html">
+        <source>Catalogue shortcuts</source>
+        <target state="final">Разделы каталога</target>
+      </trans-unit>
+      <trans-unit id="catalogueNavigationLoading" datatype="html">
+        <source>Loading Catalogue…</source>
+        <target state="final">Загрузка Каталога…</target>
+      </trans-unit>
+      <trans-unit id="catalogueNavigationUnavailable" datatype="html">
+        <source>Catalogue navigation is unavailable.</source>
+        <target state="final">Не удалось загрузить меню каталога.</target>
+      </trans-unit>
+      <trans-unit id="catalogueNavigationEmpty" datatype="html">
+        <source>No manufacturers are available yet.</source>
+        <target state="final">Производители пока не опубликованы.</target>
+      </trans-unit>
+      <trans-unit id="catalogueBackToManufacturers" datatype="html">
+        <source>Back to manufacturers</source>
+        <target state="final">Назад к производителям</target>
+      </trans-unit>
+      <trans-unit id="catalogueNavigationSeriesUnavailable" datatype="html">
+        <source>Series are unavailable.</source>
+        <target state="final">Не удалось загрузить серии.</target>
+      </trans-unit>
+      <trans-unit id="catalogueBrowseSection" datatype="html">
+        <source>Browse section: <x id="SECTION_NAME" equiv-text="label"/></source>
+        <target state="final">Открыть раздел: <x id="SECTION_NAME" equiv-text="label"/></target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

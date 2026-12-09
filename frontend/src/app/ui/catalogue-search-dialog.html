@@ -1,4 +1,9 @@
-<div class="catalogue-search-backdrop" role="presentation" (mousedown)="dismiss()">
+<div
+  class="catalogue-search-backdrop"
+  [style.--catalogue-panel-top.px]="panelTop()"
+  role="presentation"
+  (mousedown)="dismiss()"
+>
   <section
     id="catalogue-header-search"
     appDialogFocus
@@ -9,7 +14,7 @@
     (mousedown)="$event.stopPropagation()"
   >
     <header>
-      <h2 id="catalogue-header-search-heading" i18n="@@catalogueSearchLabel">Search Catalogue</h2>
+      <h2 id="catalogue-header-search-heading" i18n="@@milaSearchTitle">Search</h2>
       <button
         class="close-search"
         type="button"
@@ -17,6 +22,7 @@
         i18n-aria-label="@@closeAction"
         (click)="dismiss()"
       >
+        <span class="close-label" i18n="@@closeAction">Close</span>
         <span aria-hidden="true">×</span>
       </button>
     </header>
@@ -25,17 +31,32 @@
         >Search Catalogue</label
       >
       <div class="search-controls">
-        <input
-          id="catalogue-header-query"
-          data-dialog-initial-focus
-          name="catalogueHeaderQuery"
-          type="search"
-          [(ngModel)]="query"
-          autocomplete="off"
-          maxlength="200"
-          placeholder="Model or number"
-          i18n-placeholder="@@catalogueSearchPlaceholder"
-        />
+        <div class="query-field">
+          <input
+            #queryField
+            id="catalogue-header-query"
+            data-dialog-initial-focus
+            name="catalogueHeaderQuery"
+            type="search"
+            [(ngModel)]="query"
+            autocomplete="off"
+            maxlength="200"
+            placeholder="Model or number"
+            i18n-placeholder="@@catalogueSearchPlaceholder"
+          />
+          @if (query) {
+            <button
+              type="button"
+              class="clear-query"
+              aria-label="Clear search"
+              i18n-aria-label="@@clearSearch"
+              [disabled]="submitting()"
+              (click)="clearQuery(queryField)"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          }
+        </div>
         <button class="submit-search" type="submit" [disabled]="submitting()" i18n="@@searchAction">
           Search
         </button>

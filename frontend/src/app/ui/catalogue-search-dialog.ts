@@ -3,6 +3,7 @@ import {
   EventEmitter,
   HostListener,
   inject,
+  input,
   OnDestroy,
   OnInit,
   Output,
@@ -24,6 +25,7 @@ export class CatalogueSearchDialog implements OnInit, OnDestroy {
   private readonly previousOverflow = document.body.style.overflow;
   private closed = false;
 
+  readonly panelTop = input(105, { transform: (top: number) => Math.max(0, top) });
   @Output() readonly dismissed = new EventEmitter<void>();
 
   protected query = this.initialQuery();
@@ -42,6 +44,11 @@ export class CatalogueSearchDialog implements OnInit, OnDestroy {
     if (this.closed) return;
     this.closed = true;
     this.dismissed.emit();
+  }
+
+  protected clearQuery(field: HTMLInputElement): void {
+    this.query = '';
+    field.focus();
   }
 
   protected async search(): Promise<void> {

@@ -1,4 +1,4 @@
-<header class="mila-header" [attr.inert]="overlayOpen() ? '' : null">
+<header #publicHeader class="mila-header" [attr.inert]="overlayOpen() ? '' : null">
   <nav class="main-navigation" aria-label="Main navigation" i18n-aria-label="@@milaMainNavigation">
     <a
       routerLink="/"
@@ -7,12 +7,39 @@
       i18n="@@milaNavHome"
       >Home</a
     >
-    <a routerLink="/catalogue" routerLinkActive="active" i18n="@@navCatalogueBrowse">Catalogue</a>
+    <span
+      #catalogueZone
+      class="catalogue-navigation"
+      (pointerenter)="previewCatalogue($event)"
+      (pointerleave)="leaveCatalogue()"
+      (focusout)="catalogueFocusOut($event)"
+    >
+      <a
+        routerLink="/catalogue"
+        routerLinkActive="active"
+        (click)="closeCatalogue()"
+        i18n="@@navCatalogueBrowse"
+        >Catalogue</a
+      >
+      <button
+        #catalogueTrigger
+        class="catalogue-disclosure"
+        type="button"
+        aria-label="Browse Catalogue"
+        i18n-aria-label="@@milaBrowseCatalogue"
+        [attr.aria-expanded]="catalogueOpen()"
+        [attr.aria-controls]="catalogueOpen() ? 'mila-catalogue-menu' : null"
+        (click)="toggleCatalogue($event)"
+        (keydown)="catalogueKeydown($event)"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
+    </span>
   </nav>
   <button
     class="menu-toggle"
     type="button"
-    (click)="menuOpen.set(true)"
+    (click)="openMobileMenu()"
     aria-label="Open navigation"
     i18n-aria-label="@@milaOpenNavigation"
     aria-haspopup="dialog"
@@ -54,7 +81,7 @@
     <button
       type="button"
       class="utility-search"
-      (click)="searchOpen.set(true)"
+      (click)="openSearch()"
       aria-label="Search catalogue"
       i18n-aria-label="@@milaSearchCatalogue"
       aria-haspopup="dialog"
@@ -68,8 +95,29 @@
     </button>
   </nav>
 </header>
+@if (catalogueOpen()) {
+  <div
+    class="catalogue-menu-scrim"
+    [style.top.px]="panelTop()"
+    (click)="closeCatalogue()"
+    aria-hidden="true"
+  ></div>
+  <div
+    #cataloguePanel
+    class="catalogue-menu-panel"
+    tabindex="-1"
+    [style.top.px]="panelTop()"
+    [style.max-height]="'calc(100dvh - ' + panelTop() + 'px)'"
+    (pointerenter)="keepCatalogueOpen()"
+    (pointerleave)="leaveCatalogue()"
+    (focusout)="catalogueFocusOut($event)"
+    (keydown)="cataloguePanelKeydown($event)"
+  >
+    <app-catalogue-mega-menu (dismissed)="closeCatalogue()" />
+  </div>
+}
 @if (menuOpen()) {
-  <div class="menu-scrim" (click)="menuOpen.set(false)" aria-hidden="true"></div>
+  <div class="menu-scrim" (click)="closeMobileMenu()" aria-hidden="true"></div>
   <nav
     id="mila-public-navigation"
     appDialogFocus
@@ -78,35 +126,57 @@
     aria-modal="true"
     aria-label="Navigate"
     i18n-aria-label="@@navigationTitle"
-    (keydown.escape)="menuOpen.set(false)"
+    (keydown.escape)="closeMobileMenu()"
   >
     <button
       class="close-menu"
       type="button"
-      (click)="menuOpen.set(false)"
+      (click)="closeMobileMenu()"
       aria-label="Close navigation"
       i18n-aria-label="@@closeNavigation"
     >
       ×
     </button>
-    <a routerLink="/" (click)="menuOpen.set(false)" i18n="@@milaNavHome">Home</a>
-    <a routerLink="/catalogue" (click)="menuOpen.set(false)" i18n="@@navCatalogueBrowse"
-      >Catalogue</a
-    >
-    <a routerLink="/wishlist" (click)="menuOpen.set(false)" i18n="@@navWishlist">Favourites</a>
-    <a
-      [routerLink]="auth.user() ? '/home' : '/login'"
-      (click)="menuOpen.set(false)"
-      i18n="@@navAccount"
-      >Account</a
-    >
-    <a routerLink="/support-project" (click)="menuOpen.set(false)" i18n="@@milaSupportProject"
-      >Support project</a
-    >
+    @if (mobileCatalogueOpen()) {
+      <button
+        type="button"
+        class="mobile-catalogue-back"
+        (click)="showMobileLinks()"
+        aria-label="Back to menu"
+        i18n-aria-label="@@milaBackToMenu"
+        i18n="@@milaBackToMenu"
+      >
+        Back to menu
+      </button>
+      <app-catalogue-mega-menu (dismissed)="closeMobileMenu()" />
+    } @else {
+      <a routerLink="/" (click)="closeMobileMenu()" i18n="@@milaNavHome">Home</a>
+      <button
+        class="mobile-catalogue-trigger"
+        type="button"
+        (click)="showMobileCatalogue()"
+        aria-label="Catalogue"
+        i18n-aria-label="@@navCatalogueBrowse"
+        aria-controls="mila-catalogue-menu"
+        i18n="@@navCatalogueBrowse"
+      >
+        Catalogue
+      </button>
+      <a routerLink="/wishlist" (click)="closeMobileMenu()" i18n="@@navWishlist">Favourites</a>
+      <a
+        [routerLink]="auth.user() ? '/home' : '/login'"
+        (click)="closeMobileMenu()"
+        i18n="@@navAccount"
+        >Account</a
+      >
+      <a routerLink="/support-project" (click)="closeMobileMenu()" i18n="@@milaSupportProject"
+        >Support project</a
+      >
+    }
   </nav>
 }
 @if (searchOpen()) {
-  <app-catalogue-search-dialog (dismissed)="searchOpen.set(false)" />
+  <app-catalogue-search-dialog [panelTop]="panelTop()" (dismissed)="searchOpen.set(false)" />
 }
 <div class="mila-content" [attr.inert]="overlayOpen() ? '' : null"><ng-content /></div>
 <footer class="mila-footer" [attr.inert]="overlayOpen() ? '' : null">
@@ -131,7 +201,7 @@
     <a routerLink="/privacy-policy" i18n="@@milaPrivacyPolicy">Privacy policy</a>
     <span class="languages">
       <a
-        [href]="locale.url('en')"
+        [href]="localeLinks().en"
         lang="en"
         [attr.aria-current]="locale.current === 'en' ? 'true' : null"
         (click)="changeLocale($event, 'en')"
@@ -139,7 +209,7 @@
       >
       <span aria-hidden="true"> / </span>
       <a
-        [href]="locale.url('ru')"
+        [href]="localeLinks().ru"
         lang="ru"
         [attr.aria-current]="locale.current === 'ru' ? 'true' : null"
         (click)="changeLocale($event, 'ru')"

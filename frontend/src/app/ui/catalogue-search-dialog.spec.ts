@@ -10,12 +10,13 @@ import { CatalogueSearchDialog } from './catalogue-search-dialog';
   template: `
     <button id="search-trigger" type="button" (click)="open.set(true)">Open search</button>
     @if (open()) {
-      <app-catalogue-search-dialog (dismissed)="open.set(false)" />
+      <app-catalogue-search-dialog [panelTop]="panelTop()" (dismissed)="open.set(false)" />
     }
   `,
 })
 class SearchDialogHost {
   readonly open = signal(false);
+  readonly panelTop = signal(105);
 }
 
 describe('CatalogueSearchDialog', () => {
@@ -92,7 +93,54 @@ describe('CatalogueSearchDialog', () => {
     ).not.toBeNull();
     expect(document.activeElement).toBe(input);
     expect(input.value).toBe('ГАЗ 24');
+    expect(input.maxLength).toBe(200);
     expect(document.body.style.overflow).toBe('hidden');
+    expect(router.navigate).not.toHaveBeenCalled();
+  });
+
+  it('positions the full-width panel below the measured header and clamps scrolled headers to zero', async () => {
+    await open();
+    const backdrop = fixture.nativeElement.querySelector(
+      '.catalogue-search-backdrop',
+    ) as HTMLElement;
+    expect(backdrop.style.getPropertyValue('--catalogue-panel-top')).toBe('105px');
+    fixture.componentInstance.panelTop.set(90);
+    fixture.detectChanges();
+    expect(backdrop.style.getPropertyValue('--catalogue-panel-top')).toBe('90px');
+    fixture.componentInstance.panelTop.set(-20);
+    fixture.detectChanges();
+    expect(backdrop.style.getPropertyValue('--catalogue-panel-top')).toBe('0px');
+  });
+
+  it('clears the query without navigating and keeps keyboard focus in the search field', async () => {
+    router.url = '/catalogue/search?q=Niva';
+    const { input } = await open();
+    const clear = fixture.nativeElement.querySelector('.clear-query') as HTMLButtonElement;
+    expect(clear.getAttribute('aria-label')).toBe('Clear search');
+    clear.focus();
+    clear.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(input.value).toBe('');
+    expect(document.activeElement).toBe(input);
+    expect(fixture.nativeElement.querySelector('.clear-query')).toBeNull();
+    expect(router.navigate).not.toHaveBeenCalled();
+  });
+
+  it('keeps panel interactions open and dismisses from the scrim below the panel', async () => {
+    const { trigger, input, dialog } = await open();
+    const dismissed = vi.fn();
+    dialog.dismissed.subscribe(dismissed);
+    input.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+    fixture.detectChanges();
+    expect(dismissed).not.toHaveBeenCalled();
+    fixture.nativeElement
+      .querySelector('.catalogue-search-backdrop')
+      .dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(dismissed).toHaveBeenCalledOnce();
+    expect(document.activeElement).toBe(trigger);
     expect(router.navigate).not.toHaveBeenCalled();
   });
 

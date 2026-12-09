@@ -1,0 +1,163 @@
+import { Component, signal } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
+import { of } from 'rxjs';
+import { vi } from 'vitest';
+
+import { AuthService } from '../core/auth.service';
+import { LocaleService } from '../core/locale.service';
+import { CatalogueNavigationService } from './catalogue-navigation.service';
+import { PublicShell } from './public-shell';
+
+@Component({ template: '<h1>Page</h1>' })
+class NavigationTestPage {}
+
+describe('PublicShell catalogue navigation', () => {
+  let fixture: ComponentFixture<PublicShell>;
+  let root: HTMLElement;
+  let router: Router;
+  const menu = vi.fn();
+  const series = vi.fn();
+
+  beforeEach(async () => {
+    menu.mockReset().mockReturnValue(of({ manufacturers: [], groups: [] }));
+    series.mockReset().mockReturnValue(of([]));
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => ({ matches: true })),
+    );
+    await TestBed.configureTestingModule({
+      imports: [PublicShell],
+      providers: [
+        provideRouter([{ path: '**', component: NavigationTestPage }]),
+        { provide: AuthService, useValue: { user: signal(null) } },
+        { provide: CatalogueNavigationService, useValue: { menu, series } },
+        {
+          provide: LocaleService,
+          useValue: {
+            current: 'en',
+            url: (locale: string) => `/${locale}${TestBed.inject(Router).url}`,
+            switch: vi.fn(),
+          },
+        },
+      ],
+    }).compileComponents();
+    router = TestBed.inject(Router);
+    fixture = TestBed.createComponent(PublicShell);
+    fixture.detectChanges();
+    root = fixture.nativeElement;
+  });
+
+  afterEach(() => {
+    fixture.destroy();
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  });
+
+  async function openCatalogue(): Promise<HTMLButtonElement> {
+    const trigger = root.querySelector<HTMLButtonElement>('.catalogue-disclosure')!;
+    trigger.focus();
+    trigger.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    return trigger;
+  }
+
+  it('loads the menu lazily and supports keyboard focus, Shift+Tab and Escape without a route change', async () => {
+    expect(menu).not.toHaveBeenCalled();
+    const trigger = await openCatalogue();
+    const panel = root.querySelector<HTMLElement>('.catalogue-menu-panel')!;
+    const first = panel.querySelector<HTMLElement>('a,button')!;
+    expect(menu).toHaveBeenCalledOnce();
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    expect(document.activeElement).toBe(first);
+    first.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true }),
+    );
+    expect(document.activeElement).toBe(trigger);
+    trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(first);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    expect(root.querySelector('#mila-catalogue-menu')).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+    expect(router.url).toBe('/');
+  });
+
+  it('keeps the panel open across the pointer crossing and closes a hover preview after leaving', async () => {
+    vi.useFakeTimers();
+    const zone = root.querySelector<HTMLElement>('.catalogue-navigation')!;
+    const enter = new Event('pointerenter');
+    Object.defineProperty(enter, 'pointerType', { value: 'mouse' });
+    zone.dispatchEvent(enter);
+    await vi.advanceTimersByTimeAsync(160);
+    fixture.detectChanges();
+    const panel = root.querySelector<HTMLElement>('.catalogue-menu-panel')!;
+    expect(panel).not.toBeNull();
+    zone.dispatchEvent(new Event('pointerleave'));
+    panel.dispatchEvent(new Event('pointerenter'));
+    await vi.advanceTimersByTimeAsync(300);
+    fixture.detectChanges();
+    expect(root.querySelector('.catalogue-menu-panel')).not.toBeNull();
+    panel.dispatchEvent(new Event('pointerleave'));
+    await vi.advanceTimersByTimeAsync(250);
+    fixture.detectChanges();
+    expect(root.querySelector('.catalogue-menu-panel')).toBeNull();
+  });
+
+  it('switches from catalogue to search and measures the actual header edge', async () => {
+    await openCatalogue();
+    vi.spyOn(
+      root.querySelector<HTMLElement>('.mila-header')!,
+      'getBoundingClientRect',
+    ).mockReturnValue({ bottom: 131 } as DOMRect);
+    root.querySelector<HTMLButtonElement>('.utility-search')!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(root.querySelector('.catalogue-menu-panel')).toBeNull();
+    expect(root.querySelector('#catalogue-header-search')).not.toBeNull();
+    const backdrop = root.querySelector<HTMLElement>('.catalogue-search-backdrop')!;
+    expect(backdrop.style.getPropertyValue('--catalogue-panel-top')).toBe('131px');
+    expect(root.querySelector('.mila-content')?.hasAttribute('inert')).toBe(true);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+  });
+
+  it('preserves the mobile drawer hierarchy, scroll lock and focus when returning to the main menu', async () => {
+    const previousOverflow = document.body.style.overflow;
+    const trigger = root.querySelector<HTMLButtonElement>('.menu-toggle')!;
+    trigger.focus();
+    trigger.click();
+    fixture.detectChanges();
+    expect(document.body.style.overflow).toBe('hidden');
+    root.querySelector<HTMLButtonElement>('.mobile-catalogue-trigger')!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(root.querySelector('#mila-catalogue-menu')).not.toBeNull();
+    expect(document.activeElement).toBe(root.querySelector('.mobile-catalogue-back'));
+    root.querySelector<HTMLButtonElement>('.mobile-catalogue-back')!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(root.querySelector('.mobile-catalogue-trigger'));
+    root
+      .querySelector<HTMLElement>('#mila-public-navigation')!
+      .dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(root.querySelector('#mila-public-navigation')).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+    expect(document.body.style.overflow).toBe(previousOverflow);
+  });
+
+  it('closes catalogue on route navigation and keeps locale links on the new path and query', async () => {
+    await openCatalogue();
+    await router.navigateByUrl('/catalogue/search?q=Volga');
+    fixture.detectChanges();
+    expect(root.querySelector('.catalogue-menu-panel')).toBeNull();
+    expect(root.querySelector('a[lang="ru"]')?.getAttribute('href')).toBe(
+      '/ru/catalogue/search?q=Volga',
+    );
+  });
+});

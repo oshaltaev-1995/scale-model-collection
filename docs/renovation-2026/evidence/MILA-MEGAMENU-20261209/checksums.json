@@ -1,0 +1,26 @@
+{
+  "mega-menu-1440.jpg": {
+    "sha256": "afc5eac5c0af9e6aee07b071694bfa5f7b6d2f0905f2ba1df2d2a7c6832e60f2",
+    "bytes": 83688
+  },
+  "mega-series-1440.jpg": {
+    "sha256": "7b9a2580500321c0374f44b134bee72996d475e4aeeef8ab3dce0b7bc8041838",
+    "bytes": 91325
+  },
+  "mega-series-402.jpg": {
+    "sha256": "da7f1554f63ab66e36eaffacfa7c03a38609f8194fcdab5e5eb229ad006c506a",
+    "bytes": 19661
+  },
+  "mega-search-1440.jpg": {
+    "sha256": "b8a412763891a3995527cc1ccbf239257cab6a0501328fb6b0e682d1d9dadff4",
+    "bytes": 67935
+  },
+  "mega-search-402.jpg": {
+    "sha256": "149c7b421d1c165b1eb31e8e5e09b2b1334415bb435e08aa60451e8aed6eefab",
+    "bytes": 33975
+  },
+  "mega-qa.json": {
+    "sha256": "a27f691392d6500ae6710fcd780a4d5f489ecaa7d31df9c4de05939e93c09fc4",
+    "bytes": 4788
+  }
+}

@@ -53,3 +53,17 @@ The local 2050×1292 hero source is the exact supplied 7 December screenshot, co
 pixel edits. Browser extraction of its embedded Figma thumbnail was unavailable; the local
 source avoided that limitation. Figma is read through the authorized Chrome session because
 the connected Figma-tool account lacks access to Mila's file.
+
+## Owner-approved navigation follow-up
+
+Implement the store-style catalogue mega menu and the wide search disclosure beneath the
+existing Mila header, using the Owner’s supplied Wera screenshots as the behaviour/scale
+reference. Keep the existing Mila palette, fonts, cards and main-page composition.
+
+Catalogue navigation uses real manufacturers and public manufacturer groups, with lazy series
+loading only for the selected scope, normal links, explicit click/keyboard opening and mouse
+hover support. Preserve the dedicated NAP/Saratov routes and DeAgostini landing identity.
+The mobile drawer exposes the same manufacturer/series hierarchy. Search remains a separate
+header action and routes to the existing search page. Retain RU/EN, reduced-motion support,
+keyboard dismissal, focus return, error/retry states and bounded in-memory public text caches.
+No backend/schema change, production mutation/deployment, Figma edit or Saratov expansion.

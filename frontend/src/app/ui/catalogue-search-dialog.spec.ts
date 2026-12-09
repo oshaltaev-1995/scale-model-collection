@@ -1,0 +1,189 @@
+import { Component, signal } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { DefaultUrlSerializer, Router } from '@angular/router';
+
+import { CatalogueSearchDialog } from './catalogue-search-dialog';
+
+@Component({
+  imports: [CatalogueSearchDialog],
+  template: `
+    <button id="search-trigger" type="button" (click)="open.set(true)">Open search</button>
+    @if (open()) {
+      <app-catalogue-search-dialog (dismissed)="open.set(false)" />
+    }
+  `,
+})
+class SearchDialogHost {
+  readonly open = signal(false);
+}
+
+describe('CatalogueSearchDialog', () => {
+  let fixture: ComponentFixture<SearchDialogHost>;
+  let router: {
+    url: string;
+    parseUrl: Router['parseUrl'];
+    navigate: ReturnType<typeof vi.fn>;
+  };
+  let previousOverflow: string;
+
+  beforeEach(async () => {
+    const serializer = new DefaultUrlSerializer();
+    router = {
+      url: '/catalogue',
+      parseUrl: (url) => serializer.parse(url),
+      navigate: vi.fn().mockResolvedValue(true),
+    };
+    previousOverflow = document.body.style.overflow;
+    await TestBed.configureTestingModule({
+      imports: [SearchDialogHost],
+      providers: [{ provide: Router, useValue: router }],
+    }).compileComponents();
+    fixture = TestBed.createComponent(SearchDialogHost);
+    fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    fixture.destroy();
+    document.body.style.overflow = previousOverflow;
+  });
+
+  async function open(): Promise<{
+    trigger: HTMLButtonElement;
+    input: HTMLInputElement;
+    form: HTMLFormElement;
+    dialog: CatalogueSearchDialog;
+  }> {
+    const trigger = fixture.nativeElement.querySelector('#search-trigger') as HTMLButtonElement;
+    trigger.focus();
+    trigger.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    return {
+      trigger,
+      input: fixture.nativeElement.querySelector('#catalogue-header-query'),
+      form: fixture.nativeElement.querySelector('form'),
+      dialog: fixture.debugElement.query(By.directive(CatalogueSearchDialog)).componentInstance,
+    };
+  }
+
+  async function enterQuery(input: HTMLInputElement, query: string): Promise<void> {
+    input.value = query;
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+  }
+
+  async function submit(form: HTMLFormElement): Promise<void> {
+    form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    await fixture.whenStable();
+    fixture.detectChanges();
+  }
+
+  it('focuses the labelled search input and prefills the current decoded query', async () => {
+    router.url = '/catalogue/search?q=%D0%93%D0%90%D0%97%2024&page=2';
+    const { input } = await open();
+    const section = fixture.nativeElement.querySelector('#catalogue-header-search') as HTMLElement;
+    expect(section.getAttribute('role')).toBe('dialog');
+    expect(section.getAttribute('aria-modal')).toBe('true');
+    expect(document.getElementById(section.getAttribute('aria-labelledby')!)).not.toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('label[for="catalogue-header-query"]'),
+    ).not.toBeNull();
+    expect(document.activeElement).toBe(input);
+    expect(input.value).toBe('ГАЗ 24');
+    expect(document.body.style.overflow).toBe('hidden');
+    expect(router.navigate).not.toHaveBeenCalled();
+  });
+
+  it('traps focus, emits Escape dismissal once, and restores the trigger on removal', async () => {
+    const { trigger, dialog } = await open();
+    const dismissed = vi.fn();
+    dialog.dismissed.subscribe(dismissed);
+    const first = fixture.nativeElement.querySelector('.close-search') as HTMLButtonElement;
+    const last = fixture.nativeElement.querySelector('[type="submit"]') as HTMLButtonElement;
+    last.focus();
+    last.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    expect(document.activeElement).toBe(first);
+    first.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true }),
+    );
+    expect(document.activeElement).toBe(last);
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(dismissed).toHaveBeenCalledOnce();
+    expect(fixture.nativeElement.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+    expect(document.body.style.overflow).toBe(previousOverflow);
+    expect(router.navigate).not.toHaveBeenCalled();
+  });
+
+  it('submits the trimmed query through the form and dismisses after navigation', async () => {
+    const { input, form, dialog } = await open();
+    const dismissed = vi.fn();
+    dialog.dismissed.subscribe(dismissed);
+    await enterQuery(input, '  ГАЗ-24  ');
+    await submit(form);
+    expect(router.navigate).toHaveBeenCalledExactlyOnceWith(['/catalogue/search'], {
+      queryParams: { q: 'ГАЗ-24' },
+    });
+    expect(dismissed).toHaveBeenCalledOnce();
+    expect(fixture.nativeElement.querySelector('[role="dialog"]')).toBeNull();
+  });
+
+  it('dismisses when repeating the same search and the router resolves false', async () => {
+    router.url = '/catalogue/search?q=GAZ';
+    router.navigate.mockResolvedValue(false);
+    const { form, dialog } = await open();
+    const dismissed = vi.fn();
+    dialog.dismissed.subscribe(dismissed);
+    await submit(form);
+    expect(router.navigate).toHaveBeenCalledExactlyOnceWith(['/catalogue/search'], {
+      queryParams: { q: 'GAZ' },
+    });
+    expect(dismissed).toHaveBeenCalledOnce();
+  });
+
+  it('uses a null query for blank input rather than preserving the old query', async () => {
+    router.url = '/catalogue/search?q=GAZ';
+    const { input, form } = await open();
+    await enterQuery(input, '   ');
+    await submit(form);
+    expect(router.navigate).toHaveBeenCalledExactlyOnceWith(['/catalogue/search'], {
+      queryParams: { q: null },
+    });
+  });
+
+  it('retains the query after a navigation error and allows another submission', async () => {
+    router.navigate.mockRejectedValueOnce(new Error('Navigation interrupted'));
+    const { input, form, dialog } = await open();
+    const dismissed = vi.fn();
+    dialog.dismissed.subscribe(dismissed);
+    await enterQuery(input, 'Niva');
+    await submit(form);
+    expect(dismissed).not.toHaveBeenCalled();
+    expect(input.value).toBe('Niva');
+    expect(fixture.nativeElement.querySelector('[role="dialog"]')).not.toBeNull();
+    expect(
+      (fixture.nativeElement.querySelector('[type="submit"]') as HTMLButtonElement).disabled,
+    ).toBe(false);
+    await submit(form);
+    expect(router.navigate).toHaveBeenCalledTimes(2);
+    expect(dismissed).toHaveBeenCalledOnce();
+  });
+
+  it('closes with the labelled close button without searching', async () => {
+    const { trigger, dialog } = await open();
+    const dismissed = vi.fn();
+    dialog.dismissed.subscribe(dismissed);
+    const button = fixture.nativeElement.querySelector('[aria-label="Close"]') as HTMLButtonElement;
+    button.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(dismissed).toHaveBeenCalledOnce();
+    expect(document.activeElement).toBe(trigger);
+    expect(router.navigate).not.toHaveBeenCalled();
+  });
+});

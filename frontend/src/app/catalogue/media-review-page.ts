@@ -915,7 +915,7 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
   protected groupLabel(group: CatalogueManufacturerGroup): string {
     const labels: Record<string, string> = {
       deagostini: 'DeAgostini',
-      'nash-avtoprom': $localize`:@@cataloguePublicMakerNap:Our Autoprom`,
+      'nash-avtoprom': $localize`:@@cataloguePublicMakerNap:Nash Avtoprom (NAP)`,
       'saratov-lineage': $localize`:@@cataloguePublicMakerSaratov:Saratov line`,
     };
     return group.display_name || group.name || labels[group.key] || group.key;

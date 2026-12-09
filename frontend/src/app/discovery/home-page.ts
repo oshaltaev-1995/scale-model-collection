@@ -91,7 +91,7 @@ export class DiscoveryHomePage implements OnDestroy {
       return $localize`:@@cataloguePublicMakerSaratov:Saratov line`;
     }
     if (group.key === 'nash-avtoprom') {
-      return group.display_name || $localize`:@@cataloguePublicMakerNap:Our Autoprom`;
+      return group.display_name || $localize`:@@cataloguePublicMakerNap:Nash Avtoprom (NAP)`;
     }
     return group.display_name || group.name || group.key;
   }

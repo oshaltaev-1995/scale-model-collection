@@ -1,0 +1,25 @@
+{
+  "napCard": "Nash Avtoprom (NAP)",
+  "napHeading": "Nash Avtoprom (NAP)",
+  "favouriteStyles": {
+    "background": "rgb(254, 254, 251)",
+    "body": "rgb(25, 36, 49)",
+    "color": "rgb(25, 36, 49)",
+    "text": "Sign in to use Favourites500А бортовой - голубой/серыйSign inCancel",
+    "title": "rgb(25, 36, 49)"
+  },
+  "ruFavourite": {
+    "background": "rgb(254, 254, 251)",
+    "color": "rgb(25, 36, 49)",
+    "rect": {
+      "height": 177.75,
+      "width": 378,
+      "x": 12,
+      "y": 348.125
+    },
+    "scrollWidth": 402,
+    "title": "Войдите, чтобы использовать избранное",
+    "url": "/ru/catalogue/sections/nash-avtoprom",
+    "width": 402
+  }
+}

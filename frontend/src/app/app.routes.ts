@@ -362,6 +362,12 @@ export const routes: Routes = [
       import('./catalogue/catalogue-page').then((module) => module.CataloguePage),
   })),
   {
+    path: 'catalogue/search',
+    data: { catalogueSearch: true },
+    loadComponent: () =>
+      import('./catalogue/catalogue-page').then((module) => module.CataloguePage),
+  },
+  {
     path: 'catalogue/items/:catalogueItemId',
     loadComponent: () =>
       import('./catalogue/catalogue-detail-page').then((module) => module.CatalogueDetailPage),

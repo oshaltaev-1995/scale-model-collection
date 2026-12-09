@@ -1,0 +1,499 @@
+{
+  "layouts": [
+    {
+      "cards": 16,
+      "footerFonts": [
+        {
+          "decoration": "none",
+          "font": "\"Russo One\", sans-serif",
+          "label": "Главная"
+        },
+        {
+          "decoration": "none",
+          "font": "\"Russo One\", sans-serif",
+          "label": "Каталог"
+        },
+        {
+          "decoration": "none",
+          "font": "\"Russo One\", sans-serif",
+          "label": "Контакты"
+        },
+        {
+          "decoration": "none",
+          "font": "\"Russo One\", sans-serif",
+          "label": "Политика конфиденциальности"
+        }
+      ],
+      "rows": [
+        {
+          "width": 317,
+          "x": 62,
+          "y": 578.59375
+        },
+        {
+          "width": 317,
+          "x": 395,
+          "y": 578.59375
+        },
+        {
+          "width": 317,
+          "x": 728,
+          "y": 578.59375
+        },
+        {
+          "width": 317,
+          "x": 1061,
+          "y": 578.59375
+        },
+        {
+          "width": 317,
+          "x": 62,
+          "y": 706.59375
+        },
+        {
+          "width": 317,
+          "x": 395,
+          "y": 706.59375
+        },
+        {
+          "width": 317,
+          "x": 728,
+          "y": 706.59375
+        },
+        {
+          "width": 317,
+          "x": 1061,
+          "y": 706.59375
+        },
+        {
+          "width": 317,
+          "x": 62,
+          "y": 834.59375
+        },
+        {
+          "width": 317,
+          "x": 395,
+          "y": 834.59375
+        },
+        {
+          "width": 317,
+          "x": 728,
+          "y": 834.59375
+        },
+        {
+          "width": 317,
+          "x": 1061,
+          "y": 834.59375
+        },
+        {
+          "width": 317,
+          "x": 62,
+          "y": 962.59375
+        },
+        {
+          "width": 317,
+          "x": 395,
+          "y": 962.59375
+        },
+        {
+          "width": 317,
+          "x": 728,
+          "y": 962.59375
+        },
+        {
+          "width": 317,
+          "x": 1061,
+          "y": 962.59375
+        }
+      ],
+      "scrollWidth": 1440,
+      "searchBelowManufacturers": false,
+      "url": "/ru/catalogue",
+      "width": 1440
+    },
+    {
+      "cards": 15,
+      "footerFonts": [
+        {
+          "decoration": "none",
+          "font": "\"Russo One\", sans-serif",
+          "label": "Главная"
+        },
+        {
+          "decoration": "none",
+          "font": "\"Russo One\", sans-serif",
+          "label": "Каталог"
+        },
+        {
+          "decoration": "none",
+          "font": "\"Russo One\", sans-serif",
+          "label": "Контакты"
+        },
+        {
+          "decoration": "none",
+          "font": "\"Russo One\", sans-serif",
+          "label": "Политика конфиденциальности"
+        }
+      ],
+      "rows": [
+        {
+          "width": 317,
+          "x": 62,
+          "y": 121.59375
+        },
+        {
+          "width": 317,
+          "x": 395,
+          "y": 121.59375
+        },
+        {
+          "width": 317,
+          "x": 728,
+          "y": 121.59375
+        },
+        {
+          "width": 317,
+          "x": 1061,
+          "y": 121.59375
+        },
+        {
+          "width": 317,
+          "x": 62,
+          "y": 249.59375
+        },
+        {
+          "width": 317,
+          "x": 395,
+          "y": 249.59375
+        },
+        {
+          "width": 317,
+          "x": 728,
+          "y": 249.59375
+        },
+        {
+          "width": 317,
+          "x": 1061,
+          "y": 249.59375
+        },
+        {
+          "width": 317,
+          "x": 62,
+          "y": 377.59375
+        },
+        {
+          "width": 317,
+          "x": 395,
+          "y": 377.59375
+        },
+        {
+          "width": 317,
+          "x": 728,
+          "y": 377.59375
+        },
+        {
+          "width": 317,
+          "x": 1061,
+          "y": 377.59375
+        },
+        {
+          "width": 317,
+          "x": 62,
+          "y": 505.59375
+        },
+        {
+          "width": 317,
+          "x": 395,
+          "y": 505.59375
+        },
+        {
+          "width": 317,
+          "x": 728,
+          "y": 505.59375
+        }
+      ],
+      "scrollWidth": 1440,
+      "searchBelowManufacturers": false,
+      "url": "/ru/catalogue?cataloguePage=2",
+      "width": 1440
+    },
+    {
+      "cards": 16,
+      "footerFonts": [
+        {
+          "decoration": "none",
+          "font": "\"Russo One\", sans-serif",
+          "label": "Главная"
+        },
+        {
+          "decoration": "none",
+          "font": "\"Russo One\", sans-serif",
+          "label": "Каталог"
+        },
+        {
+          "decoration": "none",
+          "font": "\"Russo One\", sans-serif",
+          "label": "Контакты"
+        },
+        {
+          "decoration": "none",
+          "font": "\"Russo One\", sans-serif",
+          "label": "Политика конфиденциальности"
+        }
+      ],
+      "rows": [
+        {
+          "width": 308,
+          "x": 56,
+          "y": 508.1953125
+        },
+        {
+          "width": 308,
+          "x": 380,
+          "y": 508.1953125
+        },
+        {
+          "width": 308,
+          "x": 56,
+          "y": 636.1953125
+        },
+        {
+          "width": 308,
+          "x": 380,
+          "y": 636.1953125
+        },
+        {
+          "width": 308,
+          "x": 56,
+          "y": 764.1953125
+        },
+        {
+          "width": 308,
+          "x": 380,
+          "y": 764.1953125
+        },
+        {
+          "width": 308,
+          "x": 56,
+          "y": 892.1953125
+        },
+        {
+          "width": 308,
+          "x": 380,
+          "y": 892.1953125
+        },
+        {
+          "width": 308,
+          "x": 56,
+          "y": 1020.1953125
+        },
+        {
+          "width": 308,
+          "x": 380,
+          "y": 1020.1953125
+        },
+        {
+          "width": 308,
+          "x": 56,
+          "y": 1148.1953125
+        },
+        {
+          "width": 308,
+          "x": 380,
+          "y": 1148.1953125
+        },
+        {
+          "width": 308,
+          "x": 56,
+          "y": 1276.1953125
+        },
+        {
+          "width": 308,
+          "x": 380,
+          "y": 1276.1953125
+        },
+        {
+          "width": 308,
+          "x": 56,
+          "y": 1404.1953125
+        },
+        {
+          "width": 308,
+          "x": 380,
+          "y": 1404.1953125
+        }
+      ],
+      "scrollWidth": 744,
+      "searchBelowManufacturers": false,
+      "url": "/ru/catalogue",
+      "width": 744
+    },
+    {
+      "cards": 16,
+      "footerFonts": [
+        {
+          "decoration": "none",
+          "font": "\"Russo One\", sans-serif",
+          "label": "Главная"
+        },
+        {
+          "decoration": "none",
+          "font": "\"Russo One\", sans-serif",
+          "label": "Каталог"
+        },
+        {
+          "decoration": "none",
+          "font": "\"Russo One\", sans-serif",
+          "label": "Контакты"
+        },
+        {
+          "decoration": "none",
+          "font": "\"Russo One\", sans-serif",
+          "label": "Политика конфиденциальности"
+        }
+      ],
+      "rows": [
+        {
+          "width": 350,
+          "x": 26,
+          "y": 460.3984375
+        },
+        {
+          "width": 350,
+          "x": 26,
+          "y": 588.3984375
+        },
+        {
+          "width": 350,
+          "x": 26,
+          "y": 716.3984375
+        },
+        {
+          "width": 350,
+          "x": 26,
+          "y": 844.3984375
+        },
+        {
+          "width": 350,
+          "x": 26,
+          "y": 972.3984375
+        },
+        {
+          "width": 350,
+          "x": 26,
+          "y": 1100.3984375
+        },
+        {
+          "width": 350,
+          "x": 26,
+          "y": 1228.3984375
+        },
+        {
+          "width": 350,
+          "x": 26,
+          "y": 1356.3984375
+        },
+        {
+          "width": 350,
+          "x": 26,
+          "y": 1484.3984375
+        },
+        {
+          "width": 350,
+          "x": 26,
+          "y": 1612.3984375
+        },
+        {
+          "width": 350,
+          "x": 26,
+          "y": 1740.3984375
+        },
+        {
+          "width": 350,
+          "x": 26,
+          "y": 1868.3984375
+        },
+        {
+          "width": 350,
+          "x": 26,
+          "y": 1996.3984375
+        },
+        {
+          "width": 350,
+          "x": 26,
+          "y": 2124.3984375
+        },
+        {
+          "width": 350,
+          "x": 26,
+          "y": 2252.3984375
+        },
+        {
+          "width": 350,
+          "x": 26,
+          "y": 2380.3984375
+        }
+      ],
+      "scrollWidth": 402,
+      "searchBelowManufacturers": false,
+      "url": "/ru/catalogue",
+      "width": 402
+    }
+  ],
+  "searchViews": [
+    {
+      "dialog": {
+        "height": 154.6328125,
+        "width": 576,
+        "x": 812,
+        "y": 117
+      },
+      "focused": "catalogue-header-query",
+      "scrollWidth": 1440,
+      "url": "/ru/catalogue",
+      "width": 1440
+    },
+    {
+      "dialog": {
+        "height": 154.6328125,
+        "width": 576,
+        "x": 144,
+        "y": 117
+      },
+      "focused": "catalogue-header-query",
+      "scrollWidth": 744,
+      "url": "/ru/catalogue",
+      "width": 744
+    },
+    {
+      "dialog": {
+        "height": 142.6328125,
+        "width": 370,
+        "x": 16,
+        "y": 102
+      },
+      "focused": "catalogue-header-query",
+      "scrollWidth": 402,
+      "url": "/ru/catalogue",
+      "width": 402
+    }
+  ],
+  "hoverNav": {
+    "color": "rgb(241, 123, 127)",
+    "decoration": "none"
+  },
+  "submittedSearch": {
+    "cards": 12,
+    "dialog": false,
+    "makers": false,
+    "result": "Результатов в каталоге: 137",
+    "scrollWidth": 402,
+    "url": "/ru/catalogue/search?q=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B8%D1%87",
+    "width": 402
+  },
+  "clearedSearch": {
+    "makers": false,
+    "searchField": true,
+    "url": "/ru/catalogue/search"
+  }
+}

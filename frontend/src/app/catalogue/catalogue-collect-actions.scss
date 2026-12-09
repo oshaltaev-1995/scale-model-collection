@@ -87,6 +87,8 @@
 }
 .collect-dialog {
   display: grid;
+  background: var(--smc-surface);
+  color: var(--smc-text);
   gap: var(--ov-space-3);
   max-height: calc(100dvh - 2 * var(--ov-space-3));
   max-width: 27rem;

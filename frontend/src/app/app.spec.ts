@@ -141,6 +141,32 @@ describe('App', () => {
     expect(root.querySelector('.skip-link')?.textContent).toContain('Skip to main content');
   });
 
+  it('opens catalogue search in the header without routing and restores the trigger on Escape', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const router = TestBed.inject(Router);
+    const originalUrl = router.url;
+    const root = fixture.nativeElement as HTMLElement;
+    const trigger = root.querySelector<HTMLButtonElement>('.utility-search')!;
+    trigger.focus();
+    trigger.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const dialog = root.querySelector<HTMLElement>('#catalogue-header-search')!;
+    expect(dialog).not.toBeNull();
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    expect(root.querySelector('.mila-header')?.hasAttribute('inert')).toBe(true);
+    expect(root.querySelector('.mila-content')?.hasAttribute('inert')).toBe(true);
+    expect(dialog.querySelector('input[type="search"]')).toBe(document.activeElement);
+    expect(router.url).toBe(originalUrl);
+    dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(root.querySelector('#catalogue-header-search')).toBeNull();
+    expect(root.querySelector('.mila-header')?.hasAttribute('inert')).toBe(false);
+    expect(document.activeElement).toBe(trigger);
+  });
+
   it('announces bounded offline and update states without changing shell destinations', () => {
     online.set(false);
     updateAvailable.set(true);

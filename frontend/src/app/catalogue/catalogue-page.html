@@ -24,7 +24,11 @@
     <header class="catalogue-header">
       <div>
         <p class="ui-eyebrow" i18n="@@catalogueBrowseEyebrow">OMA VERSTAS reference library</p>
-        <h1 i18n="@@catalogueBrowseTitle">Catalogue</h1>
+        @if (modelBrowserVisible()) {
+          <h1 i18n="@@catalogueSearchLabel">Search Catalogue</h1>
+        } @else {
+          <h1 i18n="@@catalogueBrowseTitle">Catalogue</h1>
+        }
         <div class="catalogue-intro-row">
           @if (workspace.demo) {
             <p class="catalogue-intro" i18n="@@demoCatalogueSelection">
@@ -40,7 +44,11 @@
       </div>
     </header>
 
-    @if (!workspace.demo && (catalogueSections().length || auth.user()?.is_owner_admin)) {
+    @if (
+      !modelBrowserVisible() &&
+      !workspace.demo &&
+      (catalogueSections().length || auth.user()?.is_owner_admin)
+    ) {
       <section class="catalogue-overview" aria-labelledby="catalogue-makers-title">
         <div class="catalogue-results-heading">
           <div>
@@ -92,209 +100,205 @@
           [pageCount]="cataloguePageCount()"
           (pageChange)="goToCataloguePage($event)"
         />
-        <button
-          type="button"
-          class="catalogue-all-link"
-          (click)="openSearch()"
-          aria-controls="catalogue-model-browser"
-          [attr.aria-expanded]="searchOpen()"
-          i18n="@@catalogueAllModelsLink"
-        >
-          All models and search
-        </button>
       </section>
     }
   }
 
-  <details
-    class="catalogue-model-browser"
-    id="catalogue-model-browser"
-    #modelBrowser
-    [open]="searchOpen()"
-    (toggle)="searchOpen.set(modelBrowser.open)"
-  >
-    <summary i18n="@@catalogueSearchAndFilters">Search and filters</summary>
-    <div class="catalogue-illustration-note">
-      <span i18n="@@catalogueIllustrationDisclosureLabel">About Catalogue illustrations</span>
-      <app-info-disclosure
-        label="About Catalogue illustrations"
-        i18n-label="@@catalogueIllustrationDisclosureLabel"
-      >
-        <p i18n="@@catalogueIllustrationDisclosure">
-          The Catalogue uses generated illustrations of vehicle prototypes. They may differ from a
-          specific scale model.
-        </p>
-      </app-info-disclosure>
-    </div>
-    <form class="catalogue-filters ui-surface" (ngSubmit)="applyFilters()">
-      <div class="search-field">
-        <label for="catalogue-query" i18n="@@catalogueSearchLabel">Search Catalogue</label>
-        <input
-          id="catalogue-query"
-          #catalogueSearch
-          name="catalogueQuery"
-          type="search"
-          [(ngModel)]="search"
-          autocomplete="off"
-          placeholder="Model or number"
-          i18n-placeholder="@@catalogueSearchPlaceholder"
-        />
-        <button class="primary" type="submit" i18n="@@searchAction">Search</button>
+  @if (modelBrowserVisible()) {
+    <details
+      class="catalogue-model-browser"
+      id="catalogue-model-browser"
+      #modelBrowser
+      [open]="searchOpen()"
+      (toggle)="searchOpen.set(modelBrowser.open)"
+    >
+      <summary i18n="@@catalogueSearchAndFilters">Search and filters</summary>
+      <div class="catalogue-illustration-note">
+        <span i18n="@@catalogueIllustrationDisclosureLabel">About Catalogue illustrations</span>
+        <app-info-disclosure
+          label="About Catalogue illustrations"
+          i18n-label="@@catalogueIllustrationDisclosureLabel"
+        >
+          <p i18n="@@catalogueIllustrationDisclosure">
+            The Catalogue uses generated illustrations of vehicle prototypes. They may differ from a
+            specific scale model.
+          </p>
+        </app-info-disclosure>
       </div>
-      <div class="filter-grid" [class.with-maker]="!sectionKey">
-        @if (!sectionKey) {
-          <app-searchable-picker
-            label="Scale-model maker / publisher"
-            i18n-label="@@catalogueManufacturerFilter"
-            placeholder="All manufacturers"
-            i18n-placeholder="@@catalogueAllManufacturers"
-            [options]="manufacturerOptions()"
-            [value]="manufacturerFilterValue()"
-            [disabled]="filtersLoading()"
-            (valueChange)="manufacturerChanged($event)"
+      <form class="catalogue-filters ui-surface" (ngSubmit)="applyFilters()">
+        <div class="search-field">
+          <label for="catalogue-query" i18n="@@catalogueSearchLabel">Search Catalogue</label>
+          <input
+            id="catalogue-query"
+            #catalogueSearch
+            name="catalogueQuery"
+            type="search"
+            [(ngModel)]="search"
+            autocomplete="off"
+            placeholder="Model or number"
+            i18n-placeholder="@@catalogueSearchPlaceholder"
           />
-        }
-        <app-searchable-picker
-          label="Prototype marque"
-          i18n-label="@@catalogueBrandFilter"
-          placeholder="All vehicle brands"
-          i18n-placeholder="@@catalogueAllBrands"
-          [options]="brandOptions()"
-          [value]="brandId"
-          [disabled]="filtersLoading()"
-          (valueChange)="brandId = $event; applyFilters()"
-        />
-        <app-searchable-picker
-          label="Series"
-          i18n-label="@@catalogueSeriesFilter"
-          placeholder="All series"
-          i18n-placeholder="@@catalogueAllSeries"
-          [options]="seriesOptions()"
-          [value]="seriesId"
-          [disabled]="filtersLoading()"
-          (valueChange)="seriesId = $event; applyFilters()"
-        />
-        <label for="catalogue-scale">
-          <span i18n="@@catalogueScaleFilter">Scale</span>
-          <select
-            id="catalogue-scale"
-            name="catalogueScale"
-            [ngModel]="scaleId"
-            (ngModelChange)="scaleId = $event; applyFilters()"
+          <button class="primary" type="submit" i18n="@@searchAction">Search</button>
+        </div>
+        <div class="filter-grid" [class.with-maker]="!sectionKey">
+          @if (!sectionKey) {
+            <app-searchable-picker
+              label="Scale-model maker / publisher"
+              i18n-label="@@catalogueManufacturerFilter"
+              placeholder="All manufacturers"
+              i18n-placeholder="@@catalogueAllManufacturers"
+              [options]="manufacturerOptions()"
+              [value]="manufacturerFilterValue()"
+              [disabled]="filtersLoading()"
+              (valueChange)="manufacturerChanged($event)"
+            />
+          }
+          <app-searchable-picker
+            label="Prototype marque"
+            i18n-label="@@catalogueBrandFilter"
+            placeholder="All vehicle brands"
+            i18n-placeholder="@@catalogueAllBrands"
+            [options]="brandOptions()"
+            [value]="brandId"
             [disabled]="filtersLoading()"
-          >
-            <option value="" i18n="@@catalogueAllScales">All scales</option>
-            @for (scale of scales(); track scale.id) {
-              <option [value]="scale.id">{{ scale.display_name }}</option>
-            }
-          </select>
-        </label>
-        <label for="catalogue-sort">
-          <span i18n="@@catalogueSortLabel">Order</span>
-          <select
-            id="catalogue-sort"
-            name="catalogueSort"
-            [ngModel]="sort"
-            (ngModelChange)="sort = $event; applyFilters()"
-          >
-            <option value="catalogue" i18n="@@catalogueSortDefault">Catalogue order</option>
-            <option value="title" i18n="@@catalogueSortTitle">Title, A–Z</option>
-            <option value="article" i18n="@@catalogueSortArticle">Article / issue number</option>
-          </select>
-        </label>
-        @if (workspace.demo || auth.user()) {
-          <label for="catalogue-ownership">
-            <span i18n="@@catalogueOwnershipFilter">Collection status</span>
+            (valueChange)="brandId = $event; applyFilters()"
+          />
+          <app-searchable-picker
+            label="Series"
+            i18n-label="@@catalogueSeriesFilter"
+            placeholder="All series"
+            i18n-placeholder="@@catalogueAllSeries"
+            [options]="seriesOptions()"
+            [value]="seriesId"
+            [disabled]="filtersLoading()"
+            (valueChange)="seriesId = $event; applyFilters()"
+          />
+          <label for="catalogue-scale">
+            <span i18n="@@catalogueScaleFilter">Scale</span>
             <select
-              id="catalogue-ownership"
-              name="catalogueOwnership"
-              [ngModel]="ownership"
-              (ngModelChange)="ownership = $event; applyFilters()"
+              id="catalogue-scale"
+              name="catalogueScale"
+              [ngModel]="scaleId"
+              (ngModelChange)="scaleId = $event; applyFilters()"
+              [disabled]="filtersLoading()"
             >
-              <option value="all" i18n="@@catalogueOwnershipAll">All models</option>
-              <option value="owned" i18n="@@catalogueOwnershipOwned">In my collection</option>
-              <option value="missing" i18n="@@catalogueOwnershipMissing">Missing</option>
+              <option value="" i18n="@@catalogueAllScales">All scales</option>
+              @for (scale of scales(); track scale.id) {
+                <option [value]="scale.id">{{ scale.display_name }}</option>
+              }
             </select>
           </label>
+          <label for="catalogue-sort">
+            <span i18n="@@catalogueSortLabel">Order</span>
+            <select
+              id="catalogue-sort"
+              name="catalogueSort"
+              [ngModel]="sort"
+              (ngModelChange)="sort = $event; applyFilters()"
+            >
+              <option value="catalogue" i18n="@@catalogueSortDefault">Catalogue order</option>
+              <option value="title" i18n="@@catalogueSortTitle">Title, A–Z</option>
+              <option value="article" i18n="@@catalogueSortArticle">Article / issue number</option>
+            </select>
+          </label>
+          @if (workspace.demo || auth.user()) {
+            <label for="catalogue-ownership">
+              <span i18n="@@catalogueOwnershipFilter">Collection status</span>
+              <select
+                id="catalogue-ownership"
+                name="catalogueOwnership"
+                [ngModel]="ownership"
+                (ngModelChange)="ownership = $event; applyFilters()"
+              >
+                <option value="all" i18n="@@catalogueOwnershipAll">All models</option>
+                <option value="owned" i18n="@@catalogueOwnershipOwned">In my collection</option>
+                <option value="missing" i18n="@@catalogueOwnershipMissing">Missing</option>
+              </select>
+            </label>
+          }
+        </div>
+        @if (hasFilters()) {
+          <div class="filter-actions">
+            <button type="button" (click)="clearFilters()" i18n="@@catalogueClearFilters">
+              Clear filters
+            </button>
+          </div>
         }
-      </div>
-      @if (hasFilters()) {
-        <div class="filter-actions">
-          <button type="button" (click)="clearFilters()" i18n="@@catalogueClearFilters">
-            Clear filters
-          </button>
+        @if (filtersError()) {
+          <p class="inline-error" role="alert">{{ filtersError() }}</p>
+        }
+      </form>
+
+      @if (!section() || hasFilters()) {
+        <div class="catalogue-results-heading">
+          <p aria-live="polite">{{ resultSummary() }}</p>
         </div>
       }
-      @if (filtersError()) {
-        <p class="inline-error" role="alert">{{ filtersError() }}</p>
+
+      @if (loading()) {
+        <div class="catalogue-state" role="status">
+          <span class="catalogue-state-mark" aria-hidden="true">◇</span>
+          <p i18n="@@catalogueLoading">Loading Catalogue records…</p>
+        </div>
+      } @else if (error()) {
+        <div class="catalogue-state" role="alert">
+          <span class="catalogue-state-mark" aria-hidden="true">!</span>
+          @if (paginationFailure()) {
+            <h2 i18n="@@cataloguePageFailureTitle">Catalogue page unavailable</h2>
+            <p i18n="@@cataloguePageFailureBody">
+              This page could not be loaded. Return to the previous page or retry.
+            </p>
+            <button
+              type="button"
+              (click)="goToPage(page() - 1)"
+              i18n="@@catalogueReturnPreviousPage"
+            >
+              Previous page
+            </button>
+          } @else {
+            <p>{{ error() }}</p>
+          }
+          <button type="button" (click)="retry()" i18n="@@retryAction">Retry</button>
+        </div>
+      } @else if (!items().length) {
+        <div class="catalogue-state">
+          <span class="catalogue-state-mark" aria-hidden="true">◇</span>
+          @if (hasFilters()) {
+            <h2 i18n="@@catalogueNoResultsTitle">No matching records</h2>
+            <p i18n="@@catalogueNoResultsBody">Try a broader search or clear one of the filters.</p>
+            <button type="button" (click)="clearFilters()" i18n="@@catalogueClearFilters">
+              Clear filters
+            </button>
+          } @else if (sectionKey) {
+            <p i18n="@@catalogueNoPublishedRecords">No published records yet.</p>
+          } @else {
+            <h2 i18n="@@catalogueEmptyTitle">The Catalogue is empty</h2>
+            <p i18n="@@catalogueEmptyBody">Reference records will appear here when available.</p>
+          }
+        </div>
+      } @else {
+        <ul
+          class="catalogue-grid"
+          aria-label="Catalogue records"
+          i18n-aria-label="@@catalogueGridLabel"
+        >
+          @for (item of items(); track item.id) {
+            <li>
+              <app-catalogue-card
+                [item]="item"
+                [query]="itemsQuery()"
+                (created)="refreshAfterCollectionChange()"
+              />
+            </li>
+          }
+        </ul>
+
+        <app-catalogue-pagination
+          [page]="page()"
+          [pageCount]="pageCount()"
+          (pageChange)="goToPage($event)"
+        />
       }
-    </form>
-
-    @if (!section() || hasFilters()) {
-      <div class="catalogue-results-heading">
-        <p aria-live="polite">{{ resultSummary() }}</p>
-      </div>
-    }
-
-    @if (loading()) {
-      <div class="catalogue-state" role="status">
-        <span class="catalogue-state-mark" aria-hidden="true">◇</span>
-        <p i18n="@@catalogueLoading">Loading Catalogue records…</p>
-      </div>
-    } @else if (error()) {
-      <div class="catalogue-state" role="alert">
-        <span class="catalogue-state-mark" aria-hidden="true">!</span>
-        @if (paginationFailure()) {
-          <h2 i18n="@@cataloguePageFailureTitle">Catalogue page unavailable</h2>
-          <p i18n="@@cataloguePageFailureBody">
-            This page could not be loaded. Return to the previous page or retry.
-          </p>
-          <button type="button" (click)="goToPage(page() - 1)" i18n="@@catalogueReturnPreviousPage">
-            Previous page
-          </button>
-        } @else {
-          <p>{{ error() }}</p>
-        }
-        <button type="button" (click)="retry()" i18n="@@retryAction">Retry</button>
-      </div>
-    } @else if (!items().length) {
-      <div class="catalogue-state">
-        <span class="catalogue-state-mark" aria-hidden="true">◇</span>
-        @if (hasFilters()) {
-          <h2 i18n="@@catalogueNoResultsTitle">No matching records</h2>
-          <p i18n="@@catalogueNoResultsBody">Try a broader search or clear one of the filters.</p>
-          <button type="button" (click)="clearFilters()" i18n="@@catalogueClearFilters">
-            Clear filters
-          </button>
-        } @else if (sectionKey) {
-          <p i18n="@@catalogueNoPublishedRecords">No published records yet.</p>
-        } @else {
-          <h2 i18n="@@catalogueEmptyTitle">The Catalogue is empty</h2>
-          <p i18n="@@catalogueEmptyBody">Reference records will appear here when available.</p>
-        }
-      </div>
-    } @else {
-      <ul
-        class="catalogue-grid"
-        aria-label="Catalogue records"
-        i18n-aria-label="@@catalogueGridLabel"
-      >
-        @for (item of items(); track item.id) {
-          <li>
-            <app-catalogue-card
-              [item]="item"
-              [query]="itemsQuery()"
-              (created)="refreshAfterCollectionChange()"
-            />
-          </li>
-        }
-      </ul>
-
-      <app-catalogue-pagination
-        [page]="page()"
-        [pageCount]="pageCount()"
-        (pageChange)="goToPage($event)"
-      />
-    }
-  </details>
+    </details>
+  }
 </section>

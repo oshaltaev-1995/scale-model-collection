@@ -1,0 +1,45 @@
+<div class="catalogue-search-backdrop" role="presentation" (mousedown)="dismiss()">
+  <section
+    id="catalogue-header-search"
+    appDialogFocus
+    class="catalogue-search-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="catalogue-header-search-heading"
+    (mousedown)="$event.stopPropagation()"
+  >
+    <header>
+      <h2 id="catalogue-header-search-heading" i18n="@@catalogueSearchLabel">Search Catalogue</h2>
+      <button
+        class="close-search"
+        type="button"
+        aria-label="Close"
+        i18n-aria-label="@@closeAction"
+        (click)="dismiss()"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    </header>
+    <form role="search" (ngSubmit)="search()" [attr.aria-busy]="submitting()">
+      <label class="search-label" for="catalogue-header-query" i18n="@@catalogueSearchLabel"
+        >Search Catalogue</label
+      >
+      <div class="search-controls">
+        <input
+          id="catalogue-header-query"
+          data-dialog-initial-focus
+          name="catalogueHeaderQuery"
+          type="search"
+          [(ngModel)]="query"
+          autocomplete="off"
+          maxlength="200"
+          placeholder="Model or number"
+          i18n-placeholder="@@catalogueSearchPlaceholder"
+        />
+        <button class="submit-search" type="submit" [disabled]="submitting()" i18n="@@searchAction">
+          Search
+        </button>
+      </div>
+    </form>
+  </section>
+</div>

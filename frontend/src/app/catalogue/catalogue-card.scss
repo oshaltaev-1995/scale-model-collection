@@ -27,9 +27,13 @@
   text-decoration: none;
 }
 
+.catalogue-card:hover {
+  text-decoration: none;
+}
+
 .catalogue-card:hover strong {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  color: #f17b7f;
+  text-decoration: none;
 }
 
 .catalogue-card:focus-visible {

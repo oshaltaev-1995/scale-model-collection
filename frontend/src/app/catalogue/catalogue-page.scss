@@ -51,7 +51,7 @@
 .catalogue-overview {
   display: grid;
   gap: 24px;
-  padding: 56px 62px 0;
+  padding: 56px 62px 64px;
 }
 .catalogue-overview,
 .catalogue-model-browser,
@@ -61,6 +61,16 @@
 }
 .catalogue-breadcrumb {
   padding: 24px 62px;
+}
+.catalogue-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+.catalogue-breadcrumb a:hover {
+  color: #a8393c;
+}
+a:hover {
+  text-decoration: none;
 }
 .catalogue-results-heading h2 {
   margin: 0;
@@ -88,12 +98,6 @@
 }
 .catalogue-overview-grid li {
   min-width: 0;
-  flex: 0 0 calc((100% - 48px) / 4);
-}
-.catalogue-overview-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
 }
 .catalogue-overview-grid a {
   display: grid;
@@ -110,8 +114,8 @@
   text-decoration: none;
 }
 .catalogue-overview-grid a:hover strong {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  color: #a8393c;
+  text-decoration: none;
 }
 .catalogue-logo {
   display: grid;
@@ -139,13 +143,6 @@
 .catalogue-overview-copy small {
   color: #243447;
   font-size: 14px;
-}
-.catalogue-all-link {
-  justify-self: center;
-  border: 0;
-  background: transparent;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 .catalogue-model-browser {
   padding: 40px 62px 64px;
@@ -276,7 +273,7 @@ summary:focus-visible {
     font-size: 64px;
   }
   .catalogue-overview {
-    padding: 40px 56px 0;
+    padding: 40px 56px 48px;
   }
   .catalogue-model-browser {
     padding: 32px 56px 48px;
@@ -284,11 +281,9 @@ summary:focus-visible {
   .catalogue-breadcrumb {
     padding-inline: 56px;
   }
+  .catalogue-overview-grid,
   .catalogue-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .catalogue-overview-grid li {
-    flex-basis: calc((100% - 16px) / 2);
   }
   .catalogue-results-heading h2 {
     font-size: 36px;
@@ -312,7 +307,7 @@ summary:focus-visible {
     font-size: 16px;
   }
   .catalogue-overview {
-    padding: 32px 26px 0;
+    padding: 32px 26px 48px;
   }
   .catalogue-model-browser {
     padding: 24px 26px 40px;
@@ -320,11 +315,9 @@ summary:focus-visible {
   .catalogue-breadcrumb {
     padding-inline: 26px;
   }
+  .catalogue-overview-grid,
   .catalogue-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .catalogue-overview-grid li {
-    flex-basis: 100%;
   }
   .catalogue-results-heading h2 {
     font-size: 32px;

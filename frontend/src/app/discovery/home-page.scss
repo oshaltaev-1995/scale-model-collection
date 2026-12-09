@@ -167,6 +167,15 @@ h2 {
   text-decoration: none;
 }
 
+a:hover {
+  text-decoration: none;
+}
+
+.manufacturer-card:hover strong {
+  color: #a8393c;
+  text-decoration: none;
+}
+
 .manufacturer-image {
   display: grid;
   width: 100%;

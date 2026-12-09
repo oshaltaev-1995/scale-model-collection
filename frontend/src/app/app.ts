@@ -75,6 +75,7 @@ export class App implements OnInit, OnDestroy {
       !this.native.isNative &&
       (path === '/' ||
         path === '/catalogue' ||
+        path === '/catalogue/search' ||
         /^\/catalogue\/(?:manufacturers|manufacturer-groups|sections|series)\/[^/]+$/u.test(path))
     );
   });

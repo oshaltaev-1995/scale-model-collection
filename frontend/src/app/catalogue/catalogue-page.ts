@@ -92,16 +92,22 @@ export class CataloguePage implements OnInit, OnDestroy {
   protected readonly page = signal(1);
   protected readonly pageSize = 12;
   protected readonly searchOpen = signal(false);
+  protected readonly modelBrowserVisible = signal(false);
+  protected readonly searchPage = this.route.snapshot.data?.['catalogueSearch'] === true;
   protected readonly cataloguePage = signal(1);
+  protected readonly cataloguePageSize = 16;
   protected readonly cataloguePageCount = computed(() =>
-    Math.max(1, Math.ceil(this.catalogueSections().length / 15)),
+    Math.max(1, Math.ceil(this.catalogueSections().length / this.cataloguePageSize)),
   );
   protected readonly currentCataloguePage = computed(() =>
     Math.min(this.cataloguePage(), this.cataloguePageCount()),
   );
   protected readonly visibleCatalogues = computed(() => {
     const page = this.currentCataloguePage();
-    return this.catalogueSections().slice((page - 1) * 15, page * 15);
+    return this.catalogueSections().slice(
+      (page - 1) * this.cataloguePageSize,
+      page * this.cataloguePageSize,
+    );
   });
   protected readonly modelCount = catalogueModelCount;
   protected readonly saratovGroupKey = SARATOV_HISTORICAL_LINEAGE_GROUP;
@@ -207,14 +213,18 @@ export class CataloguePage implements OnInit, OnDestroy {
       this.page.set(this.validPage(params.get('page')));
       this.cataloguePage.set(this.validPage(params.get('cataloguePage')));
       if (this.paginationFocus()?.page !== this.cataloguePage()) this.paginationFocus.set(null);
-      this.searchOpen.set(
+      this.modelBrowserVisible.set(
         Boolean(
           this.sectionKey ||
+          this.workspace.demo ||
+          this.searchPage ||
           this.hasFilters() ||
           params.get('page') ||
+          params.get('addToCollection') ||
           params.get('focusSearch') === 'true',
         ),
       );
+      this.searchOpen.set(this.modelBrowserVisible());
       const trigger = this.router.currentNavigation()?.trigger ?? this.initialNavigationTrigger;
       this.searchFocusRequested.set(
         params.get('focusSearch') === 'true' && trigger !== 'popstate' && trigger !== 'hashchange',
@@ -237,7 +247,9 @@ export class CataloguePage implements OnInit, OnDestroy {
       ? null
       : (this.sectionKey ?? catalogueSectionKey(this.manufacturerGroup));
     void this.router.navigate(
-      section ? ['/catalogue/sections', section] : this.workspace.link('/catalogue'),
+      section
+        ? ['/catalogue/sections', section]
+        : this.workspace.link(this.searchPage ? '/catalogue/search' : '/catalogue'),
       {
         queryParams: {
           q: this.search.trim() || null,
@@ -273,7 +285,7 @@ export class CataloguePage implements OnInit, OnDestroy {
     void this.router.navigate(
       this.sectionKey
         ? ['/catalogue/sections', this.sectionKey]
-        : this.workspace.link('/catalogue'),
+        : this.workspace.link(this.searchPage ? '/catalogue/search' : '/catalogue'),
       {
         queryParams: { addToCollection: this.route.snapshot.queryParamMap.get('addToCollection') },
       },
@@ -371,7 +383,7 @@ export class CataloguePage implements OnInit, OnDestroy {
   protected groupLabel(group: CatalogueManufacturerGroup): string {
     const labels: Record<string, string> = {
       deagostini: 'DeAgostini',
-      'nash-avtoprom': $localize`:@@cataloguePublicMakerNap:Our Autoprom`,
+      'nash-avtoprom': $localize`:@@cataloguePublicMakerNap:Nash Avtoprom (NAP)`,
       'saratov-lineage': $localize`:@@cataloguePublicMakerSaratov:Saratov line`,
     };
     if (group.key === 'saratov-lineage') return labels[group.key];
@@ -407,15 +419,6 @@ export class CataloguePage implements OnInit, OnDestroy {
           if (this.paginationFocus() === request) this.paginationFocus.set(null);
         },
       );
-  }
-
-  protected openSearch(): void {
-    this.searchOpen.set(true);
-    this.focusSearch();
-  }
-
-  private focusSearch(): void {
-    this.searchFocusRequested.set(true);
   }
 
   protected retry(): void {

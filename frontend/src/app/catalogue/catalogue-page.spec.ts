@@ -203,7 +203,7 @@ describe('CataloguePage', () => {
     expect(document.activeElement).toBe(fixture.nativeElement.querySelector('#catalogue-query'));
   });
 
-  it('waits for overview and reference data before focusing and revealing header search', async () => {
+  it('waits for reference data before focusing a legacy search link without mixing in manufacturer cards', async () => {
     fixture.destroy();
     const api = TestBed.inject(CatalogueService);
     const overview = new Subject<CatalogueOverview>();
@@ -216,9 +216,7 @@ describe('CataloguePage', () => {
     const input = fixture.nativeElement.querySelector('#catalogue-query') as HTMLInputElement;
     const focus = vi.spyOn(input, 'focus');
     const scroll = vi.fn(() => {
-      expect(fixture.nativeElement.querySelectorAll('.catalogue-overview-grid > li')).toHaveLength(
-        15,
-      );
+      expect(fixture.nativeElement.querySelector('.catalogue-overview')).toBeNull();
     });
     Object.defineProperty(input, 'scrollIntoView', { configurable: true, value: scroll });
     expect(scroll).not.toHaveBeenCalled();
@@ -251,16 +249,17 @@ describe('CataloguePage', () => {
     fixture = TestBed.createComponent(CataloguePage);
     fixture.detectChanges();
     currentNavigation.mockReturnValue(null);
-    const input = fixture.nativeElement.querySelector('#catalogue-query') as HTMLInputElement;
-    const focus = vi.spyOn(input, 'focus');
-    const scroll = vi.fn();
-    Object.defineProperty(input, 'scrollIntoView', { configurable: true, value: scroll });
+    expect(fixture.nativeElement.querySelector('#catalogue-query')).toBeNull();
+    const focus = vi.spyOn(HTMLInputElement.prototype, 'focus');
     authReady.next(null);
     authReady.complete();
     fixture.detectChanges();
     await fixture.whenStable();
+    const input = fixture.nativeElement.querySelector('#catalogue-query') as HTMLInputElement;
+    expect(input).not.toBeNull();
+    expect(document.activeElement).not.toBe(input);
     expect(focus).not.toHaveBeenCalled();
-    expect(scroll).not.toHaveBeenCalled();
+    focus.mockRestore();
     currentNavigation.mockRestore();
   });
 
@@ -275,15 +274,23 @@ describe('CataloguePage', () => {
   });
 
   it('uses the public manufacturer heading and plain catalogue introduction while keeping illustration information accessible', () => {
+    queryParams.next(convertToParamMap({}));
+    fixture.detectChanges();
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('#catalogue-makers-title')?.textContent?.trim()).toBe(
       'Manufacturers',
     );
+    expect(root.querySelector('#catalogue-model-browser')).toBeNull();
+    expect(root.querySelector('input[type="search"]')).toBeNull();
+    expect(root.textContent).not.toContain('All models and search');
     expect(root.querySelector('.catalogue-header')?.textContent).toContain(
       'The catalogue brings together scale models of vehicles',
     );
     expect(root.querySelector('.catalogue-header')?.textContent).not.toContain('not a shop');
     expect(root.querySelector('.catalogue-header app-info-disclosure')).toBeNull();
+    queryParams.next(convertToParamMap({ q: 'Moskvitch' }));
+    fixture.detectChanges();
+    expect(root.querySelector('.catalogue-overview')).toBeNull();
     const disclosure = root.querySelector<HTMLButtonElement>(
       '.catalogue-model-browser app-info-disclosure button',
     )!;
@@ -296,12 +303,15 @@ describe('CataloguePage', () => {
   });
 
   it('focuses and scrolls the manufacturer heading only after a locally selected catalogue page renders', async () => {
+    queryParams.next(convertToParamMap({}));
+    fixture.detectChanges();
+    await fixture.whenStable();
     vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     const root = fixture.nativeElement as HTMLElement;
     const heading = root.querySelector<HTMLHeadingElement>('#catalogue-makers-title')!;
     const scroll = vi.fn(() => {
       expect(root.querySelector('.catalogue-overview-grid strong')?.textContent).toBe(
-        'Additional maker 9',
+        'Additional maker 10',
       );
     });
     Object.defineProperty(heading, 'scrollIntoView', { configurable: true, value: scroll });
@@ -309,17 +319,57 @@ describe('CataloguePage', () => {
     root.querySelector<HTMLButtonElement>('.catalogue-overview button[aria-label="Next"]')!.click();
     fixture.detectChanges();
     expect(scroll).not.toHaveBeenCalled();
-    queryParams.next(convertToParamMap({ q: 'Москвич', page: '2', cataloguePage: '2' }));
+    queryParams.next(convertToParamMap({ cataloguePage: '2' }));
     fixture.detectChanges();
     await fixture.whenStable();
     expect(document.activeElement).toBe(heading);
     expect(focus).toHaveBeenCalledExactlyOnceWith({ preventScroll: true });
     expect(scroll).toHaveBeenCalledExactlyOnceWith({ block: 'start', behavior: 'auto' });
-    queryParams.next(convertToParamMap({ q: 'Москвич', page: '2' }));
+    queryParams.next(convertToParamMap({}));
     fixture.detectChanges();
     await fixture.whenStable();
     expect(focus).toHaveBeenCalledTimes(1);
     expect(scroll).toHaveBeenCalledTimes(1);
+  });
+
+  it('fills every non-final manufacturer page with sixteen real cards and keeps only the final remainder', async () => {
+    fixture.destroy();
+    const api = TestBed.inject(CatalogueService);
+    const manufacturers = Array.from({ length: 32 }, (_, index) => ({
+      id: `paged-maker-${index}`,
+      name: `Paged maker ${index}`,
+      item_count: 1,
+      series_count: 0,
+      created_at: '',
+      updated_at: '',
+    }));
+    api.listManufacturers = () =>
+      of({ items: manufacturers, page: 1, page_size: 100, total: manufacturers.length });
+    queryParams.next(convertToParamMap({}));
+    fixture = TestBed.createComponent(CataloguePage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const links: string[] = [];
+    for (const [index, count] of [16, 16, 3].entries()) {
+      queryParams.next(convertToParamMap({ cataloguePage: String(index + 1) }));
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const root = fixture.nativeElement as HTMLElement;
+      const cards = [...root.querySelectorAll<HTMLLIElement>('.catalogue-overview-grid > li')];
+      expect(cards).toHaveLength(count);
+      for (const card of cards) {
+        expect(card.querySelector('strong')?.textContent?.trim()).toBeTruthy();
+        links.push(card.querySelector('a')!.getAttribute('href')!);
+      }
+      expect(
+        root.querySelector('.catalogue-overview [aria-current="page"]')?.textContent?.trim(),
+      ).toBe(String(index + 1));
+    }
+    expect(links).toHaveLength(35);
+    expect(new Set(links).size).toBe(35);
+    expect(
+      fixture.nativeElement.querySelector('.catalogue-overview button[aria-label="Next"]').disabled,
+    ).toBe(true);
   });
 
   it('renders reference records and uses URL-backed server pagination', () => {
@@ -721,7 +771,7 @@ describe('CataloguePage', () => {
     listItems.mockReturnValueOnce(
       of({ items: [], page: 1, page_size: 12, total: 0 } as CatalogueItemPage),
     );
-    queryParams.next(convertToParamMap({}));
+    queryParams.next(convertToParamMap({ page: '1' }));
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('The Catalogue is empty');
   });
@@ -761,7 +811,7 @@ describe('CataloguePage', () => {
     expect(pickerText).toContain('DeAgostini');
     expect(pickerText).toContain('New Maker');
     expect(pickerText).not.toContain('IST Models');
-    expect(pickerText).toContain('Our Autoprom');
+    expect(pickerText).toContain('Nash Avtoprom (NAP)');
     expect(pickerText).toContain('Saratov line');
     expect(listItems).toHaveBeenLastCalledWith(
       expect.objectContaining({ manufacturerGroup: 'deagostini', sort: 'article' }),
@@ -769,6 +819,8 @@ describe('CataloguePage', () => {
   });
 
   it('links public sections and manufacturers to their dedicated pages', () => {
+    queryParams.next(convertToParamMap({}));
+    fixture.detectChanges();
     const root = fixture.nativeElement as HTMLElement;
     const deagostini = root.querySelector(
       'a[href="/catalogue/manufacturers/deagostini-id"]',
@@ -818,7 +870,10 @@ describe('Catalogue section routes', () => {
       providers: [
         provideRouter(
           routes.filter(
-            ({ path }) => path === 'catalogue' || path?.startsWith('catalogue/sections/'),
+            ({ path }) =>
+              path === 'catalogue' ||
+              path === 'catalogue/search' ||
+              path?.startsWith('catalogue/sections/'),
           ),
         ),
         {
@@ -852,11 +907,35 @@ describe('Catalogue section routes', () => {
     });
   });
 
+  it('keeps the dedicated search route separate from the manufacturer index, including an empty query', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/catalogue/search', CataloguePage);
+    const root = harness.routeNativeElement!;
+    expect(root.querySelector('.catalogue-overview')).toBeNull();
+    expect(root.querySelector('h1')?.textContent).toContain('Search Catalogue');
+    expect(root.querySelector('#catalogue-query')).not.toBeNull();
+    const input = root.querySelector<HTMLInputElement>('#catalogue-query')!;
+    input.value = '  Volga  ';
+    input.dispatchEvent(new Event('input'));
+    root.querySelector('form')!.dispatchEvent(new Event('submit'));
+    await harness.fixture.whenStable();
+    expect(TestBed.inject(Router).url).toBe('/catalogue/search?q=Volga');
+    expect(harness.routeNativeElement!.querySelector('.catalogue-overview')).toBeNull();
+    const clear = Array.from(harness.routeNativeElement!.querySelectorAll('button')).find(
+      (button) => button.textContent?.trim() === 'Clear filters',
+    )!;
+    clear.click();
+    await harness.fixture.whenStable();
+    expect(TestBed.inject(Router).url).toBe('/catalogue/search');
+    expect(harness.routeNativeElement!.querySelector('#catalogue-query')).not.toBeNull();
+    expect(harness.routeNativeElement!.querySelector('.catalogue-overview')).toBeNull();
+  });
+
   it.each([
     ['maker=saratov-lineage', 'saratov-lineage', 'Saratov line', 52],
     ['maker=saratov-historical-lineage-v1', 'saratov-lineage', 'Saratov line', 52],
     ['group=saratov-historical-lineage-v1', 'saratov-lineage', 'Saratov line', 52],
-    ['maker=nash-avtoprom', 'nash-avtoprom', 'Our Autoprom', 37],
+    ['maker=nash-avtoprom', 'nash-avtoprom', 'Nash Avtoprom (NAP)', 37],
   ])('redirects %s before requesting the scoped page', async (legacy, key, title, total) => {
     const query = 'q=Moskvich&series=series-a&scale=scale-a&sort=article&page=2';
     const harness = await RouterTestingHarness.create(`/catalogue?${legacy}&${query}`);
@@ -924,7 +1003,9 @@ describe('Catalogue section routes', () => {
 
     await harness.navigateByUrl('/catalogue?maker=nash-avtoprom&page=2', CataloguePage);
     expect(router.url).toBe(section);
-    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe('Our Autoprom');
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe(
+      'Nash Avtoprom (NAP)',
+    );
     expect(listItems).toHaveBeenCalledTimes(2);
 
     const back = firstValueFrom(
@@ -934,7 +1015,7 @@ describe('Catalogue section routes', () => {
     await back;
     harness.detectChanges();
     expect(router.url).toBe(browse);
-    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe('Catalogue');
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe('Search Catalogue');
     expect(listItems).toHaveBeenLastCalledWith(
       expect.objectContaining({ q: 'original', manufacturerGroup: '', page: 1 }),
     );

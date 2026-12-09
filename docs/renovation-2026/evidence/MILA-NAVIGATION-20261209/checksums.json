@@ -1,0 +1,26 @@
+{
+  "navigation-catalogue-1440.jpg": {
+    "sha256": "6c3d79bb8314bd11f7c85f33dcb034657c99e8c72c925494502b28b675c6b6d4",
+    "bytes": 140740
+  },
+  "navigation-search-402.jpg": {
+    "sha256": "1ac0603b0740e5fc6d6c9e0089771bafb6aa294b76a518e4a1c49c3acbebbc20",
+    "bytes": 32569
+  },
+  "navigation-favourites-1440.jpg": {
+    "sha256": "1594864822dc6d30376afc768e035e6bf73055151cd9529a25eccbb96e350969",
+    "bytes": 101341
+  },
+  "navigation-favourites-402.jpg": {
+    "sha256": "017bf2af51eb54aa8f481e0d3569be48b71a7ec93ac856195191e0ce3b9cc402",
+    "bytes": 32777
+  },
+  "navigation-followup.json": {
+    "sha256": "e8d8d04329134af55f7ef03db5527a09f8321abd9e5d38fda39dcca113fa2526",
+    "bytes": 10143
+  },
+  "navigation-locale-favourites.json": {
+    "sha256": "5bc411471ef0dac811943522826d108f9d2d7e58bc8cbf09f32f50de0e612488",
+    "bytes": 717
+  }
+}

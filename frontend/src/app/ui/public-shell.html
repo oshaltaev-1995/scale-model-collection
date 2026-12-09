@@ -1,4 +1,4 @@
-<header class="mila-header" [attr.inert]="menuOpen() ? '' : null">
+<header class="mila-header" [attr.inert]="overlayOpen() ? '' : null">
   <nav class="main-navigation" aria-label="Main navigation" i18n-aria-label="@@milaMainNavigation">
     <a
       routerLink="/"
@@ -51,17 +51,21 @@
         />
       </svg>
     </a>
-    <a
-      routerLink="/catalogue"
-      [queryParams]="{ focusSearch: true }"
+    <button
+      type="button"
+      class="utility-search"
+      (click)="searchOpen.set(true)"
       aria-label="Search catalogue"
       i18n-aria-label="@@milaSearchCatalogue"
+      aria-haspopup="dialog"
+      [attr.aria-expanded]="searchOpen()"
+      [attr.aria-controls]="searchOpen() ? 'catalogue-header-search' : null"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="10" cy="10" r="7" />
         <path d="m15 15 7 7" />
       </svg>
-    </a>
+    </button>
   </nav>
 </header>
 @if (menuOpen()) {
@@ -101,8 +105,11 @@
     >
   </nav>
 }
-<div class="mila-content" [attr.inert]="menuOpen() ? '' : null"><ng-content /></div>
-<footer class="mila-footer" [attr.inert]="menuOpen() ? '' : null">
+@if (searchOpen()) {
+  <app-catalogue-search-dialog (dismissed)="searchOpen.set(false)" />
+}
+<div class="mila-content" [attr.inert]="overlayOpen() ? '' : null"><ng-content /></div>
+<footer class="mila-footer" [attr.inert]="overlayOpen() ? '' : null">
   <nav class="footer-main" aria-label="Footer navigation" i18n-aria-label="@@milaFooterNavigation">
     <a routerLink="/" i18n="@@milaNavHome">Home</a>
     <a routerLink="/catalogue" i18n="@@navCatalogueBrowse">Catalogue</a>

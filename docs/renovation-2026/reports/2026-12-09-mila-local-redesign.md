@@ -46,7 +46,7 @@ Chrome review is complete after the Owner returned control. The stand remains op
 Russian homepage, with temporary viewport overrides reset. The original Figma file was read
 through the authorized Chrome session; no Figma design edits were made.
 
-## Responsive browser acceptance
+## Responsive browser acceptance: first pass
 
 Actual Chrome CSS viewports: **1440×1000**, **744×1024**, **402×874**. Homepage, Catalogue,
 manufacturer and series were opened at each width (12 page/viewport checks). All had document
@@ -80,9 +80,46 @@ Native JPEG screenshots and DOM measurements are in
 12 screenshots. `layout-checks.json` records page widths and rendered card geometry;
 `catalogue-centered-rows-1440.json` records the compact layout’s four/four/four/three rows.
 
+## Owner review: navigation, search and presentation corrections
+
+This follow-up supersedes the first pass’s centered 15-card manufacturer pages and lower-page
+search entry. Manufacturer pages now contain sixteen real entries (four full desktop rows),
+with a regular four/two/one-column grid and a left-aligned remainder on the final page. The live
+31-entry index therefore occupies two pages, 16/15; the test fixture also covers 16/16/3.
+
+The header magnifier opens a top-aligned search dialog without changing route or scrolling down.
+Submitting opens `/catalogue/search`, where the existing URL-backed search/filter operations,
+collection intent and server pagination remain available. Clearing filters stays on that search
+route. The manufacturer index itself contains no search form or “All models and search” button;
+legacy filtered catalogue links and dedicated section routes remain supported. The dialog’s
+final visual design is pending the Owner’s next mockup; this is a working minimal panel.
+
+Navigation, language links, breadcrumbs and card-title hover states have no underline. Text
+changes to red on hover; the lighter red `#F17B7F` keeps text contrast on dark navigation/card
+surfaces, while `#A8393C` is used on light cards. Footer menus use Russo One; language controls
+and ordinary credits retain IBM Plex Sans. Keyboard focus indicators remain visible.
+
+The English system label for NAP is consistently “Nash Avtoprom (NAP)” in the index, homepage,
+section heading and review picker; the Russian label is unchanged. No imported model names or
+production records were rewritten. Collection-action dialogs now set their own semantic surface
+and text colors together, preventing light card text from being inherited on a light dialog.
+
+Chrome verified the new search panel at 1440/744/402 CSS pixels, with its input initially focused
+and no horizontal overflow. The manufacturer index has sixteen cards and no lower search at all
+three widths. A real “Москвич” search returned 137 matches and twelve cards on the first page;
+clearing filters retained `/catalogue/search`. The desktop second manufacturer page has fifteen
+real cards and a regular left-aligned last row. Native screenshots and DOM observations are
+retained in `docs/renovation-2026/evidence/MILA-NAVIGATION-20261209/`.
+
+English index and NAP heading both show “Nash Avtoprom (NAP)”. The anonymous favourites
+dialog was opened in EN at desktop width and RU at 402 pixels: both use text `rgb(25,36,49)`
+on surface `rgb(254,254,251)`, with no horizontal overflow. A stale local Russian service-worker
+registration was refreshed; the application automatically restored its normal active registration.
+The final fresh review tab is open at `http://localhost:24300/ru/catalogue`.
+
 ## Verification
 
-- Frontend: 113 test files, **932 tests passed**; lint, formatting, i18n completeness and both
+- Frontend: 114 test files, **942 tests passed**; lint, formatting, i18n completeness and both
   production locale builds passed. Existing non-blocking stylesheet budget warnings remain;
   the homepage stylesheet is also 330 bytes above the advisory 4 kB threshold, below 8 kB error.
 - Discovery plus existing Catalogue integration: **16 passed** in separate `smc_discovery_test`.

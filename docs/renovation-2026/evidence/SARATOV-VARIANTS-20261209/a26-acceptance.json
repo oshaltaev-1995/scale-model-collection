@@ -1,0 +1,52 @@
+{
+  "research_id": "SAR-A26-gai-series--yellow",
+  "decision": "ACCEPTED_VISUAL_REVIEW",
+  "completed_at_utc": "2026-12-09T14:47:08.010731+00:00",
+  "output_path": "/Users/olegshaltaev/Code/scale-model-collection/work/saratov-variants-20261209/corrections/sar-a26-gai-series--yellow-candidate-v2.png",
+  "output_sha256": "0e944d1c892898405fdd64a9c90b86d68897733209ece3db649b9027637aadf8",
+  "superseded_candidate_sha256": "d21dca438496bd6caa8c9686d5dd9dd4bc38b11b24db32400d1f945d484ba99d",
+  "actual_input_dispatch_record": "corrections/a26-dispatch.json",
+  "actual_reference_images_supplied": true,
+  "visual_matches": [
+    "Жёлтый кузов ГАЗ-24 с четырьмя дверями и закрытыми открывающимися деталями; контур крыши, капота и багажника сохранён.",
+    "Нос слева, виден левый борт; низкий передний ракурс 3/4; без зеркального отражения.",
+    "На передней двери внутри чёрной полосы жёлтая надпись МИЛИЦИЯ вместо белой.",
+    "Ниже полосы красный монохромный герб с красными контурными элементами на жёлтом кузове; синего центра/многоцветной эмблемы больше нет.",
+    "Один синий цилиндрический маяк; нет парных сирен, лишних фонарей или крышевых надписей.",
+    "Вертикальная решётка ГАЗ-24, две круглые фары, хромированные бамперы/колпаки и жёлтые капот/крыша согласованы с точными фото."
+  ],
+  "limitations": [
+    "Точная толщина микролиний герба не объявляется пиксельной копией печати миниатюры.",
+    "Хром/материалы отрисованы реалистично по контракту, а не сохранены как игрушечные поверхности.",
+    "Датировка относится к предметному источнику с атрибуцией сентября 1987; не распространяется автоматически на все A26."
+  ],
+  "technical": {
+    "standard_version": "catalogue-illustration-visual-standard-v2",
+    "width": 1536,
+    "height": 1024,
+    "exact_canvas": true,
+    "opaque_canvas": true,
+    "border_mean_delta": 3.1,
+    "border_p95_delta": 4,
+    "corner_patch_spread": 0.37,
+    "background_compliant": true,
+    "subject_bbox": [
+      240,
+      256,
+      1296,
+      784
+    ],
+    "subject_width_ratio": 0.6875,
+    "subject_height_ratio": 0.5156,
+    "margins": [
+      0.1562,
+      0.25,
+      0.1562,
+      0.2344
+    ],
+    "passenger_car_target": "pass",
+    "clipping": "pass",
+    "problems": []
+  },
+  "publication": "NOT_PUBLISHED"
+}

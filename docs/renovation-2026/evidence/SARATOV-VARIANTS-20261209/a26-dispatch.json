@@ -1,0 +1,39 @@
+{
+  "research_id": "SAR-A26-gai-series--yellow",
+  "mode": "reference_redraw_edit",
+  "tool": "image_gen.imagegen",
+  "status": "TOOL_COMPLETED",
+  "prepared_at_utc": "2026-12-09T14:44:57.283946+00:00",
+  "visual_standard_checksum": "b171d79ba72e40b4f0a85ccccff3946feb7883127c4dd6e907f81d360b97edda",
+  "prompt": "Use case: precise-object-edit. Asset: OMA VERSTAS museum catalogue master, Saratov A26 GAZ-24 GAI, exact September 1987 factory miniature decoration.\nINPUT 1 is the existing catalogue master and EDIT TARGET: preserve its GAZ-24 body geometry, low front three-quarter nose-left viewpoint, canvas, natural proportions, scale, wheels, closed doors/bonnet/trunk, yellow paint and single blue cylindrical roof beacon.\nINPUTS 2 and 3 are actual photographs of the SAME factory miniature, not merely style examples. They are the authority for the door decoration. Make only the documented decoration correction: replace the coloured Soviet coat of arms on the visible front door by the small FLAT MONOCHROME RED Soviet coat of arms seen in photos 2–3. The text МИЛИЦИЯ in the black waist stripe must be YELLOW like the model photograph, not white. Spell М И Л И Ц И Я correctly. Keep the stripe solid black, in the same factory position; keep the yellow bonnet and roof. The monochrome emblem has red globe/hammer-and-sickle/wheat outlines with yellow body showing through, no blue centre, no multicolour medallion. Do not copy the shop watermark or box.\nOutput exactly 1536×1024 opaque PNG, 3:2 landscape, uniform museum ivory #F3EAD8, no gradient/horizon/floor/scenery. One whole car visually centred, complete beacon/bumpers/wheels/mirrors, full silhouette approximately 69% canvas width; maintain natural height around 52–56%, never stretch. Restrained archival studio lighting and a soft contact shadow. Nose left, rear right, visible left side, camera approximately headlamp height; do not mirror the raster. No new equipment, no invented plates, no people, no added text outside the confirmed factory markings. Preserve the clean precise full-size vehicle rendering of input 1, not a toy photograph.",
+  "inputs": [
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/saratov-variants-20261209/intake/illustrations/images/sar-a26-gai-series--yellow.png",
+      "sha256": "d21dca438496bd6caa8c9686d5dd9dd4bc38b11b24db32400d1f945d484ba99d",
+      "role": "edit_target_style_geometry"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/saratov-variants-20261209/qa/reference-downloads/additional-0-1.webp",
+      "sha256": "ffd7f713b4d72dfe6f8ec2b0b2aff36020ee7adf8bbd9f1098334781abbdba18",
+      "role": "actual_exact_miniature_decoration_geometry"
+    },
+    {
+      "path": "/Users/olegshaltaev/Code/scale-model-collection/work/saratov-variants-20261209/qa/reference-downloads/additional-0-0.webp",
+      "sha256": "c8b8b8da57cbafcd0c4765988d3d110cc5f7caeeaaf2773b0d090a6ed707070d",
+      "role": "actual_exact_miniature_decoration_secondary"
+    }
+  ],
+  "reference_source_page": "https://modellux.kiev.ua/products/gaz-24-volga-gai-sentyabr-1987g-tantalradon-143",
+  "rights_basis": "User-reported ModelLux permission dated 2026-12-07 to pass photographs to generator; original photos not redistributed.",
+  "actual_tool_prompt": "Use case: precise-object-edit. OMA VERSTAS museum catalogue master, Saratov A26 GAZ-24 GAI, exact September 1987 factory miniature decoration. INPUT 1 is the existing catalogue master and EDIT TARGET: preserve its GAZ-24 body geometry, low front three-quarter nose-left viewpoint, canvas, natural proportions, scale, wheels, closed doors/bonnet/trunk, yellow paint and single blue cylindrical roof beacon. INPUTS 2 and 3 are actual photographs of the SAME factory miniature; they are the authority for the door decoration. Make only the documented decoration correction: replace the coloured Soviet coat of arms on the visible front door by the small FLAT MONOCHROME RED Soviet coat of arms seen in photos 2–3. The text МИЛИЦИЯ in the black waist stripe must be YELLOW like the model photograph, not white. Spell М И Л И Ц И Я correctly. Keep the stripe solid black, in the same factory position; keep the yellow bonnet and roof. The monochrome emblem has red globe/hammer-and-sickle/wheat outlines with yellow body showing through, no blue centre, no multicolour medallion. Do not copy the shop watermark or box. Output exactly 1536×1024 opaque PNG, 3:2 landscape, uniform museum ivory #F3EAD8, no gradient/horizon/floor/scenery. One whole car visually centred, complete beacon/bumpers/wheels/mirrors, full silhouette approximately 69% canvas width; maintain natural height around 52–56%, never stretch. Restrained archival studio lighting and a soft contact shadow. Nose left, rear right, visible left side, camera approximately headlamp height; do not mirror the raster. No new equipment, no invented plates, no people, no added text outside the confirmed factory markings. Preserve the clean precise full-size vehicle rendering of input 1, not a toy photograph.",
+  "completed_at_utc": "2026-12-09T14:46:11.389599+00:00",
+  "actual_dispatched_reference_paths": [
+    "/Users/olegshaltaev/Code/scale-model-collection/work/saratov-variants-20261209/intake/illustrations/images/sar-a26-gai-series--yellow.png",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/saratov-variants-20261209/qa/reference-downloads/additional-0-1.webp",
+    "/Users/olegshaltaev/Code/scale-model-collection/work/saratov-variants-20261209/qa/reference-downloads/additional-0-0.webp"
+  ],
+  "actual_dispatched_transparent_background": false,
+  "output_default_path": "/Users/olegshaltaev/.codex/generated_images/01a25b2c-cc52-7510-a39e-394dbcf59df1/exec-cbff52e3-20b8-41e2-b326-978a3deb0cbf.png",
+  "output_workspace_path": "/Users/olegshaltaev/Code/scale-model-collection/work/saratov-variants-20261209/corrections/sar-a26-gai-series--yellow-candidate-v2.png",
+  "output_sha256": "0e944d1c892898405fdd64a9c90b86d68897733209ece3db649b9027637aadf8"
+}

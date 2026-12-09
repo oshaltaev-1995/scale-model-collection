@@ -1,0 +1,349 @@
+{
+  "schema": "OMA_SARATOV_ACCEPTED_BATCHES_V1",
+  "updated_at_utc": "2026-12-09T15:01:58.007353+00:00",
+  "source_pngs": 212,
+  "independently_reviewed": 22,
+  "remaining_unreviewed": 190,
+  "production_imported": false,
+  "batches": [
+    {
+      "batch": 1,
+      "accepted_count": 20,
+      "archive_filename": "OMA_SARATOV_BATCH01_20_ACCEPTED_2_HOLD_20261209.zip",
+      "archive_sha256": "aeda11acef8409ac08c82fa4249f75eba3f71cce1e34d5fb1fc43c030e15b0b3",
+      "archive_bytes": 13804514,
+      "local_work_path": "work/saratov-variants-20261209/OMA_SARATOV_BATCH01_20_ACCEPTED_2_HOLD_20261209.zip",
+      "masters": [
+        {
+          "research_id": "SAR-A8-gai-tamp--yellow",
+          "source_research_id": "SAR-A8-gai-tamp-yellow",
+          "filename": "images/sar-a8-gai-tamp--yellow.png",
+          "base_model_id": "A8",
+          "variant_id": "SAR-A8-gai-tamp",
+          "color_id": "yellow",
+          "base_production_uuid": "a349bb9a-6491-406f-b91e-a7ffb6778fd2",
+          "sha256": "49e29733c61db2862c32827ebab8e2a23710c12b4688777f0e44247dbae19972",
+          "visual_status": "checked_and_accepted"
+        },
+        {
+          "research_id": "SAR-A26-gai-series--yellow",
+          "source_research_id": "SAR-A26-gai-series-yellow",
+          "filename": "images/sar-a26-gai-series--yellow.png",
+          "base_model_id": "A26",
+          "variant_id": "SAR-A26-gai-series",
+          "color_id": "yellow",
+          "base_production_uuid": "fd4d4632-062c-4d33-b85f-172013d6d452",
+          "sha256": "0e944d1c892898405fdd64a9c90b86d68897733209ece3db649b9027637aadf8",
+          "visual_status": "checked_and_accepted"
+        },
+        {
+          "research_id": "SAR-A8-gai-decal--yellow",
+          "source_research_id": "SAR-A8-gai-decal",
+          "filename": "images/sar-a8-gai-decal--yellow.png",
+          "base_model_id": "A8",
+          "variant_id": "SAR-A8-gai-decal",
+          "color_id": "yellow",
+          "base_production_uuid": "a349bb9a-6491-406f-b91e-a7ffb6778fd2",
+          "sha256": "598b81233ec61ad541b24fcb0f93eca861f6c15320a34b870c17c531d1c8aa39",
+          "visual_status": "checked_and_accepted"
+        },
+        {
+          "research_id": "SAR-A1-taxi-tamp--light-blue",
+          "source_research_id": "SAR-A1-taxi-tamp",
+          "filename": "images/sar-a1-taxi-tamp--light-blue.png",
+          "base_model_id": "A1",
+          "variant_id": "SAR-A1-taxi-tamp",
+          "color_id": "light-blue",
+          "base_production_uuid": "b5cab3c2-412e-460e-accf-e8378aa629f2",
+          "sha256": "7a25335ef9afe2466f002728e76930715b90c63de6227eae2db4756fe4f6263c",
+          "visual_status": "checked_and_accepted"
+        },
+        {
+          "research_id": "SAR-A2-medical-tamp--cream",
+          "source_research_id": "SAR-A2-medical-tamp",
+          "filename": "images/sar-a2-medical-tamp--cream.png",
+          "base_model_id": "A2",
+          "variant_id": "SAR-A2-medical-tamp",
+          "color_id": "cream",
+          "base_production_uuid": "3aed2932-abcf-4024-9c92-7ea9457eac96",
+          "sha256": "13bdf28fbbf91e9eb9174f6eac13802661af26b7c7caeb0258760f271dd4ef81",
+          "visual_status": "checked_and_accepted"
+        },
+        {
+          "research_id": "SAR-A14-taxi-tamp--turquoise",
+          "source_research_id": "SAR-A14-taxi-tamp",
+          "filename": "images/sar-a14-taxi-tamp--turquoise.png",
+          "base_model_id": "A14",
+          "variant_id": "SAR-A14-taxi-tamp",
+          "color_id": "turquoise",
+          "base_production_uuid": "e0043d18-c72a-4bcb-a22f-f926ba51afbd",
+          "sha256": "43e4356f9ddfdb3bde70373d11dc94f18bd9b8a890efd02b4c02dead4fea00dd",
+          "visual_status": "checked_and_accepted"
+        },
+        {
+          "research_id": "SAR-A12-standard--turquoise",
+          "source_research_id": "SAR-A12-standard",
+          "filename": "images/sar-a12-standard--turquoise.png",
+          "base_model_id": "A12",
+          "variant_id": "SAR-A12-standard",
+          "color_id": "turquoise",
+          "base_production_uuid": "57f7aa6e-4f73-4065-b57e-3337055dc447",
+          "sha256": "f1b8ab8863c36a92b4cfca851c3b0773b202ebb4898846e2dfe8c049ae44042e",
+          "visual_status": "checked_and_accepted"
+        },
+        {
+          "research_id": "SAR-A14-standard--light-blue",
+          "source_research_id": "SAR-A14-standard-light-blue",
+          "filename": "images/sar-a14-standard--light-blue.png",
+          "base_model_id": "A14",
+          "variant_id": "SAR-A14-standard",
+          "color_id": "light-blue",
+          "base_production_uuid": "e0043d18-c72a-4bcb-a22f-f926ba51afbd",
+          "sha256": "7d666eba5fc7c0ac56f053587b50a73b868c97003198f8c202420c46009c9e3e",
+          "visual_status": "checked_and_accepted"
+        },
+        {
+          "research_id": "SAR-A39-standard--burgundy",
+          "source_research_id": "SAR-A39-standard-burgundy",
+          "filename": "images/sar-a39-standard--burgundy.png",
+          "base_model_id": "A39",
+          "variant_id": "SAR-A39-standard",
+          "color_id": "burgundy",
+          "base_production_uuid": "8cf75bb9-476f-4d5f-9c5b-99dd58ccb985",
+          "sha256": "52aa41876ac6af14819e4bdd8a8a6fd3d33235f1eb4d60b2f3d04be4ee2bf317",
+          "visual_status": "checked_and_accepted"
+        },
+        {
+          "research_id": "SAR-A11-standard--blue",
+          "source_research_id": "SAR-A11-standard-blue",
+          "filename": "images/sar-a11-standard--blue.png",
+          "base_model_id": "A11",
+          "variant_id": "SAR-A11-standard",
+          "color_id": "blue",
+          "base_production_uuid": "ab201d06-1a4d-4232-9360-4e37ef4a3646",
+          "sha256": "1acb3ab454d9e727c9e35d43ca5918f81056038bab7d4dd483d293517b8a8e57",
+          "visual_status": "checked_and_accepted"
+        },
+        {
+          "research_id": "SAR-A19-standard--lime-green",
+          "source_research_id": "SAR-A19-standard-lime-green",
+          "filename": "images/sar-a19-standard--lime-green.png",
+          "base_model_id": "A19",
+          "variant_id": "SAR-A19-standard",
+          "color_id": "lime-green",
+          "base_production_uuid": "e11a1fd9-c970-4bd4-8af3-9461d496f158",
+          "sha256": "81938f1a920c02bc91858a88bc41986948a0004bcf2e48dc2a964cad9e4c663c",
+          "visual_status": "checked_and_accepted"
+        },
+        {
+          "research_id": "SAR-A4-standard--green",
+          "source_research_id": "SAR-A4-standard-green",
+          "filename": "images/sar-a4-standard--green.png",
+          "base_model_id": "A4",
+          "variant_id": "SAR-A4-standard",
+          "color_id": "green",
+          "base_production_uuid": "01606bcd-5316-481c-b1f4-a6794d1d3606",
+          "sha256": "1d42c1ea406cba4661c0fe81d65f9fbe60ad7c63408759d11daaad211694a248",
+          "visual_status": "checked_and_accepted"
+        },
+        {
+          "research_id": "SAR-A1-standard--ochre",
+          "source_research_id": "SAR-A1-standard-ochre",
+          "filename": "images/sar-a1-standard--ochre.png",
+          "base_model_id": "A1",
+          "variant_id": "SAR-A1-standard",
+          "color_id": "ochre",
+          "base_production_uuid": "b5cab3c2-412e-460e-accf-e8378aa629f2",
+          "sha256": "1b0750192e6d93904a5e6137cb0ebd6611cd151f9707346c75cd74321fe6777d",
+          "visual_status": "checked_and_accepted"
+        },
+        {
+          "research_id": "SAR-A9-standard--ochre",
+          "source_research_id": "SAR-A9-standard-ochre",
+          "filename": "images/sar-a9-standard--ochre.png",
+          "base_model_id": "A9",
+          "variant_id": "SAR-A9-standard",
+          "color_id": "ochre",
+          "base_production_uuid": "aaedbab6-7533-4d26-827d-7312c9e98d43",
+          "sha256": "9962208e84334410c06179d817c0f123fca06fe1d5be62599798a2d7f6500714",
+          "visual_status": "checked_and_accepted"
+        },
+        {
+          "research_id": "SAR-A22-standard--blue",
+          "source_research_id": "SAR-A22-standard-blue",
+          "filename": "images/sar-a22-standard--blue.png",
+          "base_model_id": "A22",
+          "variant_id": "SAR-A22-standard",
+          "color_id": "blue",
+          "base_production_uuid": "ae41602b-2597-4701-a7b4-d299d8d7e6b9",
+          "sha256": "392eca12585206dd285531b3501aa34816387bdd6fba9d4f74cf2588208a1099",
+          "visual_status": "checked_and_accepted"
+        },
+        {
+          "research_id": "SAR-A13-standard--blue",
+          "source_research_id": "SAR-A13-standard-blue",
+          "filename": "images/sar-a13-standard--blue.png",
+          "base_model_id": "A13",
+          "variant_id": "SAR-A13-standard",
+          "color_id": "blue",
+          "base_production_uuid": "8fbb247a-0763-4d26-9591-d9e58187fba0",
+          "sha256": "8f490d1a1c1c95ca95d3ff71025bf2dc2536a9ea7aae4004509797abc88b971e",
+          "visual_status": "checked_and_accepted"
+        },
+        {
+          "research_id": "SAR-A12-standard--bottle-green",
+          "source_research_id": "SAR-A12-standard-bottle-green",
+          "filename": "images/sar-a12-standard--bottle-green.png",
+          "base_model_id": "A12",
+          "variant_id": "SAR-A12-standard",
+          "color_id": "bottle-green",
+          "base_production_uuid": "57f7aa6e-4f73-4065-b57e-3337055dc447",
+          "sha256": "89eb3a4e51f54dda99e2fc4c32e5000f28bd2f3f1f8378d1dea308400efecb60",
+          "visual_status": "checked_and_accepted"
+        },
+        {
+          "research_id": "SAR-A24-ambulance-decal--white",
+          "source_research_id": "SAR-A24-ambulance-decal-white",
+          "filename": "images/sar-a24-ambulance-decal--white.png",
+          "base_model_id": "A24",
+          "variant_id": "SAR-A24-ambulance-decal",
+          "color_id": "white",
+          "base_production_uuid": "8e131fde-2401-4a1d-9f90-365809992471",
+          "sha256": "8caf88e7b43fccdc1052ed2252b27a6f12bb1505d038260d7b192c758ceff843",
+          "visual_status": "checked_and_accepted"
+        },
+        {
+          "research_id": "SAR-A41-standard--turquoise",
+          "source_research_id": "SAR-A41-standard-turquoise",
+          "filename": "images/sar-a41-standard--turquoise.png",
+          "base_model_id": "A41",
+          "variant_id": "SAR-A41-standard",
+          "color_id": "turquoise",
+          "base_production_uuid": "cd88b9a4-8ac6-4f35-a850-faccb92958a7",
+          "sha256": "9cff1ba311b58da8c70b4bbc6dcae07a9c73a261c6e2357565ff6c23888fbc46",
+          "visual_status": "checked_and_accepted"
+        },
+        {
+          "research_id": "SAR-A19-standard--bottle-green",
+          "source_research_id": "SAR-A19-standard-bottle-green",
+          "filename": "images/sar-a19-standard--bottle-green.png",
+          "base_model_id": "A19",
+          "variant_id": "SAR-A19-standard",
+          "color_id": "bottle-green",
+          "base_production_uuid": "e11a1fd9-c970-4bd4-8af3-9461d496f158",
+          "sha256": "0df0b2992a9837c7ac550634029f2c0981ccb14199f9d858c775df8b85854f74",
+          "visual_status": "checked_and_accepted"
+        }
+      ],
+      "hold": [
+        {
+          "batch": 1,
+          "position": 15,
+          "research_id": "SAR-A35-standard--light-blue",
+          "filename": "images/sar-a35-standard--light-blue.png",
+          "sha256": "6007b131bfe26f3230f8d9c68fc6f662888d1285d9383020594219b4800c683d",
+          "base_production_uuid": "893ca037-b9cd-47cd-bab9-9ab96851b6fe",
+          "model_name": "Руссо-Балт С24/30 Ландоле",
+          "variant_name": "Обычное заводское исполнение",
+          "color_name": "Голубой",
+          "decision": "HOLD_VIEWPOINT_REVIEW",
+          "verified_visible_features": "Светло-голубое ландоле; закрытое заднее пассажирское отделение; чёрные крылья/верх; латунные фонари.",
+          "limitations": "Мастер почти в профиль: передняя плоскость радиатора видна узко, ракурс существенно боковее принятого front three-quarter. Сохраняю REVIEW ракурса; не включаю в принятые мастера без отдельного решения. Точное фронтальное фото дополнительно показывает правый руль. Исключение из требования водительского борта для Saratov не согласовано; разрешение для DiP не переносится автоматически.",
+          "action": "Проверить ракурс против канонического front three-quarter; при отсутствии согласованного исключения подготовить корректный ракурс с фактическим фото.",
+          "technical": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 0.0,
+            "border_p95_delta": 0,
+            "corner_patch_spread": 0.0,
+            "background_compliant": true,
+            "subject_bbox": [
+              240,
+              216,
+              1296,
+              832
+            ],
+            "subject_width_ratio": 0.6875,
+            "subject_height_ratio": 0.6016,
+            "margins": [
+              0.1562,
+              0.2109,
+              0.1562,
+              0.1875
+            ],
+            "passenger_car_target": "pass",
+            "clipping": "pass",
+            "problems": [],
+            "research_id": "SAR-A35-standard--light-blue",
+            "filename": "images/sar-a35-standard--light-blue.png",
+            "sha256": "6007b131bfe26f3230f8d9c68fc6f662888d1285d9383020594219b4800c683d",
+            "declared_sha256_matches": true
+          },
+          "reference_ids": [
+            "ref-1f11e38b26643c0171",
+            "ref-6413f8f6028dceec7e"
+          ],
+          "generation_input_dispatch_independently_verified": false
+        },
+        {
+          "batch": 1,
+          "position": 21,
+          "research_id": "SAR-A34-standard--turquoise",
+          "filename": "images/sar-a34-standard--turquoise.png",
+          "sha256": "79ce3a4827bd18a7223187628c6d60870de0d4293d7cc35fd89396c0dda4f25c",
+          "base_production_uuid": "cef586aa-4564-41b8-8b01-53b0b5be0c35",
+          "model_name": "УАЗ-469",
+          "variant_name": "Обычное заводское исполнение",
+          "color_name": "Бирюзовый",
+          "decision": "HOLD_EQUIPMENT_EVIDENCE",
+          "verified_visible_features": "Бирюзовый УАЗ-469; четыре двери, круглая оптика и бампер в цвет.",
+          "limitations": "Все полученные точные видеокадры показывают автомобиль со снятым верхом. Чёрный установленный тент в этом сочетании в доступных входах не подтверждён; утверждение автора реестра само по себе визуальным доказательством не считается.",
+          "action": "Подтвердить точным фото бирюзовую машину с чёрным установленным верхом; либо подготовить документированный открытый вариант.",
+          "technical": {
+            "standard_version": "catalogue-illustration-visual-standard-v2",
+            "width": 1536,
+            "height": 1024,
+            "exact_canvas": true,
+            "opaque_canvas": true,
+            "border_mean_delta": 0.0,
+            "border_p95_delta": 0,
+            "corner_patch_spread": 0.0,
+            "background_compliant": true,
+            "subject_bbox": [
+              240,
+              216,
+              1304,
+              832
+            ],
+            "subject_width_ratio": 0.6927,
+            "subject_height_ratio": 0.6016,
+            "margins": [
+              0.1562,
+              0.2109,
+              0.151,
+              0.1875
+            ],
+            "passenger_car_target": "pass",
+            "clipping": "pass",
+            "problems": [],
+            "research_id": "SAR-A34-standard--turquoise",
+            "filename": "images/sar-a34-standard--turquoise.png",
+            "sha256": "79ce3a4827bd18a7223187628c6d60870de0d4293d7cc35fd89396c0dda4f25c",
+            "declared_sha256_matches": true
+          },
+          "reference_ids": [
+            "ref-7f07e5a870bc4fd193",
+            "ref-780a7ef975baa552cc",
+            "ref-02575b8edb077138ef",
+            "ref-c544a22c87dbd63fe9"
+          ],
+          "generation_input_dispatch_independently_verified": false
+        }
+      ]
+    }
+  ],
+  "note": "Historical PRO acceptance is not independent visual acceptance. No automatic regeneration, base UUID changes or production publication."
+}

@@ -356,6 +356,30 @@ Catalogue identity. Its bounded execution type is general and does not make ever
 Variant. A dedicated documented model number remains a base Item; shade, wear, repair, restoration,
 and specimen condition remain CollectionItem facts.
 
+The local execution/colour foundation (migration `20261209_0082`) reuses that Variant identity.
+Its presentation fields describe a localized name, livery, modification and characteristic equipment;
+`confirmation_state` is `draft`, `confirmed`, `hold` or `excluded`. Existing evidence rows default to
+`draft` and are not silently presented as confirmed selectable releases.
+
+`CatalogueColourVariant` is one explicitly evidenced colour arrangement of one exact Variant and
+base Item. The composite execution/Item foreign key prevents cross-Item combinations. A colour key
+is unique only inside its execution; it is not a universal paint code. `colour_hex` is an optional
+approximate UI swatch, not historical proof. There is no product of every execution by every colour:
+only independently supported child rows exist. HOLD/research leads remain non-public evidence.
+
+`CatalogueColourMediaReview` records an exact Owner decision separately from the base cover.
+Its same-Item foreign keys, retained snapshot and fingerprint bind base facts, execution, colour,
+reviewed SourceRecord candidates, raw evidence, canonical media checksum/rights and all derivative
+metadata. The latest review must approve those current facts; stale or withdrawn decisions cannot
+supply a public image or fall back to another colour/base cover. Reviews remain history. No review
+changes the base UUID, base image publication or personal-item data.
+
+Public execution reads require a published canonical Item/manufacturer and confirmed executions
+and colours whose exact source facts still match a reviewed `approved`/`applied` SourceRecord
+candidate hash. This foundation supplies read/service checks, not an Owner editor, importer or
+frontend selector. Catalogue and personal Wishlist/Collection links still store their existing base
+references; per-execution personal selection requires a separate compatible implementation.
+
 `CatalogueArticleCode` is unique within a namespace after Unicode trim/NFKC/casefold normalization;
 display script and punctuation are preserved without transliteration. `CatalogueArticleAssignment`
 is many-to-many evidence between a code and Item/Item-local Variant. It permits relative sequence
@@ -1642,13 +1666,19 @@ Post deletion cascades Post terms. See
 
 `CatalogueLogo` is an append-only rights/provenance-bearing asset for exactly one manufacturer,
 series or configured public manufacturer-group key. It is not `CatalogueMedia`, a personal photo,
-or a publication checkpoint. At most one row is active for one `(target_kind, target_key)`; disabled,
+or a publication checkpoint. At most one row is active for one `(target_kind, target_key, locale_scope)`; disabled,
 failed and superseded rows and their evidence remain history. Absence, disable or unavailable
 display bytes resolves to localized text and never blocks Catalogue publication.
 
 `CatalogueLogoOperation` is the durable Owner command/result for one exact activation or disable.
 It binds Owner, idempotency key, command fingerprint, target, logo, explicitly expected active logo
-and (for activation) the exact expected content checksum. Operation states distinguish upload,
+and (for activation) the exact expected content checksum. Logo and operation share the same
+`locale_scope` (`default`, `ru` or `en`), enforced by composite foreign keys. `default` preserves
+historical language-unspecified artwork and does not assert that it contains neutral lettering.
+Public RU/EN projections prefer their exact language and then `default`; they never substitute
+the opposite language. Old requests without a scope remain `default`, including their command
+fingerprints and default-history cursors. Activation/disable CAS operates within the exact scope.
+Downgrade refuses to discard any localized asset or command history. Operation states distinguish upload,
 processing, database activation, verified success, verified success with unavailable preview,
 bounded failure and stale precondition. Repeating the same Owner/key/fingerprint returns the same
 operation; changing the command conflicts. A stale operation never extends authorization to a

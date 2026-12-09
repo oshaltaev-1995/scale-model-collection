@@ -1,0 +1,173 @@
+"""Public read-only execution/colour contract; administration/import is deferred."""
+
+from datetime import datetime
+from typing import Annotated, Literal, cast
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, Query, Request, status
+from pydantic import BaseModel
+
+from scale_model_collection.auth import DBSession, OptionalAuth, auth_error
+from scale_model_collection.catalogue_display_names import requested_locale
+from scale_model_collection.catalogue_executions import ExecutionReviewError, public_execution_rows
+from scale_model_collection.config import Settings
+from scale_model_collection.storage import ObjectStorage, StorageError
+
+router = APIRouter(prefix="/api/v1/catalogue", tags=["catalogue"])
+
+
+def _storage(request: Request) -> ObjectStorage:
+    return cast(ObjectStorage, request.app.state.storage)
+
+
+Storage = Annotated[ObjectStorage, Depends(_storage)]
+
+
+class ExecutionImageResponse(BaseModel):
+    media_id: UUID
+    url: str
+    url_expires_at: datetime
+    media_type: str
+    width: int
+    height: int
+    content_kind: str
+    prototype_granularity: str | None
+    alt_text: str
+    attribution_required: bool
+    public_attribution: str | None
+
+
+class CatalogueColourVariantResponse(BaseModel):
+    id: UUID
+    execution_id: UUID
+    colour_key: str
+    name: str
+    name_ru: str
+    name_en: str | None
+    colour_hex: str | None
+    image: ExecutionImageResponse | None
+
+
+class CatalogueExecutionResponse(BaseModel):
+    id: UUID
+    catalogue_item_id: UUID
+    designation: str | None
+    execution_type: str
+    name: str | None
+    name_ru: str | None
+    name_en: str | None
+    livery: str | None
+    modification: str | None
+    equipment: str | None
+    colours: list[CatalogueColourVariantResponse]
+
+
+class CatalogueExecutionPage(BaseModel):
+    catalogue_item_id: UUID
+    page: int
+    page_size: int
+    has_more: bool
+    items: list[CatalogueExecutionResponse]
+
+
+def _localized(
+    ru: str | None, en: str | None, locale: str, fallback: str | None = None
+) -> str | None:
+    return (ru if locale == "ru" else en) or ru or en or fallback
+
+
+@router.get("/items/{catalogue_item_id}/executions", response_model=CatalogueExecutionPage)
+async def list_catalogue_executions(
+    catalogue_item_id: UUID,
+    request: Request,
+    auth: OptionalAuth,
+    session: DBSession,
+    storage: Storage,
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=50, ge=1, le=100),
+    image_size: Literal["thumbnail", "gallery", "detail"] = "detail",
+) -> CatalogueExecutionPage:
+    locale = requested_locale(request, auth.user.preferred_locale if auth else "en")
+    settings = cast(Settings, request.app.state.settings)
+    try:
+        rows, more = await public_execution_rows(
+            session,
+            catalogue_item_id,
+            derivative_kind=image_size,
+            offset=(page - 1) * page_size,
+            limit=page_size,
+        )
+    except ExecutionReviewError as exc:
+        raise auth_error(str(exc), status.HTTP_404_NOT_FOUND) from exc
+    result = []
+    for row in rows:
+        execution = row.execution
+        children = []
+        for child in row.colours:
+            colour = child.colour
+            image = None
+            name = _localized(colour.name_ru, colour.name_en, locale) or colour.name_ru
+            if child.media is not None and child.derivative is not None:
+                media, derivative = child.media, child.derivative
+                try:
+                    grant = await storage.create_read_grant(
+                        key=derivative.storage_key,
+                        expires_seconds=settings.s3_read_grant_seconds,
+                    )
+                    image = ExecutionImageResponse(
+                        media_id=media.id,
+                        url=grant.url,
+                        url_expires_at=grant.expires_at,
+                        media_type=derivative.media_type,
+                        width=derivative.width,
+                        height=derivative.height,
+                        content_kind=media.content_kind,
+                        prototype_granularity=media.prototype_granularity,
+                        alt_text=" · ".join(filter(None, [execution.designation, name])),
+                        attribution_required=media.attribution_required,
+                        public_attribution=media.public_attribution,
+                    )
+                except StorageError:
+                    # Confirmed colour/evidence remains readable when storage is unavailable.
+                    pass
+            children.append(
+                CatalogueColourVariantResponse(
+                    id=colour.id,
+                    execution_id=execution.id,
+                    colour_key=colour.colour_key,
+                    name=name,
+                    name_ru=colour.name_ru,
+                    name_en=colour.name_en,
+                    colour_hex=colour.colour_hex,
+                    image=image,
+                )
+            )
+        result.append(
+            CatalogueExecutionResponse(
+                id=execution.id,
+                catalogue_item_id=execution.catalogue_item_id,
+                designation=execution.designation,
+                execution_type=execution.execution_type,
+                name=_localized(
+                    execution.display_name_ru,
+                    execution.display_name_en,
+                    locale,
+                    execution.designation,
+                ),
+                name_ru=execution.display_name_ru,
+                name_en=execution.display_name_en,
+                livery=_localized(execution.livery_ru, execution.livery_en, locale),
+                modification=_localized(
+                    execution.modification_ru, execution.modification_en, locale
+                ),
+                equipment=_localized(execution.equipment_ru, execution.equipment_en, locale),
+                colours=children,
+            )
+        )
+    return CatalogueExecutionPage(
+        catalogue_item_id=catalogue_item_id,
+        page=page,
+        page_size=page_size,
+        has_more=more,
+        items=result,
+    )

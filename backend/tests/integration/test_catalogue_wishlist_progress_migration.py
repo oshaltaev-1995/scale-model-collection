@@ -3,6 +3,7 @@
 import pytest
 from sqlalchemy import text
 from tests.integration.test_p2_3a_migration import _alembic, _migration_database
+from tests.schema_head import EXPECTED_ALEMBIC_HEAD_OUTPUT
 
 from scale_model_collection.database import Database
 
@@ -65,6 +66,6 @@ async def test_catalogue_wishlist_progress_upgrade_downgrade_and_reupgrade() -> 
 
         assert (await _alembic(database_url, "upgrade", "head")).returncode == 0
         heads = await _alembic(database_url, "heads")
-        assert heads.stdout.strip() == "20261117_0080 (head)"
+        assert heads.stdout.strip() == EXPECTED_ALEMBIC_HEAD_OUTPUT
         check = await _alembic(database_url, "check")
         assert check.returncode == 0, check.stderr

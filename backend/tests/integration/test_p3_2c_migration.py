@@ -5,6 +5,7 @@ from uuid import uuid4
 import pytest
 from sqlalchemy import text
 from tests.integration.test_p2_3a_migration import _alembic, _migration_database
+from tests.schema_head import EXPECTED_ALEMBIC_HEAD_OUTPUT
 
 from scale_model_collection.database import Database
 
@@ -96,4 +97,4 @@ async def test_fresh_base_upgrades_to_single_current_head() -> None:
         assert upgraded.returncode == 0, upgraded.stderr
         heads = await _alembic(database_url, "heads")
         assert heads.returncode == 0
-        assert "20261117_0080 (head)" in heads.stdout
+        assert EXPECTED_ALEMBIC_HEAD_OUTPUT in heads.stdout

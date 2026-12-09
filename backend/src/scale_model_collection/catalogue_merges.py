@@ -26,6 +26,8 @@ from scale_model_collection.models import (
     CatalogueAlias,
     CatalogueArticleAssignment,
     CatalogueBrand,
+    CatalogueColourMediaReview,
+    CatalogueColourVariant,
     CatalogueContribution,
     CatalogueContributionStatus,
     CatalogueFactAssertion,
@@ -487,9 +489,51 @@ async def _relation_rows(
                         CatalogueVariant.execution_type,
                         CatalogueVariant.source_record_id,
                         CatalogueVariant.source_fact_key,
+                        CatalogueVariant.confirmation_state,
+                        CatalogueVariant.display_order,
+                        CatalogueVariant.display_name_ru,
+                        CatalogueVariant.display_name_en,
+                        CatalogueVariant.livery_ru,
+                        CatalogueVariant.livery_en,
+                        CatalogueVariant.modification_ru,
+                        CatalogueVariant.modification_en,
+                        CatalogueVariant.equipment_ru,
+                        CatalogueVariant.equipment_en,
                     )
                     .where(CatalogueVariant.catalogue_item_id.in_(pair))
                     .order_by(CatalogueVariant.id)
+                )
+            ).all()
+        ),
+        "execution_colours": list(
+            (
+                await session.execute(
+                    select(
+                        CatalogueColourVariant.id,
+                        CatalogueColourVariant.catalogue_item_id,
+                        CatalogueColourVariant.execution_id,
+                        CatalogueColourVariant.confirmation_state,
+                        CatalogueColourVariant.source_record_id,
+                        CatalogueColourVariant.source_fact_key,
+                    )
+                    .where(CatalogueColourVariant.catalogue_item_id.in_(pair))
+                    .order_by(CatalogueColourVariant.id)
+                )
+            ).all()
+        ),
+        "execution_colour_media_reviews": list(
+            (
+                await session.execute(
+                    select(
+                        CatalogueColourMediaReview.id,
+                        CatalogueColourMediaReview.catalogue_item_id,
+                        CatalogueColourMediaReview.colour_variant_id,
+                        CatalogueColourMediaReview.catalogue_media_id,
+                        CatalogueColourMediaReview.decision,
+                        CatalogueColourMediaReview.review_fingerprint,
+                    )
+                    .where(CatalogueColourMediaReview.catalogue_item_id.in_(pair))
+                    .order_by(CatalogueColourMediaReview.id)
                 )
             ).all()
         ),
@@ -1029,6 +1073,22 @@ async def build_merge_preview(
         conflicts = (
             *conflicts,
             {"field": "media_workflow", "code": "active_batch_publication"},
+        )
+
+    # The execution foundation intentionally does not reconcile base identities.
+    # Keep the older merge workflow fail-closed until an explicit evidence-aware
+    # reconciliation contract exists; never move exact colour approvals implicitly.
+    if (
+        relation_rows["execution_colours"]
+        or relation_rows["execution_colour_media_reviews"]
+        or any(
+            row[6] != "draft" or row[7] != 0 or any(value is not None for value in row[8:])
+            for row in relation_rows["variants"]
+        )
+    ):
+        conflicts = (
+            *conflicts,
+            {"field": "executions", "code": "execution_reconciliation_required"},
         )
 
     survivor_variant_keys = {

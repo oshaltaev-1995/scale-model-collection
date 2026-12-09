@@ -18,6 +18,7 @@ from tests.integration.test_private_media import (
     _register_login,
     _upload_ready,
 )
+from tests.schema_head import EXPECTED_ALEMBIC_HEAD_OUTPUT
 
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
@@ -353,6 +354,6 @@ async def test_logical_removal_migration_keeps_0077_facts_and_guards_downgrade()
             assert blocked.returncode != 0
             assert "cannot downgrade Catalogue logical removal" in blocked.stderr
             current = await _alembic(database_url, "current")
-            assert current.stdout.strip() == "20261117_0080 (head)"
+            assert current.stdout.strip() == EXPECTED_ALEMBIC_HEAD_OUTPUT
         finally:
             await database.dispose()

@@ -14,6 +14,7 @@ from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.api.catalogue_logos import LogoResponse, active_logo_projection
 from scale_model_collection.auth import CurrentAuth, DBSession, OptionalAuth, auth_error
+from scale_model_collection.catalogue_discovery import CURATED_MODEL_IDS
 from scale_model_collection.catalogue_display_names import (
     catalogue_item_display_name,
     catalogue_item_sort_expression,
@@ -48,6 +49,8 @@ from scale_model_collection.models import (
     Collection,
     CollectionItem,
     LifecycleStatus,
+    User,
+    UserStatus,
     WishlistItem,
 )
 from scale_model_collection.storage import ObjectStorage, StorageError
@@ -1145,6 +1148,7 @@ async def list_catalogue_manufacturers(
         storage,
         cast(Settings, request.app.state.settings),
         [("manufacturer", str(row.id)) for row in rows],
+        locale=locale,
     )
     row_ids = [row.id for row in rows]
     item_counts = {
@@ -1198,6 +1202,7 @@ async def list_catalogue_manufacturer_groups(
     session: DBSession,
     storage: Storage,
 ) -> CatalogueManufacturerGroupPage:
+    locale = _viewer_locale(request, _auth)
     maker_groups = {"deagostini": "deagostini", "наш автопром": "nash-avtoprom"}
     landing_manufacturer_ids = {
         maker_groups[name]: maker_id
@@ -1218,6 +1223,7 @@ async def list_catalogue_manufacturer_groups(
         storage,
         cast(Settings, request.app.state.settings),
         logo_targets,
+        locale=locale,
     )
     rows: list[CatalogueManufacturerGroupResponse] = []
     for key in PUBLIC_MANUFACTURER_GROUPS:
@@ -1316,6 +1322,7 @@ async def list_catalogue_series(
             storage,
             cast(Settings, request.app.state.settings),
             [("series", str(row.id)) for row in rows],
+            locale=locale,
         )
         return CatalogueSeriesPage(
             items=[
@@ -1349,6 +1356,7 @@ async def list_catalogue_series(
         storage,
         cast(Settings, request.app.state.settings),
         [("series", str(row.id)) for row in rows],
+        locale=locale,
     )
     return CatalogueSeriesPage(
         items=[_series_response(row, locale, logos.get(("series", str(row.id)))) for row in rows],
@@ -1556,6 +1564,7 @@ async def get_catalogue_manufacturer(
             ("manufacturer", str(manufacturer.id)),
             *(("series", str(series_row.id)) for series_row in series_rows),
         ],
+        locale=locale,
     )
     return CatalogueManufacturerDetailResponse(
         manufacturer=_manufacturer_response(
@@ -1614,6 +1623,7 @@ async def get_catalogue_series(
         storage,
         cast(Settings, request.app.state.settings),
         [("series", str(series_row.id)), ("manufacturer", str(manufacturer.id))],
+        locale=locale,
     )
     return CatalogueSeriesDetailResponse(
         series=_series_response(series_row, locale, logos.get(("series", str(series_row.id)))),
@@ -1765,4 +1775,131 @@ async def get_catalogue_presentation_group_progress(
         release_state="unknown",
         label=(group.display_name_ru if locale == "ru" else group.display_name_en),
         route=f"/catalogue?group={group.key}",
+    )
+
+
+class CatalogueDiscoveryResponse(BaseModel):
+    manufacturers: list[CatalogueManufacturerResponse]
+    manufacturer_groups: list[CatalogueManufacturerGroupResponse]
+    popular_models: list[CatalogueItemResponse]
+    selection: Literal["favourites", "curated", "mixed"]
+
+
+@router.get("/discovery", response_model=CatalogueDiscoveryResponse)
+async def catalogue_discovery(
+    request: Request,
+    response: Response,
+    auth: OptionalAuth,
+    session: DBSession,
+    storage: Storage,
+) -> CatalogueDiscoveryResponse:
+    """Public discovery with anonymous aggregates and viewer-scoped personal states."""
+    response.headers["Cache-Control"] = "private, no-store"
+    locale = _viewer_locale(request, auth)
+    manufacturers: list[CatalogueManufacturerResponse] = []
+    page = 1
+    while True:
+        maker_page = await list_catalogue_manufacturers(
+            request, auth, session, storage, page=page, page_size=100
+        )
+        manufacturers.extend(maker_page.items)
+        if not maker_page.items or len(manufacturers) >= maker_page.total:
+            break
+        page += 1
+    groups = await list_catalogue_manufacturer_groups(request, auth, session, storage)
+
+    # Existing Wishlist remains authoritative. Never expose counts, identities or notes.
+    favourites = (
+        select(
+            WishlistItem.catalogue_item_id.label("item_id"),
+            func.count(func.distinct(WishlistItem.user_id)).label("favourites"),
+        )
+        .join(User, User.id == WishlistItem.user_id)
+        .where(
+            WishlistItem.catalogue_item_id.is_not(None),
+            WishlistItem.deleted_at.is_(None),
+            WishlistItem.dismissed_at.is_(None),
+            WishlistItem.fulfilled_at.is_(None),
+            User.status == UserStatus.ACTIVE,
+            User.deleted_at.is_(None),
+            User.wishlist_visibility == "public",
+        )
+        .group_by(WishlistItem.catalogue_item_id)
+        .subquery()
+    )
+    editorial_order = case(
+        {item_id: index for index, item_id in enumerate(CURATED_MODEL_IDS)},
+        value=CatalogueItem.id,
+        else_=len(CURATED_MODEL_IDS),
+    )
+    ranked = list(
+        await session.execute(
+            select(CatalogueItem.id, favourites.c.favourites)
+            .join(CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id)
+            .join(favourites, favourites.c.item_id == CatalogueItem.id)
+            .where(
+                CatalogueItem.editorial_state == "published",
+                CatalogueItem.merged_into_id.is_(None),
+                CatalogueManufacturer.editorial_state == "published",
+            )
+            .order_by(favourites.c.favourites.desc(), editorial_order, CatalogueItem.id)
+            .limit(100)
+        )
+    )
+    ranked_ids = [item_id for item_id, _count in ranked]
+    candidate_ids = list(dict.fromkeys([*ranked_ids, *CURATED_MODEL_IDS]))
+    approved = await approved_primary_rows(session, candidate_ids, derivative_kind="gallery")
+    statement, _brand, _series, _scale = _item_statement()
+    rows = list(
+        await session.execute(
+            statement.where(
+                CatalogueItem.id.in_(candidate_ids),
+                CatalogueItem.editorial_state == "published",
+                CatalogueItem.merged_into_id.is_(None),
+                CatalogueManufacturer.editorial_state == "published",
+            )
+        )
+    )
+    by_id = {row[0].id: row for row in rows}
+    remaining = [item_id for item_id in candidate_ids if item_id in approved and item_id in by_id]
+    selected_ids: list[UUID] = []
+    images: dict[UUID, CataloguePrimaryImageResponse] = {}
+    while remaining and len(selected_ids) < 12:
+        needed = 12 - len(selected_ids)
+        batch, remaining = remaining[:needed], remaining[needed:]
+        grants = await primary_image_projections(
+            session,
+            storage,
+            cast(Settings, request.app.state.settings),
+            [(by_id[item_id][0], by_id[item_id][1]) for item_id in batch],
+            derivative_kind="gallery",
+            locale=locale,
+            skip_unavailable=True,
+        )
+        images.update(grants)
+        selected_ids.extend(item_id for item_id in batch if item_id in grants)
+    owned, wishlist = (
+        await _viewer_states(session, auth.user.id, selected_ids)
+        if auth is not None
+        else (set(), {})
+    )
+    popular_count = sum(item_id in ranked_ids for item_id in selected_ids)
+    selection: Literal["favourites", "curated", "mixed"] = "curated"
+    if popular_count:
+        selection = "favourites" if popular_count == len(selected_ids) else "mixed"
+    return CatalogueDiscoveryResponse(
+        manufacturers=manufacturers,
+        manufacturer_groups=[group for group in groups.items if group.item_count > 0],
+        popular_models=[
+            _item_response(
+                *by_id[item_id],
+                primary_image=images[item_id],
+                owned=item_id in owned,
+                wishlist_state=wishlist[item_id][0] if item_id in wishlist else None,
+                wishlist_item_id=wishlist[item_id][1] if item_id in wishlist else None,
+                locale=locale,
+            )
+            for item_id in selected_ids
+        ],
+        selection=selection,
     )

@@ -2114,6 +2114,11 @@ class CatalogueVariant(TimestampMixin, Base):
             "char_length(btrim(source_fact_key)) > 0",
             name="ck_catalogue_variants_source_fact_key",
         ),
+        CheckConstraint(
+            "confirmation_state IN ('draft', 'confirmed', 'hold', 'excluded')",
+            name="ck_catalogue_variants_confirmation_state",
+        ),
+        CheckConstraint("display_order >= 0", name="ck_catalogue_variants_display_order"),
         Index("ix_catalogue_variants_item", "catalogue_item_id"),
         Index("ix_catalogue_variants_source_record", "source_record_id"),
         Index(
@@ -2145,6 +2150,120 @@ class CatalogueVariant(TimestampMixin, Base):
         nullable=False,
     )
     source_fact_key: Mapped[str] = mapped_column(String(500), nullable=False)
+    # Opt-in presentation: old historical evidence never becomes a selectable
+    # execution merely because this additive schema is installed.
+    confirmation_state: Mapped[str] = mapped_column(
+        String(16), default="draft", server_default="draft", nullable=False
+    )
+    display_order: Mapped[int] = mapped_column(
+        Integer, default=0, server_default="0", nullable=False
+    )
+    display_name_ru: Mapped[str | None] = mapped_column(String(240))
+    display_name_en: Mapped[str | None] = mapped_column(String(240))
+    livery_ru: Mapped[str | None] = mapped_column(String(500))
+    livery_en: Mapped[str | None] = mapped_column(String(500))
+    modification_ru: Mapped[str | None] = mapped_column(String(500))
+    modification_en: Mapped[str | None] = mapped_column(String(500))
+    equipment_ru: Mapped[str | None] = mapped_column(String(1000))
+    equipment_en: Mapped[str | None] = mapped_column(String(1000))
+
+
+class CatalogueColourVariant(TimestampMixin, Base):
+    """One evidenced colour arrangement of one exact Item-local execution."""
+
+    __tablename__ = "catalogue_colour_variants"
+    __table_args__ = (
+        UniqueConstraint("id", "catalogue_item_id", name="uq_catalogue_colour_variants_id_item"),
+        UniqueConstraint("execution_id", "colour_key", name="uq_catalogue_colour_variants_key"),
+        UniqueConstraint(
+            "source_record_id", "source_fact_key", name="uq_catalogue_colour_variants_source_fact"
+        ),
+        ForeignKeyConstraint(
+            ["execution_id", "catalogue_item_id"],
+            ["catalogue_variants.id", "catalogue_variants.catalogue_item_id"],
+            name="fk_catalogue_colour_variants_execution_item",
+            ondelete="RESTRICT",
+        ),
+        CheckConstraint(
+            "confirmation_state IN ('draft', 'confirmed', 'hold', 'excluded')",
+            name="ck_catalogue_colour_variants_confirmation_state",
+        ),
+        CheckConstraint("display_order >= 0", name="ck_catalogue_colour_variants_display_order"),
+        CheckConstraint(
+            "char_length(btrim(colour_key)) > 0", name="ck_catalogue_colour_variants_key"
+        ),
+        CheckConstraint(
+            "char_length(btrim(name_ru)) > 0", name="ck_catalogue_colour_variants_name"
+        ),
+        CheckConstraint(
+            "char_length(btrim(source_fact_key)) > 0",
+            name="ck_catalogue_colour_variants_source_fact",
+        ),
+        CheckConstraint(
+            "colour_hex IS NULL OR colour_hex ~ '^#[0-9A-Fa-f]{6}$'",
+            name="ck_catalogue_colour_variants_hex",
+        ),
+        Index("ix_catalogue_colour_variants_execution", "execution_id", "display_order", "id"),
+        Index("ix_catalogue_colour_variants_item", "catalogue_item_id"),
+    )
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    catalogue_item_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    execution_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    colour_key: Mapped[str] = mapped_column(String(120), nullable=False)
+    name_ru: Mapped[str] = mapped_column(String(240), nullable=False)
+    name_en: Mapped[str | None] = mapped_column(String(240))
+    colour_hex: Mapped[str | None] = mapped_column(String(7))
+    confirmation_state: Mapped[str] = mapped_column(
+        String(16), default="draft", server_default="draft", nullable=False
+    )
+    display_order: Mapped[int] = mapped_column(
+        Integer, default=0, server_default="0", nullable=False
+    )
+    source_record_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("catalogue_source_records.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    source_fact_key: Mapped[str] = mapped_column(String(500), nullable=False)
+
+
+class CatalogueColourMediaReview(TimestampMixin, Base):
+    """Append-only exact execution/colour media decision, separate from base covers."""
+
+    __tablename__ = "catalogue_colour_media_reviews"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["colour_variant_id", "catalogue_item_id"],
+            ["catalogue_colour_variants.id", "catalogue_colour_variants.catalogue_item_id"],
+            name="fk_catalogue_colour_media_reviews_colour_item",
+            ondelete="RESTRICT",
+        ),
+        ForeignKeyConstraint(
+            ["catalogue_media_id", "catalogue_item_id"],
+            ["catalogue_media.id", "catalogue_media.catalogue_item_id"],
+            name="fk_catalogue_colour_media_reviews_media_item",
+            ondelete="RESTRICT",
+        ),
+        CheckConstraint(
+            "decision IN ('approved', 'withdrawn')",
+            name="ck_catalogue_colour_media_reviews_decision",
+        ),
+        CheckConstraint(
+            "octet_length(review_fingerprint) = 32",
+            name="ck_catalogue_colour_media_reviews_fingerprint",
+        ),
+        Index("ix_catalogue_colour_media_reviews_latest", "colour_variant_id", "created_at", "id"),
+    )
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    catalogue_item_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    colour_variant_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    catalogue_media_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    reviewer_user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="RESTRICT"), nullable=False
+    )
+    decision: Mapped[str] = mapped_column(String(16), nullable=False)
+    review_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    snapshot_json: Mapped[dict[str, object]] = mapped_column(JSONB, nullable=False)
 
 
 class CatalogueArticleCode(TimestampMixin, Base):
@@ -3913,6 +4032,7 @@ class CatalogueMedia(TimestampMixin, Base):
 
     __tablename__ = "catalogue_media"
     __table_args__ = (
+        UniqueConstraint("id", "catalogue_item_id", name="uq_catalogue_media_id_item"),
         UniqueConstraint("quarantine_storage_key", name="uq_catalogue_media_quarantine_key"),
         UniqueConstraint("original_storage_key", name="uq_catalogue_media_original_key"),
         CheckConstraint(
@@ -4901,6 +5021,11 @@ class CatalogueLogo(TimestampMixin, Base):
             name="ck_catalogue_logos_status",
         ),
         CheckConstraint(
+            "locale_scope IN ('default', 'ru', 'en')",
+            name="ck_catalogue_logos_locale_scope",
+        ),
+        UniqueConstraint("id", "locale_scope", name="uq_catalogue_logos_id_locale_scope"),
+        CheckConstraint(
             "rights_basis IN ('own_work', 'generated', 'licensed', 'rights_holder_permission', "
             "'public_domain', 'statutory_exception')",
             name="ck_catalogue_logos_rights_basis",
@@ -4914,6 +5039,7 @@ class CatalogueLogo(TimestampMixin, Base):
             "uq_catalogue_logos_active_target",
             "target_kind",
             "target_key",
+            "locale_scope",
             unique=True,
             postgresql_where=text("status = 'active'"),
         ),
@@ -4923,6 +5049,9 @@ class CatalogueLogo(TimestampMixin, Base):
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
     target_kind: Mapped[str] = mapped_column(String(32), nullable=False)
     target_key: Mapped[str] = mapped_column(String(200), nullable=False)
+    locale_scope: Mapped[str] = mapped_column(
+        String(16), nullable=False, default="default", server_default="default"
+    )
     status: Mapped[str] = mapped_column(String(24), nullable=False)
     original_filename: Mapped[str] = mapped_column(String(255), nullable=False)
     declared_media_type: Mapped[str] = mapped_column(String(100), nullable=False)
@@ -4965,6 +5094,22 @@ class CatalogueLogoOperation(TimestampMixin, Base):
         CheckConstraint(
             "operation_kind IN ('activate', 'disable')",
             name="ck_catalogue_logo_operations_kind",
+        ),
+        CheckConstraint(
+            "locale_scope IN ('default', 'ru', 'en')",
+            name="ck_catalogue_logo_operations_locale_scope",
+        ),
+        ForeignKeyConstraint(
+            ["logo_id", "locale_scope"],
+            ["catalogue_logos.id", "catalogue_logos.locale_scope"],
+            name="fk_catalogue_logo_operations_locale_logo",
+            ondelete="RESTRICT",
+        ),
+        ForeignKeyConstraint(
+            ["expected_active_logo_id", "locale_scope"],
+            ["catalogue_logos.id", "catalogue_logos.locale_scope"],
+            name="fk_catalogue_logo_operations_expected_locale_logo",
+            ondelete="RESTRICT",
         ),
         CheckConstraint(
             "status IN ('awaiting_upload', 'processing', 'activated', 'succeeded', "
@@ -5017,6 +5162,9 @@ class CatalogueLogoOperation(TimestampMixin, Base):
     request_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
     target_kind: Mapped[str] = mapped_column(String(32), nullable=False)
     target_key: Mapped[str] = mapped_column(String(200), nullable=False)
+    locale_scope: Mapped[str] = mapped_column(
+        String(16), nullable=False, default="default", server_default="default"
+    )
     logo_id: Mapped[UUID] = mapped_column(
         PGUUID(as_uuid=True),
         ForeignKey(

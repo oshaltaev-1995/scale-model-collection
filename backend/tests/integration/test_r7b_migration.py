@@ -6,6 +6,7 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 from tests.integration.test_p2_3a_migration import _alembic, _migration_database
+from tests.schema_head import EXPECTED_ALEMBIC_HEAD_OUTPUT
 
 from scale_model_collection.database import Database
 
@@ -19,10 +20,10 @@ async def test_r7b_fresh_upgrade_has_one_head_and_no_schema_drift() -> None:
         assert upgrade.returncode == 0, upgrade.stderr
         heads = await _alembic(database_url, "heads")
         assert heads.returncode == 0, heads.stderr
-        assert heads.stdout.strip() == "20261117_0080 (head)"
+        assert heads.stdout.strip() == EXPECTED_ALEMBIC_HEAD_OUTPUT
         current = await _alembic(database_url, "current")
         assert current.returncode == 0, current.stderr
-        assert current.stdout.strip() == "20261117_0080 (head)"
+        assert current.stdout.strip() == EXPECTED_ALEMBIC_HEAD_OUTPUT
         drift = await _alembic(database_url, "check")
         assert drift.returncode == 0, drift.stderr
         assert "No new upgrade operations detected" in drift.stdout
@@ -174,6 +175,6 @@ async def test_r7b_upgrades_0071_preserves_data_enforces_constraints_and_round_t
         assert reupgraded.returncode == 0, reupgraded.stderr
         current = await _alembic(database_url, "current")
         assert current.returncode == 0, current.stderr
-        assert current.stdout.strip() == "20261117_0080 (head)"
+        assert current.stdout.strip() == EXPECTED_ALEMBIC_HEAD_OUTPUT
         drift = await _alembic(database_url, "check")
         assert drift.returncode == 0, drift.stderr

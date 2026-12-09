@@ -22,6 +22,7 @@ from tests.integration.test_r7f_review import (
     _authenticated_client,
     _processed_candidate,
 )
+from tests.schema_head import EXPECTED_ALEMBIC_HEAD_OUTPUT
 
 from scale_model_collection.auth import AuthenticatedContext
 from scale_model_collection.config import RuntimeEnvironment, Settings
@@ -796,7 +797,7 @@ async def test_r7g_data_bearing_0076_downgrade_fails_closed(r7_database) -> None
     assert "data-bearing downgrade requires a compatible forward fix" in downgrade.stderr
     current = await _alembic(isolated_database_url(), "current")
     assert current.returncode == 0
-    assert current.stdout.strip() == "20261117_0080 (head)"
+    assert current.stdout.strip() == EXPECTED_ALEMBIC_HEAD_OUTPUT
 
 
 async def test_r7g_rollback_compensates_only_exact_uncommitted_registration_objects(

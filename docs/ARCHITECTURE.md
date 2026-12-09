@@ -1469,7 +1469,7 @@ New shell versions require an explicit ready-version activation and reload.
 Publish, factory jobs and private `CollectionItem` media. Logo targets are exactly manufacturer,
 series and the fixed `PUBLIC_MANUFACTURER_GROUPS` keys. Owner target search and per-target history
 are cursor-bounded (20/50 and 10/25 default/maximum respectively), page before enrichment and query
-only the exact requested target's active logo.
+only the exact requested target/language slot's active logo.
 
 Additive migration `20261028_0065` introduces `CatalogueLogoOperation`, a durable exact Owner
 command/result for activation and disable. Owner plus idempotency key is unique; the request
@@ -1484,7 +1484,47 @@ report successful activation even if a signed preview grant is temporarily unava
 is owned by the historical logo row. Reconciliation is repeatable and may delete only the exact
 unreferenced original/display keys owned by that failed operation; it performs no bucket scan and
 cannot touch active/historical logo objects, vehicle media or private personal media. Public
-projection and localized text fallback semantics are unchanged.
+projection keeps localized text fallback. Additive migration `20261209_0081` adds independent
+`default`/`ru`/`en` logo and operation slots with same-slot composite foreign keys and an active
+unique index per target/scope. Catalogue projections explicitly pass the viewer locale; exact
+language wins over historical `default`, with no opposite-language fallback. Old default command
+fingerprints and history cursors remain replayable. Target serialization remains conservative
+across languages while compare-and-activate checks the exact slot. Non-default history blocks
+schema downgrade rather than being collapsed or deleted.
+
+## 18.60 Execution and colour read foundation (local preparation, 9 December 2026)
+
+Migration `20261209_0082` adds opt-in presentation fields to existing `CatalogueVariant`, explicit
+`CatalogueColourVariant` children and separate `CatalogueColourMediaReview` history. Composite
+foreign keys bind child/execution/media to one unchanged base Item. It imports no research data,
+merges no Catalogue identities and changes no Collection/Wishlist link. The existing generic merge
+preview includes the new evidence in its fingerprint and blocks execution/colour-bearing pairs with
+`execution_reconciliation_required`; it never implicitly moves those exact approvals. Downgrade rejects populated
+new evidence or presentation fields; an empty additive installation can round-trip safely.
+
+`GET /api/v1/catalogue/items/{catalogue_item_id}/executions` is a public read-only paged contract
+(`page`, `page_size` 1–100, default 50; `image_size` thumbnail/gallery/detail). It follows
+`X-OMA-Locale` and authenticated language preference. Pages enumerate ordered confirmed execution
+candidates and then filter evidence eligibility, so an invalidated candidate can leave a short page
+with `has_more=true`. Children are actual explicit confirmed combinations, with an optional exact
+approved image; storage failures leave the confirmed metadata readable with `image=null`.
+
+Evidence is not inferred from archive filenames, delivery flags or image availability. Execution
+facts must occur uniquely by `source_fact_key` in the SourceRecord candidate's `variants` array and
+match its designation/type and every populated localized presentation field. Colour facts must
+occur uniquely in `colour_variants` and match `colour_key`, `name_ru`, optional `name_en`/`colour_hex`,
+plus `variant_source_fact_key` and `variant_source_record_id` of the exact parent. Both records must
+still target the same base Item, be reviewed approved/applied and have a candidate hash that equals
+both the reviewed hash and the current JSON bytes' canonical hash. This is a future ingestion
+contract: the existing legacy adapter is not extended to import these archives in this change.
+
+The internal Owner-only `record_colour_media_review` service compares the complete expected
+snapshot fingerprint while locking relevant facts/evidence/media, records an approval/withdrawal
+and audit event, and never invokes base-cover publication. Public projection checks the latest
+review, its retained snapshot hash, current facts, all approved canonical-media rights and the full
+derivative manifest. Changed evidence, colour, equipment, master bytes, rights, derivatives or base
+facts remove the image until a new exact review. It does not expose an Owner write HTTP endpoint,
+frontend selector, personal execution selection, batch import or deployment.
 
 ## 19. Current and Open Decisions
 

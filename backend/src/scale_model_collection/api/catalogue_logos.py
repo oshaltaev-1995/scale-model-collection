@@ -45,6 +45,7 @@ from scale_model_collection.storage import ObjectStorage, StorageError, StorageN
 
 router = APIRouter(prefix="/api/v1/catalogue/logos", tags=["catalogue-logos"])
 LogoTargetKind = Literal["manufacturer", "series", "manufacturer_group"]
+LogoLocaleScope = Literal["default", "ru", "en"]
 LogoRightsBasis = Literal[
     "own_work",
     "generated",
@@ -90,6 +91,7 @@ class StrictRequest(BaseModel):
 class LogoUploadIntentRequest(StrictRequest):
     target_kind: LogoTargetKind
     target_key: str = Field(min_length=1, max_length=200)
+    locale_scope: LogoLocaleScope = "default"
     filename: str = Field(min_length=1, max_length=255)
     media_type: Literal["image/jpeg", "image/png", "image/webp"]
     rights_basis: LogoRightsBasis
@@ -158,6 +160,7 @@ class LogoResponse(BaseModel):
     id: UUID
     target_kind: LogoTargetKind
     target_key: str
+    locale_scope: LogoLocaleScope = "default"
     status: str
     rights_basis: LogoRightsBasis
     source_url: str | None
@@ -193,6 +196,7 @@ class LogoTechnicalSummary(BaseModel):
 
 class LogoHistoryResponse(BaseModel):
     id: UUID
+    locale_scope: LogoLocaleScope = "default"
     status: str
     original_filename: str
     rights_basis: LogoRightsBasis
@@ -207,6 +211,7 @@ class LogoHistoryResponse(BaseModel):
 
 class ActiveLogoResponse(BaseModel):
     id: UUID
+    locale_scope: LogoLocaleScope = "default"
     status: str
     original_filename: str
     rights_basis: LogoRightsBasis
@@ -223,6 +228,7 @@ class LogoOperationResponse(BaseModel):
     operation_kind: Literal["activate", "disable"]
     target_kind: LogoTargetKind
     target_key: str
+    locale_scope: LogoLocaleScope = "default"
     logo_id: UUID
     expected_active_logo_id: UUID | None
     status: LogoOperationStatus
@@ -239,6 +245,7 @@ class LogoOperationResponse(BaseModel):
 
 class LogoTargetDetailResponse(BaseModel):
     target: LogoTargetResponse
+    locale_scope: LogoLocaleScope = "default"
     active: ActiveLogoResponse | None
     history: list[LogoHistoryResponse]
     history_next_cursor: str | None
@@ -249,6 +256,7 @@ class LogoEvidenceResponse(BaseModel):
     id: UUID
     target_kind: LogoTargetKind
     target_key: str
+    locale_scope: LogoLocaleScope = "default"
     status: str
     original_filename: str
     rights_basis: LogoRightsBasis
@@ -350,6 +358,11 @@ async def _validate_target(session: DBSession, kind: str, key: str, locale: str)
 
 
 def _request_fingerprint(kind: str, payload: dict[str, object]) -> bytes:
+    # Existing default-scope commands retain their exact v1 fingerprint after migration.
+    # Localized commands include scope, so a replay cannot change the approved language.
+    payload = dict(payload)
+    if payload.get("locale_scope") == "default":
+        payload.pop("locale_scope")
     body = json.dumps(
         {"schema": "catalogue-logo-command-v1", "kind": kind, **payload},
         ensure_ascii=False,
@@ -397,11 +410,17 @@ async def _lock_target(session: DBSession, kind: str, key: str) -> None:
 
 
 async def _active_logo(
-    session: DBSession, kind: str, key: str, *, for_update: bool = False
+    session: DBSession,
+    kind: str,
+    key: str,
+    *,
+    locale_scope: str = "default",
+    for_update: bool = False,
 ) -> CatalogueLogo | None:
     statement = select(CatalogueLogo).where(
         CatalogueLogo.target_kind == kind,
         CatalogueLogo.target_key == key,
+        CatalogueLogo.locale_scope == locale_scope,
         CatalogueLogo.status == "active",
     )
     if for_update:
@@ -437,6 +456,7 @@ def _evidence(row: CatalogueLogo) -> LogoEvidenceResponse:
         id=row.id,
         target_kind=cast(LogoTargetKind, row.target_kind),
         target_key=row.target_key,
+        locale_scope=cast(LogoLocaleScope, row.locale_scope),
         status=row.status,
         original_filename=row.original_filename,
         rights_basis=cast(LogoRightsBasis, row.rights_basis),
@@ -456,6 +476,7 @@ def _operation(row: CatalogueLogoOperation) -> LogoOperationResponse:
         operation_kind=cast(Literal["activate", "disable"], row.operation_kind),
         target_kind=cast(LogoTargetKind, row.target_kind),
         target_key=row.target_key,
+        locale_scope=cast(LogoLocaleScope, row.locale_scope),
         logo_id=row.logo_id,
         expected_active_logo_id=row.expected_active_logo_id,
         status=cast(LogoOperationStatus, row.status),
@@ -485,6 +506,7 @@ async def _public_response(
         id=row.id,
         target_kind=cast(LogoTargetKind, row.target_kind),
         target_key=row.target_key,
+        locale_scope=cast(LogoLocaleScope, row.locale_scope),
         status=row.status,
         rights_basis=cast(LogoRightsBasis, row.rights_basis),
         source_url=row.source_url,
@@ -503,7 +525,19 @@ async def active_logo_projection(
     storage: ObjectStorage,
     settings: Settings,
     targets: list[tuple[str, str]],
+    *,
+    locale: str | None = None,
 ) -> dict[tuple[str, str], LogoResponse]:
+    """Select the viewer's logo, falling back only to a legacy/default asset.
+
+    An omitted locale preserves the old default-scope contract. Explicit RU/EN
+    assets never substitute for the opposite language. Missing/disabled logos
+    retain the existing text-fallback semantics.
+    """
+
+    scopes = {"default"}
+    if locale in {"ru", "en"}:
+        scopes.add(locale)
     exact_targets = list(dict.fromkeys(targets))
     if not exact_targets:
         return {}
@@ -511,18 +545,26 @@ async def active_logo_projection(
         await session.scalars(
             select(CatalogueLogo).where(
                 CatalogueLogo.status == "active",
+                CatalogueLogo.locale_scope.in_(scopes),
                 tuple_(CatalogueLogo.target_kind, CatalogueLogo.target_key).in_(exact_targets),
             )
         )
     )
+    preferred: dict[tuple[str, str], CatalogueLogo] = {}
+    for row in rows:
+        target = (row.target_kind, row.target_key)
+        if target not in preferred or row.locale_scope == locale:
+            preferred[target] = row
+    selected = list(preferred.values())
     try:
         projected = await asyncio.gather(
-            *(_public_response(row, storage, settings) for row in rows)
+            *(_public_response(row, storage, settings) for row in selected)
         )
     except StorageError:
         return {}
     return {
-        (row.target_kind, row.target_key): value for row, value in zip(rows, projected, strict=True)
+        (row.target_kind, row.target_key): value
+        for row, value in zip(selected, projected, strict=True)
     }
 
 
@@ -730,6 +772,7 @@ async def _active_admin_response(
             preview_state = "temporarily_unavailable"
     return ActiveLogoResponse(
         id=row.id,
+        locale_scope=cast(LogoLocaleScope, row.locale_scope),
         status=row.status,
         original_filename=row.original_filename,
         rights_basis=cast(LogoRightsBasis, row.rights_basis),
@@ -752,15 +795,24 @@ async def get_logo_target(
     storage: Storage,
     history_limit: Annotated[int, Query(ge=1, le=25)] = 10,
     history_cursor: str | None = None,
+    locale_scope: LogoLocaleScope = "default",
 ) -> LogoTargetDetailResponse:
     locale = requested_locale(request, auth.user.preferred_locale)
     target = await _validate_target(session, target_kind, target_key, locale)
-    active = await _active_logo(session, target_kind, target_key)
+    active = await _active_logo(session, target_kind, target_key, locale_scope=locale_scope)
     statement = select(CatalogueLogo).where(
         CatalogueLogo.target_kind == target_kind,
         CatalogueLogo.target_key == target_key,
+        CatalogueLogo.locale_scope == locale_scope,
     )
-    expected: dict[str, object] = {"v": 1, "kind": target_kind, "key": target_key}
+    expected: dict[str, object] = {
+        "v": 1,
+        "kind": target_kind,
+        "key": target_key,
+        # Missing scope in historical cursors continues to mean default, while
+        # a localized cursor cannot cross into a different scope.
+        "locale_scope": None if locale_scope == "default" else locale_scope,
+    }
     if history_cursor:
         decoded = _decode_cursor(history_cursor, expected=expected)
         try:
@@ -824,6 +876,7 @@ async def get_logo_target(
             CatalogueLogoOperation.owner_user_id == auth.user.id,
             CatalogueLogoOperation.target_kind == target_kind,
             CatalogueLogoOperation.target_key == target_key,
+            CatalogueLogoOperation.locale_scope == locale_scope,
         )
         .order_by(CatalogueLogoOperation.created_at.desc(), CatalogueLogoOperation.id.desc())
         .limit(1)
@@ -839,12 +892,14 @@ async def get_logo_target(
         )
     return LogoTargetDetailResponse(
         target=_target_response(target),
+        locale_scope=locale_scope,
         active=await _active_admin_response(
             active, storage, cast(Settings, request.app.state.settings)
         ),
         history=[
             LogoHistoryResponse(
                 id=row.id,
+                locale_scope=cast(LogoLocaleScope, row.locale_scope),
                 status=row.status,
                 original_filename=row.original_filename,
                 rights_basis=cast(LogoRightsBasis, row.rights_basis),
@@ -980,7 +1035,11 @@ async def create_logo_upload_intent(
             else:
                 await _validate_target(session, payload.target_kind, payload.target_key, locale)
                 active = await _active_logo(
-                    session, payload.target_kind, payload.target_key, for_update=True
+                    session,
+                    payload.target_kind,
+                    payload.target_key,
+                    locale_scope=payload.locale_scope,
+                    for_update=True,
                 )
                 if (active.id if active else None) != payload.expected_active_logo_id:
                     raise auth_error("CATALOGUE_LOGO_ACTIVE_STALE", status.HTTP_409_CONFLICT)
@@ -989,6 +1048,7 @@ async def create_logo_upload_intent(
                     id=logo_id,
                     target_kind=payload.target_kind,
                     target_key=payload.target_key,
+                    locale_scope=payload.locale_scope,
                     status="awaiting_upload",
                     original_filename=payload.filename,
                     declared_media_type=payload.media_type,
@@ -1010,6 +1070,7 @@ async def create_logo_upload_intent(
                     request_fingerprint=fingerprint,
                     target_kind=payload.target_kind,
                     target_key=payload.target_key,
+                    locale_scope=payload.locale_scope,
                     logo_id=logo_id,
                     expected_active_logo_id=payload.expected_active_logo_id,
                     expected_content_sha256=bytes.fromhex(payload.expected_content_sha256),
@@ -1028,6 +1089,7 @@ async def create_logo_upload_intent(
                     metadata={
                         "target_kind": payload.target_kind,
                         "target_key": payload.target_key,
+                        "locale_scope": payload.locale_scope,
                         "logo_id": str(logo_id),
                     },
                 )
@@ -1328,7 +1390,11 @@ async def finalize_logo_operation(
                 select(CatalogueLogo).where(CatalogueLogo.id == operation.logo_id).with_for_update()
             )
             current = await _active_logo(
-                session, operation.target_kind, operation.target_key, for_update=True
+                session,
+                operation.target_kind,
+                operation.target_key,
+                locale_scope=operation.locale_scope,
+                for_update=True,
             )
             if logo is None:
                 raise auth_error("CATALOGUE_LOGO_NOT_FOUND", status.HTTP_404_NOT_FOUND)
@@ -1377,6 +1443,7 @@ async def finalize_logo_operation(
                     metadata={
                         "target_kind": logo.target_kind,
                         "target_key": logo.target_key,
+                        "locale_scope": logo.locale_scope,
                         "logo_id": str(logo.id),
                     },
                 )
@@ -1473,7 +1540,11 @@ async def disable_logo(
                 if logo is None:
                     raise auth_error("CATALOGUE_LOGO_NOT_FOUND", status.HTTP_404_NOT_FOUND)
                 current = await _active_logo(
-                    session, logo.target_kind, logo.target_key, for_update=True
+                    session,
+                    logo.target_kind,
+                    logo.target_key,
+                    locale_scope=logo.locale_scope,
+                    for_update=True,
                 )
                 now = utcnow()
                 operation = CatalogueLogoOperation(
@@ -1484,6 +1555,7 @@ async def disable_logo(
                     request_fingerprint=fingerprint,
                     target_kind=logo.target_kind,
                     target_key=logo.target_key,
+                    locale_scope=logo.locale_scope,
                     logo_id=logo.id,
                     expected_active_logo_id=logo.id,
                     expected_content_sha256=None,
@@ -1504,7 +1576,7 @@ async def disable_logo(
                         resource_type="catalogue_logo_operation",
                         resource_id=operation.id,
                         request_id=getattr(request.state, "request_id", None),
-                        metadata={"logo_id": str(logo.id)},
+                        metadata={"logo_id": str(logo.id), "locale_scope": logo.locale_scope},
                     )
                 elif current is None and logo.status == "disabled":
                     operation.result_code = "CATALOGUE_LOGO_ALREADY_DISABLED"

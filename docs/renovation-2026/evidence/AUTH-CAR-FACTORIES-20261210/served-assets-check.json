@@ -1,0 +1,86 @@
+[
+  {
+    "locale": "ru",
+    "path": "brand/oma-verstas-auth-car-grey-red-v1.png",
+    "sha256": "b6b6acfa9720070d219180235f0daffe545dad731e7c34301d0aeb1efdac78cf",
+    "pass": true
+  },
+  {
+    "locale": "ru",
+    "path": "brand/oma-verstas-social-preview.png",
+    "sha256": "d2397b521f2585e15cbdb6aa9d34cb4cc29cfbdf9825c9b950e7005b5572a1f7",
+    "pass": true
+  },
+  {
+    "locale": "ru",
+    "path": "icons/icon-192.png",
+    "sha256": "70ac4fb642875955a82cefed3582b544c5033f2e71713f5a8ee2413b34ed1261",
+    "pass": true
+  },
+  {
+    "locale": "ru",
+    "path": "icons/icon-512.png",
+    "sha256": "ba42e2dee5b9c97dc2a89ec85fb34d506907a7894418f532d3287e16f25223fc",
+    "pass": true
+  },
+  {
+    "locale": "ru",
+    "path": "favicon-32x32.png",
+    "sha256": "5624587cc26c67bbd4c64ba7f08a6edb27a94f7a426d142a9779f11fdce7a7af",
+    "pass": true
+  },
+  {
+    "locale": "ru",
+    "path": "favicon-16x16.png",
+    "sha256": "07db68a709bb2a5b9a433bb283579b8a2aaa72eaf90a005f536fe1a563c38413",
+    "pass": true
+  },
+  {
+    "locale": "ru",
+    "path": "favicon.ico",
+    "sha256": "30f65ab07c1b386f962423a137c6ab6b5db0dec4597be5e8540f66ae276052ef",
+    "pass": true
+  },
+  {
+    "locale": "en",
+    "path": "brand/oma-verstas-auth-car-grey-red-v1.png",
+    "sha256": "b6b6acfa9720070d219180235f0daffe545dad731e7c34301d0aeb1efdac78cf",
+    "pass": true
+  },
+  {
+    "locale": "en",
+    "path": "brand/oma-verstas-social-preview.png",
+    "sha256": "d2397b521f2585e15cbdb6aa9d34cb4cc29cfbdf9825c9b950e7005b5572a1f7",
+    "pass": true
+  },
+  {
+    "locale": "en",
+    "path": "icons/icon-192.png",
+    "sha256": "70ac4fb642875955a82cefed3582b544c5033f2e71713f5a8ee2413b34ed1261",
+    "pass": true
+  },
+  {
+    "locale": "en",
+    "path": "icons/icon-512.png",
+    "sha256": "ba42e2dee5b9c97dc2a89ec85fb34d506907a7894418f532d3287e16f25223fc",
+    "pass": true
+  },
+  {
+    "locale": "en",
+    "path": "favicon-32x32.png",
+    "sha256": "5624587cc26c67bbd4c64ba7f08a6edb27a94f7a426d142a9779f11fdce7a7af",
+    "pass": true
+  },
+  {
+    "locale": "en",
+    "path": "favicon-16x16.png",
+    "sha256": "07db68a709bb2a5b9a433bb283579b8a2aaa72eaf90a005f536fe1a563c38413",
+    "pass": true
+  },
+  {
+    "locale": "en",
+    "path": "favicon.ico",
+    "sha256": "30f65ab07c1b386f962423a137c6ab6b5db0dec4597be5e8540f66ae276052ef",
+    "pass": true
+  }
+]

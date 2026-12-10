@@ -71,10 +71,7 @@ for (const locale of ['en', 'ru']) {
 }
 
 const root = await readFile(resolve(output, 'index.html'), 'utf8');
-assert(
-  root.includes('https://omaverstas.com/brand/oma-verstas-social-preview.png'),
-  'root metadata image is missing',
-);
+assert(root.includes(socialImageUrl), 'root metadata image is missing');
 assert(root.includes('property="og:image:secure_url"'), 'root secure image metadata is missing');
 assert(
   root.includes('<script src="/locale-root.js" defer></script>'),

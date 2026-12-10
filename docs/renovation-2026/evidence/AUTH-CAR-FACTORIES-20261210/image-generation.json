@@ -1,0 +1,24 @@
+{
+  "file": "frontend/public/brand/oma-verstas-auth-car-grey-red-v1.png",
+  "bytes": 964358,
+  "dimensions": [
+    1671,
+    941
+  ],
+  "mode": "built-in image_gen edit",
+  "alpha": [
+    0,
+    255
+  ],
+  "corners": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "sha256": "b6b6acfa9720070d219180235f0daffe545dad731e7c34301d0aeb1efdac78cf",
+  "source_file": "6.png",
+  "source_sha256": "6bcb81b586f4fdf429a6c88c1afc1c54aa33bd7515cd00bc2e86468048c2a754",
+  "original_preserved": true,
+  "header_footer_unchanged": true
+}

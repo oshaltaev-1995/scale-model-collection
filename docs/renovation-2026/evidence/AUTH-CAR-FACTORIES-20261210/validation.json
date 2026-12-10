@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "favicon_ico_sizes": [
+    16,
+    32,
+    48,
+    64
+  ],
+  "maskable_foreground_max_radius_px": 193.78,
+  "maskable_safe_radius_px": 204.8,
+  "auth_hero": "transparent image and no shell border",
+  "viewports": [
+    {
+      "width": 1440,
+      "scroll_width": 1440
+    },
+    {
+      "width": 768,
+      "scroll_width": 768
+    },
+    {
+      "width": 390,
+      "scroll_width": 390
+    }
+  ],
+  "locales": [
+    "ru",
+    "en"
+  ],
+  "production_deployed": false,
+  "social_text": "Каталог · Коллекции",
+  "social_alignment": "centred under the wordmark"
+}

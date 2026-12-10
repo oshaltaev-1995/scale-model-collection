@@ -7,33 +7,29 @@
 
 .auth-shell {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  width: min(100%, 1080px);
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(16px, 2.4vw, 32px);
+  width: min(100%, 1120px);
   margin: clamp(24px, 5vw, 64px) auto;
-  background: var(--ov-ivory-100);
-  border: 1px solid #d3d6da;
-  border-radius: 12px;
-  overflow: hidden;
 }
 
 .auth-hero {
   display: grid;
   align-content: center;
   justify-items: center;
-  padding: clamp(24px, 4vw, 48px);
-  background: var(--ov-forest-950);
+  padding: 0;
 }
 
 .auth-hero img {
   display: block;
   width: 100%;
-  max-width: 440px;
+  max-width: 570px;
   height: auto;
 }
 
 .auth-card {
   min-width: 0;
-  padding: clamp(24px, 4vw, 48px);
+  padding: clamp(16px, 2.4vw, 32px);
 }
 
 .auth-switch {
@@ -233,13 +229,14 @@ summary:focus-visible {
 @media (width <= 760px) {
   .auth-shell {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0;
     margin-block: 24px;
   }
   .auth-hero {
-    padding: 16px;
+    padding: 0 24px;
   }
   .auth-hero img {
-    width: 220px;
+    width: 320px;
     max-width: 100%;
   }
   .auth-card {

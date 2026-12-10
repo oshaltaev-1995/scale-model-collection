@@ -1,0 +1,72 @@
+[
+  {
+    "path": "frontend/public/brand/oma-verstas-app-icon-grey-red-v1.png",
+    "bytes": 1195862,
+    "sha256": "926d36bae79902f4f4bb724f82ce9295698e95f58d29417d4ecaf83719aabf65",
+    "dimensions": [1254, 1254],
+    "mode": "RGB"
+  },
+  {
+    "path": "frontend/public/brand/oma-verstas-social-preview.png",
+    "bytes": 1611035,
+    "sha256": "d2397b521f2585e15cbdb6aa9d34cb4cc29cfbdf9825c9b950e7005b5572a1f7",
+    "dimensions": [1672, 941],
+    "mode": "RGB"
+  },
+  {
+    "path": "frontend/public/brand/oma-verstas-auth-car-grey-red-v1.png",
+    "bytes": 964358,
+    "sha256": "b6b6acfa9720070d219180235f0daffe545dad731e7c34301d0aeb1efdac78cf",
+    "dimensions": [1671, 941],
+    "mode": "RGBA"
+  },
+  {
+    "path": "frontend/public/icons/icon-192.png",
+    "bytes": 27955,
+    "sha256": "70ac4fb642875955a82cefed3582b544c5033f2e71713f5a8ee2413b34ed1261",
+    "dimensions": [192, 192],
+    "mode": "RGB"
+  },
+  {
+    "path": "frontend/public/icons/icon-512.png",
+    "bytes": 190037,
+    "sha256": "ba42e2dee5b9c97dc2a89ec85fb34d506907a7894418f532d3287e16f25223fc",
+    "dimensions": [512, 512],
+    "mode": "RGB"
+  },
+  {
+    "path": "frontend/public/icons/icon-maskable-512.png",
+    "bytes": 133101,
+    "sha256": "ddef4c8167648496c609e502a833f48e85c34f27736124db80e344ffc44f9414",
+    "dimensions": [512, 512],
+    "mode": "RGB"
+  },
+  {
+    "path": "frontend/public/favicon-32x32.png",
+    "bytes": 1711,
+    "sha256": "5624587cc26c67bbd4c64ba7f08a6edb27a94f7a426d142a9779f11fdce7a7af",
+    "dimensions": [32, 32],
+    "mode": "RGB"
+  },
+  {
+    "path": "frontend/public/favicon-16x16.png",
+    "bytes": 663,
+    "sha256": "07db68a709bb2a5b9a433bb283579b8a2aaa72eaf90a005f536fe1a563c38413",
+    "dimensions": [16, 16],
+    "mode": "RGB"
+  },
+  {
+    "path": "frontend/public/favicon.ico",
+    "bytes": 10462,
+    "sha256": "30f65ab07c1b386f962423a137c6ab6b5db0dec4597be5e8540f66ae276052ef",
+    "dimensions": [64, 64],
+    "mode": "RGB"
+  },
+  {
+    "path": "frontend/public/apple-touch-icon.png",
+    "bytes": 24799,
+    "sha256": "6daac62c3b91231454e0013e9a6225af0486009cfb2016ce0bd22966f54973bf",
+    "dimensions": [180, 180],
+    "mode": "RGB"
+  }
+]

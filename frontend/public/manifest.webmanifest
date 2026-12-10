@@ -8,10 +8,20 @@
   "display": "standalone",
   "orientation": "any",
   "background_color": "#f7f4ed",
-  "theme_color": "#063c31",
+  "theme_color": "#536171",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "icons/icon-maskable-512.png",
       "sizes": "512x512",
@@ -24,7 +34,12 @@
       "name": "Local collection",
       "short_name": "Local",
       "url": "./collections/local",
-      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

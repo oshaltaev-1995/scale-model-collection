@@ -77,12 +77,12 @@ describe('AuthPage mode-specific submission', () => {
   afterEach(() => TestBed.resetTestingModule());
 
   it.each(['login', 'register'] as const)(
-    'presents the %s form with existing monochrome artwork and no demo or marketing block',
+    'presents the %s form with the standalone car artwork and no demo or marketing block',
     async (mode) => {
       const fixture = await render(mode);
       const root = fixture.nativeElement as HTMLElement;
       expect(root.querySelector('.auth-hero img')?.getAttribute('src')).toBe(
-        'brand/oma-verstas-primary-monochrome-light.svg',
+        'brand/oma-verstas-auth-car-grey-red-v1.png',
       );
       expect(root.querySelector('.auth-hero')?.getAttribute('aria-hidden')).toBe('true');
       expect(root.querySelector('.auth-public')).toBeNull();
@@ -134,7 +134,7 @@ describe('AuthPage mode-specific submission', () => {
     const fixture = await render('register');
     expect(fixture.nativeElement.querySelector('.auth-shell')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('.auth-hero img')?.getAttribute('src')).toBe(
-      'brand/oma-verstas-primary-monochrome-light.svg',
+      'brand/oma-verstas-auth-car-grey-red-v1.png',
     );
     expect(fixture.nativeElement.querySelector('.auth-card')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('.registration-note')?.textContent).toContain(

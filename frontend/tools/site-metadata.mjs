@@ -2,11 +2,10 @@ export const publicSiteMetadata = {
   en: {
     site: {
       title: 'OMA VERSTAS — Scale Model Collections',
-      description:
-        'A scale model car catalogue, personal collections and a community for collectors.',
+      description: 'A scale model car catalogue and personal collections for collectors.',
       path: '/en/',
       locale: 'en_US',
-      imageAlt: 'OMA VERSTAS — a scale model car catalogue and collector community',
+      imageAlt: 'OMA VERSTAS — a scale model car catalogue and personal collections',
     },
     apps: {
       title: 'OMA VERSTAS apps — macOS, iPhone and Web',
@@ -20,11 +19,10 @@ export const publicSiteMetadata = {
   ru: {
     site: {
       title: 'OMA VERSTAS — Коллекции масштабных моделей',
-      description:
-        'Каталог масштабных моделей автомобилей, личные коллекции и сообщество коллекционеров.',
+      description: 'Каталог масштабных моделей автомобилей и личные коллекции.',
       path: '/ru/',
       locale: 'ru_RU',
-      imageAlt: 'OMA VERSTAS — каталог масштабных моделей и сообщество коллекционеров',
+      imageAlt: 'OMA VERSTAS — каталог масштабных моделей и личные коллекции',
     },
     apps: {
       title: 'Приложения OMA VERSTAS — macOS, iPhone и Web',
@@ -37,4 +35,5 @@ export const publicSiteMetadata = {
   },
 };
 
-export const socialImageUrl = 'https://omaverstas.com/brand/oma-verstas-social-preview.png';
+export const socialImageUrl =
+  'https://omaverstas.com/brand/oma-verstas-social-preview.png?v=20261210';

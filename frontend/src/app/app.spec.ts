@@ -79,6 +79,8 @@ describe('App', () => {
           ),
           { path: 'collections', component: CollectionsTestPage },
           { path: 'catalogue', component: FocusedSearchTestPage },
+          { path: 'catalogue/items/:catalogueItemId', component: HomeTestPage },
+          { path: 'catalogue/manage/items/:catalogueItemId', component: HomeTestPage },
           { path: 'catalogue/media', component: HomeTestPage },
           { path: 'catalogue/media-review', component: HomeTestPage },
         ]),
@@ -169,6 +171,36 @@ describe('App', () => {
     expect(fixture.nativeElement.querySelector('app-public-shell')).toBeNull();
     expect(fixture.nativeElement.querySelector('.native-site-header')).not.toBeNull();
   });
+
+  it.each([false, true])(
+    'keeps model details in the public design and management outside it (signed in: %s)',
+    async (signedIn) => {
+      if (signedIn) {
+        user.set({
+          id: 'owner-a',
+          email: 'collector@example.test',
+          preferred_locale: 'en',
+          preferred_currency: 'EUR',
+          status: 'active',
+          default_collection_id: 'collection-a',
+          default_collection_name: 'My Collection',
+          is_catalogue_reviewer: false,
+        });
+      }
+      const fixture = TestBed.createComponent(App);
+      fixture.detectChanges();
+      await TestBed.inject(Router).navigateByUrl('/catalogue/items/model-a');
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const root = fixture.nativeElement as HTMLElement;
+      expect(root.querySelector('app-public-shell .mila-header')).not.toBeNull();
+      expect(root.querySelector('app-public-shell .mila-footer')).not.toBeNull();
+      expect(root.querySelector('.app-sidebar')).toBeNull();
+      await TestBed.inject(Router).navigateByUrl('/catalogue/manage/items/model-a');
+      fixture.detectChanges();
+      expect(root.querySelector('app-public-shell')).toBeNull();
+    },
+  );
 
   it('opens catalogue search in the header without routing and restores the trigger on Escape', async () => {
     const fixture = TestBed.createComponent(App);

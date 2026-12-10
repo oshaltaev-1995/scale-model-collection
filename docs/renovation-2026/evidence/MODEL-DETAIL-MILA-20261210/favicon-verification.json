@@ -1,0 +1,85 @@
+{
+  "scope": "browser-tab-favicons-only",
+  "radius_fraction": 0.2,
+  "read_only_Pillow_QA": true,
+  "checks": [
+    {
+      "asset": "favicon-16x16.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "transparent_outer_corners": true,
+      "edge_midpoints_opaque": true,
+      "fully_opaque_RGB_identical_to_original": true
+    },
+    {
+      "asset": "favicon-32x32.png",
+      "dimensions": [
+        32,
+        32
+      ],
+      "transparent_outer_corners": true,
+      "edge_midpoints_opaque": true,
+      "fully_opaque_RGB_identical_to_original": true
+    },
+    {
+      "asset": "favicon.ico:16",
+      "dimensions": [
+        16,
+        16
+      ],
+      "transparent_outer_corners": true,
+      "edge_midpoints_opaque": true,
+      "fully_opaque_RGB_identical_to_original": true
+    },
+    {
+      "asset": "favicon.ico:32",
+      "dimensions": [
+        32,
+        32
+      ],
+      "transparent_outer_corners": true,
+      "edge_midpoints_opaque": true,
+      "fully_opaque_RGB_identical_to_original": true
+    },
+    {
+      "asset": "favicon.ico:48",
+      "dimensions": [
+        48,
+        48
+      ],
+      "transparent_outer_corners": true,
+      "edge_midpoints_opaque": true,
+      "fully_opaque_RGB_identical_to_original": true
+    },
+    {
+      "asset": "favicon.ico:64",
+      "dimensions": [
+        64,
+        64
+      ],
+      "transparent_outer_corners": true,
+      "edge_midpoints_opaque": true,
+      "fully_opaque_RGB_identical_to_original": true
+    }
+  ],
+  "all_ICO_frames_exact_RGBA": true,
+  "assets": {
+    "favicon.ico": {
+      "bytes": 32038,
+      "sha256": "fc0782cf7af97a55934aa64f5119f3f4bde375812c958ab7cf958923c55f83d6"
+    },
+    "favicon-16x16.png": {
+      "bytes": 1038,
+      "sha256": "48ceae6533e79b08088f660b99e9bfac0359778ad7433c5291e1258f7bd603da"
+    },
+    "favicon-32x32.png": {
+      "bytes": 2212,
+      "sha256": "56592d776b72fa622ec99bf2140d86fc4dbd39a70733139e2c340d3cb79bd707"
+    }
+  },
+  "existing_worker_patterns_cover_tab_assets": true,
+  "PWA_manifest_uses_separate_icons": true,
+  "all_passed": true
+}

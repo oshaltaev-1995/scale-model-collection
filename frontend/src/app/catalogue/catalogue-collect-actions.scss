@@ -57,6 +57,47 @@
 .favourites-only .wishlist-action.active .wishlist-heart {
   color: #f5efe8;
 }
+.detail-presentation > .primary {
+  min-height: 48px;
+  border: 1px solid #f5efe8;
+  border-radius: 999px;
+  padding: 10px 24px;
+  background: transparent;
+  color: #f5efe8;
+  font: inherit;
+  font-weight: 600;
+}
+.detail-presentation > .primary:hover {
+  background: #f5efe8;
+  color: #192431;
+}
+.detail-presentation.favourites-only .wishlist-action {
+  width: 44px;
+  height: 44px;
+  background: #f3ead8;
+  color: #243447;
+}
+.detail-presentation.favourites-only .wishlist-heart {
+  color: #243447;
+  font-size: 36px;
+}
+.detail-presentation.favourites-only .wishlist-action:hover,
+.detail-presentation.favourites-only .wishlist-action:focus-visible {
+  background: #d3d6da;
+}
+.detail-presentation.favourites-only .wishlist-action.active .wishlist-heart {
+  color: #a8393c;
+}
+.collect-followup.detail-presentation .add-another {
+  color: #f5efe8;
+}
+.collect-followup.detail-presentation .inline-error {
+  border: 1px solid #d3d6da;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #f5efe8;
+  color: #852d30;
+}
 .favourites-only + .collect-followup:has(.inline-error) {
   position: absolute;
   right: 0;

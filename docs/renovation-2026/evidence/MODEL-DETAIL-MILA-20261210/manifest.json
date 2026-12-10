@@ -1,0 +1,70 @@
+{
+  "files": [
+    {
+      "path": "browser-checks.json",
+      "bytes": 3981,
+      "sha256": "6d0c15bb61b7a821f7e0ef56106f443e519cf62bb5c3b053e62a6f5a9ae5c358"
+    },
+    {
+      "path": "design-mapping.json",
+      "bytes": 2039,
+      "sha256": "981fff8eb849ebff67767f77f501bb2b71a287faf4fe1f8a32b219377975aebe"
+    },
+    {
+      "path": "en-tablet.jpg",
+      "bytes": 123093,
+      "sha256": "59f38b76b4404ef60cf6e9119b6b6211c89f08994f8ce80fa27b43cc747c1ceb",
+      "dimensions": [
+        768,
+        2192
+      ]
+    },
+    {
+      "path": "favicon-verification.json",
+      "bytes": 2093,
+      "sha256": "1ff7fcac98ea150c5fbb97bb70aaf404db239ef85b6d17359623d1351033675f"
+    },
+    {
+      "path": "public-ui-snapshot.json",
+      "bytes": 1078,
+      "sha256": "3c3f108bd137971475638e9dd65d53c3880614b63799676169b1d656f110fe10"
+    },
+    {
+      "path": "ru-desktop.jpg",
+      "bytes": 188951,
+      "sha256": "4680df627de65e16ac09077bd2b33deff4631c605bd8421d59ab5a46a3e523e5",
+      "dimensions": [
+        1440,
+        2458
+      ]
+    },
+    {
+      "path": "ru-mobile.jpg",
+      "bytes": 80593,
+      "sha256": "ba48df07ad9cfca4d9b51bbc24a7b40e0be0d8f1c3f90672511c54bb26eef6d3",
+      "dimensions": [
+        390,
+        2069
+      ]
+    },
+    {
+      "path": "ru-model-and-table.jpg",
+      "bytes": 86410,
+      "sha256": "243da5d7ba3b03ae29932835d3a72d36984bdb559358514005f8929db4184b5d",
+      "dimensions": [
+        1440,
+        1000
+      ]
+    },
+    {
+      "path": "served-favicon-assets.json",
+      "bytes": 468,
+      "sha256": "aa683bfcd807b80ade809a9e1c3c3d722a2ba58ac98ef7a6208408d46db6a42c"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 836,
+      "sha256": "2a1ec4822a7c8f34fdaafffe77d8087ffcda66a1652e2f24d60e434623330401"
+    }
+  ]
+}

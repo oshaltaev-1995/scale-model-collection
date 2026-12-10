@@ -1,0 +1,45 @@
+{
+  "frontend_suite": {
+    "files_passed": 122,
+    "tests_passed": 1036
+  },
+  "eslint": "PASS",
+  "i18n": {
+    "en": 4203,
+    "ru": 4203,
+    "result": "PASS"
+  },
+  "build": {
+    "locales": [
+      "en",
+      "ru"
+    ],
+    "mode": "sequential low-memory",
+    "result": "PASS"
+  },
+  "browser": {
+    "checks_passed": 13,
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "locales": [
+      "ru",
+      "en"
+    ],
+    "result": "PASS",
+    "temporary_device_and_cache_overrides_reset": true,
+    "ordinary_reload_both_locales": "PASS"
+  },
+  "favicon": {
+    "alpha_mask_checks": 6,
+    "served_assets_match": 3,
+    "result": "PASS"
+  },
+  "full_playwright_integration_suite_run": false,
+  "private_db_or_storage_mutated": false,
+  "production_deployment": false,
+  "all_required_checks_passed": true
+}

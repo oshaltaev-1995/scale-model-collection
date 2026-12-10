@@ -3307,6 +3307,15 @@
           <context context-type="linenumber">136,138</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="catalogueModelInformation" datatype="html">
+        <source>Model information</source>
+      </trans-unit>
+      <trans-unit id="catalogueSpecification" datatype="html">
+        <source>Specification</source>
+      </trans-unit>
+      <trans-unit id="catalogueSpecificationDetails" datatype="html">
+        <source>Details</source>
+      </trans-unit>
       <trans-unit id="catalogueFactManufacturer" datatype="html">
         <source>Scale-model maker / publisher</source>
         <context-group purpose="location">

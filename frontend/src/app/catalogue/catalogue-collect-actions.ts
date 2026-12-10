@@ -49,6 +49,8 @@ export class CatalogueCollectActions {
   readonly item = input.required<CatalogueItemReference>();
   readonly compact = input(false);
   readonly favouritesOnly = input(false);
+  readonly collectionOnly = input(false);
+  readonly presentation = input<'default' | 'detail'>('default');
   readonly created = output<void>();
   protected readonly auth = inject(AuthService);
   protected readonly router = inject(Router);

@@ -713,7 +713,7 @@ test('Catalogue browse and detail remain bounded at required viewport widths', a
   }
 });
 
-test('published Catalogue media keeps display-sized resolution in contained 4:3 framing', async ({
+test('published Catalogue media preserves resolution in browse and detail frames', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -743,7 +743,7 @@ test('published Catalogue media keeps display-sized resolution in contained 4:3 
   expect(await detailImage.evaluate((image) => getComputedStyle(image).objectFit)).toBe('contain');
   expect(
     await detailImage.evaluate((image) => getComputedStyle(image.parentElement!).aspectRatio),
-  ).toBe('4 / 3');
+  ).toBe('620 / 343');
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.evaluate(() => localStorage.setItem('oma-verstas.theme', 'dark'));

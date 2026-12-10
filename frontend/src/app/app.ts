@@ -79,7 +79,9 @@ export class App implements OnInit, OnDestroy {
         ) ||
         path === '/catalogue' ||
         path === '/catalogue/search' ||
-        /^\/catalogue\/(?:manufacturers|manufacturer-groups|sections|series)\/[^/]+$/u.test(path))
+        /^\/catalogue\/(?:manufacturers|manufacturer-groups|sections|series|items)\/[^/]+$/u.test(
+          path,
+        ))
     );
   });
   protected readonly catalogueMediaSection = computed(() => {

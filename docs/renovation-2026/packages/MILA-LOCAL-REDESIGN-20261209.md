@@ -67,3 +67,23 @@ The mobile drawer exposes the same manufacturer/series hierarchy. Search remains
 header action and routes to the existing search page. Retain RU/EN, reduced-motion support,
 keyboard dismissal, focus return, error/retry states and bounded in-memory public text caches.
 No backend/schema change, production mutation/deployment, Figma edit or Saratov expansion.
+
+## Owner-approved model information follow-up, 10 December
+
+Implement Mila's `MODEL INFORMATION - 1440` frame (`104:1496`) as the public model detail
+page. Retain the existing one-line Catalogue/manufacturer/series breadcrumbs, real collection
+and Favourites actions, public provenance, image attribution, and permission-gated controls.
+Do not expose the new Saratov execution/colour features. Refresh only the local RU/EN stand.
+Round the existing browser favicon's outer corners without changing its artwork or palette.
+
+The Figma connector still resolves to Oleg's account after the Owner added Mila's account;
+the file access check failed. The authorized Chrome Figma session supplies the visible design
+and property-panel measurements instead. No Figma content or sharing settings are changed.
+The sample description is placeholder text and has no corresponding public item field: omit
+it rather than inventing model descriptions. Keep the model title as the semantic page H1,
+and show its series or manufacturer as the larger contextual heading.
+
+The approved desktop geometry is a warm series heading, a navy model block with a
+620×343 contained image and 25px column gap, followed by a warm 1260px information panel
+with 50px inner padding. Reuse the established palette and self-hosted fonts. Tablet/mobile
+layouts adapt these same elements; the file's supplied smaller frames describe the homepage.

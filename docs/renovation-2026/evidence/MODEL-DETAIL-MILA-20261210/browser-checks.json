@@ -1,0 +1,146 @@
+[
+  {
+    "breadcrumbs": [
+      "/ru/catalogue",
+      "/ru/catalogue/manufacturers/b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "/ru/catalogue/series/91697757-c5b4-5114-a000-862b113d3a41"
+    ],
+    "case": "ru-series-desktop",
+    "heartCount": 1,
+    "image": {
+      "fit": "contain",
+      "frame": {
+        "bottom": 977.9921875,
+        "height": 343,
+        "left": 92,
+        "right": 712,
+        "top": 634.9921875,
+        "width": 620,
+        "x": 92,
+        "y": 634.9921875
+      },
+      "height": "1024",
+      "width": "1536"
+    },
+    "model": "СемАР-3234 «ГАЗель», маршрутное такси (2005–2007)",
+    "overflow": false,
+    "rows": 8,
+    "width": 1440,
+    "favicon_note": "Actual rounded tab assets verified separately; browser automation temporarily overlays its own badge."
+  },
+  {
+    "case": "ru-guest-favourite-dialog",
+    "focused": "Войти",
+    "returnUrl": "/ru/login?returnUrl=%2Fcatalogue%2Fitems%2Fb2696628-b166-499d-9997-191017668d49",
+    "visible": true
+  },
+  {
+    "case": "ru-guest-favourite-escape",
+    "dialogClosed": true,
+    "focusReturned": true
+  },
+  {
+    "case": "ru-guest-collection-dialog",
+    "returnUrl": "/ru/login?returnUrl=%2Fcatalogue%2Fitems%2Fb2696628-b166-499d-9997-191017668d49",
+    "title": "Войдите, чтобы добавить модель в коллекцию"
+  },
+  {
+    "case": "en-full-tablet",
+    "facts": "Model informationSpecificationDetails Scale-model maker / publisher MODIMIOPrototype marqueЗИЛSeriesLegendary Trucks of the USSRScale1:43ArticleLG001Issue1PrototypeATs-40(131)-137ColourКрасныйRelease dateSeptember 2, 2019",
+    "heartCount": 1,
+    "heroColumns": "339.5px 339.5px",
+    "model": "ATs-40(131)-137",
+    "overflow": false,
+    "rows": 9,
+    "width": 768
+  },
+  {
+    "breadcrumbs": [
+      "/ru/catalogue",
+      "/ru/catalogue/sections/saratov-lineage"
+    ],
+    "case": "ru-saratov-mobile",
+    "heartCount": 1,
+    "model": "УАЗ-469",
+    "overflow": false,
+    "rows": 4,
+    "selects": 0,
+    "width": 390
+  },
+  {
+    "case": "ru-mobile-illustration-note",
+    "overflow": false,
+    "text": "В каталоге используются сгенерированные изображения прототипов автомобилей. Они могут отличаться от конкретной масштабной модели",
+    "visible": true
+  },
+  {
+    "case": "en-unknown-scale-mobile",
+    "facts": "Model informationSpecificationDetails Scale-model maker / publisher GAZPrototype marqueГАЗPrototypeГАЗ-24 «Волга»ColourМедный; светлый салон",
+    "hasNullText": false,
+    "hasScaleRow": false,
+    "model": "GAZ-24 Volga, four headlamps — copper",
+    "overflow": false,
+    "width": 390
+  },
+  {
+    "case": "ru-saratov-320-final",
+    "headers": [
+      {
+        "fontSize": "14px",
+        "lineFragments": 1,
+        "text": "Параметр"
+      },
+      {
+        "fontSize": "14px",
+        "lineFragments": 1,
+        "text": "Сведения"
+      }
+    ],
+    "overflow": false,
+    "width": 320
+  },
+  {
+    "case": "ru-saratov-390-final",
+    "headers": [
+      {
+        "lineFragments": 1,
+        "text": "Параметр"
+      },
+      {
+        "lineFragments": 1,
+        "text": "Сведения"
+      }
+    ],
+    "overflow": false,
+    "width": 390
+  },
+  {
+    "case": "ru-ordinary-reload-final",
+    "header": "Параметр",
+    "newPublicShell": true,
+    "overflow": false
+  },
+  {
+    "case": "en-full-320-final",
+    "headers": [
+      {
+        "fontSize": "14px",
+        "lineFragments": 1,
+        "text": "Specification"
+      },
+      {
+        "fontSize": "14px",
+        "lineFragments": 1,
+        "text": "Details"
+      }
+    ],
+    "overflow": false,
+    "width": 320
+  },
+  {
+    "case": "en-ordinary-reload-final",
+    "header": "Specification",
+    "newPublicShell": true,
+    "overflow": false
+  }
+]

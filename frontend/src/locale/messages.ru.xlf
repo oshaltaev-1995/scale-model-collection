@@ -3663,6 +3663,18 @@
           <context context-type="linenumber">136,138</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="catalogueModelInformation" datatype="html">
+        <source>Model information</source>
+        <target state="final">Информация о модели</target>
+      </trans-unit>
+      <trans-unit id="catalogueSpecification" datatype="html">
+        <source>Specification</source>
+        <target state="final">Параметр</target>
+      </trans-unit>
+      <trans-unit id="catalogueSpecificationDetails" datatype="html">
+        <source>Details</source>
+        <target state="final">Сведения</target>
+      </trans-unit>
       <trans-unit id="catalogueFactManufacturer" datatype="html">
         <source>Scale-model maker / publisher</source>
         <target state="final">Изготовитель модели / издатель</target>

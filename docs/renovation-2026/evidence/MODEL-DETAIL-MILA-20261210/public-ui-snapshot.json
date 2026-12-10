@@ -1,0 +1,32 @@
+{
+  "branch": "oma-verstas-ui",
+  "base_sha": "867d8c76cd31d7ce59f5b93d96ee9a27273dbf04",
+  "allowlisted_files": 590,
+  "all_exported_hashes_match": true,
+  "high_risk_findings": [],
+  "review_findings": [
+    {
+      "path": "src/app/core/native-runtime.service.spec.ts",
+      "line": 7,
+      "kind": "absolute_personal_path"
+    },
+    {
+      "path": "src/app/core/native-runtime.service.spec.ts",
+      "line": 8,
+      "kind": "absolute_personal_path"
+    },
+    {
+      "path": "src/app/core/native-runtime.service.spec.ts",
+      "line": 42,
+      "kind": "absolute_personal_path"
+    }
+  ],
+  "review_disposition": "Three existing /Users/test fixtures only; no personal paths exported.",
+  "backend_or_private_history_copied": false,
+  "public_documentation": "README updated with design, review and integration roles; original commit authors retained.",
+  "author": "Mila Shaltaeva",
+  "co_author": "Oleg Shaltaev",
+  "design_and_assisted_integration_roles_documented": true,
+  "commit": "4fd2ab2dd173b6d99560b958da7061a2c6c86093",
+  "remote_commit_verified": true
+}

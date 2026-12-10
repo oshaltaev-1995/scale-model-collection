@@ -1,45 +1,59 @@
 <section class="catalogue-detail">
-  <nav class="detail-breadcrumbs" aria-label="Breadcrumbs" i18n-aria-label="@@breadcrumbsLabel">
-    <ol>
-      <li>
-        <a [routerLink]="workspace.path('/catalogue')" i18n="@@catalogueBrowseTitle">Catalogue</a>
-      </li>
-      @if (item(); as breadcrumbRecord) {
+  <header class="detail-section-header" [class.has-record]="item()">
+    <nav class="detail-breadcrumbs" aria-label="Breadcrumbs" i18n-aria-label="@@breadcrumbsLabel">
+      <ol>
         <li>
-          @if (breadcrumbRecord.catalogue_section; as section) {
-            <a [routerLink]="workspace.link('/catalogue/sections', section.key)">{{
-              section.display_name
-            }}</a>
-          } @else {
-            <a
-              [routerLink]="
-                workspace.link(
-                  '/catalogue/manufacturers',
-                  breadcrumbRecord.manufacturer.public_slug || breadcrumbRecord.manufacturer.id
-                )
-              "
-              >{{
-                breadcrumbRecord.manufacturer.display_name || breadcrumbRecord.manufacturer.name
-              }}</a
-            >
-          }
+          <a [routerLink]="workspace.path('/catalogue')" i18n="@@catalogueBrowseTitle">Catalogue</a>
         </li>
-        @if (breadcrumbRecord.series && !breadcrumbRecord.catalogue_section) {
+        @if (item(); as breadcrumbRecord) {
           <li>
-            <a
-              [routerLink]="
-                workspace.link(
-                  '/catalogue/series',
-                  breadcrumbRecord.series.public_slug || breadcrumbRecord.series.id
-                )
-              "
-              >{{ breadcrumbRecord.series.display_name || breadcrumbRecord.series.name }}</a
-            >
+            @if (breadcrumbRecord.catalogue_section; as section) {
+              <a [routerLink]="workspace.link('/catalogue/sections', section.key)">{{
+                section.display_name
+              }}</a>
+            } @else {
+              <a
+                [routerLink]="
+                  workspace.link(
+                    '/catalogue/manufacturers',
+                    breadcrumbRecord.manufacturer.public_slug || breadcrumbRecord.manufacturer.id
+                  )
+                "
+                >{{
+                  breadcrumbRecord.manufacturer.display_name || breadcrumbRecord.manufacturer.name
+                }}</a
+              >
+            }
           </li>
+          @if (breadcrumbRecord.series && !breadcrumbRecord.catalogue_section) {
+            <li>
+              <a
+                [routerLink]="
+                  workspace.link(
+                    '/catalogue/series',
+                    breadcrumbRecord.series.public_slug || breadcrumbRecord.series.id
+                  )
+                "
+                >{{ breadcrumbRecord.series.display_name || breadcrumbRecord.series.name }}</a
+              >
+            </li>
+          }
         }
-      }
-    </ol>
-  </nav>
+      </ol>
+    </nav>
+    @if (item(); as record) {
+      <div class="detail-section-title">
+        <h2>
+          {{
+            record.series?.display_name ||
+              record.series?.name ||
+              record.manufacturer.display_name ||
+              record.manufacturer.name
+          }}
+        </h2>
+      </div>
+    }
+  </header>
 
   @if (loading()) {
     <div class="detail-state" role="status">
@@ -65,410 +79,428 @@
       <button type="button" (click)="retry()" i18n="@@retryAction">Retry</button>
     </div>
   } @else if (item(); as record) {
-    <header class="detail-header">
-      <div class="detail-image">
-        <div class="detail-image-frame">
-          @if (record.primary_image; as image) {
-            <img
-              [src]="image.url"
-              [alt]="image.alt_text"
-              [attr.width]="image.width"
-              [attr.height]="image.height"
-              decoding="async"
-              fetchpriority="high"
-            />
-          } @else {
-            <app-catalogue-media-placeholder variant="detail" />
-          }
-        </div>
-        @if (!workspace.demo && auth.user()?.is_owner_admin) {
-          <a
-            class="button-link image-edit-action"
-            [routerLink]="['/catalogue/manage/items', record.id]"
-            [queryParams]="{ return: '/catalogue/items/' + record.id }"
-          >
-            @if (record.primary_image) {
-              <span i18n="@@catalogueChangeImage">Change image</span>
+    <div class="detail-main">
+      <div class="detail-header">
+        <div class="detail-image">
+          <div class="detail-image-frame">
+            @if (record.primary_image; as image) {
+              <img
+                [src]="image.url"
+                [alt]="image.alt_text"
+                [attr.width]="image.width"
+                [attr.height]="image.height"
+                decoding="async"
+                fetchpriority="high"
+              />
             } @else {
-              <span i18n="@@catalogueAddImage">Add image</span>
+              <app-catalogue-media-placeholder variant="detail" />
             }
-          </a>
-        }
-        @if (record.primary_image; as image) {
-          <div class="detail-image-caption">
-            @if (image.content_kind === 'prototype_illustration') {
-              <span class="image-kind-label" i18n="@@cataloguePrototypeIllustration"
-                >Prototype illustration</span
-              >
-            }
-            @if (image.attribution_required && image.public_attribution) {
-              <small class="catalogue-image-credit">{{ image.public_attribution }}</small>
-            }
+            <app-catalogue-collect-actions
+              class="detail-image-favourite"
+              [item]="record"
+              [favouritesOnly]="true"
+              presentation="detail"
+            />
           </div>
-        }
-      </div>
-      <div class="detail-heading">
-        <div class="detail-eyebrow-row">
-          <p class="ui-eyebrow" i18n="@@catalogueReferenceEntity">Catalogue reference record</p>
-          @if (record.primary_image?.content_kind === 'prototype_illustration') {
-            <app-info-disclosure
-              label="About Catalogue illustrations"
-              i18n-label="@@catalogueIllustrationDisclosureLabel"
-            >
-              <p i18n="@@catalogueIllustrationDisclosure">
-                The Catalogue uses generated illustrations of vehicle prototypes. They may differ
-                from a specific scale model.
-              </p>
-            </app-info-disclosure>
-          }
-        </div>
-        <h1>{{ record.name }}</h1>
-        @if (record.catalogue_section; as section) {
-          <a
-            class="record-maker"
-            [routerLink]="workspace.link('/catalogue/sections', section.key)"
-            >{{ record.manufacturer.display_name || record.manufacturer.name }}</a
-          >
-        } @else {
-          <a
-            class="record-maker"
-            [routerLink]="
-              workspace.link(
-                '/catalogue/manufacturers',
-                record.manufacturer.public_slug || record.manufacturer.id
-              )
-            "
-            >{{ record.manufacturer.display_name || record.manufacturer.name }}</a
-          >
-        }
-        <p class="reference-note" i18n="@@catalogueReferenceNote">
-          This shared record describes the scale model. It is not a sale listing or a collector’s
-          physical item.
-        </p>
-        <div class="detail-actions">
           @if (!workspace.demo && auth.user()?.is_owner_admin) {
             <a
-              class="button-link"
+              class="button-link image-edit-action"
               [routerLink]="['/catalogue/manage/items', record.id]"
-              [queryParams]="{ edit: '1', return: '/catalogue/items/' + record.id }"
-              i18n="@@catalogueContextEditModel"
-              >Edit model</a
+              [queryParams]="{ return: '/catalogue/items/' + record.id }"
             >
+              @if (record.primary_image) {
+                <span i18n="@@catalogueChangeImage">Change image</span>
+              } @else {
+                <span i18n="@@catalogueAddImage">Add image</span>
+              }
+            </a>
           }
-          <app-catalogue-collect-actions [item]="record" />
+          @if (record.primary_image; as image) {
+            <div class="detail-image-caption">
+              @if (image.content_kind === 'prototype_illustration') {
+                <span class="image-kind-label" i18n="@@cataloguePrototypeIllustration"
+                  >Prototype illustration</span
+                >
+                <app-info-disclosure
+                  label="About Catalogue illustrations"
+                  i18n-label="@@catalogueIllustrationDisclosureLabel"
+                >
+                  <p i18n="@@catalogueIllustrationDisclosure">
+                    The Catalogue uses generated illustrations of vehicle prototypes. They may
+                    differ from a specific scale model.
+                  </p>
+                </app-info-disclosure>
+              }
+              @if (image.attribution_required && image.public_attribution) {
+                <small class="catalogue-image-credit">{{ image.public_attribution }}</small>
+              }
+            </div>
+          }
+        </div>
+        <div class="detail-heading">
+          <p class="record-maker-heading">
+            @if (record.catalogue_section; as section) {
+              <a
+                class="record-maker"
+                [routerLink]="workspace.link('/catalogue/sections', section.key)"
+                >{{ record.manufacturer.display_name || record.manufacturer.name }}</a
+              >
+            } @else {
+              <a
+                class="record-maker"
+                [routerLink]="
+                  workspace.link(
+                    '/catalogue/manufacturers',
+                    record.manufacturer.public_slug || record.manufacturer.id
+                  )
+                "
+                >{{ record.manufacturer.display_name || record.manufacturer.name }}</a
+              >
+            }
+          </p>
+          <h1>{{ record.name }}</h1>
+          <div class="detail-actions">
+            <app-catalogue-collect-actions
+              [item]="record"
+              [collectionOnly]="true"
+              presentation="detail"
+            />
+            @if (!workspace.demo && auth.user()?.is_owner_admin) {
+              <a
+                class="button-link"
+                [routerLink]="['/catalogue/manage/items', record.id]"
+                [queryParams]="{ edit: '1', return: '/catalogue/items/' + record.id }"
+                i18n="@@catalogueContextEditModel"
+                >Edit model</a
+              >
+            }
+          </div>
         </div>
       </div>
-    </header>
 
-    <div class="detail-columns">
-      <section class="facts ui-surface" aria-labelledby="catalogue-facts-title">
-        <h2 id="catalogue-facts-title" i18n="@@catalogueFactsTitle">Reference facts</h2>
-        <dl>
-          <div data-catalogue-fact="manufacturer">
-            <dt i18n="@@catalogueFactManufacturer">Scale-model maker / publisher</dt>
-            <dd>
-              @if (record.catalogue_section; as section) {
-                <a [routerLink]="workspace.link('/catalogue/sections', section.key)">{{
-                  record.manufacturer.display_name || record.manufacturer.name
-                }}</a>
-              } @else {
-                <a
-                  [routerLink]="
-                    workspace.link(
-                      '/catalogue/manufacturers',
-                      record.manufacturer.public_slug || record.manufacturer.id
-                    )
-                  "
-                  >{{ record.manufacturer.display_name || record.manufacturer.name }}</a
-                >
-              }
-            </dd>
-          </div>
-          @if (record.brand) {
-            <div>
-              <dt i18n="@@catalogueFactBrand">Prototype marque</dt>
-              <dd>{{ record.brand.name }}</dd>
-            </div>
-          }
-          @if (record.series) {
-            <div data-catalogue-fact="series">
-              <dt i18n="@@catalogueFactSeries">Series</dt>
-              <dd>
-                @if (record.catalogue_section) {
-                  {{ record.series.display_name || record.series.name }}
-                } @else {
-                  <a
-                    [routerLink]="
-                      workspace.link(
-                        '/catalogue/series',
-                        record.series.public_slug || record.series.id
-                      )
-                    "
-                    >{{ record.series.display_name || record.series.name }}</a
-                  >
-                }
-              </dd>
-            </div>
-          }
-          @if (record.scale) {
-            <div>
-              <dt i18n="@@catalogueFactScale">Scale</dt>
-              <dd>{{ record.scale.display_name }}</dd>
-            </div>
-          }
-          @if (record.article_number) {
-            <div>
-              <dt i18n="@@catalogueFactArticle">Article</dt>
-              <dd>{{ record.article_number }}</dd>
-            </div>
-          }
-          @if (record.issue_number) {
-            <div>
-              <dt i18n="@@catalogueFactIssue">Issue</dt>
-              <dd>{{ record.issue_number }}</dd>
-            </div>
-          }
-          @if (record.prototype_model) {
-            <div>
-              <dt i18n="@@catalogueFactPrototype">Prototype</dt>
-              <dd>{{ record.prototype_model }}</dd>
-            </div>
-          }
-          @if (record.colour_name) {
-            <div>
-              <dt i18n="@@catalogueFactColour">Colour</dt>
-              <dd>{{ record.colour_name }}</dd>
-            </div>
-          }
-          @if (record.prototype_production_years) {
-            <div class="fact-row">
-              <dt i18n="@@cataloguePrototypeProductionYears">Prototype production years</dt>
-              <dd>{{ record.prototype_production_years }}</dd>
-            </div>
-          }
-          @if (record.release_date) {
-            <div>
-              <dt i18n="@@catalogueFactReleaseDate">Release date</dt>
-              <dd>{{ record.release_date | date: 'longDate' }}</dd>
-            </div>
-          }
-          @if (record.aliases.length) {
-            <div>
-              <dt i18n="@@catalogueFactAliases">Aliases</dt>
-              <dd>{{ record.aliases.join(', ') }}</dd>
-            </div>
-          }
-        </dl>
-      </section>
-    </div>
-
-    @if (!workspace.demo && capabilities.messagingExchangeEnabled()) {
-      <section class="exchange-section ui-surface" aria-labelledby="catalogue-exchange-title">
-        <div class="section-heading">
-          <div>
-            <p class="ui-eyebrow" i18n="@@exchangeFundEyebrow">Exchange fund</p>
-            <h2 id="catalogue-exchange-title" i18n="@@exchangeAvailableTitle">
-              Available for exchange
-            </h2>
-          </div>
-          @if (auth.user() && !offersLoading() && !offersError()) {
-            <p class="exchange-count" aria-live="polite">
-              <strong>{{ offersTotal() }}</strong>
-              <span i18n="@@exchangeAvailableCount">available for exchange</span>
-            </p>
-          }
-        </div>
-
-        @if (!auth.user()) {
-          <div class="exchange-state">
-            <p i18n="@@exchangeCatalogueGuestPrompt">
-              Sign in to view exchange offers from collectors.
-            </p>
-            <a
-              class="button-link"
-              routerLink="/login"
-              [queryParams]="{ returnUrl: '/catalogue/items/' + record.id }"
-              i18n="@@exchangeCatalogueGuestAction"
-              >Sign in</a
-            >
-          </div>
-        } @else if (offersLoading()) {
-          <p class="exchange-state" role="status" i18n="@@exchangeLoading">
-            Loading exchange availability…
-          </p>
-        } @else if (offersError()) {
-          <div class="exchange-state exchange-error" role="alert">
-            <p>{{ offersError() }}</p>
-            <button type="button" (click)="retryOffers()" i18n="@@retryAction">Retry</button>
-          </div>
-        } @else if (!offers().length) {
-          <p class="exchange-state" i18n="@@exchangeCatalogueEmpty">
-            No collectors have marked this model for exchange yet.
-          </p>
-        } @else {
-          <ul class="exchange-list">
-            @for (offer of offers(); track offer.offer_id) {
-              <li>
-                <div class="offer-copy">
-                  <p class="collector-name">
-                    <a [routerLink]="['/u', offer.collector.handle]">
-                      {{ offer.collector.display_name }}
-                    </a>
-                    <span>&#64;{{ offer.collector.handle }}</span>
-                  </p>
-                  <h3>{{ offer.item.name }}</h3>
-                  <p class="offer-meta">
-                    @if (offer.item.condition) {
-                      <span>{{ conditionLabel(offer.item.condition) }}</span>
-                    }
-                    @if (offerIdentity(offer)) {
-                      <span>{{ offerIdentity(offer) }}</span>
-                    }
-                    <time [attr.datetime]="offer.offered_at">{{ offer.offered_at | date }}</time>
-                  </p>
-                </div>
-                <div class="offer-actions">
-                  <a
-                    class="offer-item-link"
-                    [routerLink]="['/u', offer.collector.handle, 'items', offer.item.public_id]"
-                    [attr.aria-label]="offerItemLinkLabel(offer)"
-                    i18n="@@exchangeViewPhysicalItem"
-                    >View physical item</a
-                  >
-                  @if (mayProposeExchange(offer)) {
-                    <button
-                      type="button"
-                      (click)="openExchangeCompose(offer)"
-                      i18n="@@exchangeProposeAction"
+      <div class="detail-columns">
+        <section class="facts ui-surface" aria-labelledby="catalogue-facts-title">
+          <h2 id="catalogue-facts-title" i18n="@@catalogueModelInformation">Model information</h2>
+          <table aria-labelledby="catalogue-facts-title">
+            <thead>
+              <tr>
+                <th scope="col" i18n="@@catalogueSpecification">Specification</th>
+                <th scope="col" i18n="@@catalogueSpecificationDetails">Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-catalogue-fact="manufacturer">
+                <th scope="row" i18n="@@catalogueFactManufacturer">
+                  Scale-model maker / publisher
+                </th>
+                <td>
+                  @if (record.catalogue_section; as section) {
+                    <a [routerLink]="workspace.link('/catalogue/sections', section.key)">{{
+                      record.manufacturer.display_name || record.manufacturer.name
+                    }}</a>
+                  } @else {
+                    <a
+                      [routerLink]="
+                        workspace.link(
+                          '/catalogue/manufacturers',
+                          record.manufacturer.public_slug || record.manufacturer.id
+                        )
+                      "
+                      >{{ record.manufacturer.display_name || record.manufacturer.name }}</a
                     >
-                      Propose exchange
-                    </button>
-                  } @else if (offer.proposal_state === 'messaging_unavailable') {
-                    <p class="exchange-action-note" i18n="@@exchangeMessagingUnavailable">
-                      Exchange messaging is unavailable between these collectors.
-                    </p>
                   }
-                </div>
-              </li>
-            }
-          </ul>
-          @if (offersCursor()) {
-            <button
-              type="button"
-              class="load-more"
-              [disabled]="offersLoadingMore()"
-              [attr.aria-busy]="offersLoadingMore()"
-              (click)="loadMoreOffers()"
-            >
-              @if (offersLoadingMore()) {
-                <span i18n="@@exchangeLoadingMore">Loading…</span>
-              } @else {
-                <span i18n="@@loadMore">Load more</span>
+                </td>
+              </tr>
+              @if (record.brand) {
+                <tr>
+                  <th scope="row" i18n="@@catalogueFactBrand">Prototype marque</th>
+                  <td>{{ record.brand.name }}</td>
+                </tr>
               }
-            </button>
-          }
-          @if (offersPageError()) {
-            <div class="exchange-page-error" role="alert">
-              <p>{{ offersPageError() }}</p>
-              <button type="button" (click)="loadMoreOffers()" i18n="@@retryAction">Retry</button>
+              @if (record.series) {
+                <tr data-catalogue-fact="series">
+                  <th scope="row" i18n="@@catalogueFactSeries">Series</th>
+                  <td>
+                    @if (record.catalogue_section) {
+                      {{ record.series.display_name || record.series.name }}
+                    } @else {
+                      <a
+                        [routerLink]="
+                          workspace.link(
+                            '/catalogue/series',
+                            record.series.public_slug || record.series.id
+                          )
+                        "
+                        >{{ record.series.display_name || record.series.name }}</a
+                      >
+                    }
+                  </td>
+                </tr>
+              }
+              @if (record.scale) {
+                <tr>
+                  <th scope="row" i18n="@@catalogueFactScale">Scale</th>
+                  <td>{{ record.scale.display_name }}</td>
+                </tr>
+              }
+              @if (record.article_number) {
+                <tr>
+                  <th scope="row" i18n="@@catalogueFactArticle">Article</th>
+                  <td>{{ record.article_number }}</td>
+                </tr>
+              }
+              @if (record.issue_number) {
+                <tr>
+                  <th scope="row" i18n="@@catalogueFactIssue">Issue</th>
+                  <td>{{ record.issue_number }}</td>
+                </tr>
+              }
+              @if (record.prototype_model) {
+                <tr>
+                  <th scope="row" i18n="@@catalogueFactPrototype">Prototype</th>
+                  <td>{{ record.prototype_model }}</td>
+                </tr>
+              }
+              @if (record.colour_name) {
+                <tr>
+                  <th scope="row" i18n="@@catalogueFactColour">Colour</th>
+                  <td>{{ record.colour_name }}</td>
+                </tr>
+              }
+              @if (record.prototype_production_years) {
+                <tr>
+                  <th scope="row" i18n="@@cataloguePrototypeProductionYears">
+                    Prototype production years
+                  </th>
+                  <td>{{ record.prototype_production_years }}</td>
+                </tr>
+              }
+              @if (record.release_date) {
+                <tr>
+                  <th scope="row" i18n="@@catalogueFactReleaseDate">Release date</th>
+                  <td>{{ record.release_date | date: 'longDate' }}</td>
+                </tr>
+              }
+              @if (record.aliases.length) {
+                <tr>
+                  <th scope="row" i18n="@@catalogueFactAliases">Aliases</th>
+                  <td>{{ record.aliases.join(', ') }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      @if (!workspace.demo && capabilities.messagingExchangeEnabled()) {
+        <section class="exchange-section ui-surface" aria-labelledby="catalogue-exchange-title">
+          <div class="section-heading">
+            <div>
+              <p class="ui-eyebrow" i18n="@@exchangeFundEyebrow">Exchange fund</p>
+              <h2 id="catalogue-exchange-title" i18n="@@exchangeAvailableTitle">
+                Available for exchange
+              </h2>
             </div>
-          }
-        }
-      </section>
-    }
-
-    @if (!workspace.demo) {
-      <section class="provenance ui-surface" aria-labelledby="catalogue-provenance-title">
-        <div class="section-heading">
-          <div>
-            <p class="ui-eyebrow" i18n="@@catalogueEvidenceEyebrow">Evidence</p>
-            <h2 id="catalogue-provenance-title" i18n="@@catalogueProvenanceTitle">
-              Sources and provenance
-            </h2>
+            @if (auth.user() && !offersLoading() && !offersError()) {
+              <p class="exchange-count" aria-live="polite">
+                <strong>{{ offersTotal() }}</strong>
+                <span i18n="@@exchangeAvailableCount">available for exchange</span>
+              </p>
+            }
           </div>
-          @if (provenance(); as evidence) {
-            <span class="source-count"
-              >{{ evidence.summary.assertion_count }}
-              {{ assertionNoun(evidence.summary.assertion_count) }}</span
-            >
-          }
-        </div>
 
-        @if (provenanceLoading()) {
-          <p role="status" i18n="@@catalogueProvenanceLoading">Loading source evidence…</p>
-        } @else if (provenanceError()) {
-          <div class="provenance-error" role="alert">
-            <p>{{ provenanceError() }}</p>
-            <button type="button" (click)="retryProvenance()" i18n="@@retryAction">Retry</button>
-          </div>
-        } @else if (provenance(); as evidence) {
-          @if (!evidence.facts.length) {
-            <p i18n="@@catalogueNoProvenance">
-              No source assertions are attached to this record yet.
+          @if (!auth.user()) {
+            <div class="exchange-state">
+              <p i18n="@@exchangeCatalogueGuestPrompt">
+                Sign in to view exchange offers from collectors.
+              </p>
+              <a
+                class="button-link"
+                routerLink="/login"
+                [queryParams]="{ returnUrl: '/catalogue/items/' + record.id }"
+                i18n="@@exchangeCatalogueGuestAction"
+                >Sign in</a
+              >
+            </div>
+          } @else if (offersLoading()) {
+            <p class="exchange-state" role="status" i18n="@@exchangeLoading">
+              Loading exchange availability…
+            </p>
+          } @else if (offersError()) {
+            <div class="exchange-state exchange-error" role="alert">
+              <p>{{ offersError() }}</p>
+              <button type="button" (click)="retryOffers()" i18n="@@retryAction">Retry</button>
+            </div>
+          } @else if (!offers().length) {
+            <p class="exchange-state" i18n="@@exchangeCatalogueEmpty">
+              No collectors have marked this model for exchange yet.
             </p>
           } @else {
-            <div class="fact-list">
-              @for (fact of evidence.facts; track fact.fact_key) {
-                <details class="fact-row">
-                  <summary>
-                    <span
-                      ><strong>{{ factLabel(fact.fact_key) }}</strong
-                      ><small>{{ factValue(fact) }}</small></span
-                    >
-                    <span
-                      class="fact-status"
-                      [class.warning]="
-                        fact.status === 'conflicting' || fact.status === 'unsupported'
-                      "
-                      >{{ factStatus(fact.status) }}</span
-                    >
-                  </summary>
-                  @if (fact.evidence.length) {
-                    <ul>
-                      @for (source of fact.evidence; track source.id) {
-                        <li>
-                          <div>
-                            @if (source.source_url) {
-                              <a
-                                [href]="source.source_url"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                >{{ source.source_title ?? originLabel(source.origin) }}</a
-                              >
-                            } @else {
-                              <strong>{{
-                                source.source_title ?? originLabel(source.origin)
-                              }}</strong>
-                            }
-                            @if (source.source_reference) {
-                              <span> · {{ source.source_reference }}</span>
-                            }
-                          </div>
-                          @if (!source.supports_current_value) {
-                            <small i18n="@@catalogueEvidenceDifferentValue"
-                              >Different value in this source</small
-                            >
-                          }
-                        </li>
-                      }
-                    </ul>
-                  } @else {
-                    <p i18n="@@catalogueFactNoSources">
-                      No source details are available for this fact.
+            <ul class="exchange-list">
+              @for (offer of offers(); track offer.offer_id) {
+                <li>
+                  <div class="offer-copy">
+                    <p class="collector-name">
+                      <a [routerLink]="['/u', offer.collector.handle]">
+                        {{ offer.collector.display_name }}
+                      </a>
+                      <span>&#64;{{ offer.collector.handle }}</span>
                     </p>
-                  }
-                </details>
+                    <h3>{{ offer.item.name }}</h3>
+                    <p class="offer-meta">
+                      @if (offer.item.condition) {
+                        <span>{{ conditionLabel(offer.item.condition) }}</span>
+                      }
+                      @if (offerIdentity(offer)) {
+                        <span>{{ offerIdentity(offer) }}</span>
+                      }
+                      <time [attr.datetime]="offer.offered_at">{{ offer.offered_at | date }}</time>
+                    </p>
+                  </div>
+                  <div class="offer-actions">
+                    <a
+                      class="offer-item-link"
+                      [routerLink]="['/u', offer.collector.handle, 'items', offer.item.public_id]"
+                      [attr.aria-label]="offerItemLinkLabel(offer)"
+                      i18n="@@exchangeViewPhysicalItem"
+                      >View physical item</a
+                    >
+                    @if (mayProposeExchange(offer)) {
+                      <button
+                        type="button"
+                        (click)="openExchangeCompose(offer)"
+                        i18n="@@exchangeProposeAction"
+                      >
+                        Propose exchange
+                      </button>
+                    } @else if (offer.proposal_state === 'messaging_unavailable') {
+                      <p class="exchange-action-note" i18n="@@exchangeMessagingUnavailable">
+                        Exchange messaging is unavailable between these collectors.
+                      </p>
+                    }
+                  </div>
+                </li>
               }
+            </ul>
+            @if (offersCursor()) {
+              <button
+                type="button"
+                class="load-more"
+                [disabled]="offersLoadingMore()"
+                [attr.aria-busy]="offersLoadingMore()"
+                (click)="loadMoreOffers()"
+              >
+                @if (offersLoadingMore()) {
+                  <span i18n="@@exchangeLoadingMore">Loading…</span>
+                } @else {
+                  <span i18n="@@loadMore">Load more</span>
+                }
+              </button>
+            }
+            @if (offersPageError()) {
+              <div class="exchange-page-error" role="alert">
+                <p>{{ offersPageError() }}</p>
+                <button type="button" (click)="loadMoreOffers()" i18n="@@retryAction">Retry</button>
+              </div>
+            }
+          }
+        </section>
+      }
+
+      @if (!workspace.demo) {
+        <details class="provenance ui-surface" aria-labelledby="catalogue-provenance-title">
+          <summary>
+            <h2 id="catalogue-provenance-title">
+              <span i18n="@@catalogueProvenanceTitle">Sources and provenance</span>
+              @if (provenance(); as evidence) {
+                <span class="source-count"
+                  >{{ evidence.summary.assertion_count }}
+                  {{ assertionNoun(evidence.summary.assertion_count) }}</span
+                >
+              }
+            </h2>
+          </summary>
+          <p class="reference-note" i18n="@@catalogueReferenceNote">
+            This shared record describes the scale model. It is not a sale listing or a collector’s
+            physical item.
+          </p>
+
+          @if (provenanceLoading()) {
+            <p role="status" i18n="@@catalogueProvenanceLoading">Loading source evidence…</p>
+          } @else if (provenanceError()) {
+            <div class="provenance-error" role="alert">
+              <p>{{ provenanceError() }}</p>
+              <button type="button" (click)="retryProvenance()" i18n="@@retryAction">Retry</button>
             </div>
+          } @else if (provenance(); as evidence) {
+            @if (!evidence.facts.length) {
+              <p i18n="@@catalogueNoProvenance">
+                No source assertions are attached to this record yet.
+              </p>
+            } @else {
+              <div class="fact-list">
+                @for (fact of evidence.facts; track fact.fact_key) {
+                  <details class="fact-row">
+                    <summary>
+                      <span
+                        ><strong>{{ factLabel(fact.fact_key) }}</strong
+                        ><small>{{ factValue(fact) }}</small></span
+                      >
+                      <span
+                        class="fact-status"
+                        [class.warning]="
+                          fact.status === 'conflicting' || fact.status === 'unsupported'
+                        "
+                        >{{ factStatus(fact.status) }}</span
+                      >
+                    </summary>
+                    @if (fact.evidence.length) {
+                      <ul>
+                        @for (source of fact.evidence; track source.id) {
+                          <li>
+                            <div>
+                              @if (source.source_url) {
+                                <a
+                                  [href]="source.source_url"
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  >{{ source.source_title ?? originLabel(source.origin) }}</a
+                                >
+                              } @else {
+                                <strong>{{
+                                  source.source_title ?? originLabel(source.origin)
+                                }}</strong>
+                              }
+                              @if (source.source_reference) {
+                                <span> · {{ source.source_reference }}</span>
+                              }
+                            </div>
+                            @if (!source.supports_current_value) {
+                              <small i18n="@@catalogueEvidenceDifferentValue"
+                                >Different value in this source</small
+                              >
+                            }
+                          </li>
+                        }
+                      </ul>
+                    } @else {
+                      <p i18n="@@catalogueFactNoSources">
+                        No source details are available for this fact.
+                      </p>
+                    }
+                  </details>
+                }
+              </div>
+            }
+            @if (evidence.summary.truncated) {
+              <p class="evidence-note" i18n="@@catalogueEvidenceTruncated">
+                Only the first available source assertions are shown.
+              </p>
+            }
           }
-          @if (evidence.summary.truncated) {
-            <p class="evidence-note" i18n="@@catalogueEvidenceTruncated">
-              Only the first available source assertions are shown.
-            </p>
-          }
-        }
-      </section>
-    }
+        </details>
+      }
+    </div>
   }
 </section>
 

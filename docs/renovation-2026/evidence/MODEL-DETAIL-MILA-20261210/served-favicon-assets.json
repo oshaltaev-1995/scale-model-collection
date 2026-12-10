@@ -1,0 +1,17 @@
+[
+  {
+    "asset": "favicon.ico",
+    "sha256": "fc0782cf7af97a55934aa64f5119f3f4bde375812c958ab7cf958923c55f83d6",
+    "served_source_match": true
+  },
+  {
+    "asset": "favicon-16x16.png",
+    "sha256": "48ceae6533e79b08088f660b99e9bfac0359778ad7433c5291e1258f7bd603da",
+    "served_source_match": true
+  },
+  {
+    "asset": "favicon-32x32.png",
+    "sha256": "56592d776b72fa622ec99bf2140d86fc4dbd39a70733139e2c340d3cb79bd707",
+    "served_source_match": true
+  }
+]

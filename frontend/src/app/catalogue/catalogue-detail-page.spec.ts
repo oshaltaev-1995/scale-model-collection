@@ -111,7 +111,10 @@ describe('CatalogueDetailPage', () => {
           provide: ActivatedRoute,
           useValue: {
             paramMap: params,
-            snapshot: { paramMap: convertToParamMap({ catalogueItemId: item.id }) },
+            snapshot: {
+              paramMap: convertToParamMap({ catalogueItemId: item.id }),
+              queryParamMap: convertToParamMap({}),
+            },
           },
         },
         {
@@ -128,6 +131,8 @@ describe('CatalogueDetailPage', () => {
           useValue: {
             addCatalogueWishlist: vi.fn(() => of({ state: 'active', id: 'wish-a' })),
             dismissWishlist: vi.fn(() => of({ state: 'dismissed', id: 'wish-a' })),
+            listCollections: vi.fn(() => of([])),
+            createItem: vi.fn(),
           },
         },
         {
@@ -175,6 +180,70 @@ describe('CatalogueDetailPage', () => {
     expect(root.textContent).not.toContain('Suggest a correction');
     expect(root.textContent).toContain('No collectors have marked this model for exchange yet.');
     expect(listCatalogueOffers).toHaveBeenCalledWith('catalogue-a', undefined);
+  });
+
+  it('renders the available model facts as an accessible two-column table', async () => {
+    await configure({ ...record, prototype_production_years: '1967–1976' });
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    const table = root.querySelector<HTMLTableElement>('.facts table')!;
+    expect(table).not.toBeNull();
+    expect(table.getAttribute('aria-labelledby')).toBe('catalogue-facts-title');
+    expect(root.querySelector('#catalogue-facts-title')?.textContent?.trim()).toBe(
+      'Model information',
+    );
+    expect(
+      [...table.querySelectorAll('thead th[scope="col"]')].map((cell) => cell.textContent?.trim()),
+    ).toEqual(['Specification', 'Details']);
+    const rows = [...table.querySelectorAll('tbody tr')];
+    expect(rows.length).toBeGreaterThan(1);
+    for (const row of rows) {
+      expect(row.querySelector('th[scope="row"]')?.textContent?.trim()).toBeTruthy();
+      expect(row.querySelector('td')?.textContent?.trim()).toBeTruthy();
+    }
+    expect(table.textContent).toContain('Тантал');
+    expect(table.textContent).toContain('Москвич');
+    expect(table.textContent).toContain('1:43');
+    expect(table.textContent).toContain('A1');
+    expect(table.textContent).toContain('1967–1976');
+    expect(table.textContent).toContain('Moskvich 426');
+    expect(root.querySelector('h1')?.textContent).toBe(record.name);
+    expect(root.querySelector('.detail-section-header h2')?.textContent).toContain(
+      record.manufacturer.name,
+    );
+  });
+
+  it('omits unavailable optional facts without inventing values or series links', async () => {
+    await configure({
+      ...record,
+      brand: null,
+      scale: null,
+      article_number: null,
+      issue_number: null,
+      prototype_model: null,
+      prototype_production_years: null,
+      colour_name: null,
+      release_date: null,
+      aliases: [],
+    });
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    const table = root.querySelector<HTMLTableElement>('.facts table')!;
+    expect(table.querySelectorAll('tbody tr')).toHaveLength(1);
+    expect(table.querySelector('[data-catalogue-fact="manufacturer"] td')?.textContent).toContain(
+      'Тантал',
+    );
+    expect(table.querySelector('[data-catalogue-fact="series"]')).toBeNull();
+    expect(table.textContent).not.toMatch(/undefined|null|1:43/u);
+    expect(
+      [...root.querySelectorAll('.detail-breadcrumbs a')].map((link) => link.getAttribute('href')),
+    ).toEqual(['/catalogue', '/catalogue/manufacturers/maker-a']);
   });
 
   it('retains the original source assertion when the public display title differs', async () => {
@@ -272,9 +341,11 @@ describe('CatalogueDetailPage', () => {
     fixture.detectChanges();
 
     const root = fixture.nativeElement as HTMLElement;
-    const button = [...root.querySelectorAll('.detail-actions button')].find((candidate) =>
-      candidate.textContent?.includes('Add to Favourites'),
-    ) as HTMLButtonElement;
+    const button = root.querySelector<HTMLButtonElement>(
+      '.detail-image app-catalogue-collect-actions .wishlist-action',
+    )!;
+    expect(root.querySelectorAll('.wishlist-action')).toHaveLength(1);
+    expect(root.querySelector('.detail-actions .wishlist-action')).toBeNull();
     expect(button).toBeTruthy();
     expect(button.querySelectorAll(':scope > span')).toHaveLength(2);
     expect(button.querySelector('span[aria-hidden="true"]')?.textContent).toBe('♡');
@@ -313,6 +384,7 @@ describe('CatalogueDetailPage', () => {
     expect(
       root.querySelector('.record-maker[href="/catalogue/manufacturers/tantal"]'),
     ).not.toBeNull();
+    expect(root.querySelector('.detail-section-header h2')?.textContent).toContain('Numbered');
     expect(
       root.querySelector(
         '[data-catalogue-fact="manufacturer"] a[href="/catalogue/manufacturers/tantal"]',
@@ -321,6 +393,9 @@ describe('CatalogueDetailPage', () => {
     expect(
       root.querySelector('[data-catalogue-fact="series"] a[href="/catalogue/series/numbered"]'),
     ).not.toBeNull();
+    expect(
+      [...root.querySelectorAll('.detail-breadcrumbs a')].map((link) => link.getAttribute('href')),
+    ).toEqual(['/catalogue', '/catalogue/manufacturers/tantal', '/catalogue/series/numbered']);
   });
 
   it('loads a guest detail without private profile calls and offers sign-in actions', async () => {
@@ -349,6 +424,41 @@ describe('CatalogueDetailPage', () => {
     expect(root.querySelector('a[href^="/login"]')).not.toBeNull();
   });
 
+  it.each([
+    { action: '.detail-actions button.primary', title: 'Sign in to add to your collection' },
+    { action: '.detail-image .wishlist-action', title: 'Sign in to use Favourites' },
+  ])(
+    'opens the guest sign-in dialog for $title without private collection requests',
+    async ({ action, title }) => {
+      await configure(record);
+      TestBed.inject(AuthService).user.set(null);
+      const router = TestBed.inject(Router);
+      vi.spyOn(router, 'url', 'get').mockReturnValue(
+        '/catalogue/items/catalogue-a?addToCollection=collection-a',
+      );
+      const collections = TestBed.inject(CollectionService);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+
+      const root = fixture.nativeElement as HTMLElement;
+      root.querySelector<HTMLButtonElement>(action)!.click();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      const dialog = root.querySelector<HTMLElement>('.collect-dialog[role="dialog"]')!;
+      expect(dialog).not.toBeNull();
+      expect(dialog.querySelector('h2')?.textContent?.trim()).toBe(title);
+      expect(dialog.querySelector('a[href^="/login"]')?.getAttribute('href')).toBe(
+        '/login?returnUrl=%2Fcatalogue%2Fitems%2Fcatalogue-a%3FaddToCollection%3Dcollection-a',
+      );
+      expect(collections.listCollections).not.toHaveBeenCalled();
+      expect(collections.createItem).not.toHaveBeenCalled();
+      expect(collections.addCatalogueWishlist).not.toHaveBeenCalled();
+      expect(collections.dismissWishlist).not.toHaveBeenCalled();
+    },
+  );
+
   it('returns grouped Saratov records to the authoritative public section', async () => {
     await configure({
       ...record,
@@ -371,6 +481,9 @@ describe('CatalogueDetailPage', () => {
     ).toContain('Saratov line');
     expect(root.querySelector('a[href="/catalogue/series/radon-series"]')).toBeNull();
     expect(root.textContent).toContain('Тантал');
+    expect(
+      [...root.querySelectorAll('.detail-breadcrumbs a')].map((link) => link.getAttribute('href')),
+    ).toEqual(['/catalogue', '/catalogue/sections/saratov-lineage']);
   });
 
   it('renders safe collector rows and appends cursor pages without marketplace wording', async () => {

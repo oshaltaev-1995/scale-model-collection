@@ -1,0 +1,72 @@
+{
+  "source": "https://www.figma.com/design/cgS6fD0GW6z9ld7Rc9auFH/OMA-VERSTAS?node-id=104-1496",
+  "read_method": "Authorized Chrome Figma canvas, layer tree and visible property panel. Connector create_session denied; whoami resolves to Oleg.",
+  "frame": {
+    "node": "104:1496",
+    "name": "MODEL INFORMATION - 1440",
+    "width": 1440,
+    "height": 2173
+  },
+  "measured_geometry": {
+    "context_heading": {
+      "node": "104:1498",
+      "width": 1440,
+      "height": 380,
+      "horizontal_padding": 350
+    },
+    "model_hero": {
+      "node": "104:1500",
+      "width": 1440,
+      "height": 443,
+      "horizontal_padding": 70,
+      "vertical_padding": 50,
+      "gap": 25
+    },
+    "image_card": {
+      "width": 620,
+      "height": 343,
+      "corner_radius": 16
+    },
+    "maker_type": {
+      "style": "H3",
+      "font_size": 36,
+      "color": "#D3D6DA"
+    },
+    "model_type": {
+      "style": "H2",
+      "font_size": 48,
+      "color": "#F5EFE8"
+    },
+    "table_section": {
+      "node": "106:2032",
+      "horizontal_padding": 90,
+      "vertical_padding": 50
+    },
+    "information_panel": {
+      "node": "106:2033",
+      "width": 1260,
+      "height": 683,
+      "padding": 50,
+      "gap": 16,
+      "corner_radius": 15
+    }
+  },
+  "palette": {
+    "primary": "#F5EFE8",
+    "secondary": "#243447",
+    "secondary_dark": "#192431",
+    "secondary_light": "#D3D6DA",
+    "accent": "#A8393C"
+  },
+  "adaptations": [
+    "Keep model name as H1; contextual series/manufacturer heading as H2.",
+    "Keep owner-approved one-line catalogue breadcrumbs.",
+    "Reuse actual API cover with contain; no screenshot or sample model baked into implementation.",
+    "Omit lorem ipsum: public item DTO has no model description.",
+    "Retain existing collection actions, image credit and secondary provenance.",
+    "No new Saratov execution or colour controls.",
+    "Responsive adaptation; smaller supplied Figma frames cover homepage only."
+  ],
+  "figma_mutations": false,
+  "production_deployment": false
+}

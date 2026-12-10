@@ -1,4 +1,9 @@
-<div class="collect-actions" [class.compact]="compact()" [class.favourites-only]="favouritesOnly()">
+<div
+  class="collect-actions"
+  [class.compact]="compact()"
+  [class.favourites-only]="favouritesOnly()"
+  [class.detail-presentation]="presentation() === 'detail'"
+>
   @if (!favouritesOnly()) {
     <button
       type="button"
@@ -12,20 +17,22 @@
       }
     </button>
   }
-  <button
-    type="button"
-    class="wishlist-action"
-    [class.active]="wishlistActive()"
-    [disabled]="wishlistBusy()"
-    [attr.aria-label]="wishlistLabel()"
-    [attr.aria-pressed]="wishlistActive()"
-    (click)="toggleWishlist()"
-  >
-    <span class="wishlist-heart" aria-hidden="true">{{ wishlistActive() ? '♥' : '♡' }}</span>
-    <span [class.sr-only]="compact() || favouritesOnly()">{{ wishlistLabel() }}</span>
-  </button>
+  @if (!collectionOnly()) {
+    <button
+      type="button"
+      class="wishlist-action"
+      [class.active]="wishlistActive()"
+      [disabled]="wishlistBusy()"
+      [attr.aria-label]="wishlistLabel()"
+      [attr.aria-pressed]="wishlistActive()"
+      (click)="toggleWishlist()"
+    >
+      <span class="wishlist-heart" aria-hidden="true">{{ wishlistActive() ? '♥' : '♡' }}</span>
+      <span [class.sr-only]="compact() || favouritesOnly()">{{ wishlistLabel() }}</span>
+    </button>
+  }
 </div>
-<div class="collect-followup">
+<div class="collect-followup" [class.detail-presentation]="presentation() === 'detail'">
   @if (!favouritesOnly() && (workspace.demo || auth.user()) && owned()) {
     <button
       type="button"

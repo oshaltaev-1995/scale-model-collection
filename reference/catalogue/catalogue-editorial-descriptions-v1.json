@@ -1,0 +1,443 @@
+{
+  "schema": "OMA_CATALOGUE_EDITORIAL_DESCRIPTIONS_V1",
+  "items": [
+    {
+      "target_kind": "manufacturer",
+      "target_key": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+      "ru": "Автобусы и троллейбусы в масштабе 1:43. В каталоге представлены городские, пригородные и междугородные машины, включая семейства Ikarus, ЛиАЗ и ПАЗ.",
+      "en": "Buses and trolleybuses in 1:43 scale. The catalogue includes urban, suburban and intercity vehicles, with Ikarus, LiAZ and PAZ among the featured families.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=d6698452-4ee4-4005-a7e8-30b6a4e5a5b0&page_size=100",
+        "https://model-car.ru/catalog/builders/classicbus/"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "0268042b-96f1-4b37-9dae-681535d84003",
+      "ru": "Грузовики, автобусы, прицепы и дорожная техника в масштабе 1:43. В линейке SSM представлены бортовые машины, тягачи и автомобили со специальными надстройками.",
+      "en": "Trucks, buses, trailers and road machinery in 1:43 scale. The SSM range includes dropside trucks, tractor units and vehicles with specialist bodies.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=0268042b-96f1-4b37-9dae-681535d84003&page_size=100",
+        "https://startscalemodels.eu/"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "836e1ee5-7942-44e9-b348-dfece17459c9",
+      "ru": "Грузовые автомобили, автобусы, полуприцепы и спецтехника в масштабе 1:43. В каталоге АИСТ представлены семейства ГАЗ, ЗИЛ, КамАЗ и МАЗ, а также зарубежные машины.",
+      "en": "Trucks, buses, semitrailers and specialist vehicles in 1:43 scale. The AIST catalogue features GAZ, ZIL, KamAZ and MAZ families alongside vehicles from other countries.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=836e1ee5-7942-44e9-b348-dfece17459c9&page_size=100"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+      "ru": "Модели Ленинградского завода «Двигатель» в масштабе 1:43. В подборку входят грузовики ГАЗ-АА, ГАЗ-ААА и ГАЗ-60, а также микроавтобус РАФ-977ДМ.",
+      "en": "1:43-scale models from the Dvigatel factory in Leningrad. The selection includes GAZ-AA, GAZ-AAA and GAZ-60 trucks, together with the RAF-977DM minibus.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3&page_size=100",
+        "https://www.gamas43.com/Dvigatel/Dvigatel.htm"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "0bd0d63e-01fa-410c-99df-693d95d4b06e",
+      "ru": "Грузовики, фургоны, спецтехника и туристические комплекты в масштабе 1:43. Среди моделей «Компаньона» есть ВАЗ-2108 с лодкой на крыше и прицепом «Скиф».",
+      "en": "Trucks, vans, specialist vehicles and touring sets in 1:43 scale. Companion models include a VAZ-2108 with a rooftop boat and a Skif trailer.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=0bd0d63e-01fa-410c-99df-693d95d4b06e&page_size=100",
+        "https://gruzovikpress.ru/article/2957-kompanon-iz-krasnodara-proizvoditel-nedorogih-masshtabnyh-modeley-avtomobiley-na-bezrybe/"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "82bd4087-1b86-408c-989a-ee4ff9cfbecb",
+      "ru": "Модели грузовиков, автобусов и специальных автомобилей в масштабе 1:43. В каталоге ЛОМО представлены семейства АМО, ГАЗ, ЗИС и УралЗИС, включая газогенераторные, пожарные и лесовозные исполнения.",
+      "en": "Trucks, buses and specialist vehicles in 1:43 scale. The LOMO catalogue features AMO, GAZ, ZIS and UralZIS families, including wood-gas trucks, fire engines and logging vehicles.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=82bd4087-1b86-408c-989a-ee4ff9cfbecb&page_size=100"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "c7faf5bf-5a97-448a-86dd-f7e091d804dc",
+      "ru": "Грузовики, автобусы и спецтехника на шасси ГАЗ, ЗИС и Studebaker US6 в масштабе 1:43. В подборке есть краны, автоцистерны, пожарные машины и военные исполнения.",
+      "en": "Trucks, buses and specialist vehicles on GAZ, ZIS and Studebaker US6 chassis in 1:43 scale. The selection includes cranes, tankers, fire engines and military versions.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=c7faf5bf-5a97-448a-86dd-f7e091d804dc&page_size=100"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "ee4b3eef-4dd1-42ec-9fa4-ba553d59003e",
+      "ru": "Модели специальной техники в масштабе 1:43 с большой подборкой пожарных автомобилей. В каталоге представлены автоцистерны, автолестницы, машины пенного и порошкового тушения, связи и освещения.",
+      "en": "Specialist vehicles in 1:43 scale, with a substantial selection of fire appliances. The catalogue includes tankers, turntable ladders, foam and dry-powder tenders, and communications and lighting vehicles.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=ee4b3eef-4dd1-42ec-9fa4-ba553d59003e&page_size=100",
+        "https://gruzovikpress.ru/article/2970-gruzovichok-seriynye-samodelki/"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "c3cac1d9-86c5-4620-a5a0-d87fc82f6661",
+      "ru": "В каталоге представлены модели «Технопарк» из линейки Aurus: седан Senat и минивэн Arsenal.",
+      "en": "The catalogue features Technopark models from the Aurus range: the Senat saloon and Arsenal minivan.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=c3cac1d9-86c5-4620-a5a0-d87fc82f6661&page_size=100",
+        "https://xn--b1aedkcreoc9a.xn--p1ai/tehnopark/"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "e7b7a035-61ca-4e09-8903-4f4d6e81bd51",
+      "ru": "Автобусы и троллейбусы в масштабе 1:43. В каталоге ФиНоКо представлены ЗИС-155, ЗИЛ-158, семейства ЛАЗ-695 и ЛАЗ-697, а также троллейбусы ЗиУ.",
+      "en": "Buses and trolleybuses in 1:43 scale. The Finoko catalogue includes the ZIS-155, ZIL-158, LAZ-695 and LAZ-697 families, and ZiU trolleybuses.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=e7b7a035-61ca-4e09-8903-4f4d6e81bd51&page_size=100"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "326bba57-9a0b-41dc-b1df-e3e55907bc8f",
+      "ru": "Грузовики и спецтехника «Элекон» и АРЕК в масштабе 1:43. В каталоге представлены семейства КамАЗ, Урал, КрАЗ и ЗИЛ: бортовые машины, самосвалы, тягачи и специальные исполнения.",
+      "en": "Elecon and AREK trucks and specialist vehicles in 1:43 scale. The catalogue features KamAZ, Ural, KrAZ and ZIL families, including dropside trucks, tippers, tractor units and specialist versions.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=326bba57-9a0b-41dc-b1df-e3e55907bc8f&page_size=100"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "ru": "Модели завода «Электроприбор» из Каменца-Подольского в масштабе 1:43. В подборку входят самосвалы ЗИЛ-ММЗ и седельные тягачи ЗИЛ-130В1 с полуприцепами.",
+      "en": "1:43-scale models from the Elektropribor factory in Kamianets-Podilskyi. The selection includes ZIL-MMZ tippers and ZIL-130V1 tractor units with semitrailers.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=341af179-ae8e-42fe-8385-0d87dab124c6&page_size=100",
+        "https://www.monetnik.ru/obuchenie/brand/zavod-elektropribor-podolsk/"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+      "ru": "Журнальные коллекции моделей транспорта в масштабе 1:43. В каталоге MODIMIO представлены «Легендарные грузовики СССР», «Наши автобусы» и специальные выпуски автобусной серии.",
+      "en": "Magazine collections of transport models in 1:43 scale. The MODIMIO catalogue brings together Legendary Trucks of the USSR, Our Buses and the bus collection’s special issues.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=c33e5546-201e-4808-8ee1-4b2fa31f0876&page_size=100",
+        "https://modimio.ru/",
+        "https://avtobusy.modimio.ru/",
+        "https://gruzoviki.modimio.ru/"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+      "ru": "Советские модели зарубежных автомобилей из металла и пластика, созданные на основе иностранных миниатюр. В общем каталоге объединены выпуски разных заводов.",
+      "en": "Soviet-made metal and plastic models of foreign cars, based on earlier foreign miniatures. This catalogue brings together releases from several factories.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=03b4e264-e382-4da3-88c6-d8c62f3ba9e9&page_size=100",
+        "https://remakes.car.blog/"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+      "ru": "Модели ГАЗ-66 и УАЗ-452Д в масштабе 1:43. В подборке «Русской миниатюры» есть бортовые автомобили, фургоны, цистерны и пожарные исполнения.",
+      "en": "GAZ-66 and UAZ-452D models in 1:43 scale. The Russian Miniature selection includes dropside trucks, vans, tankers and fire-service versions.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=d2834a93-768a-47eb-8a15-bc3b5aaf70fa&page_size=100"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "19043478-ff2a-4595-9348-971be67aab60",
+      "ru": "Легковые автомобили, грузовики, автопоезда и спецтехника в масштабе 1:43. В каталоге ALF представлены гражданские, служебные и военные исполнения, включая пожарные машины и автомобили скорой помощи.",
+      "en": "Cars, trucks, road trains and specialist vehicles in 1:43 scale. The ALF catalogue includes civilian, service and military versions, with fire engines and ambulances among the subjects.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=19043478-ff2a-4595-9348-971be67aab60&page_size=100"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+      "ru": "Грузовики, тягачи и специальные автомобили в масштабе 1:43. В каталоге «Киммерии» представлены мусоровозы, автоподъёмники, пожарные машины и грузовики с различными надстройками.",
+      "en": "Trucks, tractor units and specialist vehicles in 1:43 scale. The Kimmeria catalogue includes refuse trucks, aerial platforms, fire engines and trucks with a variety of specialist bodies.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=cfc2e979-c4ef-4722-bd8a-662935675a20&page_size=100"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+      "ru": "Модели автомобилей, тракторов и спецтехники в масштабе 1:43. В подборке «Миниграда» есть К-700 «Кировец» с разным оборудованием, а также грузовые и специальные исполнения ЗИЛ и Урал.",
+      "en": "Cars, tractors and specialist vehicles in 1:43 scale. The MiniGrad selection includes the K-700 Kirovets with different attachments, alongside ZIL and Ural trucks and specialist versions.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=bbaa2381-8bd2-4cae-b0e9-248d758e2a68&page_size=100"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "06e08179-3f21-4227-85b6-64bb3c590e08",
+      "ru": "Автобусы и троллейбусы в масштабе 1:43. В каталоге СОВА представлены семейства Ikarus, ЗИС, ЗИЛ, ПАЗ и ЗиУ в пассажирских и служебных исполнениях.",
+      "en": "Buses and trolleybuses in 1:43 scale. The SOVA catalogue features Ikarus, ZIS, ZIL, PAZ and ZiU families in passenger and service versions.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=06e08179-3f21-4227-85b6-64bb3c590e08&page_size=100"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "590714d5-2e5b-45be-b2f5-4a65e12bfd8c",
+      "ru": "Модели транспорта и спецтехники в масштабе 1:43. В каталоге ModelPro представлены автобусы КАГ, ПАГ и Karosa, служебные фургоны, грузовики и тягачи.",
+      "en": "Transport and specialist vehicle models in 1:43 scale. The ModelPro catalogue includes KAG, PAG and Karosa buses, service vans, trucks and tractor units.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=590714d5-2e5b-45be-b2f5-4a65e12bfd8c&page_size=100",
+        "https://modelpro.su/catalog.html"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+      "ru": "Автобусы, троллейбусы и грузовики в масштабе 1:43. В каталоге Ultra Models представлены ЛАЗ-695 и ЛАЗ-695Б, МТБ-82Д и грузовые исполнения на шасси ЗИЛ.",
+      "en": "Buses, trolleybuses and trucks in 1:43 scale. The Ultra Models catalogue includes the LAZ-695 and LAZ-695B, MTB-82D and trucks based on ZIL chassis.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=2d9951dc-5355-4cd6-9242-a45379c79ccb&page_size=100",
+        "https://www.gruzovikpress.ru/article/18116-avtobusniy-park-ultra-models-masshtabnye-modeli-avtobusov-laz-695-i-laz-695b/"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "040596c4-a10c-43c5-82b8-71d4a60ad344",
+      "ru": "Автобусы, троллейбусы и специальные автомобили в масштабе 1:43. В каталоге Vector Models есть транспортные фургоны, передвижные мастерские, пожарные машины и аэродромная техника.",
+      "en": "Buses, trolleybuses and specialist vehicles in 1:43 scale. The Vector Models catalogue includes transport vans, mobile workshops, fire engines and airport vehicles.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=040596c4-a10c-43c5-82b8-71d4a60ad344&page_size=100"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+      "ru": "Советские и российские автомобили в масштабе 1:43. В каталоге ICV Models представлены гражданские и служебные исполнения ВАЗ, ГАЗ и Москвич, а также машины из кинофильмов.",
+      "en": "Soviet and Russian vehicles in 1:43 scale. The ICV Models catalogue features civilian and service versions of VAZ, GAZ and Moskvich vehicles, as well as cars from films.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=b3660f79-39ec-4bbd-b450-deddb777ac65&page_size=100"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+      "ru": "Грузовики и спецтехника марки «Наши Грузовики» в масштабе 1:43. В подборку входят бортовые машины, самосвалы, фургоны, автоцистерны и пожарные автомобили.",
+      "en": "Trucks and specialist vehicles from the Nashi Gruzoviki brand in 1:43 scale. The selection includes dropside trucks, tippers, vans, tankers and fire engines.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=6c235d88-d6af-45c6-80f3-45a7130db5a7&page_size=100"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+      "ru": "Модели Московского завода игрушек «Прогресс» в масштабе 1:43: ВАЗ-2101 и ЗАЗ-966.",
+      "en": "1:43-scale models from the Progress toy factory in Moscow: the VAZ-2101 and ZAZ-966.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=714fc65d-3b48-49fd-8eb8-e01c71bcbf27&page_size=100",
+        "https://www.gamas43.com/Progress/Progress.htm"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "36be965d-6008-5df4-9d2c-872123272b57",
+      "ru": "Модели автомобилей СССР и Восточной Европы в масштабе 1:43. В каталоге IST представлены легковые машины и фургоны ГАЗ, ВАЗ, Москвич, Trabant, Wartburg, Škoda и других марок.",
+      "en": "1:43-scale models of Soviet and Eastern European vehicles. The IST catalogue includes cars and vans from GAZ, VAZ, Moskvich, Trabant, Wartburg, Škoda and other marques.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=36be965d-6008-5df4-9d2c-872123272b57&page_size=100",
+        "https://www.ixomodels.com/index.php?manufacturer_id=5&route=product/manufacturer/info"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+      "ru": "Легковые автомобили, грузовики, прицепы и спецтехника в масштабе 1:43. В каталоге DiP Models представлены гражданские и служебные исполнения, включая такси, скорую помощь и передвижные магазины.",
+      "en": "Cars, trucks, trailers and specialist vehicles in 1:43 scale. The DiP Models catalogue features civilian and service versions, including taxis, ambulances and mobile shops.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=082e239a-3f2d-5c4a-944a-3aa6a6cc16a0&page_size=100",
+        "https://www.adler-m.ru/catalog/dip-models/"
+      ]
+    },
+    {
+      "target_kind": "manufacturer_group",
+      "target_key": "deagostini",
+      "ru": "Журнальные коллекции моделей автомобилей в масштабе 1:43. В каталоге DeAgostini объединены серии «Автолегенды» и «Автомобиль на службе»: легковые машины, грузовики, спортивные и служебные исполнения.",
+      "en": "Magazine collections of vehicle models in 1:43 scale. The DeAgostini catalogue brings together Auto Legends and Service Vehicles, covering cars, trucks, motorsport and service versions.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_group=deagostini&page_size=100",
+        "https://cars.deagostini.ru/"
+      ]
+    },
+    {
+      "target_kind": "manufacturer_group",
+      "target_key": "nash-avtoprom",
+      "ru": "Легковые автомобили, грузовики, автобусы и спецтехника «Нашего автопрома» в масштабе 1:43. В каталоге представлены семейства ГАЗ, ЗИС, ЗИЛ, КрАЗ и других марок.",
+      "en": "Cars, trucks, buses and specialist vehicles from Nash Avtoprom (NAP) in 1:43 scale. The catalogue includes GAZ, ZIS, ZIL, KrAZ and other vehicle families.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_group=nash-avtoprom&page_size=100"
+      ]
+    },
+    {
+      "target_kind": "manufacturer_group",
+      "target_key": "saratov-lineage",
+      "ru": "Саратовская линия моделей автомобилей в масштабе 1:43. В каталоге представлены Москвичи, Волги, Жигули и Нивы, а также семейства РАФ и Газель в различных исполнениях.",
+      "en": "The Saratov line of vehicle models in 1:43 scale. The catalogue includes Moskvich, Volga, Zhiguli and Niva cars, alongside RAF and GAZelle families in a variety of versions.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_group=saratov-lineage&page_size=100"
+      ]
+    },
+    {
+      "target_kind": "series",
+      "target_key": "9247bf3c-4983-4377-9e6b-b305c685d627",
+      "ru": "Журнальная серия DeAgostini с моделями советских автомобилей в масштабе 1:43. В коллекции представлены серийные и опытные легковые машины, а также микроавтобусы.",
+      "en": "A DeAgostini magazine collection of Soviet vehicle models in 1:43 scale. The range includes production cars, prototypes and minibuses.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?series_id=9247bf3c-4983-4377-9e6b-b305c685d627&page_size=100",
+        "https://www.deagostini.ru/kollekcii/modelizm/avtolegendy-sssr/"
+      ]
+    },
+    {
+      "target_kind": "series",
+      "target_key": "cbc4c49c-28d8-4b74-8c13-aa57633ce4bb",
+      "ru": "Грузовая серия DeAgostini в масштабе 1:43. В коллекции представлены бортовые автомобили, тягачи, самосвалы, автоцистерны и пожарные машины.",
+      "en": "A DeAgostini truck collection in 1:43 scale. The range includes dropside trucks, tractor units, tippers, tankers and fire engines.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?series_id=cbc4c49c-28d8-4b74-8c13-aa57633ce4bb&page_size=100",
+        "https://cars.deagostini.ru/"
+      ]
+    },
+    {
+      "target_kind": "series",
+      "target_key": "e852564d-fb53-4e64-a41c-43e808315426",
+      "ru": "Журнальная серия DeAgostini о современных российских автомобилях в масштабе 1:43. В коллекции представлены Lada Vesta и Granta, Aurus Senat, УАЗ Патриот и Газель Next.",
+      "en": "A DeAgostini magazine collection of modern Russian vehicles in 1:43 scale. The range includes the Lada Vesta and Granta, Aurus Senat, UAZ Patriot and GAZelle Next.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?series_id=e852564d-fb53-4e64-a41c-43e808315426&page_size=100",
+        "https://auto.deagostini.ru/",
+        "https://www.deagostini.ru/faq"
+      ]
+    },
+    {
+      "target_kind": "series",
+      "target_key": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+      "ru": "Журнальная серия DeAgostini с моделями служебных автомобилей в масштабе 1:43. Такси, скорая помощь, милиция, пожарная охрана и другие службы представлены в характерной окраске и оснащении.",
+      "en": "A DeAgostini magazine collection of service vehicles in 1:43 scale. It covers taxis, ambulances, police cars, fire engines and other service vehicles with their distinctive liveries and equipment.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?series_id=21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4&page_size=100",
+        "https://cars.deagostini.ru/"
+      ]
+    },
+    {
+      "target_kind": "series",
+      "target_key": "2940a219-4f1c-42ab-8fd0-815a42cb4b98",
+      "ru": "Журнальная коллекция MODIMIO с моделями грузовиков в масштабе 1:43. Бортовые машины, самосвалы, тягачи и специальные надстройки показывают разные направления советского грузового транспорта.",
+      "en": "A MODIMIO magazine collection of trucks in 1:43 scale. Dropside trucks, tippers, tractor units and specialist bodies illustrate the variety of Soviet goods vehicles.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?series_id=2940a219-4f1c-42ab-8fd0-815a42cb4b98&page_size=100",
+        "https://gruzoviki.modimio.ru/"
+      ]
+    },
+    {
+      "target_kind": "series",
+      "target_key": "e259db9a-93eb-4019-95d3-d084618362bd",
+      "ru": "Советские модели зарубежных автомобилей из металла и пластика, созданные на основе иностранных миниатюр. В общем каталоге объединены выпуски разных заводов.",
+      "en": "Soviet-made metal and plastic models of foreign cars, based on earlier foreign miniatures. This catalogue brings together releases from several factories.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?series_id=e259db9a-93eb-4019-95d3-d084618362bd&page_size=100",
+        "https://remakes.car.blog/"
+      ]
+    },
+    {
+      "target_kind": "series",
+      "target_key": "99973169-b81c-4725-b5df-1fae30f020c9",
+      "ru": "Журнальная коллекция MODIMIO с моделями автобусов и троллейбусов в масштабе 1:43. В серии представлены городские, пригородные и междугородные машины, включая ЛАЗ, ЛиАЗ, ПАЗ и Ikarus.",
+      "en": "A MODIMIO magazine collection of buses and trolleybuses in 1:43 scale. The range includes urban, suburban and intercity vehicles, with LAZ, LiAZ, PAZ and Ikarus among the featured makes.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?series_id=99973169-b81c-4725-b5df-1fae30f020c9&page_size=100",
+        "https://avtobusy.modimio.ru/",
+        "https://avtobusy.modimio.ru/schedule"
+      ]
+    },
+    {
+      "target_kind": "series",
+      "target_key": "b872d0fc-a711-4597-8a95-e192fbdf8525",
+      "ru": "Специальные выпуски автобусной коллекции MODIMIO в масштабе 1:43. В подборке есть санитарные и пожарные машины, передвижные телестанции, техническая помощь и другие специальные исполнения.",
+      "en": "Special issues of the MODIMIO bus collection in 1:43 scale. The selection includes ambulance and fire-service vehicles, mobile television units, recovery vehicles and other specialist versions.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?series_id=b872d0fc-a711-4597-8a95-e192fbdf8525&page_size=100",
+        "https://avtobusy.modimio.ru/"
+      ]
+    },
+    {
+      "target_kind": "series",
+      "target_key": "b39b47e8-658c-5487-87c6-9ca780b71962",
+      "ru": "Переиздание коллекции «Автолегенды СССР» от DeAgostini в масштабе 1:43. Серия возвращает модели основной коллекции в других цветах и дополняет их новыми автомобилями.",
+      "en": "A reissue of DeAgostini’s Auto Legends of the USSR collection in 1:43 scale. It revisits models from the original collection in different colours and adds new vehicle subjects.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?series_id=b39b47e8-658c-5487-87c6-9ca780b71962&page_size=100",
+        "https://www.deagostini.ru/kollekcii/modelizm/avtolegendy-sssr-luchshee/"
+      ]
+    },
+    {
+      "target_kind": "series",
+      "target_key": "56ba47cd-f38e-55f7-9665-6c4697f38e99",
+      "ru": "Специальные выпуски DeAgostini со спортивными и раллийными автомобилями в масштабе 1:43. В подборке представлены «Победа-Спорт», ЗИС-101А-Спорт и раллийные исполнения ВАЗ и Москвич.",
+      "en": "DeAgostini special issues featuring sports and rally cars in 1:43 scale. The selection includes the Pobeda-Sport, ZIS-101A-Sport and rally versions of VAZ and Moskvich cars.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?series_id=56ba47cd-f38e-55f7-9665-6c4697f38e99&page_size=100",
+        "https://cars.deagostini.ru/"
+      ]
+    },
+    {
+      "target_kind": "series",
+      "target_key": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+      "ru": "Модели милицейских и патрульных автомобилей DeAgostini в масштабе 1:43. В каталоге представлены служебные исполнения Волги, Жигулей, Москвича и УАЗа со специальной окраской и оборудованием.",
+      "en": "DeAgostini police and patrol vehicles in 1:43 scale. The catalogue features service versions of Volga, Zhiguli, Moskvich and UAZ vehicles with their distinctive liveries and equipment.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?series_id=73c1e8fc-e246-534d-b355-94f11ceef29c&page_size=100",
+        "https://cars.deagostini.ru/"
+      ]
+    },
+    {
+      "target_kind": "series",
+      "target_key": "91697757-c5b4-5114-a000-862b113d3a41",
+      "ru": "Журнальная серия DeAgostini с моделями автомобилей СССР и социалистических стран в масштабе 1:43. В коллекции представлены Trabant, Wartburg, Škoda, Tatra, FSO и другие марки.",
+      "en": "A DeAgostini magazine collection of 1:43-scale vehicles from the USSR and other socialist countries. The range includes Trabant, Wartburg, Škoda, Tatra, FSO and other marques.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?series_id=91697757-c5b4-5114-a000-862b113d3a41&page_size=100",
+        "https://www.deagostini.ru/kollekcii/modelizm/avtolegendy-sssr/"
+      ]
+    },
+    {
+      "target_kind": "series",
+      "target_key": "c3226fef-4772-5210-a351-192f2f7f24b6",
+      "ru": "Специальные выпуски DeAgostini в масштабе 1:43. В подборку входят ПАЗ-672М, АМО White, ГАЗ «Тигр» и туристический автобус на шасси ГАЗ-51А.",
+      "en": "DeAgostini special editions in 1:43 scale. The selection includes the PAZ-672M, AMO White, GAZ Tigr and a touring bus on a GAZ-51A chassis.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?series_id=c3226fef-4772-5210-a351-192f2f7f24b6&page_size=100",
+        "https://cars.deagostini.ru/"
+      ]
+    },
+    {
+      "target_kind": "series",
+      "target_key": "7244ab28-1462-5965-9302-acdee28e1f7f",
+      "ru": "Специальная коллекция DeAgostini с моделями УАЗ в масштабе 1:43. В серии представлены экспортные, спортивные и служебные исполнения, включая Martorelli, «Кросс», «Эльбрус» и «Гусар».",
+      "en": "A DeAgostini special collection of UAZ models in 1:43 scale. The range includes export, sports and service versions, among them Martorelli, Kross, Elbrus and Gusar.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?series_id=7244ab28-1462-5965-9302-acdee28e1f7f&page_size=100",
+        "https://www.deagostini.ru/kollekcii/modelizm/avtolegendy-sssr-uaz/"
+      ]
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "ru": "Туристические автопоезда, конверсии «Нивы» и грузовая техника в масштабе 1:43. Среди моделей «Досуга» — автомобили с лодкой на крыше и двухосным прицепом-дачей, пикапы и открытые исполнения «Нивы».",
+      "en": "Touring car-and-caravan sets, Niva conversions and trucks in 1:43 scale. Dosug models include cars with a rooftop boat and a twin-axle caravan, as well as Niva pickups and open-body versions.",
+      "sources": [
+        "https://omaverstas.com/api/v1/catalogue/items?manufacturer_id=893e1b23-fb19-4f8c-9853-cfc2681fe67a&page_size=100"
+      ]
+    }
+  ]
+}

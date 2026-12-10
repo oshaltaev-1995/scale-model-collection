@@ -55,6 +55,7 @@ PUBLIC_QUERY = {
 MEDIA_ROUTE = "/api/v1/preview/media/"
 LOCAL_LOGO_ROUTE = "/api/v1/preview/logos/"
 LOCAL_LOGO_SCHEMA = "OMA_LOCAL_EN_LOGO_OVERRIDES_V1"
+EDITORIAL_SCHEMA = "OMA_CATALOGUE_EDITORIAL_DESCRIPTIONS_V1"
 LOCAL_LOGO_GROUPS = {"deagostini", "nash-avtoprom", "saratov-lineage"}
 MAX_LOCAL_LOGO_BYTES = 8 * 1024 * 1024
 MAX_LOCAL_LOGO_TOTAL_BYTES = 128 * 1024 * 1024
@@ -218,6 +219,51 @@ class LocalLogoOverrides:
         return logo.data
 
 
+def load_editorial_descriptions(
+    manifest: Path,
+) -> dict[tuple[str, str], dict[str, str]]:
+    """Project reviewed bilingual editorial content into existing public description fields."""
+    invalid = PreviewError(400, "LOCAL_EDITORIAL_MANIFEST_INVALID")
+    try:
+        with manifest.open("rb") as handle:
+            raw = handle.read(1024 * 1024 + 1)
+        if len(raw) > 1024 * 1024:
+            raise invalid
+        payload = json.loads(raw)
+        items = payload.get("items")
+        if (
+            payload.get("schema") != EDITORIAL_SCHEMA
+            or not isinstance(items, list)
+            or len(items) > 512
+        ):
+            raise invalid
+        result = {}
+        for item in items:
+            kind, key = item.get("target_kind"), item.get("target_key")
+            if (
+                not isinstance(key, str)
+                or kind not in {"manufacturer", "series", "manufacturer_group"}
+                or (kind == "manufacturer_group" and key not in LOCAL_LOGO_GROUPS)
+                or (
+                    kind != "manufacturer_group" and not re.fullmatch(UUID_PATTERN, key)
+                )
+                or (kind, key) in result
+            ):
+                raise invalid
+            texts = {locale: item.get(locale) for locale in ("ru", "en")}
+            if any(
+                not isinstance(text, str) or not 1 <= len(text.strip()) <= 1000
+                for text in texts.values()
+            ):
+                raise invalid
+            result[(kind, key)] = {
+                locale: text.strip() for locale, text in texts.items()
+            }
+        return result
+    except (OSError, ValueError, TypeError, AttributeError):
+        raise invalid from None
+
+
 def checked_public_path(target: str) -> str:
     """Reject URL/path tricks and all routes except exact anonymous catalogue reads."""
     if len(target) > 2000 or any(c in target for c in ("\\", "\r", "\n", "\x00")):
@@ -355,10 +401,17 @@ class MediaGrant:
 
 
 class PreviewBridge:
-    def __init__(self, source=None, curated_ids=DEFAULT_CURATED, logo_overrides=None):
+    def __init__(
+        self,
+        source=None,
+        curated_ids=DEFAULT_CURATED,
+        logo_overrides=None,
+        editorial_descriptions=None,
+    ):
         self.source = source or PublicSource()
         self.curated_ids = tuple(curated_ids)
         self.logo_overrides = logo_overrides or LocalLogoOverrides()
+        self.editorial_descriptions = editorial_descriptions or {}
         self.grants: dict[str, MediaGrant] = {}
         self.keys: dict[tuple, str] = {}
         self.lock = threading.RLock()
@@ -388,9 +441,10 @@ class PreviewBridge:
 
     def _rewrite(self, data, path, locale, pointer=()):
         if isinstance(data, dict):
-            kind = self._logo_target_kind(path, pointer)
+            kind = self._catalogue_target_kind(path, pointer)
             key = data.get("key") if kind == "manufacturer_group" else data.get("id")
             local_logo = self.logo_overrides.for_target(kind, key, locale)
+            description = self.editorial_descriptions.get((kind, key), {}).get(locale)
             result = {}
             for key, value in data.items():
                 field = pointer + (key,)
@@ -408,6 +462,8 @@ class PreviewBridge:
                 # The upstream attribution describes another asset, not this local preview.
                 result["logo_source_url"] = None
                 result["logo_attribution"] = None
+            if description is not None:
+                result["description"] = description
             return result
         if isinstance(data, list):
             return [
@@ -417,7 +473,7 @@ class PreviewBridge:
         return data
 
     @staticmethod
-    def _logo_target_kind(path, pointer):
+    def _catalogue_target_kind(path, pointer):
         if pointer and pointer[-1] == "manufacturer":
             return "manufacturer"
         if pointer and pointer[-1] == "series":
@@ -601,6 +657,7 @@ def main():
     parser.add_argument("--curated-research", type=Path)
     parser.add_argument("--logo-manifest", type=Path)
     parser.add_argument("--logo-directory", type=Path)
+    parser.add_argument("--editorial-manifest", type=Path)
     args = parser.parse_args()
     ids = DEFAULT_CURATED
     if args.curated_research:
@@ -620,11 +677,20 @@ def main():
             logos = LocalLogoOverrides.load(args.logo_manifest, args.logo_directory)
         except PreviewError as exc:
             parser.error(exc.code)
+    editorial = {}
+    if args.editorial_manifest:
+        try:
+            editorial = load_editorial_descriptions(args.editorial_manifest)
+        except PreviewError as exc:
+            parser.error(exc.code)
     server = ThreadingHTTPServer(("127.0.0.1", args.port), PreviewHandler)
-    server.bridge = PreviewBridge(curated_ids=ids, logo_overrides=logos)
+    server.bridge = PreviewBridge(
+        curated_ids=ids, logo_overrides=logos, editorial_descriptions=editorial
+    )
     print(
         f"Read-only catalogue preview: http://127.0.0.1:{args.port}; "
-        f"{len(logos.targets)} local EN logo bindings; no account or write routes",
+        f"{len(logos.targets)} local EN logo bindings, {len(editorial)} editorial descriptions; "
+        "no account or write routes",
         flush=True,
     )
     try:

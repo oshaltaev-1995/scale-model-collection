@@ -476,7 +476,7 @@ export class CataloguePage implements OnInit, OnDestroy {
     return {
       ...group,
       display_name: presentation?.display_name ?? group.display_name,
-      description: presentation?.description ?? group.description,
+      description: group.description ?? presentation?.description,
     };
   }
 

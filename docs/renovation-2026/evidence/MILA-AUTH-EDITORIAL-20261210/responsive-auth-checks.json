@@ -1,0 +1,106 @@
+{
+  "result": "PASS",
+  "submitted_forms": false,
+  "account_created": false,
+  "cdp_viewport_override_reset": true,
+  "checks": [
+    {
+      "content": 390,
+      "demoLinks": 0,
+      "images": [
+        {
+          "height": 146.6640625,
+          "loaded": true,
+          "width": 220
+        }
+      ],
+      "legalCheckboxes": 0,
+      "page": "/en/login",
+      "width": 390
+    },
+    {
+      "content": 390,
+      "demoLinks": 0,
+      "images": [
+        {
+          "height": 146.6640625,
+          "loaded": true,
+          "width": 220
+        }
+      ],
+      "legalCheckboxes": 2,
+      "page": "/en/register",
+      "width": 390
+    },
+    {
+      "content": 390,
+      "demoLinks": 0,
+      "images": [
+        {
+          "height": 146.6640625,
+          "loaded": true,
+          "width": 220
+        }
+      ],
+      "legalCheckboxes": 2,
+      "page": "/ru/register",
+      "width": 390
+    },
+    {
+      "content": 390,
+      "demoLinks": 0,
+      "images": [
+        {
+          "height": 146.6640625,
+          "loaded": true,
+          "width": 220
+        }
+      ],
+      "legalCheckboxes": 0,
+      "page": "/ru/login",
+      "width": 390
+    },
+    {
+      "content": 390,
+      "demoLinks": 0,
+      "images": [
+        {
+          "height": 146.6640625,
+          "loaded": true,
+          "width": 220
+        }
+      ],
+      "legalCheckboxes": 0,
+      "page": "/ru/forgot-password",
+      "width": 390
+    },
+    {
+      "content": 744,
+      "demoLinks": 0,
+      "images": [
+        {
+          "height": 146.6640625,
+          "loaded": true,
+          "width": 220
+        }
+      ],
+      "legalCheckboxes": 0,
+      "page": "/ru/login",
+      "width": 744
+    },
+    {
+      "content": 1440,
+      "demoLinks": 0,
+      "images": [
+        {
+          "height": 259.390625,
+          "loaded": true,
+          "width": 389.09375
+        }
+      ],
+      "legalCheckboxes": 0,
+      "page": "/ru/login",
+      "width": 1440
+    }
+  ]
+}

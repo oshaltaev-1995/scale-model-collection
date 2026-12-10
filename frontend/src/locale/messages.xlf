@@ -30887,6 +30887,12 @@
       <trans-unit id="catalogueLogoOperationScopeMismatch" datatype="html">
         <source>This response belongs to another logo language. Select that language before continuing.</source>
       </trans-unit>
+      <trans-unit id="milaAuthLoginTitle" datatype="html">
+        <source>Sign in</source>
+      </trans-unit>
+      <trans-unit id="milaAuthRegisterTitle" datatype="html">
+        <source>Create an account</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -9,19 +9,15 @@
     <div class="taxonomy-title">
       <h1>{{ title() }}</h1>
     </div>
-    @if (details() || logo()?.logo_source_url) {
-      <app-info-disclosure class="taxonomy-info" [label]="detailsLabel()">
-        @if (details(); as text) {
-          <p>{{ text }}</p>
-        }
-        @if (logo()?.logo_source_url; as source) {
-          <p class="logo-credit">
-            <a [href]="source" target="_blank" rel="noopener noreferrer">
-              {{ logo()?.logo_attribution || logoSourceLabel }}
-            </a>
-          </p>
-        }
-      </app-info-disclosure>
+    @if (description(); as text) {
+      <p class="taxonomy-description">{{ text }}</p>
+    }
+    @if (logo()?.logo_source_url; as source) {
+      <p class="logo-credit">
+        <a [href]="source" target="_blank" rel="noopener noreferrer">
+          {{ logo()?.logo_attribution || logoSourceLabel }}
+        </a>
+      </p>
     }
     <ng-content />
   </div>

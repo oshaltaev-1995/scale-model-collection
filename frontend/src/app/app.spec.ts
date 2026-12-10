@@ -74,6 +74,9 @@ describe('App', () => {
       providers: [
         provideRouter([
           { path: 'home', component: HomeTestPage },
+          ...['login', 'register', 'verify-email', 'forgot-password', 'reset-password'].map(
+            (path) => ({ path, component: HomeTestPage }),
+          ),
           { path: 'collections', component: CollectionsTestPage },
           { path: 'catalogue', component: FocusedSearchTestPage },
           { path: 'catalogue/media', component: HomeTestPage },
@@ -139,6 +142,32 @@ describe('App', () => {
       'Support project',
     );
     expect(root.querySelector('.skip-link')?.textContent).toContain('Skip to main content');
+  });
+
+  it.each(['login', 'register', 'verify-email', 'forgot-password', 'reset-password'])(
+    'uses the designed web shell on /%s without changing account APIs',
+    async (path) => {
+      const fixture = TestBed.createComponent(App);
+      fixture.detectChanges();
+      await TestBed.inject(Router).navigateByUrl(`/${path}`);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const root = fixture.nativeElement as HTMLElement;
+      expect(root.querySelector('app-public-shell .mila-header')).not.toBeNull();
+      expect(root.querySelector('app-public-shell .mila-footer')).not.toBeNull();
+      expect(root.querySelectorAll('#main-content')).toHaveLength(1);
+      expect(root.querySelector('.public-desktop-nav')).toBeNull();
+    },
+  );
+
+  it('keeps native account routing outside the web auth shell', async () => {
+    nativeRuntime.isNative = true;
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    await TestBed.inject(Router).navigateByUrl('/login');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-public-shell')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.native-site-header')).not.toBeNull();
   });
 
   it('opens catalogue search in the header without routing and restores the trigger on Escape', async () => {

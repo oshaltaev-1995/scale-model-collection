@@ -89,6 +89,23 @@ covers all 45 targets after the Owner supplied the English Dosug original. Local
 serves only verified in-memory PNGs, not arbitrary filenames or remote URLs. No account session,
 production upload, owner API call or additional write route is introduced.
 
+## Local editorial descriptions
+
+Add `--editorial-manifest reference/catalogue/catalogue-editorial-descriptions-v1.json` to project
+the reviewed RU/EN copy into the existing public `description` fields. The manifest is the single
+editorial source for a later explicit import into manufacturer/series `description_ru` and
+`description_en` fields; no generated frontend text map or database change is needed for preview.
+Virtual manufacturer groups currently have no production DTO description field: their text is
+a local projection until a later backend read-model change and reviewed content application.
+
+Schema is `OMA_CATALOGUE_EDITORIAL_DESCRIPTIONS_V1`, with `items` containing exact `target_kind`,
+`target_key`, `ru`, `en`, and optional provenance such as `sources`. Both texts must be nonempty
+and at most 1,000 characters. Duplicate or malformed identities are rejected at startup. Existing
+entity-kind boundaries are preserved in lists/details/nested entities and discovery; unlisted
+targets keep the upstream description. Text is plain editorial content, not HTML or a system
+translation key. The frontend displays it as a normal header paragraph without an information
+popover; existing logo attribution remains a separate normal link.
+
 Security checks run without live services:
 
 ```sh

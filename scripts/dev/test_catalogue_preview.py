@@ -17,6 +17,7 @@ from types import SimpleNamespace
 sys.path.insert(0, str(Path(__file__).parent))
 from catalogue_preview import (
     API_PREFIX,
+    EDITORIAL_SCHEMA,
     LOCAL_LOGO_ROUTE,
     LOCAL_LOGO_SCHEMA,
     MEDIA_ROUTE,
@@ -28,6 +29,7 @@ from catalogue_preview import (
     ThreadingHTTPServer,
     anonymous_request,
     checked_media_url,
+    load_editorial_descriptions,
 )
 
 ITEM = "c645c092-e88c-4b85-b02b-2e1f4a5238a2"
@@ -418,6 +420,79 @@ class LocalLogoTests(unittest.TestCase):
             en["popular_models"][0]["manufacturer"]["logo_url"],
         )
         self.assertTrue(ru["manufacturers"][0]["logo_url"].startswith(MEDIA_ROUTE))
+
+
+class EditorialDescriptionTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.manifest = Path(self.temporary.name) / "editorial.json"
+        self.row = {
+            "target_kind": "manufacturer",
+            "target_key": ITEM,
+            "ru": "Модели советской автомобильной техники.",
+            "en": "Models of Soviet road vehicles.",
+        }
+
+    def load(self, rows):
+        self.manifest.write_text(
+            json.dumps({"schema": EDITORIAL_SCHEMA, "items": rows})
+        )
+        return load_editorial_descriptions(self.manifest)
+
+    def test_exact_target_and_locale_project_to_the_existing_description_field(self):
+        editorial = self.load(
+            [
+                self.row,
+                {
+                    **self.row,
+                    "target_kind": "manufacturer_group",
+                    "target_key": "saratov-lineage",
+                },
+            ]
+        )
+        payload = {
+            "id": ITEM,
+            "description": "Item-specific facts stay intact.",
+            "manufacturer": {
+                "id": ITEM,
+                "description": "Old manufacturer description.",
+            },
+        }
+        source = SimpleNamespace(get_json=lambda _path, _locale: copy.deepcopy(payload))
+        bridge = PreviewBridge(source, editorial_descriptions=editorial)
+        for locale in ("ru", "en"):
+            document = bridge.public_json(API_PREFIX + "items/" + ITEM, locale)
+            self.assertEqual(document["manufacturer"]["description"], self.row[locale])
+            self.assertEqual(document["description"], payload["description"])
+        source.get_json = lambda _path, _locale: {
+            "items": [{"id": ITEM, "description": "Unmapped series."}]
+        }
+        self.assertEqual(
+            bridge.public_json(API_PREFIX + "series", "en")["items"][0]["description"],
+            "Unmapped series.",
+        )
+        source.get_json = lambda _path, _locale: {
+            "items": [
+                {"key": "saratov-lineage"},
+                {"key": "nash-avtoprom", "description": "NAP upstream."},
+            ]
+        }
+        groups = bridge.public_json(API_PREFIX + "manufacturer-groups", "ru")["items"]
+        self.assertEqual(groups[0]["description"], self.row["ru"])
+        self.assertEqual(groups[1]["description"], "NAP upstream.")
+
+    def test_editorial_manifest_rejects_duplicate_targets_and_missing_bilingual_copy(
+        self,
+    ):
+        for rows in (
+            [self.row, self.row],
+            [{**self.row, "en": "  "}],
+            [{**self.row, "target_key": "not-a-uuid"}],
+            [{**self.row, "ru": "x" * 1001}],
+        ):
+            with self.subTest(rows=rows), self.assertRaises(PreviewError):
+                self.load(rows)
 
 
 if __name__ == "__main__":

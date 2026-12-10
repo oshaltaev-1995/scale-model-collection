@@ -18,7 +18,6 @@ import { finalize } from 'rxjs';
 import { AuthService } from '../core/auth.service';
 import { PRIVACY_POLICY_VERSION, TERMS_VERSION } from '../core/legal-documents';
 import { LocaleService } from '../core/locale.service';
-import { ThemeService } from '../core/theme.service';
 
 type AuthMode = 'login' | 'register' | 'verify' | 'forgot' | 'reset';
 
@@ -36,7 +35,7 @@ export class AuthPage implements OnInit {
   private readonly injector = inject(Injector);
   private readonly destroyRef = inject(DestroyRef);
   private readonly verificationTarget = viewChild<ElementRef<HTMLElement>>('verificationTarget');
-  protected readonly theme = inject(ThemeService);
+  protected readonly authLinkQuery = { returnUrl: this.requestedReturnUrl() };
   protected readonly mode = this.route.snapshot.data['mode'] as AuthMode;
   protected readonly busy = signal(false);
   protected readonly error = signal('');
@@ -250,9 +249,13 @@ export class AuthPage implements OnInit {
       });
   }
 
-  private returnUrl(): string {
+  private requestedReturnUrl(): string | null {
     const value = this.route.snapshot.queryParamMap.get('returnUrl');
-    return value?.startsWith('/') && !value.startsWith('//') ? value : '/home';
+    return value?.startsWith('/') && !value.startsWith('//') ? value : null;
+  }
+
+  private returnUrl(): string {
+    return this.requestedReturnUrl() ?? '/home';
   }
 
   private successMessage(): string {

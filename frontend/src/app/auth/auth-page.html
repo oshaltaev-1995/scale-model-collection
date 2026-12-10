@@ -1,18 +1,26 @@
 <section class="auth-shell">
-  <div class="auth-hero" [class.auth-hero-light]="theme.effective() === 'light'" aria-hidden="true">
-    <img
-      [src]="
-        theme.effective() === 'dark'
-          ? 'brand/oma-verstas-illustration-secondary-transparent.svg'
-          : 'brand/oma-verstas-illustration-primary-transparent.svg'
-      "
-      alt=""
-    />
-    <div class="auth-hero-caption">
-      <strong i18n="@@authBrandLine">Your collection, your space.</strong>
-    </div>
+  <div class="auth-hero" aria-hidden="true">
+    <img src="brand/oma-verstas-primary-monochrome-light.svg" width="1536" height="1024" alt="" />
   </div>
   <section class="auth-card">
+    @if (mode === 'login' || mode === 'register') {
+      <nav class="auth-switch" aria-label="Account links" i18n-aria-label="@@accountLinksLabel">
+        <a
+          routerLink="/login"
+          [queryParams]="authLinkQuery"
+          [attr.aria-current]="mode === 'login' ? 'page' : null"
+          i18n="@@milaAuthLoginTitle"
+          >Sign in</a
+        >
+        <a
+          routerLink="/register"
+          [queryParams]="authLinkQuery"
+          [attr.aria-current]="mode === 'register' ? 'page' : null"
+          i18n="@@milaAuthRegisterTitle"
+          >Create an account</a
+        >
+      </nav>
+    }
     @if (sessionUnavailable()) {
       <div class="auth-session-warning" role="alert">
         <p i18n="@@authSessionCheckUnavailable">
@@ -30,11 +38,7 @@
     }
     @switch (mode) {
       @case ('register') {
-        <p class="eyebrow" i18n="@@registerEyebrow">Collection manager</p>
-        <h1 i18n="@@registerTitle">Manage your collection</h1>
-        <p i18n="@@registerIntro">
-          Models, photos, catalogue details and collecting history — together in your own space.
-        </p>
+        <h1 i18n="@@milaAuthRegisterTitle">Create an account</h1>
         @if (!success()) {
           <aside class="registration-note" role="note">
             @if (inviteOnly() === true) {
@@ -77,8 +81,7 @@
         </p>
       }
       @default {
-        <p class="eyebrow" i18n="@@loginEyebrow">Collection manager</p>
-        <h1 i18n="@@loginTitle">Return to your collection</h1>
+        <h1 i18n="@@milaAuthLoginTitle">Sign in</h1>
       }
     }
 
@@ -90,6 +93,7 @@
             #verificationTarget
             class="button-link primary"
             routerLink="/login"
+            [queryParams]="authLinkQuery"
             i18n="@@loginAction"
           >
             Sign in
@@ -240,37 +244,28 @@
     }
 
     @if (mode === 'login' && loginNeedsVerification()) {
-      <a class="verification-recovery" routerLink="/verify-email" i18n="@@verificationRequestLink">
+      <a
+        class="verification-recovery"
+        routerLink="/verify-email"
+        [queryParams]="authLinkQuery"
+        i18n="@@verificationRequestLink"
+      >
         Request a verification email
       </a>
     }
 
-    @if (mode === 'login') {
-      <section class="auth-public" aria-labelledby="auth-public-heading">
-        <h2 id="auth-public-heading" i18n="@@loginExploreWithoutAccount">
-          Explore without signing in
-        </h2>
-        <div class="auth-public-actions">
-          <a class="button-link" routerLink="/demo" i18n="@@demoTry">Try the demo</a>
-          <a class="button-link" routerLink="/catalogue" i18n="@@browseCatalogue"
-            >Browse Catalogue</a
+    @if (mode === 'login' || (mode !== 'register' && !verificationFinished())) {
+      <nav class="auth-links" aria-label="Account links" i18n-aria-label="@@accountLinksLabel">
+        @if (mode !== 'login') {
+          <a routerLink="/login" [queryParams]="authLinkQuery" i18n="@@haveAccount"
+            >Already registered? Sign in</a
           >
-        </div>
-      </section>
+        } @else {
+          <a routerLink="/forgot-password" [queryParams]="authLinkQuery" i18n="@@forgotLink"
+            >Forgot password?</a
+          >
+        }
+      </nav>
     }
-
-    <nav aria-label="Account links" i18n-aria-label="@@accountLinksLabel">
-      @if (mode !== 'login' && !verificationFinished()) {
-        <a routerLink="/login" i18n="@@haveAccount">Already registered? Sign in</a>
-      }
-      @if (mode === 'login') {
-        <a routerLink="/register" i18n="@@needAccount">Create an account</a>
-        <a routerLink="/forgot-password" i18n="@@forgotLink">Forgot password?</a>
-      }
-      <a routerLink="/community-guidelines" i18n="@@communityGuidelinesLink"
-        >Community Guidelines</a
-      >
-      <a routerLink="/contacts" i18n="@@contactsLink">Contacts & privacy requests</a>
-    </nav>
   </section>
 </section>

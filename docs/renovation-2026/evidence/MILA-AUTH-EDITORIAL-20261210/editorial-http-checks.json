@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "targets": 45,
+  "localized_descriptions_verified": 90,
+  "key_collisions": 0,
+  "production_mutations": false,
+  "group_description_scope": "local_preview_projection"
+}

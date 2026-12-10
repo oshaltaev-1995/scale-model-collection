@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
+import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
@@ -14,10 +14,11 @@ async function render(
   token = '',
   sessionUnavailable = false,
   inviteOnly = false,
+  returnUrl?: string,
 ): Promise<ComponentFixture<AuthPage>> {
   const auth = {
     handleError: () => 'error',
-    login: () => of({}),
+    login: vi.fn(() => of({ preferred_locale: 'en' })),
     register: () => of({ code: 'AUTH_REGISTRATION_ACCEPTED' }),
     registrationInviteOnly: () => of(inviteOnly),
     requestPasswordReset: () => of({ code: 'AUTH_RESET_ACCEPTED' }),
@@ -43,6 +44,7 @@ async function render(
             data: { mode },
             queryParamMap: convertToParamMap({
               ...(token ? { token } : {}),
+              ...(returnUrl ? { returnUrl } : {}),
               ...(sessionUnavailable ? { session: 'unavailable' } : {}),
             }),
           },
@@ -74,11 +76,65 @@ function submit(fixture: ComponentFixture<AuthPage>): void {
 describe('AuthPage mode-specific submission', () => {
   afterEach(() => TestBed.resetTestingModule());
 
+  it.each(['login', 'register'] as const)(
+    'presents the %s form with existing monochrome artwork and no demo or marketing block',
+    async (mode) => {
+      const fixture = await render(mode);
+      const root = fixture.nativeElement as HTMLElement;
+      expect(root.querySelector('.auth-hero img')?.getAttribute('src')).toBe(
+        'brand/oma-verstas-primary-monochrome-light.svg',
+      );
+      expect(root.querySelector('.auth-hero')?.getAttribute('aria-hidden')).toBe('true');
+      expect(root.querySelector('.auth-public')).toBeNull();
+      expect(root.querySelector('a[href="/demo"]')).toBeNull();
+      expect(root.querySelector('.auth-switch a[aria-current="page"]')?.getAttribute('href')).toBe(
+        `/${mode}`,
+      );
+      expect(root.querySelector('#email')?.getAttribute('autocomplete')).toBe('email');
+      expect(root.querySelector('#password')?.getAttribute('autocomplete')).toBe(
+        mode === 'login' ? 'current-password' : 'new-password',
+      );
+    },
+  );
+
+  it('preserves an internal return destination between auth pages without copying token or session parameters', async () => {
+    const destination = '/collections?addToCollection=garage';
+    const fixture = await render('login', 'private-verification-token', true, false, destination);
+    const root = fixture.nativeElement as HTMLElement;
+    for (const selector of [
+      '.auth-switch a[routerLink="/register"]',
+      '.auth-links a[routerLink="/forgot-password"]',
+    ]) {
+      const href = root.querySelector(selector)?.getAttribute('href');
+      expect(href).toContain(encodeURIComponent(destination));
+      expect(href).not.toContain('private-verification-token');
+      expect(href).not.toContain('session=');
+    }
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    fill(fixture, '#email', 'collector@example.com');
+    fill(fixture, '#password', 'correct horse battery staple');
+    submit(fixture);
+    expect(navigate).toHaveBeenCalledExactlyOnceWith(destination);
+  });
+
+  it('omits an external return destination from auth links and uses the existing home fallback', async () => {
+    const fixture = await render('login', '', false, false, '//external.invalid');
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.auth-switch a[routerLink="/register"]')?.getAttribute('href')).toBe(
+      '/register',
+    );
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    fill(fixture, '#email', 'collector@example.com');
+    fill(fixture, '#password', 'correct horse battery staple');
+    submit(fixture);
+    expect(navigate).toHaveBeenCalledExactlyOnceWith('/home');
+  });
+
   it('requires credentials and two separate unchecked legal acknowledgements', async () => {
     const fixture = await render('register');
     expect(fixture.nativeElement.querySelector('.auth-shell')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('.auth-hero img')?.getAttribute('src')).toBe(
-      'brand/oma-verstas-illustration-primary-transparent.svg',
+      'brand/oma-verstas-primary-monochrome-light.svg',
     );
     expect(fixture.nativeElement.querySelector('.auth-card')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('.registration-note')?.textContent).toContain(

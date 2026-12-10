@@ -185,7 +185,7 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
 
   protected seriesDetails(row: CatalogueSeriesDetail): string {
     const { series } = row;
-    return [this.seriesReleaseSummary(row), series.description].filter(Boolean).join(' ');
+    return series.description?.trim() || this.seriesReleaseSummary(row);
   }
 
   private seriesReleaseSummary(row: CatalogueSeriesDetail): string {

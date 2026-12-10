@@ -844,7 +844,12 @@ describe('CataloguePage', () => {
 
 describe('Catalogue section routes', () => {
   const groups = [
-    { key: 'saratov-lineage', item_count: 52, logo_url: '/catalogue-logos/saratov.webp' },
+    {
+      key: 'saratov-lineage',
+      item_count: 52,
+      logo_url: '/catalogue-logos/saratov.webp',
+      description: 'Saratov manufacturers and their historic model families.',
+    },
     { key: 'nash-avtoprom', item_count: 37, logo_url: '/catalogue-logos/nash.webp' },
   ];
   const paginated = (items: unknown[] = []) =>
@@ -969,10 +974,9 @@ describe('Catalogue section routes', () => {
     const router = TestBed.inject(Router);
     const root = harness.routeNativeElement!;
     expect(root.textContent).toContain('Page 2 of 5');
+    expect(root.querySelector('.taxonomy-description')?.textContent).toBe(groups[0].description);
     expect(root.textContent).not.toContain('Editorial preparation details');
-    root.querySelector<HTMLButtonElement>('app-info-disclosure button')!.click();
-    harness.detectChanges();
-    expect(root.textContent).toContain('Editorial preparation details');
+    expect(root.querySelector('app-catalogue-section-header app-info-disclosure')).toBeNull();
 
     root
       .querySelector<HTMLButtonElement>('app-catalogue-pagination button[aria-label="Next"]')!

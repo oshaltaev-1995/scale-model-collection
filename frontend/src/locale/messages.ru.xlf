@@ -34908,6 +34908,14 @@
         <source>This response belongs to another logo language. Select that language before continuing.</source>
         <target state="final">Этот ответ относится к другому языку логотипа. Выберите этот язык перед продолжением.</target>
       </trans-unit>
+      <trans-unit id="milaAuthLoginTitle" datatype="html">
+        <source>Sign in</source>
+        <target state="final">Вход</target>
+      </trans-unit>
+      <trans-unit id="milaAuthRegisterTitle" datatype="html">
+        <source>Create an account</source>
+        <target state="final">Регистрация</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -105,13 +105,13 @@ describe('CatalogueSeriesPage', () => {
     );
   });
 
-  it('shows the composition note only when the information button is opened', () => {
+  it('shows the description directly without an information button or repeated release summary', () => {
     const root = fixture.nativeElement as HTMLElement;
-    const info = root.querySelector<HTMLButtonElement>('app-info-disclosure button')!;
-    expect(root.textContent).not.toContain(series.description);
-    info.click();
-    fixture.detectChanges();
-    expect(root.querySelector('.info-popover')?.textContent).toContain(series.description);
+    expect(root.querySelector('.taxonomy-description')?.textContent).toBe(series.description);
+    expect(root.querySelector('app-catalogue-section-header app-info-disclosure')).toBeNull();
+    expect(root.querySelector('.taxonomy-description')?.textContent).not.toContain(
+      'The series has ended',
+    );
   });
 
   it('refreshes a late card image with the displayed series filters and page', () => {

@@ -1,0 +1,52 @@
+{
+  "scope": "local_only",
+  "frontend": {
+    "test_files": 119,
+    "tests_passed": 984,
+    "lint": "PASS",
+    "format": "PASS",
+    "localized_build": "PASS",
+    "messages_per_locale": 4196
+  },
+  "preview": {
+    "unit_tests_passed": 17,
+    "ruff": "PASS"
+  },
+  "production_mutations": false,
+  "auth_forms_submitted": false,
+  "new_accounts_created": false,
+  "identity_api_changes": false,
+  "native_branch_changed": false,
+  "figma_design_edited": false,
+  "design_basis": "Existing Mila tokens, approved branding, browser-reviewed style guide; no separate supplied auth frame",
+  "editorial": {
+    "targets": 45,
+    "texts": 90,
+    "languages": [
+      "ru",
+      "en"
+    ],
+    "sentences_per_text": "1–2",
+    "shortest_chars": 81,
+    "longest_chars": 205,
+    "sources_per_entry": true,
+    "http_exact_text_checks": 90,
+    "header_button_removal": "manufacturer,group,series confirmed in Chrome",
+    "responsive_widths": [
+      390,
+      744
+    ],
+    "production_content_imported": false,
+    "browser_review": [
+      "Dosug RU/EN",
+      "NAP EN",
+      "Modimio bus special issues RU/EN"
+    ]
+  },
+  "stand_left_open": "http://localhost:24300/ru/login",
+  "logo_regression_checks": {
+    "targets": 45,
+    "sha256": "PASS",
+    "RU_unchanged": true
+  }
+}

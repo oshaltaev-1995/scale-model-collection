@@ -1,0 +1,60 @@
+{
+  "targets_total": 45,
+  "target_kinds": {
+    "manufacturer": 28,
+    "manufacturer_group": 3,
+    "series": 14
+  },
+  "ready_targets": 45,
+  "missing_targets": 0,
+  "unique_en_files": 44,
+  "unused_en_files": [],
+  "ready_localization_by_target": {
+    "shared": 11,
+    "localized": 34
+  },
+  "unique_shared_files": 11,
+  "unique_localized_files": 33,
+  "mapping_errors": [],
+  "missing_names": [],
+  "locale_header": "X-OMA-Locale",
+  "scope": "local_redesign",
+  "backend_checks": {
+    "result": "PASS",
+    "tests": 20,
+    "isolated_database": "smc_logo_locale_test",
+    "suites": [
+      "test_catalogue_logo_locales.py",
+      "test_catalogue_logo_locale_migration.py",
+      "test_catalogue_logos.py",
+      "test_catalogue_logo_migration.py"
+    ]
+  },
+  "production_mutations": false,
+  "frontend_checks": {
+    "focused_tests": 23,
+    "result": "PASS",
+    "lint": "PASS",
+    "format": "PASS",
+    "i18n_messages_per_locale": 4194,
+    "localized_build": "PASS",
+    "budget_note": "Existing warnings remain; hard error budgets unchanged."
+  },
+  "preview_unit_checks": {
+    "tests": 15,
+    "result": "PASS"
+  },
+  "dosug_source_sha256": "1f8816d7cbcf991c2695dfa906d3c1214427270a292296e2f01dadb76cd090a1",
+  "browser_checks": {
+    "result": "PASS",
+    "manufacturer_catalogue": "EN and RU,16/16 logos loaded in both",
+    "dosug": "English logo loaded",
+    "modimio": "Three EN logos loaded;RU names verified",
+    "responsive_overflow": {
+      "mobile_390": false,
+      "tablet_768": false
+    },
+    "viewport_override_reset": true,
+    "left_open": "http://localhost:24300/en/catalogue"
+  }
+}

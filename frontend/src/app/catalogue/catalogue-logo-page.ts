@@ -26,6 +26,7 @@ import {
 
 import {
   CatalogueLogoHistoryItem,
+  CatalogueLogoLocaleScope,
   CatalogueLogoOperation,
   CatalogueLogoRightsBasis,
   CatalogueLogoService,
@@ -110,6 +111,7 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   );
 
   protected targetKind: CatalogueLogoTargetKind = 'manufacturer';
+  protected localeScope: CatalogueLogoLocaleScope = 'default';
   protected targetKey = '';
   protected targetQuery = '';
   protected selectedFile: File | null = null;
@@ -160,6 +162,8 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
     const params = this.route.snapshot.queryParamMap;
     const requestedKind = params.get('kind');
     if (this.isTargetKind(requestedKind)) this.targetKind = requestedKind;
+    const requestedScope = params.get('locale_scope');
+    if (this.isLocaleScope(requestedScope)) this.localeScope = requestedScope;
     const requestedReturn = params.get('returnTo');
     if (requestedReturn?.startsWith('/catalogue/')) this.returnTo = requestedReturn;
     this.targetKey = params.get('target') ?? '';
@@ -171,6 +175,8 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.targetSearchGeneration += 1;
+    this.targetLoadVersion += 1;
+    this.operationLoadVersion += 1;
     this.revokePreview();
   }
 
@@ -221,6 +227,8 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
     this.targetKey = '';
     this.detail.set(null);
     this.history.set([]);
+    this.historyNextCursor.set(null);
+    this.disableDialogOpen.set(false);
     this.operation.set(null);
     this.editing.set(false);
     this.newAttemptRequired.set(false);
@@ -237,6 +245,8 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
     this.targetKey = key;
     this.detail.set(null);
     this.history.set([]);
+    this.historyNextCursor.set(null);
+    this.disableDialogOpen.set(false);
     this.operation.set(null);
     this.editing.set(false);
     this.newAttemptRequired.set(false);
@@ -250,6 +260,27 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
     }
     void this.updateUrl(null);
     void this.loadTarget();
+  }
+
+  protected changeLocaleScope(scope: CatalogueLogoLocaleScope): void {
+    if (this.busy() || !this.isLocaleScope(scope) || scope === this.localeScope) return;
+    this.targetLoadVersion += 1;
+    this.operationLoadVersion += 1;
+    this.localeScope = scope;
+    this.detail.set(null);
+    this.history.set([]);
+    this.historyNextCursor.set(null);
+    this.operation.set(null);
+    this.disableDialogOpen.set(false);
+    this.editing.set(false);
+    this.newAttemptRequired.set(false);
+    this.clearSelectedFile();
+    this.unavailablePreviewUrl.set(null);
+    this.invalidateReview();
+    this.error.set('');
+    this.notice.set('');
+    void this.updateUrl(null);
+    if (this.targetKey) void this.loadTarget();
   }
 
   protected chooseFile(event: Event): void {
@@ -331,12 +362,24 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
           expected_content_sha256: checksum,
         }),
       );
+      if (!this.intentMatchesContext(intent)) {
+        this.showScopeMismatch();
+        return;
+      }
       this.operation.set(intent.operation);
       await this.updateUrl(intent.operation.id);
       if (intent.upload) await this.uploadFile(intent.upload, command.file);
       const operation = await firstValueFrom(this.api.finalizeOperation(intent.operation.id));
+      if (!this.operationMatchesTarget(operation)) {
+        this.showOperationMismatch(operation);
+        return;
+      }
       this.operation.set(operation);
-      await this.loadTarget(command.payload.target_kind, command.payload.target_key);
+      await this.loadTarget(
+        command.payload.target_kind,
+        command.payload.target_key,
+        command.payload.locale_scope,
+      );
       if (operation.status === 'succeeded') {
         this.notice.set($localize`:@@catalogueLogoActivated:Logo saved and activated.`);
         this.resetFormAfterSuccess();
@@ -366,14 +409,16 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   protected async resumeOperation(): Promise<void> {
     const selected = this.operation();
     if (!selected || this.busy()) return;
+    if (!this.operationMatchesTarget(selected)) {
+      this.showOperationMismatch(selected);
+      return;
+    }
     this.busy.set(true);
     this.error.set('');
     try {
       const current = await firstValueFrom(this.api.getOperation(selected.id));
       if (!this.operationMatchesTarget(current)) {
-        this.showError(
-          $localize`:@@catalogueLogoOperationTargetMismatch:This saved operation belongs to another Catalogue target.`,
-        );
+        this.showOperationMismatch(current);
         return;
       }
       this.operation.set(current);
@@ -391,6 +436,14 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
           return;
         }
         const resume = await firstValueFrom(this.api.resumeUpload(current.id));
+        if (
+          !this.intentMatchesContext(resume) ||
+          resume.operation.id !== current.id ||
+          resume.logo.id !== current.logo_id
+        ) {
+          this.showScopeMismatch();
+          return;
+        }
         const checksum = await this.sha256(file);
         if (checksum !== resume.expected_content_sha256) {
           this.showError(
@@ -411,6 +464,10 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
         result = await firstValueFrom(this.api.retryVerification(current.id));
       } else if (current.status === 'processing' || current.status === 'activated') {
         result = await firstValueFrom(this.api.finalizeOperation(current.id));
+      }
+      if (!this.operationMatchesTarget(result)) {
+        this.showOperationMismatch(result);
+        return;
       }
       this.operation.set(result);
       await this.loadTarget();
@@ -453,7 +510,13 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   }
 
   protected openDisableDialog(): void {
-    if (this.detail()?.active) this.disableDialogOpen.set(true);
+    const detail = this.detail();
+    if (
+      !this.busy() &&
+      detail?.locale_scope === this.localeScope &&
+      detail.active?.locale_scope === this.localeScope
+    )
+      this.disableDialogOpen.set(true);
   }
 
   protected closeDisableDialog(): void {
@@ -462,18 +525,22 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
 
   protected async confirmDisable(): Promise<void> {
     const active = this.detail()?.active;
-    if (!active || this.busy()) return;
+    if (!active || active.locale_scope !== this.localeScope || this.busy()) return;
     this.busy.set(true);
     this.error.set('');
     try {
       const result = await firstValueFrom(this.api.disable(active.id, crypto.randomUUID()));
+      if (!this.operationMatchesTarget(result)) {
+        this.showOperationMismatch(result);
+        return;
+      }
       this.operation.set(result);
       this.disableDialogOpen.set(false);
       await this.updateUrl(result.id);
       await this.loadTarget();
       if (result.status === 'succeeded') {
         this.notice.set(
-          $localize`:@@catalogueLogoDisabled:Logo disabled. The public Catalogue now uses its text fallback.`,
+          $localize`:@@catalogueLogoDisabledLocale:Selected logo disabled. The Catalogue uses its remaining logo or text fallback.`,
         );
         queueMicrotask(() => this.successStatus?.nativeElement.focus());
       } else {
@@ -494,10 +561,22 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
     if (!cursor || !this.targetKey || this.busy()) return;
     const kind = this.targetKind;
     const key = this.targetKey;
+    const scope = this.localeScope;
+    const version = this.targetLoadVersion;
     this.busy.set(true);
     try {
-      const page = await firstValueFrom(this.api.getTarget(kind, key, cursor));
-      if (this.targetKind !== kind || this.targetKey !== key) return;
+      const page = await firstValueFrom(this.api.getTarget(kind, key, cursor, scope));
+      if (
+        version !== this.targetLoadVersion ||
+        this.targetKind !== kind ||
+        this.targetKey !== key ||
+        this.localeScope !== scope
+      )
+        return;
+      if (!this.detailMatchesContext(page, kind, key, scope)) {
+        this.showScopeMismatch();
+        return;
+      }
       const known = new Set(this.history().map((row) => row.id));
       this.history.update((rows) => [...rows, ...page.history.filter((row) => !known.has(row.id))]);
       this.historyNextCursor.set(page.history_next_cursor);
@@ -519,6 +598,8 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
       !loaded ||
       loaded.target.kind !== this.targetKind ||
       loaded.target.key !== this.targetKey ||
+      loaded.locale_scope !== this.localeScope ||
+      (currentOperation && !this.operationMatchesTarget(currentOperation)) ||
       !this.selectedFile ||
       !this.rightsBasis ||
       !this.rightsConfirmed ||
@@ -643,20 +724,22 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   private async loadTarget(
     kind: CatalogueLogoTargetKind = this.targetKind,
     key: string = this.targetKey,
+    scope: CatalogueLogoLocaleScope = this.localeScope,
   ): Promise<void> {
     if (!key) return;
     const version = ++this.targetLoadVersion;
     this.targetLoading.set(true);
     try {
-      const result = await firstValueFrom(this.api.getTarget(kind, key));
+      const result = await firstValueFrom(this.api.getTarget(kind, key, undefined, scope));
       if (
         version !== this.targetLoadVersion ||
         this.targetKind !== kind ||
-        this.targetKey !== key
+        this.targetKey !== key ||
+        this.localeScope !== scope
       ) {
         return;
       }
-      if (result.target.kind !== kind || result.target.key !== key) {
+      if (!this.detailMatchesContext(result, kind, key, scope)) {
         this.detail.set(null);
         this.showError(
           $localize`:@@catalogueLogoDetailMismatch:The Catalogue target response did not match the selected target.`,
@@ -671,8 +754,7 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
       if (
         !this.operation() &&
         result.latest_operation &&
-        result.latest_operation.target_kind === kind &&
-        result.latest_operation.target_key === key
+        this.operationMatchesTarget(result.latest_operation)
       ) {
         this.operation.set(result.latest_operation);
       }
@@ -680,7 +762,8 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
       if (
         version === this.targetLoadVersion &&
         this.targetKind === kind &&
-        this.targetKey === key
+        this.targetKey === key &&
+        this.localeScope === scope
       ) {
         this.detail.set(null);
         this.showError(
@@ -697,6 +780,10 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
     try {
       const result = await firstValueFrom(this.api.getOperation(operationId));
       if (version !== this.operationLoadVersion) return;
+      if (result.locale_scope !== this.localeScope) {
+        this.showScopeMismatch();
+        return;
+      }
       if (this.targetKey && !this.operationMatchesTarget(result)) {
         this.showError(
           $localize`:@@catalogueLogoOperationTargetMismatch:This saved operation belongs to another Catalogue target.`,
@@ -783,6 +870,7 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
       payload: {
         target_kind: target.kind,
         target_key: target.key,
+        locale_scope: this.localeScope,
         filename: file.name,
         media_type: file.type as SupportedMediaType,
         rights_basis: basis,
@@ -800,7 +888,58 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   }
 
   private operationMatchesTarget(operation: CatalogueLogoOperation): boolean {
-    return operation.target_kind === this.targetKind && operation.target_key === this.targetKey;
+    return (
+      operation.target_kind === this.targetKind &&
+      operation.target_key === this.targetKey &&
+      operation.locale_scope === this.localeScope
+    );
+  }
+
+  private detailMatchesContext(
+    detail: CatalogueLogoTargetDetail,
+    kind: CatalogueLogoTargetKind,
+    key: string,
+    scope: CatalogueLogoLocaleScope,
+  ): boolean {
+    return (
+      detail.target.kind === kind &&
+      detail.target.key === key &&
+      detail.locale_scope === scope &&
+      (!detail.active || detail.active.locale_scope === scope) &&
+      detail.history.every((row) => row.locale_scope === scope) &&
+      (!detail.latest_operation ||
+        (detail.latest_operation.target_kind === kind &&
+          detail.latest_operation.target_key === key &&
+          detail.latest_operation.locale_scope === scope))
+    );
+  }
+
+  private intentMatchesContext(intent: CatalogueLogoUploadIntent): boolean {
+    return (
+      this.operationMatchesTarget(intent.operation) &&
+      intent.logo.target_kind === this.targetKind &&
+      intent.logo.target_key === this.targetKey &&
+      intent.logo.locale_scope === this.localeScope &&
+      intent.logo.id === intent.operation.logo_id
+    );
+  }
+
+  private showScopeMismatch(): void {
+    this.showError(
+      $localize`:@@catalogueLogoOperationScopeMismatch:This response belongs to another logo language. Select that language before continuing.`,
+    );
+  }
+
+  private showOperationMismatch(operation: CatalogueLogoOperation): void {
+    if (operation.locale_scope !== this.localeScope) this.showScopeMismatch();
+    else
+      this.showError(
+        $localize`:@@catalogueLogoOperationTargetMismatch:This saved operation belongs to another Catalogue target.`,
+      );
+  }
+
+  private isLocaleScope(value: string | null): value is CatalogueLogoLocaleScope {
+    return value === 'default' || value === 'ru' || value === 'en';
   }
 
   private clearSelectedFile(): void {
@@ -821,6 +960,7 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
       queryParams: {
         kind: this.targetKind,
         target: this.targetKey || null,
+        locale_scope: this.localeScope === 'default' ? null : this.localeScope,
         operation: operationId,
         returnTo: this.returnTo,
       },

@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
 
+export type CatalogueLogoLocaleScope = 'default' | 'ru' | 'en';
 export type CatalogueLogoTargetKind = 'manufacturer' | 'series' | 'manufacturer_group';
 export type CatalogueLogoRightsBasis =
   | 'own_work'
@@ -43,6 +44,7 @@ export interface CatalogueLogoTechnicalSummary {
 }
 
 export interface CatalogueLogoActive {
+  locale_scope: CatalogueLogoLocaleScope;
   id: string;
   status: string;
   original_filename: string;
@@ -56,6 +58,7 @@ export interface CatalogueLogoActive {
 }
 
 export interface CatalogueLogoHistoryItem {
+  locale_scope: CatalogueLogoLocaleScope;
   id: string;
   status: string;
   original_filename: string;
@@ -70,6 +73,7 @@ export interface CatalogueLogoHistoryItem {
 }
 
 export interface CatalogueLogoOperation {
+  locale_scope: CatalogueLogoLocaleScope;
   id: string;
   operation_kind: 'activate' | 'disable';
   target_kind: CatalogueLogoTargetKind;
@@ -89,6 +93,7 @@ export interface CatalogueLogoOperation {
 }
 
 export interface CatalogueLogoTargetDetail {
+  locale_scope: CatalogueLogoLocaleScope;
   target: CatalogueLogoTarget;
   active: CatalogueLogoActive | null;
   history: CatalogueLogoHistoryItem[];
@@ -97,6 +102,7 @@ export interface CatalogueLogoTargetDetail {
 }
 
 export interface CatalogueLogoEvidence {
+  locale_scope: CatalogueLogoLocaleScope;
   id: string;
   target_kind: CatalogueLogoTargetKind;
   target_key: string;
@@ -128,6 +134,7 @@ export interface CatalogueLogoUploadResume extends CatalogueLogoUploadIntent {
 }
 
 export interface CatalogueLogoUploadCommand {
+  locale_scope: CatalogueLogoLocaleScope;
   target_kind: CatalogueLogoTargetKind;
   target_key: string;
   filename: string;
@@ -168,8 +175,9 @@ export class CatalogueLogoService {
     kind: CatalogueLogoTargetKind,
     key: string,
     historyCursor?: string,
+    localeScope: CatalogueLogoLocaleScope = 'default',
   ): Observable<CatalogueLogoTargetDetail> {
-    let params = new HttpParams().set('history_limit', '10');
+    let params = new HttpParams().set('history_limit', '10').set('locale_scope', localeScope);
     if (historyCursor) params = params.set('history_cursor', historyCursor);
     return this.http.get<CatalogueLogoTargetDetail>(
       `${this.apiBase}/catalogue/logos/targets/${encodeURIComponent(kind)}/${encodeURIComponent(key)}`,

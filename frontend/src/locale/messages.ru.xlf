@@ -34876,6 +34876,38 @@
         <source>Browse section: <x id="SECTION_NAME" equiv-text="label"/></source>
         <target state="final">Открыть раздел: <x id="SECTION_NAME" equiv-text="label"/></target>
       </trans-unit>
+      <trans-unit id="catalogueLogoLanguage" datatype="html">
+        <source>Logo language</source>
+        <target state="final">Язык логотипа</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoLanguageGeneral" datatype="html">
+        <source>General</source>
+        <target state="final">Общий</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoLanguageRussian" datatype="html">
+        <source>RU</source>
+        <target state="final">RU</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoLanguageEnglish" datatype="html">
+        <source>EN</source>
+        <target state="final">EN</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoLanguageHelp" datatype="html">
+        <source>General is the fallback when a language has no separate logo. RU and EN are managed separately.</source>
+        <target state="final">Общий используется, если для языка нет отдельного логотипа. Версии RU и EN управляются отдельно.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoLocaleEmptyHelp" datatype="html">
+        <source>No logo is active in this slot. The Catalogue can use the general logo or text name.</source>
+        <target state="final">Для этого варианта нет активного логотипа. Каталог может использовать общий логотип или текстовое название.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDisabledLocale" datatype="html">
+        <source>Selected logo disabled. The Catalogue uses its remaining logo or text fallback.</source>
+        <target state="final">Выбранный логотип отключён. Каталог использует оставшийся логотип или текстовое название.</target>
+      </trans-unit>
+      <trans-unit id="catalogueLogoOperationScopeMismatch" datatype="html">
+        <source>This response belongs to another logo language. Select that language before continuing.</source>
+        <target state="final">Этот ответ относится к другому языку логотипа. Выберите этот язык перед продолжением.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

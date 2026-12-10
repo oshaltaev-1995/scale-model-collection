@@ -114,6 +114,36 @@ complete-cohort publication and personal `CollectionItem` photographs. Public
 cards preserve aspect ratio with a stable contain frame and localized text
 fallback. A source/attribution link is shown with an active logo.
 
+### Language-specific artwork (local implementation, 10 December 2026)
+
+The prepared backend migration `20261209_0081` adds independent `default`, `ru`
+and `en` slots to each exact target. Public reads select the requested
+`X-OMA-Locale` slot, then fall back to `default`; they never substitute the
+opposite language's explicit slot. The existing artwork remains in `default`,
+with its UUID, rights evidence, storage keys and operation history preserved.
+Language-unspecified legacy requests still address `default`.
+
+The administration form explicitly selects the artwork language. The language
+of the administration page does not determine the upload slot. Active artwork,
+history, upload intent and recovery all stay within the selected target and
+scope. A group logo is its own target: publish the group slot explicitly for
+DeAgostini, NAP and the Saratov lineage rather than assuming a manufacturer's
+localized logo overrides an existing group logo.
+
+The Owner-provided English originals were reviewed on 10 December 2026:
+`reference/catalogue/catalogue-english-logos-v1.json` maps 44 PNGs to 45 targets
+(28 manufacturers, three groups and 14 series). Eleven files are byte-identical
+to the corresponding language-neutral originals; 33 files have localized
+lettering. The English Soviet remakes file serves both its manufacturer and
+series. The Owner supplied the English Dosug original during acceptance; it is
+included in the same manifest. No source gaps remain in this inventory.
+
+This inventory and the local preview do **not** record a production deployment
+or activation. The production database was read-only checked at revision
+`20261117_0080`; migrate and release the language-aware API before using scoped
+uploads there. Keep original binaries outside Git. See
+`docs/development/CATALOGUE_PREVIEW.md` for the optional local preview manifest.
+
 ## Exact external-folder review
 
 Snapshot of `/Users/olegshaltaev/Desktop/каталог/logo` on 2026-10-21 contains

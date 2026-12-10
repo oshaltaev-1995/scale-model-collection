@@ -42,6 +42,53 @@ Image bytes are cached in bounded process memory, and uncached grants older than
 from the public API before fetching. Upstream forbidden/expired grants trigger one refresh. No
 persistent photo copies are created.
 
+## Local English logos
+
+An optional, explicit manifest can replace logos in the English preview without uploading or
+changing anything in production. Prepare display copies with the backend's existing logo
+normalization first; originals and the source manifest remain unchanged:
+
+```sh
+backend/.venv/bin/python3.14 scripts/dev/prepare_catalogue_logo_preview.py \
+  --manifest reference/catalogue/catalogue-english-logos-v1.json \
+  --logo-directory '/Users/olegshaltaev/Desktop/Каталог/Новые датасеты с лого/Лого/en' \
+  --output-directory work/english-logos-20261210/display
+```
+
+Start the anonymous adapter with those generated assets:
+
+```sh
+python3 -B scripts/dev/catalogue_preview.py --port 28100 \
+  --logo-manifest work/english-logos-20261210/display/preview-manifest.json \
+  --logo-directory work/english-logos-20261210/display
+```
+
+Both flags must be supplied together. The display assets use the existing production logo
+processing pipeline so transparent margins do not make EN logos appear smaller than RU. Original
+source files and their canonical checksums remain separate. The loader never edits an image.
+
+Manifest schema is `OMA_LOCAL_EN_LOGO_OVERRIDES_V1`, with `items` containing `target_kind`
+(`manufacturer`, `series`, `manufacturer_group`), `target_key` (exact UUID or supported group key),
+`locale_scope: "en"`, relative PNG `filename`, and lowercase `sha256`. Optional `width`, `height`
+and `size_bytes` must also match. Additional provenance fields may be retained. No
+`asset_directory` is required or trusted for file access: only the explicit directory argument
+sets the allowed root.
+
+Startup rejects duplicate targets, unsupported scopes, absolute/traversing paths, symlink escapes,
+checksum mismatches, oversized files and invalid PNG signature/IHDR/dimensions. This is a bounded
+header check for separately reviewed, checksum-pinned static 8-bit RGB/RGBA PNG assets, not a
+general-purpose image upload validator. Verified bytes stay in bounded memory; changing a file
+after startup does not alter the served image. Restart after preparing a revised manifest.
+
+Bindings are applied to the exact entity kind and ID in public manufacturer, series and group
+lists/details, nested catalogue entities, and the same local discovery response. They apply only
+to EN. RU, unlisted targets and missing EN assets retain the upstream logo; fallback artwork is
+not automatically classified as English or language-neutral. The 10 December source manifest
+covers all 45 targets after the Owner supplied the English Dosug original. Local logos use opaque
+`/api/v1/preview/logos/<token>` URLs. This route
+serves only verified in-memory PNGs, not arbitrary filenames or remote URLs. No account session,
+production upload, owner API call or additional write route is introduced.
+
 Security checks run without live services:
 
 ```sh

@@ -1,17 +1,26 @@
 """Security boundary checks for the local public catalogue preview (no live network)."""
 
+import copy
+import hashlib
 import http.client
 import json
+import struct
 import sys
+import tempfile
 import threading
 import time
 import unittest
+import zlib
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).parent))
 from catalogue_preview import (
     API_PREFIX,
+    LOCAL_LOGO_ROUTE,
+    LOCAL_LOGO_SCHEMA,
     MEDIA_ROUTE,
+    LocalLogoOverrides,
     NoRedirect,
     PreviewBridge,
     PreviewError,
@@ -207,6 +216,208 @@ class PreviewSecurityTests(unittest.TestCase):
             403,
         )
         self.assertEqual(len(self.source.calls), before)
+
+
+class LocalLogoTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.directory = Path(self.temporary.name) / "assets"
+        self.directory.mkdir()
+        self.manifest = Path(self.temporary.name) / "manifest.json"
+
+        def chunk(kind, payload):
+            return (
+                struct.pack(">I", len(payload))
+                + kind
+                + payload
+                + struct.pack(">I", zlib.crc32(kind + payload))
+            )
+
+        self.png = b"\x89PNG\r\n\x1a\n" + chunk(
+            b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 6, 0, 0, 0)
+        )
+        self.png += chunk(b"IDAT", zlib.compress(b"\x00\xff\xff\xff\x00")) + chunk(
+            b"IEND", b""
+        )
+        (self.directory / "logo.png").write_bytes(self.png)
+        self.row = {
+            "target_kind": "manufacturer",
+            "target_key": ITEM,
+            "locale_scope": "en",
+            "filename": "logo.png",
+            "sha256": hashlib.sha256(self.png).hexdigest(),
+        }
+
+    def load(self, rows=None):
+        # Portable metadata deliberately has no asset_directory field.
+        self.manifest.write_text(
+            json.dumps({"schema": LOCAL_LOGO_SCHEMA, "items": rows or [self.row]})
+        )
+        return LocalLogoOverrides.load(self.manifest, self.directory)
+
+    def test_hash_and_png_header_must_match_reviewed_assets(self):
+        for contents, digest in [
+            (self.png, "0" * 64),
+            (b"GIF89a", hashlib.sha256(b"GIF89a").hexdigest()),
+        ]:
+            with self.subTest(digest=digest), self.assertRaises(PreviewError):
+                (self.directory / "logo.png").write_bytes(contents)
+                self.load([{**self.row, "sha256": digest}])
+        oversized = self.png[:16] + struct.pack(">I", 50000) + self.png[20:]
+        (self.directory / "logo.png").write_bytes(oversized)
+        with self.assertRaises(PreviewError):
+            self.load([{**self.row, "sha256": hashlib.sha256(oversized).hexdigest()}])
+
+    def test_relative_paths_and_resolved_symlinks_cannot_escape_directory(self):
+        outside = Path(self.temporary.name) / "outside.png"
+        outside.write_bytes(self.png)
+        (self.directory / "escape.png").symlink_to(outside)
+        for filename in (
+            "../outside.png",
+            str(outside),
+            "escape.png",
+            "https://example.test/a.png",
+            "..\\outside.png",
+        ):
+            with self.subTest(filename=filename), self.assertRaises(PreviewError):
+                self.load([{**self.row, "filename": filename}])
+
+    def test_scope_and_duplicate_targets_are_rejected(self):
+        for rows in (
+            [{**self.row, "locale_scope": "ru"}],
+            [self.row, self.row],
+            [
+                {
+                    **self.row,
+                    "target_kind": "manufacturer_group",
+                    "target_key": "unknown",
+                }
+            ],
+        ):
+            with self.subTest(rows=rows), self.assertRaises(PreviewError):
+                self.load(rows)
+
+    def test_only_exact_en_targets_are_overridden_and_nested_entities_keep_their_kind(
+        self,
+    ):
+        series_id = "9247bf3c-4983-4377-9e6b-b305c685d627"
+        logos = self.load(
+            [
+                self.row,
+                {**self.row, "target_kind": "series", "target_key": series_id},
+                {
+                    **self.row,
+                    "target_kind": "manufacturer_group",
+                    "target_key": "deagostini",
+                },
+            ]
+        )
+        maker = {"id": ITEM, "name": "Maker", "logo_url": MEDIA}
+        series = {
+            "id": series_id,
+            "manufacturer_id": ITEM,
+            "name": "Series",
+            "logo_url": MEDIA,
+        }
+        payload = {
+            "id": ITEM,
+            "logo_url": MEDIA,
+            "manufacturer": maker,
+            "series": series,
+        }
+        source = SimpleNamespace(get_json=lambda _path, _locale: copy.deepcopy(payload))
+        bridge = PreviewBridge(source, logo_overrides=logos)
+        en = bridge.public_json(API_PREFIX + "items/" + ITEM, "en")
+        ru = bridge.public_json(API_PREFIX + "items/" + ITEM, "ru")
+        self.assertTrue(en["manufacturer"]["logo_url"].startswith(LOCAL_LOGO_ROUTE))
+        self.assertTrue(en["series"]["logo_url"].startswith(LOCAL_LOGO_ROUTE))
+        self.assertNotEqual(en["manufacturer"]["logo_url"], en["series"]["logo_url"])
+        self.assertTrue(en["logo_url"].startswith(MEDIA_ROUTE))
+        self.assertTrue(ru["manufacturer"]["logo_url"].startswith(MEDIA_ROUTE))
+        for endpoint, row in [
+            ("manufacturers", maker),
+            ("series", series),
+            ("manufacturer-groups", {"key": "deagostini", "logo_url": None}),
+        ]:
+            source.get_json = lambda _path, _locale, row=row: {
+                "items": [copy.deepcopy(row)]
+            }
+            self.assertTrue(
+                bridge.public_json(API_PREFIX + endpoint, "en")["items"][0][
+                    "logo_url"
+                ].startswith(LOCAL_LOGO_ROUTE)
+            )
+        source.get_json = lambda _path, _locale: {"items": [{**series, "id": ITEM}]}
+        self.assertTrue(
+            bridge.public_json(API_PREFIX + "series", "en")["items"][0][
+                "logo_url"
+            ].startswith(MEDIA_ROUTE)
+        )
+        source.get_json = lambda _path, _locale: {
+            "items": [{"key": "nash-avtoprom", "logo_url": MEDIA}]
+        }
+        self.assertTrue(
+            bridge.public_json(API_PREFIX + "manufacturer-groups", "en")["items"][0][
+                "logo_url"
+            ].startswith(MEDIA_ROUTE)
+        )
+        source.get_json = lambda _path, _locale: {
+            "manufacturer": maker,
+            "series": [series],
+        }
+        detail = bridge.public_json(API_PREFIX + "manufacturers/" + ITEM, "en")
+        self.assertTrue(detail["series"][0]["logo_url"].startswith(LOCAL_LOGO_ROUTE))
+
+    def test_local_png_is_frozen_and_only_served_by_opaque_token(self):
+        logos = self.load()
+        logo = logos.for_target("manufacturer", ITEM, "en")
+        (self.directory / "logo.png").write_bytes(b"changed after verification")
+        self.assertEqual(logos.image(logo.token), self.png)
+        self.assertIsNone(logos.for_target("manufacturer", ITEM, "default"))
+        with self.assertRaises(PreviewError):
+            logos.image("logo.png")
+        server = ThreadingHTTPServer(("127.0.0.1", 0), PreviewHandler)
+        server.bridge = PreviewBridge(FakeSource(), logo_overrides=logos)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            client = http.client.HTTPConnection(
+                "127.0.0.1", server.server_port, timeout=3
+            )
+            client.request("GET", LOCAL_LOGO_ROUTE + logo.token)
+            response = client.getresponse()
+            self.assertEqual(response.status, 200)
+            self.assertEqual(response.getheader("Content-Type"), "image/png")
+            self.assertEqual(response.read(), self.png)
+            client.close()
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=3)
+
+    def test_discovery_uses_the_same_en_override_mapping(self):
+        logos = self.load()
+        maker = {"id": ITEM, "name": "Maker", "logo_url": MEDIA}
+
+        def get_json(path, _locale):
+            if path.startswith(API_PREFIX + "manufacturers"):
+                return {"items": [maker], "total": 1}
+            if path == API_PREFIX + "manufacturer-groups":
+                return {"items": []}
+            return {"id": ITEM, "manufacturer": maker}
+
+        bridge = PreviewBridge(
+            SimpleNamespace(get_json=get_json), curated_ids=[ITEM], logo_overrides=logos
+        )
+        en = bridge.discovery("en")
+        ru = bridge.discovery("ru")
+        self.assertTrue(en["manufacturers"][0]["logo_url"].startswith(LOCAL_LOGO_ROUTE))
+        self.assertEqual(
+            en["manufacturers"][0]["logo_url"],
+            en["popular_models"][0]["manufacturer"]["logo_url"],
+        )
+        self.assertTrue(ru["manufacturers"][0]["logo_url"].startswith(MEDIA_ROUTE))
 
 
 if __name__ == "__main__":

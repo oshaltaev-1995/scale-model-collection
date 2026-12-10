@@ -30863,6 +30863,30 @@
       <trans-unit id="catalogueBrowseSection" datatype="html">
         <source>Browse section: <x id="SECTION_NAME" equiv-text="label"/></source>
       </trans-unit>
+      <trans-unit id="catalogueLogoLanguage" datatype="html">
+        <source>Logo language</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoLanguageGeneral" datatype="html">
+        <source>General</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoLanguageRussian" datatype="html">
+        <source>RU</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoLanguageEnglish" datatype="html">
+        <source>EN</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoLanguageHelp" datatype="html">
+        <source>General is the fallback when a language has no separate logo. RU and EN are managed separately.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoLocaleEmptyHelp" datatype="html">
+        <source>No logo is active in this slot. The Catalogue can use the general logo or text name.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDisabledLocale" datatype="html">
+        <source>Selected logo disabled. The Catalogue uses its remaining logo or text fallback.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoOperationScopeMismatch" datatype="html">
+        <source>This response belongs to another logo language. Select that language before continuing.</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

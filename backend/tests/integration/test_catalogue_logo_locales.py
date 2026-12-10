@@ -17,6 +17,7 @@ from tests.integration.test_catalogue_media import _authenticate, _jpeg
 from tests.integration.test_private_media import MemoryStorage
 
 from scale_model_collection.api.catalogue_logos import _request_fingerprint
+from scale_model_collection.catalogue_domain import CatalogueMutationService
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
 from scale_model_collection.models import AuditEvent, CatalogueLogo, CatalogueLogoOperation
@@ -248,3 +249,66 @@ def test_default_scope_preserves_the_historical_command_fingerprint() -> None:
     assert _request_fingerprint("activate", payload) == legacy
     assert _request_fingerprint("activate", {**payload, "locale_scope": "default"}) == legacy
     assert _request_fingerprint("activate", {**payload, "locale_scope": "en"}) != legacy
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("kind", ["series", "manufacturer_group"])
+async def test_series_and_group_choose_exact_locale_without_replacing_default(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+    kind: str,
+) -> None:
+    client, _reviewer, database, _settings, storage = catalogue_media_context
+    headers, _, _, _ = await _authenticate(catalogue_media_context)
+    maker = await _manufacturer(database, "DeAgostini")
+    if kind == "series":
+        async with database.sessions.begin() as session:
+            series = await CatalogueMutationService(session).resolve_or_create_series(
+                maker, "Localized series"
+            )
+            series.editorial_state = "published"
+            key = str(series.id)
+    else:
+        key = "deagostini"
+        # A landing manufacturer's artwork must not override an explicit group slot.
+        manufacturer_en, _ = await _localized_intent(
+            client, headers, storage, maker, "en", "purple"
+        )
+        assert (await _finish(client, headers, manufacturer_en))["status"] == "succeeded"
+
+    created_by_scope = {}
+    for scope, colour in (("default", "red"), ("en", "blue")):
+        body = _jpeg(colour)
+        created = await _intent(
+            client,
+            headers,
+            storage,
+            {
+                **_payload(maker, body),
+                "target_kind": kind,
+                "target_key": key,
+                "locale_scope": scope,
+            },
+            body,
+        )
+        assert (await _finish(client, headers, created))["status"] == "succeeded"
+        created_by_scope[scope] = created
+
+    endpoint = "series" if kind == "series" else "manufacturer-groups"
+    for locale, scope in (("ru", "default"), ("en", "en")):
+        localized_headers = {"X-OMA-Locale": locale}
+        listing = await client.get(f"/api/v1/catalogue/{endpoint}", headers=localized_headers)
+        assert listing.status_code == 200, listing.text
+        row = next(row for row in listing.json()["items"] if row.get("id", row.get("key")) == key)
+        operation_id = created_by_scope[scope]["operation"]["id"]
+        assert operation_id in row["logo_url"]
+        if kind == "series":
+            detail = await client.get(f"/api/v1/catalogue/series/{key}", headers=localized_headers)
+            assert detail.status_code == 200, detail.text
+            assert operation_id in detail.json()["series"]["logo_url"]
+
+    default_slot = await client.get(
+        f"/api/v1/catalogue/logos/targets/{kind}/{key}", headers=headers
+    )
+    assert default_slot.status_code == 200, default_slot.text
+    assert default_slot.json()["active"]["id"] == created_by_scope["default"]["logo"]["id"]
+    assert len(default_slot.json()["history"]) == 1

@@ -43,6 +43,21 @@
         </option>
       </select>
     </label>
+    <label for="logo-locale-scope">
+      <span i18n="@@catalogueLogoLanguage">Logo language</span>
+      <select
+        id="logo-locale-scope"
+        name="logoLocaleScope"
+        [ngModel]="localeScope"
+        (ngModelChange)="changeLocaleScope($event)"
+        [disabled]="busy()"
+        aria-describedby="logo-locale-help"
+      >
+        <option value="default" i18n="@@catalogueLogoLanguageGeneral">General</option>
+        <option value="ru" i18n="@@catalogueLogoLanguageRussian">RU</option>
+        <option value="en" i18n="@@catalogueLogoLanguageEnglish">EN</option>
+      </select>
+    </label>
     <app-searchable-picker
       class="target-picker"
       [label]="targetPickerLabel"
@@ -59,6 +74,10 @@
       (loadMore)="loadMoreTargets()"
       (valueChange)="selectTarget($event)"
     />
+    <p id="logo-locale-help" class="locale-help" i18n="@@catalogueLogoLanguageHelp">
+      General is the fallback when a language has no separate logo. RU and EN are managed
+      separately.
+    </p>
   </section>
 
   <input
@@ -135,8 +154,8 @@
           <div class="no-logo-state current-actions">
             <div>
               <strong i18n="@@catalogueLogoNoLogo">No logo</strong>
-              <p i18n="@@catalogueLogoTextFallbackActive">
-                The Catalogue currently uses the text name.
+              <p i18n="@@catalogueLogoLocaleEmptyHelp">
+                No logo is active in this slot. The Catalogue can use the general logo or text name.
               </p>
               <p class="muted" i18n="@@catalogueLogoAddFirstHint">
                 Choose a transparent PNG, JPEG or WebP file when it is ready.

@@ -8,14 +8,16 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import hashlib
 import json
 import re
 import secrets
+import struct
 import threading
 import time
 from dataclasses import dataclass
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
@@ -51,6 +53,11 @@ PUBLIC_QUERY = {
     "page_size",
 }
 MEDIA_ROUTE = "/api/v1/preview/media/"
+LOCAL_LOGO_ROUTE = "/api/v1/preview/logos/"
+LOCAL_LOGO_SCHEMA = "OMA_LOCAL_EN_LOGO_OVERRIDES_V1"
+LOCAL_LOGO_GROUPS = {"deagostini", "nash-avtoprom", "saratov-lineage"}
+MAX_LOCAL_LOGO_BYTES = 8 * 1024 * 1024
+MAX_LOCAL_LOGO_TOTAL_BYTES = 128 * 1024 * 1024
 MAX_JSON_BYTES = 8 * 1024 * 1024
 MAX_MEDIA_BYTES = 16 * 1024 * 1024
 MAX_MEDIA_ENTRIES = 6000
@@ -80,6 +87,135 @@ class PreviewError(Exception):
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         raise PreviewError(502, "UPSTREAM_REDIRECT_BLOCKED")
+
+
+def checked_logo_png(data: bytes) -> tuple[int, int]:
+    """Check the header of checksum-pinned, separately reviewed local PNG assets."""
+    invalid = PreviewError(400, "LOCAL_LOGO_PNG_INVALID")
+    if (
+        len(data) < 33
+        or len(data) > MAX_LOCAL_LOGO_BYTES
+        or data[:8] != b"\x89PNG\r\n\x1a\n"
+        or data[8:16] != b"\x00\x00\x00\x0dIHDR"
+    ):
+        raise invalid
+    width, height, depth, colour, compression, filtering, interlace = struct.unpack(
+        ">IIBBBBB", data[16:29]
+    )
+    if (
+        not 1 <= width <= 4096
+        or not 1 <= height <= 4096
+        or width * height > 8 * 1024 * 1024
+        or depth != 8
+        or colour not in {2, 6}
+        or compression != 0
+        or filtering != 0
+        or interlace != 0
+    ):
+        raise invalid
+    return width, height
+
+
+@dataclass(frozen=True)
+class LocalLogo:
+    token: str
+    data: bytes
+    sha256: str
+
+
+class LocalLogoOverrides:
+    """Only explicitly mapped EN assets, verified once and served from memory."""
+
+    def __init__(self):
+        self.targets: dict[tuple[str, str], LocalLogo] = {}
+        self.tokens: dict[str, LocalLogo] = {}
+
+    @classmethod
+    def load(cls, manifest: Path, directory: Path) -> LocalLogoOverrides:
+        invalid = PreviewError(400, "LOCAL_LOGO_MANIFEST_INVALID")
+        try:
+            root = directory.resolve(strict=True)
+            if not root.is_dir():
+                raise invalid
+            with manifest.open("rb") as handle:
+                raw = handle.read(1024 * 1024 + 1)
+            if len(raw) > 1024 * 1024:
+                raise invalid
+            payload = json.loads(raw)
+            if payload.get("schema") != LOCAL_LOGO_SCHEMA:
+                raise invalid
+            items = payload.get("items")
+            if not isinstance(items, list) or len(items) > 512:
+                raise invalid
+            result = cls()
+            files: dict[Path, tuple[bytes, str, tuple[int, int]]] = {}
+            total = 0
+            for item in items:
+                kind, key = item.get("target_kind"), item.get("target_key")
+                if (
+                    item.get("locale_scope") != "en"
+                    or not isinstance(key, str)
+                    or kind not in {"manufacturer", "series", "manufacturer_group"}
+                    or (kind == "manufacturer_group" and key not in LOCAL_LOGO_GROUPS)
+                    or (
+                        kind != "manufacturer_group"
+                        and not re.fullmatch(UUID_PATTERN, key)
+                    )
+                    or (kind, key) in result.targets
+                ):
+                    raise invalid
+                filename, expected = item.get("filename"), item.get("sha256")
+                if not isinstance(filename, str) or not isinstance(expected, str):
+                    raise invalid
+                relative = PurePosixPath(filename)
+                if (
+                    not filename
+                    or relative.is_absolute()
+                    or any(part in {".", ".."} for part in filename.split("/"))
+                    or any(character in filename for character in ("\\", ":", "\x00"))
+                    or relative.suffix.lower() != ".png"
+                    or not re.fullmatch(r"[0-9a-f]{64}", expected)
+                ):
+                    raise invalid
+                path = (root / filename).resolve(strict=True)
+                if not path.is_relative_to(root) or not path.is_file():
+                    raise invalid
+                if path not in files:
+                    with path.open("rb") as handle:
+                        data = handle.read(MAX_LOCAL_LOGO_BYTES + 1)
+                    if len(data) > MAX_LOCAL_LOGO_BYTES:
+                        raise invalid
+                    digest = hashlib.sha256(data).hexdigest()
+                    dimensions = checked_logo_png(data)
+                    files[path] = data, digest, dimensions
+                    total += len(data)
+                    if total > MAX_LOCAL_LOGO_TOTAL_BYTES:
+                        raise invalid
+                data, digest, dimensions = files[path]
+                if (
+                    digest != expected
+                    or item.get("size_bytes", len(data)) != len(data)
+                    or item.get("width", dimensions[0]) != dimensions[0]
+                    or item.get("height", dimensions[1]) != dimensions[1]
+                ):
+                    raise invalid
+                logo = LocalLogo(secrets.token_urlsafe(24), data, digest)
+                result.targets[(kind, key)] = logo
+                result.tokens[logo.token] = logo
+            return result
+        except (OSError, ValueError, TypeError, AttributeError, RuntimeError):
+            raise invalid from None
+
+    def for_target(
+        self, kind: str | None, key: str | None, locale: str
+    ) -> LocalLogo | None:
+        return self.targets.get((kind, key)) if locale == "en" else None
+
+    def image(self, token: str) -> bytes:
+        logo = self.tokens.get(token)
+        if logo is None:
+            raise PreviewError(404, "PREVIEW_LOGO_NOT_FOUND")
+        return logo.data
 
 
 def checked_public_path(target: str) -> str:
@@ -219,9 +355,10 @@ class MediaGrant:
 
 
 class PreviewBridge:
-    def __init__(self, source=None, curated_ids=DEFAULT_CURATED):
+    def __init__(self, source=None, curated_ids=DEFAULT_CURATED, logo_overrides=None):
         self.source = source or PublicSource()
         self.curated_ids = tuple(curated_ids)
+        self.logo_overrides = logo_overrides or LocalLogoOverrides()
         self.grants: dict[str, MediaGrant] = {}
         self.keys: dict[tuple, str] = {}
         self.lock = threading.RLock()
@@ -251,16 +388,26 @@ class PreviewBridge:
 
     def _rewrite(self, data, path, locale, pointer=()):
         if isinstance(data, dict):
+            kind = self._logo_target_kind(path, pointer)
+            key = data.get("key") if kind == "manufacturer_group" else data.get("id")
+            local_logo = self.logo_overrides.for_target(kind, key, locale)
             result = {}
             for key, value in data.items():
                 field = pointer + (key,)
                 is_image = key == "logo_url" or (
                     key == "url" and pointer and pointer[-1] == "primary_image"
                 )
-                if is_image and isinstance(value, str) and value:
+                if key == "logo_url" and local_logo:
+                    result[key] = LOCAL_LOGO_ROUTE + local_logo.token
+                elif is_image and isinstance(value, str) and value:
                     result[key] = self._media_token(value, path, field, locale)
                 else:
                     result[key] = self._rewrite(value, path, locale, field)
+            if local_logo:
+                result["logo_url"] = LOCAL_LOGO_ROUTE + local_logo.token
+                # The upstream attribution describes another asset, not this local preview.
+                result["logo_source_url"] = None
+                result["logo_attribution"] = None
             return result
         if isinstance(data, list):
             return [
@@ -268,6 +415,26 @@ class PreviewBridge:
                 for j, v in enumerate(data)
             ]
         return data
+
+    @staticmethod
+    def _logo_target_kind(path, pointer):
+        if pointer and pointer[-1] == "manufacturer":
+            return "manufacturer"
+        if pointer and pointer[-1] == "series":
+            return "series"
+        if (
+            len(pointer) >= 2
+            and pointer[-2] == "series"
+            and isinstance(pointer[-1], int)
+        ):
+            return "series"
+        if len(pointer) == 2 and pointer[0] == "items" and isinstance(pointer[1], int):
+            return {
+                API_PREFIX + "manufacturers": "manufacturer",
+                API_PREFIX + "series": "series",
+                API_PREFIX + "manufacturer-groups": "manufacturer_group",
+            }.get(urlsplit(path).path)
+        return None
 
     def public_json(self, target, locale):
         path = checked_public_path(target)
@@ -408,6 +575,13 @@ class PreviewHandler(BaseHTTPRequestHandler):
                 )
             elif self.path == API_PREFIX + "discovery":
                 self._send(200, self.server.bridge.discovery(locale))
+            elif re.fullmatch(
+                re.escape(LOCAL_LOGO_ROUTE) + r"[A-Za-z0-9_-]{32}", self.path
+            ):
+                data = self.server.bridge.logo_overrides.image(
+                    self.path[len(LOCAL_LOGO_ROUTE) :]
+                )
+                self._send(200, data, "image/png")
             elif re.fullmatch(re.escape(MEDIA_ROUTE) + r"[A-Za-z0-9_-]{32}", self.path):
                 data, content_type = self.server.bridge.media(
                     self.path[len(MEDIA_ROUTE) :]
@@ -425,6 +599,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=28100)
     parser.add_argument("--curated-research", type=Path)
+    parser.add_argument("--logo-manifest", type=Path)
+    parser.add_argument("--logo-directory", type=Path)
     args = parser.parse_args()
     ids = DEFAULT_CURATED
     if args.curated_research:
@@ -436,10 +612,19 @@ def main():
             or any(not re.fullmatch(UUID_PATTERN, value) for value in ids)
         ):
             parser.error("Curated research must contain 1–24 UUIDs")
+    if bool(args.logo_manifest) != bool(args.logo_directory):
+        parser.error("--logo-manifest and --logo-directory must be supplied together")
+    logos = LocalLogoOverrides()
+    if args.logo_manifest:
+        try:
+            logos = LocalLogoOverrides.load(args.logo_manifest, args.logo_directory)
+        except PreviewError as exc:
+            parser.error(exc.code)
     server = ThreadingHTTPServer(("127.0.0.1", args.port), PreviewHandler)
-    server.bridge = PreviewBridge(curated_ids=ids)
+    server.bridge = PreviewBridge(curated_ids=ids, logo_overrides=logos)
     print(
-        f"Read-only catalogue preview: http://127.0.0.1:{args.port}; no account or write routes",
+        f"Read-only catalogue preview: http://127.0.0.1:{args.port}; "
+        f"{len(logos.targets)} local EN logo bindings; no account or write routes",
         flush=True,
     )
     try:

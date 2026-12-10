@@ -5,6 +5,7 @@ import { afterEach, vi } from 'vitest';
 
 import {
   CatalogueLogoOperation,
+  CatalogueLogoLocaleScope,
   CatalogueLogoService,
   CatalogueLogoTarget,
   CatalogueLogoTargetDetail,
@@ -35,6 +36,7 @@ const TARGET_A2: CatalogueLogoTarget = {
 const OPERATION: CatalogueLogoOperation = {
   id: '22222222-2222-4222-8222-222222222222',
   operation_kind: 'activate',
+  locale_scope: 'default',
   target_kind: TARGET.kind,
   target_key: TARGET.key,
   logo_id: '33333333-3333-4333-8333-333333333333',
@@ -53,6 +55,7 @@ const OPERATION: CatalogueLogoOperation = {
 
 const EMPTY_DETAIL: CatalogueLogoTargetDetail = {
   target: TARGET,
+  locale_scope: 'default',
   active: null,
   history: [],
   history_next_cursor: null,
@@ -64,6 +67,7 @@ const ACTIVE_DETAIL: CatalogueLogoTargetDetail = {
   active: {
     id: '44444444-4444-4444-8444-444444444444',
     status: 'active',
+    locale_scope: 'default',
     original_filename: 'current.png',
     rights_basis: 'own_work',
     public_attribution: 'OMA VERSTAS',
@@ -87,6 +91,12 @@ const DETAIL_B: CatalogueLogoTargetDetail = {
 
 interface PageHarness {
   selectTarget(key: string): void;
+  changeLocaleScope(scope: CatalogueLogoLocaleScope): void;
+  loadMoreHistory(): Promise<void>;
+  localeScope: CatalogueLogoLocaleScope;
+  history: () => CatalogueLogoTargetDetail['history'];
+  historyNextCursor: () => string | null;
+  disableDialogOpen: () => boolean;
   searchTargets(query: string): void;
   loadMoreTargets(): Promise<void>;
   chooseFile(event: Event): void;
@@ -254,7 +264,9 @@ describe('CatalogueLogoPage', () => {
 
     expect(root.querySelector('.current-stage')).toBeNull();
     expect(root.querySelector('.no-logo-state')).not.toBeNull();
-    expect(root.textContent).toContain('The Catalogue currently uses the text name.');
+    expect(root.textContent).toContain(
+      'No logo is active in this slot. The Catalogue can use the general logo or text name.',
+    );
     expect(root.textContent).toContain('Add logo');
   });
 
@@ -519,6 +531,208 @@ describe('CatalogueLogoPage', () => {
     expect(api.disable.mock.calls[0][0]).toBe(ACTIVE_DETAIL.active!.id);
   });
 
+  function scoped(
+    scope: CatalogueLogoLocaleScope,
+    detail = EMPTY_DETAIL,
+  ): CatalogueLogoTargetDetail {
+    return {
+      ...detail,
+      locale_scope: scope,
+      active: detail.active ? { ...detail.active, locale_scope: scope } : null,
+      history: detail.history.map((row) => ({ ...row, locale_scope: scope })),
+      latest_operation: detail.latest_operation
+        ? { ...detail.latest_operation, locale_scope: scope }
+        : null,
+    };
+  }
+
+  it('defaults to General and clears every reviewed slot when the language changes', async () => {
+    const oldHistory = {
+      ...ACTIVE_DETAIL.active!,
+      actor_label: 'Owner',
+      result_code: null,
+      failure_code: null,
+      disabled_at: null,
+    };
+    await selectTarget({
+      ...ACTIVE_DETAIL,
+      history: [oldHistory],
+      history_next_cursor: 'old-cursor',
+      latest_operation: { ...OPERATION, status: 'awaiting_upload' },
+    });
+    completeOwnWork();
+    const root = fixture.nativeElement as HTMLElement;
+    const scope = root.querySelector<HTMLSelectElement>('#logo-locale-scope')!;
+    expect(scope.value).toBe('default');
+    expect(root.textContent).toContain('General is the fallback');
+    const pending = new Subject<CatalogueLogoTargetDetail>();
+    api.getTarget.mockReturnValueOnce(pending);
+    scope.value = 'en';
+    scope.dispatchEvent(new Event('change', { bubbles: true }));
+    fixture.detectChanges();
+    expect(page().localeScope).toBe('en');
+    expect(page().detail()).toBeNull();
+    expect(page().history()).toEqual([]);
+    expect(page().historyNextCursor()).toBeNull();
+    expect(page().operation()).toBeNull();
+    expect(page().selectedFile).toBeNull();
+    expect(page().rightsConfirmed).toBe(false);
+    expect(page().editing()).toBe(false);
+    expect(page().disableDialogOpen()).toBe(false);
+    expect(api.getTarget).toHaveBeenLastCalledWith(TARGET.kind, TARGET.key, undefined, 'en');
+    pending.next(scoped('en'));
+    pending.complete();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(page().detail()?.locale_scope).toBe('en');
+    expect(URL.revokeObjectURL).toHaveBeenCalled();
+  });
+
+  it('ignores late old-language details even when the target UUID is unchanged', async () => {
+    const old = new Subject<CatalogueLogoTargetDetail>();
+    const current = new Subject<CatalogueLogoTargetDetail>();
+    api.getTarget.mockImplementation(
+      (_kind: string, _key: string, _cursor: unknown, scope: string) =>
+        scope === 'en' ? current : old,
+    );
+    page().selectTarget(TARGET.key);
+    page().changeLocaleScope('en');
+    current.next(scoped('en'));
+    current.complete();
+    old.next({ ...ACTIVE_DETAIL, latest_operation: OPERATION });
+    old.complete();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(page().detail()?.locale_scope).toBe('en');
+    expect(page().detail()?.active).toBeNull();
+    expect(page().operation()).toBeNull();
+  });
+
+  it('activates only the reviewed English slot and locks language selection while saving', async () => {
+    await selectTarget(ACTIVE_DETAIL);
+    const english = scoped('en', ACTIVE_DETAIL);
+    english.active = { ...english.active!, id: '55555555-5555-4555-8555-555555555555' };
+    api.getTarget.mockReturnValue(of(english));
+    page().changeLocaleScope('en');
+    await fixture.whenStable();
+    const englishOperation = { ...OPERATION, locale_scope: 'en' as const };
+    api.createUploadIntent.mockReturnValue(
+      of(uploadIntent({ ...englishOperation, status: 'awaiting_upload' })),
+    );
+    api.finalizeOperation.mockReturnValue(of(englishOperation));
+    completeOwnWork();
+    expect(page().canSubmit()).toBe(true);
+    let release!: (value: string) => void;
+    vi.spyOn(page(), 'sha256').mockReturnValue(
+      new Promise<string>((resolve) => {
+        release = resolve;
+      }),
+    );
+    const saving = page().saveAndActivate();
+    fixture.detectChanges();
+    expect(page().busy()).toBe(true);
+    await vi.waitFor(() =>
+      expect(
+        (fixture.nativeElement as HTMLElement).querySelector<HTMLSelectElement>(
+          '#logo-locale-scope',
+        )!.disabled,
+      ).toBe(true),
+    );
+    page().changeLocaleScope('ru');
+    expect(page().localeScope).toBe('en');
+    release('c'.repeat(64));
+    await saving;
+    fixture.detectChanges();
+    expect(api.createUploadIntent.mock.calls[0][0]).toMatchObject({
+      locale_scope: 'en',
+      expected_active_logo_id: english.active.id,
+    });
+    expect(fetch).toHaveBeenCalledOnce();
+    expect(page().operation()?.locale_scope).toBe('en');
+    expect(page().notice()).toContain('saved and activated');
+  });
+
+  it('refuses to recover or resume an operation from another language', async () => {
+    await selectTarget();
+    api.getTarget.mockReturnValue(of(scoped('en')));
+    page().changeLocaleScope('en');
+    await fixture.whenStable();
+    api.getOperation.mockReturnValue(of({ ...OPERATION, status: 'awaiting_upload' }));
+    await page().loadOperation(OPERATION.id);
+    expect(page().operation()).toBeNull();
+    expect(page().error()).toContain('another logo language');
+    (
+      fixture.componentInstance as unknown as {
+        operation: { set(value: CatalogueLogoOperation): void };
+      }
+    ).operation.set({ ...OPERATION, status: 'awaiting_upload' });
+    const count = api.getOperation.mock.calls.length;
+    await page().resumeOperation();
+    expect(api.getOperation).toHaveBeenCalledTimes(count);
+    expect(api.resumeUpload).not.toHaveBeenCalled();
+    expect(api.finalizeOperation).not.toHaveBeenCalled();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('checks resumed upload response language before sending the saved file', async () => {
+    await selectTarget();
+    api.getTarget.mockReturnValue(of(scoped('en')));
+    page().changeLocaleScope('en');
+    await fixture.whenStable();
+    const pending = {
+      ...OPERATION,
+      locale_scope: 'en' as const,
+      status: 'awaiting_upload' as const,
+    };
+    (
+      fixture.componentInstance as unknown as {
+        operation: { set(value: CatalogueLogoOperation): void };
+      }
+    ).operation.set(pending);
+    selectFile(pngFile('same.png'));
+    api.getOperation.mockReturnValue(of(pending));
+    // Deliberately wrong default-language response for an English operation.
+    api.resumeUpload.mockReturnValue(
+      of({
+        ...uploadIntent({ ...OPERATION, status: 'awaiting_upload' }),
+        expected_content_sha256: '0'.repeat(64),
+      }),
+    );
+    await page().resumeOperation();
+    expect(page().error()).toContain('another logo language');
+    expect(fetch).not.toHaveBeenCalled();
+    expect(api.finalizeOperation).not.toHaveBeenCalled();
+  });
+
+  it('keeps history cursors and disable commands inside the selected language', async () => {
+    const english = scoped('en', ACTIVE_DETAIL);
+    english.active = { ...english.active!, id: '55555555-5555-4555-8555-555555555555' };
+    english.history_next_cursor = 'english-cursor';
+    await selectTarget();
+    api.getTarget.mockReturnValue(of(english));
+    page().changeLocaleScope('en');
+    await fixture.whenStable();
+    api.getTarget.mockReturnValueOnce(of({ ...english, history_next_cursor: null }));
+    await page().loadMoreHistory();
+    expect(api.getTarget).toHaveBeenLastCalledWith(TARGET.kind, TARGET.key, 'english-cursor', 'en');
+    api.disable.mockReturnValue(
+      of({
+        ...OPERATION,
+        locale_scope: 'en',
+        operation_kind: 'disable',
+        logo_id: english.active.id,
+      }),
+    );
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    root.querySelector<HTMLButtonElement>('.disable-action')!.click();
+    fixture.detectChanges();
+    root.querySelector<HTMLButtonElement>('[role="dialog"] .danger')!.click();
+    await vi.waitFor(() => expect(api.disable).toHaveBeenCalledOnce());
+    expect(api.disable.mock.calls[0][0]).toBe(english.active.id);
+    expect(api.disable.mock.calls[0][0]).not.toBe(ACTIVE_DETAIL.active!.id);
+  });
+
   it('rejects a saved operation that belongs to another selected target', async () => {
     await selectTarget(DETAIL_B);
     await page().loadOperation(OPERATION.id);
@@ -538,6 +752,7 @@ function uploadIntent(operation: CatalogueLogoOperation) {
       id: operation.logo_id,
       target_kind: TARGET.kind,
       target_key: TARGET.key,
+      locale_scope: operation.locale_scope,
       status: 'awaiting_upload',
       original_filename: 'new.png',
       rights_basis: 'own_work',

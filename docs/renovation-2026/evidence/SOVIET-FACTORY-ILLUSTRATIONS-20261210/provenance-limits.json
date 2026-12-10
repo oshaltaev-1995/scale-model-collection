@@ -1,0 +1,12 @@
+{
+  "schema": "OMA_FACTORY_PROVENANCE_LIMITS_V1",
+  "archive": "OMA_VERSTAS_Soviet_Factory_Illustrations_2026-12-10.zip",
+  "archive_generation_records": "Supplier-authored prompts, reference filenames, roles, dimensions and checksums are bundled.",
+  "original_conditioning_inputs_bundled": false,
+  "independent_tool_dispatch_receipts_bundled": false,
+  "independent_invocation_verification": "NOT_ESTABLISHED from archive records alone",
+  "postprocessing": "Supplier reports programmatic background/composition finishing. Independent checks here establish final PNG format, dimensions, hashes and exact outer border colour; they do not prove an external authorization history or every processing operation.",
+  "customer_clarifications": "Source claims to reconcile with catalogue identity; not current authorization to mutate production, split/merge UUIDs or expand the approved scope.",
+  "original_photo_publication_rights": "NOT_CLAIMED; photographs retained locally only as research/reference evidence. No source photographs or original/generated PNG bytes are in this tracked packet.",
+  "owner_ui_publication": "Performed separately by root under the current user authorization; final UUID/readback results remain pending closeout."
+}

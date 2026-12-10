@@ -1,0 +1,319 @@
+{
+  "schema": "OMA_FACTORY_ILLUSTRATION_INTAKE_VERIFICATION_V1",
+  "archive_sha256": "0930a499eb2f234225fd30c5035803c12c7bfb3ad2438dc4239560100141f892",
+  "zip_crc": "PASS",
+  "safe_paths": "PASS",
+  "checksummed_members": 116,
+  "checksums": "PASS",
+  "registry_records": 34,
+  "main_images": 32,
+  "reserve_images": 1,
+  "missing_excluded_images": 1,
+  "csv_json_parity": "PASS for exact identity/file/hash/status/colour fields",
+  "image_size_mode_and_all_border_pixels": "PASS",
+  "images": [
+    {
+      "research_id": "GAZ-14",
+      "file": "01_GAZ/GAZ-14.png",
+      "sha256": "881d3dedb3a237055df0bbdf2ba494d511d1ae6fdd0d6f2b17a6447ba940a152",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "GAZ-3102",
+      "file": "01_GAZ/GAZ-3102.png",
+      "sha256": "f58c600a27183de6e883ec93396dcd59d0a17f1d9bd2b6a9618f45645d062e86",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "GAZ-3102-police",
+      "file": "01_GAZ/GAZ-3102-police.png",
+      "sha256": "3d9707d6fe1e8e76bf9a90b656b517db2c45e55d6d7219f722e82d5b461f0800",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "GAZ-24-copy",
+      "file": "01_GAZ/GAZ-24-copy.png",
+      "sha256": "1f51ba3336e05a6f898e868cadcb8c2ee9cf15ca4d8c2817443aac9bc5567a23",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "GAZ-24-four",
+      "file": "01_GAZ/GAZ-24-four.png",
+      "sha256": "b4d031bdb4ed588a0a99cc543294ee5d171f6b7bbc938f395337264938bd9cde",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "GAZ-14-police",
+      "file": "01_GAZ/GAZ-14-police.png",
+      "sha256": "b159f6cec50884ac16f3c0c84d98a301127e63c8f2e9e2817bfec72d5a294b2f",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "VEGA-flatbed",
+      "file": "02_VEGA/VEGA-flatbed.png",
+      "sha256": "75d56aa442c8d8e780fe7ebd8db2385ed13ba0bff4d0e9107a0bb45bf26ebfe3",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "VEGA-tent",
+      "file": "02_VEGA/VEGA-tent.png",
+      "sha256": "b336dc756cb4a9c568c25b6174f49a20f405472a3511a08e358f264e86f5a197",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "VEGA-cistern",
+      "file": "02_VEGA/VEGA-cistern.png",
+      "sha256": "e217d759217abb1e3c3129ced62b1d24013e37a74670e99f7444911ec3e6fb18",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "VEGA-trailer",
+      "file": "02_VEGA/VEGA-trailer.png",
+      "sha256": "808522a37acc040325ff103ed53f16f4252c017eadd8d984a73e7afef18e4913",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "VEGA-set",
+      "file": "02_VEGA/VEGA-set.png",
+      "sha256": "f097821b6554c2bc469adc06fc3b4a87149606f03a9337b781a1f521ab5edded",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "VEGA-water",
+      "file": "02_VEGA/VEGA-water.png",
+      "sha256": "47bff943b116823c59eac2b328b9d542e8456e147aeab36a38e105aa6a1dcece",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "RAAZ-amo",
+      "file": "03_RAAZ/RAAZ-amo.png",
+      "sha256": "ce2b623c9bd40a30fc2748a1c116b242661743fea34986a169c05489ca8d15e6",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "KEMZ-maz503a",
+      "file": "04_KEMZ/KEMZ-maz503a.png",
+      "sha256": "7a2749992aa37951a13ba838f8ae3113e06ccd34974049ab581d3b6bc1866e18",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "ZEMZ-maz503a",
+      "file": "05_ZEMZ/ZEMZ-maz503a.png",
+      "sha256": "6513de163d75875c48a738f93e03566269fa774302f56353ce5ef6a878dd16c1",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "UAZ-469",
+      "file": "06_UAZ/UAZ-469.png",
+      "sha256": "a405ce4e107e01cf70acb9bc3fff6918359f5ae640cdf43d465ce8b8c8c2e0aa",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "UAZ-452v",
+      "file": "06_UAZ/UAZ-452v.png",
+      "sha256": "bf220859a99a38c85bad29c34e6a417b3c5ab9cf8524d5ccf3426816b44628e8",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "KYIV-m2401",
+      "file": "07_KYIV/KYIV-m2401.png",
+      "sha256": "38197453d9c31a0599d2eaecc73b7b4e19c0dc41b97f51aa1b4f1e81df1575bf",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "ETALON-nami1",
+      "file": "08_ETALON/ETALON-nami1.png",
+      "sha256": "5bda04e576daaa67a5eb5392611173cd890123fb1624252299babfeb489d072c",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "KZYL-amo-cargo",
+      "file": "09_KZYL/KZYL-amo-cargo.png",
+      "sha256": "50b640d2764c6e4adec3e474982594c93741c91506c068d62e24c242c29f1d67",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "KZYL-amo-staff",
+      "file": "09_KZYL/KZYL-amo-staff.png",
+      "sha256": "20ca52715364d7ae49d4b1e148a7ee8ae56d28b60e7c91cde2c3f2a2a312fb48",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "KZYL-amo-bus",
+      "file": "09_KZYL/KZYL-amo-bus.png",
+      "sha256": "762dda40564693891d3e02a6d2bb37dd32c5a965c17303caa6534d73ce34e28b",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "EMASH-gaz69",
+      "file": "10_EMASH/EMASH-gaz69.png",
+      "sha256": "7001d8fd4552aa02e6825b29be329260b94fe719798a270c75d8e4466e043202",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "EMASH-uaz469",
+      "file": "10_EMASH/EMASH-uaz469.png",
+      "sha256": "a55bd99e68e70c1958544bb404d7846471733a055160281e74e40d66b34cdb5b",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "BLACKSEA-gaz24",
+      "file": "11_BLACKSEA/BLACKSEA-gaz24.png",
+      "sha256": "1751381d9da64aceef9e14b9166dd83b515a3a0203941a8fe5d7554856faadbd",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "BLACKSEA-gaz24-police",
+      "file": "11_BLACKSEA/BLACKSEA-gaz24-police.png",
+      "sha256": "3db1b0a2e9c400a0f1b7a04df635fa6e6dfd94397c576da47cfb71836c409366",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "BLACKSEA-vaz2102",
+      "file": "11_BLACKSEA/BLACKSEA-vaz2102.png",
+      "sha256": "f5e9a9ffb73e37a8d63d42795ca1be82f4d307e810ac413efe716aa9b7480a50",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "BLACKSEA-vaz2102-police",
+      "file": "11_BLACKSEA/BLACKSEA-vaz2102-police.png",
+      "sha256": "0d511808ea9c776e86633ada2b445fce4db8eae6c11f2d683c16388495bdee73",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "BLACKSEA-uaz469-tent",
+      "file": "11_BLACKSEA/BLACKSEA-uaz469-tent.png",
+      "sha256": "65ad9702d880f6d2917c9ab1ccde4616f424af03be24610d5a20639be19f30ca",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "BLACKSEA-uaz469-open",
+      "file": "11_BLACKSEA/BLACKSEA-uaz469-open.png",
+      "sha256": "6fa05e7809ee5de1421c0805cb034b837099f37331365ba67086eeac40597549",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "SPUTNIK-vaz2101",
+      "file": "_reserve_toys/12_SPUTNIK/SPUTNIK-vaz2101.png",
+      "sha256": "43fa77938751c991d801a1b43920e5516e6b438f6517e985bff8119baa7df15b",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "ATEK-eo4321b",
+      "file": "13_ATEK/ATEK-eo4321b.png",
+      "sha256": "5bf346c08dcc61a67c695f3df356152eff97b32028716b49a987e87a583a6b68",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    },
+    {
+      "research_id": "ATEK-eo4123",
+      "file": "13_ATEK/ATEK-eo4123.png",
+      "sha256": "4800da894d9345517f1b1e539ce0b24ddea34467508ec13dde6702bcfe25fb95",
+      "dimensions": [1536, 1024],
+      "mode": "RGB",
+      "border_rgb": [243, 234, 216],
+      "result": "PASS"
+    }
+  ],
+  "primary_reference_sha_matches": 29,
+  "primary_reference_fetch_unavailable": 4,
+  "approved_items_primary_sha_matches": 7,
+  "approved_new_items": 7,
+  "approved_new_manufacturers": 4,
+  "scope": "Only confirmed1:43; no toy/unknown/ATEK; no automatic base identity from publication-ready image"
+}

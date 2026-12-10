@@ -1,0 +1,3637 @@
+{
+  "schema": "OMA_FACTORY_PUBLICATION_RECONCILIATION_EVIDENCE_V1",
+  "summary": {
+    "research_records": 34,
+    "main_supplier_images": 32,
+    "reserve_images": 1,
+    "excluded_without_image": 1,
+    "ready_new_items": 7,
+    "new_makers_to_create": 4,
+    "new_makers": ["VEGA", "RAAZ", "KEMZ", "KYIV"],
+    "existing_makers_to_reuse": {
+      "GAZ": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "UAZ": "94dbeed7-1eb1-4b4e-9f52-69535dace5a8"
+    },
+    "execution_hold": 1,
+    "factory_set_product_review": 1,
+    "identity_reviews": 5,
+    "attribution_hold": 1,
+    "scale_hold": 1,
+    "image_hold": 1,
+    "excluded_conversions": 2,
+    "excluded_toys": 11,
+    "excluded_reserve_or_unconfirmed": 2,
+    "excluded_deferred": 2,
+    "original_six_HOLD_promoted_to_ready": 0,
+    "unresolved_reference_condition_resolved": ["VEGA-cistern", "KYIV-m2401"],
+    "primary_reference_hash_matches": 29,
+    "primary_reference_fetch_unavailable": 4,
+    "no_reference": 1,
+    "production_modified_by_this_audit": false,
+    "new_uuid_created_by_this_audit": false
+  },
+  "items": [
+    {
+      "research_id": "GAZ-14",
+      "source_archive_status": "REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "READY_NEW_ITEM",
+      "reason": "Source/maker/scale1:43 and independent visual QA accepted; Root Owner UI publication queue prepared.",
+      "ready_to_publish": true,
+      "existing_maker_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "proposed_maker_key": "GAZ",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "чёрный, красно-оранжевый салон",
+      "image_sha256": "881d3dedb3a237055df0bbdf2ba494d511d1ae6fdd0d6f2b17a6447ba940a152",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "IDENTITY_ACCEPTED_REFERENCE_PENDING",
+      "archive_image_path": "01_GAZ/GAZ-14.png",
+      "source_page": "https://modellux.kiev.ua/ru/products/gaz-14-chajka-chernaya-z-d-gaz-143",
+      "source_image_urls": [
+        "https://modellux.kiev.ua/files/products/dsc03628_7.jpg.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/dsc03629_2.jpg.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/dsc03630_6.jpg.1024x768w.webp"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "06178ff5-23af-5e7a-b2c9-be1c9705417e",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+          "name": "ГАЗ-14 «Чайка»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "3a39f6f6-1c94-4c87-8f6e-3ef99f3a96d1",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "ГАЗ-14 «Чайка»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "a2e93552-79bc-491b-b18f-a5c8112df14d",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-14 «Чайка» — белый",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "2b9494e3-7e18-4ba2-92d4-58f4e26c1cf7",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "ГАЗ-14 «Чайка» — чёрный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "f7c4716d-3f02-454e-86e2-ca33bb252950",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "ГАЗ-14-05 «Чайка» фаэтон — чёрный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "GAZ-3102",
+      "source_archive_status": "REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "IDENTITY_REVIEW",
+      "reason": "New package states same Saratov casting/packaging-only difference. Check current Radon base and production/packaging evidence before another base UUID; no forced merge.",
+      "ready_to_publish": false,
+      "existing_maker_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "proposed_maker_key": "GAZ",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": "93ef9c89-1ff8-42a2-8fad-07849a91ccc1",
+      "existing_variant_id": null,
+      "colour_selected": "белый, коричневато-бежевый салон",
+      "image_sha256": "f58c600a27183de6e883ec93396dcd59d0a17f1d9bd2b6a9618f45645d062e86",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "IDENTITY_ACCEPTED_REFERENCE_PENDING",
+      "archive_image_path": "01_GAZ/GAZ-3102.png",
+      "source_page": "https://modellux.kiev.ua/ru/products/gaz-3102-volga-belaya-z-d-gaz-143",
+      "source_image_urls": [
+        "https://modellux.kiev.ua/files/products/dsc04076_2.jpg.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/dsc04079_4.jpg.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/dsc04084_4.jpg.1024x768w.webp"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "76993f08-5b46-5905-a48b-086d4c661ebd",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+          "name": "ГАЗ-3102 «Волга»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "43eead7a-c949-4e00-925b-f7e5041d92d6",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "ГАЗ-3102 «Волга»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "e61f2a1b-428a-4b7d-9d60-10fea8b28d1f",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-3102 L «Волга», чёрный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "db874e45-201d-4ea0-a0ed-a2262c0be20b",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-3102 «Волга», исполнение «Семья генерального секретаря»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "0603b36e-e4ec-409a-a050-aa0a684be4cf",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-3102 «Волга» — серый",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "4dbab85b-ad1c-4097-849b-9021edfb8e97",
+          "existing_maker_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+          "existing_maker_name": "Досуг",
+          "existing_series_id": null,
+          "name": "ГАЗ-3102 «Волга» с лодкой на крыше и двухосным прицепом-дачей",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "93ef9c89-1ff8-42a2-8fad-07849a91ccc1",
+          "existing_maker_id": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+          "existing_maker_name": "Радон",
+          "existing_series_id": null,
+          "name": "ГАЗ-3102 Волга",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "GAZ-3102-police",
+      "source_archive_status": "HOLD",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "ATTRIBUTION_HOLD",
+      "reason": "USSR specimen photographed, but original GAZ factory police production/livery not proved.",
+      "ready_to_publish": false,
+      "existing_maker_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "proposed_maker_key": "GAZ",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "белый с синими капотом, багажником и дверями",
+      "image_sha256": "3d9707d6fe1e8e76bf9a90b656b517db2c45e55d6d7219f722e82d5b461f0800",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "HOLD",
+      "archive_image_path": "01_GAZ/GAZ-3102-police.png",
+      "source_page": "https://odnajdy.ru/product/model-avtomobilya-gaz-58378/",
+      "source_image_urls": [
+        "https://odnajdy.ru/storage/market-lot/30/46/791530/3556856_big.jpg",
+        "https://odnajdy.ru/storage/market-lot/30/46/791530/3556857_big.jpg"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "76993f08-5b46-5905-a48b-086d4c661ebd",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+          "name": "ГАЗ-3102 «Волга»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "43eead7a-c949-4e00-925b-f7e5041d92d6",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "ГАЗ-3102 «Волга»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "e61f2a1b-428a-4b7d-9d60-10fea8b28d1f",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-3102 L «Волга», чёрный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "db874e45-201d-4ea0-a0ed-a2262c0be20b",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-3102 «Волга», исполнение «Семья генерального секретаря»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "0603b36e-e4ec-409a-a050-aa0a684be4cf",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-3102 «Волга» — серый",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "4dbab85b-ad1c-4097-849b-9021edfb8e97",
+          "existing_maker_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+          "existing_maker_name": "Досуг",
+          "existing_series_id": null,
+          "name": "ГАЗ-3102 «Волга» с лодкой на крыше и двухосным прицепом-дачей",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "93ef9c89-1ff8-42a2-8fad-07849a91ccc1",
+          "existing_maker_id": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+          "existing_maker_name": "Радон",
+          "existing_series_id": null,
+          "name": "ГАЗ-3102 Волга",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "GAZ-24-copy",
+      "source_archive_status": "REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "IDENTITY_REVIEW",
+      "reason": "Seller title says Gorky while attributes say Tantal/Radon; no original box for selected specimen. Attribution not resolved by PNG or customer sourceclaim.",
+      "ready_to_publish": false,
+      "existing_maker_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "proposed_maker_key": "GAZ",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "охристо-жёлтый кузов, кремово-белый салон; кремовые ободы и хромированные выпуклые колпаки",
+      "image_sha256": "1f51ba3336e05a6f898e868cadcb8c2ee9cf15ca4d8c2817443aac9bc5567a23",
+      "source_hash_recheck": "FETCH_UNAVAILABLE",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "HOLD",
+      "archive_image_path": "01_GAZ/GAZ-24-copy.png",
+      "source_page": "https://meshok.net/pic.php?id=371974521",
+      "source_image_urls": [
+        "https://meshok.net/i/371974521.5.jpg",
+        "https://meshok.net/i/371974521.4.jpg",
+        "https://meshok.net/i/371974521.0.jpg"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "bbe70513-f2b8-5e7b-b9b7-c5bd50cf78f6",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+          "name": "ГАЗ-24 «Волга»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "ce8cc400-e91c-4b99-8609-b14bc4080d6c",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+          "name": "ГАЗ-24 \"Волга\" ГАИ СССР",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "f8bf3987-ce74-4b18-8eab-7d1aadfad3f5",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+          "name": "ГАЗ-24 \"Волга\" Олимпийская",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "84606a5a-2a74-450f-a2c5-5b0a149323a7",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "ГАЗ-24 «Волга»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "936cfb12-9122-4c22-9fc5-88d56d87f60d",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "ГАЗ-24 «Волга», гарнизонная комендатура",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "99f5fb2c-9d81-45ab-bb66-a63d37840501",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга», милиция Свердловской области",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "af8722e8-adf2-448b-850a-5a187cc518d0",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24, «Дипломат»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "1435b2e1-69ce-46f4-900f-caf5d492a53f",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24, «Коррида»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "13c54a4d-fd0b-4f51-84de-138de5b1dfc4",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24, милиция Москва, «Город принял»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "92cf6849-04b9-429f-be3e-81bc4d78e3f2",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга» — тёмно-синий",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "c4e44114-2133-4d80-83d6-7b70912ae3bc",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга» — чёрный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "8d1ae46b-22d5-4d81-bdc3-7b5d18c0a37c",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга», Volkspolizei — белый / зелёный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "bf53bd9a-bd96-48c3-9f46-2707689469ba",
+          "existing_maker_id": "040596c4-a10c-43c5-82b8-71d4a60ad344",
+          "existing_maker_name": "Vector Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 А-948, открытый пикап",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "4c8e29c7-d364-49b3-9a5e-85029f057fe8",
+          "existing_maker_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+          "existing_maker_name": "Досуг",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга», седан с лодкой на крыше и двухосным прицепом-дачей",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "82b63784-9f11-4481-b18a-d10343a243f8",
+          "existing_maker_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+          "existing_maker_name": "Досуг",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга», универсал с лодкой на крыше и двухосным прицепом-дачей",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "e0043d18-c72a-4bcb-a22f-f926ba51afbd",
+          "existing_maker_id": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+          "existing_maker_name": "Радон",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 Волга",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "fd4d4632-062c-4d33-b85f-172013d6d452",
+          "existing_maker_id": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+          "existing_maker_name": "Радон",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 Волга ГАИ",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "GAZ-24-four",
+      "source_archive_status": "HOLD",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "SCALE_HOLD",
+      "reason": "Specific four-headlamp toy photographed;1:43 not proved and independent lot says1:50.",
+      "ready_to_publish": false,
+      "existing_maker_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "proposed_maker_key": "GAZ",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "тёмный серо-зелёный, красно-розовый салон",
+      "image_sha256": "b4d031bdb4ed588a0a99cc543294ee5d171f6b7bbc938f395337264938bd9cde",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "HOLD",
+      "archive_image_path": "01_GAZ/GAZ-24-four.png",
+      "source_page": "https://www.vitber.com/ru/lot/25914",
+      "source_image_urls": [
+        "https://images.vitber.com/product_full_size_v2/product/57173987aa354.JPG",
+        "https://images.vitber.com/product_full_size_v2/product/5716aba1631f2.JPG",
+        "https://images.vitber.com/product_full_size_v2/product/57173988809ec.JPG"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "bbe70513-f2b8-5e7b-b9b7-c5bd50cf78f6",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+          "name": "ГАЗ-24 «Волга»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "ce8cc400-e91c-4b99-8609-b14bc4080d6c",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+          "name": "ГАЗ-24 \"Волга\" ГАИ СССР",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "f8bf3987-ce74-4b18-8eab-7d1aadfad3f5",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+          "name": "ГАЗ-24 \"Волга\" Олимпийская",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "84606a5a-2a74-450f-a2c5-5b0a149323a7",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "ГАЗ-24 «Волга»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "936cfb12-9122-4c22-9fc5-88d56d87f60d",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "ГАЗ-24 «Волга», гарнизонная комендатура",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "99f5fb2c-9d81-45ab-bb66-a63d37840501",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга», милиция Свердловской области",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "af8722e8-adf2-448b-850a-5a187cc518d0",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24, «Дипломат»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "1435b2e1-69ce-46f4-900f-caf5d492a53f",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24, «Коррида»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "13c54a4d-fd0b-4f51-84de-138de5b1dfc4",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24, милиция Москва, «Город принял»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "92cf6849-04b9-429f-be3e-81bc4d78e3f2",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга» — тёмно-синий",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "c4e44114-2133-4d80-83d6-7b70912ae3bc",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга» — чёрный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "8d1ae46b-22d5-4d81-bdc3-7b5d18c0a37c",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга», Volkspolizei — белый / зелёный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "bf53bd9a-bd96-48c3-9f46-2707689469ba",
+          "existing_maker_id": "040596c4-a10c-43c5-82b8-71d4a60ad344",
+          "existing_maker_name": "Vector Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 А-948, открытый пикап",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "4c8e29c7-d364-49b3-9a5e-85029f057fe8",
+          "existing_maker_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+          "existing_maker_name": "Досуг",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга», седан с лодкой на крыше и двухосным прицепом-дачей",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "82b63784-9f11-4481-b18a-d10343a243f8",
+          "existing_maker_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+          "existing_maker_name": "Досуг",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга», универсал с лодкой на крыше и двухосным прицепом-дачей",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "e0043d18-c72a-4bcb-a22f-f926ba51afbd",
+          "existing_maker_id": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+          "existing_maker_name": "Радон",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 Волга",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "fd4d4632-062c-4d33-b85f-172013d6d452",
+          "existing_maker_id": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+          "existing_maker_name": "Радон",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 Волга ГАИ",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "GAZ-14-police",
+      "source_archive_status": "HOLD",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "EXCLUDED_FACTORY_CONVERSION",
+      "reason": "Source explicitly calls this specimen a conversion, so it does not document a factory police edition.",
+      "ready_to_publish": false,
+      "existing_maker_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "proposed_maker_key": "GAZ",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "ярко-жёлтый с синей полосой, красный салон",
+      "image_sha256": "b159f6cec50884ac16f3c0c84d98a301127e63c8f2e9e2817bfec72d5a294b2f",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "HOLD",
+      "archive_image_path": "01_GAZ/GAZ-14-police.png",
+      "source_page": "https://modellux.kiev.ua/ru/products/gaz-14-chajka-militsiya-143",
+      "source_image_urls": [
+        "https://modellux.kiev.ua/files/products/dsc07163_14.jpg.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/dsc07164_13.jpg.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/dsc07169_18.jpg.1024x768w.webp"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "06178ff5-23af-5e7a-b2c9-be1c9705417e",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+          "name": "ГАЗ-14 «Чайка»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "3a39f6f6-1c94-4c87-8f6e-3ef99f3a96d1",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "ГАЗ-14 «Чайка»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "a2e93552-79bc-491b-b18f-a5c8112df14d",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-14 «Чайка» — белый",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "2b9494e3-7e18-4ba2-92d4-58f4e26c1cf7",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "ГАЗ-14 «Чайка» — чёрный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "f7c4716d-3f02-454e-86e2-ca33bb252950",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "ГАЗ-14-05 «Чайка» фаэтон — чёрный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "VEGA-flatbed",
+      "source_archive_status": "REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "READY_NEW_ITEM",
+      "reason": "Source/maker/scale1:43 and independent visual QA accepted; Root Owner UI publication queue prepared.",
+      "ready_to_publish": true,
+      "existing_maker_id": null,
+      "proposed_maker_key": "VEGA",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "оливковый хаки, чёрная решётка/шасси",
+      "image_sha256": "75d56aa442c8d8e780fe7ebd8db2385ed13ba0bff4d0e9107a0bb45bf26ebfe3",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "IDENTITY_ACCEPTED_REFERENCE_PENDING",
+      "archive_image_path": "02_VEGA/VEGA-flatbed.png",
+      "source_page": "https://modellux.kiev.ua/ru/products/zil-4331-bortovoj-haki-dekabr-1986",
+      "source_image_urls": [
+        "https://modellux.kiev.ua/files/products/dsc04857_9.jpg.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/dsc04858_10.jpg.1024x768w.webp"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "8e095632-d281-4eab-b938-360fd985f965",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "cbc4c49c-28d8-4b74-8c13-aa57633ce4bb",
+          "name": "ОдАЗ-47093 (ЗиЛ-4331)",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "d07440d1-b752-432a-ac3b-57686b17b3fc",
+          "existing_maker_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+          "existing_maker_name": "MODIMIO",
+          "existing_series_id": "2940a219-4f1c-42ab-8fd0-815a42cb4b98",
+          "name": "ЗИЛ-4331",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "c4a71d30-7666-4938-aead-0f554560a155",
+          "existing_maker_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "existing_maker_name": "Start Scale Models (SSM)",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, бортовой грузовик",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "19fa15c6-9263-4d82-b4e7-11aa3355c99e",
+          "existing_maker_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "existing_maker_name": "Start Scale Models (SSM)",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, бортовой грузовик",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "1ed29868-2012-4826-910a-72596edad3ca",
+          "existing_maker_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "existing_maker_name": "Start Scale Models (SSM)",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, шасси, голубой",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "62c69daa-e91c-406d-9cd9-b5f5a565bf99",
+          "existing_maker_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+          "existing_maker_name": "Автоистория (АИСТ)",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, бортовой грузовик",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "f75ff50a-5aa3-44c4-aa2d-f9d86ccddab2",
+          "existing_maker_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+          "existing_maker_name": "Киммерия",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, пожарная автоцистерна АЦ-4-40",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "618263eb-fc5f-47d5-8a38-999c3606d839",
+          "existing_maker_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+          "existing_maker_name": "Наши Грузовики",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, рефрижератор",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "VEGA-tent",
+      "source_archive_status": "REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "EXECUTION_HOLD",
+      "reason": "Prepare documented execution under VEGA-flatbed after base publication; no separate base solely from suffix Ф.",
+      "ready_to_publish": false,
+      "existing_maker_id": null,
+      "proposed_maker_key": "VEGA",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "красно-оранжевая кабина и борт, светлый бежево-персиковый тент",
+      "image_sha256": "b336dc756cb4a9c568c25b6174f49a20f405472a3511a08e358f264e86f5a197",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "IDENTITY_ACCEPTED_REFERENCE_PENDING",
+      "archive_image_path": "02_VEGA/VEGA-tent.png",
+      "source_page": "https://modellux.kiev.ua/ru/products/zil-4331-f-s-tentom-maj-1988-143",
+      "source_image_urls": [
+        "https://modellux.kiev.ua/files/products/DSC02878_2.JPG.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/dsc02879_8.jpg.1024x768w.webp"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "8e095632-d281-4eab-b938-360fd985f965",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "cbc4c49c-28d8-4b74-8c13-aa57633ce4bb",
+          "name": "ОдАЗ-47093 (ЗиЛ-4331)",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "d07440d1-b752-432a-ac3b-57686b17b3fc",
+          "existing_maker_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+          "existing_maker_name": "MODIMIO",
+          "existing_series_id": "2940a219-4f1c-42ab-8fd0-815a42cb4b98",
+          "name": "ЗИЛ-4331",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "c4a71d30-7666-4938-aead-0f554560a155",
+          "existing_maker_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "existing_maker_name": "Start Scale Models (SSM)",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, бортовой грузовик",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "19fa15c6-9263-4d82-b4e7-11aa3355c99e",
+          "existing_maker_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "existing_maker_name": "Start Scale Models (SSM)",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, бортовой грузовик",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "1ed29868-2012-4826-910a-72596edad3ca",
+          "existing_maker_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "existing_maker_name": "Start Scale Models (SSM)",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, шасси, голубой",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "62c69daa-e91c-406d-9cd9-b5f5a565bf99",
+          "existing_maker_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+          "existing_maker_name": "Автоистория (АИСТ)",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, бортовой грузовик",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "f75ff50a-5aa3-44c4-aa2d-f9d86ccddab2",
+          "existing_maker_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+          "existing_maker_name": "Киммерия",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, пожарная автоцистерна АЦ-4-40",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "618263eb-fc5f-47d5-8a38-999c3606d839",
+          "existing_maker_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+          "existing_maker_name": "Наши Грузовики",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, рефрижератор",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "VEGA-cistern",
+      "source_archive_status": "REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "READY_NEW_ITEM",
+      "reason": "Source/maker/scale1:43 and independent visual QA accepted; Root Owner UI publication queue prepared.",
+      "ready_to_publish": true,
+      "existing_maker_id": null,
+      "proposed_maker_key": "VEGA",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "синяя кабина, светло-жёлтая цистерна",
+      "image_sha256": "e217d759217abb1e3c3129ced62b1d24013e37a74670e99f7444911ec3e6fb18",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": true,
+      "prior_decision": "IDENTITY_ACCEPTED_REFERENCE_PENDING",
+      "archive_image_path": "02_VEGA/VEGA-cistern.png",
+      "source_page": "https://modellux.kiev.ua/ru/products/zil-4331ts-sinijzheltyj-z-d-vega-143",
+      "source_image_urls": [
+        "https://modellux.kiev.ua/files/products/DSC03358_3.JPG.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/DSC03359_3.JPG.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/DSC03360_2.JPG.1024x768w.webp"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "8e095632-d281-4eab-b938-360fd985f965",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "cbc4c49c-28d8-4b74-8c13-aa57633ce4bb",
+          "name": "ОдАЗ-47093 (ЗиЛ-4331)",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "d07440d1-b752-432a-ac3b-57686b17b3fc",
+          "existing_maker_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+          "existing_maker_name": "MODIMIO",
+          "existing_series_id": "2940a219-4f1c-42ab-8fd0-815a42cb4b98",
+          "name": "ЗИЛ-4331",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "c4a71d30-7666-4938-aead-0f554560a155",
+          "existing_maker_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "existing_maker_name": "Start Scale Models (SSM)",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, бортовой грузовик",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "19fa15c6-9263-4d82-b4e7-11aa3355c99e",
+          "existing_maker_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "existing_maker_name": "Start Scale Models (SSM)",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, бортовой грузовик",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "1ed29868-2012-4826-910a-72596edad3ca",
+          "existing_maker_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "existing_maker_name": "Start Scale Models (SSM)",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, шасси, голубой",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "62c69daa-e91c-406d-9cd9-b5f5a565bf99",
+          "existing_maker_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+          "existing_maker_name": "Автоистория (АИСТ)",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, бортовой грузовик",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "f75ff50a-5aa3-44c4-aa2d-f9d86ccddab2",
+          "existing_maker_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+          "existing_maker_name": "Киммерия",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, пожарная автоцистерна АЦ-4-40",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "618263eb-fc5f-47d5-8a38-999c3606d839",
+          "existing_maker_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+          "existing_maker_name": "Наши Грузовики",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, рефрижератор",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "VEGA-trailer",
+      "source_archive_status": "REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "READY_NEW_ITEM",
+      "reason": "Source/maker/scale1:43 and independent visual QA accepted; Root Owner UI publication queue prepared.",
+      "ready_to_publish": true,
+      "existing_maker_id": null,
+      "proposed_maker_key": "VEGA",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "голубой бортовой кузов, чёрное шасси и дышло",
+      "image_sha256": "808522a37acc040325ff103ed53f16f4252c017eadd8d984a73e7afef18e4913",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "IDENTITY_ACCEPTED_REFERENCE_PENDING",
+      "archive_image_path": "02_VEGA/VEGA-trailer.png",
+      "source_page": "https://modellux.kiev.ua/ru/products/pritsep-zil-4331-fevral-1987-143",
+      "source_image_urls": [
+        "https://modellux.kiev.ua/files/products/DSC00053_3.JPG.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/DSC00058_3.JPG.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/DSC00054_3.JPG.1024x768w.webp"
+      ],
+      "candidate_matches": []
+    },
+    {
+      "research_id": "VEGA-set",
+      "source_archive_status": "REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "FACTORY_SET_PRODUCT_REVIEW",
+      "reason": "Factory set supply is confirmed by original labels/raw270-ЧР; keep component relation. A standalone boxed-product identity, if adopted, must be explicit; do not silently create a new prototype.",
+      "ready_to_publish": false,
+      "existing_maker_id": null,
+      "proposed_maker_key": "VEGA",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "голубые кабина, борт грузовика и борт прицепа",
+      "image_sha256": "f097821b6554c2bc469adc06fc3b4a87149606f03a9337b781a1f521ab5edded",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "FACTORY_SET_RELATION_ACCEPTED",
+      "archive_image_path": "02_VEGA/VEGA-set.png",
+      "source_page": "https://modellux.kiev.ua/ru/products/zil-4331-bortovoj-s-pritsepom-yanvar-1988",
+      "source_image_urls": [
+        "https://modellux.kiev.ua/files/products/dsc04871_7.jpg.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/dsc04870_9.jpg.1024x768w.webp"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "8e095632-d281-4eab-b938-360fd985f965",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "cbc4c49c-28d8-4b74-8c13-aa57633ce4bb",
+          "name": "ОдАЗ-47093 (ЗиЛ-4331)",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "d07440d1-b752-432a-ac3b-57686b17b3fc",
+          "existing_maker_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+          "existing_maker_name": "MODIMIO",
+          "existing_series_id": "2940a219-4f1c-42ab-8fd0-815a42cb4b98",
+          "name": "ЗИЛ-4331",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "c4a71d30-7666-4938-aead-0f554560a155",
+          "existing_maker_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "existing_maker_name": "Start Scale Models (SSM)",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, бортовой грузовик",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "19fa15c6-9263-4d82-b4e7-11aa3355c99e",
+          "existing_maker_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "existing_maker_name": "Start Scale Models (SSM)",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, бортовой грузовик",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "1ed29868-2012-4826-910a-72596edad3ca",
+          "existing_maker_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "existing_maker_name": "Start Scale Models (SSM)",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, шасси, голубой",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "62c69daa-e91c-406d-9cd9-b5f5a565bf99",
+          "existing_maker_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+          "existing_maker_name": "Автоистория (АИСТ)",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, бортовой грузовик",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "f75ff50a-5aa3-44c4-aa2d-f9d86ccddab2",
+          "existing_maker_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+          "existing_maker_name": "Киммерия",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, пожарная автоцистерна АЦ-4-40",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "618263eb-fc5f-47d5-8a38-999c3606d839",
+          "existing_maker_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+          "existing_maker_name": "Наши Грузовики",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, рефрижератор",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "VEGA-water",
+      "source_archive_status": "HOLD",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "EXCLUDED_FACTORY_CONVERSION",
+      "reason": "Source explicitly reports modifications; ВОДА factory marking not proved.",
+      "ready_to_publish": false,
+      "existing_maker_id": null,
+      "proposed_maker_key": "VEGA",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "терракотово-коричневая кабина, жёлтая цистерна, чёрная надпись ВОДА",
+      "image_sha256": "47bff943b116823c59eac2b328b9d542e8456e147aeab36a38e105aa6a1dcece",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "HOLD",
+      "archive_image_path": "02_VEGA/VEGA-water.png",
+      "source_page": "https://modellux.kiev.ua/ru/products/zil-4331ts-voda-143",
+      "source_image_urls": [
+        "https://modellux.kiev.ua/files/products/DSC00042_4.JPG.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/DSC00044_3.JPG.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/DSC00043_3.JPG.1024x768w.webp"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "8e095632-d281-4eab-b938-360fd985f965",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "cbc4c49c-28d8-4b74-8c13-aa57633ce4bb",
+          "name": "ОдАЗ-47093 (ЗиЛ-4331)",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "d07440d1-b752-432a-ac3b-57686b17b3fc",
+          "existing_maker_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+          "existing_maker_name": "MODIMIO",
+          "existing_series_id": "2940a219-4f1c-42ab-8fd0-815a42cb4b98",
+          "name": "ЗИЛ-4331",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "c4a71d30-7666-4938-aead-0f554560a155",
+          "existing_maker_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "existing_maker_name": "Start Scale Models (SSM)",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, бортовой грузовик",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "19fa15c6-9263-4d82-b4e7-11aa3355c99e",
+          "existing_maker_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "existing_maker_name": "Start Scale Models (SSM)",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, бортовой грузовик",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "1ed29868-2012-4826-910a-72596edad3ca",
+          "existing_maker_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "existing_maker_name": "Start Scale Models (SSM)",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, шасси, голубой",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "62c69daa-e91c-406d-9cd9-b5f5a565bf99",
+          "existing_maker_id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+          "existing_maker_name": "Автоистория (АИСТ)",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, бортовой грузовик",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "f75ff50a-5aa3-44c4-aa2d-f9d86ccddab2",
+          "existing_maker_id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+          "existing_maker_name": "Киммерия",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, пожарная автоцистерна АЦ-4-40",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "618263eb-fc5f-47d5-8a38-999c3606d839",
+          "existing_maker_id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+          "existing_maker_name": "Наши Грузовики",
+          "existing_series_id": null,
+          "name": "ЗИЛ-4331, рефрижератор",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "RAAZ-amo",
+      "source_archive_status": "REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "READY_NEW_ITEM",
+      "reason": "Source/maker/scale1:43 and independent visual QA accepted; Root Owner UI publication queue prepared.",
+      "ready_to_publish": true,
+      "existing_maker_id": null,
+      "proposed_maker_key": "RAAZ",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "красные кабина, крылья, кузов, рама и диски, чёрные шины",
+      "image_sha256": "ce2b623c9bd40a30fc2748a1c116b242661743fea34986a169c05489ca8d15e6",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "IDENTITY_ACCEPTED_REFERENCE_PENDING",
+      "archive_image_path": "03_RAAZ/RAAZ-amo.png",
+      "source_page": "https://modellux.kiev.ua/products/amo-f-15-1927-g-roslavl-143",
+      "source_image_urls": [
+        "https://modellux.kiev.ua/files/products/DSC02104.JPG.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/DSC02105.JPG.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/DSC02108.JPG.1024x768w.webp"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "17ddb937-d5ba-40d9-ba03-3ba323177f2e",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "91697757-c5b4-5114-a000-862b113d3a41",
+          "name": "АМО Ф-15, автобус",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "dc45cd53-e647-55f5-b60c-9d2ef337cb34",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+          "name": "АМО-Ф-15",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "c94179a4-ade5-4f0e-ad6d-e04f0e9729c1",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "АМО Ф-15",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "3d354c17-99bc-4713-9f2e-46ce9529d8a7",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "АМО Ф-15, скорая медицинская помощь",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "cd9d8255-d801-4501-92b5-e3875b82b103",
+          "existing_maker_id": "326bba57-9a0b-41dc-b1df-e3e55907bc8f",
+          "existing_maker_name": "Элекон (АРЕК)",
+          "existing_series_id": null,
+          "name": "АМО-Ф15, автомобиль-цистерна",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "4085811a-9925-49ce-ba39-eb81a25730c6",
+          "existing_maker_id": "326bba57-9a0b-41dc-b1df-e3e55907bc8f",
+          "existing_maker_name": "Элекон (АРЕК)",
+          "existing_series_id": null,
+          "name": "АМО-Ф15, бортовой грузовик",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "81bb5e3a-c64b-409d-83c0-d9ee0d504926",
+          "existing_maker_id": "326bba57-9a0b-41dc-b1df-e3e55907bc8f",
+          "existing_maker_name": "Элекон (АРЕК)",
+          "existing_series_id": null,
+          "name": "АМО-Ф15, фургон",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "KEMZ-maz503a",
+      "source_archive_status": "REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "READY_NEW_ITEM",
+      "reason": "Source/maker/scale1:43 and independent visual QA accepted; Root Owner UI publication queue prepared.",
+      "ready_to_publish": true,
+      "existing_maker_id": null,
+      "proposed_maker_key": "KEMZ",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "ярко-синяя кабина, жёлтый самосвальный кузов, чёрная рама",
+      "image_sha256": "7a2749992aa37951a13ba838f8ae3113e06ccd34974049ab581d3b6bc1866e18",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "IDENTITY_ACCEPTED_REFERENCE_PENDING",
+      "archive_image_path": "04_KEMZ/KEMZ-maz503a.png",
+      "source_page": "https://modellux.kiev.ua/products/maz-503-kostroma-143",
+      "source_image_urls": [
+        "https://modellux.kiev.ua/files/products/dsc00242_11.jpg.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/dsc00239_12.jpg.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/dsc00240_12.jpg.1024x768w.webp"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "aed78b71-ea01-4094-a790-28f04e4ae5d6",
+          "existing_maker_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+          "existing_maker_name": "MODIMIO",
+          "existing_series_id": "2940a219-4f1c-42ab-8fd0-815a42cb4b98",
+          "name": "МАЗ-503А",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "702bafa0-3bf7-412d-900f-2fda5d17c28b",
+          "existing_maker_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "existing_maker_name": "Start Scale Models (SSM)",
+          "existing_series_id": null,
+          "name": "МАЗ-503А, самосвал, красный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "e66acf4d-c393-4d77-b642-78f6daf2a3ef",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "МАЗ-503А самосвал - темно-зелёный/серый",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "e399926a-c5b2-4cb5-b424-f62a43a5acd4",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "МАЗ-503А, самосвал",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "baf01c85-c93d-43ae-898d-8db3a6c5f581",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "МАЗ-503А (1975), самосвал",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "b28b80a5-b3ac-4092-a1e4-37eb0fd2f1e3",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "МАЗ-503А самосвал - красный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "861b7dee-51e7-4e82-8315-f94a7772bc32",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "МАЗ-503А самосвал - голубой/зелёный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "ca59ec9b-8882-4fea-9441-44e045b47d35",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "МАЗ-503А самосвал - синий",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "ZEMZ-maz503a",
+      "source_archive_status": "REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "IDENTITY_REVIEW",
+      "reason": "Green specimen is labelled Zagorsk by video author, but box in same video carries Kostroma label. Final assembly remains unproven; do not merge or publish another base automatically.",
+      "ready_to_publish": false,
+      "existing_maker_id": null,
+      "proposed_maker_key": "ZEMZ",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "зелёная металлическая кабина, горчично-жёлтый самосвальный кузов",
+      "image_sha256": "6513de163d75875c48a738f93e03566269fa774302f56353ce5ef6a878dd16c1",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "HOLD",
+      "archive_image_path": "05_ZEMZ/ZEMZ-maz503a.png",
+      "source_page": "https://www.youtube.com/watch?v=iY7UmhsueNk",
+      "source_image_urls": [
+        "https://i.ytimg.com/vi/iY7UmhsueNk/maxres1.jpg",
+        "https://i.ytimg.com/sb/iY7UmhsueNk/storyboard3_L3/M5.jpg?sqp=-oaymwGhAUg48quKqQOYAYgBAZUBAAAEQpgBMqABPKgBBLIBQBANDBAVHyYtDg4PEhcrLCkPDhAVHyoyKQ8RFBgmPTgtERQeKjFLRzYVHCkuOUdNPyUuNz1HUlFFM0BCQ0xERkO6AUARERUjRENDQxETFi9DQ0NDFRYpQ0NDQ0MjL0NDQ0NDQ0RDQ0NDQ0JCQ0NDQ0NCQkJDQ0NDQkJCQkNDQ0JCQkJCovOX_wMGCKTSgqgG&sigh=rs%24AOn4CLD8sZA-9wU6xN_dIUcKk03zDS9PhQ"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "aed78b71-ea01-4094-a790-28f04e4ae5d6",
+          "existing_maker_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+          "existing_maker_name": "MODIMIO",
+          "existing_series_id": "2940a219-4f1c-42ab-8fd0-815a42cb4b98",
+          "name": "МАЗ-503А",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "702bafa0-3bf7-412d-900f-2fda5d17c28b",
+          "existing_maker_id": "0268042b-96f1-4b37-9dae-681535d84003",
+          "existing_maker_name": "Start Scale Models (SSM)",
+          "existing_series_id": null,
+          "name": "МАЗ-503А, самосвал, красный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "e66acf4d-c393-4d77-b642-78f6daf2a3ef",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "МАЗ-503А самосвал - темно-зелёный/серый",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "e399926a-c5b2-4cb5-b424-f62a43a5acd4",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "МАЗ-503А, самосвал",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "baf01c85-c93d-43ae-898d-8db3a6c5f581",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "МАЗ-503А (1975), самосвал",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "b28b80a5-b3ac-4092-a1e4-37eb0fd2f1e3",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "МАЗ-503А самосвал - красный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "861b7dee-51e7-4e82-8315-f94a7772bc32",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "МАЗ-503А самосвал - голубой/зелёный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "ca59ec9b-8882-4fea-9441-44e045b47d35",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "МАЗ-503А самосвал - синий",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "UAZ-469",
+      "source_archive_status": "REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "IDENTITY_REVIEW",
+      "reason": "Specific USSR miniature/A34 visible, but Ulyanovsk producer vs current Saratov-base identity is not proven. Reuse existing UAZ maker only after Item/production assignment/edition review.",
+      "ready_to_publish": false,
+      "existing_maker_id": "94dbeed7-1eb1-4b4e-9f52-69535dace5a8",
+      "proposed_maker_key": "UAZ",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": "cef586aa-4564-41b8-8b01-53b0b5be0c35",
+      "existing_variant_id": null,
+      "colour_selected": "Хаки оливковый; серо-бежевый тент, чёрные диски, светло-кремовый салон",
+      "image_sha256": "a405ce4e107e01cf70acb9bc3fff6918359f5ae640cdf43d465ce8b8c8c2e0aa",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "PRODUCTION_ASSIGNMENT_OR_DISTINCT_EDITION_REVIEW",
+      "archive_image_path": "06_UAZ/UAZ-469.png",
+      "source_page": "https://lmccforum.lviv.ua/viewtopic.php?t=222",
+      "source_image_urls": [
+        "https://lmccforum.lviv.ua/download/file.php?id=29789&t=1",
+        "https://lmccforum.lviv.ua/download/file.php?id=29790&t=1"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "849c0aeb-1022-4514-bb08-42f0c66da134",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+          "name": "УАЗ-469, милиция СССР",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "e8d680cd-b0df-56db-85a5-f336921a5eb9",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "7244ab28-1462-5965-9302-acdee28e1f7f",
+          "name": "УАЗ-469Б «Эльбрус»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "c9514b91-9733-55bd-9ec0-623a139c9081",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "7244ab28-1462-5965-9302-acdee28e1f7f",
+          "name": "УАЗ-469 «Кросс»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "9fb88eef-2c81-5779-904d-d009a0349ca8",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "7244ab28-1462-5965-9302-acdee28e1f7f",
+          "name": "УАЗ-469 «К» (комендантский)",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "6c7b1e9d-fe7f-4b90-b1aa-0aa83a44466e",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "УАЗ-469Б",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "2c2898ca-2bc8-40d2-8577-cfed575afd78",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "УАЗ-469, ВАИ",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "d7080387-8846-47a4-9d0d-20696de6d68f",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "УАЗ-469, патрульно-постовая служба",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "10848345-25a6-4f08-a561-8da902accffb",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "УАЗ-469, комендантская служба",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "4c8e2386-0bb5-4b1d-ba27-0e724c3f04a7",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "УАЗ-469 — бежевый",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "f3a3c5b1-b68c-428c-9514-b48b629e1777",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "УАЗ-469БГ, медицинская служба — песочный, белая крыша",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "abcb0288-24f6-4aec-97af-29bb4ba559b9",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "УАЗ-469 аэродромная служба армии Чехословакии — защитный зелёный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "baa043c9-4a13-4d1d-8dca-2aa2e9f6fd6a",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "УАЗ-469 — зелёный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "ea7b08de-d027-4d3d-be79-fc139a14c7c4",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "УАЗ-469 — бежевый",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "cef586aa-4564-41b8-8b01-53b0b5be0c35",
+          "existing_maker_id": "aa2e7ebf-29d3-48ed-840c-447a08c579ba",
+          "existing_maker_name": "ПО «Тантал»",
+          "existing_series_id": null,
+          "name": "УАЗ-469",
+          "match_type": "EXISTING_BASE_IDENTITY_CANDIDATE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "UAZ-452v",
+      "source_archive_status": "REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "IDENTITY_REVIEW",
+      "reason": "Specific1989 specimen is attributed by owner/date and series history, without exact factory box expertise. Compare current A41 and production assignment/edition; no forced new/matched UUID.",
+      "ready_to_publish": false,
+      "existing_maker_id": "94dbeed7-1eb1-4b4e-9f52-69535dace5a8",
+      "proposed_maker_key": "UAZ",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": "cd88b9a4-8ac6-4f35-a850-faccb92958a7",
+      "existing_variant_id": null,
+      "colour_selected": "голубой, хромированные диски",
+      "image_sha256": "bf220859a99a38c85bad29c34e6a417b3c5ab9cf8524d5ccf3426816b44628e8",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "PRODUCTION_ASSIGNMENT_OR_DISTINCT_EDITION_REVIEW",
+      "archive_image_path": "06_UAZ/UAZ-452v.png",
+      "source_page": "https://lmccforum.lviv.ua/viewtopic.php?p=16156&start=0",
+      "source_image_urls": [
+        "https://lmccforum.lviv.ua/download/file.php?id=14894&t=1",
+        "https://lmccforum.lviv.ua/download/file.php?id=14895&t=1"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "1b0156d4-fca7-57e8-8e98-09ca144f2e09",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+          "name": "УАЗ-452В",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "90f32e85-4a2c-4295-95c8-96b7cae83cf4",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+          "name": "УАЗ-452В, милиция СССР",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "e5e3639e-ae9e-4630-ab43-de8a4ee18328",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "УАЗ-452В",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "d446709e-518b-422b-be9c-5ff07445393e",
+          "existing_maker_id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+          "existing_maker_name": "Миниград",
+          "existing_series_id": null,
+          "name": "УАЗ-452В, пожарный автомобиль",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "cd88b9a4-8ac6-4f35-a850-faccb92958a7",
+          "existing_maker_id": "aa2e7ebf-29d3-48ed-840c-447a08c579ba",
+          "existing_maker_name": "ПО «Тантал»",
+          "existing_series_id": null,
+          "name": "УАЗ-452В",
+          "match_type": "EXISTING_BASE_IDENTITY_CANDIDATE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "KYIV-m2401",
+      "source_archive_status": "REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "READY_NEW_ITEM",
+      "reason": "Source/maker/scale1:43 and independent visual QA accepted; Root Owner UI publication queue prepared.",
+      "ready_to_publish": true,
+      "existing_maker_id": null,
+      "proposed_maker_key": "KYIV",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "бирюзово-синий, кремовый салон",
+      "image_sha256": "38197453d9c31a0599d2eaecc73b7b4e19c0dc41b97f51aa1b4f1e81df1575bf",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": true,
+      "prior_decision": "HOLD",
+      "archive_image_path": "07_KYIV/KYIV-m2401.png",
+      "source_page": "https://modellux.kiev.ua/ru/products/gaz-2401-sinij-vatutina",
+      "source_image_urls": [
+        "https://modellux.kiev.ua/files/products/dsc01020_8.jpg.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/DSC01021_1.JPG.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/DSC01023_1.JPG.1024x768w.webp"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "bbe70513-f2b8-5e7b-b9b7-c5bd50cf78f6",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+          "name": "ГАЗ-24 «Волга»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "ce8cc400-e91c-4b99-8609-b14bc4080d6c",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+          "name": "ГАЗ-24 \"Волга\" ГАИ СССР",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "f8bf3987-ce74-4b18-8eab-7d1aadfad3f5",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+          "name": "ГАЗ-24 \"Волга\" Олимпийская",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "84606a5a-2a74-450f-a2c5-5b0a149323a7",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "ГАЗ-24 «Волга»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "936cfb12-9122-4c22-9fc5-88d56d87f60d",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "ГАЗ-24 «Волга», гарнизонная комендатура",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "99f5fb2c-9d81-45ab-bb66-a63d37840501",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга», милиция Свердловской области",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "af8722e8-adf2-448b-850a-5a187cc518d0",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24, «Дипломат»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "1435b2e1-69ce-46f4-900f-caf5d492a53f",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24, «Коррида»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "13c54a4d-fd0b-4f51-84de-138de5b1dfc4",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24, милиция Москва, «Город принял»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "92cf6849-04b9-429f-be3e-81bc4d78e3f2",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга» — тёмно-синий",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "c4e44114-2133-4d80-83d6-7b70912ae3bc",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга» — чёрный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "8d1ae46b-22d5-4d81-bdc3-7b5d18c0a37c",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга», Volkspolizei — белый / зелёный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "bf53bd9a-bd96-48c3-9f46-2707689469ba",
+          "existing_maker_id": "040596c4-a10c-43c5-82b8-71d4a60ad344",
+          "existing_maker_name": "Vector Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 А-948, открытый пикап",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "4c8e29c7-d364-49b3-9a5e-85029f057fe8",
+          "existing_maker_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+          "existing_maker_name": "Досуг",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга», седан с лодкой на крыше и двухосным прицепом-дачей",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "82b63784-9f11-4481-b18a-d10343a243f8",
+          "existing_maker_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+          "existing_maker_name": "Досуг",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга», универсал с лодкой на крыше и двухосным прицепом-дачей",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "e0043d18-c72a-4bcb-a22f-f926ba51afbd",
+          "existing_maker_id": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+          "existing_maker_name": "Радон",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 Волга",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "fd4d4632-062c-4d33-b85f-172013d6d452",
+          "existing_maker_id": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+          "existing_maker_name": "Радон",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 Волга ГАИ",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "ETALON-nami1",
+      "source_archive_status": "REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "IMAGE_HOLD_LOW_RESOLUTION",
+      "reason": "Current render used140x85 input; independent visual QA cannot accept fine geometry. Better boxed NAMI source photos from previous audit exist, but show a different raised-top execution; do not substitute blindly.",
+      "ready_to_publish": false,
+      "existing_maker_id": null,
+      "proposed_maker_key": "ETALON",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "оранжево-красный кузов, чёрные крылья и сиденья, серые колёса",
+      "image_sha256": "5bda04e576daaa67a5eb5392611173cd890123fb1624252299babfeb489d072c",
+      "source_hash_recheck": "FETCH_UNAVAILABLE",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "IDENTITY_ACCEPTED_REFERENCE_PENDING",
+      "archive_image_path": "08_ETALON/ETALON-nami1.png",
+      "source_page": "https://index43su.narod.ru/scale43history/scalehist43index.htm",
+      "source_image_urls": [
+        "https://index43su.narod.ru/scale43history/etalon43example2.jpg"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "45911157-c539-5534-9335-b386e23026a6",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+          "name": "НАМИ-1",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "d210592b-7240-5b46-a528-949d99f69d9a",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+          "name": "НАМИ-1",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "09f1e7f7-a619-4ec2-b57c-46a7fbd32392",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "НАМИ-1",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "KZYL-amo-cargo",
+      "source_archive_status": "TOY_REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "EXCLUDED_TOY_SCOPE",
+      "reason": "Current user narrowed scope to confirmed1:43 and excluded toy/unknown entries; MAIN_SET is only the supplier package grouping.",
+      "ready_to_publish": false,
+      "existing_maker_id": null,
+      "proposed_maker_key": "KZYL",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "Жёлто-оранжевый пластик; чёрная решётка и рама; оранжевые колёса",
+      "image_sha256": "50b640d2764c6e4adec3e474982594c93741c91506c068d62e24c242c29f1d67",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "SCOPE_HOLD",
+      "archive_image_path": "09_KZYL/KZYL-amo-cargo.png",
+      "source_page": "https://smodels.kz/catalog/see_model.php?id=1813",
+      "source_image_urls": [
+        "https://smodels.kz/images/2016/2509/d5e06aaaaa5eaf1ca0a32ca23dd28e1d(1).jpeg",
+        "https://smodels.kz/images/2016/2509/2a72abe57d81b8086fde50df89ef7e4d(1).jpeg",
+        "https://smodels.kz/images/2016/2509/8ebfa3e4ee2edbd2c2d4dda8ac3d1a33(1).jpeg"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "17ddb937-d5ba-40d9-ba03-3ba323177f2e",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "91697757-c5b4-5114-a000-862b113d3a41",
+          "name": "АМО Ф-15, автобус",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "dc45cd53-e647-55f5-b60c-9d2ef337cb34",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+          "name": "АМО-Ф-15",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "c94179a4-ade5-4f0e-ad6d-e04f0e9729c1",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "АМО Ф-15",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "3d354c17-99bc-4713-9f2e-46ce9529d8a7",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "АМО Ф-15, скорая медицинская помощь",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "cd9d8255-d801-4501-92b5-e3875b82b103",
+          "existing_maker_id": "326bba57-9a0b-41dc-b1df-e3e55907bc8f",
+          "existing_maker_name": "Элекон (АРЕК)",
+          "existing_series_id": null,
+          "name": "АМО-Ф15, автомобиль-цистерна",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "4085811a-9925-49ce-ba39-eb81a25730c6",
+          "existing_maker_id": "326bba57-9a0b-41dc-b1df-e3e55907bc8f",
+          "existing_maker_name": "Элекон (АРЕК)",
+          "existing_series_id": null,
+          "name": "АМО-Ф15, бортовой грузовик",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "81bb5e3a-c64b-409d-83c0-d9ee0d504926",
+          "existing_maker_id": "326bba57-9a0b-41dc-b1df-e3e55907bc8f",
+          "existing_maker_name": "Элекон (АРЕК)",
+          "existing_series_id": null,
+          "name": "АМО-Ф15, фургон",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "KZYL-amo-staff",
+      "source_archive_status": "TOY_REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "EXCLUDED_TOY_SCOPE",
+      "reason": "Current user narrowed scope to confirmed1:43 and excluded toy/unknown entries; MAIN_SET is only the supplier package grouping.",
+      "ready_to_publish": false,
+      "existing_maker_id": null,
+      "proposed_maker_key": "KZYL",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "Жёлтый с чёрным салоном и сложенным тентом",
+      "image_sha256": "20ca52715364d7ae49d4b1e148a7ee8ae56d28b60e7c91cde2c3f2a2a312fb48",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "SCOPE_HOLD",
+      "archive_image_path": "09_KZYL/KZYL-amo-staff.png",
+      "source_page": "https://www.gruzovikpress.ru/article/18208-masshtabnye-modeli-amo-f-15-v-sssr-perviy-sovetskiy-i-ego-kopii/",
+      "source_image_urls": [
+        "http://gruzovikpress.ru/article/18208-masshtabnye-modeli-amo-f-15-v-sssr-perviy-sovetskiy-i-ego-kopii/Images/04.jpg?img=1"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "17ddb937-d5ba-40d9-ba03-3ba323177f2e",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "91697757-c5b4-5114-a000-862b113d3a41",
+          "name": "АМО Ф-15, автобус",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "dc45cd53-e647-55f5-b60c-9d2ef337cb34",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+          "name": "АМО-Ф-15",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "c94179a4-ade5-4f0e-ad6d-e04f0e9729c1",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "АМО Ф-15",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "3d354c17-99bc-4713-9f2e-46ce9529d8a7",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "АМО Ф-15, скорая медицинская помощь",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "cd9d8255-d801-4501-92b5-e3875b82b103",
+          "existing_maker_id": "326bba57-9a0b-41dc-b1df-e3e55907bc8f",
+          "existing_maker_name": "Элекон (АРЕК)",
+          "existing_series_id": null,
+          "name": "АМО-Ф15, автомобиль-цистерна",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "4085811a-9925-49ce-ba39-eb81a25730c6",
+          "existing_maker_id": "326bba57-9a0b-41dc-b1df-e3e55907bc8f",
+          "existing_maker_name": "Элекон (АРЕК)",
+          "existing_series_id": null,
+          "name": "АМО-Ф15, бортовой грузовик",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "81bb5e3a-c64b-409d-83c0-d9ee0d504926",
+          "existing_maker_id": "326bba57-9a0b-41dc-b1df-e3e55907bc8f",
+          "existing_maker_name": "Элекон (АРЕК)",
+          "existing_series_id": null,
+          "name": "АМО-Ф15, фургон",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "KZYL-amo-bus",
+      "source_archive_status": "TOY_REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "EXCLUDED_TOY_SCOPE",
+      "reason": "Current user narrowed scope to confirmed1:43 and excluded toy/unknown entries; MAIN_SET is only the supplier package grouping.",
+      "ready_to_publish": false,
+      "existing_maker_id": null,
+      "proposed_maker_key": "KZYL",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "Голубой, голубая крыша; оранжево-прозрачное остекление",
+      "image_sha256": "762dda40564693891d3e02a6d2bb37dd32c5a965c17303caa6534d73ce34e28b",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "SCOPE_HOLD",
+      "archive_image_path": "09_KZYL/KZYL-amo-bus.png",
+      "source_page": "https://www.gruzovikpress.ru/article/18208-masshtabnye-modeli-amo-f-15-v-sssr-perviy-sovetskiy-i-ego-kopii/",
+      "source_image_urls": [
+        "http://gruzovikpress.ru/article/18208-masshtabnye-modeli-amo-f-15-v-sssr-perviy-sovetskiy-i-ego-kopii/Images/04.jpg?img=1"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "17ddb937-d5ba-40d9-ba03-3ba323177f2e",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "91697757-c5b4-5114-a000-862b113d3a41",
+          "name": "АМО Ф-15, автобус",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "dc45cd53-e647-55f5-b60c-9d2ef337cb34",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+          "name": "АМО-Ф-15",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "c94179a4-ade5-4f0e-ad6d-e04f0e9729c1",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "АМО Ф-15",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "3d354c17-99bc-4713-9f2e-46ce9529d8a7",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "АМО Ф-15, скорая медицинская помощь",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "cd9d8255-d801-4501-92b5-e3875b82b103",
+          "existing_maker_id": "326bba57-9a0b-41dc-b1df-e3e55907bc8f",
+          "existing_maker_name": "Элекон (АРЕК)",
+          "existing_series_id": null,
+          "name": "АМО-Ф15, автомобиль-цистерна",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "4085811a-9925-49ce-ba39-eb81a25730c6",
+          "existing_maker_id": "326bba57-9a0b-41dc-b1df-e3e55907bc8f",
+          "existing_maker_name": "Элекон (АРЕК)",
+          "existing_series_id": null,
+          "name": "АМО-Ф15, бортовой грузовик",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "81bb5e3a-c64b-409d-83c0-d9ee0d504926",
+          "existing_maker_id": "326bba57-9a0b-41dc-b1df-e3e55907bc8f",
+          "existing_maker_name": "Элекон (АРЕК)",
+          "existing_series_id": null,
+          "name": "АМО-Ф15, фургон",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "EMASH-gaz69",
+      "source_archive_status": "TOY_REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "EXCLUDED_TOY_SCOPE",
+      "reason": "Current user narrowed scope to confirmed1:43 and excluded toy/unknown entries; MAIN_SET is only the supplier package grouping.",
+      "ready_to_publish": false,
+      "existing_maker_id": null,
+      "proposed_maker_key": "EMASH",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "Оливково-зелёный, колёса и салон оливковые",
+      "image_sha256": "7001d8fd4552aa02e6825b29be329260b94fe719798a270c75d8e4466e043202",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "SCOPE_HOLD",
+      "archive_image_path": "10_EMASH/EMASH-gaz69.png",
+      "source_page": "https://modellux.kiev.ua/products/gaz-69-haki-elektromashinostroitelnyj-zavod-herson-143",
+      "source_image_urls": [
+        "https://modellux.kiev.ua/files/products/_dsc9391_3.jpg.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/_dsc9392_3.jpg.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/_dsc9393_3.jpg.1024x768w.webp"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "c11c62d4-af78-54b1-9b86-8c7fbe866533",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+          "name": "ГАЗ-69",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "2a8ea547-4d62-5cb0-917e-cd32adc8cb48",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+          "name": "ГАЗ-69А",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "02066b0d-24cd-4092-a714-d99254fd5743",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+          "name": "ГАЗ-69 Милиция СССР",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "c4c63aba-a4d9-4510-95d7-bd16dd7638f5",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "ГАЗ-69",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "17c2d533-a0a1-4d32-8b01-7790321c8d9a",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "ГАЗ-69А",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "412122ee-23dd-4279-b315-7f14ca37f67e",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "ГАЗ-69 ПМГ-20, пожарный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "cb70121a-96e8-4da3-b85d-07de3eb24ff2",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "ГАЗ-69 Т-3, тротуароуборочная машина",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "ca5d2381-9e9f-489e-9cdf-4d39d736d505",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "ГАЗ-69, ветеринарная помощь",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "46277b97-4e62-4718-a03a-37ec1865e5c7",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-69 — оливково-зелёный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "4d65fe6b-197f-4b03-9065-9b8f8fed4a6e",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-69 — песочный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "cfc0239e-392f-4310-b54b-b8b6f0dd434d",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "ГАЗ-69А с поднятым тентом — бежевый глянцевый",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "31fb6bd0-52b7-4081-adf7-055dc57a156b",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "ГАЗ-69А с поднятым тентом — сине-зелёный глянцевый",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "81ff39f2-0615-4da6-82d6-cab1591d0797",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "ГАЗ-69А открытый — сине-зелёный глянцевый",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "68b4ca13-8a93-43bf-967a-1d639c14ad47",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "ГАЗ-69А открытый — зелёный глянцевый",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "e9299e42-ae0b-45ca-ac2b-e677ed9b6186",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "ГАЗ-69А открытый — тёмно-зелёный глянцевый",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "3318a745-e5a6-43ed-bbd7-36e1f211e922",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "ГАЗ-69А открытый — бежевый глянцевый",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "a381fe39-6fe8-4d4e-a0fc-3d63378bf430",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "ГАЗ-69 парадный без тента — тёмно-зелёный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "d970fc66-1aa2-43d1-8e26-1a130a0e0ecf",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "ГАЗ-69 с тентом — зелёный глянцевый",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "995c06d0-7e71-4ade-8af3-366cac3b738d",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "ГАЗ-69 с тентом — зелёный матовый",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "62121f67-f9c2-4ab2-ac2e-43a336493666",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "ГАЗ-69 с тентом — тёмно-зелёный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "215527c2-0dfa-4c58-a483-6e2372646b41",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "ГАЗ-69 с тентом — хаки",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "EMASH-uaz469",
+      "source_archive_status": "TOY_REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "EXCLUDED_TOY_SCOPE",
+      "reason": "Current user narrowed scope to confirmed1:43 and excluded toy/unknown entries; MAIN_SET is only the supplier package grouping.",
+      "ready_to_publish": false,
+      "existing_maker_id": null,
+      "proposed_maker_key": "EMASH",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "Кремовый кузов, серый тент, чёрные колёса и бамперы",
+      "image_sha256": "a55bd99e68e70c1958544bb404d7846471733a055160281e74e40d66b34cdb5b",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "SCOPE_HOLD",
+      "archive_image_path": "10_EMASH/EMASH-uaz469.png",
+      "source_page": "https://lmccforum.lviv.ua/viewtopic.php?t=318",
+      "source_image_urls": [
+        "https://lmccforum.lviv.ua/download/file.php?id=47225&t=1",
+        "https://lmccforum.lviv.ua/download/file.php?id=47226&t=1"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "849c0aeb-1022-4514-bb08-42f0c66da134",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+          "name": "УАЗ-469, милиция СССР",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "e8d680cd-b0df-56db-85a5-f336921a5eb9",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "7244ab28-1462-5965-9302-acdee28e1f7f",
+          "name": "УАЗ-469Б «Эльбрус»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "c9514b91-9733-55bd-9ec0-623a139c9081",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "7244ab28-1462-5965-9302-acdee28e1f7f",
+          "name": "УАЗ-469 «Кросс»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "9fb88eef-2c81-5779-904d-d009a0349ca8",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "7244ab28-1462-5965-9302-acdee28e1f7f",
+          "name": "УАЗ-469 «К» (комендантский)",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "6c7b1e9d-fe7f-4b90-b1aa-0aa83a44466e",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "УАЗ-469Б",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "2c2898ca-2bc8-40d2-8577-cfed575afd78",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "УАЗ-469, ВАИ",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "d7080387-8846-47a4-9d0d-20696de6d68f",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "УАЗ-469, патрульно-постовая служба",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "10848345-25a6-4f08-a561-8da902accffb",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "УАЗ-469, комендантская служба",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "4c8e2386-0bb5-4b1d-ba27-0e724c3f04a7",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "УАЗ-469 — бежевый",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "f3a3c5b1-b68c-428c-9514-b48b629e1777",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "УАЗ-469БГ, медицинская служба — песочный, белая крыша",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "abcb0288-24f6-4aec-97af-29bb4ba559b9",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "УАЗ-469 аэродромная служба армии Чехословакии — защитный зелёный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "baa043c9-4a13-4d1d-8dca-2aa2e9f6fd6a",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "УАЗ-469 — зелёный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "ea7b08de-d027-4d3d-be79-fc139a14c7c4",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "УАЗ-469 — бежевый",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "cef586aa-4564-41b8-8b01-53b0b5be0c35",
+          "existing_maker_id": "aa2e7ebf-29d3-48ed-840c-447a08c579ba",
+          "existing_maker_name": "ПО «Тантал»",
+          "existing_series_id": null,
+          "name": "УАЗ-469",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "BLACKSEA-gaz24",
+      "source_archive_status": "TOY_REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "EXCLUDED_TOY_SCOPE",
+      "reason": "Current user narrowed scope to confirmed1:43 and excluded toy/unknown entries; MAIN_SET is only the supplier package grouping.",
+      "ready_to_publish": false,
+      "existing_maker_id": null,
+      "proposed_maker_key": "BLACKSEA",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "Серо-бежевый кузов; кремовые детали и колёсные диски; зелёные шины",
+      "image_sha256": "1751381d9da64aceef9e14b9166dd83b515a3a0203941a8fe5d7554856faadbd",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "SCOPE_HOLD",
+      "archive_image_path": "11_BLACKSEA/BLACKSEA-gaz24.png",
+      "source_page": "https://modellux.kiev.ua/products/gaz-24-volga-seryj-143",
+      "source_image_urls": [
+        "https://modellux.kiev.ua/files/products/DSC09070_1.JPG.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/DSC09071_1.JPG.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/DSC09072_2.JPG.1024x768w.webp"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "bbe70513-f2b8-5e7b-b9b7-c5bd50cf78f6",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+          "name": "ГАЗ-24 «Волга»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "ce8cc400-e91c-4b99-8609-b14bc4080d6c",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+          "name": "ГАЗ-24 \"Волга\" ГАИ СССР",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "f8bf3987-ce74-4b18-8eab-7d1aadfad3f5",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+          "name": "ГАЗ-24 \"Волга\" Олимпийская",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "84606a5a-2a74-450f-a2c5-5b0a149323a7",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "ГАЗ-24 «Волга»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "936cfb12-9122-4c22-9fc5-88d56d87f60d",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "ГАЗ-24 «Волга», гарнизонная комендатура",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "99f5fb2c-9d81-45ab-bb66-a63d37840501",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга», милиция Свердловской области",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "af8722e8-adf2-448b-850a-5a187cc518d0",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24, «Дипломат»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "1435b2e1-69ce-46f4-900f-caf5d492a53f",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24, «Коррида»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "13c54a4d-fd0b-4f51-84de-138de5b1dfc4",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24, милиция Москва, «Город принял»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "92cf6849-04b9-429f-be3e-81bc4d78e3f2",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга» — тёмно-синий",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "c4e44114-2133-4d80-83d6-7b70912ae3bc",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга» — чёрный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "8d1ae46b-22d5-4d81-bdc3-7b5d18c0a37c",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга», Volkspolizei — белый / зелёный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "bf53bd9a-bd96-48c3-9f46-2707689469ba",
+          "existing_maker_id": "040596c4-a10c-43c5-82b8-71d4a60ad344",
+          "existing_maker_name": "Vector Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 А-948, открытый пикап",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "4c8e29c7-d364-49b3-9a5e-85029f057fe8",
+          "existing_maker_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+          "existing_maker_name": "Досуг",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга», седан с лодкой на крыше и двухосным прицепом-дачей",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "82b63784-9f11-4481-b18a-d10343a243f8",
+          "existing_maker_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+          "existing_maker_name": "Досуг",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга», универсал с лодкой на крыше и двухосным прицепом-дачей",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "e0043d18-c72a-4bcb-a22f-f926ba51afbd",
+          "existing_maker_id": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+          "existing_maker_name": "Радон",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 Волга",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "fd4d4632-062c-4d33-b85f-172013d6d452",
+          "existing_maker_id": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+          "existing_maker_name": "Радон",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 Волга ГАИ",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "BLACKSEA-gaz24-police",
+      "source_archive_status": "TOY_REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "EXCLUDED_TOY_SCOPE",
+      "reason": "Current user narrowed scope to confirmed1:43 and excluded toy/unknown entries; MAIN_SET is only the supplier package grouping.",
+      "ready_to_publish": false,
+      "existing_maker_id": null,
+      "proposed_maker_key": "BLACKSEA",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "Лимонно-жёлтый пластик, синяя боковая полоса и синий маяк; бело-кремовая решётка и бамперы",
+      "image_sha256": "3db1b0a2e9c400a0f1b7a04df635fa6e6dfd94397c576da47cfb71836c409366",
+      "source_hash_recheck": "FETCH_UNAVAILABLE",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "SCOPE_HOLD",
+      "archive_image_path": "11_BLACKSEA/BLACKSEA-gaz24-police.png",
+      "source_page": "https://skylots.net/uk/6590075109/GAZ-24%2Bmiliciya%2Bg%2BOdessa%2BRarik",
+      "source_image_urls": [
+        "https://skylots.net/images/n/10/481003aa27dea10203c545de9564787b.jpg",
+        "https://skylots.net/images/n/89/d289632187a24b437ca7162e963ddb24.jpg",
+        "https://skylots.net/images/n/e2/a1e29f498d2a3ab7ab4c392c8ff6fa18.jpg"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "bbe70513-f2b8-5e7b-b9b7-c5bd50cf78f6",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+          "name": "ГАЗ-24 «Волга»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "ce8cc400-e91c-4b99-8609-b14bc4080d6c",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+          "name": "ГАЗ-24 \"Волга\" ГАИ СССР",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "f8bf3987-ce74-4b18-8eab-7d1aadfad3f5",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+          "name": "ГАЗ-24 \"Волга\" Олимпийская",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "84606a5a-2a74-450f-a2c5-5b0a149323a7",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "ГАЗ-24 «Волга»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "936cfb12-9122-4c22-9fc5-88d56d87f60d",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "ГАЗ-24 «Волга», гарнизонная комендатура",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "99f5fb2c-9d81-45ab-bb66-a63d37840501",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга», милиция Свердловской области",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "af8722e8-adf2-448b-850a-5a187cc518d0",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24, «Дипломат»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "1435b2e1-69ce-46f4-900f-caf5d492a53f",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24, «Коррида»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "13c54a4d-fd0b-4f51-84de-138de5b1dfc4",
+          "existing_maker_id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "existing_maker_name": "ICV Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24, милиция Москва, «Город принял»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "92cf6849-04b9-429f-be3e-81bc4d78e3f2",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга» — тёмно-синий",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "c4e44114-2133-4d80-83d6-7b70912ae3bc",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга» — чёрный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "8d1ae46b-22d5-4d81-bdc3-7b5d18c0a37c",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга», Volkspolizei — белый / зелёный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "bf53bd9a-bd96-48c3-9f46-2707689469ba",
+          "existing_maker_id": "040596c4-a10c-43c5-82b8-71d4a60ad344",
+          "existing_maker_name": "Vector Models",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 А-948, открытый пикап",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "4c8e29c7-d364-49b3-9a5e-85029f057fe8",
+          "existing_maker_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+          "existing_maker_name": "Досуг",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга», седан с лодкой на крыше и двухосным прицепом-дачей",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "82b63784-9f11-4481-b18a-d10343a243f8",
+          "existing_maker_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+          "existing_maker_name": "Досуг",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 «Волга», универсал с лодкой на крыше и двухосным прицепом-дачей",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "e0043d18-c72a-4bcb-a22f-f926ba51afbd",
+          "existing_maker_id": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+          "existing_maker_name": "Радон",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 Волга",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "fd4d4632-062c-4d33-b85f-172013d6d452",
+          "existing_maker_id": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+          "existing_maker_name": "Радон",
+          "existing_series_id": null,
+          "name": "ГАЗ-24 Волга ГАИ",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "BLACKSEA-vaz2102",
+      "source_archive_status": "TOY_REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "EXCLUDED_TOY_SCOPE",
+      "reason": "Current user narrowed scope to confirmed1:43 and excluded toy/unknown entries; MAIN_SET is only the supplier package grouping.",
+      "ready_to_publish": false,
+      "existing_maker_id": null,
+      "proposed_maker_key": "BLACKSEA",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "Тёмный тёплый серый; светло-кремовые решётка, бамперы и колёса",
+      "image_sha256": "f5e9a9ffb73e37a8d63d42795ca1be82f4d307e810ac413efe716aa9b7480a50",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "SCOPE_HOLD",
+      "archive_image_path": "11_BLACKSEA/BLACKSEA-vaz2102.png",
+      "source_page": "https://modellux.kiev.ua/products/vaz-2102-seryj-chernomorskaya-igrushka-odessa-143",
+      "source_image_urls": [
+        "https://modellux.kiev.ua/files/products/_dsc4405.jpg.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/_dsc4406.jpg.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/_dsc4407.jpg.1024x768w.webp"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "d5898f4b-e98b-57cb-b04c-3eb95dc97920",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+          "name": "ВАЗ-2102 «Жигули»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "e1edfcdd-0417-4c4b-ab79-3a7093bade3c",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "ВАЗ-2102 «Жигули»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "49e115bc-d7d0-40bb-a93a-f87d42317db3",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "Лада ВАЗ-2102 — синий",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "fc613f94-3f87-4f36-b673-613dd7e63bfa",
+          "existing_maker_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+          "existing_maker_name": "Досуг",
+          "existing_series_id": null,
+          "name": "ВАЗ-2102 с лодкой на крыше и двухосным прицепом-дачей",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "ab201d06-1a4d-4232-9360-4e37ef4a3646",
+          "existing_maker_id": "aa2e7ebf-29d3-48ed-840c-447a08c579ba",
+          "existing_maker_name": "ПО «Тантал»",
+          "existing_series_id": null,
+          "name": "ВАЗ-2102",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "BLACKSEA-vaz2102-police",
+      "source_archive_status": "TOY_REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "EXCLUDED_TOY_SCOPE",
+      "reason": "Current user narrowed scope to confirmed1:43 and excluded toy/unknown entries; MAIN_SET is only the supplier package grouping.",
+      "ready_to_publish": false,
+      "existing_maker_id": null,
+      "proposed_maker_key": "BLACKSEA",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "Светло-жёлтый корпус, широкая синяя полоса; хромированная решётка, бамперы и диски, два синих маяка",
+      "image_sha256": "0d511808ea9c776e86633ada2b445fce4db8eae6c11f2d683c16388495bdee73",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "SCOPE_HOLD",
+      "archive_image_path": "11_BLACKSEA/BLACKSEA-vaz2102-police.png",
+      "source_page": "https://www.ukrmodels.org.ua/viewtopic.php?start=20&t=724",
+      "source_image_urls": [
+        "http://forumimage.ru/uploads/20100311/126830398225233240.jpg",
+        "https://modellux.kiev.ua/files/products/_dsc4405.jpg.1024x768w.webp"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "d5898f4b-e98b-57cb-b04c-3eb95dc97920",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+          "name": "ВАЗ-2102 «Жигули»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "e1edfcdd-0417-4c4b-ab79-3a7093bade3c",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "ВАЗ-2102 «Жигули»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "49e115bc-d7d0-40bb-a93a-f87d42317db3",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "Лада ВАЗ-2102 — синий",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "fc613f94-3f87-4f36-b673-613dd7e63bfa",
+          "existing_maker_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+          "existing_maker_name": "Досуг",
+          "existing_series_id": null,
+          "name": "ВАЗ-2102 с лодкой на крыше и двухосным прицепом-дачей",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "ab201d06-1a4d-4232-9360-4e37ef4a3646",
+          "existing_maker_id": "aa2e7ebf-29d3-48ed-840c-447a08c579ba",
+          "existing_maker_name": "ПО «Тантал»",
+          "existing_series_id": null,
+          "name": "ВАЗ-2102",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "BLACKSEA-uaz469-tent",
+      "source_archive_status": "TOY_REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "EXCLUDED_TOY_SCOPE",
+      "reason": "Current user narrowed scope to confirmed1:43 and excluded toy/unknown entries; MAIN_SET is only the supplier package grouping.",
+      "ready_to_publish": false,
+      "existing_maker_id": null,
+      "proposed_maker_key": "BLACKSEA",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "Приглушённый зелёно-бирюзовый кузов; светло-серый тент; чёрные колёса",
+      "image_sha256": "65ad9702d880f6d2917c9ab1ccde4616f424af03be24610d5a20639be19f30ca",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "SCOPE_HOLD",
+      "archive_image_path": "11_BLACKSEA/BLACKSEA-uaz469-tent.png",
+      "source_page": "https://lmccforum.lviv.ua/viewtopic.php?t=319",
+      "source_image_urls": [
+        "https://lmccforum.lviv.ua/download/file.php?id=114500&t=1",
+        "https://lmccforum.lviv.ua/download/file.php?id=114501&t=1"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "849c0aeb-1022-4514-bb08-42f0c66da134",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+          "name": "УАЗ-469, милиция СССР",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "e8d680cd-b0df-56db-85a5-f336921a5eb9",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "7244ab28-1462-5965-9302-acdee28e1f7f",
+          "name": "УАЗ-469Б «Эльбрус»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "c9514b91-9733-55bd-9ec0-623a139c9081",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "7244ab28-1462-5965-9302-acdee28e1f7f",
+          "name": "УАЗ-469 «Кросс»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "9fb88eef-2c81-5779-904d-d009a0349ca8",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "7244ab28-1462-5965-9302-acdee28e1f7f",
+          "name": "УАЗ-469 «К» (комендантский)",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "6c7b1e9d-fe7f-4b90-b1aa-0aa83a44466e",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "УАЗ-469Б",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "2c2898ca-2bc8-40d2-8577-cfed575afd78",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "УАЗ-469, ВАИ",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "d7080387-8846-47a4-9d0d-20696de6d68f",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "УАЗ-469, патрульно-постовая служба",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "10848345-25a6-4f08-a561-8da902accffb",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "УАЗ-469, комендантская служба",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "4c8e2386-0bb5-4b1d-ba27-0e724c3f04a7",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "УАЗ-469 — бежевый",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "f3a3c5b1-b68c-428c-9514-b48b629e1777",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "УАЗ-469БГ, медицинская служба — песочный, белая крыша",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "abcb0288-24f6-4aec-97af-29bb4ba559b9",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "УАЗ-469 аэродромная служба армии Чехословакии — защитный зелёный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "baa043c9-4a13-4d1d-8dca-2aa2e9f6fd6a",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "УАЗ-469 — зелёный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "ea7b08de-d027-4d3d-be79-fc139a14c7c4",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "УАЗ-469 — бежевый",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "cef586aa-4564-41b8-8b01-53b0b5be0c35",
+          "existing_maker_id": "aa2e7ebf-29d3-48ed-840c-447a08c579ba",
+          "existing_maker_name": "ПО «Тантал»",
+          "existing_series_id": null,
+          "name": "УАЗ-469",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "BLACKSEA-uaz469-open",
+      "source_archive_status": "TOY_REVIEW",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "EXCLUDED_TOY_SCOPE",
+      "reason": "Current user narrowed scope to confirmed1:43 and excluded toy/unknown entries; MAIN_SET is only the supplier package grouping.",
+      "ready_to_publish": false,
+      "existing_maker_id": null,
+      "proposed_maker_key": "BLACKSEA",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "Светлый серо-оливковый; тёмно-серые рамка, салон и бамперы; чёрные колёса",
+      "image_sha256": "6fa05e7809ee5de1421c0805cb034b837099f37331365ba67086eeac40597549",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "SCOPE_HOLD",
+      "archive_image_path": "11_BLACKSEA/BLACKSEA-uaz469-open.png",
+      "source_page": "https://lmccforum.lviv.ua/viewtopic.php?t=319",
+      "source_image_urls": [
+        "https://lmccforum.lviv.ua/download/file.php?id=46245&t=1",
+        "https://lmccforum.lviv.ua/download/file.php?id=46246&t=1"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "849c0aeb-1022-4514-bb08-42f0c66da134",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+          "name": "УАЗ-469, милиция СССР",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "e8d680cd-b0df-56db-85a5-f336921a5eb9",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "7244ab28-1462-5965-9302-acdee28e1f7f",
+          "name": "УАЗ-469Б «Эльбрус»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "c9514b91-9733-55bd-9ec0-623a139c9081",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "7244ab28-1462-5965-9302-acdee28e1f7f",
+          "name": "УАЗ-469 «Кросс»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "9fb88eef-2c81-5779-904d-d009a0349ca8",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "7244ab28-1462-5965-9302-acdee28e1f7f",
+          "name": "УАЗ-469 «К» (комендантский)",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "6c7b1e9d-fe7f-4b90-b1aa-0aa83a44466e",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "УАЗ-469Б",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "2c2898ca-2bc8-40d2-8577-cfed575afd78",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "УАЗ-469, ВАИ",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "d7080387-8846-47a4-9d0d-20696de6d68f",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "УАЗ-469, патрульно-постовая служба",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "10848345-25a6-4f08-a561-8da902accffb",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "УАЗ-469, комендантская служба",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "4c8e2386-0bb5-4b1d-ba27-0e724c3f04a7",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "УАЗ-469 — бежевый",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "f3a3c5b1-b68c-428c-9514-b48b629e1777",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "УАЗ-469БГ, медицинская служба — песочный, белая крыша",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "abcb0288-24f6-4aec-97af-29bb4ba559b9",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "УАЗ-469 аэродромная служба армии Чехословакии — защитный зелёный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "baa043c9-4a13-4d1d-8dca-2aa2e9f6fd6a",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "УАЗ-469 — зелёный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "ea7b08de-d027-4d3d-be79-fc139a14c7c4",
+          "existing_maker_id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+          "existing_maker_name": "Наш Автопром",
+          "existing_series_id": null,
+          "name": "УАЗ-469 — бежевый",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "cef586aa-4564-41b8-8b01-53b0b5be0c35",
+          "existing_maker_id": "aa2e7ebf-29d3-48ed-840c-447a08c579ba",
+          "existing_maker_name": "ПО «Тантал»",
+          "existing_series_id": null,
+          "name": "УАЗ-469",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "SPUTNIK-vaz2101",
+      "source_archive_status": "HOLD",
+      "supplier_catalogue_status": "RESEARCH_RESERVE",
+      "decision": "EXCLUDED_RESEARCH_RESERVE",
+      "reason": "User scope excludes toys/unknown scale; archive reserve/excluded record is not a publication instruction.",
+      "ready_to_publish": false,
+      "existing_maker_id": null,
+      "proposed_maker_key": "SPUTNIK",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "Кремовый корпус; оранжево-коричневый оконный блок; жёлтые диски; чёрная решётка и бамперы",
+      "image_sha256": "43fa77938751c991d801a1b43920e5516e6b438f6517e985bff8119baa7df15b",
+      "source_hash_recheck": "FETCH_UNAVAILABLE",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "HOLD",
+      "archive_image_path": "_reserve_toys/12_SPUTNIK/SPUTNIK-vaz2101.png",
+      "source_page": "https://meshok.net/pic.php?id=354582213",
+      "source_image_urls": [
+        "https://meshok.net/i/354582213.0.jpg",
+        "https://meshok.net/i/354582213.2.jpg",
+        "https://meshok.net/i/354582213.1.jpg"
+      ],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "544597c6-b48d-5257-b2a4-cde20ae2021e",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+          "name": "ВАЗ-2101 «Жигули»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "3d11887a-5401-455a-a0ef-0709400bbb32",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+          "name": "ВАЗ-2101 \"Жигули\"",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "c0e330f3-180b-48e5-91d9-30b496e5bf37",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "ВАЗ-2101 «Жигули»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "6ad74f0a-5c76-4ee5-9e68-fac761ff190b",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+          "name": "ВАЗ-2101 «Жигули», ГАИ",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "75002447-57d5-48a3-8c72-887338614767",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "Лада ВАЗ-2101 («Жигули») — зелёный",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "aaedbab6-7533-4d26-827d-7312c9e98d43",
+          "existing_maker_id": "aa2e7ebf-29d3-48ed-840c-447a08c579ba",
+          "existing_maker_name": "ПО «Тантал»",
+          "existing_series_id": null,
+          "name": "ВАЗ-2101",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "97ae68ff-5fcf-46b2-9241-7c12b41490f7",
+          "existing_maker_id": "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+          "existing_maker_name": "Прогресс (Москва)",
+          "existing_series_id": null,
+          "name": "ВАЗ-2101 «Жигули»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "5073811c-2749-4c38-ab59-7e6561868966",
+          "existing_maker_id": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+          "existing_maker_name": "Радон",
+          "existing_series_id": null,
+          "name": "ВАЗ-2101 ГАИ",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "SPUTNIK-vaz2102",
+      "source_archive_status": "HOLD",
+      "supplier_catalogue_status": "EXCLUDED_UNCONFIRMED",
+      "decision": "EXCLUDED_RESEARCH_RESERVE",
+      "reason": "User scope excludes toys/unknown scale; archive reserve/excluded record is not a publication instruction.",
+      "ready_to_publish": false,
+      "existing_maker_id": null,
+      "proposed_maker_key": "SPUTNIK",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "",
+      "image_sha256": null,
+      "source_hash_recheck": "NO_REFERENCE",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "HOLD",
+      "archive_image_path": null,
+      "source_page": null,
+      "source_image_urls": [],
+      "candidate_matches": [
+        {
+          "existing_item_uuid": "d5898f4b-e98b-57cb-b04c-3eb95dc97920",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+          "name": "ВАЗ-2102 «Жигули»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "e1edfcdd-0417-4c4b-ab79-3a7093bade3c",
+          "existing_maker_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "existing_maker_name": "DeAgostini",
+          "existing_series_id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+          "name": "ВАЗ-2102 «Жигули»",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "49e115bc-d7d0-40bb-a93a-f87d42317db3",
+          "existing_maker_id": "36be965d-6008-5df4-9d2c-872123272b57",
+          "existing_maker_name": "IST Models",
+          "existing_series_id": null,
+          "name": "Лада ВАЗ-2102 — синий",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "fc613f94-3f87-4f36-b673-613dd7e63bfa",
+          "existing_maker_id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+          "existing_maker_name": "Досуг",
+          "existing_series_id": null,
+          "name": "ВАЗ-2102 с лодкой на крыше и двухосным прицепом-дачей",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        },
+        {
+          "existing_item_uuid": "ab201d06-1a4d-4232-9360-4e37ef4a3646",
+          "existing_maker_id": "aa2e7ebf-29d3-48ed-840c-447a08c579ba",
+          "existing_maker_name": "ПО «Тантал»",
+          "existing_series_id": null,
+          "name": "ВАЗ-2102",
+          "match_type": "SAME_PROTOTYPE_DIFFERENT_OR_UNPROVEN_MINIATURE",
+          "media_reuse_approved": false
+        }
+      ]
+    },
+    {
+      "research_id": "ATEK-eo4321b",
+      "source_archive_status": "DEFER",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "EXCLUDED_DEFER_SCOPE",
+      "reason": "ATEK/construction items outside current approved publication slice.",
+      "ready_to_publish": false,
+      "existing_maker_id": null,
+      "proposed_maker_key": "ATEK",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "красный, белая крыша кабины",
+      "image_sha256": "5bf346c08dcc61a67c695f3df356152eff97b32028716b49a987e87a583a6b68",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "DEFER",
+      "archive_image_path": "13_ATEK/ATEK-eo4321b.png",
+      "source_page": "https://modellux.kiev.ua/products/atek-eo-4321ekskavator-krasnyj-na-zaklepkah",
+      "source_image_urls": [
+        "https://modellux.kiev.ua/files/products/DSC06614_4.JPG.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/dsc06611_6.jpg.1024x768w.webp",
+        "https://modellux.kiev.ua/files/products/DSC06613_4.JPG.1024x768w.webp"
+      ],
+      "candidate_matches": []
+    },
+    {
+      "research_id": "ATEK-eo4123",
+      "source_archive_status": "DEFER",
+      "supplier_catalogue_status": "MAIN_SET",
+      "decision": "EXCLUDED_DEFER_SCOPE",
+      "reason": "ATEK/construction items outside current approved publication slice.",
+      "ready_to_publish": false,
+      "existing_maker_id": null,
+      "proposed_maker_key": "ATEK",
+      "existing_item_uuid": null,
+      "candidate_existing_item_uuid": null,
+      "existing_variant_id": null,
+      "colour_selected": "красный, белая крыша, чёрные гусеницы",
+      "image_sha256": "4800da894d9345517f1b1e539ce0b24ddea34467508ec13dde6702bcfe25fb95",
+      "source_hash_recheck": "MATCH",
+      "hold_removed_since_prior_audit": false,
+      "prior_decision": "DEFER",
+      "archive_image_path": "13_ATEK/ATEK-eo4123.png",
+      "source_page": "https://styler.rbc.ua/rus/zhizn/detskuyu-mashinku-kuplennuyu-kieve-4-50-seychas-1640512591.html",
+      "source_image_urls": [
+        "https://www.rbc.ua/static/ckef2/img/1_458.jpg",
+        "https://www.rbc.ua/static/ckef2/img/2_396.jpg"
+      ],
+      "candidate_matches": []
+    }
+  ]
+}

@@ -1,0 +1,1041 @@
+{
+  "schema": "OMA_FACTORY_VISUAL_QA_EVIDENCE_V1",
+  "scope": "Independent visual comparison of all33 PNG and their33 archived primary previews; 34 registry rows including one absent image. No generation/publication/mutations.",
+  "contracts": [
+    "docs/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md",
+    "docs/CATALOGUE_ILLUSTRATION_COLOUR_POLICY.md"
+  ],
+  "decision_semantics": "PASS = visually suitable and intake currently confirms1:43 scope; HOLD can be image, scale, identity or attribution gate. visual_decision is independent. No row constitutes production upload or grants historical factory proof beyond its evidence.",
+  "visual_counts": {
+    "PASS": 32,
+    "HOLD": 2
+  },
+  "combined_counts": {
+    "PASS": 8,
+    "HOLD": 26
+  },
+  "ready_image_ids": [
+    "GAZ-14",
+    "VEGA-flatbed",
+    "VEGA-tent",
+    "VEGA-cistern",
+    "VEGA-trailer",
+    "RAAZ-amo",
+    "KEMZ-maz503a",
+    "KYIV-m2401"
+  ],
+  "warning": "Eight suitable images include VEGA-tent, which is not an approved new base Item. Only the seven-item publication queue passes the current publication gates.",
+  "old_source_comparison": "Previous source-photos01 VEGA is an orange different specimen,02 tent is a boxed red/black specimen and10 RAAZ is blue; no colour match claimed between these and chosen new targets. Old cistern25/26/27 actually show MercedesG/SL and Peugeot106 and were rejected as identity evidence. New cistern preview shows the intended blue/yellow early ZIL.",
+  "items": [
+    {
+      "research_id": "GAZ-14",
+      "priority": true,
+      "decision": "PASS",
+      "visual_decision": "PASS",
+      "catalogue_gate": "CONFIRMED_1_43_INTAKE_PASS",
+      "file": "01_GAZ/GAZ-14.png",
+      "sha256": "881d3dedb3a237055df0bbdf2ba494d511d1ae6fdd0d6f2b17a6447ba940a152",
+      "reference_preview": "_reference_previews/GAZ-14.jpg",
+      "reference_preview_dimensions": [460, 306],
+      "reference_preview_sha256": "d60c60bc25b4b8b3d3413c65efa8c7993a6b80222736d405c1ad06cd1278ecf2",
+      "observations": "Чёрный удлинённый четырёхдверный кузов, парные круглые фары, широкая горизонтальная решётка, оранжево-красные сиденья и светлые колпаки совпадают с фотографией выбранной миниатюры.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [239, 327, 1298, 722],
+        "coarse_width_pct": 68.95,
+        "coarse_height_pct": 38.57,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval.",
+        "Passenger-car height is below the advisory 51–61% band at approximately69% width; proportions remain natural. The band is advisory and does not justify stretching the vehicle."
+      ]
+    },
+    {
+      "research_id": "GAZ-3102",
+      "priority": true,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "IDENTITY_ASSIGNMENT_REVIEW: заводская поставка/упаковка и пересечение с саратовской формой требуют отдельной проверки; новые UUID по одному PNG не создавать.",
+      "file": "01_GAZ/GAZ-3102.png",
+      "sha256": "f58c600a27183de6e883ec93396dcd59d0a17f1d9bd2b6a9618f45645d062e86",
+      "reference_preview": "_reference_previews/GAZ-3102.jpg",
+      "reference_preview_dimensions": [460, 306],
+      "reference_preview_sha256": "fdbbc0ff0c64cdff99f69b75df35f7513df35f9682e948ca44b877f11da42a69",
+      "observations": "Белый четырёхдверный кузов, прямоугольные блоки фар с наружными оранжевыми секциями, вертикальная хромированная решётка, бампер с чёрными накладками, коричневатый салон и колпаки соответствуют выбранному фото.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [238, 305, 1298, 743],
+        "coarse_width_pct": 69.01,
+        "coarse_height_pct": 42.77,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval.",
+        "Passenger-car height is below the advisory 51–61% band at approximately69% width; proportions remain natural. The band is advisory and does not justify stretching the vehicle."
+      ]
+    },
+    {
+      "research_id": "GAZ-3102-police",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "FACTORY_ATTRIBUTION_HOLD: оригинальность заводской милицейской версии не доказана.",
+      "file": "01_GAZ/GAZ-3102-police.png",
+      "sha256": "3d9707d6fe1e8e76bf9a90b656b517db2c45e55d6d7219f722e82d5b461f0800",
+      "reference_preview": "_reference_previews/GAZ-3102-police.jpg",
+      "reference_preview_dimensions": [310, 310],
+      "reference_preview_sha256": "da67d40a41373d3de4558865c82ac3843e450dc3145f18109f60fdfaa7af5ebc",
+      "observations": "Бело-синие капот/двери/багажник, крышевая световая балка и длинная антенна согласуются с фотографией. Видимый на выходе левый борт не подтверждает сам по себе расстановку надписей на противоположном борту исходного фото.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [237, 138, 1299, 910],
+        "coarse_width_pct": 69.14,
+        "coarse_height_pct": 75.39,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "GAZ-24-copy",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "FACTORY_ATTRIBUTION_HOLD: саратовская форма видна, горьковская комплектация/коробка не подтверждена.",
+      "file": "01_GAZ/GAZ-24-copy.png",
+      "sha256": "1f51ba3336e05a6f898e868cadcb8c2ee9cf15ca4d8c2817443aac9bc5567a23",
+      "reference_preview": "_reference_previews/GAZ-24-copy.jpg",
+      "reference_preview_dimensions": [460, 259],
+      "reference_preview_sha256": "f2db29b177203131f0a87119b980fc01d0a602f06174db3fcc13dd2839bcd94c",
+      "observations": "Охристый четырёхдверный кузов с двумя круглыми фарами, узкой вертикальной решёткой, хромированными бамперами, кремовым салоном и светлыми колпаками соответствует конкретному сфотографированному экземпляру.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [238, 267, 1298, 779],
+        "coarse_width_pct": 69.01,
+        "coarse_height_pct": 50.0,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval.",
+        "Passenger-car height is below the advisory 51–61% band at approximately69% width; proportions remain natural. The band is advisory and does not justify stretching the vehicle."
+      ]
+    },
+    {
+      "research_id": "GAZ-24-four",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "SCALE_HOLD: точный 1:43 не подтверждён; игрушка вне нынешней публикации.",
+      "file": "01_GAZ/GAZ-24-four.png",
+      "sha256": "b4d031bdb4ed588a0a99cc543294ee5d171f6b7bbc938f395337264938bd9cde",
+      "reference_preview": "_reference_previews/GAZ-24-four.jpg",
+      "reference_preview_dimensions": [460, 307],
+      "reference_preview_sha256": "f25e19ba503dd59e8ba175e9ca646785fb03c42123d463a04d811608993818f3",
+      "observations": "Тёмный зелёно-серый упрощённый кузов, четыре круглые фары, красноватый салон, светлые диски и горизонтальная решётка переданы по фотографии; это отдельная четырёхфарная игрушечная форма.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [238, 279, 1298, 770],
+        "coarse_width_pct": 69.01,
+        "coarse_height_pct": 47.95,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "GAZ-14-police",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "CONVERSION_HOLD: источник прямо описывает конверсию, не подтверждённый заводской выпуск.",
+      "file": "01_GAZ/GAZ-14-police.png",
+      "sha256": "b159f6cec50884ac16f3c0c84d98a301127e63c8f2e9e2817bfec72d5a294b2f",
+      "reference_preview": "_reference_previews/GAZ-14-police.jpg",
+      "reference_preview_dimensions": [460, 259],
+      "reference_preview_sha256": "4b0ca33b4e2cc3f0499845a153ba1f9f99e7d2ab2cff694effb7228fc535edd0",
+      "observations": "Жёлтый длинный кузов, синяя боковая полоса, красный салон, четыре круглые фары и два раздельных синих элемента на крыше соответствуют показанной конверсии, а не доказывают заводской выпуск.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [239, 270, 1299, 778],
+        "coarse_width_pct": 69.01,
+        "coarse_height_pct": 49.61,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "VEGA-flatbed",
+      "priority": true,
+      "decision": "PASS",
+      "visual_decision": "PASS",
+      "catalogue_gate": "CONFIRMED_1_43_INTAKE_PASS",
+      "file": "02_VEGA/VEGA-flatbed.png",
+      "sha256": "75d56aa442c8d8e780fe7ebd8db2385ed13ba0bff4d0e9107a0bb45bf26ebfe3",
+      "reference_preview": "_reference_previews/VEGA-flatbed.jpg",
+      "reference_preview_dimensions": [460, 259],
+      "reference_preview_sha256": "283c20bde3caead2ad62bd750d606a74849a6656f618bdd43c6426ea5f9707b8",
+      "observations": "Оливковая ранняя угловатая кабина, короткий прямоугольный капот, чёрная горизонтальная решётка, круглые фары в низких крыльях, три огня на крыше и двухосное бортовое шасси согласуются с выбранным фото. Не подменён поздней кабиной серийного ЗИЛ-4331.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [238, 246, 1298, 800],
+        "coarse_width_pct": 69.01,
+        "coarse_height_pct": 54.1,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "VEGA-tent",
+      "priority": true,
+      "decision": "PASS",
+      "visual_decision": "PASS",
+      "catalogue_gate": "CONFIRMED_1_43_INTAKE_PASS",
+      "file": "02_VEGA/VEGA-tent.png",
+      "sha256": "b336dc756cb4a9c568c25b6174f49a20f405472a3511a08e358f264e86f5a197",
+      "reference_preview": "_reference_previews/VEGA-tent.jpg",
+      "reference_preview_dimensions": [460, 259],
+      "reference_preview_sha256": "719301efab37d7d4e56aa5509297610ce6198dc6cb6f1da77576ca50f97045a0",
+      "observations": "Красно-оранжевые кабина и борта, высокий цельный персиково-бежевый тент со скруглёнными верхними углами, ранняя прямоугольная чёрная решётка и две оси соответствуют новому точному референсу. У тента нет придуманных верёвок/складок. На решётке неброская эмблема ЗИЛ.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [238, 203, 1298, 844],
+        "coarse_width_pct": 69.01,
+        "coarse_height_pct": 62.6,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "VEGA-cistern",
+      "priority": false,
+      "decision": "PASS",
+      "visual_decision": "PASS",
+      "catalogue_gate": "CONFIRMED_1_43_INTAKE_PASS",
+      "file": "02_VEGA/VEGA-cistern.png",
+      "sha256": "e217d759217abb1e3c3129ced62b1d24013e37a74670e99f7444911ec3e6fb18",
+      "reference_preview": "_reference_previews/VEGA-cistern.jpg",
+      "reference_preview_dimensions": [460, 259],
+      "reference_preview_sha256": "7d1dadef26043d9abc835dfa4ea3a6dba51705cf75a073194eb74b018e7f8c3f",
+      "observations": "Синяя ранняя капотная кабина, светло-жёлтая цистерна с округлым верхом и горизонтальным основанием, отсутствие надписей, два моста и чёрная рама соответствуют новому профильному фото. Это не Mercedes/Peugeot из прежней ошибочной вебгалереи.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [237, 278, 1298, 769],
+        "coarse_width_pct": 69.08,
+        "coarse_height_pct": 47.95,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "VEGA-trailer",
+      "priority": true,
+      "decision": "PASS",
+      "visual_decision": "PASS",
+      "catalogue_gate": "CONFIRMED_1_43_INTAKE_PASS",
+      "file": "02_VEGA/VEGA-trailer.png",
+      "sha256": "808522a37acc040325ff103ed53f16f4252c017eadd8d984a73e7afef18e4913",
+      "reference_preview": "_reference_previews/VEGA-trailer.jpg",
+      "reference_preview_dimensions": [460, 259],
+      "reference_preview_sha256": "bab838bf5dfecbb784ccedcfd9e16be2d161da7d42497262c19ba8b2782aee3b",
+      "observations": "Отдельный голубой двухосный прицеп: три горизонтальных ребра борта, угловые стойки с петлями, чёрное шасси, переднее А-образное дышло и чёрные колёса согласуются с фотографией. На картинке не добавлен тягач.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [238, 233, 1298, 814],
+        "coarse_width_pct": 69.01,
+        "coarse_height_pct": 56.74,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "VEGA-set",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "SET_IDENTITY_REVIEW: отдельная комплектная поставка и сопоставление базы/компонентов проверяются intake; не автоматически новый прототип.",
+      "file": "02_VEGA/VEGA-set.png",
+      "sha256": "f097821b6554c2bc469adc06fc3b4a87149606f03a9337b781a1f521ab5edded",
+      "reference_preview": "_reference_previews/VEGA-set.jpg",
+      "reference_preview_dimensions": [460, 259],
+      "reference_preview_sha256": "c143870c7a5908cb70baeb7d0cb47ce393d1ebc6312e78d91a0c0ebb2b4fa6c4",
+      "observations": "Голубые ранняя кабина и бортовой кузов тягача, отдельный голубой двухосный прицеп и соединяющее дышло соответствуют фотографии сцепки. Четыре оси комплекта сохранены; не получился полуприцеп.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [214, 362, 1321, 686],
+        "coarse_width_pct": 72.07,
+        "coarse_height_pct": 31.64,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "VEGA-water",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "MODIFIED_SPECIMEN_HOLD: доработки и заводское происхождение надписи не подтверждены.",
+      "file": "02_VEGA/VEGA-water.png",
+      "sha256": "47bff943b116823c59eac2b328b9d542e8456e147aeab36a38e105aa6a1dcece",
+      "reference_preview": "_reference_previews/VEGA-water.jpg",
+      "reference_preview_dimensions": [460, 259],
+      "reference_preview_sha256": "c44a722db6236659c342bec028acdea657e4cbbc80345a551c9e6788070da1a8",
+      "observations": "Терракотовая кабина, жёлтая цистерна ВОДА с боковыми чёрными полосами, оранжевый маяк и красно-белый передний бампер соответствуют доработанному экземпляру.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [238, 252, 1298, 795],
+        "coarse_width_pct": 69.01,
+        "coarse_height_pct": 53.03,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "RAAZ-amo",
+      "priority": true,
+      "decision": "PASS",
+      "visual_decision": "PASS",
+      "catalogue_gate": "CONFIRMED_1_43_INTAKE_PASS",
+      "file": "03_RAAZ/RAAZ-amo.png",
+      "sha256": "ce2b623c9bd40a30fc2748a1c116b242661743fea34986a169c05489ca8d15e6",
+      "reference_preview": "_reference_previews/RAAZ-amo.jpg",
+      "reference_preview_dimensions": [460, 307],
+      "reference_preview_sha256": "6b05cddd1d71f98d60545d4d4d324f0c604180e0836d5122bbc4d4042abbd55f",
+      "observations": "Красные жёсткая крыша с небольшим свесом, вертикальная двухсекционная передняя рамка, открытый боковой проём кабины, высокий латунный радиатор, круглые отдельные фары, округлые крылья и бортовая платформа соответствуют красному РААЗ. Это не открытая кабина АМО Кзыл-Ту/Элекон.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [239, 192, 1296, 854],
+        "coarse_width_pct": 68.82,
+        "coarse_height_pct": 64.65,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "KEMZ-maz503a",
+      "priority": true,
+      "decision": "PASS",
+      "visual_decision": "PASS",
+      "catalogue_gate": "CONFIRMED_1_43_INTAKE_PASS",
+      "file": "04_KEMZ/KEMZ-maz503a.png",
+      "sha256": "7a2749992aa37951a13ba838f8ae3113e06ccd34974049ab581d3b6bc1866e18",
+      "reference_preview": "_reference_previews/KEMZ-maz503a.jpg",
+      "reference_preview_dimensions": [460, 259],
+      "reference_preview_sha256": "97a0642940d63a8e55eae7a52142175721e09ad366df15940ced66f3898d885e",
+      "observations": "Синяя кабина с двумя отдельными наклонными стёклами, рёбрами крыши, прямоугольной составной серебристой решёткой и круглыми фарами; жёлтый самосвальный кузов с высоким щитом, две оси. Полный PNG отдельно проверен: передние звёздчатые ступицы действительно есть и соответствуют фото; подозрение по уменьшенному превью не подтвердилось. Задний борт закрыт вместо открытого положения на фото — конструкция сохранена.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [238, 234, 1298, 813],
+        "coarse_width_pct": 69.01,
+        "coarse_height_pct": 56.54,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "ZEMZ-maz503a",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "ASSEMBLY_ATTRIBUTION_HOLD: коробка имеет костромскую наклейку; окончательный изготовитель/сборщик не доказан.",
+      "file": "05_ZEMZ/ZEMZ-maz503a.png",
+      "sha256": "6513de163d75875c48a738f93e03566269fa774302f56353ce5ef6a878dd16c1",
+      "reference_preview": "_reference_previews/ZEMZ-maz503a.jpg",
+      "reference_preview_dimensions": [460, 259],
+      "reference_preview_sha256": "eac8fca60684874ea3e95b6729b0c2f4eb8cdf600fc85fdc6b66db6f6304aded",
+      "observations": "Зелёная округлая кабина, двухсекционное остекление, широкая светлая решётка, круглые фары и охристо-жёлтый самосвальный кузов согласуются с кадром обзора. Это отдельная зелёная машина, не простое перекрашивание синего КЭМЗ.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [238, 206, 1298, 843],
+        "coarse_width_pct": 69.01,
+        "coarse_height_pct": 62.21,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "UAZ-469",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "EXISTING_IDENTITY_REVIEW: сопоставление заводской миниатюры с существующей А34 без принудительного UUID.",
+      "file": "06_UAZ/UAZ-469.png",
+      "sha256": "a405ce4e107e01cf70acb9bc3fff6918359f5ae640cdf43d465ce8b8c8c2e0aa",
+      "reference_preview": "_reference_previews/UAZ-469.jpg",
+      "reference_preview_dimensions": [413, 310],
+      "reference_preview_sha256": "79304d8eb91469b845ee1a347a8d1e680fae7c345345d598e3fb9404f60b4a9c",
+      "observations": "Оливковый кузов, серо-бежевый тент, светлые ребристые сиденья, чёрные диски, две секции ветрового стекла и характерные рёбра капота соответствуют поздней миниатюре на фото.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [238, 200, 1298, 846],
+        "coarse_width_pct": 69.01,
+        "coarse_height_pct": 63.09,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "UAZ-452v",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "EXISTING_IDENTITY_REVIEW: сопоставление с существующей А41 и история поставки требуют отдельной проверки.",
+      "file": "06_UAZ/UAZ-452v.png",
+      "sha256": "bf220859a99a38c85bad29c34e6a417b3c5ab9cf8524d5ccf3426816b44628e8",
+      "reference_preview": "_reference_previews/UAZ-452v.jpg",
+      "reference_preview_dimensions": [413, 310],
+      "reference_preview_sha256": "c4f6fd6795a9296a0ae33a907ce927b7c05eda6d37b81bb0d8345840ccf28066",
+      "observations": "Голубой микроавтобус с округлой высокой крышей, характерным коротким передком, трапециевидной решёткой, круглыми фарами, низкими красными огнями и хромированными дисками соответствует основным видимым признакам исходника. Исходный основной ракурс показывает другой борт; точное скрытое расположение окон этим одним превью не доказано.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [239, 228, 1297, 819],
+        "coarse_width_pct": 68.88,
+        "coarse_height_pct": 57.71,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "KYIV-m2401",
+      "priority": false,
+      "decision": "PASS",
+      "visual_decision": "PASS",
+      "catalogue_gate": "CONFIRMED_1_43_INTAKE_PASS: отдельная живая проверка ModelLux + Skylots6597333893 агентом intake подтвердила Ватутина1:43 и SHA primary; визуальная оценка выполнена независимо по фото.",
+      "file": "07_KYIV/KYIV-m2401.png",
+      "sha256": "38197453d9c31a0599d2eaecc73b7b4e19c0dc41b97f51aa1b4f1e81df1575bf",
+      "reference_preview": "_reference_previews/KYIV-m2401.jpg",
+      "reference_preview_dimensions": [460, 259],
+      "reference_preview_sha256": "b5189857b4a4da20365d3cea128fcb397867b4a60087ecca355a8a10251d5e2f",
+      "observations": "Бирюзовый угловатый четырёхдверный кузов, высокая вертикальная светлая решётка, две круглые фары в прямоугольных панелях, кремовый бампер/салон, светлые колёса совпадают с новым фото. Не заменён Москвичом с иной передней панелью.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [238, 285, 1298, 762],
+        "coarse_width_pct": 69.01,
+        "coarse_height_pct": 46.58,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval.",
+        "Passenger-car height is below the advisory 51–61% band at approximately69% width; proportions remain natural. The band is advisory and does not justify stretching the vehicle."
+      ]
+    },
+    {
+      "research_id": "ETALON-nami1",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "HOLD",
+      "catalogue_gate": "IMAGE_REFERENCE_HOLD: нужен более читаемый точный передний ракурс для проверки определяющей геометрии.",
+      "file": "08_ETALON/ETALON-nami1.png",
+      "sha256": "5bda04e576daaa67a5eb5392611173cd890123fb1624252299babfeb489d072c",
+      "reference_preview": "_reference_previews/ETALON-nami1.jpg",
+      "reference_preview_dimensions": [140, 85],
+      "reference_preview_sha256": "8259e0bcb3ede99a2983bf114b82aec3385900cdddca6ecb3a5118d3308e8218",
+      "observations": "На доступном 140×85 изображении подтверждаются оранжево-красный открытый кузов, чёрные крылья/салон/сложенный тент и серые колёса. Точный передок, крепление фар, решётка, рисунок жалюзи и мелкая геометрия такого PNG по столь малому источнику не проверяются.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [238, 265, 1299, 783],
+        "coarse_width_pct": 69.08,
+        "coarse_height_pct": 50.59,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "KZYL-amo-cargo",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "CURRENT_SCOPE_HOLD: игрушечная/приблизительная/неустановленная масштабная линия вне нынешней публикации; image PASS не подтверждает 1:43.",
+      "file": "09_KZYL/KZYL-amo-cargo.png",
+      "sha256": "50b640d2764c6e4adec3e474982594c93741c91506c068d62e24c242c29f1d67",
+      "reference_preview": "_reference_previews/KZYL-amo-cargo.jpg",
+      "reference_preview_dimensions": [460, 285],
+      "reference_preview_sha256": "9a20ad0e484a70dcd0694df2a06c4d27bb73c9d7da9230a85900c0cf75156492",
+      "observations": "Жёлто-оранжевый пластик, высокая квадратная открытая сбоку кабина с жёсткой крышей, чёрная рама/решётка, отдельные круглые фары и бортовая платформа соответствуют фото АМО. Сохранены упрощённые формы данной миниатюры.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [238, 197, 1299, 849],
+        "coarse_width_pct": 69.08,
+        "coarse_height_pct": 63.67,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "KZYL-amo-staff",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "CURRENT_SCOPE_HOLD: игрушечная/приблизительная/неустановленная масштабная линия вне нынешней публикации; image PASS не подтверждает 1:43.",
+      "file": "09_KZYL/KZYL-amo-staff.png",
+      "sha256": "20ca52715364d7ae49d4b1e148a7ee8ae56d28b60e7c91cde2c3f2a2a312fb48",
+      "reference_preview": "_reference_previews/KZYL-amo-staff.jpg",
+      "reference_preview_dimensions": [460, 150],
+      "reference_preview_sha256": "47514616e9f1e1b028ccfbc0e038a273131820ce5f726e5f82a54d2602fcaa26",
+      "observations": "Жёлтый открытый штабной кузов с высоким капотом, вертикальным ветровым стеклом, чёрным сложенным тентом и жёлтыми дисками соответствует левому объекту общей фотографии с коробками. Мелкие фары/крепления на общем фото малы.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [237, 211, 1298, 835],
+        "coarse_width_pct": 69.08,
+        "coarse_height_pct": 60.94,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "KZYL-amo-bus",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "CURRENT_SCOPE_HOLD: игрушечная/приблизительная/неустановленная масштабная линия вне нынешней публикации; image PASS не подтверждает 1:43.",
+      "file": "09_KZYL/KZYL-amo-bus.png",
+      "sha256": "762dda40564693891d3e02a6d2bb37dd32c5a965c17303caa6534d73ce34e28b",
+      "reference_preview": "_reference_previews/KZYL-amo-bus.jpg",
+      "reference_preview_dimensions": [460, 150],
+      "reference_preview_sha256": "47514616e9f1e1b028ccfbc0e038a273131820ce5f726e5f82a54d2602fcaa26",
+      "observations": "Голубой автобус с голубой округлой крышей, высоким кузовом, оранжевым остеклением и отдельным ранним радиатором соответствует правому объекту общей фотографии с коробками. Скрытые механизмы и мелкие крепления не подтверждены этим общим ракурсом.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [256, 192, 1280, 853],
+        "coarse_width_pct": 66.67,
+        "coarse_height_pct": 64.55,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "EMASH-gaz69",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "CURRENT_SCOPE_HOLD: игрушечная/приблизительная/неустановленная масштабная линия вне нынешней публикации; image PASS не подтверждает 1:43.",
+      "file": "10_EMASH/EMASH-gaz69.png",
+      "sha256": "7001d8fd4552aa02e6825b29be329260b94fe719798a270c75d8e4466e043202",
+      "reference_preview": "_reference_previews/EMASH-gaz69.jpg",
+      "reference_preview_dimensions": [460, 306],
+      "reference_preview_sha256": "9d3afe9b7f931cf60814c57c1f235a007e37b39073499b69a0fbc88149ed3323",
+      "observations": "Оливковые кузов, салон и колёса; открытая кабина, две задние продольные скамьи, боковая запаска, узкая вертикальная решётка и круглые фары согласуются с фотографией упрощённой миниатюры.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [237, 208, 1298, 837],
+        "coarse_width_pct": 69.08,
+        "coarse_height_pct": 61.43,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "EMASH-uaz469",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "CURRENT_SCOPE_HOLD: игрушечная/приблизительная/неустановленная масштабная линия вне нынешней публикации; image PASS не подтверждает 1:43.",
+      "file": "10_EMASH/EMASH-uaz469.png",
+      "sha256": "a55bd99e68e70c1958544bb404d7846471733a055160281e74e40d66b34cdb5b",
+      "reference_preview": "_reference_previews/EMASH-uaz469.jpg",
+      "reference_preview_dimensions": [413, 310],
+      "reference_preview_sha256": "6beafe6324acdc8062bd6dc90d110c4189cde0bfe553ee06cc08c12955170001",
+      "observations": "Кремовый угловатый кузов, серый жёсткий верх/оконные стойки, две створки ветрового стекла, чёрные бамперы/колёса и круглый передний свет согласуются с фотографией конкретного второго типа формы.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [271, 194, 1266, 853],
+        "coarse_width_pct": 64.78,
+        "coarse_height_pct": 64.36,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "BLACKSEA-gaz24",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "CURRENT_SCOPE_HOLD: игрушечная/приблизительная/неустановленная масштабная линия вне нынешней публикации; image PASS не подтверждает 1:43.",
+      "file": "11_BLACKSEA/BLACKSEA-gaz24.png",
+      "sha256": "1751381d9da64aceef9e14b9166dd83b515a3a0203941a8fe5d7554856faadbd",
+      "reference_preview": "_reference_previews/BLACKSEA-gaz24.jpg",
+      "reference_preview_dimensions": [460, 259],
+      "reference_preview_sha256": "67cd0c5313e74cd3d8767cac7a6426d4482a9efc7da08d115e3fb4ca049f0607",
+      "observations": "Серо-бежевый кузов, кремовые решётка/бамперы/диски и необычные зелёные шины совпадают с источником; сохранена упрощённая форма кузова.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [238, 291, 1297, 757],
+        "coarse_width_pct": 68.95,
+        "coarse_height_pct": 45.51,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "BLACKSEA-gaz24-police",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "CURRENT_SCOPE_HOLD: игрушечная/приблизительная/неустановленная масштабная линия вне нынешней публикации; image PASS не подтверждает 1:43.",
+      "file": "11_BLACKSEA/BLACKSEA-gaz24-police.png",
+      "sha256": "3db1b0a2e9c400a0f1b7a04df635fa6e6dfd94397c576da47cfb71836c409366",
+      "reference_preview": "_reference_previews/BLACKSEA-gaz24-police.jpg",
+      "reference_preview_dimensions": [413, 310],
+      "reference_preview_sha256": "cf62ca13f56d4bd762568c8069f8b121ace18ccae852d371bc0e7327f3504747",
+      "observations": "Лимонно-жёлтая упрощённая Волга, синий маяк и синяя полоса согласуются с фото; аккуратная надпись МИЛИЦИЯ реконструирована вместо стёртой наклейки. Её точное заводское оформление этим основным фото не доказано.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [237, 277, 1297, 770],
+        "coarse_width_pct": 69.01,
+        "coarse_height_pct": 48.14,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "BLACKSEA-vaz2102",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "CURRENT_SCOPE_HOLD: игрушечная/приблизительная/неустановленная масштабная линия вне нынешней публикации; image PASS не подтверждает 1:43.",
+      "file": "11_BLACKSEA/BLACKSEA-vaz2102.png",
+      "sha256": "f5e9a9ffb73e37a8d63d42795ca1be82f4d307e810ac413efe716aa9b7480a50",
+      "reference_preview": "_reference_previews/BLACKSEA-vaz2102.jpg",
+      "reference_preview_dimensions": [460, 306],
+      "reference_preview_sha256": "5e68b418d88f6c0b376885419f515425e19513e96294c30957485a56e947ed5d",
+      "observations": "Тёмно-серый универсал, кремовые передняя панель/бамперы/диски, крупные круглые фары и прямоугольные боковые окна согласуются с миниатюрой на фото.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [237, 269, 1297, 779],
+        "coarse_width_pct": 69.01,
+        "coarse_height_pct": 49.8,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "BLACKSEA-vaz2102-police",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "CURRENT_SCOPE_HOLD: игрушечная/приблизительная/неустановленная масштабная линия вне нынешней публикации; image PASS не подтверждает 1:43.",
+      "file": "11_BLACKSEA/BLACKSEA-vaz2102-police.png",
+      "sha256": "0d511808ea9c776e86633ada2b445fce4db8eae6c11f2d683c16388495bdee73",
+      "reference_preview": "_reference_previews/BLACKSEA-vaz2102-police.jpg",
+      "reference_preview_dimensions": [424, 310],
+      "reference_preview_sha256": "00ae91a9c1aa7970b095bd7f33452e4b022e8fa91f2b4c93ee7df1bf34fe46f7",
+      "observations": "Светло-жёлтый универсал, широкая синяя полоса с МИЛИЦИЯ, знак ГАИ на капоте, два отдельных синих маяка и хромированная передняя панель соответствуют фото данного исполнения. Это не универсальная ливрея всех одесских выпусков.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [238, 240, 1299, 807],
+        "coarse_width_pct": 69.08,
+        "coarse_height_pct": 55.37,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "BLACKSEA-uaz469-tent",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "CURRENT_SCOPE_HOLD: игрушечная/приблизительная/неустановленная масштабная линия вне нынешней публикации; image PASS не подтверждает 1:43.",
+      "file": "11_BLACKSEA/BLACKSEA-uaz469-tent.png",
+      "sha256": "65ad9702d880f6d2917c9ab1ccde4616f424af03be24610d5a20639be19f30ca",
+      "reference_preview": "_reference_previews/BLACKSEA-uaz469-tent.jpg",
+      "reference_preview_dimensions": [360, 270],
+      "reference_preview_sha256": "c997c991af2c326f0449c6e8d291a054dea058be6a9d6c71ef4c368e8774180b",
+      "observations": "Приглушённый бирюзово-зелёный кузов, светло-серый верх с тёмными окнами, чёрные колёса, рёбра капота и упрощённая передняя панель соответствуют фотографии с холодным светом; точный оттенок пластика при таком освещении ограниченно проверяем.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [238, 194, 1298, 853],
+        "coarse_width_pct": 69.01,
+        "coarse_height_pct": 64.36,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "BLACKSEA-uaz469-open",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "CURRENT_SCOPE_HOLD: игрушечная/приблизительная/неустановленная масштабная линия вне нынешней публикации; image PASS не подтверждает 1:43.",
+      "file": "11_BLACKSEA/BLACKSEA-uaz469-open.png",
+      "sha256": "6fa05e7809ee5de1421c0805cb034b837099f37331365ba67086eeac40597549",
+      "reference_preview": "_reference_previews/BLACKSEA-uaz469-open.jpg",
+      "reference_preview_dimensions": [413, 310],
+      "reference_preview_sha256": "771d5c6132721425ec8b0679f60d8104391f4cfd0342c105d34dc880123b20eb",
+      "observations": "Светлый серо-оливковый открытый кузов, тёмная рамка стекла/салон, задняя запаска и чёрные колёса соответствуют переднему открытому объекту группового фото. Оранжевые мелкие передние огни по этому превью отчётливо не читаются.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [239, 206, 1298, 842],
+        "coarse_width_pct": 68.95,
+        "coarse_height_pct": 62.11,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "SPUTNIK-vaz2101",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "CURRENT_SCOPE_HOLD: игрушечная/приблизительная/неустановленная масштабная линия вне нынешней публикации; image PASS не подтверждает 1:43.",
+      "file": "_reserve_toys/12_SPUTNIK/SPUTNIK-vaz2101.png",
+      "sha256": "43fa77938751c991d801a1b43920e5516e6b438f6517e985bff8119baa7df15b",
+      "reference_preview": "_reference_previews/SPUTNIK-vaz2101.jpg",
+      "reference_preview_dimensions": [460, 207],
+      "reference_preview_sha256": "0bbb796269e11c7ecd55c00979fbdd21a84db584af41d54477398aab0cb30306",
+      "observations": "Кремовый седан с жёлтыми дисками, чёрными решёткой/бамперами и цельным оранжево-коричневым оконным блоком совпадает с формой игрушки на фото; это не подтверждает её точный масштаб.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [238, 248, 1299, 798],
+        "coarse_width_pct": 69.08,
+        "coarse_height_pct": 53.71,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "SPUTNIK-vaz2102",
+      "priority": null,
+      "decision": "HOLD",
+      "visual_decision": "HOLD",
+      "catalogue_gate": "NO_IMAGE_EXACT_REFERENCE_MISSING",
+      "file": null,
+      "sha256": null,
+      "reference_preview": null,
+      "reference_preview_dimensions": null,
+      "reference_preview_sha256": null,
+      "observations": "ВАЗ-2102 Спутник: PNG и точный фотореференс отсутствуют; не подменять седаном ВАЗ-2101.",
+      "orientation": null,
+      "technical": null,
+      "limitations": null
+    },
+    {
+      "research_id": "ATEK-eo4321b",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "CURRENT_SCOPE_HOLD: игрушечная/приблизительная/неустановленная масштабная линия вне нынешней публикации; image PASS не подтверждает 1:43.",
+      "file": "13_ATEK/ATEK-eo4321b.png",
+      "sha256": "5bf346c08dcc61a67c695f3df356152eff97b32028716b49a987e87a583a6b68",
+      "reference_preview": "_reference_previews/ATEK-eo4321b.jpg",
+      "reference_preview_dimensions": [460, 259],
+      "reference_preview_sha256": "012c2f42700212790bf7a8811b3b4e70d991d604cafaf1730bfd61f22a9e19c4",
+      "observations": "Красный колёсный экскаватор с белой крышей, двумя осями, передним отвалом и длинной гидравлической стрелой совпадает по основным видимым узлам с фото.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [215, 227, 1322, 819],
+        "coarse_width_pct": 72.07,
+        "coarse_height_pct": 57.81,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    },
+    {
+      "research_id": "ATEK-eo4123",
+      "priority": false,
+      "decision": "HOLD",
+      "visual_decision": "PASS",
+      "catalogue_gate": "CURRENT_SCOPE_HOLD: игрушечная/приблизительная/неустановленная масштабная линия вне нынешней публикации; image PASS не подтверждает 1:43.",
+      "file": "13_ATEK/ATEK-eo4123.png",
+      "sha256": "4800da894d9345517f1b1e539ce0b24ddea34467508ec13dde6702bcfe25fb95",
+      "reference_preview": "_reference_previews/ATEK-eo4123.jpg",
+      "reference_preview_dimensions": [460, 214],
+      "reference_preview_sha256": "2285b2d19a2e7f416bc48cb115e70d8c161210196461a75c24f6a0400e151223",
+      "observations": "Красный гусеничный экскаватор с белой крышей, наклонной кабиной, чёрными гусеницами и ковшом слева совпадает по основным видимым узлам с фото; миниатюрные крепления ограниченно различимы.",
+      "orientation": "Front three-quarter, nose left; complete silhouette visible. Camera height and widths assessed manually; no mirroring inferred/proven from a finished image.",
+      "technical": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "opaque": true,
+        "all_outer_border_pixels_exact_F3EAD8": true,
+        "coarse_foreground_and_shadow_bbox_gt25": [215, 232, 1321, 814],
+        "coarse_width_pct": 72.01,
+        "coarse_height_pct": 56.84,
+        "note": "Independent coarse threshold includes shadow; not a semantic vehicle segmentation or historical proof."
+      },
+      "limitations": [
+        "Primary archived preview was visually inspected; unseen sides and tiny details not established by this view.",
+        "Raw conditioning originals/actual tool dispatch receipts are not bundled. Filename/role/SHA statements in _generation are archive claims, not independently verified invocation evidence.",
+        "Archive customer_clarifications and READY/PASS labels are not treated as current user approval."
+      ]
+    }
+  ]
+}

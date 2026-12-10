@@ -1,0 +1,50 @@
+{
+  "schema": "OMA_PUBLIC_CATALOGUE_PUBLICATION_COMPARISON_V1",
+  "compared_at_utc": "2026-12-10T08:25:14.999199+00:00",
+  "expected_new_item_ids": [
+    "2dd9e245-cdac-420d-b6db-0eda53389c2e",
+    "4f077860-6f0b-4b6c-93e2-fc077182e5a5",
+    "7753d4c8-d1a3-4784-903f-7b3aedaceb15",
+    "9dfb4ef6-c749-4450-b359-579bddcae802",
+    "a2ab5261-5934-4570-8380-ef7d1e4246b2",
+    "a2ce2e78-c467-462a-8799-dd4aae9f027a",
+    "c4dcac67-8bc2-42ea-8de4-a1d7a260397f"
+  ],
+  "locales": {
+    "ru": {
+      "before": 4046,
+      "after": 4053,
+      "added": [
+        "2dd9e245-cdac-420d-b6db-0eda53389c2e",
+        "4f077860-6f0b-4b6c-93e2-fc077182e5a5",
+        "7753d4c8-d1a3-4784-903f-7b3aedaceb15",
+        "9dfb4ef6-c749-4450-b359-579bddcae802",
+        "a2ab5261-5934-4570-8380-ef7d1e4246b2",
+        "a2ce2e78-c467-462a-8799-dd4aae9f027a",
+        "c4dcac67-8bc2-42ea-8de4-a1d7a260397f"
+      ],
+      "removed": [],
+      "changed_existing_fields": {},
+      "expected_new_ids_match": true,
+      "all_previous_items_unchanged": true
+    },
+    "en": {
+      "before": 4046,
+      "after": 4053,
+      "added": [
+        "2dd9e245-cdac-420d-b6db-0eda53389c2e",
+        "4f077860-6f0b-4b6c-93e2-fc077182e5a5",
+        "7753d4c8-d1a3-4784-903f-7b3aedaceb15",
+        "9dfb4ef6-c749-4450-b359-579bddcae802",
+        "a2ab5261-5934-4570-8380-ef7d1e4246b2",
+        "a2ce2e78-c467-462a-8799-dd4aae9f027a",
+        "c4dcac67-8bc2-42ea-8de4-a1d7a260397f"
+      ],
+      "removed": [],
+      "changed_existing_fields": {},
+      "expected_new_ids_match": true,
+      "all_previous_items_unchanged": true
+    }
+  },
+  "pass": true
+}

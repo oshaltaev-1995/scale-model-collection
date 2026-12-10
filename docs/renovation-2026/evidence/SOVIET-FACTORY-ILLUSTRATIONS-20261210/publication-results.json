@@ -1,0 +1,308 @@
+{
+  "schema": "OMA_SOVIET_FACTORY_OWNER_PUBLICATION_RESULTS_V1",
+  "scope": "Confirmed1:43 only",
+  "production_interface": "Normal authenticated Owner UI, deployed application unchanged",
+  "new_items": [
+    {
+      "research_id": "GAZ-14",
+      "catalogue_item_id": "2dd9e245-cdac-420d-b6db-0eda53389c2e",
+      "public_path": "/ru/catalogue/items/2dd9e245-cdac-420d-b6db-0eda53389c2e",
+      "media_id": "a312ea0e-be93-5ead-b96c-3f08dd2d037c",
+      "source_png_sha256": "881d3dedb3a237055df0bbdf2ba494d511d1ae6fdd0d6f2b17a6447ba940a152",
+      "editorial_state": "published",
+      "image_publication": "published",
+      "owner_form_readback": {
+        "name": "ГАЗ-14 «Чайка» — чёрный",
+        "name-en": "GAZ-14 Chaika — black",
+        "name-ru": "ГАЗ-14 «Чайка» — чёрный",
+        "description-en": "Civilian 1:43-scale GAZ-14 Chaika factory miniature with a black body, red-orange interior and chrome hubcaps.",
+        "description-ru": "Гражданское исполнение заводской миниатюры ГАЗ-14 «Чайка» в масштабе 1:43: чёрный кузов, красно-оранжевый салон и хромированные колпаки.",
+        "article": "",
+        "issue": "",
+        "prototype": "ГАЗ-14 «Чайка»",
+        "colour": "Чёрный; красно-оранжевый салон",
+        "prototype-years": "",
+        "release-date": "",
+        "display-order": "0",
+        "aliases": ""
+      },
+      "scope_scale": "1:43"
+    },
+    {
+      "research_id": "VEGA-flatbed",
+      "catalogue_item_id": "9dfb4ef6-c749-4450-b359-579bddcae802",
+      "public_path": "/ru/catalogue/items/9dfb4ef6-c749-4450-b359-579bddcae802",
+      "media_id": "0e7e8a09-32bd-5847-a99c-5627055437d6",
+      "source_png_sha256": "75d56aa442c8d8e780fe7ebd8db2385ed13ba0bff4d0e9107a0bb45bf26ebfe3",
+      "editorial_state": "published",
+      "image_publication": "published",
+      "owner_form_readback": {
+        "name": "ЗИЛ-4331, бортовой — хаки",
+        "name-en": "ZIL-4331 dropside truck — khaki",
+        "name-ru": "ЗИЛ-4331, бортовой — хаки",
+        "description-en": "A 1:43-scale ZIL-4331 dropside miniature from Vega, represented in olive khaki with a black grille and chassis.",
+        "description-ru": "Бортовая миниатюра ЗИЛ-4331 завода «Вега» в масштабе 1:43. Выбран хаки-оливковый экземпляр с чёрной решёткой и шасси.",
+        "article": "",
+        "issue": "",
+        "prototype": "ЗИЛ-4331",
+        "colour": "Оливковый хаки; чёрная решётка и шасси",
+        "prototype-years": "",
+        "release-date": "",
+        "display-order": "0",
+        "aliases": ""
+      },
+      "scope_scale": "1:43"
+    },
+    {
+      "research_id": "VEGA-trailer",
+      "catalogue_item_id": "a2ab5261-5934-4570-8380-ef7d1e4246b2",
+      "public_path": "/ru/catalogue/items/a2ab5261-5934-4570-8380-ef7d1e4246b2",
+      "media_id": "21b65f28-486f-5da4-b276-ac2b6341029d",
+      "source_png_sha256": "808522a37acc040325ff103ed53f16f4252c017eadd8d984a73e7afef18e4913",
+      "editorial_state": "published",
+      "image_publication": "published",
+      "owner_form_readback": {
+        "name": "Прицеп к ЗИЛ-4331 — голубой",
+        "name-en": "Trailer for ZIL-4331 — light blue",
+        "name-ru": "Прицеп к ЗИЛ-4331 — голубой",
+        "description-en": "A 1:43-scale two-axle dropside trailer from Vega, with a light blue body and black chassis and drawbar.",
+        "description-ru": "Двухосный бортовой прицеп завода «Вега» в масштабе 1:43: голубой кузов, чёрное шасси и дышло.",
+        "article": "",
+        "issue": "",
+        "prototype": "Прицеп к ЗИЛ-4331",
+        "colour": "Голубой кузов; чёрное шасси и дышло",
+        "prototype-years": "",
+        "release-date": "",
+        "display-order": "0",
+        "aliases": ""
+      },
+      "scope_scale": "1:43"
+    },
+    {
+      "research_id": "RAAZ-amo",
+      "catalogue_item_id": "c4dcac67-8bc2-42ea-8de4-a1d7a260397f",
+      "public_path": "/ru/catalogue/items/c4dcac67-8bc2-42ea-8de4-a1d7a260397f",
+      "media_id": "f1558f73-d445-5753-930b-3bed059ca572",
+      "source_png_sha256": "ce2b623c9bd40a30fc2748a1c116b242661743fea34986a169c05489ca8d15e6",
+      "editorial_state": "published",
+      "image_publication": "published",
+      "owner_form_readback": {
+        "name": "АМО-Ф-15 (1927), с жёсткой крышей — красный",
+        "name-en": "AMO-F-15 (1927), hard-roof cab — red",
+        "name-ru": "АМО-Ф-15 (1927), с жёсткой крышей — красный",
+        "description-en": "A 1:43-scale metal miniature of the 1927 AMO-F-15 from RAAZ, in red with a hard-roof cab.",
+        "description-ru": "Металлическая миниатюра АМО-Ф-15 образца 1927 года производства РААЗ в масштабе 1:43. Выбрано красное исполнение с жёсткой крышей кабины.",
+        "article": "",
+        "issue": "",
+        "prototype": "АМО-Ф-15, образца 1927 года",
+        "colour": "Красные кабина, крылья, кузов, рама и диски; чёрные шины",
+        "prototype-years": "",
+        "release-date": "",
+        "display-order": "0",
+        "aliases": ""
+      },
+      "scope_scale": "1:43"
+    },
+    {
+      "research_id": "KEMZ-maz503a",
+      "catalogue_item_id": "a2ce2e78-c467-462a-8799-dd4aae9f027a",
+      "public_path": "/ru/catalogue/items/a2ce2e78-c467-462a-8799-dd4aae9f027a",
+      "media_id": "1041f9b6-97de-55db-846c-9616a35668b0",
+      "source_png_sha256": "7a2749992aa37951a13ba838f8ae3113e06ccd34974049ab581d3b6bc1866e18",
+      "editorial_state": "published",
+      "image_publication": "published",
+      "owner_form_readback": {
+        "name": "МАЗ-503А, самосвал — синий / жёлтый",
+        "name-en": "MAZ-503A tipper — blue / yellow",
+        "name-ru": "МАЗ-503А, самосвал — синий / жёлтый",
+        "description-en": "A 1:43-scale tipper from the Kostroma Electromechanical Plant, with a bright blue cab and yellow body; the factory box is labelled MAZ-503.",
+        "description-ru": "Самосвал Костромского электромеханического завода в масштабе 1:43: ярко-синяя кабина и жёлтый кузов. На заводской коробке модель обозначена как «МАЗ-503».",
+        "article": "",
+        "issue": "",
+        "prototype": "МАЗ-503А",
+        "colour": "Ярко-синяя кабина; жёлтый самосвальный кузов; чёрная рама",
+        "prototype-years": "",
+        "release-date": "",
+        "display-order": "0",
+        "aliases": ""
+      },
+      "scope_scale": "1:43"
+    },
+    {
+      "research_id": "KYIV-m2401",
+      "catalogue_item_id": "7753d4c8-d1a3-4784-903f-7b3aedaceb15",
+      "public_path": "/ru/catalogue/items/7753d4c8-d1a3-4784-903f-7b3aedaceb15",
+      "media_id": "09e1fd06-d523-5fe9-afc7-f90546e769b4",
+      "source_png_sha256": "38197453d9c31a0599d2eaecc73b7b4e19c0dc41b97f51aa1b4f1e81df1575bf",
+      "editorial_state": "published",
+      "image_publication": "published",
+      "owner_form_readback": {
+        "name": "ГАЗ-М-2401 «Волга» — бирюзово-синий",
+        "name-en": "GAZ-M-2401 Volga — turquoise blue",
+        "name-ru": "ГАЗ-М-2401 «Волга» — бирюзово-синий",
+        "description-en": "A 1:43-scale Volga miniature from the Kyiv Toy Factory named after Vatutin, with a turquoise blue body and cream interior.",
+        "description-ru": "Миниатюра «Волги» Киевской фабрики игрушек имени Ватутина в масштабе 1:43: бирюзово-синий кузов и кремовый салон.",
+        "article": "",
+        "issue": "",
+        "prototype": "ГАЗ-М-2401 «Волга»",
+        "colour": "Бирюзово-синий кузов; кремовый салон",
+        "prototype-years": "",
+        "release-date": "",
+        "display-order": "0",
+        "aliases": ""
+      },
+      "scope_scale": "1:43"
+    },
+    {
+      "research_id": "VEGA-cistern",
+      "catalogue_item_id": "4f077860-6f0b-4b6c-93e2-fc077182e5a5",
+      "public_path": "/ru/catalogue/items/4f077860-6f0b-4b6c-93e2-fc077182e5a5",
+      "media_id": "c622e752-6267-5033-a544-1e00ebb8ad7b",
+      "source_png_sha256": "e217d759217abb1e3c3129ced62b1d24013e37a74670e99f7444911ec3e6fb18",
+      "editorial_state": "published",
+      "image_publication": "published",
+      "owner_form_readback": {
+        "name": "ЗИЛ-4331Ц, автоцистерна — синий / светло-жёлтый",
+        "name-en": "ZIL-4331Ts tanker — blue / pale yellow",
+        "name-ru": "ЗИЛ-4331Ц, автоцистерна — синий / светло-жёлтый",
+        "description-en": "A 1:43-scale Vega tanker with a blue cab and a pale yellow tank without lettering.",
+        "description-ru": "Автоцистерна завода «Вега» в масштабе 1:43 с синей кабиной и светло-жёлтой цистерной без надписей.",
+        "article": "",
+        "issue": "",
+        "prototype": "ЗИЛ-4331Ц",
+        "colour": "Синяя кабина; светло-жёлтая цистерна",
+        "prototype-years": "",
+        "release-date": "",
+        "display-order": "0",
+        "aliases": ""
+      },
+      "scope_scale": "1:43"
+    }
+  ],
+  "new_manufacturers": [
+    {
+      "research_key": "VEGA",
+      "id": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+      "public_path": "/ru/catalogue/manufacturers/0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+      "editorial_state": "published",
+      "owner_form_readback": {
+        "name": "Вега",
+        "name-en": "Vega",
+        "name-ru": "Вега",
+        "description-en": "Soviet 1:43 miniatures of the ZIL-4331 truck and matching trailers. The catalogue covers documented body and factory equipment versions.",
+        "description-ru": "Советские миниатюры грузовика ЗИЛ-4331 и прицепов в масштабе 1:43. В каталоге представлены документированные варианты кузова и заводского оснащения.",
+        "placeholder": false,
+        "website": "",
+        "order": "0"
+      }
+    },
+    {
+      "research_key": "RAAZ",
+      "id": "f4e9b9f8-5516-44b1-a555-d6871144e88b",
+      "public_path": "/ru/catalogue/manufacturers/f4e9b9f8-5516-44b1-a555-d6871144e88b",
+      "editorial_state": "published",
+      "owner_form_readback": {
+        "name": "Рославльский автоагрегатный завод (РААЗ)",
+        "name-en": "RAAZ",
+        "name-ru": "РААЗ",
+        "description-en": "The Roslavl Auto Aggregate Plant produced a 1:43 miniature of the AMO-F-15. Its distinctive version represents the 1927 truck with a rigid cab roof.",
+        "description-ru": "Рославльский автоагрегатный завод выпускал миниатюру АМО-Ф-15 в масштабе 1:43. Характерное исполнение — грузовик образца 1927 года с жёсткой крышей кабины.",
+        "placeholder": false,
+        "website": "",
+        "order": "0"
+      }
+    },
+    {
+      "research_key": "KEMZ",
+      "id": "d5feefa5-97be-4b19-b330-735c578d6aef",
+      "public_path": "/ru/catalogue/manufacturers/d5feefa5-97be-4b19-b330-735c578d6aef",
+      "editorial_state": "published",
+      "owner_form_readback": {
+        "name": "Костромской электромеханический завод (КЭМЗ)",
+        "name-en": "KEMZ",
+        "name-ru": "КЭМЗ",
+        "description-en": "The Kostroma Electromechanical Plant produced 1:43 miniatures of the MAZ-503A tipper. Original packaging identifies the Kostroma release.",
+        "description-ru": "Костромской электромеханический завод выпускал миниатюры самосвала МАЗ-503А в масштабе 1:43. Костромское происхождение этого выпуска подтверждено оригинальной упаковкой.",
+        "placeholder": false,
+        "website": "",
+        "order": "0"
+      }
+    },
+    {
+      "research_key": "KYIV",
+      "id": "6bebc258-124e-4b5a-af88-3a6351ea5a06",
+      "public_path": "/ru/catalogue/manufacturers/6bebc258-124e-4b5a-af88-3a6351ea5a06",
+      "editorial_state": "published",
+      "owner_form_readback": {
+        "name": "Киевская фабрика игрушек им. Ватутина",
+        "name-en": "Kyiv Toy Factory (Vatutin)",
+        "name-ru": "Киевская фабрика игрушек им. Ватутина",
+        "description-en": "1:43-scale models from the Kyiv Toy Factory named after Vatutin. This catalogue features its GAZ-M-2401 Volga miniature.",
+        "description-ru": "Модели Киевской фабрики игрушек имени Ватутина в масштабе 1:43. В этом каталоге представлена собственная миниатюра ГАЗ-М-2401 «Волга».",
+        "placeholder": false,
+        "website": "",
+        "order": "0"
+      }
+    }
+  ],
+  "reused_manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+  "updated_existing_manufacturers": [
+    {
+      "research_key": "GAZ",
+      "id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "owner_form_readback": {
+        "name": "ГАЗ",
+        "name-en": "GAZ",
+        "name-ru": "ГАЗ",
+        "description-en": "Soviet factory miniatures from the Gorky Automobile Plant. This catalogue features the GAZ-14 Chaika in 1:43 scale.",
+        "description-ru": "Советские заводские миниатюры Горьковского автомобильного завода. В каталоге представлена ГАЗ-14 «Чайка» в масштабе 1:43.",
+        "placeholder": false,
+        "website": "",
+        "order": "0"
+      }
+    }
+  ],
+  "logos": [
+    {
+      "maker_key": "GAZ",
+      "manufacturer_uuid": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "source_sha256": "f502ac1a276c2a12841627d97b3834d8000c50486a6fc1005b3812da3ce8a79d",
+      "operation_id": "d95b6702-0eb2-4225-868d-108f82ac60ac",
+      "status": "Логотип сохранён и активирован.",
+      "production_scope": "default"
+    },
+    {
+      "maker_key": "VEGA",
+      "manufacturer_uuid": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+      "source_sha256": "8d5a56c90d31aef3e98c615683efe7982e3120df2eb5baf2d21362e44de10ce5",
+      "operation_id": "669e26a1-07e2-4a4e-b05d-2ae2cc1ef049",
+      "status": "Логотип сохранён и активирован.",
+      "production_scope": "default"
+    },
+    {
+      "maker_key": "RAAZ",
+      "manufacturer_uuid": "f4e9b9f8-5516-44b1-a555-d6871144e88b",
+      "source_sha256": "8809fa2023547235c53194cf4b5c2b25f1dbc472842a856bb321dd0894259cba",
+      "operation_id": "7cb36f5f-89b1-4784-b600-8ab95fb531fe",
+      "status": "Логотип сохранён и активирован.",
+      "production_scope": "default"
+    },
+    {
+      "maker_key": "KEMZ",
+      "manufacturer_uuid": "d5feefa5-97be-4b19-b330-735c578d6aef",
+      "source_sha256": "4e2f59e8c63c7e1e0cdbf3b76e04ab37f587c1a40a8d5392fa547632ef548bd4",
+      "operation_id": "65ed2c45-6b9f-4905-b87b-a975817be1c1",
+      "status": "Логотип сохранён и активирован.",
+      "production_scope": "default"
+    }
+  ],
+  "kyiv_logo": "not supplied; existing text fallback preserved",
+  "new_generations": 0,
+  "new_items_count": 7,
+  "published_images_count": 7,
+  "new_manufacturers_count": 4,
+  "activated_logo_count": 4,
+  "new_parent_group": "not created; requires separate supported API/navigation release",
+  "english_logos": "EN source originals retained; current production default slot has no locale selector",
+  "readback_boundary": "Owner form values observed after successful saves/publications. Anonymous readback independently verifies public titles/manufacturers/scale/colour/media; it does not expose private descriptions."
+}

@@ -1,0 +1,266 @@
+{
+  "schema": "OMA_FACTORY_SOURCE_INTEGRITY_EVIDENCE_V1",
+  "meaning": "A live source SHA match validates source-file identity, not historical attribution or proof of transfer into an image-generation tool.",
+  "items": [
+    {
+      "research_id": "GAZ-14",
+      "source_url": "https://modellux.kiev.ua/files/products/dsc03628_7.jpg.1024x768w.webp",
+      "expected_sha256": "7628b3ba29324eed0528edab899d79c4f5d4d0960c3464ab37973a92293228ff",
+      "sha256": "7628b3ba29324eed0528edab899d79c4f5d4d0960c3464ab37973a92293228ff",
+      "dimensions": [1024, 682],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "GAZ-3102",
+      "source_url": "https://modellux.kiev.ua/files/products/dsc04076_2.jpg.1024x768w.webp",
+      "expected_sha256": "c107b367fbf8c17c27da669af6164b2c372ba38b5d3bb4e83a342a0bac87fdc7",
+      "sha256": "c107b367fbf8c17c27da669af6164b2c372ba38b5d3bb4e83a342a0bac87fdc7",
+      "dimensions": [1024, 681],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "GAZ-3102-police",
+      "source_url": "https://odnajdy.ru/storage/market-lot/30/46/791530/3556856_big.jpg",
+      "expected_sha256": "1d3d0434e917a7337dd3e4106cfc46f822588275c5e12bb8f711216004c606c6",
+      "sha256": "1d3d0434e917a7337dd3e4106cfc46f822588275c5e12bb8f711216004c606c6",
+      "dimensions": [1920, 1920],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "GAZ-24-copy",
+      "source_url": "https://meshok.net/i/371974521.5.jpg",
+      "expected_sha256": "570d1339c7f279427097a5db9fb26c6dacc243db6d6f0ba939eccdb2fa445a34",
+      "result": "FETCH_UNAVAILABLE"
+    },
+    {
+      "research_id": "GAZ-24-four",
+      "source_url": "https://images.vitber.com/product_full_size_v2/product/57173987aa354.JPG",
+      "expected_sha256": "0049ad46fbafc413dfa7d0e3b5dc368584bb51e474991e182213667fe0c5aafb",
+      "sha256": "0049ad46fbafc413dfa7d0e3b5dc368584bb51e474991e182213667fe0c5aafb",
+      "dimensions": [2400, 1600],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "GAZ-14-police",
+      "source_url": "https://modellux.kiev.ua/files/products/dsc07163_14.jpg.1024x768w.webp",
+      "expected_sha256": "18367df2a65b1d8496dcaedafeea7af8ef4f01a0f5839c94754a364f7fe85c0b",
+      "sha256": "18367df2a65b1d8496dcaedafeea7af8ef4f01a0f5839c94754a364f7fe85c0b",
+      "dimensions": [1024, 576],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "VEGA-flatbed",
+      "source_url": "https://modellux.kiev.ua/files/products/dsc04857_9.jpg.1024x768w.webp",
+      "expected_sha256": "27a32de3e6a27777177c5cfd88fe4b7a1dadb702a81151a05e75a3fbcd18f176",
+      "sha256": "27a32de3e6a27777177c5cfd88fe4b7a1dadb702a81151a05e75a3fbcd18f176",
+      "dimensions": [1024, 576],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "VEGA-tent",
+      "source_url": "https://modellux.kiev.ua/files/products/DSC02878_2.JPG.1024x768w.webp",
+      "expected_sha256": "174a65664448f2da82068946bbe3423378e3763e84be0cd952389f8967596705",
+      "sha256": "174a65664448f2da82068946bbe3423378e3763e84be0cd952389f8967596705",
+      "dimensions": [1024, 576],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "VEGA-cistern",
+      "source_url": "https://modellux.kiev.ua/files/products/DSC03358_3.JPG.1024x768w.webp",
+      "expected_sha256": "70bf838e0253793cfc69f4bb15d7e48725d43b4b7928ed3164e9d30dd9284b12",
+      "sha256": "70bf838e0253793cfc69f4bb15d7e48725d43b4b7928ed3164e9d30dd9284b12",
+      "dimensions": [1024, 576],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "VEGA-trailer",
+      "source_url": "https://modellux.kiev.ua/files/products/DSC00053_3.JPG.1024x768w.webp",
+      "expected_sha256": "a0fbfb68821453f33af123b864d9a31ed0047ec8bbd6c91c1d1559f916dd20a1",
+      "sha256": "a0fbfb68821453f33af123b864d9a31ed0047ec8bbd6c91c1d1559f916dd20a1",
+      "dimensions": [1024, 576],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "VEGA-set",
+      "source_url": "https://modellux.kiev.ua/files/products/dsc04871_7.jpg.1024x768w.webp",
+      "expected_sha256": "4332a448d9ea0bad0abb5c80b8ab4c9aa60b1139639be6d121577037b8405cc0",
+      "sha256": "4332a448d9ea0bad0abb5c80b8ab4c9aa60b1139639be6d121577037b8405cc0",
+      "dimensions": [1024, 576],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "VEGA-water",
+      "source_url": "https://modellux.kiev.ua/files/products/DSC00042_4.JPG.1024x768w.webp",
+      "expected_sha256": "6a17df5b66301ba25125e6d57c2752163bbd04c842a34eeaa958cb952235c62d",
+      "sha256": "6a17df5b66301ba25125e6d57c2752163bbd04c842a34eeaa958cb952235c62d",
+      "dimensions": [1024, 576],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "RAAZ-amo",
+      "source_url": "https://modellux.kiev.ua/files/products/DSC02104.JPG.1024x768w.webp",
+      "expected_sha256": "5cb93cf7d6bdd5fb7d6688c3ec1a9ff4c18d2ae664f165dd6c1bba44f9542052",
+      "sha256": "5cb93cf7d6bdd5fb7d6688c3ec1a9ff4c18d2ae664f165dd6c1bba44f9542052",
+      "dimensions": [900, 601],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "KEMZ-maz503a",
+      "source_url": "https://modellux.kiev.ua/files/products/dsc00242_11.jpg.1024x768w.webp",
+      "expected_sha256": "a41fb787e57d665383946c3c4b73a4eba82deba4e7aaf392a34e542e5a6f5c56",
+      "sha256": "a41fb787e57d665383946c3c4b73a4eba82deba4e7aaf392a34e542e5a6f5c56",
+      "dimensions": [1024, 576],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "ZEMZ-maz503a",
+      "source_url": "https://i.ytimg.com/vi/iY7UmhsueNk/maxres1.jpg",
+      "expected_sha256": "ed72cd4380b7d477ee421513e6640921201243a6b90ff48e80052841923dd961",
+      "sha256": "ed72cd4380b7d477ee421513e6640921201243a6b90ff48e80052841923dd961",
+      "dimensions": [1280, 720],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "UAZ-469",
+      "source_url": "https://lmccforum.lviv.ua/download/file.php?id=29789&t=1",
+      "expected_sha256": "a0afb3dda3efc3395c9a830613fb10b7158ff46b16112cdd5569d210e8c3f740",
+      "sha256": "a0afb3dda3efc3395c9a830613fb10b7158ff46b16112cdd5569d210e8c3f740",
+      "dimensions": [720, 540],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "UAZ-452v",
+      "source_url": "https://lmccforum.lviv.ua/download/file.php?id=14894&t=1",
+      "expected_sha256": "54b552d533481a6a29922de5e987913e84c3857fefc3df0f2942ead0d062872e",
+      "sha256": "54b552d533481a6a29922de5e987913e84c3857fefc3df0f2942ead0d062872e",
+      "dimensions": [720, 540],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "KYIV-m2401",
+      "source_url": "https://modellux.kiev.ua/files/products/dsc01020_8.jpg.1024x768w.webp",
+      "expected_sha256": "cf7a8fe5c6a0daf986dd34491cad67de2f8722f557ac4d2b0ca97ae3cc7a7832",
+      "sha256": "cf7a8fe5c6a0daf986dd34491cad67de2f8722f557ac4d2b0ca97ae3cc7a7832",
+      "dimensions": [1024, 576],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "ETALON-nami1",
+      "source_url": "https://index43su.narod.ru/scale43history/etalon43example2.jpg",
+      "expected_sha256": "688617a7746a4f4ecff5902e2b918fd6b6ea4cc973ae39452b666e52714eb081",
+      "result": "FETCH_UNAVAILABLE"
+    },
+    {
+      "research_id": "KZYL-amo-cargo",
+      "source_url": "https://smodels.kz/images/2016/2509/d5e06aaaaa5eaf1ca0a32ca23dd28e1d(1).jpeg",
+      "expected_sha256": "20df729af1887fd1aab4d0c6156952e8ddeff62ec0107902eb83e4e4934d82ff",
+      "sha256": "20df729af1887fd1aab4d0c6156952e8ddeff62ec0107902eb83e4e4934d82ff",
+      "dimensions": [600, 372],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "KZYL-amo-staff",
+      "source_url": "http://gruzovikpress.ru/article/18208-masshtabnye-modeli-amo-f-15-v-sssr-perviy-sovetskiy-i-ego-kopii/Images/04.jpg?img=1",
+      "expected_sha256": "2ed1e91a682327479e833eb4a390020fb09dba98b38b61c5e6cba3a12e5dd054",
+      "sha256": "2ed1e91a682327479e833eb4a390020fb09dba98b38b61c5e6cba3a12e5dd054",
+      "dimensions": [1400, 456],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "KZYL-amo-bus",
+      "source_url": "http://gruzovikpress.ru/article/18208-masshtabnye-modeli-amo-f-15-v-sssr-perviy-sovetskiy-i-ego-kopii/Images/04.jpg?img=1",
+      "expected_sha256": "2ed1e91a682327479e833eb4a390020fb09dba98b38b61c5e6cba3a12e5dd054",
+      "sha256": "2ed1e91a682327479e833eb4a390020fb09dba98b38b61c5e6cba3a12e5dd054",
+      "dimensions": [1400, 456],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "EMASH-gaz69",
+      "source_url": "https://modellux.kiev.ua/files/products/_dsc9391_3.jpg.1024x768w.webp",
+      "expected_sha256": "0a5784051e6ffeb7a8c84742d0f592e76c574378f00bf981001def4209f71066",
+      "sha256": "0a5784051e6ffeb7a8c84742d0f592e76c574378f00bf981001def4209f71066",
+      "dimensions": [1024, 682],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "EMASH-uaz469",
+      "source_url": "https://lmccforum.lviv.ua/download/file.php?id=47225&t=1",
+      "expected_sha256": "66177e18497eb297323877774cb715ff426d93aa7f007170a132e7655367e7cb",
+      "sha256": "66177e18497eb297323877774cb715ff426d93aa7f007170a132e7655367e7cb",
+      "dimensions": [720, 540],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "BLACKSEA-gaz24",
+      "source_url": "https://modellux.kiev.ua/files/products/DSC09070_1.JPG.1024x768w.webp",
+      "expected_sha256": "588aa9a91f1a96a198356cb2de0e7a1ae16042ba877b7e75d28b210557cb12a1",
+      "sha256": "588aa9a91f1a96a198356cb2de0e7a1ae16042ba877b7e75d28b210557cb12a1",
+      "dimensions": [1024, 576],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "BLACKSEA-gaz24-police",
+      "source_url": "https://skylots.net/images/n/10/481003aa27dea10203c545de9564787b.jpg",
+      "expected_sha256": "369363d838b28ab993d0a5ba0bf7d189cdcdeba6c8702f82993a957233770ec2",
+      "result": "FETCH_UNAVAILABLE"
+    },
+    {
+      "research_id": "BLACKSEA-vaz2102",
+      "source_url": "https://modellux.kiev.ua/files/products/_dsc4405.jpg.1024x768w.webp",
+      "expected_sha256": "3d19fe7f4b8423dd22325b8d3129cd6a958dd1d733ad16c219ee30759b96435e",
+      "sha256": "3d19fe7f4b8423dd22325b8d3129cd6a958dd1d733ad16c219ee30759b96435e",
+      "dimensions": [1024, 682],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "BLACKSEA-vaz2102-police",
+      "source_url": "http://forumimage.ru/uploads/20100311/126830398225233240.jpg",
+      "expected_sha256": "ae55db0bba61b6b2a5597ef31e73109f22ee6c9f34069a3fee8c84423be40a5e",
+      "sha256": "ae55db0bba61b6b2a5597ef31e73109f22ee6c9f34069a3fee8c84423be40a5e",
+      "dimensions": [600, 439],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "BLACKSEA-uaz469-tent",
+      "source_url": "https://lmccforum.lviv.ua/download/file.php?id=114500&t=1",
+      "expected_sha256": "073b03c4072d2536572b83490c29402995df28a971f23c0f1daa4e323e8555a7",
+      "sha256": "073b03c4072d2536572b83490c29402995df28a971f23c0f1daa4e323e8555a7",
+      "dimensions": [360, 270],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "BLACKSEA-uaz469-open",
+      "source_url": "https://lmccforum.lviv.ua/download/file.php?id=46245&t=1",
+      "expected_sha256": "657f9cf52f596c038e9d75f2c77453497145970f63cc2cdceb01820102961562",
+      "sha256": "657f9cf52f596c038e9d75f2c77453497145970f63cc2cdceb01820102961562",
+      "dimensions": [720, 540],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "SPUTNIK-vaz2101",
+      "source_url": "https://meshok.net/i/354582213.0.jpg",
+      "expected_sha256": "65bc7ce339b3c546822d14d23c8b5574a042bb7f180dda64f9811461090c25af",
+      "result": "FETCH_UNAVAILABLE"
+    },
+    {
+      "research_id": "SPUTNIK-vaz2102",
+      "result": "NO_REFERENCE"
+    },
+    {
+      "research_id": "ATEK-eo4321b",
+      "source_url": "https://modellux.kiev.ua/files/products/DSC06614_4.JPG.1024x768w.webp",
+      "expected_sha256": "23e11a77b1cfd2e871ede0f2670dc978c08729232d0702d42c72cd81ddbc7a40",
+      "sha256": "23e11a77b1cfd2e871ede0f2670dc978c08729232d0702d42c72cd81ddbc7a40",
+      "dimensions": [1024, 576],
+      "result": "MATCH"
+    },
+    {
+      "research_id": "ATEK-eo4123",
+      "source_url": "https://www.rbc.ua/static/ckef2/img/1_458.jpg",
+      "expected_sha256": "fc86422baf3165c625f3f10c1f8235fa70a9d553b3b8d700a741d822cfcc171c",
+      "sha256": "fc86422baf3165c625f3f10c1f8235fa70a9d553b3b8d700a741d822cfcc171c",
+      "dimensions": [1622, 756],
+      "result": "MATCH"
+    }
+  ]
+}

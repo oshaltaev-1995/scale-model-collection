@@ -1,0 +1,202 @@
+{
+  "schema": "OMA_SOVIET_FACTORY_PUBLIC_LOGO_BYTES_V1",
+  "checked_at_utc": "2026-12-10T08:27:49.959929+00:00",
+  "mode": "anonymous_GET_only",
+  "targets": [
+    {
+      "maker_key": "GAZ",
+      "manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "operation_id": "d95b6702-0eb2-4225-868d-108f82ac60ac",
+      "source_sha256": "f502ac1a276c2a12841627d97b3834d8000c50486a6fc1005b3812da3ce8a79d",
+      "production_scope": "default",
+      "locale_default_bytes_equal": true,
+      "public_object_matches_activated_operation": true,
+      "derivatives": {
+        "ru": {
+          "file": "public-asset-qa/logo-GAZ--ru.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 960,
+          "height": 640,
+          "bytes": 30556,
+          "sha256": "09e6e479c02af16795881d2d9cebed770e458fd37a2e07a1103df8842bdfeebc",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": [
+            "VP8X",
+            "ALPH",
+            "VP8 "
+          ]
+        },
+        "en": {
+          "file": "public-asset-qa/logo-GAZ--en.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 960,
+          "height": 640,
+          "bytes": 30556,
+          "sha256": "09e6e479c02af16795881d2d9cebed770e458fd37a2e07a1103df8842bdfeebc",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": [
+            "VP8X",
+            "ALPH",
+            "VP8 "
+          ]
+        }
+      },
+      "pass": true
+    },
+    {
+      "maker_key": "VEGA",
+      "manufacturer_id": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+      "operation_id": "669e26a1-07e2-4a4e-b05d-2ae2cc1ef049",
+      "source_sha256": "8d5a56c90d31aef3e98c615683efe7982e3120df2eb5baf2d21362e44de10ce5",
+      "production_scope": "default",
+      "locale_default_bytes_equal": true,
+      "public_object_matches_activated_operation": true,
+      "derivatives": {
+        "ru": {
+          "file": "public-asset-qa/logo-VEGA--ru.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 883,
+          "height": 551,
+          "bytes": 27868,
+          "sha256": "4c2fdd2217b976204b71d61539e2e285a520a4aa6b2212bfa3c3142fd558d8d5",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": [
+            "VP8X",
+            "ALPH",
+            "VP8 "
+          ]
+        },
+        "en": {
+          "file": "public-asset-qa/logo-VEGA--en.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 883,
+          "height": 551,
+          "bytes": 27868,
+          "sha256": "4c2fdd2217b976204b71d61539e2e285a520a4aa6b2212bfa3c3142fd558d8d5",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": [
+            "VP8X",
+            "ALPH",
+            "VP8 "
+          ]
+        }
+      },
+      "pass": true
+    },
+    {
+      "maker_key": "RAAZ",
+      "manufacturer_id": "f4e9b9f8-5516-44b1-a555-d6871144e88b",
+      "operation_id": "7cb36f5f-89b1-4784-b600-8ab95fb531fe",
+      "source_sha256": "8809fa2023547235c53194cf4b5c2b25f1dbc472842a856bb321dd0894259cba",
+      "production_scope": "default",
+      "locale_default_bytes_equal": true,
+      "public_object_matches_activated_operation": true,
+      "derivatives": {
+        "ru": {
+          "file": "public-asset-qa/logo-RAAZ--ru.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 909,
+          "height": 527,
+          "bytes": 33880,
+          "sha256": "8ca37207111adb1e2e8cc022c4eeb369e12ea651bd22936252a4ab3e41879cd8",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": [
+            "VP8X",
+            "ALPH",
+            "VP8 "
+          ]
+        },
+        "en": {
+          "file": "public-asset-qa/logo-RAAZ--en.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 909,
+          "height": 527,
+          "bytes": 33880,
+          "sha256": "8ca37207111adb1e2e8cc022c4eeb369e12ea651bd22936252a4ab3e41879cd8",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": [
+            "VP8X",
+            "ALPH",
+            "VP8 "
+          ]
+        }
+      },
+      "pass": true
+    },
+    {
+      "maker_key": "KEMZ",
+      "manufacturer_id": "d5feefa5-97be-4b19-b330-735c578d6aef",
+      "operation_id": "65ed2c45-6b9f-4905-b87b-a975817be1c1",
+      "source_sha256": "4e2f59e8c63c7e1e0cdbf3b76e04ab37f587c1a40a8d5392fa547632ef548bd4",
+      "production_scope": "default",
+      "locale_default_bytes_equal": true,
+      "public_object_matches_activated_operation": true,
+      "derivatives": {
+        "ru": {
+          "file": "public-asset-qa/logo-KEMZ--ru.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 956,
+          "height": 607,
+          "bytes": 35262,
+          "sha256": "a2f5ac21dd6410cad8e6912d905b48c800a7a047cf8283fc8a71fcf9c718dd33",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": [
+            "VP8X",
+            "ALPH",
+            "VP8 "
+          ]
+        },
+        "en": {
+          "file": "public-asset-qa/logo-KEMZ--en.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 956,
+          "height": 607,
+          "bytes": 35262,
+          "sha256": "a2f5ac21dd6410cad8e6912d905b48c800a7a047cf8283fc8a71fcf9c718dd33",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": [
+            "VP8X",
+            "ALPH",
+            "VP8 "
+          ]
+        }
+      },
+      "pass": true
+    }
+  ],
+  "decoded_body_count": 8,
+  "signed_urls_persisted": false,
+  "pass": true
+}

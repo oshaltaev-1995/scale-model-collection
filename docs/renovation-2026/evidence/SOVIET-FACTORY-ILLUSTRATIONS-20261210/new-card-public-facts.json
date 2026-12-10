@@ -1,0 +1,153 @@
+{
+  "schema": "OMA_SOVIET_FACTORY_NEW_PUBLIC_CARD_FACTS_V1",
+  "items": [
+    {
+      "research_id": "GAZ-14",
+      "item_id": "2dd9e245-cdac-420d-b6db-0eda53389c2e",
+      "locales": {
+        "ru": {
+          "title": "ГАЗ-14 «Чайка» — чёрный",
+          "manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+          "scale_denominator": 43,
+          "colour_name": "Чёрный; красно-оранжевый салон",
+          "media_id": "a312ea0e-be93-5ead-b96c-3f08dd2d037c"
+        },
+        "en": {
+          "title": "GAZ-14 Chaika — black",
+          "manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+          "scale_denominator": 43,
+          "colour_name": "Чёрный; красно-оранжевый салон",
+          "media_id": "a312ea0e-be93-5ead-b96c-3f08dd2d037c"
+        }
+      },
+      "pass": true
+    },
+    {
+      "research_id": "VEGA-flatbed",
+      "item_id": "9dfb4ef6-c749-4450-b359-579bddcae802",
+      "locales": {
+        "ru": {
+          "title": "ЗИЛ-4331, бортовой — хаки",
+          "manufacturer_id": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+          "scale_denominator": 43,
+          "colour_name": "Оливковый хаки; чёрная решётка и шасси",
+          "media_id": "0e7e8a09-32bd-5847-a99c-5627055437d6"
+        },
+        "en": {
+          "title": "ZIL-4331 dropside truck — khaki",
+          "manufacturer_id": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+          "scale_denominator": 43,
+          "colour_name": "Оливковый хаки; чёрная решётка и шасси",
+          "media_id": "0e7e8a09-32bd-5847-a99c-5627055437d6"
+        }
+      },
+      "pass": true
+    },
+    {
+      "research_id": "VEGA-trailer",
+      "item_id": "a2ab5261-5934-4570-8380-ef7d1e4246b2",
+      "locales": {
+        "ru": {
+          "title": "Прицеп к ЗИЛ-4331 — голубой",
+          "manufacturer_id": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+          "scale_denominator": 43,
+          "colour_name": "Голубой кузов; чёрное шасси и дышло",
+          "media_id": "21b65f28-486f-5da4-b276-ac2b6341029d"
+        },
+        "en": {
+          "title": "Trailer for ZIL-4331 — light blue",
+          "manufacturer_id": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+          "scale_denominator": 43,
+          "colour_name": "Голубой кузов; чёрное шасси и дышло",
+          "media_id": "21b65f28-486f-5da4-b276-ac2b6341029d"
+        }
+      },
+      "pass": true
+    },
+    {
+      "research_id": "RAAZ-amo",
+      "item_id": "c4dcac67-8bc2-42ea-8de4-a1d7a260397f",
+      "locales": {
+        "ru": {
+          "title": "АМО-Ф-15 (1927), с жёсткой крышей — красный",
+          "manufacturer_id": "f4e9b9f8-5516-44b1-a555-d6871144e88b",
+          "scale_denominator": 43,
+          "colour_name": "Красные кабина, крылья, кузов, рама и диски; чёрные шины",
+          "media_id": "f1558f73-d445-5753-930b-3bed059ca572"
+        },
+        "en": {
+          "title": "AMO-F-15 (1927), hard-roof cab — red",
+          "manufacturer_id": "f4e9b9f8-5516-44b1-a555-d6871144e88b",
+          "scale_denominator": 43,
+          "colour_name": "Красные кабина, крылья, кузов, рама и диски; чёрные шины",
+          "media_id": "f1558f73-d445-5753-930b-3bed059ca572"
+        }
+      },
+      "pass": true
+    },
+    {
+      "research_id": "KEMZ-maz503a",
+      "item_id": "a2ce2e78-c467-462a-8799-dd4aae9f027a",
+      "locales": {
+        "ru": {
+          "title": "МАЗ-503А, самосвал — синий / жёлтый",
+          "manufacturer_id": "d5feefa5-97be-4b19-b330-735c578d6aef",
+          "scale_denominator": 43,
+          "colour_name": "Ярко-синяя кабина; жёлтый самосвальный кузов; чёрная рама",
+          "media_id": "1041f9b6-97de-55db-846c-9616a35668b0"
+        },
+        "en": {
+          "title": "MAZ-503A tipper — blue / yellow",
+          "manufacturer_id": "d5feefa5-97be-4b19-b330-735c578d6aef",
+          "scale_denominator": 43,
+          "colour_name": "Ярко-синяя кабина; жёлтый самосвальный кузов; чёрная рама",
+          "media_id": "1041f9b6-97de-55db-846c-9616a35668b0"
+        }
+      },
+      "pass": true
+    },
+    {
+      "research_id": "KYIV-m2401",
+      "item_id": "7753d4c8-d1a3-4784-903f-7b3aedaceb15",
+      "locales": {
+        "ru": {
+          "title": "ГАЗ-М-2401 «Волга» — бирюзово-синий",
+          "manufacturer_id": "6bebc258-124e-4b5a-af88-3a6351ea5a06",
+          "scale_denominator": 43,
+          "colour_name": "Бирюзово-синий кузов; кремовый салон",
+          "media_id": "09e1fd06-d523-5fe9-afc7-f90546e769b4"
+        },
+        "en": {
+          "title": "GAZ-M-2401 Volga — turquoise blue",
+          "manufacturer_id": "6bebc258-124e-4b5a-af88-3a6351ea5a06",
+          "scale_denominator": 43,
+          "colour_name": "Бирюзово-синий кузов; кремовый салон",
+          "media_id": "09e1fd06-d523-5fe9-afc7-f90546e769b4"
+        }
+      },
+      "pass": true
+    },
+    {
+      "research_id": "VEGA-cistern",
+      "item_id": "4f077860-6f0b-4b6c-93e2-fc077182e5a5",
+      "locales": {
+        "ru": {
+          "title": "ЗИЛ-4331Ц, автоцистерна — синий / светло-жёлтый",
+          "manufacturer_id": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+          "scale_denominator": 43,
+          "colour_name": "Синяя кабина; светло-жёлтая цистерна",
+          "media_id": "c622e752-6267-5033-a544-1e00ebb8ad7b"
+        },
+        "en": {
+          "title": "ZIL-4331Ts tanker — blue / pale yellow",
+          "manufacturer_id": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+          "scale_denominator": 43,
+          "colour_name": "Синяя кабина; светло-жёлтая цистерна",
+          "media_id": "c622e752-6267-5033-a544-1e00ebb8ad7b"
+        }
+      },
+      "pass": true
+    }
+  ],
+  "pass": true
+}

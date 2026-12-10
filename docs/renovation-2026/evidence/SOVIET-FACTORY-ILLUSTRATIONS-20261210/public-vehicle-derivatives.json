@@ -1,0 +1,297 @@
+{
+  "schema": "OMA_SOVIET_FACTORY_PUBLIC_VEHICLE_BYTES_V1",
+  "checked_at_utc": "2026-12-10T08:26:27.271712+00:00",
+  "mode": "anonymous_GET_only",
+  "items": [
+    {
+      "research_id": "GAZ-14",
+      "item_id": "2dd9e245-cdac-420d-b6db-0eda53389c2e",
+      "media_id": "a312ea0e-be93-5ead-b96c-3f08dd2d037c",
+      "ledger_master_sha256": "881d3dedb3a237055df0bbdf2ba494d511d1ae6fdd0d6f2b17a6447ba940a152",
+      "derivatives": {
+        "gallery": {
+          "file": "public-asset-qa/GAZ-14--gallery.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 960,
+          "height": 640,
+          "bytes": 22130,
+          "sha256": "2ee95b3b2fe22162ccc6a690c8156ca6f3b71b43c4eaa8706d6afa5330a46496",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": [
+            "VP8 "
+          ]
+        },
+        "detail": {
+          "file": "public-asset-qa/GAZ-14--detail.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 1536,
+          "height": 1024,
+          "bytes": 43650,
+          "sha256": "80e0c042c2401d936ba3eb71cc9310fce1e47796b8c24f06ea3116b1c4acc26c",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": [
+            "VP8 "
+          ]
+        }
+      },
+      "pass": true
+    },
+    {
+      "research_id": "VEGA-flatbed",
+      "item_id": "9dfb4ef6-c749-4450-b359-579bddcae802",
+      "media_id": "0e7e8a09-32bd-5847-a99c-5627055437d6",
+      "ledger_master_sha256": "75d56aa442c8d8e780fe7ebd8db2385ed13ba0bff4d0e9107a0bb45bf26ebfe3",
+      "derivatives": {
+        "gallery": {
+          "file": "public-asset-qa/VEGA-flatbed--gallery.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 960,
+          "height": 640,
+          "bytes": 28822,
+          "sha256": "16e217588a909ba40e7cf71b405002904aa2a84b36b5eba4049284975f9fb1ae",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": [
+            "VP8 "
+          ]
+        },
+        "detail": {
+          "file": "public-asset-qa/VEGA-flatbed--detail.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 1536,
+          "height": 1024,
+          "bytes": 58220,
+          "sha256": "b24e825967f6c847294e37af8df763e87e0769b6bc8f69c97a85d30dd2ca1636",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": [
+            "VP8 "
+          ]
+        }
+      },
+      "pass": true
+    },
+    {
+      "research_id": "VEGA-trailer",
+      "item_id": "a2ab5261-5934-4570-8380-ef7d1e4246b2",
+      "media_id": "21b65f28-486f-5da4-b276-ac2b6341029d",
+      "ledger_master_sha256": "808522a37acc040325ff103ed53f16f4252c017eadd8d984a73e7afef18e4913",
+      "derivatives": {
+        "gallery": {
+          "file": "public-asset-qa/VEGA-trailer--gallery.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 960,
+          "height": 640,
+          "bytes": 32720,
+          "sha256": "741722896b9a9d0c4fb34293acba2c072dce478de57daab64cc862a8433e870c",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": [
+            "VP8 "
+          ]
+        },
+        "detail": {
+          "file": "public-asset-qa/VEGA-trailer--detail.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 1536,
+          "height": 1024,
+          "bytes": 61172,
+          "sha256": "0bbed4e4fdd358fd8b5e815f564f1341867256ddd4abbf36749c96560087e4a8",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": [
+            "VP8 "
+          ]
+        }
+      },
+      "pass": true
+    },
+    {
+      "research_id": "RAAZ-amo",
+      "item_id": "c4dcac67-8bc2-42ea-8de4-a1d7a260397f",
+      "media_id": "f1558f73-d445-5753-930b-3bed059ca572",
+      "ledger_master_sha256": "ce2b623c9bd40a30fc2748a1c116b242661743fea34986a169c05489ca8d15e6",
+      "derivatives": {
+        "gallery": {
+          "file": "public-asset-qa/RAAZ-amo--gallery.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 960,
+          "height": 640,
+          "bytes": 33136,
+          "sha256": "1a0b4185931043d1159e4cdd4124d4a85a5822bb2ce2de7f34df7c1b8b1a795a",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": [
+            "VP8 "
+          ]
+        },
+        "detail": {
+          "file": "public-asset-qa/RAAZ-amo--detail.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 1536,
+          "height": 1024,
+          "bytes": 66176,
+          "sha256": "e5b9874c0e76af1cb28b71054c441bc6ef7bc35e1da0165a65455bdb01ff8dab",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": [
+            "VP8 "
+          ]
+        }
+      },
+      "pass": true
+    },
+    {
+      "research_id": "KEMZ-maz503a",
+      "item_id": "a2ce2e78-c467-462a-8799-dd4aae9f027a",
+      "media_id": "1041f9b6-97de-55db-846c-9616a35668b0",
+      "ledger_master_sha256": "7a2749992aa37951a13ba838f8ae3113e06ccd34974049ab581d3b6bc1866e18",
+      "derivatives": {
+        "gallery": {
+          "file": "public-asset-qa/KEMZ-maz503a--gallery.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 960,
+          "height": 640,
+          "bytes": 32286,
+          "sha256": "8d7d5ca551628efaa0f4668c6e137b338789e02b7002ade24ad33bcce2db3e06",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": [
+            "VP8 "
+          ]
+        },
+        "detail": {
+          "file": "public-asset-qa/KEMZ-maz503a--detail.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 1536,
+          "height": 1024,
+          "bytes": 65010,
+          "sha256": "c0e8aeabcdd15dcdec88b8100abf10adc5465d70d3ee7b4972abc39bfc350dea",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": [
+            "VP8 "
+          ]
+        }
+      },
+      "pass": true
+    },
+    {
+      "research_id": "KYIV-m2401",
+      "item_id": "7753d4c8-d1a3-4784-903f-7b3aedaceb15",
+      "media_id": "09e1fd06-d523-5fe9-afc7-f90546e769b4",
+      "ledger_master_sha256": "38197453d9c31a0599d2eaecc73b7b4e19c0dc41b97f51aa1b4f1e81df1575bf",
+      "derivatives": {
+        "gallery": {
+          "file": "public-asset-qa/KYIV-m2401--gallery.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 960,
+          "height": 640,
+          "bytes": 24242,
+          "sha256": "ac90b4d2f08bbc5dd511258f3fc33115b41fa3ab173207fc2fcd9667dce6d570",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": [
+            "VP8 "
+          ]
+        },
+        "detail": {
+          "file": "public-asset-qa/KYIV-m2401--detail.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 1536,
+          "height": 1024,
+          "bytes": 46270,
+          "sha256": "ab31ef0e7ba18693e39ddb9215cb61f1df3487efbb3caaa27e9c18fa9815a7ee",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": [
+            "VP8 "
+          ]
+        }
+      },
+      "pass": true
+    },
+    {
+      "research_id": "VEGA-cistern",
+      "item_id": "4f077860-6f0b-4b6c-93e2-fc077182e5a5",
+      "media_id": "c622e752-6267-5033-a544-1e00ebb8ad7b",
+      "ledger_master_sha256": "e217d759217abb1e3c3129ced62b1d24013e37a74670e99f7444911ec3e6fb18",
+      "derivatives": {
+        "gallery": {
+          "file": "public-asset-qa/VEGA-cistern--gallery.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 960,
+          "height": 640,
+          "bytes": 24914,
+          "sha256": "4ecfc8191c69f7d043a2f034dc340db0ffca82b461c39d182a56382aaffd481c",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": [
+            "VP8 "
+          ]
+        },
+        "detail": {
+          "file": "public-asset-qa/VEGA-cistern--detail.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 1536,
+          "height": 1024,
+          "bytes": 50586,
+          "sha256": "171ba31a481f1e228b932c470fae8458d957b9963dec0bc8a926f6e1004f46df",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": [
+            "VP8 "
+          ]
+        }
+      },
+      "pass": true
+    }
+  ],
+  "decoded_body_count": 14,
+  "signed_urls_persisted": false,
+  "pass": true
+}

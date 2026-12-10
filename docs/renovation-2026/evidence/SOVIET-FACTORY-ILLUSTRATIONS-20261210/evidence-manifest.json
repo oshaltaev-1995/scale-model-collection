@@ -1,0 +1,76 @@
+{
+  "schema": "OMA_FACTORY_EVIDENCE_MANIFEST_V2",
+  "scope": "Privacy-safe intake, exact publication results and anonymous verification; source originals retained outside Git. Site screenshots exclude the personal sidebar.",
+  "files": [
+    {
+      "file": "catalogue-reconciliation.json",
+      "sha256": "152eb34cbebf2f412c71cf29db22f408ebd6308335f89cdd06f6e38ef2cbb43a",
+      "bytes": 179720
+    },
+    {
+      "file": "final-public-verification-summary.json",
+      "sha256": "9cfc9b6a9a1b6ba08d71b31e8851de921d92f2f846ceafa1fee8a1db275cc476",
+      "bytes": 28819
+    },
+    {
+      "file": "intake-verification.json",
+      "sha256": "1f3728bd766e513401d81cdedc8bf5da22d85ffd0de036ccd1ce894c365f4b25",
+      "bytes": 10471
+    },
+    {
+      "file": "new-card-public-facts.json",
+      "sha256": "3e3456cdb2739152377cde5c7a54f0e3563909a1ac058f8c656907ffa6d5f269",
+      "bytes": 6267
+    },
+    {
+      "file": "provenance-limits.json",
+      "sha256": "b69a495f31a568023b97721fe4e0c84e13007901f1ad3e77541b845a023fd7e5",
+      "bytes": 1246
+    },
+    {
+      "file": "public-catalogue-comparison.json",
+      "sha256": "f39d94ff0c234ee4ab6d62ca1679282872cfca8f753dd07b88d1816be833f146",
+      "bytes": 1622
+    },
+    {
+      "file": "public-logo-derivatives.json",
+      "sha256": "27a2c99b8b99325f2bc9719029c3ae0d482f9dea7b71c6aef2577450b9b59b9d",
+      "bytes": 6223
+    },
+    {
+      "file": "public-vehicle-derivatives.json",
+      "sha256": "0c7fa455bafc909bc55f7195e06a05f1708f8940323e93912641a8b6f82d61dd",
+      "bytes": 9385
+    },
+    {
+      "file": "publication-queue.json",
+      "sha256": "ead3924bb705c16168e91c6753915e4807c8b613d09ad3e7201b4c3b7348199f",
+      "bytes": 21709
+    },
+    {
+      "file": "publication-results.json",
+      "sha256": "e7893273015e410c8711d049a8247c0c7faaae0a5c2ae939de43e162affc1b23",
+      "bytes": 16785
+    },
+    {
+      "file": "reference-integrity.json",
+      "sha256": "5b63a0bf4457163c2dfcae29d50491a07e97fdb98c1657aec3d9793693ffef44",
+      "bytes": 12256
+    },
+    {
+      "file": "vega-production-en.jpg",
+      "sha256": "ba232da86cda9b216320de15ef8c32ff0ab73667f9c3b9d5c5a0c6699a70f5b8",
+      "bytes": 70538
+    },
+    {
+      "file": "vega-production-ru.jpg",
+      "sha256": "862f4774845fcbe2183020603e60764cafd6ccf22fb581648aad521fcf35e0c9",
+      "bytes": 76365
+    },
+    {
+      "file": "visual-qa.json",
+      "sha256": "59de79c86764998853999db4f8ee6cbfe1980c2269673c5c45c3c69f40fe54f9",
+      "bytes": 74839
+    }
+  ]
+}

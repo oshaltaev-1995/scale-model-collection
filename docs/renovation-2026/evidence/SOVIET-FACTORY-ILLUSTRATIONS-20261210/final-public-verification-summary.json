@@ -1,0 +1,777 @@
+{
+  "schema": "OMA_SOVIET_FACTORY_FINAL_PUBLIC_VERIFICATION_V1",
+  "status": "PASS_PUBLIC_SCOPE",
+  "checked_at_utc": "2026-12-10T08:29:24.516379+00:00",
+  "verification_mode": "Independent anonymous HTTPS GET only; no browser, session, authentication material, database access or production mutation by verifier.",
+  "publication_counts": {
+    "new_cards": 7,
+    "new_published_media": 7,
+    "new_manufacturers": 4,
+    "activated_default_logos": 4,
+    "new_generations_in_this_codex_publication_pass": 0
+  },
+  "catalogue_counts": {
+    "before_ru": 4046,
+    "before_en": 4046,
+    "after_ru": 4053,
+    "after_en": 4053,
+    "after_primary_images_ru": 4053,
+    "after_primary_images_en": 4053,
+    "root_public_manufacturers_after_ru": 33,
+    "root_public_manufacturers_after_en": 33
+  },
+  "exact_scope": {
+    "expected_new_item_ids": [
+      "2dd9e245-cdac-420d-b6db-0eda53389c2e",
+      "4f077860-6f0b-4b6c-93e2-fc077182e5a5",
+      "7753d4c8-d1a3-4784-903f-7b3aedaceb15",
+      "9dfb4ef6-c749-4450-b359-579bddcae802",
+      "a2ab5261-5934-4570-8380-ef7d1e4246b2",
+      "a2ce2e78-c467-462a-8799-dd4aae9f027a",
+      "c4dcac67-8bc2-42ea-8de4-a1d7a260397f"
+    ],
+    "actual_added_ids_match_in_both_locales": true,
+    "previous_4046_ids_preserved_in_both_locales": true,
+    "previous_captured_stable_fields_and_media_metadata_unchanged": true,
+    "unexpected_added_ids": [],
+    "deleted_ids": [],
+    "changed_previous_items": [],
+    "new_item_and_media_ids_unique_and_ledger_matched": true
+  },
+  "new_card_facts": {
+    "all_seven_ru_en_titles_match_owner_ledger": true,
+    "all_seven_manufacturer_ids_match_intended_factories": true,
+    "all_seven_scale_denominators": 43,
+    "all_seven_colour_fields_match_owner_ledger": true,
+    "items": [
+      {
+        "research_id": "GAZ-14",
+        "item_id": "2dd9e245-cdac-420d-b6db-0eda53389c2e",
+        "locales": {
+          "ru": {
+            "title": "ГАЗ-14 «Чайка» — чёрный",
+            "manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+            "scale_denominator": 43,
+            "colour_name": "Чёрный; красно-оранжевый салон",
+            "media_id": "a312ea0e-be93-5ead-b96c-3f08dd2d037c"
+          },
+          "en": {
+            "title": "GAZ-14 Chaika — black",
+            "manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+            "scale_denominator": 43,
+            "colour_name": "Чёрный; красно-оранжевый салон",
+            "media_id": "a312ea0e-be93-5ead-b96c-3f08dd2d037c"
+          }
+        },
+        "pass": true
+      },
+      {
+        "research_id": "VEGA-flatbed",
+        "item_id": "9dfb4ef6-c749-4450-b359-579bddcae802",
+        "locales": {
+          "ru": {
+            "title": "ЗИЛ-4331, бортовой — хаки",
+            "manufacturer_id": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+            "scale_denominator": 43,
+            "colour_name": "Оливковый хаки; чёрная решётка и шасси",
+            "media_id": "0e7e8a09-32bd-5847-a99c-5627055437d6"
+          },
+          "en": {
+            "title": "ZIL-4331 dropside truck — khaki",
+            "manufacturer_id": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+            "scale_denominator": 43,
+            "colour_name": "Оливковый хаки; чёрная решётка и шасси",
+            "media_id": "0e7e8a09-32bd-5847-a99c-5627055437d6"
+          }
+        },
+        "pass": true
+      },
+      {
+        "research_id": "VEGA-trailer",
+        "item_id": "a2ab5261-5934-4570-8380-ef7d1e4246b2",
+        "locales": {
+          "ru": {
+            "title": "Прицеп к ЗИЛ-4331 — голубой",
+            "manufacturer_id": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+            "scale_denominator": 43,
+            "colour_name": "Голубой кузов; чёрное шасси и дышло",
+            "media_id": "21b65f28-486f-5da4-b276-ac2b6341029d"
+          },
+          "en": {
+            "title": "Trailer for ZIL-4331 — light blue",
+            "manufacturer_id": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+            "scale_denominator": 43,
+            "colour_name": "Голубой кузов; чёрное шасси и дышло",
+            "media_id": "21b65f28-486f-5da4-b276-ac2b6341029d"
+          }
+        },
+        "pass": true
+      },
+      {
+        "research_id": "RAAZ-amo",
+        "item_id": "c4dcac67-8bc2-42ea-8de4-a1d7a260397f",
+        "locales": {
+          "ru": {
+            "title": "АМО-Ф-15 (1927), с жёсткой крышей — красный",
+            "manufacturer_id": "f4e9b9f8-5516-44b1-a555-d6871144e88b",
+            "scale_denominator": 43,
+            "colour_name": "Красные кабина, крылья, кузов, рама и диски; чёрные шины",
+            "media_id": "f1558f73-d445-5753-930b-3bed059ca572"
+          },
+          "en": {
+            "title": "AMO-F-15 (1927), hard-roof cab — red",
+            "manufacturer_id": "f4e9b9f8-5516-44b1-a555-d6871144e88b",
+            "scale_denominator": 43,
+            "colour_name": "Красные кабина, крылья, кузов, рама и диски; чёрные шины",
+            "media_id": "f1558f73-d445-5753-930b-3bed059ca572"
+          }
+        },
+        "pass": true
+      },
+      {
+        "research_id": "KEMZ-maz503a",
+        "item_id": "a2ce2e78-c467-462a-8799-dd4aae9f027a",
+        "locales": {
+          "ru": {
+            "title": "МАЗ-503А, самосвал — синий / жёлтый",
+            "manufacturer_id": "d5feefa5-97be-4b19-b330-735c578d6aef",
+            "scale_denominator": 43,
+            "colour_name": "Ярко-синяя кабина; жёлтый самосвальный кузов; чёрная рама",
+            "media_id": "1041f9b6-97de-55db-846c-9616a35668b0"
+          },
+          "en": {
+            "title": "MAZ-503A tipper — blue / yellow",
+            "manufacturer_id": "d5feefa5-97be-4b19-b330-735c578d6aef",
+            "scale_denominator": 43,
+            "colour_name": "Ярко-синяя кабина; жёлтый самосвальный кузов; чёрная рама",
+            "media_id": "1041f9b6-97de-55db-846c-9616a35668b0"
+          }
+        },
+        "pass": true
+      },
+      {
+        "research_id": "KYIV-m2401",
+        "item_id": "7753d4c8-d1a3-4784-903f-7b3aedaceb15",
+        "locales": {
+          "ru": {
+            "title": "ГАЗ-М-2401 «Волга» — бирюзово-синий",
+            "manufacturer_id": "6bebc258-124e-4b5a-af88-3a6351ea5a06",
+            "scale_denominator": 43,
+            "colour_name": "Бирюзово-синий кузов; кремовый салон",
+            "media_id": "09e1fd06-d523-5fe9-afc7-f90546e769b4"
+          },
+          "en": {
+            "title": "GAZ-M-2401 Volga — turquoise blue",
+            "manufacturer_id": "6bebc258-124e-4b5a-af88-3a6351ea5a06",
+            "scale_denominator": 43,
+            "colour_name": "Бирюзово-синий кузов; кремовый салон",
+            "media_id": "09e1fd06-d523-5fe9-afc7-f90546e769b4"
+          }
+        },
+        "pass": true
+      },
+      {
+        "research_id": "VEGA-cistern",
+        "item_id": "4f077860-6f0b-4b6c-93e2-fc077182e5a5",
+        "locales": {
+          "ru": {
+            "title": "ЗИЛ-4331Ц, автоцистерна — синий / светло-жёлтый",
+            "manufacturer_id": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+            "scale_denominator": 43,
+            "colour_name": "Синяя кабина; светло-жёлтая цистерна",
+            "media_id": "c622e752-6267-5033-a544-1e00ebb8ad7b"
+          },
+          "en": {
+            "title": "ZIL-4331Ts tanker — blue / pale yellow",
+            "manufacturer_id": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+            "scale_denominator": 43,
+            "colour_name": "Синяя кабина; светло-жёлтая цистерна",
+            "media_id": "c622e752-6267-5033-a544-1e00ebb8ad7b"
+          }
+        },
+        "pass": true
+      }
+    ]
+  },
+  "manufacturer_changes": {
+    "new": [
+      {
+        "key": "VEGA",
+        "id": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+        "editorial_state": "published"
+      },
+      {
+        "key": "RAAZ",
+        "id": "f4e9b9f8-5516-44b1-a555-d6871144e88b",
+        "editorial_state": "published"
+      },
+      {
+        "key": "KEMZ",
+        "id": "d5feefa5-97be-4b19-b330-735c578d6aef",
+        "editorial_state": "published"
+      },
+      {
+        "key": "KYIV",
+        "id": "6bebc258-124e-4b5a-af88-3a6351ea5a06",
+        "editorial_state": "published"
+      }
+    ],
+    "reused_gaz_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+    "gaz_public_bilingual_descriptions_match_owner_ledger": true,
+    "uaz_uuid_preserved": "94dbeed7-1eb1-4b4e-9f52-69535dace5a8"
+  },
+  "vehicle_derivatives": {
+    "actual_http_bodies": 14,
+    "gallery_count": 7,
+    "gallery_dimensions": [
+      960,
+      640
+    ],
+    "detail_count": 7,
+    "detail_dimensions": [
+      1536,
+      1024
+    ],
+    "mime_and_actual_encoding": "image/webp / WEBP",
+    "all_bodies_decoded_and_sha256_hashed": true,
+    "all_dimensions_match_public_metadata": true,
+    "all_media_ids_match_ledger": true,
+    "exif_present": false,
+    "xmp_present": false,
+    "receipt": "public-vehicle-derivatives.json",
+    "items": [
+      {
+        "research_id": "GAZ-14",
+        "item_id": "2dd9e245-cdac-420d-b6db-0eda53389c2e",
+        "media_id": "a312ea0e-be93-5ead-b96c-3f08dd2d037c",
+        "ledger_master_sha256": "881d3dedb3a237055df0bbdf2ba494d511d1ae6fdd0d6f2b17a6447ba940a152",
+        "derivatives": {
+          "gallery": {
+            "file": "public-asset-qa/GAZ-14--gallery.webp",
+            "http_status": 200,
+            "mime": "image/webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 640,
+            "bytes": 22130,
+            "sha256": "2ee95b3b2fe22162ccc6a690c8156ca6f3b71b43c4eaa8706d6afa5330a46496",
+            "decoded": true,
+            "exif_present": false,
+            "xmp_present": false,
+            "riff_chunks": [
+              "VP8 "
+            ]
+          },
+          "detail": {
+            "file": "public-asset-qa/GAZ-14--detail.webp",
+            "http_status": 200,
+            "mime": "image/webp",
+            "format": "WEBP",
+            "width": 1536,
+            "height": 1024,
+            "bytes": 43650,
+            "sha256": "80e0c042c2401d936ba3eb71cc9310fce1e47796b8c24f06ea3116b1c4acc26c",
+            "decoded": true,
+            "exif_present": false,
+            "xmp_present": false,
+            "riff_chunks": [
+              "VP8 "
+            ]
+          }
+        },
+        "pass": true
+      },
+      {
+        "research_id": "VEGA-flatbed",
+        "item_id": "9dfb4ef6-c749-4450-b359-579bddcae802",
+        "media_id": "0e7e8a09-32bd-5847-a99c-5627055437d6",
+        "ledger_master_sha256": "75d56aa442c8d8e780fe7ebd8db2385ed13ba0bff4d0e9107a0bb45bf26ebfe3",
+        "derivatives": {
+          "gallery": {
+            "file": "public-asset-qa/VEGA-flatbed--gallery.webp",
+            "http_status": 200,
+            "mime": "image/webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 640,
+            "bytes": 28822,
+            "sha256": "16e217588a909ba40e7cf71b405002904aa2a84b36b5eba4049284975f9fb1ae",
+            "decoded": true,
+            "exif_present": false,
+            "xmp_present": false,
+            "riff_chunks": [
+              "VP8 "
+            ]
+          },
+          "detail": {
+            "file": "public-asset-qa/VEGA-flatbed--detail.webp",
+            "http_status": 200,
+            "mime": "image/webp",
+            "format": "WEBP",
+            "width": 1536,
+            "height": 1024,
+            "bytes": 58220,
+            "sha256": "b24e825967f6c847294e37af8df763e87e0769b6bc8f69c97a85d30dd2ca1636",
+            "decoded": true,
+            "exif_present": false,
+            "xmp_present": false,
+            "riff_chunks": [
+              "VP8 "
+            ]
+          }
+        },
+        "pass": true
+      },
+      {
+        "research_id": "VEGA-trailer",
+        "item_id": "a2ab5261-5934-4570-8380-ef7d1e4246b2",
+        "media_id": "21b65f28-486f-5da4-b276-ac2b6341029d",
+        "ledger_master_sha256": "808522a37acc040325ff103ed53f16f4252c017eadd8d984a73e7afef18e4913",
+        "derivatives": {
+          "gallery": {
+            "file": "public-asset-qa/VEGA-trailer--gallery.webp",
+            "http_status": 200,
+            "mime": "image/webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 640,
+            "bytes": 32720,
+            "sha256": "741722896b9a9d0c4fb34293acba2c072dce478de57daab64cc862a8433e870c",
+            "decoded": true,
+            "exif_present": false,
+            "xmp_present": false,
+            "riff_chunks": [
+              "VP8 "
+            ]
+          },
+          "detail": {
+            "file": "public-asset-qa/VEGA-trailer--detail.webp",
+            "http_status": 200,
+            "mime": "image/webp",
+            "format": "WEBP",
+            "width": 1536,
+            "height": 1024,
+            "bytes": 61172,
+            "sha256": "0bbed4e4fdd358fd8b5e815f564f1341867256ddd4abbf36749c96560087e4a8",
+            "decoded": true,
+            "exif_present": false,
+            "xmp_present": false,
+            "riff_chunks": [
+              "VP8 "
+            ]
+          }
+        },
+        "pass": true
+      },
+      {
+        "research_id": "RAAZ-amo",
+        "item_id": "c4dcac67-8bc2-42ea-8de4-a1d7a260397f",
+        "media_id": "f1558f73-d445-5753-930b-3bed059ca572",
+        "ledger_master_sha256": "ce2b623c9bd40a30fc2748a1c116b242661743fea34986a169c05489ca8d15e6",
+        "derivatives": {
+          "gallery": {
+            "file": "public-asset-qa/RAAZ-amo--gallery.webp",
+            "http_status": 200,
+            "mime": "image/webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 640,
+            "bytes": 33136,
+            "sha256": "1a0b4185931043d1159e4cdd4124d4a85a5822bb2ce2de7f34df7c1b8b1a795a",
+            "decoded": true,
+            "exif_present": false,
+            "xmp_present": false,
+            "riff_chunks": [
+              "VP8 "
+            ]
+          },
+          "detail": {
+            "file": "public-asset-qa/RAAZ-amo--detail.webp",
+            "http_status": 200,
+            "mime": "image/webp",
+            "format": "WEBP",
+            "width": 1536,
+            "height": 1024,
+            "bytes": 66176,
+            "sha256": "e5b9874c0e76af1cb28b71054c441bc6ef7bc35e1da0165a65455bdb01ff8dab",
+            "decoded": true,
+            "exif_present": false,
+            "xmp_present": false,
+            "riff_chunks": [
+              "VP8 "
+            ]
+          }
+        },
+        "pass": true
+      },
+      {
+        "research_id": "KEMZ-maz503a",
+        "item_id": "a2ce2e78-c467-462a-8799-dd4aae9f027a",
+        "media_id": "1041f9b6-97de-55db-846c-9616a35668b0",
+        "ledger_master_sha256": "7a2749992aa37951a13ba838f8ae3113e06ccd34974049ab581d3b6bc1866e18",
+        "derivatives": {
+          "gallery": {
+            "file": "public-asset-qa/KEMZ-maz503a--gallery.webp",
+            "http_status": 200,
+            "mime": "image/webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 640,
+            "bytes": 32286,
+            "sha256": "8d7d5ca551628efaa0f4668c6e137b338789e02b7002ade24ad33bcce2db3e06",
+            "decoded": true,
+            "exif_present": false,
+            "xmp_present": false,
+            "riff_chunks": [
+              "VP8 "
+            ]
+          },
+          "detail": {
+            "file": "public-asset-qa/KEMZ-maz503a--detail.webp",
+            "http_status": 200,
+            "mime": "image/webp",
+            "format": "WEBP",
+            "width": 1536,
+            "height": 1024,
+            "bytes": 65010,
+            "sha256": "c0e8aeabcdd15dcdec88b8100abf10adc5465d70d3ee7b4972abc39bfc350dea",
+            "decoded": true,
+            "exif_present": false,
+            "xmp_present": false,
+            "riff_chunks": [
+              "VP8 "
+            ]
+          }
+        },
+        "pass": true
+      },
+      {
+        "research_id": "KYIV-m2401",
+        "item_id": "7753d4c8-d1a3-4784-903f-7b3aedaceb15",
+        "media_id": "09e1fd06-d523-5fe9-afc7-f90546e769b4",
+        "ledger_master_sha256": "38197453d9c31a0599d2eaecc73b7b4e19c0dc41b97f51aa1b4f1e81df1575bf",
+        "derivatives": {
+          "gallery": {
+            "file": "public-asset-qa/KYIV-m2401--gallery.webp",
+            "http_status": 200,
+            "mime": "image/webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 640,
+            "bytes": 24242,
+            "sha256": "ac90b4d2f08bbc5dd511258f3fc33115b41fa3ab173207fc2fcd9667dce6d570",
+            "decoded": true,
+            "exif_present": false,
+            "xmp_present": false,
+            "riff_chunks": [
+              "VP8 "
+            ]
+          },
+          "detail": {
+            "file": "public-asset-qa/KYIV-m2401--detail.webp",
+            "http_status": 200,
+            "mime": "image/webp",
+            "format": "WEBP",
+            "width": 1536,
+            "height": 1024,
+            "bytes": 46270,
+            "sha256": "ab31ef0e7ba18693e39ddb9215cb61f1df3487efbb3caaa27e9c18fa9815a7ee",
+            "decoded": true,
+            "exif_present": false,
+            "xmp_present": false,
+            "riff_chunks": [
+              "VP8 "
+            ]
+          }
+        },
+        "pass": true
+      },
+      {
+        "research_id": "VEGA-cistern",
+        "item_id": "4f077860-6f0b-4b6c-93e2-fc077182e5a5",
+        "media_id": "c622e752-6267-5033-a544-1e00ebb8ad7b",
+        "ledger_master_sha256": "e217d759217abb1e3c3129ced62b1d24013e37a74670e99f7444911ec3e6fb18",
+        "derivatives": {
+          "gallery": {
+            "file": "public-asset-qa/VEGA-cistern--gallery.webp",
+            "http_status": 200,
+            "mime": "image/webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 640,
+            "bytes": 24914,
+            "sha256": "4ecfc8191c69f7d043a2f034dc340db0ffca82b461c39d182a56382aaffd481c",
+            "decoded": true,
+            "exif_present": false,
+            "xmp_present": false,
+            "riff_chunks": [
+              "VP8 "
+            ]
+          },
+          "detail": {
+            "file": "public-asset-qa/VEGA-cistern--detail.webp",
+            "http_status": 200,
+            "mime": "image/webp",
+            "format": "WEBP",
+            "width": 1536,
+            "height": 1024,
+            "bytes": 50586,
+            "sha256": "171ba31a481f1e228b932c470fae8458d957b9963dec0bc8a926f6e1004f46df",
+            "decoded": true,
+            "exif_present": false,
+            "xmp_present": false,
+            "riff_chunks": [
+              "VP8 "
+            ]
+          }
+        },
+        "pass": true
+      }
+    ]
+  },
+  "logo_derivatives": {
+    "targets": 4,
+    "actual_http_bodies_ru_and_en": 8,
+    "all_bodies_decoded_and_sha256_hashed": true,
+    "all_public_paths_match_exact_activated_operation": true,
+    "ru_and_en_default_bytes_equal_for_each_target": true,
+    "exif_present": false,
+    "xmp_present": false,
+    "locale_scope": "default; production0080 has no independent EN logo slot",
+    "items": [
+      {
+        "maker_key": "GAZ",
+        "manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+        "operation_id": "d95b6702-0eb2-4225-868d-108f82ac60ac",
+        "source_sha256": "f502ac1a276c2a12841627d97b3834d8000c50486a6fc1005b3812da3ce8a79d",
+        "production_scope": "default",
+        "locale_default_bytes_equal": true,
+        "public_object_matches_activated_operation": true,
+        "derivatives": {
+          "ru": {
+            "file": "public-asset-qa/logo-GAZ--ru.webp",
+            "http_status": 200,
+            "mime": "image/webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 640,
+            "bytes": 30556,
+            "sha256": "09e6e479c02af16795881d2d9cebed770e458fd37a2e07a1103df8842bdfeebc",
+            "decoded": true,
+            "exif_present": false,
+            "xmp_present": false,
+            "riff_chunks": [
+              "VP8X",
+              "ALPH",
+              "VP8 "
+            ]
+          },
+          "en": {
+            "file": "public-asset-qa/logo-GAZ--en.webp",
+            "http_status": 200,
+            "mime": "image/webp",
+            "format": "WEBP",
+            "width": 960,
+            "height": 640,
+            "bytes": 30556,
+            "sha256": "09e6e479c02af16795881d2d9cebed770e458fd37a2e07a1103df8842bdfeebc",
+            "decoded": true,
+            "exif_present": false,
+            "xmp_present": false,
+            "riff_chunks": [
+              "VP8X",
+              "ALPH",
+              "VP8 "
+            ]
+          }
+        },
+        "pass": true
+      },
+      {
+        "maker_key": "VEGA",
+        "manufacturer_id": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+        "operation_id": "669e26a1-07e2-4a4e-b05d-2ae2cc1ef049",
+        "source_sha256": "8d5a56c90d31aef3e98c615683efe7982e3120df2eb5baf2d21362e44de10ce5",
+        "production_scope": "default",
+        "locale_default_bytes_equal": true,
+        "public_object_matches_activated_operation": true,
+        "derivatives": {
+          "ru": {
+            "file": "public-asset-qa/logo-VEGA--ru.webp",
+            "http_status": 200,
+            "mime": "image/webp",
+            "format": "WEBP",
+            "width": 883,
+            "height": 551,
+            "bytes": 27868,
+            "sha256": "4c2fdd2217b976204b71d61539e2e285a520a4aa6b2212bfa3c3142fd558d8d5",
+            "decoded": true,
+            "exif_present": false,
+            "xmp_present": false,
+            "riff_chunks": [
+              "VP8X",
+              "ALPH",
+              "VP8 "
+            ]
+          },
+          "en": {
+            "file": "public-asset-qa/logo-VEGA--en.webp",
+            "http_status": 200,
+            "mime": "image/webp",
+            "format": "WEBP",
+            "width": 883,
+            "height": 551,
+            "bytes": 27868,
+            "sha256": "4c2fdd2217b976204b71d61539e2e285a520a4aa6b2212bfa3c3142fd558d8d5",
+            "decoded": true,
+            "exif_present": false,
+            "xmp_present": false,
+            "riff_chunks": [
+              "VP8X",
+              "ALPH",
+              "VP8 "
+            ]
+          }
+        },
+        "pass": true
+      },
+      {
+        "maker_key": "RAAZ",
+        "manufacturer_id": "f4e9b9f8-5516-44b1-a555-d6871144e88b",
+        "operation_id": "7cb36f5f-89b1-4784-b600-8ab95fb531fe",
+        "source_sha256": "8809fa2023547235c53194cf4b5c2b25f1dbc472842a856bb321dd0894259cba",
+        "production_scope": "default",
+        "locale_default_bytes_equal": true,
+        "public_object_matches_activated_operation": true,
+        "derivatives": {
+          "ru": {
+            "file": "public-asset-qa/logo-RAAZ--ru.webp",
+            "http_status": 200,
+            "mime": "image/webp",
+            "format": "WEBP",
+            "width": 909,
+            "height": 527,
+            "bytes": 33880,
+            "sha256": "8ca37207111adb1e2e8cc022c4eeb369e12ea651bd22936252a4ab3e41879cd8",
+            "decoded": true,
+            "exif_present": false,
+            "xmp_present": false,
+            "riff_chunks": [
+              "VP8X",
+              "ALPH",
+              "VP8 "
+            ]
+          },
+          "en": {
+            "file": "public-asset-qa/logo-RAAZ--en.webp",
+            "http_status": 200,
+            "mime": "image/webp",
+            "format": "WEBP",
+            "width": 909,
+            "height": 527,
+            "bytes": 33880,
+            "sha256": "8ca37207111adb1e2e8cc022c4eeb369e12ea651bd22936252a4ab3e41879cd8",
+            "decoded": true,
+            "exif_present": false,
+            "xmp_present": false,
+            "riff_chunks": [
+              "VP8X",
+              "ALPH",
+              "VP8 "
+            ]
+          }
+        },
+        "pass": true
+      },
+      {
+        "maker_key": "KEMZ",
+        "manufacturer_id": "d5feefa5-97be-4b19-b330-735c578d6aef",
+        "operation_id": "65ed2c45-6b9f-4905-b87b-a975817be1c1",
+        "source_sha256": "4e2f59e8c63c7e1e0cdbf3b76e04ab37f587c1a40a8d5392fa547632ef548bd4",
+        "production_scope": "default",
+        "locale_default_bytes_equal": true,
+        "public_object_matches_activated_operation": true,
+        "derivatives": {
+          "ru": {
+            "file": "public-asset-qa/logo-KEMZ--ru.webp",
+            "http_status": 200,
+            "mime": "image/webp",
+            "format": "WEBP",
+            "width": 956,
+            "height": 607,
+            "bytes": 35262,
+            "sha256": "a2f5ac21dd6410cad8e6912d905b48c800a7a047cf8283fc8a71fcf9c718dd33",
+            "decoded": true,
+            "exif_present": false,
+            "xmp_present": false,
+            "riff_chunks": [
+              "VP8X",
+              "ALPH",
+              "VP8 "
+            ]
+          },
+          "en": {
+            "file": "public-asset-qa/logo-KEMZ--en.webp",
+            "http_status": 200,
+            "mime": "image/webp",
+            "format": "WEBP",
+            "width": 956,
+            "height": 607,
+            "bytes": 35262,
+            "sha256": "a2f5ac21dd6410cad8e6912d905b48c800a7a047cf8283fc8a71fcf9c718dd33",
+            "decoded": true,
+            "exif_present": false,
+            "xmp_present": false,
+            "riff_chunks": [
+              "VP8X",
+              "ALPH",
+              "VP8 "
+            ]
+          }
+        },
+        "pass": true
+      }
+    ],
+    "kyiv": {
+      "manufacturer_id": "6bebc258-124e-4b5a-af88-3a6351ea5a06",
+      "public_logo_present": false,
+      "reason": "No supplied Kyiv logo; existing text identity retained without dummy logo"
+    }
+  },
+  "scope_boundaries": {
+    "only_confirmed_1_43_published": true,
+    "parent_soviet_factory_group_created": false,
+    "group_release_deferred": true,
+    "production_assignments_or_execution_entities_changed": false,
+    "private_collection_or_wishlist_links_checked": false,
+    "database_or_app_release_performed": false
+  },
+  "snapshots": {
+    "before_started_at_utc": "2026-12-10T08:11:18.506184+00:00",
+    "before_completed_at_utc": "2026-12-10T08:11:41.563028+00:00",
+    "after_started_at_utc": "2026-12-10T08:24:30.147228+00:00",
+    "after_completed_at_utc": "2026-12-10T08:24:53.163946+00:00",
+    "manufacturer_census_after_all_logos_at_utc": "2026-12-10T08:28:12.982159+00:00",
+    "max_concurrent_http_requests": 4,
+    "before_request_attempts": 92,
+    "after_request_attempts": 92
+  },
+  "evidence_sha256": {
+    "public-baseline.json": "d9c00f6a496101eca595f7fa4138ac6400122fc204ac136ad5b7d431b18a9285",
+    "public-final.json": "38ce237e29829d173243d35538cb86d4e100ecbc9f0af4a1bf85d4923a97676d",
+    "public-catalogue-comparison.json": "f39d94ff0c234ee4ab6d62ca1679282872cfca8f753dd07b88d1816be833f146",
+    "new-card-public-facts.json": "3e3456cdb2739152377cde5c7a54f0e3563909a1ac058f8c656907ffa6d5f269",
+    "public-vehicle-derivatives.json": "0c7fa455bafc909bc55f7195e06a05f1708f8940323e93912641a8b6f82d61dd",
+    "public-logo-derivatives.json": "27a2c99b8b99325f2bc9719029c3ae0d482f9dea7b71c6aef2577450b9b59b9d",
+    "public-manufacturers-final.json": "ad527810f0e225bfc3bcc2cfec9c4943aecfb12d25bee9dbec3c2ff1c74cae35"
+  },
+  "limitations": [
+    "This is a sequence of anonymous public GET requests, not an atomic PostgreSQL backup or private-link census.",
+    "Expiring media/logo URLs, expiry timestamps, nested dynamic taxonomy counts and taxonomy timestamps are excluded from stable item comparison.",
+    "Original accepted PNG SHA-256 values are read from the Owner mutation ledger; public derivatives do not independently expose original bytes.",
+    "Anonymous item DTO does not expose private authoring descriptions, variants or production assignments; Owner readback remains separate.",
+    "All vehicle derivative checks apply to gallery/detail; thumbnail bodies were not fetched or claimed checked.",
+    "The final full item snapshot precedes the last logo activations; logos and public manufacturer descriptions were fetched independently after LOGOSDONE. Item identities and captured stable fields are unaffected by those separate logo/description changes."
+  ],
+  "signed_urls_or_credentials_persisted": false
+}

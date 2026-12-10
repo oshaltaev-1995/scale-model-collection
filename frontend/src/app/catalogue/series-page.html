@@ -52,56 +52,45 @@
     <section aria-labelledby="series-records-title" class="series-records">
       <div class="section-heading">
         <h2 id="series-records-title" i18n="@@catalogueModelsTab">Models</h2>
-        @if (search || sort !== 'catalogue' || ownership !== 'all') {
+        @if (activeFilters()) {
           <p i18n="@@catalogueMatchingRecordCount">{{ total() }} matching records</p>
         }
       </div>
-      <details
-        class="filter-panel"
-        [open]="!!search || sort !== 'catalogue' || ownership !== 'all'"
+      <app-catalogue-filter-toolbar
+        idPrefix="series"
+        [search]="search"
+        [brandId]="brandId"
+        [sort]="sort"
+        [brandOptions]="brandOptions()"
+        [filtersLoading]="filtersLoading()"
+        [filtersError]="filtersError()"
+        [activeFilters]="activeFilters()"
+        [expanded]="filtersExpanded()"
+        [hasContextFilters]="!!(workspace.demo || auth.user())"
+        (searchChange)="search = $event"
+        (brandIdChange)="brandId = $event; applyFilters()"
+        (sortChange)="sort = $event; applyFilters()"
+        (expandedChange)="filtersExpanded.set($event)"
+        (submitted)="applyFilters()"
+        (cleared)="clearFilters()"
+        (retryFilters)="retryFilters()"
       >
-        <summary i18n="@@catalogueSearchAndFilters">Search and filters</summary>
-        <form class="taxonomy-filters ui-surface" (ngSubmit)="applyFilters()">
-          <label for="series-search"
-            ><span i18n="@@catalogueSearchLabel">Search Catalogue</span
-            ><input
-              id="series-search"
-              name="seriesSearch"
-              type="search"
-              [(ngModel)]="search"
-              autocomplete="off"
-          /></label>
-          <label for="series-sort"
-            ><span i18n="@@catalogueSortLabel">Order</span
+        @if (workspace.demo || auth.user()) {
+          <label catalogueContextFilters for="series-ownership"
+            ><span i18n="@@catalogueOwnershipFilter">Collection status</span
             ><select
-              id="series-sort"
-              name="seriesSort"
-              [ngModel]="sort"
-              (ngModelChange)="sort = $event; applyFilters()"
+              id="series-ownership"
+              name="seriesOwnership"
+              [ngModel]="ownership"
+              (ngModelChange)="ownership = $event; applyFilters()"
             >
-              <option value="catalogue" i18n="@@catalogueSortDefault">Catalogue order</option>
-              <option value="title" i18n="@@catalogueSortTitle">Title, A–Z</option>
-              <option value="article" i18n="@@catalogueSortArticle">Article / issue number</option>
+              <option value="all" i18n="@@catalogueOwnershipAll">All models</option>
+              <option value="owned" i18n="@@catalogueOwnershipOwned">In my collection</option>
+              <option value="missing" i18n="@@catalogueOwnershipMissing">Missing</option>
             </select></label
           >
-          @if (workspace.demo || auth.user()) {
-            <label for="series-ownership"
-              ><span i18n="@@catalogueOwnershipFilter">Collection status</span
-              ><select
-                id="series-ownership"
-                name="seriesOwnership"
-                [ngModel]="ownership"
-                (ngModelChange)="ownership = $event; applyFilters()"
-              >
-                <option value="all" i18n="@@catalogueOwnershipAll">All models</option>
-                <option value="owned" i18n="@@catalogueOwnershipOwned">In my collection</option>
-                <option value="missing" i18n="@@catalogueOwnershipMissing">Missing</option>
-              </select></label
-            >
-          }
-          <button class="primary" type="submit" i18n="@@searchAction">Search</button>
-        </form>
-      </details>
+        }
+      </app-catalogue-filter-toolbar>
       <ul class="item-grid">
         @for (item of items(); track item.id) {
           <li>

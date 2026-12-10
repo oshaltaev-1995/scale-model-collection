@@ -52,6 +52,7 @@ export interface CatalogueManufacturerGroup {
 export interface CatalogueBrand {
   id: string;
   name: string;
+  display_name?: string | null;
 }
 
 export interface CatalogueSeries {
@@ -318,9 +319,13 @@ export class CatalogueService {
     );
   }
 
-  listBrands(): Observable<CatalogueBrandPage> {
+  listBrands(page = 1, pageSize = 100): Observable<CatalogueBrandPage> {
+    const requestedPage = Number.isSafeInteger(page) && page > 0 ? page : 1;
+    const requestedSize = Number.isSafeInteger(pageSize)
+      ? Math.min(100, Math.max(1, pageSize))
+      : 100;
     return this.http.get<CatalogueBrandPage>(`${this.apiBase}/catalogue/brands`, {
-      params: new HttpParams().set('page_size', 100),
+      params: new HttpParams().set('page', requestedPage).set('page_size', requestedSize),
     });
   }
 

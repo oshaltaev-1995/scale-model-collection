@@ -1,0 +1,22 @@
+{
+  "schema": "OMA_CATALOGUE_FILTER_TOOLBAR_PUBLIC_UI_SNAPSHOT_V1",
+  "checked_at_utc": "2026-12-10T10:46:24.594945+00:00",
+  "repository": "https://github.com/mila-1995/lut-web-programming-1",
+  "branch": "oma-verstas-ui",
+  "commit": "867d8c76cd31d7ce59f5b93d96ee9a27273dbf04",
+  "remote_sha_verified": true,
+  "allowlisted_files": 590,
+  "copied_bytes": 19464416,
+  "hash_parity": "590/590 files match the canonical allowlisted export, including the reviewed standalone CSP adapter.",
+  "high_risk_findings": 0,
+  "review_findings": "Three existing synthetic /Users/test unit fixtures; no real personal paths exported.",
+  "private_exclusions": [
+    "backend",
+    "private Git history",
+    "credentials and environment files",
+    "dependencies",
+    "build output",
+    "local work files"
+  ],
+  "authorship": "Normal existing Git identity retained; no rewritten dates or authors."
+}

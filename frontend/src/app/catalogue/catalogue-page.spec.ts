@@ -15,7 +15,6 @@ import { BehaviorSubject, filter, firstValueFrom, of, Subject, throwError } from
 import { vi } from 'vitest';
 
 import {
-  CatalogueBrandPage,
   CatalogueOverview,
   CatalogueItemPage,
   CatalogueItemQuery,
@@ -25,6 +24,8 @@ import {
 import { AuthService, AuthUser } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
 import { CataloguePage } from './catalogue-page';
+import { CatalogueFilterOptionsService } from '../core/catalogue-filter-options.service';
+import { SearchablePickerOption } from '../ui/searchable-picker';
 import { routes } from '../app.routes';
 
 const item = {
@@ -199,7 +200,9 @@ describe('CataloguePage', () => {
     queryParams.next(convertToParamMap({ focusSearch: 'true' }));
     fixture.detectChanges();
     await fixture.whenStable();
-    expect(fixture.nativeElement.querySelector('#catalogue-model-browser').open).toBe(true);
+    expect(fixture.nativeElement.querySelector('app-catalogue-filter-toolbar details').open).toBe(
+      true,
+    );
     expect(document.activeElement).toBe(fixture.nativeElement.querySelector('#catalogue-query'));
   });
 
@@ -207,9 +210,11 @@ describe('CataloguePage', () => {
     fixture.destroy();
     const api = TestBed.inject(CatalogueService);
     const overview = new Subject<CatalogueOverview>();
-    const brands = new Subject<CatalogueBrandPage>();
+    const brands = new Subject<SearchablePickerOption[]>();
     api.getOverview = () => overview.asObservable();
-    api.listBrands = () => brands.asObservable();
+    vi.spyOn(TestBed.inject(CatalogueFilterOptionsService), 'brands').mockReturnValue(
+      brands.asObservable(),
+    );
     queryParams.next(convertToParamMap({ focusSearch: 'true' }));
     fixture = TestBed.createComponent(CataloguePage);
     fixture.detectChanges();
@@ -230,7 +235,7 @@ describe('CataloguePage', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     expect(scroll).not.toHaveBeenCalled();
-    brands.next({ items: [], page: 1, page_size: 100, total: 0 });
+    brands.next([]);
     brands.complete();
     fixture.detectChanges();
     await fixture.whenStable();
@@ -809,13 +814,34 @@ describe('CataloguePage', () => {
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('The Catalogue is empty');
   });
 
+  it('collapses only the shared controls while leaving results and pagination available', async () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const panel = root.querySelector<HTMLDetailsElement>('app-catalogue-filter-toolbar details')!;
+    expect(panel.open).toBe(true);
+    panel.open = false;
+    panel.dispatchEvent(new Event('toggle'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(panel.open).toBe(false);
+    expect(root.querySelector('.catalogue-grid app-catalogue-card')).not.toBeNull();
+    expect(root.querySelector('.catalogue-grid')?.closest('details')).toBeNull();
+    expect(root.querySelector('app-catalogue-pagination')?.closest('details')).toBeNull();
+    queryParams.next(convertToParamMap({ q: 'Moskvitch', page: '3' }));
+    fixture.detectChanges();
+    expect(panel.open).toBe(false);
+    expect(root.querySelector('#catalogue-scale')).toBeNull();
+    expect(root.querySelector('app-searchable-picker[label="Series"]')).toBeNull();
+  });
+
   it('keeps filter state in the URL when applying filters', () => {
     const router = TestBed.inject(Router);
     const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
     const input = fixture.nativeElement.querySelector('#catalogue-query') as HTMLInputElement;
     input.value = '  Volga  ';
     input.dispatchEvent(new Event('input'));
-    const brandPicker = fixture.nativeElement.querySelectorAll('app-searchable-picker')[1];
+    const brandPicker = fixture.nativeElement.querySelector(
+      'app-catalogue-filter-toolbar app-searchable-picker',
+    );
     (brandPicker.querySelector('input') as HTMLInputElement).dispatchEvent(new FocusEvent('focus'));
     fixture.detectChanges();
     (brandPicker.querySelector('[role="option"]') as HTMLElement).click();
@@ -836,7 +862,7 @@ describe('CataloguePage', () => {
     fixture.detectChanges();
 
     const maker = fixture.nativeElement.querySelector(
-      'app-searchable-picker input',
+      '.catalogue-context-filters app-searchable-picker input',
     ) as HTMLInputElement;
     maker.dispatchEvent(new FocusEvent('focus'));
     fixture.detectChanges();
@@ -924,7 +950,7 @@ describe('Catalogue section routes', () => {
           provide: CatalogueService,
           useValue: {
             listItems,
-            listBrands: paginated,
+            listBrands: () => paginated(),
             listSeries: () =>
               paginated([{ ...item.series, display_name: 'Saratov numbered releases' }]),
             listScales: () => paginated([item.scale]),
@@ -999,6 +1025,47 @@ describe('Catalogue section routes', () => {
         page: 2,
       }),
     );
+  });
+
+  it.each(['q=Volga', 'brand=brand-a', 'page=2', 'scale=scale-a'])(
+    'preserves a legacy factory-group model link with %s',
+    async (filter) => {
+      const harness = await RouterTestingHarness.create(
+        `/catalogue?maker=soviet-factory-models&${filter}`,
+      );
+      expect(TestBed.inject(Router).url).toBe(
+        `/catalogue/search?maker=soviet-factory-models&${filter}`,
+      );
+      expect(
+        harness.routeNativeElement!.querySelector('app-catalogue-filter-toolbar'),
+      ).not.toBeNull();
+      expect(listItems).toHaveBeenLastCalledWith(
+        expect.objectContaining({ manufacturerGroup: 'soviet-factory-models' }),
+      );
+    },
+  );
+
+  it('keeps factory-group model searches on the results route when filters change', async () => {
+    const harness = await RouterTestingHarness.create(
+      '/catalogue/search?maker=soviet-factory-models',
+    );
+    const root = harness.routeNativeElement!;
+    const input = root.querySelector<HTMLInputElement>('#catalogue-query')!;
+    input.value = 'Volga';
+    input.dispatchEvent(new Event('input'));
+    root.querySelector('form')!.dispatchEvent(new Event('submit'));
+    await harness.fixture.whenStable();
+    expect(TestBed.inject(Router).url).toBe(
+      '/catalogue/search?q=Volga&maker=soviet-factory-models',
+    );
+    expect(listItems).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        q: 'Volga',
+        manufacturerGroup: 'soviet-factory-models',
+        page: 1,
+      }),
+    );
+    expect(harness.routeNativeElement!.querySelector('.catalogue-grid')).not.toBeNull();
   });
 
   it('keeps section scope on a direct URL, during pagination and after clearing filters', async () => {

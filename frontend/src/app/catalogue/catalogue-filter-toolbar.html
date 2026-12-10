@@ -1,0 +1,94 @@
+<details
+  #filterDetails
+  class="catalogue-filter-toolbar"
+  [open]="expanded"
+  (toggle)="onToggle($event)"
+>
+  <summary i18n="@@catalogueSearchAndFilters">Search and filters</summary>
+  <div class="toolbar-content">
+    <form (ngSubmit)="submitted.emit()">
+      <div class="search-row">
+        <label [for]="idPrefix + '-query'">
+          <span i18n="@@catalogueSearchLabel">Search Catalogue</span>
+          <input
+            #queryInput
+            [id]="idPrefix + '-query'"
+            [name]="idPrefix + '-query'"
+            type="search"
+            maxlength="200"
+            [ngModel]="search"
+            (ngModelChange)="updateSearch($event)"
+            placeholder="Model or number"
+            i18n-placeholder="@@catalogueSearchPlaceholder"
+          />
+        </label>
+        <button type="submit" class="search-button" i18n="@@searchAction">Search</button>
+      </div>
+
+      <div class="filters-row">
+        <app-searchable-picker
+          label="Prototype marque"
+          i18n-label="@@catalogueBrandFilter"
+          placeholder="All vehicle brands"
+          i18n-placeholder="@@catalogueAllBrands"
+          [options]="brandOptions"
+          [value]="brandId"
+          [disabled]="filtersLoading"
+          [loading]="filtersLoading"
+          (valueChange)="updateBrand($event)"
+        />
+        <label [for]="idPrefix + '-sort'">
+          <span i18n="@@catalogueSortLabel">Order</span>
+          <select
+            [id]="idPrefix + '-sort'"
+            [name]="idPrefix + '-sort'"
+            [ngModel]="sort"
+            (ngModelChange)="updateSort($event)"
+          >
+            <option value="catalogue" i18n="@@catalogueSortDefault">Catalogue order</option>
+            <option value="title" i18n="@@catalogueSortTitle">Title, A–Z</option>
+            <option value="article" i18n="@@catalogueSortArticle">Article / issue number</option>
+          </select>
+        </label>
+        <button
+          type="button"
+          class="clear-filters"
+          [disabled]="!activeFilters"
+          (click)="cleared.emit()"
+          i18n="@@catalogueClearFilters"
+        >
+          Clear filters
+        </button>
+      </div>
+
+      @if (hasContextFilters) {
+        <div class="context-row">
+          <ng-content select="[catalogueContextFilters]" />
+        </div>
+      }
+    </form>
+
+    @if (filtersLoading) {
+      <p class="filter-status" role="status" i18n="@@loading">Loading…</p>
+    }
+    @if (filtersError) {
+      <div class="filter-error" role="alert">
+        <p>{{ filtersError }}</p>
+        <button type="button" (click)="retryFilters.emit()" i18n="@@retryAction">Retry</button>
+      </div>
+    }
+
+    <div class="catalogue-illustration-note">
+      <span i18n="@@catalogueIllustrationDisclosureLabel">About Catalogue illustrations</span>
+      <app-info-disclosure
+        label="About Catalogue illustrations"
+        i18n-label="@@catalogueIllustrationDisclosureLabel"
+      >
+        <p i18n="@@catalogueIllustrationDisclosure">
+          The Catalogue uses generated illustrations of vehicle prototypes. They may differ from a
+          specific scale model.
+        </p>
+      </app-info-disclosure>
+    </div>
+  </div>
+</details>

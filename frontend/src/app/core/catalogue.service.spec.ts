@@ -101,6 +101,20 @@ describe('CatalogueService', () => {
     expect(service.errorMessage(new Error('network'))).toContain('could not load');
   });
 
+  it('supports bounded brand pagination while retaining the default reference page size', () => {
+    service.listBrands(2, 20).subscribe();
+    const page = http.expectOne((request) => request.url === '/api/v1/catalogue/brands');
+    expect(page.request.params.get('page')).toBe('2');
+    expect(page.request.params.get('page_size')).toBe('20');
+    page.flush({ items: [], page: 2, page_size: 20, total: 0 });
+
+    service.listBrands(-1, 200).subscribe();
+    const bounded = http.expectOne((request) => request.url === '/api/v1/catalogue/brands');
+    expect(bounded.request.params.get('page')).toBe('1');
+    expect(bounded.request.params.get('page_size')).toBe('100');
+    bounded.flush({ items: [], page: 1, page_size: 100, total: 0 });
+  });
+
   it('loads one bounded page of real group manufacturers through the dedicated endpoint', () => {
     service.listGroupManufacturers('soviet-factory-models').subscribe();
     const first = http.expectOne(

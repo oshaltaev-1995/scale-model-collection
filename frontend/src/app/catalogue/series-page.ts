@@ -23,6 +23,9 @@ import {
   CatalogueService,
 } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
+import { CatalogueFilterOptionsService } from '../core/catalogue-filter-options.service';
+import { SearchablePickerOption } from '../ui/searchable-picker';
+import { CatalogueFilterToolbar } from './catalogue-filter-toolbar';
 import { catalogueModelCount, localizedCountNoun } from '../core/localized-count';
 import { CatalogueCard } from './catalogue-card';
 import { CataloguePagination } from './catalogue-pagination';
@@ -34,6 +37,7 @@ import { WorkspaceScope } from '../core/workspace-scope';
 @Component({
   imports: [
     CatalogueCard,
+    CatalogueFilterToolbar,
     CataloguePagination,
     CatalogueSectionActions,
     CatalogueSectionHeader,
@@ -47,11 +51,13 @@ import { WorkspaceScope } from '../core/workspace-scope';
 export class CatalogueSeriesPage implements OnInit, OnDestroy {
   protected readonly workspace = inject(WorkspaceScope);
   private readonly api = inject(CatalogueService);
+  private readonly filterOptions = inject(CatalogueFilterOptionsService);
   protected readonly auth = inject(AuthService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private request?: Subscription;
   private authRequest?: Subscription;
+  private filtersRequest?: Subscription;
   private progressRefresh?: Subscription;
   private readonly reload = new BehaviorSubject(0);
   protected readonly series = signal<CatalogueSeriesDetail | null>(null);
@@ -64,11 +70,17 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
   protected readonly total = signal(0);
   protected readonly pageSize = 12;
   protected readonly modelCount = catalogueModelCount;
+  protected readonly brandOptions = signal<SearchablePickerOption[]>([]);
+  protected readonly filtersLoading = signal(false);
+  protected readonly filtersError = signal('');
+  protected readonly filtersExpanded = signal(true);
+  protected brandId = '';
   protected search = '';
   protected sort: 'catalogue' | 'title' | 'article' = 'catalogue';
   protected ownership: 'all' | 'owned' | 'missing' = 'all';
 
   ngOnInit(): void {
+    this.retryFilters();
     if (this.workspace.demo) {
       this.initializePage();
       return;
@@ -87,6 +99,7 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
         switchMap(([params, query]) => {
           const requestedPage = this.validPage(query.get('page'));
           this.search = query.get('q') ?? '';
+          this.brandId = query.get('brand') ?? '';
           const requestedSort = query.get('sort');
           this.sort =
             requestedSort === 'title' || requestedSort === 'article' ? requestedSort : 'catalogue';
@@ -101,6 +114,7 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
               const query: CatalogueItemQuery = {
                 seriesId: series.series.id,
                 q: this.search,
+                ...(this.brandId ? { brandId: this.brandId } : {}),
                 sort: this.sort,
                 ownership: this.ownership,
                 page: requestedPage,
@@ -170,11 +184,54 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
     return Math.max(1, Math.ceil(this.total() / this.pageSize));
   }
 
+  protected retryFilters(): void {
+    this.filtersRequest?.unsubscribe();
+    this.filtersLoading.set(true);
+    this.filtersError.set('');
+    this.filtersRequest = this.filterOptions
+      .brands()
+      .pipe(finalize(() => this.filtersLoading.set(false)))
+      .subscribe({
+        next: (options) => this.brandOptions.set(options),
+        error: (error) => this.filtersError.set(this.api.errorMessage(error)),
+      });
+  }
+
+  protected activeFilters(): boolean {
+    return (
+      !!this.search.trim() ||
+      !!this.brandId ||
+      this.sort !== 'catalogue' ||
+      this.ownership !== 'all'
+    );
+  }
+
+  protected clearFilters(): void {
+    this.search = '';
+    this.brandId = '';
+    this.sort = 'catalogue';
+    this.ownership = 'all';
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: {
+        q: null,
+        brand: null,
+        sort: null,
+        page: null,
+        series: null,
+        scale: null,
+        ownership: null,
+      },
+      queryParamsHandling: 'merge',
+    });
+  }
+
   protected applyFilters(): void {
     void this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {
         q: this.search.trim() || null,
+        brand: this.brandId || null,
         sort: this.sort === 'catalogue' ? null : this.sort,
         ownership: this.ownership === 'all' ? null : this.ownership,
         page: null,
@@ -221,6 +278,7 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.progressRefresh?.unsubscribe();
+    this.filtersRequest?.unsubscribe();
     this.authRequest?.unsubscribe();
     this.request?.unsubscribe();
   }

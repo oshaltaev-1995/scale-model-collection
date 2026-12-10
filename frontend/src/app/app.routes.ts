@@ -62,6 +62,26 @@ const catalogueSectionRedirect: CanActivateFn = (route) => {
     (!maker && route.queryParamMap.get('group') === SARATOV_HISTORICAL_LINEAGE_GROUP);
   const section = catalogueSectionKey(isHistoricalGroup ? 'saratov-lineage' : maker);
   if (!section) return true;
+  if (
+    section === 'soviet-factory-models' &&
+    [
+      'q',
+      'brand',
+      'series',
+      'scale',
+      'sort',
+      'ownership',
+      'page',
+      'manufacturer',
+      'addToCollection',
+      'focusSearch',
+    ].some((key) => route.queryParamMap.has(key))
+  ) {
+    return inject(Router).createUrlTree(['/catalogue/search'], {
+      queryParams: { ...route.queryParams, maker: section },
+      fragment: route.fragment ?? undefined,
+    });
+  }
 
   const queryParams = { ...route.queryParams };
   delete queryParams['maker'];

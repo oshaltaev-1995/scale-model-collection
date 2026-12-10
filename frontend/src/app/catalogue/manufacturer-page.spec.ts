@@ -1,11 +1,14 @@
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
-import { BehaviorSubject, of, Subject } from 'rxjs';
+import { BehaviorSubject, of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { CatalogueService } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
+import { CatalogueFilterOptionsService } from '../core/catalogue-filter-options.service';
+import { CatalogueFilterToolbar } from './catalogue-filter-toolbar';
 import { CollectionService } from '../core/collection.service';
 import { CatalogueManufacturerPage } from './manufacturer-page';
 
@@ -43,16 +46,19 @@ const expandedSeries = [
 describe('CatalogueManufacturerPage', () => {
   let fixture: ComponentFixture<CatalogueManufacturerPage>;
   let listItems: ReturnType<typeof vi.fn>;
+  let brands: ReturnType<typeof vi.fn>;
 
   let query: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
 
   beforeEach(async () => {
+    brands = vi.fn(() => of([{ value: 'brand-gaz', label: 'GAZ' }]));
     query = new BehaviorSubject(convertToParamMap({ page: '4' }));
     listItems = vi.fn(() => of({ items: [], page: 4, page_size: 12, total: 310 }));
     await TestBed.configureTestingModule({
       imports: [CatalogueManufacturerPage],
       providers: [
         provideRouter([]),
+        { provide: CatalogueFilterOptionsService, useValue: { brands } },
         {
           provide: AuthService,
           useValue: {
@@ -172,7 +178,10 @@ describe('CatalogueManufacturerPage', () => {
       'Kyiv Toy Factory named after Vatutin',
     );
     expect(root.querySelector('.maker-series')).toBeNull();
-    expect(root.querySelector('details')?.open).toBe(true);
+    expect(root.querySelector('.model-browser')?.tagName).toBe('SECTION');
+    expect(
+      fixture.debugElement.query(By.directive(CatalogueFilterToolbar)).componentInstance.expanded,
+    ).toBe(true);
     expect(listItems).toHaveBeenLastCalledWith({
       manufacturerId: 'maker-a',
       q: '',
@@ -369,5 +378,92 @@ describe('CatalogueManufacturerPage', () => {
         Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', originalScroll);
       else Reflect.deleteProperty(HTMLElement.prototype, 'scrollIntoView');
     }
+  });
+
+  it('keeps models and pagination visible when filters are collapsed, including after paging', () => {
+    const record = { id: 'model-a', name: 'Visible model', manufacturer };
+    listItems.mockReturnValue(of({ items: [record], page: 4, page_size: 12, total: 310 }));
+    query.next(convertToParamMap({ page: '4' }));
+    fixture.detectChanges();
+    const toolbar = fixture.debugElement.query(By.directive(CatalogueFilterToolbar))
+      .componentInstance as CatalogueFilterToolbar;
+    toolbar.expandedChange.emit(false);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.model-browser')?.tagName).toBe('SECTION');
+    expect(root.querySelector('.item-grid app-catalogue-card')).not.toBeNull();
+    expect(root.querySelector('.model-browser app-catalogue-pagination')?.textContent).toContain(
+      'Page 4 of 26',
+    );
+    query.next(convertToParamMap({ page: '5' }));
+    fixture.detectChanges();
+    expect(
+      fixture.debugElement.query(By.directive(CatalogueFilterToolbar)).componentInstance.expanded,
+    ).toBe(false);
+    expect(root.querySelector('.item-grid app-catalogue-card')).not.toBeNull();
+  });
+
+  it('combines the global brand selection with manufacturer scope and resets only filter query state', () => {
+    query.next(
+      convertToParamMap({
+        brand: 'brand-gaz',
+        q: ' van ',
+        sort: 'title',
+        page: '3',
+        series: 'legacy-series',
+        scale: 'legacy-scale',
+        addToCollection: 'collection-a',
+      }),
+    );
+    fixture.detectChanges();
+    expect(listItems).toHaveBeenLastCalledWith({
+      manufacturerId: 'maker-a',
+      brandId: 'brand-gaz',
+      q: ' van ',
+      sort: 'title',
+      page: 3,
+      pageSize: 12,
+    });
+    const toolbar = fixture.debugElement.query(By.directive(CatalogueFilterToolbar))
+      .componentInstance as CatalogueFilterToolbar;
+    expect(toolbar.brandOptions).toEqual([{ value: 'brand-gaz', label: 'GAZ' }]);
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    toolbar.brandIdChange.emit('brand-vaz');
+    expect(navigate).toHaveBeenLastCalledWith([], {
+      relativeTo: TestBed.inject(ActivatedRoute),
+      queryParams: { q: 'van', brand: 'brand-vaz', sort: 'title', page: null },
+      queryParamsHandling: 'merge',
+    });
+    toolbar.cleared.emit();
+    expect(navigate).toHaveBeenLastCalledWith([], {
+      relativeTo: TestBed.inject(ActivatedRoute),
+      queryParams: { q: null, brand: null, sort: null, page: null, series: null, scale: null },
+      queryParamsHandling: 'merge',
+    });
+    fixture.detectChanges();
+    expect(toolbar.brandId).toBe('');
+    expect(toolbar.search).toBe('');
+    expect(toolbar.sort).toBe('catalogue');
+  });
+
+  it('keeps manufacturer models usable when brand options fail and retries the options independently', () => {
+    fixture.destroy();
+    brands.mockReturnValueOnce(throwError(() => new Error('brands unavailable')));
+    const record = { id: 'model-a', name: 'Visible model', manufacturer };
+    listItems.mockReturnValue(of({ items: [record], page: 4, page_size: 12, total: 310 }));
+    fixture = TestBed.createComponent(CatalogueManufacturerPage);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const toolbar = fixture.debugElement.query(By.directive(CatalogueFilterToolbar))
+      .componentInstance as CatalogueFilterToolbar;
+    expect(toolbar.filtersError).toBe('Unavailable');
+    expect(toolbar.filtersLoading).toBe(false);
+    expect(root.querySelector('.item-grid app-catalogue-card')).not.toBeNull();
+    const itemRequests = listItems.mock.calls.length;
+    toolbar.retryFilters.emit();
+    fixture.detectChanges();
+    expect(toolbar.filtersError).toBe('');
+    expect(toolbar.brandOptions).toEqual([{ value: 'brand-gaz', label: 'GAZ' }]);
+    expect(listItems).toHaveBeenCalledTimes(itemRequests);
   });
 });

@@ -105,42 +105,32 @@
   }
 
   @if (modelBrowserVisible()) {
-    <details
+    <section
       class="catalogue-model-browser"
       id="catalogue-model-browser"
-      #modelBrowser
-      [open]="searchOpen()"
-      (toggle)="searchOpen.set(modelBrowser.open)"
+      aria-labelledby="catalogue-records-title"
     >
-      <summary i18n="@@catalogueSearchAndFilters">Search and filters</summary>
-      <div class="catalogue-illustration-note">
-        <span i18n="@@catalogueIllustrationDisclosureLabel">About Catalogue illustrations</span>
-        <app-info-disclosure
-          label="About Catalogue illustrations"
-          i18n-label="@@catalogueIllustrationDisclosureLabel"
-        >
-          <p i18n="@@catalogueIllustrationDisclosure">
-            The Catalogue uses generated illustrations of vehicle prototypes. They may differ from a
-            specific scale model.
-          </p>
-        </app-info-disclosure>
-      </div>
-      <form class="catalogue-filters ui-surface" (ngSubmit)="applyFilters()">
-        <div class="search-field">
-          <label for="catalogue-query" i18n="@@catalogueSearchLabel">Search Catalogue</label>
-          <input
-            id="catalogue-query"
-            #catalogueSearch
-            name="catalogueQuery"
-            type="search"
-            [(ngModel)]="search"
-            autocomplete="off"
-            placeholder="Model or number"
-            i18n-placeholder="@@catalogueSearchPlaceholder"
-          />
-          <button class="primary" type="submit" i18n="@@searchAction">Search</button>
-        </div>
-        <div class="filter-grid" [class.with-maker]="!sectionKey">
+      <h2 id="catalogue-records-title" i18n="@@catalogueModelsTab">Models</h2>
+      <app-catalogue-filter-toolbar
+        idPrefix="catalogue"
+        [search]="search"
+        (searchChange)="search = $event"
+        [brandId]="brandId"
+        (brandIdChange)="brandId = $event; applyFilters()"
+        [sort]="sort"
+        (sortChange)="sort = $event; applyFilters()"
+        [brandOptions]="brandOptions()"
+        [filtersLoading]="filtersLoading()"
+        [filtersError]="filtersError()"
+        [activeFilters]="hasFilters()"
+        [expanded]="searchOpen()"
+        (expandedChange)="searchOpen.set($event)"
+        [hasContextFilters]="!sectionKey || workspace.demo || !!auth.user()"
+        (submitted)="applyFilters()"
+        (cleared)="clearFilters()"
+        (retryFilters)="loadReferenceData()"
+      >
+        <div catalogueContextFilters class="catalogue-context-filters">
           @if (!sectionKey) {
             <app-searchable-picker
               label="Scale-model maker / publisher"
@@ -153,54 +143,6 @@
               (valueChange)="manufacturerChanged($event)"
             />
           }
-          <app-searchable-picker
-            label="Prototype marque"
-            i18n-label="@@catalogueBrandFilter"
-            placeholder="All vehicle brands"
-            i18n-placeholder="@@catalogueAllBrands"
-            [options]="brandOptions()"
-            [value]="brandId"
-            [disabled]="filtersLoading()"
-            (valueChange)="brandId = $event; applyFilters()"
-          />
-          <app-searchable-picker
-            label="Series"
-            i18n-label="@@catalogueSeriesFilter"
-            placeholder="All series"
-            i18n-placeholder="@@catalogueAllSeries"
-            [options]="seriesOptions()"
-            [value]="seriesId"
-            [disabled]="filtersLoading()"
-            (valueChange)="seriesId = $event; applyFilters()"
-          />
-          <label for="catalogue-scale">
-            <span i18n="@@catalogueScaleFilter">Scale</span>
-            <select
-              id="catalogue-scale"
-              name="catalogueScale"
-              [ngModel]="scaleId"
-              (ngModelChange)="scaleId = $event; applyFilters()"
-              [disabled]="filtersLoading()"
-            >
-              <option value="" i18n="@@catalogueAllScales">All scales</option>
-              @for (scale of scales(); track scale.id) {
-                <option [value]="scale.id">{{ scale.display_name }}</option>
-              }
-            </select>
-          </label>
-          <label for="catalogue-sort">
-            <span i18n="@@catalogueSortLabel">Order</span>
-            <select
-              id="catalogue-sort"
-              name="catalogueSort"
-              [ngModel]="sort"
-              (ngModelChange)="sort = $event; applyFilters()"
-            >
-              <option value="catalogue" i18n="@@catalogueSortDefault">Catalogue order</option>
-              <option value="title" i18n="@@catalogueSortTitle">Title, A–Z</option>
-              <option value="article" i18n="@@catalogueSortArticle">Article / issue number</option>
-            </select>
-          </label>
           @if (workspace.demo || auth.user()) {
             <label for="catalogue-ownership">
               <span i18n="@@catalogueOwnershipFilter">Collection status</span>
@@ -217,17 +159,7 @@
             </label>
           }
         </div>
-        @if (hasFilters()) {
-          <div class="filter-actions">
-            <button type="button" (click)="clearFilters()" i18n="@@catalogueClearFilters">
-              Clear filters
-            </button>
-          </div>
-        }
-        @if (filtersError()) {
-          <p class="inline-error" role="alert">{{ filtersError() }}</p>
-        }
-      </form>
+      </app-catalogue-filter-toolbar>
 
       @if (!section() || hasFilters()) {
         <div class="catalogue-results-heading">
@@ -299,6 +231,6 @@
           (pageChange)="goToPage($event)"
         />
       }
-    </details>
+    </section>
   }
 </section>

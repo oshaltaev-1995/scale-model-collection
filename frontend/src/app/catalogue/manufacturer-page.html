@@ -76,60 +76,41 @@
       </section>
     }
     @if (!detail.manufacturer.is_catalogue_placeholder || detail.item_count) {
-      <details
-        class="model-browser"
-        [open]="!detail.series.length || !!search || sort !== 'catalogue' || page() > 1"
-      >
-        <summary i18n="@@catalogueAllModelsLink">All models and search</summary>
-        <section aria-labelledby="maker-records-title">
-          <h2
-            id="maker-records-title"
-            #makerModelsHeading
-            tabindex="-1"
-            i18n="@@catalogueRecordsTitle"
-          >
-            Catalogue records
-          </h2>
-          <form class="taxonomy-filters ui-surface" (ngSubmit)="applyFilters()">
-            <label for="manufacturer-search"
-              ><span i18n="@@catalogueSearchLabel">Search Catalogue</span
-              ><input
-                id="manufacturer-search"
-                name="manufacturerSearch"
-                type="search"
-                [(ngModel)]="search"
-                autocomplete="off"
-            /></label>
-            <label for="manufacturer-sort"
-              ><span i18n="@@catalogueSortLabel">Order</span
-              ><select
-                id="manufacturer-sort"
-                name="manufacturerSort"
-                [ngModel]="sort"
-                (ngModelChange)="sort = $event; applyFilters()"
-              >
-                <option value="catalogue" i18n="@@catalogueSortDefault">Catalogue order</option>
-                <option value="title" i18n="@@catalogueSortTitle">Title, A–Z</option>
-                <option value="article" i18n="@@catalogueSortArticle">
-                  Article / issue number
-                </option>
-              </select></label
-            ><button class="primary" type="submit" i18n="@@searchAction">Search</button>
-          </form>
-          <ul class="item-grid">
-            @for (item of items(); track item.id) {
-              <li><app-catalogue-card [item]="item" [query]="itemsQuery()" /></li>
-            } @empty {
-              <li class="empty" i18n="@@catalogueNoPublishedRecords">No published records yet.</li>
-            }
-          </ul>
-          <app-catalogue-pagination
-            [page]="page()"
-            [pageCount]="pageCount()"
-            (pageChange)="goToPage($event)"
-          />
-        </section>
-      </details>
+      <section class="model-browser" aria-labelledby="maker-records-title">
+        <h2 id="maker-records-title" #makerModelsHeading tabindex="-1" i18n="@@catalogueModelsTab">
+          Models
+        </h2>
+        <app-catalogue-filter-toolbar
+          idPrefix="manufacturer"
+          [search]="search"
+          [brandId]="brandId"
+          [sort]="sort"
+          [brandOptions]="brandOptions()"
+          [filtersLoading]="filtersLoading()"
+          [filtersError]="filtersError()"
+          [activeFilters]="activeFilters()"
+          [expanded]="filtersExpanded()"
+          (searchChange)="search = $event"
+          (brandIdChange)="brandId = $event; applyFilters()"
+          (sortChange)="sort = $event; applyFilters()"
+          (expandedChange)="filtersExpanded.set($event)"
+          (submitted)="applyFilters()"
+          (cleared)="clearFilters()"
+          (retryFilters)="retryFilters()"
+        />
+        <ul class="item-grid">
+          @for (item of items(); track item.id) {
+            <li><app-catalogue-card [item]="item" [query]="itemsQuery()" /></li>
+          } @empty {
+            <li class="empty" i18n="@@catalogueNoPublishedRecords">No published records yet.</li>
+          }
+        </ul>
+        <app-catalogue-pagination
+          [page]="page()"
+          [pageCount]="pageCount()"
+          (pageChange)="goToPage($event)"
+        />
+      </section>
     }
   }
 </section>

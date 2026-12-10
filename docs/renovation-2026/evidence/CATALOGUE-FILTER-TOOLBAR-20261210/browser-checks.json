@@ -1,0 +1,141 @@
+{
+  "schema": "OMA_CATALOGUE_FILTER_TOOLBAR_BROWSER_QA_V1",
+  "scope": "Anonymous local preview only; no sign-in or production mutations.",
+  "checks": [
+    {
+      "cards": 8,
+      "case": "nap-search-desktop",
+      "overflow": false,
+      "scaleControls": 0,
+      "seriesControls": 0,
+      "summary": "Результатов в каталоге: 8",
+      "viewport": [
+        1440,
+        1000
+      ]
+    },
+    {
+      "cardInsideDetails": false,
+      "cards": 8,
+      "case": "nap-collapsed",
+      "open": false
+    },
+    {
+      "case": "ru-disclosure",
+      "text": "В каталоге используются сгенерированные изображения прототипов автомобилей. Они могут отличаться от конкретной масштабной модели"
+    },
+    {
+      "cards": 12,
+      "case": "ssm-brand-desktop-normal-cache",
+      "firstTitles": [
+        "GAZ-66-12 flatbed truck, khaki",
+        "GAZ-3307 flatbed truck",
+        "GAZ-3307 flatbed truck",
+        "GAZ-33073 cargo taxi"
+      ],
+      "overflow": false,
+      "query": "?brand=4dd2dc51-0742-4d4f-894b-13595d469923",
+      "viewport": [
+        1440,
+        1000
+      ]
+    },
+    {
+      "cardInsideDetails": false,
+      "cards": 12,
+      "case": "ssm-collapsed",
+      "open": false
+    },
+    {
+      "case": "ssm-sort",
+      "url": "http://127.0.0.1:24300/en/catalogue/manufacturers/0268042b-96f1-4b37-9dae-681535d84003?brand=4dd2dc51-0742-4d4f-894b-13595d469923&sort=article"
+    },
+    {
+      "case": "ssm-reset",
+      "url": "http://127.0.0.1:24300/en/catalogue/manufacturers/0268042b-96f1-4b37-9dae-681535d84003"
+    },
+    {
+      "cards": 12,
+      "case": "series-en-tablet",
+      "filterRows": [
+        {
+          "label": "Prototype marque",
+          "width": 295,
+          "x": 81,
+          "y": 555
+        },
+        {
+          "label": "OrderCatalogue orderTitle, A–ZArticle / ",
+          "width": 295,
+          "x": 392,
+          "y": 556
+        },
+        {
+          "label": "Clear filters",
+          "width": 139,
+          "x": 81,
+          "y": 649
+        }
+      ],
+      "open": true,
+      "overflow": false,
+      "viewport": [
+        768,
+        1024
+      ]
+    },
+    {
+      "cardInsideDetails": false,
+      "cards": 12,
+      "case": "series-collapsed",
+      "open": false
+    },
+    {
+      "cards": 12,
+      "case": "saratov-ru-mobile",
+      "overflow": false,
+      "scaleControls": 0,
+      "toolbarWidth": 338,
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "cardInsideDetails": false,
+      "cards": 12,
+      "case": "saratov-collapsed-mobile",
+      "open": false,
+      "overflow": false
+    },
+    {
+      "cards": 11,
+      "case": "factory-group-global-search",
+      "overflow": false,
+      "query": "?q=%D0%93%D0%90%D0%97&maker=soviet-factory-models",
+      "route": "/en/catalogue/search",
+      "summary": "Catalogue results: 11",
+      "toolbarCount": 1,
+      "viewport": [
+        768,
+        1024
+      ]
+    },
+    {
+      "case": "normal-localhost-en-reload",
+      "toolbar": 1
+    },
+    {
+      "case": "normal-localhost-ru-reload",
+      "toolbar": 1
+    }
+  ],
+  "cacheNote": "Old local application assets were observed first. Current builds were loaded, the application Update now actions were used where offered, and a hard page reload refreshed the remaining English HTTP cache. Ordinary localhost RU/EN reloads then showed the new shared toolbar.",
+  "temporaryOverridesReset": true,
+  "screenshots": [
+    "ru-desktop.jpg",
+    "en-tablet.jpg",
+    "ru-mobile.jpg"
+  ],
+  "deliverable": "http://localhost:24300/ru/catalogue/sections/nash-avtoprom"
+}

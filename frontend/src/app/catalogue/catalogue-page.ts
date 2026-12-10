@@ -16,22 +16,20 @@ import { ActivatedRoute, NavigationStart, Router, RouterLink } from '@angular/ro
 import { catchError, finalize, forkJoin, of, Subscription } from 'rxjs';
 
 import {
-  CatalogueBrand,
   CatalogueItemQuery,
   CatalogueItemReference,
   CatalogueManufacturerGroup,
   CatalogueManufacturer,
-  CatalogueScale,
   catalogueSectionKey,
-  CatalogueSeries,
   CatalogueService,
   SARATOV_HISTORICAL_LINEAGE_GROUP,
 } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
 import { catalogueModelCount } from '../core/localized-count';
-import { InfoDisclosure } from '../ui/info-disclosure';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
 import { CatalogueCard } from './catalogue-card';
+import { CatalogueFilterToolbar } from './catalogue-filter-toolbar';
+import { CatalogueFilterOptionsService } from '../core/catalogue-filter-options.service';
 import { CataloguePagination } from './catalogue-pagination';
 import { CatalogueSectionActions } from './catalogue-section-actions';
 import { CatalogueSectionHeader } from './catalogue-section-header';
@@ -41,11 +39,11 @@ import { WorkspaceScope } from '../core/workspace-scope';
 @Component({
   imports: [
     CatalogueCard,
+    CatalogueFilterToolbar,
     CataloguePagination,
     CatalogueSectionActions,
     CatalogueSectionHeader,
     FormsModule,
-    InfoDisclosure,
     RouterLink,
     SearchablePicker,
   ],
@@ -61,7 +59,8 @@ export class CataloguePage implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly initialNavigationTrigger = this.router.currentNavigation()?.trigger;
   private readonly destroyRef = inject(DestroyRef);
-  private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('catalogueSearch');
+  private readonly filterToolbar = viewChild(CatalogueFilterToolbar);
+  private readonly filterOptions = inject(CatalogueFilterOptionsService);
   private readonly searchFocusRequested = signal(false);
   private readonly overviewLoading = signal(true);
   private readonly manufacturersHeading = viewChild<ElementRef<HTMLHeadingElement>>(
@@ -71,18 +70,14 @@ export class CataloguePage implements OnInit, OnDestroy {
   private routeSubscription?: Subscription;
   private authSubscription?: Subscription;
   private itemsRequest?: Subscription;
-  private seriesRequest?: Subscription;
-  private seriesScopeKey?: string;
   private requestGeneration = 0;
 
   protected readonly items = signal<CatalogueItemReference[]>([]);
   protected readonly itemsQuery = signal<CatalogueItemQuery>({});
-  protected readonly brands = signal<CatalogueBrand[]>([]);
+  protected readonly brands = signal<SearchablePickerOption[]>([]);
   protected readonly manufacturerGroups = signal<CatalogueManufacturerGroup[]>([]);
   protected readonly navigationManufacturers = signal<CatalogueManufacturer[]>([]);
   protected readonly overviewGroups = signal<CatalogueManufacturerGroup[]>([]);
-  protected readonly series = signal<CatalogueSeries[]>([]);
-  protected readonly scales = signal<CatalogueScale[]>([]);
   protected readonly loading = signal(true);
   protected readonly filtersLoading = signal(true);
   protected readonly error = signal('');
@@ -91,7 +86,7 @@ export class CataloguePage implements OnInit, OnDestroy {
   protected readonly total = signal(0);
   protected readonly page = signal(1);
   protected readonly pageSize = 12;
-  protected readonly searchOpen = signal(false);
+  protected readonly searchOpen = signal(true);
   protected readonly modelBrowserVisible = signal(false);
   protected readonly searchPage = this.route.snapshot.data?.['catalogueSearch'] === true;
   protected readonly cataloguePage = signal(1);
@@ -144,11 +139,10 @@ export class CataloguePage implements OnInit, OnDestroy {
         !this.searchOpen()
       )
         return;
-      const input = this.searchInput()?.nativeElement;
-      if (!input) return;
+      const toolbar = this.filterToolbar();
+      if (!toolbar) return;
       this.searchFocusRequested.set(false);
-      input.focus({ preventScroll: true });
-      input.scrollIntoView?.({ block: 'center', behavior: 'auto' });
+      toolbar.focusSearch();
     });
     afterRenderEffect(() => {
       const request = this.paginationFocus();
@@ -224,12 +218,11 @@ export class CataloguePage implements OnInit, OnDestroy {
           params.get('focusSearch') === 'true',
         ),
       );
-      this.searchOpen.set(this.modelBrowserVisible());
+      if (params.get('focusSearch') === 'true') this.searchOpen.set(true);
       const trigger = this.router.currentNavigation()?.trigger ?? this.initialNavigationTrigger;
       this.searchFocusRequested.set(
         params.get('focusSearch') === 'true' && trigger !== 'popstate' && trigger !== 'hashchange',
       );
-      this.loadSeries(this.manufacturerId || undefined, this.manufacturerGroup || undefined);
       this.loadItems();
     });
   }
@@ -239,17 +232,20 @@ export class CataloguePage implements OnInit, OnDestroy {
     this.routeSubscription?.unsubscribe();
     this.authSubscription?.unsubscribe();
     this.itemsRequest?.unsubscribe();
-    this.seriesRequest?.unsubscribe();
   }
 
   protected applyFilters(): void {
-    const section = this.workspace.demo
-      ? null
-      : (this.sectionKey ?? catalogueSectionKey(this.manufacturerGroup));
+    const requestedSection = this.sectionKey ?? catalogueSectionKey(this.manufacturerGroup);
+    const section =
+      this.workspace.demo || requestedSection === 'soviet-factory-models' ? null : requestedSection;
     void this.router.navigate(
       section
         ? ['/catalogue/sections', section]
-        : this.workspace.link(this.searchPage ? '/catalogue/search' : '/catalogue'),
+        : this.workspace.link(
+            this.searchPage || this.manufacturerGroup === 'soviet-factory-models'
+              ? '/catalogue/search'
+              : '/catalogue',
+          ),
       {
         queryParams: {
           q: this.search.trim() || null,
@@ -372,12 +368,8 @@ export class CataloguePage implements OnInit, OnDestroy {
     return '';
   }
 
-  protected seriesOptions(): SearchablePickerOption[] {
-    return this.series().map((row) => ({ value: row.id, label: row.display_name || row.name }));
-  }
-
   protected brandOptions(): SearchablePickerOption[] {
-    return this.brands().map((row) => ({ value: row.id, label: row.name }));
+    return this.brands();
   }
 
   protected groupLabel(group: CatalogueManufacturerGroup): string {
@@ -448,23 +440,26 @@ export class CataloguePage implements OnInit, OnDestroy {
     );
   }
 
-  private loadReferenceData(): void {
+  protected loadReferenceData(): void {
     this.filtersLoading.set(true);
     this.filtersError.set('');
     forkJoin({
-      brands: this.api.listBrands(),
+      brands: this.filterOptions.brands().pipe(
+        catchError((error: unknown) => {
+          this.filtersError.set(this.api.errorMessage(error));
+          return of([]);
+        }),
+      ),
       manufacturerGroups: this.api.listManufacturerGroups(),
-      scales: this.api.listScales(),
     })
       .pipe(
         takeUntilDestroyed(this.destroyRef),
         finalize(() => this.filtersLoading.set(false)),
       )
       .subscribe({
-        next: ({ brands, manufacturerGroups, scales }) => {
-          this.brands.set(brands.items);
+        next: ({ brands, manufacturerGroups }) => {
+          this.brands.set(brands);
           this.manufacturerGroups.set(manufacturerGroups.items);
-          this.scales.set(scales.items);
         },
         error: (error) => this.filtersError.set(this.api.errorMessage(error)),
       });
@@ -478,20 +473,6 @@ export class CataloguePage implements OnInit, OnDestroy {
       display_name: presentation?.display_name ?? group.display_name,
       description: group.description ?? presentation?.description,
     };
-  }
-
-  private loadSeries(manufacturerId?: string, manufacturerGroup?: string): void {
-    const scopeKey = JSON.stringify([manufacturerId, manufacturerGroup]);
-    if (scopeKey === this.seriesScopeKey) return;
-    this.seriesScopeKey = scopeKey;
-    this.seriesRequest?.unsubscribe();
-    this.seriesRequest = this.api.listSeries(manufacturerId, manufacturerGroup).subscribe({
-      next: (page) => this.series.set(page.items),
-      error: () => {
-        this.seriesScopeKey = undefined;
-        this.series.set([]);
-      },
-    });
   }
 
   private loadItems(): void {

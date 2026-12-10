@@ -1,0 +1,37 @@
+{
+  "schema": "OMA_CATALOGUE_FILTER_TOOLBAR_EVIDENCE_MANIFEST_V1",
+  "created_at_utc": "2026-12-10T10:46:24.594945+00:00",
+  "scope": "Anonymous local UI checks, screenshots and frontend-only export receipt.",
+  "files": [
+    {
+      "path": "browser-checks.json",
+      "bytes": 3726,
+      "sha256": "953f3bb62a4dcdef82e134c6c3394694365efaab07c3c6c9b85ce9d836acfb34"
+    },
+    {
+      "path": "en-tablet.jpg",
+      "bytes": 60708,
+      "sha256": "09a488946490d86894f6d0da736a2ffeb780ebf9908849b1cffd478e675b3530"
+    },
+    {
+      "path": "public-ui-snapshot.json",
+      "bytes": 891,
+      "sha256": "2d7fbfcb36b6efbb6bf9b19211a18a694aaf936aae1ec6eb1de4be9ff1644e09"
+    },
+    {
+      "path": "ru-desktop.jpg",
+      "bytes": 98537,
+      "sha256": "4c02d31cd714b835e2f57cd0f674204cf8725b9c23978aed8dba5799ff924208"
+    },
+    {
+      "path": "ru-mobile.jpg",
+      "bytes": 36619,
+      "sha256": "09786322cee3f823a02462b442543a3db7ab0dded20795e81916d80e087e75ee"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 814,
+      "sha256": "973ce9f3f84c6017909fa64885d631ffc676b8e13762dab21b4cc18d18408289"
+    }
+  ]
+}

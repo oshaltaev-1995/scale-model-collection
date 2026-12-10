@@ -9,7 +9,6 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import {
   BehaviorSubject,
@@ -30,6 +29,9 @@ import {
   CatalogueService,
 } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
+import { CatalogueFilterOptionsService } from '../core/catalogue-filter-options.service';
+import { SearchablePickerOption } from '../ui/searchable-picker';
+import { CatalogueFilterToolbar } from './catalogue-filter-toolbar';
 import { catalogueModelCount } from '../core/localized-count';
 import { CatalogueCard } from './catalogue-card';
 import { CataloguePagination } from './catalogue-pagination';
@@ -41,10 +43,10 @@ import { WorkspaceScope } from '../core/workspace-scope';
 @Component({
   imports: [
     CatalogueCard,
+    CatalogueFilterToolbar,
     CataloguePagination,
     CatalogueSectionActions,
     CatalogueSectionHeader,
-    FormsModule,
     RouterLink,
   ],
   selector: 'app-catalogue-manufacturer-page',
@@ -54,11 +56,13 @@ import { WorkspaceScope } from '../core/workspace-scope';
 export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   protected readonly workspace = inject(WorkspaceScope);
   private readonly api = inject(CatalogueService);
+  private readonly filterOptions = inject(CatalogueFilterOptionsService);
   protected readonly auth = inject(AuthService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private request?: Subscription;
   private authRequest?: Subscription;
+  private filtersRequest?: Subscription;
   private readonly reload = new BehaviorSubject(0);
   private readonly seriesHeading = viewChild<ElementRef<HTMLHeadingElement>>('makerSeriesHeading');
   private readonly modelsHeading = viewChild<ElementRef<HTMLHeadingElement>>('makerModelsHeading');
@@ -84,6 +88,11 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
     return this.manufacturer()?.series.slice((page - 1) * 12, page * 12) ?? [];
   });
   protected readonly modelCount = catalogueModelCount;
+  protected readonly brandOptions = signal<SearchablePickerOption[]>([]);
+  protected readonly filtersLoading = signal(false);
+  protected readonly filtersError = signal('');
+  protected readonly filtersExpanded = signal(true);
+  protected brandId = '';
   protected search = '';
   protected sort: 'catalogue' | 'title' | 'article' = 'catalogue';
 
@@ -110,6 +119,7 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.retryFilters();
     if (this.workspace.demo) {
       this.initializePage();
       return;
@@ -131,6 +141,7 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
           if (focus?.page !== (focus?.target === 'models' ? requestedPage : this.seriesPage()))
             this.paginationFocus.set(null);
           this.search = query.get('q') ?? '';
+          this.brandId = query.get('brand') ?? '';
           const requestedSort = query.get('sort');
           this.sort =
             requestedSort === 'title' || requestedSort === 'article' ? requestedSort : 'catalogue';
@@ -139,6 +150,7 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
               const query: CatalogueItemQuery = {
                 manufacturerId: manufacturer.manufacturer.id,
                 q: this.search,
+                ...(this.brandId ? { brandId: this.brandId } : {}),
                 sort: this.sort,
                 page: requestedPage,
                 pageSize: this.pageSize,
@@ -184,11 +196,47 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
     return this.route.snapshot?.queryParamMap.get('addToCollection') ?? null;
   }
 
+  protected retryFilters(): void {
+    this.filtersRequest?.unsubscribe();
+    this.filtersLoading.set(true);
+    this.filtersError.set('');
+    this.filtersRequest = this.filterOptions
+      .brands()
+      .pipe(finalize(() => this.filtersLoading.set(false)))
+      .subscribe({
+        next: (options) => this.brandOptions.set(options),
+        error: (error) => this.filtersError.set(this.api.errorMessage(error)),
+      });
+  }
+
+  protected activeFilters(): boolean {
+    return !!this.search.trim() || !!this.brandId || this.sort !== 'catalogue';
+  }
+
+  protected clearFilters(): void {
+    this.search = '';
+    this.brandId = '';
+    this.sort = 'catalogue';
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: {
+        q: null,
+        brand: null,
+        sort: null,
+        page: null,
+        series: null,
+        scale: null,
+      },
+      queryParamsHandling: 'merge',
+    });
+  }
+
   protected applyFilters(): void {
     void this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {
         q: this.search.trim() || null,
+        brand: this.brandId || null,
         sort: this.sort === 'catalogue' ? null : this.sort,
         page: null,
       },
@@ -250,6 +298,7 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.filtersRequest?.unsubscribe();
     this.authRequest?.unsubscribe();
     this.request?.unsubscribe();
   }

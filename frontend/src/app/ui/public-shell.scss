@@ -37,6 +37,7 @@ button:focus-visible {
   gap: 30px;
 }
 .main-navigation {
+  font-family: 'Russo One', sans-serif;
   font-size: 24px;
 }
 .main-navigation .active {
@@ -160,6 +161,7 @@ svg {
   gap: 28px;
   background: #192431;
   color: #f5efe8;
+  font-family: 'Russo One', sans-serif;
   font-size: 24px;
 }
 .close-menu {
@@ -340,6 +342,18 @@ svg {
 .mobile-catalogue-trigger:hover,
 .mobile-catalogue-back:hover {
   color: #f17b7f;
+}
+@media (width <= 720px) {
+  .main-navigation {
+    gap: 12px;
+    font-size: 16px;
+  }
+  .catalogue-navigation {
+    gap: 0;
+  }
+  .catalogue-disclosure {
+    width: 28px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .catalogue-disclosure svg {

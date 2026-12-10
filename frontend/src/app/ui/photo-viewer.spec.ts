@@ -75,6 +75,36 @@ describe('PhotoViewer', () => {
     expect(fixture.nativeElement.querySelector('img')?.getAttribute('src')).toBe('/b-renewed.jpg');
   });
 
+  it('cancels delayed focus after immediate destruction and restores the prior scroll state', () => {
+    fixture.destroy();
+    vi.useFakeTimers();
+    const trigger = document.createElement('button');
+    document.body.append(trigger);
+    trigger.focus();
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'clip';
+    try {
+      fixture = TestBed.createComponent(PhotoViewer);
+      fixture.componentRef.setInput('images', [
+        { id: 'photo-a', src: '/a.jpg', alt: 'Front view' },
+      ]);
+      fixture.detectChanges();
+      const focus = vi.spyOn(
+        fixture.nativeElement.querySelector('.viewer-close') as HTMLButtonElement,
+        'focus',
+      );
+      fixture.destroy();
+      expect(document.body.style.overflow).toBe('clip');
+      expect(document.activeElement).toBe(trigger);
+      vi.runAllTimers();
+      expect(focus).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+      trigger.remove();
+      document.body.style.overflow = overflow;
+    }
+  });
+
   it('supports touch swiping and omits redundant controls for one photo', () => {
     const dialog = fixture.nativeElement.querySelector('[role="dialog"]') as HTMLElement;
     const start = new Event('touchstart', { bubbles: true });

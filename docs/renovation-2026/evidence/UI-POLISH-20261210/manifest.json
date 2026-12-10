@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-10",
+  "timezone": "Europe/Helsinki",
+  "private_base_sha": "8e0b3b4f6708b81567d7a48c80cd1d34e8178dfb",
+  "preview_url": "http://localhost:24300/ru/",
+  "files": [
+    {
+      "path": "browser-checks.json",
+      "bytes": 4649,
+      "sha256": "83f641a5c184f404e7880359ad784a5935920a088b5c30ddbab1ca5008b32150"
+    },
+    {
+      "path": "en-home-mobile.jpg",
+      "bytes": 23220,
+      "sha256": "aa2ffad01513c15d71147836d11dce6e93df11ff676d69af483bae2a58eed6ba",
+      "dimensions": {
+        "width": 320,
+        "height": 844
+      }
+    },
+    {
+      "path": "en-series-tablet.jpg",
+      "bytes": 60281,
+      "sha256": "ae5ad63dde3f9d1efb500ce59ebd61ab9c6a336484bcf5fc0fb14f267033aeb0",
+      "dimensions": {
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "path": "public-ui-snapshot.json",
+      "bytes": 1142,
+      "sha256": "bea1453ef553e552486397db2f8d469b9b68476fe72b3085d747459db9d8bc89"
+    },
+    {
+      "path": "ru-fullscreen-mobile.jpg",
+      "bytes": 19310,
+      "sha256": "109ed09e135e998d71ed78595d3c2f609ca19344164b88abd54ae97caaac882b",
+      "dimensions": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "path": "ru-fullscreen.jpg",
+      "bytes": 66241,
+      "sha256": "706673d93f2b9152d099f04e3b92592a9bc45ed0be94dbf7fc40095117b0f050",
+      "dimensions": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "path": "ru-home-last-models.jpg",
+      "bytes": 79574,
+      "sha256": "e657753e9bc15dd73a3330c7c3beda1a33b01990697685637d486eab5fc3b31d",
+      "dimensions": {
+        "width": 1440,
+        "height": 812
+      }
+    },
+    {
+      "path": "ru-manufacturer-mobile.jpg",
+      "bytes": 36993,
+      "sha256": "e9238dc927576e98ec6c988a4127fc418724111024fe2546bf4269860b9f8470",
+      "dimensions": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "path": "ru-nap-desktop.jpg",
+      "bytes": 55456,
+      "sha256": "c940a60064aaae9743863dc014902288fbcaf766ae431c39741e2b37ef10dc79",
+      "dimensions": {
+        "width": 1440,
+        "height": 812
+      }
+    },
+    {
+      "path": "validation.json",
+      "bytes": 1440,
+      "sha256": "c12ef9b39f04d57919b7caf32df51e13c3d711449c0cde4462f2928c0dfbc7df"
+    }
+  ]
+}

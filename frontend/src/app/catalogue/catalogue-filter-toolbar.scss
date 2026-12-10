@@ -24,11 +24,37 @@
 }
 
 summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+  list-style: none;
   padding: 20px 24px;
   color: #243447;
   cursor: pointer;
   font-weight: 600;
   font-size: 18px;
+}
+
+summary::marker,
+summary::-webkit-details-marker {
+  display: none;
+  content: '';
+}
+
+.filter-chevron {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.catalogue-filter-toolbar[open] .filter-chevron {
+  transform: rotate(90deg);
 }
 
 .toolbar-content {

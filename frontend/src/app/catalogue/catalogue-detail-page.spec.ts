@@ -51,42 +51,17 @@ const detailImage: CataloguePrimaryImage = {
   public_attribution: null,
 };
 
-const provenance = {
-  requested_catalogue_item_id: 'catalogue-a',
-  catalogue_item_id: 'catalogue-a',
-  summary: {
-    fact_count: 1,
-    supported_fact_count: 1,
-    unsupported_fact_count: 0,
-    conflicting_fact_count: 0,
-    multiple_source_fact_count: 0,
-    assertion_count: 1,
-    truncated: false,
-  },
-  facts: [
-    {
-      fact_key: 'name',
-      current_value: 'Москвич-426',
-      status: 'supported' as const,
-      supporting_source_count: 1,
-      evidence: [],
-    },
-  ],
-  specialized_evidence: {
-    variants: 0,
-    article_assignments: 0,
-    price_evidence: 0,
-    production_assignments: 0,
-  },
-  media_provenance_separate: true,
-};
-
 describe('CatalogueDetailPage', () => {
   let fixture: ComponentFixture<CatalogueDetailPage>;
   let params: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
   let getItem: ReturnType<typeof vi.fn>;
   let isNotFound: ReturnType<typeof vi.fn>;
   let listCatalogueOffers: ReturnType<typeof vi.fn>;
+  let originalOverflow: string;
+
+  beforeEach(() => {
+    originalOverflow = document.body.style.overflow;
+  });
 
   async function configure(
     item: CatalogueItemReference = record,
@@ -121,7 +96,7 @@ describe('CatalogueDetailPage', () => {
           provide: CatalogueService,
           useValue: {
             getItem,
-            getProvenance: () => of(provenance),
+            getProvenance: vi.fn(),
             isNotFound,
             errorMessage: () => 'Catalogue unavailable',
           },
@@ -158,24 +133,28 @@ describe('CatalogueDetailPage', () => {
     fixture = TestBed.createComponent(CatalogueDetailPage);
   }
 
-  afterEach(() => TestBed.resetTestingModule());
+  afterEach(() => {
+    TestBed.resetTestingModule();
+    document.body.style.overflow = originalOverflow;
+  });
 
-  it('renders public facts and provenance without a contribution entry point', async () => {
+  it('renders public model facts without technical provenance or a contribution entry point', async () => {
     await configure({ ...record, brand: { id: 'brand-a', name: 'Москвич' } });
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('h1')?.textContent).toContain('Москвич-426');
-    expect(root.textContent).toContain('not a sale listing');
     expect(root.textContent).toContain('1:43');
     expect(root.textContent).toContain('Scale-model maker / publisher');
     expect(root.textContent).toContain('Prototype marque');
     expect(root.textContent).toContain('No Catalogue image yet');
     expect(root.querySelector('app-catalogue-media-placeholder')).not.toBeNull();
-    expect(root.textContent).toContain('Supported');
-    expect(root.textContent).toContain('Original name');
-    expect(root.querySelector('details:not([open])')).not.toBeNull();
+    expect(root.querySelector('.provenance')).toBeNull();
+    expect(root.textContent).not.toContain('Sources and provenance');
+    expect(root.textContent).not.toContain('Original name');
+    expect(TestBed.inject(CatalogueService).getProvenance).not.toHaveBeenCalled();
+    expect(root.querySelector('.detail-image-zoom')).toBeNull();
     expect(root.querySelector('a[href*="catalogue/contributions"]')).toBeNull();
     expect(root.textContent).not.toContain('Suggest a correction');
     expect(root.textContent).toContain('No collectors have marked this model for exchange yet.');
@@ -246,21 +225,6 @@ describe('CatalogueDetailPage', () => {
     ).toEqual(['/catalogue', '/catalogue/manufacturers/maker-a']);
   });
 
-  it('retains the original source assertion when the public display title differs', async () => {
-    await configure({ ...record, name: 'Moskvich-426 station wagon' });
-    fixture.detectChanges();
-    await fixture.whenStable();
-    fixture.detectChanges();
-    const root = fixture.nativeElement as HTMLElement;
-    expect(root.querySelector('h1')?.textContent).toContain('Moskvich-426 station wagon');
-    const nameFact = Array.from(root.querySelectorAll('details.fact-row')).find((fact) =>
-      fact.textContent?.includes('Original name'),
-    );
-    expect(nameFact?.textContent).toContain('Москвич-426');
-    expect(nameFact?.textContent).toContain('Supported');
-    expect(nameFact?.textContent).not.toContain('Moskvich-426 station wagon');
-  });
-
   it('renders the detail derivative at its intrinsic dimensions without eager fallback requests', async () => {
     await configure({ ...record, primary_image: detailImage });
     fixture.detectChanges();
@@ -285,6 +249,97 @@ describe('CatalogueDetailPage', () => {
     expect(
       (fixture.nativeElement as HTMLElement).querySelector('app-info-disclosure'),
     ).not.toBeNull();
+  });
+
+  it.each(['Escape', 'close', 'backdrop'] as const)(
+    'opens the existing detail image for guests and closes via %s with focus and scroll restored',
+    async (method) => {
+      await configure({ ...record, primary_image: detailImage });
+      TestBed.inject(AuthService).user.set(null);
+      document.body.style.overflow = 'clip';
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      const root = fixture.nativeElement as HTMLElement;
+      const trigger = root.querySelector<HTMLButtonElement>('.detail-image-zoom')!;
+      expect(trigger.getAttribute('aria-label')).toBe('Enlarge image');
+      expect(trigger.getAttribute('aria-haspopup')).toBe('dialog');
+      expect(trigger.querySelector('.wishlist-action')).toBeNull();
+      expect(root.querySelector('.detail-image-favourite')).not.toBeNull();
+      trigger.click();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      const dialog = root.querySelector<HTMLElement>('.photo-viewer[role="dialog"]')!;
+      const close = dialog.querySelector<HTMLButtonElement>('.viewer-close')!;
+      expect(dialog.getAttribute('aria-modal')).toBe('true');
+      expect(dialog.querySelector('img')?.getAttribute('src')).toBe(detailImage.url);
+      expect(dialog.querySelector('img')?.getAttribute('alt')).toBe(detailImage.alt_text);
+      expect(getItem).toHaveBeenCalledTimes(1);
+      expect(TestBed.inject(CatalogueService).getProvenance).not.toHaveBeenCalled();
+      expect(document.body.style.overflow).toBe('hidden');
+      expect(document.activeElement).toBe(close);
+      for (const shiftKey of [false, true]) {
+        const tab = new KeyboardEvent('keydown', {
+          key: 'Tab',
+          shiftKey,
+          bubbles: true,
+          cancelable: true,
+        });
+        close.dispatchEvent(tab);
+        expect(tab.defaultPrevented).toBe(true);
+        expect(document.activeElement).toBe(close);
+      }
+      dialog.querySelector('img')!.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+      fixture.detectChanges();
+      expect(root.querySelector('.photo-viewer')).not.toBeNull();
+      if (method === 'Escape')
+        document.dispatchEvent(
+          new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
+        );
+      else if (method === 'close') close.click();
+      else
+        root
+          .querySelector('.photo-viewer-backdrop')!
+          .dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(root.querySelector('.photo-viewer')).toBeNull();
+      expect(document.body.style.overflow).toBe('clip');
+      expect(document.activeElement).toBe(trigger);
+    },
+  );
+
+  it('keeps required image credit in the enlarged view and closes it on catalogue navigation', async () => {
+    await configure({
+      ...record,
+      primary_image: {
+        ...detailImage,
+        attribution_required: true,
+        public_attribution: 'Permitted archive credit',
+      },
+    });
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    root.querySelector<HTMLButtonElement>('.detail-image-zoom')!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(root.querySelector('.photo-viewer figcaption')?.textContent).toContain(record.name);
+    expect(root.querySelector('.photo-viewer figcaption')?.textContent).toContain(
+      'Permitted archive credit',
+    );
+    getItem.mockReturnValueOnce(
+      of({ ...record, id: 'catalogue-b', name: 'Another model', primary_image: detailImage }),
+    );
+    params.next(convertToParamMap({ catalogueItemId: 'catalogue-b' }));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(root.querySelector('.photo-viewer')).toBeNull();
+    expect(document.body.style.overflow).toBe(originalOverflow);
+    expect(root.querySelector('h1')?.textContent).toBe('Another model');
+    expect(getItem).toHaveBeenCalledTimes(2);
+    expect(TestBed.inject(CatalogueService).getProvenance).not.toHaveBeenCalled();
   });
 
   it.each([
@@ -412,6 +467,7 @@ describe('CatalogueDetailPage', () => {
     fixture.detectChanges();
 
     expect(getOwn).not.toHaveBeenCalled();
+    expect(TestBed.inject(CatalogueService).getProvenance).not.toHaveBeenCalled();
     expect(listCatalogueOffers).not.toHaveBeenCalled();
     const root = fixture.nativeElement as HTMLElement;
     expect(

@@ -6,7 +6,7 @@
 
 .photo-viewer-backdrop {
   align-items: center;
-  background: rgb(3 13 11 / 94%);
+  background: var(--photo-viewer-backdrop, rgb(3 13 11 / 94%));
   display: flex;
   inset: 0;
   justify-content: center;
@@ -40,9 +40,9 @@ header {
 .photo-position,
 .viewer-close,
 .viewer-arrow {
-  background: rgb(7 30 25 / 78%);
-  border: 1px solid rgb(255 255 255 / 32%);
-  color: white;
+  background: var(--photo-viewer-controls-background, rgb(7 30 25 / 78%));
+  border: 1px solid var(--photo-viewer-controls-border, rgb(255 255 255 / 32%));
+  color: var(--photo-viewer-controls-color, white);
 }
 
 .photo-position {
@@ -89,14 +89,14 @@ figure img.loading {
 }
 
 .viewer-loading {
-  color: rgb(255 255 255 / 82%);
+  color: var(--photo-viewer-muted-color, rgb(255 255 255 / 82%));
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
 }
 
 figcaption {
-  color: rgb(255 255 255 / 82%);
+  color: var(--photo-viewer-muted-color, rgb(255 255 255 / 82%));
   font-size: 0.9rem;
   max-width: 50rem;
   overflow-wrap: anywhere;
@@ -120,7 +120,7 @@ figcaption {
 }
 
 .viewer-error {
-  color: white;
+  color: var(--photo-viewer-error-color, white);
   text-align: center;
 }
 

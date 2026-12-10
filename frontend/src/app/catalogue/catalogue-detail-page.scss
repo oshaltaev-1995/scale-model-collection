@@ -130,6 +130,64 @@
   object-fit: contain;
 }
 
+.detail-image-zoom,
+.detail-image-zoom:hover {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: inherit;
+  padding: 0;
+  background: transparent;
+  color: #192431;
+  cursor: zoom-in;
+}
+
+.detail-image-zoom:focus-visible {
+  outline-offset: -4px;
+}
+
+.zoom-affordance {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 24px);
+  border: 1px solid #d3d6da;
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: #f5efe8;
+  font-size: 14px;
+}
+
+.zoom-affordance svg {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.detail-image-zoom:hover .zoom-affordance {
+  border-color: #a8393c;
+  color: #a8393c;
+}
+
+.catalogue-image-viewer {
+  --photo-viewer-backdrop: rgb(25 36 49 / 96%);
+  --photo-viewer-controls-background: #f5efe8;
+  --photo-viewer-controls-border: #d3d6da;
+  --photo-viewer-controls-color: #192431;
+  --photo-viewer-muted-color: #f5efe8;
+  --photo-viewer-error-color: #f5efe8;
+}
+
 .detail-image-favourite {
   position: absolute;
   right: 12px;
@@ -303,14 +361,12 @@ button:hover {
 }
 
 a:focus-visible,
-button:focus-visible,
-summary:focus-visible {
+button:focus-visible {
   outline: 3px solid #a8393c;
   outline-offset: 4px;
 }
 
-.exchange-section,
-.provenance {
+.exchange-section {
   width: min(calc(100% - 180px), 1260px);
   min-width: 0;
   margin: 24px auto 0;
@@ -321,31 +377,11 @@ summary:focus-visible {
   color: #192431;
 }
 
-.exchange-section h2,
-.provenance h2 {
+.exchange-section h2 {
   margin: 0;
   font:
     400 24px/1.3 'Russo One',
     sans-serif;
-}
-
-.provenance > summary {
-  cursor: pointer;
-}
-
-.provenance > summary h2 {
-  display: inline;
-}
-
-.provenance[open] > summary {
-  margin-bottom: 24px;
-}
-
-.reference-note {
-  margin: 0 0 20px;
-  color: #526170;
-  font-size: 16px;
-  line-height: 1.5;
 }
 
 .section-heading {
@@ -462,8 +498,7 @@ summary:focus-visible {
 }
 
 .exchange-error,
-.exchange-page-error,
-.provenance-error {
+.exchange-page-error {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -473,62 +508,6 @@ summary:focus-visible {
 .load-more {
   display: flex;
   margin: 16px auto 0;
-}
-
-.source-count,
-.fact-status {
-  display: inline-block;
-  border-radius: 999px;
-  padding: 6px 10px;
-  background: #d3d6da;
-  color: #243447;
-  font:
-    600 13px/1.4 'IBM Plex Sans Variable',
-    'IBM Plex Sans',
-    sans-serif;
-}
-
-.source-count {
-  margin-inline-start: 12px;
-}
-
-.fact-status.warning {
-  background: #f6dfc5;
-}
-
-.fact-row {
-  border-top: 1px solid #d3d6da;
-  padding-block: 4px;
-}
-
-.fact-row summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-block: 12px;
-  cursor: pointer;
-}
-
-.fact-row summary > span:first-child {
-  display: grid;
-  min-width: 0;
-  gap: 4px;
-}
-
-.fact-row summary small,
-.fact-row p,
-.evidence-note {
-  color: #526170;
-  overflow-wrap: anywhere;
-}
-
-.fact-row li + li {
-  margin-top: 10px;
-}
-
-.fact-row a {
-  color: #a8393c;
 }
 
 .detail-state {
@@ -585,8 +564,7 @@ summary:focus-visible {
     padding: 32px;
   }
 
-  .exchange-section,
-  .provenance {
+  .exchange-section {
     width: calc(100% - 64px);
   }
 }
@@ -662,20 +640,17 @@ summary:focus-visible {
     font-weight: 700;
   }
 
-  .exchange-section,
-  .provenance {
+  .exchange-section {
     width: calc(100% - 40px);
     padding: 20px;
   }
 
-  .exchange-section h2,
-  .provenance h2 {
+  .exchange-section h2 {
     font-size: 20px;
   }
 
   .section-heading,
-  .exchange-list li,
-  .fact-row summary {
+  .exchange-list li {
     align-items: flex-start;
     flex-direction: column;
   }

@@ -3667,6 +3667,10 @@
         <source>Model information</source>
         <target state="final">Информация о модели</target>
       </trans-unit>
+      <trans-unit id="catalogueEnlargeImage" datatype="html">
+        <source>Enlarge image</source>
+        <target state="final">Увеличить изображение</target>
+      </trans-unit>
       <trans-unit id="catalogueSpecification" datatype="html">
         <source>Specification</source>
         <target state="final">Параметр</target>

@@ -1,0 +1,204 @@
+[
+  {
+    "breadcrumbBackground": "rgb(245, 239, 232)",
+    "breadcrumbColor": "rgb(25, 36, 49)",
+    "case": "ru-detail-desktop",
+    "headerFont": "\"Russo One\", sans-serif",
+    "overflow": false,
+    "provenanceAbsent": true,
+    "zoomButton": true
+  },
+  {
+    "case": "ru-viewer-desktop",
+    "contain": "contain",
+    "dialog": true,
+    "focusOnClose": true,
+    "imageWidth": 1296,
+    "sameImage": true,
+    "scrollLocked": true
+  },
+  {
+    "case": "ru-viewer-escape",
+    "closed": true,
+    "focusReturned": true,
+    "scrollRestored": true
+  },
+  {
+    "cardCount": 12,
+    "case": "ru-search-collapsed",
+    "chevronTransform": "none",
+    "expanded": false
+  },
+  {
+    "breadcrumbBackground": "rgb(36, 52, 71)",
+    "breadcrumbColor": "rgb(245, 239, 232)",
+    "cardCount": 12,
+    "case": "ru-nap-desktop",
+    "filterErrors": 0,
+    "footerFont": "\"Russo One\", sans-serif",
+    "headerFont": "\"Russo One\", sans-serif",
+    "headingText": "Наш автопромЛегковые автомобили, грузовики, автобусы и спецтехника «Нашего автопрома» в масштабе 1:43. В каталоге представлены семейства ГАЗ, ЗИС, ЗИЛ, КрАЗ и других марок.В каталоге: 548 моделей",
+    "overflow": false
+  },
+  {
+    "case": "ru-home-default",
+    "models": 22,
+    "overflow": false,
+    "tracks": [
+      {
+        "id": "discovery-manufacturers",
+        "left": 0,
+        "maximum": 7992
+      },
+      {
+        "id": "discovery-models",
+        "left": 0,
+        "maximum": 5994
+      }
+    ]
+  },
+  {
+    "case": "ru-home-left-wrap",
+    "modelCount": 22,
+    "tracks": [
+      {
+        "id": "discovery-manufacturers",
+        "left": 7992,
+        "maximum": 7992
+      },
+      {
+        "id": "discovery-models",
+        "left": 5994,
+        "maximum": 5994
+      }
+    ]
+  },
+  {
+    "case": "ru-home-right-wrap",
+    "tracks": [
+      {
+        "id": "discovery-manufacturers",
+        "left": 0,
+        "maximum": 7992
+      },
+      {
+        "id": "discovery-models",
+        "left": 0,
+        "maximum": 5994
+      }
+    ]
+  },
+  {
+    "case": "ru-home-intermediate-step",
+    "tracks": [
+      {
+        "id": "discovery-manufacturers",
+        "left": 1332,
+        "maximum": 7992,
+        "width": 1316
+      },
+      {
+        "id": "discovery-models",
+        "left": 1332,
+        "maximum": 5994,
+        "width": 1316
+      }
+    ]
+  },
+  {
+    "breadcrumbBackground": "rgb(36, 52, 71)",
+    "breadcrumbColor": "rgb(245, 239, 232)",
+    "cards": 12,
+    "case": "en-series-tablet",
+    "filterChevron": true,
+    "footerFont": "\"Russo One\", sans-serif",
+    "headerFont": "\"Russo One\", sans-serif",
+    "overflow": false
+  },
+  {
+    "cards": 12,
+    "case": "en-series-search-collapsed",
+    "expanded": false,
+    "overflow": false
+  },
+  {
+    "case": "header-601",
+    "font": "\"Russo One\", sans-serif",
+    "logoLeft": 217.5,
+    "navRight": 217.5,
+    "overflow": false
+  },
+  {
+    "case": "ru-detail-mobile",
+    "heartCount": 1,
+    "overflow": false,
+    "provenanceAbsent": true,
+    "zoomPresent": true
+  },
+  {
+    "case": "ru-viewer-mobile",
+    "dialog": true,
+    "overflow": false,
+    "sameImage": true,
+    "scrollLocked": true
+  },
+  {
+    "case": "ru-viewer-mobile-close",
+    "closed": true,
+    "focusReturned": true,
+    "scrollRestored": true
+  },
+  {
+    "breadcrumbBackground": "rgb(36, 52, 71)",
+    "breadcrumbColor": "rgb(245, 239, 232)",
+    "cards": 12,
+    "case": "ru-manufacturer-mobile",
+    "filterChevron": true,
+    "overflow": false
+  },
+  {
+    "breadcrumbBackground": "rgb(36, 52, 71)",
+    "breadcrumbColor": "rgb(245, 239, 232)",
+    "case": "ru-factory-group-320",
+    "heading": "Советские заводские модели",
+    "overflow": false
+  },
+  {
+    "case": "en-home-ordinary-reload",
+    "headerFont": "\"Russo One\", sans-serif",
+    "modelCount": 22,
+    "overflow": false
+  },
+  {
+    "case": "en-home-320",
+    "documentWidth": 320,
+    "headingFont": "26px",
+    "left": 0,
+    "modelCount": 22,
+    "overflow": false
+  },
+  {
+    "case": "en-home-320-left-wrap",
+    "left": 5292,
+    "maximum": 5292,
+    "overflow": false
+  },
+  {
+    "case": "en-home-320-right-wrap",
+    "left": 0
+  },
+  {
+    "case": "ru-home-320-final",
+    "documentWidth": 320,
+    "headingFont": "26px",
+    "modelCount": 22,
+    "overflow": false
+  },
+  {
+    "case": "ru-home-final",
+    "footerFont": "\"Russo One\", sans-serif",
+    "headerFont": "\"Russo One\", sans-serif",
+    "modelCount": 22,
+    "overflow": false
+  }
+]

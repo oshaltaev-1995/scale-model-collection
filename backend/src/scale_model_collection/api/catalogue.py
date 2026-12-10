@@ -14,7 +14,7 @@ from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.api.catalogue_logos import LogoResponse, active_logo_projection
 from scale_model_collection.auth import CurrentAuth, DBSession, OptionalAuth, auth_error
-from scale_model_collection.catalogue_discovery import CURATED_MODEL_IDS
+from scale_model_collection.catalogue_discovery import CURATED_MODEL_IDS, DISCOVERY_MODEL_LIMIT
 from scale_model_collection.catalogue_display_names import (
     catalogue_item_display_name,
     catalogue_item_sort_expression,
@@ -2114,8 +2114,8 @@ async def catalogue_discovery(
     remaining = [item_id for item_id in candidate_ids if item_id in approved and item_id in by_id]
     selected_ids: list[UUID] = []
     images: dict[UUID, CataloguePrimaryImageResponse] = {}
-    while remaining and len(selected_ids) < 12:
-        needed = 12 - len(selected_ids)
+    while remaining and len(selected_ids) < DISCOVERY_MODEL_LIMIT:
+        needed = DISCOVERY_MODEL_LIMIT - len(selected_ids)
         batch, remaining = remaining[:needed], remaining[needed:]
         grants = await primary_image_projections(
             session,

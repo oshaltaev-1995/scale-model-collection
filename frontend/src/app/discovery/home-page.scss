@@ -304,7 +304,7 @@ button:focus-visible {
 
   h2 {
     margin-bottom: 28px;
-    font-size: 32px;
+    font-size: clamp(26px, 8vw, 32px);
   }
 
   .carousel-track {

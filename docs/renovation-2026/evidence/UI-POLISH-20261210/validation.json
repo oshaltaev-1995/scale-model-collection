@@ -1,0 +1,65 @@
+{
+  "frontend": {
+    "files_passed": 122,
+    "tests_passed": 1048,
+    "lint": "PASS",
+    "i18n": {
+      "en": 4204,
+      "ru": 4204
+    },
+    "scoped_prettier": "PASS",
+    "en_ru_build": "PASS"
+  },
+  "backend": {
+    "discovery_postgresql": {
+      "passed": 3,
+      "duration_seconds": 1.78,
+      "command": ".venv/bin/pytest -q tests/integration/test_catalogue_discovery.py --tb=short"
+    },
+    "curation_parity_unit": {
+      "passed": 1,
+      "duration_seconds": 0.06
+    },
+    "preview_unit": {
+      "passed": 30,
+      "duration_seconds": 1.207
+    },
+    "scoped_ruff_mypy": "PASS",
+    "isolation": {
+      "compose_project": "smc-nav-20261210",
+      "database": "smc_catalogue_nav_test",
+      "container": "8c9184ac6f86",
+      "host_port": 55438,
+      "container_status_root_verified": "exited",
+      "volume_preserved": true,
+      "garage_used": false,
+      "manual_or_production_db_used": false
+    }
+  },
+  "browser": {
+    "checks_passed": 23,
+    "widths": [
+      320,
+      390,
+      601,
+      768,
+      1440
+    ],
+    "locales": [
+      "ru",
+      "en"
+    ],
+    "overrides_reset": true,
+    "result": "PASS"
+  },
+  "preview_api": {
+    "ru_models": 22,
+    "en_models": 22,
+    "all_illustrated": true,
+    "exact_editorial_order": true,
+    "selection": "curated"
+  },
+  "full_playwright_integration_suite_run": false,
+  "production_deployment": false,
+  "all_required_checks_passed": true
+}

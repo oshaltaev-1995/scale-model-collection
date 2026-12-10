@@ -460,7 +460,7 @@ async function expectPlaceholderBrandAsset(page: Page): Promise<void> {
     .toBeGreaterThan(0);
 }
 
-test('collector browses, filters, opens detail, and expands provenance accessibly', async ({
+test('collector browses, filters, and opens a public detail without technical provenance', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -485,14 +485,14 @@ test('collector browses, filters, opens detail, and expands provenance accessibl
   await expect(page.getByRole('heading', { level: 1, name: 'Saratov line' })).toBeVisible();
   await page.getByRole('link', { name: /Москвич-426/ }).click();
   await expect(page).toHaveURL(`${englishOrigin}/catalogue/items/${catalogueId}`);
-  await expect(page.getByText('not a sale listing')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Sources and provenance' })).toHaveCount(0);
   await expect(page.getByRole('img', { name: 'No Catalogue image yet' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Available for exchange' })).toBeVisible();
   await expect(
     page.getByText('No collectors have marked this model for exchange yet.'),
   ).toBeVisible();
-  await page.getByText('Original name', { exact: true }).click();
-  await expect(page.getByRole('link', { name: 'Factory register' })).toBeVisible();
+  await expect(page.getByText('Original name', { exact: true })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Factory register' })).toHaveCount(0);
   await expectAccessible(page);
   await capture(page, 'catalogue-detail-desktop.png');
   await page
@@ -744,6 +744,16 @@ test('published Catalogue media preserves resolution in browse and detail frames
   expect(
     await detailImage.evaluate((image) => getComputedStyle(image.parentElement!).aspectRatio),
   ).toBe('620 / 343');
+
+  const imageSource = await detailImage.getAttribute('src');
+  const enlarge = page.getByRole('button', { name: 'Enlarge image', exact: true });
+  await enlarge.click();
+  const viewer = page.getByRole('dialog', { name: 'Photo viewer', exact: true });
+  await expect(viewer).toBeVisible();
+  await expect(viewer.locator('img')).toHaveAttribute('src', imageSource!);
+  await viewer.getByRole('button', { name: 'Close photo viewer', exact: true }).press('Escape');
+  await expect(viewer).toHaveCount(0);
+  await expect(enlarge).toBeFocused();
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.evaluate(() => localStorage.setItem('oma-verstas.theme', 'dark'));

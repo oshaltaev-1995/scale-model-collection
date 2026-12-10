@@ -4,7 +4,12 @@
   [open]="expanded"
   (toggle)="onToggle($event)"
 >
-  <summary i18n="@@catalogueSearchAndFilters">Search and filters</summary>
+  <summary>
+    <svg class="filter-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="m9 5 7 7-7 7" />
+    </svg>
+    <span i18n="@@catalogueSearchAndFilters">Search and filters</span>
+  </summary>
   <div class="toolbar-content">
     <form (ngSubmit)="submitted.emit()">
       <div class="search-row">

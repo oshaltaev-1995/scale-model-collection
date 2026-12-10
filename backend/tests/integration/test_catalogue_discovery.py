@@ -22,6 +22,71 @@ pytest_plugins = ("tests.integration.test_catalogue",)
 
 
 @pytest.mark.integration
+async def test_discovery_fills_twenty_two_eligible_images_and_stops_at_the_cap(
+    catalogue_context: tuple[AsyncClient, Database, Settings], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    client, database, _settings = catalogue_context
+    ordered = tuple(uuid4() for _ in range(26))
+    async with database.sessions.begin() as session:
+        maker = CatalogueManufacturer(
+            id=uuid4(),
+            name="Editorial maker",
+            normalized_name="editorial maker",
+            editorial_state="published",
+        )
+        session.add(maker)
+        await session.flush()
+        session.add_all(
+            CatalogueItem(
+                id=item_id,
+                manufacturer_id=maker.id,
+                name=f"Model {index}",
+                normalized_name=f"model {index}",
+                editorial_state="draft" if index == 0 else "published",
+            )
+            for index, item_id in enumerate(ordered)
+        )
+    monkeypatch.setattr(api, "CURATED_MODEL_IDS", ordered)
+
+    async def approved(_session: object, item_ids: list[UUID], **_kwargs: object) -> dict:
+        return {item_id: True for item_id in item_ids if item_id != ordered[1]}
+
+    async def images(
+        _session: object, _storage: object, _settings: object, rows: list, **_kw: object
+    ) -> dict:
+        return {
+            item.id: api.CataloguePrimaryImageResponse(
+                media_id=item.id,
+                url=f"https://media.test/{item.id}",
+                url_expires_at=datetime.now(UTC) + timedelta(minutes=1),
+                media_type="image/webp",
+                width=960,
+                height=640,
+                view_type="front",
+                content_kind="prototype_illustration",
+                prototype_granularity=None,
+                alt_text=item.name,
+                attribution_required=False,
+                public_attribution=None,
+            )
+            for item, _maker in rows
+            if item.id != ordered[2]
+        }
+
+    monkeypatch.setattr(api, "approved_primary_rows", approved)
+    monkeypatch.setattr(api, "primary_image_projections", images)
+    response = await client.get("/api/v1/catalogue/discovery")
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["selection"] == "curated"
+    assert [row["id"] for row in body["popular_models"]] == [str(value) for value in ordered[3:25]]
+    assert len(body["popular_models"]) == 22
+    assert all(row["primary_image"] for row in body["popular_models"])
+    assert all(row["wishlist_item_id"] is None for row in body["popular_models"])
+    assert "favourites_count" not in response.text
+
+
+@pytest.mark.integration
 async def test_discovery_uses_active_favourites_and_preserves_viewer_privacy(
     catalogue_context: tuple[AsyncClient, Database, Settings], monkeypatch: pytest.MonkeyPatch
 ) -> None:

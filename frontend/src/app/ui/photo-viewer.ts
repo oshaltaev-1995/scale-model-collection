@@ -41,6 +41,7 @@ export class PhotoViewer implements OnInit, OnChanges, OnDestroy {
   private previousFocus: HTMLElement | null = null;
   private previousOverflow = '';
   private renderedSource = '';
+  private focusTimer?: ReturnType<typeof setTimeout>;
 
   ngOnChanges(): void {
     const source = this.current()?.src ?? '';
@@ -59,12 +60,16 @@ export class PhotoViewer implements OnInit, OnChanges, OnDestroy {
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
     this.previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    setTimeout(() => this.closeButton?.nativeElement.focus());
+    this.focusTimer = setTimeout(() => {
+      this.focusTimer = undefined;
+      this.closeButton?.nativeElement.focus({ preventScroll: true });
+    });
   }
 
   ngOnDestroy(): void {
+    clearTimeout(this.focusTimer);
     document.body.style.overflow = this.previousOverflow;
-    this.previousFocus?.focus();
+    if (this.previousFocus?.isConnected) this.previousFocus.focus({ preventScroll: true });
   }
 
   protected current(): PhotoViewerImage | undefined {

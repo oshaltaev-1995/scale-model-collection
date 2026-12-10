@@ -1,17 +1,11 @@
 import { DatePipe } from '@angular/common';
-import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, finalize, of, Subscription } from 'rxjs';
 
-import {
-  CatalogueFactProvenance,
-  CatalogueItemProvenance,
-  CatalogueItemReference,
-  CatalogueService,
-} from '../core/catalogue.service';
+import { CatalogueItemReference, CatalogueService } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
 import { conditionLabel } from '../core/condition-label';
-import { localizedCountNoun } from '../core/localized-count';
 import {
   ExchangeService,
   PublicExchangeOffer,
@@ -22,6 +16,7 @@ import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { ExchangeMessageDialog } from '../messages/exchange-message-dialog';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 import { InfoDisclosure } from '../ui/info-disclosure';
+import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
 import { CatalogueCollectActions } from './catalogue-collect-actions';
 
 import { WorkspaceScope } from '../core/workspace-scope';
@@ -33,6 +28,7 @@ import { WorkspaceScope } from '../core/workspace-scope';
     DatePipe,
     ExchangeMessageDialog,
     InfoDisclosure,
+    PhotoViewer,
     RouterLink,
   ],
   selector: 'app-catalogue-detail-page',
@@ -42,8 +38,6 @@ import { WorkspaceScope } from '../core/workspace-scope';
 export class CatalogueDetailPage implements OnInit, OnDestroy {
   protected readonly workspace = inject(WorkspaceScope);
   protected readonly conditionLabel = conditionLabel;
-  protected readonly assertionNoun = (count: number): string =>
-    localizedCountNoun(count, 'assertion');
   private readonly api = inject(CatalogueService);
   protected readonly auth = inject(AuthService);
   private readonly exchange = inject(ExchangeService);
@@ -53,19 +47,25 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   private routeSubscription?: Subscription;
   private itemRequest?: Subscription;
-  private provenanceRequest?: Subscription;
   private offersRequest?: Subscription;
   private ownProfileRequest?: Subscription;
   private authRequest?: Subscription;
   private requestGeneration = 0;
 
   protected readonly item = signal<CatalogueItemReference | null>(null);
-  protected readonly provenance = signal<CatalogueItemProvenance | null>(null);
+  protected readonly imageViewerOpen = signal(false);
+  protected readonly viewerImages = computed<PhotoViewerImage[]>(() => {
+    const record = this.item();
+    const image = record?.primary_image;
+    if (!record || !image) return [];
+    const caption = [record.name, image.attribution_required ? image.public_attribution : null]
+      .filter(Boolean)
+      .join(' · ');
+    return [{ id: image.media_id, src: image.url, alt: image.alt_text, caption }];
+  });
   protected readonly loading = signal(true);
-  protected readonly provenanceLoading = signal(false);
   protected readonly notFound = signal(false);
   protected readonly error = signal('');
-  protected readonly provenanceError = signal('');
   protected readonly offers = signal<PublicExchangeOffer[]>([]);
   protected readonly offersTotal = signal(0);
   protected readonly offersCursor = signal<string | null>(null);
@@ -104,7 +104,6 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
     this.routeSubscription?.unsubscribe();
     this.authRequest?.unsubscribe();
     this.itemRequest?.unsubscribe();
-    this.provenanceRequest?.unsubscribe();
     this.offersRequest?.unsubscribe();
     this.ownProfileRequest?.unsubscribe();
   }
@@ -114,9 +113,12 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
     if (id) this.load(id);
   }
 
-  protected retryProvenance(): void {
-    const current = this.item();
-    if (current) this.loadProvenance(current.id, this.requestGeneration);
+  protected openImageViewer(event: Event): void {
+    if (!this.item()?.primary_image) return;
+    if (event.currentTarget instanceof HTMLElement) {
+      event.currentTarget.focus({ preventScroll: true });
+    }
+    this.imageViewerOpen.set(true);
   }
 
   protected retryOffers(): void {
@@ -157,67 +159,13 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
     if (this.mayProposeExchange(offer)) this.exchangeComposeOffer.set(offer);
   }
 
-  protected factLabel(key: string): string {
-    const labels: Record<string, string> = {
-      manufacturer: $localize`:@@catalogueFactManufacturer:Scale-model maker / publisher`,
-      brand: $localize`:@@catalogueFactBrand:Prototype marque`,
-      series: $localize`:@@catalogueFactSeries:Series`,
-      scale: $localize`:@@catalogueFactScale:Scale`,
-      name: $localize`:@@catalogueFactName:Original name`,
-      article_number: $localize`:@@catalogueFactArticle:Article`,
-      issue_number: $localize`:@@catalogueFactIssue:Issue`,
-      prototype_model: $localize`:@@catalogueFactPrototype:Prototype`,
-      colour_name: $localize`:@@catalogueFactColour:Colour`,
-      release_date: $localize`:@@catalogueFactReleaseDate:Release date`,
-      alias: $localize`:@@catalogueFactAlias:Alias`,
-    };
-    return labels[key] ?? key.replaceAll('_', ' ');
-  }
-
-  protected factValue(fact: CatalogueFactProvenance): string {
-    const value = fact.current_value;
-    if (value === null || value === undefined || value === '') return '—';
-    if (Array.isArray(value)) return value.map(String).join(', ');
-    if (typeof value === 'object') return JSON.stringify(value);
-    return String(value);
-  }
-
-  protected factStatus(status: CatalogueFactProvenance['status']): string {
-    const labels: Record<CatalogueFactProvenance['status'], string> = {
-      verified: $localize`:@@catalogueStatusVerified:Verified`,
-      strong: $localize`:@@catalogueStatusStrong:Strong evidence`,
-      supported: $localize`:@@catalogueStatusSupported:Supported`,
-      uncertain: $localize`:@@catalogueStatusUncertain:Uncertain`,
-      conflicting: $localize`:@@catalogueStatusConflicting:Conflicting`,
-      unsupported: $localize`:@@catalogueStatusUnsupported:No source attached`,
-    };
-    return labels[status];
-  }
-
-  protected originLabel(origin: string): string {
-    const labels: Record<string, string> = {
-      external_dataset: $localize`:@@catalogueOriginDataset:External dataset`,
-      manufacturer_documentation: $localize`:@@catalogueOriginManufacturer:Manufacturer documentation`,
-      packaging: $localize`:@@catalogueOriginPackaging:Packaging`,
-      collector_reference: $localize`:@@catalogueOriginCollector:Collector reference`,
-      reviewed_user_contribution: $localize`:@@catalogueOriginContribution:Reviewed contribution`,
-      curated_historical_evidence: $localize`:@@catalogueOriginHistorical:Curated historical evidence`,
-      operator_curation: $localize`:@@catalogueOriginOperator:Operator curation`,
-      derived_from_existing_source: $localize`:@@catalogueOriginDerived:Derived from existing source`,
-      other: $localize`:@@catalogueOriginOther:Other reviewed source`,
-    };
-    return labels[origin] ?? origin.replaceAll('_', ' ');
-  }
-
   private load(id: string): void {
+    this.imageViewerOpen.set(false);
     const generation = ++this.requestGeneration;
     this.itemRequest?.unsubscribe();
-    this.provenanceRequest?.unsubscribe();
     this.offersRequest?.unsubscribe();
     this.item.set(null);
-    this.provenance.set(null);
     this.error.set('');
-    this.provenanceError.set('');
     this.resetOffers();
     this.notFound.set(false);
     this.loading.set(true);
@@ -241,7 +189,6 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
             return;
           }
           this.item.set(item);
-          if (!this.workspace.demo) this.loadProvenance(item.id, generation);
           this.loadOffers(item.id, generation, false);
         },
         error: (error) => {
@@ -294,31 +241,6 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
           const message = this.exchange.publicErrorMessage();
           if (append) this.offersPageError.set(message);
           else this.offersError.set(message);
-        },
-      });
-  }
-
-  private loadProvenance(id: string, generation: number): void {
-    this.provenanceRequest?.unsubscribe();
-    this.provenanceLoading.set(true);
-    this.provenanceError.set('');
-    this.provenanceRequest = this.api
-      .getProvenance(id)
-      .pipe(
-        finalize(() => {
-          if (generation === this.requestGeneration) this.provenanceLoading.set(false);
-        }),
-      )
-      .subscribe({
-        next: (provenance) => {
-          if (generation === this.requestGeneration) this.provenance.set(provenance);
-        },
-        error: () => {
-          if (generation === this.requestGeneration) {
-            this.provenanceError.set(
-              $localize`:@@catalogueDetailProvenanceUnavailable:Provenance unavailable`,
-            );
-          }
         },
       });
   }

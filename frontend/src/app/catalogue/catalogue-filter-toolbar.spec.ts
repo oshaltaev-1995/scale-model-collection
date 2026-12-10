@@ -130,6 +130,26 @@ describe('CatalogueFilterToolbar', () => {
     expect(expandedChanged).toHaveBeenCalledTimes(1);
   });
 
+  it('keeps the custom chevron decorative and the native summary responsible for disclosure', async () => {
+    const expandedChanged = vi.fn();
+    fixture.componentInstance.expandedChange.subscribe(expandedChanged);
+    const details = fixture.nativeElement.querySelector('details') as HTMLDetailsElement;
+    const summary = details.querySelector('summary')!;
+    expect(summary.textContent).toContain('Search and filters');
+    expect(summary.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+    expect(summary.querySelector('button')).toBeNull();
+    summary.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(details.open).toBe(false);
+    await vi.waitFor(() => expect(expandedChanged).toHaveBeenCalledExactlyOnceWith(false));
+    summary.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(details.open).toBe(true);
+    await vi.waitFor(() => expect(expandedChanged).toHaveBeenLastCalledWith(true));
+  });
+
   it('opens the details for an explicit focus request and reveals the search without an arbitrary delay', async () => {
     fixture.componentRef.setInput('expanded', false);
     fixture.detectChanges();

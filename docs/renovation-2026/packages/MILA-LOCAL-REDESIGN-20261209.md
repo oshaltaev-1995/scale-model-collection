@@ -87,3 +87,24 @@ The approved desktop geometry is a warm series heading, a navy model block with 
 620×343 contained image and 25px column gap, followed by a warm 1260px information panel
 with 50px inner padding. Reuse the established palette and self-hosted fonts. Tablet/mobile
 layouts adapt these same elements; the file's supplied smaller frames describe the homepage.
+
+## Owner-approved interface polish, 10 December
+
+Use the footer's Russo One face for the header's Home/Catalogue links. Replace the native
+search-disclosure triangle with a chevron matching the pagination controls. Both homepage
+carousels wrap from their initial position to the end when Previous is clicked, and from the
+end to the beginning on Next; retain reduced-motion behaviour and ordinary intermediate steps.
+
+Expand the twelve-card editorial fallback by ten already illustrated, published references
+from the Chaika, Volga, Moskvich and Zhiguli families. The resulting maximum is twenty-two,
+superseding the twelve-card limit above. Retain the public-Favourites eligibility/privacy
+rules and distinguish editorial fallback from measured activity. Do not generate or publish
+new catalogue images or change catalogue identities for this selection.
+
+Manufacturer, series and public presentation-section breadcrumbs share their navy hero
+background and cream text. The model detail's warm background/dark breadcrumb design remains.
+Remove the technical provenance section and its request from public model details; backend
+evidence, authenticated APIs and administrative workflows remain intact. Enable an accessible
+full-viewport image viewer with Close/Escape, focus return and scroll restoration, reusing
+the existing detail image and required public attribution. This follow-up updates the local
+RU/EN stand and the educational UI snapshot, with no production deployment or Saratov expansion.

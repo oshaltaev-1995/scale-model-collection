@@ -92,6 +92,23 @@
                 decoding="async"
                 fetchpriority="high"
               />
+              <button
+                class="detail-image-zoom"
+                type="button"
+                aria-label="Enlarge image"
+                i18n-aria-label="@@catalogueEnlargeImage"
+                aria-haspopup="dialog"
+                [attr.aria-expanded]="imageViewerOpen()"
+                (click)="openImageViewer($event)"
+              >
+                <span class="zoom-affordance">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="10" cy="10" r="6" />
+                    <path d="m14.5 14.5 5.5 5.5M10 7v6M7 10h6" />
+                  </svg>
+                  <span i18n="@@catalogueEnlargeImage">Enlarge image</span>
+                </span>
+              </button>
             } @else {
               <app-catalogue-media-placeholder variant="detail" />
             }
@@ -406,100 +423,6 @@
           }
         </section>
       }
-
-      @if (!workspace.demo) {
-        <details class="provenance ui-surface" aria-labelledby="catalogue-provenance-title">
-          <summary>
-            <h2 id="catalogue-provenance-title">
-              <span i18n="@@catalogueProvenanceTitle">Sources and provenance</span>
-              @if (provenance(); as evidence) {
-                <span class="source-count"
-                  >{{ evidence.summary.assertion_count }}
-                  {{ assertionNoun(evidence.summary.assertion_count) }}</span
-                >
-              }
-            </h2>
-          </summary>
-          <p class="reference-note" i18n="@@catalogueReferenceNote">
-            This shared record describes the scale model. It is not a sale listing or a collector’s
-            physical item.
-          </p>
-
-          @if (provenanceLoading()) {
-            <p role="status" i18n="@@catalogueProvenanceLoading">Loading source evidence…</p>
-          } @else if (provenanceError()) {
-            <div class="provenance-error" role="alert">
-              <p>{{ provenanceError() }}</p>
-              <button type="button" (click)="retryProvenance()" i18n="@@retryAction">Retry</button>
-            </div>
-          } @else if (provenance(); as evidence) {
-            @if (!evidence.facts.length) {
-              <p i18n="@@catalogueNoProvenance">
-                No source assertions are attached to this record yet.
-              </p>
-            } @else {
-              <div class="fact-list">
-                @for (fact of evidence.facts; track fact.fact_key) {
-                  <details class="fact-row">
-                    <summary>
-                      <span
-                        ><strong>{{ factLabel(fact.fact_key) }}</strong
-                        ><small>{{ factValue(fact) }}</small></span
-                      >
-                      <span
-                        class="fact-status"
-                        [class.warning]="
-                          fact.status === 'conflicting' || fact.status === 'unsupported'
-                        "
-                        >{{ factStatus(fact.status) }}</span
-                      >
-                    </summary>
-                    @if (fact.evidence.length) {
-                      <ul>
-                        @for (source of fact.evidence; track source.id) {
-                          <li>
-                            <div>
-                              @if (source.source_url) {
-                                <a
-                                  [href]="source.source_url"
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  >{{ source.source_title ?? originLabel(source.origin) }}</a
-                                >
-                              } @else {
-                                <strong>{{
-                                  source.source_title ?? originLabel(source.origin)
-                                }}</strong>
-                              }
-                              @if (source.source_reference) {
-                                <span> · {{ source.source_reference }}</span>
-                              }
-                            </div>
-                            @if (!source.supports_current_value) {
-                              <small i18n="@@catalogueEvidenceDifferentValue"
-                                >Different value in this source</small
-                              >
-                            }
-                          </li>
-                        }
-                      </ul>
-                    } @else {
-                      <p i18n="@@catalogueFactNoSources">
-                        No source details are available for this fact.
-                      </p>
-                    }
-                  </details>
-                }
-              </div>
-            }
-            @if (evidence.summary.truncated) {
-              <p class="evidence-note" i18n="@@catalogueEvidenceTruncated">
-                Only the first available source assertions are shown.
-              </p>
-            }
-          }
-        </details>
-      }
     </div>
   }
 </section>
@@ -509,4 +432,12 @@
   as offer
 ) {
   <app-exchange-message-dialog [offer]="offer" (closed)="exchangeComposeOffer.set(null)" />
+}
+
+@if (imageViewerOpen() && item()?.primary_image) {
+  <app-photo-viewer
+    class="catalogue-image-viewer"
+    [images]="viewerImages()"
+    (closed)="imageViewerOpen.set(false)"
+  />
 }

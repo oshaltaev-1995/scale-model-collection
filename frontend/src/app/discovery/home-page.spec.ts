@@ -36,6 +36,23 @@ const catalogue: CatalogueDiscovery = {
   selection: 'curated',
 };
 
+const model: CatalogueItemReference = {
+  id: 'model-a',
+  name: 'GAZ-21',
+  manufacturer: catalogue.manufacturers[0],
+  brand: null,
+  series: null,
+  scale: null,
+  article_number: null,
+  issue_number: null,
+  prototype_model: null,
+  colour_name: null,
+  release_date: null,
+  created_at: '',
+  updated_at: '',
+  aliases: [],
+};
+
 describe('DiscoveryHomePage', () => {
   let fixture: ComponentFixture<DiscoveryHomePage>;
   let requests: Subject<CatalogueDiscovery>[];
@@ -44,6 +61,10 @@ describe('DiscoveryHomePage', () => {
   const viewer = signal<{ id: string } | null>(null);
 
   beforeEach(async () => {
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => ({ matches: false })),
+    );
     viewer.set(null);
     requests = [];
     getHome = vi.fn(() => {
@@ -70,6 +91,90 @@ describe('DiscoveryHomePage', () => {
       .compileComponents();
     fixture = TestBed.createComponent(DiscoveryHomePage);
     fixture.detectChanges();
+  });
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  function renderTrack(id: string): HTMLElement {
+    requests[0].next({
+      ...catalogue,
+      popular_models: Array.from({ length: 3 }, (_, index) => ({ ...model, id: `model-${index}` })),
+    });
+    requests[0].complete();
+    fixture.detectChanges();
+    const track = fixture.nativeElement.querySelector(`#${id}`) as HTMLElement;
+    Object.defineProperties(track, {
+      clientWidth: { configurable: true, value: 400 },
+      scrollWidth: { configurable: true, value: 1200 },
+      scrollLeft: { configurable: true, writable: true, value: 0 },
+    });
+    track.scrollTo = vi.fn();
+    return track;
+  }
+
+  it.each(['discovery-manufacturers', 'discovery-models'])(
+    'wraps %s at both boundaries while preserving ordinary viewport steps',
+    (id) => {
+      const track = renderTrack(id);
+      const previous = fixture.nativeElement.querySelector(
+        `button.previous[aria-controls="${id}"]`,
+      ) as HTMLButtonElement;
+      const next = fixture.nativeElement.querySelector(
+        `button.next[aria-controls="${id}"]`,
+      ) as HTMLButtonElement;
+      previous.click();
+      expect(track.scrollTo).toHaveBeenLastCalledWith({ left: 800, behavior: 'smooth' });
+      track.scrollLeft = 799.75;
+      next.click();
+      expect(track.scrollTo).toHaveBeenLastCalledWith({ left: 0, behavior: 'smooth' });
+      track.scrollLeft = 300;
+      next.click();
+      expect(track.scrollTo).toHaveBeenLastCalledWith({ left: 700, behavior: 'smooth' });
+      track.scrollLeft = 500;
+      previous.click();
+      expect(track.scrollTo).toHaveBeenLastCalledWith({ left: 100, behavior: 'smooth' });
+    },
+  );
+
+  it.each(['discovery-manufacturers', 'discovery-models'])(
+    'uses reduced-motion scrolling for %s without waiting for animation timers',
+    (id) => {
+      vi.stubGlobal(
+        'matchMedia',
+        vi.fn(() => ({ matches: true })),
+      );
+      const track = renderTrack(id);
+      fixture.nativeElement.querySelector(`button.previous[aria-controls="${id}"]`).click();
+      expect(track.scrollTo).toHaveBeenCalledExactlyOnceWith({ left: 800, behavior: 'auto' });
+    },
+  );
+
+  it.each(['discovery-manufacturers', 'discovery-models'])(
+    'does not move %s when its list fits or layout width is zero',
+    (id) => {
+      const track = renderTrack(id);
+      Object.defineProperty(track, 'scrollWidth', { configurable: true, value: 400 });
+      fixture.nativeElement.querySelector(`button.previous[aria-controls="${id}"]`).click();
+      fixture.nativeElement.querySelector(`button.next[aria-controls="${id}"]`).click();
+      Object.defineProperty(track, 'clientWidth', { configurable: true, value: 0 });
+      fixture.nativeElement.querySelector(`button.next[aria-controls="${id}"]`).click();
+      expect(track.scrollTo).not.toHaveBeenCalled();
+    },
+  );
+
+  it('renders all 22 models supplied by discovery without a client-side twelve-card cutoff', () => {
+    requests[0].next({
+      ...catalogue,
+      popular_models: Array.from({ length: 22 }, (_, index) => ({
+        ...model,
+        id: `model-${index}`,
+      })),
+    });
+    requests[0].complete();
+    fixture.detectChanges();
+    expect(
+      fixture.nativeElement.querySelectorAll('#discovery-models app-catalogue-card'),
+    ).toHaveLength(22);
   });
 
   it('keeps every published manufacturer available in the carousel with real API counts', () => {

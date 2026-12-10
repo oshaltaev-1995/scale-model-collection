@@ -86,6 +86,16 @@ DEFAULT_CURATED = (
     "cef586aa-4564-41b8-8b01-53b0b5be0c35",
     "d5544ac2-1961-4a01-8d63-915c6985122a",
     "53010bc0-d792-4509-9cb5-cfb573c6225a",
+    "2dd9e245-cdac-420d-b6db-0eda53389c2e",
+    "bf2aadde-3dc0-43de-85a2-aeaaf2bb0172",
+    "8567cd68-604a-4f0e-8f15-e35e86fa0058",
+    "94290d2f-32f8-4909-ac6f-b8fde1440b97",
+    "e13281ab-d7a9-4f3f-ba6d-64e7b50fde58",
+    "31c2db81-b778-562e-8c42-10ec33d631de",
+    "48f43ed7-4b06-4011-be9f-71e705b08202",
+    "49e115bc-d7d0-40bb-a93a-f87d42317db3",
+    "8f600563-af03-5915-9f30-6c1df847a1bd",
+    "9b31b4ce-e5fa-4d9a-a99a-358b1abb8d91",
 )
 
 

@@ -1,0 +1,111 @@
+{
+  "schema": "OMA_CATALOGUE_NAVIGATION_PRESENTATION_V1",
+  "key": "soviet-factory-models",
+  "id": "5e5d586f-aecf-5650-a8b4-770bfa81f76c",
+  "name_ru": "Советские заводские модели",
+  "name_en": "Soviet Factory Models",
+  "description_ru": "Заводские миниатюры советского периода. Внутри сохранены отдельные изготовители и единый каталог советских ремейков.",
+  "description_en": "Factory-made miniatures from the Soviet period, with their original makers and the unified Soviet remakes catalogue.",
+  "navigation_kind": "manufacturer_children",
+  "manufacturer_ids": [
+    "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+    "341af179-ae8e-42fe-8385-0d87dab124c6",
+    "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+    "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+    "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+    "f4e9b9f8-5516-44b1-a555-d6871144e88b",
+    "d5feefa5-97be-4b19-b330-735c578d6aef",
+    "94dbeed7-1eb1-4b4e-9f52-69535dace5a8",
+    "6bebc258-124e-4b5a-af88-3a6351ea5a06",
+    "96c44123-4381-4e57-90c7-d30952afbde0",
+    "03b4e264-e382-4da3-88c6-d8c62f3ba9e9"
+  ],
+  "manufacturer_navigation_labels": {
+    "6bebc258-124e-4b5a-af88-3a6351ea5a06": {
+      "ru": "Киевская фабрика игрушек",
+      "en": "Kyiv Toy Factory"
+    }
+  },
+  "manufacturer_headlines": {
+    "6bebc258-124e-4b5a-af88-3a6351ea5a06": {
+      "ru": "Киевская фабрика игрушек имени Ватутина",
+      "en": "Kyiv Toy Factory named after Vatutin"
+    }
+  },
+  "navigation_container_series": [
+    {
+      "id": "e259db9a-93eb-4019-95d3-d084618362bd",
+      "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+      "reason": "Historical imported container; public catalogue displays the models directly."
+    }
+  ],
+  "scope_note": "User-approved navigation only; manufacturer identities, Item UUIDs, primary manufacturer and media bindings remain unchanged. Production and packaging assertions have their own provenance.",
+  "staged_production_listings": [
+    {
+      "catalogue_item_id": "cef586aa-4564-41b8-8b01-53b0b5be0c35",
+      "manufacturer_id": "94dbeed7-1eb1-4b4e-9f52-69535dace5a8",
+      "role": "produced_by",
+      "source_kind": "existing_reviewed_registry",
+      "evidence_ref": "reference/catalogue/saratov-curated-v2.json#saratov:numbered:A34",
+      "statement_sha256": "cc9de168d4bb577f5d9413258c0f59af778f1cbc41f2c10945fe23decb9174e5"
+    },
+    {
+      "catalogue_item_id": "93ef9c89-1ff8-42a2-8fad-07849a91ccc1",
+      "manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "role": "assembled_by",
+      "source_kind": "existing_reviewed_registry",
+      "evidence_ref": "reference/catalogue/saratov-curated-v2.json#saratov:numbered:A38",
+      "statement_sha256": "cc9de168d4bb577f5d9413258c0f59af778f1cbc41f2c10945fe23decb9174e5"
+    },
+    {
+      "catalogue_item_id": "cd88b9a4-8ac6-4f35-a850-faccb92958a7",
+      "manufacturer_id": "94dbeed7-1eb1-4b4e-9f52-69535dace5a8",
+      "role": "produced_by",
+      "source_kind": "existing_reviewed_registry",
+      "evidence_ref": "reference/catalogue/saratov-curated-v2.json#saratov:numbered:A41",
+      "statement_sha256": "cc9de168d4bb577f5d9413258c0f59af778f1cbc41f2c10945fe23decb9174e5"
+    },
+    {
+      "catalogue_item_id": "e0043d18-c72a-4bcb-a22f-f926ba51afbd",
+      "manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "role": "produced_by",
+      "source_kind": "project_owner_statement",
+      "evidence_ref": "reference/catalogue/saratov-factory-packaging-owner-20261210.json#A14",
+      "statement_sha256": "7c321cb509902a47d809db5dd7c2cac2df6b7a5cdb01c1f73bdd2699c2f084a1"
+    },
+    {
+      "catalogue_item_id": "3a09931a-9b95-44d8-8494-bedf32a4c0e4",
+      "manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "role": "produced_by",
+      "source_kind": "project_owner_statement",
+      "evidence_ref": "reference/catalogue/saratov-factory-packaging-owner-20261210.json#A15",
+      "statement_sha256": "7c321cb509902a47d809db5dd7c2cac2df6b7a5cdb01c1f73bdd2699c2f084a1"
+    }
+  ],
+  "group_logo_paths": {
+    "ru": "/ru/assets/catalogue-groups/soviet-factory-models-ru.png",
+    "en": "/en/assets/catalogue-groups/soviet-factory-models-en.png"
+  },
+  "group_logo_provenance": [
+    {
+      "locale": "ru",
+      "path": "frontend/public/assets/catalogue-groups/soviet-factory-models-ru.png",
+      "sha256": "500e433f3c496e4d89aab3bac6ea162e2e00f32a3b3b825bec5682952ce8f9ed",
+      "source_sha256": "9ac86edad5bd506bacf73863c13d9624e89958f948e85c2968918e0b26ea63a2",
+      "width": 960,
+      "height": 640,
+      "bytes": 287885,
+      "owner_generated": true
+    },
+    {
+      "locale": "en",
+      "path": "frontend/public/assets/catalogue-groups/soviet-factory-models-en.png",
+      "sha256": "fc2e434954da6c911097aed7dce0156f6aed44ca5a2cd081038fda295fa470ef",
+      "source_sha256": "2596009942bc9278346da614423afc1baa480a96d32fa72e7dacd0e5b3ecc015",
+      "width": 960,
+      "height": 640,
+      "bytes": 288600,
+      "owner_generated": true
+    }
+  ]
+}

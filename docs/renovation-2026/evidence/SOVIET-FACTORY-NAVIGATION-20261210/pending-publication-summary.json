@@ -1,0 +1,78 @@
+{
+  "schema": "OMA_FACTORY_NAVIGATION_PENDING_PUBLICATION_V1",
+  "recorded_at_utc": "2026-12-10T09:27:35.483652+00:00",
+  "current_verified_production_catalogue_items": 4053,
+  "production_state_basis": "Prior completed anonymous RU/EN PASS_PUBLIC_SCOPE; new follow-up production-ledger remains empty while browser control is disconnected.",
+  "new_followup_cards_published": 0,
+  "pending_new_cards": 4,
+  "approved_new_masters": 3,
+  "provided_existing_master_to_reuse": 1,
+  "pending_items": [
+    {
+      "key": "GAZ-24-four-copper",
+      "name_ru": "ГАЗ-24 «Волга», четыре фары — медный",
+      "name_en": "GAZ-24 Volga, four headlamps — copper",
+      "prototype": "ГАЗ-24 «Волга»",
+      "colour": "Медный; светлый салон",
+      "scale": null,
+      "source": "https://www.vitber.com/ru/lot/35623",
+      "image_sha256": "55035f83705fedfe08b323c5d762bae659bb1d8a1ae81b290411eca3b5953dad",
+      "manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "status": "QA_READY"
+    },
+    {
+      "key": "GAZ-3102-original-green",
+      "name_ru": "ГАЗ-3102 «Волга», оригинальная горьковская форма — зелёный",
+      "name_en": "GAZ-3102 Volga, original Gorky tooling — green",
+      "prototype": "ГАЗ-3102 «Волга»",
+      "colour": "Зелёный; красно-коричневый салон; золотистые колпаки",
+      "scale": "1:43",
+      "source": "https://www.youtube.com/watch?v=V9l-a0oAfGY",
+      "image_sha256": "f99cda0ffb339c683649ae3400541ca1c8387a6cb6f030999461520ad0b2164a",
+      "manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "status": "QA_READY"
+    },
+    {
+      "key": "GAZ-3102-gai-yellow",
+      "name_ru": "ГАЗ-3102 «Волга», ГАИ — жёлтый / синий",
+      "name_en": "GAZ-3102 Volga, traffic police — yellow / blue",
+      "prototype": "ГАЗ-3102 «Волга»",
+      "colour": "Жёлтый; синий капот и полоса; синий маяк",
+      "scale": "1:43",
+      "source": "https://antikskupka.ru/product/gaz-3102-miliciya-gorkovskaya-volga/",
+      "image_sha256": "7abfc888930c5ba9880f7cf09801db14ca1119cb080fecd47e934d837a779635",
+      "manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "status": "QA_READY"
+    },
+    {
+      "key": "EMASH-uaz469",
+      "name_ru": "УАЗ-469, второе исполнение — кремовый / серый тент",
+      "name_en": "UAZ-469, second version — cream / grey hard top",
+      "prototype": "УАЗ-469",
+      "colour": "Кремовый; серый тент; чёрные колёса",
+      "scale": "1:43",
+      "source": "https://lmccforum.lviv.ua/viewtopic.php?t=318",
+      "image_sha256": "a55bd99e68e70c1958544bb404d7846471733a055160281e74e40d66b34cdb5b",
+      "manufacturer_id": null,
+      "status": "QA_READY"
+    }
+  ],
+  "owner_decisions": [
+    "Four-headlamp GAZ24 accepted with scale NULL pending independent confirmation.",
+    "Police fascia deliberately matches the original green GAZ tooling, per 2026-12-10 owner clarification."
+  ],
+  "framing_review": {
+    "GAZ-24-four-copper": "64.06% width is0.94percentagepoint below65% advisory band; accepted manually with complete silhouette, preserved long/low proportions and balanced margins. No distortion.",
+    "GAZ-3102-original-green": "69.79% width;43.75% height retained as natural aspect.",
+    "GAZ-3102-gai-yellow": "68.75% width;48.44% height, complete beacon and mirrors."
+  },
+  "browser_block": "Mandatory manual takeover pending; no browser action in this evidence task.",
+  "kherson": {
+    "planned_child_number": 11,
+    "manufacturer_id": null,
+    "state": "PLANNED_NOT_CREATED_NO_UUID_INVENTED"
+  },
+  "persistent_group_backend": "Implemented locally with additive0083 and ten existing explicit manufacturer targets; no production migration/deployment in this task.",
+  "owner_source_facts_A14_A15": "Draft typed and normalized input only; no staging, approval, apply, SourceRecord IDs or database assignment invented.",
+  "image_or_photo_binaries_in_this_evidence": false
+}

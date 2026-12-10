@@ -1,0 +1,70 @@
+{
+  "schema": "OMA_FACTORY_NAVIGATION_FINAL_LOCAL_HTTP_V1",
+  "checked_at_utc": "2026-12-10T09:45:21.022502+00:00",
+  "source": "Anonymous GET to local preview adapter; not production group deployment",
+  "group_key": "soviet-factory-models",
+  "manufacturer_count": 11,
+  "group_item_count": 81,
+  "unique_item_ids": 81,
+  "global_public_items": 4057,
+  "child_manufacturers": [
+    {
+      "id": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+      "name": "Вега",
+      "item_count": 3
+    },
+    {
+      "id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "name": "ГАЗ",
+      "item_count": 7
+    },
+    {
+      "id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+      "name": "Двигатель",
+      "item_count": 4
+    },
+    {
+      "id": "6bebc258-124e-4b5a-af88-3a6351ea5a06",
+      "name": "Киевская фабрика игрушек им. Ватутина",
+      "item_count": 1
+    },
+    {
+      "id": "d5feefa5-97be-4b19-b330-735c578d6aef",
+      "name": "КЭМЗ",
+      "item_count": 1
+    },
+    {
+      "id": "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+      "name": "Прогресс (Москва)",
+      "item_count": 2
+    },
+    {
+      "id": "f4e9b9f8-5516-44b1-a555-d6871144e88b",
+      "name": "РААЗ",
+      "item_count": 1
+    },
+    {
+      "id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+      "name": "Советские ремейки",
+      "item_count": 54
+    },
+    {
+      "id": "94dbeed7-1eb1-4b4e-9f52-69535dace5a8",
+      "name": "УАЗ",
+      "item_count": 2
+    },
+    {
+      "id": "96c44123-4381-4e57-90c7-d30952afbde0",
+      "name": "Электромаш (Херсон)",
+      "item_count": 1
+    },
+    {
+      "id": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "name": "Электроприбор",
+      "item_count": 5
+    }
+  ],
+  "passed": true,
+  "no_auth_or_private_state": true,
+  "media_grant_tokens_or_urls_persisted": false
+}

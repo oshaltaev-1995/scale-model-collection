@@ -4,7 +4,11 @@ import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
 
-export const CATALOGUE_SECTION_KEYS = ['saratov-lineage', 'nash-avtoprom'] as const;
+export const CATALOGUE_SECTION_KEYS = [
+  'saratov-lineage',
+  'nash-avtoprom',
+  'soviet-factory-models',
+] as const;
 export type CatalogueSectionKey = (typeof CATALOGUE_SECTION_KEYS)[number];
 
 export function catalogueSectionKey(value: string | null): CatalogueSectionKey | undefined {
@@ -15,6 +19,7 @@ export interface CatalogueManufacturer {
   id: string;
   name: string;
   display_name?: string | null;
+  navigation_label?: string | null;
   description?: string | null;
   logo_url?: string | null;
   logo_source_url?: string | null;
@@ -38,6 +43,9 @@ export interface CatalogueManufacturerGroup {
   logo_attribution?: string | null;
   public_slug?: string | null;
   landing_manufacturer_id?: string | null;
+  navigation_kind?: 'item_cohort' | 'manufacturer_children';
+  manufacturer_count?: number;
+  series_count?: number;
   is_catalogue_placeholder?: boolean;
 }
 
@@ -325,6 +333,23 @@ export class CatalogueService {
   listManufacturerGroups(): Observable<CatalogueManufacturerGroupPage> {
     return this.http.get<CatalogueManufacturerGroupPage>(
       `${this.apiBase}/catalogue/manufacturer-groups`,
+    );
+  }
+
+  listGroupManufacturers(
+    key: string,
+    page = 1,
+    pageSize = 12,
+  ): Observable<CatalogueManufacturerPage> {
+    const requestedPage = Number.isSafeInteger(page) && page > 0 ? page : 1;
+    const requestedSize = Number.isSafeInteger(pageSize)
+      ? Math.min(100, Math.max(1, pageSize))
+      : 12;
+    return this.http.get<CatalogueManufacturerPage>(
+      `${this.apiBase}/catalogue/manufacturer-groups/${encodeURIComponent(key)}/manufacturers`,
+      {
+        params: new HttpParams().set('page', requestedPage).set('page_size', requestedSize),
+      },
     );
   }
 

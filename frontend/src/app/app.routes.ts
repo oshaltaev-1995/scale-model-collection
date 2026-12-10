@@ -359,7 +359,11 @@ export const routes: Routes = [
     path: `catalogue/sections/${sectionKey}`,
     data: { sectionKey },
     loadComponent: () =>
-      import('./catalogue/catalogue-page').then((module) => module.CataloguePage),
+      sectionKey === 'soviet-factory-models'
+        ? import('./catalogue/manufacturer-group-page').then(
+            (module) => module.CatalogueManufacturerGroupPage,
+          )
+        : import('./catalogue/catalogue-page').then((module) => module.CataloguePage),
   })),
   {
     path: 'catalogue/search',

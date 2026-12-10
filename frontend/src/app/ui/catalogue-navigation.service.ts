@@ -18,6 +18,7 @@ export type NavigationManufacturer = Pick<
   | 'id'
   | 'name'
   | 'display_name'
+  | 'navigation_label'
   | 'public_slug'
   | 'item_count'
   | 'series_count'
@@ -25,7 +26,14 @@ export type NavigationManufacturer = Pick<
 >;
 export type NavigationGroup = Pick<
   CatalogueManufacturerGroup,
-  'key' | 'name' | 'display_name' | 'item_count' | 'landing_manufacturer_id'
+  | 'key'
+  | 'name'
+  | 'display_name'
+  | 'item_count'
+  | 'landing_manufacturer_id'
+  | 'navigation_kind'
+  | 'manufacturer_count'
+  | 'series_count'
 >;
 export interface CatalogueNavigationData {
   manufacturers: NavigationManufacturer[];
@@ -58,23 +66,26 @@ export class CatalogueNavigationService {
         ),
       }).pipe(
         map(({ manufacturers, groups }) => ({
-          manufacturers: manufacturers.map((row) => ({
-            id: row.id,
-            name: row.name,
-            display_name: row.display_name,
-            public_slug: row.public_slug,
-            item_count: row.item_count,
-            series_count: row.series_count,
-            is_catalogue_placeholder: row.is_catalogue_placeholder,
-          })),
+          manufacturers: manufacturers.map((row) => this.manufacturerText(row)),
           groups: groups.items.map((row) => ({
             key: row.key,
             name: row.name,
             display_name: row.display_name,
             item_count: row.item_count,
             landing_manufacturer_id: row.landing_manufacturer_id,
+            navigation_kind: row.navigation_kind,
+            manufacturer_count: row.manufacturer_count,
+            series_count: row.series_count,
           })),
         })),
+      ),
+    );
+  }
+
+  manufacturers(groupKey: string): Observable<NavigationManufacturer[]> {
+    return this.cached(`group-manufacturers:${groupKey}`, () =>
+      this.manufacturerPage(1, groupKey).pipe(
+        map((rows) => rows.map((row) => this.manufacturerText(row))),
       ),
     );
   }
@@ -95,20 +106,34 @@ export class CatalogueNavigationService {
     return this.cached(`group:${key}`, () => this.seriesPage(key, 1));
   }
 
-  private manufacturerPage(page: number): Observable<CatalogueManufacturer[]> {
+  private manufacturerPage(page: number, groupKey?: string): Observable<CatalogueManufacturer[]> {
     const params = new HttpParams().set('page', page).set('page_size', 100);
-    return this.http
-      .get<CatalogueManufacturerPage>(`${this.apiBase}/catalogue/manufacturers`, { params })
-      .pipe(
-        switchMap((response) => {
-          if (response.items.length && page * 100 < response.total) {
-            return this.manufacturerPage(page + 1).pipe(
-              map((rest) => [...response.items, ...rest]),
-            );
-          }
-          return of(response.items);
-        }),
-      );
+    const path = groupKey
+      ? `/catalogue/manufacturer-groups/${encodeURIComponent(groupKey)}/manufacturers`
+      : '/catalogue/manufacturers';
+    return this.http.get<CatalogueManufacturerPage>(`${this.apiBase}${path}`, { params }).pipe(
+      switchMap((response) => {
+        if (response.items.length && page * 100 < response.total) {
+          return this.manufacturerPage(page + 1, groupKey).pipe(
+            map((rest) => [...response.items, ...rest]),
+          );
+        }
+        return of(response.items);
+      }),
+    );
+  }
+
+  private manufacturerText(row: CatalogueManufacturer): NavigationManufacturer {
+    return {
+      id: row.id,
+      name: row.name,
+      display_name: row.display_name,
+      navigation_label: row.navigation_label,
+      public_slug: row.public_slug,
+      item_count: row.item_count,
+      series_count: row.series_count,
+      is_catalogue_placeholder: row.is_catalogue_placeholder,
+    };
   }
 
   private seriesPage(group: string, page: number): Observable<CatalogueSeries[]> {

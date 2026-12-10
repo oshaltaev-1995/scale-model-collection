@@ -1,0 +1,54 @@
+{
+  "schema": "OMA_FACTORY_OWNER_SOURCEINPUT_REVIEW_PLAN_V1",
+  "state": "DRAFT_NO_DATABASE_OPERATIONS",
+  "source_key_proposal": "saratov-factory-owner-20261210",
+  "adapter_note": "No existing arbitrary-file CLI stage command. A reviewed configured adapter or direct host-authorized stage_catalogue_snapshot service is needed before per-record review; do not use fixture adapter or direct SQL on production.",
+  "source_reference": "reference/catalogue/saratov-factory-packaging-owner-20261210.json",
+  "source_sha256": "7c321cb509902a47d809db5dd7c2cac2df6b7a5cdb01c1f73bdd2699c2f084a1",
+  "rows": [
+    {
+      "source_record_key": "project-owner-factory-20261210:A14",
+      "target_catalogue_item_id": "e0043d18-c72a-4bcb-a22f-f926ba51afbd",
+      "model_number": "A14",
+      "source_kind": "project_owner_statement",
+      "assertion_sha256": "7c321cb509902a47d809db5dd7c2cac2df6b7a5cdb01c1f73bdd2699c2f084a1",
+      "proposed_action": "link",
+      "producer_manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "producer_manufacturer_name": "ГАЗ",
+      "role": "produced_by",
+      "preserve_primary_manufacturer_id": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+      "preserve_base_uuid": true,
+      "preserve_series_id": null,
+      "preserve_media_id": "59caa6bc-ffea-5791-a4d2-da57fd144823",
+      "create_new_item": false,
+      "create_variant": false,
+      "state": "DRAFT_SOURCEINPUT_NOT_STAGED_NOT_REVIEWED_NOT_APPLIED"
+    },
+    {
+      "source_record_key": "project-owner-factory-20261210:A15",
+      "target_catalogue_item_id": "3a09931a-9b95-44d8-8494-bedf32a4c0e4",
+      "model_number": "A15",
+      "source_kind": "project_owner_statement",
+      "assertion_sha256": "7c321cb509902a47d809db5dd7c2cac2df6b7a5cdb01c1f73bdd2699c2f084a1",
+      "proposed_action": "link",
+      "producer_manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "producer_manufacturer_name": "ГАЗ",
+      "role": "produced_by",
+      "preserve_primary_manufacturer_id": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+      "preserve_base_uuid": true,
+      "preserve_series_id": null,
+      "preserve_media_id": "c7a8619b-5da8-53cb-af56-fa3c228610f9",
+      "create_new_item": false,
+      "create_variant": false,
+      "state": "DRAFT_SOURCEINPUT_NOT_STAGED_NOT_REVIEWED_NOT_APPLIED"
+    }
+  ],
+  "future_cli": [
+    "smc-catalogue ingestion-request SOURCE_UUID --request-key UNIQUE_REQUEST_KEY --operator OWNER_OPERATOR_REF",
+    "smc-catalogue record-show RECORD_UUID",
+    "smc-catalogue approve-link RECORD_UUID EXISTING_ITEM_UUID --operator OWNER_OPERATOR_REF",
+    "smc-catalogue apply RECORD_UUID --operator OWNER_OPERATOR_REF"
+  ],
+  "preservation_contract": "_link_candidate applies specialized source evidence and a source link with fields={} to the existing Item. It does not create a base or rewrite manufacturer_id,series_id,colour or media. Existing valid source assertions stay historical.",
+  "curation_status_note": "facts.curation_status=approved means the supplied owner assertion is accepted as curated input; it is not CatalogueSourceRecord.status. No SourceRecord UUID, review timestamp or reviewed_candidate_hash has been fabricated."
+}

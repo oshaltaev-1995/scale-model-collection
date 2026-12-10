@@ -156,8 +156,22 @@ small {
   overflow-wrap: anywhere;
 }
 
+.child-manufacturer-list li {
+  display: flex;
+  align-items: center;
+}
+
+.child-manufacturer-list a {
+  flex: 1;
+  min-width: 0;
+}
+
 .back-to-manufacturers {
   display: none;
+}
+.back-to-manufacturers.nested-back {
+  display: block;
+  margin: 0 0 12px -8px;
 }
 p {
   line-height: 1.5;

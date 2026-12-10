@@ -85,7 +85,9 @@ export class DiscoveryHomePage implements OnDestroy {
 
   protected catalogueName(catalogue: DiscoveryCatalogue): string {
     if (catalogue.kind === 'manufacturer')
-      return catalogue.value.display_name || catalogue.value.name;
+      return (
+        catalogue.value.navigation_label || catalogue.value.display_name || catalogue.value.name
+      );
     const group = catalogue.value;
     if (group.key === 'saratov-lineage') {
       return $localize`:@@cataloguePublicMakerSaratov:Saratov line`;

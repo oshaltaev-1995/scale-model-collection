@@ -45,7 +45,7 @@ from scale_model_collection.catalogue_presentation_groups import (
     CATALOGUE_PRESENTATION_GROUPS,
     PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI,
     PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM,
-    PUBLIC_MANUFACTURER_GROUPS,
+    public_manufacturer_group_keys,
     public_manufacturer_group_predicate,
 )
 from scale_model_collection.catalogue_search import (
@@ -913,11 +913,11 @@ async def list_items(
         predicates.append(CatalogueItem.manufacturer_id == manufacturer_id)
     resolved_group_manufacturer_id: UUID | None = None
     if manufacturer_group is not None:
-        if manufacturer_group not in PUBLIC_MANUFACTURER_GROUPS:
+        if manufacturer_group not in await public_manufacturer_group_keys(session):
             raise auth_error(
                 "CATALOGUE_MANUFACTURER_GROUP_INVALID", status.HTTP_422_UNPROCESSABLE_ENTITY
             )
-        predicates.append(public_manufacturer_group_predicate(manufacturer_group))
+        predicates.append(await public_manufacturer_group_predicate(session, manufacturer_group))
         normalized_name = {
             PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI: "deagostini",
             PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM: "наш автопром",

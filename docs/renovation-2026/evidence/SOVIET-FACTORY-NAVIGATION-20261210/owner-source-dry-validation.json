@@ -1,0 +1,25 @@
+{
+  "schema": "OMA_FACTORY_OWNER_SOURCEINPUT_DRY_VALIDATION_V1",
+  "validated_at_utc": "2026-12-10T09:11:45.185357+00:00",
+  "source_kind": "project_owner_statement",
+  "source_assertion_sha256": "7c321cb509902a47d809db5dd7c2cac2df6b7a5cdb01c1f73bdd2699c2f084a1",
+  "records": 2,
+  "typed_input_validation": "PASS",
+  "existing_normalizer": "PASS; no issues",
+  "exact_target_ids": [
+    "e0043d18-c72a-4bcb-a22f-f926ba51afbd",
+    "3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+  ],
+  "production_assignment_facts": 2,
+  "role": "produced_by",
+  "new_base_items": 0,
+  "variants": 0,
+  "database_connections": 0,
+  "stage_calls": 0,
+  "approve_calls": 0,
+  "apply_calls": 0,
+  "canonical_reference_and_media_ids_preserved_in_plan": true,
+  "input_sha256": "35ca32cf474817f3e411a0023b7b5d686003234557cbf97ed5b205ca88570a56",
+  "status": "PASS_DRY_ONLY",
+  "input_filename": "owner-source-input.json"
+}

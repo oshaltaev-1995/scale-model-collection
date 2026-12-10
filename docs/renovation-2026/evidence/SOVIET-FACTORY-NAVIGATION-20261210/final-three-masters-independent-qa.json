@@ -1,0 +1,195 @@
+{
+  "schema": "OMA_THREE_FACTORY_MASTERS_FINAL_INDEPENDENT_QA_V1",
+  "checked_at_utc": "2026-12-10T09:21:11.641510+00:00",
+  "results": {
+    "GREEN": {
+      "filename": "exec-0a0a2b77-ddbb-48d1-859d-ab82c0951f69.png",
+      "sha256": "f99cda0ffb339c683649ae3400541ca1c8387a6cb6f030999461520ad0b2164a",
+      "actual_references_viewed": [
+        {
+          "filename": "ГАЗ - ГАЗ 3102.png",
+          "sha256": "c22cfb683baf84ad69e0124e375b2d3d2d7e75b6e269116a311152fec4fec269",
+          "dimensions": [1970, 1102]
+        },
+        {
+          "filename": "ГАЗ - ГАЗ 3102-2.png",
+          "sha256": "c84793faf0365f19b2184d3e7f63dbbcbb557a6d294fc23431ba175dcba15270",
+          "dimensions": [1966, 1148]
+        }
+      ],
+      "raster_v2": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 1.98,
+        "border_p95_delta": 3,
+        "corner_patch_spread": 0.59,
+        "background_compliant": true,
+        "subject_bbox": [232, 304, 1304, 752],
+        "subject_width_ratio": 0.6979,
+        "subject_height_ratio": 0.4375,
+        "margins": [0.151, 0.2969, 0.151, 0.2656],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      },
+      "status": "RECOMMEND_ACCEPT_WITH_ADVISORY_HEIGHT",
+      "geometry_and_colour": "PASS_FOR_VISIBLE_REFERENCE_FEATURES",
+      "matches": [
+        "Same green simplified four-door GAZ-3102 miniature body, roof/window outline, low hood and boot.",
+        "Flat wide chrome grille/rectangular lamp panel and protruding bumper overriders match the provided green specimen.",
+        "Gold-tone wheel discs, black tyres and red-orange seats match both owner photographs.",
+        "Nose-left front three-quarter view and full silhouette retained; no hands, watermark or source background."
+      ],
+      "limitations": [
+        "Canonical width69.79% is inside the current66–70% aim. Height43.75% is below ordinary passenger-car calibration; retain natural proportions, record advisory exception.",
+        "Hidden underside/opposite-side microdetail and factory provenance are not independently established by these views."
+      ]
+    },
+    "POLICE_WITHDRAWN": {
+      "filename": "exec-2971932b-3e16-4709-9dd6-d095fd23d51b.png",
+      "sha256": "e5989c262e7014f7a51682c17bff1af97d2e57098a6624f3180a969bfe02ae2e",
+      "actual_references_viewed": [
+        {
+          "filename": "ГАЗ - газ 3102 гаи.jpg",
+          "sha256": "d5c83c7cb29f77a5cc638d8070a1acc615649eccce7af618ca557f0d53b1f519",
+          "dimensions": [400, 281]
+        }
+      ],
+      "raster_v2": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.04,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.28,
+        "background_compliant": true,
+        "subject_bbox": [240, 256, 1288, 752],
+        "subject_width_ratio": 0.6823,
+        "subject_height_ratio": 0.4844,
+        "margins": [0.1562, 0.25, 0.1615, 0.2656],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      },
+      "status": "WITHDRAWN_DO_NOT_PUBLISH",
+      "reason": "Latest Owner instruction requires the police3102 to share the flat original-factory frontal panel of the green model. This candidate has the Saratov-style indicator/headlamp fascia and has been explicitly withdrawn by root while a corrected fascia candidate is generated.",
+      "visible_livery_notes": [
+        "Yellow body, blue hood, continuous blue side stripe, white МИЛИЦИЯ text, blue roof beacon and silver wheel covers follow the400px photo at a broad level.",
+        "Small plain red door roundel is deliberately unspecified because the source does not resolve its internal emblem; no detailed invented coat of arms should be added."
+      ],
+      "raster_note": "Technical canvas/background pass does not override the withdrawn fascia identity."
+    },
+    "COPPER": {
+      "filename": "exec-a1deed0d-0505-4316-9a00-f5dbd6855cad.png",
+      "sha256": "55035f83705fedfe08b323c5d762bae659bb1d8a1ae81b290411eca3b5953dad",
+      "actual_references_viewed": [
+        {
+          "filename": "ГАЗ - ГАЗ 24 волга 4 фары - 1.jpeg",
+          "sha256": "13fe8c63ddab5ecd05f22ec1119a4553bcda800be6e2bf4f0d31db44dcff66f2",
+          "dimensions": [900, 600]
+        },
+        {
+          "filename": "ГАЗ - ГАЗ 24 волга 4 фары - 2.jpeg",
+          "sha256": "31ead42c5a476b5cefd98b711267ad7459b5b3f2afbadb56756323dd6b62992c",
+          "dimensions": [900, 600]
+        }
+      ],
+      "raster_v2": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 2.39,
+        "border_p95_delta": 4,
+        "corner_patch_spread": 0.84,
+        "background_compliant": true,
+        "subject_bbox": [280, 288, 1264, 736],
+        "subject_width_ratio": 0.6406,
+        "subject_height_ratio": 0.4375,
+        "margins": [0.1823, 0.2812, 0.1771, 0.2812],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      },
+      "status": "RECOMMEND_ACCEPT_WITH_ADVISORY_FRAMING",
+      "geometry_and_colour": "PASS_FOR_VISIBLE_REFERENCE_FEATURES",
+      "matches": [
+        "Four round headlamps in two pairs and horizontal grille match this specific toy casting; not the ordinary two-headlamp Saratov face.",
+        "Copper-orange body, cream interior/white steering wheel and silver wheel discs match both reference views.",
+        "Raised central hood panel, cowl vents, window/door outlines and rear-pillar vents retain the distinctive simplified miniature geometry.",
+        "Clean paint presentation removes specimen wear; it does not invent an extra service livery or equipment."
+      ],
+      "limitations": [
+        "Canonical width64.06% is slightly below ordinary65–73% calibration and below the current66–70% aim. Height43.75% also remains advisory REVIEW; no clipping or border defect.",
+        "Scale is not inferable from these pictures. Per latest Owner instruction, publish unresolved scale as NULL; never label1:43 by assumption.",
+        "Exact factory attribution follows the separately reviewed owner/source evidence, not this illustration QA."
+      ]
+    },
+    "POLICE_V3": {
+      "schema": "OMA_POLICE_GAZ3102_FASCIA_V3_INDEPENDENT_QA_V1",
+      "checked_at_utc": "2026-12-10T09:22:14.974116+00:00",
+      "status": "RECOMMEND_ACCEPT_WITH_DOCUMENTED_FRONT_SOURCE_AND_ADVISORY_HEIGHT",
+      "candidate": {
+        "filename": "exec-63577b74-d655-4a8a-b260-ce9c255ee88d.png",
+        "sha256": "7abfc888930c5ba9880f7cf09801db14ca1119cb080fecd47e934d837a779635"
+      },
+      "raster_v2": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 4.61,
+        "border_p95_delta": 6,
+        "corner_patch_spread": 0.22,
+        "background_compliant": true,
+        "subject_bbox": [232, 256, 1288, 752],
+        "subject_width_ratio": 0.6875,
+        "subject_height_ratio": 0.4844,
+        "margins": [0.151, 0.25, 0.1615, 0.2656],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      },
+      "geometry_matches": [
+        "Flat wide grille/headlamp panel now follows the approved green factory miniature: vertical chrome slats, rectangular lamp units and projecting bumper overriders. The prior Saratov-style orange corner-lamp fascia was removed.",
+        "Complete front-left three-quarter vehicle, nose left; blue beacon and both front-fender mirrors remain inside the canvas.",
+        "Yellow-orange body, blue hood, continuous blue upper-side stripe, white МИЛИЦИЯ and silver wheel covers retain the service appearance supported by the supplied small photo."
+      ],
+      "source_basis": {
+        "front_fascia": "Explicit latest Owner confirmation that this factory police3102 shares the green specimen frontal tooling. This is a declared Owner-source choice, not a claim that the400px police photograph independently proves every frontal detail.",
+        "livery_and_beacon": "Compared with the actual supplied400px ГАЗ - газ3102гаи image.",
+        "reference_input_dispatch": "Root reports three actual conditioning inputs; this independent QA verifies the supplied images/output appearance, not an independent historical image-generation dispatch log."
+      },
+      "door_marking": "Small plain red roundel intentionally remains unspecified. Its interior coat-of-arms details cannot be recovered from the small source and must not be invented.",
+      "framing": "Width68.75% meets the current66–70% aim. Overall height48.44% remains below ordinary51–61% advisory calibration. Preserve natural geometry; no stretching or full numeric-PASS claim.",
+      "recommendation": "The requested fascia correction is visible and the technical canvas/background/clipping checks pass. Use v3; every earlier police fascia remains withdrawn. Record the Owner-source frontal choice and advisory-height limitation.",
+      "prior_police_versions": "WITHDRAWN_DO_NOT_PUBLISH",
+      "image_edits": 0,
+      "new_generations_by_reviewer": 0,
+      "publication_mutations": 0
+    }
+  },
+  "reference_count": 5,
+  "technical_summary": "Current GREEN/POLICE_V3/COPPER masters pass exact1536x1024 opaque canvas, canonical v2 background tolerances and clipping. GREEN andPOLICE_V3 widths meet66–70%; COPPER width64.06% remains advisory review. All ordinary height calibrations remain REVIEW. Previous police fascias remain withdrawn.",
+  "scope": "Visual/read-only raster QA only; no image edits, new generation, publication, catalogue mutation or factory/scale authentication.",
+  "raster_function": "inspect_visual_standard_raster",
+  "image_edits": 0,
+  "generated_images_by_reviewer": 0,
+  "publication_mutations": 0,
+  "updated_at_utc": "2026-12-10T09:22:15.023507+00:00"
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "OMA_FACTORY_PACKAGING_OWNER_ASSERTION_V1",
+  "recorded_on": "2026-12-10",
+  "source_kind": "project_owner_statement",
+  "source_scope": "Historical attribution supplied in the project conversation; not a new photographic verification.",
+  "claims": [
+    {
+      "manufacturer": "ГАЗ",
+      "families": [
+        "ГАЗ-24",
+        "ГАЗ-3102",
+        "ГАЗ-13 Чайка"
+      ],
+      "same_saratov_moulds": true,
+      "packaging": [
+        "Some releases used GAZ-specific boxes; others used boxes matching the Saratov line.",
+        "GAZ packages included a paper insert with article, price and date stamp; Saratov date stamps were on the box."
+      ]
+    },
+    {
+      "manufacturer": "УАЗ",
+      "families": [
+        "УАЗ-469",
+        "УАЗ-452"
+      ],
+      "same_saratov_moulds": true,
+      "packaging": [
+        "Boxes could match Saratov boxes; the style of factory/date stamps distinguished UAZ production."
+      ]
+    }
+  ],
+  "catalogue_policy": {
+    "reuse_existing_base_ids": true,
+    "reuse_illustration_only_when_colour_body_and_equipment_match": true,
+    "record_factory_and_packaging_provenance_separately": true,
+    "do_not_create_invented_geometry_or_new_base_item_solely_for_packaging": true,
+    "no_claim_of_all_colour_combinations": true,
+    "gaz_14_is_not_the_shared_saratov_gaz_13": true,
+    "four_headlight_gaz_24_scale_needs_separate_confirmation": true
+  },
+  "existing_reviewed_production_links": [
+    {
+      "catalogue_item_id": "cef586aa-4564-41b8-8b01-53b0b5be0c35",
+      "model_number": "A34",
+      "manufacturer_id": "94dbeed7-1eb1-4b4e-9f52-69535dace5a8",
+      "role": "produced_by"
+    },
+    {
+      "catalogue_item_id": "93ef9c89-1ff8-42a2-8fad-07849a91ccc1",
+      "model_number": "A38",
+      "manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "role": "assembled_by"
+    },
+    {
+      "catalogue_item_id": "cd88b9a4-8ac6-4f35-a850-faccb92958a7",
+      "model_number": "A41",
+      "manufacturer_id": "94dbeed7-1eb1-4b4e-9f52-69535dace5a8",
+      "role": "produced_by"
+    }
+  ],
+  "pending_source_review": [
+    {
+      "catalogue_item_id": "e0043d18-c72a-4bcb-a22f-f926ba51afbd",
+      "model_number": "A14",
+      "family": "ГАЗ-24",
+      "manufacturer": "ГАЗ",
+      "state": "owner_assertion_accepted_for_local_preview_pending_canonical_source_ingestion",
+      "asserted_role": "produced_by"
+    },
+    {
+      "catalogue_item_id": "3a09931a-9b95-44d8-8494-bedf32a4c0e4",
+      "model_number": "A15",
+      "family": "ГАЗ-13 Чайка",
+      "manufacturer": "ГАЗ",
+      "state": "owner_assertion_accepted_for_local_preview_pending_canonical_source_ingestion",
+      "asserted_role": "produced_by"
+    }
+  ]
+}

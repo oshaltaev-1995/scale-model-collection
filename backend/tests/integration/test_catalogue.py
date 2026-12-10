@@ -1048,6 +1048,11 @@ async def test_public_manufacturer_groups_are_exact_complete_and_saratov_is_52_i
         "items": [
             {
                 "key": PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI,
+                "display_name": None,
+                "description": None,
+                "navigation_kind": "item_cohort",
+                "manufacturer_count": 1,
+                "series_count": 0,
                 "item_count": 2,
                 "logo_url": None,
                 "logo_source_url": None,
@@ -1056,6 +1061,11 @@ async def test_public_manufacturer_groups_are_exact_complete_and_saratov_is_52_i
             },
             {
                 "key": PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM,
+                "display_name": None,
+                "description": None,
+                "navigation_kind": "item_cohort",
+                "manufacturer_count": 1,
+                "series_count": 0,
                 "item_count": 2,
                 "logo_url": None,
                 "logo_source_url": None,
@@ -1064,6 +1074,11 @@ async def test_public_manufacturer_groups_are_exact_complete_and_saratov_is_52_i
             },
             {
                 "key": PUBLIC_MANUFACTURER_GROUP_SARATOV,
+                "display_name": None,
+                "description": None,
+                "navigation_kind": "item_cohort",
+                "manufacturer_count": 2,
+                "series_count": 1,
                 "item_count": 2,
                 "logo_url": None,
                 "logo_source_url": None,

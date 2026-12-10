@@ -100,4 +100,42 @@ describe('CatalogueService', () => {
     expect(service.errorMessage(new HttpErrorResponse({ status: 404 }))).toContain('unavailable');
     expect(service.errorMessage(new Error('network'))).toContain('could not load');
   });
+
+  it('loads one bounded page of real group manufacturers through the dedicated endpoint', () => {
+    service.listGroupManufacturers('soviet-factory-models').subscribe();
+    const first = http.expectOne(
+      (candidate) =>
+        candidate.url ===
+        '/api/v1/catalogue/manufacturer-groups/soviet-factory-models/manufacturers',
+    );
+    expect(first.request.params.get('page')).toBe('1');
+    expect(first.request.params.get('page_size')).toBe('12');
+    first.flush({ items: [], page: 1, page_size: 12, total: 0 });
+
+    service.listGroupManufacturers('soviet-factory-models', 2, 24).subscribe();
+    const next = http.expectOne((candidate) =>
+      candidate.url.endsWith('/soviet-factory-models/manufacturers'),
+    );
+    expect(next.request.params.get('page')).toBe('2');
+    expect(next.request.params.get('page_size')).toBe('24');
+    next.flush({ items: [], page: 2, page_size: 24, total: 0 });
+  });
+
+  it('encodes the group key and bounds invalid pagination before sending public requests', () => {
+    service.listGroupManufacturers('factory/group', -2, 200).subscribe();
+    const bounded = http.expectOne((candidate) =>
+      candidate.url.endsWith('/factory%2Fgroup/manufacturers'),
+    );
+    expect(bounded.request.params.get('page')).toBe('1');
+    expect(bounded.request.params.get('page_size')).toBe('100');
+    bounded.flush({ items: [], page: 1, page_size: 100, total: 0 });
+
+    service.listGroupManufacturers('factories', Number.NaN, Number.NaN).subscribe();
+    const fallback = http.expectOne((candidate) =>
+      candidate.url.endsWith('/factories/manufacturers'),
+    );
+    expect(fallback.request.params.get('page')).toBe('1');
+    expect(fallback.request.params.get('page_size')).toBe('12');
+    fallback.flush({ items: [], page: 1, page_size: 12, total: 0 });
+  });
 });

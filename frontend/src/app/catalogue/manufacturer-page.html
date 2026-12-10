@@ -82,7 +82,14 @@
       >
         <summary i18n="@@catalogueAllModelsLink">All models and search</summary>
         <section aria-labelledby="maker-records-title">
-          <h2 id="maker-records-title" i18n="@@catalogueRecordsTitle">Catalogue records</h2>
+          <h2
+            id="maker-records-title"
+            #makerModelsHeading
+            tabindex="-1"
+            i18n="@@catalogueRecordsTitle"
+          >
+            Catalogue records
+          </h2>
           <form class="taxonomy-filters ui-surface" (ngSubmit)="applyFilters()">
             <label for="manufacturer-search"
               ><span i18n="@@catalogueSearchLabel">Search Catalogue</span

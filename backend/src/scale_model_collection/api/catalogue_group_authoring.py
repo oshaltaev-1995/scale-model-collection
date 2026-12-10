@@ -93,7 +93,11 @@ async def _group(session: DBSession, key: str, *, read: bool = False) -> Catalog
         .where(CataloguePresentationGroup.key == key)
         .with_for_update(read=read)
     )
-    if group is None or group.editorial_state == "archived":
+    if (
+        group is None
+        or group.editorial_state == "archived"
+        or group.navigation_kind != "item_cohort"
+    ):
         raise auth_error("CATALOGUE_GROUP_NOT_FOUND", status.HTTP_404_NOT_FOUND)
     return group
 
@@ -130,7 +134,10 @@ async def list_groups(
             counted.c.member_position,
         )
         .outerjoin(counted, counted.c.presentation_group_id == CataloguePresentationGroup.id)
-        .where(CataloguePresentationGroup.editorial_state != "archived")
+        .where(
+            CataloguePresentationGroup.editorial_state != "archived",
+            CataloguePresentationGroup.navigation_kind == "item_cohort",
+        )
         .order_by(CataloguePresentationGroup.display_order, CataloguePresentationGroup.key)
     )
     return [_response(group, count, position) for group, count, position in rows]

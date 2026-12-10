@@ -1,0 +1,101 @@
+{
+  "schema": "OMA_FACTORY_NAVIGATION_COMPLETED_PUBLICATION_V1",
+  "recorded_at_utc": "2026-12-10T09:46:51.121928+00:00",
+  "status": "COMPLETED_FOUR_CARDS_IMAGES_THREE_DEFAULT_LOGOS",
+  "previous_checkpoint_preserved": "pending-publication-summary.json",
+  "public_catalogue_items_ru_en": 4057,
+  "public_primary_images_ru_en": 4057,
+  "new_cards": 4,
+  "new_images": 4,
+  "new_accepted_masters": 3,
+  "provided_master_reused_unchanged": 1,
+  "new_manufacturers": 1,
+  "activated_default_logos": 3,
+  "items": [
+    {
+      "key": "EMASH-uaz469",
+      "catalogue_item_id": "5927c5e1-a124-4e83-9344-e62bbba4cf17",
+      "media_id": "2947ea17-5077-5e4e-a3ba-e7eed91a67fa",
+      "master_sha256": "a55bd99e68e70c1958544bb404d7846471733a055160281e74e40d66b34cdb5b",
+      "editorial_state": "published",
+      "image_status": "published"
+    },
+    {
+      "key": "GAZ-3102-original-green",
+      "catalogue_item_id": "94290d2f-32f8-4909-ac6f-b8fde1440b97",
+      "media_id": "b6e3ddea-bcf7-5772-96a3-b8eaddb71748",
+      "master_sha256": "f99cda0ffb339c683649ae3400541ca1c8387a6cb6f030999461520ad0b2164a",
+      "editorial_state": "published",
+      "image_status": "published"
+    },
+    {
+      "key": "GAZ-3102-gai-yellow",
+      "catalogue_item_id": "e74a7922-7cd5-49b9-bfd5-41e0aafb279e",
+      "media_id": "244ac07b-9135-5430-98d4-6425ce379ad9",
+      "master_sha256": "7abfc888930c5ba9880f7cf09801db14ca1119cb080fecd47e934d837a779635",
+      "editorial_state": "published",
+      "image_status": "published"
+    },
+    {
+      "key": "GAZ-24-four-copper",
+      "catalogue_item_id": "a3412dfc-36a7-4207-b00b-d406be328142",
+      "media_id": "00a85676-357b-549b-83e5-93c25dab3fc4",
+      "master_sha256": "55035f83705fedfe08b323c5d762bae659bb1d8a1ae81b290411eca3b5953dad",
+      "editorial_state": "published",
+      "image_status": "published"
+    }
+  ],
+  "logos": [
+    {
+      "key": "KYIV",
+      "manufacturer_id": "6bebc258-124e-4b5a-af88-3a6351ea5a06",
+      "filename": "oma-logo-kyiv-toy-factory-ru.png",
+      "source_sha256": "8e6d1ed1b810268ec65a739025a6b7ad2e3fe3228c511b6c079e2bb980165e08",
+      "operation_id": "98d9fa76-8cb0-43e2-aef1-137343d46758",
+      "status": "active_default",
+      "ui_notice": "Логотип сохранён и активирован."
+    },
+    {
+      "key": "EMASH",
+      "manufacturer_id": "96c44123-4381-4e57-90c7-d30952afbde0",
+      "filename": "oma-logo-kherson-ru.png",
+      "source_sha256": "d022a6b840b85f829bd2029f0a497dd58761d634c55938471121ba4e2f285342",
+      "operation_id": "0ccb09c9-981b-4db7-b495-c41313bee77b",
+      "status": "active_default",
+      "ui_notice": "Логотип сохранён и активирован."
+    },
+    {
+      "key": "UAZ",
+      "manufacturer_id": "94dbeed7-1eb1-4b4e-9f52-69535dace5a8",
+      "filename": "oma-logo-uaz-ru.png",
+      "source_sha256": "b290d58641c4559c0984f3d321a3e893cafb6a6156a2fb74f2f1fa1f5fa67bd9",
+      "operation_id": "a0ab0e07-715d-4612-ad4b-88ed5f457f85",
+      "status": "active_default",
+      "ui_notice": "Логотип сохранён и активирован."
+    }
+  ],
+  "kherson": {
+    "manufacturer_id": "96c44123-4381-4e57-90c7-d30952afbde0",
+    "state": "REAL_PUBLISHED_MANUFACTURER",
+    "local_group_member_order": 10,
+    "total_local_group_children": 11
+  },
+  "local_group": {
+    "unique_items": 81,
+    "children": 11,
+    "production_deployment": false,
+    "schema0083_applied_to_production": false
+  },
+  "source_correction": {
+    "state": "saved_as_suitability_review_and_republished",
+    "verbatim": "Provenance correction: the generic upload note incorrectly describes a new ImageGen render made during this publication. This exact master was supplied by the owner in OMA_VERSTAS_Soviet_Factory_Illustrations_2026-12-10.zip, file10_EMASH/EMASH-uaz469.png, and was reused unchanged. No new generation for the Kherson UAZ was performed in this publication task. Master SHA-256 a55bd99e68e70c1958544bb404d7846471733a055160281e74e40d66b34cdb5b. The archive records a real miniature-photo reference input SHA-25666177e18497eb297323877774cb715ff426d93aa7f007170a132e7655367e7cb; visible front body, cream/grey colours, rigid top and black wheels were compared independently. Hidden rear details and exact issue year are not certified. This note supersedes the generic creation-date/provider claim in the immutable upload declaration; rights basis remains owner-provided generated illustration for OMA VERSTAS.",
+    "original_declaration_retained": true,
+    "selected_master_media_and_bytes_unchanged": true,
+    "owner_authenticated_review_basis": "Root observed saved review acknowledgement and image republished; anonymous verifier fetched current item and derivative after this action."
+  },
+  "ordinary_framing_all_numeric_pass_claimed": false,
+  "copper_scale": null,
+  "pending_source_A14_A15": "Draft canonical sourceinput only, not staged/reviewed/applied; no new DB source/assignment IDs fabricated.",
+  "image_or_photo_binaries_in_evidence": false,
+  "uaz_logo_followup_checked_at_utc": "2026-12-10T09:59:11.053657+00:00"
+}

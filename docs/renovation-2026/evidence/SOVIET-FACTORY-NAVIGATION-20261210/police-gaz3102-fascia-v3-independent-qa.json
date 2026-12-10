@@ -1,0 +1,46 @@
+{
+  "schema": "OMA_POLICE_GAZ3102_FASCIA_V3_INDEPENDENT_QA_V1",
+  "checked_at_utc": "2026-12-10T09:22:14.974116+00:00",
+  "status": "RECOMMEND_ACCEPT_WITH_DOCUMENTED_FRONT_SOURCE_AND_ADVISORY_HEIGHT",
+  "candidate": {
+    "filename": "exec-63577b74-d655-4a8a-b260-ce9c255ee88d.png",
+    "sha256": "7abfc888930c5ba9880f7cf09801db14ca1119cb080fecd47e934d837a779635"
+  },
+  "raster_v2": {
+    "standard_version": "catalogue-illustration-visual-standard-v2",
+    "width": 1536,
+    "height": 1024,
+    "exact_canvas": true,
+    "opaque_canvas": true,
+    "border_mean_delta": 4.61,
+    "border_p95_delta": 6,
+    "corner_patch_spread": 0.22,
+    "background_compliant": true,
+    "subject_bbox": [232, 256, 1288, 752],
+    "subject_width_ratio": 0.6875,
+    "subject_height_ratio": 0.4844,
+    "margins": [0.151, 0.25, 0.1615, 0.2656],
+    "passenger_car_target": "review",
+    "clipping": "pass",
+    "problems": [
+      "subject framing is outside the ordinary passenger-car calibration band"
+    ]
+  },
+  "geometry_matches": [
+    "Flat wide grille/headlamp panel now follows the approved green factory miniature: vertical chrome slats, rectangular lamp units and projecting bumper overriders. The prior Saratov-style orange corner-lamp fascia was removed.",
+    "Complete front-left three-quarter vehicle, nose left; blue beacon and both front-fender mirrors remain inside the canvas.",
+    "Yellow-orange body, blue hood, continuous blue upper-side stripe, white МИЛИЦИЯ and silver wheel covers retain the service appearance supported by the supplied small photo."
+  ],
+  "source_basis": {
+    "front_fascia": "Explicit latest Owner confirmation that this factory police3102 shares the green specimen frontal tooling. This is a declared Owner-source choice, not a claim that the400px police photograph independently proves every frontal detail.",
+    "livery_and_beacon": "Compared with the actual supplied400px ГАЗ - газ3102гаи image.",
+    "reference_input_dispatch": "Root reports three actual conditioning inputs; this independent QA verifies the supplied images/output appearance, not an independent historical image-generation dispatch log."
+  },
+  "door_marking": "Small plain red roundel intentionally remains unspecified. Its interior coat-of-arms details cannot be recovered from the small source and must not be invented.",
+  "framing": "Width68.75% meets the current66–70% aim. Overall height48.44% remains below ordinary51–61% advisory calibration. Preserve natural geometry; no stretching or full numeric-PASS claim.",
+  "recommendation": "The requested fascia correction is visible and the technical canvas/background/clipping checks pass. Use v3; every earlier police fascia remains withdrawn. Record the Owner-source frontal choice and advisory-height limitation.",
+  "prior_police_versions": "WITHDRAWN_DO_NOT_PUBLISH",
+  "image_edits": 0,
+  "new_generations_by_reviewer": 0,
+  "publication_mutations": 0
+}

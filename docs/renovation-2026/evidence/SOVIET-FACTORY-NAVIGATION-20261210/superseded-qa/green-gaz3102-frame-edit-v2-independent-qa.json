@@ -1,0 +1,84 @@
+{
+  "schema": "OMA_GREEN_GAZ3102_FRAME_EDIT_V2_INDEPENDENT_QA_V1",
+  "checked_at_utc": "2026-12-10T09:17:41.140741+00:00",
+  "status": "REVIEW_FRAMING",
+  "standard_function": "scale_model_collection.catalogue_illustration_visual_standard.inspect_visual_standard_raster",
+  "candidates": {
+    "raw": {
+      "filename": "exec-788bf921-f1f6-478d-87f5-091deedf27c4.png",
+      "sha256": "1409bd8680717e4d9e9bae0f3dd17d04c30becd2c7439fbea8821fc06f7cfecf",
+      "canonical_raster_v2": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.83,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.41,
+        "background_compliant": true,
+        "subject_bbox": [96, 256, 1448, 832],
+        "subject_width_ratio": 0.8802,
+        "subject_height_ratio": 0.5625,
+        "margins": [0.0625, 0.25, 0.0573, 0.1875],
+        "passenger_car_target": "review",
+        "clipping": "pass",
+        "problems": [
+          "subject framing is outside the ordinary passenger-car calibration band"
+        ]
+      },
+      "native_resolution_mask_proxy": {
+        "threshold": 48,
+        "bbox": [93, 257, 1447, 826],
+        "width_percent": 88.151,
+        "height_percent": 55.566
+      },
+      "owner_width_66_70_percent": false
+    },
+    "frame_edit_v2": {
+      "filename": "exec-4a0305e9-c7d9-4e59-8d28-1b415003fae9.png",
+      "sha256": "3516343c7b51d4511b621e360c4920245346c646ddc05c9bae1c4d05f3d70c26",
+      "canonical_raster_v2": {
+        "standard_version": "catalogue-illustration-visual-standard-v2",
+        "width": 1536,
+        "height": 1024,
+        "exact_canvas": true,
+        "opaque_canvas": true,
+        "border_mean_delta": 3.51,
+        "border_p95_delta": 5,
+        "corner_patch_spread": 0.21,
+        "background_compliant": true,
+        "subject_bbox": [288, 320, 1240, 728],
+        "subject_width_ratio": 0.6198,
+        "subject_height_ratio": 0.3984,
+        "margins": [0.1875, 0.3125, 0.1927, 0.2891],
+        "passenger_car_target": "fail",
+        "clipping": "pass",
+        "problems": [
+          "subject scale has excessive whitespace or exceeds the safe canvas area"
+        ]
+      },
+      "native_resolution_mask_proxy": {
+        "threshold": 48,
+        "bbox": [285, 324, 1246, 724],
+        "width_percent": 62.565,
+        "height_percent": 39.062
+      },
+      "owner_width_66_70_percent": false
+    }
+  },
+  "visual_matches_retained": [
+    "green four-door miniature body and front-left view",
+    "chrome vertical grille/rectangular lamps and bumper overriders",
+    "gold-tone wheel discs, black tyres and red-orange seats"
+  ],
+  "visual_limits": [
+    "V2 has cleaner/brighter chrome and a little sharper body trim; no independently established change of basic prototype geometry.",
+    "Both owner references were viewed; hidden body/underside and factory provenance are not proved by these views."
+  ],
+  "background_interpretation_correction": "Earlier raw background FAIL described exact RGB/flatness, not the canonical v2 tolerance test. The actual canonical raster v2 results recorded here take precedence for technical compliance; exact-hex diagnostics do not imply canonical failure.",
+  "framing_decision": "The edited car is roughly62.5% wide, below both the ordinary v2 width calibration and the Owner66–70% optional bound. It is fully inside the canvas. Width and height must not be forced independently by stretching.",
+  "no_image_edits": true,
+  "no_generation_calls": true,
+  "no_publication": true
+}

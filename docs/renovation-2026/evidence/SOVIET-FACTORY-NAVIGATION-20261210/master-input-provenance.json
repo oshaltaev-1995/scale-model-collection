@@ -1,0 +1,225 @@
+{
+  "schema": "OMA_FACTORY_NAVIGATION_ACCEPTED_MASTER_INPUTS_V1",
+  "recorded_at_utc": "2026-12-10T09:27:35.482707+00:00",
+  "approved_current_masters": [
+    {
+      "catalogue_queue_key": "GAZ-24-four-copper",
+      "filename": "GAZ-24-four-copper-final-v2.png",
+      "sha256": "55035f83705fedfe08b323c5d762bae659bb1d8a1ae81b290411eca3b5953dad",
+      "image": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "format": "PNG"
+      },
+      "target_manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "scale": null,
+      "root_framing_acceptance": "64.06% width is0.94percentagepoint below65% advisory band; accepted manually with complete silhouette, preserved long/low proportions and balanced margins. No distortion.",
+      "root_recorded_final_tool_call": {
+        "key": "GAZ-24-four-copper-final-v2",
+        "tool": "built_in_image_gen",
+        "conditioning_parameter": "referenced_image_paths",
+        "transparent_background": false,
+        "inputs": [
+          {
+            "position": 1,
+            "filename": "exec-e17fa2ef-8c0b-4ed9-a3c1-1780392e87d8.png",
+            "sha256": "f947c444f5d7d6f36081ecd0f4920851f439e3f74b092f24069020d1a0f450af",
+            "byte_size": 1636896,
+            "role": "previous generated copper candidate; preserve casting geometry and livery"
+          },
+          {
+            "position": 2,
+            "filename": "ГАЗ - ГАЗ 24 волга 4 фары - 1.jpeg",
+            "sha256": "13fe8c63ddab5ecd05f22ec1119a4553bcda800be6e2bf4f0d31db44dcff66f2",
+            "byte_size": 49659,
+            "role": "actual owner auction photo; four-lamp casting geometry and copper colour"
+          }
+        ],
+        "prompt": "Composition-only correction of image1. SHRINK complete copper-bronze car and itscontactshadow byapproximately12percent aroundcanvascentre: current completewidth1190px, desired1040–1060px. Leave about238blankpixelsoneachsideofthe1536canvas. Keep exactdistinctive4roundheadlamps(twoeachside), broadshallowhorizontalgrille, lowangular4doorbody, raisedpolygonalbonnetoutline, lightcreaminterior, smallsilver dishwheels, narrowbumpers. Preserve the subject geometry and every visible feature of image1; supportingphoto confirms these.  Keep exact1536x1024 opaque landscape canvas, nose LEFT, rearRIGHT, completecar and all equipment. Preserve subject geometry, colours, clean archival rendering and exact natural proportions, no horizontal raster mirroring. Absolutely flat uniform warm museumivory#F3EAD8 RGB243,234,216 everywhere except vehicle and a shortsoftcontactshadow. No gradients/grain/vignette/horizon/scenery/text/watermarks. Do not zoom the car back up tofillcanvas. Supporting actual photo is geometry/livery reference only, never restore its background/watermark/hands.",
+        "prompt_sha256": "314bc57a3385579776af1fca8b9d3f1246484f335e673b83860e7aa3cf2711c3"
+      },
+      "publication_state": "PUBLISHED_OWNER_UI_AND_ANONYMOUS_PUBLIC_READ_VERIFIED",
+      "catalogue_item_id": "a3412dfc-36a7-4207-b00b-d406be328142",
+      "published_media_id": "00a85676-357b-549b-83e5-93c25dab3fc4"
+    },
+    {
+      "catalogue_queue_key": "GAZ-3102-original-green",
+      "filename": "GAZ-3102-original-green-final-v3.png",
+      "sha256": "f99cda0ffb339c683649ae3400541ca1c8387a6cb6f030999461520ad0b2164a",
+      "image": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "format": "PNG"
+      },
+      "target_manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "scale": "1:43",
+      "root_framing_acceptance": "69.79% width;43.75% height retained as natural aspect.",
+      "root_recorded_final_tool_call": {
+        "key": "GAZ-3102-original-green-final-v3",
+        "tool": "built_in_image_gen",
+        "conditioning_parameter": "referenced_image_paths",
+        "transparent_background": false,
+        "inputs": [
+          {
+            "position": 1,
+            "filename": "exec-4a0305e9-c7d9-4e59-8d28-1b415003fae9.png",
+            "sha256": "3516343c7b51d4511b621e360c4920245346c646ddc05c9bae1c4d05f3d70c26",
+            "byte_size": 1322744,
+            "role": "previous generated composition candidate; preserve geometry and livery"
+          },
+          {
+            "position": 2,
+            "filename": "ГАЗ - ГАЗ 3102.png",
+            "sha256": "c22cfb683baf84ad69e0124e375b2d3d2d7e75b6e269116a311152fec4fec269",
+            "byte_size": 1667768,
+            "role": "actual owner photo; green model geometry and colour"
+          }
+        ],
+        "prompt": "Composition-only correction of image1. Enlarge the existing car by approximately8percent from its present size, keeping it centred. Current entire car is960pxwide; desired complete width1040–1060px in1536canvas, about68–69percent. Its leftbumper should be aroundx238 and rightbumperaroundx1298. Change no car design/details: distinctive flat-front original GAZ3102, emeraldgreenbody, red-brown seats, gold wheels, flatheadlamppanel. Keep exact1536x1024 opaque landscape canvas, nose LEFT, rearRIGHT, completecar and all equipment. Preserve subject geometry, colours, clean archival rendering and exact natural proportions, no horizontal raster mirroring. Absolutely flat uniform warm museumivory#F3EAD8 RGB243,234,216 everywhere except vehicle and a shortsoftcontactshadow. No gradients/grain/vignette/horizon/scenery/text/watermarks. Do not zoom the car back up tofillcanvas. Supporting actual photo is geometry/livery reference only, never restore its background/watermark/hands.",
+        "prompt_sha256": "a49761e2a7bfe411dff91681b14400a79c3e246b829c6c555b1b1499bfb25062"
+      },
+      "publication_state": "PUBLISHED_OWNER_UI_AND_ANONYMOUS_PUBLIC_READ_VERIFIED",
+      "catalogue_item_id": "94290d2f-32f8-4909-ac6f-b8fde1440b97",
+      "published_media_id": "b6e3ddea-bcf7-5772-96a3-b8eaddb71748"
+    },
+    {
+      "catalogue_queue_key": "GAZ-3102-gai-yellow",
+      "filename": "GAZ-3102-gai-yellow-original-fascia-v3.png",
+      "sha256": "7abfc888930c5ba9880f7cf09801db14ca1119cb080fecd47e934d837a779635",
+      "image": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB",
+        "format": "PNG"
+      },
+      "target_manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "scale": "1:43",
+      "root_framing_acceptance": "68.75% width;48.44% height, complete beacon and mirrors.",
+      "root_recorded_final_tool_call": {
+        "key": "GAZ-3102-gai-yellow-original-fascia-v3",
+        "tool": "built_in_image_gen",
+        "conditioning_parameter": "referenced_image_paths",
+        "transparent_background": false,
+        "inputs": [
+          {
+            "position": 1,
+            "filename": "GAZ-3102-gai-yellow-pre-fascia-v2.png",
+            "sha256": "e5989c262e7014f7a51682c17bff1af97d2e57098a6624f3180a969bfe02ae2e",
+            "byte_size": 1347775,
+            "role": "previous generated police candidate; livery and composition"
+          },
+          {
+            "position": 2,
+            "filename": "GAZ-3102-original-green-final-v3.png",
+            "sha256": "f99cda0ffb339c683649ae3400541ca1c8387a6cb6f030999461520ad0b2164a",
+            "byte_size": 1318886,
+            "role": "approved generated green master; exact flat original-factory frontal geometry per owner instruction, not colour"
+          },
+          {
+            "position": 3,
+            "filename": "ГАЗ - газ 3102 гаи.jpg",
+            "sha256": "d5c83c7cb29f77a5cc638d8070a1acc615649eccce7af618ca557f0d53b1f519",
+            "byte_size": 9784,
+            "role": "actual owner400px police photograph; livery/beacon/stripe reference; unresolved badge interior"
+          }
+        ],
+        "prompt": "Precise historical front-fascia correction of Image1 (yellow/blue traffic police GAZ3102). Owner explicitly requests the SAME ORIGINAL GAZ-factory FRONT as the GREEN car in Image2, which is the exact front-fascia geometry reference, not a colour reference. Replace the ENTIRE grille/headlamp face and narrow bumper arrangement in Image1 with Image2's flat full-width chrome face: broad flat chrome panel containing a wide shallow central grille of straight vertical slots and simple rectangular headlight areas directlybeside it; NO orange upright corner lenses, NO central red badge, NO later Saratov grille outline, NO chunky black bumperguards. Use the same plain narrow chrome wraparound bumper and two small rounded guards as greenImage2. Keep the yellow body's correct yellowfrontfenders, bluebonnet and blue shoulderstripe, the one blue cylindrical roof beacon, brown interior, chromefender-mountedmirrors, silver dish hubcaps, small МИЛИЦИЯ text and understated red circular doorbadge. Preserve all remainingyellowbody geometry, windows, doors, colours and composition. Image3 is real yellow service miniature reference for livery andequipment. Genuine front-left threequarter view with driver'sleftside, noseleft. Keep EXACT1536x1024 opaque3:2 canvas and fullcararound1060pxwidth (69percent), centredwithamplemargins. Nozoom/noextracar. Uniform warmmuseumivory#F3EAD8 RGB243,234,216 flatbackground with onlyshortsoftcontactshadow; no gradients/texture/vignette/horizon. Clean restrained realistic catalogue illustration; no hands/box/watermarks or additionaltext. Change front hardware only and retain the accepted scaleofImage1.",
+        "prompt_sha256": "29995e19dd1c43a3c513364dffc322d61987ec496b8149ec0b83ec3719780b17"
+      },
+      "publication_state": "PUBLISHED_OWNER_UI_AND_ANONYMOUS_PUBLIC_READ_VERIFIED",
+      "catalogue_item_id": "e74a7922-7cd5-49b9-bfd5-41e0aafb279e",
+      "published_media_id": "244ac07b-9135-5430-98d4-6425ce379ad9"
+    }
+  ],
+  "actual_owner_reference_files": [
+    {
+      "filename": "ГАЗ - ГАЗ 24 волга 4 фары - 1.jpeg",
+      "sha256": "13fe8c63ddab5ecd05f22ec1119a4553bcda800be6e2bf4f0d31db44dcff66f2",
+      "byte_size": 49659,
+      "actual_visual_reference_viewed": true
+    },
+    {
+      "filename": "ГАЗ - ГАЗ 24 волга 4 фары - 2.jpeg",
+      "sha256": "31ead42c5a476b5cefd98b711267ad7459b5b3f2afbadb56756323dd6b62992c",
+      "byte_size": 58793,
+      "actual_visual_reference_viewed": true
+    },
+    {
+      "filename": "ГАЗ - ГАЗ 3102-2.png",
+      "sha256": "c84793faf0365f19b2184d3e7f63dbbcbb557a6d294fc23431ba175dcba15270",
+      "byte_size": 1898122,
+      "actual_visual_reference_viewed": true
+    },
+    {
+      "filename": "ГАЗ - ГАЗ 3102.png",
+      "sha256": "c22cfb683baf84ad69e0124e375b2d3d2d7e75b6e269116a311152fec4fec269",
+      "byte_size": 1667768,
+      "actual_visual_reference_viewed": true
+    },
+    {
+      "filename": "ГАЗ - газ 3102 гаи.jpg",
+      "sha256": "d5c83c7cb29f77a5cc638d8070a1acc615649eccce7af618ca557f0d53b1f519",
+      "byte_size": 9784,
+      "actual_visual_reference_viewed": true
+    }
+  ],
+  "initial_reference_conditioned_jobs": [
+    {
+      "key": "GAZ-3102-original-green",
+      "tool": "built_in_image_gen",
+      "conditioning_parameter": "referenced_image_paths",
+      "inputs": [
+        {
+          "filename": "ГАЗ - ГАЗ 3102.png",
+          "sha256": "c22cfb683baf84ad69e0124e375b2d3d2d7e75b6e269116a311152fec4fec269",
+          "role": "actual owner photo; original generation geometry and colour reference"
+        },
+        {
+          "filename": "ГАЗ - ГАЗ 3102-2.png",
+          "sha256": "c84793faf0365f19b2184d3e7f63dbbcbb557a6d294fc23431ba175dcba15270",
+          "role": "actual owner photo; original generation geometry and colour reference"
+        }
+      ],
+      "prompt_sha256": "c9a99fdacc3259440eb7fe473bd97ec7e6d75d33b130f80d0c6e1ac4bae35b2b"
+    },
+    {
+      "key": "GAZ-24-four-copper-v1",
+      "tool": "built_in_image_gen",
+      "conditioning_parameter": "referenced_image_paths",
+      "inputs": [
+        {
+          "filename": "ГАЗ - ГАЗ 24 волга 4 фары - 1.jpeg",
+          "sha256": "13fe8c63ddab5ecd05f22ec1119a4553bcda800be6e2bf4f0d31db44dcff66f2",
+          "role": "actual owner photo; original generation geometry and colour reference"
+        },
+        {
+          "filename": "ГАЗ - ГАЗ 24 волга 4 фары - 2.jpeg",
+          "sha256": "31ead42c5a476b5cefd98b711267ad7459b5b3f2afbadb56756323dd6b62992c",
+          "role": "actual owner photo; original generation geometry and colour reference"
+        }
+      ],
+      "prompt_sha256": "656f1d49a89d8d8dc6565aa85edcf83811f563498c7606c0ec8acdc389ed4ad8"
+    }
+  ],
+  "provenance_scope": "Final and initial conditioning arguments are the root-recorded built-in image tool calls; this review rehashed every actual listed input and selected output. The independent visual QA did not replay the image tool dispatch or independently authenticate provider internals. Saved arguments are not described as an additional cryptographic provider receipt.",
+  "copied_image_pixels": false,
+  "superseded_police_fascias": "Withdrawn; only original-fascia-v3 is current.",
+  "no_python_image_editing_by_reviewer": true,
+  "publication_completed_at_utc": "2026-12-10T09:46:51.121591+00:00",
+  "provided_master_reused_unchanged": {
+    "catalogue_queue_key": "EMASH-uaz469",
+    "catalogue_item_id": "5927c5e1-a124-4e83-9344-e62bbba4cf17",
+    "published_media_id": "2947ea17-5077-5e4e-a3ba-e7eed91a67fa",
+    "manufacturer_id": "96c44123-4381-4e57-90c7-d30952afbde0",
+    "filename": "10_EMASH/EMASH-uaz469.png",
+    "archive_filename": "OMA_VERSTAS_Soviet_Factory_Illustrations_2026-12-10.zip",
+    "archive_sha256": "0930a499eb2f234225fd30c5035803c12c7bfb3ad2438dc4239560100141f892",
+    "master_sha256": "a55bd99e68e70c1958544bb404d7846471733a055160281e74e40d66b34cdb5b",
+    "reference_sha256_from_supplied_archive": "66177e18497eb297323877774cb715ff426d93aa7f007170a132e7655367e7cb",
+    "new_generation_for_this_item": false,
+    "immutable_generic_upload_note_corrected_by_later_owner_review": true,
+    "correction_receipt": "final-public-kherson-after-correction.json"
+  }
+}

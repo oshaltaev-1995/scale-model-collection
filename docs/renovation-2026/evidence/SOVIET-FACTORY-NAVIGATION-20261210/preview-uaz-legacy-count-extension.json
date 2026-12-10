@@ -1,0 +1,95 @@
+{
+  "schema": "OMA_LOCAL_UAZ_LOGO_LEGACY_SERIES_EXTENSION_V1",
+  "status": "PASS_LOCAL_SCOPE",
+  "checked_at_utc": "2026-12-10T10:02:13.543895+00:00",
+  "scope": "One final loopback bridge restart; no CUA, account, DB or production mutation by this verifier.",
+  "catalogue_counts": {
+    "group_manufacturers": 11,
+    "group_unique_items": 81,
+    "global_items": 4057,
+    "GAZ": 7,
+    "UAZ": 2,
+    "Kherson": 1,
+    "Remakes": 54
+  },
+  "english_logo_bindings_loaded": 48,
+  "uaz_logos": [
+    {
+      "maker_key": "UAZ",
+      "manufacturer_id": "94dbeed7-1eb1-4b4e-9f52-69535dace5a8",
+      "locale": "ru",
+      "route_kind": "upstream_default",
+      "source_sha256": "b290d58641c4559c0984f3d321a3e893cafb6a6156a2fb74f2f1fa1f5fa67bd9",
+      "mime": "image/webp",
+      "format": "WEBP",
+      "size": [
+        794,
+        488
+      ],
+      "sha256": "fc49e58e9f7c741c967dc048715a588bf33f9b61ae059cd97eb6b0658ec2ad22",
+      "decoded": true,
+      "checked_at_utc": "2026-12-10T10:02:13.543895+00:00",
+      "operation_id": "a0ab0e07-715d-4612-ad4b-88ed5f457f85",
+      "public_default_path_matches_activated_operation": true,
+      "source_matches_owner_ledger": true
+    },
+    {
+      "maker_key": "UAZ",
+      "manufacturer_id": "94dbeed7-1eb1-4b4e-9f52-69535dace5a8",
+      "locale": "en",
+      "route_kind": "local_en_override",
+      "source_sha256": "0d0a03cc89c0c1d315071c50bc3045117dc1fe4e14d69a68c4599f8c4277df9a",
+      "mime": "image/png",
+      "format": "PNG",
+      "size": [
+        934,
+        640
+      ],
+      "sha256": "f91738063b39806d4f8ea9617b073b416e80fa721e7cd5a531f0ed4e53f5ada8",
+      "decoded": true,
+      "checked_at_utc": "2026-12-10T10:02:13.543895+00:00",
+      "display_sha256": "f91738063b39806d4f8ea9617b073b416e80fa721e7cd5a531f0ed4e53f5ada8",
+      "source_matches_preview_manifest": true,
+      "body_matches_preview_display_sha256": true
+    }
+  ],
+  "legacy_series_metadata": {
+    "ru": {
+      "group_counts": {
+        "deagostini": 10,
+        "nash-avtoprom": 0,
+        "saratov-lineage": 0
+      },
+      "real_series_endpoint_totals": {
+        "deagostini": 10,
+        "nash-avtoprom": 0,
+        "saratov-lineage": 0
+      },
+      "matching_overview_counts": {}
+    },
+    "en": {
+      "group_counts": {
+        "deagostini": 10,
+        "nash-avtoprom": 0,
+        "saratov-lineage": 0
+      },
+      "real_series_endpoint_totals": {
+        "deagostini": 10,
+        "nash-avtoprom": 0,
+        "saratov-lineage": 0
+      },
+      "matching_overview_counts": {}
+    }
+  },
+  "fresh_http_checks_passed": 34,
+  "unit_tests_passed": 30,
+  "ruff_check": "PASS",
+  "kyiv_kherson_body_redownloads": 0,
+  "frontend_server_left_running": true,
+  "bridge_left_running": true,
+  "browser_reload_required_for_previous_client_navigation_cache": true,
+  "limitations": [
+    "API/body checks only; root owns final browser and served frontend-bundle review.",
+    "Production locale-specific logo foundation is not asserted deployed; UAZ EN is a local override and RU is the active shared production default."
+  ]
+}

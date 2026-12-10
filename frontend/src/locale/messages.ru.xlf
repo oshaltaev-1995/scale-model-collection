@@ -34876,6 +34876,22 @@
         <source>Browse section: <x id="SECTION_NAME" equiv-text="label"/></source>
         <target state="final">Открыть раздел: <x id="SECTION_NAME" equiv-text="label"/></target>
       </trans-unit>
+      <trans-unit id="catalogueBackToSection" datatype="html">
+        <source>Back to <x id="SECTION_NAME" equiv-text="parent.label"/></source>
+        <target state="final">Назад к <x id="SECTION_NAME" equiv-text="parent.label"/></target>
+      </trans-unit>
+      <trans-unit id="catalogueNavigationManufacturersLoading" datatype="html">
+        <source>Loading manufacturers…</source>
+        <target state="final">Загружаем производителей…</target>
+      </trans-unit>
+      <trans-unit id="catalogueNavigationManufacturersUnavailable" datatype="html">
+        <source>Manufacturers are unavailable.</source>
+        <target state="final">Не удалось загрузить производителей.</target>
+      </trans-unit>
+      <trans-unit id="catalogueManufacturerGroupUnavailable" datatype="html">
+        <source>This catalogue group is unavailable.</source>
+        <target state="final">Этот раздел каталога недоступен.</target>
+      </trans-unit>
       <trans-unit id="catalogueLogoLanguage" datatype="html">
         <source>Logo language</source>
         <target state="final">Язык логотипа</target>

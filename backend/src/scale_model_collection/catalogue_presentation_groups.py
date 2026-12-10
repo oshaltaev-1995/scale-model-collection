@@ -10,6 +10,7 @@ from types import MappingProxyType
 from uuid import UUID
 
 from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.models import (
@@ -24,6 +25,9 @@ from scale_model_collection.models import (
 from scale_model_collection.models import (
     CataloguePresentationGroupItem as DBCataloguePresentationGroupItem,
 )
+from scale_model_collection.models import (
+    CataloguePresentationGroupManufacturer as DBCataloguePresentationGroupManufacturer,
+)
 
 SARATOV_HISTORICAL_LINEAGE_V1 = "saratov-historical-lineage-v1"
 PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI = "deagostini"
@@ -33,6 +37,24 @@ PUBLIC_MANUFACTURER_GROUPS = (
     PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI,
     PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM,
     PUBLIC_MANUFACTURER_GROUP_SARATOV,
+)
+
+
+# Reviewed runtime metadata; the production image does not read repository reference files.
+SOVIET_FACTORY_GROUP_KEY = "soviet-factory-models"
+SOVIET_FACTORY_GROUP_ID = UUID("5e5d586f-aecf-5650-a8b4-770bfa81f76c")
+SOVIET_FACTORY_MANUFACTURER_IDS = (
+    UUID("4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3"),
+    UUID("341af179-ae8e-42fe-8385-0d87dab124c6"),
+    UUID("714fc65d-3b48-49fd-8eb8-e01c71bcbf27"),
+    UUID("77b11b5e-db2b-4a6f-9a8e-73cd880700ee"),
+    UUID("0cbd4e34-f2d7-4578-928d-7b622bc43f23"),
+    UUID("f4e9b9f8-5516-44b1-a555-d6871144e88b"),
+    UUID("d5feefa5-97be-4b19-b330-735c578d6aef"),
+    UUID("94dbeed7-1eb1-4b4e-9f52-69535dace5a8"),
+    UUID("6bebc258-124e-4b5a-af88-3a6351ea5a06"),
+    UUID("96c44123-4381-4e57-90c7-d30952afbde0"),
+    UUID("03b4e264-e382-4da3-88c6-d8c62f3ba9e9"),
 )
 
 
@@ -113,7 +135,37 @@ CATALOGUE_PRESENTATION_GROUPS = MappingProxyType(
 )
 
 
-def public_manufacturer_group_predicate(group_key: str) -> ColumnElement[bool]:
+async def public_navigation_groups(session: AsyncSession) -> list[DBCataloguePresentationGroup]:
+    return list(
+        (
+            await session.scalars(
+                select(DBCataloguePresentationGroup)
+                .where(
+                    DBCataloguePresentationGroup.navigation_kind == "manufacturer_children",
+                    DBCataloguePresentationGroup.editorial_state == "published",
+                )
+                .order_by(
+                    DBCataloguePresentationGroup.display_order, DBCataloguePresentationGroup.key
+                )
+            )
+        ).all()
+    )
+
+
+async def public_manufacturer_group_keys(session: AsyncSession) -> tuple[str, ...]:
+    return (
+        *PUBLIC_MANUFACTURER_GROUPS,
+        *(
+            row.key
+            for row in await public_navigation_groups(session)
+            if row.key not in PUBLIC_MANUFACTURER_GROUPS
+        ),
+    )
+
+
+async def public_manufacturer_group_predicate(
+    session: AsyncSession, group_key: str
+) -> ColumnElement[bool]:
     """Return the authoritative item predicate for a public Catalogue section."""
 
     if group_key == PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI:
@@ -133,4 +185,19 @@ def public_manufacturer_group_predicate(group_key: str) -> ColumnElement[bool]:
                 DBCataloguePresentationGroup.editorial_state == "published",
             )
         )
-    raise KeyError(group_key)
+    from scale_model_collection.catalogue_manufacturer_scope import maker_scope_predicate
+
+    maker_ids = list(
+        (
+            await session.scalars(
+                select(DBCataloguePresentationGroupManufacturer.manufacturer_id)
+                .join(DBCataloguePresentationGroup)
+                .where(
+                    DBCataloguePresentationGroup.key == group_key,
+                    DBCataloguePresentationGroup.navigation_kind == "manufacturer_children",
+                    DBCataloguePresentationGroup.editorial_state == "published",
+                )
+            )
+        ).all()
+    )
+    return await maker_scope_predicate(session, maker_ids)

@@ -7,6 +7,7 @@ import { CatalogueMegaMenu } from './catalogue-mega-menu';
 import {
   CatalogueNavigationData,
   CatalogueNavigationService,
+  NavigationManufacturer,
 } from './catalogue-navigation.service';
 
 const data: CatalogueNavigationData = {
@@ -18,6 +19,7 @@ const data: CatalogueNavigationData = {
   manufacturers: [
     { id: 'b', name: 'Beta', item_count: 2, series_count: 0 },
     { id: 'publisher', name: 'Publisher duplicate', item_count: 40, series_count: 10 },
+    { id: 'nap', name: 'Legacy NAP container', item_count: 30, series_count: 1 },
     { id: 'a', name: 'Alpha', item_count: 3, series_count: 2 },
     { id: 'different-id', name: 'DeAgostini', item_count: 1, series_count: 0 },
     { id: 'empty', name: 'Do not invent models', item_count: 0 },
@@ -32,21 +34,32 @@ describe('CatalogueMegaMenu', () => {
   let fixture: ComponentFixture<CatalogueMegaMenu> | undefined;
   let menu: ReturnType<typeof vi.fn>;
   let loadSeries: ReturnType<typeof vi.fn>;
+  let loadManufacturers: ReturnType<typeof vi.fn>;
   let requests: Subject<CatalogueSeries[]>[];
+  let manufacturerRequests: Subject<NavigationManufacturer[]>[];
 
   beforeEach(async () => {
     menu = vi.fn(() => of(data));
     requests = [];
+    manufacturerRequests = [];
     loadSeries = vi.fn(() => {
       const request = new Subject<CatalogueSeries[]>();
       requests.push(request);
+      return request.asObservable();
+    });
+    loadManufacturers = vi.fn(() => {
+      const request = new Subject<NavigationManufacturer[]>();
+      manufacturerRequests.push(request);
       return request.asObservable();
     });
     await TestBed.configureTestingModule({
       imports: [CatalogueMegaMenu],
       providers: [
         provideRouter([]),
-        { provide: CatalogueNavigationService, useValue: { menu, series: loadSeries } },
+        {
+          provide: CatalogueNavigationService,
+          useValue: { menu, series: loadSeries, manufacturers: loadManufacturers },
+        },
       ],
     }).compileComponents();
     vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
@@ -98,6 +111,7 @@ describe('CatalogueMegaMenu', () => {
     expect(root.querySelector('button[data-section-key="manufacturer:b"]')).toBeNull();
     expect(menu).toHaveBeenCalledOnce();
     expect(loadSeries).not.toHaveBeenCalled();
+    expect(loadManufacturers).not.toHaveBeenCalled();
   });
 
   it('loads one selected scope, renders its series links, and dismisses on actual navigation links', async () => {
@@ -122,23 +136,162 @@ describe('CatalogueMegaMenu', () => {
     expect(dismiss).toHaveBeenCalledOnce();
   });
 
-  it('preserves the special group scope, its direct route and a stable chevron after a true empty response', async () => {
+  it('links legacy model-only groups directly without offering an empty series level', async () => {
     const root = await create();
-    const button = await toggle(root, 'group:saratov-lineage');
-    expect(loadSeries).toHaveBeenCalledExactlyOnceWith({
-      kind: 'group',
-      key: 'saratov-lineage',
-      landingManufacturerId: undefined,
-    });
-    requests[0].next([]);
+    expect(root.querySelector('button[data-section-key="group:saratov-lineage"]')).toBeNull();
+    expect(root.querySelector('button[data-section-key="group:nash-avtoprom"]')).toBeNull();
+    expect(root.querySelector('a[href="/catalogue/sections/saratov-lineage"]')).not.toBeNull();
+    expect(root.querySelector('a[href="/catalogue/sections/nash-avtoprom"]')).not.toBeNull();
+    // Older APIs can still expose the real series count through the group's landing maker.
+    expect(root.querySelector('button[data-section-key="group:deagostini"]')).not.toBeNull();
+    expect(root.querySelector('#catalogue-menu-series')).toBeNull();
+    expect(loadSeries).not.toHaveBeenCalled();
+  });
+
+  it('respects explicit zero real series and localized navigation labels without changing maker routes', async () => {
+    menu.mockReturnValueOnce(
+      of({
+        groups: data.groups.map((group) => ({ ...group, series_count: 0 })),
+        manufacturers: [
+          ...data.manufacturers,
+          {
+            id: 'kyiv',
+            public_slug: 'kyiv-toy-factory',
+            name: 'Kyiv Toy Factory named after Vatutin',
+            display_name: 'Kyiv Toy Factory named after Vatutin',
+            navigation_label: 'Kyiv Toy Factory',
+            item_count: 1,
+            series_count: 0,
+          },
+          { id: 'remakes', name: 'Soviet Remakes', item_count: 54, series_count: 0 },
+        ],
+      }),
+    );
+    const root = await create();
+    expect(root.querySelector('button[data-section-key="group:deagostini"]')).toBeNull();
+    expect(root.querySelector('button[data-section-key="manufacturer:a"]')).not.toBeNull();
+    expect(root.querySelector('button[data-section-key="manufacturer:remakes"]')).toBeNull();
+    const kyiv = root.querySelector('a[href="/catalogue/manufacturers/kyiv-toy-factory"]');
+    expect(kyiv?.textContent?.trim()).toBe('Kyiv Toy Factory');
+    expect(root.textContent).not.toContain('named after Vatutin');
+    expect(root.querySelector('a[href="/catalogue/manufacturers/remakes"]')).not.toBeNull();
+  });
+
+  function withFactoryGroup(): CatalogueNavigationData {
+    return {
+      ...data,
+      groups: [
+        ...data.groups,
+        {
+          key: 'soviet-factory-models',
+          display_name: 'Soviet factory models',
+          item_count: 7,
+          navigation_kind: 'manufacturer_children',
+          manufacturer_count: 2,
+          series_count: 0,
+        },
+      ],
+    };
+  }
+
+  it('opens a manufacturer group lazily, links model-only children directly and returns through real series levels', async () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    menu.mockReturnValueOnce(of(withFactoryGroup()));
+    const root = await create();
+    expect(loadManufacturers).not.toHaveBeenCalled();
+    const groupButton = await toggle(root, 'group:soviet-factory-models');
+    expect(loadManufacturers).toHaveBeenCalledExactlyOnceWith('soviet-factory-models');
+    expect(loadSeries).not.toHaveBeenCalled();
+    expect(root.querySelector('.series-panel [role="status"]')?.textContent).toContain(
+      'Loading manufacturers',
+    );
+    expect(root.querySelector('.all-selected-models')?.getAttribute('href')).toBe(
+      '/catalogue/search?maker=soviet-factory-models',
+    );
+    expect(
+      root.querySelector('a[href="/catalogue/sections/soviet-factory-models"]'),
+    ).not.toBeNull();
+    const children = [data.manufacturers[0], data.manufacturers.find((row) => row.id === 'a')!];
+    manufacturerRequests[0].next(children);
+    manufacturerRequests[0].complete();
+    fixture!.detectChanges();
+    await fixture!.whenStable();
+    expect(
+      [...root.querySelectorAll('.child-manufacturer-list a')].map((link) =>
+        link.textContent?.trim(),
+      ),
+    ).toEqual(['Beta', 'Alpha']);
+    expect(root.querySelector('.child-manufacturer-list a')?.getAttribute('href')).toBe(
+      '/catalogue/manufacturers/b',
+    );
+    expect(
+      root.querySelector('.child-manufacturer-list button[data-section-key="manufacturer:b"]'),
+    ).toBeNull();
+    const originalRootAlpha = root.querySelector('button[data-section-key="manufacturer:a"]');
+    await toggle(root.querySelector<HTMLElement>('.series-panel')!, 'manufacturer:a');
+    expect(loadSeries).toHaveBeenCalledExactlyOnceWith({ kind: 'manufacturer', id: 'a' });
+    expect(groupButton.getAttribute('aria-expanded')).toBe('true');
+    expect(root.querySelector('.back-to-manufacturers')?.textContent?.trim()).toBe(
+      'Back to Soviet factory models',
+    );
+    expect(root.querySelector('.all-selected-models')?.getAttribute('href')).toBe(
+      '/catalogue/manufacturers/a',
+    );
+    requests[0].next([series('factory-series', 'A real product line')]);
     requests[0].complete();
     fixture!.detectChanges();
-    expect(root.querySelector('#catalogue-menu-series')?.textContent).toContain('No series');
-    expect(root.querySelector('.all-selected-models')?.getAttribute('href')).toBe(
-      '/catalogue/sections/saratov-lineage',
+    expect(root.querySelector('.series-list a')?.getAttribute('href')).toBe(
+      '/catalogue/series/factory-series',
     );
-    expect(button.isConnected).toBe(true);
-    expect(button.getAttribute('aria-expanded')).toBe('true');
+    root.querySelector<HTMLButtonElement>('.back-to-manufacturers')!.click();
+    manufacturerRequests[1].next(children);
+    manufacturerRequests[1].complete();
+    fixture!.detectChanges();
+    await fixture!.whenStable();
+    const restoredChild = root.querySelector(
+      '.child-manufacturer-list button[data-section-key="manufacturer:a"]',
+    );
+    expect(document.activeElement).toBe(restoredChild);
+    expect(document.activeElement).not.toBe(originalRootAlpha);
+    root.querySelector<HTMLButtonElement>('.back-to-manufacturers')!.click();
+    fixture!.detectChanges();
+    await fixture!.whenStable();
+    expect(root.querySelector('.series-panel')).toBeNull();
+    expect(document.activeElement).toBe(groupButton);
+  });
+
+  it('cancels a pending manufacturer group when switching to another real series scope', async () => {
+    menu.mockReturnValueOnce(of(withFactoryGroup()));
+    const root = await create();
+    await toggle(root, 'group:soviet-factory-models');
+    await toggle(root, 'manufacturer:a');
+    expect(manufacturerRequests[0].observed).toBe(false);
+    manufacturerRequests[0].next([{ id: 'wrong', name: 'Stale factory', item_count: 1 }]);
+    requests[0].next([series('right', 'Current series')]);
+    requests[0].complete();
+    fixture!.detectChanges();
+    expect(root.textContent).not.toContain('Stale factory');
+    expect(root.querySelector('.series-list')?.textContent).toContain('Current series');
+  });
+
+  it('retries manufacturer group failures and reports an empty group without a misleading series label', async () => {
+    menu.mockReturnValueOnce(of(withFactoryGroup()));
+    const root = await create();
+    await toggle(root, 'group:soviet-factory-models');
+    manufacturerRequests[0].error(new Error('unavailable'));
+    fixture!.detectChanges();
+    expect(root.querySelector('.series-panel [role="alert"]')?.textContent).toContain(
+      'Manufacturers are unavailable',
+    );
+    root.querySelector<HTMLButtonElement>('.series-panel [role="alert"] button')!.click();
+    manufacturerRequests[1].next([]);
+    manufacturerRequests[1].complete();
+    fixture!.detectChanges();
+    expect(loadManufacturers).toHaveBeenCalledTimes(2);
+    expect(root.querySelector('.series-panel')?.textContent).toContain(
+      'No manufacturers are available yet',
+    );
+    expect(root.querySelector('.series-panel')?.textContent).not.toContain('No series');
   });
 
   it('cancels the previous scope and ignores its late results when another manufacturer is selected', async () => {

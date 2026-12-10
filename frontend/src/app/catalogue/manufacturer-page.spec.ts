@@ -148,6 +148,39 @@ describe('CatalogueManufacturerPage', () => {
       expect(card?.textContent).toContain(String(expected.item_count));
     }
   });
+
+  it('keeps the full maker heading while a navigation container opens models directly', () => {
+    const api = TestBed.inject(CatalogueService);
+    api.getManufacturer = vi.fn(() =>
+      of({
+        manufacturer: {
+          ...manufacturer,
+          name: 'Kyiv Toy Factory',
+          display_name: 'Kyiv Toy Factory named after Vatutin',
+          navigation_label: 'Kyiv Toy Factory',
+        },
+        item_count: 1,
+        series: [],
+      }),
+    );
+    fixture.destroy();
+    query.next(convertToParamMap({}));
+    fixture = TestBed.createComponent(CatalogueManufacturerPage);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('app-catalogue-section-header h1')?.textContent).toBe(
+      'Kyiv Toy Factory named after Vatutin',
+    );
+    expect(root.querySelector('.maker-series')).toBeNull();
+    expect(root.querySelector('details')?.open).toBe(true);
+    expect(listItems).toHaveBeenLastCalledWith({
+      manufacturerId: 'maker-a',
+      q: '',
+      sort: 'catalogue',
+      page: 1,
+      pageSize: 12,
+    });
+  });
   it('paginates all series without truncating later catalogues', () => {
     const api = TestBed.inject(CatalogueService);
     api.getManufacturer = vi.fn(() =>
@@ -170,6 +203,114 @@ describe('CatalogueManufacturerPage', () => {
     expect(cards[0].getAttribute('href')).toBe('/catalogue/series/page-series-12');
     expect(cards[7].getAttribute('href')).toBe('/catalogue/series/page-series-19');
   });
+
+  it('moves to the models heading only after the explicitly requested page has loaded and rendered', async () => {
+    const record = { id: 'page-five-model', name: 'Page five model', manufacturer };
+    const pending = new Subject<{
+      items: (typeof record)[];
+      page: number;
+      page_size: number;
+      total: number;
+    }>();
+    listItems.mockReturnValueOnce(pending.asObservable());
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const originalScroll = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView');
+    const scroll = vi.fn();
+    Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', {
+      configurable: true,
+      value: scroll,
+    });
+    const focus = vi.spyOn(HTMLElement.prototype, 'focus');
+    try {
+      const root = fixture.nativeElement as HTMLElement;
+      root.querySelector<HTMLButtonElement>('.model-browser button[aria-label="Next"]')!.click();
+      fixture.detectChanges();
+      expect(navigate).toHaveBeenCalledWith([], {
+        relativeTo: TestBed.inject(ActivatedRoute),
+        queryParams: { page: 5 },
+        queryParamsHandling: 'merge',
+      });
+      expect(focus).not.toHaveBeenCalled();
+      query.next(convertToParamMap({ page: '5' }));
+      fixture.detectChanges();
+      expect(root.querySelector('#maker-records-title')).toBeNull();
+      expect(scroll).not.toHaveBeenCalled();
+      pending.next({ items: [record], page: 5, page_size: 12, total: 310 });
+      pending.complete();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(root.querySelector('.item-grid a')?.getAttribute('href')).toBe(
+        '/catalogue/items/page-five-model',
+      );
+      expect(document.activeElement).toBe(root.querySelector('#maker-records-title'));
+      expect(focus).toHaveBeenCalledExactlyOnceWith({ preventScroll: true });
+      expect(scroll).toHaveBeenCalledExactlyOnceWith({ block: 'start', behavior: 'auto' });
+    } finally {
+      focus.mockRestore();
+      if (originalScroll)
+        Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', originalScroll);
+      else Reflect.deleteProperty(HTMLElement.prototype, 'scrollIntoView');
+    }
+  });
+
+  it('leaves initial deep links and history navigation alone, including abandoning a pending pager request', async () => {
+    fixture.destroy();
+    query.next(convertToParamMap({ page: '5' }));
+    listItems.mockImplementation((request: { page?: number }) =>
+      of({ items: [], page: request.page ?? 1, page_size: 12, total: 310 }),
+    );
+    vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const originalScroll = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView');
+    const scroll = vi.fn();
+    Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', {
+      configurable: true,
+      value: scroll,
+    });
+    const focus = vi.spyOn(HTMLElement.prototype, 'focus');
+    try {
+      fixture = TestBed.createComponent(CatalogueManufacturerPage);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(focus).not.toHaveBeenCalled();
+      expect(scroll).not.toHaveBeenCalled();
+      for (const page of ['3', '5']) {
+        query.next(convertToParamMap({ page }));
+        fixture.detectChanges();
+        await fixture.whenStable();
+      }
+      expect(focus).not.toHaveBeenCalled();
+      expect(scroll).not.toHaveBeenCalled();
+      const abandoned = new Subject<{
+        items: never[];
+        page: number;
+        page_size: number;
+        total: number;
+      }>();
+      listItems.mockReturnValueOnce(abandoned.asObservable());
+      const root = fixture.nativeElement as HTMLElement;
+      root.querySelector<HTMLButtonElement>('.model-browser button[aria-label="Next"]')!.click();
+      query.next(convertToParamMap({ page: '6' }));
+      fixture.detectChanges();
+      query.next(convertToParamMap({ page: '5' }));
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(abandoned.observed).toBe(false);
+      abandoned.next({ items: [], page: 6, page_size: 12, total: 310 });
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(root.querySelector('.model-browser app-catalogue-pagination')?.textContent).toContain(
+        'Page 5 of 26',
+      );
+      expect(focus).not.toHaveBeenCalled();
+      expect(scroll).not.toHaveBeenCalled();
+    } finally {
+      focus.mockRestore();
+      if (originalScroll)
+        Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', originalScroll);
+      else Reflect.deleteProperty(HTMLElement.prototype, 'scrollIntoView');
+    }
+  });
+
   it('waits for the new series cards to render before moving focus, and leaves history navigation alone', async () => {
     const detail = {
       manufacturer,

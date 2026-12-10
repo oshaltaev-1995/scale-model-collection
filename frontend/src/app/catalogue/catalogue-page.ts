@@ -305,7 +305,7 @@ export class CataloguePage implements OnInit, OnDestroy {
       .filter((manufacturer) => (manufacturer.item_count ?? 0) > 0)
       .map((manufacturer) => ({
         value: `manufacturer:${manufacturer.id}`,
-        label: manufacturer.display_name || manufacturer.name,
+        label: manufacturer.navigation_label || manufacturer.display_name || manufacturer.name,
         description: $localize`:@@cataloguePickerItemCount:${manufacturer.item_count ?? 0}:ITEM_COUNT: records`,
       }));
     const groups = this.manufacturerGroups().map((group) => ({
@@ -329,7 +329,7 @@ export class CataloguePage implements OnInit, OnDestroy {
         key: `manufacturer:${manufacturer.id}`,
         item_count: manufacturer.item_count ?? 0,
         name: manufacturer.name,
-        display_name: manufacturer.display_name,
+        display_name: manufacturer.navigation_label || manufacturer.display_name,
         description: manufacturer.description,
         logo_url: manufacturer.logo_url,
         logo_source_url: manufacturer.logo_source_url,

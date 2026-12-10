@@ -1,0 +1,82 @@
+[
+  {
+    "source_record_key": "project-owner-factory-20261210:A14",
+    "target_existing_item_id": "e0043d18-c72a-4bcb-a22f-f926ba51afbd",
+    "candidate_sha256": "c12bad47a8e15dda6024276564066dbfb311065dfc668a0964be3168043b73ab",
+    "candidate": {
+      "manufacturer": "Радон",
+      "brand": "ГАЗ",
+      "series": null,
+      "scale": "1:43",
+      "scale_denominator": 43,
+      "scale_raw": "1:43",
+      "name": "ГАЗ-24 Волга",
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": null,
+      "colour_name": null,
+      "release_date": null,
+      "release_date_raw": null,
+      "release_date_precision": null,
+      "aliases": [],
+      "source_url": null,
+      "candidate_type": "saratov_item",
+      "catalogue_key": "project-owner-factory-20261210:A14",
+      "model_number": "A14",
+      "curation_status": "approved",
+      "variants": [],
+      "article_assignments": [],
+      "price_evidence": [],
+      "production_assignments": [
+        {
+          "source_fact_key": "owner-20261210:gaz-produced:A14",
+          "manufacturer": "ГАЗ",
+          "role": "produced_by",
+          "variant_source_fact_key": null,
+          "sequence_ordinal": null,
+          "period": null
+        }
+      ]
+    }
+  },
+  {
+    "source_record_key": "project-owner-factory-20261210:A15",
+    "target_existing_item_id": "3a09931a-9b95-44d8-8494-bedf32a4c0e4",
+    "candidate_sha256": "47f3d4127c33ede917b044ddfb6d6e46bc9fe3dcf03af5519d8bae04e4d1a148",
+    "candidate": {
+      "manufacturer": "Радон",
+      "brand": "ГАЗ",
+      "series": null,
+      "scale": "1:43",
+      "scale_denominator": 43,
+      "scale_raw": "1:43",
+      "name": "ГАЗ-13 Чайка",
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": null,
+      "colour_name": null,
+      "release_date": null,
+      "release_date_raw": null,
+      "release_date_precision": null,
+      "aliases": [],
+      "source_url": null,
+      "candidate_type": "saratov_item",
+      "catalogue_key": "project-owner-factory-20261210:A15",
+      "model_number": "A15",
+      "curation_status": "approved",
+      "variants": [],
+      "article_assignments": [],
+      "price_evidence": [],
+      "production_assignments": [
+        {
+          "source_fact_key": "owner-20261210:gaz-produced:A15",
+          "manufacturer": "ГАЗ",
+          "role": "produced_by",
+          "variant_source_fact_key": null,
+          "sequence_ordinal": null,
+          "period": null
+        }
+      ]
+    }
+  }
+]

@@ -20,6 +20,7 @@ import {
   CatalogueNavigationScope,
   CatalogueNavigationService,
   NavigationGroup,
+  NavigationManufacturer,
 } from './catalogue-navigation.service';
 
 interface NavigationEntry {
@@ -29,6 +30,7 @@ interface NavigationEntry {
   query: { maker?: string };
   scope: CatalogueNavigationScope;
   expandable: boolean;
+  childrenKind?: 'manufacturers';
   placeholder?: boolean;
 }
 
@@ -58,10 +60,13 @@ export class CatalogueMegaMenu implements OnDestroy {
   protected readonly loading = signal(true);
   protected readonly error = signal(false);
   protected readonly selected = signal<NavigationEntry | null>(null);
+  protected readonly parent = signal<NavigationEntry | null>(null);
+  protected readonly manufacturers = signal<NavigationEntry[]>([]);
   protected readonly series = signal<CatalogueSeries[]>([]);
   protected readonly seriesLoading = signal(false);
   protected readonly seriesError = signal(false);
   protected readonly entries = computed(() => this.sections(this.data()));
+  protected readonly activeRootKey = computed(() => this.parent()?.key || this.selected()?.key);
 
   constructor() {
     afterRenderEffect(() => {
@@ -73,8 +78,13 @@ export class CatalogueMegaMenu implements OnDestroy {
     });
     afterRenderEffect(() => {
       const key = this.returnFocusKey();
-      if (!key || this.selected()) return;
-      const toggle = this.toggles().find((row) => row.nativeElement.dataset['sectionKey'] === key);
+      if (!key) return;
+      const nested = !!this.selected();
+      const toggle = this.toggles().find(
+        (row) =>
+          row.nativeElement.dataset['sectionKey'] === key &&
+          !!row.nativeElement.closest('.child-manufacturer-list') === nested,
+      );
       if (!toggle) return;
       this.returnFocusKey.set(null);
       toggle.nativeElement.focus({ preventScroll: true });
@@ -114,18 +124,48 @@ export class CatalogueMegaMenu implements OnDestroy {
       this.back();
       return;
     }
+    this.returnFocusKey.set(null);
+    this.parent.set(null);
     this.selected.set(entry);
-    this.loadSeries();
+    this.loadSelection();
   }
 
-  protected loadSeries(): void {
+  protected selectManufacturer(entry: NavigationEntry): void {
+    if (!entry.expandable) return;
+    this.returnFocusKey.set(null);
+    this.parent.set(this.selected());
+    this.selected.set(entry);
+    this.loadSelection();
+  }
+
+  protected loadSelection(): void {
     const entry = this.selected();
     if (!entry) return;
     const generation = ++this.seriesGeneration;
     this.seriesRequest?.unsubscribe();
+    this.manufacturers.set([]);
     this.series.set([]);
     this.seriesError.set(false);
     this.seriesLoading.set(true);
+    if (entry.childrenKind === 'manufacturers' && entry.scope.kind === 'group') {
+      this.seriesRequest = this.navigation.manufacturers(entry.scope.key).subscribe({
+        next: (rows) => {
+          if (generation !== this.seriesGeneration || this.selected()?.key !== entry.key) return;
+          this.manufacturers.set(
+            rows
+              .filter((row) => (row.item_count ?? 0) > 0)
+              .map((row) => this.manufacturerEntry(row)),
+          );
+          this.seriesLoading.set(false);
+        },
+        error: () => {
+          if (generation !== this.seriesGeneration || this.selected()?.key !== entry.key) return;
+          this.seriesError.set(true);
+          this.seriesLoading.set(false);
+        },
+      });
+      return;
+    }
     this.seriesRequest = this.navigation.series(entry.scope).subscribe({
       next: (rows) => {
         if (generation !== this.seriesGeneration || this.selected()?.key !== entry.key) return;
@@ -144,13 +184,24 @@ export class CatalogueMegaMenu implements OnDestroy {
 
   protected back(): void {
     const key = this.selected()?.key;
+    const parent = this.parent();
+    this.parent.set(null);
     ++this.seriesGeneration;
     this.seriesRequest?.unsubscribe();
-    this.selected.set(null);
+    this.selected.set(parent);
+    this.manufacturers.set([]);
     this.series.set([]);
     this.seriesLoading.set(false);
     this.seriesError.set(false);
     if (key) this.returnFocusKey.set(key);
+    if (parent) this.loadSelection();
+  }
+
+  protected backLabel(): string {
+    const parent = this.parent();
+    return parent
+      ? $localize`:@@catalogueBackToSection:Back to ${parent.label}:SECTION_NAME:`
+      : $localize`:@@catalogueBackToManufacturers:Back to manufacturers`;
   }
 
   protected seriesName(series: CatalogueSeries): string {
@@ -159,6 +210,16 @@ export class CatalogueMegaMenu implements OnDestroy {
 
   protected seriesLink(series: CatalogueSeries): string[] {
     return ['/catalogue/series', series.public_slug || series.id];
+  }
+
+  protected allModelsLink(entry: NavigationEntry): string[] {
+    return entry.childrenKind === 'manufacturers' ? ['/catalogue/search'] : entry.link;
+  }
+
+  protected allModelsQuery(entry: NavigationEntry): { maker?: string } {
+    return entry.childrenKind === 'manufacturers' && entry.scope.kind === 'group'
+      ? { maker: entry.scope.key }
+      : entry.query;
   }
 
   protected expandLabel(entry: NavigationEntry): string {
@@ -196,7 +257,16 @@ export class CatalogueMegaMenu implements OnDestroy {
         key: group.key,
         landingManufacturerId: group.landing_manufacturer_id,
       },
-      expandable: true,
+      expandable:
+        group.navigation_kind === 'manufacturer_children'
+          ? (group.manufacturer_count ?? 0) > 0
+          : (group.series_count ??
+              (!catalogueSectionKey(group.key) && group.landing_manufacturer_id
+                ? data.manufacturers.find((row) => row.id === group.landing_manufacturer_id)
+                    ?.series_count
+                : 0) ??
+              0) > 0,
+      childrenKind: group.navigation_kind === 'manufacturer_children' ? 'manufacturers' : undefined,
     }));
     for (const manufacturer of data.manufacturers) {
       if (
@@ -204,18 +274,22 @@ export class CatalogueMegaMenu implements OnDestroy {
         (!(manufacturer.item_count ?? 0) && !manufacturer.is_catalogue_placeholder)
       )
         continue;
-      entries.push({
-        key: `manufacturer:${manufacturer.id}`,
-        label: manufacturer.display_name || manufacturer.name,
-        link: ['/catalogue/manufacturers', manufacturer.public_slug || manufacturer.id],
-        query: {},
-        scope: { kind: 'manufacturer', id: manufacturer.id },
-        expandable: (manufacturer.series_count ?? 0) > 0,
-        placeholder: manufacturer.is_catalogue_placeholder && !(manufacturer.item_count ?? 0),
-      });
+      entries.push(this.manufacturerEntry(manufacturer));
     }
     return [...new Map(entries.map((entry) => [entry.key, entry])).values()].sort(
       (a, b) => this.collator.compare(a.label, b.label) || a.key.localeCompare(b.key),
     );
+  }
+
+  private manufacturerEntry(manufacturer: NavigationManufacturer): NavigationEntry {
+    return {
+      key: `manufacturer:${manufacturer.id}`,
+      label: manufacturer.navigation_label || manufacturer.display_name || manufacturer.name,
+      link: ['/catalogue/manufacturers', manufacturer.public_slug || manufacturer.id],
+      query: {},
+      scope: { kind: 'manufacturer', id: manufacturer.id },
+      expandable: (manufacturer.series_count ?? 0) > 0,
+      placeholder: manufacturer.is_catalogue_placeholder && !(manufacturer.item_count ?? 0),
+    };
   }
 }

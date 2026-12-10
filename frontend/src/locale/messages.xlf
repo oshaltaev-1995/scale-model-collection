@@ -30863,6 +30863,18 @@
       <trans-unit id="catalogueBrowseSection" datatype="html">
         <source>Browse section: <x id="SECTION_NAME" equiv-text="label"/></source>
       </trans-unit>
+      <trans-unit id="catalogueBackToSection" datatype="html">
+        <source>Back to <x id="SECTION_NAME" equiv-text="parent.label"/></source>
+      </trans-unit>
+      <trans-unit id="catalogueNavigationManufacturersLoading" datatype="html">
+        <source>Loading manufacturers…</source>
+      </trans-unit>
+      <trans-unit id="catalogueNavigationManufacturersUnavailable" datatype="html">
+        <source>Manufacturers are unavailable.</source>
+      </trans-unit>
+      <trans-unit id="catalogueManufacturerGroupUnavailable" datatype="html">
+        <source>This catalogue group is unavailable.</source>
+      </trans-unit>
       <trans-unit id="catalogueLogoLanguage" datatype="html">
         <source>Logo language</source>
       </trans-unit>

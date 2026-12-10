@@ -1,0 +1,185 @@
+{
+  "schema": "OMA_FACTORY_NAVIGATION_EVIDENCE_MANIFEST_V1",
+  "created_at_utc": "2026-12-10T10:09:11.536702+00:00",
+  "scope": "Current publication of four further cards and three default logos, local navigation/backend and responsive validation; prior pending checkpoints remain labelled historical. No production code/schema deployment.",
+  "privacy": "No original third-party photographs, catalogue master PNGs, credentials, personal absolute paths, session tokens or signed media URLs included. Supplied group branding is tracked separately in frontend/public/assets with source/derived SHA metadata.",
+  "files": [
+    {
+      "path": "backend-review-regression.json",
+      "bytes": 1216,
+      "sha256": "170324d049a6926dab1fb60f2040c3fef2aa233a4ecb512479794714d8ff0584"
+    },
+    {
+      "path": "completed-publication-summary.json",
+      "bytes": 5098,
+      "sha256": "c45484ec40ca9b1115494d96b17f4fa65a7cb367491a58344f558c49a00d1f9b"
+    },
+    {
+      "path": "final-local-navigation-http.json",
+      "bytes": 1892,
+      "sha256": "4c1ddf0b6a83055916da0ffb5fd7e98f7d3a4aa685bd493252b63fee8477059c"
+    },
+    {
+      "path": "final-public-catalogue-comparison.json",
+      "bytes": 1202,
+      "sha256": "c6fcb86427a93671823632a622f0c1f5f125bb791a3ed4133ffdb3b02f7a9f9a"
+    },
+    {
+      "path": "final-public-kherson-after-correction.json",
+      "bytes": 3458,
+      "sha256": "918f77550864d3f3162938f65434bad9f87e1dd4a048c192714929dff47dda1a"
+    },
+    {
+      "path": "final-public-logo-derivatives.json",
+      "bytes": 3194,
+      "sha256": "cc5b594ea2bf25a034ce307ea89e065f066f17fb0eefeeb2b80e06cb83a36902"
+    },
+    {
+      "path": "final-public-new-card-facts.json",
+      "bytes": 3889,
+      "sha256": "650a768f0e8846bc2afa5eafc9a7ba7b245cb8c1129fe7e04832153c7a86cc43"
+    },
+    {
+      "path": "final-public-uaz-logo-derivatives.json",
+      "bytes": 1557,
+      "sha256": "bd6e75d221247a34df90dc094702790c3cfd864d7de9f8900eb526b329604cc3"
+    },
+    {
+      "path": "final-public-vehicle-derivatives.json",
+      "bytes": 5484,
+      "sha256": "c384a28dc207f0fca580a7d19a80fef3b41570a67a203c4573550319bf594f3b"
+    },
+    {
+      "path": "final-public-verification-summary.json",
+      "bytes": 14142,
+      "sha256": "c8cdd51b4fed3119004266f680b611ce7532d4caad9ca1a374220fb5c2e3b9e1"
+    },
+    {
+      "path": "final-three-masters-independent-qa.json",
+      "bytes": 10747,
+      "sha256": "07c8d5e4514fd0042ae852052e5f9d43f33c0d9a8cc805945a29e09e4939f734"
+    },
+    {
+      "path": "gaz24-scale-and-drive-review.json",
+      "bytes": 7058,
+      "sha256": "42bfa56770b5e3860054066704ac420fddf266497f61944407d8321adb784a7f"
+    },
+    {
+      "path": "generation-call-accounting.json",
+      "bytes": 453,
+      "sha256": "8677f5d7029587e2ab526537fc445dcdfb93084baf58af35152d954eacda2168"
+    },
+    {
+      "path": "hero-image-comparison.json",
+      "bytes": 2288,
+      "sha256": "ee275c3ae793cff04982dfb2da18a8bfdf35c5cad6b73c9678568d37e1731972"
+    },
+    {
+      "path": "kherson-visible-visual-qa.json",
+      "bytes": 2586,
+      "sha256": "895e7fdc7ce07ca2d0bfeb4bcd5b78192af41a364ee1d83e5b0e8d7f3a2c426d"
+    },
+    {
+      "path": "master-input-provenance.json",
+      "bytes": 14011,
+      "sha256": "0b9f0d8f6dc36c6c3d314049472725ee80e798ffc23345c94639aeb5834104c2"
+    },
+    {
+      "path": "mila-ui-snapshot.json",
+      "bytes": 1152,
+      "sha256": "4c905369bcc7392316c515d8bacd49de60f949ec9f5635e461f298f82446cb1c"
+    },
+    {
+      "path": "owner-normalized-candidates.json",
+      "bytes": 2547,
+      "sha256": "fb74e91e223c7bb2becbcc8c86c545c9cbee6d7d358a373acc7c85f87a0712a3"
+    },
+    {
+      "path": "owner-source-dry-validation.json",
+      "bytes": 894,
+      "sha256": "0b13247e792c24a14687066644e26852f5204d39089b25f0eb8ab15d83abdea3"
+    },
+    {
+      "path": "owner-source-input.json",
+      "bytes": 3771,
+      "sha256": "35ca32cf474817f3e411a0023b7b5d686003234557cbf97ed5b205ca88570a56"
+    },
+    {
+      "path": "owner-source-review-plan.json",
+      "bytes": 3183,
+      "sha256": "c11161da50d45a7b7b63f716e94cf09fa78aa8e49b296134ba8c6b1421f3699c"
+    },
+    {
+      "path": "pending-publication-summary.json",
+      "bytes": 4181,
+      "sha256": "00a431b0319bd40f6784cf5f3fc2580cf878e42f50bca9746ad780ecc25f44fd"
+    },
+    {
+      "path": "police-gaz3102-fascia-v3-independent-qa.json",
+      "bytes": 2946,
+      "sha256": "2568b5c066f8eca31eb027d12293104ad2010a966d29f618139c9f1cd3bf535d"
+    },
+    {
+      "path": "preview-http-qa.json",
+      "bytes": 10181,
+      "sha256": "d7dcfc757c25f2800d863976bff50c6c44f551445e5f55beb7760cb4f9e266e1"
+    },
+    {
+      "path": "preview-securityqa.json",
+      "bytes": 5062,
+      "sha256": "d6c7717b41433345d50a7fab6ca67620eb13fa95b9de6f2de2a51ca3e0103167"
+    },
+    {
+      "path": "preview-uaz-legacy-count-extension.json",
+      "bytes": 3076,
+      "sha256": "136ac65dbb605eb83290dc9f3fa0441877712c02a350b0e0e1ac978ef6cec422"
+    },
+    {
+      "path": "superseded-qa/green-gaz3102-frame-edit-v2-independent-qa.json",
+      "bytes": 3650,
+      "sha256": "d1ab126b2aeba65b968b1566068670acdc54b8367a61d0e5fff39a47e60545db"
+    },
+    {
+      "path": "superseded-qa/green-gaz3102-raw-independent-qa.json",
+      "bytes": 5913,
+      "sha256": "e5df1826421ef02a073f700d97a8edc1e83b519dd2b5343136d3f48d6a12a4e9"
+    },
+    {
+      "path": "visual-artifact-manifest.json",
+      "bytes": 1304,
+      "sha256": "e3339b14f0a0a4ddbfb976831b52cf1867fb05373efee7e0dbbc2b59d6d8fcf3"
+    },
+    {
+      "path": "visual-final-followup.json",
+      "bytes": 1886,
+      "sha256": "e53a9652b7cd1013356c77ced8087ab62480b1192f2773b31626db202f44d934"
+    },
+    {
+      "path": "visual-group-en-tablet.jpg",
+      "bytes": 81946,
+      "sha256": "99e117c9628a9addaa1d8aa3fa85f0420759e5fe534b3a0805f66b31635b4627"
+    },
+    {
+      "path": "visual-group-ru-desktop.jpg",
+      "bytes": 102072,
+      "sha256": "5dbd1b168df77c3770b77056a4c5222f0b9780751590d26f72b168ae3264e456"
+    },
+    {
+      "path": "visual-group-ru-mobile.jpg",
+      "bytes": 76270,
+      "sha256": "74d97cecc1c63e2f734acf4b53e2288811c6e544353e67e68418be49e2f28956"
+    },
+    {
+      "path": "visual-kyiv-ru-desktop.jpg",
+      "bytes": 97948,
+      "sha256": "6c1ca18376ae29592bf4bf3976e50b9d771eb801217f668ce20344660a7d9cdb"
+    },
+    {
+      "path": "visual-responsive-checks.json",
+      "bytes": 10505,
+      "sha256": "40c8382658d66119fa5f2178db096c1095998153386841ea84f6c49a4d10ff1e"
+    }
+  ],
+  "total_files": 35,
+  "total_bytes": 496762
+}

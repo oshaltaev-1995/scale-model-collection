@@ -401,6 +401,26 @@ the live presentation. Manufacturer and Series ownership, article evidence, prod
 assignments, provenance and media authorization remain separate. Membership never propagates by
 shared prototype or media target.
 
+The local navigation extension (`20261210_0083`) distinguishes the existing exact
+`item_cohort` from `manufacturer_children`. The latter stores an explicit ordered
+`CataloguePresentationGroupManufacturer` relation to existing manufacturers, including the
+unchanged unified Soviet remakes catalogue. It never reassigns Items, personal links, source facts
+or media. Only intentional navigation membership and the historical Saratov presentation suppress
+a manufacturer's separate root entry; an arbitrary item cohort does not hide its manufacturer.
+Public group counts use distinct Item UUIDs.
+
+A manufacturer's public browse scope also includes existing `produced_by` and `assembled_by`
+assignments when their exact source fact, target Item, maker, role, period and optional Variant
+still match an `approved`/`applied` SourceRecord with a current reviewed candidate hash. Designer,
+tooling-owner and unreviewed assertions do not expand that scope. The returned Item retains its
+primary manufacturer and UUID. Owner statements staged for review are not persisted assignments.
+
+Optional bilingual manufacturer navigation labels shorten menus without changing canonical
+identity or the full heading. The exact imported Soviet-remakes Series may be flagged
+`is_navigation_container`: public navigation omits that service layer and projects its Item
+Series as absent, while the database Series FK, Owner history and media fingerprints remain
+unchanged. This is a read projection, not a series merge, deletion or a generic flatten operation.
+
 Owner logical removal of a Catalogue Item records the terminal editorial state and removal time.
 Public Catalogue reads and new links require an eligible published record. Existing personal links
 retain their UUID and expose the deleted reference state to the item owner. Catalogue dependencies,

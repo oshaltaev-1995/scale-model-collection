@@ -1,0 +1,56 @@
+{
+  "schema": "OMA_FACTORY_NAVIGATION_BROWSER_FOLLOWUP_V1",
+  "checked_at_utc": "2026-12-10T10:08:42.919850+00:00",
+  "scope": "Anonymous local stand; production contents verified separately.",
+  "checks": [
+    {
+      "locale": "ru",
+      "case": "legacy-menu",
+      "deagostini_series_links": 10,
+      "nap_expand_arrow": false,
+      "saratov_expand_arrow": false,
+      "uaz_logo_present_and_loaded": true
+    },
+    {
+      "locale": "en",
+      "case": "legacy-menu",
+      "deagostini_series_links": 10,
+      "nap_expand_arrow": false,
+      "saratov_expand_arrow": false
+    },
+    {
+      "locale": "en",
+      "case": "group-mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "manufacturer_cards": 11,
+      "overflow": false,
+      "uaz_localized_logo_present": true
+    },
+    {
+      "locale": "ru",
+      "case": "remakes-explicit-last-page",
+      "viewport": [
+        390,
+        844
+      ],
+      "cards": 6,
+      "focused_id": "maker-records-title",
+      "heading_y": -0.109375,
+      "first_card_y": 354.4765625,
+      "overflow": false
+    },
+    {
+      "locale": "ru",
+      "case": "normal-reload-after-temporary-service-worker-bypass-reset",
+      "heading_tabindex": "-1",
+      "result": "Current component also confirmed without the temporary bypass."
+    }
+  ],
+  "runtime_note": "The first browser check loaded the old cached component. Fresh served chunks were verified; temporary service-worker bypass loaded the new build. Bypass was reset to false; normal subsequent reload showed the current tabindex. Unsupported cache-clear/unregister commands made no change.",
+  "remaining_browser_overrides": [],
+  "deliverable": "http://localhost:24300/ru/catalogue/sections/soviet-factory-models",
+  "historical_screenshots": "Existing four JPEG captures are earlier snapshots, not retaken after UAZ activation and pagination fix."
+}

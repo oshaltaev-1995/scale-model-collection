@@ -1,0 +1,16 @@
+{
+  "schema": "OMA_MILA_PUBLIC_UI_NAVIGATION_SYNC_V1",
+  "repository": "https://github.com/mila-1995/lut-web-programming-1",
+  "branch": "oma-verstas-ui",
+  "commit": "5588e474d6f9bf5ef1b9022aeb7f34bca6e468f1",
+  "remote_sha_verified": true,
+  "allowlisted_files": 584,
+  "copied_bytes": 19426532,
+  "files_manifest_sha256": "b578467e6f67b1a249468285ac14917bb45a306493b0e654414208749fae27bd",
+  "copied_file_hash_parity": "584 files;0 mismatches",
+  "high_risk_findings": 0,
+  "review_findings": "Only existing synthetic /Users/test unit-fixture paths.",
+  "validation_basis": "Canonical frontend1002tests/120files,4200RUENmessages,lint,localizedbuild; final mega-menu11focusedtests and rebuiltlocalizedassets. No separate dependency installation needed for a hash-identical source export. Final manufacturer-pagination fix:8focusedtests,scopedlint and localizedbuildPASS; exported3changedfiles only.",
+  "history_policy": "Normal commit/push; Oleg author identity unchanged; independent public frontend-only history, originalcoursefilespreserved; backend/privatehistory/env omitted.",
+  "previous_commit": "1eafd9f33e29022cba85f5d090ab25ebf89b539d"
+}

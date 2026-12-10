@@ -9,6 +9,7 @@ function manufacturer(index: number) {
   return {
     id: `m-${index}`,
     name: `Maker ${index}`,
+    navigation_label: `Short maker ${index}`,
     item_count: 2,
     series_count: 1,
     logo_url: 'https://private-storage.test/expiring-signed-logo',
@@ -54,9 +55,19 @@ describe('CatalogueNavigationService', () => {
       (request) => request.url.endsWith('/manufacturers') && request.params.get('page') === '1',
     );
     expect(first.request.params.get('page_size')).toBe('100');
-    http
-      .expectOne('/api/v1/catalogue/manufacturer-groups')
-      .flush({ items: [{ key: 'deagostini', item_count: 10, logo_url: 'expiring' }], total: 1 });
+    http.expectOne('/api/v1/catalogue/manufacturer-groups').flush({
+      items: [
+        {
+          key: 'deagostini',
+          item_count: 10,
+          navigation_kind: 'item_cohort',
+          series_count: 4,
+          manufacturer_count: 1,
+          logo_url: 'expiring',
+        },
+      ],
+      total: 1,
+    });
     first.flush({
       items: Array.from({ length: 100 }, (_, index) => manufacturer(index)),
       total: 102,
@@ -76,7 +87,13 @@ describe('CatalogueNavigationService', () => {
     expect(received).toHaveBeenCalledOnce();
     expect(received.mock.calls[0][0].manufacturers).toHaveLength(102);
     expect(received.mock.calls[0][0].manufacturers[0]).not.toHaveProperty('logo_url');
+    expect(received.mock.calls[0][0].manufacturers[0].navigation_label).toBe('Short maker 0');
     expect(received.mock.calls[0][0].groups[0]).not.toHaveProperty('logo_url');
+    expect(received.mock.calls[0][0].groups[0]).toMatchObject({
+      navigation_kind: 'item_cohort',
+      series_count: 4,
+      manufacturer_count: 1,
+    });
     const reopened = vi.fn();
     api.menu().subscribe(reopened);
     expect(reopened).toHaveBeenCalledExactlyOnceWith(received.mock.calls[0][0]);
@@ -142,6 +159,63 @@ describe('CatalogueNavigationService', () => {
       .expectOne((request) => request.url.endsWith('/series') && request.params.get('page') === '2')
       .flush({ items: [series(100)], total: 101, page: 2, page_size: 100 });
     expect(received.mock.calls[0][0]).toHaveLength(101);
+  });
+
+  it('lazily loads every group manufacturer page, preserves API order and caches only public navigation text', () => {
+    const received = vi.fn();
+    api.manufacturers('soviet-factory-models').subscribe(received);
+    const first = http.expectOne(
+      (request) =>
+        request.url ===
+          '/api/v1/catalogue/manufacturer-groups/soviet-factory-models/manufacturers' &&
+        request.params.get('page') === '1',
+    );
+    expect(first.request.params.get('page_size')).toBe('100');
+    first.flush({
+      items: Array.from({ length: 100 }, (_, index) => manufacturer(index)),
+      total: 101,
+      page: 1,
+      page_size: 100,
+    });
+    http
+      .expectOne(
+        (request) =>
+          request.url.endsWith('/soviet-factory-models/manufacturers') &&
+          request.params.get('page') === '2',
+      )
+      .flush({ items: [manufacturer(100)], total: 101, page: 2, page_size: 100 });
+    const rows = received.mock.calls[0][0];
+    expect(rows).toHaveLength(101);
+    expect(rows[0].id).toBe('m-0');
+    expect(rows[100].id).toBe('m-100');
+    expect(rows[100].navigation_label).toBe('Short maker 100');
+    expect(rows.every((row: object) => !('logo_url' in row))).toBe(true);
+    api.manufacturers('soviet-factory-models').subscribe(received);
+    expect(received).toHaveBeenCalledTimes(2);
+    http.expectNone(() => true);
+  });
+
+  it('cancels abandoned group manufacturer requests and retries without sharing different group caches', () => {
+    const cancelled = api.manufacturers('factories').subscribe();
+    const first = http.expectOne((request) =>
+      request.url.endsWith('/manufacturer-groups/factories/manufacturers'),
+    );
+    cancelled.unsubscribe();
+    expect(first.cancelled).toBe(true);
+    const factoryRows = vi.fn();
+    const otherRows = vi.fn();
+    api.manufacturers('factories').subscribe(factoryRows);
+    api.manufacturers('other-group').subscribe(otherRows);
+    http
+      .expectOne((request) => request.url.endsWith('/manufacturer-groups/factories/manufacturers'))
+      .flush({ items: [manufacturer(1)], total: 1, page: 1, page_size: 100 });
+    http
+      .expectOne((request) =>
+        request.url.endsWith('/manufacturer-groups/other-group/manufacturers'),
+      )
+      .flush({ items: [manufacturer(2)], total: 1, page: 1, page_size: 100 });
+    expect(factoryRows.mock.calls[0][0][0].id).toBe('m-1');
+    expect(otherRows.mock.calls[0][0][0].id).toBe('m-2');
   });
 
   it('refreshes successful metadata after the bounded in-memory TTL', () => {

@@ -18,7 +18,8 @@ For a lightweight review stand, build once with `npm --prefix frontend run build
 the frontend with `SMC_LOCALIZED_WATCH=false` and the same host/port/proxy variables. This keeps
 the ready RU/EN build available without an Angular watcher. Refresh the browser after rebuilding.
 
-Every catalogue API request fetches current public data anonymously from `https://omaverstas.com`.
+Catalogue data is fetched anonymously from `https://omaverstas.com`. The optional navigation
+projection below uses a bounded 30-second cache for its aggregate source reads.
 Language follows the frontend and public API contract: the normalized `X-OMA-Locale` header is
 limited to `ru` or `en`, with English as the anonymous fallback. `Accept-Language` does not replace
 this explicit bundle locale.
@@ -111,3 +112,71 @@ Security checks run without live services:
 ```sh
 python3 -B -m unittest discover -s scripts/dev -p 'test_catalogue_preview.py' -v
 ```
+
+## Local navigation presentation
+
+Opt in explicitly; omitting this flag preserves the existing preview contract:
+
+```sh
+python3 -B scripts/dev/catalogue_preview.py --port 28100 \
+  --navigation-manifest reference/catalogue/catalogue-navigation-presentation-v1.json
+```
+
+This projects the reviewed Soviet factory group over the older anonymous production API.
+It does not deploy the new backend, import a database, edit production metadata or create IDs.
+The ten exact manufacturer members move from the root manufacturer list to
+`GET /api/v1/catalogue/manufacturer-groups/soviet-factory-models/manufacturers`.
+Real upstream manufacturer details supply their names and metadata, including a real empty
+manufacturer. The group also appears in manufacturer groups and overview presentation groups.
+When a legacy group omits `series_count`, the adapter reads the real anonymous
+`/catalogue/series?manufacturer_group=<key>&page=1&page_size=1` total through the same bounded
+cache. Existing explicit counts, including zero, remain authoritative. The same missing-field
+projection applies to matching legacy groups in overview; no group is made expandable by a
+hardcoded name or count.
+Root manufacturer pagination happens after excluding those children; global item totals remain
+unchanged. Direct manufacturer pages remain available. Kyiv uses a short `navigation_label`
+and the full reviewed heading through `display_name`.
+
+The exact historical Remakes container series is hidden from public series lists, counts and
+manufacturer detail. Item DTOs project its `series` to null, retaining the actual item and media
+UUIDs. This is a read projection: the production series FK, publication fingerprints, original
+images, personal references and history are untouched. Its direct local series-detail route
+returns 404; the upstream series and its stored history remain intact.
+
+`GET /catalogue/items?manufacturer_group=soviet-factory-models` supports normal pagination,
+search, brand, scale and series filters. Upstream queries perform filtering before aggregation;
+staged extra listings are intersected with the filtered results of their actual primary maker.
+Merged rows are unique by item UUID. Local `catalogue`/`title` ordering uses the localized title
+and UUID; `article` and `newest` use their corresponding public values. This adapter cannot
+recover unexposed production display-order ranks. Requests for other existing groups retain
+their upstream behavior.
+
+The manifest schema is `OMA_CATALOGUE_NAVIGATION_PRESENTATION_V1`. It contains a slug key,
+group UUID, bilingual names/descriptions, `navigation_kind: "manufacturer_children"`, up to
+64 unique manufacturer UUIDs, optional exact localized labels/headings, and explicit
+`navigation_container_series` pairs. An optional `group_logo_paths` maps RU/EN to exactly
+`/ru/assets/catalogue-groups/<key>-ru.png` and `/en/assets/catalogue-groups/<key>-en.png`.
+Those versioned frontend assets are served by the localized frontend, never fetched by the
+adapter. Optional logo provenance is metadata; it never grants filesystem access. An explicitly
+configured EN logo override for the group remains supported.
+
+`staged_production_listings` may contain at most 256 explicit item/manufacturer pairs with
+`produced_by` or `assembled_by`, bounded `source_kind`, relative `evidence_ref` and a lowercase
+`statement_sha256`. These entries only display already-public base items under an additional
+manufacturer in this local stand. They do not rewrite primary manufacturer IDs, fabricate
+SourceRecord/assignment IDs or assert that owner statements have been ingested and approved in
+production. The current three reviewed historical links and two separately recorded owner
+statements remain distinguishable in their source metadata. Restart to load a revised manifest.
+
+Startup rejects malformed UUIDs, duplicate identities/JSON keys, traversal references, remote
+URLs, unexpected static-logo paths and manifests over 256 KiB. No field supplies an upstream
+origin or arbitrary route. Unknown/private child routes and every write method remain blocked.
+Only real, allowlisted anonymous upstream paths are used for source reads.
+
+Navigation JSON caching is single-flight by exact locale/path/query, lasts at most 30 seconds,
+and is bounded to 256 entries / 32 MiB with at most four concurrent upstream navigation reads.
+Failures are not cached. Source data is copied before projection. Aggregated media grants retain
+the real upstream API path and original JSON pointer, rather than a synthetic group route or
+re-paginated local index. Expired media refresh bypasses the navigation cache and reads that
+real source directly; the existing signed-media host/prefix/redirect boundaries still apply.
+No signed URLs, catalogue snapshots or credentials are written to disk by this projection.

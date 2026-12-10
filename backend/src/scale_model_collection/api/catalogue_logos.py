@@ -27,7 +27,10 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from scale_model_collection.api.owner_admin_auth import OwnerAdminAuth, OwnerAdminUnsafeAuth
 from scale_model_collection.auth import DBSession, audit, auth_error
 from scale_model_collection.catalogue_display_names import requested_locale
-from scale_model_collection.catalogue_presentation_groups import PUBLIC_MANUFACTURER_GROUPS
+from scale_model_collection.catalogue_presentation_groups import (
+    PUBLIC_MANUFACTURER_GROUPS,
+    public_navigation_groups,
+)
 from scale_model_collection.config import Settings
 from scale_model_collection.media_processing import (
     ImageRejected,
@@ -315,9 +318,15 @@ def _group_label(key: str, locale: str) -> str:
 
 async def _validate_target(session: DBSession, kind: str, key: str, locale: str) -> _Target:
     if kind == "manufacturer_group":
-        if key not in PUBLIC_MANUFACTURER_GROUPS:
+        if key in PUBLIC_MANUFACTURER_GROUPS:
+            return _Target("manufacturer_group", key, _group_label(key, locale), None, None)
+        group = next(
+            (row for row in await public_navigation_groups(session) if row.key == key), None
+        )
+        if group is None:
             raise auth_error("CATALOGUE_LOGO_TARGET_NOT_FOUND", status.HTTP_404_NOT_FOUND)
-        return _Target("manufacturer_group", key, _group_label(key, locale), None, None)
+        label = group.display_name_ru if locale == "ru" else group.display_name_en
+        return _Target("manufacturer_group", key, label, None, group.editorial_state)
     try:
         target_id = UUID(key)
     except ValueError as exc:
@@ -617,8 +626,14 @@ async def search_logo_targets(
 
         if kind == "manufacturer_group":
             groups: list[tuple[int, str, str, _Target]] = []
-            for key in PUBLIC_MANUFACTURER_GROUPS:
-                label = _group_label(key, locale)
+            navigation_groups = {row.key: row for row in await public_navigation_groups(session)}
+            for key in dict.fromkeys((*PUBLIC_MANUFACTURER_GROUPS, *navigation_groups)):
+                group = navigation_groups.get(key)
+                label = (
+                    (group.display_name_ru if locale == "ru" else group.display_name_en)
+                    if group
+                    else _group_label(key, locale)
+                )
                 sortable = label.casefold()
                 if normalized_q and normalized_q not in f"{label} {key}".casefold():
                     continue

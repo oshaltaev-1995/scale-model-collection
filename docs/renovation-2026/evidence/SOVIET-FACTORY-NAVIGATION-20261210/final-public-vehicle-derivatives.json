@@ -1,0 +1,159 @@
+{
+  "schema": "OMA_GAZ_KHERSON_FINAL_PUBLIC_DERIVATIVES_V1",
+  "checked_at_utc": "2026-12-10T09:39:16.770292+00:00",
+  "mode": "anonymous_GET_only",
+  "items": [
+    {
+      "key": "EMASH-uaz469",
+      "item_id": "5927c5e1-a124-4e83-9344-e62bbba4cf17",
+      "media_id": "2947ea17-5077-5e4e-a3ba-e7eed91a67fa",
+      "ledger_master_sha256": "a55bd99e68e70c1958544bb404d7846471733a055160281e74e40d66b34cdb5b",
+      "derivatives": {
+        "gallery": {
+          "file": "public-asset-qa/EMASH-uaz469--gallery.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 960,
+          "height": 640,
+          "bytes": 24258,
+          "sha256": "5980d888893a01ba929a8ea5f76c2cb5c8783dd08e29ad2eee08d1439ba4f9c7",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": ["VP8 "]
+        },
+        "detail": {
+          "file": "public-asset-qa/EMASH-uaz469--detail.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 1536,
+          "height": 1024,
+          "bytes": 46950,
+          "sha256": "12bbe6badbbef40653c4124a5c4558ffde4be8e61454dab545562b446d923234",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": ["VP8 "]
+        }
+      },
+      "pass": true
+    },
+    {
+      "key": "GAZ-3102-original-green",
+      "item_id": "94290d2f-32f8-4909-ac6f-b8fde1440b97",
+      "media_id": "b6e3ddea-bcf7-5772-96a3-b8eaddb71748",
+      "ledger_master_sha256": "f99cda0ffb339c683649ae3400541ca1c8387a6cb6f030999461520ad0b2164a",
+      "derivatives": {
+        "gallery": {
+          "file": "public-asset-qa/GAZ-3102-original-green--gallery.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 960,
+          "height": 640,
+          "bytes": 23148,
+          "sha256": "441fe1e701ee67d91247e10dcd556aab2536d19a2e3888fe5331403334bf89fa",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": ["VP8 "]
+        },
+        "detail": {
+          "file": "public-asset-qa/GAZ-3102-original-green--detail.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 1536,
+          "height": 1024,
+          "bytes": 44538,
+          "sha256": "79b4a79921c758682836fb59f29000ca2b3ca826b0a2cd6940890900b5d0ce9e",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": ["VP8 "]
+        }
+      },
+      "pass": true
+    },
+    {
+      "key": "GAZ-3102-gai-yellow",
+      "item_id": "e74a7922-7cd5-49b9-bfd5-41e0aafb279e",
+      "media_id": "244ac07b-9135-5430-98d4-6425ce379ad9",
+      "ledger_master_sha256": "7abfc888930c5ba9880f7cf09801db14ca1119cb080fecd47e934d837a779635",
+      "derivatives": {
+        "gallery": {
+          "file": "public-asset-qa/GAZ-3102-gai-yellow--gallery.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 960,
+          "height": 640,
+          "bytes": 25472,
+          "sha256": "fff3d8fe29ea877de3e6893bdf398356005d3c1dba5926c6011064689d8ad5e1",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": ["VP8 "]
+        },
+        "detail": {
+          "file": "public-asset-qa/GAZ-3102-gai-yellow--detail.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 1536,
+          "height": 1024,
+          "bytes": 49878,
+          "sha256": "ca507dc4f5c14d95ba4d177f139be5d101d8c91170f6ce17c7ec7b31071d7707",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": ["VP8 "]
+        }
+      },
+      "pass": true
+    },
+    {
+      "key": "GAZ-24-four-copper",
+      "item_id": "a3412dfc-36a7-4207-b00b-d406be328142",
+      "media_id": "00a85676-357b-549b-83e5-93c25dab3fc4",
+      "ledger_master_sha256": "55035f83705fedfe08b323c5d762bae659bb1d8a1ae81b290411eca3b5953dad",
+      "derivatives": {
+        "gallery": {
+          "file": "public-asset-qa/GAZ-24-four-copper--gallery.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 960,
+          "height": 640,
+          "bytes": 26042,
+          "sha256": "5ad756f76ad39cc164050429beff2bad4e3c2aa1465718193b3095e93289c2bd",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": ["VP8 "]
+        },
+        "detail": {
+          "file": "public-asset-qa/GAZ-24-four-copper--detail.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 1536,
+          "height": 1024,
+          "bytes": 53888,
+          "sha256": "0517bb3b7c6ea29d6ffe8e10f6d6884f0d27354de4bf2bff252f7f2d75b70b84",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": ["VP8 "]
+        }
+      },
+      "pass": true
+    }
+  ],
+  "decoded_body_count": 8,
+  "signed_urls_persisted": false,
+  "public_bytes_pass": true,
+  "rights_declaration_audit": "NOT_CLAIMED; Kherson correct source-note follow-up is owned by root, separate from byte verification."
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "OMA_FACTORY_NAVIGATION_VISUAL_ARTIFACTS_V1",
+  "screenshots": [
+    {
+      "filename": "visual-group-ru-desktop.jpg",
+      "sha256": "5dbd1b168df77c3770b77056a4c5222f0b9780751590d26f72b168ae3264e456",
+      "bytes": 102072,
+      "dimensions": [
+        1440,
+        1159
+      ],
+      "scope": "main content only, anonymous local preview"
+    },
+    {
+      "filename": "visual-kyiv-ru-desktop.jpg",
+      "sha256": "6c1ca18376ae29592bf4bf3976e50b9d771eb801217f668ce20344660a7d9cdb",
+      "bytes": 97948,
+      "dimensions": [
+        1440,
+        1423
+      ],
+      "scope": "main content only, anonymous local preview"
+    },
+    {
+      "filename": "visual-group-en-tablet.jpg",
+      "sha256": "99e117c9628a9addaa1d8aa3fa85f0420759e5fe534b3a0805f66b31635b4627",
+      "bytes": 81946,
+      "dimensions": [
+        768,
+        1403
+      ],
+      "scope": "main content only, anonymous local preview"
+    },
+    {
+      "filename": "visual-group-ru-mobile.jpg",
+      "sha256": "74d97cecc1c63e2f734acf4b53e2288811c6e544353e67e68418be49e2f28956",
+      "bytes": 76270,
+      "dimensions": [
+        390,
+        2013
+      ],
+      "scope": "main content only, anonymous local preview"
+    }
+  ],
+  "css_changes": false,
+  "responsive_scenarios": 6,
+  "overrides_reset": true
+}

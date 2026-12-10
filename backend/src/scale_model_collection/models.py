@@ -1820,6 +1820,8 @@ class CatalogueManufacturer(TimestampMixin, Base):
     normalized_name: Mapped[str] = mapped_column(String(500), nullable=False)
     display_name_en: Mapped[str | None] = mapped_column(String(200))
     display_name_ru: Mapped[str | None] = mapped_column(String(200))
+    navigation_label_en: Mapped[str | None] = mapped_column(String(200))
+    navigation_label_ru: Mapped[str | None] = mapped_column(String(200))
     description_en: Mapped[str | None] = mapped_column(Text)
     description_ru: Mapped[str | None] = mapped_column(Text)
     official_website_url: Mapped[str | None] = mapped_column(String(2048))
@@ -1904,6 +1906,9 @@ class CatalogueSeries(TimestampMixin, Base):
     normalized_name: Mapped[str] = mapped_column(String(500), nullable=False)
     display_name_en: Mapped[str | None] = mapped_column(String(200))
     display_name_ru: Mapped[str | None] = mapped_column(String(200))
+    is_navigation_container: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=text("false"), nullable=False
+    )
     description_en: Mapped[str | None] = mapped_column(Text)
     description_ru: Mapped[str | None] = mapped_column(Text)
     editorial_state: Mapped[str] = mapped_column(
@@ -5213,6 +5218,10 @@ class CataloguePresentationGroup(TimestampMixin, Base):
         CheckConstraint(
             "display_order >= 0", name="ck_catalogue_presentation_groups_display_order"
         ),
+        CheckConstraint(
+            "navigation_kind IN ('item_cohort','manufacturer_children')",
+            name="ck_catalogue_presentation_groups_navigation_kind",
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
@@ -5228,6 +5237,36 @@ class CataloguePresentationGroup(TimestampMixin, Base):
     archived_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     lock_version: Mapped[int] = mapped_column(Integer, default=1, server_default=text("1"))
     display_order: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    navigation_kind: Mapped[str] = mapped_column(
+        String(24), default="item_cohort", server_default=text("'item_cohort'"), nullable=False
+    )
+
+
+class CataloguePresentationGroupManufacturer(Base):
+    """Ordered navigation children; never changes a manufacturer's canonical identity."""
+
+    __tablename__ = "catalogue_presentation_group_manufacturers"
+    __table_args__ = (
+        UniqueConstraint(
+            "presentation_group_id",
+            "ordinal",
+            name="uq_catalogue_presentation_group_manufacturers_order",
+        ),
+        CheckConstraint("ordinal > 0", name="ck_catalogue_group_manufacturers_ordinal"),
+        Index("ix_catalogue_group_manufacturers_maker", "manufacturer_id"),
+    )
+
+    presentation_group_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("catalogue_presentation_groups.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    manufacturer_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("catalogue_manufacturers.id", ondelete="RESTRICT"),
+        primary_key=True,
+    )
+    ordinal: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
 class CataloguePresentationGroupItem(Base):

@@ -1,0 +1,167 @@
+{
+  "schema": "OMA_GREEN_GAZ3102_INDEPENDENT_RAW_QA_V1",
+  "checked_at_utc": "2026-12-10T09:16:51.377236+00:00",
+  "status": "HOLD_FRAMING; BACKGROUND_V2_TECHNICAL_PASS",
+  "candidate": {
+    "filename": "exec-788bf921-f1f6-478d-87f5-091deedf27c4.png",
+    "sha256": "1409bd8680717e4d9e9bae0f3dd17d04c30becd2c7439fbea8821fc06f7cfecf",
+    "width": 1536,
+    "height": 1024,
+    "mode": "RGB",
+    "format": "PNG"
+  },
+  "actual_references_viewed": [
+    {
+      "filename": "ГАЗ - ГАЗ 3102.png",
+      "sha256": "c22cfb683baf84ad69e0124e375b2d3d2d7e75b6e269116a311152fec4fec269"
+    },
+    {
+      "filename": "ГАЗ - ГАЗ 3102-2.png",
+      "sha256": "c84793faf0365f19b2184d3e7f63dbbcbb557a6d294fc23431ba175dcba15270"
+    }
+  ],
+  "positive_geometry_matches": [
+    "Four-door simplified miniature body, low long hood and boot, roof/window outline agree with the shown model.",
+    "Wide chrome vertical-slat grille and rectangular lamp units retain the characteristic miniature face.",
+    "Protruding chrome front bumper and overriders, gold-tone wheel discs, black tyres and red-orange seats agree with the photos.",
+    "Front-left three-quarter view, nose left; full car is inside the canvas. No hands, source watermark or surroundings were carried over."
+  ],
+  "limits": [
+    "Hidden opposite side/underside and exact factory provenance are not proved by these two views.",
+    "Grille microdetail and tiny trim have not been independently measured; broad geometry comparison only.",
+    "Minor paint blemishes remain visible; no hidden full-size-prototype detail should be invented to replace this documented miniature."
+  ],
+  "framing": {
+    "method": "Readonly max-channel RGB distance from F3EAD8, thresholds32/48/64/96; background drift is below these thresholds. Mask envelope can include a few contact-shadow pixels, so height is a proxy, not a certified silhouette segmentation.",
+    "threshold_results": [
+      {
+        "max_channel_distance_threshold": 32,
+        "bbox": [93, 256, 1447, 828],
+        "width_px": 1354,
+        "height_px": 572,
+        "width_percent": 88.151,
+        "height_percent": 55.859
+      },
+      {
+        "max_channel_distance_threshold": 48,
+        "bbox": [93, 257, 1447, 826],
+        "width_px": 1354,
+        "height_px": 569,
+        "width_percent": 88.151,
+        "height_percent": 55.566
+      },
+      {
+        "max_channel_distance_threshold": 64,
+        "bbox": [93, 257, 1446, 824],
+        "width_px": 1353,
+        "height_px": 567,
+        "width_percent": 88.086,
+        "height_percent": 55.371
+      },
+      {
+        "max_channel_distance_threshold": 96,
+        "bbox": [93, 261, 1446, 823],
+        "width_px": 1353,
+        "height_px": 562,
+        "width_percent": 88.086,
+        "height_percent": 54.883
+      }
+    ],
+    "recommended_width_percent": 69,
+    "recommended_target_width_px": 1060,
+    "uniform_scale_factor_at_threshold48": 0.782866,
+    "predicted_height_percent_after_uniform_shrink": 43.501,
+    "decision": "Width~88.1% is too large. Uniform shrink to~69% keeps natural proportions but leaves height~43.5%; do not stretch axes to force both guidance ranges."
+  },
+  "background": {
+    "target_rgb": [243, 234, 216],
+    "uniformity": "FAIL",
+    "target_colour": "FAIL",
+    "blank_region_measurements": [
+      {
+        "region": "top_blank_band",
+        "box": [0, 0, 1536, 200],
+        "channel_extrema": [
+          [239, 244],
+          [226, 233],
+          [205, 214]
+        ],
+        "mean_rgb": [242.588, 231.097, 212.396],
+        "unique_rgb_count": 59,
+        "mode_rgb": [243, 231, 212],
+        "exact_target_fraction": 0.0
+      },
+      {
+        "region": "bottom_blank_band",
+        "box": [0, 950, 1536, 1024],
+        "channel_extrema": [
+          [238, 244],
+          [226, 233],
+          [204, 215]
+        ],
+        "mean_rgb": [242.643, 231.196, 212.603],
+        "unique_rgb_count": 60,
+        "mode_rgb": [243, 231, 213],
+        "exact_target_fraction": 0.0
+      },
+      {
+        "region": "left_blank_band",
+        "box": [0, 0, 32, 1024],
+        "channel_extrema": [
+          [239, 244],
+          [226, 233],
+          [206, 214]
+        ],
+        "mean_rgb": [242.386, 230.784, 211.976],
+        "unique_rgb_count": 46,
+        "mode_rgb": [242, 231, 212],
+        "exact_target_fraction": 0.0
+      },
+      {
+        "region": "right_blank_band",
+        "box": [1504, 0, 1536, 1024],
+        "channel_extrema": [
+          [238, 244],
+          [226, 233],
+          [204, 214]
+        ],
+        "mean_rgb": [242.473, 230.878, 212.051],
+        "unique_rgb_count": 63,
+        "mode_rgb": [243, 231, 212],
+        "exact_target_fraction": 0.0
+      }
+    ],
+    "corner_rgbs": [
+      [239, 226, 206],
+      [239, 226, 205],
+      [239, 226, 208],
+      [238, 226, 204]
+    ],
+    "decision": "Warm gradient/vignette remains; sampled blank regions have zero exact F3EAD8 pixels. Needs uniform free background while retaining only the contact shadow.",
+    "prior_exact_hex_decision_note": "Exact RGB uniformity diagnostic only; canonical v2 tolerance result is background_compliant=true."
+  },
+  "read_only": true,
+  "image_edits": 0,
+  "image_generations": 0,
+  "publication": false,
+  "canonical_raster_v2_followup": {
+    "standard_version": "catalogue-illustration-visual-standard-v2",
+    "width": 1536,
+    "height": 1024,
+    "exact_canvas": true,
+    "opaque_canvas": true,
+    "border_mean_delta": 3.83,
+    "border_p95_delta": 5,
+    "corner_patch_spread": 0.41,
+    "background_compliant": true,
+    "subject_bbox": [96, 256, 1448, 832],
+    "subject_width_ratio": 0.8802,
+    "subject_height_ratio": 0.5625,
+    "margins": [0.0625, 0.25, 0.0573, 0.1875],
+    "passenger_car_target": "review",
+    "clipping": "pass",
+    "problems": [
+      "subject framing is outside the ordinary passenger-car calibration band"
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema": "OMA_GAZ24_SCALE_AND_DRIVE_REVIEW_V2",
+  "scope": "Read-only source review; no UI, DB, generation or Git changes.",
+  "owner_decision": {
+    "publish_four_headlamp_vitber_specimen": true,
+    "scale_id": null,
+    "scale_denominator": null,
+    "reason": "Owner explicitly authorizes publication with unknown scale. This supersedes the earlier strict 1:43 publication HOLD for this specimen.",
+    "independent_scale_measurement": false
+  },
+  "requested_lots": [
+    {
+      "url": "https://meshok.net/item/371600967",
+      "owner_supplied_title": "Модель Волга ГАЗ24 г.Горький СССР",
+      "access": "HTTP403; web-reader failed; exact-ID search did not return this lot.",
+      "headlamp_count": null,
+      "scale": null,
+      "dimensions": null,
+      "drive_mechanism": null,
+      "photo_reviewed": false,
+      "conclusion": "Cannot classify the exact two-headlamp example, its scale or mechanism from an inaccessible generic title."
+    },
+    {
+      "url": "https://meshok.net/item/371770015",
+      "owner_supplied_title": "РЕДКОСТЬ Электромеханическая игрушка Волга Газ24 1:18 ГАЗ Горький Период СССР",
+      "access": "HTTP403; web-reader failed; related indexed listings reproduce this title family.",
+      "seller_reported_scale": "1:18",
+      "dimensions_of_exact_lot": null,
+      "drive_mechanism": "Electromechanical in seller title; exact motor/battery/switch arrangement and operation not inspected.",
+      "photo_reviewed": false,
+      "conclusion": "A seller label for the large toy family, not evidence that every Gorky Volga is 1:18."
+    }
+  ],
+  "supporting_sources": [
+    {
+      "url": "https://back-in-ussr.com/2016/08/igrushki-sovetskih-detey.html",
+      "access": "Web page read; photos linked but image endpoints unavailable to the reader.",
+      "quote": "Пластмассовая электромеханическая игрушка ,, Волга Газ-24,, 28см с упаковкой",
+      "supports": {
+        "material": "plastic",
+        "reported_length_cm": 28,
+        "type": "electromechanical toy",
+        "packaging_photos_listed": true
+      },
+      "photo_urls": [
+        "https://image7.thematicnews.com/uploads/images/00/00/41/2016/08/13/37b2a4e3c0.jpg",
+        "https://image2.thematicnews.com/uploads/images/00/00/41/2016/08/13/82842f1974.jpg",
+        "https://image6.thematicnews.com/uploads/images/00/00/41/2016/08/13/ca1fba3826.jpg"
+      ],
+      "does_not_prove": [
+        "No independent measurement of the two user lots.",
+        "No transfer of 28cm or a scale denominator to the small metal Vitber specimen."
+      ]
+    },
+    {
+      "url": "https://meshok.net/item/361894761",
+      "access": "Indexed item text read; direct item open failed.",
+      "title_summary": "GAZ plant Gorky electromechanical Volga toy, seller dates 1976.",
+      "quote": "Длина 28 см",
+      "supports": {
+        "reported_length_cm": 28,
+        "type": "electromechanical toy"
+      },
+      "limitation": "Different auction specimen; seller data, not a measured record for requested lots."
+    },
+    {
+      "url": "https://ukrmodels.org.ua/viewtopic.php?t=995&start=20",
+      "access": "HTML retrieved and relevant post text read.",
+      "post_author": "avtomobilist",
+      "post_date": "2010-10-29",
+      "quote": "Заводская модель \"ГАЗ-24\" в масштабе 1:50 со светящимися фарами.",
+      "supports": {
+        "reported_scale": "1:50",
+        "reported_function": "illuminating headlamps"
+      },
+      "linked_photo_pages": [
+        "http://forumimage.ru/show/2480314",
+        "http://forumimage.ru/show/2480316",
+        "http://forumimage.ru/show/2480317"
+      ],
+      "limitation": "The text itself does not state two or four headlamps and does not state motor propulsion. Source photos have not been independently matched to Vitber35623, so this statement cannot establish that exact specimen scale or drive type."
+    },
+    {
+      "url": "https://www.vitber.com/ru/lot/35623",
+      "access": "Web listing and existing local four-photo contact sheet reviewed.",
+      "supports": {
+        "headlamps": 4,
+        "material": "metal",
+        "maker_marking": "GAZ, Gorky, USSR visible on underside",
+        "colour": "copper/bronze"
+      },
+      "observed_underside": "Solid metal base and axle/wheel openings are visible; no battery compartment, motor, wiring or switch is visible in the reviewed underside photo.",
+      "limits": "The absence of visible components is not an internal mechanical inspection; headlight illumination or exact scale is not confirmed or excluded by this view."
+    }
+  ],
+  "catalogue_families_to_keep_separate": [
+    {
+      "key": "gaz24-shared-saratov-two-headlamp",
+      "description": "The normal two-headlamp Saratov casting supplied in GAZ packaging; preserve its existing catalogue identity and production attribution."
+    },
+    {
+      "key": "gaz24-own-four-headlamp-vitber35623",
+      "description": "Own simplified metal four-headlamp casting; publish the exact copper specimen with scale NULL under Owner decision."
+    },
+    {
+      "key": "gaz24-own-two-headlamp-user-lot371600967",
+      "description": "Exact user lot currently unreadable. Keep unresolved; do not identify it as the four-headlamp casting or the large electromechanical family from the title alone."
+    },
+    {
+      "key": "gaz24-large-electromechanical",
+      "description": "Plastic electromechanical toy family documented at 28cm; seller-labelled 1:18. Distinct from the small metal Vitber item. Do not copy its scale or mechanism to the latter."
+    }
+  ],
+  "scale_policy": "Never infer denominator from visual proportions. Store known dimensions only against the exact supported specimen; no computed scale from the 28cm reports is applied here.",
+  "gaz3102_followthrough": {
+    "green_original": {
+      "scale": "1:43 per video metadata",
+      "source_url": "https://www.youtube.com/watch?v=V9l-a0oAfGY",
+      "original_casting": "Owner-supplied green frames show the distinct flat-front GAZ casting; this is not the archive white shared-Saratov model."
+    },
+    "yellow_blue_police": {
+      "source_url": "https://antikskupka.ru/product/gaz-3102-miliciya-gorkovskaya-volga/",
+      "maximum_linked_photo_dimensions": [
+        400,
+        281
+      ],
+      "body_policy": "Latest Owner clarification requires the same original GAZ front/body as the green 3102. Root is correcting the master.",
+      "fine_badge_policy": "Do not invent unreadable heraldry or microtext from the low-resolution source."
+    },
+    "white_shared_saratov": "Keep its archival form and lineage separate; do not replace either original GAZ execution with it."
+  },
+  "result": "Four-headlamp publication is no longer blocked by unknown scale. Exact comparison of user two-headlamp lot and exact motor arrangement remains unverified because source items cannot currently be read."
+}

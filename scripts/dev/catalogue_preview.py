@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import copy
 import hashlib
 import json
 import re
@@ -56,13 +57,22 @@ MEDIA_ROUTE = "/api/v1/preview/media/"
 LOCAL_LOGO_ROUTE = "/api/v1/preview/logos/"
 LOCAL_LOGO_SCHEMA = "OMA_LOCAL_EN_LOGO_OVERRIDES_V1"
 EDITORIAL_SCHEMA = "OMA_CATALOGUE_EDITORIAL_DESCRIPTIONS_V1"
-LOCAL_LOGO_GROUPS = {"deagostini", "nash-avtoprom", "saratov-lineage"}
+NAVIGATION_SCHEMA = "OMA_CATALOGUE_NAVIGATION_PRESENTATION_V1"
+LOCAL_LOGO_GROUPS = {
+    "deagostini",
+    "nash-avtoprom",
+    "saratov-lineage",
+    "soviet-factory-models",
+}
 MAX_LOCAL_LOGO_BYTES = 8 * 1024 * 1024
 MAX_LOCAL_LOGO_TOTAL_BYTES = 128 * 1024 * 1024
 MAX_JSON_BYTES = 8 * 1024 * 1024
 MAX_MEDIA_BYTES = 16 * 1024 * 1024
 MAX_MEDIA_ENTRIES = 6000
 MAX_MEDIA_CACHE_BYTES = 128 * 1024 * 1024
+NAVIGATION_CACHE_SECONDS = 30
+MAX_NAVIGATION_CACHE_ENTRIES = 256
+MAX_NAVIGATION_CACHE_BYTES = 32 * 1024 * 1024
 DEFAULT_CURATED = (
     "c645c092-e88c-4b85-b02b-2e1f4a5238a2",
     "8bda3b30-b1ad-44dd-8489-fb0968468ffa",
@@ -264,7 +274,148 @@ def load_editorial_descriptions(
         raise invalid from None
 
 
-def checked_public_path(target: str) -> str:
+@dataclass(frozen=True)
+class NavigationPresentation:
+    """Explicit local presentation facts; never a source of remote URLs or DB writes."""
+
+    metadata: dict
+
+    @classmethod
+    def load(cls, manifest: Path) -> NavigationPresentation:
+        invalid = PreviewError(400, "LOCAL_NAVIGATION_MANIFEST_INVALID")
+
+        def unique_object(pairs):
+            result = {}
+            for key, value in pairs:
+                if key in result:
+                    raise ValueError("duplicate key")
+                result[key] = value
+            return result
+
+        def uuid(value):
+            return isinstance(value, str) and re.fullmatch(UUID_PATTERN, value)
+
+        def texts(value, maximum=1000):
+            return (
+                isinstance(value, dict)
+                and set(value) == {"ru", "en"}
+                and all(
+                    isinstance(text, str) and 1 <= len(text.strip()) <= maximum
+                    for text in value.values()
+                )
+            )
+
+        def no_urls(value):
+            if isinstance(value, str):
+                return "://" not in value and not value.startswith("//")
+            if isinstance(value, dict):
+                return all(no_urls(v) for v in value.values())
+            if isinstance(value, list):
+                return all(no_urls(v) for v in value)
+            return True
+
+        try:
+            with manifest.open("rb") as handle:
+                raw = handle.read(256 * 1024 + 1)
+            if len(raw) > 256 * 1024:
+                raise invalid
+            data = json.loads(raw, object_pairs_hook=unique_object)
+            if (
+                not isinstance(data, dict)
+                or data.get("schema") != NAVIGATION_SCHEMA
+                or not no_urls(data)
+                or not isinstance(data.get("key"), str)
+                or not re.fullmatch(r"[a-z][a-z0-9-]{0,62}", data["key"])
+                or not uuid(data.get("id"))
+                or data.get("navigation_kind") != "manufacturer_children"
+                or not texts({x: data.get("name_" + x) for x in ("ru", "en")}, 240)
+                or not texts({x: data.get("description_" + x) for x in ("ru", "en")})
+            ):
+                raise invalid
+            ids = data.get("manufacturer_ids")
+            if (
+                not isinstance(ids, list)
+                or not 1 <= len(ids) <= 64
+                or any(not uuid(value) for value in ids)
+                or len(set(ids)) != len(ids)
+            ):
+                raise invalid
+            for key in ("manufacturer_navigation_labels", "manufacturer_headlines"):
+                mapping = data.get(key, {})
+                if not isinstance(mapping, dict) or any(
+                    target not in ids or not texts(value, 240)
+                    for target, value in mapping.items()
+                ):
+                    raise invalid
+            logos = data.get("group_logo_paths", {})
+            if logos and (
+                not isinstance(logos, dict)
+                or set(logos) != {"ru", "en"}
+                or any(
+                    logos[locale]
+                    != f"/{locale}/assets/catalogue-groups/{data['key']}-{locale}.png"
+                    for locale in ("ru", "en")
+                )
+            ):
+                raise invalid
+            containers = data.get("navigation_container_series", [])
+            if not isinstance(containers, list) or len(containers) > 64:
+                raise invalid
+            seen = set()
+            for row in containers:
+                if (
+                    not isinstance(row, dict)
+                    or not uuid(row.get("id"))
+                    or row.get("manufacturer_id") not in ids
+                    or row["id"] in seen
+                ):
+                    raise invalid
+                seen.add(row["id"])
+            listings = data.get("staged_production_listings", [])
+            if not isinstance(listings, list) or len(listings) > 256:
+                raise invalid
+            seen = set()
+            for row in listings:
+                if (
+                    not isinstance(row, dict)
+                    or not uuid(row.get("catalogue_item_id"))
+                    or row.get("manufacturer_id") not in ids
+                    or row.get("role") not in {"produced_by", "assembled_by"}
+                    or not isinstance(row.get("source_kind"), str)
+                    or not re.fullmatch(r"[a-z][a-z0-9_]{0,39}", row["source_kind"])
+                    or not isinstance(row.get("statement_sha256"), str)
+                    or not re.fullmatch(r"[0-9a-f]{64}", row["statement_sha256"])
+                    or not isinstance(row.get("evidence_ref"), str)
+                    or not re.fullmatch(
+                        r"[A-Za-z0-9][A-Za-z0-9_./:#-]{0,499}", row["evidence_ref"]
+                    )
+                    or ".." in row["evidence_ref"]
+                    or (row["manufacturer_id"], row["catalogue_item_id"]) in seen
+                ):
+                    raise invalid
+                seen.add((row["manufacturer_id"], row["catalogue_item_id"]))
+            return cls(data)
+        except (OSError, ValueError, TypeError, AttributeError, KeyError):
+            raise invalid from None
+
+    @property
+    def children_path(self):
+        return (
+            API_PREFIX
+            + "manufacturer-groups/"
+            + self.metadata["key"]
+            + "/manufacturers"
+        )
+
+    def hidden_series(self, row):
+        return isinstance(row, dict) and any(
+            row.get("id") == x["id"]
+            and row.get("manufacturer_id") == x["manufacturer_id"]
+            for x in self.metadata.get("navigation_container_series", [])
+        )
+
+
+def checked_public_path(target: str, *, local_lists=()) -> str:
     """Reject URL/path tricks and all routes except exact anonymous catalogue reads."""
     if len(target) > 2000 or any(c in target for c in ("\\", "\r", "\n", "\x00")):
         raise PreviewError(400, "PREVIEW_PATH_INVALID")
@@ -280,8 +431,10 @@ def checked_public_path(target: str) -> str:
     if not parts.path.startswith(API_PREFIX):
         raise PreviewError(404, "PREVIEW_ROUTE_NOT_ALLOWED")
     suffix = parts.path[len(API_PREFIX) :]
-    valid = suffix in PUBLIC_LISTS or re.fullmatch(
-        rf"(?:items|manufacturers|series)/{UUID_PATTERN}", suffix
+    valid = (
+        parts.path in local_lists
+        or suffix in PUBLIC_LISTS
+        or re.fullmatch(rf"(?:items|manufacturers|series)/{UUID_PATTERN}", suffix)
     )
     if not valid:
         raise PreviewError(404, "PREVIEW_ROUTE_NOT_ALLOWED")
@@ -407,14 +560,20 @@ class PreviewBridge:
         curated_ids=DEFAULT_CURATED,
         logo_overrides=None,
         editorial_descriptions=None,
+        navigation=None,
     ):
         self.source = source or PublicSource()
         self.curated_ids = tuple(curated_ids)
         self.logo_overrides = logo_overrides or LocalLogoOverrides()
         self.editorial_descriptions = editorial_descriptions or {}
+        self.navigation = navigation
         self.grants: dict[str, MediaGrant] = {}
         self.keys: dict[tuple, str] = {}
         self.lock = threading.RLock()
+        self.navigation_cache = {}
+        self.navigation_inflight = set()
+        self.navigation_ready = threading.Condition(self.lock)
+        self.navigation_fetch_slots = threading.BoundedSemaphore(4)
 
     def _media_token(self, url, path, pointer, locale):
         checked_media_url(url)
@@ -464,6 +623,39 @@ class PreviewBridge:
                 result["logo_attribution"] = None
             if description is not None:
                 result["description"] = description
+            if self.navigation:
+                meta = self.navigation.metadata
+                if kind == "manufacturer":
+                    labels = meta.get("manufacturer_navigation_labels", {}).get(
+                        data.get("id")
+                    )
+                    headline = meta.get("manufacturer_headlines", {}).get(
+                        data.get("id")
+                    )
+                    if labels:
+                        result["navigation_label"] = labels[locale]
+                    if headline:
+                        result["display_name"] = headline[locale]
+                    if "series_count" in data:
+                        hidden = sum(
+                            x["manufacturer_id"] == data.get("id")
+                            for x in meta.get("navigation_container_series", [])
+                        )
+                        result["series_count"] = max(
+                            0, int(data["series_count"]) - hidden
+                        )
+                maker = data.get("manufacturer")
+                series = data.get("series")
+                if (
+                    isinstance(maker, dict)
+                    and isinstance(series, dict)
+                    and any(
+                        series.get("id") == x["id"]
+                        and maker.get("id") == x["manufacturer_id"]
+                        for x in meta.get("navigation_container_series", [])
+                    )
+                ):
+                    result["series"] = None
             return result
         if isinstance(data, list):
             return [
@@ -492,9 +684,336 @@ class PreviewBridge:
             }.get(urlsplit(path).path)
         return None
 
+    def _navigation_json(self, path, locale):
+        """30s bounded anonymous JSON cache with single-flight; media refresh bypasses it."""
+        checked_public_path(path)
+        key = (locale, path)
+        with self.navigation_ready:
+            while True:
+                cached = self.navigation_cache.get(key)
+                if cached and time.monotonic() - cached[0] < NAVIGATION_CACHE_SECONDS:
+                    return copy.deepcopy(cached[1])
+                if key not in self.navigation_inflight:
+                    self.navigation_inflight.add(key)
+                    break
+                self.navigation_ready.wait(timeout=31)
+        try:
+            with self.navigation_fetch_slots:
+                data = self.source.get_json(path, locale)
+            size = len(json.dumps(data).encode())
+            with self.navigation_ready:
+                if size <= min(MAX_JSON_BYTES, MAX_NAVIGATION_CACHE_BYTES):
+                    if (
+                        len(self.navigation_cache) >= MAX_NAVIGATION_CACHE_ENTRIES
+                        or sum(x[2] for x in self.navigation_cache.values()) + size
+                        > MAX_NAVIGATION_CACHE_BYTES
+                    ):
+                        self.navigation_cache.clear()
+                    self.navigation_cache[key] = (
+                        time.monotonic(),
+                        copy.deepcopy(data),
+                        size,
+                    )
+            return data
+        finally:
+            with self.navigation_ready:
+                self.navigation_inflight.discard(key)
+                self.navigation_ready.notify_all()
+
+    def _all_rows(self, endpoint, query, locale):
+        """Rewrite each row with its REAL upstream page/index before aggregation."""
+        values = {k: v for k, v in query.items() if k not in {"page", "page_size"}}
+        result = []
+        for page in range(1, 101):
+            path = (
+                API_PREFIX
+                + endpoint
+                + "?"
+                + urlencode({**values, "page": page, "page_size": 100})
+            )
+            data = self._navigation_json(path, locale)
+            rows = data.get("items", [])
+            total = int(data.get("total", len(rows)))
+            if not isinstance(rows, list) or not 0 <= total <= 10000:
+                raise PreviewError(502, "PREVIEW_NAVIGATION_SOURCE_INVALID")
+            result.extend(
+                self._rewrite(row, path, locale, ("items", i))
+                for i, row in enumerate(rows)
+            )
+            if page * 100 >= total:
+                return result
+            if not rows:
+                raise PreviewError(502, "PREVIEW_NAVIGATION_SOURCE_INVALID")
+        raise PreviewError(502, "PREVIEW_NAVIGATION_SOURCE_TOO_LARGE")
+
+    @staticmethod
+    def _page(rows, query):
+        page, size = int(query.get("page", 1)), int(query.get("page_size", 50))
+        return {
+            "items": rows[(page - 1) * size : page * size],
+            "page": page,
+            "page_size": size,
+            "total": len(rows),
+        }
+
+    @staticmethod
+    def _order_items(rows, sort):
+        if sort not in {"catalogue", "title", "article", "newest"}:
+            raise PreviewError(400, "PREVIEW_QUERY_INVALID")
+        if sort == "article":
+            return sorted(
+                rows,
+                key=lambda x: (
+                    not bool(x.get("article_number")),
+                    str(x.get("article_number") or "").casefold(),
+                    x["id"],
+                ),
+            )
+        if sort == "newest":
+            return sorted(
+                rows, key=lambda x: (x.get("created_at") or "", x["id"]), reverse=True
+            )
+        return sorted(
+            rows, key=lambda x: (str(x.get("name") or "").casefold(), x["id"])
+        )
+
+    def _member_items(self, maker_ids, query, locale):
+        filters = {
+            k: v
+            for k, v in query.items()
+            if k not in {"manufacturer_group", "manufacturer_id", "page", "page_size"}
+        }
+        listings = [
+            r
+            for r in self.navigation.metadata.get("staged_production_listings", [])
+            if r["manufacturer_id"] in maker_ids
+        ]
+        source_makers = set(maker_ids)
+        staged = {}
+        for item_id in dict.fromkeys(r["catalogue_item_id"] for r in listings):
+            path = API_PREFIX + "items/" + item_id
+            try:
+                row = self._navigation_json(path, locale)
+            except PreviewError as exc:
+                if exc.status == 404:
+                    continue
+                raise
+            primary_id = row.get("manufacturer", {}).get("id")
+            if not isinstance(primary_id, str) or not re.fullmatch(
+                UUID_PATTERN, primary_id
+            ):
+                raise PreviewError(502, "PREVIEW_NAVIGATION_SOURCE_INVALID")
+            source_makers.add(primary_id)
+            staged[item_id] = primary_id
+
+        def fetch(maker_id):
+            return maker_id, self._all_rows(
+                "items", {**filters, "manufacturer_id": maker_id}, locale
+            )
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
+            sources = dict(executor.map(fetch, sorted(source_makers)))
+        result = {}
+        for maker_id, rows in sources.items():
+            for row in rows:
+                if maker_id in maker_ids or staged.get(row["id"]) == maker_id:
+                    result[row["id"]] = row
+        return self._order_items(list(result.values()), query.get("sort", "catalogue"))
+
+    def _member_details(self, locale):
+        def fetch(maker_id):
+            path = API_PREFIX + "manufacturers/" + maker_id
+            try:
+                data = self._rewrite(self._navigation_json(path, locale), path, locale)
+            except PreviewError as exc:
+                if exc.status == 404:
+                    return None
+                raise
+            data["series"] = [
+                x
+                for x in data.get("series", [])
+                if not self.navigation.hidden_series(x)
+            ]
+            maker = data["manufacturer"]
+            maker["series_count"] = len(data["series"])
+            if any(
+                x["manufacturer_id"] == maker_id
+                for x in self.navigation.metadata.get("staged_production_listings", [])
+            ):
+                maker["item_count"] = len(self._member_items({maker_id}, {}, locale))
+            else:
+                maker["item_count"] = data.get("item_count", maker.get("item_count", 0))
+            return maker
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
+            rows = [
+                r
+                for r in executor.map(
+                    fetch, self.navigation.metadata["manufacturer_ids"]
+                )
+                if r is not None
+            ]
+        return sorted(
+            rows,
+            key=lambda x: (
+                (
+                    x.get("navigation_label")
+                    or x.get("display_name")
+                    or x.get("name")
+                    or ""
+                ).casefold(),
+                x["id"],
+            ),
+        )
+
+    def _navigation_group(self, locale, *, with_count=True):
+        meta = self.navigation.metadata
+        local_logo = self.logo_overrides.for_target(
+            "manufacturer_group", meta["key"], locale
+        )
+        return {
+            "id": meta["id"],
+            "key": meta["key"],
+            "display_name": meta["name_" + locale],
+            "description": meta["description_" + locale],
+            "navigation_kind": "manufacturer_children",
+            "manufacturer_count": len(self._member_details(locale)),
+            "series_count": 0,
+            "item_count": len(
+                self._member_items(set(meta["manufacturer_ids"]), {}, locale)
+            )
+            if with_count
+            else 0,
+            "landing_manufacturer_id": None,
+            "logo_url": LOCAL_LOGO_ROUTE + local_logo.token
+            if local_logo
+            else meta.get("group_logo_paths", {}).get(locale),
+            "logo_source_url": None,
+            "logo_attribution": None,
+        }
+
+    def _legacy_series_metadata(self, rows, locale):
+        """Older public group DTOs omit counts; the real public series total supplies them."""
+        for row in rows:
+            key = row.get("key")
+            if (
+                key not in {"deagostini", "nash-avtoprom", "saratov-lineage"}
+                or "series_count" in row
+            ):
+                continue
+            path = (
+                API_PREFIX
+                + "series?"
+                + urlencode({"manufacturer_group": key, "page": 1, "page_size": 1})
+            )
+            total = self._navigation_json(path, locale).get("total")
+            if type(total) is not int or not 0 <= total <= 10000:
+                raise PreviewError(502, "PREVIEW_NAVIGATION_SOURCE_INVALID")
+            row["series_count"] = total
+        return rows
+
     def public_json(self, target, locale):
-        path = checked_public_path(target)
-        return self._rewrite(self.source.get_json(path, locale), path, locale)
+        local = (self.navigation.children_path,) if self.navigation else ()
+        path = checked_public_path(target, local_lists=local)
+        parts = urlsplit(path)
+        query = dict(parse_qsl(parts.query))
+        if self.navigation:
+            meta = self.navigation.metadata
+            members = set(meta["manufacturer_ids"])
+            if parts.path == self.navigation.children_path:
+                return self._page(self._member_details(locale), query)
+            if parts.path == API_PREFIX + "manufacturers":
+                rows = [
+                    x
+                    for x in self._all_rows("manufacturers", query, locale)
+                    if x["id"] not in members
+                ]
+                return self._page(rows, query)
+            if parts.path == API_PREFIX + "series":
+                rows = [
+                    x
+                    for x in self._all_rows("series", query, locale)
+                    if not self.navigation.hidden_series(x)
+                ]
+                return self._page(rows, query)
+            if any(
+                parts.path == API_PREFIX + "series/" + x["id"]
+                for x in meta.get("navigation_container_series", [])
+            ):
+                raise PreviewError(404, "CATALOGUE_SERIES_NOT_FOUND")
+            if parts.path == API_PREFIX + "items" and (
+                query.get("manufacturer_group") == meta["key"]
+                or any(
+                    x["manufacturer_id"] == query.get("manufacturer_id")
+                    for x in meta.get("staged_production_listings", [])
+                )
+            ):
+                if query.get("manufacturer_group") not in {None, meta["key"]}:
+                    # Preserve the upstream semantics of other real catalogue groups.
+                    return self._rewrite(
+                        self.source.get_json(path, locale), path, locale
+                    )
+                selected = (
+                    {query["manufacturer_id"]}
+                    if query.get("manufacturer_id")
+                    else members
+                )
+                return self._page(
+                    self._member_items(selected & members, query, locale), query
+                )
+        nav_summary = self.navigation and (
+            parts.path in {API_PREFIX + "manufacturer-groups", API_PREFIX + "overview"}
+            or parts.path.startswith(API_PREFIX + "manufacturers/")
+        )
+        raw = (
+            self._navigation_json(path, locale)
+            if nav_summary
+            else self.source.get_json(path, locale)
+        )
+        data = self._rewrite(raw, path, locale)
+        if self.navigation:
+            meta = self.navigation.metadata
+            if parts.path == API_PREFIX + "manufacturer-groups":
+                group = self._navigation_group(locale)
+                data["items"] = self._legacy_series_metadata(
+                    [x for x in data.get("items", []) if x.get("key") != meta["key"]],
+                    locale,
+                ) + [group]
+                if "total" in data:
+                    data["total"] = len(data["items"])
+            elif parts.path == API_PREFIX + "overview":
+                all_makers = self._all_rows("manufacturers", {}, locale)
+                data["manufacturer_count"] = sum(
+                    x["id"] not in set(meta["manufacturer_ids"]) for x in all_makers
+                )
+                all_series = self._all_rows("series", {}, locale)
+                data["series_count"] = sum(
+                    not self.navigation.hidden_series(x) for x in all_series
+                )
+                group = self._navigation_group(locale)
+                data["presentation_groups"] = self._legacy_series_metadata(
+                    [
+                        x
+                        for x in data.get("presentation_groups", [])
+                        if x.get("key") != meta["key"]
+                    ],
+                    locale,
+                ) + [group]
+            elif parts.path.startswith(API_PREFIX + "manufacturers/"):
+                data["series"] = [
+                    x
+                    for x in data.get("series", [])
+                    if not self.navigation.hidden_series(x)
+                ]
+                data["manufacturer"]["series_count"] = len(data["series"])
+                maker_id = data["manufacturer"]["id"]
+                if any(
+                    x["manufacturer_id"] == maker_id
+                    for x in meta.get("staged_production_listings", [])
+                ):
+                    data["item_count"] = len(self._member_items({maker_id}, {}, locale))
+                    data["manufacturer"]["item_count"] = data["item_count"]
+        return data
 
     def discovery(self, locale):
         # Production does not yet expose the new local discovery/favourites ranking endpoint.
@@ -658,6 +1177,7 @@ def main():
     parser.add_argument("--logo-manifest", type=Path)
     parser.add_argument("--logo-directory", type=Path)
     parser.add_argument("--editorial-manifest", type=Path)
+    parser.add_argument("--navigation-manifest", type=Path)
     args = parser.parse_args()
     ids = DEFAULT_CURATED
     if args.curated_research:
@@ -683,13 +1203,23 @@ def main():
             editorial = load_editorial_descriptions(args.editorial_manifest)
         except PreviewError as exc:
             parser.error(exc.code)
+    navigation = None
+    if args.navigation_manifest:
+        try:
+            navigation = NavigationPresentation.load(args.navigation_manifest)
+        except PreviewError as exc:
+            parser.error(exc.code)
     server = ThreadingHTTPServer(("127.0.0.1", args.port), PreviewHandler)
     server.bridge = PreviewBridge(
-        curated_ids=ids, logo_overrides=logos, editorial_descriptions=editorial
+        curated_ids=ids,
+        logo_overrides=logos,
+        editorial_descriptions=editorial,
+        navigation=navigation,
     )
     print(
         f"Read-only catalogue preview: http://127.0.0.1:{args.port}; "
         f"{len(logos.targets)} local EN logo bindings, {len(editorial)} editorial descriptions; "
+        f"navigation projection {'enabled' if navigation else 'disabled'}; "
         "no account or write routes",
         flush=True,
     )

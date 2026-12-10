@@ -1,0 +1,56 @@
+{
+  "schema": "OMA_KHERSON_AFTER_SOURCE_CORRECTION_PUBLIC_READ_V1",
+  "checked_at_utc": "2026-12-10T09:44:40.249152+00:00",
+  "item_id": "5927c5e1-a124-4e83-9344-e62bbba4cf17",
+  "media_id": "2947ea17-5077-5e4e-a3ba-e7eed91a67fa",
+  "master_sha256_from_owner_ledger": "a55bd99e68e70c1958544bb404d7846471733a055160281e74e40d66b34cdb5b",
+  "owner_correction": "Provenance correction: the generic upload note incorrectly describes a new ImageGen render made during this publication. This exact master was supplied by the owner in OMA_VERSTAS_Soviet_Factory_Illustrations_2026-12-10.zip, file10_EMASH/EMASH-uaz469.png, and was reused unchanged. No new generation for the Kherson UAZ was performed in this publication task. Master SHA-256 a55bd99e68e70c1958544bb404d7846471733a055160281e74e40d66b34cdb5b. The archive records a real miniature-photo reference input SHA-25666177e18497eb297323877774cb715ff426d93aa7f007170a132e7655367e7cb; visible front body, cream/grey colours, rigid top and black wheels were compared independently. Hidden rear details and exact issue year are not certified. This note supersedes the generic creation-date/provider claim in the immutable upload declaration; rights basis remains owner-provided generated illustration for OMA VERSTAS.",
+  "owner_correction_state": "saved_as_suitability_review_and_republished",
+  "owner_evidence_basis": "Root observed the saved suitability-review acknowledgement and subsequent image publication in the normal authenticated UI. This verifier did not access Owner APIs or credentials.",
+  "anonymous_public_recheck": {
+    "ru": {
+      "title": "УАЗ-469, второе исполнение — кремовый / серый тент",
+      "media_id": "2947ea17-5077-5e4e-a3ba-e7eed91a67fa",
+      "manufacturer_id": "96c44123-4381-4e57-90c7-d30952afbde0",
+      "derivative": {
+        "file": "public-asset-qa/EMASH-uaz469--after-correction-detail-ru.webp",
+        "http_status": 200,
+        "mime": "image/webp",
+        "format": "WEBP",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 46950,
+        "sha256": "12bbe6badbbef40653c4124a5c4558ffde4be8e61454dab545562b446d923234",
+        "decoded": true,
+        "exif_present": false,
+        "xmp_present": false,
+        "riff_chunks": ["VP8 "]
+      }
+    },
+    "en": {
+      "title": "UAZ-469, second version — cream / grey hard top",
+      "media_id": "2947ea17-5077-5e4e-a3ba-e7eed91a67fa",
+      "manufacturer_id": "96c44123-4381-4e57-90c7-d30952afbde0",
+      "derivative": {
+        "file": "public-asset-qa/EMASH-uaz469--after-correction-detail-en.webp",
+        "http_status": 200,
+        "mime": "image/webp",
+        "format": "WEBP",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 46950,
+        "sha256": "12bbe6badbbef40653c4124a5c4558ffde4be8e61454dab545562b446d923234",
+        "decoded": true,
+        "exif_present": false,
+        "xmp_present": false,
+        "riff_chunks": ["VP8 "]
+      }
+    }
+  },
+  "selected_media_id_unchanged": true,
+  "actual_detail_bytes_unchanged_in_both_locales": true,
+  "current_public_total": 4057,
+  "public_scope_pass": true,
+  "original_immutable_upload_note": "Retained in history; the explicit later review comment corrects its generic new-generation/provider claim.",
+  "claim_limit": "Anonymous public DTO cannot independently expose or authenticate the protected review comment; that part is an Owner UI observation recorded by root."
+}

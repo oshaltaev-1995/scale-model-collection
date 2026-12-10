@@ -1,0 +1,93 @@
+{
+  "schema": "OMA_GAZ_KHERSON_FINAL_LOGO_PUBLIC_BYTES_V1",
+  "checked_at_utc": "2026-12-10T09:44:38.280048+00:00",
+  "targets": [
+    {
+      "key": "KYIV",
+      "manufacturer_id": "6bebc258-124e-4b5a-af88-3a6351ea5a06",
+      "source_filename": "oma-logo-kyiv-toy-factory-ru.png",
+      "source_sha256": "8e6d1ed1b810268ec65a739025a6b7ad2e3fe3228c511b6c079e2bb980165e08",
+      "operation_id": "98d9fa76-8cb0-43e2-aef1-137343d46758",
+      "production_scope": "default",
+      "public_object_matches_activated_operation": true,
+      "ru_en_default_bytes_equal": true,
+      "derivatives": {
+        "ru": {
+          "file": "public-asset-qa/logo-KYIV--ru.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 960,
+          "height": 265,
+          "bytes": 34146,
+          "sha256": "25e27f0d7b3e43508973c25fb5c4d529eda3e514bb74f22e91b9d767288d1091",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": ["VP8X", "ALPH", "VP8 "]
+        },
+        "en": {
+          "file": "public-asset-qa/logo-KYIV--en.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 960,
+          "height": 265,
+          "bytes": 34146,
+          "sha256": "25e27f0d7b3e43508973c25fb5c4d529eda3e514bb74f22e91b9d767288d1091",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": ["VP8X", "ALPH", "VP8 "]
+        }
+      },
+      "pass": true
+    },
+    {
+      "key": "EMASH",
+      "manufacturer_id": "96c44123-4381-4e57-90c7-d30952afbde0",
+      "source_filename": "oma-logo-kherson-ru.png",
+      "source_sha256": "d022a6b840b85f829bd2029f0a497dd58761d634c55938471121ba4e2f285342",
+      "operation_id": "0ccb09c9-981b-4db7-b495-c41313bee77b",
+      "production_scope": "default",
+      "public_object_matches_activated_operation": true,
+      "ru_en_default_bytes_equal": true,
+      "derivatives": {
+        "ru": {
+          "file": "public-asset-qa/logo-EMASH--ru.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 792,
+          "height": 302,
+          "bytes": 29122,
+          "sha256": "3c5c0bfb9deb44233d39252e07be705da3fa0f4ece4e470764f7e9e9da08a580",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": ["VP8X", "ALPH", "VP8 "]
+        },
+        "en": {
+          "file": "public-asset-qa/logo-EMASH--en.webp",
+          "http_status": 200,
+          "mime": "image/webp",
+          "format": "WEBP",
+          "width": 792,
+          "height": 302,
+          "bytes": 29122,
+          "sha256": "3c5c0bfb9deb44233d39252e07be705da3fa0f4ece4e470764f7e9e9da08a580",
+          "decoded": true,
+          "exif_present": false,
+          "xmp_present": false,
+          "riff_chunks": ["VP8X", "ALPH", "VP8 "]
+        }
+      },
+      "pass": true
+    }
+  ],
+  "decoded_http_bodies": 4,
+  "mode": "anonymous_GET_only",
+  "signed_urls_persisted": false,
+  "independent_EN_logo_slots_claimed": false,
+  "pass": true
+}

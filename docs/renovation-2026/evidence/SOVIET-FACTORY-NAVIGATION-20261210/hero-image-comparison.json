@@ -1,0 +1,56 @@
+{
+  "schema": "OMA_HOME_HERO_IMAGE_COMPARISON_V1",
+  "checked_at_utc": "2026-12-10T10:08:42.919850+00:00",
+  "scope": "Read-only comparison requested separately by the owner; no replacement performed.",
+  "assets": [
+    {
+      "key": "current_hero",
+      "filename": "mila-home-hero.png",
+      "dimensions": [
+        2050,
+        1292
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 2356904,
+      "sha256": "67e79774e1ba399fd891ad8ed253533364913f21c0dc288b5db0b0dc49e954ae",
+      "icc_profile": "Display"
+    },
+    {
+      "key": "previous_named_6png",
+      "filename": "6.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 1331928,
+      "sha256": "6bcb81b586f4fdf429a6c88c1afc1c54aa33bd7515cd00bc2e86468048c2a754",
+      "icc_profile": null
+    },
+    {
+      "key": "new_6jpg",
+      "filename": "6.JPG",
+      "dimensions": [
+        900,
+        600
+      ],
+      "format": "JPEG",
+      "mode": "RGB",
+      "bytes": 395315,
+      "sha256": "56970b3c3221452e336b809654f57e2be6fb8e740d0897e44070681cf137c041",
+      "icc_profile": "sRGB IEC61966-2.1"
+    }
+  ],
+  "visual_findings": {
+    "current_hero": "Five coloured Moskvich miniatures with photographic bokeh; larger raster is visibly softer, with a different aspect/crop than the JPG.",
+    "previous_named_6png": "An illustrated green Lada-style car and a terracotta disc; unrelated visual, not an earlier copy of this Moskvich photo.",
+    "new_6jpg": "Same photographic scene/vehicle arrangement as current hero, visibly cleaner/sharper in grille/window/tyre detail; native pixel dimensions are smaller, not higher.",
+    "framing": "Current2050x1292 ratio1.587 versus new900x600 ratio1.5. A direct replacement under background-size:cover/center bottom changes crop.",
+    "recommendation": "New JPG is a better direct photographic source and smaller web asset, but compare the existing cover crop before adopting. No switch made.",
+    "mobile": "Current CSS disables the photo below540px; no mobile effect in the present implementation."
+  },
+  "size_reduction_pct": 83.2,
+  "decision": "Candidate looks sharper but is smaller in native pixel dimensions. Existing hero retained pending a deliberate crop comparison."
+}

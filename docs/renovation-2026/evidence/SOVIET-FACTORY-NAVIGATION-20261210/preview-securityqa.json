@@ -1,0 +1,101 @@
+{
+  "schema": "OMA_LOCAL_NAVIGATION_SECURITY_QA_V3",
+  "status": "PASS_LOCAL_SCOPE",
+  "checked_at_utc": "2026-12-10T10:02:13.543895+00:00",
+  "scope": "Anonymous read-only loopback adapter; production content is read through anonymous GET only.",
+  "supersedes_previous_snapshot": {
+    "status": "SUPERSEDED_LOCAL_PREVIEW_SNAPSHOT",
+    "reason": "Four subsequent published base cards and the eleventh manufacturer are now reflected by a fresh bridge runtime. The earlier10/77/4053 observations remain historical, not current.",
+    "group_manufacturers": 10,
+    "group_items": 77,
+    "global_items": 4053,
+    "previous_runtime_started_at_utc": "2026-12-10T09:15:31.782681+00:00",
+    "previous_http_evidence_sha256": "461f39250553dc52b23f4564bf99dd5663d99a5ecb2b13ed4f62648972495af2",
+    "previous_security_evidence_sha256": "96403730661330475d88d5b4445781129249f63e7ab407770387ecba7e24e616"
+  },
+  "current_counts": {
+    "group_manufacturers": 11,
+    "group_unique_items": 81,
+    "global_items": 4057
+  },
+  "http_boundaries": [
+    {
+      "check": "anonymous_auth",
+      "expected_status": 401,
+      "observed_status": 401,
+      "pass": true
+    },
+    {
+      "check": "private_block",
+      "expected_status": 404,
+      "observed_status": 404,
+      "pass": true
+    },
+    {
+      "check": "ownership_block",
+      "expected_status": 400,
+      "observed_status": 400,
+      "pass": true
+    }
+  ],
+  "incoming_fabricated_headers_did_not_create_session": true,
+  "response_session_headers_absent_in_both_locales": true,
+  "opaque_local_media_routes_loaded_and_decoded_in_both_locales": true,
+  "english_logos_loaded_only_from_verified_local_bindings": true,
+  "russian_kyiv_kherson_logos_resolve_current_upstream_default_operations": true,
+  "unit_security_and_parity_suite": {
+    "suite": "scripts/dev/test_catalogue_preview.py",
+    "existing_cases": 17,
+    "total_cases_passed": 30,
+    "result": "PASS",
+    "repository_manifest_fixture_member_count": 11,
+    "fixture_member_count_adapts_to_additional_explicit_manufacturers": true,
+    "coverage": [
+      "private paths and write methods blocked",
+      "incoming authentication headers not forwarded upstream",
+      "UUID/key/duplicate/size checks on navigation manifest",
+      "remote URLs and traversing evidence references rejected",
+      "exact localized static logo paths only",
+      "synthetic group route never forwarded upstream",
+      "aggregated media grants retain real source paths and original pointers",
+      "expired media refresh bypasses navigation snapshot cache",
+      "bounded JSON cache, single-flight and failure retry",
+      "staged cross-maker listings preserve base identity and unique global totals"
+    ],
+    "scoped_ruff_check": "PASS",
+    "scoped_ruff_format_check": "PASS",
+    "legacy_group_missing_count_projection_test": "PASS: actual totals used, cached and existing explicit fields preserved"
+  },
+  "navigation_cache": {
+    "ttl_seconds": 30,
+    "max_entries": 256,
+    "max_bytes": 33554432,
+    "max_parallel_upstream_navigation_reads": 4,
+    "signed_media_refresh_bypasses_cache": true
+  },
+  "persistence_boundary": "No browser session, credential, opaque media grant, signed storage URL or personal absolute path is included in these receipts. Source data and grants remain process memory.",
+  "limitations": [
+    "HTTP QA checks the local stand and stored public media identities, not private personal collections or DB rows.",
+    "Outgoing-header isolation is established by adapter code and deterministic unit tests, not by an independent network packet capture.",
+    "Production navigation, canonical source ingestion and migration deployment remain outside this receipt.",
+    "Frontend pixel positioning and served Angular pagination-bundle inspection are tracked separately; these HTTP receipts do not certify a frontend bundle revision.",
+    "Kyiv and Kherson logo body checks are retained with their original timestamps and unchanged operation/binding checks; their body downloads were not repeated."
+  ],
+  "supersedes_previous_runtime": {
+    "previous_http_evidence_sha256": "28a2c631589e9e1450295df86feb8bc593bd801a47572ab4b3c0c2abe49c1c2a",
+    "previous_security_evidence_sha256": "653c49c85c288922fb236fbbf26d413e1a98a4fff5ef5171cf346f498f7990af",
+    "reason": "Reloaded48EN bindings, the activated UAZ RU default and absent legacy series-count projection. Counts remain11makers/81groupitems/4057global.",
+    "previous_counts": {
+      "group_manufacturers": 11,
+      "group_items": 81,
+      "global_items": 4057
+    }
+  },
+  "legacy_group_series_counts_derived_from_actual_upstream_totals": true,
+  "existing_explicit_series_counts_preserved": true,
+  "uaz_english_logo_loaded_from_verified_local_binding": true,
+  "uaz_russian_logo_matches_activated_default_operation": true,
+  "english_logo_bindings_loaded": 48,
+  "preview_source_sha256": "7397a80cd9bc270f790c035cd74f4acdd2a7f7d943d176cc4144b223f164cdff",
+  "source_test_sha256": "ff086690baaeaa004791f2ddb68d18ddb6b049a33a891a77b1fa0029240c64e5"
+}

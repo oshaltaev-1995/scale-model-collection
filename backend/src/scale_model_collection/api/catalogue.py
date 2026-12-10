@@ -20,6 +20,10 @@ from scale_model_collection.catalogue_display_names import (
     catalogue_item_sort_expression,
     requested_locale,
 )
+from scale_model_collection.catalogue_manufacturer_scope import (
+    maker_scope_predicate,
+    verified_production_pairs,
+)
 from scale_model_collection.catalogue_media import approved_primary_rows
 from scale_model_collection.catalogue_merges import resolve_catalogue_item
 from scale_model_collection.catalogue_presentation_groups import (
@@ -27,7 +31,9 @@ from scale_model_collection.catalogue_presentation_groups import (
     PUBLIC_MANUFACTURER_GROUP_SARATOV,
     PUBLIC_MANUFACTURER_GROUPS,
     SARATOV_HISTORICAL_LINEAGE,
+    public_manufacturer_group_keys,
     public_manufacturer_group_predicate,
+    public_navigation_groups,
 )
 from scale_model_collection.catalogue_provenance import provenance_projection
 from scale_model_collection.catalogue_search import (
@@ -44,6 +50,7 @@ from scale_model_collection.models import (
     CatalogueManufacturer,
     CataloguePresentationGroup,
     CataloguePresentationGroupItem,
+    CataloguePresentationGroupManufacturer,
     CatalogueScale,
     CatalogueSeries,
     Collection,
@@ -78,6 +85,7 @@ class CataloguePrimaryImageResponse(BaseModel):
 
 
 class CatalogueManufacturerResponse(BaseModel):
+    navigation_label: str | None = None
     id: UUID
     name: str
     created_at: datetime
@@ -128,6 +136,11 @@ class CatalogueSeriesSummaryResponse(CatalogueSeriesResponse):
 
 
 class CatalogueManufacturerGroupResponse(BaseModel):
+    display_name: str | None = None
+    description: str | None = None
+    navigation_kind: Literal["item_cohort", "manufacturer_children"] = "item_cohort"
+    manufacturer_count: int = 0
+    series_count: int = 0
     key: str
     item_count: int
     logo_url: str | None = None
@@ -329,6 +342,7 @@ def _manufacturer_response(
         id=row.id,
         name=display or row.name,
         display_name=display,
+        navigation_label=row.navigation_label_ru if locale == "ru" else row.navigation_label_en,
         description=_public_taxonomy_description(description),
         created_at=row.created_at,
         updated_at=row.updated_at,
@@ -378,16 +392,11 @@ def _public_taxonomy_description(description: str | None) -> str | None:
     return description
 
 
-def _manufacturer_group_predicate(group_key: str) -> ColumnElement[bool]:
-    try:
-        return public_manufacturer_group_predicate(group_key)
-    except KeyError as exc:
-        raise auth_error(
-            "CATALOGUE_MANUFACTURER_GROUP_INVALID", status.HTTP_422_UNPROCESSABLE_ENTITY
-        ) from exc
+async def _manufacturer_group_predicate(session: DBSession, group_key: str) -> ColumnElement[bool]:
+    return await public_manufacturer_group_predicate(session, group_key)
 
 
-def _public_manufacturer_predicate() -> ColumnElement[bool]:
+async def _public_manufacturer_predicate(session: DBSession) -> ColumnElement[bool]:
     public_item = select(CatalogueItem.id).where(
         CatalogueItem.manufacturer_id == CatalogueManufacturer.id,
         CatalogueItem.editorial_state == "published",
@@ -408,14 +417,47 @@ def _public_manufacturer_predicate() -> ColumnElement[bool]:
             CatalogueItem.editorial_state == "published",
             CatalogueItem.merged_into_id.is_(None),
             CataloguePresentationGroup.editorial_state == "published",
+            CataloguePresentationGroup.key == SARATOV_HISTORICAL_LINEAGE.key,
         )
     )
+    navigation_child = exists(
+        select(CataloguePresentationGroupManufacturer.manufacturer_id)
+        .join(CataloguePresentationGroup)
+        .where(
+            CataloguePresentationGroupManufacturer.manufacturer_id == CatalogueManufacturer.id,
+            CataloguePresentationGroup.navigation_kind == "manufacturer_children",
+            CataloguePresentationGroup.editorial_state == "published",
+        )
+    )
+    pairs = await verified_production_pairs(session)
+    assigned_item_ids = set().union(*pairs.values()) if pairs else set()
+    eligible_assigned = (
+        set(
+            (
+                await session.scalars(
+                    select(CatalogueItem.id)
+                    .join(CatalogueManufacturer)
+                    .where(
+                        CatalogueItem.id.in_(assigned_item_ids),
+                        CatalogueItem.editorial_state == "published",
+                        CatalogueItem.merged_into_id.is_(None),
+                        CatalogueManufacturer.editorial_state == "published",
+                    )
+                )
+            ).all()
+        )
+        if assigned_item_ids
+        else set()
+    )
+    assigned_makers = [key for key, ids in pairs.items() if ids & eligible_assigned]
     populated = (
         CatalogueManufacturer.normalized_name.notin_(("deagostini", "наш автопром"))
-        & exists(public_item)
+        & (exists(public_item) | CatalogueManufacturer.id.in_(assigned_makers))
         & ~exists(grouped_public_item)
     )
-    return populated | CatalogueManufacturer.is_catalogue_placeholder.is_(True)
+    return (
+        populated | CatalogueManufacturer.is_catalogue_placeholder.is_(True)
+    ) & ~navigation_child
 
 
 def _natural_text_order(value: Any) -> tuple[Any, ...]:
@@ -494,7 +536,9 @@ def _item_response(
         brand=(
             CatalogueBrandResponse.model_validate(brand, from_attributes=True) if brand else None
         ),
-        series=_series_response(series, locale) if series else None,
+        series=_series_response(series, locale)
+        if series and not series.is_navigation_container
+        else None,
         scale=(
             CatalogueScaleResponse.model_validate(scale, from_attributes=True) if scale else None
         ),
@@ -777,12 +821,12 @@ async def list_catalogue_items(
     ]
     historical_order: ColumnElement[int] | None = None
     if manufacturer_group:
-        if manufacturer_group not in PUBLIC_MANUFACTURER_GROUPS:
+        if manufacturer_group not in await public_manufacturer_group_keys(session):
             raise auth_error(
                 "CATALOGUE_MANUFACTURER_GROUP_INVALID",
                 status.HTTP_422_UNPROCESSABLE_ENTITY,
             )
-        predicates.append(_manufacturer_group_predicate(manufacturer_group))
+        predicates.append(await _manufacturer_group_predicate(session, manufacturer_group))
         if manufacturer_group == PUBLIC_MANUFACTURER_GROUP_SARATOV:
             ordinal_rows = (
                 await session.execute(
@@ -831,7 +875,7 @@ async def list_catalogue_items(
             else_=len(ordinal_by_item_id) + 1,
         )
     if manufacturer_id:
-        predicates.append(CatalogueItem.manufacturer_id == manufacturer_id)
+        predicates.append(await maker_scope_predicate(session, [manufacturer_id]))
     if brand_id:
         predicates.append(CatalogueItem.brand_id == brand_id)
     if series_id:
@@ -1110,8 +1154,70 @@ async def list_catalogue_manufacturers(
     storage: Storage,
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 50,
+    manufacturer_group: Annotated[str | None, Query(max_length=80)] = None,
 ) -> CatalogueManufacturerPage:
     locale = _viewer_locale(request, auth)
+    visibility = await _public_manufacturer_predicate(session)
+    ordering: tuple[Any, ...] = (
+        CatalogueManufacturer.display_order,
+        CatalogueManufacturer.normalized_name,
+        CatalogueManufacturer.id,
+    )
+    if manufacturer_group is not None:
+        group = await session.scalar(
+            select(CataloguePresentationGroup).where(
+                CataloguePresentationGroup.key == manufacturer_group,
+                CataloguePresentationGroup.navigation_kind == "manufacturer_children",
+                CataloguePresentationGroup.editorial_state == "published",
+            )
+        )
+        if group is None:
+            raise auth_error(
+                "CATALOGUE_MANUFACTURER_GROUP_INVALID", status.HTTP_422_UNPROCESSABLE_ENTITY
+            )
+        members = select(CataloguePresentationGroupManufacturer.manufacturer_id).where(
+            CataloguePresentationGroupManufacturer.presentation_group_id == group.id
+        )
+        pairs = await verified_production_pairs(session)
+        assigned_ids = set().union(*pairs.values()) if pairs else set()
+        eligible_ids = (
+            set(
+                (
+                    await session.scalars(
+                        select(CatalogueItem.id)
+                        .join(CatalogueManufacturer)
+                        .where(
+                            CatalogueItem.id.in_(assigned_ids),
+                            CatalogueItem.editorial_state == "published",
+                            CatalogueItem.merged_into_id.is_(None),
+                            CatalogueManufacturer.editorial_state == "published",
+                        )
+                    )
+                ).all()
+            )
+            if assigned_ids
+            else set()
+        )
+        assigned_makers = [key for key, ids in pairs.items() if ids & eligible_ids]
+        visibility = CatalogueManufacturer.id.in_(members) & (
+            CatalogueManufacturer.id.in_(assigned_makers)
+            | exists(
+                select(CatalogueItem.id).where(
+                    CatalogueItem.manufacturer_id == CatalogueManufacturer.id,
+                    CatalogueItem.editorial_state == "published",
+                    CatalogueItem.merged_into_id.is_(None),
+                )
+            )
+        )
+        ordinal = (
+            select(CataloguePresentationGroupManufacturer.ordinal)
+            .where(
+                CataloguePresentationGroupManufacturer.presentation_group_id == group.id,
+                CataloguePresentationGroupManufacturer.manufacturer_id == CatalogueManufacturer.id,
+            )
+            .scalar_subquery()
+        )
+        ordering = (ordinal, CatalogueManufacturer.id)
     total = int(
         (
             await session.scalar(
@@ -1119,7 +1225,7 @@ async def list_catalogue_manufacturers(
                 .select_from(CatalogueManufacturer)
                 .where(
                     CatalogueManufacturer.editorial_state == "published",
-                    _public_manufacturer_predicate(),
+                    visibility,
                 )
             )
         )
@@ -1131,13 +1237,9 @@ async def list_catalogue_manufacturers(
                 select(CatalogueManufacturer)
                 .where(
                     CatalogueManufacturer.editorial_state == "published",
-                    _public_manufacturer_predicate(),
+                    visibility,
                 )
-                .order_by(
-                    CatalogueManufacturer.display_order,
-                    CatalogueManufacturer.normalized_name,
-                    CatalogueManufacturer.id,
-                )
+                .order_by(*ordering)
                 .offset((page - 1) * page_size)
                 .limit(page_size)
             )
@@ -1151,19 +1253,29 @@ async def list_catalogue_manufacturers(
         locale=locale,
     )
     row_ids = [row.id for row in rows]
-    item_counts = {
-        manufacturer_id: int(count)
-        for manufacturer_id, count in (
-            await session.execute(
-                select(CatalogueItem.manufacturer_id, func.count(CatalogueItem.id))
-                .where(
-                    CatalogueItem.manufacturer_id.in_(row_ids),
-                    CatalogueItem.editorial_state == "published",
-                    CatalogueItem.merged_into_id.is_(None),
-                )
-                .group_by(CatalogueItem.manufacturer_id)
+    pairs = await verified_production_pairs(session)
+    assigned_ids = (
+        set().union(*(pairs.get(maker_id, set()) for maker_id in row_ids)) if row_ids else set()
+    )
+    visible_items = (
+        await session.execute(
+            select(CatalogueItem.id, CatalogueItem.manufacturer_id)
+            .join(CatalogueManufacturer)
+            .where(
+                or_(CatalogueItem.manufacturer_id.in_(row_ids), CatalogueItem.id.in_(assigned_ids)),
+                CatalogueItem.editorial_state == "published",
+                CatalogueItem.merged_into_id.is_(None),
+                CatalogueManufacturer.editorial_state == "published",
             )
-        ).all()
+        )
+    ).all()
+    visible_ids = {item_id for item_id, _ in visible_items}
+    item_counts = {
+        maker_id: len(
+            {item_id for item_id, primary in visible_items if primary == maker_id}
+            | (pairs.get(maker_id, set()) & visible_ids)
+        )
+        for maker_id in row_ids
     }
     series_counts = {
         manufacturer_id: int(count)
@@ -1173,6 +1285,14 @@ async def list_catalogue_manufacturers(
                 .where(
                     CatalogueSeries.manufacturer_id.in_(row_ids),
                     CatalogueSeries.editorial_state == "published",
+                    CatalogueSeries.is_navigation_container.is_(False),
+                    exists(
+                        select(CatalogueItem.id).where(
+                            CatalogueItem.series_id == CatalogueSeries.id,
+                            CatalogueItem.editorial_state == "published",
+                            CatalogueItem.merged_into_id.is_(None),
+                        )
+                    ),
                 )
                 .group_by(CatalogueSeries.manufacturer_id)
             )
@@ -1213,7 +1333,9 @@ async def list_catalogue_manufacturer_groups(
             )
         )
     }
-    logo_targets = [("manufacturer_group", key) for key in PUBLIC_MANUFACTURER_GROUPS]
+    navigation_groups = {row.key: row for row in await public_navigation_groups(session)}
+    group_keys = tuple(dict.fromkeys((*PUBLIC_MANUFACTURER_GROUPS, *navigation_groups)))
+    logo_targets = [("manufacturer_group", key) for key in group_keys]
     logo_targets.extend(
         ("manufacturer", str(manufacturer_id))
         for manufacturer_id in landing_manufacturer_ids.values()
@@ -1226,12 +1348,13 @@ async def list_catalogue_manufacturer_groups(
         locale=locale,
     )
     rows: list[CatalogueManufacturerGroupResponse] = []
-    for key in PUBLIC_MANUFACTURER_GROUPS:
+    for key in group_keys:
+        navigation_group = navigation_groups.get(key)
         landing_manufacturer_id = landing_manufacturer_ids.get(key)
         count = int(
             (
                 await session.scalar(
-                    select(func.count())
+                    select(func.count(func.distinct(CatalogueItem.id)))
                     .select_from(CatalogueItem)
                     .join(
                         CatalogueManufacturer,
@@ -1241,12 +1364,85 @@ async def list_catalogue_manufacturer_groups(
                         CatalogueItem.merged_into_id.is_(None),
                         CatalogueItem.editorial_state == "published",
                         CatalogueManufacturer.editorial_state == "published",
-                        _manufacturer_group_predicate(key),
+                        await _manufacturer_group_predicate(session, key),
                     )
                 )
             )
             or 0
         )
+        series_count = int(
+            (
+                await session.scalar(
+                    select(func.count(func.distinct(CatalogueSeries.id)))
+                    .join(CatalogueItem, CatalogueItem.series_id == CatalogueSeries.id)
+                    .join(
+                        CatalogueManufacturer,
+                        CatalogueManufacturer.id == CatalogueItem.manufacturer_id,
+                    )
+                    .where(
+                        CatalogueSeries.editorial_state == "published",
+                        CatalogueSeries.is_navigation_container.is_(False),
+                        CatalogueItem.editorial_state == "published",
+                        CatalogueItem.merged_into_id.is_(None),
+                        CatalogueManufacturer.editorial_state == "published",
+                        await _manufacturer_group_predicate(session, key),
+                    )
+                )
+            )
+            or 0
+        )
+        manufacturer_count = int(
+            (
+                await session.scalar(
+                    select(func.count(func.distinct(CatalogueItem.manufacturer_id)))
+                    .join(
+                        CatalogueManufacturer,
+                        CatalogueManufacturer.id == CatalogueItem.manufacturer_id,
+                    )
+                    .where(
+                        CatalogueItem.editorial_state == "published",
+                        CatalogueItem.merged_into_id.is_(None),
+                        CatalogueManufacturer.editorial_state == "published",
+                        await _manufacturer_group_predicate(session, key),
+                    )
+                )
+            )
+            or 0
+        )
+        if navigation_group is not None:
+            member_ids = set(
+                (
+                    await session.scalars(
+                        select(CataloguePresentationGroupManufacturer.manufacturer_id)
+                        .join(CatalogueManufacturer)
+                        .where(
+                            CataloguePresentationGroupManufacturer.presentation_group_id
+                            == navigation_group.id,
+                            CatalogueManufacturer.editorial_state == "published",
+                        )
+                    )
+                ).all()
+            )
+            visible_rows = (
+                await session.execute(
+                    select(CatalogueItem.id, CatalogueItem.manufacturer_id)
+                    .join(CatalogueManufacturer)
+                    .where(
+                        CatalogueItem.editorial_state == "published",
+                        CatalogueItem.merged_into_id.is_(None),
+                        CatalogueManufacturer.editorial_state == "published",
+                        await _manufacturer_group_predicate(session, key),
+                    )
+                )
+            ).all()
+            visible_ids = {item_id for item_id, _ in visible_rows}
+            nonempty = {maker_id for _, maker_id in visible_rows}
+            nonempty.update(
+                maker_id
+                for maker_id, ids in (await verified_production_pairs(session)).items()
+                if ids & visible_ids
+            )
+            manufacturer_count = len(member_ids & nonempty)
         logo = logos.get(("manufacturer_group", key))
         if logo is None and landing_manufacturer_id is not None:
             # A group landing on one canonical manufacturer may reuse that manufacturer's
@@ -1256,6 +1452,25 @@ async def list_catalogue_manufacturer_groups(
             CatalogueManufacturerGroupResponse(
                 key=key,
                 item_count=count,
+                display_name=(
+                    navigation_group.display_name_ru
+                    if locale == "ru"
+                    else navigation_group.display_name_en
+                )
+                if navigation_group
+                else None,
+                description=(
+                    navigation_group.description_ru
+                    if locale == "ru"
+                    else navigation_group.description_en
+                )
+                if navigation_group
+                else None,
+                navigation_kind=navigation_group.navigation_kind
+                if navigation_group
+                else "item_cohort",
+                manufacturer_count=manufacturer_count,
+                series_count=series_count,
                 logo_url=logo.url if logo else None,
                 logo_source_url=logo.source_url if logo else None,
                 logo_attribution=logo.public_attribution if logo else None,
@@ -1263,6 +1478,29 @@ async def list_catalogue_manufacturer_groups(
             )
         )
     return CatalogueManufacturerGroupPage(items=rows, total=len(rows))
+
+
+@router.get(
+    "/manufacturer-groups/{group_key}/manufacturers", response_model=CatalogueManufacturerPage
+)
+async def list_group_manufacturers(
+    group_key: str,
+    request: Request,
+    auth: OptionalAuth,
+    session: DBSession,
+    storage: Storage,
+    page: Annotated[int, Query(ge=1)] = 1,
+    page_size: Annotated[int, Query(ge=1, le=100)] = 50,
+) -> CatalogueManufacturerPage:
+    return await list_catalogue_manufacturers(
+        request=request,
+        auth=auth,
+        session=session,
+        storage=storage,
+        page=page,
+        page_size=page_size,
+        manufacturer_group=group_key,
+    )
 
 
 @router.get("/series", response_model=CatalogueSeriesPage)
@@ -1277,16 +1515,21 @@ async def list_catalogue_series(
     page_size: Annotated[int, Query(ge=1, le=100)] = 50,
 ) -> CatalogueSeriesPage:
     locale = _viewer_locale(request, auth)
-    if manufacturer_group and manufacturer_group not in PUBLIC_MANUFACTURER_GROUPS:
+    if manufacturer_group and manufacturer_group not in await public_manufacturer_group_keys(
+        session
+    ):
         raise auth_error(
             "CATALOGUE_MANUFACTURER_GROUP_INVALID",
             status.HTTP_422_UNPROCESSABLE_ENTITY,
         )
-    predicates: list[ColumnElement[bool]] = [CatalogueSeries.editorial_state == "published"]
+    predicates: list[ColumnElement[bool]] = [
+        CatalogueSeries.editorial_state == "published",
+        CatalogueSeries.is_navigation_container.is_(False),
+    ]
     if manufacturer_id:
         predicates.append(CatalogueSeries.manufacturer_id == manufacturer_id)
     if manufacturer_group:
-        group_predicate = _manufacturer_group_predicate(manufacturer_group)
+        group_predicate = await _manufacturer_group_predicate(session, manufacturer_group)
         base = (
             select(CatalogueSeries)
             .join(CatalogueItem, CatalogueItem.series_id == CatalogueSeries.id)
@@ -1297,6 +1540,7 @@ async def list_catalogue_series(
             .where(
                 CatalogueItem.merged_into_id.is_(None),
                 CatalogueItem.editorial_state == "published",
+                CatalogueManufacturer.editorial_state == "published",
                 group_predicate,
                 *predicates,
             )
@@ -1420,7 +1664,7 @@ async def get_catalogue_overview(
                 .select_from(CatalogueManufacturer)
                 .where(
                     CatalogueManufacturer.editorial_state == "published",
-                    _public_manufacturer_predicate(),
+                    await _public_manufacturer_predicate(session),
                 )
             )
         )
@@ -1431,7 +1675,10 @@ async def get_catalogue_overview(
             await session.scalar(
                 select(func.count())
                 .select_from(CatalogueSeries)
-                .where(CatalogueSeries.editorial_state == "published")
+                .where(
+                    CatalogueSeries.editorial_state == "published",
+                    CatalogueSeries.is_navigation_container.is_(False),
+                )
             )
         )
         or 0
@@ -1524,6 +1771,7 @@ async def get_catalogue_manufacturer(
             .where(
                 CatalogueSeries.manufacturer_id == manufacturer_id,
                 CatalogueSeries.editorial_state == "published",
+                CatalogueSeries.is_navigation_container.is_(False),
             )
             .order_by(CatalogueSeries.display_order, CatalogueSeries.normalized_name)
         )
@@ -1547,8 +1795,10 @@ async def get_catalogue_manufacturer(
             await session.scalar(
                 select(func.count())
                 .select_from(CatalogueItem)
+                .join(CatalogueManufacturer)
                 .where(
-                    CatalogueItem.manufacturer_id == manufacturer_id,
+                    await maker_scope_predicate(session, [manufacturer_id]),
+                    CatalogueManufacturer.editorial_state == "published",
                     CatalogueItem.editorial_state == "published",
                     CatalogueItem.merged_into_id.is_(None),
                 )

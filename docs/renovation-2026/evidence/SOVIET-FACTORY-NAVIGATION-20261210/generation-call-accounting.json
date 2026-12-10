@@ -1,0 +1,15 @@
+{
+  "approved_new_master_count": 3,
+  "built_in_imagegen_calls": 8,
+  "initial_new_render_calls": 3,
+  "correction_edit_calls": 5,
+  "reference_conditioned_calls": 8,
+  "text_only_calls": 0,
+  "calls_per_subject": {
+    "green_original_3102": 3,
+    "yellow_gai_3102": 3,
+    "copper_four_headlamp_24": 2
+  },
+  "production_published_new_masters": 3,
+  "reason": "Three accepted new GAZ masters published; Kherson reused the provided archive master."
+}

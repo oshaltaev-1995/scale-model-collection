@@ -1,0 +1,91 @@
+{
+  "schema": "OMA_GAZ_KHERSON_NEW_CARD_PUBLIC_FACTS_V1",
+  "checked_at_utc": "2026-12-10T09:39:16.770292+00:00",
+  "items": [
+    {
+      "key": "EMASH-uaz469",
+      "id": "5927c5e1-a124-4e83-9344-e62bbba4cf17",
+      "media_id": "2947ea17-5077-5e4e-a3ba-e7eed91a67fa",
+      "locales": {
+        "ru": {
+          "title": "УАЗ-469, второе исполнение — кремовый / серый тент",
+          "manufacturer_id": "96c44123-4381-4e57-90c7-d30952afbde0",
+          "scale_denominator": 43,
+          "colour_name": "Кремовый; серый тент; чёрные колёса",
+          "media_id": "2947ea17-5077-5e4e-a3ba-e7eed91a67fa"
+        },
+        "en": {
+          "title": "UAZ-469, second version — cream / grey hard top",
+          "manufacturer_id": "96c44123-4381-4e57-90c7-d30952afbde0",
+          "scale_denominator": 43,
+          "colour_name": "Кремовый; серый тент; чёрные колёса",
+          "media_id": "2947ea17-5077-5e4e-a3ba-e7eed91a67fa"
+        }
+      }
+    },
+    {
+      "key": "GAZ-3102-original-green",
+      "id": "94290d2f-32f8-4909-ac6f-b8fde1440b97",
+      "media_id": "b6e3ddea-bcf7-5772-96a3-b8eaddb71748",
+      "locales": {
+        "ru": {
+          "title": "ГАЗ-3102 «Волга», оригинальная горьковская форма — зелёный",
+          "manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+          "scale_denominator": 43,
+          "colour_name": "Зелёный; красно-коричневый салон; золотистые колпаки",
+          "media_id": "b6e3ddea-bcf7-5772-96a3-b8eaddb71748"
+        },
+        "en": {
+          "title": "GAZ-3102 Volga, original Gorky tooling — green",
+          "manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+          "scale_denominator": 43,
+          "colour_name": "Зелёный; красно-коричневый салон; золотистые колпаки",
+          "media_id": "b6e3ddea-bcf7-5772-96a3-b8eaddb71748"
+        }
+      }
+    },
+    {
+      "key": "GAZ-3102-gai-yellow",
+      "id": "e74a7922-7cd5-49b9-bfd5-41e0aafb279e",
+      "media_id": "244ac07b-9135-5430-98d4-6425ce379ad9",
+      "locales": {
+        "ru": {
+          "title": "ГАЗ-3102 «Волга», ГАИ — жёлтый / синий",
+          "manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+          "scale_denominator": 43,
+          "colour_name": "Жёлтый; синий капот и полоса; синий маяк",
+          "media_id": "244ac07b-9135-5430-98d4-6425ce379ad9"
+        },
+        "en": {
+          "title": "GAZ-3102 Volga, traffic police — yellow / blue",
+          "manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+          "scale_denominator": 43,
+          "colour_name": "Жёлтый; синий капот и полоса; синий маяк",
+          "media_id": "244ac07b-9135-5430-98d4-6425ce379ad9"
+        }
+      }
+    },
+    {
+      "key": "GAZ-24-four-copper",
+      "id": "a3412dfc-36a7-4207-b00b-d406be328142",
+      "media_id": "00a85676-357b-549b-83e5-93c25dab3fc4",
+      "locales": {
+        "ru": {
+          "title": "ГАЗ-24 «Волга», четыре фары — медный",
+          "manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+          "scale_denominator": null,
+          "colour_name": "Медный; светлый салон",
+          "media_id": "00a85676-357b-549b-83e5-93c25dab3fc4"
+        },
+        "en": {
+          "title": "GAZ-24 Volga, four headlamps — copper",
+          "manufacturer_id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+          "scale_denominator": null,
+          "colour_name": "Медный; светлый салон",
+          "media_id": "00a85676-357b-549b-83e5-93c25dab3fc4"
+        }
+      }
+    }
+  ],
+  "pass": true
+}

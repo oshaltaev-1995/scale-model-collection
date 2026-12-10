@@ -1,0 +1,67 @@
+{
+  "schema": "OMA_EMASH_UAZ_VISIBLE_QA_V1",
+  "research_id": "EMASH-uaz469",
+  "master_relative_path": "10_EMASH/EMASH-uaz469.png",
+  "master_sha256": "a55bd99e68e70c1958544bb404d7846471733a055160281e74e40d66b34cdb5b",
+  "reference_relative_path": "current-primary-references/EMASH-uaz469.jpg",
+  "reference_sha256": "66177e18497eb297323877774cb715ff426d93aa7f007170a132e7655367e7cb",
+  "reference_matches_recorded_generation_input": true,
+  "observed": [
+    {
+      "feature": "Body and colour",
+      "verdict": "PASS_VISIBLE",
+      "note": "Cream plastic miniature body, ribbed closed bonnet, round front lamps with dark rims and a simple black bumper match the exact front reference. No modern Saratov/Ulyanovsk body was substituted."
+    },
+    {
+      "feature": "Driver-side front composition",
+      "verdict": "PASS_VISIBLE",
+      "note": "Master faces left in front three-quarter view and presents the left/driver side. Source photograph faces right; the redraw changes view while preserving the miniature family."
+    },
+    {
+      "feature": "Rigid tent",
+      "verdict": "PASS_VISIBLE",
+      "note": "Grey rigid removable-looking top, nearly flat panelled roof, large single windscreen and two separate side glazing sections agree with the source type."
+    },
+    {
+      "feature": "Wheels",
+      "verdict": "PASS_VISIBLE",
+      "note": "Black plain recessed wheels and coarse tyres preserve the source family; no Odessa button-wheel substitution."
+    },
+    {
+      "feature": "Rear spare wheel and rear glazing",
+      "verdict": "NOT_VISIBLE_NOT_CERTIFIED",
+      "note": "Rear face is substantially occluded in this front view. The archive brief requires a rear spare, but the inspected exact primary front photo does not independently show that placement. The second exact reference could not be fetched (HTTP406); neither a visible missing spare nor a verified hidden spare is asserted."
+    }
+  ],
+  "technical": {
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "corner_pixels": [
+      [
+        243,
+        234,
+        216
+      ],
+      [
+        243,
+        234,
+        216
+      ],
+      [
+        243,
+        234,
+        216
+      ],
+      [
+        243,
+        234,
+        216
+      ]
+    ]
+  },
+  "overall": "PASS_VISIBLE_FRONT_GEOMETRY_WITH_REAR_REFERENCE_LIMIT",
+  "publication_recommendation": "Existing master is suitable for the confirmed cream/grey Kherson card, subject to root visual acceptance. Preserve the documented rear-view limitation; do not describe the unseen rear as independently verified."
+}

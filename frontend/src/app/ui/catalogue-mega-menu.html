@@ -24,7 +24,7 @@
       <div class="manufacturer-list-panel">
         <ul class="manufacturer-list">
           @for (entry of entries(); track entry.key) {
-            <li [class.selected]="selected()?.key === entry.key">
+            <li [class.selected]="activeRootKey() === entry.key">
               <a [routerLink]="entry.link" [queryParams]="entry.query" (click)="dismissed.emit()">
                 {{ entry.label }}
                 @if (entry.placeholder) {
@@ -38,9 +38,9 @@
                   class="section-toggle"
                   [attr.data-section-key]="entry.key"
                   [attr.aria-label]="expandLabel(entry)"
-                  [attr.aria-expanded]="selected()?.key === entry.key"
+                  [attr.aria-expanded]="activeRootKey() === entry.key"
                   [attr.aria-controls]="
-                    selected()?.key === entry.key ? 'catalogue-menu-series' : null
+                    activeRootKey() === entry.key ? 'catalogue-menu-series' : null
                   "
                   (click)="select(entry)"
                 >
@@ -61,27 +61,71 @@
             #backToManufacturers
             type="button"
             class="back-to-manufacturers"
+            [class.nested-back]="parent()"
             (click)="back()"
-            i18n="@@catalogueBackToManufacturers"
           >
-            Back to manufacturers
+            {{ backLabel() }}
           </button>
           <h3 id="catalogue-menu-series-heading">{{ entry.label }}</h3>
           <a
             class="all-selected-models"
-            [routerLink]="entry.link"
-            [queryParams]="entry.query"
+            [routerLink]="allModelsLink(entry)"
+            [queryParams]="allModelsQuery(entry)"
             (click)="dismissed.emit()"
             i18n="@@catalogueOwnershipAll"
             >All models</a
           >
           @if (seriesLoading()) {
-            <p role="status" i18n="@@catalogueSeriesLoading">Loading series…</p>
+            @if (entry.childrenKind === 'manufacturers') {
+              <p role="status" i18n="@@catalogueNavigationManufacturersLoading">
+                Loading manufacturers…
+              </p>
+            } @else {
+              <p role="status" i18n="@@catalogueSeriesLoading">Loading series…</p>
+            }
           } @else if (seriesError()) {
             <div role="alert">
-              <p i18n="@@catalogueNavigationSeriesUnavailable">Series are unavailable.</p>
-              <button type="button" (click)="loadSeries()" i18n="@@retryAction">Retry</button>
+              @if (entry.childrenKind === 'manufacturers') {
+                <p i18n="@@catalogueNavigationManufacturersUnavailable">
+                  Manufacturers are unavailable.
+                </p>
+              } @else {
+                <p i18n="@@catalogueNavigationSeriesUnavailable">Series are unavailable.</p>
+              }
+              <button type="button" (click)="loadSelection()" i18n="@@retryAction">Retry</button>
             </div>
+          } @else if (entry.childrenKind === 'manufacturers') {
+            @if (manufacturers().length) {
+              <ul class="series-list child-manufacturer-list">
+                @for (child of manufacturers(); track child.key) {
+                  <li>
+                    <a
+                      [routerLink]="child.link"
+                      [queryParams]="child.query"
+                      (click)="dismissed.emit()"
+                      >{{ child.label }}</a
+                    >
+                    @if (child.expandable) {
+                      <button
+                        #sectionToggle
+                        type="button"
+                        class="section-toggle"
+                        [attr.data-section-key]="child.key"
+                        [attr.aria-label]="expandLabel(child)"
+                        aria-expanded="false"
+                        (click)="selectManufacturer(child)"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="m9 5 7 7-7 7" />
+                        </svg>
+                      </button>
+                    }
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p i18n="@@catalogueNavigationEmpty">No manufacturers are available yet.</p>
+            }
           } @else if (series().length) {
             <ul class="series-list">
               @for (series of series(); track series.id) {

@@ -1,0 +1,106 @@
+[
+  {
+    "source_record_key": "project-owner-factory-20261210:A14",
+    "identity_kind": "opaque",
+    "identity_stability": "stable",
+    "external_key": "A14",
+    "source_url": null,
+    "raw_payload": {
+      "source_kind": "project_owner_statement",
+      "source_reference": "reference/catalogue/saratov-factory-packaging-owner-20261210.json",
+      "source_sha256": "7c321cb509902a47d809db5dd7c2cac2df6b7a5cdb01c1f73bdd2699c2f084a1",
+      "recorded_on": "2026-12-10",
+      "model_number": "A14",
+      "asserted_manufacturer": "ГАЗ",
+      "asserted_role": "produced_by",
+      "same_saratov_moulds": true,
+      "packaging_claims": [
+        "Some releases used GAZ-specific boxes; others used boxes matching the Saratov line.",
+        "GAZ packages included a paper insert with article, price and date stamp; Saratov date stamps were on the box."
+      ],
+      "source_limit": "Owner historical attribution; not a new photographic verification or a persisted reviewed SourceRecord."
+    },
+    "facts": {
+      "manufacturer": "Радон",
+      "name": "ГАЗ-24 Волга",
+      "brand": "ГАЗ",
+      "series": null,
+      "scale": "1:43",
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": null,
+      "colour_name": null,
+      "release_date": null,
+      "aliases": [],
+      "fact_type": "saratov_item",
+      "catalogue_key": "project-owner-factory-20261210:A14",
+      "model_number": "A14",
+      "curation_status": "approved",
+      "variants": [],
+      "article_assignments": [],
+      "price_evidence": [],
+      "production_assignments": [
+        {
+          "source_fact_key": "owner-20261210:gaz-produced:A14",
+          "manufacturer": "ГАЗ",
+          "role": "produced_by",
+          "variant_source_fact_key": null,
+          "sequence_ordinal": null,
+          "period": null
+        }
+      ]
+    }
+  },
+  {
+    "source_record_key": "project-owner-factory-20261210:A15",
+    "identity_kind": "opaque",
+    "identity_stability": "stable",
+    "external_key": "A15",
+    "source_url": null,
+    "raw_payload": {
+      "source_kind": "project_owner_statement",
+      "source_reference": "reference/catalogue/saratov-factory-packaging-owner-20261210.json",
+      "source_sha256": "7c321cb509902a47d809db5dd7c2cac2df6b7a5cdb01c1f73bdd2699c2f084a1",
+      "recorded_on": "2026-12-10",
+      "model_number": "A15",
+      "asserted_manufacturer": "ГАЗ",
+      "asserted_role": "produced_by",
+      "same_saratov_moulds": true,
+      "packaging_claims": [
+        "Some releases used GAZ-specific boxes; others used boxes matching the Saratov line.",
+        "GAZ packages included a paper insert with article, price and date stamp; Saratov date stamps were on the box."
+      ],
+      "source_limit": "Owner historical attribution; not a new photographic verification or a persisted reviewed SourceRecord."
+    },
+    "facts": {
+      "manufacturer": "Радон",
+      "name": "ГАЗ-13 Чайка",
+      "brand": "ГАЗ",
+      "series": null,
+      "scale": "1:43",
+      "article_number": null,
+      "issue_number": null,
+      "prototype_model": null,
+      "colour_name": null,
+      "release_date": null,
+      "aliases": [],
+      "fact_type": "saratov_item",
+      "catalogue_key": "project-owner-factory-20261210:A15",
+      "model_number": "A15",
+      "curation_status": "approved",
+      "variants": [],
+      "article_assignments": [],
+      "price_evidence": [],
+      "production_assignments": [
+        {
+          "source_fact_key": "owner-20261210:gaz-produced:A15",
+          "manufacturer": "ГАЗ",
+          "role": "produced_by",
+          "variant_source_fact_key": null,
+          "sequence_ordinal": null,
+          "period": null
+        }
+      ]
+    }
+  }
+]

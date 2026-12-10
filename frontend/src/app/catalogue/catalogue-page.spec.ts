@@ -332,6 +332,39 @@ describe('CataloguePage', () => {
     expect(scroll).toHaveBeenCalledTimes(1);
   });
 
+  it('uses the navigation label on maker cards without rewriting the full name', () => {
+    const api = TestBed.inject(CatalogueService);
+    api.listManufacturers = vi.fn(() =>
+      of({
+        items: [
+          {
+            id: 'kyiv-maker',
+            name: 'Kyiv Toy Factory',
+            display_name: 'Kyiv Toy Factory named after Vatutin',
+            navigation_label: 'Kyiv Toy Factory',
+            item_count: 1,
+            series_count: 0,
+            created_at: '',
+            updated_at: '',
+          },
+        ],
+        page: 1,
+        page_size: 100,
+        total: 1,
+      }),
+    );
+    fixture.destroy();
+    queryParams.next(convertToParamMap({}));
+    fixture = TestBed.createComponent(CataloguePage);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const card = root.querySelector<HTMLAnchorElement>(
+      '.catalogue-overview-grid a[href="/catalogue/manufacturers/kyiv-maker"]',
+    );
+    expect(card?.querySelector('strong')?.textContent?.trim()).toBe('Kyiv Toy Factory');
+    expect(card?.textContent).not.toContain('named after Vatutin');
+  });
+
   it('fills every non-final manufacturer page with sixteen real cards and keeps only the final remainder', async () => {
     fixture.destroy();
     const api = TestBed.inject(CatalogueService);

@@ -1,0 +1,456 @@
+{
+  "schema": "OMA_FACTORY_NAVIGATION_VISUAL_QA_V1",
+  "scope": "Local anonymous UI only; screenshots contain main content only; no auth, production UI or browser history inspected.",
+  "checks": [
+    {
+      "page": "group",
+      "brokenLogos": 0,
+      "cards": [
+        {
+          "label": "Вега",
+          "overflow": false,
+          "width": 317
+        },
+        {
+          "label": "ГАЗ",
+          "overflow": false,
+          "width": 317
+        },
+        {
+          "label": "Двигатель",
+          "overflow": false,
+          "width": 317
+        },
+        {
+          "label": "Киевская фабрика игрушек",
+          "overflow": false,
+          "width": 317
+        },
+        {
+          "label": "КЭМЗ",
+          "overflow": false,
+          "width": 317
+        },
+        {
+          "label": "Прогресс (Москва)",
+          "overflow": false,
+          "width": 317
+        },
+        {
+          "label": "РААЗ",
+          "overflow": false,
+          "width": 317
+        },
+        {
+          "label": "Советские ремейки",
+          "overflow": false,
+          "width": 317
+        },
+        {
+          "label": "УАЗ",
+          "overflow": false,
+          "width": 317
+        },
+        {
+          "label": "Электромаш (Херсон)",
+          "overflow": false,
+          "width": 317
+        },
+        {
+          "label": "Электроприбор",
+          "overflow": false,
+          "width": 317
+        }
+      ],
+      "count": "В каталоге: 81 модель",
+      "locale": "ru",
+      "mainClip": {
+        "height": 1159.0859375,
+        "width": 1440,
+        "x": 0,
+        "y": 105
+      },
+      "makers": [
+        "Вега",
+        "ГАЗ",
+        "Двигатель",
+        "Киевская фабрика игрушек",
+        "КЭМЗ",
+        "Прогресс (Москва)",
+        "РААЗ",
+        "Советские ремейки",
+        "УАЗ",
+        "Электромаш (Херсон)",
+        "Электроприбор"
+      ],
+      "overflow": false,
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "allModelsHref": "/ru/catalogue/search?maker=soviet-factory-models",
+      "deagostiniArrow": false,
+      "groupChildren": [
+        "Вега",
+        "ГАЗ",
+        "Двигатель",
+        "Киевская фабрика игрушек",
+        "КЭМЗ",
+        "Прогресс (Москва)",
+        "РААЗ",
+        "Советские ремейки",
+        "УАЗ",
+        "Электромаш (Херсон)",
+        "Электроприбор"
+      ],
+      "kyivLabel": "Киевская фабрика игрушек",
+      "kyivTextLines": 1,
+      "locale": "ru",
+      "napArrow": false,
+      "overflow": false,
+      "page": "menu",
+      "realSeriesMakerArrow": true,
+      "saratovArrow": false,
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "heading": "Киевская фабрика игрушек имени Ватутина",
+      "headingColour": "rgb(168, 57, 60)",
+      "locale": "ru",
+      "mainClip": {
+        "height": 1422.5859375,
+        "width": 1440,
+        "x": 0,
+        "y": 105
+      },
+      "overflow": false,
+      "page": "kyiv",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "brokenLogos": 0,
+      "cards": [
+        {
+          "label": "Dvigatel",
+          "overflow": false,
+          "width": 320
+        },
+        {
+          "label": "Elektromash (Kherson)",
+          "overflow": false,
+          "width": 320
+        },
+        {
+          "label": "Elektropribor",
+          "overflow": false,
+          "width": 320
+        },
+        {
+          "label": "GAZ",
+          "overflow": false,
+          "width": 320
+        },
+        {
+          "label": "KEMZ",
+          "overflow": false,
+          "width": 320
+        },
+        {
+          "label": "Kyiv Toy Factory",
+          "overflow": false,
+          "width": 320
+        },
+        {
+          "label": "Progress (Moscow)",
+          "overflow": false,
+          "width": 320
+        },
+        {
+          "label": "RAAZ",
+          "overflow": false,
+          "width": 320
+        },
+        {
+          "label": "Soviet Model Remakes",
+          "overflow": false,
+          "width": 320
+        },
+        {
+          "label": "UAZ",
+          "overflow": false,
+          "width": 320
+        },
+        {
+          "label": "Vega",
+          "overflow": false,
+          "width": 320
+        }
+      ],
+      "columns": 2,
+      "count": "In the Catalogue: 81 models",
+      "locale": "en",
+      "mainClip": {
+        "height": 1403.078125,
+        "width": 768,
+        "x": 0,
+        "y": 105
+      },
+      "makers": [
+        "Dvigatel",
+        "Elektromash (Kherson)",
+        "Elektropribor",
+        "GAZ",
+        "KEMZ",
+        "Kyiv Toy Factory",
+        "Progress (Moscow)",
+        "RAAZ",
+        "Soviet Model Remakes",
+        "UAZ",
+        "Vega"
+      ],
+      "overflow": false,
+      "page": "group",
+      "viewport": [
+        768,
+        1024
+      ]
+    },
+    {
+      "groupChildren": 11,
+      "kyivLabel": "Kyiv Toy Factory",
+      "kyivTextLines": 1,
+      "locale": "en",
+      "napArrow": false,
+      "overflow": false,
+      "page": "menu",
+      "saratovArrow": false,
+      "viewport": [
+        768,
+        1024
+      ]
+    },
+    {
+      "heading": "Kyiv Toy Factory named after Vatutin",
+      "locale": "en",
+      "overflow": false,
+      "page": "kyiv",
+      "viewport": [
+        768,
+        1024
+      ]
+    },
+    {
+      "columns": 4,
+      "count": "In the Catalogue: 81 models",
+      "locale": "en",
+      "makers": 11,
+      "overflow": false,
+      "page": "group",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "columns": 1,
+      "count": "In the Catalogue: 81 models",
+      "locale": "en",
+      "makers": 11,
+      "overflow": false,
+      "page": "group",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "activeText": "Back to manufacturers",
+      "activeY": 282.796875,
+      "groupChildren": 11,
+      "kyivLabel": "Kyiv Toy Factory",
+      "kyivTextLines": 1,
+      "locale": "en",
+      "napArrow": false,
+      "overflow": false,
+      "page": "menu",
+      "saratovArrow": false,
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "brokenImages": 0,
+      "cards": 12,
+      "count": "In the Catalogue: 54 models",
+      "images": 12,
+      "loadedImages": 3,
+      "locale": "en",
+      "modelsOpen": true,
+      "overflow": false,
+      "page": "remakes",
+      "seriesSections": 0,
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "brokenImages": 0,
+      "cards": 12,
+      "count": "В каталоге: 54 модели",
+      "images": 12,
+      "locale": "ru",
+      "modelsOpen": true,
+      "overflow": false,
+      "page": "remakes",
+      "seriesSections": 0,
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "brokenImages": 0,
+      "cards": 6,
+      "count": "В каталоге: 54 модели",
+      "firstCardY": -2057.5234375,
+      "images": 6,
+      "loadedImages": 4,
+      "locale": "ru",
+      "overflow": false,
+      "page": "remakes-last",
+      "scrollY": 3008.5,
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "cards": [
+        {
+          "label": "Вега",
+          "overflow": false,
+          "width": 338
+        },
+        {
+          "label": "ГАЗ",
+          "overflow": false,
+          "width": 338
+        },
+        {
+          "label": "Двигатель",
+          "overflow": false,
+          "width": 338
+        },
+        {
+          "label": "Киевская фабрика игрушек",
+          "overflow": false,
+          "width": 338
+        },
+        {
+          "label": "КЭМЗ",
+          "overflow": false,
+          "width": 338
+        },
+        {
+          "label": "Прогресс (Москва)",
+          "overflow": false,
+          "width": 338
+        },
+        {
+          "label": "РААЗ",
+          "overflow": false,
+          "width": 338
+        },
+        {
+          "label": "Советские ремейки",
+          "overflow": false,
+          "width": 338
+        },
+        {
+          "label": "УАЗ",
+          "overflow": false,
+          "width": 338
+        },
+        {
+          "label": "Электромаш (Херсон)",
+          "overflow": false,
+          "width": 338
+        },
+        {
+          "label": "Электроприбор",
+          "overflow": false,
+          "width": 338
+        }
+      ],
+      "columns": 1,
+      "count": "В каталоге: 81 модель",
+      "locale": "ru",
+      "mainClip": {
+        "height": 2013.09375,
+        "width": 390,
+        "x": 0,
+        "y": 90
+      },
+      "makers": 11,
+      "overflow": false,
+      "page": "group",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "activeText": "Назад к производителям",
+      "activeY": 282.796875,
+      "groupChildren": 11,
+      "kyivLabel": "Киевская фабрика игрушек",
+      "kyivTextLines": 1,
+      "locale": "ru",
+      "napArrow": false,
+      "overflow": false,
+      "page": "menu",
+      "saratovArrow": false,
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "columns": 2,
+      "count": "В каталоге: 81 модель",
+      "locale": "ru",
+      "makers": 11,
+      "overflow": false,
+      "page": "group",
+      "viewport": [
+        768,
+        1024
+      ]
+    }
+  ],
+  "cssChanges": false,
+  "screenshots": [
+    "visual-group-ru-desktop.jpg",
+    "visual-kyiv-ru-desktop.jpg",
+    "visual-group-en-tablet.jpg",
+    "visual-group-ru-mobile.jpg"
+  ],
+  "overridesReset": true,
+  "historicalPending": [
+    "UAZ logo activation is a separate root task; screenshots captured before activation.",
+    "DeAgostini old-API preview series_count projection is being fixed by preview agent; root will recheck arrow after restart/reload."
+  ],
+  "knownPending": [],
+  "followup": "visual-final-followup.json",
+  "historicalCaptureNote": "Earlier capture values retained, including the old DeAgostini arrow and pagination-scroll defect; both were subsequently fixed and checked in the follow-up."
+}

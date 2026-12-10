@@ -1,0 +1,67 @@
+<section class="manufacturer-group-page">
+  <nav class="breadcrumbs" aria-label="Breadcrumbs" i18n-aria-label="@@breadcrumbsLabel">
+    <a [routerLink]="workspace.path('/catalogue')" i18n="@@catalogueBrowseTitle">Catalogue</a>
+  </nav>
+  @if (loading()) {
+    <p class="page-status" role="status" i18n="@@catalogueNavigationLoading">Loading Catalogue…</p>
+  } @else if (error()) {
+    <div class="page-status" role="alert">
+      <p>{{ error() }}</p>
+      <button type="button" (click)="retry()" i18n="@@retryAction">Retry</button>
+    </div>
+  } @else if (group(); as current) {
+    <app-catalogue-section-header
+      [title]="current.display_name || current.name || current.key"
+      [details]="current.description"
+      [logo]="current"
+    >
+      <p class="section-count">{{ modelCount(current.item_count) }}</p>
+    </app-catalogue-section-header>
+    <section class="group-manufacturers" aria-labelledby="group-manufacturers-title">
+      <h2
+        id="group-manufacturers-title"
+        #manufacturersHeading
+        tabindex="-1"
+        i18n="@@catalogueManufacturers"
+      >
+        Manufacturers
+      </h2>
+      <a
+        class="all-models-link"
+        [routerLink]="workspace.path('/catalogue/search')"
+        [queryParams]="{ maker: groupKey(), addToCollection: selectedCollection() }"
+        i18n="@@catalogueOwnershipAll"
+        >All models</a
+      >
+      <ul class="manufacturer-grid">
+        @for (manufacturer of manufacturers(); track manufacturer.id) {
+          <li>
+            <a
+              [routerLink]="workspace.link('/catalogue/manufacturers', manufacturer.id)"
+              [queryParams]="{ addToCollection: selectedCollection() }"
+            >
+              <span class="manufacturer-logo" aria-hidden="true">
+                @if (manufacturer.logo_url) {
+                  <img [src]="manufacturer.logo_url" alt="" loading="lazy" decoding="async" />
+                }
+              </span>
+              <span class="manufacturer-copy">
+                <strong>{{ manufacturerName(manufacturer) }}</strong>
+                <small>{{ modelCount(manufacturer.item_count ?? 0) }}</small>
+              </span>
+            </a>
+          </li>
+        } @empty {
+          <li class="empty" i18n="@@catalogueNavigationEmpty">
+            No manufacturers are available yet.
+          </li>
+        }
+      </ul>
+      <app-catalogue-pagination
+        [page]="page()"
+        [pageCount]="pageCount()"
+        (pageChange)="goToPage($event)"
+      />
+    </section>
+  }
+</section>

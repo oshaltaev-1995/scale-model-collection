@@ -1,0 +1,267 @@
+{
+  "schema": "OMA_LOCAL_NAVIGATION_HTTP_QA_V3",
+  "status": "PASS_LOCAL_PREVIEW",
+  "checked_at_utc": "2026-12-10T10:02:13.543895+00:00",
+  "scope": "Loopback development stand only; grouping and staged-membership observations do not assert a production navigation release, database import or migration deployment.",
+  "supersedes_previous_snapshot": {
+    "status": "SUPERSEDED_LOCAL_PREVIEW_SNAPSHOT",
+    "reason": "Four subsequent published base cards and the eleventh manufacturer are now reflected by a fresh bridge runtime. The earlier10/77/4053 observations remain historical, not current.",
+    "group_manufacturers": 10,
+    "group_items": 77,
+    "global_items": 4053,
+    "previous_runtime_started_at_utc": "2026-12-10T09:15:31.782681+00:00",
+    "previous_http_evidence_sha256": "461f39250553dc52b23f4564bf99dd5663d99a5ecb2b13ed4f62648972495af2",
+    "previous_security_evidence_sha256": "96403730661330475d88d5b4445781129249f63e7ab407770387ecba7e24e616"
+  },
+  "group_key": "soviet-factory-models",
+  "locales": {
+    "ru": {
+      "group_manufacturer_count": 11,
+      "group_unique_item_count": 81,
+      "global_item_count": 4057,
+      "uaz_item_count": 2,
+      "gaz_item_count": 7,
+      "kherson_item_count": 1,
+      "four_new_item_media_bindings_match_owner_ledger": true,
+      "remakes_item_count": 54,
+      "remakes_primary_image_count": 54,
+      "remakes_existing_media_ids_unchanged": true,
+      "remakes_public_item_series_null": true,
+      "remakes_public_manufacturer_series_count": 0,
+      "kyiv_labels": {
+        "navigation_label": "Киевская фабрика игрушек",
+        "display_name": "Киевская фабрика игрушек имени Ватутина"
+      },
+      "sample_media_derivative": {
+        "mime": "image/webp",
+        "format": "WEBP",
+        "size": [
+          960,
+          640
+        ],
+        "bytes": 17212,
+        "sha256": "ff780bbda404a7dc40e3df8e48da98111668809e90d72a01a5f8db5ebf78abb9",
+        "decoded": true
+      },
+      "group_logo": {
+        "path": "/ru/assets/catalogue-groups/soviet-factory-models-ru.png",
+        "http_status": 200,
+        "mime": "image/png",
+        "no_redirect": true,
+        "decoded": true,
+        "size": [
+          960,
+          640
+        ],
+        "sha256": "500e433f3c496e4d89aab3bac6ea162e2e00f32a3b3b825bec5682952ce8f9ed",
+        "verification_mode": "prior_static_asset_check_not_repeated",
+        "original_checked_at_utc": "2026-12-10T09:48:02.120448+00:00"
+      }
+    },
+    "en": {
+      "group_manufacturer_count": 11,
+      "group_unique_item_count": 81,
+      "global_item_count": 4057,
+      "uaz_item_count": 2,
+      "gaz_item_count": 7,
+      "kherson_item_count": 1,
+      "four_new_item_media_bindings_match_owner_ledger": true,
+      "remakes_item_count": 54,
+      "remakes_primary_image_count": 54,
+      "remakes_existing_media_ids_unchanged": true,
+      "remakes_public_item_series_null": true,
+      "remakes_public_manufacturer_series_count": 0,
+      "kyiv_labels": {
+        "navigation_label": "Kyiv Toy Factory",
+        "display_name": "Kyiv Toy Factory named after Vatutin"
+      },
+      "sample_media_derivative": {
+        "mime": "image/webp",
+        "format": "WEBP",
+        "size": [
+          960,
+          640
+        ],
+        "bytes": 17212,
+        "sha256": "ff780bbda404a7dc40e3df8e48da98111668809e90d72a01a5f8db5ebf78abb9",
+        "decoded": true
+      },
+      "group_logo": {
+        "path": "/en/assets/catalogue-groups/soviet-factory-models-en.png",
+        "http_status": 200,
+        "mime": "image/png",
+        "no_redirect": true,
+        "decoded": true,
+        "size": [
+          960,
+          640
+        ],
+        "sha256": "fc2e434954da6c911097aed7dce0156f6aed44ca5a2cd081038fda295fa470ef",
+        "verification_mode": "prior_static_asset_check_not_repeated",
+        "original_checked_at_utc": "2026-12-10T09:48:02.127194+00:00"
+      }
+    }
+  },
+  "ru_en_item_and_media_uuid_parity": true,
+  "checks_passed": 34,
+  "navigation_manifest_sha256_at_runtime_start": "d7ebb7be49b14b34bec652d8db68299e6e40cae01c016a6592de59bd3d229123",
+  "navigation_manifest_unchanged_during_checks": true,
+  "preview_source_sha256": "7397a80cd9bc270f790c035cd74f4acdd2a7f7d943d176cc4144b223f164cdff",
+  "english_logo_bindings_loaded": 48,
+  "kyiv_kherson_logo_source_and_display_checks": [
+    {
+      "maker_key": "KYIV",
+      "locale": "ru",
+      "route_kind": "upstream_default",
+      "source_sha256": "8e6d1ed1b810268ec65a739025a6b7ad2e3fe3228c511b6c079e2bb980165e08",
+      "body_sha256": "25e27f0d7b3e43508973c25fb5c4d529eda3e514bb74f22e91b9d767288d1091",
+      "format": "WEBP",
+      "dimensions": [
+        960,
+        265
+      ],
+      "decoded": true,
+      "source_matches_owner_ledger": true,
+      "public_default_path_matches_activated_operation": true,
+      "verification_mode": "prior_successful_body_check_carried_forward_without_redownload",
+      "original_checked_at_utc": "2026-12-10T09:47:09.473549+00:00",
+      "matching_owner_operation_or_local_binding_unchanged": true
+    },
+    {
+      "maker_key": "KHERSON",
+      "locale": "ru",
+      "route_kind": "upstream_default",
+      "source_sha256": "d022a6b840b85f829bd2029f0a497dd58761d634c55938471121ba4e2f285342",
+      "body_sha256": "3c5c0bfb9deb44233d39252e07be705da3fa0f4ece4e470764f7e9e9da08a580",
+      "format": "WEBP",
+      "dimensions": [
+        792,
+        302
+      ],
+      "decoded": true,
+      "source_matches_owner_ledger": true,
+      "public_default_path_matches_activated_operation": true,
+      "verification_mode": "prior_successful_body_check_carried_forward_without_redownload",
+      "original_checked_at_utc": "2026-12-10T09:47:09.473549+00:00",
+      "matching_owner_operation_or_local_binding_unchanged": true
+    },
+    {
+      "maker_key": "KYIV",
+      "locale": "en",
+      "route_kind": "local_en_override",
+      "source_sha256": "6d6209c05bedb2ea0ccdb52e4facf54700a8b28eb0d159165a81c03137158b77",
+      "body_sha256": "6d6209c05bedb2ea0ccdb52e4facf54700a8b28eb0d159165a81c03137158b77",
+      "format": "PNG",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "decoded": true,
+      "source_matches_preview_manifest": true,
+      "body_matches_preview_display_sha256": true,
+      "verification_mode": "prior_successful_body_check_carried_forward_without_redownload",
+      "original_checked_at_utc": "2026-12-10T09:47:09.473549+00:00",
+      "matching_owner_operation_or_local_binding_unchanged": true
+    },
+    {
+      "maker_key": "KHERSON",
+      "locale": "en",
+      "route_kind": "local_en_override",
+      "source_sha256": "deff54a2ee22c5dc59fa6aea3d669250eae8eca4ab144e04ae9edd6ff02fa976",
+      "body_sha256": "e1a382e547ecd78c31cf4c72dc22bcaf1f6c2201a6326b16786d7dc168bec155",
+      "format": "PNG",
+      "dimensions": [
+        890,
+        310
+      ],
+      "decoded": true,
+      "source_matches_preview_manifest": true,
+      "body_matches_preview_display_sha256": true,
+      "verification_mode": "prior_successful_body_check_carried_forward_without_redownload",
+      "original_checked_at_utc": "2026-12-10T09:47:09.473549+00:00",
+      "matching_owner_operation_or_local_binding_unchanged": true
+    }
+  ],
+  "staged_membership_scope": "Five explicit local preview listings: three existing reviewed registry links and two owner statements pending canonical source ingestion. No additional base UUIDs or persisted SourceRecords are asserted.",
+  "read_only": true,
+  "production_mutations": false,
+  "original_private_receipt_sha256": "8b170023208cf4d2cdc16c5d694e8ef008b692c9e6975846d2b13e5bdd3f636d",
+  "uaz_logo_source_and_display_checks": [
+    {
+      "maker_key": "UAZ",
+      "manufacturer_id": "94dbeed7-1eb1-4b4e-9f52-69535dace5a8",
+      "locale": "ru",
+      "route_kind": "upstream_default",
+      "source_sha256": "b290d58641c4559c0984f3d321a3e893cafb6a6156a2fb74f2f1fa1f5fa67bd9",
+      "mime": "image/webp",
+      "format": "WEBP",
+      "size": [
+        794,
+        488
+      ],
+      "sha256": "fc49e58e9f7c741c967dc048715a588bf33f9b61ae059cd97eb6b0658ec2ad22",
+      "decoded": true,
+      "checked_at_utc": "2026-12-10T10:02:13.543895+00:00",
+      "operation_id": "a0ab0e07-715d-4612-ad4b-88ed5f457f85",
+      "public_default_path_matches_activated_operation": true,
+      "source_matches_owner_ledger": true
+    },
+    {
+      "maker_key": "UAZ",
+      "manufacturer_id": "94dbeed7-1eb1-4b4e-9f52-69535dace5a8",
+      "locale": "en",
+      "route_kind": "local_en_override",
+      "source_sha256": "0d0a03cc89c0c1d315071c50bc3045117dc1fe4e14d69a68c4599f8c4277df9a",
+      "mime": "image/png",
+      "format": "PNG",
+      "size": [
+        934,
+        640
+      ],
+      "sha256": "f91738063b39806d4f8ea9617b073b416e80fa721e7cd5a531f0ed4e53f5ada8",
+      "decoded": true,
+      "checked_at_utc": "2026-12-10T10:02:13.543895+00:00",
+      "display_sha256": "f91738063b39806d4f8ea9617b073b416e80fa721e7cd5a531f0ed4e53f5ada8",
+      "source_matches_preview_manifest": true,
+      "body_matches_preview_display_sha256": true
+    }
+  ],
+  "legacy_group_series_counts": {
+    "ru": {
+      "deagostini": 10,
+      "nash-avtoprom": 0,
+      "saratov-lineage": 0
+    },
+    "en": {
+      "deagostini": 10,
+      "nash-avtoprom": 0,
+      "saratov-lineage": 0
+    }
+  },
+  "legacy_real_endpoint_totals": {
+    "ru": {
+      "deagostini": 10,
+      "nash-avtoprom": 0,
+      "saratov-lineage": 0
+    },
+    "en": {
+      "deagostini": 10,
+      "nash-avtoprom": 0,
+      "saratov-lineage": 0
+    }
+  },
+  "legacy_overview_counts_when_present": {
+    "ru": {},
+    "en": {}
+  },
+  "supersedes_previous_runtime": {
+    "previous_http_evidence_sha256": "28a2c631589e9e1450295df86feb8bc593bd801a47572ab4b3c0c2abe49c1c2a",
+    "previous_security_evidence_sha256": "653c49c85c288922fb236fbbf26d413e1a98a4fff5ef5171cf346f498f7990af",
+    "reason": "Reloaded48EN bindings, the activated UAZ RU default and absent legacy series-count projection. Counts remain11makers/81groupitems/4057global.",
+    "previous_counts": {
+      "group_manufacturers": 11,
+      "group_items": 81,
+      "global_items": 4057
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "OMA_FACTORY_NAVIGATION_UAZ_DEFAULT_LOGO_PUBLIC_BYTES_V1",
+  "checked_at_utc": "2026-12-10T09:59:11.053657+00:00",
+  "mode": "anonymous_GET_only",
+  "manufacturer_id": "94dbeed7-1eb1-4b4e-9f52-69535dace5a8",
+  "source_filename": "oma-logo-uaz-ru.png",
+  "source_sha256_from_owner_ledger": "b290d58641c4559c0984f3d321a3e893cafb6a6156a2fb74f2f1fa1f5fa67bd9",
+  "operation_id": "a0ab0e07-715d-4612-ad4b-88ed5f457f85",
+  "production_scope": "default",
+  "public_object_matches_activated_operation": true,
+  "ru_en_default_bytes_equal": true,
+  "independent_EN_logo_slots_claimed": false,
+  "derivatives": {
+    "ru": {
+      "file": "public-asset-qa/logo-UAZ--ru.webp",
+      "http_status": 200,
+      "mime": "image/webp",
+      "format": "WEBP",
+      "width": 794,
+      "height": 488,
+      "bytes": 29052,
+      "sha256": "fc49e58e9f7c741c967dc048715a588bf33f9b61ae059cd97eb6b0658ec2ad22",
+      "decoded": true,
+      "exif_present": false,
+      "xmp_present": false,
+      "riff_chunks": ["VP8X", "ALPH", "VP8 "]
+    },
+    "en": {
+      "file": "public-asset-qa/logo-UAZ--en.webp",
+      "http_status": 200,
+      "mime": "image/webp",
+      "format": "WEBP",
+      "width": 794,
+      "height": 488,
+      "bytes": 29052,
+      "sha256": "fc49e58e9f7c741c967dc048715a588bf33f9b61ae059cd97eb6b0658ec2ad22",
+      "decoded": true,
+      "exif_present": false,
+      "xmp_present": false,
+      "riff_chunks": ["VP8X", "ALPH", "VP8 "]
+    }
+  },
+  "decoded_http_bodies": 2,
+  "signed_urls_or_credentials_persisted": false,
+  "pass": true
+}

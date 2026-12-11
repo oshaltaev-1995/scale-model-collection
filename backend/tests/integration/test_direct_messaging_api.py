@@ -749,6 +749,10 @@ async def test_c1_account_data_export_is_private_bounded_and_context_safe(
         owner = await session.get(User, owner_id)
         assert owner is not None
         collection_id = owner.default_collection_id
+    async with database.sessions.begin() as session:
+        owner = await session.get(User, owner_id)
+        assert owner is not None
+        owner.account_name = "Private account name"
     catalogue_id = await _catalogue(database, "C1 export reference")
     item_id, offer_id = await _item(
         database,
@@ -866,12 +870,15 @@ async def test_c1_account_data_export_is_private_bounded_and_context_safe(
         assert job is not None and job.storage_key is not None
         archive_bytes = storage.objects[job.storage_key]
         assert job.manifest_json["format"] == "account-data-export"
-        assert job.manifest_json["version"] == "1.3"
+        assert job.manifest_json["version"] == "1.4"
     with zipfile.ZipFile(BytesIO(archive_bytes)) as archive:
         payload = json.loads(archive.read("account-data.json"))
         assert set(archive.namelist()) == {"manifest.json", "account-data.json"}
     assert payload["format"] == "account-data-export"
-    assert payload["version"] == "1.3"
+    assert payload["version"] == "1.4"
+    assert payload["account_profile"]["account_name"] == "Private account name"
+    assert payload["account_profile"]["email"] == "c1-export-owner@example.com"
+    assert "password_hash" not in payload["account_profile"]
     assert len(payload["conversations"]) == 1
     exported_messages = payload["conversations"][0]["messages"]
     assert [message["sender"] for message in exported_messages] == ["other", "self"]

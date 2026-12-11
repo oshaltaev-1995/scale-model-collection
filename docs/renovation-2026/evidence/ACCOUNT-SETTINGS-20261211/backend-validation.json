@@ -1,0 +1,111 @@
+{
+  "schema": "OMA_ACCOUNT_SETTINGS_BACKEND_VALIDATION_V1",
+  "status": "PASS",
+  "scope": "Local implementation and isolated synthetic tests; no production deployment, production migration, production mail, real account or visual-review database mutation.",
+  "migration_revision": "20261211_0084",
+  "isolation": {
+    "compose_project": "smc-account-ui-20261211",
+    "database": "smc_account_ui_test",
+    "bucket": "smc-account-ui-20261211-test"
+  },
+  "checks": {
+    "combined_backend_tests": {
+      "passed": 120,
+      "skipped": 1,
+      "skip_reason": "Existing opt-in live Mailpit integration; not enabled."
+    },
+    "included_concurrency_cases": 16,
+    "separate_migration_round_trip": {
+      "passed": 1,
+      "from": "20261211_0084",
+      "down_to": "20261210_0083",
+      "back_to": "20261211_0084",
+      "legacy_users_preserved": 1,
+      "default_collections_preserved": 1
+    },
+    "mypy": {
+      "passed": true,
+      "source_files": 204
+    },
+    "ruff_scoped": "PASS",
+    "format_scoped": "PASS",
+    "diff_check": "PASS",
+    "alembic_metadata_check": "No new upgrade operations detected",
+    "independent_read_only_review": {
+      "bounded_findings": "closed",
+      "security_receipt_source_hashes_checked": 3,
+      "reviewer_reran_tests": false
+    }
+  },
+  "limitations": [
+    "No automatic final-purge scheduler; after-grace erasure remains a reviewed journaled operator workflow.",
+    "The host dead-email requeue allowlist is not extended for the two new message kinds; normal worker retries remain supported.",
+    "No claim of production activation or frontend/browser acceptance is made by this backend receipt."
+  ],
+  "source_sha256": [
+    {
+      "path": "backend/alembic/versions/20261211_0084_account_self_service.py",
+      "sha256": "2cb1fd44863a9ca46dc4af127edc2f43229c53e04d69f77de9fad1a0edc71a63"
+    },
+    {
+      "path": "backend/src/scale_model_collection/account_data_export.py",
+      "sha256": "342086ec1b4e0a69f0f9b9d630bd33f741b64b2838f5cacf1d3bd6e25a028462"
+    },
+    {
+      "path": "backend/src/scale_model_collection/account_erasure.py",
+      "sha256": "09e9362e16566510f6c27ee823c6f5b9d63b23cc4037ba551210356dabb6d552"
+    },
+    {
+      "path": "backend/src/scale_model_collection/api/account_settings.py",
+      "sha256": "382514f90738c78232485151aee53322ed134caaf7b6c2a34a4f111f31e78a8d"
+    },
+    {
+      "path": "backend/src/scale_model_collection/api/auth.py",
+      "sha256": "3e057cec1048146437cc54bbf188faaa704f74776ed3bf96a7f6d9f1bd8ed336"
+    },
+    {
+      "path": "backend/src/scale_model_collection/api/owner_admin.py",
+      "sha256": "46a3551f1c9e7bf5a84b8b0ab30c5628346a6301268eee24960d641aabb38fc1"
+    },
+    {
+      "path": "backend/src/scale_model_collection/auth.py",
+      "sha256": "16b3b1a5b2642f18f190aed61e78dcdbeffc155b94f2b3d9f296ba016558825e"
+    },
+    {
+      "path": "backend/src/scale_model_collection/email.py",
+      "sha256": "0742a697e1c19640a6e51f169e8d6ede583dc8a431d42162db7546662c85ef35"
+    },
+    {
+      "path": "backend/src/scale_model_collection/factory.py",
+      "sha256": "30cff739a56a26aa928a089d1c1b8316626fb4da8ba846570297c8c46eaa37ed"
+    },
+    {
+      "path": "backend/src/scale_model_collection/jobs.py",
+      "sha256": "7465114a792084e2f4a5894c54b3cda82739edfd321c7b0d9b8c8f734c09762c"
+    },
+    {
+      "path": "backend/src/scale_model_collection/models.py",
+      "sha256": "3421e61676237c66d56acef627fa8817a7136ea178d994934212d037a1378d39"
+    },
+    {
+      "path": "backend/tests/integration/test_account_security_concurrency.py",
+      "sha256": "61afa3bfb0cba84ecc721992f9a65a50d8a2af3536d159cc12431deddf24eb53"
+    },
+    {
+      "path": "backend/tests/integration/test_account_settings.py",
+      "sha256": "00b2c4401dda8b1d2f13744a480b7e2de196b35a552ab4b1e9d62180426f7467"
+    },
+    {
+      "path": "backend/tests/integration/test_account_settings_migration.py",
+      "sha256": "2e92b65d12d2c8d815f792af23f76f01c31c6850298665ac80a7864d3430f358"
+    },
+    {
+      "path": "backend/tests/integration/test_direct_messaging_api.py",
+      "sha256": "77ea858c800cdfbb3926d434e5fda5caabe7c982dd06c50473004183689b7f1f"
+    },
+    {
+      "path": "backend/tests/unit/test_account_settings_email.py",
+      "sha256": "5fedd83ec1f978ecacb6158785b5825e3bbc3b8db1b48aace97aed6c59596a50"
+    }
+  ]
+}

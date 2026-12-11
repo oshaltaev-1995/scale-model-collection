@@ -58,6 +58,8 @@ class EmailService(Protocol):
 
     async def send_notification_email(self, command: NotificationEmailCommand) -> str: ...
 
+    async def send_account_email(self, kind: str, command: EmailCommand) -> str: ...
+
 
 @dataclass(frozen=True)
 class RenderedEmail:
@@ -70,6 +72,22 @@ def render_account_email(kind: str, command: EmailCommand) -> RenderedEmail:
     """Keep account copy identical across local SMTP and production API delivery."""
 
     copy = {
+        ("email_change", "en"): (
+            "Confirm your new OMA VERSTAS email",
+            "Confirm your new email address",
+        ),
+        ("email_change", "ru"): (
+            "Подтвердите новый адрес OMA VERSTAS",
+            "Подтвердить новый адрес электронной почты",
+        ),
+        ("account_deletion", "en"): (
+            "OMA VERSTAS account deletion requested",
+            "Cancel account deletion within 30 days",
+        ),
+        ("account_deletion", "ru"): (
+            "Запрошено удаление аккаунта OMA VERSTAS",
+            "Отменить удаление аккаунта в течение 30 дней",
+        ),
         ("verification", "en"): (
             "Verify your OMA VERSTAS email",
             "Verify your email address",
@@ -181,6 +199,9 @@ class FileEmailService:
             os.chmod(target, 0o600)
         return f"file:{command.intent_id}"
 
+    async def send_account_email(self, kind: str, command: EmailCommand) -> str:
+        return await self._write(kind, command)
+
     async def send_verification_email(self, command: EmailCommand) -> str:
         return await self._write("verification", command)
 
@@ -248,6 +269,9 @@ class SMTPEmailService:
         except (smtplib.SMTPException, OSError) as exc:
             raise TransientEmailError("local SMTP delivery failed") from exc
         return f"smtp:{command.intent_id}"
+
+    async def send_account_email(self, kind: str, command: EmailCommand) -> str:
+        return await self._send(kind, command)
 
     async def send_verification_email(self, command: EmailCommand) -> str:
         return await self._send("verification", command)
@@ -373,6 +397,9 @@ class MailganerEmailService:
             raise AmbiguousEmailError("provider outcome is unknown") from exc
         self._raise_for_http_status(response)
         return self._accepted_message_id(response)
+
+    async def send_account_email(self, kind: str, command: EmailCommand) -> str:
+        return await self._send(render_account_email(kind, command), command)
 
     async def send_verification_email(self, command: EmailCommand) -> str:
         return await self._send(render_account_email("verification", command), command)

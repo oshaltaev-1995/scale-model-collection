@@ -50,7 +50,7 @@ from scale_model_collection.security import encrypt_job_payload
 from scale_model_collection.storage import ObjectStorage
 
 ACCOUNT_DATA_EXPORT_FORMAT = "account-data-export"
-ACCOUNT_DATA_EXPORT_VERSION = "1.3"
+ACCOUNT_DATA_EXPORT_VERSION = "1.4"
 
 
 async def _database_now(session: AsyncSession) -> datetime:
@@ -383,6 +383,11 @@ async def _snapshot(
                     "format": ACCOUNT_DATA_EXPORT_FORMAT,
                     "version": ACCOUNT_DATA_EXPORT_VERSION,
                     "generated_at": snapshot_at.isoformat(),
+                    "account_profile": {
+                        "account_name": owner.account_name,
+                        "email": owner.email,
+                        "preferred_locale": owner.preferred_locale,
+                    },
                     "conversations": conversation_rows,
                     "outgoing_blocks": block_rows,
                     "submitted_direct_message_reports": reports,

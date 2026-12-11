@@ -260,11 +260,31 @@ async def verify_email(
     now = utcnow()
     digest = token_digest(payload.token)
     async with session.begin():
+        # Resolve the owner without locking a purpose token before its User row.
+        # Account credential changes take the same User -> purpose-token lock order.
+        token_user_id = await session.scalar(
+            select(EmailVerificationToken.user_id).where(
+                EmailVerificationToken.token_hash == digest
+            )
+        )
+        if token_user_id is None:
+            raise auth_error("AUTH_TOKEN_INVALID", status.HTTP_400_BAD_REQUEST)
+        user = (
+            await session.execute(
+                select(User)
+                .where(User.id == token_user_id)
+                .with_for_update()
+                .execution_options(populate_existing=True)
+            )
+        ).scalar_one_or_none()
+        if user is None:
+            raise auth_error("AUTH_TOKEN_INVALID", status.HTTP_400_BAD_REQUEST)
         token = (
             await session.execute(
                 select(EmailVerificationToken)
                 .where(EmailVerificationToken.token_hash == digest)
                 .with_for_update()
+                .execution_options(populate_existing=True)
             )
         ).scalar_one_or_none()
         if token is None or token.invalidated_at is not None:
@@ -273,9 +293,6 @@ async def verify_email(
             return EmailVerificationResponse(code="AUTH_EMAIL_VERIFIED", already_verified=True)
         if token.expires_at <= now:
             raise auth_error("AUTH_TOKEN_EXPIRED", status.HTTP_400_BAD_REQUEST)
-        user = (
-            await session.execute(select(User).where(User.id == token.user_id).with_for_update())
-        ).scalar_one()
         token.used_at = now
         user.email_verified_at = user.email_verified_at or now
         if user.status == UserStatus.PENDING_VERIFICATION:
@@ -330,7 +347,16 @@ async def login(
     async with session.begin():
         await enforce_rate_limit(session, scope="login", key=email, settings=settings)
     async with session.begin():
-        user = (await session.execute(select(User).where(User.email == email))).scalar_one_or_none()
+        # Serialize credential/status validation and session creation with account changes.
+        # Re-read after a lock wait so an old password/email cannot mint a post-revocation session.
+        user = (
+            await session.execute(
+                select(User)
+                .where(User.email == email)
+                .with_for_update()
+                .execution_options(populate_existing=True)
+            )
+        ).scalar_one_or_none()
         if user is None:
             hash_password("not-a-real-user-password", settings)
             raise auth_error("AUTH_INVALID_CREDENTIALS", status.HTTP_401_UNAUTHORIZED)
@@ -486,7 +512,14 @@ async def request_password_reset(
         email = payload.email.strip().casefold()
     async with session.begin():
         await enforce_rate_limit(session, scope="password_reset", key=email, settings=settings)
-        user = (await session.execute(select(User).where(User.email == email))).scalar_one_or_none()
+        user = (
+            await session.execute(
+                select(User)
+                .where(User.email == email)
+                .with_for_update()
+                .execution_options(populate_existing=True)
+            )
+        ).scalar_one_or_none()
         if user is not None and user.status == UserStatus.ACTIVE and user.deleted_at is None:
             await issue_password_reset(session, user=user, settings=settings)
     return StatusResponse(code="AUTH_RESET_REQUEST_ACCEPTED")
@@ -499,20 +532,40 @@ async def reset_password(
     settings = request.app.state.settings
     now = utcnow()
     async with session.begin():
+        digest = token_digest(payload.token)
+        token_user_id = await session.scalar(
+            select(PasswordResetToken.user_id).where(PasswordResetToken.token_hash == digest)
+        )
+        if token_user_id is None:
+            raise auth_error("AUTH_TOKEN_INVALID", status.HTTP_400_BAD_REQUEST)
+        user = (
+            await session.execute(
+                select(User)
+                .where(User.id == token_user_id)
+                .with_for_update()
+                .execution_options(populate_existing=True)
+            )
+        ).scalar_one_or_none()
+        if user is None:
+            raise auth_error("AUTH_TOKEN_INVALID", status.HTTP_400_BAD_REQUEST)
         token = (
             await session.execute(
                 select(PasswordResetToken)
-                .where(PasswordResetToken.token_hash == token_digest(payload.token))
+                .where(PasswordResetToken.token_hash == digest)
                 .with_for_update()
+                .execution_options(populate_existing=True)
             )
         ).scalar_one_or_none()
-        if token is None or token.invalidated_at is not None or token.used_at is not None:
+        if (
+            token is None
+            or token.invalidated_at is not None
+            or token.used_at is not None
+            or user.status != UserStatus.ACTIVE
+            or user.deleted_at is not None
+        ):
             raise auth_error("AUTH_TOKEN_INVALID", status.HTTP_400_BAD_REQUEST)
         if token.expires_at <= now:
             raise auth_error("AUTH_TOKEN_EXPIRED", status.HTTP_400_BAD_REQUEST)
-        user = (
-            await session.execute(select(User).where(User.id == token.user_id).with_for_update())
-        ).scalar_one()
         try:
             password = normalize_password(payload.password.get_secret_value(), email=user.email)
         except PasswordPolicyError as exc:

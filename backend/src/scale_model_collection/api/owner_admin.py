@@ -14,6 +14,7 @@ from scale_model_collection.auth import DBSession, audit, auth_error
 from scale_model_collection.closed_alpha import invitation_email_digest
 from scale_model_collection.config import Settings
 from scale_model_collection.models import (
+    AccountDeletionRequest,
     AuditEvent,
     ClosedAlphaInvitation,
     Session,
@@ -159,8 +160,23 @@ def _invitation_response(invitation: ClosedAlphaInvitation) -> InvitationRespons
     )
 
 
-async def _target(session: DBSession, user_id: UUID, *, lock: bool) -> User:
-    statement = select(User).where(User.id == user_id, User.deleted_at.is_(None))
+async def _target(
+    session: DBSession, user_id: UUID, *, lock: bool, include_pending_deletion: bool = False
+) -> User:
+    visible: ColumnElement[bool] = User.deleted_at.is_(None)
+    if include_pending_deletion:
+        visible = or_(
+            visible,
+            select(AccountDeletionRequest.id)
+            .where(
+                AccountDeletionRequest.user_id == User.id,
+                AccountDeletionRequest.cancelled_at.is_(None),
+                AccountDeletionRequest.requested_at == User.deleted_at,
+            )
+            .correlate(User)
+            .exists(),
+        )
+    statement = select(User).where(User.id == user_id, visible)
     if lock:
         statement = statement.with_for_update()
     user = await session.scalar(statement)
@@ -274,11 +290,22 @@ async def update_user_status(
         raise auth_error("ADMIN_SELF_STATUS_CHANGE_FORBIDDEN", status.HTTP_403_FORBIDDEN)
     async with session.begin():
         await _locked_owner(session, auth.user.id)
-        user = await _target(session, user_id, lock=True)
+        user = await _target(session, user_id, lock=True, include_pending_deletion=True)
         if user.is_owner_admin:
             raise auth_error("ADMIN_OWNER_STATUS_CHANGE_FORBIDDEN", status.HTTP_403_FORBIDDEN)
+        if payload.status == "active" and user.deleted_at is not None:
+            raise auth_error("ADMIN_ACCOUNT_RECOVERY_REQUIRED", status.HTTP_409_CONFLICT)
         if payload.status == "active" and user.email_verified_at is None:
             raise auth_error("ADMIN_UNVERIFIED_ACTIVATION_FORBIDDEN", status.HTTP_409_CONFLICT)
+        # A self-service recovery capability must never override an operator's later decision.
+        await session.execute(
+            update(AccountDeletionRequest)
+            .where(
+                AccountDeletionRequest.user_id == user.id,
+                AccountDeletionRequest.cancelled_at.is_(None),
+            )
+            .values(recovery_invalidated_at=utcnow())
+        )
         before = user.status
         user.status = payload.status
         revoked_sessions = 0

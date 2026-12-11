@@ -8,6 +8,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from scale_model_collection.api.account import router as account_router
+from scale_model_collection.api.account_settings import router as account_settings_router
 from scale_model_collection.api.analytics import router as analytics_router
 from scale_model_collection.api.auth import router as auth_router
 from scale_model_collection.api.catalogue import router as catalogue_router
@@ -188,6 +189,7 @@ def create_app(
     app.include_router(legal_router)
     app.include_router(owner_admin_router)
     app.include_router(account_router)
+    app.include_router(account_settings_router)
     app.include_router(catalogue_router)
     app.include_router(catalogue_authoring_router)
     app.include_router(catalogue_group_authoring_router)

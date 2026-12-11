@@ -24,6 +24,7 @@ from scale_model_collection.erasure_journal import (
     S3ErasureJournal,
 )
 from scale_model_collection.models import (
+    AccountDeletionRequest,
     AuditEvent,
     BackgroundJob,
     CollectionItem,
@@ -199,6 +200,20 @@ async def _cancel_user_jobs(
     return cancelled
 
 
+async def ensure_account_recovery_window_elapsed(
+    session: AsyncSession, *, user_id: UUID, now: datetime
+) -> None:
+    pending_until = await session.scalar(
+        select(AccountDeletionRequest.purge_after).where(
+            AccountDeletionRequest.user_id == user_id,
+            AccountDeletionRequest.cancelled_at.is_(None),
+            AccountDeletionRequest.purge_after > now,
+        )
+    )
+    if pending_until is not None:
+        raise AccountErasureRefusedError("account deletion recovery window is still active")
+
+
 async def _prepare_erasure(
     sessions: async_sessionmaker[AsyncSession],
     *,
@@ -210,6 +225,7 @@ async def _prepare_erasure(
         user = await session.scalar(select(User).where(User.id == user_id).with_for_update())
         if user is None:
             return None
+        await ensure_account_recovery_window_elapsed(session, user_id=user_id, now=erased_at)
         user.status = UserStatus.DISABLED
         user.deleted_at = user.deleted_at or erased_at
         await session.execute(
@@ -466,6 +482,7 @@ async def journaled_permanently_erase_account(
     existing_mandate = await journal.get(operation_id=operation_id)
     async with sessions() as session:
         target_exists = await session.scalar(select(User.id).where(User.id == user_id)) is not None
+        await ensure_account_recovery_window_elapsed(session, user_id=user_id, now=mandate_at)
     if existing_mandate is None and not target_exists:
         raise AccountErasureRefusedError("account does not exist and no matching mandate exists")
     mandate = await journal.append(

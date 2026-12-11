@@ -96,6 +96,7 @@ Money never uses binary floating point. Records without currency do not contribu
 User
   id
   email
+  account_name           private, optional; unrelated to PublicProfile
   password_hash
   preferred_locale       ru | en
   preferred_currency
@@ -109,7 +110,6 @@ User
   created_at
   updated_at
   deleted_at
-  purge_after
 ```
 
 Rules:
@@ -117,7 +117,8 @@ Rules:
 - canonical email uniqueness is enforced;
 - onboarding creates one default collection;
 - account disable and session revocation are auditable admin operations;
-- account deletion follows soft delete, 30-day recovery, and asynchronous purge, subject to final legal policy.
+- self-service account deletion disables the account with a 30-day recovery period; final
+  permanent erasure remains a separately reviewed, journaled operator operation.
 
 `is_owner_admin` and `closed_alpha_participant` are independent default-false application
 capabilities. Owner/Admin implies the existing Catalogue-review and Community-moderation
@@ -134,6 +135,22 @@ open admission, verification and ordinary participation still apply and a matchi
 invitation is consumed when participation enforcement is enabled. Registration responses stay
 generic. The default Collection is private and public-profile publication requires distinct
 consent. Terms acceptance and privacy-policy acknowledgement use separate versioned records.
+
+### Private account identity and recovery (local account-settings package)
+
+`account_name` is optional private account data, not a public display name or publication
+consent. A verified email change preserves User/Collection/Catalogue linkage UUIDs: the current
+email remains authoritative until a single-use proof from the new inbox is accepted. A pending
+request does not disclose whether the requested address is already occupied. Private Account
+Data Export format `1.4` includes the owner's name, email and locale in `account_profile`.
+
+Password changes retain the requesting session and revoke other sessions; verified email changes
+and deletion requests revoke all sessions. Credential changes invalidate outstanding account
+tokens. A self-service deletion request preserves collections, private items, favourites and
+legal history while the account is unavailable. Recovery is limited to the exact pending request
+generation before its deadline; it never restores old sessions or grants public-profile consent.
+An operator status override invalidates self-service recovery. There is no automatic final-purge
+scheduler in this package. See [the API contract](development/ACCOUNT_SETTINGS.md).
 
 ## 4.1 PublicProfile (Platform P4.1)
 
@@ -1112,9 +1129,36 @@ PasswordResetToken
   used_at
   invalidated_at
   created_at
+
+AccountEmailChange
+  id
+  user_id
+  email                   private pending address
+  original_email
+  credential_digest       binds proof to the issuing credential
+  token_hash
+  created_at
+  expires_at
+  used_at
+  invalidated_at
+
+AccountDeletionRequest
+  id
+  user_id
+  token_hash
+  requested_at
+  purge_after             requested_at + 30 days
+  cancelled_at
+  recovery_invalidated_at
 ```
 
 Sessions are server-managed opaque PostgreSQL records. Idle lifetime is 14 days, absolute lifetime 30 days, and renewal never extends the absolute expiry. Account-token tables store only token hashes; raw verification/reset secrets exist transiently in encrypted durable email-job payloads until success, terminal failure, or token expiry handling. Tokens are high entropy, single-use, and invalidated after use. Verification lifetime is 24 hours; reset lifetime is 1 hour. Phase 1 resend/request logic invalidates every older unconsumed token of the same purpose before issuing the replacement.
+
+The local account-settings package adds credential-bound new-email proof and deletion-recovery
+capabilities. At most one uncancelled deletion request exists per User, and its grace period is
+database-constrained to 30 days. A new-email proof expires under the existing verification TTL;
+its original email and credential binding must still match. These rows are private account
+evidence, not public-profile attributes or a public API lookup by User UUID.
 
 ## 20. AuditEvent
 

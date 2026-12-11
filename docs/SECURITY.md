@@ -24,6 +24,29 @@ This document is authoritative for MVP security controls. The detailed evidence 
 - Apply generic responses and rate limits to login, verification resend, reset request, and sensitive account operations.
 - Revoke relevant sessions after password reset and other security-sensitive account changes according to the operation's threat model.
 
+### 3.1 Private account self-service (local account-settings package)
+
+The optional account name is private User data; changing it does not create or publish a
+PublicProfile or alter legal-consent history. Email change requires the current password and
+single-use proof delivered to the new inbox. Until verification, the current login email remains
+authoritative; requests and uniqueness conflicts retain generic responses. Password changes
+preserve the requesting session and revoke other sessions. Verified email changes and deletion
+requests revoke every session; credential changes invalidate outstanding account tokens.
+
+Login validates fresh credentials and status while holding the User row lock through session
+creation. Reset issuance rechecks the requested email/status under that lock and refreshes the
+recipient. Verification/reset redemption and account credential changes use User → purpose-token
+lock order with a fresh token reread after waiting. Rejected optional authentication ends its
+implicit transaction before an anonymous capability command begins. Capability POSTs still require
+exact-origin JSON and valid anonymous or session-bound CSRF; GET email links never mutate state.
+
+Self-service deletion disables access and preserves data during a 30-day recovery window. Only
+the exact eligible pending generation can be recovered; old sessions remain revoked. Final erasure
+uses the existing reviewed journaled operator workflow after the grace period. This package adds
+no automatic final purge. Endpoint, export and delivery limits are in
+[ACCOUNT_SETTINGS.md](development/ACCOUNT_SETTINGS.md); this implementation is local, not a
+production activation record.
+
 ## 4. Server-Managed Sessions
 
 Sessions use opaque high-entropy bearer tokens; PostgreSQL stores only a suitable token hash and server-side state.
@@ -1160,7 +1183,7 @@ introduced. See `PLATFORM_P7_14_MIGRATIONS_DEPLOY_SAFETY.md`.
 
 ## 17.33 Admin-recovery security boundary (Platform P7.15)
 
-Recovery is available only as a trusted-host CLI using the P7.9 runtime database secret. There is
+Operator recovery is available only as a trusted-host CLI using the P7.9 runtime database secret. There is
 no `/admin`, arbitrary SQL/field mutation, password setter/reveal, token reveal, impersonation,
 email replacement, broad role or payload replay. Exact targets, row locks, bounded operator/reason,
 dry-run and `RECOVER:<uuid>:<action>` confirmation fail closed. Each mutation and allowlisted

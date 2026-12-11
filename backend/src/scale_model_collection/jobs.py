@@ -779,6 +779,13 @@ class Worker:
                     provider_id = await self.email_service.send_verification_email(command)
                 elif job.kind == "send_password_reset_email":
                     provider_id = await self.email_service.send_password_reset_email(command)
+                elif job.kind in {"send_email_change_email", "send_account_deletion_email"}:
+                    kind = (
+                        "email_change"
+                        if job.kind == "send_email_change_email"
+                        else "account_deletion"
+                    )
+                    provider_id = await self.email_service.send_account_email(kind, command)
                 else:
                     raise PermanentEmailError("unsupported job kind")
         except CatalogueIngestionError as exc:

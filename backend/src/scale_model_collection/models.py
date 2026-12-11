@@ -453,6 +453,7 @@ class User(TimestampMixin, Base):
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
     default_collection_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
     email: Mapped[str] = mapped_column(String(320), unique=True, nullable=False)
+    account_name: Mapped[str | None] = mapped_column(String(100))
     password_hash: Mapped[str] = mapped_column(Text, nullable=False)
     email_verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     preferred_locale: Mapped[str] = mapped_column(String(2), default="en", nullable=False)
@@ -477,6 +478,55 @@ class User(TimestampMixin, Base):
     onboarding_outcome: Mapped[str | None] = mapped_column(String(16))
     onboarding_completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class AccountEmailChange(Base):
+    """One single-use, credential-bound verification of a new private login email."""
+
+    __tablename__ = "account_email_changes"
+    __table_args__ = (
+        CheckConstraint("expires_at > created_at", name="ck_account_email_change_expiry"),
+        Index("ix_account_email_changes_user", "user_id"),
+    )
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    email: Mapped[str] = mapped_column(String(320), nullable=False)
+    original_email: Mapped[str] = mapped_column(String(320), nullable=False)
+    credential_digest: Mapped[str] = mapped_column(String(64), nullable=False)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    invalidated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class AccountDeletionRequest(Base):
+    """Recoverable self-service request; final journaled erasure is an operator workflow."""
+
+    __tablename__ = "account_deletion_requests"
+    __table_args__ = (
+        CheckConstraint(
+            "purge_after = requested_at + interval '30 days'", name="ck_account_deletion_grace"
+        ),
+        Index("ix_account_deletion_due", "purge_after"),
+        Index(
+            "uq_account_deletion_pending_user",
+            "user_id",
+            unique=True,
+            postgresql_where=text("cancelled_at IS NULL"),
+        ),
+    )
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+    requested_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    purge_after: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    cancelled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    recovery_invalidated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class ClosedAlphaInvitation(TimestampMixin, Base):

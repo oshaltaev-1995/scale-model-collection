@@ -194,6 +194,9 @@ async def optional_authenticate_request(
         return await authenticate_request(request, session)
     except HTTPException as exc:
         if exc.status_code == status.HTTP_401_UNAUTHORIZED:
+            # Unknown/revoked cookies can leave authentication's SELECT transaction open.
+            # Public capability actions must start their own rate-limit/domain transaction.
+            await session.rollback()
             return None
         raise
 
@@ -270,11 +273,13 @@ def enqueue_email_job(
     expires_at: datetime,
     idempotency_key: str,
     settings: Settings,
+    owner_user_id: UUID | None = None,
 ) -> BackgroundJob:
     now = utcnow()
     job_id = uuid4()
     payload = encrypt_job_payload(
         {
+            **({"owner_user_id": str(owner_user_id)} if owner_user_id else {}),
             "recipient": recipient,
             "locale": locale,
             "link": link,
@@ -358,7 +363,16 @@ async def issue_password_reset(
     session: AsyncSession, *, user: User, settings: Settings
 ) -> BackgroundJob:
     now = utcnow()
-    await session.execute(select(User.id).where(User.id == user.id).with_for_update())
+    user = (
+        await session.execute(
+            select(User)
+            .where(User.id == user.id)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
+    ).scalar_one()
+    if user.status != UserStatus.ACTIVE or user.deleted_at is not None:
+        raise auth_error("AUTH_ACCOUNT_DISABLED", status.HTTP_403_FORBIDDEN)
     await session.execute(
         update(PasswordResetToken)
         .where(

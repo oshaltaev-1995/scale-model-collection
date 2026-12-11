@@ -1,220 +1,267 @@
-<article class="legal-document">
-  <nav class="legal-index" aria-label="Legal information" i18n-aria-label="@@legalNavigation">
-    <a routerLink="/terms" i18n="@@termsLink">Terms of Use</a>
-    <a routerLink="/privacy-policy" i18n="@@privacyPolicyLink">Privacy Policy</a>
-    <a routerLink="/community-guidelines" i18n="@@communityGuidelinesLink">Community Guidelines</a>
-    <a routerLink="/contacts" i18n="@@contactsLink">Contacts & privacy requests</a>
-  </nav>
-
-  @switch (document) {
-    @case ('terms') {
-      <p class="eyebrow" i18n="@@termsEyebrow">Legal · version {{ termsVersion }}</p>
-      <h1 i18n="@@termsTitle">Terms of Use</h1>
-      <p i18n="@@termsAuthority">
-        The Russian text is authoritative. OMA VERSTAS is operated by the individual Shaltaev Oleg
-        Alekseevich. These Terms form the agreement for use of the service.
-      </p>
-      <h2 i18n="@@termsServiceHeading">The service</h2>
-      <p i18n="@@termsServiceBody">
-        OMA VERSTAS helps collectors maintain personal collections, use a reference Catalogue,
-        publish content they deliberately make public, follow collectors, participate in Community
-        discussions, exchange direct messages and express non-binding exchange interest. It is not a
-        marketplace, payment processor, escrow, delivery service, appraiser or transaction
-        guarantor.
-      </p>
-      <h2 i18n="@@termsAccountHeading">Account and access</h2>
-      <p i18n="@@termsAccountBody">
-        Use an email address you control and confirm it using the link we send. The registration
-        page shows the current access conditions. Keep your sign-in details confidential and use the
-        service lawfully. Account functions may be restricted to protect users, investigate abuse or
-        maintain the service. You may request account deletion in account settings or through the
-        Contacts page.
-      </p>
-      <h2 i18n="@@termsContentHeading">Your content</h2>
-      <p i18n="@@termsContentBody">
-        You retain responsibility for collection records, photographs, profile information, posts,
-        comments and messages you submit. Upload only content you may lawfully use. Private data is
-        private by default; public publication requires the product's explicit visibility controls.
-        A public profile requires a separate dissemination consent and is not created by accepting
-        these Terms.
-      </p>
-      <h2 i18n="@@termsModerationHeading">Safety and moderation</h2>
-      <p i18n="@@termsModerationBody">
-        Spam, fraud, threats, harassment, impersonation, unlawful content and attempts to bypass
-        access controls are prohibited. Reports may be reviewed and content may be hidden or
-        removed. Blocking limits interaction but does not replace emergency or law-enforcement
-        channels.
-      </p>
-      <h2 i18n="@@termsAvailabilityHeading">Availability and responsibility</h2>
-      <p i18n="@@termsAvailabilityBody">
-        The service may change during testing and can be temporarily unavailable. Catalogue
-        descriptions are reference material and may contain errors. Users independently assess any
-        exchange and remain responsible for communications, meetings, shipping and property.
-      </p>
-      <h2 i18n="@@termsChangesHeading">Changes</h2>
-      <p i18n="@@termsChangesBody">
-        Material new Terms require a new versioned acceptance before continued use where required.
-        Contact and privacy-request details are published on the Contacts page.
-      </p>
-    }
-    @case ('privacy') {
-      <p class="eyebrow" i18n="@@privacyPolicyEyebrow">
-        Personal data · version {{ privacyPolicyVersion }}
-      </p>
-      <h1 i18n="@@privacyPolicyTitle">Personal Data Processing Policy</h1>
-      <p i18n="@@privacyPolicyAuthority">
-        The Russian text is authoritative. The personal-data operator is the individual Shaltaev
-        Oleg Alekseevich. The operator is listed in the register of personal data operators under
-        registration number {{ registryNumber }} pursuant to Order No. 249 of 11 November 2026.
-      </p>
-      <p>
-        <a [href]="registryUrl" i18n="@@privacyPolicyRegistryLink">Roskomnadzor registry entry</a>
-      </p>
-      <h2 i18n="@@privacyPolicyPurposesHeading">Purposes, data and legal grounds</h2>
-      <p i18n="@@privacyPolicyPurposesBody">
-        Account and contact data, security/session records, preferences, private collections and
-        photos are processed to create and perform the user agreement, provide requested features,
-        secure the service and meet legal duties. Public profile fields, public collection content,
-        Community posts and media are made available only after separate user actions. Public
-        profile personal data requires separate, field-specific, revocable dissemination consent.
-        Reports and moderation evidence are processed for safety and dispute handling. When For You
-        is available, private derived interests from collection and Community activity, meaningful
-        post impressions and explicit recommendation preferences are used to personalize and improve
-        that feed. They are not public profile fields.
-      </p>
-      <p i18n="@@privacyPolicyShowcasePhotos">
-        Personal photos are visible only to you until you choose them for public display. In a
-        public showcase, only selected processed photos can appear, and only while the collection,
-        item and profile are public. Prices, purchase dates, seller details and private notes stay
-        private. Access links never include these personal photos.
-      </p>
-      <h2 i18n="@@privacyPolicyRecipientsHeading">Infrastructure and recipients</h2>
-      <p i18n="@@privacyPolicyRecipientsBody">
-        The production application runs on a Selectel VPS. Production media is stored in Yandex
-        Object Storage. Independent backups and the immutable erasure journal use Cloud.ru.
-        Mailganer sends transactional email. Cloudflare currently provides authoritative DNS only;
-        application traffic is not claimed to be proxied. GitHub and GHCR hold source and deployment
-        artifacts and are not used as the ordinary store for user records.
-      </p>
-      <h2 i18n="@@privacyPolicyRetentionHeading">Retention and deletion</h2>
-      <p i18n="@@privacyPolicyRetentionBody">
-        Data is kept only while needed for the stated purpose, the agreement, security or a legal
-        duty. Account deletion uses a 30-day recovery period followed by an asynchronous erasure
-        process. Moderation evidence normally expires under the implemented 90-day lifecycle unless
-        a documented safety or legal hold applies. Individual deletion does not rewrite existing
-        backups immediately; backups expire under the configured backup lifecycle and erasure is
-        reconciled after restoration. Verification links expire after 24 hours, password-reset links
-        after 60 minutes and generated exports after 24 hours. Items in Recently Deleted keep their
-        photographs and derivatives during their separate 30-day recovery period and are then purged
-        asynchronously. For You impression rows expire after 90 days. Permanent account erasure
-        removes the private collection graph and stored objects; a correspondent keeps the message
-        history without a live identity link to the erased participant.
-      </p>
-      <h2 i18n="@@privacyPolicyRightsHeading">Your choices and rights</h2>
-      <p i18n="@@privacyPolicyRightsBody">
-        You can review privacy settings, keep profiles and collections private, revoke share links,
-        hide or revoke public-profile dissemination consent, export account data and request access,
-        correction, restriction or deletion. Revoking dissemination consent hides the public profile
-        but does not invalidate processing independently required to perform the agreement or comply
-        with law.
-      </p>
-      <h2 i18n="@@privacyPolicySecurityHeading">Security and browser storage</h2>
-      <p i18n="@@privacyPolicySecurityBody">
-        The service uses secure server-managed sessions, CSRF protection, access controls, private
-        object storage, encrypted transport, audit records, backups and tested erasure recovery.
-        Essential cookies hold the server-managed session and CSRF protection. This browser may use
-        local storage for language, theme and onboarding choices; session storage for bounded return
-        navigation; and IndexedDB with OPFS or an IndexedDB byte fallback for Local Collections and
-        their photos that remain on this device. The service worker may cache application files for
-        reliable loading, but not as a public store for personal collection data. No third-party
-        advertising or analytics tracker is currently declared, so no cosmetic tracking-consent
-        banner is used.
-      </p>
-      <p i18n="@@privacyPolicyContactBody">
-        Use the Contacts & privacy requests page to request account deletion, export, access or
-        correction through the current verified channel. Account deletion is an operator-assisted
-        procedure: after the 30-day recovery period, permanent erasure and backup-restore
-        reconciliation run under the documented lifecycle. This public policy does not publish a
-        residential address.
-      </p>
-    }
-    @case ('community') {
-      <p class="eyebrow" i18n="@@communityGuidelinesEyebrow">OMA VERSTAS community</p>
-      <h1 i18n="@@communityGuidelinesTitle">Community Guidelines</h1>
-      <p i18n="@@communityGuidelinesIntro">
-        Discuss collecting respectfully. Share useful evidence, identify opinion as opinion and
-        respect differences in language, experience, budget and collecting focus.
-      </p>
-      <h2 i18n="@@communityGuidelinesProhibitedHeading">Not allowed</h2>
-      <p i18n="@@communityGuidelinesProhibitedBody">
-        Do not post harassment, threats, hate, sexual exploitation, doxxing, spam, scams, malware,
-        impersonation, unlawful material or content that infringes another person's rights. Do not
-        use exchange interest to misrepresent goods, pressure users or claim platform-backed
-        transaction protection.
-      </p>
-      <h2 i18n="@@communityGuidelinesMediaHeading">Content and media</h2>
-      <p i18n="@@communityGuidelinesMediaBody">
-        You are responsible for what you publish. Avoid personal contact details in public posts and
-        photos. Global Catalogue evidence, corrections and publication use an Owner-administered
-        workflow; attractive media is not automatically factual evidence.
-      </p>
-      <h2 i18n="@@communityGuidelinesToolsHeading">Reports, blocks and moderation</h2>
-      <p i18n="@@communityGuidelinesToolsBody">
-        Use reporting for concrete violations and blocking to stop unwanted interaction. Moderators
-        can review reports and apply only the controls implemented in the service, including content
-        removal and posting restrictions. They cannot access infrastructure or promote roles.
-      </p>
-      <h2 i18n="@@communityGuidelinesExchangeHeading">Exchange safety</h2>
-      <p i18n="@@communityGuidelinesExchangeBody">
-        Exchange offers express intent only. Verify identity and item condition independently, avoid
-        advance payments to unknown parties, keep sensitive details out of public content and stop
-        contact when something feels unsafe.
-      </p>
-    }
-    @case ('contacts') {
-      <p class="eyebrow" i18n="@@contactsEyebrow">Support and privacy</p>
-      <h1 i18n="@@contactsTitle">Contacts & privacy requests</h1>
-      <p i18n="@@contactsOperator">
-        The personal-data operator is the individual Shaltaev Oleg Alekseevich.
-      </p>
-      <p i18n="@@contactsRegistry">
-        Roskomnadzor registry entry
-        <a [href]="registryUrl">{{ registryNumber }}</a
-        >.
-      </p>
-      @if (privacyContactEmail(); as email) {
-        <div class="contact-channels">
-          <p class="contact-channel">
-            <span i18n="@@contactsSupportChannel">Product support:</span>
-            <a href="mailto:support@omaverstas.com" i18n="@@contactsSupportAddress"
-              >support@omaverstas.com</a
-            >
-          </p>
-          <p class="contact-channel">
-            <span i18n="@@contactsPrivacyChannel">Privacy requests:</span>
-            <a [href]="'mailto:' + email">{{ email }}</a>
-          </p>
-        </div>
-      } @else if (privacyContactEmail() === null) {
-        <p class="contact-unavailable" role="status" i18n="@@contactsUnavailable">
-          The inbound support channels are temporarily unavailable. Please try this page again
-          later; do not reply to transactional noreply messages.
+<section class="legal-page">
+  <header class="legal-hero">
+    @switch (document) {
+      @case ('terms') {
+        <h1 id="legal-document-title" i18n="@@termsTitle">Terms of Use</h1>
+        <p class="eyebrow" i18n="@@termsEyebrow">Legal · version {{ termsVersion }}</p>
+      }
+      @case ('privacy') {
+        <h1 id="legal-document-title" i18n="@@privacyPolicyTitle">
+          Personal Data Processing Policy
+        </h1>
+        <p class="eyebrow" i18n="@@privacyPolicyEyebrow">
+          Personal data · version {{ privacyPolicyVersion }}
         </p>
       }
-      <h2 i18n="@@contactsRequestHeading">What to include</h2>
-      <p i18n="@@contactsRequestBody">
-        State whether you request access, correction, deletion, export, restriction, withdrawal of
-        public-profile dissemination consent or report a security/privacy concern. Write from the
-        account email when possible. Additional identity confirmation may be requested without
-        asking for excessive documents. Keep passwords, verification tokens, passport scans and
-        payment-card data out of your message.
-      </p>
-      <h2 i18n="@@contactsProductSupportHeading">Product support</h2>
-      <p i18n="@@contactsProductSupportBody">
-        Describe the affected route, approximate time, language and device. Never include your
-        password or a live authentication token. Transactional noreply mail is outbound-only and is
-        not a support channel.
-      </p>
+      @case ('community') {
+        <h1 id="legal-document-title" i18n="@@communityGuidelinesTitle">Community Guidelines</h1>
+        <p class="eyebrow" i18n="@@communityGuidelinesEyebrow">OMA VERSTAS community</p>
+      }
+      @case ('contacts') {
+        <h1 id="legal-document-title" i18n="@@contactsTitle">Contacts & privacy requests</h1>
+        <p class="eyebrow" i18n="@@contactsEyebrow">Support and privacy</p>
+      }
     }
-  }
-</article>
+  </header>
+  <div class="legal-content">
+    <nav class="legal-index" aria-label="Legal information" i18n-aria-label="@@legalNavigation">
+      <a
+        routerLink="/terms"
+        [attr.aria-current]="document === 'terms' ? 'page' : null"
+        i18n="@@termsLink"
+        >Terms of Use</a
+      >
+      <a
+        routerLink="/privacy-policy"
+        [attr.aria-current]="document === 'privacy' ? 'page' : null"
+        i18n="@@privacyPolicyLink"
+        >Privacy Policy</a
+      >
+      <a
+        routerLink="/contacts"
+        [attr.aria-current]="document === 'contacts' ? 'page' : null"
+        i18n="@@contactsLink"
+        >Contacts & privacy requests</a
+      >
+    </nav>
+    <article class="legal-document" aria-labelledby="legal-document-title">
+      @switch (document) {
+        @case ('terms') {
+          <p i18n="@@termsAuthority">
+            The Russian text is authoritative. OMA VERSTAS is operated by the individual Shaltaev
+            Oleg Alekseevich. These Terms form the agreement for use of the service.
+          </p>
+          <h2 i18n="@@termsServiceHeading">The service</h2>
+          <p i18n="@@termsServiceBody">
+            OMA VERSTAS helps collectors maintain personal collections, use a reference Catalogue,
+            publish content they deliberately make public, follow collectors, participate in
+            Community discussions, exchange direct messages and express non-binding exchange
+            interest. It is not a marketplace, payment processor, escrow, delivery service,
+            appraiser or transaction guarantor.
+          </p>
+          <h2 i18n="@@termsAccountHeading">Account and access</h2>
+          <p i18n="@@termsAccountBody">
+            Use an email address you control and confirm it using the link we send. The registration
+            page shows the current access conditions. Keep your sign-in details confidential and use
+            the service lawfully. Account functions may be restricted to protect users, investigate
+            abuse or maintain the service. You may request account deletion in account settings or
+            through the Contacts page.
+          </p>
+          <h2 i18n="@@termsContentHeading">Your content</h2>
+          <p i18n="@@termsContentBody">
+            You retain responsibility for collection records, photographs, profile information,
+            posts, comments and messages you submit. Upload only content you may lawfully use.
+            Private data is private by default; public publication requires the product's explicit
+            visibility controls. A public profile requires a separate dissemination consent and is
+            not created by accepting these Terms.
+          </p>
+          <h2 i18n="@@termsModerationHeading">Safety and moderation</h2>
+          <p i18n="@@termsModerationBody">
+            Spam, fraud, threats, harassment, impersonation, unlawful content and attempts to bypass
+            access controls are prohibited. Reports may be reviewed and content may be hidden or
+            removed. Blocking limits interaction but does not replace emergency or law-enforcement
+            channels.
+          </p>
+          <h2 i18n="@@termsAvailabilityHeading">Availability and responsibility</h2>
+          <p i18n="@@termsAvailabilityBody">
+            The service may change during testing and can be temporarily unavailable. Catalogue
+            descriptions are reference material and may contain errors. Users independently assess
+            any exchange and remain responsible for communications, meetings, shipping and property.
+          </p>
+          <h2 i18n="@@termsChangesHeading">Changes</h2>
+          <p i18n="@@termsChangesBody">
+            Material new Terms require a new versioned acceptance before continued use where
+            required. Contact and privacy-request details are published on the Contacts page.
+          </p>
+        }
+        @case ('privacy') {
+          <p i18n="@@privacyPolicyAuthority">
+            The Russian text is authoritative. The personal-data operator is the individual Shaltaev
+            Oleg Alekseevich. The operator is listed in the register of personal data operators
+            under registration number {{ registryNumber }} pursuant to Order No. 249 of 11 November
+            2026.
+          </p>
+          <p>
+            <a [href]="registryUrl" i18n="@@privacyPolicyRegistryLink"
+              >Roskomnadzor registry entry</a
+            >
+          </p>
+          <h2 i18n="@@privacyPolicyPurposesHeading">Purposes, data and legal grounds</h2>
+          <p i18n="@@privacyPolicyPurposesBody">
+            Account and contact data, security/session records, preferences, private collections and
+            photos are processed to create and perform the user agreement, provide requested
+            features, secure the service and meet legal duties. Public profile fields, public
+            collection content, Community posts and media are made available only after separate
+            user actions. Public profile personal data requires separate, field-specific, revocable
+            dissemination consent. Reports and moderation evidence are processed for safety and
+            dispute handling. When For You is available, private derived interests from collection
+            and Community activity, meaningful post impressions and explicit recommendation
+            preferences are used to personalize and improve that feed. They are not public profile
+            fields.
+          </p>
+          <p i18n="@@privacyPolicyShowcasePhotos">
+            Personal photos are visible only to you until you choose them for public display. In a
+            public showcase, only selected processed photos can appear, and only while the
+            collection, item and profile are public. Prices, purchase dates, seller details and
+            private notes stay private. Access links never include these personal photos.
+          </p>
+          <h2 i18n="@@privacyPolicyRecipientsHeading">Infrastructure and recipients</h2>
+          <p i18n="@@privacyPolicyRecipientsBody">
+            The production application runs on a Selectel VPS. Production media is stored in Yandex
+            Object Storage. Independent backups and the immutable erasure journal use Cloud.ru.
+            Mailganer sends transactional email. Cloudflare currently provides authoritative DNS
+            only; application traffic is not claimed to be proxied. GitHub and GHCR hold source and
+            deployment artifacts and are not used as the ordinary store for user records.
+          </p>
+          <h2 i18n="@@privacyPolicyRetentionHeading">Retention and deletion</h2>
+          <p i18n="@@privacyPolicyRetentionBody">
+            Data is kept only while needed for the stated purpose, the agreement, security or a
+            legal duty. Account deletion uses a 30-day recovery period followed by an asynchronous
+            erasure process. Moderation evidence normally expires under the implemented 90-day
+            lifecycle unless a documented safety or legal hold applies. Individual deletion does not
+            rewrite existing backups immediately; backups expire under the configured backup
+            lifecycle and erasure is reconciled after restoration. Verification links expire after
+            24 hours, password-reset links after 60 minutes and generated exports after 24 hours.
+            Items in Recently Deleted keep their photographs and derivatives during their separate
+            30-day recovery period and are then purged asynchronously. For You impression rows
+            expire after 90 days. Permanent account erasure removes the private collection graph and
+            stored objects; a correspondent keeps the message history without a live identity link
+            to the erased participant.
+          </p>
+          <h2 i18n="@@privacyPolicyRightsHeading">Your choices and rights</h2>
+          <p i18n="@@privacyPolicyRightsBody">
+            You can review privacy settings, keep profiles and collections private, revoke share
+            links, hide or revoke public-profile dissemination consent, export account data and
+            request access, correction, restriction or deletion. Revoking dissemination consent
+            hides the public profile but does not invalidate processing independently required to
+            perform the agreement or comply with law.
+          </p>
+          <h2 i18n="@@privacyPolicySecurityHeading">Security and browser storage</h2>
+          <p i18n="@@privacyPolicySecurityBody">
+            The service uses secure server-managed sessions, CSRF protection, access controls,
+            private object storage, encrypted transport, audit records, backups and tested erasure
+            recovery. Essential cookies hold the server-managed session and CSRF protection. This
+            browser may use local storage for language, theme and onboarding choices; session
+            storage for bounded return navigation; and IndexedDB with OPFS or an IndexedDB byte
+            fallback for Local Collections and their photos that remain on this device. The service
+            worker may cache application files for reliable loading, but not as a public store for
+            personal collection data. No third-party advertising or analytics tracker is currently
+            declared, so no cosmetic tracking-consent banner is used.
+          </p>
+          <p i18n="@@privacyPolicyContactBody">
+            Use the Contacts & privacy requests page to request account deletion, export, access or
+            correction through the current verified channel. Account deletion is an
+            operator-assisted procedure: after the 30-day recovery period, permanent erasure and
+            backup-restore reconciliation run under the documented lifecycle. This public policy
+            does not publish a residential address.
+          </p>
+        }
+        @case ('community') {
+          <p i18n="@@communityGuidelinesIntro">
+            Discuss collecting respectfully. Share useful evidence, identify opinion as opinion and
+            respect differences in language, experience, budget and collecting focus.
+          </p>
+          <h2 i18n="@@communityGuidelinesProhibitedHeading">Not allowed</h2>
+          <p i18n="@@communityGuidelinesProhibitedBody">
+            Do not post harassment, threats, hate, sexual exploitation, doxxing, spam, scams,
+            malware, impersonation, unlawful material or content that infringes another person's
+            rights. Do not use exchange interest to misrepresent goods, pressure users or claim
+            platform-backed transaction protection.
+          </p>
+          <h2 i18n="@@communityGuidelinesMediaHeading">Content and media</h2>
+          <p i18n="@@communityGuidelinesMediaBody">
+            You are responsible for what you publish. Avoid personal contact details in public posts
+            and photos. Global Catalogue evidence, corrections and publication use an
+            Owner-administered workflow; attractive media is not automatically factual evidence.
+          </p>
+          <h2 i18n="@@communityGuidelinesToolsHeading">Reports, blocks and moderation</h2>
+          <p i18n="@@communityGuidelinesToolsBody">
+            Use reporting for concrete violations and blocking to stop unwanted interaction.
+            Moderators can review reports and apply only the controls implemented in the service,
+            including content removal and posting restrictions. They cannot access infrastructure or
+            promote roles.
+          </p>
+          <h2 i18n="@@communityGuidelinesExchangeHeading">Exchange safety</h2>
+          <p i18n="@@communityGuidelinesExchangeBody">
+            Exchange offers express intent only. Verify identity and item condition independently,
+            avoid advance payments to unknown parties, keep sensitive details out of public content
+            and stop contact when something feels unsafe.
+          </p>
+        }
+        @case ('contacts') {
+          <p i18n="@@contactsOperator">
+            The personal-data operator is the individual Shaltaev Oleg Alekseevich.
+          </p>
+          <p i18n="@@contactsRegistry">
+            Roskomnadzor registry entry
+            <a [href]="registryUrl">{{ registryNumber }}</a
+            >.
+          </p>
+          @if (privacyContactEmail(); as email) {
+            <div class="contact-channels">
+              <p class="contact-channel">
+                <span i18n="@@contactsSupportChannel">Product support:</span>
+                <a href="mailto:support@omaverstas.com" i18n="@@contactsSupportAddress"
+                  >support@omaverstas.com</a
+                >
+              </p>
+              <p class="contact-channel">
+                <span i18n="@@contactsPrivacyChannel">Privacy requests:</span>
+                <a [href]="'mailto:' + email">{{ email }}</a>
+              </p>
+            </div>
+          } @else if (privacyContactEmail() === null) {
+            <p class="contact-unavailable" role="status" i18n="@@contactsUnavailable">
+              The inbound support channels are temporarily unavailable. Please try this page again
+              later; do not reply to transactional noreply messages.
+            </p>
+          } @else {
+            <p class="contact-loading" role="status" i18n="@@loading">Loading…</p>
+          }
+          <h2 i18n="@@contactsRequestHeading">What to include</h2>
+          <p i18n="@@contactsRequestBody">
+            State whether you request access, correction, deletion, export, restriction, withdrawal
+            of public-profile dissemination consent or report a security/privacy concern. Write from
+            the account email when possible. Additional identity confirmation may be requested
+            without asking for excessive documents. Keep passwords, verification tokens, passport
+            scans and payment-card data out of your message.
+          </p>
+          <h2 i18n="@@contactsProductSupportHeading">Product support</h2>
+          <p i18n="@@contactsProductSupportBody">
+            Describe the affected route, approximate time, language and device. Never include your
+            password or a live authentication token. Transactional noreply mail is outbound-only and
+            is not a support channel.
+          </p>
+          <h2 i18n="@@contactsAccountHelpHeading">Manage your account</h2>
+          <p i18n="@@contactsAccountHelpBody">
+            You can edit your private name, request a verified email change and change your password
+            in My account. Your sign-in email changes only after confirmation in the new inbox.
+            Changing your password signs out your other devices. A deletion request has a 30-day
+            recovery period; permanent erasure follows operator review after that period.
+          </p>
+          <a routerLink="/account" i18n="@@accountMyAccountTitle">My account</a>
+        }
+      }
+    </article>
+  </div>
+</section>

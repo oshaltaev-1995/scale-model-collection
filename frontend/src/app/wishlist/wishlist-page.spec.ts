@@ -99,6 +99,7 @@ interface WishlistHarness {
   catalogueScaleId: string;
   catalogueSeriesId: string;
   name: string;
+  search: string;
   desiredVariant: string;
   desiredCondition: string;
   maximumPrice: number | null;
@@ -108,6 +109,8 @@ interface WishlistHarness {
   dialogPending: () => boolean;
   items: () => WishlistItem[];
   listError: () => string;
+  page: () => number;
+  pageCount: () => number;
   loading: () => boolean;
   showForm: () => boolean;
   unavailableTargetReset: () => boolean;
@@ -119,6 +122,9 @@ interface WishlistHarness {
   selectCatalogueItem(item: CatalogueItemReference): void;
   startConversion(item: WishlistItem): void;
   chooseCreateMode(mode: 'catalogue' | 'manual'): void;
+  goToPage(page: number): void;
+  chooseState(state: 'active' | 'fulfilled' | 'dismissed'): void;
+  applyFilters(): void;
 }
 
 describe('WishlistPage collection targets', () => {
@@ -132,6 +138,8 @@ describe('WishlistPage collection targets', () => {
     addCatalogueWishlist: ReturnType<typeof vi.fn>;
     personalSearch: ReturnType<typeof vi.fn>;
     convertWishlist: ReturnType<typeof vi.fn>;
+    dismissWishlist: ReturnType<typeof vi.fn>;
+    reactivateWishlist: ReturnType<typeof vi.fn>;
   };
   let catalogueApi: {
     listItems: ReturnType<typeof vi.fn>;
@@ -150,6 +158,8 @@ describe('WishlistPage collection targets', () => {
       addCatalogueWishlist: vi.fn(() => of({ ...wishlistItem, catalogue_item_id: 'catalogue-a' })),
       personalSearch: vi.fn(() => of({ items: [], page: 1, page_size: 50, total: 0 })),
       convertWishlist: vi.fn(),
+      dismissWishlist: vi.fn(() => of({ ...exactWish, state: 'dismissed' })),
+      reactivateWishlist: vi.fn(() => of({ ...exactWish, state: 'active' })),
     };
     catalogueApi = {
       listItems: vi.fn(() => of({ items: [], page: 1, page_size: 20, total: 0 })),
@@ -238,7 +248,8 @@ describe('WishlistPage collection targets', () => {
     const root = fixture.nativeElement as HTMLElement;
     const [linked, manual] = root.querySelectorAll('.wishlist-card');
     expect(linked.querySelector('img')?.getAttribute('src')).toBe('/expired.webp');
-    expect(linked.textContent).toContain('Maker · 1:43 · #42');
+    expect(linked.querySelector('.card-maker')?.textContent).toContain('Maker');
+    expect(linked.querySelector('.card-metadata')?.textContent).toContain('1:43 · #42');
     expect(linked.textContent).toContain(exactWish.series);
     expect(linked.textContent).toContain('Public image credit');
     expect(manual.querySelector('app-catalogue-media-placeholder')).not.toBeNull();
@@ -399,5 +410,126 @@ describe('WishlistPage collection targets', () => {
     expect(page.listError()).toContain('Could not load Favourites');
     expect(fixture.nativeElement.textContent).not.toContain('No Favourites items in this view');
     expect(fixture.nativeElement.textContent).toContain('Retry');
+  });
+
+  it('uses the real wishlist UUID for a catalogue heart and keeps manual entries separate', () => {
+    api.listWishlist.mockReturnValueOnce(
+      of({ items: [exactWish, wishlistItem], page: 1, page_size: 12, total: 2 }),
+    );
+    page.load();
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.wishlist-hero h1')?.textContent).toContain('My Favourites');
+    expect(root.querySelector('.wishlist-grid .card-open-link')?.getAttribute('href')).toBe(
+      '/catalogue/items/catalogue-a',
+    );
+    expect(root.querySelectorAll('.wishlist-grid .wishlist-card')).toHaveLength(1);
+    expect(root.querySelectorAll('.manual-entries .wishlist-card')).toHaveLength(1);
+    root.querySelector<HTMLButtonElement>('.wishlist-grid .favourite-toggle')!.click();
+    expect(api.dismissWishlist).toHaveBeenCalledExactlyOnceWith(exactWish.id);
+    expect(api.addCatalogueWishlist).not.toHaveBeenCalled();
+    expect(catalogueApi.listItems).not.toHaveBeenCalled();
+  });
+
+  it('loads twelve entries per page and focuses the saved-model heading only after the requested page is rendered', async () => {
+    api.listWishlist.mockReturnValueOnce(
+      of({ items: [exactWish], page: 1, page_size: 12, total: 18 }),
+    );
+    page.load();
+    fixture.detectChanges();
+    const heading = fixture.nativeElement.querySelector('#saved-models-title') as HTMLElement;
+    const focus = vi.spyOn(heading, 'focus');
+    heading.scrollIntoView = vi.fn();
+    const deferred = new Subject<{
+      items: WishlistItem[];
+      page: number;
+      page_size: number;
+      total: number;
+    }>();
+    api.listWishlist.mockReturnValueOnce(deferred);
+    page.goToPage(2);
+    fixture.detectChanges();
+    expect(api.listWishlist).toHaveBeenLastCalledWith(
+      expect.objectContaining({ state: 'active', page: 2, page_size: 12 }),
+    );
+    expect(focus).not.toHaveBeenCalled();
+    expect(page.pageCount()).toBe(2);
+    deferred.next({
+      items: [{ ...exactWish, id: 'second-page-wish' }],
+      page: 2,
+      page_size: 12,
+      total: 18,
+    });
+    deferred.complete();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(page.page()).toBe(2);
+    expect(page.items()[0].id).toBe('second-page-wish');
+    expect(focus).toHaveBeenCalledExactlyOnceWith({ preventScroll: true });
+    expect(heading.scrollIntoView).toHaveBeenCalledExactlyOnceWith({
+      block: 'start',
+      behavior: 'auto',
+    });
+  });
+
+  it('resets pagination when state changes and ignores a cancelled page response', () => {
+    api.listWishlist.mockReturnValueOnce(
+      of({ items: [exactWish], page: 1, page_size: 12, total: 30 }),
+    );
+    page.load();
+    const stale = new Subject<{
+      items: WishlistItem[];
+      page: number;
+      page_size: number;
+      total: number;
+    }>();
+    api.listWishlist.mockReturnValueOnce(stale);
+    page.goToPage(2);
+    api.listWishlist.mockReturnValueOnce(of({ items: [], page: 1, page_size: 12, total: 0 }));
+    page.chooseState('dismissed');
+    stale.next({ items: [exactWish], page: 2, page_size: 12, total: 30 });
+    expect(page.page()).toBe(1);
+    expect(page.items()).toEqual([]);
+    expect(api.listWishlist).toHaveBeenLastCalledWith(
+      expect.objectContaining({ state: 'dismissed', page: 1, page_size: 12 }),
+    );
+  });
+
+  it('paginates the applied search without silently applying an unfinished filter draft', () => {
+    page.search = 'applied tram';
+    api.listWishlist.mockReturnValueOnce(
+      of({ items: [exactWish], page: 1, page_size: 12, total: 18 }),
+    );
+    page.applyFilters();
+    page.search = 'unfinished bus';
+    api.listWishlist.mockReturnValueOnce(
+      of({ items: [exactWish], page: 2, page_size: 12, total: 18 }),
+    );
+    page.goToPage(2);
+    expect(api.listWishlist).toHaveBeenLastCalledWith(
+      expect.objectContaining({ q: 'applied tram', page: 2, page_size: 12 }),
+    );
+    expect(page.search).toBe('unfinished bus');
+  });
+
+  it('returns to the last available server page when a mutation empties the former final page', () => {
+    api.listWishlist.mockReturnValueOnce(
+      of({ items: [exactWish], page: 1, page_size: 12, total: 13 }),
+    );
+    page.load();
+    api.listWishlist.mockReturnValueOnce(
+      of({ items: [exactWish], page: 2, page_size: 12, total: 13 }),
+    );
+    page.goToPage(2);
+    api.listWishlist
+      .mockReturnValueOnce(of({ items: [], page: 2, page_size: 12, total: 12 }))
+      .mockReturnValueOnce(of({ items: [wishlistItem], page: 1, page_size: 12, total: 12 }));
+    page.load();
+    expect(page.page()).toBe(1);
+    expect(page.pageCount()).toBe(1);
+    expect(page.items()).toEqual([wishlistItem]);
+    expect(api.listWishlist).toHaveBeenLastCalledWith(
+      expect.objectContaining({ page: 1, page_size: 12 }),
+    );
   });
 });

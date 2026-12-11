@@ -1,0 +1,561 @@
+{
+  "schema": "OMA_MILA_ACCOUNT_FAVOURITES_UI_VALIDATION_V1",
+  "status": "PASS",
+  "scope": "Local account/Favourites/auth/footer/legal UI and supporting isolated account API; no production deployment or migration.",
+  "design_attribution": {
+    "design_and_review": "Mila",
+    "implementation_and_integration": "Codex-assisted",
+    "figma_file_key": "cgS6fD0GW6z9ld7Rc9auFH",
+    "favourites_frame": "119:2287"
+  },
+  "frontend": {
+    "suite": {
+      "passed": 1116,
+      "files_passed": 127,
+      "source": "saved coordinator logs"
+    },
+    "eslint": "PASS",
+    "prettier": "PASS",
+    "build": {
+      "locales": ["en", "ru"],
+      "mode": "sequential low-memory",
+      "result": "PASS"
+    },
+    "logs": [
+      {
+        "path": "work/mila-ui-20261211/frontend-tests.log",
+        "sha256": "888f9b65a638f910f3925841b6e8add898f487f72dc1dcd9024c91886b42fd6a"
+      },
+      {
+        "path": "work/mila-ui-20261211/frontend-lint.log",
+        "sha256": "35f628ce358b73529c8571153d0fab6cb6e6644930c923de3ba80bb06804120c"
+      },
+      {
+        "path": "work/mila-ui-20261211/frontend-build-final.log",
+        "sha256": "b746221edf24d0805ebeab9a853c5a6eb6b8a57e76400cca644bfe047a36d11e"
+      },
+      {
+        "path": "work/mila-ui-20261211/frontend-format-check.log",
+        "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      }
+    ]
+  },
+  "localization_review": {
+    "result": "PASS",
+    "scope_ids": [
+      "accountActionComplete",
+      "accountActionLinkExpired",
+      "accountActionLinkInvalid",
+      "accountCancelDeletion",
+      "accountChangePassword",
+      "accountConfirmEmailChange",
+      "accountConfirmNewPassword",
+      "accountCurrentPassword",
+      "accountCurrentPasswordInvalid",
+      "accountDeleteHelp",
+      "accountDeleteTitle",
+      "accountDeletionPasswordHelp",
+      "accountDeletionRequested",
+      "accountDeletionScheduled",
+      "accountDetailsInvalid",
+      "accountDetailsSaved",
+      "accountEmailAddress",
+      "accountEmailConfirmationHelp",
+      "accountEmailConfirmed",
+      "accountEmailInvalid",
+      "accountEmailPasswordHelp",
+      "accountEmailRequested",
+      "accountHeroDescription",
+      "accountHidePassword",
+      "accountLogoutHelp",
+      "accountMyAccountTitle",
+      "accountMyFavourites",
+      "accountNameInvalid",
+      "accountNameLabel",
+      "accountNameSavedEmailFailed",
+      "accountNewPassword",
+      "accountPasswordChanged",
+      "accountPasswordHelp",
+      "accountPasswordsMismatch",
+      "accountPendingEmail",
+      "accountPersonalDetails",
+      "accountRecoverTitle",
+      "accountRecovered",
+      "accountRecoveryDeadline",
+      "accountRecoveryEmailQueued",
+      "accountRequestDeletionAction",
+      "accountRequestDeletionTitle",
+      "accountSavedModels",
+      "accountSettingsTitle",
+      "accountShowPassword",
+      "accountViewFavourites",
+      "logoutAction",
+      "milaFavouritesTitle",
+      "milaFavouritesIntro",
+      "milaSavedModels",
+      "wishlistManageActions",
+      "wishlistManualEntries",
+      "contactsAccountHelpHeading",
+      "contactsAccountHelpBody"
+    ],
+    "count": 54,
+    "source_consistency": "PASS",
+    "nonempty_ru_targets": "PASS",
+    "placeholder_markup_ids_and_multiplicity": "PASS",
+    "scoped_duplicate_ids": 0,
+    "reviewed_legal_labels": {
+      "privacyPolicyTitle": {
+        "en": "Personal Data Processing Policy",
+        "ru": "Политика обработки персональных данных"
+      },
+      "termsTitle": {
+        "en": "Terms of Use",
+        "ru": "Пользовательское соглашение"
+      },
+      "termsLink": {
+        "en": "Terms of Use",
+        "ru": "Пользовательское соглашение"
+      },
+      "contactsTitle": {
+        "en": "Contacts & privacy requests",
+        "ru": "Контакты и обращения по персональным данным"
+      },
+      "contactsLink": {
+        "en": "Contacts & privacy requests",
+        "ru": "Контакты и обращения по персональным данным"
+      }
+    },
+    "existing_translations_preserved": true,
+    "full_extract_regenerated_by_reviewer": false
+  },
+  "backend_security": {
+    "result": "PASS_SCOPED_REREVIEW",
+    "combined_tests_passed": 120,
+    "skipped": 1,
+    "skip_reason": "Existing opt-in live Mailpit integration",
+    "mypy_source_files": 204,
+    "real_postgresql_concurrency_cases": 16,
+    "receipt_source_files_match": true,
+    "five_reported_findings_closed": true,
+    "reviewer_reran_tests": false,
+    "receipt_path": "work/mila-ui-20261211/backend-security-validation.json"
+  },
+  "preserved_contracts": {
+    "wishlist_entity": "unchanged",
+    "favourites_page_size": 12,
+    "manual_records_and_crud": "preserved",
+    "no_synthetic_catalogue_dto_or_frontend_detail_fanout": true,
+    "current_email_until_inbox_confirmation": true,
+    "name_saved_email_request_failed_message": true,
+    "public_action_get_mutation": false,
+    "public_action_auto_login": false,
+    "action_token_removed_after_success": true,
+    "terms_version": "2026-11-17",
+    "privacy_policy_version": "2026-11-17",
+    "registration_required_checkboxes_initially_checked": false,
+    "legal_success_card_hidden_only_after_both_current_receipts": true,
+    "missing_legal_receipts_and_reacceptance_preserved": true,
+    "public_profile_consent_separate": true,
+    "new_contacts_help": "Account changes, email verification, password-session revocation and deletion recovery/operator review"
+  },
+  "isolated_preview": {
+    "account_api_origin": "http://127.0.0.1:18139",
+    "visual_database": "smc_account_ui_visual_test",
+    "synthetic_linked_favourites": 18,
+    "synthetic_manual_favourites": 1,
+    "actual_page_counts": [12, 7],
+    "real_session_csrf_origin_and_ownership_checks": true,
+    "no_authentication_dependency_bypass": true,
+    "production_catalogue_bridge": "anonymous read-only public GETs",
+    "local_work_only_projection": "Enrich successful authenticated Wishlist GET image field only for known public catalogue subset; preserve all actual private fields, pagination, status codes and mutations",
+    "private_credentials_forwarded_to_public_bridge": false,
+    "off_origin_proxy_forwarding_rejected": true,
+    "proxy_regression_tests_passed_as_reported_by_coordinator": 3,
+    "visual_adapter_unit_tests_passed": 4,
+    "normal_manual_database_or_bucket_modified": false,
+    "production_mutations": false,
+    "real_account_or_provider_email_delivery_qa": false
+  },
+  "browser": {
+    "status": "PARTIAL_COORDINATOR_OBSERVATIONS",
+    "reviewer_used_browser": false,
+    "passed_observations": [
+      "Desktop1440 RU account and Favourites with real pagination12/7",
+      "Mobile402 RU Favourites one column, no horizontal overflow, intrinsic1536px model images",
+      "EN account and deletion-request dialog cancellation",
+      "RU Contacts configured mailto links"
+    ],
+    "final_coordinator_receipt_pending": true,
+    "uncompleted_checks_not_counted_as_pass": true
+  },
+  "artwork": [
+    {
+      "asset": "frontend/public/images/mila-favourites-hero.webp",
+      "format": "WEBP",
+      "dimensions": [900, 600],
+      "bytes": 67946,
+      "sha256": "b6f4130159bda48ce7acc3f2e4ec871225be29982bb0217905e5600515e955a6",
+      "supplied_source_basename": "IMG_4398.JPG",
+      "supplied_source_sha256": "219ce64388b1f5b84a4f0b71458366c23f3c2a1945131ce49fc554c04c4b2446",
+      "photo_opacity": 0.4,
+      "desktop_hero_height_px": 380,
+      "processing": "orientation + RGB WebP encoding; no redraw or upscale"
+    },
+    {
+      "asset": "frontend/public/images/mila-account-hero.webp",
+      "format": "WEBP",
+      "dimensions": [900, 600],
+      "bytes": 79872,
+      "sha256": "adc8a83cbb4a91b8627d2c78eca217108191e7054c847c99e52b30ae160e3e40",
+      "supplied_source_basename": "IMG_4393.JPG",
+      "supplied_source_sha256": "18f0da92760182c5db7ab73d5bf80d31797d969c70205613bced4a4ede12ba73",
+      "photo_opacity": 0.4,
+      "desktop_hero_height_px": 380,
+      "processing": "orientation + RGB WebP encoding; no redraw or upscale"
+    },
+    {
+      "asset": "frontend/public/brand/oma-verstas-auth-car-grey-red-v1.png",
+      "format": "PNG",
+      "sha256": "b6b6acfa9720070d219180235f0daffe545dad731e7c34301d0aeb1efdac78cf",
+      "usage": "Existing auth illustration reused; not a new account photograph"
+    }
+  ],
+  "checked_files": [
+    {
+      "path": "frontend/src/app/account/account-page.ts",
+      "sha256": "aee646237d9df272b3f9e579d5f4bbb41e3099e2d7ecc50c5a5c3ce450980a0f"
+    },
+    {
+      "path": "frontend/src/app/account/account-page.html",
+      "sha256": "9f515906c9d3558da8aab9cd75b4a0176d0f134d9c05097020671c5cfd41807c"
+    },
+    {
+      "path": "frontend/src/app/account/account-page.scss",
+      "sha256": "99f428b0874e761dbcd45ec9b2297347d1c31fe6793b2f78346af5e16bfd1613"
+    },
+    {
+      "path": "frontend/src/app/account/account-page.spec.ts",
+      "sha256": "5dcee48b3eb8d80ffa8d02c991cf50c4746c69005618d6e36a78e6569b35d1e4"
+    },
+    {
+      "path": "frontend/src/app/account/account-api.service.ts",
+      "sha256": "878aae2687a61c518e20e605c1a9951377fac487e3e417a87fd0925efe2c9b30"
+    },
+    {
+      "path": "frontend/src/app/account/account-api.service.spec.ts",
+      "sha256": "792dca6b64396759202e9cbde186672e30731ebc660f300154f9299bdfbb4f87"
+    },
+    {
+      "path": "frontend/src/app/account/account-action-page.ts",
+      "sha256": "e0b878c6cef21542f70203f64951f60ae847faa72f0f50efd699d55542ce1795"
+    },
+    {
+      "path": "frontend/src/app/account/account-action-page.html",
+      "sha256": "8e8592544570a52a7385bf6b0e1e6e554737666ba7f09c482188fecf4a85983d"
+    },
+    {
+      "path": "frontend/src/app/account/account-action-page.spec.ts",
+      "sha256": "6a72971d96b4592bb1e6687121382a6587ff37128e1c4db6dcb033b7ae6215c5"
+    },
+    {
+      "path": "frontend/src/app/account/password-field.ts",
+      "sha256": "9c232478be1c788e633d588cdc45b9444ce0f3ac11eac749ec189c562dfc0984"
+    },
+    {
+      "path": "frontend/src/app/account/password-field.spec.ts",
+      "sha256": "3ccfff4ace43531869cdeefbb86eb74b25563c5ced361012139da54b00acf5cc"
+    },
+    {
+      "path": "frontend/src/app/wishlist/wishlist-page.ts",
+      "sha256": "306eca890364080014f40a5ee353bb75c6496c71322a1a8c5205db88d50242eb"
+    },
+    {
+      "path": "frontend/src/app/wishlist/wishlist-page.html",
+      "sha256": "54685ff9622e8f4ba0ec762a991d42fccb186fcef19653f83e99d97f34ae73eb"
+    },
+    {
+      "path": "frontend/src/app/wishlist/wishlist-page.scss",
+      "sha256": "3b611431d94a792d79c85a1e22084cc5fa04c82fc3002c0636a5054a49c0757f"
+    },
+    {
+      "path": "frontend/src/app/wishlist/wishlist-page.spec.ts",
+      "sha256": "1b9c964419d8896de25dcf1ae76e99ed44a8fbeb3d5da37cca4075525e02cf42"
+    },
+    {
+      "path": "frontend/src/app/wishlist/wishlist-dialog.ts",
+      "sha256": "fc67d02ff15b4c3cdd4f7eab3142b30e7f26d5bc57ec23fd6f57d06af1ae0fec"
+    },
+    {
+      "path": "frontend/src/app/wishlist/wishlist-dialog.scss",
+      "sha256": "aeb2da4688d4c594e416b6348cc4bbb08bcc9c0dcb4fb7cf6089df637886535e"
+    },
+    {
+      "path": "frontend/src/app/auth/auth-page.ts",
+      "sha256": "eab287bcff2c732a08c0f044cdb6bf6e50d054e216cad3b9064d8eed71479499"
+    },
+    {
+      "path": "frontend/src/app/auth/auth-page.html",
+      "sha256": "e37080eabad356ef1667fdb95b41d8cae8a1e6ce2ad71e3af4e9a381e01d1f97"
+    },
+    {
+      "path": "frontend/src/app/auth/auth-page.scss",
+      "sha256": "cacdc91fa8c781878e36195906315442ddffc71d26bdd4ee74f28aa639a580ab"
+    },
+    {
+      "path": "frontend/src/app/auth/auth-page.spec.ts",
+      "sha256": "f26dee839bd82911aeacc98611bc9e0094129e6d1a221eaaaa3e2e30ffb895da"
+    },
+    {
+      "path": "frontend/src/app/ui/public-shell.html",
+      "sha256": "4df80f5c4de6c816478a562b3106eca39879a56cea5184908bece0d663e46fb7"
+    },
+    {
+      "path": "frontend/src/app/ui/public-shell.scss",
+      "sha256": "c858af17a36c9680b55c614f7a5cb845ced0798951c0b22cc3ae6a476c0cc760"
+    },
+    {
+      "path": "frontend/src/app/ui/public-shell.spec.ts",
+      "sha256": "cd8b2c34446f08b18398bf6e6302b5b61489039585660a1f00cfba3fef2d7a71"
+    },
+    {
+      "path": "frontend/src/app/legal/legal-page.ts",
+      "sha256": "9868c6ba9401cbf76d043dc88dc620f471d6f04072a3a5febe163591eb70a510"
+    },
+    {
+      "path": "frontend/src/app/legal/legal-page.html",
+      "sha256": "5435eae851a9908606cd44fdcd530d668aca75511a05163ae6d3023c6e588579"
+    },
+    {
+      "path": "frontend/src/app/legal/legal-page.scss",
+      "sha256": "f739f6990f6178a0fcfa60d514d242e3f5ca1093cc56c44e9031ef8579aaa52c"
+    },
+    {
+      "path": "frontend/src/app/legal/legal-page.spec.ts",
+      "sha256": "faf26c769cad81f3e6dc487105dfa7e011b680a6b48a929507d187f6b40c63a7"
+    },
+    {
+      "path": "frontend/src/app/app.routes.ts",
+      "sha256": "483644b1499d346dad384760368ecb6b7a6888f916d8695e532f5c04f78d8ab0"
+    },
+    {
+      "path": "frontend/src/app/app.ts",
+      "sha256": "ba47e7cfb009810a224008134da2a7e4f0c8e433fbed2665b580d497f6c152ec"
+    },
+    {
+      "path": "frontend/src/app/core/collection.service.ts",
+      "sha256": "4f7fd33100eebe061312492afd8601d4842c70fc2154bc22710a656419edbd8e"
+    },
+    {
+      "path": "frontend/src/app/core/legal-documents.ts",
+      "sha256": "2281bc05f2da9bf978b6ec629a0a397410cf61fdbdd90e847b374f342cdc0821"
+    },
+    {
+      "path": "frontend/src/locale/messages.xlf",
+      "sha256": "2a863d487ec666d88222f5adcf0febbba323b07edf09a0bbe8a09b77b6db794b"
+    },
+    {
+      "path": "frontend/src/locale/messages.ru.xlf",
+      "sha256": "6632a9afee9ebc8f42900a978c97c465f930a3438fa2132becaf36e2216d7bb2"
+    },
+    {
+      "path": "frontend/tools/isolated-account-proxy.mjs",
+      "sha256": "beaca0fcc7d94b503ba16e4d71dd05022693afbbcd55ff7d67fff572038816a8"
+    },
+    {
+      "path": "frontend/tools/isolated-account-proxy.test.mjs",
+      "sha256": "80fa804d7a5f5dbb1acca4ebe781072da9129116b9854d6e249c5636c0c5fa03"
+    },
+    {
+      "path": "frontend/tools/localized-dev-server.mjs",
+      "sha256": "fc8b284a650319ccacb4587a9eecbf5c6ade7bdabecc0a5fe09974f8b46bb974"
+    },
+    {
+      "path": "backend/src/scale_model_collection/auth.py",
+      "sha256": "16b3b1a5b2642f18f190aed61e78dcdbeffc155b94f2b3d9f296ba016558825e"
+    },
+    {
+      "path": "backend/src/scale_model_collection/api/auth.py",
+      "sha256": "3e057cec1048146437cc54bbf188faaa704f74776ed3bf96a7f6d9f1bd8ed336"
+    },
+    {
+      "path": "backend/src/scale_model_collection/api/account_settings.py",
+      "sha256": "382514f90738c78232485151aee53322ed134caaf7b6c2a34a4f111f31e78a8d"
+    },
+    {
+      "path": "backend/src/scale_model_collection/legal.py",
+      "sha256": "508fd5394f71525c1795797ee46e964afe7a87daf8f8681643425d4eb8f9dcb0"
+    },
+    {
+      "path": "backend/tests/integration/test_account_security_concurrency.py",
+      "sha256": "61afa3bfb0cba84ecc721992f9a65a50d8a2af3536d159cc12431deddf24eb53"
+    },
+    {
+      "path": "backend/alembic/versions/20261211_0084_account_self_service.py",
+      "sha256": "2cb1fd44863a9ca46dc4af127edc2f43229c53e04d69f77de9fad1a0edc71a63"
+    }
+  ],
+  "limitations": [
+    "No backend deployment or production migration.",
+    "No full Playwright integration suite repeated by this reviewer.",
+    "No real provider email delivery or final-erasure execution verified here.",
+    "Browser screenshots and final completion status require coordinator supplement.",
+    "Work-only visual image projection is not a production Catalogue import."
+  ],
+  "browser_final": {
+    "status": "PASS",
+    "synthetic_account": true,
+    "real_credential_changes_via_browser": false,
+    "production_backend_deployed": false,
+    "normal_cache_restored": true,
+    "viewport_restored": true,
+    "observations": [
+      {
+        "designedShell": true,
+        "locale": "en",
+        "overflow": false,
+        "path": "/en/terms",
+        "title": "Terms of Use",
+        "viewport": 1440
+      },
+      {
+        "designedShell": true,
+        "locale": "ru",
+        "overflow": false,
+        "path": "/ru/terms",
+        "title": "Пользовательское соглашение",
+        "viewport": 1440
+      },
+      {
+        "designedShell": true,
+        "locale": "en",
+        "overflow": false,
+        "path": "/en/privacy-policy",
+        "title": "Personal Data Processing Policy",
+        "viewport": 1440
+      },
+      {
+        "designedShell": true,
+        "locale": "ru",
+        "overflow": false,
+        "path": "/ru/privacy-policy",
+        "title": "Политика обработки персональных данных",
+        "viewport": 1440
+      },
+      {
+        "columns": "696px",
+        "heroHeight": 380,
+        "locale": "en",
+        "overflow": false,
+        "path": "/en/account",
+        "viewport": 744
+      },
+      {
+        "columns": "308px 308px",
+        "locale": "en",
+        "overflow": false,
+        "path": "/en/wishlist",
+        "viewport": 744
+      },
+      {
+        "columns": "370px",
+        "locale": "ru",
+        "overflow": false,
+        "path": "/ru/account",
+        "viewport": 402
+      },
+      {
+        "legalChoices": [
+          {
+            "checked": false,
+            "required": true
+          },
+          {
+            "checked": false,
+            "required": true
+          }
+        ],
+        "overflow": false,
+        "passwordToggles": 1,
+        "path": "/en/register",
+        "submitDisabled": true,
+        "viewport": 402
+      },
+      {
+        "legalChoices": [
+          {
+            "checked": false,
+            "required": true
+          },
+          {
+            "checked": false,
+            "required": true
+          }
+        ],
+        "overflow": false,
+        "passwordToggles": 1,
+        "path": "/ru/register",
+        "submitDisabled": true,
+        "viewport": 402
+      },
+      {
+        "check": "guest favourites guard",
+        "redirectedToLogin": true
+      },
+      {
+        "actionRadius": "999px",
+        "bodyFont": "\"IBM Plex Sans Variable\", \"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+        "columns": "538px 538px",
+        "designedShell": true,
+        "headingFont": "\"Russo One\", sans-serif",
+        "heroHeight": 380,
+        "locale": "ru",
+        "overflow": false,
+        "path": "/ru/account",
+        "viewport": 1440
+      }
+    ]
+  },
+  "supplied_photographs": [
+    {
+      "file": "frontend/public/images/mila-favourites-hero.webp",
+      "sha256": "b6f4130159bda48ce7acc3f2e4ec871225be29982bb0217905e5600515e955a6",
+      "source_name": "IMG_4398.JPG",
+      "source_sha256": "219ce64388b1f5b84a4f0b71458366c23f3c2a1945131ce49fc554c04c4b2446",
+      "role": "favourites",
+      "width": 900,
+      "height": 600,
+      "processing": "orientation/RGB/WebP92; no redrawing or upscaling"
+    },
+    {
+      "file": "frontend/public/images/mila-account-hero.webp",
+      "sha256": "adc8a83cbb4a91b8627d2c78eca217108191e7054c847c99e52b30ae160e3e40",
+      "source_name": "IMG_4393.JPG",
+      "source_sha256": "18f0da92760182c5db7ab73d5bf80d31797d969c70205613bced4a4ede12ba73",
+      "role": "account",
+      "width": 900,
+      "height": 600,
+      "processing": "orientation/RGB/WebP92; no redrawing or upscaling"
+    },
+    {
+      "file": "frontend/public/images/mila-catalogue-hero.webp",
+      "sha256": "76c91e2d23692feb6952ec0524e6d95fd824c72dd9277f585c61054b4abe9295",
+      "source_name": "IMG_4470.JPG",
+      "source_sha256": "872b3470940c31f307879b0d3ef4bd1115db16002b97079b773f945ebd10157b",
+      "role": "catalogue",
+      "width": 900,
+      "height": 600,
+      "processing": "orientation/RGB/WebP92; no redrawing or upscaling"
+    },
+    {
+      "file": "frontend/public/images/mila-home-hero.webp",
+      "sha256": "a3cb59aa6b756b7d2a3a0869ad64b98b72490e201cf18292059227fb2086ce4e",
+      "source_name": "главная.JPG",
+      "source_sha256": "56970b3c3221452e336b809654f57e2be6fb8e740d0897e44070681cf137c041",
+      "role": "home",
+      "width": 900,
+      "height": 600,
+      "processing": "orientation/RGB/WebP92; no redrawing or upscaling"
+    }
+  ],
+  "original_photo_quality_note": "The supplied home photograph is the same900x600 file as6.JPG. It replaces a2050x1292 screen capture; the larger screen-capture canvas is not additional source detail."
+}

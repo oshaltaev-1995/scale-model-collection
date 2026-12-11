@@ -1,0 +1,370 @@
+<section class="account-page">
+  <header class="account-hero">
+    <h1 i18n="@@accountMyAccountTitle">My account</h1>
+    <p i18n="@@accountHeroDescription">
+      Manage your personal information, password and favourite models.
+    </p>
+  </header>
+  @if (deletionReceipt(); as receipt) {
+    <section class="account-content action-result" aria-labelledby="deletion-requested-title">
+      <h2 id="deletion-requested-title" i18n="@@accountDeletionRequested">
+        Account deletion requested
+      </h2>
+      <p i18n="@@accountDeletionScheduled">
+        Your account is unavailable while the request is pending. You can recover it before
+        {{ receipt.purge_after | date: 'medium' }}.
+      </p>
+      <p i18n="@@accountRecoveryEmailQueued">
+        A recovery email has been queued. Follow its link to cancel the request. After the recovery
+        period, permanent erasure requires operator review.
+      </p>
+      <a class="primary button-link" routerLink="/login" i18n="@@returnLogin">Return to sign in</a>
+      <a routerLink="/contacts" i18n="@@accountDataContact">Open privacy-request contacts</a>
+    </section>
+  } @else {
+    <div class="account-content" [attr.inert]="modal() ? '' : null">
+      <div class="settings-row">
+        <section class="account-panel personal-panel" aria-labelledby="account-personal-title">
+          <h2 id="account-personal-title">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="7" r="4" />
+              <path d="M4 23v-3a8 8 0 0 1 16 0v3" /></svg
+            ><span i18n="@@accountPersonalDetails">Personal details</span>
+          </h2>
+          @if (loading()) {
+            <p role="status" i18n="@@loading">Loading…</p>
+          } @else if (profileError()) {
+            <div class="message error" role="alert">
+              <p>{{ profileError() }}</p>
+              <button type="button" (click)="loadProfile()" i18n="@@retryAction">Retry</button>
+            </div>
+          } @else if (profile(); as current) {
+            <form [formGroup]="details" (ngSubmit)="saveDetails()">
+              <label for="account-name"
+                ><span i18n="@@accountNameLabel">Name</span
+                ><input
+                  id="account-name"
+                  formControlName="name"
+                  autocomplete="name"
+                  maxlength="100"
+                  [readOnly]="busy()"
+              /></label>
+              <label for="account-email"
+                ><span i18n="@@accountEmailAddress">Email address</span
+                ><input
+                  id="account-email"
+                  type="email"
+                  formControlName="email"
+                  autocomplete="email"
+                  maxlength="320"
+                  [readOnly]="busy()"
+              /></label>
+              @if (details.touched && details.invalid) {
+                <p class="message error" role="alert" i18n="@@accountDetailsInvalid">
+                  Enter a valid email address and a name of up to 100 characters.
+                </p>
+              }
+              @if (current.pending_email) {
+                <p class="message pending" i18n="@@accountPendingEmail">
+                  Awaiting confirmation: {{ current.pending_email }}. Your sign-in email has not
+                  changed yet.
+                </p>
+              }
+              <div class="form-actions">
+                <button
+                  class="primary"
+                  type="submit"
+                  [disabled]="busy() || details.invalid || !detailsChanged()"
+                  i18n="@@saveChanges"
+                >
+                  Save changes
+                </button>
+                <button
+                  class="secondary"
+                  type="button"
+                  [disabled]="busy() || !detailsChanged()"
+                  (click)="cancelDetails()"
+                  i18n="@@cancelAction"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          }
+          @if (detailsError()) {
+            <p class="message error" role="alert">{{ detailsError() }}</p>
+          }
+          @if (detailsStatus()) {
+            <p class="message success" role="status">{{ detailsStatus() }}</p>
+          }
+        </section>
+        <section class="account-panel password-panel" aria-labelledby="account-password-title">
+          <h2 id="account-password-title">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="10" width="16" height="12" rx="2" />
+              <path d="M8 10V6a4 4 0 0 1 8 0v4" /></svg
+            ><span i18n="@@accountChangePassword">Change password</span>
+          </h2>
+          <form [formGroup]="passwords" (ngSubmit)="changePassword()">
+            <app-account-password-field
+              [control]="passwords.controls.currentPassword"
+              inputId="account-current-password"
+              [label]="currentPasswordLabel"
+              [readonly]="busy()"
+            />
+            <app-account-password-field
+              [control]="passwords.controls.newPassword"
+              inputId="account-new-password"
+              [label]="newPasswordLabel"
+              autocomplete="new-password"
+              [readonly]="busy()"
+            />
+            <app-account-password-field
+              [control]="passwords.controls.confirmPassword"
+              inputId="account-confirm-password"
+              [label]="confirmPasswordLabel"
+              autocomplete="new-password"
+              [readonly]="busy()"
+            />
+            <p class="field-help" i18n="@@accountPasswordHelp">
+              Use 15–128 characters. Changing your password signs out your other devices.
+            </p>
+            @if (
+              passwords.controls.confirmPassword.touched && passwords.hasError('passwordMismatch')
+            ) {
+              <p class="message error" role="alert" i18n="@@accountPasswordsMismatch">
+                The new passwords do not match.
+              </p>
+            }
+            @if (passwordError()) {
+              <p class="message error" role="alert">{{ passwordError() }}</p>
+            }
+            @if (passwordStatus()) {
+              <p class="message success" role="status">{{ passwordStatus() }}</p>
+            }
+            <div class="form-actions">
+              <button
+                class="primary"
+                type="submit"
+                [disabled]="busy() || passwords.invalid"
+                i18n="@@accountChangePassword"
+              >
+                Change password
+              </button>
+            </div>
+          </form>
+          <button
+            class="secondary session-action"
+            type="button"
+            [disabled]="busy()"
+            (click)="openLogoutAll()"
+            i18n="@@logoutAllDevices"
+          >
+            Log out all devices
+          </button>
+        </section>
+      </div>
+      <section class="favourites-stripe" aria-labelledby="account-favourites-title">
+        <div class="favourites-copy">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"
+            />
+          </svg>
+          <div>
+            <h2 id="account-favourites-title" i18n="@@accountMyFavourites">My favourites</h2>
+            @if (favouritesCount() !== null) {
+              <p>{{ savedModels() }}</p>
+            } @else if (favouritesError()) {
+              <p role="alert">{{ favouritesError() }}</p>
+              <button
+                type="button"
+                class="stripe-retry"
+                (click)="loadFavourites()"
+                i18n="@@retryAction"
+              >
+                Retry
+              </button>
+            } @else {
+              <p role="status" i18n="@@loading">Loading…</p>
+            }
+          </div>
+        </div>
+        <a class="button-link stripe-link" routerLink="/wishlist" i18n="@@accountViewFavourites"
+          >View favourites</a
+        >
+      </section>
+      @if (legalLoading()) {
+        <p role="status" i18n="@@accountLegalLoading">Checking the current document versions…</p>
+      } @else if (legalError()) {
+        <div class="account-panel legal-panel message error" role="alert">
+          <p>{{ legalError() }}</p>
+          <button type="button" (click)="loadLegal()" i18n="@@retryAction">Retry</button>
+        </div>
+      } @else if (legal(); as status) {
+        @if (!status.terms_accepted || !status.privacy_policy_acknowledged) {
+          <section class="account-panel legal-panel" aria-labelledby="account-legal-title">
+            <h2 id="account-legal-title" i18n="@@accountLegalHeading">Terms and privacy</h2>
+            <p i18n="@@accountLegalRequired">
+              Review the current documents before using social features.
+            </p>
+            <form [formGroup]="legalChoices" (ngSubmit)="acceptLegal()">
+              <label class="legal-choice"
+                ><input type="checkbox" formControlName="acceptTerms" /><span
+                  i18n="@@accountAcceptTerms"
+                  >I accept the <a routerLink="/terms">Terms of Use</a> (version
+                  {{ termsVersion }}).</span
+                ></label
+              >
+              <label class="legal-choice"
+                ><input type="checkbox" formControlName="acknowledgePrivacy" /><span
+                  i18n="@@accountAcknowledgePrivacy"
+                  >I have read the
+                  <a routerLink="/privacy-policy">Personal Data Processing Policy</a> (version
+                  {{ privacyPolicyVersion }}).</span
+                ></label
+              >
+              <p class="field-help" i18n="@@accountLegalBasisNote">
+                This acknowledgement is not consent to publish a profile. Public-profile consent is
+                a separate, optional control.
+              </p>
+              <button
+                class="primary"
+                type="submit"
+                [disabled]="busy() || legalChoices.invalid"
+                i18n="@@accountConfirmLegal"
+              >
+                Confirm current documents
+              </button>
+            </form>
+          </section>
+        }
+      }
+      <section class="account-panel account-settings" aria-labelledby="account-settings-title">
+        <h2 id="account-settings-title" i18n="@@accountSettingsTitle">Account settings</h2>
+        <div class="settings-line">
+          <div>
+            <h3 i18n="@@logoutAction">Log out</h3>
+            <p i18n="@@accountLogoutHelp">Sign out of your account.</p>
+          </div>
+          <button
+            class="secondary"
+            type="button"
+            [disabled]="busy()"
+            (click)="logout()"
+            i18n="@@logoutAction"
+          >
+            Log out
+          </button>
+        </div>
+        <div class="settings-line">
+          <div>
+            <h3 i18n="@@accountDeleteTitle">Delete account</h3>
+            <p i18n="@@accountDeleteHelp">
+              Request account deletion with a 30-day recovery period.
+            </p>
+          </div>
+          <button
+            class="danger-outline"
+            type="button"
+            [disabled]="busy()"
+            (click)="openDeletion()"
+            i18n="@@accountDeleteTitle"
+          >
+            Delete account
+          </button>
+        </div>
+      </section>
+    </div>
+  }
+</section>
+@if (modal(); as kind) {
+  <div class="account-modal-backdrop" role="presentation" (mousedown)="closeModal()">
+    <section
+      appDialogFocus
+      class="account-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="account-modal-title"
+      aria-describedby="account-modal-help"
+      [attr.aria-busy]="busy()"
+      (mousedown)="$event.stopPropagation()"
+    >
+      <h2 id="account-modal-title">
+        @if (kind === 'email') {
+          <span i18n="@@accountConfirmEmailChange">Confirm email change</span>
+        } @else if (kind === 'logout-all') {
+          <span i18n="@@logoutAllDialogTitle">Log out all devices?</span>
+        } @else {
+          <span i18n="@@accountRequestDeletionTitle">Request account deletion?</span>
+        }
+      </h2>
+      <p id="account-modal-help">
+        @if (kind === 'email') {
+          <span i18n="@@accountEmailPasswordHelp"
+            >Enter your current password to request a verification email. Your current sign-in
+            address stays unchanged until the new inbox is verified.</span
+          >
+        } @else if (kind === 'logout-all') {
+          <span i18n="@@logoutAllDialogDescription">
+            This ends every active OMA VERSTAS session, including the one on this device. You will
+            need to sign in again on every device.
+          </span>
+        } @else {
+          <span i18n="@@accountDeletionPasswordHelp"
+            >Your account will become unavailable. You can recover it using the emailed link within
+            30 days. Permanent erasure requires operator review after that period.</span
+          >
+        }
+      </p>
+      <form
+        (submit)="
+          $event.preventDefault();
+          kind === 'email'
+            ? confirmEmailRequest()
+            : kind === 'delete'
+              ? requestDeletion()
+              : confirmLogoutAll($event)
+        "
+      >
+        @if (kind !== 'logout-all') {
+          <app-account-password-field
+            [control]="modalPassword"
+            inputId="account-modal-password"
+            [label]="currentPasswordLabel"
+            [readonly]="busy()"
+          />
+        }
+        @if (modalError()) {
+          <p class="message error" role="alert">{{ modalError() }}</p>
+        }
+        <div class="form-actions">
+          <button
+            data-dialog-initial-focus
+            class="secondary"
+            type="button"
+            [disabled]="busy()"
+            (click)="closeModal()"
+            i18n="@@cancelAction"
+          >
+            Cancel
+          </button>
+          <button
+            [class.danger]="kind !== 'email'"
+            [class.primary]="kind === 'email'"
+            type="submit"
+            [attr.aria-disabled]="busy() || (kind !== 'logout-all' && modalPassword.invalid)"
+          >
+            @if (kind === 'email') {
+              <span i18n="@@accountConfirmEmailChange">Confirm email change</span>
+            } @else if (kind === 'logout-all') {
+              <span i18n="@@logoutAllDevices">Log out all devices</span>
+            } @else {
+              <span i18n="@@accountRequestDeletionAction">Request deletion</span>
+            }
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+}

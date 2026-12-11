@@ -1,283 +1,370 @@
 <section class="wishlist-workspace">
-  <header class="page-header ui-page-header">
-    <div>
-      <p class="eyebrow ui-eyebrow" i18n="@@wishlistEyebrow">Pre-ownership planning</p>
-      <h1 i18n="@@wishlistTitle">Favourites</h1>
-      <p i18n="@@wishlistPrivacy">Desired models are private and separate from owned items.</p>
-    </div>
-    <button class="primary" type="button" (click)="newItem()" i18n="@@wishlistAdd">
-      Add wanted model
-    </button>
+  <header class="wishlist-hero">
+    <h1 i18n="@@milaFavouritesTitle">My Favourites</h1>
+    <p i18n="@@milaFavouritesIntro">
+      Keep your favourite scale models in one place and easily access them whenever you return.
+    </p>
   </header>
-
-  @if (error()) {
-    <p class="alert" role="alert">{{ error() }}</p>
-  }
-
-  <nav
-    class="state-tabs ui-tabs"
-    aria-label="Favourites states"
-    i18n-aria-label="@@wishlistStateTabs"
-  >
-    <button
-      type="button"
-      [attr.aria-current]="state() === 'active'"
-      (click)="chooseState('active')"
-      i18n="@@wishlistActive"
-    >
-      Active Favourites
-    </button>
-    <button
-      type="button"
-      [attr.aria-current]="state() === 'fulfilled'"
-      (click)="chooseState('fulfilled')"
-      i18n="@@wishlistFulfilled"
-    >
-      Fulfilled
-    </button>
-    <button
-      type="button"
-      [attr.aria-current]="state() === 'dismissed'"
-      (click)="chooseState('dismissed')"
-      i18n="@@wishlistDismissed"
-    >
-      Dismissed
-    </button>
-  </nav>
-
-  <button
-    class="filter-toggle"
-    type="button"
-    aria-controls="wishlist-filters"
-    [attr.aria-expanded]="filtersOpen()"
-    (click)="filtersOpen.set(!filtersOpen())"
-  >
-    <span i18n="@@filters">Filters</span>
-    @if (activeFilterCount()) {
-      <span class="filter-count" aria-label="Active filters" i18n-aria-label="@@activeFilters">
-        {{ activeFilterCount() }}
-      </span>
+  <section class="saved-models" aria-labelledby="saved-models-title">
+    <h2 id="saved-models-title" #savedModelsHeading tabindex="-1">
+      <span i18n="@@milaSavedModels">Saved models</span>
+      <span class="saved-count">({{ total() }})</span>
+    </h2>
+    <div class="wishlist-utilities">
+      <p class="wishlist-privacy" i18n="@@wishlistPrivacy">
+        Desired models are private and separate from owned items.
+      </p>
+      <button class="primary" type="button" (click)="newItem()" i18n="@@wishlistAdd">
+        Add wanted model
+      </button>
+    </div>
+    @if (error()) {
+      <p class="alert" role="alert">{{ error() }}</p>
     }
-    <span class="filter-chevron" aria-hidden="true">{{ filtersOpen() ? '−' : '+' }}</span>
-  </button>
+    <details class="wishlist-management">
+      <summary>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg
+        ><span i18n="@@wishlistManageActions">Manage Favourites</span>
+      </summary>
+      <nav
+        class="state-tabs ui-tabs"
+        aria-label="Favourites states"
+        i18n-aria-label="@@wishlistStateTabs"
+      >
+        <button
+          type="button"
+          [attr.aria-current]="state() === 'active'"
+          (click)="chooseState('active')"
+          i18n="@@wishlistActive"
+        >
+          Active Favourites
+        </button>
+        <button
+          type="button"
+          [attr.aria-current]="state() === 'fulfilled'"
+          (click)="chooseState('fulfilled')"
+          i18n="@@wishlistFulfilled"
+        >
+          Fulfilled
+        </button>
+        <button
+          type="button"
+          [attr.aria-current]="state() === 'dismissed'"
+          (click)="chooseState('dismissed')"
+          i18n="@@wishlistDismissed"
+        >
+          Dismissed
+        </button>
+      </nav>
 
-  @if (filtersOpen()) {
-    <form id="wishlist-filters" class="filters ui-surface" (ngSubmit)="applyFilters()">
-      <label>
-        <span i18n="@@wishlistSearch">Search Favourites</span>
-        <input
-          name="wishlistSearch"
-          [(ngModel)]="search"
-          placeholder="Name, maker, article or notes"
-          i18n-placeholder="@@wishlistSearchPlaceholder"
-        />
-      </label>
-      <label>
-        <span i18n="@@priority">Priority</span>
-        <select name="priorityFilter" [(ngModel)]="priorityFilter">
-          <option value="" i18n="@@allPriorities">All priorities</option>
-          <option value="high" i18n="@@priorityHigh">High</option>
-          <option value="normal" i18n="@@priorityNormal">Normal</option>
-          <option value="low" i18n="@@priorityLow">Low</option>
-        </select>
-      </label>
-      <label>
-        <span i18n="@@targetCollection">Target collection</span>
-        <select name="targetFilter" [(ngModel)]="targetFilter">
-          <option value="" i18n="@@allCollections">All collections</option>
-          @for (collection of collections(); track collection.id) {
-            <option [value]="collection.id">{{ collection.name }}</option>
-          }
-        </select>
-      </label>
-      <div class="filter-actions">
+      <button
+        class="filter-toggle"
+        type="button"
+        aria-controls="wishlist-filters"
+        [attr.aria-expanded]="filtersOpen()"
+        (click)="filtersOpen.set(!filtersOpen())"
+      >
+        <span i18n="@@filters">Filters</span>
         @if (activeFilterCount()) {
-          <button type="button" (click)="clearFilters()" i18n="@@clearFilters">
-            Clear filters
+          <span class="filter-count" aria-label="Active filters" i18n-aria-label="@@activeFilters">
+            {{ activeFilterCount() }}
+          </span>
+        }
+        <span class="filter-chevron" aria-hidden="true">{{ filtersOpen() ? '−' : '+' }}</span>
+      </button>
+
+      @if (filtersOpen()) {
+        <form id="wishlist-filters" class="filters ui-surface" (ngSubmit)="applyFilters()">
+          <label>
+            <span i18n="@@wishlistSearch">Search Favourites</span>
+            <input
+              name="wishlistSearch"
+              [(ngModel)]="search"
+              placeholder="Name, maker, article or notes"
+              i18n-placeholder="@@wishlistSearchPlaceholder"
+            />
+          </label>
+          <label>
+            <span i18n="@@priority">Priority</span>
+            <select name="priorityFilter" [(ngModel)]="priorityFilter">
+              <option value="" i18n="@@allPriorities">All priorities</option>
+              <option value="high" i18n="@@priorityHigh">High</option>
+              <option value="normal" i18n="@@priorityNormal">Normal</option>
+              <option value="low" i18n="@@priorityLow">Low</option>
+            </select>
+          </label>
+          <label>
+            <span i18n="@@targetCollection">Target collection</span>
+            <select name="targetFilter" [(ngModel)]="targetFilter">
+              <option value="" i18n="@@allCollections">All collections</option>
+              @for (collection of collections(); track collection.id) {
+                <option [value]="collection.id">{{ collection.name }}</option>
+              }
+            </select>
+          </label>
+          <div class="filter-actions">
+            @if (activeFilterCount()) {
+              <button type="button" (click)="clearFilters()" i18n="@@clearFilters">
+                Clear filters
+              </button>
+            }
+            <button class="primary" type="submit" i18n="@@applyWishlistFilters">Apply</button>
+          </div>
+        </form>
+      }
+    </details>
+    @if (loading()) {
+      <p class="operation-status" role="status" i18n="@@wishlistLoading">Loading Favourites…</p>
+    } @else if (listError()) {
+      <div class="alert" role="alert">
+        <span>{{ listError() }}</span>
+        <button type="button" (click)="load()" i18n="@@retryAction">Retry</button>
+      </div>
+    } @else if (items().length === 0) {
+      <div class="empty-state ui-empty-state">
+        <h2 i18n="@@wishlistEmpty">No Favourites items in this view</h2>
+        @if (state() === 'active') {
+          <p i18n="@@wishlistEmptyHint">
+            Use the primary action above to choose an exact Catalogue record or add a model
+            manually.
+          </p>
+        }
+      </div>
+    }
+
+    <ul class="wishlist-grid">
+      @for (item of catalogueItems(); track item.id) {
+        <li>
+          <ng-container
+            [ngTemplateOutlet]="wishCard"
+            [ngTemplateOutletContext]="{ $implicit: item }"
+          />
+        </li>
+      }
+    </ul>
+    @if (manualItems().length) {
+      <section class="manual-entries" aria-labelledby="manual-entries-title">
+        <h3 id="manual-entries-title" i18n="@@wishlistManualEntries">Manual entries</h3>
+        <div class="manual-list">
+          @for (item of manualItems(); track item.id) {
+            <ng-container
+              [ngTemplateOutlet]="wishCard"
+              [ngTemplateOutletContext]="{ $implicit: item }"
+            />
+          }
+        </div>
+      </section>
+    }
+    <app-catalogue-pagination
+      [page]="page()"
+      [pageCount]="pageCount()"
+      (pageChange)="goToPage($event)"
+    />
+  </section>
+
+  <ng-template #wishCard let-item>
+    <article
+      class="wishlist-card"
+      [class.catalogue-linked]="item.catalogue_item_id"
+      [class.manual-entry]="!item.catalogue_item_id"
+    >
+      @if (item.catalogue_item_id) {
+        <a
+          class="card-open-link"
+          [routerLink]="workspace.link('/catalogue/items', item.catalogue_item_id)"
+          [attr.aria-label]="item.name"
+          ><span class="sr-only">{{ item.name }}</span></a
+        >
+      }
+      @let image = item.catalogue_preview?.image;
+      @let preview = image && !failedPreviewUrls().has(image.url) ? image : null;
+      <div class="card-image">
+        @if (preview) {
+          <img
+            [src]="preview.url"
+            [alt]="preview.alt_text"
+            [attr.width]="preview.width"
+            [attr.height]="preview.height"
+            loading="lazy"
+            decoding="async"
+            (error)="onPreviewError(item, preview)"
+          />
+        } @else {
+          <app-catalogue-media-placeholder />
+        }
+      </div>
+      <div class="card-body">
+        @if (item.manufacturer) {
+          <p class="card-maker">{{ item.manufacturer }}</p>
+        }
+        <h2>{{ item.name }}</h2>
+        @if (wishlistCardMetadata(item); as metadata) {
+          <p class="card-metadata">{{ metadata }}</p>
+        }
+        @if (preview?.attribution_required && preview?.public_attribution) {
+          <small class="card-credit">{{ preview.public_attribution }}</small>
+        }
+        @if (item.catalogue_item_id && item.state !== 'fulfilled') {
+          <button
+            type="button"
+            class="favourite-toggle"
+            [class.saved]="item.state === 'active'"
+            [attr.aria-pressed]="item.state === 'active'"
+            [attr.aria-label]="
+              item.state === 'active'
+                ? dismissWishlistLabel(item.name)
+                : reactivateWishlistLabel(item.name)
+            "
+            [disabled]="isRowPending(item.id)"
+            (click)="item.state === 'active' ? dismiss(item) : reactivate(item)"
+          >
+            <span aria-hidden="true">{{ item.state === 'active' ? '♥' : '♡' }}</span>
           </button>
         }
-        <button class="primary" type="submit" i18n="@@applyWishlistFilters">Apply</button>
       </div>
-    </form>
-  }
-
-  @if (loading()) {
-    <p class="operation-status" role="status" i18n="@@wishlistLoading">Loading Favourites…</p>
-  } @else if (listError()) {
-    <div class="alert" role="alert">
-      <span>{{ listError() }}</span>
-      <button type="button" (click)="load()" i18n="@@retryAction">Retry</button>
-    </div>
-  } @else if (items().length === 0) {
-    <div class="empty-state ui-empty-state">
-      <h2 i18n="@@wishlistEmpty">No Favourites items in this view</h2>
-      @if (state() === 'active') {
-        <p i18n="@@wishlistEmptyHint">
-          Use the primary action above to choose an exact Catalogue record or add a model manually.
-        </p>
+      @if (item.catalogue_item_id) {
+        <details class="wishlist-details">
+          <summary [attr.aria-label]="moreWishlistActionsLabel(item.name)">…</summary>
+          <div class="wish-extra">
+            <ng-container
+              [ngTemplateOutlet]="wishExtra"
+              [ngTemplateOutletContext]="{ $implicit: item }"
+            />
+          </div>
+        </details>
+      } @else {
+        <div class="wish-extra manual-extra">
+          <ng-container
+            [ngTemplateOutlet]="wishExtra"
+            [ngTemplateOutletContext]="{ $implicit: item }"
+          />
+        </div>
+      }
+    </article>
+  </ng-template>
+  <ng-template #wishExtra let-item>
+    @if (item.catalogue_preview?.series_name ?? item.series; as seriesName) {
+      <p class="card-metadata">{{ seriesName }}</p>
+    }
+    @let targetCollection = collectionName(item.target_collection_id);
+    @if (
+      item.desired_variant ||
+      item.desired_condition ||
+      item.maximum_price !== null ||
+      targetCollection
+    ) {
+      <dl class="wish-facts">
+        @if (item.desired_variant) {
+          <div>
+            <dt i18n="@@desiredVariant">Desired variant</dt>
+            <dd>{{ item.desired_variant }}</dd>
+          </div>
+        }
+        @if (item.desired_condition) {
+          <div>
+            <dt i18n="@@desiredCondition">Desired condition</dt>
+            <dd>{{ item.desired_condition }}</dd>
+          </div>
+        }
+        @if (item.maximum_price !== null) {
+          <div>
+            <dt i18n="@@maximumPrice">Maximum price</dt>
+            <dd>{{ money(item.maximum_price, item.currency) }}</dd>
+          </div>
+        }
+        @if (targetCollection) {
+          <div>
+            <dt i18n="@@targetCollection">Target collection</dt>
+            <dd>{{ targetCollection }}</dd>
+          </div>
+        }
+      </dl>
+    }
+    @if (item.notes) {
+      <p class="notes">{{ item.notes }}</p>
+    }
+    @if (item.priority !== 'normal') {
+      <span class="priority" [class.high]="item.priority === 'high'">{{
+        priorityLabel(item.priority)
+      }}</span>
+    }
+    <div class="actions">
+      @if (item.state === 'active') {
+        <button
+          class="primary"
+          type="button"
+          (click)="startConversion(item)"
+          [disabled]="isRowPending(item.id)"
+          [attr.aria-label]="convertWishlistLabel(item.name)"
+          i18n="@@convertToCollection"
+        >
+          Add to collection
+        </button>
+        <div class="card-secondary-actions">
+          <button
+            type="button"
+            (click)="edit(item)"
+            [disabled]="isRowPending(item.id)"
+            [attr.aria-label]="editWishlistLabel(item.name)"
+            i18n="@@editAction"
+          >
+            Edit
+          </button>
+          <button
+            type="button"
+            (click)="dismiss(item)"
+            [disabled]="isRowPending(item.id)"
+            [attr.aria-label]="dismissWishlistLabel(item.name)"
+            i18n="@@noLongerWanted"
+          >
+            No longer wanted
+          </button>
+          <button
+            class="danger"
+            type="button"
+            (click)="remove(item)"
+            [disabled]="isRowPending(item.id)"
+            [attr.aria-label]="removeWishlistLabel(item.name)"
+            i18n="@@removeAction"
+          >
+            Remove
+          </button>
+        </div>
+      } @else if (item.state === 'dismissed') {
+        <button
+          class="primary"
+          type="button"
+          (click)="reactivate(item)"
+          [disabled]="isRowPending(item.id)"
+          [attr.aria-label]="reactivateWishlistLabel(item.name)"
+          i18n="@@reactivateWishlist"
+        >
+          Reactivate
+        </button>
+        <div class="card-secondary-actions">
+          <button
+            class="danger"
+            type="button"
+            (click)="remove(item)"
+            [disabled]="isRowPending(item.id)"
+            [attr.aria-label]="removeWishlistLabel(item.name)"
+            i18n="@@removeAction"
+          >
+            Remove
+          </button>
+        </div>
+      } @else if (item.fulfilled_collection_item_id) {
+        <a
+          [routerLink]="workspace.link('/items', item.fulfilled_collection_item_id)"
+          i18n="@@openAcquiredItem"
+          >Open acquired item</a
+        >
       }
     </div>
-  }
-
-  <div class="wishlist-grid">
-    @for (item of items(); track item.id) {
-      <article class="wishlist-card ui-surface">
-        @let image = item.catalogue_preview?.image;
-        @let preview = image && !failedPreviewUrls().has(image.url) ? image : null;
-        <div class="card-image">
-          @if (preview) {
-            <img
-              [src]="preview.url"
-              [alt]="preview.alt_text"
-              [attr.width]="preview.width"
-              [attr.height]="preview.height"
-              loading="lazy"
-              decoding="async"
-              (error)="onPreviewError(item, preview)"
-            />
-          } @else {
-            <app-catalogue-media-placeholder />
-          }
-        </div>
-        <div class="card-body">
-          @if (preview?.attribution_required && preview?.public_attribution) {
-            <small class="card-credit">{{ preview.public_attribution }}</small>
-          }
-          <h2>{{ item.name }}</h2>
-          @if (wishlistCardMetadata(item); as metadata) {
-            <p class="card-metadata">{{ metadata }}</p>
-          }
-          @if (item.catalogue_preview?.series_name ?? item.series; as seriesName) {
-            <p class="card-metadata">{{ seriesName }}</p>
-          }
-          @let targetCollection = collectionName(item.target_collection_id);
-          @if (
-            item.desired_variant ||
-            item.desired_condition ||
-            item.maximum_price !== null ||
-            targetCollection
-          ) {
-            <dl class="wish-facts">
-              @if (item.desired_variant) {
-                <div>
-                  <dt i18n="@@desiredVariant">Desired variant</dt>
-                  <dd>{{ item.desired_variant }}</dd>
-                </div>
-              }
-              @if (item.desired_condition) {
-                <div>
-                  <dt i18n="@@desiredCondition">Desired condition</dt>
-                  <dd>{{ item.desired_condition }}</dd>
-                </div>
-              }
-              @if (item.maximum_price !== null) {
-                <div>
-                  <dt i18n="@@maximumPrice">Maximum price</dt>
-                  <dd>{{ money(item.maximum_price, item.currency) }}</dd>
-                </div>
-              }
-              @if (targetCollection) {
-                <div>
-                  <dt i18n="@@targetCollection">Target collection</dt>
-                  <dd>{{ targetCollection }}</dd>
-                </div>
-              }
-            </dl>
-          }
-          @if (item.notes) {
-            <p class="notes">{{ item.notes }}</p>
-          }
-          @if (item.priority !== 'normal') {
-            <span class="priority" [class.high]="item.priority === 'high'">{{
-              priorityLabel(item.priority)
-            }}</span>
-          }
-        </div>
-        <div class="actions">
-          @if (item.state === 'active') {
-            <button
-              class="primary"
-              type="button"
-              (click)="startConversion(item)"
-              [disabled]="isRowPending(item.id)"
-              [attr.aria-label]="convertWishlistLabel(item.name)"
-              i18n="@@convertToCollection"
-            >
-              Add to collection
-            </button>
-            <details class="card-action-menu">
-              <summary [attr.aria-label]="moreWishlistActionsLabel(item.name)">…</summary>
-              <div>
-                <button
-                  type="button"
-                  (click)="edit(item)"
-                  [disabled]="isRowPending(item.id)"
-                  [attr.aria-label]="editWishlistLabel(item.name)"
-                  i18n="@@editAction"
-                >
-                  Edit
-                </button>
-                <button
-                  type="button"
-                  (click)="dismiss(item)"
-                  [disabled]="isRowPending(item.id)"
-                  [attr.aria-label]="dismissWishlistLabel(item.name)"
-                  i18n="@@noLongerWanted"
-                >
-                  No longer wanted
-                </button>
-                <button
-                  class="danger"
-                  type="button"
-                  (click)="remove(item)"
-                  [disabled]="isRowPending(item.id)"
-                  [attr.aria-label]="removeWishlistLabel(item.name)"
-                  i18n="@@removeAction"
-                >
-                  Remove
-                </button>
-              </div>
-            </details>
-          } @else if (item.state === 'dismissed') {
-            <button
-              class="primary"
-              type="button"
-              (click)="reactivate(item)"
-              [disabled]="isRowPending(item.id)"
-              [attr.aria-label]="reactivateWishlistLabel(item.name)"
-              i18n="@@reactivateWishlist"
-            >
-              Reactivate
-            </button>
-            <details class="card-action-menu">
-              <summary [attr.aria-label]="moreWishlistActionsLabel(item.name)">…</summary>
-              <div>
-                <button
-                  class="danger"
-                  type="button"
-                  (click)="remove(item)"
-                  [disabled]="isRowPending(item.id)"
-                  [attr.aria-label]="removeWishlistLabel(item.name)"
-                  i18n="@@removeAction"
-                >
-                  Remove
-                </button>
-              </div>
-            </details>
-          } @else if (item.fulfilled_collection_item_id) {
-            <a
-              [routerLink]="workspace.link('/items', item.fulfilled_collection_item_id)"
-              i18n="@@openAcquiredItem"
-              >Open acquired item</a
-            >
-          }
-        </div>
-      </article>
-    }
-  </div>
+  </ng-template>
 
   @if (showForm()) {
-    <div class="modal-backdrop" role="presentation">
+    <app-wishlist-dialog>
       <form
         appDialogFocus
         class="dialog ui-surface"
@@ -537,11 +624,11 @@
           </button>
         </footer>
       </form>
-    </div>
+    </app-wishlist-dialog>
   }
 
   @if (converting(); as wanted) {
-    <div class="modal-backdrop" role="presentation">
+    <app-wishlist-dialog>
       <form
         appDialogFocus
         class="dialog ui-surface"
@@ -761,6 +848,6 @@
           </button>
         </footer>
       </form>
-    </div>
+    </app-wishlist-dialog>
   }
 </section>

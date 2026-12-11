@@ -117,10 +117,15 @@ svg {
   text-align: left;
 }
 .footer-information {
+  min-width: 0;
+  align-items: flex-end;
   text-align: right;
 }
 .footer-information > a {
+  max-width: 100%;
+  line-height: 1.4;
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .footer-brand {
   display: flex;

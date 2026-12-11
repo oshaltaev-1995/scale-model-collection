@@ -13,11 +13,16 @@
 .catalogue-header {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  min-height: 320px;
+  min-height: 380px;
   justify-content: center;
   place-items: center;
   padding: 48px 62px;
   background: #243447;
+  background-image:
+    linear-gradient(rgb(36 52 71 / 50%), rgb(36 52 71 / 50%)),
+    url('../../../public/images/mila-catalogue-hero.webp');
+  background-position: center;
+  background-size: cover;
   color: #f5efe8;
   text-align: center;
 }
@@ -29,7 +34,7 @@
 }
 .catalogue-header h1 {
   margin: 0 0 24px;
-  color: #a8393c;
+  color: #f5efe8;
   font:
     400 96px/1.15 'Russo One',
     sans-serif;

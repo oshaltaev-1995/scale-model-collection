@@ -1,7 +1,22 @@
-import { Component, HostListener, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import {
+  afterNextRender,
+  Component,
+  computed,
+  ElementRef,
+  HostListener,
+  inject,
+  Injector,
+  OnDestroy,
+  OnInit,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { catchError, finalize, forkJoin, Observable, of, Subscription } from 'rxjs';
+import { catchError, finalize, forkJoin, Observable, of, Subscription, switchMap } from 'rxjs';
+
+import { CataloguePagination } from '../catalogue/catalogue-pagination';
 
 import {
   CatalogueItemReference,
@@ -28,14 +43,18 @@ import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
 
 import { WorkspaceScope } from '../core/workspace-scope';
+import { WishlistDialog } from './wishlist-dialog';
 
 @Component({
   imports: [
     CatalogueMediaPlaceholder,
     DialogFocusDirective,
     FormsModule,
+    CataloguePagination,
+    NgTemplateOutlet,
     RouterLink,
     SearchablePicker,
+    WishlistDialog,
   ],
   selector: 'app-wishlist-page',
   styleUrl: './wishlist-page.scss',
@@ -47,6 +66,9 @@ export class WishlistPage implements OnInit, OnDestroy {
   private readonly catalogueApi = inject(CatalogueService);
   private readonly display = inject(DisplayFormatService);
   private readonly router = inject(Router);
+  private readonly injector = inject(Injector);
+  private readonly savedModelsHeading = viewChild<ElementRef<HTMLElement>>('savedModelsHeading');
+  private focusAfterLoad = false;
   private wishlistRequest?: Subscription;
   private previewRequest?: Subscription;
   private catalogueSeriesRequest?: Subscription;
@@ -64,6 +86,17 @@ export class WishlistPage implements OnInit, OnDestroy {
   protected readonly dialogPending = signal(false);
   private readonly pendingRowIds = signal<ReadonlySet<string>>(new Set());
   protected readonly total = signal(0);
+  protected readonly page = signal(1);
+  private readonly pageSize = 12;
+  protected readonly pageCount = computed(() =>
+    Math.max(1, Math.ceil(this.total() / this.pageSize)),
+  );
+  protected readonly catalogueItems = computed(() =>
+    this.items().filter((item) => item.catalogue_item_id),
+  );
+  protected readonly manualItems = computed(() =>
+    this.items().filter((item) => !item.catalogue_item_id),
+  );
   protected readonly showForm = signal(false);
   protected readonly editingId = signal<string | null>(null);
   protected readonly unavailableTargetReset = signal(false);
@@ -147,28 +180,51 @@ export class WishlistPage implements OnInit, OnDestroy {
 
   protected chooseState(state: WishlistState): void {
     this.state.set(state);
+    this.page.set(1);
+    this.total.set(0);
+    this.focusAfterLoad = false;
     this.load();
   }
 
-  protected load(): void {
+  protected goToPage(page: number): void {
+    const target = Math.max(1, Math.min(this.pageCount(), page));
+    if (target === this.page()) return;
+    this.page.set(target);
+    this.focusAfterLoad = true;
+    this.load(this.appliedQuery);
+  }
+
+  protected load(applied?: Parameters<CollectionService['listWishlist']>[0]): void {
     const requestGeneration = ++this.wishlistRequestGeneration;
     this.wishlistRequest?.unsubscribe();
     this.previewRequest?.unsubscribe();
     this.renewedPreviewUrls.clear();
     this.failedPreviewUrls.set(new Set());
     this.items.set([]);
-    this.total.set(0);
     this.loading.set(true);
     this.listError.set('');
     this.appliedQuery = {
-      state: this.state(),
-      q: this.search,
-      priority: this.priorityFilter || undefined,
-      target_collection_id: this.targetFilter || undefined,
+      ...(applied ?? {
+        state: this.state(),
+        q: this.search,
+        priority: this.priorityFilter || undefined,
+        target_collection_id: this.targetFilter || undefined,
+      }),
+      page: this.page(),
+      page_size: this.pageSize,
     };
     this.wishlistRequest = this.api
       .listWishlist(this.appliedQuery)
       .pipe(
+        switchMap((result) => {
+          const lastPage = Math.max(1, Math.ceil(result.total / this.pageSize));
+          if (requestGeneration === this.wishlistRequestGeneration && this.page() > lastPage) {
+            this.page.set(lastPage);
+            this.appliedQuery = { ...this.appliedQuery!, page: lastPage };
+            return this.api.listWishlist(this.appliedQuery);
+          }
+          return of(result);
+        }),
         finalize(() => {
           if (requestGeneration === this.wishlistRequestGeneration) this.loading.set(false);
         }),
@@ -178,6 +234,19 @@ export class WishlistPage implements OnInit, OnDestroy {
           if (requestGeneration !== this.wishlistRequestGeneration) return;
           this.items.set(result.items);
           this.total.set(result.total);
+          this.page.set(result.page);
+          if (this.focusAfterLoad) {
+            this.focusAfterLoad = false;
+            afterNextRender(
+              () => {
+                if (requestGeneration !== this.wishlistRequestGeneration) return;
+                const heading = this.savedModelsHeading()?.nativeElement;
+                heading?.focus({ preventScroll: true });
+                heading?.scrollIntoView?.({ block: 'start', behavior: 'auto' });
+              },
+              { injector: this.injector },
+            );
+          }
         },
         error: () => {
           if (requestGeneration !== this.wishlistRequestGeneration) return;
@@ -188,11 +257,7 @@ export class WishlistPage implements OnInit, OnDestroy {
 
   protected wishlistCardMetadata(item: WishlistItem): string {
     const issue = item.catalogue_preview?.issue_number;
-    return [
-      item.manufacturer,
-      item.scale,
-      issue ? `#${issue}` : item.model_number || item.article_number,
-    ]
+    return [item.scale, issue ? `#${issue}` : item.model_number || item.article_number]
       .filter(Boolean)
       .join(' · ');
   }
@@ -240,6 +305,9 @@ export class WishlistPage implements OnInit, OnDestroy {
   }
 
   protected applyFilters(): void {
+    this.page.set(1);
+    this.total.set(0);
+    this.focusAfterLoad = false;
     this.load();
     if (this.mobileViewport()) this.filtersOpen.set(false);
   }
@@ -248,6 +316,9 @@ export class WishlistPage implements OnInit, OnDestroy {
     this.search = '';
     this.priorityFilter = '';
     this.targetFilter = '';
+    this.page.set(1);
+    this.total.set(0);
+    this.focusAfterLoad = false;
     this.load();
     if (this.mobileViewport()) this.filtersOpen.set(false);
   }

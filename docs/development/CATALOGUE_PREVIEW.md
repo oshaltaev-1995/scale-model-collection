@@ -180,3 +180,23 @@ the real upstream API path and original JSON pointer, rather than a synthetic gr
 re-paginated local index. Expired media refresh bypasses the navigation cache and reads that
 real source directly; the existing signed-media host/prefix/redirect boundaries still apply.
 No signed URLs, catalogue snapshots or credentials are written to disk by this projection.
+
+## Isolated account review alongside the public catalogue
+
+The anonymous Python bridge above stays read-only. The localized frontend server can separately
+route account review requests to the fixed loopback API `http://127.0.0.1:18139` through
+`SMC_ISOLATED_ACCOUNT_PROXY_TARGET`. It requires a loopback frontend host and rejects remote,
+credential-bearing and path-bearing targets. Only auth/account/Wishlist/collection/item/legal/
+notification/moderation namespaces use that API. Catalogue and preview media still use the
+anonymous bridge. Raw network-path/absolute-form request URLs are rejected before forwarding.
+
+Use only a documented isolated visual `*_test` database and `*-test` bucket. This is a genuine
+backend with synthetic private records, cookie sessions, exact Origin and CSRF checks; it is not
+a fake signed-in state or a route to production account APIs. Email must go to local Mailpit.
+The 11 December review fixture additionally projects already-public images of matching Catalogue
+UUIDs into its private Wishlist DTO; it changes no private state or publication evidence.
+
+For this local review, set `SMC_LOCALIZED_DISABLE_SERVICE_WORKER=true`. The server returns 404
+for locale `ngsw.json` and serves Angular's bundled official safety worker in place of
+`ngsw-worker.js`, retiring an older cached local application. This affects the development
+server only; production PWA files and normal default server behaviour are unchanged.

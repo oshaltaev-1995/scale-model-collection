@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
-import { of, throwError } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
 import { LocaleService } from '../core/locale.service';
@@ -132,6 +132,7 @@ describe('AuthPage mode-specific submission', () => {
 
   it('requires credentials and two separate unchecked legal acknowledgements', async () => {
     const fixture = await render('register');
+    const register = vi.spyOn(TestBed.inject(AuthService), 'register');
     expect(fixture.nativeElement.querySelector('.auth-shell')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('.auth-hero img')?.getAttribute('src')).toBe(
       'brand/oma-verstas-auth-car-grey-red-v1.png',
@@ -156,9 +157,13 @@ describe('AuthPage mode-specific submission', () => {
     const privacy = fixture.nativeElement.querySelector('#acknowledge-privacy') as HTMLInputElement;
     expect(terms.checked).toBe(false);
     expect(privacy.checked).toBe(false);
+    expect(terms.required).toBe(true);
+    expect(privacy.required).toBe(true);
     terms.click();
     fixture.detectChanges();
     expect(submitButton(fixture).disabled).toBe(true);
+    submit(fixture);
+    expect(register).not.toHaveBeenCalled();
     privacy.click();
     fixture.detectChanges();
     expect(submitButton(fixture).disabled).toBe(false);
@@ -166,6 +171,15 @@ describe('AuthPage mode-specific submission', () => {
     expect(fixture.nativeElement.querySelector('a[href="/privacy-policy"]')).not.toBeNull();
 
     submit(fixture);
+    expect(register).toHaveBeenCalledExactlyOnceWith({
+      email: 'collector@example.com',
+      password: 'correct horse battery staple',
+      preferred_locale: 'en',
+      terms_version: '2026-11-17',
+      accept_terms: true,
+      privacy_policy_version: '2026-11-17',
+      acknowledge_privacy_policy: true,
+    });
     expect(fixture.nativeElement.querySelector('[role="status"]')?.textContent).toContain(
       'Check your inbox for the email we sent to confirm your address.',
     );
@@ -186,6 +200,80 @@ describe('AuthPage mode-specific submission', () => {
     expect(submitButton(fixture).disabled).toBe(true);
 
     fill(fixture, '#email', 'collector@example.com');
+    expect(submitButton(fixture).disabled).toBe(false);
+  });
+
+  it.each(['login', 'register', 'reset'] as const)(
+    'shows and hides the %s password without submitting or changing the draft',
+    async (mode) => {
+      const fixture = await render(mode, mode === 'reset' ? 'reset-token' : '');
+      const auth = TestBed.inject(AuthService);
+      const login = vi.spyOn(auth, 'login');
+      const register = vi.spyOn(auth, 'register');
+      const reset = vi.spyOn(auth, 'resetPassword');
+      fill(fixture, '#password', 'correct horse battery staple');
+      const input = fixture.nativeElement.querySelector('#password') as HTMLInputElement;
+      const toggle = fixture.nativeElement.querySelector(
+        'app-account-password-field button',
+      ) as HTMLButtonElement;
+      expect(input.type).toBe('password');
+      expect(toggle.type).toBe('button');
+      expect(toggle.getAttribute('aria-label')).toBe('Show password');
+      toggle.click();
+      fixture.detectChanges();
+      expect(input.type).toBe('text');
+      expect(input.value).toBe('correct horse battery staple');
+      expect(toggle.getAttribute('aria-pressed')).toBe('true');
+      expect(toggle.getAttribute('aria-label')).toBe('Hide password');
+      expect(input.autocomplete).toBe(mode === 'login' ? 'current-password' : 'new-password');
+      toggle.click();
+      fixture.detectChanges();
+      expect(input.type).toBe('password');
+      expect(login).not.toHaveBeenCalled();
+      expect(register).not.toHaveBeenCalled();
+      expect(reset).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(['', 'too short', 'x'.repeat(129)])(
+    'does not send registration for an invalid password even with both legal boxes checked',
+    async (password) => {
+      const fixture = await render('register');
+      const register = vi.spyOn(TestBed.inject(AuthService), 'register');
+      fill(fixture, '#email', 'collector@example.com');
+      fill(fixture, '#password', password);
+      fixture.nativeElement.querySelector('#accept-terms').click();
+      fixture.nativeElement.querySelector('#acknowledge-privacy').click();
+      fixture.detectChanges();
+      expect(submitButton(fixture).disabled).toBe(true);
+      submit(fixture);
+      expect(register).not.toHaveBeenCalled();
+    },
+  );
+
+  it('prevents duplicate registration while pending and keeps a failed draft with truthful feedback', async () => {
+    const fixture = await render('register');
+    const pending = new Subject<never>();
+    const register = vi.spyOn(TestBed.inject(AuthService), 'register').mockReturnValue(pending);
+    fill(fixture, '#email', 'collector@example.com');
+    fill(fixture, '#password', 'correct horse battery staple');
+    fixture.nativeElement.querySelector('#accept-terms').click();
+    fixture.nativeElement.querySelector('#acknowledge-privacy').click();
+    fixture.detectChanges();
+    submit(fixture);
+    submit(fixture);
+    expect(register).toHaveBeenCalledOnce();
+    expect(submitButton(fixture).disabled).toBe(true);
+    pending.error(new Error('offline'));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[role="alert"]')?.textContent).toContain('error');
+    expect(fixture.nativeElement.querySelector('[role="status"]')).toBeNull();
+    expect(fixture.nativeElement.querySelector('#email').value).toBe('collector@example.com');
+    expect(fixture.nativeElement.querySelector('#password').value).toBe(
+      'correct horse battery staple',
+    );
+    expect(fixture.nativeElement.querySelector('#accept-terms').checked).toBe(true);
+    expect(fixture.nativeElement.querySelector('#acknowledge-privacy').checked).toBe(true);
     expect(submitButton(fixture).disabled).toBe(false);
   });
 

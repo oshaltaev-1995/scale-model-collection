@@ -1,8 +1,10 @@
 :host {
   display: block;
   width: 100%;
-  color: var(--ov-forest-950);
-  font-family: var(--ov-font-ui);
+  min-width: 0;
+  background: #f5efe8;
+  color: #192431;
+  font-family: 'IBM Plex Sans Variable', 'IBM Plex Sans', sans-serif;
 }
 
 .auth-shell {
@@ -10,7 +12,8 @@
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: clamp(16px, 2.4vw, 32px);
   width: min(100%, 1120px);
-  margin: clamp(24px, 5vw, 64px) auto;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 64px) 24px;
 }
 
 .auth-hero {
@@ -29,13 +32,18 @@
 
 .auth-card {
   min-width: 0;
-  padding: clamp(16px, 2.4vw, 32px);
+  padding: clamp(20px, 2.4vw, 32px);
+  border: 1px solid #d3d6da;
+  border-radius: 24px;
+  background: #f5efe8;
 }
 
 .auth-switch {
   display: flex;
   gap: 20px;
   margin-bottom: 32px;
+  font-family: 'Russo One', sans-serif;
+  font-size: 18px;
   border-bottom: 1px solid #d3d6da;
 }
 
@@ -46,13 +54,14 @@
 }
 
 .auth-switch a[aria-current='page'] {
-  border-bottom-color: var(--ov-rust-700);
-  font-weight: 600;
+  border-bottom-color: #a8393c;
+  font-weight: 400;
+  color: #a8393c;
 }
 
 h1 {
   margin: 0;
-  font-family: var(--ov-font-editorial);
+  font-family: 'Russo One', sans-serif;
   font-size: clamp(24px, 3vw, 36px);
   font-weight: 400;
   line-height: 1.3;
@@ -68,7 +77,7 @@ h1 + p,
 
 .eyebrow,
 .hint {
-  color: var(--ov-graphite-500);
+  color: #526170;
   font-size: 14px;
 }
 
@@ -96,9 +105,9 @@ input:not([type='checkbox']) {
   min-width: 0;
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid var(--ov-graphite-500);
+  border: 1px solid #526170;
   border-radius: 6px;
-  background: var(--ov-ivory-50);
+  background: #fff;
   color: inherit;
   font: inherit;
 }
@@ -107,10 +116,10 @@ button,
 .verification-result .button-link {
   min-height: 48px;
   padding: 12px 20px;
-  border: 1px solid var(--ov-forest-950);
+  border: 1px solid #243447;
   border-radius: 24px;
-  background: var(--ov-forest-950);
-  color: var(--ov-ivory-100);
+  background: #243447;
+  color: #f5efe8;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -120,26 +129,26 @@ button,
 
 button:hover:not(:disabled),
 .verification-result .button-link:hover {
-  background: var(--ov-forest-900);
-  color: var(--ov-white);
+  background: #192431;
+  color: #f5efe8;
   text-decoration: none;
 }
 
 button:disabled {
   background: #d3d6da;
   border-color: #d3d6da;
-  color: var(--ov-graphite-500);
+  color: #526170;
   cursor: not-allowed;
 }
 
 a {
-  color: var(--ov-forest-950);
+  color: #243447;
   font-weight: 500;
   text-decoration: none;
 }
 
 a:hover {
-  color: var(--ov-rust-700);
+  color: #a8393c;
   text-decoration: none;
 }
 
@@ -147,7 +156,7 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 summary:focus-visible {
-  outline: 3px solid var(--ov-rust-700);
+  outline: 3px solid #a8393c;
   outline-offset: 3px;
 }
 
@@ -172,21 +181,22 @@ summary:focus-visible {
 .registration-note {
   display: grid;
   gap: 6px;
-  background: #eee;
+  background: #f3ead8;
   font-size: 14px;
 }
 
 .auth-session-warning,
 .error {
-  color: var(--ov-rust-700);
-  border-color: var(--ov-rust-700);
+  color: #852d30;
+  border-color: #a8393c;
+  background: #f1dfda;
 }
 
 .auth-session-warning p {
   margin: 0 0 12px;
 }
 .success {
-  background: #eee;
+  background: #f3ead8;
 }
 
 .legal-check {
@@ -203,7 +213,7 @@ summary:focus-visible {
   width: 20px;
   height: 20px;
   margin: 0;
-  accent-color: var(--ov-forest-950);
+  accent-color: #243447;
 }
 
 .legal-check a {
@@ -230,7 +240,7 @@ summary:focus-visible {
   .auth-shell {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
-    margin-block: 24px;
+    padding-block: 24px;
   }
   .auth-hero {
     padding: 0 24px;

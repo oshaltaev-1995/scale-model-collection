@@ -62,7 +62,7 @@
     i18n-aria-label="@@milaUtilityNavigation"
   >
     <a
-      [routerLink]="auth.user() ? '/home' : '/login'"
+      [routerLink]="auth.user() ? '/account' : '/login'"
       aria-label="Account"
       i18n-aria-label="@@navAccount"
     >
@@ -164,7 +164,7 @@
       </button>
       <a routerLink="/wishlist" (click)="closeMobileMenu()" i18n="@@navWishlist">Favourites</a>
       <a
-        [routerLink]="auth.user() ? '/home' : '/login'"
+        [routerLink]="auth.user() ? '/account' : '/login'"
         (click)="closeMobileMenu()"
         i18n="@@navAccount"
         >Account</a
@@ -198,7 +198,8 @@
     i18n-aria-label="@@milaInformationNavigation"
   >
     <a routerLink="/contacts" i18n="@@milaContacts">Contacts</a>
-    <a routerLink="/privacy-policy" i18n="@@milaPrivacyPolicy">Privacy policy</a>
+    <a routerLink="/terms" i18n="@@termsLink">Terms of Use</a>
+    <a routerLink="/privacy-policy" i18n="@@privacyPolicyTitle">Personal Data Processing Policy</a>
     <span class="languages">
       <a
         [href]="localeLinks().en"

@@ -74,9 +74,21 @@ describe('App', () => {
       providers: [
         provideRouter([
           { path: 'home', component: HomeTestPage },
-          ...['login', 'register', 'verify-email', 'forgot-password', 'reset-password'].map(
-            (path) => ({ path, component: HomeTestPage }),
-          ),
+          ...[
+            'login',
+            'register',
+            'verify-email',
+            'forgot-password',
+            'reset-password',
+            'account',
+            'account/confirm-email',
+            'account/recover',
+            'wishlist',
+            'terms',
+            'privacy-policy',
+            'contacts',
+            'community-guidelines',
+          ].map((path) => ({ path, component: HomeTestPage })),
           { path: 'collections', component: CollectionsTestPage },
           { path: 'catalogue', component: FocusedSearchTestPage },
           { path: 'catalogue/items/:catalogueItemId', component: HomeTestPage },
@@ -146,21 +158,32 @@ describe('App', () => {
     expect(root.querySelector('.skip-link')?.textContent).toContain('Skip to main content');
   });
 
-  it.each(['login', 'register', 'verify-email', 'forgot-password', 'reset-password'])(
-    'uses the designed web shell on /%s without changing account APIs',
-    async (path) => {
-      const fixture = TestBed.createComponent(App);
-      fixture.detectChanges();
-      await TestBed.inject(Router).navigateByUrl(`/${path}`);
-      fixture.detectChanges();
-      await fixture.whenStable();
-      const root = fixture.nativeElement as HTMLElement;
-      expect(root.querySelector('app-public-shell .mila-header')).not.toBeNull();
-      expect(root.querySelector('app-public-shell .mila-footer')).not.toBeNull();
-      expect(root.querySelectorAll('#main-content')).toHaveLength(1);
-      expect(root.querySelector('.public-desktop-nav')).toBeNull();
-    },
-  );
+  it.each([
+    'login',
+    'register',
+    'verify-email',
+    'forgot-password',
+    'reset-password',
+    'account',
+    'account/confirm-email',
+    'account/recover',
+    'wishlist',
+    'terms',
+    'privacy-policy',
+    'contacts',
+    'community-guidelines',
+  ])('uses the designed web shell on /%s without changing account APIs', async (path) => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    await TestBed.inject(Router).navigateByUrl(`/${path}`);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('app-public-shell .mila-header')).not.toBeNull();
+    expect(root.querySelector('app-public-shell .mila-footer')).not.toBeNull();
+    expect(root.querySelectorAll('#main-content')).toHaveLength(1);
+    expect(root.querySelector('.public-desktop-nav')).toBeNull();
+  });
 
   it('keeps native account routing outside the web auth shell', async () => {
     nativeRuntime.isNative = true;

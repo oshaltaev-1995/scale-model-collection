@@ -459,7 +459,9 @@ describe('CollectionService', () => {
   });
 
   it('uses separate Wishlist state and transactional conversion endpoints', () => {
-    service.listWishlist({ state: 'active', priority: 'high', q: 'tram' }).subscribe();
+    service
+      .listWishlist({ state: 'active', priority: 'high', q: 'tram', page: 2, page_size: 12 })
+      .subscribe();
     const list = http.expectOne(
       (candidate) =>
         candidate.url === '/api/v1/wishlist' &&
@@ -468,6 +470,8 @@ describe('CollectionService', () => {
         candidate.params.get('q') === 'tram',
     );
     expect(list.request.method).toBe('GET');
+    expect(list.request.params.get('page')).toBe('2');
+    expect(list.request.params.get('page_size')).toBe('12');
     list.flush({ items: [], page: 1, page_size: 24, total: 0 });
 
     service

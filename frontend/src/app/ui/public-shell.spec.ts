@@ -160,4 +160,29 @@ describe('PublicShell catalogue navigation', () => {
       '/ru/catalogue/search?q=Volga',
     );
   });
+
+  it.each(['en', 'ru'])(
+    'keeps public footer legal links and language navigation available for %s',
+    async (locale) => {
+      fixture.destroy();
+      Object.assign(TestBed.inject(LocaleService), { current: locale });
+      await router.navigateByUrl('/privacy-policy');
+      fixture = TestBed.createComponent(PublicShell);
+      fixture.detectChanges();
+      root = fixture.nativeElement;
+      const footer = root.querySelector('.mila-footer')!;
+      expect(footer.querySelector('a[href="/contacts"]')?.textContent).toContain('Contacts');
+      expect(footer.querySelector('a[href="/terms"]')?.textContent).toContain('Terms of Use');
+      expect(footer.querySelector('a[href="/privacy-policy"]')?.textContent).toContain(
+        'Personal Data Processing Policy',
+      );
+      expect(footer.querySelector('a[href="/community-guidelines"]')).toBeNull();
+      expect(footer.querySelector('a[href="/support-project"]')).not.toBeNull();
+      expect(footer.querySelector(`a[lang="${locale}"]`)?.getAttribute('aria-current')).toBe(
+        'true',
+      );
+      expect(footer.querySelector('a[lang="en"]')?.getAttribute('href')).toBe('/en/privacy-policy');
+      expect(footer.querySelector('a[lang="ru"]')?.getAttribute('href')).toBe('/ru/privacy-policy');
+    },
+  );
 });

@@ -177,15 +177,12 @@
           />
         }
         @if (mode === 'login' || mode === 'register' || mode === 'reset') {
-          <label for="password" i18n="@@passwordLabel">Password</label>
-          <input
-            id="password"
-            type="password"
+          <app-account-password-field
+            inputId="password"
+            label="Password"
+            i18n-label="@@passwordLabel"
+            [control]="form.controls.password"
             [autocomplete]="mode === 'login' ? 'current-password' : 'new-password'"
-            [formControl]="form.controls.password"
-            required
-            minlength="15"
-            maxlength="128"
           />
           @if (mode !== 'login' && !verificationFinished()) {
             <p class="hint" i18n="@@passwordHint">
@@ -199,7 +196,12 @@
         }
         @if (mode === 'register') {
           <label class="legal-check" for="accept-terms">
-            <input id="accept-terms" type="checkbox" [formControl]="form.controls.acceptTerms" />
+            <input
+              id="accept-terms"
+              type="checkbox"
+              [formControl]="form.controls.acceptTerms"
+              required
+            />
             <span i18n="@@registrationTermsAcceptance">
               I accept the <a routerLink="/terms">Terms of Use</a> (version {{ termsVersion }}).
             </span>
@@ -209,6 +211,7 @@
               id="acknowledge-privacy"
               type="checkbox"
               [formControl]="form.controls.acknowledgePrivacy"
+              required
             />
             <span i18n="@@registrationPrivacyAcknowledgement">
               I have read the <a routerLink="/privacy-policy">Privacy Policy</a> (version

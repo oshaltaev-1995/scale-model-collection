@@ -116,6 +116,19 @@ describe('route fallbacks', () => {
 describe('authenticatedGuard', () => {
   afterEach(() => TestBed.resetTestingModule());
 
+  it('protects the private account and favourites while leaving capability action pages accessible', () => {
+    for (const path of ['account', 'wishlist']) {
+      expect(routes.find((route) => route.path === path)?.canActivate).toContain(
+        authenticatedGuard,
+      );
+    }
+    for (const path of ['account/confirm-email', 'account/recover']) {
+      const route = routes.find((candidate) => candidate.path === path);
+      expect(route).toBeDefined();
+      expect(route?.canActivate).toBeUndefined();
+    }
+  });
+
   it('protects private community routes while leaving guest Catalogue read-only routes public', async () => {
     const tree = {} as UrlTree;
     const router = { createUrlTree: vi.fn(() => tree) };

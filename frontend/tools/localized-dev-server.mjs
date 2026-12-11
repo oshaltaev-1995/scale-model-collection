@@ -4,6 +4,11 @@ import { readFile, stat } from 'node:fs/promises';
 import { createServer, request as httpRequest } from 'node:http';
 import { dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  isolatedAccountTarget,
+  originFormUrl,
+  usesIsolatedAccountApi,
+} from './isolated-account-proxy.mjs';
 
 const toolsDirectory = dirname(fileURLToPath(import.meta.url));
 const projectDirectory = resolve(toolsDirectory, '..');
@@ -12,6 +17,11 @@ const host = process.env['SMC_LOCALIZED_HOST'] ?? '0.0.0.0';
 const port = Number(process.env['SMC_LOCALIZED_PORT'] ?? '4200');
 const watch = process.env['SMC_LOCALIZED_WATCH'] !== 'false';
 const backend = new URL(process.env['SMC_BACKEND_PROXY_TARGET'] ?? 'http://localhost:8000');
+const accountBackend = isolatedAccountTarget(process.env['SMC_ISOLATED_ACCOUNT_PROXY_TARGET']);
+const disableServiceWorker = process.env['SMC_LOCALIZED_DISABLE_SERVICE_WORKER'] === 'true';
+if (accountBackend && !['127.0.0.1', 'localhost'].includes(host)) {
+  throw new Error('Isolated account review requires a loopback frontend host');
+}
 const rootDocument = resolve(toolsDirectory, 'locale-root.html');
 const rootScript = resolve(toolsDirectory, 'locale-root.js');
 const securityHeaders = await readFile(
@@ -39,9 +49,10 @@ const mimeTypes = {
 };
 
 function proxy(req, res) {
+  const target = accountBackend && usesIsolatedAccountApi(req.url) ? accountBackend : backend;
   const upstream = httpRequest(
-    new URL(req.url ?? '/', backend),
-    { method: req.method, headers: { ...req.headers, host: backend.host } },
+    originFormUrl(req.url ?? '/', target.origin),
+    { method: req.method, headers: { ...req.headers, host: target.host } },
     (response) => {
       res.writeHead(response.statusCode ?? 502, response.headers);
       response.pipe(res);
@@ -74,7 +85,14 @@ function serveFile(res, path, { productionCsp = false } = {}) {
 }
 
 const server = createServer(async (req, res) => {
-  const url = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
+  let url;
+  try {
+    url = originFormUrl(req.url ?? '/', 'http://localhost');
+  } catch {
+    res.writeHead(400, { 'content-type': 'text/plain; charset=utf-8' });
+    res.end('Invalid request path');
+    return;
+  }
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/health')) {
     proxy(req, res);
     return;
@@ -105,6 +123,19 @@ const server = createServer(async (req, res) => {
   }
   const locale = match[1];
   const relative = decodeURIComponent(match[2] ?? '');
+  if (disableServiceWorker && relative === 'ngsw.json') {
+    res.writeHead(404, { 'cache-control': 'no-store' });
+    res.end();
+    return;
+  }
+  if (disableServiceWorker && relative === 'ngsw-worker.js') {
+    // Angular's official recovery worker retires an older cached local application.
+    serveFile(
+      res,
+      resolve(projectDirectory, 'node_modules/@angular/service-worker/safety-worker.js'),
+    );
+    return;
+  }
   const localeDirectory = resolve(outputDirectory, locale);
   const requested = resolve(localeDirectory, relative || 'index.html');
   const requestedIndex = resolve(requested, 'index.html');

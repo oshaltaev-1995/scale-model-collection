@@ -30917,6 +30917,398 @@
       <trans-unit id="milaAuthRegisterTitle" datatype="html">
         <source>Create an account</source>
       </trans-unit>
+
+      <trans-unit id="accountRecoverTitle" datatype="html">
+        <source>Recover your account</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-action-page.html</context>
+          <context context-type="linenumber">5,7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountConfirmEmailChange" datatype="html">
+        <source>Confirm email change</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-action-page.html</context>
+          <context context-type="linenumber">7,11</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">295,296</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">359,360</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountActionComplete" datatype="html">
+        <source>Request completed</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-action-page.html</context>
+          <context context-type="linenumber">13,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountRecovered" datatype="html">
+        <source> Your account has been restored. Sign in to continue. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-action-page.html</context>
+          <context context-type="linenumber">16,18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountEmailConfirmed" datatype="html">
+        <source> Your email has been changed. Sign in again using your new email address. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-action-page.html</context>
+          <context context-type="linenumber">20,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountEmailConfirmationHelp" datatype="html">
+        <source> Confirm this change to update your sign-in email. You will need to sign in again. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-action-page.html</context>
+          <context context-type="linenumber">33,36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountRecoveryDeadline" datatype="html">
+        <source> You can cancel the deletion request before <x id="INTERPOLATION" equiv-text="{{ pending.purge_after | date: &apos;medium&apos; }}"/>. Your saved data is still retained during this period. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-action-page.html</context>
+          <context context-type="linenumber">46,48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountCancelDeletion" datatype="html">
+        <source> Cancel deletion request </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-action-page.html</context>
+          <context context-type="linenumber">56,58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountActionLinkInvalid" datatype="html">
+        <source>This link is invalid or has already been used.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-action-page.ts</context>
+          <context context-type="linenumber">53</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-api.service.ts</context>
+          <context context-type="linenumber">102</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountCurrentPasswordInvalid" datatype="html">
+        <source>The current password is incorrect.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-api.service.ts</context>
+          <context context-type="linenumber">96</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountNameInvalid" datatype="html">
+        <source>Enter a name of up to 100 characters without control characters.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-api.service.ts</context>
+          <context context-type="linenumber">98</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountEmailInvalid" datatype="html">
+        <source>Enter a valid email address.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-api.service.ts</context>
+          <context context-type="linenumber">100</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountActionLinkExpired" datatype="html">
+        <source>This link has expired. Contact us if you need help.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-api.service.ts</context>
+          <context context-type="linenumber">105</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountMyAccountTitle" datatype="html">
+        <source>My account</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">3,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountHeroDescription" datatype="html">
+        <source> Manage your personal information, password and favourite models. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">5,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountDeletionRequested" datatype="html">
+        <source> Account deletion requested </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">11,13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountDeletionScheduled" datatype="html">
+        <source> Your account is unavailable while the request is pending. You can recover it before <x id="INTERPOLATION" equiv-text="{{ receipt.purge_after | date: &apos;medium&apos; }}"/>. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">14,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountRecoveryEmailQueued" datatype="html">
+        <source> A recovery email has been queued. Follow its link to cancel the request. After the recovery period, permanent erasure requires operator review. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">18,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountPersonalDetails" datatype="html">
+        <source>Personal details</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">32,34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountNameLabel" datatype="html">
+        <source>Name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">44,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountEmailAddress" datatype="html">
+        <source>Email address</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">53,55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountDetailsInvalid" datatype="html">
+        <source> Enter a valid email address and a name of up to 100 characters. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">64,65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountPendingEmail" datatype="html">
+        <source> Awaiting confirmation: <x id="INTERPOLATION" equiv-text="{{ current.pending_email }}"/>. Your sign-in email has not changed yet. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">69,70</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountChangePassword" datatype="html">
+        <source>Change password</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">106,108</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">152,153</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountPasswordHelp" datatype="html">
+        <source> Use 15–128 characters. Changing your password signs out your other devices. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">130,132</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountPasswordsMismatch" datatype="html">
+        <source> The new passwords do not match. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">136,138</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountMyFavourites" datatype="html">
+        <source>My favourites</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">175,176</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountViewFavourites" datatype="html">
+        <source>View favourites</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">194,197</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountSettingsTitle" datatype="html">
+        <source>Account settings</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">244,245</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="logoutAction" datatype="html">
+        <source>Log out</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">247,248</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">257,258</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountLogoutHelp" datatype="html">
+        <source>Sign out of your account.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">248,250</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountDeleteTitle" datatype="html">
+        <source>Delete account</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">262,263</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">274,276</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountDeleteHelp" datatype="html">
+        <source> Request account deletion with a 30-day recovery period. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">264,266</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountRequestDeletionTitle" datatype="html">
+        <source>Request account deletion?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">299,302</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountEmailPasswordHelp" datatype="html">
+        <source>Enter your current password to request a verification email. Your current sign-in address stays unchanged until the new inbox is verified.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">305,308</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountDeletionPasswordHelp" datatype="html">
+        <source>Your account will become unavailable. You can recover it using the emailed link within 30 days. Permanent erasure requires operator review after that period.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">315,319</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountRequestDeletionAction" datatype="html">
+        <source>Request deletion</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.html</context>
+          <context context-type="linenumber">363,366</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountSavedModels" datatype="html">
+        <source><x id="COUNT" equiv-text="count"/> saved <x id="MODEL_NOUN" equiv-text="noun"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.ts</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountCurrentPassword" datatype="html">
+        <source>Current password</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.ts</context>
+          <context context-type="linenumber">127</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountNewPassword" datatype="html">
+        <source>New password</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.ts</context>
+          <context context-type="linenumber">128</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountConfirmNewPassword" datatype="html">
+        <source>Confirm new password</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.ts</context>
+          <context context-type="linenumber">129</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountDetailsSaved" datatype="html">
+        <source>Your personal details have been saved.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.ts</context>
+          <context context-type="linenumber">260</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountEmailRequested" datatype="html">
+        <source>Check the new inbox to confirm the email change. Your current email stays unchanged until confirmation.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.ts</context>
+          <context context-type="linenumber">306</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountNameSavedEmailFailed" datatype="html">
+        <source>Your name was saved. We could not confirm the email-change request.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.ts</context>
+          <context context-type="linenumber">312</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountPasswordChanged" datatype="html">
+        <source>Your password has been changed. Other devices have been signed out.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/account-page.ts</context>
+          <context context-type="linenumber">339</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountShowPassword" datatype="html">
+        <source>Show password</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/password-field.ts</context>
+          <context context-type="linenumber">98</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountHidePassword" datatype="html">
+        <source>Hide password</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account/password-field.ts</context>
+          <context context-type="linenumber">99</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="milaFavouritesTitle" datatype="html">
+        <source>My Favourites</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
+          <context context-type="linenumber">3,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="milaFavouritesIntro" datatype="html">
+        <source> Keep your favourite scale models in one place and easily access them whenever you return. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
+          <context context-type="linenumber">5,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="milaSavedModels" datatype="html">
+        <source>Saved models</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
+          <context context-type="linenumber">10,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="wishlistManageActions" datatype="html">
+        <source>Manage Favourites</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
+          <context context-type="linenumber">27,30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="wishlistManualEntries" datatype="html">
+        <source>Manual entries</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
+          <context context-type="linenumber">147,148</context>
+        </context-group>
+      </trans-unit>
+
+      <trans-unit id="contactsAccountHelpHeading" datatype="html"><source>Manage your account</source></trans-unit>
+      <trans-unit id="contactsAccountHelpBody" datatype="html"><source>You can edit your private name, request a verified email change and change your password in My account. Your sign-in email changes only after confirmation in the new inbox. Changing your password signs out your other devices. A deletion request has a 30-day recovery period; permanent erasure follows operator review after that period.</source></trans-unit>
     </body>
   </file>
 </xliff>

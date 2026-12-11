@@ -221,9 +221,21 @@ export const routes: Routes = [
     loadComponent: () => import('./apps/apps-page').then((module) => module.AppsPage),
   },
   {
+    path: 'account/confirm-email',
+    loadComponent: () =>
+      import('./account/account-action-page').then((module) => module.AccountActionPage),
+    data: { mode: 'confirm-email' },
+  },
+  {
+    path: 'account/recover',
+    loadComponent: () =>
+      import('./account/account-action-page').then((module) => module.AccountActionPage),
+    data: { mode: 'recover' },
+  },
+  {
     path: 'account',
     canActivate: [authenticatedGuard],
-    loadComponent: () => import('./auth/account-page').then((module) => module.AccountPage),
+    loadComponent: () => import('./account/account-page').then((module) => module.AccountPage),
   },
   {
     path: 'profile',
@@ -355,6 +367,7 @@ export const routes: Routes = [
   },
   {
     path: 'wishlist',
+    canActivate: [authenticatedGuard],
     loadComponent: () => import('./wishlist/wishlist-page').then((module) => module.WishlistPage),
   },
   {

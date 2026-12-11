@@ -1095,6 +1095,7 @@ export class CollectionService {
     target_collection_id?: string;
     scale?: string;
     page?: number;
+    page_size?: number;
   }): Observable<WishlistPageResult> {
     let params = new HttpParams();
     for (const [key, value] of Object.entries(input)) {

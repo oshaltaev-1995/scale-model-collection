@@ -1,0 +1,64 @@
+<section class="account-page">
+  <header class="account-hero">
+    <h1>
+      @if (mode() === 'recover') {
+        <span i18n="@@accountRecoverTitle">Recover your account</span>
+      } @else {
+        <span i18n="@@accountConfirmEmailChange">Confirm email change</span>
+      }
+    </h1>
+  </header>
+  <section class="account-content action-result">
+    @if (completed()) {
+      <h2 i18n="@@accountActionComplete">Request completed</h2>
+      @if (mode() === 'recover') {
+        <p role="status" i18n="@@accountRecovered">
+          Your account has been restored. Sign in to continue.
+        </p>
+      } @else {
+        <p role="status" i18n="@@accountEmailConfirmed">
+          Your email has been changed. Sign in again using your new email address.
+        </p>
+      }
+      <a class="primary button-link" routerLink="/login" i18n="@@returnLogin">Return to sign in</a>
+    } @else {
+      @if (error()) {
+        <p class="message error" role="alert">{{ error() }}</p>
+      }
+      @if (busy()) {
+        <p role="status" i18n="@@loading">Loading…</p>
+      }
+      @if (mode() === 'confirm-email' && validToken()) {
+        <p i18n="@@accountEmailConfirmationHelp">
+          Confirm this change to update your sign-in email. You will need to sign in again.
+        </p>
+        <button
+          class="primary"
+          type="button"
+          [disabled]="busy()"
+          (click)="submit()"
+          i18n="@@verifyAction"
+        >
+          Confirm email
+        </button>
+      } @else if (status(); as pending) {
+        <p i18n="@@accountRecoveryDeadline">
+          You can cancel the deletion request before {{ pending.purge_after | date: 'medium' }}.
+          Your saved data is still retained during this period.
+        </p>
+        <button
+          class="primary"
+          type="button"
+          [disabled]="busy()"
+          (click)="submit()"
+          i18n="@@accountCancelDeletion"
+        >
+          Cancel deletion request
+        </button>
+      } @else if (mode() === 'recover' && validToken() && !busy()) {
+        <button type="button" (click)="loadStatus()" i18n="@@retryAction">Retry</button>
+      }
+      <a routerLink="/contacts" i18n="@@accountDataContact">Open privacy-request contacts</a>
+    }
+  </section>
+</section>

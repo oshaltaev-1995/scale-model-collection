@@ -18,11 +18,12 @@ import { finalize } from 'rxjs';
 import { AuthService } from '../core/auth.service';
 import { PRIVACY_POLICY_VERSION, TERMS_VERSION } from '../core/legal-documents';
 import { LocaleService } from '../core/locale.service';
+import { AccountPasswordField } from '../account/password-field';
 
 type AuthMode = 'login' | 'register' | 'verify' | 'forgot' | 'reset';
 
 @Component({
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [AccountPasswordField, ReactiveFormsModule, RouterLink],
   selector: 'app-auth-page',
   styleUrl: './auth-page.scss',
   templateUrl: './auth-page.html',

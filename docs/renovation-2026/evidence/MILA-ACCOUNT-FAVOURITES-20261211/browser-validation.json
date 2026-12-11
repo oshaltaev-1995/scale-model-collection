@@ -1,0 +1,114 @@
+{
+  "status": "PASS",
+  "synthetic_account": true,
+  "real_credential_changes_via_browser": false,
+  "production_backend_deployed": false,
+  "normal_cache_restored": true,
+  "viewport_restored": true,
+  "observations": [
+    {
+      "designedShell": true,
+      "locale": "en",
+      "overflow": false,
+      "path": "/en/terms",
+      "title": "Terms of Use",
+      "viewport": 1440
+    },
+    {
+      "designedShell": true,
+      "locale": "ru",
+      "overflow": false,
+      "path": "/ru/terms",
+      "title": "Пользовательское соглашение",
+      "viewport": 1440
+    },
+    {
+      "designedShell": true,
+      "locale": "en",
+      "overflow": false,
+      "path": "/en/privacy-policy",
+      "title": "Personal Data Processing Policy",
+      "viewport": 1440
+    },
+    {
+      "designedShell": true,
+      "locale": "ru",
+      "overflow": false,
+      "path": "/ru/privacy-policy",
+      "title": "Политика обработки персональных данных",
+      "viewport": 1440
+    },
+    {
+      "columns": "696px",
+      "heroHeight": 380,
+      "locale": "en",
+      "overflow": false,
+      "path": "/en/account",
+      "viewport": 744
+    },
+    {
+      "columns": "308px 308px",
+      "locale": "en",
+      "overflow": false,
+      "path": "/en/wishlist",
+      "viewport": 744
+    },
+    {
+      "columns": "370px",
+      "locale": "ru",
+      "overflow": false,
+      "path": "/ru/account",
+      "viewport": 402
+    },
+    {
+      "legalChoices": [
+        {
+          "checked": false,
+          "required": true
+        },
+        {
+          "checked": false,
+          "required": true
+        }
+      ],
+      "overflow": false,
+      "passwordToggles": 1,
+      "path": "/en/register",
+      "submitDisabled": true,
+      "viewport": 402
+    },
+    {
+      "legalChoices": [
+        {
+          "checked": false,
+          "required": true
+        },
+        {
+          "checked": false,
+          "required": true
+        }
+      ],
+      "overflow": false,
+      "passwordToggles": 1,
+      "path": "/ru/register",
+      "submitDisabled": true,
+      "viewport": 402
+    },
+    {
+      "check": "guest favourites guard",
+      "redirectedToLogin": true
+    },
+    {
+      "actionRadius": "999px",
+      "bodyFont": "\"IBM Plex Sans Variable\", \"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "columns": "538px 538px",
+      "designedShell": true,
+      "headingFont": "\"Russo One\", sans-serif",
+      "heroHeight": 380,
+      "locale": "ru",
+      "overflow": false,
+      "path": "/ru/account",
+      "viewport": 1440
+    }
+  ]
+}

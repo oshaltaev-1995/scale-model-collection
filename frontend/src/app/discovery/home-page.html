@@ -36,7 +36,7 @@
           aria-label="Previous manufacturers"
           i18n-aria-label="@@discoveryPreviousManufacturers"
           aria-controls="discovery-manufacturers"
-          (click)="scroll(manufacturersTrack, -1)"
+          (click)="manufacturersTrack.move(-1)"
         >
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
             <path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" />
@@ -45,9 +45,10 @@
         <ul
           class="manufacturer-track carousel-track"
           id="discovery-manufacturers"
-          #manufacturersTrack
+          [appLoopingCarousel]="catalogues()"
+          #manufacturersTrack="loopingCarousel"
         >
-          @for (catalogue of catalogues(); track catalogue.key) {
+          @for (catalogue of manufacturersTrack.items(); track catalogue.key) {
             <li>
               <a class="manufacturer-card" [routerLink]="catalogueLink(catalogue)">
                 <span class="manufacturer-image">
@@ -85,7 +86,7 @@
           aria-label="Next manufacturers"
           i18n-aria-label="@@discoveryNextManufacturers"
           aria-controls="discovery-manufacturers"
-          (click)="scroll(manufacturersTrack, 1)"
+          (click)="manufacturersTrack.move(1)"
         >
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
             <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" />
@@ -111,14 +112,19 @@
           aria-label="Previous models"
           i18n-aria-label="@@discoveryPreviousModels"
           aria-controls="discovery-models"
-          (click)="scroll(modelsTrack, -1)"
+          (click)="modelsTrack.move(-1)"
         >
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
             <path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" />
           </svg>
         </button>
-        <ul class="model-track carousel-track" id="discovery-models" #modelsTrack>
-          @for (model of data()!.popular_models; track model.id) {
+        <ul
+          class="model-track carousel-track"
+          id="discovery-models"
+          [appLoopingCarousel]="data()!.popular_models"
+          #modelsTrack="loopingCarousel"
+        >
+          @for (model of modelsTrack.items(); track model.id) {
             <li>
               <app-catalogue-card
                 [item]="model"
@@ -136,7 +142,7 @@
           aria-label="Next models"
           i18n-aria-label="@@discoveryNextModels"
           aria-controls="discovery-models"
-          (click)="scroll(modelsTrack, 1)"
+          (click)="modelsTrack.move(1)"
         >
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
             <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" />

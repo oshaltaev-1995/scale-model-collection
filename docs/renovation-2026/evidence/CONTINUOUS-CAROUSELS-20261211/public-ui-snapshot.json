@@ -1,0 +1,33 @@
+{
+  "base_sha": "c8351dc9b523c5db29d358e5559d7f4e290218d5",
+  "branch": "oma-verstas-ui",
+  "allowlisted_files": 592,
+  "all_exported_hashes_match": true,
+  "high_risk_findings": [],
+  "review_findings": [
+    {
+      "path": "src/app/core/native-runtime.service.spec.ts",
+      "line": 7,
+      "kind": "absolute_personal_path"
+    },
+    {
+      "path": "src/app/core/native-runtime.service.spec.ts",
+      "line": 8,
+      "kind": "absolute_personal_path"
+    },
+    {
+      "path": "src/app/core/native-runtime.service.spec.ts",
+      "line": 42,
+      "kind": "absolute_personal_path"
+    }
+  ],
+  "review_disposition": "Existing synthetic /Users/test fixtures only.",
+  "backend_or_private_history_copied": false,
+  "bytes": 19526224,
+  "commit_sha": "5f1c55c84d9e5c4aa4e7c4cfb598d30afb0a7ec4",
+  "commit_url": "https://github.com/mila-1995/lut-web-programming-1/commit/5f1c55c84d9e5c4aa4e7c4cfb598d30afb0a7ec4",
+  "remote_sha_verified": true,
+  "worktree_clean": true,
+  "author": "Mila Shaltaeva <215505267+mila-1995@users.noreply.github.com>",
+  "committer": "Oleg Shaltaev <olegshaltaev@kamk.fi>"
+}

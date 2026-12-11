@@ -122,6 +122,7 @@ h2 {
   scrollbar-width: thin;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
+  overflow-anchor: none;
 }
 
 .carousel-track > li {

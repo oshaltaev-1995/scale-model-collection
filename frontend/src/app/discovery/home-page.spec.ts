@@ -1,6 +1,7 @@
 import { Component, input, output, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { By } from '@angular/platform-browser';
 import { of, Subject } from 'rxjs';
 import { vi } from 'vitest';
 
@@ -13,6 +14,7 @@ import {
 } from '../core/catalogue.service';
 import { CatalogueDiscovery, DiscoveryService } from './discovery.service';
 import { DiscoveryHomePage } from './home-page';
+import { LoopingCarousel } from '../ui/looping-carousel';
 
 @Component({ selector: 'app-catalogue-card', template: '<span>{{ item().name }}</span>' })
 class CatalogueCardStub {
@@ -95,70 +97,20 @@ describe('DiscoveryHomePage', () => {
 
   afterEach(() => vi.unstubAllGlobals());
 
-  function renderTrack(id: string): HTMLElement {
-    requests[0].next({
-      ...catalogue,
-      popular_models: Array.from({ length: 3 }, (_, index) => ({ ...model, id: `model-${index}` })),
-    });
-    requests[0].complete();
-    fixture.detectChanges();
-    const track = fixture.nativeElement.querySelector(`#${id}`) as HTMLElement;
-    Object.defineProperties(track, {
-      clientWidth: { configurable: true, value: 400 },
-      scrollWidth: { configurable: true, value: 1200 },
-      scrollLeft: { configurable: true, writable: true, value: 0 },
-    });
-    track.scrollTo = vi.fn();
-    return track;
-  }
-
   it.each(['discovery-manufacturers', 'discovery-models'])(
-    'wraps %s at both boundaries while preserving ordinary viewport steps',
+    'connects both arrows to the continuous controller for %s',
     (id) => {
-      const track = renderTrack(id);
-      const previous = fixture.nativeElement.querySelector(
-        `button.previous[aria-controls="${id}"]`,
-      ) as HTMLButtonElement;
-      const next = fixture.nativeElement.querySelector(
-        `button.next[aria-controls="${id}"]`,
-      ) as HTMLButtonElement;
-      previous.click();
-      expect(track.scrollTo).toHaveBeenLastCalledWith({ left: 800, behavior: 'smooth' });
-      track.scrollLeft = 799.75;
-      next.click();
-      expect(track.scrollTo).toHaveBeenLastCalledWith({ left: 0, behavior: 'smooth' });
-      track.scrollLeft = 300;
-      next.click();
-      expect(track.scrollTo).toHaveBeenLastCalledWith({ left: 700, behavior: 'smooth' });
-      track.scrollLeft = 500;
-      previous.click();
-      expect(track.scrollTo).toHaveBeenLastCalledWith({ left: 100, behavior: 'smooth' });
-    },
-  );
-
-  it.each(['discovery-manufacturers', 'discovery-models'])(
-    'uses reduced-motion scrolling for %s without waiting for animation timers',
-    (id) => {
-      vi.stubGlobal(
-        'matchMedia',
-        vi.fn(() => ({ matches: true })),
-      );
-      const track = renderTrack(id);
-      fixture.nativeElement.querySelector(`button.previous[aria-controls="${id}"]`).click();
-      expect(track.scrollTo).toHaveBeenCalledExactlyOnceWith({ left: 800, behavior: 'auto' });
-    },
-  );
-
-  it.each(['discovery-manufacturers', 'discovery-models'])(
-    'does not move %s when its list fits or layout width is zero',
-    (id) => {
-      const track = renderTrack(id);
-      Object.defineProperty(track, 'scrollWidth', { configurable: true, value: 400 });
+      requests[0].next({ ...catalogue, popular_models: [model] });
+      requests[0].complete();
+      fixture.detectChanges();
+      const track = fixture.debugElement
+        .queryAll(By.directive(LoopingCarousel))
+        .find((element) => element.nativeElement.id === id)!;
+      const controller = track.injector.get(LoopingCarousel);
+      const move = vi.spyOn(controller, 'move').mockImplementation(() => undefined);
       fixture.nativeElement.querySelector(`button.previous[aria-controls="${id}"]`).click();
       fixture.nativeElement.querySelector(`button.next[aria-controls="${id}"]`).click();
-      Object.defineProperty(track, 'clientWidth', { configurable: true, value: 0 });
-      fixture.nativeElement.querySelector(`button.next[aria-controls="${id}"]`).click();
-      expect(track.scrollTo).not.toHaveBeenCalled();
+      expect(move.mock.calls).toEqual([[-1], [1]]);
     },
   );
 

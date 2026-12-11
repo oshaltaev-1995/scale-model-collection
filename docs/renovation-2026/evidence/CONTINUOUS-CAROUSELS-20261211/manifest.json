@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-11",
+  "timezone": "Europe/Helsinki",
+  "private_base_sha": "0c0ad0045b0628e10fd811669fc94f3932ed97a4",
+  "preview_url": "http://localhost:24300/ru/",
+  "files": [
+    {
+      "path": "browser-checks.json",
+      "bytes": 25816,
+      "sha256": "6b30b97c1100313066935e7f8ed500ad03fc8b75794935fc2d4036c484e5ad42"
+    },
+    {
+      "path": "public-ui-snapshot.json",
+      "bytes": 1109,
+      "sha256": "19f0c106c74e792c49fbf6d5a0eb8f1f24dbeb7d0c5577e41290901ace872ae6"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 1001,
+      "sha256": "9e1ac064665fee9d04c143673a8c542f34ead27ba04b0e85d2a054deaced7bf1"
+    }
+  ]
+}

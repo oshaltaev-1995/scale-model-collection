@@ -1,0 +1,1078 @@
+[
+  {
+    "case": "ru-desktop-initial",
+    "tracks": [
+      {
+        "count": 28,
+        "id": "discovery-manufacturers",
+        "left": 3996,
+        "max": 7992,
+        "pitch": 333,
+        "visible": [
+          {
+            "href": "/ru/catalogue/manufacturers/b9f200e2-d4dd-4b82-801b-09b131384cfc",
+            "name": "deagostini",
+            "x": 62
+          },
+          {
+            "href": "/ru/catalogue/sections/nash-avtoprom",
+            "name": "Наш автопром",
+            "x": 395
+          },
+          {
+            "href": "/ru/catalogue/sections/saratov-lineage",
+            "name": "Саратовская линия",
+            "x": 728
+          },
+          {
+            "href": "/ru/catalogue/sections/soviet-factory-models",
+            "name": "Советские заводские модели",
+            "x": 1061
+          }
+        ],
+        "width": 1316
+      },
+      {
+        "count": 22,
+        "id": "discovery-models",
+        "left": 2997,
+        "max": 5994,
+        "pitch": 333,
+        "visible": [
+          {
+            "href": "/ru/catalogue/items/c645c092-e88c-4b85-b02b-2e1f4a5238a2",
+            "name": "ВАЗ-2121 «Нива»",
+            "x": 62
+          },
+          {
+            "href": "/ru/catalogue/items/8bda3b30-b1ad-44dd-8489-fb0968468ffa",
+            "name": "РАФ-2203",
+            "x": 395
+          },
+          {
+            "href": "/ru/catalogue/items/aaedbab6-7533-4d26-827d-7312c9e98d43",
+            "name": "ВАЗ-2101",
+            "x": 728
+          },
+          {
+            "href": "/ru/catalogue/items/e0043d18-c72a-4bcb-a22f-f926ba51afbd",
+            "name": "ГАЗ-24 Волга",
+            "x": 1061
+          }
+        ],
+        "width": 1316
+      }
+    ]
+  },
+  {
+    "case": "ru-desktop-left-discovery-manufacturers",
+    "before": {
+      "count": 28,
+      "id": "discovery-manufacturers",
+      "left": 3996,
+      "max": 7992,
+      "pitch": 333,
+      "visible": [
+        {
+          "href": "/ru/catalogue/manufacturers/b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "name": "deagostini",
+          "x": 62
+        },
+        {
+          "href": "/ru/catalogue/sections/nash-avtoprom",
+          "name": "Наш автопром",
+          "x": 395
+        },
+        {
+          "href": "/ru/catalogue/sections/saratov-lineage",
+          "name": "Саратовская линия",
+          "x": 728
+        },
+        {
+          "href": "/ru/catalogue/sections/soviet-factory-models",
+          "name": "Советские заводские модели",
+          "x": 1061
+        }
+      ],
+      "width": 1316
+    },
+    "after": {
+      "count": 28,
+      "id": "discovery-manufacturers",
+      "left": 3996,
+      "max": 7992,
+      "pitch": 333,
+      "visible": [
+        {
+          "href": "/ru/catalogue/manufacturers/082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+          "name": "DiP Models",
+          "x": 62
+        },
+        {
+          "href": "/ru/catalogue/manufacturers/b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "name": "deagostini",
+          "x": 395
+        },
+        {
+          "href": "/ru/catalogue/sections/nash-avtoprom",
+          "name": "Наш автопром",
+          "x": 728
+        },
+        {
+          "href": "/ru/catalogue/sections/saratov-lineage",
+          "name": "Саратовская линия",
+          "x": 1061
+        }
+      ],
+      "width": 1316
+    },
+    "samples": [
+      {
+        "left": 3995,
+        "x": 63
+      },
+      {
+        "left": 3990.5,
+        "x": 67.5
+      },
+      {
+        "left": 3983,
+        "x": 75
+      },
+      {
+        "left": 3965.5,
+        "x": 92.5
+      },
+      {
+        "left": 3938,
+        "x": 120
+      },
+      {
+        "left": 3885,
+        "x": 173
+      },
+      {
+        "left": 3837.5,
+        "x": 220.5
+      },
+      {
+        "left": 3796.5,
+        "x": 261.5
+      },
+      {
+        "left": 3771,
+        "x": 287
+      },
+      {
+        "left": 3748.5,
+        "x": 309.5
+      },
+      {
+        "left": 3732,
+        "x": 326
+      },
+      {
+        "left": 3719,
+        "x": 339
+      },
+      {
+        "left": 3709,
+        "x": 349
+      },
+      {
+        "left": 3699.5,
+        "x": 358.5
+      },
+      {
+        "left": 3692,
+        "x": 366
+      },
+      {
+        "left": 3685.5,
+        "x": 372.5
+      },
+      {
+        "left": 3681,
+        "x": 377
+      },
+      {
+        "left": 3676,
+        "x": 382
+      },
+      {
+        "left": 3673,
+        "x": 385
+      },
+      {
+        "left": 3669.5,
+        "x": 388.5
+      },
+      {
+        "left": 3667.5,
+        "x": 390.5
+      },
+      {
+        "left": 3665.5,
+        "x": 392.5
+      },
+      {
+        "left": 3664.5,
+        "x": 393.5
+      },
+      {
+        "left": 3663.5,
+        "x": 394.5
+      },
+      {
+        "left": 3663,
+        "x": 395
+      },
+      {
+        "left": 3663,
+        "x": 395
+      },
+      {
+        "left": 3663,
+        "x": 395
+      },
+      {
+        "left": 3996,
+        "x": 395
+      },
+      {
+        "left": 3996,
+        "x": 395
+      },
+      {
+        "left": 3996,
+        "x": 395
+      },
+      {
+        "left": 3996,
+        "x": 395
+      },
+      {
+        "left": 3996,
+        "x": 395
+      },
+      {
+        "left": 3996,
+        "x": 395
+      },
+      {
+        "left": 3996,
+        "x": 395
+      },
+      {
+        "left": 3996,
+        "x": 395
+      },
+      {
+        "left": 3996,
+        "x": 395
+      },
+      {
+        "left": 3996,
+        "x": 395
+      },
+      {
+        "left": 3996,
+        "x": 395
+      },
+      {
+        "left": 3996,
+        "x": 395
+      },
+      {
+        "left": 3996,
+        "x": 395
+      },
+      {
+        "left": 3996,
+        "x": 395
+      },
+      {
+        "left": 3996,
+        "x": 395
+      },
+      {
+        "left": 3996,
+        "x": 395
+      },
+      {
+        "left": 3996,
+        "x": 395
+      },
+      {
+        "left": 3996,
+        "x": 395
+      }
+    ]
+  },
+  {
+    "case": "ru-desktop-left-discovery-models",
+    "before": {
+      "count": 22,
+      "id": "discovery-models",
+      "left": 2997,
+      "max": 5994,
+      "pitch": 333,
+      "visible": [
+        {
+          "href": "/ru/catalogue/items/c645c092-e88c-4b85-b02b-2e1f4a5238a2",
+          "name": "ВАЗ-2121 «Нива»",
+          "x": 62
+        },
+        {
+          "href": "/ru/catalogue/items/8bda3b30-b1ad-44dd-8489-fb0968468ffa",
+          "name": "РАФ-2203",
+          "x": 395
+        },
+        {
+          "href": "/ru/catalogue/items/aaedbab6-7533-4d26-827d-7312c9e98d43",
+          "name": "ВАЗ-2101",
+          "x": 728
+        },
+        {
+          "href": "/ru/catalogue/items/e0043d18-c72a-4bcb-a22f-f926ba51afbd",
+          "name": "ГАЗ-24 Волга",
+          "x": 1061
+        }
+      ],
+      "width": 1316
+    },
+    "after": {
+      "count": 22,
+      "id": "discovery-models",
+      "left": 2997,
+      "max": 5994,
+      "pitch": 333,
+      "visible": [
+        {
+          "href": "/ru/catalogue/items/9b31b4ce-e5fa-4d9a-a99a-358b1abb8d91",
+          "name": "Лада ВАЗ-2106 («Жигули») — тёмно-красный",
+          "x": 62
+        },
+        {
+          "href": "/ru/catalogue/items/c645c092-e88c-4b85-b02b-2e1f4a5238a2",
+          "name": "ВАЗ-2121 «Нива»",
+          "x": 395
+        },
+        {
+          "href": "/ru/catalogue/items/8bda3b30-b1ad-44dd-8489-fb0968468ffa",
+          "name": "РАФ-2203",
+          "x": 728
+        },
+        {
+          "href": "/ru/catalogue/items/aaedbab6-7533-4d26-827d-7312c9e98d43",
+          "name": "ВАЗ-2101",
+          "x": 1061
+        }
+      ],
+      "width": 1316
+    },
+    "samples": [
+      {
+        "left": 2700.5,
+        "x": 358.5
+      },
+      {
+        "left": 2693,
+        "x": 366
+      },
+      {
+        "left": 2686.5,
+        "x": 372.5
+      },
+      {
+        "left": 2681.5,
+        "x": 377.5
+      },
+      {
+        "left": 2677,
+        "x": 382
+      },
+      {
+        "left": 2673.5,
+        "x": 385.5
+      },
+      {
+        "left": 2670.5,
+        "x": 388.5
+      },
+      {
+        "left": 2668.5,
+        "x": 390.5
+      },
+      {
+        "left": 2666.5,
+        "x": 392.5
+      },
+      {
+        "left": 2665.5,
+        "x": 393.5
+      },
+      {
+        "left": 2664.5,
+        "x": 394.5
+      },
+      {
+        "left": 2664,
+        "x": 395
+      },
+      {
+        "left": 2664,
+        "x": 395
+      },
+      {
+        "left": 2664,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      },
+      {
+        "left": 2997,
+        "x": 395
+      }
+    ]
+  },
+  {
+    "case": "ru-desktop-rapid-discovery-manufacturers",
+    "before": {
+      "count": 28,
+      "id": "discovery-manufacturers",
+      "left": 3996,
+      "max": 7992,
+      "pitch": 333,
+      "visible": [
+        {
+          "href": "/ru/catalogue/manufacturers/082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+          "name": "DiP Models",
+          "x": 62
+        },
+        {
+          "href": "/ru/catalogue/manufacturers/b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "name": "deagostini",
+          "x": 395
+        },
+        {
+          "href": "/ru/catalogue/sections/nash-avtoprom",
+          "name": "Наш автопром",
+          "x": 728
+        },
+        {
+          "href": "/ru/catalogue/sections/saratov-lineage",
+          "name": "Саратовская линия",
+          "x": 1061
+        }
+      ],
+      "width": 1316
+    },
+    "afterFourLeft": {
+      "count": 28,
+      "id": "discovery-manufacturers",
+      "left": 3663,
+      "max": 7992,
+      "pitch": 333,
+      "visible": [
+        {
+          "href": "/ru/catalogue/manufacturers/040596c4-a10c-43c5-82b8-71d4a60ad344",
+          "name": "Vector Models",
+          "x": 62
+        },
+        {
+          "href": "/ru/catalogue/manufacturers/b3660f79-39ec-4bbd-b450-deddb777ac65",
+          "name": "ICV Models",
+          "x": 395
+        },
+        {
+          "href": "/ru/catalogue/manufacturers/6c235d88-d6af-45c6-80f3-45a7130db5a7",
+          "name": "Наши Грузовики",
+          "x": 728
+        },
+        {
+          "href": "/ru/catalogue/manufacturers/36be965d-6008-5df4-9d2c-872123272b57",
+          "name": "IST Models",
+          "x": 1061
+        }
+      ],
+      "width": 1316
+    },
+    "afterFourRight": {
+      "count": 28,
+      "id": "discovery-manufacturers",
+      "left": 4328.5,
+      "max": 7992,
+      "pitch": 333,
+      "visible": [
+        {
+          "href": "/ru/catalogue/manufacturers/082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+          "name": "DiP Models",
+          "x": 62.5
+        },
+        {
+          "href": "/ru/catalogue/manufacturers/b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "name": "deagostini",
+          "x": 395.5
+        },
+        {
+          "href": "/ru/catalogue/sections/nash-avtoprom",
+          "name": "Наш автопром",
+          "x": 728.5
+        },
+        {
+          "href": "/ru/catalogue/sections/saratov-lineage",
+          "name": "Саратовская линия",
+          "x": 1061.5
+        }
+      ],
+      "width": 1316
+    }
+  },
+  {
+    "case": "ru-desktop-rapid-discovery-models",
+    "before": {
+      "count": 22,
+      "id": "discovery-models",
+      "left": 2997,
+      "max": 5994,
+      "pitch": 333,
+      "visible": [
+        {
+          "href": "/ru/catalogue/items/9b31b4ce-e5fa-4d9a-a99a-358b1abb8d91",
+          "name": "Лада ВАЗ-2106 («Жигули») — тёмно-красный",
+          "x": 62
+        },
+        {
+          "href": "/ru/catalogue/items/c645c092-e88c-4b85-b02b-2e1f4a5238a2",
+          "name": "ВАЗ-2121 «Нива»",
+          "x": 395
+        },
+        {
+          "href": "/ru/catalogue/items/8bda3b30-b1ad-44dd-8489-fb0968468ffa",
+          "name": "РАФ-2203",
+          "x": 728
+        },
+        {
+          "href": "/ru/catalogue/items/aaedbab6-7533-4d26-827d-7312c9e98d43",
+          "name": "ВАЗ-2101",
+          "x": 1061
+        }
+      ],
+      "width": 1316
+    },
+    "afterFourLeft": {
+      "count": 22,
+      "id": "discovery-models",
+      "left": 2664.5,
+      "max": 5994,
+      "pitch": 333,
+      "visible": [
+        {
+          "href": "/ru/catalogue/items/31c2db81-b778-562e-8c42-10ec33d631de",
+          "name": "Москвич-407",
+          "x": 61.5
+        },
+        {
+          "href": "/ru/catalogue/items/48f43ed7-4b06-4011-be9f-71e705b08202",
+          "name": "Москвич-2140 — оранжевый",
+          "x": 394.5
+        },
+        {
+          "href": "/ru/catalogue/items/49e115bc-d7d0-40bb-a93a-f87d42317db3",
+          "name": "Лада ВАЗ-2102 — синий",
+          "x": 727.5
+        },
+        {
+          "href": "/ru/catalogue/items/8f600563-af03-5915-9f30-6c1df847a1bd",
+          "name": "ВАЗ-2103 «Жигули»",
+          "x": 1060.5
+        }
+      ],
+      "width": 1316
+    },
+    "afterFourRight": {
+      "count": 22,
+      "id": "discovery-models",
+      "left": 3329.5,
+      "max": 5994,
+      "pitch": 333,
+      "visible": [
+        {
+          "href": "/ru/catalogue/items/9b31b4ce-e5fa-4d9a-a99a-358b1abb8d91",
+          "name": "Лада ВАЗ-2106 («Жигули») — тёмно-красный",
+          "x": 62.5
+        },
+        {
+          "href": "/ru/catalogue/items/c645c092-e88c-4b85-b02b-2e1f4a5238a2",
+          "name": "ВАЗ-2121 «Нива»",
+          "x": 395.5
+        },
+        {
+          "href": "/ru/catalogue/items/8bda3b30-b1ad-44dd-8489-fb0968468ffa",
+          "name": "РАФ-2203",
+          "x": 728.5
+        },
+        {
+          "href": "/ru/catalogue/items/aaedbab6-7533-4d26-827d-7312c9e98d43",
+          "name": "ВАЗ-2101",
+          "x": 1061.5
+        }
+      ],
+      "width": 1316
+    }
+  },
+  {
+    "case": "ru-resize-390",
+    "tracks": [
+      {
+        "count": 28,
+        "id": "discovery-manufacturers",
+        "left": 4186,
+        "max": 8694,
+        "pitch": 322,
+        "visible": [
+          {
+            "href": "/ru/catalogue/manufacturers/082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+            "name": "DiP Models",
+            "x": 42
+          }
+        ],
+        "width": 306
+      },
+      {
+        "count": 22,
+        "id": "discovery-models",
+        "left": 3220,
+        "max": 6762,
+        "pitch": 322,
+        "visible": [
+          {
+            "href": "/ru/catalogue/items/9b31b4ce-e5fa-4d9a-a99a-358b1abb8d91",
+            "name": "Лада ВАЗ-2106 («Жигули») — тёмно-красный",
+            "x": 42
+          }
+        ],
+        "width": 306
+      }
+    ],
+    "overflow": {
+      "document": 390,
+      "viewport": 390
+    }
+  },
+  {
+    "case": "ru-resize-320",
+    "tracks": [
+      {
+        "count": 28,
+        "id": "discovery-manufacturers",
+        "left": 3276,
+        "max": 6804,
+        "pitch": 252,
+        "visible": [
+          {
+            "href": "/ru/catalogue/manufacturers/082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+            "name": "DiP Models",
+            "x": 42
+          }
+        ],
+        "width": 236
+      },
+      {
+        "count": 22,
+        "id": "discovery-models",
+        "left": 2520,
+        "max": 5292,
+        "pitch": 252,
+        "visible": [
+          {
+            "href": "/ru/catalogue/items/9b31b4ce-e5fa-4d9a-a99a-358b1abb8d91",
+            "name": "Лада ВАЗ-2106 («Жигули») — тёмно-красный",
+            "x": 42
+          }
+        ],
+        "width": 236
+      }
+    ],
+    "overflow": {
+      "document": 320,
+      "viewport": 320
+    }
+  },
+  {
+    "case": "ru-resize-768",
+    "tracks": [
+      {
+        "count": 28,
+        "id": "discovery-manufacturers",
+        "left": 4368,
+        "max": 8736,
+        "pitch": 336,
+        "visible": [
+          {
+            "href": "/ru/catalogue/manufacturers/082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+            "name": "DiP Models",
+            "x": 56
+          },
+          {
+            "href": "/ru/catalogue/manufacturers/b9f200e2-d4dd-4b82-801b-09b131384cfc",
+            "name": "deagostini",
+            "x": 392
+          }
+        ],
+        "width": 656
+      },
+      {
+        "count": 22,
+        "id": "discovery-models",
+        "left": 3360,
+        "max": 6720,
+        "pitch": 336,
+        "visible": [
+          {
+            "href": "/ru/catalogue/items/9b31b4ce-e5fa-4d9a-a99a-358b1abb8d91",
+            "name": "Лада ВАЗ-2106 («Жигули») — тёмно-красный",
+            "x": 56
+          },
+          {
+            "href": "/ru/catalogue/items/c645c092-e88c-4b85-b02b-2e1f4a5238a2",
+            "name": "ВАЗ-2121 «Нива»",
+            "x": 392
+          }
+        ],
+        "width": 656
+      }
+    ],
+    "overflow": {
+      "document": 768,
+      "viewport": 768
+    }
+  },
+  {
+    "case": "en-mobile-initial-reduced-motion",
+    "tracks": [
+      {
+        "count": 28,
+        "id": "discovery-manufacturers",
+        "left": 0,
+        "max": 8694,
+        "pitch": 322,
+        "visible": [
+          {
+            "href": "/en/catalogue/manufacturers/b9f200e2-d4dd-4b82-801b-09b131384cfc",
+            "name": "deagostini",
+            "x": 42
+          }
+        ],
+        "width": 306
+      },
+      {
+        "count": 22,
+        "id": "discovery-models",
+        "left": 0,
+        "max": 6762,
+        "pitch": 322,
+        "visible": [
+          {
+            "href": "/en/catalogue/items/c645c092-e88c-4b85-b02b-2e1f4a5238a2",
+            "name": "VAZ-2121 «Niva»",
+            "x": 42
+          }
+        ],
+        "width": 306
+      }
+    ]
+  },
+  {
+    "case": "en-mobile-model-full-cycle-keyboard",
+    "steps": 22,
+    "unique": 22,
+    "visited": [
+      "/en/catalogue/items/9b31b4ce-e5fa-4d9a-a99a-358b1abb8d91",
+      "/en/catalogue/items/8f600563-af03-5915-9f30-6c1df847a1bd",
+      "/en/catalogue/items/49e115bc-d7d0-40bb-a93a-f87d42317db3",
+      "/en/catalogue/items/48f43ed7-4b06-4011-be9f-71e705b08202",
+      "/en/catalogue/items/31c2db81-b778-562e-8c42-10ec33d631de",
+      "/en/catalogue/items/e13281ab-d7a9-4f3f-ba6d-64e7b50fde58",
+      "/en/catalogue/items/94290d2f-32f8-4909-ac6f-b8fde1440b97",
+      "/en/catalogue/items/8567cd68-604a-4f0e-8f15-e35e86fa0058",
+      "/en/catalogue/items/bf2aadde-3dc0-43de-85a2-aeaaf2bb0172",
+      "/en/catalogue/items/2dd9e245-cdac-420d-b6db-0eda53389c2e",
+      "/en/catalogue/items/53010bc0-d792-4509-9cb5-cfb573c6225a",
+      "/en/catalogue/items/d5544ac2-1961-4a01-8d63-915c6985122a",
+      "/en/catalogue/items/cef586aa-4564-41b8-8b01-53b0b5be0c35",
+      "/en/catalogue/items/87cea6c6-9eeb-46b1-bd4f-2905dd95555e",
+      "/en/catalogue/items/af8059dd-09e5-4e61-aef5-2faccf8fb832",
+      "/en/catalogue/items/e231f01b-7312-4ccd-b19f-1d64d4ba7dcd",
+      "/en/catalogue/items/3a09931a-9b95-44d8-8494-bedf32a4c0e4",
+      "/en/catalogue/items/b5cab3c2-412e-460e-accf-e8378aa629f2",
+      "/en/catalogue/items/e0043d18-c72a-4bcb-a22f-f926ba51afbd",
+      "/en/catalogue/items/aaedbab6-7533-4d26-827d-7312c9e98d43",
+      "/en/catalogue/items/8bda3b30-b1ad-44dd-8489-fb0968468ffa",
+      "/en/catalogue/items/c645c092-e88c-4b85-b02b-2e1f4a5238a2"
+    ],
+    "after": {
+      "count": 22,
+      "id": "discovery-models",
+      "left": 0,
+      "max": 6762,
+      "pitch": 322,
+      "visible": [
+        {
+          "href": "/en/catalogue/items/c645c092-e88c-4b85-b02b-2e1f4a5238a2",
+          "name": "VAZ-2121 «Niva»",
+          "x": 42
+        }
+      ],
+      "width": 306
+    }
+  },
+  {
+    "case": "en-mobile-maker-full-cycle-keyboard",
+    "steps": 28,
+    "unique": 28,
+    "visited": [
+      "/en/catalogue/manufacturers/082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+      "/en/catalogue/manufacturers/36be965d-6008-5df4-9d2c-872123272b57",
+      "/en/catalogue/manufacturers/6c235d88-d6af-45c6-80f3-45a7130db5a7",
+      "/en/catalogue/manufacturers/b3660f79-39ec-4bbd-b450-deddb777ac65",
+      "/en/catalogue/manufacturers/040596c4-a10c-43c5-82b8-71d4a60ad344",
+      "/en/catalogue/manufacturers/2d9951dc-5355-4cd6-9242-a45379c79ccb",
+      "/en/catalogue/manufacturers/590714d5-2e5b-45be-b2f5-4a65e12bfd8c",
+      "/en/catalogue/manufacturers/06e08179-3f21-4227-85b6-64bb3c590e08",
+      "/en/catalogue/manufacturers/bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+      "/en/catalogue/manufacturers/cfc2e979-c4ef-4722-bd8a-662935675a20",
+      "/en/catalogue/manufacturers/19043478-ff2a-4595-9348-971be67aab60",
+      "/en/catalogue/manufacturers/d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+      "/en/catalogue/manufacturers/c33e5546-201e-4808-8ee1-4b2fa31f0876",
+      "/en/catalogue/manufacturers/326bba57-9a0b-41dc-b1df-e3e55907bc8f",
+      "/en/catalogue/manufacturers/e7b7a035-61ca-4e09-8903-4f4d6e81bd51",
+      "/en/catalogue/manufacturers/c3cac1d9-86c5-4620-a5a0-d87fc82f6661",
+      "/en/catalogue/manufacturers/ee4b3eef-4dd1-42ec-9fa4-ba553d59003e",
+      "/en/catalogue/manufacturers/c7faf5bf-5a97-448a-86dd-f7e091d804dc",
+      "/en/catalogue/manufacturers/82bd4087-1b86-408c-989a-ee4ff9cfbecb",
+      "/en/catalogue/manufacturers/0bd0d63e-01fa-410c-99df-693d95d4b06e",
+      "/en/catalogue/manufacturers/893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "/en/catalogue/manufacturers/836e1ee5-7942-44e9-b348-dfece17459c9",
+      "/en/catalogue/manufacturers/0268042b-96f1-4b37-9dae-681535d84003",
+      "/en/catalogue/manufacturers/d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+      "/en/catalogue/sections/soviet-factory-models",
+      "/en/catalogue/sections/saratov-lineage",
+      "/en/catalogue/sections/nash-avtoprom",
+      "/en/catalogue/manufacturers/b9f200e2-d4dd-4b82-801b-09b131384cfc"
+    ],
+    "after": {
+      "count": 28,
+      "id": "discovery-manufacturers",
+      "left": 0,
+      "max": 8694,
+      "pitch": 322,
+      "visible": [
+        {
+          "href": "/en/catalogue/manufacturers/b9f200e2-d4dd-4b82-801b-09b131384cfc",
+          "name": "deagostini",
+          "x": 42
+        }
+      ],
+      "width": 306
+    }
+  },
+  {
+    "case": "en-mobile-single-interactive-set",
+    "document": 390,
+    "hearts": 22,
+    "manufacturerLinks": 28,
+    "modelLinks": 22,
+    "viewport": 390
+  },
+  {
+    "case": "ru-final-ordinary-viewport",
+    "tracks": [
+      {
+        "count": 28,
+        "id": "discovery-manufacturers",
+        "left": 0,
+        "max": 7992,
+        "pitch": 333,
+        "visible": [
+          {
+            "href": "/ru/catalogue/manufacturers/b9f200e2-d4dd-4b82-801b-09b131384cfc",
+            "name": "deagostini",
+            "x": 62
+          },
+          {
+            "href": "/ru/catalogue/sections/nash-avtoprom",
+            "name": "Наш автопром",
+            "x": 395
+          },
+          {
+            "href": "/ru/catalogue/sections/saratov-lineage",
+            "name": "Саратовская линия",
+            "x": 728
+          },
+          {
+            "href": "/ru/catalogue/sections/soviet-factory-models",
+            "name": "Советские заводские модели",
+            "x": 1061
+          }
+        ],
+        "width": 1316
+      },
+      {
+        "count": 22,
+        "id": "discovery-models",
+        "left": 0,
+        "max": 5994,
+        "pitch": 333,
+        "visible": [
+          {
+            "href": "/ru/catalogue/items/c645c092-e88c-4b85-b02b-2e1f4a5238a2",
+            "name": "ВАЗ-2121 «Нива»",
+            "x": 62
+          },
+          {
+            "href": "/ru/catalogue/items/8bda3b30-b1ad-44dd-8489-fb0968468ffa",
+            "name": "РАФ-2203",
+            "x": 395
+          },
+          {
+            "href": "/ru/catalogue/items/aaedbab6-7533-4d26-827d-7312c9e98d43",
+            "name": "ВАЗ-2101",
+            "x": 728
+          },
+          {
+            "href": "/ru/catalogue/items/e0043d18-c72a-4bcb-a22f-f926ba51afbd",
+            "name": "ГАЗ-24 Волга",
+            "x": 1061
+          }
+        ],
+        "width": 1316
+      }
+    ],
+    "page": {
+      "document": 1440,
+      "locale": "ru",
+      "viewport": 1440
+    },
+    "overridesReset": true
+  }
+]

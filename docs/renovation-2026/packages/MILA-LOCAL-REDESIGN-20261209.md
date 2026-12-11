@@ -108,3 +108,14 @@ evidence, authenticated APIs and administrative workflows remain intact. Enable 
 full-viewport image viewer with Close/Escape, focus return and scroll restoration, reusing
 the existing detail image and required public attribution. This follow-up updates the local
 RU/EN stand and the educational UI snapshot, with no production deployment or Saratov expansion.
+
+## Owner-corrected continuous carousels, 11 December
+
+Replace the boundary-to-boundary scrolling described on 10 December with a continuous
+one-card step in either direction. The initial visible first logical card sits within a
+buffered, circular presentation; Previous reveals the preceding card by moving left,
+without a smooth trip through the rest of the list. Rebalance offscreen entries without
+changing the visible content or duplicating interactive cards. Preserve stable card
+instances, image state, Favourites/collection actions, touch scrolling, reduced motion,
+responsive sizing and RU/EN. Apply this to both manufacturers and popular models, refresh
+the local stand and educational snapshot, and retain the established Mila commit attribution.

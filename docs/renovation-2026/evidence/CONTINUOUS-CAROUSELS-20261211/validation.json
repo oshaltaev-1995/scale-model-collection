@@ -1,0 +1,46 @@
+{
+  "frontend": {
+    "full_suite": {
+      "files_passed": 123,
+      "tests_passed": 1056,
+      "revision_note": "Before final partial-overflow guard and native-snap resize ordering fixes."
+    },
+    "final_focused_suite": {
+      "files_passed": 2,
+      "tests_passed": 22
+    },
+    "lint": "PASS",
+    "scoped_prettier": "PASS",
+    "i18n": {
+      "en": 4204,
+      "ru": 4204
+    },
+    "final_en_ru_build": "PASS"
+  },
+  "browser": {
+    "checks_passed": 13,
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "locales": [
+      "ru",
+      "en"
+    ],
+    "one_card_monotonic_animation": true,
+    "rapid_four_steps_both_tracks": true,
+    "resize_visible_card_preserved": true,
+    "keyboard_reduced_motion_full_cycles": {
+      "manufacturers": 28,
+      "models": 22
+    },
+    "single_interactive_set": true,
+    "overrides_reset": true,
+    "result": "PASS"
+  },
+  "backend_changes": false,
+  "production_deployment": false,
+  "all_required_checks_passed": true
+}

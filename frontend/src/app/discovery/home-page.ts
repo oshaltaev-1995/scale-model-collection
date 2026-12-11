@@ -12,6 +12,7 @@ import {
   CatalogueService,
 } from '../core/catalogue.service';
 import { CatalogueDiscovery, DiscoveryService } from './discovery.service';
+import { LoopingCarousel } from '../ui/looping-carousel';
 
 type DiscoveryCatalogue =
   | { kind: 'manufacturer'; key: string; value: CatalogueManufacturer }
@@ -19,7 +20,7 @@ type DiscoveryCatalogue =
 
 @Component({
   selector: 'app-discovery-home-page',
-  imports: [RouterLink, CatalogueCard],
+  imports: [RouterLink, CatalogueCard, LoopingCarousel],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
 })
@@ -180,25 +181,6 @@ export class DiscoveryHomePage implements OnDestroy {
       error: unavailable,
     });
     this.logoRequests.set(id, request);
-  }
-
-  protected scroll(track: HTMLElement, direction: -1 | 1): void {
-    const maximum = Math.max(0, track.scrollWidth - track.clientWidth);
-    if (maximum <= 1 || track.clientWidth <= 0) return;
-    const current = Math.min(maximum, Math.max(0, track.scrollLeft));
-    const left =
-      direction < 0
-        ? current <= 1
-          ? maximum
-          : Math.max(0, current - track.clientWidth)
-        : current >= maximum - 1
-          ? 0
-          : Math.min(maximum, current + track.clientWidth);
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    track.scrollTo({
-      left,
-      behavior: reducedMotion ? 'auto' : 'smooth',
-    });
   }
 
   ngOnDestroy(): void {

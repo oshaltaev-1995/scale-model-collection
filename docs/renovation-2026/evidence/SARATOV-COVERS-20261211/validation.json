@@ -1,0 +1,136 @@
+{
+  "schema": "OMA_SARATOV_COVER_PUBLICATION_VALIDATION_V1",
+  "recorded_at": "2026-12-11T20:40:04.334096+00:00",
+  "scope": "Owner-authorized production primary covers only; no application deployment, migration, card merge or execution UI.",
+  "input_archive": {
+    "filename": "OMA_VERSTAS_Saratov_Audit_and_Covers_2026-12-11.zip",
+    "sha256": "8ad26304623151795d49d5fe567e642b8d8902b7bc15665843bab9f6636378cb",
+    "ZIP_entries": 124,
+    "ZIP_CRC_passed": true,
+    "declared_source_SHA_entries_verified": 123,
+    "safe_paths_no_symlinks_no_bombs": true,
+    "archive_code_executed": false
+  },
+  "final_counts": {
+    "catalogue_cards": 54,
+    "unique_changed_cards": 48,
+    "archive_final_covers": 31,
+    "technical_final_covers": 17,
+    "retained_covers": 6,
+    "publication_events": 49,
+    "new_generations": 0,
+    "new_vehicle_draws_or_repaints": 0
+  },
+  "technical_originals": {
+    "first_batch": 16,
+    "owner_requested_black_A31": 1,
+    "actual_full_size_originals": 17,
+    "original_SHA_preserved": 17,
+    "independent_root_visual_acceptance": 17,
+    "new_generation": false,
+    "A6_post52_pale_roof_source_pixels_protected": true,
+    "A31_background_only_patch_rechecked": true
+  },
+  "technical_contract": {
+    "PNG_canvas": [1536, 1024],
+    "PNG_mode": "RGB",
+    "free_background": "#F3EAD8",
+    "uniform_body_width_target": 0.69,
+    "uniform_scale_no_axis_stretch": true,
+    "natural_height_preserved": true,
+    "height_advisory_exceptions": ["A31", "A42"],
+    "published_WebP_gallery": [960, 640],
+    "published_WebP_detail": [1536, 1024],
+    "combined_passenger_car_size_advisory_for_17": {
+      "pass": 7,
+      "review": 8,
+      "fail": 2
+    },
+    "canvas_opacity_background_clipping_pass": 17,
+    "advisory_limit": "Combined width/height heuristics are not universal vehicle geometry requirements. They are reported without axis stretching or hidden numeric override."
+  },
+  "held_archive_candidates": [
+    {
+      "base_id": "A1",
+      "catalogue_item_id": "b5cab3c2-412e-460e-accf-e8378aa629f2",
+      "held_archive_member": "replacement_covers/sar-a1-standard--light-blue.png",
+      "held_archive_PNG_sha256": "c8f66dc7b3ff11accf3350cdc2135481e4aca3c909ad32704fb819d801fa2452",
+      "reason": "Replacement front/headlamp execution not confirmed by an exact available source; preserve accepted original.",
+      "final_action": "technical_normalization_of_previous_accepted_master"
+    },
+    {
+      "base_id": "A3",
+      "catalogue_item_id": "0898b923-0941-49cf-95fe-582f4a3aac1e",
+      "held_archive_member": "replacement_covers/sar-a3-standard--pistachio.png",
+      "held_archive_PNG_sha256": "24c14232da56c2f5f4a8c01faff558f7940c2671cd893d144d4edcaa8d9b32f4",
+      "reason": "Four-headlamp replacement not independently confirmed for the chosen base execution; preserve accepted two-headlamp original.",
+      "final_action": "technical_normalization_of_previous_accepted_master"
+    },
+    {
+      "base_id": "A6",
+      "catalogue_item_id": "d1ebc6f4-8cd8-40e5-b7f5-6f77130c26d7",
+      "held_archive_member": "replacement_covers/sar-a6-standard--olive.png",
+      "held_archive_PNG_sha256": "755b655ce3559adae0c17ceea182df98c0578ec54ae14543779764d5bc85d7a2",
+      "reason": "Replacement front/headlamp execution not confirmed by an exact available source; preserve accepted original.",
+      "final_action": "technical_normalization_of_previous_accepted_master"
+    },
+    {
+      "base_id": "A35",
+      "catalogue_item_id": "893ca037-b9cd-47cd-bab9-9ab96851b6fe",
+      "held_archive_member": "replacement_covers/sar-a35-standard--light-blue.png",
+      "held_archive_PNG_sha256": "6007b131bfe26f3230f8d9c68fc6f662888d1285d9383020594219b4800c683d",
+      "reason": "Replacement is near profile; preserve accepted original three-quarter pose.",
+      "final_action": "technical_normalization_of_previous_accepted_master"
+    }
+  ],
+  "final_anonymous_verification": {
+    "started_at": "2026-12-11T20:30:18.064954+00:00",
+    "completed_at": "2026-12-11T20:30:40.111995+00:00",
+    "public_UUIDs_RU_EN": 54,
+    "exact_final_media_bindings_RU_EN": 54,
+    "retained_media_and_gallery_body_exact": 6,
+    "source_candidate_PNG_SHA_verified": 48,
+    "gallery_bodies_decoded": 54,
+    "detail_bodies_decoded": 48,
+    "image_bodies_total": 102,
+    "decoded_opaque_WebP_bodies": 102,
+    "image_bodies_without_EXIF_XMP_ICC": 102,
+    "new_derivatives_byte_exact_to_reproduced_official_WebP": 96,
+    "new_derivatives_total": 96,
+    "business_metadata_differences_RU_EN": 0,
+    "updated_at_differences_RU_EN": 0,
+    "global_catalogue_count_RU_EN": {
+      "ru": 4057,
+      "en": 4057
+    },
+    "quality": {
+      "derivatives_byte_exact_to_reproduced_official_WebP": 96,
+      "derivatives_total": 96,
+      "max_PNG_reference_RGB_MAE": 1.72999,
+      "max_foreground_MAE": 4.6953,
+      "min_PSNR_dB": 35.141,
+      "max_framing_bbox_delta192": 1,
+      "max_border_channel_delta": 2
+    },
+    "all12_before_after_sheets_viewed": true
+  },
+  "comparison_method": "Each approved PNG was separately resized without crop and encoded with the repository transform: WebP quality82/method6/exact=True. All96 fetched derivative bodies matched the reproduced WebP bytes. PNG hashes were not compared directly with lossy WebP hashes.",
+  "media_history": {
+    "workflow": "Official Owner publication creates/selects media append-only; earlier approved media are retained in history.",
+    "receipt_events": 49,
+    "anonymous_API_limit": "Full private media history is not exposed anonymously; its preservation is evidenced by Owner publication receipts and the previous→new media chain."
+  },
+  "visual_scope_limit": "Final-public comparison verifies accepted cover selection/transport/framing. It is not a new independent historical audit of every factory colour, detail or earlier generation input.",
+  "evidence_source_receipts": {
+    "final_public_QA_sha256": "9ff4bafc7e3d463dce636009f7c90159a6bb8909a9553bfe70724de3e501c1f8",
+    "archive_publication_receipts_sha256": "a76dec01eaf402e32aa731e3bf7da00de43adad96e61fade25e117ab9825b7d2",
+    "technical_publication_receipts_sha256": "a10c2b912016519795211445c021c02aaca3a6a0bafd6e6eefef50a7ec9ae6e1",
+    "normalization_metrics_sha256": "3133c8187cb5b200130bc3ad0e42dbfeaf7be3417b3891b6939e828ce7cf095b"
+  },
+  "privacy": {
+    "signed_URLs": false,
+    "credentials": false,
+    "absolute_personal_paths": false,
+    "source_photos_or_large_PNGs_copied_into_repository": false
+  }
+}

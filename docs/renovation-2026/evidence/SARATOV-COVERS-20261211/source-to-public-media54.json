@@ -1,0 +1,1839 @@
+{
+  "schema": "OMA_SARATOV_COVER_SOURCE_TO_PUBLIC_MEDIA54_V1",
+  "verified_at": "2026-12-11T20:30:40.111995+00:00",
+  "counts": {
+    "catalogue_cards": 54,
+    "unique_changed_cards": 48,
+    "archive_final_covers": 31,
+    "technical_final_covers": 17,
+    "retained_covers": 6,
+    "publication_events": 49,
+    "new_generations": 0,
+    "new_vehicle_draws_or_repaints": 0
+  },
+  "items": [
+    {
+      "base_id": "A1",
+      "catalogue_item_id": "b5cab3c2-412e-460e-accf-e8378aa629f2",
+      "name_ru": "Москвич-408",
+      "name_en": "Москвич-408",
+      "action": "technical_normalization",
+      "before": {
+        "media_id": "42a12a9a-3b11-54d2-814d-2cda2938c828",
+        "gallery_WebP_sha256": "294a2eb6256bf5be6a7c943c5109cd29b6001fe26e71a02bf33b8bdcff4c45e4"
+      },
+      "final": {
+        "media_id": "b16a681d-02d3-52a9-8041-8d847074ac31",
+        "gallery_WebP_sha256": "e386c1762f916d7108bec3b8e88827af15f58d6e9166809fe81ba2eff4f59436",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "e8c540adb40f18d5ef8334112ab7f6564a145891323a709d09c7b1da7bd70909",
+        "detail_WebP_sha256": "afbc185725c4fe83d6584e17dc8a683f441dd48adf348a24cfe1ad7d47303c7d",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "technical_normalization",
+          "previous_media_id": "42a12a9a-3b11-54d2-814d-2cda2938c828",
+          "media_id": "b16a681d-02d3-52a9-8041-8d847074ac31",
+          "PNG_sha256": "e8c540adb40f18d5ef8334112ab7f6564a145891323a709d09c7b1da7bd70909",
+          "selection_fingerprint": "ccbcf779d2e50fa1de863927034cfbfe64507ed9ddc9b47ff037a591ce494878",
+          "publication_fingerprint": "243ad7a40a636a5f87e0a6ac05e41b78a1d75b0282f51bbf0daa14c4985bd24e",
+          "published_at": "2026-12-11T20:24:05.516Z",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "normalized/b5cab3c2-412e-460e-accf-e8378aa629f2.png",
+      "original_accepted_master_sha256": "d53c40eec7908003b571b2ad96df55bc0048018f3421c570b156c918bb4c289e",
+      "technical_transform": {
+        "uniform_scale": 0.9105154639175257,
+        "body_width_target": 0.69,
+        "body_height_retained": 0.46503865979381437,
+        "anisotropic_resize": false,
+        "rotation_or_mirror": false,
+        "new_generation_or_vehicle_repaint": false
+      }
+    },
+    {
+      "base_id": "A2",
+      "catalogue_item_id": "3aed2932-abcf-4024-9c92-7ea9457eac96",
+      "name_ru": "Москвич-412",
+      "name_en": "Москвич-412",
+      "action": "archive",
+      "before": {
+        "media_id": "ba80d6a4-def7-5cb8-ae5a-a54368e77466",
+        "gallery_WebP_sha256": "913b9daaef40d311ba5f950fe5f2377a3d64cd7b5213d14ba6947894f1d2eef8"
+      },
+      "final": {
+        "media_id": "42bf1691-55d9-5a9c-8164-f7d4df8213c1",
+        "gallery_WebP_sha256": "f86bdb3544131b8f20730f61d3c12fec1b900f12e24de7d4987b2ee9ee1e261c",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "d55f1ab5aa70e2492f5df87f51c5c0d44adbe8fa4fe34750ba977ae0ec2c67e6",
+        "detail_WebP_sha256": "64ab9534f3a77dd4fbebca5e7d0a86c5ed822ff81388a7883df6f75c82ae0d28",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "ba80d6a4-def7-5cb8-ae5a-a54368e77466",
+          "media_id": "42bf1691-55d9-5a9c-8164-f7d4df8213c1",
+          "PNG_sha256": "d55f1ab5aa70e2492f5df87f51c5c0d44adbe8fa4fe34750ba977ae0ec2c67e6",
+          "selection_fingerprint": "1d20b0c19883f0c7e208d13d2c17986b5618b20c4205ad801808159311c3240f",
+          "publication_fingerprint": "3b15e0dd0fb61bf4c981dc0fbe7cf6d6ec4b05d42727fe52b27214ec01623bbc",
+          "public_media_verified": false
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a2-standard--orange.png"
+    },
+    {
+      "base_id": "A3",
+      "catalogue_item_id": "0898b923-0941-49cf-95fe-582f4a3aac1e",
+      "name_ru": "Москвич-426",
+      "name_en": "Москвич-426",
+      "action": "technical_normalization",
+      "before": {
+        "media_id": "296189ed-b282-5fe7-bff5-b1900a337aba",
+        "gallery_WebP_sha256": "041bc5e2eef66a0a0cca457ccc0f41265c2c48c241d9bead1bb325ac765f62cd"
+      },
+      "final": {
+        "media_id": "f6384bb1-250c-5748-a19a-4d893a0046c2",
+        "gallery_WebP_sha256": "81aba8f0572c3714a905f1052761ac2e1dbb1f2814f7dfef5079bc06793d980c",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "80cae99c9936c42c414713fef3e80be2bdba1b176312d4db0d2d87a9b79aba3e",
+        "detail_WebP_sha256": "ad6f7883c62ae78e42dd9adc3998287a0a343a79ce78a1d008ca1adf5357b2bf",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "technical_normalization",
+          "previous_media_id": "296189ed-b282-5fe7-bff5-b1900a337aba",
+          "media_id": "f6384bb1-250c-5748-a19a-4d893a0046c2",
+          "PNG_sha256": "80cae99c9936c42c414713fef3e80be2bdba1b176312d4db0d2d87a9b79aba3e",
+          "selection_fingerprint": "fa963c239c409f03550615971a6a08fcf4565b83149b1fb75a2bba595a3bf9e3",
+          "publication_fingerprint": "5376978e1090cec24acdc18f5260c3a685f84ff1bd167b122c15ae61d81427dd",
+          "published_at": "2026-12-11T20:24:12.922Z",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "normalized/0898b923-0941-49cf-95fe-582f4a3aac1e.png",
+      "original_accepted_master_sha256": "d1087e321be0efcc12a6ee9125f9e745f5bbaa4dc2a74470b0860616ebbe8b41",
+      "technical_transform": {
+        "uniform_scale": 0.8140092165898617,
+        "body_width_target": 0.69,
+        "body_height_retained": 0.5055760368663594,
+        "anisotropic_resize": false,
+        "rotation_or_mirror": false,
+        "new_generation_or_vehicle_repaint": false
+      }
+    },
+    {
+      "base_id": "A4",
+      "catalogue_item_id": "01606bcd-5316-481c-b1f4-a6794d1d3606",
+      "name_ru": "Москвич-427",
+      "name_en": "Москвич-427",
+      "action": "archive",
+      "before": {
+        "media_id": "55a61578-bf1c-5136-9ea0-cac86b5dc975",
+        "gallery_WebP_sha256": "07d9bdc36dd76018b10a8c63fd325b5d329aa6aeb583cd8d8c366b734cddd186"
+      },
+      "final": {
+        "media_id": "97b6cf9d-d487-566f-bdf5-0156b8cbc601",
+        "gallery_WebP_sha256": "c44644d3b5ca6d39eaaa960805a279a9c863d80eaf6c7af369ddcbcea4fae465",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "906022189112f0d835ab46a4a483cffb9b7024e906bfc8f3d14b694fb6014728",
+        "detail_WebP_sha256": "94d214b1e7575c84bf7fde3bca501b5b81e4231a74dde10d2336dc103107fc65",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "55a61578-bf1c-5136-9ea0-cac86b5dc975",
+          "media_id": "97b6cf9d-d487-566f-bdf5-0156b8cbc601",
+          "PNG_sha256": "906022189112f0d835ab46a4a483cffb9b7024e906bfc8f3d14b694fb6014728",
+          "selection_fingerprint": "6280cd87dc6e0a06c7810474928814e6001c1972831745e023ea89149ae2601f",
+          "publication_fingerprint": "3e3f2321c42814f7c23669bb9b30531def0e9a00fc5e4849cd6584d721123f46",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a4-standard--brick-red.png"
+    },
+    {
+      "base_id": "A5",
+      "catalogue_item_id": "205c8c0b-ae8a-4574-aec4-0cc7602a7bf3",
+      "name_ru": "Москвич-433",
+      "name_en": "Москвич-433",
+      "action": "archive",
+      "before": {
+        "media_id": "2638dd58-dcd8-514e-86df-ae4048f375e5",
+        "gallery_WebP_sha256": "3cc2311d40b377f082d642fdf4ab71081722b5d5acce1062737a9724ea0dd155"
+      },
+      "final": {
+        "media_id": "75b82a47-bf23-5b23-8292-268a4c53265b",
+        "gallery_WebP_sha256": "5adc68bf563caa5ecf76f4fac66509611be656b5b90a9120ef185332c5447807",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "aa9dd011d9b39f05eb347acd2e3119bf58761787392725f8fffb5048779a3511",
+        "detail_WebP_sha256": "6fe0af5dad57b1a1abf659bae9b914bdb54a1ede60bbb1a0c47e2afd93eeef0e",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "2638dd58-dcd8-514e-86df-ae4048f375e5",
+          "media_id": "75b82a47-bf23-5b23-8292-268a4c53265b",
+          "PNG_sha256": "aa9dd011d9b39f05eb347acd2e3119bf58761787392725f8fffb5048779a3511",
+          "selection_fingerprint": "1c7a6f2ae7814293ec2c02f4594cf104a10d580984a25e1e055579125ab5780f",
+          "publication_fingerprint": "5330a7e53cc09f3063e29d618416d8aa25dadd9f8cf7b4a807776f480b62dc08",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a5-standard--blue.png"
+    },
+    {
+      "base_id": "A6",
+      "catalogue_item_id": "d1ebc6f4-8cd8-40e5-b7f5-6f77130c26d7",
+      "name_ru": "Москвич-434",
+      "name_en": "Москвич-434",
+      "action": "technical_normalization",
+      "before": {
+        "media_id": "107f435a-2398-5627-b276-40440ebbadde",
+        "gallery_WebP_sha256": "f5bcc4fb06ca1b7eb036e53c250c5e0b86f82474f79d53de16b868455985f492"
+      },
+      "final": {
+        "media_id": "8e2d773e-1fb9-589e-ba1e-831f61728912",
+        "gallery_WebP_sha256": "e6d2b5b2c0e763370410032799ca27e01abcf9bc327770540683e3cf5cff6fdb",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "ad33ce7454bc0f8cd87039682894ef690b1be75f90105273d8e6768966946cd9",
+        "detail_WebP_sha256": "185b413f05144f1ec64156005cd54d4d2ac6884379ff7c5518b898c049829195",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "technical_normalization",
+          "previous_media_id": "107f435a-2398-5627-b276-40440ebbadde",
+          "media_id": "8e2d773e-1fb9-589e-ba1e-831f61728912",
+          "PNG_sha256": "ad33ce7454bc0f8cd87039682894ef690b1be75f90105273d8e6768966946cd9",
+          "selection_fingerprint": "d5033792e68568bbffc04a2ad6d315040df924e62627648817506680ca8461eb",
+          "publication_fingerprint": "a0e96b8b06dc2443e251a96744fc8f854fc2d3ebf2aae2a712c42648cbbb815d",
+          "published_at": "2026-12-11T20:24:20.226Z",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "normalized/d1ebc6f4-8cd8-40e5-b7f5-6f77130c26d7.png",
+      "original_accepted_master_sha256": "cb0afbb073f43de435c6c4d621d585ce00c33fd29be1ff7c16cb328842185061",
+      "technical_transform": {
+        "uniform_scale": 0.8035178165276724,
+        "body_width_target": 0.69,
+        "body_height_retained": 0.5626194086429113,
+        "anisotropic_resize": false,
+        "rotation_or_mirror": false,
+        "new_generation_or_vehicle_repaint": false
+      }
+    },
+    {
+      "base_id": "A7",
+      "catalogue_item_id": "cbffb2b6-feed-4a0a-8eca-b218b0460dca",
+      "name_ru": "Москвич-403",
+      "name_en": "Москвич-403",
+      "action": "archive",
+      "before": {
+        "media_id": "6533e4c7-4421-5c34-96b3-80feafd0a7e6",
+        "gallery_WebP_sha256": "5e6e4dbe1134c2951b78b9879586cbd17cbd7a62da4d3630d0d49da45013ce8c"
+      },
+      "final": {
+        "media_id": "d24aca49-b91e-5670-bc45-8762d4331700",
+        "gallery_WebP_sha256": "25de7c09fd15b59cf960f780b3ef71df5052d0a5a22ce2e115e418912788c0b0",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "ec62e662c1cde57ae3111326dbebec5209f3890f035a90b15f8c0da44b954c66",
+        "detail_WebP_sha256": "9ad61efefba3e5482dc2079a0955237b7554be16e2841c6c4fbd0b90bb9b133f",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "6533e4c7-4421-5c34-96b3-80feafd0a7e6",
+          "media_id": "d24aca49-b91e-5670-bc45-8762d4331700",
+          "PNG_sha256": "ec62e662c1cde57ae3111326dbebec5209f3890f035a90b15f8c0da44b954c66",
+          "selection_fingerprint": "a2fc520df660f272038a1a6e70c078b170d9950ba69dd3f486ce423499e1d043",
+          "publication_fingerprint": "5f9e6d038e366c12bfc4cc87307e1e6bcfe71609fe9d684535b59aa5588e615c",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a7-standard--red.png"
+    },
+    {
+      "base_id": "A8",
+      "catalogue_item_id": "a349bb9a-6491-406f-b91e-a7ffb6778fd2",
+      "name_ru": "Москвич-412 ГАИ",
+      "name_en": "Москвич-412 ГАИ",
+      "action": "archive",
+      "before": {
+        "media_id": "12295351-f56f-5807-8816-fd09779d2125",
+        "gallery_WebP_sha256": "9071aff53f28a56af105f441925b2d13797d8d8e61b18c9177db5af41c36d856"
+      },
+      "final": {
+        "media_id": "911a1b55-81d5-5f9e-957e-8ccc07b40adb",
+        "gallery_WebP_sha256": "6194023ff52f7ed3a16cfd4aada3280063e06483310dac0aa9f3590773abc8cb",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "598b81233ec61ad541b24fcb0f93eca861f6c15320a34b870c17c531d1c8aa39",
+        "detail_WebP_sha256": "426b7fd94c92af273df0835877bfa9f63a80eb30f01e824c7ab913d8e1aaf8b1",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "12295351-f56f-5807-8816-fd09779d2125",
+          "media_id": "911a1b55-81d5-5f9e-957e-8ccc07b40adb",
+          "PNG_sha256": "598b81233ec61ad541b24fcb0f93eca861f6c15320a34b870c17c531d1c8aa39",
+          "selection_fingerprint": "b04dc7ca2728cdf8dc204e36cc31f424fb7048f3432a872fbc8961829e17078a",
+          "publication_fingerprint": "0befa47410f10c5d8101dbf88f19366a74892fe390109221e863c3655a242e8f",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a8-gai-decal--yellow.png"
+    },
+    {
+      "base_id": "A9",
+      "catalogue_item_id": "aaedbab6-7533-4d26-827d-7312c9e98d43",
+      "name_ru": "ВАЗ-2101",
+      "name_en": "ВАЗ-2101",
+      "action": "archive",
+      "before": {
+        "media_id": "b6a61c10-4e69-5aba-913a-4a2f65ab644c",
+        "gallery_WebP_sha256": "fa33cf19dec1ecb1737973288395bf1c87b3f55beb8b2bc25691ba009a64f109"
+      },
+      "final": {
+        "media_id": "7525b191-3790-582d-9bb1-636978e34c1e",
+        "gallery_WebP_sha256": "df6c83d67974de552acfee453219180922f991090a662d637f96a75cd7fa4f7f",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "9962208e84334410c06179d817c0f123fca06fe1d5be62599798a2d7f6500714",
+        "detail_WebP_sha256": "bdbc152166fc3ab8c09a52a1ce0230ada4e83063ec0ba6542951fc0d9a542cda",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "b6a61c10-4e69-5aba-913a-4a2f65ab644c",
+          "media_id": "7525b191-3790-582d-9bb1-636978e34c1e",
+          "PNG_sha256": "9962208e84334410c06179d817c0f123fca06fe1d5be62599798a2d7f6500714",
+          "selection_fingerprint": "6c502c8b9d21e3ae2a5ce1779e14a607f85c731898f43a793cae026b6fa85e82",
+          "publication_fingerprint": "a421949e86161ee4a4a7d3e761714c2e5cc6ee0b517ba9e57e7ba60a5c21b669",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a9-standard--ochre.png"
+    },
+    {
+      "base_id": "A10",
+      "catalogue_item_id": "cfe445d8-a363-4d3f-b363-08e891fec263",
+      "name_ru": "Иж-Москвич-412",
+      "name_en": "Иж-Москвич-412",
+      "action": "technical_normalization",
+      "before": {
+        "media_id": "402ff57e-af1c-52b9-829f-ca63a4515356",
+        "gallery_WebP_sha256": "e3320a0eff13738fd05e4d7ebfd8162c4ebc637af92aeccbfd3b6fa026434587"
+      },
+      "final": {
+        "media_id": "ce281a71-a2e1-53ea-a6ab-584e3ffcddf1",
+        "gallery_WebP_sha256": "113b97459850a5216839932e33679843f62da8e58364f9c8fa66e9cee4f89235",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "3e93e1db545cf59e2996f45e8e754aa9a2a7367bd65d1c98dc5f377ee5c22289",
+        "detail_WebP_sha256": "e9b71faa22d2a29df371ec9dcd86845bd88d245141de56a5580d8ab70f4903ff",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "technical_normalization",
+          "previous_media_id": "402ff57e-af1c-52b9-829f-ca63a4515356",
+          "media_id": "ce281a71-a2e1-53ea-a6ab-584e3ffcddf1",
+          "PNG_sha256": "3e93e1db545cf59e2996f45e8e754aa9a2a7367bd65d1c98dc5f377ee5c22289",
+          "selection_fingerprint": "2ea46baa03ea0a04f92485ef5c15de29f54c48cf2ba9fe8588aa6b9ed960f9bb",
+          "publication_fingerprint": "c0694195e5b610f422d753346b977de3c26a0bef321b563e0bd9487e12f2e20a",
+          "published_at": "2026-12-11T20:22:29.225Z",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "normalized/cfe445d8-a363-4d3f-b363-08e891fec263.png",
+      "original_accepted_master_sha256": "e4abadb2275f1fc3aea0b371a11bc1dae85649b98b0ed4d66803c9338383d680",
+      "technical_transform": {
+        "uniform_scale": 0.8444940239043824,
+        "body_width_target": 0.69,
+        "body_height_retained": 0.45770916334661355,
+        "anisotropic_resize": false,
+        "rotation_or_mirror": false,
+        "new_generation_or_vehicle_repaint": false
+      }
+    },
+    {
+      "base_id": "A11",
+      "catalogue_item_id": "ab201d06-1a4d-4232-9360-4e37ef4a3646",
+      "name_ru": "ВАЗ-2102",
+      "name_en": "ВАЗ-2102",
+      "action": "archive",
+      "before": {
+        "media_id": "ebaf3458-d408-5294-abd5-073bca9c76ed",
+        "gallery_WebP_sha256": "6cc51dc90661589412ebcf5bf4eb0708858d950c21c48e97325fd01f39471cc8"
+      },
+      "final": {
+        "media_id": "8b544030-6eaa-586c-acbe-2de94d315a52",
+        "gallery_WebP_sha256": "052d2cc05c75ef965689396c81608a3b86ef1d1083d9555622ee4add44055892",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "7dc2f1a6fa31ddd7a1b21135c4a38b14b35b6738c64e42dcca6c2465a3600707",
+        "detail_WebP_sha256": "b6013171c9ee721c897afa4b1db02693babccd0f3775ba1f4163c2ad190d119c",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "ebaf3458-d408-5294-abd5-073bca9c76ed",
+          "media_id": "8b544030-6eaa-586c-acbe-2de94d315a52",
+          "PNG_sha256": "7dc2f1a6fa31ddd7a1b21135c4a38b14b35b6738c64e42dcca6c2465a3600707",
+          "selection_fingerprint": "88232999faf6d144c52b7af8916a5649c21a7847ab066a6c194986992c184293",
+          "publication_fingerprint": "2aebf548941255284974a8307d127fac4a9509b79f7579b7ac6ddcf69b38eb27",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a11-standard--white.png"
+    },
+    {
+      "base_id": "A12",
+      "catalogue_item_id": "57f7aa6e-4f73-4065-b57e-3337055dc447",
+      "name_ru": "ИЖ-1500 Комби (ИЖ-2125)",
+      "name_en": "ИЖ-1500 Комби (ИЖ-2125)",
+      "action": "archive",
+      "before": {
+        "media_id": "f84604a0-63b9-51bf-8a24-68e721174ea9",
+        "gallery_WebP_sha256": "716a8e53777eb2c10ccc8036311da042eaeb3a89af7d5188fd7f8e7f0c4e6c7c"
+      },
+      "final": {
+        "media_id": "46be15ba-bd94-5340-b53f-173bee6d0e0c",
+        "gallery_WebP_sha256": "c98f82d0ba7da36d87d6c539cb995bb39b719ee964decbcc6f65832685c1182e",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "f1b8ab8863c36a92b4cfca851c3b0773b202ebb4898846e2dfe8c049ae44042e",
+        "detail_WebP_sha256": "1563745d8ab6a96a8209e26b71ba173a073d4d97475a59518669e1be69cb778f",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "f84604a0-63b9-51bf-8a24-68e721174ea9",
+          "media_id": "46be15ba-bd94-5340-b53f-173bee6d0e0c",
+          "PNG_sha256": "f1b8ab8863c36a92b4cfca851c3b0773b202ebb4898846e2dfe8c049ae44042e",
+          "selection_fingerprint": "db0f301730261b957b1efcc33fa905db345d6b09d3cec2db555ef9fbd547d306",
+          "publication_fingerprint": "57520d88848854ef2de45f4ee4b849845179d4bac80cd6a840861bc1ebbd7126",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a12-standard--turquoise.png"
+    },
+    {
+      "base_id": "A13",
+      "catalogue_item_id": "8fbb247a-0763-4d26-9591-d9e58187fba0",
+      "name_ru": "ГАЗ-24-02 «Волга»",
+      "name_en": "ГАЗ-24-02 «Волга»",
+      "action": "archive",
+      "before": {
+        "media_id": "d6c4d95a-de0f-5001-8ec3-58b4886c2bca",
+        "gallery_WebP_sha256": "55169a3e304f5f94ecbe9092f4ee27e3c9ef0baa7eddaab7500ccaf84e847b1f"
+      },
+      "final": {
+        "media_id": "60be8bb6-76fa-5961-abfd-182d579ec5ec",
+        "gallery_WebP_sha256": "8d06b4517ff168510f06e3f8e30e87c5d0285676c7da84f367dc64b1b583a745",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "5d003d5abf665954c95d94467a3ca21f2dfe28659e8b35410ae63c9b776b58af",
+        "detail_WebP_sha256": "256d20e29975ca1830a97e45a480682a92bdcbef00b544827a60b4790a4f08a9",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "d6c4d95a-de0f-5001-8ec3-58b4886c2bca",
+          "media_id": "60be8bb6-76fa-5961-abfd-182d579ec5ec",
+          "PNG_sha256": "5d003d5abf665954c95d94467a3ca21f2dfe28659e8b35410ae63c9b776b58af",
+          "selection_fingerprint": "89f5c546326fca27ad309aa7cde2c1db09b6e828ab9d915300f42e7e06e6a97f",
+          "publication_fingerprint": "357d232048822a1151c71eab483a58c7942635503395e0070ded349f05adfb5c",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a13-standard--bottle-green.png"
+    },
+    {
+      "base_id": "A14",
+      "catalogue_item_id": "e0043d18-c72a-4bcb-a22f-f926ba51afbd",
+      "name_ru": "ГАЗ-24 Волга",
+      "name_en": "ГАЗ-24 Волга",
+      "action": "archive",
+      "before": {
+        "media_id": "59caa6bc-ffea-5791-a4d2-da57fd144823",
+        "gallery_WebP_sha256": "118a0a50d759910ce824562a6d8425f44240c54b97492e4d705dced5cb574264"
+      },
+      "final": {
+        "media_id": "53633495-40dc-58bb-84d9-dbedba80ea07",
+        "gallery_WebP_sha256": "e322b4b1572345647ab1e5796bdb38d68ae73f8d28ec5b468f5e24c7eb189d94",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "593baec70888f5537a387d7f1ca2fa05426f19f4eb9cb6848bb50f65c158941b",
+        "detail_WebP_sha256": "34e71e55fb233fafd5ac561259190c577ced4b6435bffdea48a2580f29825a43",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "59caa6bc-ffea-5791-a4d2-da57fd144823",
+          "media_id": "53633495-40dc-58bb-84d9-dbedba80ea07",
+          "PNG_sha256": "593baec70888f5537a387d7f1ca2fa05426f19f4eb9cb6848bb50f65c158941b",
+          "selection_fingerprint": "131a4e9ae66697596c469901e9503b428529a710ccc1478dfd229f285ead2c4d",
+          "publication_fingerprint": "54b60b7f71d2f10fb7adb0c2626b3bbd813a3f99615fa64d742319e4ef8b8bca",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a14-standard--burgundy.png"
+    },
+    {
+      "base_id": "A15",
+      "catalogue_item_id": "3a09931a-9b95-44d8-8494-bedf32a4c0e4",
+      "name_ru": "ГАЗ-13 Чайка",
+      "name_en": "ГАЗ-13 Чайка",
+      "action": "archive",
+      "before": {
+        "media_id": "c7a8619b-5da8-53cb-af56-fa3c228610f9",
+        "gallery_WebP_sha256": "2fb77f772714fd1256f938b3b5cab25b784749747bccc8ca9484eeba2cce4efa"
+      },
+      "final": {
+        "media_id": "45940bc7-69b2-58ae-b978-3da6825e2b35",
+        "gallery_WebP_sha256": "cd5400b3083e839de3a5df36b65b68eaa572487a7e2d44c9e1de16f1fcf7ca24",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "4b8cdc3959ca4a6b69442b61fb350ac21bbbb00abc23f1bcb336f6352378f318",
+        "detail_WebP_sha256": "1f59deb5ec452dfbce4516b54a672cba48e2c0a8d61204fea4b84bb610d75adb",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "c7a8619b-5da8-53cb-af56-fa3c228610f9",
+          "media_id": "45940bc7-69b2-58ae-b978-3da6825e2b35",
+          "PNG_sha256": "4b8cdc3959ca4a6b69442b61fb350ac21bbbb00abc23f1bcb336f6352378f318",
+          "selection_fingerprint": "56656cb2cb2247965232be1279aa41b3727cf6bdd0f0760d639810c15f8b973f",
+          "publication_fingerprint": "704e79fdd22f9170a90b0752eb3380093298962f48053fd837bd81776b80bd33",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a15-standard--black.png"
+    },
+    {
+      "base_id": "A16",
+      "catalogue_item_id": "2ac92f8e-c15d-42f3-819a-dd954c1769af",
+      "name_ru": "ЗАЗ-968 Запорожец",
+      "name_en": "ЗАЗ-968 Запорожец",
+      "action": "technical_normalization",
+      "before": {
+        "media_id": "12af2035-3167-59ec-99eb-83ed34bd3bd0",
+        "gallery_WebP_sha256": "5e6e71cd4fb79ffef8c388c9a92b09fac37811bce9357ce17f91ada1eb796b6e"
+      },
+      "final": {
+        "media_id": "534b1b31-16b0-56f9-88a7-072a17acec49",
+        "gallery_WebP_sha256": "2a3e178ba758aefec8cc0575b235bec60fe8c2ce7044f0cb317c4db8b74af546",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "a1f068ae8437ae5f489410611946fafc8b96ca8e345e248098b475511adb67f4",
+        "detail_WebP_sha256": "9e0d1e5fbbdf12fef829d219598fcca57a7695944bd76c82ae2fc772c2e947b4",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "technical_normalization",
+          "previous_media_id": "12af2035-3167-59ec-99eb-83ed34bd3bd0",
+          "media_id": "534b1b31-16b0-56f9-88a7-072a17acec49",
+          "PNG_sha256": "a1f068ae8437ae5f489410611946fafc8b96ca8e345e248098b475511adb67f4",
+          "selection_fingerprint": "9f9539bd541a9ddfbb30494e2567d627afbb5049217304c387d1bf50cbf38b14",
+          "publication_fingerprint": "db6303f591fe2fd28197d8ec76fce22cf6010e8b96a0d350a92ea5afe2c6869a",
+          "published_at": "2026-12-11T20:22:35.470Z",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "normalized/2ac92f8e-c15d-42f3-819a-dd954c1769af.png",
+      "original_accepted_master_sha256": "8ff9bff81c4afd7c19979af7bdfc1607e2499475b0d140cb0e9b3b88604480c7",
+      "technical_transform": {
+        "uniform_scale": 0.7657803468208092,
+        "body_width_target": 0.69,
+        "body_height_retained": 0.5197434971098266,
+        "anisotropic_resize": false,
+        "rotation_or_mirror": false,
+        "new_generation_or_vehicle_repaint": false
+      }
+    },
+    {
+      "base_id": "A17",
+      "catalogue_item_id": "5073811c-2749-4c38-ab59-7e6561868966",
+      "name_ru": "ВАЗ-2101 ГАИ",
+      "name_en": "ВАЗ-2101 ГАИ",
+      "action": "retain",
+      "before": {
+        "media_id": "948c0232-76c8-5d01-bb62-d2fa725a1584",
+        "gallery_WebP_sha256": "a07713754c0d0df0cd59b4e99322b6bbde5250829499494dbc2bacc0a97bc129"
+      },
+      "final": {
+        "media_id": "948c0232-76c8-5d01-bb62-d2fa725a1584",
+        "gallery_WebP_sha256": "a07713754c0d0df0cd59b4e99322b6bbde5250829499494dbc2bacc0a97bc129",
+        "gallery_dimensions": [960, 640]
+      },
+      "publication_events": [],
+      "retained_gallery_body_byte_exact_to_before": true
+    },
+    {
+      "base_id": "A18",
+      "catalogue_item_id": "8bda3b30-b1ad-44dd-8489-fb0968468ffa",
+      "name_ru": "РАФ-2203",
+      "name_en": "РАФ-2203",
+      "action": "archive",
+      "before": {
+        "media_id": "dac89f4b-a2fa-595d-b2ce-9f547cd44da7",
+        "gallery_WebP_sha256": "fcb5bb8b65c3959d9e4362d3bd0c5fff4dc9e3cbbecda8a98db493b1f3de62e7"
+      },
+      "final": {
+        "media_id": "cf0045e1-e305-55b6-85e4-6a2dd39e38c2",
+        "gallery_WebP_sha256": "510cd3f701f5de1490443b296072eea4628512b4b52ed85982469734df18fae9",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "3077607ab7d0bd226ba75e3a999dcc4dffda05e33829a3d3200dd55c7733013b",
+        "detail_WebP_sha256": "0e4df1b979bef3afbb7481ee930657a0b4bc54c9bbccdeb6faab967bb8826a97",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "dac89f4b-a2fa-595d-b2ce-9f547cd44da7",
+          "media_id": "cf0045e1-e305-55b6-85e4-6a2dd39e38c2",
+          "PNG_sha256": "3077607ab7d0bd226ba75e3a999dcc4dffda05e33829a3d3200dd55c7733013b",
+          "selection_fingerprint": "e9be4bf2e3817e96d67611a9cd63aded2ae5e5330a18a44ee2d6034c1b6758ca",
+          "publication_fingerprint": "cfdf0b720f5562b368030ef6bdc6c952e7fc3a1d576ff7c1009d26443ca02b28",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a18-standard--light-blue.png"
+    },
+    {
+      "base_id": "A19",
+      "catalogue_item_id": "e11a1fd9-c970-4bd4-8af3-9461d496f158",
+      "name_ru": "Москвич-пикап",
+      "name_en": "Москвич-пикап",
+      "action": "archive",
+      "before": {
+        "media_id": "ba706e6e-d39d-5e00-b870-e4d9aee02ab5",
+        "gallery_WebP_sha256": "729e9f9d08530489532d9014b7a3692b22b53fdd538675b50c83e00177d7ae26"
+      },
+      "final": {
+        "media_id": "f25f01a6-06fb-591e-9dda-97c1733a5476",
+        "gallery_WebP_sha256": "a3bca50cb2c695da1debc5d2708bdf8de41116828d21c6a77557e9f3f34ee6ff",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "81938f1a920c02bc91858a88bc41986948a0004bcf2e48dc2a964cad9e4c663c",
+        "detail_WebP_sha256": "4c069821bb1bd6358968368e02841c97013ac547d08bd47d8ef1e9fd31c9ac25",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "ba706e6e-d39d-5e00-b870-e4d9aee02ab5",
+          "media_id": "f25f01a6-06fb-591e-9dda-97c1733a5476",
+          "PNG_sha256": "81938f1a920c02bc91858a88bc41986948a0004bcf2e48dc2a964cad9e4c663c",
+          "selection_fingerprint": "0f5ebd7b06ac4e779f1b87665de7583c24eac568fb46862f5f99b9198724be53",
+          "publication_fingerprint": "5843974520db00cac239140da7f68a5e9841d9c2347750d5922356e10c8e6893",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a19-standard--lime-green.png"
+    },
+    {
+      "base_id": "A20",
+      "catalogue_item_id": "bda9fc22-47f8-46c2-b592-976b3276321a",
+      "name_ru": "ВАЗ-2121 Нива",
+      "name_en": "ВАЗ-2121 Нива",
+      "action": "archive",
+      "before": {
+        "media_id": "df606352-4525-5a4d-ac18-f5d893c6579d",
+        "gallery_WebP_sha256": "3ef17fb42c84b04ec8ac4dd3faac040063c608ceb8a053ae925adf4e2fa7cd03"
+      },
+      "final": {
+        "media_id": "d4051029-f64f-534c-a8f1-a6ac3b094fd0",
+        "gallery_WebP_sha256": "eca365a30144c65a908700e3dd94a8a85e21c85cac2162abee0e85fccd977bd5",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "f9096bff4515357bacba603bb40b04a5d626c4ada1f046e5f0eba271519e89fa",
+        "detail_WebP_sha256": "5b365835229866e58b237c2ae7efcb1d4517fde7dd0b1aa7612c3b1bb75150ba",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "df606352-4525-5a4d-ac18-f5d893c6579d",
+          "media_id": "d4051029-f64f-534c-a8f1-a6ac3b094fd0",
+          "PNG_sha256": "f9096bff4515357bacba603bb40b04a5d626c4ada1f046e5f0eba271519e89fa",
+          "selection_fingerprint": "28d1f4d3e8ff690972129845e070bffa991ae446730f6c7dc1dd1d6441706e77",
+          "publication_fingerprint": "34f406e0390742a4d00d8165f85180602d234b82105ba4818ea5e47ee12b7499",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a20-standard--white.png"
+    },
+    {
+      "base_id": "A21",
+      "catalogue_item_id": "260d118c-4fbb-443f-8488-a24228521e8e",
+      "name_ru": "РАФ-2907",
+      "name_en": "РАФ-2907",
+      "action": "technical_normalization",
+      "before": {
+        "media_id": "33cf40f5-cd89-5048-885f-39ca6d590a9b",
+        "gallery_WebP_sha256": "3bf4bb47605ecb21cfb1cf41112c02f87e34a690715b5cf3a81c6f97a2061dfc"
+      },
+      "final": {
+        "media_id": "93309d9e-ea05-54c5-b94b-2bff151316a8",
+        "gallery_WebP_sha256": "11a0ecf7b6e9fe663691115fd9bc3128c8cbc2edd4f71e001d0434af02e68bd0",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "4d6ec9017fe3b8c1b16dc2bfc8b01cdb82115294f58572b28baa5f7504bfc8d0",
+        "detail_WebP_sha256": "35ea969994ed8a01ff047528aa0bedd9800df928dc6767aa245044f2a44608c8",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "technical_normalization",
+          "previous_media_id": "33cf40f5-cd89-5048-885f-39ca6d590a9b",
+          "media_id": "93309d9e-ea05-54c5-b94b-2bff151316a8",
+          "PNG_sha256": "4d6ec9017fe3b8c1b16dc2bfc8b01cdb82115294f58572b28baa5f7504bfc8d0",
+          "selection_fingerprint": "c241af6dd518752594e87ac8cf6ea52bb7b60e08d38b9f35f313ee53ba993e15",
+          "publication_fingerprint": "e2fb729046cd83dc8b56074cb0a8bedd928c96485d4ab1e6d924c0a0025f3769",
+          "published_at": "2026-12-11T20:22:42.987Z",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "normalized/260d118c-4fbb-443f-8488-a24228521e8e.png",
+      "original_accepted_master_sha256": "e88e4f58435173cf3063d6a11697e7a32e667d92e09c97531bf1ce75b9c1ac21",
+      "technical_transform": {
+        "uniform_scale": 0.7915160567587751,
+        "body_width_target": 0.69,
+        "body_height_retained": 0.5155675877520537,
+        "anisotropic_resize": false,
+        "rotation_or_mirror": false,
+        "new_generation_or_vehicle_repaint": false
+      }
+    },
+    {
+      "base_id": "A22",
+      "catalogue_item_id": "ae41602b-2597-4701-a7b4-d299d8d7e6b9",
+      "name_ru": "Руссо-Балт С24/40",
+      "name_en": "Руссо-Балт С24/40",
+      "action": "archive",
+      "before": {
+        "media_id": "a92e1397-cb2b-53ab-80fb-53865b2ba6b5",
+        "gallery_WebP_sha256": "d9146d1a6f9459fc76d778d1c4b01474ce527364c77f8fc33b55c0913f3fe735"
+      },
+      "final": {
+        "media_id": "3426a45e-b812-545a-a13d-c75614a16441",
+        "gallery_WebP_sha256": "c43b53142474acdc619d6c8478896ab7c1a402fe9acb71a0b3d0961067fafd4a",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "93ebf223cac3b414bb2b476184b15c2de4def4188911033932c0178005cde904",
+        "detail_WebP_sha256": "4a49daa611cae55d11dfca6133313e4a8cc614f564d8ac267d16790d03d8ca72",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "a92e1397-cb2b-53ab-80fb-53865b2ba6b5",
+          "media_id": "3426a45e-b812-545a-a13d-c75614a16441",
+          "PNG_sha256": "93ebf223cac3b414bb2b476184b15c2de4def4188911033932c0178005cde904",
+          "selection_fingerprint": "14164f417658b8c2d81e4e21fe83769946d4ec860f3ca7680d90d254bf4a8b00",
+          "publication_fingerprint": "dc5c806bb55b1de0dc2a2c2fc7efdfe77aa7cf7df7337a59366ae247c50320c0",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a22-standard--yellow.png"
+    },
+    {
+      "base_id": "A23",
+      "catalogue_item_id": "ee5b337b-31d9-4624-ba45-e6627e65f5ec",
+      "name_ru": "ГАЗ-24-02 «Аэрофлот-Эскорт»",
+      "name_en": "ГАЗ-24-02 «Аэрофлот-Эскорт»",
+      "action": "archive",
+      "before": {
+        "media_id": "92390fa4-5535-5d26-ac11-277ea145dc22",
+        "gallery_WebP_sha256": "9393fe44745e456c2d8658c1efe6172918ecad429a424632286adbc0b7487f0a"
+      },
+      "final": {
+        "media_id": "d15734de-e454-54e8-bb75-000b327f9c58",
+        "gallery_WebP_sha256": "1dde88ad998a3aef66c8a50442764cd6919234268f48b080e35735dd470f1d80",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "dc7235ff5d7b8d710f67027f10d0686fb128d757bb49fb6688aab6d8ff5f80d3",
+        "detail_WebP_sha256": "0866212a4a7a66d8dbe8368b0e8ab59caaf254b9694462a77cfb42d76e7e048f",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "92390fa4-5535-5d26-ac11-277ea145dc22",
+          "media_id": "d15734de-e454-54e8-bb75-000b327f9c58",
+          "PNG_sha256": "dc7235ff5d7b8d710f67027f10d0686fb128d757bb49fb6688aab6d8ff5f80d3",
+          "selection_fingerprint": "3f50592b59121646fc8f7da207ad05f914a01774cb1c0c2e54c8149ce0684b38",
+          "publication_fingerprint": "444a1afcec85f1915c7bdb52308a2c29d766051b12ecdc834e35748f53d93fd2",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a23-escort-series--orange.png"
+    },
+    {
+      "base_id": "A24",
+      "catalogue_item_id": "8e131fde-2401-4a1d-9f90-365809992471",
+      "name_ru": "ГАЗ-24-02 / 24-03 Скорая помощь",
+      "name_en": "ГАЗ-24-02 / 24-03 Скорая помощь",
+      "action": "archive",
+      "before": {
+        "media_id": "a373dadf-68c9-5426-8fb0-05dcb5f74b9c",
+        "gallery_WebP_sha256": "09795df478d456cd2a8885b5e4923df1457ba0768ae8bc3035299f0b1ce325fe"
+      },
+      "final": {
+        "media_id": "895db238-5f64-5adb-a6f0-1f54f63fb420",
+        "gallery_WebP_sha256": "58838f29b58c60cb971b57e5de5b39b66db0f4c2073584673bd781d935bdc31f",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "8caf88e7b43fccdc1052ed2252b27a6f12bb1505d038260d7b192c758ceff843",
+        "detail_WebP_sha256": "16019f5642234b717684bebdd052570c5e9845cc95d73acbac0abf2f2f8bf92e",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "a373dadf-68c9-5426-8fb0-05dcb5f74b9c",
+          "media_id": "895db238-5f64-5adb-a6f0-1f54f63fb420",
+          "PNG_sha256": "8caf88e7b43fccdc1052ed2252b27a6f12bb1505d038260d7b192c758ceff843",
+          "selection_fingerprint": "f5a807d3e442255844444480be16c3aa0d49f2afa7508427023db1b5c4c593af",
+          "publication_fingerprint": "4d4070b06ca498d92b48bf033be555b87b2a78b0f7322adba95e53e6b5b71316",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a24-ambulance-decal--white.png"
+    },
+    {
+      "base_id": "A25",
+      "catalogue_item_id": "f41ada15-7af8-454f-a6d9-445ae3b0ce2a",
+      "name_ru": "РАФ-2203 ГАИ",
+      "name_en": "РАФ-2203 ГАИ",
+      "action": "archive",
+      "before": {
+        "media_id": "720a72ef-47c8-51ea-9053-c06b7328c50f",
+        "gallery_WebP_sha256": "497d8ac47295ff539faf7878d7ed80e834b2ecd8aa8d94b4964c4223bf1f531e"
+      },
+      "final": {
+        "media_id": "41edf669-319b-5901-87bf-a49586b71d4f",
+        "gallery_WebP_sha256": "d6a6c6b5c7a16c9f7a4b6693f722fb664eeb224de033d7bc88696f8f04f65e11",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "c5e52a08ce6a90442bc5e6073008ad90a1e22c4d91a2bb6f88461ae7175bbdf6",
+        "detail_WebP_sha256": "8ed01f13280bdd070bb4c30771329d69a8d02ad81fefa8eec0ca2e0fe9bd5e5a",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "720a72ef-47c8-51ea-9053-c06b7328c50f",
+          "media_id": "41edf669-319b-5901-87bf-a49586b71d4f",
+          "PNG_sha256": "c5e52a08ce6a90442bc5e6073008ad90a1e22c4d91a2bb6f88461ae7175bbdf6",
+          "selection_fingerprint": "0393b08d976bf62ab76c17c0cae2204042b1a929a0a8e6768d21a45f51e13673",
+          "publication_fingerprint": "0c95c871355a69098128a5102f541a5f3861b466da9a752ea0bf1c084b580d92",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a25-patrol-series--yellow.png"
+    },
+    {
+      "base_id": "A26",
+      "catalogue_item_id": "fd4d4632-062c-4d33-b85f-172013d6d452",
+      "name_ru": "ГАЗ-24 Волга ГАИ",
+      "name_en": "ГАЗ-24 Волга ГАИ",
+      "action": "archive",
+      "before": {
+        "media_id": "a550174f-0dd2-5391-86ff-85f09cf8a65e",
+        "gallery_WebP_sha256": "9e25422d98425b6d883013869402c718c47836fe6e22c60b04262b308eda5e14"
+      },
+      "final": {
+        "media_id": "096af30a-781c-5b43-857c-c8462acd9cca",
+        "gallery_WebP_sha256": "a1a8292e0101c7fe47b57eed604420a0bc75b2a939f49c869cee96e906217473",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "9106d802909a8ff5fcb1d515adbe684399d3e638b93aae094435d0b00aa97454",
+        "detail_WebP_sha256": "188ee2399c687d5435eaf24727a65ea367fef4162bab19c667c661b0de71f552",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "a550174f-0dd2-5391-86ff-85f09cf8a65e",
+          "media_id": "096af30a-781c-5b43-857c-c8462acd9cca",
+          "PNG_sha256": "9106d802909a8ff5fcb1d515adbe684399d3e638b93aae094435d0b00aa97454",
+          "selection_fingerprint": "23b3040147d3d9ecc73e3332f8a6cdc22778c44fde99725cd7136ea26b2a114c",
+          "publication_fingerprint": "d09bf2d31b7045bd545a956ba250dcfa1fc8cb6c0492e53ca8ffb91f6152d277",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a26-gai-series--orange.png"
+    },
+    {
+      "base_id": "A27",
+      "catalogue_item_id": "146c70fa-0249-4dbf-b397-39a56e52d218",
+      "name_ru": "РАФ-М-22031 Скорая помощь",
+      "name_en": "РАФ-М-22031 Скорая помощь",
+      "action": "archive",
+      "before": {
+        "media_id": "1b290f44-f16a-5ed4-a2fd-ca8f5a6a1c0c",
+        "gallery_WebP_sha256": "efd51504b9b581a94dfa65a900d9112fc6ac00a84650df5fe869b289b877295d"
+      },
+      "final": {
+        "media_id": "b44ec48d-162c-5f9b-894b-c10f8f6499dc",
+        "gallery_WebP_sha256": "87dc3276d887f6f309153429ae2cddaa365252eeaa0897663207d500dd4bf0fb",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "bde9527b2438698a6559ced1929b7a8e8b1c5915e69e88d9f57d3d6ea4bc1da3",
+        "detail_WebP_sha256": "ecf20fece5e7e09365f28eaf08d57ad3bb9efec332a39a4e90efa95cc516ebf0",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "1b290f44-f16a-5ed4-a2fd-ca8f5a6a1c0c",
+          "media_id": "b44ec48d-162c-5f9b-894b-c10f8f6499dc",
+          "PNG_sha256": "bde9527b2438698a6559ced1929b7a8e8b1c5915e69e88d9f57d3d6ea4bc1da3",
+          "selection_fingerprint": "626ca203ff51076870158baa777a5686044fd65910a12028ea2bdff0819f24d6",
+          "publication_fingerprint": "8e00499609037741571c0a76db503c27959297d204e96e4e76bedda96905e33c",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a27-ambulance-series--light-gray.png"
+    },
+    {
+      "base_id": "A31",
+      "catalogue_item_id": "c547338c-e9aa-46a8-a7e4-4756af4518ab",
+      "name_ru": "ЗИЛ-117",
+      "name_en": "ЗИЛ-117",
+      "action": "technical_normalization",
+      "before": {
+        "media_id": "8fec2699-472c-539b-86f9-1905fd83324f",
+        "gallery_WebP_sha256": "0bed0abc04e9b51459a928462116dedf9db18bc216c3c7f169b93fe6ebad5638"
+      },
+      "final": {
+        "media_id": "5cc76d26-b891-50fe-b843-881bddaac83c",
+        "gallery_WebP_sha256": "2d8de6807cb54bbd7a5278ba6053ec849b2b23694d365feed27a5d3998a945eb",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "9c82971dd54c4634be1f1646ccce822419bf9b12f55d0e4b29908e8357401df5",
+        "detail_WebP_sha256": "11efbb9936924d4042c5ddd57b75b38fcdff8e559699cb0ec6614c768320fb0a",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "8fec2699-472c-539b-86f9-1905fd83324f",
+          "media_id": "5758a83b-75f0-5d7c-a6b5-59daa2b018bf",
+          "PNG_sha256": "00b69ef13d19cd2c3801c62fab7cc67c6b25e2d9afb407af0da3aafd64c7954c",
+          "selection_fingerprint": "92adea3f38ad1ef1534622b5a6b75e9c88add94a144350a77f88ac6df4972927",
+          "publication_fingerprint": "29e839db9b5274473014d4609531e87353e221329af69af6fbb0229851c372cd",
+          "public_media_verified": true
+        },
+        {
+          "source_kind": "technical_normalization",
+          "previous_media_id": "5758a83b-75f0-5d7c-a6b5-59daa2b018bf",
+          "media_id": "5cc76d26-b891-50fe-b843-881bddaac83c",
+          "PNG_sha256": "9c82971dd54c4634be1f1646ccce822419bf9b12f55d0e4b29908e8357401df5",
+          "selection_fingerprint": "f9af419634d1221be8096116e2dd1954d0682e609d49b5ef2b0e024edc3a6620",
+          "publication_fingerprint": "a72830b8c6a6d49d27a3d0735d0591f047ba77476acd78a7e1bd07531a63dcfc",
+          "published_at": "2026-12-11T20:27:00.345Z",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "normalized/c547338c-e9aa-46a8-a7e4-4756af4518ab.png",
+      "original_accepted_master_sha256": "3205ddd4abc693a406bc97ec2a0a24121912dbf04561356cf82a47afc27e3d45",
+      "technical_transform": {
+        "uniform_scale": 0.72,
+        "body_width_target": 0.69,
+        "body_height_retained": 0.3853125,
+        "anisotropic_resize": false,
+        "rotation_or_mirror": false,
+        "new_generation_or_vehicle_repaint": false
+      }
+    },
+    {
+      "base_id": "A32",
+      "catalogue_item_id": "008b4200-ca9d-43d6-b213-3ba8bf4bb1fc",
+      "name_ru": "Руссо-Балт С24/35 Лимузин",
+      "name_en": "Руссо-Балт С24/35 Лимузин",
+      "action": "archive",
+      "before": {
+        "media_id": "e533e37e-cfba-5a2e-a7a0-07f1ebdcf7a1",
+        "gallery_WebP_sha256": "90155bd74a4647e332c997222af3f5e366fd08dc80436019509c57da3e8e2061"
+      },
+      "final": {
+        "media_id": "88dfbbe6-9315-5267-aeaa-7531160f2de7",
+        "gallery_WebP_sha256": "e2335ff1a7acd95dcdc8d89bd835d94f348142ad2fd7631c4209896f3d5b3735",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "1a2434e6cd6952abf14cf6d8b63b8e45d5a849f12e1004e0108bc56c37f58bb9",
+        "detail_WebP_sha256": "73854f26db50edbf07213c39a89da19a02a9aafad50c49e7ed99f8f57b226076",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "e533e37e-cfba-5a2e-a7a0-07f1ebdcf7a1",
+          "media_id": "88dfbbe6-9315-5267-aeaa-7531160f2de7",
+          "PNG_sha256": "1a2434e6cd6952abf14cf6d8b63b8e45d5a849f12e1004e0108bc56c37f58bb9",
+          "selection_fingerprint": "842431c55eb4839db9d58ba1e02475bcd03cf9a8fa66ef81fb6ef36a79623eaf",
+          "publication_fingerprint": "2aa90fea815d565cfb9a11106447d1000b7c89c826cf828a8ac1d3dca2fbad02",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a32-standard--green.png"
+    },
+    {
+      "base_id": "A34",
+      "catalogue_item_id": "cef586aa-4564-41b8-8b01-53b0b5be0c35",
+      "name_ru": "УАЗ-469",
+      "name_en": "УАЗ-469",
+      "action": "archive",
+      "before": {
+        "media_id": "1d13b340-319a-5e3f-a952-7ceac74ae92e",
+        "gallery_WebP_sha256": "dc6e99a4754730bf72f954651bea95aef032dc5a519698d8abccc93b37cbcae2"
+      },
+      "final": {
+        "media_id": "ec711449-947f-5cd8-886b-4f5bf8cf4020",
+        "gallery_WebP_sha256": "4a9ca771f43ae2bc76005c0d7a2a41e1faeb0267ebb585b8b3dd3fff2776cbd2",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "a2aec6ee8be85bc10b7384abf0a8c25b76c0fd3acf0ff3d55ae676c8e9b55dc7",
+        "detail_WebP_sha256": "d23ef3d6f3a185ca6586f338ad0c6248553b383ebbc9d2dcfb756ab9e7d0b572",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "1d13b340-319a-5e3f-a952-7ceac74ae92e",
+          "media_id": "ec711449-947f-5cd8-886b-4f5bf8cf4020",
+          "PNG_sha256": "a2aec6ee8be85bc10b7384abf0a8c25b76c0fd3acf0ff3d55ae676c8e9b55dc7",
+          "selection_fingerprint": "efa82927e0f7a67e1d47535d30b662648fc50489bc71d0378c92b0b4e3a88148",
+          "publication_fingerprint": "834d2e1715f73ef7fa6656cfadb7b44120d1838cb969f276f1378864eb1e648d",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a34-standard--beige.png"
+    },
+    {
+      "base_id": "A35",
+      "catalogue_item_id": "893ca037-b9cd-47cd-bab9-9ab96851b6fe",
+      "name_ru": "Руссо-Балт С24/30 Ландоле",
+      "name_en": "Руссо-Балт С24/30 Ландоле",
+      "action": "technical_normalization",
+      "before": {
+        "media_id": "cf9a5461-a008-5705-aa8a-1914eb2488d1",
+        "gallery_WebP_sha256": "9fe4dda32310fadd7a190f09c1c14de2d19f67784ca62dbd72d00d98c0b5b940"
+      },
+      "final": {
+        "media_id": "957e8d22-160e-5154-8f3d-8bb9f200c766",
+        "gallery_WebP_sha256": "b15e3b98883d706cb281cdc63e7d29c6c2beb56f684e651df64d48e7acd87706",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "7ae8ec872782934cbf4163d41809934c4541092eeea11336e828f74849c46d52",
+        "detail_WebP_sha256": "c416f5cbcff208526b8004287ef137179dc5a5b859bec2657e0ae483f3cfd1bc",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "technical_normalization",
+          "previous_media_id": "cf9a5461-a008-5705-aa8a-1914eb2488d1",
+          "media_id": "957e8d22-160e-5154-8f3d-8bb9f200c766",
+          "PNG_sha256": "7ae8ec872782934cbf4163d41809934c4541092eeea11336e828f74849c46d52",
+          "selection_fingerprint": "ec8e7fcb4fcb368a777424236efd64edda23808407a76b660449c20f069dcc62",
+          "publication_fingerprint": "6dba9a0f45abe3eaab0d9fca45fa81a4de9062fe59a4d0e9c94bd49670526e44",
+          "published_at": "2026-12-11T20:23:57.373Z",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "normalized/893ca037-b9cd-47cd-bab9-9ab96851b6fe.png",
+      "original_accepted_master_sha256": "535d30d89c9db1de6e2fbe6d09877572a44816b02e40cb856fd7f2e9d9cff77b",
+      "technical_transform": {
+        "uniform_scale": 0.8378181818181818,
+        "body_width_target": 0.69,
+        "body_height_retained": 0.5997272727272727,
+        "anisotropic_resize": false,
+        "rotation_or_mirror": false,
+        "new_generation_or_vehicle_repaint": false
+      }
+    },
+    {
+      "base_id": "A36",
+      "catalogue_item_id": "e231f01b-7312-4ccd-b19f-1d64d4ba7dcd",
+      "name_ru": "Руссо-Балт С24/30 Дубль-фаэтон",
+      "name_en": "Руссо-Балт С24/30 Дубль-фаэтон",
+      "action": "archive",
+      "before": {
+        "media_id": "f0647f58-d251-5922-9c31-0b1765709b16",
+        "gallery_WebP_sha256": "a3f15a427c9eb5ba148ab4e31d7b2c80013377e74770a0c43b7c0665febb4ea5"
+      },
+      "final": {
+        "media_id": "78aac82f-ad67-5ca8-b06a-76c75aa4a888",
+        "gallery_WebP_sha256": "77bb297c335b60bdbb06bb86b861cb96f0bd6e892ba8ef2404fd7c1ef8435479",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "840dec92a4f0653bc3fc74c96ba621bc729c6f7c98fb9ccfa3179cf41d0a597e",
+        "detail_WebP_sha256": "e556a34d9634d8fe5dfc57e258d795869b98bf744ae04aba03409d48c7636feb",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "f0647f58-d251-5922-9c31-0b1765709b16",
+          "media_id": "78aac82f-ad67-5ca8-b06a-76c75aa4a888",
+          "PNG_sha256": "840dec92a4f0653bc3fc74c96ba621bc729c6f7c98fb9ccfa3179cf41d0a597e",
+          "selection_fingerprint": "59a42eabedfee0804ea4f4805847f320b8520148f92aecc84db9cb31d9cb45bf",
+          "publication_fingerprint": "7d34003809c061a8396eb2c3eea229304aecb9a858123322299691430fd52686",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a36-standard--green.png"
+    },
+    {
+      "base_id": "A37",
+      "catalogue_item_id": "7bb1393d-421d-4ea0-a57a-1d19f0766d80",
+      "name_ru": "Руссо-Балт С24/40 Лимузин-Берлин",
+      "name_en": "Руссо-Балт С24/40 Лимузин-Берлин",
+      "action": "archive",
+      "before": {
+        "media_id": "4ceb6ea6-9269-59c4-8986-7f8a1a02073b",
+        "gallery_WebP_sha256": "e1e575092a84a835b4faccf63148aa1f31dffd424e195a2b2d2860636e7d5bf4"
+      },
+      "final": {
+        "media_id": "78a0dd6b-a2b1-540f-b2f9-b30ba0d28de8",
+        "gallery_WebP_sha256": "cd0c168e02b531fb544eb9312d7161e9883dff36c0a3ac9c4bdfec4e7433e535",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "b133402e98e1c6a7eff7108428d2ff8f80e881f816226a7b7575b34bfd4f6213",
+        "detail_WebP_sha256": "c0fdd2d2ec5792847413043cab80bfaea62b67fd40690d2e4838307457498b8c",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "4ceb6ea6-9269-59c4-8986-7f8a1a02073b",
+          "media_id": "78a0dd6b-a2b1-540f-b2f9-b30ba0d28de8",
+          "PNG_sha256": "b133402e98e1c6a7eff7108428d2ff8f80e881f816226a7b7575b34bfd4f6213",
+          "selection_fingerprint": "1e7ab91e1b3e52940e9cc95709669d83898ae1a923ec730b8eb62526e9d0302c",
+          "publication_fingerprint": "2903f1821b8e939d050ecb69a587953706285f1cad0ca993be87a49f5978f7b3",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a37-standard--blue.png"
+    },
+    {
+      "base_id": "A38",
+      "catalogue_item_id": "93ef9c89-1ff8-42a2-8fad-07849a91ccc1",
+      "name_ru": "ГАЗ-3102 Волга",
+      "name_en": "ГАЗ-3102 Волга",
+      "action": "archive",
+      "before": {
+        "media_id": "22ed093b-d3ce-50e5-8f0c-e3b1994eee3f",
+        "gallery_WebP_sha256": "8792266da4b824545485c4182e5b7e7588443d7c273443cd7abdc99fe8b59664"
+      },
+      "final": {
+        "media_id": "2c843b08-b951-54eb-922f-14f1b9a2378d",
+        "gallery_WebP_sha256": "5a3535b6e07ad102538c9453bfa0f3451bc427f5ec94fee220cacd7f0f5b8efe",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "d0b635e749ca5ad763716ef9cae481ccd54f1c7c5fa768bef45f1ae70591c6f6",
+        "detail_WebP_sha256": "203bb915b4103cc912be7430326e3171ef761fbb0964155a514a6107eb752d9e",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "22ed093b-d3ce-50e5-8f0c-e3b1994eee3f",
+          "media_id": "2c843b08-b951-54eb-922f-14f1b9a2378d",
+          "PNG_sha256": "d0b635e749ca5ad763716ef9cae481ccd54f1c7c5fa768bef45f1ae70591c6f6",
+          "selection_fingerprint": "0288f3f5ca07bf28928ebcfebf353527fecffb42441d7bbbb1e4b6b6f0ccdc23",
+          "publication_fingerprint": "f08c12af1b0c21c045203f475d0ff7d5eee947a32d35acfa3739bf180943a842",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a38-standard--white.png"
+    },
+    {
+      "base_id": "A39",
+      "catalogue_item_id": "8cf75bb9-476f-4d5f-9c5b-99dd58ccb985",
+      "name_ru": "ВАЗ-2105",
+      "name_en": "ВАЗ-2105",
+      "action": "archive",
+      "before": {
+        "media_id": "2c8bf890-0189-5c6b-8247-2ab8e0cc1351",
+        "gallery_WebP_sha256": "3a0a15263e1324b965ef1ae4e886d3264839a39b24eab36c500a30b91bf7cf74"
+      },
+      "final": {
+        "media_id": "d0f3b6d8-2d37-5215-b1a6-64bbd6f9d975",
+        "gallery_WebP_sha256": "a6984438d1075825779bbd2a3297bc027547da5351161efc231aa07ab5b964ee",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "52aa41876ac6af14819e4bdd8a8a6fd3d33235f1eb4d60b2f3d04be4ee2bf317",
+        "detail_WebP_sha256": "270d3d8d2832d6cb486a7cf0f32134276ea267a93d5b0f294aa85b07a4af5d34",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "2c8bf890-0189-5c6b-8247-2ab8e0cc1351",
+          "media_id": "d0f3b6d8-2d37-5215-b1a6-64bbd6f9d975",
+          "PNG_sha256": "52aa41876ac6af14819e4bdd8a8a6fd3d33235f1eb4d60b2f3d04be4ee2bf317",
+          "selection_fingerprint": "048fc648cd86d760a5d7ea44cf2ad762ba31447d1d709a9bb8b743a2c25d0806",
+          "publication_fingerprint": "8f30b2a205b8e3976b35b3a4a1de408a374e8f6dee6574ce952a4cc0d794dd9b",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a39-standard--burgundy.png"
+    },
+    {
+      "base_id": "A40",
+      "catalogue_item_id": "b0297de1-2219-49c3-a95e-ba1206d7bf24",
+      "name_ru": "ВАЗ-2107",
+      "name_en": "ВАЗ-2107",
+      "action": "archive",
+      "before": {
+        "media_id": "3e6e140b-0d00-5e2f-8b8c-eb5079f50d13",
+        "gallery_WebP_sha256": "a0a6bd2286708e9747183d692478fb5795cff94870429a01bc1faea2b13a4fba"
+      },
+      "final": {
+        "media_id": "fd9bb206-205d-5537-8986-82b1bce08ea6",
+        "gallery_WebP_sha256": "d56fa86754c7fb6e4ed2b8f2f15ebe53e33a157cbbb7001f1f584531dc4e043c",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "517d606c3b4b90374fbf3a0a332de6544ccea250ef70b034c24bcbeecf94876e",
+        "detail_WebP_sha256": "29b7ceb846e321da38fcefb2bdd259c49ded9b82fe570f3897c979686d6bb1ac",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "3e6e140b-0d00-5e2f-8b8c-eb5079f50d13",
+          "media_id": "fd9bb206-205d-5537-8986-82b1bce08ea6",
+          "PNG_sha256": "517d606c3b4b90374fbf3a0a332de6544ccea250ef70b034c24bcbeecf94876e",
+          "selection_fingerprint": "04f0b78952b2e7365969e0b0d8ae601e54d75057c33f0597437c63d05b987cf2",
+          "publication_fingerprint": "749789106b92b0b4e00b4d5d65a100285aeb2b27575f6cc573479b01f577ab6b",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a40-standard--light-blue.png"
+    },
+    {
+      "base_id": "A41",
+      "catalogue_item_id": "cd88b9a4-8ac6-4f35-a850-faccb92958a7",
+      "name_ru": "УАЗ-452В",
+      "name_en": "УАЗ-452В",
+      "action": "archive",
+      "before": {
+        "media_id": "a6b20911-4b35-5178-a869-5b78da39bced",
+        "gallery_WebP_sha256": "27e5e1e2c1c9f78439db03be44e0e105f437466fe7162fdd305f7b7f8070b504"
+      },
+      "final": {
+        "media_id": "195e921e-34ce-5a00-8cf0-0b8a17dd82e3",
+        "gallery_WebP_sha256": "b48ebb18e196024c932ca9aba92c5434c068b744786332f3edef9aca095e5b9a",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "9cff1ba311b58da8c70b4bbc6dcae07a9c73a261c6e2357565ff6c23888fbc46",
+        "detail_WebP_sha256": "1f1f3385e00e50864df85f248c470a3ff12d50418a6508c8eacec5c60b168322",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "a6b20911-4b35-5178-a869-5b78da39bced",
+          "media_id": "195e921e-34ce-5a00-8cf0-0b8a17dd82e3",
+          "PNG_sha256": "9cff1ba311b58da8c70b4bbc6dcae07a9c73a261c6e2357565ff6c23888fbc46",
+          "selection_fingerprint": "fde7faf9e38c2ccf243a4778a4b5a3c637159e3108df8b63f4a3c19b4492e1bc",
+          "publication_fingerprint": "d78e8a80c0fb4c794bf26ae359ac3ce0d312fafdf9590ac8b0a09284827f491c",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-a41-standard--turquoise.png"
+    },
+    {
+      "base_id": "A42",
+      "catalogue_item_id": "20db1c3f-a635-4aaf-9d60-bf2c1adad322",
+      "name_ru": "ЗИЛ-115 (ЗИЛ-4104)",
+      "name_en": "ЗИЛ-115 (ЗИЛ-4104)",
+      "action": "technical_normalization",
+      "before": {
+        "media_id": "563f79be-6513-52cc-8844-4753590a5d75",
+        "gallery_WebP_sha256": "6c6bd31d39f45853c0a82c54758cd226ed6a8ceb08c739e1c6c415267ccaaf32"
+      },
+      "final": {
+        "media_id": "d697e7a3-ade3-53f7-af99-5400b36da06b",
+        "gallery_WebP_sha256": "e7d579a8abeea4c84fcb6f76089d7e00448e2587489c9c2a89fb11527878337c",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "703346dd454da165375c4fcbde54aa78478d32a2ff45ab786018518be55872a7",
+        "detail_WebP_sha256": "4168165da537f014cf43c53183c9e4bda9573140bbaaa198e81799c51d965f77",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "technical_normalization",
+          "previous_media_id": "563f79be-6513-52cc-8844-4753590a5d75",
+          "media_id": "d697e7a3-ade3-53f7-af99-5400b36da06b",
+          "PNG_sha256": "703346dd454da165375c4fcbde54aa78478d32a2ff45ab786018518be55872a7",
+          "selection_fingerprint": "b02d52f160efffb98779bf704a4b2154f744571e3341b8ed5692e10fb93fec59",
+          "publication_fingerprint": "20480684e06bd73bdf5a712829e6a131c53c13799b52f91b4071b3cd50db55bf",
+          "published_at": "2026-12-11T20:22:49.409Z",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "normalized/20db1c3f-a635-4aaf-9d60-bf2c1adad322.png",
+      "original_accepted_master_sha256": "5f2a1a6b3cc695c4b9279b4073047129746881ae22887517d52f19d7d45c026c",
+      "technical_transform": {
+        "uniform_scale": 0.7479463655610444,
+        "body_width_target": 0.69,
+        "body_height_retained": 0.3323394495412844,
+        "anisotropic_resize": false,
+        "rotation_or_mirror": false,
+        "new_generation_or_vehicle_repaint": false
+      }
+    },
+    {
+      "base_id": "VAZ2108",
+      "catalogue_item_id": "ba387050-31a8-4cfc-8cfa-e0f47f8bb36f",
+      "name_ru": "ВАЗ-2108",
+      "name_en": "ВАЗ-2108",
+      "action": "archive",
+      "before": {
+        "media_id": "5467970c-9f36-5e64-acc7-5a1ee22b0211",
+        "gallery_WebP_sha256": "47bc3825bd9f5b4c4cb60ae1d1eaee9de764e5b14f3cfcaea1ead6eb48b1b743"
+      },
+      "final": {
+        "media_id": "a5d1f2b9-c44e-52f5-bb05-21472cff5a11",
+        "gallery_WebP_sha256": "2b8293924ef65f954810c4981061733333ad64f915993776163b94dab53a2d0a",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "8cc7857aa6ec1ad54b12aaa43c87b21ea6787df5d8c8596219e152a8e88c52ce",
+        "detail_WebP_sha256": "157d6132d62951bb5a16b345a291fb2703ab27cbb8e3d92c32387ec7f26aebcb",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "5467970c-9f36-5e64-acc7-5a1ee22b0211",
+          "media_id": "a5d1f2b9-c44e-52f5-bb05-21472cff5a11",
+          "PNG_sha256": "8cc7857aa6ec1ad54b12aaa43c87b21ea6787df5d8c8596219e152a8e88c52ce",
+          "selection_fingerprint": "2d7c8dce80126e730495c904150e91bd1496ad750e2728f2c987a23bde73ecb3",
+          "publication_fingerprint": "877dbd6d402670f226d94e439fee2f24dcd642384e2ce87c43d79fbfc3cc9c85",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-vaz2108-standard--green.png"
+    },
+    {
+      "base_id": "VAZ2109",
+      "catalogue_item_id": "42a408dd-d1e5-446e-b5ef-1ba124792742",
+      "name_ru": "ВАЗ-2109",
+      "name_en": "ВАЗ-2109",
+      "action": "technical_normalization",
+      "before": {
+        "media_id": "e3b3a8e3-c579-5c19-92e5-11939867e7a9",
+        "gallery_WebP_sha256": "962c800ad91585bcd0e2ba933f69e724df57074b18aa6344dd22c1b0893a0f79"
+      },
+      "final": {
+        "media_id": "87ff4ad6-eb07-58d1-9ff3-720fd901c82f",
+        "gallery_WebP_sha256": "80c0927adb99f5ce39908a61931d4c38c2b54b3671a025a15d9d410589f2c85f",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "598fa3910bdd2a7e6e23c0d65137851a6136fc91ad55b0d654e9e3ca6842b9a0",
+        "detail_WebP_sha256": "9c2cb26fe7a39d901f52d112d7b0b730bedf2250bfb3394658683dff6d283e88",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "technical_normalization",
+          "previous_media_id": "e3b3a8e3-c579-5c19-92e5-11939867e7a9",
+          "media_id": "87ff4ad6-eb07-58d1-9ff3-720fd901c82f",
+          "PNG_sha256": "598fa3910bdd2a7e6e23c0d65137851a6136fc91ad55b0d654e9e3ca6842b9a0",
+          "selection_fingerprint": "76d4f21d3e81d9f993f20c9f3c43cee799e2bfd4bb67bea973402d6c214d66cb",
+          "publication_fingerprint": "58aebf12c348b08280054dc9d4e830d2101942a5a5e95215ca081ff941ad135d",
+          "published_at": "2026-12-11T20:22:54.788Z",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "normalized/42a408dd-d1e5-446e-b5ef-1ba124792742.png",
+      "original_accepted_master_sha256": "a5647136229ad5e5a6c6004ed93331128c0ff14160d853cc7008e27955290b73",
+      "technical_transform": {
+        "uniform_scale": 0.8047380410022779,
+        "body_width_target": 0.69,
+        "body_height_retained": 0.4699544419134396,
+        "anisotropic_resize": false,
+        "rotation_or_mirror": false,
+        "new_generation_or_vehicle_repaint": false
+      }
+    },
+    {
+      "base_id": "VAZ21099",
+      "catalogue_item_id": "0ffdb744-d5c8-4dd6-83e9-6b89f955e9c2",
+      "name_ru": "ВАЗ-21099",
+      "name_en": "ВАЗ-21099",
+      "action": "technical_normalization",
+      "before": {
+        "media_id": "d75d3290-2747-5a40-92cc-b98d93190001",
+        "gallery_WebP_sha256": "dc6c3d3aeb3bcb125352e8056d90bdfba24129c87fb87bb43c7088335cdba1a5"
+      },
+      "final": {
+        "media_id": "aa5f4a70-504d-52e1-8208-2db11e193bf3",
+        "gallery_WebP_sha256": "c5b5a72e5577ee8cc156641388af27a22d1831f9b8b109a3eefc46832b19f2e8",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "6b44b085aa2c6c16e2c7095cf7394c3f080d06fdbbbfee8cdd6f0deb72fb14ef",
+        "detail_WebP_sha256": "1e153f5f85e1c73205119ed297a62e79eb64a0195fa62c2734f23003d6f1e55d",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "technical_normalization",
+          "previous_media_id": "d75d3290-2747-5a40-92cc-b98d93190001",
+          "media_id": "aa5f4a70-504d-52e1-8208-2db11e193bf3",
+          "PNG_sha256": "6b44b085aa2c6c16e2c7095cf7394c3f080d06fdbbbfee8cdd6f0deb72fb14ef",
+          "selection_fingerprint": "6177b4d8f95b72c59d1bae787f7ddb2787835f38a0334c50e6b68be688b05abf",
+          "publication_fingerprint": "502d741ed6356f31427c2f175c5c7e4e1b166109bd4492bc776de82930111dab",
+          "published_at": "2026-12-11T20:23:06.895Z",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "normalized/0ffdb744-d5c8-4dd6-83e9-6b89f955e9c2.png",
+      "original_accepted_master_sha256": "6669b76a2d45963c17387661176efe206c19154b6c821f13a0dd39c4e56e666e",
+      "technical_transform": {
+        "uniform_scale": 0.7269135802469135,
+        "body_width_target": 0.69,
+        "body_height_retained": 0.46780864197530864,
+        "anisotropic_resize": false,
+        "rotation_or_mirror": false,
+        "new_generation_or_vehicle_repaint": false
+      }
+    },
+    {
+      "base_id": "VAZ2110",
+      "catalogue_item_id": "ed4b6aef-7195-4c2c-b08e-70bbfee77205",
+      "name_ru": "ВАЗ-2110",
+      "name_en": "ВАЗ-2110",
+      "action": "technical_normalization",
+      "before": {
+        "media_id": "214c1210-7bc0-59a7-982b-bd0147ae38af",
+        "gallery_WebP_sha256": "61e70aff88eebbcc39d1df9b3d1ed18dd5b29083a4ba172c1454c9f79b7379d8"
+      },
+      "final": {
+        "media_id": "8e6b8a19-debe-5817-ba5b-3d55cb895547",
+        "gallery_WebP_sha256": "d5978bc758557bb068003018f9032d8d9f6661f86ff71f12e46d532c231f9daf",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "bd1c198d810bc2a292d6b44d10d386fbbd624ca97e9ff10d2005f0813f45113e",
+        "detail_WebP_sha256": "939d484a468cea3ebbf158ed0508bd9d6c3faea8628443ab9f9c173f33755534",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "technical_normalization",
+          "previous_media_id": "214c1210-7bc0-59a7-982b-bd0147ae38af",
+          "media_id": "8e6b8a19-debe-5817-ba5b-3d55cb895547",
+          "PNG_sha256": "bd1c198d810bc2a292d6b44d10d386fbbd624ca97e9ff10d2005f0813f45113e",
+          "selection_fingerprint": "c8e23c02e64fe4c0801f1661c8902413698a58e2182cf301ae689fc1e0f1ccb8",
+          "publication_fingerprint": "36159f9c6828fbf4fe2236767fec049ecc8d1e47c130d99cb936a6f548a13fcb",
+          "published_at": "2026-12-11T20:23:14.299Z",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "normalized/ed4b6aef-7195-4c2c-b08e-70bbfee77205.png",
+      "original_accepted_master_sha256": "fbc8a0bec3236201383463c9ea96bb82322509b37b9c6058a97f07ccfbc77465",
+      "technical_transform": {
+        "uniform_scale": 0.8737345424567188,
+        "body_width_target": 0.69,
+        "body_height_retained": 0.4581986809563066,
+        "anisotropic_resize": false,
+        "rotation_or_mirror": false,
+        "new_generation_or_vehicle_repaint": false
+      }
+    },
+    {
+      "base_id": "M2141",
+      "catalogue_item_id": "79c236b7-f960-49a2-9412-0902d0efab02",
+      "name_ru": "Москвич-2141",
+      "name_en": "Москвич-2141",
+      "action": "archive",
+      "before": {
+        "media_id": "61efdf2b-9cea-5fda-a5a9-f7bccf2b01b4",
+        "gallery_WebP_sha256": "d3e924c1fc86a17b427e6bf386448a45bcb196fb7ab03784ffa56fc1726a93a4"
+      },
+      "final": {
+        "media_id": "7bab2f03-4c95-5b0b-a7d1-9eb570f1c37f",
+        "gallery_WebP_sha256": "0fde54574acda7b159d359bcf3028dc0834acde788410c553e9b7f1385092da1",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "449b0241b5c6db6bb3cb291ec8869f80dd4910ec89e79a183a3a87e86aae202e",
+        "detail_WebP_sha256": "6dd67097f33014a6a0fe8e0f3200fc0373a0ce06f0d55725b845c309856241fe",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "61efdf2b-9cea-5fda-a5a9-f7bccf2b01b4",
+          "media_id": "7bab2f03-4c95-5b0b-a7d1-9eb570f1c37f",
+          "PNG_sha256": "449b0241b5c6db6bb3cb291ec8869f80dd4910ec89e79a183a3a87e86aae202e",
+          "selection_fingerprint": "e6a8e72f5965031c6eaadc0d0901c498bcbfd346905010926e413b60c512ad28",
+          "publication_fingerprint": "4e6b75bf9df036cb1945af4b5f05835cf237be65d1b87c727101995ee6ccae51",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-m2141-standard--light-gray.png"
+    },
+    {
+      "base_id": "GAZA",
+      "catalogue_item_id": "7d72bd76-cdc3-4f3b-a40e-e4977c35e1ad",
+      "name_ru": "ГАЗ-А",
+      "name_en": "ГАЗ-А",
+      "action": "archive",
+      "before": {
+        "media_id": "885224b0-939b-5bea-a460-84f952099b7b",
+        "gallery_WebP_sha256": "0ca4af82d50753ff839d4155415d920bef38db237bf51a28ab71cae2ebec51e8"
+      },
+      "final": {
+        "media_id": "f2b26617-a77e-565c-b765-06e18d34dc49",
+        "gallery_WebP_sha256": "ca49c5a9fb0a4acd47ff104b5ffdd461131d2d11e5757c135c5c9619772df565",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "6d1e45764c574928e92a1ae5611c102d241bfb08f7f47c7bb92c4003bccb14b8",
+        "detail_WebP_sha256": "08d1ee12fc4f0495bfff23d2288d9b12aacf9675333f2b96ced1b589d18276f8",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "archive",
+          "previous_media_id": "885224b0-939b-5bea-a460-84f952099b7b",
+          "media_id": "f2b26617-a77e-565c-b765-06e18d34dc49",
+          "PNG_sha256": "6d1e45764c574928e92a1ae5611c102d241bfb08f7f47c7bb92c4003bccb14b8",
+          "selection_fingerprint": "bcd49a4c12f363a34458b49fbb683007d8c84d9ea82525e12d3340c076d47740",
+          "publication_fingerprint": "379afe1d580f2f4e70c7551d0aaf8da2e96705b4fb6cf2a89cff78a830a25700",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "audit-package/replacement_covers/sar-gaza-standard--blue.png"
+    },
+    {
+      "base_id": "post45",
+      "catalogue_item_id": "2d9578ce-ec5f-441a-8920-baadc2fd9bfb",
+      "name_ru": "ВАЗ-2112 / Lada 112",
+      "name_en": "ВАЗ-2112 / Lada 112",
+      "action": "technical_normalization",
+      "before": {
+        "media_id": "0aad012e-6184-5c77-a61f-fd8e37ae3744",
+        "gallery_WebP_sha256": "0c1cceb061cf72d683ea38b39e4c89e8d3f7d4d487fb77f3ce3eeb3c20421a3d"
+      },
+      "final": {
+        "media_id": "32ee16ec-6a44-5b86-b426-7a1dbc7c5b7e",
+        "gallery_WebP_sha256": "db5d031381e97fb5c480fc97f1008efd8d6e4c1f78c9db939c478efb503e84ce",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "1ccb8215ad0a616b07fc17a9ed397409d8ac5deadb3180d81a20bccf8ed209cd",
+        "detail_WebP_sha256": "11d5fca6faf32a250850b0d732da5c4a382ab4ac765225c1e8f6caeb4b0bd0ec",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "technical_normalization",
+          "previous_media_id": "0aad012e-6184-5c77-a61f-fd8e37ae3744",
+          "media_id": "32ee16ec-6a44-5b86-b426-7a1dbc7c5b7e",
+          "PNG_sha256": "1ccb8215ad0a616b07fc17a9ed397409d8ac5deadb3180d81a20bccf8ed209cd",
+          "selection_fingerprint": "50a9252ae156037f4150aaed0629d81c7f1041151f899dbe2aaf91dbce2d99c7",
+          "publication_fingerprint": "aa48e7bf8c6b6525fbed987c6bd3ba3b97587670b94b3e84b1826564474ed9c0",
+          "published_at": "2026-12-11T20:23:20.816Z",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "normalized/2d9578ce-ec5f-441a-8920-baadc2fd9bfb.png",
+      "original_accepted_master_sha256": "f695f7d4e2a990d34ff37d627ce9a497d436046fcc278e346f18c0e87524e5a8",
+      "technical_transform": {
+        "uniform_scale": 0.7511268603827073,
+        "body_width_target": 0.69,
+        "body_height_retained": 0.4547838412473423,
+        "anisotropic_resize": false,
+        "rotation_or_mirror": false,
+        "new_generation_or_vehicle_repaint": false
+      }
+    },
+    {
+      "base_id": "post46",
+      "catalogue_item_id": "0ab27105-e9b2-4142-8db1-8954a8aacf5b",
+      "name_ru": "ВАЗ-21213 Нива / Тайга",
+      "name_en": "ВАЗ-21213 Нива / Тайга",
+      "action": "technical_normalization",
+      "before": {
+        "media_id": "2684892b-9fdb-5816-9a00-e5b2957931ca",
+        "gallery_WebP_sha256": "0272790d7efaf744b4e42b919a19d535e29005a6749778d6d072813b3bc3189d"
+      },
+      "final": {
+        "media_id": "9e41070d-2667-5319-b4dc-64d0b5ada925",
+        "gallery_WebP_sha256": "26d8854490c5893bea32887f36bf4d1272d0af6a78e395c50470d30aee72ca21",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "26fd59e23e4ba00ea4202be538c0974e93750faccb4a82fdc9c471c76419acc1",
+        "detail_WebP_sha256": "7403a6c2965686dcee90063c84d7d4bdd5d38bca677ff01b93718db92787022a",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "technical_normalization",
+          "previous_media_id": "2684892b-9fdb-5816-9a00-e5b2957931ca",
+          "media_id": "9e41070d-2667-5319-b4dc-64d0b5ada925",
+          "PNG_sha256": "26fd59e23e4ba00ea4202be538c0974e93750faccb4a82fdc9c471c76419acc1",
+          "selection_fingerprint": "62d2be040acf21a342cf609aa250dbfdedbb48f0bdab059369215bc028f5cc76",
+          "publication_fingerprint": "5e032f317068244f7be7c85aa3003b1a392fcfd69b207e60d5c3d3071b9f9c5e",
+          "published_at": "2026-12-11T20:23:28.457Z",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "normalized/0ab27105-e9b2-4142-8db1-8954a8aacf5b.png",
+      "original_accepted_master_sha256": "64388c073af396cc316a7dc28a4597348fc9010f39613e8c6d28f8dfbabcb863",
+      "technical_transform": {
+        "uniform_scale": 0.8184092664092664,
+        "body_width_target": 0.69,
+        "body_height_retained": 0.5706486486486486,
+        "anisotropic_resize": false,
+        "rotation_or_mirror": false,
+        "new_generation_or_vehicle_repaint": false
+      }
+    },
+    {
+      "base_id": "post47",
+      "catalogue_item_id": "35a52b22-fb6e-4836-bc1f-23981cc677cb",
+      "name_ru": "ФВК-2302 «Бизон»",
+      "name_en": "ФВК-2302 «Бизон»",
+      "action": "technical_normalization",
+      "before": {
+        "media_id": "7c268c94-a246-5d48-85ae-0ca7033292d8",
+        "gallery_WebP_sha256": "4aa9761d1ee78c05668ce6f1cdaead62adc83d4bb6ecd14dbd896672f7ed7b30"
+      },
+      "final": {
+        "media_id": "b99a19fa-59bd-5342-b383-ef453a045f26",
+        "gallery_WebP_sha256": "c94d2d5c98817b21b28b1ea159c7ff43908de33dbd898a050e42836ad47507c1",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "f4998845c8e4c618e8aceeb2fc4555931cc8222d24da43b4fa8cbbe5a1eced87",
+        "detail_WebP_sha256": "ef4134f6b6c41b4051cafa58cf57d3e98a12347f90cfacb7878adac14b255bed",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "technical_normalization",
+          "previous_media_id": "7c268c94-a246-5d48-85ae-0ca7033292d8",
+          "media_id": "b99a19fa-59bd-5342-b383-ef453a045f26",
+          "PNG_sha256": "f4998845c8e4c618e8aceeb2fc4555931cc8222d24da43b4fa8cbbe5a1eced87",
+          "selection_fingerprint": "a9d2677acf38d3ca7e22fa3a411f0387a05f53339be2901d19541fbf7b42ceb1",
+          "publication_fingerprint": "51fa9a126911c9d4d522b388393eb8ee78a44fff43a1175e9f364f839ceaaddd",
+          "published_at": "2026-12-11T20:23:33.907Z",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "normalized/35a52b22-fb6e-4836-bc1f-23981cc677cb.png",
+      "original_accepted_master_sha256": "3303c5d365b288877dbca85ac11e9946f8e42f7fc937d261e38ccd61995fed17",
+      "technical_transform": {
+        "uniform_scale": 0.9027597955706984,
+        "body_width_target": 0.69,
+        "body_height_retained": 0.43551107325383304,
+        "anisotropic_resize": false,
+        "rotation_or_mirror": false,
+        "new_generation_or_vehicle_repaint": false
+      }
+    },
+    {
+      "base_id": "post48",
+      "catalogue_item_id": "bc50596f-17b9-46da-9b8a-6f39e8ccde1d",
+      "name_ru": "ГАЗ-32213 «ГАЗель»",
+      "name_en": "ГАЗ-32213 «ГАЗель»",
+      "action": "technical_normalization",
+      "before": {
+        "media_id": "5dfe2fb9-76ec-5b40-be4e-afb7b5742c26",
+        "gallery_WebP_sha256": "b77831290cf0c15818d222af5588490330069b1d55be69c07a446586959f304f"
+      },
+      "final": {
+        "media_id": "396107e5-08e6-555d-9e04-2e6fed3c83bb",
+        "gallery_WebP_sha256": "a47b24fffedf70c2c9537cf16c99697fa7afc3f4a25534c190b53c2375484289",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "f9bf4c7b7f1adec0f8e690a28818e2c8b086ecec88901149e53b9e10c0521a61",
+        "detail_WebP_sha256": "524e2257e88ce138f11f2e5d0d08c3ea6e8a5a4c2a315cc9e8ea42c71af38096",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "technical_normalization",
+          "previous_media_id": "5dfe2fb9-76ec-5b40-be4e-afb7b5742c26",
+          "media_id": "396107e5-08e6-555d-9e04-2e6fed3c83bb",
+          "PNG_sha256": "f9bf4c7b7f1adec0f8e690a28818e2c8b086ecec88901149e53b9e10c0521a61",
+          "selection_fingerprint": "fbb471cc662602744ad74f7df494888778c91d1ea9ef0819853f8f28a4c0ba0a",
+          "publication_fingerprint": "58d208d9062439060827fb730b455eb017ddc03b762560233de650bd0db8c7a7",
+          "published_at": "2026-12-11T20:23:46.278Z",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "normalized/bc50596f-17b9-46da-9b8a-6f39e8ccde1d.png",
+      "original_accepted_master_sha256": "13dcaed59d4ea08f5f2ec2a86748b8ccd6f0bbf83e81bc7f822f6cdb0e415f8f",
+      "technical_transform": {
+        "uniform_scale": 0.8438216560509554,
+        "body_width_target": 0.69,
+        "body_height_retained": 0.5521098726114649,
+        "anisotropic_resize": false,
+        "rotation_or_mirror": false,
+        "new_generation_or_vehicle_repaint": false
+      }
+    },
+    {
+      "base_id": "post49",
+      "catalogue_item_id": "cf0a1f7e-f491-4acb-879c-e2e7893be652",
+      "name_ru": "ГАЗ-32214 «ГАЗель» Скорая медицинская помощь",
+      "name_en": "ГАЗ-32214 «ГАЗель» Скорая медицинская помощь",
+      "action": "retain",
+      "before": {
+        "media_id": "50efbcd6-585a-5b98-bda3-39ec28d943cf",
+        "gallery_WebP_sha256": "ca0538b31729169087cddd3751870ea074c38dd40e1a4bb039e6c0e2b6f362ce"
+      },
+      "final": {
+        "media_id": "50efbcd6-585a-5b98-bda3-39ec28d943cf",
+        "gallery_WebP_sha256": "ca0538b31729169087cddd3751870ea074c38dd40e1a4bb039e6c0e2b6f362ce",
+        "gallery_dimensions": [960, 640]
+      },
+      "publication_events": [],
+      "retained_gallery_body_byte_exact_to_before": true
+    },
+    {
+      "base_id": "post50",
+      "catalogue_item_id": "78076223-b06a-4464-bb43-9a223c9a3f93",
+      "name_ru": "ГАЗ-2705 «ГАЗель» фургон",
+      "name_en": "ГАЗ-2705 «ГАЗель» фургон",
+      "action": "retain",
+      "before": {
+        "media_id": "55f1d27c-1554-5c67-9895-649e1f450c4d",
+        "gallery_WebP_sha256": "e59423b8b2f605449f4952cee744dae9dd1060a268c715326e3889b789aae693"
+      },
+      "final": {
+        "media_id": "55f1d27c-1554-5c67-9895-649e1f450c4d",
+        "gallery_WebP_sha256": "e59423b8b2f605449f4952cee744dae9dd1060a268c715326e3889b789aae693",
+        "gallery_dimensions": [960, 640]
+      },
+      "publication_events": [],
+      "retained_gallery_body_byte_exact_to_before": true
+    },
+    {
+      "base_id": "post51",
+      "catalogue_item_id": "b965e337-b547-41b6-a107-556d5491ca0d",
+      "name_ru": "ГАЗ-2705 «ГАЗель» Комби",
+      "name_en": "GAZ-2705 Gazelle Combi",
+      "action": "retain",
+      "before": {
+        "media_id": "7343ac64-a972-56f6-8a9e-4d0527a8bb70",
+        "gallery_WebP_sha256": "4b76fb73d3d43c5d5bd61b6b0d395485ac6dd8913a121f3fb4d9ece5be1266e8"
+      },
+      "final": {
+        "media_id": "7343ac64-a972-56f6-8a9e-4d0527a8bb70",
+        "gallery_WebP_sha256": "4b76fb73d3d43c5d5bd61b6b0d395485ac6dd8913a121f3fb4d9ece5be1266e8",
+        "gallery_dimensions": [960, 640]
+      },
+      "publication_events": [],
+      "retained_gallery_body_byte_exact_to_before": true
+    },
+    {
+      "base_id": "post52",
+      "catalogue_item_id": "fea677a9-ba02-4b3e-85f1-e602ba100650",
+      "name_ru": "ДИСА-2952-01 «Бастион»",
+      "name_en": "ДИСА-2952-01 «Бастион»",
+      "action": "technical_normalization",
+      "before": {
+        "media_id": "da16dc8a-da08-5729-82e5-77a173bf7b1c",
+        "gallery_WebP_sha256": "89bb148bf2beac4867820b1638b7e4958b7fb5168c403d29967de3172349a5dc"
+      },
+      "final": {
+        "media_id": "99be2d02-bfd4-5c1f-863c-9553b6f6329b",
+        "gallery_WebP_sha256": "9d9cb342dd10d5be6ecd5b758e169d062f0b385b3e2e01729116c0fdff78200c",
+        "gallery_dimensions": [960, 640],
+        "PNG_sha256": "f52b36fa9898997a400d5bf05816403a6f91501681cd135dd4c5cabe88247ea5",
+        "detail_WebP_sha256": "1e5ca5f641e05d0cc35580063ed8df6b76ec77653148a500db5f92c30d196957",
+        "detail_dimensions": [1536, 1024],
+        "both_derivatives_byte_exact_to_official_transform": true
+      },
+      "publication_events": [
+        {
+          "source_kind": "technical_normalization",
+          "previous_media_id": "da16dc8a-da08-5729-82e5-77a173bf7b1c",
+          "media_id": "99be2d02-bfd4-5c1f-863c-9553b6f6329b",
+          "PNG_sha256": "f52b36fa9898997a400d5bf05816403a6f91501681cd135dd4c5cabe88247ea5",
+          "selection_fingerprint": "134ef9b232e797cc7ad661b9e32322b516660bce3d55f5ee7c2d6541adaf3588",
+          "publication_fingerprint": "2e5d5444b467bc94e2ebec08403128a6b73738d552a80d68f58ff6adc7c0e8c6",
+          "published_at": "2026-12-11T20:23:51.885Z",
+          "public_media_verified": true
+        }
+      ],
+      "source_member": "normalized/fea677a9-ba02-4b3e-85f1-e602ba100650.png",
+      "original_accepted_master_sha256": "1fb92f5e03d06d0af9acbd8e911f0082169d4535b6fc18a51d0a69ae58418aa9",
+      "technical_transform": {
+        "uniform_scale": 0.7401117318435754,
+        "body_width_target": 0.69,
+        "body_height_retained": 0.5117178770949721,
+        "anisotropic_resize": false,
+        "rotation_or_mirror": false,
+        "new_generation_or_vehicle_repaint": false
+      }
+    },
+    {
+      "base_id": "post53",
+      "catalogue_item_id": "9cc721b6-4a92-4ed4-a1e8-959cd5a69fca",
+      "name_ru": "ГАЗ-3221 «ГАЗель»",
+      "name_en": "GAZ-3221 Gazelle",
+      "action": "retain",
+      "before": {
+        "media_id": "0bd71565-6b8a-59ac-a051-5eee69063da2",
+        "gallery_WebP_sha256": "58408495355f0c4a961c98dda59c1c838e1baef406fd68b885170f6ea1db178e"
+      },
+      "final": {
+        "media_id": "0bd71565-6b8a-59ac-a051-5eee69063da2",
+        "gallery_WebP_sha256": "58408495355f0c4a961c98dda59c1c838e1baef406fd68b885170f6ea1db178e",
+        "gallery_dimensions": [960, 640]
+      },
+      "publication_events": [],
+      "retained_gallery_body_byte_exact_to_before": true
+    },
+    {
+      "base_id": "other-aba7a438",
+      "catalogue_item_id": "aba7a438-cdbe-454b-bc53-528c1405120c",
+      "name_ru": "ГАЗ-2705 «ГАЗель», пожарный фургон «Москва, 15», ранняя облицовка",
+      "name_en": "GAZ-2705 Gazelle fire van, Moscow 15, early front",
+      "action": "retain",
+      "before": {
+        "media_id": "47d3ecb3-f5de-528f-a544-7f4818c4d69a",
+        "gallery_WebP_sha256": "bd1d5cf7d8303357ce1a56675562a8e90ab4956e5e476b0ceb7b8900cf7c436c"
+      },
+      "final": {
+        "media_id": "47d3ecb3-f5de-528f-a544-7f4818c4d69a",
+        "gallery_WebP_sha256": "bd1d5cf7d8303357ce1a56675562a8e90ab4956e5e476b0ceb7b8900cf7c436c",
+        "gallery_dimensions": [960, 640]
+      },
+      "publication_events": [],
+      "retained_gallery_body_byte_exact_to_before": true
+    }
+  ]
+}

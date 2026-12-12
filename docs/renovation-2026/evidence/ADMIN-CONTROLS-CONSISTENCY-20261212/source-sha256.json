@@ -18,7 +18,7 @@
   "frontend/src/app/catalogue/catalogue-media-audit-panel.html": "f575413a096af961b088f6f0407e863873572df2d57ba6acdd3464ccecb9e1be",
   "frontend/src/app/catalogue/catalogue-media-review-grid.html": "d18db6228a066206c8dc618bd4d1cb4db9d407405f25ea796d6a9ae9f4f812a2",
   "frontend/src/app/catalogue/catalogue-media-workspace-nav.scss": "4c3b98106af9be1e205893381f367c40dc4f12041c2cd209bf991a4b8887e9df",
-  "frontend/src/app/catalogue/catalogue-media-workspace-nav.ts": "3baecfa0c27ec43e4c82f422545b338a25c55e3d6dc4b6020bc53f4398276b6f",
+  "frontend/src/app/catalogue/catalogue-media-workspace-nav.ts": "5f4d7b7b0667af4393643a445c900c70ee3ec36c0999d8280f5e6cecf3de7298",
   "frontend/src/app/catalogue/catalogue-timeline-panel.html": "5f1f7abe2926ff2b27206a7d545cea5d0274e66af9982208457ae7bf595c3612",
   "frontend/src/app/catalogue/catalogue-timeline-panel.scss": "8c6b9b2dcfb695314614bcaffb30a53da40724047ee9d15ee673011036cf8219",
   "frontend/src/app/catalogue/duplicate-review-page.html": "5341233ddad7d7de0cad7ff585c41103d0307868ec5eb49ee0b7ef63115d7093",

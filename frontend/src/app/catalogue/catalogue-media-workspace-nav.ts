@@ -71,9 +71,8 @@ type CatalogueMediaView = CatalogueMediaDestination | 'r7' | 'submissions';
           </nav>
         }
         <button
-          class="admin-action"
+          class="library-attention admin-action"
           type="button"
-          class="library-attention"
           (click)="viewChange.emit('attention')"
           i18n="@@catalogueMediaAuditAttentionView"
         >

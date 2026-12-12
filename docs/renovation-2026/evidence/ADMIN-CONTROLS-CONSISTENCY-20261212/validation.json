@@ -9,7 +9,8 @@
     "production_build": "PASS",
     "hard_css_budget_bytes": 8000,
     "budgets_raised": false,
-    "advisory_budget_warnings": true
+    "advisory_budget_warnings": true,
+    "final_navigation_scoped_tests_passed": 28
   },
   "scope": {
     "backend_changed": false,
@@ -40,7 +41,12 @@
     "final_location": "/ru/admin",
     "local_admin_signed_in": true,
     "viewport_override_reset": true,
-    "screenshots_saved": false
+    "screenshots_saved": false,
+    "attention_action": {
+      "height": 48,
+      "radius": "999px",
+      "classes": "library-attention admin-action"
+    }
   },
   "public_snapshot": {
     "allowlisted_files": 617,

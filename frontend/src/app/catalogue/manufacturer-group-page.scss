@@ -87,7 +87,7 @@ h2 {
 
 .manufacturer-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   margin: 0;
   padding: 0;
@@ -170,6 +170,17 @@ a:focus-visible,
 button:focus-visible {
   outline: 3px solid #a8393c;
   outline-offset: 4px;
+}
+
+@media (1000px < width <= 1280px) {
+  .manufacturer-grid a {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    text-align: center;
+  }
+  .manufacturer-logo {
+    width: 100%;
+  }
 }
 
 @media (width <= 1000px) {

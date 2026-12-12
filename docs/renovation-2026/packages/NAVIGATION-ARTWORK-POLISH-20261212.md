@@ -8,3 +8,7 @@ Owner-authorized local follow-up to the first unified logo set, 12 December 2026
 4. Review RU/EN at compact and large card sizes, update the local stand and a separate v2 export, validate the geometry and responsive behaviour, then commit/push with the standing Mila attribution.
 
 Preserve previous source/artwork versions, target UUIDs, names and model data. No production activation, migration or user-data mutation is included. This is native vector/CSS work using the existing font and pipeline; no new renderer dependency is introduced.
+
+Owner follow-up: compact manufacturer navigation uses three columns on desktop, two at <=1000px and one at <=540px. Between 1001px and 1280px, keep the caption below the logo so the third column does not squeeze long names. Validate the localized build and the desktop/breakpoint layout; mirror only the two SCSS changes into the educational frontend snapshot.
+
+Follow-up validation: localized EN/RU build and scoped Prettier PASS; browser confirmed three columns without overflow at 1440px and 1001px in the RU catalogue and at 1280px in the EN factory group. Actual model grids and generated artwork are unchanged.

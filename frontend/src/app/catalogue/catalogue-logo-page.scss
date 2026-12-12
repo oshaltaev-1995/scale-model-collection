@@ -1,3 +1,7 @@
+@use '../ui/admin-controls' as admin;
+
+@include admin.tokens;
+
 :host {
   display: block;
   min-width: 0;
@@ -87,17 +91,7 @@ label > span,
 select,
 input:not([type='checkbox']),
 textarea {
-  box-sizing: border-box;
-  max-width: 100%;
   width: 100%;
-  min-width: 0;
-  min-height: 48px;
-  border: 1px solid #b5bec8;
-  border-radius: 8px;
-  padding: 10px 16px;
-  color: #192431;
-  background: #fff;
-  font: inherit;
 }
 textarea {
   resize: vertical;
@@ -368,51 +362,12 @@ summary {
 .disable-action {
   color: #8f292d;
 }
-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  border: 1px solid #243447;
-  border-radius: 999px;
-  padding: 12px 20px;
-  background: #fff;
-  color: #243447;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-.primary {
-  background: #243447;
-  color: #f5efe8;
-}
-.primary:hover {
-  background: #192431;
-}
-button:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
 a {
   color: inherit;
   text-decoration: none;
 }
 a:hover {
   color: #a63d40;
-}
-button:focus-visible,
-a:focus-visible,
-summary:focus-visible {
-  outline: 3px solid #a63d40;
-  outline-offset: 3px;
-}
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 1px solid #a63d40;
-  outline-offset: 1px;
-  border-color: #a63d40;
-  box-shadow: none;
 }
 .dialog-backdrop {
   display: flex;
@@ -445,13 +400,9 @@ textarea:focus-visible {
 .dialog-actions {
   display: flex;
   justify-content: end;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 24px;
-}
-.dialog-actions .danger {
-  border-color: #a63d40;
-  background: #a63d40;
-  color: #fff;
 }
 @media (max-width: 48rem) {
   .target-controls,
@@ -487,4 +438,35 @@ textarea:focus-visible {
   .dialog-actions {
     flex-direction: column-reverse;
   }
+}
+
+.history-list > button {
+  justify-self: start;
+}
+.file-action {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 20px;
+  color: #243447;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.file-action:not(:disabled):hover {
+  border-color: #a63d40;
+  background: #e8e1d8;
+}
+.file-action:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.file-action:focus-visible,
+a:not(.button-link):not(.secondary-link):not(.admin-action):focus-visible {
+  outline: 2px solid #a63d40;
+  outline-offset: 3px;
+}
+.dialog-backdrop-dismiss {
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
 }

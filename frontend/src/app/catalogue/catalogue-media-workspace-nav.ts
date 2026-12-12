@@ -16,6 +16,7 @@ type CatalogueMediaView = CatalogueMediaDestination | 'r7' | 'submissions';
       i18n-aria-label="@@catalogueMediaAuditViews"
     >
       <button
+        class="admin-action"
         type="button"
         [attr.aria-current]="topView() === 'models' ? 'page' : null"
         (click)="viewChange.emit('models')"
@@ -24,6 +25,7 @@ type CatalogueMediaView = CatalogueMediaDestination | 'r7' | 'submissions';
         Review queue
       </button>
       <button
+        class="admin-action"
         type="button"
         [attr.aria-current]="topView() === 'images' ? 'page' : null"
         (click)="viewChange.emit('images')"
@@ -32,6 +34,7 @@ type CatalogueMediaView = CatalogueMediaDestination | 'r7' | 'submissions';
         Images
       </button>
       <button
+        class="admin-action"
         type="button"
         [attr.aria-current]="topView() === 'history' ? 'page' : null"
         (click)="viewChange.emit('history')"
@@ -50,12 +53,14 @@ type CatalogueMediaView = CatalogueMediaDestination | 'r7' | 'submissions';
             i18n-aria-label="@@catalogueMediaLibraryScope"
           >
             <a
+              class="admin-action"
               [routerLink]="imagesTarget()"
               [attr.aria-current]="view() === 'images' ? 'page' : null"
               i18n="@@catalogueMediaAvailableLibrary"
               >All available images</a
             >
             <a
+              class="admin-action"
               routerLink="/catalogue/media"
               [queryParams]="view() === 'images' ? { return: router.url } : null"
               [queryParamsHandling]="view() === 'submissions' ? 'preserve' : 'replace'"
@@ -66,6 +71,7 @@ type CatalogueMediaView = CatalogueMediaDestination | 'r7' | 'submissions';
           </nav>
         }
         <button
+          class="admin-action"
           type="button"
           class="library-attention"
           (click)="viewChange.emit('attention')"

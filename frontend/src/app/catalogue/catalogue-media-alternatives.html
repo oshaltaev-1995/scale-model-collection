@@ -20,6 +20,7 @@
       </details>
       @if (canSelect(media)) {
         <button
+          class="admin-action"
           type="button"
           (click)="candidateSelected.emit(media)"
           [disabled]="pending"

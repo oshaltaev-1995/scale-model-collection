@@ -321,10 +321,6 @@ dd {
   @include data.page-shell(76rem);
 }
 
-.duplicate-page > header {
-  @include data.page-header;
-}
-
 .eyebrow {
   @include data.eyebrow;
 }

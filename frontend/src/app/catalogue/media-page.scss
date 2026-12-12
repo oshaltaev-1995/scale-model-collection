@@ -98,11 +98,6 @@ textarea {
   margin-top: 0.15rem;
 }
 
-button {
-  min-height: 2.75rem;
-  padding: 0.6rem 1rem;
-}
-
 .preview {
   max-width: min(100%, 28rem);
   max-height: 22rem;
@@ -180,27 +175,6 @@ button {
 }
 
 .submission-action button,
-.submission-action a {
-  width: 100%;
-  max-width: 100%;
-  text-align: center;
-  white-space: normal;
-}
-
-.submission-action a {
-  display: inline-grid;
-  min-height: var(--ov-control-height);
-  place-content: center;
-  padding: var(--ov-space-2);
-  border: 1px solid var(--smc-border-strong);
-  border-radius: var(--ov-radius-sm);
-  text-decoration: none;
-}
-
-.submission-action a:hover {
-  background: var(--smc-surface-subtle);
-}
-
 .submission-pagination {
   justify-content: center;
 }
@@ -221,9 +195,6 @@ button {
 }
 
 /* Phase 4: shared submission and provenance workspace. */
-.page-header {
-  @include data.page-header;
-}
 
 .title-with-info {
   @include data.title-with-info;

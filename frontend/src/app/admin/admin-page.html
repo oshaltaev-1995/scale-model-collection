@@ -58,7 +58,7 @@
         </div>
       </form>
     </div>
-    <a class="section-utility" routerLink="/moderation" i18n="@@adminCommunityQueue"
+    <a class="section-utility button-link" routerLink="/moderation" i18n="@@adminCommunityQueue"
       >Community moderation</a
     >
 
@@ -145,6 +145,7 @@
                 </button>
                 <button
                   class="secondary"
+                  [class.danger]="user.status !== 'disabled'"
                   type="button"
                   (click)="toggleStatus(user)"
                   [disabled]="
@@ -240,7 +241,7 @@
             </dl>
             @if (invitation.state === 'active') {
               <button
-                class="secondary"
+                class="danger"
                 type="button"
                 (click)="revokeInvitation(invitation)"
                 [disabled]="pendingInvitationId() === invitation.id"

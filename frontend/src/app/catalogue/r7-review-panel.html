@@ -11,7 +11,9 @@
   @if (error()) {
     <div class="message error" role="alert">
       <p>{{ error() }}</p>
-      <button type="button" (click)="refresh()" i18n="@@r7ReviewRetry">Try again</button>
+      <button class="admin-action" type="button" (click)="refresh()" i18n="@@r7ReviewRetry">
+        Try again
+      </button>
     </div>
   }
   @if (notice()) {
@@ -20,13 +22,13 @@
 
   @if (selectedRegistrationId) {
     <div class="detail-tools">
-      <button type="button" class="back-link" (click)="closeDetail()">
+      <button type="button" class="back-link admin-action" (click)="closeDetail()">
         <span aria-hidden="true">←</span>
         <span i18n="@@r7ReviewBack">Back to candidates</span>
       </button>
       <button
         type="button"
-        class="secondary"
+        class="secondary admin-action"
         (click)="refresh()"
         [disabled]="loading() || detailLoading() || pending()"
         i18n="@@r7ReviewRefresh"
@@ -62,7 +64,7 @@
             <span>{{ contentKindLabel(candidate.content_kind) }}</span>
           </div>
           <a
-            class="editor-link"
+            class="editor-link admin-action"
             [routerLink]="['/catalogue/manage/items', candidate.catalogue_item_id]"
             [queryParams]="{ candidate: candidate.catalogue_media_id, return: router.url }"
             i18n="@@catalogueMediaOpenSuitabilityReview"
@@ -137,7 +139,7 @@
               </label>
               <button
                 type="button"
-                class="primary"
+                class="primary admin-action"
                 (click)="submitRecommendation()"
                 [disabled]="pending() || !reason.trim()"
                 i18n="@@r7RecommendationSave"
@@ -162,7 +164,7 @@
               <div class="owner-actions">
                 <button
                   type="button"
-                  class="primary"
+                  class="primary admin-action"
                   (click)="ownerDecision('approve')"
                   [disabled]="pending() || !reason.trim()"
                   i18n="@@r7OwnerApprove"
@@ -171,7 +173,7 @@
                 </button>
                 <button
                   type="button"
-                  class="danger"
+                  class="danger admin-action"
                   (click)="ownerDecision('reject')"
                   [disabled]="pending() || !reason.trim()"
                   i18n="@@r7OwnerReject"
@@ -249,6 +251,7 @@
         i18n-aria-label="@@r7ReviewStateFilter"
       >
         <button
+          class="admin-action"
           type="button"
           [attr.aria-pressed]="state === 'pending'"
           (click)="changeState('pending')"
@@ -257,6 +260,7 @@
           To review
         </button>
         <button
+          class="admin-action"
           type="button"
           [attr.aria-pressed]="state === 'decided'"
           (click)="changeState('decided')"
@@ -265,6 +269,7 @@
           Decided
         </button>
         <button
+          class="admin-action"
           type="button"
           [attr.aria-pressed]="state === 'all'"
           (click)="changeState('all')"
@@ -280,7 +285,7 @@
         </p>
         <button
           type="button"
-          class="secondary"
+          class="secondary admin-action"
           (click)="refresh()"
           [disabled]="loading()"
           i18n="@@r7ReviewRefresh"
@@ -296,6 +301,7 @@
       <div class="empty-state">
         <h2 i18n="@@r7ReviewEmptyTitle">No candidates in this view</h2>
         <a
+          class="admin-action"
           routerLink="/catalogue/media-review"
           [queryParams]="{ view: 'images' }"
           i18n="@@r7ReviewManualImages"
@@ -330,7 +336,7 @@
               }
               <button
                 type="button"
-                class="secondary"
+                class="secondary admin-action"
                 [id]="'r7-review-row-' + row.registration_id"
                 (click)="openDetail(row)"
                 i18n="@@r7ReviewOpenCandidate"
@@ -344,7 +350,7 @@
       @if (nextCursor()) {
         <button
           type="button"
-          class="load-more"
+          class="load-more admin-action"
           (click)="loadMore()"
           [disabled]="loadingMore()"
           i18n="@@r7ReviewLoadMore"

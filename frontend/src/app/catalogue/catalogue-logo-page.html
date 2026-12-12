@@ -160,7 +160,7 @@
                 </button>
                 <button
                   type="button"
-                  class="secondary disable-action"
+                  class="danger-outline disable-action"
                   (click)="openDisableDialog()"
                 >
                   <span i18n="@@catalogueLogoDisable">Disable logo</span>
@@ -265,7 +265,7 @@
                   <span i18n="@@catalogueLogoStartReviewedAttempt">Review and try again</span>
                 </button>
               } @else if (operationNeedsFile(currentOperation) && !selectedFile) {
-                <button type="button" (click)="chooseLogo()" [disabled]="busy()">
+                <button type="button" class="secondary" (click)="chooseLogo()" [disabled]="busy()">
                   <span i18n="@@catalogueLogoSelectSameFile">Select the same file</span>
                 </button>
               }
@@ -608,6 +608,7 @@
             @if (historyNextCursor()) {
               <button
                 type="button"
+                class="secondary"
                 (click)="loadMoreHistory()"
                 [disabled]="busy()"
                 i18n="@@loadMore"
@@ -656,10 +657,12 @@
           The public Catalogue will return to its text label. History is preserved.
         </p>
         <div class="dialog-actions">
-          <button type="button" (click)="closeDisableDialog()" i18n="@@cancel">Cancel</button>
+          <button type="button" class="secondary" (click)="closeDisableDialog()" i18n="@@cancel">
+            Cancel
+          </button>
           <button
             type="button"
-            class="danger"
+            class="primary danger"
             data-dialog-initial-focus
             (click)="confirmDisable()"
             [disabled]="busy() || !active"

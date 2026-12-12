@@ -336,36 +336,6 @@ a:hover {
   text-decoration: none;
 }
 
-.button-link,
-button {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #a8393c;
-  border-radius: 999px;
-  padding: 10px 24px;
-  background: #a8393c;
-  color: #f5efe8;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-}
-
-.button-link:hover,
-button:hover {
-  border-color: #852d30;
-  background: #852d30;
-  color: #f5efe8;
-}
-
-a:focus-visible,
-button:focus-visible {
-  outline: 3px solid #a8393c;
-  outline-offset: 4px;
-}
-
 .exchange-section {
   width: min(calc(100% - 180px), 1260px);
   min-width: 0;

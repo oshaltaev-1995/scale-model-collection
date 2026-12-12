@@ -1,0 +1,97 @@
+@use './ui/admin-controls' as admin;
+
+// Compatibility-only administrative routes remain outside primary navigation.
+// This host scope also reaches their nested cards without styling public pages.
+:is(app-catalogue-media-page, app-catalogue-media-review-page, app-duplicate-review-page) {
+  @include admin.palette;
+  --smc-brass: #243447;
+  display: block;
+  min-width: 0;
+  background: #f5efe8;
+
+  .admin-compat-page:is(.catalogue-media-page, .catalogue-media-review-page, .duplicate-page) {
+    @include admin.controls($buttons: 'button.admin-action', $links: 'a.admin-action');
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: 40px 24px 64px;
+  }
+  .admin-compat-page:is(.catalogue-media-page, .catalogue-media-review-page, .duplicate-page)
+    .admin-compat-heading {
+    --smc-muted: #f5efe8;
+    --smc-text-muted: #f5efe8;
+    --muted-text: #f5efe8;
+    display: grid;
+    gap: 12px;
+    border: 0;
+    border-radius: 16px;
+    padding: 32px;
+    background: #243447;
+    color: #f5efe8;
+  }
+  .admin-compat-page:is(.catalogue-media-page, .catalogue-media-review-page, .duplicate-page)
+    .admin-compat-heading
+    :is(h1, .eyebrow, p) {
+    color: inherit;
+    margin: 0;
+  }
+  .admin-compat-page:is(.catalogue-media-page, .catalogue-media-review-page, .duplicate-page)
+    .admin-compat-heading
+    h1 {
+    font:
+      400 clamp(28px, 4vw, 48px)/1.2 'Russo One',
+      sans-serif;
+  }
+  :is(
+    .panel,
+    .review-tools,
+    .detail-panel,
+    .cohort-panel,
+    .supporting-panel,
+    .empty-state,
+    .candidate-card,
+    .review-detail
+  ) {
+    border-color: #d8d5d0;
+    border-radius: 16px;
+    background: #fff;
+    color: #192431;
+  }
+  :is(.workspace-lenses, .segmented, .workspace-views, .library-scope)
+    .admin-action[aria-pressed='true'] {
+    border-color: #243447;
+    background: #243447;
+    color: #f5efe8;
+  }
+  input[type='file']::file-selector-button {
+    min-height: 48px;
+    margin-inline-end: 12px;
+    padding: 10px 22px;
+    border: 1px solid #243447;
+    border-radius: 999px;
+    background: #243447;
+    color: #f5efe8;
+    font:
+      600 16px/1.4 'IBM Plex Sans Variable',
+      'IBM Plex Sans',
+      sans-serif;
+    cursor: pointer;
+  }
+  :is(.related-list button, .review-card) {
+    border-radius: 16px;
+  }
+  :is([role='dialog'], [role='alertdialog']) {
+    border: 1px solid #d8d5d0;
+    border-radius: 16px;
+    background: #f5efe8;
+    color: #192431;
+  }
+  @media (width <= 600px) {
+    .admin-compat-page:is(.catalogue-media-page, .catalogue-media-review-page, .duplicate-page) {
+      padding: 24px 16px 40px;
+    }
+    .admin-compat-page:is(.catalogue-media-page, .catalogue-media-review-page, .duplicate-page)
+      .admin-compat-heading {
+      padding: 24px;
+    }
+  }
+}

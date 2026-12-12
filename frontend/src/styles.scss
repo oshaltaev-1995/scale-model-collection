@@ -1,6 +1,9 @@
 @use 'app/design-system.global';
 @use 'app/app-shell.global';
 @use 'app/catalogue/catalogue-item-workspace.global';
+@use 'app/catalogue/catalogue-logo-controls.global';
+@use 'app/catalogue/catalogue-detail-controls.global';
+@use 'app/admin-compat.global';
 @use 'app/human-surfaces.global';
 @use '../node_modules/@fontsource/russo-one/latin-400.css';
 @use '../node_modules/@fontsource/russo-one/cyrillic-400.css';

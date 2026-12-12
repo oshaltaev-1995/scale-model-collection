@@ -11,7 +11,7 @@
     </div>
     <div class="selection-actions">
       <button
-        class="primary"
+        class="primary admin-action"
         type="button"
         (click)="previewRequested.emit()"
         [disabled]="loading"
@@ -20,7 +20,7 @@
         Preview readiness
       </button>
       <button
-        class="secondary"
+        class="secondary admin-action"
         type="button"
         (click)="selectionCleared.emit()"
         i18n="@@catalogueIllustrationClearSelection"
@@ -45,7 +45,7 @@
         <h2 id="batch-progress-title">{{ batchStatusLabel(batch.status) }}</h2>
       </div>
       <button
-        class="secondary"
+        class="secondary admin-action"
         type="button"
         (click)="resultClosed.emit()"
         i18n="@@catalogueBatchCloseResult"
@@ -101,7 +101,7 @@
             </ul>
           }
           @if (batchItemNeedsAction(item)) {
-            <button class="secondary" type="button" (click)="itemOpened.emit(item)">
+            <button class="secondary admin-action" type="button" (click)="itemOpened.emit(item)">
               <span i18n="@@catalogueBatchReviewItem">Review model</span>
             </button>
           }
@@ -192,7 +192,7 @@
             unchanged and receive their own result.
           </p>
           <button
-            class="primary"
+            class="primary admin-action"
             type="button"
             (click)="confirmationRequested.emit($event)"
             [disabled]="submitting"
@@ -247,7 +247,7 @@
       <div class="batch-confirm-actions">
         <button
           id="batch-confirm-publish"
-          class="primary"
+          class="primary admin-action"
           type="button"
           (click)="publicationConfirmed.emit()"
           [disabled]="submitting"
@@ -259,7 +259,7 @@
           }
         </button>
         <button
-          class="secondary"
+          class="secondary admin-action"
           type="button"
           (click)="confirmationClosed.emit()"
           [disabled]="submitting"
@@ -278,7 +278,11 @@
     <ol>
       @for (batch of history; track batch.id) {
         <li>
-          <button class="history-link" type="button" (click)="historyOpened.emit(batch)">
+          <button
+            class="history-link admin-action"
+            type="button"
+            (click)="historyOpened.emit(batch)"
+          >
             <span>{{ batchStatusLabel(batch.status) }}</span>
             <span>{{ batch.success }} / {{ batch.item_count }}</span>
           </button>

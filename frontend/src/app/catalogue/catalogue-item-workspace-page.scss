@@ -1,4 +1,7 @@
 @use '../data-workspace' as data;
+@use '../ui/admin-controls' as admin;
+
+@include admin.tokens;
 
 :host {
   display: block;
@@ -158,71 +161,6 @@
   gap: 1rem;
   min-width: 0;
 }
-.readiness-details > summary {
-  background: var(--smc-surface-subtle);
-  border: 1px solid var(--smc-border);
-  border-radius: var(--ov-radius-md);
-  color: var(--smc-muted);
-  cursor: pointer;
-  padding: 0.8rem 1rem;
-}
-.state-summary {
-  display: grid;
-  gap: 0.55rem;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-.state-summary > div {
-  background: var(--smc-surface-subtle);
-  border-block-start: 0.2rem solid var(--smc-border-strong);
-  display: grid;
-  gap: 0.25rem;
-  min-width: 0;
-  padding: 0.7rem;
-}
-.state-summary span {
-  color: var(--smc-muted);
-  font-size: var(--ov-text-xs);
-}
-.state-summary strong {
-  font-size: var(--ov-text-sm);
-  overflow-wrap: anywhere;
-}
-.state-summary
-  :is(
-    [data-state='published'],
-    [data-state='approved'],
-    [data-state='selected'],
-    [data-state='suitable'],
-    [data-state='active'],
-    [data-state='legacy_cohort']
-  ) {
-  border-block-start-color: var(--ov-success);
-}
-.state-summary
-  :is(
-    [data-state='processing'],
-    [data-state='advancing'],
-    [data-state='awaiting_upload'],
-    [data-state='quarantined'],
-    [data-state='pending_review'],
-    [data-state='requires_review'],
-    [data-state='draft']
-  ) {
-  border-block-start-color: var(--ov-warning);
-}
-.state-summary
-  :is(
-    [data-state='failed'],
-    [data-state='blocked'],
-    [data-state='stale'],
-    [data-state='verification_failed'],
-    [data-state='replacement_required'],
-    [data-state='update_required'],
-    [data-state='revoked']
-  ) {
-  border-block-start-color: var(--ov-error);
-}
-
 .workspace-main {
   align-items: start;
   display: grid;
@@ -245,67 +183,6 @@
   display: flex;
   gap: 1rem;
   justify-content: space-between;
-}
-.image-comparison {
-  display: grid;
-  gap: 1rem;
-}
-.image-comparison.has-replacement {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.image-stage {
-  display: grid;
-  gap: 0.55rem;
-  margin: 0;
-  min-width: 0;
-}
-.image-stage figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  justify-content: space-between;
-}
-.image-frame {
-  aspect-ratio: 4 / 3;
-  background: var(--smc-surface-subtle);
-  border: 1px solid var(--smc-border);
-  border-radius: var(--ov-radius-lg);
-  display: grid;
-  overflow: hidden;
-}
-.image-open {
-  color: inherit;
-  cursor: zoom-in;
-  padding: 0;
-  width: 100%;
-}
-.image-open:disabled {
-  cursor: default;
-}
-.image-frame :is(img, app-catalogue-media-placeholder),
-.candidate-thumb :is(img, app-catalogue-media-placeholder) {
-  height: 100%;
-  object-fit: contain;
-  width: 100%;
-}
-.empty-image-state {
-  align-content: center;
-  aspect-ratio: 4 / 3;
-  background: var(--smc-surface-subtle);
-  border: 1px dashed var(--smc-border-strong);
-  border-radius: var(--ov-radius-lg);
-  color: var(--smc-muted);
-  display: grid;
-  gap: 0.35rem;
-  justify-items: center;
-  padding: 1.5rem;
-  text-align: center;
-}
-.empty-image-state.compact {
-  border: 0;
-  border-radius: 0;
-  height: 100%;
-  width: 100%;
 }
 .task-panel {
   background: var(--smc-accent-soft);
@@ -333,53 +210,6 @@
 }
 .primary-action {
   overflow-wrap: anywhere;
-}
-.public-link {
-  align-items: center;
-  border: 1px solid var(--smc-primary);
-  border-radius: var(--ov-radius-md);
-  display: inline-flex;
-  font-weight: var(--ov-weight-semibold);
-  min-height: var(--ov-control-height);
-  padding: 0.6rem 0.9rem;
-  text-align: center;
-  text-decoration: none;
-}
-.public-link:hover {
-  text-decoration: none;
-}
-.inline-confirm {
-  background: var(--ov-warning-surface);
-  border: 1px solid var(--ov-warning);
-  display: grid;
-  gap: 0.55rem;
-  padding: 0.8rem;
-}
-.inline-confirm p {
-  margin: 0;
-}
-.verification-error {
-  color: var(--ov-error);
-  display: flex;
-  gap: 0.45rem;
-  margin: 0;
-}
-
-.upload-form {
-  align-items: start;
-  display: grid;
-  gap: 1.25rem;
-  grid-template-columns: minmax(15rem, 0.75fr) minmax(0, 1.25fr);
-}
-:is(.file-preview, .rights-form) {
-  display: grid;
-  gap: 0.9rem;
-  min-width: 0;
-}
-.field-pair {
-  display: grid;
-  gap: 0.8rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 @media (max-width: 54rem) {
   .workspace-flow {
@@ -456,19 +286,9 @@
 
 // The model editor shares the modern account page's visual language.
 :host {
-  --smc-bg: #f5efe8;
-  --smc-surface: #fbf8f4;
-  --smc-surface-subtle: #f5efe8;
-  --smc-text: #243447;
-  --smc-muted: #526274;
-  --smc-border: #d8d5d0;
-  --smc-accent: #243447;
-  --ov-accent: #243447;
-  --ov-danger: #a63d40;
   background: #f5efe8;
-  color: #243447;
-  font-family: 'IBM Plex Sans Variable', 'IBM Plex Sans', sans-serif;
 }
+
 .item-workspace {
   max-width: none;
   padding: 0 0 64px;
@@ -525,60 +345,6 @@
   margin-top: 24px;
   gap: 20px 24px;
 }
-.item-workspace :is(input:not([type='checkbox']):not([type='file']), select, textarea) {
-  min-height: 48px;
-  border: 1px solid #b7c0ca;
-  border-radius: 8px;
-  background: #fff;
-  color: #243447;
-  font: inherit;
-  padding: 10px 12px;
-}
-.item-workspace :is(input, select, textarea, button, a):focus-visible {
-  outline: 1px solid #a63d40;
-  outline-offset: 3px;
-}
-.item-workspace :is(button.primary, button.quiet, .button-link) {
-  min-height: 48px;
-  border-radius: 999px;
-  padding: 10px 22px;
-  font:
-    600 17px / 1.4 'IBM Plex Sans Variable',
-    'IBM Plex Sans',
-    sans-serif;
-}
-.item-workspace button.primary {
-  border: 1px solid #243447;
-  background: #243447;
-  color: #f5efe8;
-}
-.item-workspace button.quiet {
-  border: 1px solid #243447;
-  color: #243447;
-  background: transparent;
-}
-.item-workspace button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-.image-source-details {
-  display: grid;
-  gap: 16px;
-  border: 1px solid #d8d5d0;
-  border-radius: 12px;
-  padding: 16px;
-}
-.image-source-details > summary {
-  cursor: pointer;
-  font-weight: 600;
-}
-.image-source-details[open] > summary {
-  margin-bottom: 16px;
-}
-.admin-upload-attestation {
-  color: #526274;
-  font-size: 15px;
-}
 @media (width <= 600px) {
   .workspace-header {
     min-height: 180px;
@@ -600,16 +366,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
-.other-image-actions {
-  width: 100%;
-  color: #526274;
-  font-size: 15px;
-}
-.other-image-actions > summary {
-  cursor: pointer;
-  padding-block: 10px;
-}
-
 // Completed images need a single edit control, rather than a second status card.
 .workspace-main.image-only {
   grid-template-columns: minmax(0, 1fr);
@@ -634,4 +390,47 @@
 }
 .technical-panel .state-summary {
   margin-top: 24px;
+}
+
+.catalogue-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.workspace-header .hero-action {
+  margin-top: 16px;
+  width: fit-content;
+  border-color: #f5efe8;
+  color: #f5efe8;
+}
+.workspace-header .hero-action:hover {
+  background: #f5efe8;
+  color: #243447;
+}
+.record-lifecycle {
+  border-top: 1px solid #d8d5d0;
+  margin-top: 24px;
+  padding-top: 20px;
+}
+.record-lifecycle > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.record-lifecycle :is(.record-actions, .inline-confirm) {
+  margin-top: 16px;
+}
+.detail-actions {
+  margin-top: 8px;
+}
+@media (width <= 600px) {
+  .catalogue-editor-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .catalogue-editor-actions :is(button, a),
+  .inline-confirm .primary-action {
+    width: 100%;
+  }
 }

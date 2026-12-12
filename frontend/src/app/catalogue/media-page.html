@@ -1,5 +1,5 @@
-<section class="catalogue-media-page">
-  <header class="page-header">
+<section class="catalogue-media-page admin-compat-page">
+  <header class="page-header admin-compat-heading">
     <p class="eyebrow" i18n="@@catalogueMediaReviewerEyebrow">Catalogue administration</p>
     <div class="title-with-info">
       <h1 i18n="@@catalogueMediaAuditImagesTitle">Catalogue images</h1>
@@ -189,6 +189,7 @@
           </span>
         </label>
         <button
+          class="admin-action primary"
           type="submit"
           [disabled]="
             submitting() ||
@@ -210,7 +211,14 @@
     @if (listError()) {
       <div class="message error" role="alert">
         <span>{{ listError() }}</span>
-        <button type="button" (click)="retrySubmissions()" i18n="@@retryAction">Retry</button>
+        <button
+          class="admin-action"
+          type="button"
+          (click)="retrySubmissions()"
+          i18n="@@retryAction"
+        >
+          Retry
+        </button>
       </div>
     }
     @if (loading()) {
@@ -245,7 +253,12 @@
                     <p class="review-reason">{{ row.review_reason }}</p>
                   }
                   @if (canApprove(row)) {
-                    <button type="button" (click)="withdraw(row)" i18n="@@catalogueMediaWithdraw">
+                    <button
+                      class="admin-action danger-outline"
+                      type="button"
+                      (click)="withdraw(row)"
+                      i18n="@@catalogueMediaWithdraw"
+                    >
                       Withdraw submission
                     </button>
                   }
@@ -279,7 +292,7 @@
             </div>
             <div class="submission-action">
               <a
-                class="button-link"
+                class="button-link admin-action"
                 [routerLink]="['/catalogue/manage/items', row.target.id]"
                 [queryParams]="{ candidate: row.id, return: router.url }"
                 i18n="@@catalogueMediaOpenSuitabilityReview"
@@ -288,6 +301,7 @@
               </a>
               @if (canApprove(row)) {
                 <button
+                  class="admin-action"
                   type="button"
                   (click)="approve(row)"
                   [disabled]="submitting()"
@@ -297,6 +311,7 @@
                 </button>
               } @else if (row.status === 'approved' && row.is_selected === false) {
                 <button
+                  class="admin-action"
                   type="button"
                   (click)="selectCandidate(row)"
                   [disabled]="submitting()"
@@ -305,7 +320,12 @@
                   Select this candidate
                 </button>
               } @else if (canWithdraw(row)) {
-                <button type="button" (click)="withdraw(row)" i18n="@@catalogueMediaWithdraw">
+                <button
+                  class="admin-action danger-outline"
+                  type="button"
+                  (click)="withdraw(row)"
+                  i18n="@@catalogueMediaWithdraw"
+                >
                   Withdraw submission
                 </button>
               }
@@ -321,6 +341,7 @@
         i18n-aria-label="@@catalogueSubmissionPages"
       >
         <button
+          class="admin-action"
           type="button"
           [disabled]="loading() || submissionPage() === 1"
           (click)="goToSubmissionsPage(submissionPage() - 1)"
@@ -330,6 +351,7 @@
         </button>
         <span>{{ submissionPage() }} / {{ submissionPages() }}</span>
         <button
+          class="admin-action"
           type="button"
           [disabled]="loading() || submissionPage() === submissionPages()"
           (click)="goToSubmissionsPage(submissionPage() + 1)"

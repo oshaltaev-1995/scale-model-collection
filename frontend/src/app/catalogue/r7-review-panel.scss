@@ -61,12 +61,6 @@
   background: var(--smc-surface-subtle);
 }
 
-.segmented button {
-  min-height: 2.75rem;
-  background: transparent;
-  color: var(--smc-text);
-}
-
 .segmented button[aria-pressed='true'] {
   background: var(--smc-control-background);
   border-color: var(--smc-brass);

@@ -1,3 +1,7 @@
+@use '../ui/admin-controls' as admin;
+
+@include admin.tokens;
+
 :host {
   display: block;
   min-width: 0;
@@ -65,22 +69,10 @@ label {
 input:not([type='checkbox']),
 textarea,
 select {
-  box-sizing: border-box;
   width: 100%;
-  min-width: 0;
-  min-height: 48px;
-  border: 1px solid #b5bec8;
-  border-radius: 8px;
-  padding: 10px 16px;
-  background: #fff;
-  color: #192431;
-  font: inherit;
 }
 textarea {
   resize: vertical;
-}
-input[readonly] {
-  background: #f5efe8;
 }
 .field-row {
   display: grid;
@@ -112,56 +104,12 @@ summary {
   flex-wrap: wrap;
   gap: 12px 20px;
 }
-button,
-.secondary-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  border: 1px solid #243447;
-  border-radius: 999px;
-  padding: 12px 24px;
-  background: #fff;
-  color: #243447;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-.primary {
-  background: #243447;
-  color: #f5efe8;
-}
-.primary:hover {
-  background: #192431;
-}
-.danger-outline {
-  border-color: #a63d40;
-  color: #a63d40;
-}
-button:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
 a {
   color: inherit;
   text-decoration: none;
 }
 a:hover {
   color: #a63d40;
-}
-button:focus-visible,
-a:focus-visible,
-summary:focus-visible {
-  outline: 3px solid #a63d40;
-  outline-offset: 3px;
-}
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-  outline: 1px solid #a63d40;
-  outline-offset: 1px;
-  border-color: #a63d40;
-  box-shadow: none;
 }
 .feedback {
   margin: 0;
@@ -231,15 +179,21 @@ select:focus-visible {
 }
 .archive-panel button {
   flex-shrink: 0;
-  background: transparent;
-}
-.danger-outline:hover {
-  background: #a63d40;
-  color: #f5efe8;
 }
 @media (max-width: 44rem) {
   .archive-panel {
     align-items: flex-start;
     flex-direction: column;
   }
+}
+
+@include admin.controls;
+
+input[readonly] {
+  background: #f5efe8;
+}
+
+a:not(.secondary-link):focus-visible {
+  outline: 2px solid #a63d40;
+  outline-offset: 3px;
 }

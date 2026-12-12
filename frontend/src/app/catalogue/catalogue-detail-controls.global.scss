@@ -1,0 +1,47 @@
+// Preserve public model controls while keeping the component CSS within budget.
+app-catalogue-detail-page {
+  .button-link,
+  button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #a8393c;
+    border-radius: 999px;
+    padding: 10px 24px;
+    background: #a8393c;
+    color: #f5efe8;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .button-link:hover,
+  button:hover {
+    border-color: #852d30;
+    background: #852d30;
+    color: #f5efe8;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid #a8393c;
+    outline-offset: 4px;
+  }
+
+  .image-edit-action {
+    min-height: 48px;
+    border-color: #243447;
+    background: #243447;
+    font-size: 16px;
+  }
+  .image-edit-action:hover {
+    border-color: #172430;
+    background: #172430;
+  }
+  .image-edit-action:focus-visible {
+    outline: 2px solid #a63d40;
+    outline-offset: 3px;
+  }
+}

@@ -82,6 +82,9 @@ describe('App', () => {
             'reset-password',
             'account',
             'admin',
+            'moderation',
+            'catalogue/logos',
+            'catalogue/duplicates',
             'account/confirm-email',
             'account/recover',
             'wishlist',
@@ -223,7 +226,12 @@ describe('App', () => {
       expect(root.querySelector('app-public-shell .mila-header')).not.toBeNull();
       expect(root.querySelector('app-public-shell .mila-footer')).not.toBeNull();
       expect(root.querySelector('.app-sidebar')).toBeNull();
-      for (const path of ['/admin', '/catalogue/manage', '/catalogue/manage/items/model-a']) {
+      for (const path of [
+        '/admin',
+        '/moderation',
+        '/catalogue/manage',
+        '/catalogue/manage/items/model-a',
+      ]) {
         await TestBed.inject(Router).navigateByUrl(path);
         fixture.detectChanges();
         await fixture.whenStable();
@@ -558,9 +566,8 @@ describe('App', () => {
           '.app-sidebar :is([data-nav-icon="images"], [data-nav-icon="review"], [data-nav-icon="duplicates"], [data-nav-icon="logos"], a[routerlink="/catalogue/manage"])',
         ),
       ).toHaveLength(0);
-      expect(
-        fixture.nativeElement.querySelectorAll('.app-sidebar a[routerlink="/catalogue"]'),
-      ).toHaveLength(1);
+      expect(fixture.nativeElement.querySelector('.app-sidebar')).toBeNull();
+      expect(fixture.nativeElement.querySelector('app-public-shell .mila-header')).not.toBeNull();
     };
     await checkLegacyRoute('/catalogue/media-review');
     await checkLegacyRoute('/catalogue/media-review?view=images&q=Volga');

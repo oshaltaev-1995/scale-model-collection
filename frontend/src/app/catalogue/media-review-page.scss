@@ -10,10 +10,6 @@
   @include data.page-shell(86rem);
 }
 
-.page-header {
-  @include data.page-header;
-}
-
 .page-header p {
   max-width: 56rem;
 }
@@ -96,10 +92,6 @@ textarea {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.7rem;
-}
-
-button {
-  min-height: 2.75rem;
 }
 
 :is(button.secondary, .back-link) {

@@ -1,5 +1,5 @@
-<section class="duplicate-page">
-  <header>
+<section class="duplicate-page admin-compat-page">
+  <header class="admin-compat-heading">
     <p class="eyebrow" i18n="@@catalogueMergeEyebrow">Catalogue review</p>
     <h1 i18n="@@catalogueMergeTitle">Resolve duplicate Catalogue records</h1>
     <p i18n="@@catalogueMergeIntro">
@@ -29,7 +29,7 @@
           <input name="sourceQuery" [(ngModel)]="sourceQuery" autocomplete="off" />
         </label>
         <button
-          class="secondary"
+          class="secondary admin-action"
           type="button"
           (click)="searchItems('source')"
           [disabled]="loading()"
@@ -66,7 +66,7 @@
           <input name="duplicateQuery" [(ngModel)]="duplicateQuery" autocomplete="off" />
         </label>
         <button
-          class="secondary"
+          class="secondary admin-action"
           type="button"
           (click)="searchItems('duplicate')"
           [disabled]="loading()"
@@ -98,7 +98,13 @@
       </section>
     </div>
     @if (itemId.trim()) {
-      <button type="button" (click)="discover()" [disabled]="loading()" i18n="@@catalogueMergeFind">
+      <button
+        class="admin-action primary"
+        type="button"
+        (click)="discover()"
+        [disabled]="loading()"
+        i18n="@@catalogueMergeFind"
+      >
         Find likely duplicates
       </button>
     }
@@ -218,6 +224,7 @@
         </article>
       </div>
       <button
+        class="admin-action primary"
         type="button"
         (click)="preview()"
         [disabled]="loading()"
@@ -410,7 +417,7 @@
           </span>
         </label>
         <button
-          class="danger"
+          class="danger admin-action"
           type="button"
           (click)="openConfirmation($event)"
           [disabled]="merging() || !confirmed || !reason.trim()"
@@ -430,12 +437,14 @@
           i18n-aria-label="@@catalogueMergeResult"
         >
           <a
+            class="admin-action"
             [routerLink]="['/catalogue/manage/items', plan.survivor.id]"
             i18n="@@catalogueMergeOpenEditor"
           >
             Open keeper in the model editor
           </a>
           <a
+            class="admin-action"
             [routerLink]="['/catalogue/items', plan.survivor.id]"
             i18n="@@catalogueMergeOpenCatalogue"
           >
@@ -472,7 +481,7 @@
         <div class="confirm-actions">
           <button
             id="merge-confirm-action"
-            class="danger"
+            class="danger admin-action"
             type="button"
             (click)="execute()"
             [disabled]="merging()"
@@ -480,7 +489,9 @@
           >
             Merge records
           </button>
-          <button type="button" (click)="closeConfirmation()" i18n="@@cancel">Cancel</button>
+          <button class="admin-action" type="button" (click)="closeConfirmation()" i18n="@@cancel">
+            Cancel
+          </button>
         </div>
       </section>
     </div>

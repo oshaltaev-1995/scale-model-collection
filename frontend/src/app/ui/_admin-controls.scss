@@ -1,0 +1,118 @@
+// Shared control language for administration surfaces. Callers keep dropzones,
+// image viewers and icon/carousel controls outside the button selector.
+@mixin palette {
+  --smc-surface: #fff;
+  --smc-surface-subtle: #f5efe8;
+  --smc-border: #d8d5d0;
+  --smc-border-strong: #b5bec8;
+  --smc-text: #192431;
+  --smc-text-muted: #526170;
+  --smc-text-secondary: #526170;
+  --smc-muted: #526170;
+  --smc-primary: #243447;
+  --smc-graphite: #192431;
+  --smc-text-inverse: #f5efe8;
+  --smc-control-background: #fff;
+  --smc-brass: #a63d40;
+  --surface: #fff;
+  --line: #d8d5d0;
+  --muted-text: #526170;
+  --smc-accent: #a63d40;
+  --smc-accent-strong: #a63d40;
+  --smc-control-primary-background: #243447;
+  --smc-control-primary-text: #f5efe8;
+  --smc-font-ui: 'IBM Plex Sans Variable', 'IBM Plex Sans', sans-serif;
+  color: #192431;
+  font-family: var(--smc-font-ui);
+}
+
+@mixin tokens {
+  :host {
+    @include palette;
+  }
+}
+
+@mixin controls($buttons: 'button', $links: '.button-link, .secondary-link, .admin-action') {
+  :is(#{$buttons}, #{$links}) {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    min-height: 48px;
+    max-width: 100%;
+    border: 1px solid #243447;
+    border-radius: 999px;
+    padding: 10px 22px;
+    background: transparent;
+    color: #243447;
+    font:
+      600 16px/1.4 'IBM Plex Sans Variable',
+      'IBM Plex Sans',
+      sans-serif;
+    text-align: center;
+    text-decoration: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  :is(#{$buttons}, #{$links}):not(:disabled):hover {
+    background: #e8e1d8;
+    color: #192431;
+    text-decoration: none;
+  }
+  :is(#{$buttons}, #{$links}).primary {
+    border-color: #243447;
+    background: #243447;
+    color: #f5efe8;
+  }
+  :is(#{$buttons}, #{$links}).primary:not(:disabled):hover {
+    border-color: #172430;
+    background: #172430;
+    color: #f5efe8;
+  }
+  :is(#{$buttons}, #{$links}):is(.danger, .danger-outline, .disable-action) {
+    border-color: #a63d40;
+    color: #a63d40;
+  }
+  :is(#{$buttons}, #{$links}):is(.danger, .danger-outline, .disable-action):not(:disabled):hover,
+  :is(#{$buttons}, #{$links}).primary.danger {
+    border-color: #a63d40;
+    background: #a63d40;
+    color: #f5efe8;
+  }
+  :is(#{$buttons}):disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  :is(#{$buttons}, #{$links}):focus-visible,
+  summary:focus-visible {
+    outline: 2px solid #a63d40;
+    outline-offset: 3px;
+  }
+  :is(input:not([type='checkbox']):not([type='radio']):not([type='file']), select, textarea) {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 48px;
+    border: 1px solid #b5bec8;
+    border-radius: 8px;
+    padding: 10px 14px;
+    background: #fff;
+    color: #192431;
+    font: inherit;
+  }
+  :is(input, select, textarea):focus-visible {
+    border-color: #a63d40;
+    outline: 1px solid #a63d40;
+    outline-offset: 1px;
+    box-shadow: none;
+  }
+  .picker-control input[role='combobox'][type='search'] {
+    padding-inline-end: 44px;
+  }
+  :is(input[type='checkbox'], input[type='radio']) {
+    accent-color: #243447;
+  }
+}

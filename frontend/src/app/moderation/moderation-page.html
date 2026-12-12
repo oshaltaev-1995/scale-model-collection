@@ -122,7 +122,12 @@
                   <span i18n="@@moderationCurrentUnavailable">Content currently unavailable</span>
                 }
               </p>
-              <button type="button" (click)="openReport(report.id)" i18n="@@moderationReviewReport">
+              <button
+                class="primary"
+                type="button"
+                (click)="openReport(report.id)"
+                i18n="@@moderationReviewReport"
+              >
                 Review report
               </button>
             </article>
@@ -401,6 +406,7 @@
                 </p>
               }
               <button
+                class="primary"
                 type="button"
                 (click)="openCommunityReport(report.id)"
                 i18n="@@moderationReviewReport"
@@ -630,6 +636,7 @@
                 }
               </p>
               <button
+                class="primary"
                 type="button"
                 (click)="openDirectMessageReport(report.id)"
                 i18n="@@moderationReviewReport"

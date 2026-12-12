@@ -22,6 +22,7 @@
         </div>
         @if (itemContext()?.survivor_item_id; as survivorId) {
           <a
+            class="button-link"
             [routerLink]="['/catalogue/manage/items', survivorId]"
             [queryParams]="{ history: 1, return: returnUrl }"
             i18n="@@catalogueTimelineOpenSurvivor"
@@ -39,6 +40,7 @@
     >
       @for (family of families; track family.value) {
         <button
+          class="quiet"
           type="button"
           [class.active]="activeFamily() === family.value"
           [attr.aria-pressed]="activeFamily() === family.value"
@@ -57,7 +59,9 @@
     } @else if (error()) {
       <div class="timeline-state error-state" role="alert">
         <p>{{ error() }}</p>
-        <button type="button" (click)="retry()" i18n="@@retryAction">Try again</button>
+        <button class="quiet" type="button" (click)="retry()" i18n="@@retryAction">
+          Try again
+        </button>
       </div>
     } @else if (!events().length) {
       <p class="timeline-state" i18n="@@catalogueTimelineEmpty">
@@ -118,7 +122,7 @@
                 event.related.survivor_catalogue_item_id !== itemId
               ) {
                 <a
-                  class="related-link"
+                  class="related-link button-link"
                   [routerLink]="[
                     '/catalogue/manage/items',
                     event.related.survivor_catalogue_item_id,
@@ -134,7 +138,7 @@
                 event.related.duplicate_catalogue_item_id !== itemId
               ) {
                 <a
-                  class="related-link"
+                  class="related-link button-link"
                   [routerLink]="[
                     '/catalogue/manage/items',
                     event.related.duplicate_catalogue_item_id,
@@ -170,7 +174,7 @@
 
       <div class="timeline-footer">
         @if (nextCursor()) {
-          <button type="button" (click)="loadMore()" [disabled]="loadingMore()">
+          <button class="quiet" type="button" (click)="loadMore()" [disabled]="loadingMore()">
             @if (loadingMore()) {
               <span i18n="@@catalogueTimelineLoadingMore">Loading…</span>
             } @else {

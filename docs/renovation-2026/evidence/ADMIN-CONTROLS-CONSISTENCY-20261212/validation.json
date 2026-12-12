@@ -1,0 +1,54 @@
+{
+  "schema": "OMA_ADMIN_CONTROLS_CONSISTENCY_V1",
+  "frontend": {
+    "test_files": 128,
+    "tests_passed": 1157,
+    "lint": "PASS",
+    "i18n_per_locale": 4286,
+    "localized_build": "EN/RU PASS",
+    "production_build": "PASS",
+    "hard_css_budget_bytes": 8000,
+    "budgets_raised": false,
+    "advisory_budget_warnings": true
+  },
+  "scope": {
+    "backend_changed": false,
+    "route_guards_changed": false,
+    "data_mutations": 0,
+    "production_deployment": false,
+    "new_technical_navigation": false
+  },
+  "browser": {
+    "RU_1440": [
+      "Management and expanded ordinary-user access controls",
+      "Search and Invite buttons48px without short-word wrapping",
+      "Manufacturer editor loaded publiclogo/actionbuttons48px"
+    ],
+    "RU_402": [
+      "Management no overflow",
+      "Moderation tabs/empty state no overflow",
+      "Duplicate page24pxheaderpadding and creamparagraphs",
+      "Media review secondary48pxnavypills and nooverflow",
+      "Manualmedia nativefilepicker48pxpill"
+    ],
+    "EN_402": [
+      "Model Save/Saveanother/Open48pxpills",
+      "Comboboxpadding44px for clearbutton",
+      "History and technicaldisclosure",
+      "Photo viewer opened and closed"
+    ],
+    "final_location": "/ru/admin",
+    "local_admin_signed_in": true,
+    "viewport_override_reset": true,
+    "screenshots_saved": false
+  },
+  "public_snapshot": {
+    "allowlisted_files": 617,
+    "modified": 33,
+    "new": 4,
+    "all_hashes_match": true,
+    "course_roots_unchanged": true,
+    "high_risk_findings": 0,
+    "existing_synthetic_fixture_findings": 3
+  }
+}

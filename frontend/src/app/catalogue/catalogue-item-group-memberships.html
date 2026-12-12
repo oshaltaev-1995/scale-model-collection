@@ -8,7 +8,7 @@
   }
   @if (error()) {
     <p role="alert">{{ error() }}</p>
-    <button type="button" (click)="reload()" i18n="@@catalogueReloadLatest">
+    <button class="quiet" type="button" (click)="reload()" i18n="@@catalogueReloadLatest">
       Reload latest version
     </button>
   }
@@ -21,6 +21,7 @@
         <strong>{{ name(group) }}</strong>
         @if (group.member_position === null) {
           <button
+            class="primary"
             type="button"
             [disabled]="busy() || loading() || !!error()"
             (click)="add(group)"
@@ -46,6 +47,7 @@
               />
             </label>
             <button
+              class="quiet"
               type="submit"
               [disabled]="busy() || loading() || !!error()"
               i18n="@@catalogueGroupingSavePosition"
@@ -54,6 +56,7 @@
             </button>
           </form>
           <button
+            class="danger"
             type="button"
             [disabled]="busy() || loading() || !!error()"
             (click)="remove(group)"

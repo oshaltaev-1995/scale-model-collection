@@ -1,0 +1,12 @@
+@use '../ui/admin-controls' as admin;
+
+// Keep the shared controls outside the component CSS budget while scoping them
+// to this editor. Explicit action classes leave nested picker/disclosure buttons,
+// the image dropzone and the backdrop dismiss target untouched.
+app-catalogue-logo-page {
+  @include admin.controls(
+    $buttons:
+      'button:is(.primary, .secondary, .danger-outline, .disable-action):not(.dialog-backdrop-dismiss):not(.file-action)',
+    $links: '.button-link, .secondary-link, .admin-action'
+  );
+}

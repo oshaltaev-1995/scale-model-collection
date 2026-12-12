@@ -1,3 +1,8 @@
+@use '../ui/admin-controls' as admin;
+
+@include admin.tokens;
+@include admin.controls;
+
 section,
 ul {
   display: grid;
@@ -5,7 +10,7 @@ ul {
 }
 
 section {
-  padding: var(--ov-space-3);
+  padding: 16px 0;
 }
 
 ul {
@@ -21,7 +26,7 @@ h3 {
 
 li {
   border: 1px solid var(--smc-border);
-  border-radius: var(--ov-radius-sm);
+  border-radius: 16px;
   display: grid;
   gap: var(--ov-space-2);
   justify-items: start;
@@ -40,4 +45,15 @@ label {
 input {
   max-width: 100%;
   width: 5.5rem;
+}
+
+@media (width <= 600px) {
+  form,
+  label {
+    align-items: stretch;
+    width: 100%;
+  }
+  form button {
+    width: 100%;
+  }
 }

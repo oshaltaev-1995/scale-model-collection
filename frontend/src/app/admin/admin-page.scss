@@ -1,20 +1,17 @@
+@use '../ui/admin-controls' as admin;
+
+@include admin.tokens;
+
 :host {
-  --smc-surface: #fff;
-  --smc-surface-subtle: #f5efe8;
-  --smc-border: #d8d5d0;
-  --smc-text-muted: #526170;
-  --smc-accent-strong: #a8393c;
-  --smc-brass: #a8393c;
+  --smc-brass: #243447;
   --smc-success: #276247;
   --color-text-muted: #526170;
   --color-surface-muted: #d3d6da;
   --color-border: #d8d5d0;
-  --color-danger: #852d30;
+  --color-danger: #a63d40;
   display: block;
   width: 100%;
   background: #f5efe8;
-  color: #192431;
-  font-family: 'IBM Plex Sans Variable', 'IBM Plex Sans', sans-serif;
 }
 
 .admin-page {
@@ -94,60 +91,12 @@
   text-decoration: none;
   overflow-wrap: anywhere;
 }
-.management-actions a:first-child {
-  background: #a8393c;
-}
 .management-actions a:hover {
   color: #f5efe8;
   background: #192431;
 }
 .section-utility {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  margin-block: 8px;
-  color: #852d30;
-  text-decoration: none;
-}
-.section-utility:hover {
-  text-decoration: underline;
-}
-button {
-  min-height: 44px;
-  border: 1px solid #243447;
-  border-radius: 999px;
-  padding: 10px 24px;
-  background: #fff;
-  color: #243447;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-button.primary {
-  border-color: #243447;
-  background: #243447;
-  color: #f5efe8;
-}
-button:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-input[type='search'],
-input[type='email'] {
-  min-height: 48px;
-  border: 1px solid #b5bec8;
-  border-radius: 8px;
-  padding: 10px 16px;
-  background: #fff;
-  color: #192431;
-  font: inherit;
-}
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-summary:focus-visible {
-  outline: 3px solid #a8393c;
-  outline-offset: 4px;
+  margin-block: 12px 16px;
 }
 
 .page-heading h1,
@@ -185,7 +134,7 @@ summary:focus-visible {
 .record-list details {
   background: var(--smc-surface-subtle);
   border: 1px solid var(--smc-border);
-  border-radius: var(--ov-radius-md);
+  border-radius: 12px;
   min-width: 0;
 }
 
@@ -200,8 +149,8 @@ summary:focus-visible {
   gap: 0.35rem 0.65rem;
   grid-template-columns: minmax(0, 1fr) auto auto;
   list-style: none;
-  min-block-size: 2.75rem;
-  padding: 0.4rem 0.8rem;
+  min-block-size: 56px;
+  padding: 12px 16px;
 }
 
 .record-list summary::-webkit-details-marker {
@@ -237,7 +186,7 @@ summary:focus-visible {
   display: grid;
   gap: 0.7rem;
   min-width: 0;
-  padding: 0.7rem 0.85rem;
+  padding: 20px;
 }
 
 .record-content > button {
@@ -246,7 +195,9 @@ summary:focus-visible {
 
 code {
   overflow-wrap: anywhere;
-  font-size: 0.78rem;
+  font-size: 13px;
+  min-width: 0;
+  word-break: break-word;
 }
 
 .status {
@@ -284,7 +235,9 @@ label {
 }
 
 dd {
+  min-width: 0;
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 fieldset {
@@ -310,7 +263,28 @@ fieldset label {
 
 input[type='search'],
 input[type='email'] {
-  min-width: min(22rem, 55vw);
+  width: min(100%, 352px);
+  min-width: 0;
+}
+.search-form,
+.invitation-form,
+.section-heading > div,
+.title-with-info {
+  min-width: 0;
+}
+.search-form,
+.invitation-form {
+  display: grid;
+  gap: 8px;
+}
+.card-actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+fieldset input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
 }
 
 .message {
@@ -336,7 +310,8 @@ input[type='email'] {
 }
 
 .audit-list pre {
-  font-size: var(--ov-text-xs);
+  max-width: 100%;
+  font-size: 13px;
   margin: 0;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
@@ -399,4 +374,11 @@ input[type='email'] {
     grid-column: 2;
     grid-row: 1 / span 2;
   }
+}
+
+@include admin.controls;
+
+.management-actions a:focus-visible {
+  outline: 2px solid #a63d40;
+  outline-offset: 3px;
 }

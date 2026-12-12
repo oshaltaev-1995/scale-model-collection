@@ -8,7 +8,12 @@
         <div class="inline-error feedback" role="alert">
           <p>{{ error() }}</p>
           @if (conflict() || loadFailed()) {
-            <button type="button" (click)="reloadConflict()" i18n="@@catalogueReloadLatest">
+            <button
+              class="secondary"
+              type="button"
+              (click)="reloadConflict()"
+              i18n="@@catalogueReloadLatest"
+            >
               Reload latest version
             </button>
           }
@@ -224,6 +229,7 @@
             </button>
             @if (!selected()) {
               <button
+                class="secondary"
                 type="button"
                 [disabled]="!canSave()"
                 (click)="save(true)"
@@ -242,6 +248,7 @@
                 >
               } @else if (current.editorial_state !== 'deleted') {
                 <button
+                  class="primary"
                   type="button"
                   [disabled]="saving() || logoBusy()"
                   (click)="lifecycle('publish')"
@@ -260,7 +267,12 @@
                 <p i18n="@@catalogueEditorLogoUnavailable">
                   The logo could not be loaded. Retry to edit the correct Catalogue logo.
                 </p>
-                <button type="button" (click)="retryLogoTarget()" i18n="@@retryAction">
+                <button
+                  class="secondary"
+                  type="button"
+                  (click)="retryLogoTarget()"
+                  i18n="@@retryAction"
+                >
                   Retry
                 </button>
               </div>

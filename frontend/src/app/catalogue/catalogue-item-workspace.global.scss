@@ -1,9 +1,34 @@
+@use '../ui/admin-controls' as admin;
+
 /*
  * Below-the-fold candidate/history surfaces are globally scoped to this route host.
  * Keeping them out of the already large workspace component stylesheet preserves
  * Angular's per-component CSS budget without leaking any selector to other pages.
  */
 app-catalogue-item-workspace-page {
+  @include admin.controls(
+    $buttons: 'button.primary, button.quiet, button.danger, button.danger-outline',
+    $links: 'a.button-link, a.admin-action'
+  );
+  .file-preview input[type='file']::file-selector-button {
+    min-height: 48px;
+    margin-inline-end: 12px;
+    padding: 10px 20px;
+    border: 1px solid #243447;
+    border-radius: 999px;
+    background: #243447;
+    color: #f5efe8;
+    font:
+      600 16px / 1.4 'IBM Plex Sans Variable',
+      'IBM Plex Sans',
+      sans-serif;
+    cursor: pointer;
+  }
+  :is(.image-open, .candidate-card, .candidate-nav):focus-visible {
+    outline: 2px solid #a63d40;
+    outline-offset: 3px;
+  }
+
   :is(.visual-panel, .task-panel, .upload-panel, .candidate-panel) {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -124,6 +149,8 @@ app-catalogue-item-workspace-page {
     flex: 0 0 14rem;
     overflow: hidden;
     padding: 0;
+    border: 1px solid #d8d5d0;
+    border-radius: 16px;
     scroll-snap-align: start;
     text-align: start;
   }
@@ -157,13 +184,16 @@ app-catalogue-item-workspace-page {
     border-radius: 50%;
     display: inline-flex;
     font-size: 1.7rem;
-    height: 2.75rem;
+    height: 48px;
+    min-height: 48px;
+    border: 1px solid #243447;
+    color: #243447;
     justify-content: center;
     padding: 0;
     position: absolute;
     top: 38%;
     transform: translateY(-50%);
-    width: 2.75rem;
+    width: 48px;
     z-index: 2;
   }
   .candidate-nav.previous {
@@ -222,15 +252,6 @@ app-catalogue-item-workspace-page {
   }
 }
 
-html[data-theme='dark'] app-catalogue-item-workspace-page {
-  :is(.back-link, button.secondary-action:not(:disabled)) {
-    /* Direct semantic tokens avoid inherited light-mode alias values after a live theme switch. */
-    background: var(--control-background);
-    color: var(--text-primary);
-    opacity: 1;
-  }
-}
-
 @keyframes workspace-processing {
   to {
     transform: rotate(1turn);
@@ -258,5 +279,209 @@ html[data-theme='dark'] app-catalogue-item-workspace-page {
 @media (max-width: 23rem) {
   app-catalogue-item-workspace-page .candidate-card {
     flex-basis: calc(100vw - 3.8rem);
+  }
+}
+
+// Route-only presentation for image, upload and readiness states.
+app-catalogue-item-workspace-page {
+  .readiness-details > summary {
+    background: var(--smc-surface-subtle);
+    border: 1px solid var(--smc-border);
+    border-radius: var(--ov-radius-md);
+    color: var(--smc-muted);
+    cursor: pointer;
+    padding: 0.8rem 1rem;
+  }
+  .state-summary {
+    display: grid;
+    gap: 0.55rem;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .state-summary > div {
+    background: var(--smc-surface-subtle);
+    border-block-start: 0.2rem solid var(--smc-border-strong);
+    display: grid;
+    gap: 0.25rem;
+    min-width: 0;
+    padding: 0.7rem;
+  }
+  .state-summary span {
+    color: var(--smc-muted);
+    font-size: var(--ov-text-xs);
+  }
+  .state-summary strong {
+    font-size: var(--ov-text-sm);
+    overflow-wrap: anywhere;
+  }
+  .state-summary
+    :is(
+      [data-state='published'],
+      [data-state='approved'],
+      [data-state='selected'],
+      [data-state='suitable'],
+      [data-state='active'],
+      [data-state='legacy_cohort']
+    ) {
+    border-block-start-color: var(--ov-success);
+  }
+  .state-summary
+    :is(
+      [data-state='processing'],
+      [data-state='advancing'],
+      [data-state='awaiting_upload'],
+      [data-state='quarantined'],
+      [data-state='pending_review'],
+      [data-state='requires_review'],
+      [data-state='draft']
+    ) {
+    border-block-start-color: var(--ov-warning);
+  }
+  .state-summary
+    :is(
+      [data-state='failed'],
+      [data-state='blocked'],
+      [data-state='stale'],
+      [data-state='verification_failed'],
+      [data-state='replacement_required'],
+      [data-state='update_required'],
+      [data-state='revoked']
+    ) {
+    border-block-start-color: var(--ov-error);
+  }
+
+  .image-comparison {
+    display: grid;
+    gap: 1rem;
+  }
+  .image-comparison.has-replacement {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .image-stage {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0;
+    min-width: 0;
+  }
+  .image-stage figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: space-between;
+  }
+  .image-frame {
+    aspect-ratio: 4 / 3;
+    background: var(--smc-surface-subtle);
+    border: 1px solid var(--smc-border);
+    border-radius: var(--ov-radius-lg);
+    display: grid;
+    overflow: hidden;
+  }
+  .image-open {
+    color: inherit;
+    cursor: zoom-in;
+    padding: 0;
+    width: 100%;
+  }
+  .image-open:disabled {
+    cursor: default;
+  }
+  .image-frame :is(img, app-catalogue-media-placeholder),
+  .candidate-thumb :is(img, app-catalogue-media-placeholder) {
+    height: 100%;
+    object-fit: contain;
+    width: 100%;
+  }
+  .empty-image-state {
+    align-content: center;
+    aspect-ratio: 4 / 3;
+    background: var(--smc-surface-subtle);
+    border: 1px dashed var(--smc-border-strong);
+    border-radius: var(--ov-radius-lg);
+    color: var(--smc-muted);
+    display: grid;
+    gap: 0.35rem;
+    justify-items: center;
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .empty-image-state.compact {
+    border: 0;
+    border-radius: 0;
+    height: 100%;
+    width: 100%;
+  }
+
+  .inline-confirm {
+    background: var(--ov-warning-surface);
+    border: 1px solid var(--ov-warning);
+    display: grid;
+    gap: 0.55rem;
+    padding: 0.8rem;
+  }
+  .inline-confirm p {
+    margin: 0;
+  }
+  .verification-error {
+    color: var(--ov-error);
+    display: flex;
+    gap: 0.45rem;
+    margin: 0;
+  }
+
+  .upload-form {
+    align-items: start;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: minmax(15rem, 0.75fr) minmax(0, 1.25fr);
+  }
+  :is(.file-preview, .rights-form) {
+    display: grid;
+    gap: 0.9rem;
+    min-width: 0;
+  }
+  .field-pair {
+    display: grid;
+    gap: 0.8rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .image-source-details {
+    display: grid;
+    gap: 16px;
+    border: 1px solid #d8d5d0;
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .image-source-details > summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .image-source-details[open] > summary {
+    margin-bottom: 16px;
+  }
+  .admin-upload-attestation {
+    color: #526274;
+    font-size: 15px;
+  }
+
+  .other-image-actions {
+    width: 100%;
+    color: #526274;
+    font-size: 15px;
+  }
+  .other-image-actions > summary {
+    cursor: pointer;
+    padding-block: 10px;
+  }
+
+  .inline-confirm {
+    background: #f5efe8;
+    border: 1px solid #d8d5d0;
+    border-radius: 16px;
+    gap: 12px;
+    padding: 20px;
+  }
+  .inline-confirm .primary-action {
+    width: auto;
   }
 }

@@ -1,5 +1,5 @@
-<section class="catalogue-media-review-page">
-  <header class="page-header">
+<section class="catalogue-media-review-page admin-compat-page">
+  <header class="page-header admin-compat-heading">
     <p class="eyebrow" i18n="@@catalogueMediaReviewerEyebrow">Catalogue administration</p>
     @switch (workspaceView()) {
       @case ('images') {
@@ -65,6 +65,7 @@
       i18n-aria-label="@@catalogueMediaQueueLenses"
     >
       <button
+        class="admin-action"
         type="button"
         [attr.aria-pressed]="workspaceView() === 'models'"
         (click)="setWorkspaceView('models')"
@@ -73,6 +74,7 @@
         By model
       </button>
       <button
+        class="admin-action"
         type="button"
         [attr.aria-pressed]="workspaceView() === 'attention'"
         (click)="setWorkspaceView('attention')"
@@ -81,6 +83,7 @@
         Needs attention
       </button>
       <button
+        class="admin-action"
         type="button"
         [attr.aria-pressed]="workspaceView() === 'r7'"
         (click)="setWorkspaceView('r7')"
@@ -106,7 +109,7 @@
     @if (detailLoading()) {
       <p role="status" i18n="@@catalogueIllustrationDetailLoading">Loading illustration details…</p>
     } @else if (detail(); as item) {
-      <button class="back-link" type="button" (click)="closeItem()">
+      <button class="back-link admin-action" type="button" (click)="closeItem()">
         <span aria-hidden="true">←</span>
         <span i18n="@@catalogueIllustrationBackToReview">Back to review grid</span>
       </button>
@@ -130,7 +133,7 @@
           <h2>{{ item.name }}</h2>
           <p>{{ itemMeta(item) }}</p>
           <a
-            class="button-link"
+            class="button-link admin-action"
             [routerLink]="['/catalogue/manage/items', item.id]"
             [queryParams]="{ return: workspaceReturnUrl() }"
             i18n="@@catalogueWorkspaceOpenModel"
@@ -172,7 +175,7 @@
             </label>
             <div class="decision-actions">
               <button
-                class="primary"
+                class="primary admin-action"
                 type="button"
                 (click)="decide('suitable')"
                 [disabled]="pending()"
@@ -180,7 +183,7 @@
                 <span i18n="@@catalogueIllustrationMarkSuitable">Mark suitable</span>
               </button>
               <button
-                class="danger"
+                class="danger admin-action"
                 type="button"
                 (click)="decide('replacement_required')"
                 [disabled]="pending() || !comment.trim()"
@@ -275,12 +278,17 @@
               @if (isOwner()) {
                 <div class="cohort-actions">
                   @if (activeCohort.published) {
-                    <button type="button" (click)="publishCohort(false)" [disabled]="pending()">
+                    <button
+                      class="admin-action"
+                      type="button"
+                      (click)="publishCohort(false)"
+                      [disabled]="pending()"
+                    >
                       <span i18n="@@catalogueIllustrationUnpublishCohort">Unpublish cohort</span>
                     </button>
                   } @else {
                     <button
-                      class="primary"
+                      class="primary admin-action"
                       type="button"
                       (click)="publishCohort(true)"
                       [disabled]="pending() || !activeCohort.ready"
@@ -349,6 +357,7 @@
         i18n-aria-label="@@catalogueIllustrationAdjacent"
       >
         <button
+          class="admin-action"
           type="button"
           (click)="navigateDetail(previousItemId())"
           [disabled]="!previousItemId()"
@@ -356,7 +365,12 @@
           <span aria-hidden="true">←</span>
           <span i18n="@@previous">Previous</span>
         </button>
-        <button type="button" (click)="navigateDetail(nextItemId())" [disabled]="!nextItemId()">
+        <button
+          class="admin-action"
+          type="button"
+          (click)="navigateDetail(nextItemId())"
+          [disabled]="!nextItemId()"
+        >
           <span i18n="@@next">Next</span>
           <span aria-hidden="true">→</span>
         </button>
@@ -398,7 +412,7 @@
           </label>
         </div>
         <button
-          class="advanced-filter-toggle secondary"
+          class="advanced-filter-toggle secondary admin-action"
           type="button"
           aria-controls="catalogue-advanced-filters"
           [attr.aria-expanded]="advancedFiltersOpen()"
@@ -450,13 +464,20 @@
           </label>
         </div>
         <div class="filter-actions">
-          <button class="primary" type="submit" i18n="@@applyFilters">Apply filters</button>
-          <button type="button" class="secondary" (click)="clearFilters()" i18n="@@clearFilters">
+          <button class="primary admin-action" type="submit" i18n="@@applyFilters">
+            Apply filters
+          </button>
+          <button
+            type="button"
+            class="secondary admin-action"
+            (click)="clearFilters()"
+            i18n="@@clearFilters"
+          >
             Clear filters
           </button>
           <button
             type="button"
-            class="secondary"
+            class="secondary admin-action"
             (click)="refreshQueue()"
             [disabled]="loading()"
             i18n="@@r7ReviewRefresh"
@@ -530,13 +551,23 @@
           aria-label="Catalogue illustration pages"
           i18n-aria-label="@@catalogueIllustrationPages"
         >
-          <button type="button" (click)="goToPage(page() - 1)" [disabled]="page() <= 1">
+          <button
+            class="admin-action"
+            type="button"
+            (click)="goToPage(page() - 1)"
+            [disabled]="page() <= 1"
+          >
             <span i18n="@@previous">Previous</span>
           </button>
           <span>
             <span i18n="@@page">Page</span> {{ page() }} / {{ pageCount() }} · {{ total() }}
           </span>
-          <button type="button" (click)="goToPage(page() + 1)" [disabled]="page() >= pageCount()">
+          <button
+            class="admin-action"
+            type="button"
+            (click)="goToPage(page() + 1)"
+            [disabled]="page() >= pageCount()"
+          >
             <span i18n="@@next">Next</span>
           </button>
         </nav>

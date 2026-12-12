@@ -81,10 +81,15 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
       stroke-linecap: round;
       stroke-linejoin: round;
     }
-    input:focus-visible,
     button:focus-visible {
       outline: 3px solid #a8393c;
       outline-offset: 2px;
+    }
+    input:focus-visible {
+      border-color: #a8393c;
+      outline: 1px solid #a8393c;
+      outline-offset: 1px;
+      box-shadow: none;
     }
   `,
 })

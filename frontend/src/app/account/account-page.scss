@@ -169,9 +169,15 @@ button[aria-disabled='true'] {
 }
 button:focus-visible,
 a:focus-visible,
-input:focus-visible {
+input[type='checkbox']:focus-visible {
   outline: 3px solid #a8393c;
   outline-offset: 3px;
+}
+input:not([type='checkbox']):focus-visible {
+  border-color: #a8393c;
+  outline: 1px solid #a8393c;
+  outline-offset: 1px;
+  box-shadow: none;
 }
 .message {
   margin: 0;
@@ -384,8 +390,10 @@ input:focus-visible {
 .password-panel form {
   gap: 12px;
 }
-.session-action {
-  margin-top: 12px;
-  min-height: 44px;
-  padding: 10px 16px;
+.password-panel .form-actions {
+  gap: 8px;
+}
+.password-panel .form-actions button {
+  padding-inline: 14px;
+  font-size: 16px;
 }

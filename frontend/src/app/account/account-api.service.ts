@@ -72,7 +72,11 @@ export class AccountApiService {
   favouritesCount(): Observable<number> {
     return this.http
       .get<{ total: number }>(`${this.base}/wishlist`, {
-        params: new HttpParams().set('state', 'active').set('page', 1).set('page_size', 1),
+        params: new HttpParams()
+          .set('state', 'active')
+          .set('catalogue_only', true)
+          .set('page', 1)
+          .set('page_size', 1),
       })
       .pipe(map((response) => response.total));
   }

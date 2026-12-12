@@ -23,9 +23,7 @@ describe('SupportProjectPage', () => {
 
     expect(fixture.nativeElement.textContent).toContain('Support OMA VERSTAS');
     expect(fixture.nativeElement.textContent).toContain('Transfers are not available yet');
-    expect(fixture.nativeElement.querySelector('.support-art img')?.getAttribute('src')).toBe(
-      'support/workshop-hands.webp',
-    );
+    expect(fixture.nativeElement.querySelector('.support-art')).toBeNull();
     expect(fixture.nativeElement.querySelector('.support-links')).toBeNull();
     expect(fixture.nativeElement.querySelector('.payment-link')).toBeNull();
     expect(fixture.nativeElement.querySelector('figure img')).toBeNull();

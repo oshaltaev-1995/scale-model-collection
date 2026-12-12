@@ -364,6 +364,7 @@ async def list_wishlist(
     session: DBSession,
     storage: Storage,
     state: WishlistState = "active",
+    catalogue_only: bool = False,
     q: Annotated[str | None, Query(max_length=200)] = None,
     priority: Priority | None = None,
     target_collection_id: UUID | None = None,
@@ -375,6 +376,8 @@ async def list_wishlist(
         WishlistItem.user_id == auth.user.id,
         WishlistItem.deleted_at.is_(None),
     ]
+    if catalogue_only:
+        predicates.append(WishlistItem.catalogue_item_id.is_not(None))
     if state == "active":
         predicates.extend(
             [WishlistItem.fulfilled_at.is_(None), WishlistItem.dismissed_at.is_(None)]

@@ -428,6 +428,96 @@ async def test_owned_copies_are_exact_bounded_and_never_include_another_viewer(
 
 
 @pytest.mark.integration
+async def test_catalogue_only_wishlist_filters_before_pagination_with_legacy_and_owner_isolation(
+    catalogue_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    owner, database, settings = catalogue_context
+    ids = await _seed_catalogue(database)
+    headers = await _register_verify_login(
+        owner, database, settings, email="catalogue-filter-owner@example.com"
+    )
+    linked_ids: set[str] = set()
+    for key in ("issue", "truck", "article"):
+        response = await owner.put(
+            f"/api/v1/wishlist/catalogue/{ids[key]}", headers=headers, json={}
+        )
+        assert response.status_code == 200
+        linked_ids.add(response.json()["id"])
+    manual_ids: list[str] = []
+    # Newer manual rows fill the legacy first page: filtering after LIMIT would be wrong.
+    for number in range(4):
+        response = await owner.post(
+            "/api/v1/wishlist", headers=headers, json={"name": f"Manual wish {number}"}
+        )
+        assert response.status_code == 201
+        manual_ids.append(response.json()["id"])
+
+    legacy = await owner.get("/api/v1/wishlist", params={"page_size": 2})
+    explicit_false = await owner.get(
+        "/api/v1/wishlist", params={"catalogue_only": "false", "page_size": 2}
+    )
+    assert legacy.status_code == explicit_false.status_code == 200
+    assert legacy.json()["total"] == explicit_false.json()["total"] == 7
+    assert all(row["catalogue_item_id"] is None for row in legacy.json()["items"])
+    assert [row["id"] for row in legacy.json()["items"]] == [
+        row["id"] for row in explicit_false.json()["items"]
+    ]
+    pages = [
+        await owner.get(
+            "/api/v1/wishlist",
+            params={"catalogue_only": "true", "page_size": 2, "page": page},
+        )
+        for page in (1, 2)
+    ]
+    assert all(response.status_code == 200 for response in pages)
+    assert [response.json()["total"] for response in pages] == [3, 3]
+    assert [len(response.json()["items"]) for response in pages] == [2, 1]
+    rows = [row for response in pages for row in response.json()["items"]]
+    assert {row["id"] for row in rows} == linked_ids
+    assert all(row["catalogue_item_id"] is not None for row in rows)
+    assert all(response.headers["cache-control"] == "private, no-store" for response in pages)
+    issue = next(row for row in rows if row["catalogue_item_id"] == str(ids["issue"]))
+    assert issue["catalogue_preview"] == {"issue_number": "1", "image": None}
+
+    async with AsyncClient(
+        transport=ASGITransport(app=create_app(settings=settings, database=database)),
+        base_url=ORIGIN,
+    ) as other:
+        assert (
+            await other.get("/api/v1/wishlist", params={"catalogue_only": "true"})
+        ).status_code == 401
+        other_headers = await _register_verify_login(
+            other, database, settings, email="catalogue-filter-other@example.com"
+        )
+        foreign = await other.put(
+            f"/api/v1/wishlist/catalogue/{ids['issue']}", headers=other_headers, json={}
+        )
+        assert foreign.status_code == 200
+        other_page = await other.get("/api/v1/wishlist", params={"catalogue_only": "true"})
+        assert other_page.json()["total"] == 1
+        assert [row["id"] for row in other_page.json()["items"]] == [foreign.json()["id"]]
+        own_page = await owner.get("/api/v1/wishlist", params={"catalogue_only": "true"})
+        assert own_page.json()["total"] == 3
+        assert {row["id"] for row in own_page.json()["items"]} == linked_ids
+
+    assert (
+        await owner.post(f"/api/v1/wishlist/{issue['id']}/dismiss", headers=headers, json={})
+    ).status_code == 200
+    assert (
+        await owner.post(f"/api/v1/wishlist/{manual_ids[0]}/dismiss", headers=headers, json={})
+    ).status_code == 200
+    active = await owner.get("/api/v1/wishlist", params={"catalogue_only": "true"})
+    dismissed = await owner.get(
+        "/api/v1/wishlist", params={"catalogue_only": "true", "state": "dismissed"}
+    )
+    legacy_dismissed = await owner.get("/api/v1/wishlist", params={"state": "dismissed"})
+    assert active.json()["total"] == 2
+    assert dismissed.json()["total"] == 1
+    assert legacy_dismissed.json()["total"] == 2
+    assert [row["id"] for row in dismissed.json()["items"]] == [issue["id"]]
+
+
+@pytest.mark.integration
 async def test_catalogue_wishlist_is_exact_idempotent_and_supports_both_conversion_modes(
     catalogue_context: tuple[AsyncClient, Database, Settings],
 ) -> None:

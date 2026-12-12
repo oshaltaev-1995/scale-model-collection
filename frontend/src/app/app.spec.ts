@@ -88,6 +88,7 @@ describe('App', () => {
             'privacy-policy',
             'contacts',
             'community-guidelines',
+            'support-project',
           ].map((path) => ({ path, component: HomeTestPage })),
           { path: 'collections', component: CollectionsTestPage },
           { path: 'catalogue', component: FocusedSearchTestPage },
@@ -172,6 +173,7 @@ describe('App', () => {
     'privacy-policy',
     'contacts',
     'community-guidelines',
+    'support-project',
   ])('uses the designed web shell on /%s without changing account APIs', async (path) => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();

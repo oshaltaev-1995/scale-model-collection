@@ -1,0 +1,75 @@
+{
+  "schema": "OMA_WISHLIST_CATALOGUE_FILTER_VALIDATION_V1",
+  "checked_at": "2026-12-12T03:43:15.487730+00:00",
+  "scope": "Additive private Wishlist catalogue_only bool query filter; legacy default unchanged; no schema/deploy or production mutation.",
+  "API": {
+    "query_parameter": "catalogue_only",
+    "type": "boolean",
+    "default": false,
+    "predicate": "catalogue_item_id IS NOT NULL before COUNT/OFFSET/LIMIT",
+    "owner_state_deleted_predicates_preserved": true,
+    "media_projection_preserved": true
+  },
+  "frontend": {
+    "CollectionService.listWishlist": "catalogue_only?: boolean",
+    "AccountApiService.favouritesCount": "state=active&catalogue_only=true&page=1&page_size=1"
+  },
+  "target": {
+    "database": "smc_account_ui_test",
+    "host": "127.0.0.1",
+    "port": 55439,
+    "schema": "20261211_0084",
+    "visual_database_mutated": false,
+    "actual_storage_mutated": false
+  },
+  "checks": {
+    "PostgreSQL_focused": {
+      "passed": 4,
+      "new_mixed_pagination_default_owner_and_state_regression": 1,
+      "legacy_exact_id_conversion": 1,
+      "existing_public_preview_including_catalogue_only": 1,
+      "legacy_wishlist_CRUD_state_tenant_regression": 1,
+      "junit_file": "wishlist-catalogue-only-backend.xml"
+    },
+    "frontend_service_specs": {
+      "passed": 28,
+      "spec_files": 2
+    },
+    "Ruff_scoped": "PASS",
+    "Python_format_scoped": "PASS",
+    "mypy_changed_API_file": "PASS",
+    "ESLint_changed_frontend_files": "PASS",
+    "Prettier_changed_frontend_files": "PASS"
+  },
+  "runtime_note": "Standalone visual API18139 must be restarted to load the new query parameter; this agent did not restart it.",
+  "files": [
+    {
+      "path": "backend/src/scale_model_collection/api/wishlist.py",
+      "sha256": "1d154c08203366700bdb2697b093a8c1868d3a43e913bb7bdcefded82fa93e38"
+    },
+    {
+      "path": "backend/tests/integration/test_catalogue.py",
+      "sha256": "a680216fa04999ff52b998c5cd1e68a1b2b0ffde26261dbde2ed4f7fab934f84"
+    },
+    {
+      "path": "backend/tests/integration/test_personal_image_priority.py",
+      "sha256": "da19153bc8c6e9ee6494bb23c0c14810fa9c67a6a081e1dd337225d4b9d6e897"
+    },
+    {
+      "path": "frontend/src/app/core/collection.service.ts",
+      "sha256": "690c9d715d4aa095afe9fa0e03805110479bdb8b8806f3290f534e8cda793267"
+    },
+    {
+      "path": "frontend/src/app/core/collection.service.spec.ts",
+      "sha256": "face3bc3de2a878c702703fbad1df05762b8fcf937c26ae3a4142cb2cf12d6cd"
+    },
+    {
+      "path": "frontend/src/app/account/account-api.service.ts",
+      "sha256": "1c6a8bd46e76ef7a5995665814f2083bf852141460ccb1e8aad7bdb84238d6aa"
+    },
+    {
+      "path": "frontend/src/app/account/account-api.service.spec.ts",
+      "sha256": "1f763c46b7709333f17f7781e04d3cf861815d661d2a9b0ed38f247988295123"
+    }
+  ]
+}

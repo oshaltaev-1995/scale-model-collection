@@ -271,6 +271,14 @@ async def test_wishlist_uses_only_public_previews_for_exact_links_on_the_request
         & first_row["catalogue_preview"]["image"].keys()
     )
 
+    storage.read_grant_keys.clear()
+    catalogue_only = await owner.get(url, params={"catalogue_only": "true", "page_size": 1})
+    assert catalogue_only.status_code == 200
+    assert catalogue_only.json()["total"] == 2
+    assert catalogue_only.json()["items"][0]["id"] == preferred.json()["id"]
+    assert catalogue_only.json()["items"][0]["catalogue_preview"]["image"]["media_id"] == media_id
+    assert storage.read_grant_keys == [thumb_key]
+
     # Missing public storage delivery affects only that preview. A matching
     # private photo, an equal-name manual wish and another owner's wish cannot substitute it.
     storage.objects.pop(thumb_key)

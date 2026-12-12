@@ -1,0 +1,197 @@
+{
+  "schema": "OMA_UI_POLISH_VALIDATION_V1",
+  "checked_at": "2026-12-12T03:49:02.959483+00:00",
+  "scope": "Local Support project, account actions/focus, legal navigation and active Catalogue Favourites; no production deployment or schema migration.",
+  "checks": {
+    "frontend_suite": {
+      "passed": 1118,
+      "files": 127
+    },
+    "frontend_lint": "PASS",
+    "prettier_changed_code": "PASS",
+    "i18n": {
+      "en": 4260,
+      "ru": 4260,
+      "changed_or_new_sources_matching_Angular_extraction": 6
+    },
+    "localized_build": ["en PASS", "ru PASS"],
+    "backend_PostgreSQL_focused": {
+      "passed": 4,
+      "database": "smc_account_ui_test",
+      "port": 55439
+    },
+    "backend_ruff_and_mypy_changed_API": "PASS",
+    "diff_check": "PASS"
+  },
+  "browser": {
+    "method": "Coordinator-observed Chrome local UI",
+    "origin": "http://localhost:24300",
+    "support": {
+      "RU_desktop": "PASS",
+      "RU_mobile_402": "PASS",
+      "EN_mobile_402": "PASS",
+      "no_horizontal_overflow": true,
+      "art_absent": true,
+      "bank_URL_and_QR_unchanged": true,
+      "bank_link_not_opened_and_no_payment_executed": true
+    },
+    "contacts_RU_mobile": {
+      "top_duplicate_nav_absent": true,
+      "footer_links_retained": true,
+      "no_horizontal_overflow": true
+    },
+    "account_RU_desktop": {
+      "password_and_logout_all_same_top_px": 1048,
+      "logout_all_red": true,
+      "focused_password_outline_px": 1,
+      "focused_password_border_px": 1,
+      "focused_password_shadow": "none",
+      "favourites_count": 18
+    },
+    "favourites": {
+      "RU_desktop_cards_page1": 12,
+      "RU_desktop_cards_page2": 6,
+      "total": 18,
+      "heart_SVG_dimensions_px": [28, 28],
+      "legacy_management_UI_count": 0,
+      "cancel_count": 18,
+      "confirm_count": 17,
+      "restored_via_Catalogue_UI_count": 18,
+      "RU_mobile_one_column_no_overflow": true,
+      "EN_mobile_confirm_and_cancel": "PASS",
+      "dialog_initial_focus": "Cancel",
+      "fixture_restored_and_logged_in": true
+    },
+    "viewport_restored": true
+  },
+  "data_boundaries": {
+    "manual_records_deleted": false,
+    "legacy_API_default_preserved": true,
+    "Catalogue_only_filter_before_count_offset_limit": true,
+    "owner_scoping_preserved": true,
+    "visual_API_restarted_on_fixed_loopback_18139": true,
+    "visual_database": "smc_account_ui_visual_test",
+    "test_and_visual_databases_separate": true,
+    "real_credentials_changed": false,
+    "production_mutations": 0
+  },
+  "frontend_export": {
+    "allowlisted_files": 611,
+    "high_risk_findings": 0,
+    "existing_reviewed_fixture_path_findings": 3
+  },
+  "limitations": [
+    "Full Playwright integration suite not run; browser observations and the complete Angular suite cover this bounded UI package.",
+    "No production deployment, external bank operation or real-account credential QA."
+  ],
+  "source_files": [
+    {
+      "path": "backend/src/scale_model_collection/api/wishlist.py",
+      "sha256": "1d154c08203366700bdb2697b093a8c1868d3a43e913bb7bdcefded82fa93e38"
+    },
+    {
+      "path": "backend/tests/integration/test_catalogue.py",
+      "sha256": "a680216fa04999ff52b998c5cd1e68a1b2b0ffde26261dbde2ed4f7fab934f84"
+    },
+    {
+      "path": "backend/tests/integration/test_personal_image_priority.py",
+      "sha256": "da19153bc8c6e9ee6494bb23c0c14810fa9c67a6a081e1dd337225d4b9d6e897"
+    },
+    {
+      "path": "frontend/src/app/account/account-api.service.spec.ts",
+      "sha256": "1f763c46b7709333f17f7781e04d3cf861815d661d2a9b0ed38f247988295123"
+    },
+    {
+      "path": "frontend/src/app/account/account-api.service.ts",
+      "sha256": "1c6a8bd46e76ef7a5995665814f2083bf852141460ccb1e8aad7bdb84238d6aa"
+    },
+    {
+      "path": "frontend/src/app/account/account-page.html",
+      "sha256": "53ec152e9cb3f71564ef42dfec0e814acad590a11816506e05f3db10bcbeb45f"
+    },
+    {
+      "path": "frontend/src/app/account/account-page.scss",
+      "sha256": "e849a0c64ebea5febdf2b33e9e6f6b06d447fc6fc26333abf8154dfc1b9a0c94"
+    },
+    {
+      "path": "frontend/src/app/account/account-page.spec.ts",
+      "sha256": "fbdf6e3278149200df8240b3866be6091cfd137e22007956a08129860fab599a"
+    },
+    {
+      "path": "frontend/src/app/account/password-field.ts",
+      "sha256": "6f602983d79995c4d51cedbc06c823986c72bd15a8ab7849845239c979969374"
+    },
+    {
+      "path": "frontend/src/app/app.spec.ts",
+      "sha256": "e3a2a53641913334c2ef38643c9e2916e05f65f937648ad533b2b7ac340801ba"
+    },
+    {
+      "path": "frontend/src/app/app.ts",
+      "sha256": "faeddbd1992bab7bea55a938161681ca211e139804b777b98196be5c7f9219dd"
+    },
+    {
+      "path": "frontend/src/app/core/collection.service.spec.ts",
+      "sha256": "face3bc3de2a878c702703fbad1df05762b8fcf937c26ae3a4142cb2cf12d6cd"
+    },
+    {
+      "path": "frontend/src/app/core/collection.service.ts",
+      "sha256": "690c9d715d4aa095afe9fa0e03805110479bdb8b8806f3290f534e8cda793267"
+    },
+    {
+      "path": "frontend/src/app/legal/legal-page.html",
+      "sha256": "94c4152996228e86ca08008f4cff4775092283273055f2063bd3c61e341f08de"
+    },
+    {
+      "path": "frontend/src/app/legal/legal-page.scss",
+      "sha256": "d97f7305dbd3ce7be996494797c9e1a0de6912bb06b8bd2eac5e234cbabfed08"
+    },
+    {
+      "path": "frontend/src/app/legal/legal-page.spec.ts",
+      "sha256": "4f5412a9d6eb15ebab9dd10dcf0e6947632705d0d367ecad43419460ad2ff580"
+    },
+    {
+      "path": "frontend/src/app/support/support-project-page.html",
+      "sha256": "5eb8029d6a3dea58fcf269ae906c4ba26e7ab38ad714402807ac53527b1ec452"
+    },
+    {
+      "path": "frontend/src/app/support/support-project-page.scss",
+      "sha256": "721b171664e06f533c761288f7515b73db58505aa17e5e22b81e10202b6cbda1"
+    },
+    {
+      "path": "frontend/src/app/support/support-project-page.spec.ts",
+      "sha256": "e708ea95ed4ed32af2a2497d0d4bf13870b8f66101ae2bbc6fcaf6c99cff5316"
+    },
+    {
+      "path": "frontend/src/app/wishlist/wishlist-dialog.scss",
+      "sha256": "c58e89ab025d034d89a50a96dd66078025311c9fe28eae9e30b5e7329bc45214"
+    },
+    {
+      "path": "frontend/src/app/wishlist/wishlist-dialog.ts",
+      "sha256": "891b66f4f36098b32eeb419901a5ff911753429fc383ac139b8f4c8ce83263d8"
+    },
+    {
+      "path": "frontend/src/app/wishlist/wishlist-page.html",
+      "sha256": "bd77372828c37ceda3f63f79ca70615e26e0cd23e23eadad0ded85f28a3f0855"
+    },
+    {
+      "path": "frontend/src/app/wishlist/wishlist-page.scss",
+      "sha256": "19cbe2a7f9b59b956d4f5dd48a347e5ca4ebdbc0a80b1263eeb136ac419df396"
+    },
+    {
+      "path": "frontend/src/app/wishlist/wishlist-page.spec.ts",
+      "sha256": "56bb89125db9cf89193da29484d5f386c8b3ccdeec4c4c9d9bc20c075283baca"
+    },
+    {
+      "path": "frontend/src/app/wishlist/wishlist-page.ts",
+      "sha256": "b6a9d3befdb411cc483fed9c67d8ab59b75f450bcae87e1db41d176ba6697701"
+    },
+    {
+      "path": "frontend/src/locale/messages.ru.xlf",
+      "sha256": "de61b8f1237d8eb24f8d4de07dd7839f0853b79939490f041ebd56bf5da95804"
+    },
+    {
+      "path": "frontend/src/locale/messages.xlf",
+      "sha256": "4496def75a76966fa58df9c28a6d073de66bf672313e93f427b7bd2fc30ba9de"
+    }
+  ]
+}

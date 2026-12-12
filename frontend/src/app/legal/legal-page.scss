@@ -49,29 +49,6 @@
   padding: 48px 52px 64px;
 }
 
-.legal-index {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  min-width: 0;
-  padding: 0 0 24px;
-  border-bottom: 1px solid #d3d6da;
-  font-size: 16px;
-  line-height: 1.5;
-  text-align: center;
-}
-
-.legal-index a {
-  min-height: 44px;
-  align-content: center;
-}
-
-.legal-index a[aria-current='page'] {
-  color: #a8393c;
-}
-
 .legal-document {
   width: min(100%, 900px);
   min-width: 0;
@@ -193,11 +170,6 @@ a:focus-visible {
   }
   .legal-content {
     padding: 28px 20px 40px;
-  }
-  .legal-index {
-    gap: 8px 16px;
-    padding-bottom: 20px;
-    font-size: 15px;
   }
   .legal-document {
     padding: 24px 20px;

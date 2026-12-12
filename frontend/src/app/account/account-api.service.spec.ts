@@ -107,11 +107,13 @@ describe('AccountApiService', () => {
     });
     expect(auth.user()).toBeNull();
   });
-  it('loads the real active-favourites total with a bounded single preview', () => {
+  it('loads the server total of active Catalogue-linked favourites with a bounded single preview', () => {
     let total: number | undefined;
     api.favouritesCount().subscribe((value) => (total = value));
     const request = http.expectOne((request) => request.url === '/api/v1/wishlist');
     expect(request.request.params.get('state')).toBe('active');
+    expect(request.request.params.get('catalogue_only')).toBe('true');
+    expect(request.request.params.get('page')).toBe('1');
     expect(request.request.params.get('page_size')).toBe('1');
     request.flush({ total: 37, items: [{}] });
     expect(total).toBe(37);

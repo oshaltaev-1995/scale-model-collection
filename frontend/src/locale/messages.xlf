@@ -21784,7 +21784,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="supportProjectLead" datatype="html">
-        <source> OMA VERSTAS is a free collector platform. Voluntary support helps cover servers, media storage, independent backups and careful development. </source>
+        <source> Help keep the catalogue growing and OMA VERSTAS free for collectors. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/support/support-project-page.html</context>
           <context context-type="linenumber">7,10</context>
@@ -21861,14 +21861,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="supportProjectPaymentTitle" datatype="html">
-        <source> Choose the convenient way to open the transfer </source>
+        <source> Every contribution helps </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/support/support-project-page.html</context>
           <context context-type="linenumber">59,61</context>
         </context-group>
       </trans-unit>
       <trans-unit id="supportProjectPaymentBody" datatype="html">
-        <source> Scan the QR code from another device or open the bank link on this device. Check the recipient and amount in the bank before confirming. </source>
+        <source> Scan the QR code or follow the bank link. Check the recipient and amount before confirming. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/support/support-project-page.html</context>
           <context context-type="linenumber">62,65</context>
@@ -21917,7 +21917,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="supportProjectUnavailableBody" datatype="html">
-        <source> The project support page is ready, but the transfer channel is currently switched off. No payment link or QR code is published. Please check this page again after an official activation notice. </source>
+        <source> The transfer channel is currently switched off. Please check back later. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/support/support-project-page.html</context>
           <context context-type="linenumber">105,109</context>
@@ -31309,6 +31309,18 @@
 
       <trans-unit id="contactsAccountHelpHeading" datatype="html"><source>Manage your account</source></trans-unit>
       <trans-unit id="contactsAccountHelpBody" datatype="html"><source>You can edit your private name, request a verified email change and change your password in My account. Your sign-in email changes only after confirmation in the new inbox. Changing your password signs out your other devices. A deletion request has a 30-day recovery period; permanent erasure follows operator review after that period.</source></trans-unit>
+      <trans-unit id="wishlistRemovalHelp" datatype="html">
+        <source> You can add it to Favourites again from the catalogue. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="wishlistRemoving" datatype="html">
+        <source>Removing…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -228,12 +228,20 @@ describe('AccountPage', () => {
     expect(root.querySelector('.favourites-stripe')?.textContent).not.toContain('0 saved');
   });
   it('keeps logout-all behind an explicit confirmation and allows cancellation without a protected call', () => {
-    root.querySelector<HTMLButtonElement>('.session-action')!.click();
+    input('account-current-password', 'current-synthetic-password');
+    input('account-new-password', 'new-synthetic-password');
+    input('account-confirm-password', 'new-synthetic-password');
+    const actions = root.querySelector('.password-panel .form-actions')!;
+    const logoutAll = actions.querySelector<HTMLButtonElement>('.session-action')!;
+    expect(actions.querySelector<HTMLButtonElement>('button[type="submit"]')?.disabled).toBe(false);
+    expect(logoutAll.type).toBe('button');
+    logoutAll.click();
     fixture.detectChanges();
     expect(root.querySelector('[role="dialog"]')?.textContent).toContain(
       'including the one on this device',
     );
     expect(auth.logoutAll).not.toHaveBeenCalled();
+    expect(api.changePassword).not.toHaveBeenCalled();
     root.querySelector<HTMLButtonElement>('.account-modal .secondary')!.click();
     fixture.detectChanges();
     expect(root.querySelector('[role="dialog"]')).toBeNull();

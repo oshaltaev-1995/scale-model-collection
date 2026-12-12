@@ -472,6 +472,7 @@ describe('CollectionService', () => {
     expect(list.request.method).toBe('GET');
     expect(list.request.params.get('page')).toBe('2');
     expect(list.request.params.get('page_size')).toBe('12');
+    expect(list.request.params.has('catalogue_only')).toBe(false);
     list.flush({ items: [], page: 1, page_size: 24, total: 0 });
 
     service
@@ -493,6 +494,18 @@ describe('CollectionService', () => {
     const dismiss = http.expectOne('/api/v1/wishlist/wish-a/dismiss');
     expect(dismiss.request.method).toBe('POST');
     dismiss.flush({});
+  });
+
+  it.each([true, false])('sends an explicit catalogue-only Wishlist filter of %s', (value) => {
+    service
+      .listWishlist({ state: 'active', catalogue_only: value, page: 2, page_size: 12 })
+      .subscribe();
+    const request = http.expectOne((candidate) => candidate.url === '/api/v1/wishlist');
+    expect(request.request.params.get('catalogue_only')).toBe(String(value));
+    expect(request.request.params.get('state')).toBe('active');
+    expect(request.request.params.get('page')).toBe('2');
+    expect(request.request.params.get('page_size')).toBe('12');
+    request.flush({ items: [], page: 2, page_size: 12, total: 0 });
   });
 
   it('uses bounded tenant personal search with collection context', () => {

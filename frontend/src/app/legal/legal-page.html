@@ -24,26 +24,6 @@
     }
   </header>
   <div class="legal-content">
-    <nav class="legal-index" aria-label="Legal information" i18n-aria-label="@@legalNavigation">
-      <a
-        routerLink="/terms"
-        [attr.aria-current]="document === 'terms' ? 'page' : null"
-        i18n="@@termsLink"
-        >Terms of Use</a
-      >
-      <a
-        routerLink="/privacy-policy"
-        [attr.aria-current]="document === 'privacy' ? 'page' : null"
-        i18n="@@privacyPolicyLink"
-        >Privacy Policy</a
-      >
-      <a
-        routerLink="/contacts"
-        [attr.aria-current]="document === 'contacts' ? 'page' : null"
-        i18n="@@contactsLink"
-        >Contacts & privacy requests</a
-      >
-    </nav>
     <article class="legal-document" aria-labelledby="legal-document-title">
       @switch (document) {
         @case ('terms') {

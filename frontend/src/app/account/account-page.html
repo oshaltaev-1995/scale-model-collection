@@ -151,17 +151,17 @@
               >
                 Change password
               </button>
+              <button
+                class="danger session-action"
+                type="button"
+                [disabled]="busy()"
+                (click)="openLogoutAll()"
+                i18n="@@logoutAllDevices"
+              >
+                Log out all devices
+              </button>
             </div>
           </form>
-          <button
-            class="secondary session-action"
-            type="button"
-            [disabled]="busy()"
-            (click)="openLogoutAll()"
-            i18n="@@logoutAllDevices"
-          >
-            Log out all devices
-          </button>
         </section>
       </div>
       <section class="favourites-stripe" aria-labelledby="account-favourites-title">

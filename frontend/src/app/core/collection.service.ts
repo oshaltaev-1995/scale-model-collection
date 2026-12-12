@@ -1090,6 +1090,7 @@ export class CollectionService {
 
   listWishlist(input: {
     state: WishlistState;
+    catalogue_only?: boolean;
     q?: string;
     priority?: WishlistPriority;
     target_collection_id?: string;

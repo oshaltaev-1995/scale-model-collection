@@ -88,6 +88,7 @@ export class App implements OnInit, OnDestroy {
           '/privacy-policy',
           '/contacts',
           '/community-guidelines',
+          '/support-project',
         ].includes(path) ||
         path === '/catalogue' ||
         path === '/catalogue/search' ||

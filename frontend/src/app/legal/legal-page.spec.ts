@@ -69,6 +69,8 @@ for (const locale of ['en', 'ru']) {
       expect(root.querySelector('.contact-unavailable')).toBeNull();
       expect(root.querySelector('.contact-loading')).toBeNull();
       expect(root.querySelector('form')).toBeNull();
+      expect(root.querySelector('nav')).toBeNull();
+      expect(root.querySelector('a[href="/account"]')?.textContent).toBe('My account');
       const registry = root.querySelector('a[href*="operators-registry"]');
       expect(registry?.textContent).toBe('10-26-011557');
       expect(registry?.getAttribute('href')).toBe(
@@ -127,16 +129,8 @@ for (const locale of ['en', 'ru']) {
         if (version)
           expect(root.querySelector('.legal-hero .eyebrow')?.textContent).toContain(version);
         expect(root.querySelectorAll('.legal-document h2').length).toBeGreaterThan(0);
-        const links = [...root.querySelectorAll('.legal-index a')].map((link) =>
-          link.getAttribute('href'),
-        );
-        expect(links).toEqual(['/terms', '/privacy-policy', '/contacts']);
-        expect(root.querySelector('.legal-index a[href="/community-guidelines"]')).toBeNull();
-        if (document !== 'community') {
-          expect(
-            root.querySelector('.legal-index a[aria-current="page"]')?.getAttribute('href'),
-          ).toBe(document === 'privacy' ? '/privacy-policy' : '/terms');
-        }
+        expect(root.querySelector('.legal-index')).toBeNull();
+        expect(root.querySelector('nav')).toBeNull();
       });
     }
   });

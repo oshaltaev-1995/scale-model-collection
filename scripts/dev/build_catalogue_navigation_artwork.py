@@ -153,6 +153,17 @@ class Artwork:
         self.boxes: list[tuple[float, float, float, float]] = []
         self.text_boxes: list[tuple[float, float, float, float]] = []
         self.corner_boxes: list[tuple[float, float, float, float]] = []
+        self.bracket_strokes: list[tuple[float, float, float, float]] = []
+        self.rule_boxes: list[tuple[float, float, float, float]] = []
+        self.text_cap_heights: list[float] = []
+        self.typography: dict[str, bool] = {}
+
+    def fit_text_scale(self, value: str, width: float, cap: float) -> float:
+        shape = self.font.shape(value)
+        return min(
+            width / (shape.bounds[2] - shape.bounds[0] + 0.07 * self.font.cap_height),
+            cap / self.font.cap_height,
+        )
 
     def text(
         self,
@@ -162,15 +173,17 @@ class Artwork:
         width: float,
         cap: float,
         align: str = "left",
+        *,
+        font_scale: float | None = None,
     ) -> tuple[float, float]:
         shaped = self.font.shape(value)
         left, bottom, right, upper = shaped.bounds
         # An outer border of 3.5% cap-height. Two explicit passes implement stroke→fill
         # even in renderers without SVG paint-order support.
-        scale = min(
-            width / (right - left + 0.07 * self.font.cap_height),
-            cap / self.font.cap_height,
-        )
+        fitted_scale = self.fit_text_scale(value, width, cap)
+        scale = fitted_scale if font_scale is None else font_scale
+        if not math.isfinite(scale) or scale <= 0 or scale > fitted_scale + 1e-9:
+            raise ValueError("Shared text scale must fit the line's width and cap")
         stroke = 0.07 * self.font.cap_height * scale
         actual_width = (right - left) * scale + stroke
         actual_height = (upper - bottom) * scale + stroke
@@ -194,6 +207,7 @@ class Artwork:
             (x + offset, top, x + offset + actual_width, top + actual_height)
         )
         self.text_boxes.append(self.boxes[-1])
+        self.text_cap_heights.append(self.font.cap_height * scale)
         return actual_width, actual_height
 
     def rule(self, x: float, y: float, width: float, height: float = 24) -> None:
@@ -207,8 +221,14 @@ class Artwork:
             f'<rect x="{number(x)}" y="{number(y)}" width="{number(width)}" height="{number(height)}" fill="{PALETTE["rules"]}"/>'
         )
         self.boxes.append((x - rim, y - rim, x + width + rim, y + height + rim))
+        self.rule_boxes.append(self.boxes[-1])
 
-    def bracket(self, points: str, bounds: tuple[float, float, float, float]) -> None:
+    def bracket(
+        self,
+        points: str,
+        bounds: tuple[float, float, float, float],
+        segments: list[tuple[float, float, float, float]],
+    ) -> None:
         self.parts.append(
             f'<path d="{points}" fill="none" stroke="{PALETTE["outline"]}" stroke-width="30" stroke-linejoin="miter"/>'
         )
@@ -219,8 +239,16 @@ class Artwork:
             tuple(v + delta for v, delta in zip(bounds, (-15, -15, 15, 15)))
         )
         self.corner_boxes.append(self.boxes[-1])
+        self.bracket_strokes.extend(segments)
 
-    def layout(self, style: str, lines: list[dict]) -> None:
+    def layout(
+        self, style: str, lines: list[dict], typography: dict | None = None
+    ) -> None:
+        self.typography = typography or {}
+        if set(self.typography) - {"common_primary_size"} or any(
+            not isinstance(value, bool) for value in self.typography.values()
+        ):
+            raise ValueError("Invalid typography settings")
         if not 1 <= len(lines) <= 4 or any(
             line.get("role") not in {"primary", "secondary"} for line in lines
         ):
@@ -228,41 +256,68 @@ class Artwork:
         if style in {"nap", "ist", "dip"} and len(lines) != 2:
             raise ValueError("NAP, IST and DiP layouts require exactly two lines")
         if style == "nap":
-            upper_width, upper_height = self.text(lines[0]["text"], 70, 50, 650, 155)
-            _, lower_height = self.text(
-                lines[1]["text"], 0, upper_height + 75, 1200, 220
+            upper_top = 56
+            upper_width, upper_height = self.text(
+                lines[0]["text"], 70, upper_top, 650, 155
             )
-            self.rule(70 + upper_width + 38, upper_height + 20, 1092 - upper_width)
-            self.bracket("M 180 0 H 0 V 145", (0, 0, 180, 145))
-            end = upper_height + lower_height + 145
+            lower_top = upper_top + upper_height + 36
+            _, lower_height = self.text(lines[1]["text"], 0, lower_top, 1140, 220)
+            rule_left = 70 + upper_width + 42
+            self.rule(rule_left, upper_top + upper_height - 32, 1140 - rule_left)
+            self.bracket(
+                "M 180 0 H 0 V 145",
+                (0, 0, 180, 145),
+                [(-15, -15, 195, 15), (-15, -15, 15, 160)],
+            )
+            end = lower_top + lower_height + 56
             self.bracket(
                 f"M 1020 {number(end)} H 1200 V {number(end - 145)}",
                 (1020, end - 145, 1200, end),
+                [
+                    (1005, end - 15, 1215, end + 15),
+                    (1185, end - 160, 1215, end + 15),
+                ],
             )
         elif style in {"ist", "dip"}:
-            primary_width, primary_height = self.text(lines[0]["text"], 0, 0, 1200, 420)
+            primary_width, primary_height = self.text(lines[0]["text"], 0, 0, 1200, 245)
             subtitle_top = primary_height + 32
+            # The real Russo One MODELS line is wider than IST at cap 100. Reserve
+            # the identifying bar before fitting the subtitle, rather than losing it.
+            # The extra 3px accounts for its navy rim, leaving 36px visibly clear.
+            subtitle_width = primary_width - 150 - 39
             if style == "ist":
                 secondary_width, secondary_height = self.text(
-                    lines[1]["text"], 0, subtitle_top, primary_width, 98, "right"
-                )
-                self.rule(
+                    lines[1]["text"],
                     0,
-                    subtitle_top + secondary_height / 2 - 12,
-                    primary_width - secondary_width - 35,
+                    subtitle_top,
+                    primary_width,
+                    100,
+                    "right",
+                    font_scale=self.fit_text_scale(
+                        lines[1]["text"], subtitle_width, 100
+                    ),
                 )
+                self.rule(0, subtitle_top + secondary_height / 2 - 12, 150)
             else:
                 secondary_width, secondary_height = self.text(
-                    lines[1]["text"], 0, subtitle_top, primary_width, 98
+                    lines[1]["text"], 0, subtitle_top, subtitle_width, 100
                 )
                 self.rule(
-                    secondary_width + 35,
+                    secondary_width + 39,
                     subtitle_top + secondary_height / 2 - 12,
-                    primary_width - secondary_width - 35,
+                    150,
                 )
         else:
             top = 0
             widths = []
+            common_scale = None
+            if self.typography.get("common_primary_size"):
+                primary_scales = [
+                    self.fit_text_scale(line["text"], 1200, 210)
+                    for line in lines
+                    if line["role"] == "primary"
+                ]
+                common_scale = min(primary_scales) if primary_scales else None
             for line in lines:
                 width, height = self.text(
                     line["text"],
@@ -271,6 +326,7 @@ class Artwork:
                     1200,
                     210 if line["role"] == "primary" else 105,
                     "center",
+                    font_scale=common_scale if line["role"] == "primary" else None,
                 )
                 widths.append(width)
                 top += height + 35
@@ -299,6 +355,7 @@ class Artwork:
             "font_family": "Russo One",
             "font_weight": 400,
             "lines": lines,
+            "typography": self.typography,
             "palette": PALETTE,
             "rights_basis": "own_work",
             "creation_method": "Codex-assisted project-created deterministic typographic artwork with licensed font; not an official mark",
@@ -323,6 +380,12 @@ class Artwork:
             "uniform_layout_scale": scale,
             "text_regions": [transformed(box) for box in self.text_boxes],
             "corner_regions": [transformed(box) for box in self.corner_boxes],
+            "bracket_stroke_regions": [
+                transformed(box) for box in self.bracket_strokes
+            ],
+            "rule_regions": [transformed(box) for box in self.rule_boxes],
+            "text_cap_heights": [height * scale for height in self.text_cap_heights],
+            "typography": self.typography,
         }
 
 
@@ -488,7 +551,7 @@ def build(manifest: Path, font_directory: Path, output_directory: Path) -> dict:
             raise ValueError("Invalid layout or locale")
         for locale, variant in variants.items():
             canvas = Artwork(font)
-            canvas.layout(style, variant["lines"])
+            canvas.layout(style, variant["lines"], artwork.get("typography"))
             svg, metrics = canvas.svg(key, locale, variant["lines"])
             png = render_png(svg, metrics)
             with Image.open(io.BytesIO(png)) as image:

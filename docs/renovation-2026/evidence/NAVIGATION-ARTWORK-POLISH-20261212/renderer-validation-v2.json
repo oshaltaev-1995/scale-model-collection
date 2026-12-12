@@ -1,0 +1,202 @@
+{
+  "schema": "OMA_NAVIGATION_ARTWORK_RENDERER_QA_V2",
+  "checked_at": "2026-12-12T18:02:33.635838+00:00",
+  "source_manifest": "reference/catalogue/catalogue-navigation-artwork-russo-v2.json",
+  "source_manifest_sha256": "7c25b39f7bb56d020383c1c27279baf38f5f416e7225236d69eee6c47c233d89",
+  "output_manifest_sha256": "781fb59f22e00437cf6cdb3a88588cbef889b099b68ca8d159416a88dc029e43",
+  "counts": {
+    "artworks": 56,
+    "locale_variants": 112,
+    "SVG": 112,
+    "PNG": 112,
+    "bindings": 118,
+    "unique_PNG_SHA": 101
+  },
+  "font_metrics": {
+    "primary": {
+      "line_count": 148,
+      "min_cap_height": 94.9257,
+      "mean_cap_height": 163.6886,
+      "max_cap_height": 245.0
+    },
+    "secondary": {
+      "line_count": 54,
+      "min_cap_height": 65.4067,
+      "mean_cap_height": 95.2011,
+      "max_cap_height": 105.0
+    }
+  },
+  "selected_cap_heights": [
+    {
+      "artwork_key": "start-scale-models-ssm",
+      "locale": "ru",
+      "cap_heights": [
+        112.65950876430625,
+        112.65950876430625
+      ]
+    },
+    {
+      "artwork_key": "start-scale-models-ssm",
+      "locale": "en",
+      "cap_heights": [
+        112.65950876430625,
+        112.65950876430625
+      ]
+    },
+    {
+      "artwork_key": "icv-models",
+      "locale": "ru",
+      "cap_heights": [
+        210.0,
+        105.0
+      ]
+    },
+    {
+      "artwork_key": "icv-models",
+      "locale": "en",
+      "cap_heights": [
+        210.0,
+        105.0
+      ]
+    },
+    {
+      "artwork_key": "ist-models",
+      "locale": "ru",
+      "cap_heights": [
+        244.99999999999997,
+        65.40671553558761
+      ]
+    },
+    {
+      "artwork_key": "ist-models",
+      "locale": "en",
+      "cap_heights": [
+        244.99999999999997,
+        65.40671553558761
+      ]
+    },
+    {
+      "artwork_key": "dip-models",
+      "locale": "ru",
+      "cap_heights": [
+        244.99999999999997,
+        73.51737999527074
+      ]
+    },
+    {
+      "artwork_key": "dip-models",
+      "locale": "en",
+      "cap_heights": [
+        244.99999999999997,
+        73.51737999527074
+      ]
+    },
+    {
+      "artwork_key": "nash-avtoprom",
+      "locale": "ru",
+      "cap_heights": [
+        151.21951219512195,
+        133.7921610871032
+      ]
+    },
+    {
+      "artwork_key": "nash-avtoprom",
+      "locale": "en",
+      "cap_heights": [
+        151.21951219512195,
+        135.18607143008398
+      ]
+    },
+    {
+      "artwork_key": "saratov-lineage",
+      "locale": "ru",
+      "cap_heights": [
+        113.65527543138266,
+        113.65527543138266
+      ]
+    },
+    {
+      "artwork_key": "saratov-lineage",
+      "locale": "en",
+      "cap_heights": [
+        174.52931625023763,
+        174.52931625023763
+      ]
+    },
+    {
+      "artwork_key": "soviet-factory-models",
+      "locale": "ru",
+      "cap_heights": [
+        134.39795715105132,
+        134.39795715105132,
+        134.39795715105132
+      ]
+    },
+    {
+      "artwork_key": "soviet-factory-models",
+      "locale": "en",
+      "cap_heights": [
+        159.84729606295525,
+        159.84729606295525,
+        159.84729606295525
+      ]
+    }
+  ],
+  "binding_identity_v1_exact_unchanged": 118,
+  "v1_export_SHA_verified_unchanged": 224,
+  "font_family": "Russo One",
+  "font_sources": [
+    {
+      "filename": "russo-one-latin-400-normal.woff",
+      "sha256": "e71371cdf766e09640a98917550c8b1517236ea897ac6b0fbbf5d30886344100"
+    },
+    {
+      "filename": "russo-one-cyrillic-400-normal.woff",
+      "sha256": "9569a3afd5cc2ac1fd3d62c582dd8324702bef4799791b081860c22ad35628fb"
+    },
+    {
+      "filename": "russo-one-latin-ext-400-normal.woff",
+      "sha256": "3119763085b7a6377aa25d42aa7bee98a2693e1a2d6bd1a0f1779d4b2e9cc4aa"
+    }
+  ],
+  "palette": {
+    "letters": "#F5EFE8",
+    "outline": "#243447",
+    "rules": "#A63D40"
+  },
+  "rights_basis": "own_work",
+  "creation_method": "deterministic_vector_outlines; no AI raster generation; not official manufacturer marks",
+  "checks": {
+    "all_source_and_output_SHA": true,
+    "exact_manifest_lines_typography": 112,
+    "RGBA_1536x1024_metadata_empty": 112,
+    "transparent_corner_and_clip_guards": 112,
+    "min_actual_alpha_margin_px": 167,
+    "navy_letter_region_guard": 112,
+    "min_solid_navy_cream_pixel_ratio_in_letter_region": 0.2051,
+    "shared_primary_variants": 106,
+    "initials_cap245_and_visible_bar150_gap36": 4,
+    "NAP_bracket_clearance_min_px": 40.0,
+    "fits_shared_frame": [
+      108,
+      132,
+      1428,
+      892
+    ],
+    "V2_loader_target_count": 118,
+    "renderer_unit_tests": 11,
+    "Ruff_scoped": "PASS",
+    "Python_format": "PASS"
+  },
+  "scope": "New local/external v2 files only. V1 external output unchanged. No production uploads, Git operations or AI generation.",
+  "developer_files": [
+    {
+      "path": "scripts/dev/build_catalogue_navigation_artwork.py",
+      "sha256": "90511936abcac94ab0beb7689d7ea867e6392aa2739ee02b428f1e8204b5ff7c"
+    },
+    {
+      "path": "scripts/dev/test_build_catalogue_navigation_artwork.py",
+      "sha256": "6f1a46e5d8421254ef34cead96b44d389232082623700ffb5e0d9028b6b9aa03"
+    }
+  ]
+}

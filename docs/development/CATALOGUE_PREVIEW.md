@@ -80,6 +80,20 @@ The output manifest records `preview_preparation_mode: "lossless_vector"` and th
 steps. This mode does not change the production logo processor or its activation workflow. Without
 the flag, the legacy processing path and metadata remain unchanged.
 
+For consistent wordmark scale, add `--shared-frame` **together with** `--lossless-vector`.
+This additive mode requires a 1536×1024 transparent RGBA master and uses the fixed central
+1320×760 crop `(108,132,1428,892)`, then writes every display PNG at 960×553. Any nonzero alpha
+outside that crop is rejected before output is written, so artwork cannot be silently cut off.
+The shared frame retains transparent space around short initials instead of enlarging their
+individual alpha bounds. Palette and alpha are preserved through the lossless PNG path, with
+LANCZOS resampling as above; original masters remain unchanged.
+
+The manifest records `preview_preparation_mode: "lossless_vector_shared_frame"` and
+`preview_shared_frame` containing the master size, crop and display size. The CLI and Python
+function reject shared-frame mode without lossless-vector mode. Omitting `--shared-frame`
+retains individual alpha trimming; omitting both flags retains legacy backend normalization.
+This is a local display preparation contract, not a production processor change.
+
 Two manifest versions are supported:
 
 - `OMA_LOCAL_EN_LOGO_OVERRIDES_V1`: the unchanged legacy contract, accepting only `locale_scope: "en"`.

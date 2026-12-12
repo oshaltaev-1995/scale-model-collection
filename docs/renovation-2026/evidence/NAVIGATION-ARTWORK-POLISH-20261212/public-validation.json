@@ -1,0 +1,20 @@
+{
+  "schema": "OMA_NAVIGATION_ARTWORK_PUBLIC_FRONTEND_SYNC_V1",
+  "verified_allowlisted_files": 611,
+  "changed_paths": [
+    "oma-verstas-ui/src/app/catalogue/catalogue-page.scss",
+    "oma-verstas-ui/src/app/catalogue/manufacturer-group-page.scss",
+    "oma-verstas-ui/src/app/catalogue/taxonomy-page.scss",
+    "oma-verstas-ui/src/app/discovery/home-page.scss"
+  ],
+  "high_risk_findings": 0,
+  "reviewed_existing_fixture_findings": 3,
+  "course_root_files_unchanged": [
+    "index.html",
+    "basic.js",
+    ".vscode/settings.json"
+  ],
+  "excluded": "Private Git/history, backend, work, artifacts, build output, environment and credential files",
+  "all_snapshot_hashes_match": true,
+  "public_destination_branch": "oma-verstas-ui"
+}

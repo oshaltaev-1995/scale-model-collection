@@ -87,7 +87,7 @@ h2 {
 
 .manufacturer-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   margin: 0;
   padding: 0;
@@ -100,33 +100,45 @@ h2 {
 
 .manufacturer-grid a {
   display: grid;
-  grid-template-columns: 90px minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 20px;
   height: 100%;
-  min-height: 112px;
+  min-height: 176px;
   align-items: center;
   border-radius: 20px;
   padding: 16px;
-  background: #d3d6da;
+  background: #243447;
   box-shadow: 0 3px 4px rgb(0 0 0 / 15%);
-  color: #243447;
+  color: #f5efe8;
 }
 
 .manufacturer-grid a:hover strong {
-  color: #a8393c;
+  color: #f17b7f;
 }
 
 .manufacturer-logo {
   display: grid;
-  width: 90px;
-  height: 76px;
+  width: 200px;
+  height: 144px;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
+  border-radius: 12px;
+  padding: 16px;
+  background: #192431;
   overflow: hidden;
 }
 
 .manufacturer-logo img {
+  display: block;
   width: 100%;
   height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
 }
 
@@ -144,7 +156,7 @@ h2 {
 }
 
 .manufacturer-copy small {
-  color: #243447;
+  color: #d3d6da;
   font-size: 14px;
 }
 
@@ -174,6 +186,16 @@ button:focus-visible {
   .manufacturer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .manufacturer-grid a {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    text-align: center;
+  }
+  .manufacturer-logo {
+    width: 100%;
+    height: 144px;
+    padding: 12px;
+  }
 }
 
 @media (width <= 540px) {
@@ -189,5 +211,15 @@ button:focus-visible {
   }
   .manufacturer-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .manufacturer-grid a {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px;
+    text-align: center;
+  }
+  .manufacturer-logo {
+    width: 100%;
+    height: 144px;
+    padding: 16px;
   }
 }

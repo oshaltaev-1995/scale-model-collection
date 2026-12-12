@@ -1,0 +1,76 @@
+{
+  "schema": "OMA_NAVIGATION_ARTWORK_POLISH_EVIDENCE_V1",
+  "scope": "Local-only navigation-artwork readability follow-up. No production activation, migration or user-data mutation.",
+  "files": [
+    {
+      "filename": "renderer-validation-v2.json",
+      "sha256": "186b016d7e349c2029e9be39e30d765df9522916f3724a228152eed8cd7989b1",
+      "byte_size": 5114,
+      "source_receipt": "work/navigation-artwork-russo-20261212/v2/renderer-validation-v2.json",
+      "copy": "byte-identical privacy-checked receipt"
+    },
+    {
+      "filename": "live-validation.json",
+      "sha256": "c7bf46cc17074b5901872067498b3b02240d284247a13079a85fc731eb661a45",
+      "byte_size": 26314,
+      "source_receipt": "work/navigation-artwork-russo-v2-20261212/live-validation.json",
+      "copy": "byte-identical privacy-checked receipt"
+    },
+    {
+      "filename": "package-validation.json",
+      "sha256": "91acc2e8b4fb126be98b7ae2118a0e6a654eecb5f4c0dde816c8ad6f1fd7390b",
+      "byte_size": 3622,
+      "source_receipt": "work/navigation-artwork-russo-v2-20261212/package-validation.json",
+      "copy": "byte-identical privacy-checked receipt"
+    },
+    {
+      "filename": "public-validation.json",
+      "sha256": "762e7a7214785cacd5d02245eafd16e9bf9666f5e29bcc4edc283cafea274260",
+      "byte_size": 739,
+      "source_receipt": "work/mila-public-ui-20261210/logo-polish-v2-verified.json",
+      "copy": "byte-identical privacy-checked receipt"
+    }
+  ],
+  "prepared_display": {
+    "manifest_sha256": "07b874766a31b44b903dcb707f7305a4d43eac7e35f819a738cf418ec7a2e318",
+    "bindings": 118,
+    "mode": "lossless_vector_shared_frame",
+    "shared_frame": {
+      "master_size": [1536, 1024],
+      "crop": [108, 132, 1428, 892],
+      "display_size": [960, 553]
+    },
+    "all_dimensions": [960, 553]
+  },
+  "local_preview_protocol_tests": {
+    "passed": 40,
+    "test_file": "scripts/dev/test_catalogue_preview.py",
+    "test_file_sha256": "68a583d84d5b8d4e539b24e3176e642862f6a19902534ff9684de7793c15a189",
+    "includes_shared_frame_scale_palette_clipping_and_legacy_compatibility": true,
+    "independent_rerun": {
+      "command": "backend/.venv/bin/python -m pytest scripts/dev/test_catalogue_preview.py -q",
+      "passed": 40,
+      "subtests": 71
+    }
+  },
+  "browser_and_build_review": {
+    "basis": "Reported PASS by the coordinating implementation agent; distinct from renderer/HTTP automation.",
+    "build_locales": ["ru", "en"],
+    "browser_checks": [
+      "1440px RU Home: IST, DiP, NAP, Saratov",
+      "EN catalogue and series",
+      "RU and EN Soviet factory group",
+      "Compact widths 744px, 600px and 402px without overflow or clipping",
+      "Dark compact cards with cream captions; caption below logo at widths <=1000px"
+    ],
+    "screenshots_retained": false,
+    "renderer_test_rerun": {
+      "command": "python3 -m unittest discover -s scripts/dev -p test_build_catalogue_navigation_artwork.py -v",
+      "passed": 11
+    }
+  },
+  "privacy": {
+    "raw_tokens_cookies_signed_urls_personal_paths": false,
+    "public_target_uuids_and_hashes_only": true
+  }
+}

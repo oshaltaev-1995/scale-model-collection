@@ -96,6 +96,73 @@ class NavigationArtworkTests(unittest.TestCase):
                         )
                         self.assertGreater(count[(166, 61, 64, 255)], 20)
 
+    def test_primary_lines_share_font_size_without_independent_width_stretch(self):
+        for words in [
+            ["САРАТОВСКАЯ", "ЛИНИЯ"],
+            ["SARATOV", "LINE"],
+            ["START SCALE", "MODELS (SSM)"],
+        ]:
+            with self.subTest(words=words):
+                lines = [{"text": word, "role": "primary"} for word in words]
+                artwork = Artwork(self.font)
+                artwork.layout("stacked", lines, {"common_primary_size": True})
+                svg, metrics = artwork.svg("same-size", "ru", lines)
+                self.assertAlmostEqual(*metrics["text_cap_heights"])
+                self.assertLessEqual(max(metrics["text_cap_heights"]), 210)
+                self.assertTrue(
+                    all(b[2] - b[0] <= 1200.001 for b in metrics["text_regions"])
+                )
+                render_png(svg, metrics)
+        independent = Artwork(self.font)
+        lines = [
+            {"text": "САРАТОВСКАЯ", "role": "primary"},
+            {"text": "ЛИНИЯ", "role": "primary"},
+        ]
+        independent.layout("stacked", lines)
+        self.assertNotAlmostEqual(*independent.text_cap_heights)
+
+    def test_nap_bracket_strokes_have_visible_clearance_from_every_text_line(self):
+        def distance(first, second):
+            dx = max(first[0] - second[2], second[0] - first[2], 0)
+            dy = max(first[1] - second[3], second[1] - first[3], 0)
+            return (dx * dx + dy * dy) ** 0.5
+
+        for words in [["НАШ", "АВТОПРОМ"], ["NASH", "AVTOPROM"]]:
+            with self.subTest(words=words):
+                _, metrics = self.artwork("nap", words)
+                self.assertEqual(len(metrics["bracket_stroke_regions"]), 4)
+                for text in metrics["text_regions"]:
+                    for stroke in metrics["bracket_stroke_regions"]:
+                        self.assertGreaterEqual(distance(text, stroke), 36)
+
+    def test_initials_have_moderate_cap_and_a_real_oppositely_placed_bar(self):
+        for style, initial in [("ist", "IST"), ("dip", "DIP")]:
+            with self.subTest(style=style):
+                svg, metrics = self.artwork(style, [initial, "MODELS"])
+                self.assertAlmostEqual(metrics["text_cap_heights"][0], 245)
+                self.assertLessEqual(metrics["text_cap_heights"][1], 100)
+                primary, subtitle = metrics["text_regions"]
+                (bar,) = metrics["rule_regions"]
+                self.assertGreaterEqual(bar[2] - bar[0], 150)
+                if style == "ist":
+                    self.assertGreaterEqual(subtitle[0] - bar[2], 36 - 1e-8)
+                    self.assertAlmostEqual(subtitle[2], primary[2])
+                else:
+                    self.assertGreaterEqual(bar[0] - subtitle[2], 36 - 1e-8)
+                    self.assertAlmostEqual(subtitle[0], primary[0])
+                render_png(svg, metrics)
+        _, metrics = self.artwork("stacked", ["ICV", "MODELS"])
+        self.assertLessEqual(metrics["text_cap_heights"][0], 210)
+
+    def test_typography_rejects_unknown_or_non_boolean_settings(self):
+        for typography in [{"font_size": 500}, {"common_primary_size": "true"}]:
+            with self.subTest(typography=typography):
+                artwork = Artwork(self.font)
+                with self.assertRaisesRegex(ValueError, "typography"):
+                    artwork.layout(
+                        "stacked", [{"text": "SSM", "role": "primary"}], typography
+                    )
+
     def test_same_vectors_render_to_same_png_bytes(self):
         svg, metrics = self.artwork("ist", ["IST", "MODELS"])
         self.assertEqual(render_png(svg, metrics), render_png(svg, metrics))

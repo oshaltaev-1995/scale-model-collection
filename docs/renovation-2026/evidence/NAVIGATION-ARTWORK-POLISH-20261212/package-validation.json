@@ -1,0 +1,105 @@
+{
+  "schema": "OMA_NAVIGATION_ARTWORK_V2_EXPORT_QA_V1",
+  "checked_at": "2026-12-12T18:14:33.766720+00:00",
+  "package_basename": "OMA_VERSTAS_Logos_Russo_20261212_v2",
+  "archive_basename": "OMA_VERSTAS_Logos_Russo_20261212_v2.zip",
+  "archive_sha256": "0cb937b0174decb73bdae2dec04f20749626b1178c2cc9d304d568d69037f426",
+  "archive_bytes": 6750075,
+  "archive_CRC": "PASS",
+  "archive_member_SHA_match": "PASS",
+  "archive_members": 234,
+  "counts": {
+    "artworks": 56,
+    "master_PNG": 112,
+    "outlined_SVG": 112,
+    "target_locale_bindings": 118,
+    "contact_sheets": 4,
+    "gallery_images": 112,
+    "package_files": 234
+  },
+  "design_manifest_sha256": "7c25b39f7bb56d020383c1c27279baf38f5f416e7225236d69eee6c47c233d89",
+  "master_preview_manifest_sha256": "781fb59f22e00437cf6cdb3a88588cbef889b099b68ca8d159416a88dc029e43",
+  "display_preview_manifest_sha256": "07b874766a31b44b903dcb707f7305a4d43eac7e35f819a738cf418ec7a2e318",
+  "internal_checksums_sha256": "6ec8886f2edf88160eed8bae4fa9a06a92736236c4da52d0111e773cc7c10ed3",
+  "metadata_files": [
+    {
+      "filename": "index.html",
+      "sha256": "18c8ec9f5f049f0b603802322ed4cb76f98785b2b1fd299336ff4a8e85884f1b"
+    },
+    {
+      "filename": "README.txt",
+      "sha256": "93c8cc0378a15b79b82a868c99e1f140d5eeff236102e84a3cccdb42801ac20c"
+    },
+    {
+      "filename": "Russo-One-OFL.txt",
+      "sha256": "e01a0e5a1112dec6cc8b84fa2ee80093125f152671bcd7c321058da3856d9909"
+    },
+    {
+      "filename": "design-manifest.json",
+      "sha256": "7c25b39f7bb56d020383c1c27279baf38f5f416e7225236d69eee6c47c233d89"
+    }
+  ],
+  "contact_sheets": [
+    {
+      "filename": "contact-sheet-en-1.png",
+      "sha256": "3fd60edfcb0255bdceaf6a6bd96a4916e17f5d82e98eafd40ffc392cb75b697f",
+      "width": 1800,
+      "height": 2100,
+      "visually_reviewed": true,
+      "variants": 28
+    },
+    {
+      "filename": "contact-sheet-en-2.png",
+      "sha256": "5b4c86775c803933b73b5e03d3050e6812da718970d6f878fb6017bfba7336ff",
+      "width": 1800,
+      "height": 2100,
+      "visually_reviewed": true,
+      "variants": 28
+    },
+    {
+      "filename": "contact-sheet-ru-1.png",
+      "sha256": "8377e465870ca6d8e53df2bb1ac444b7ff1cc9b1cc68e6f01a7657b3446ca05f",
+      "width": 1800,
+      "height": 2100,
+      "visually_reviewed": true,
+      "variants": 28
+    },
+    {
+      "filename": "contact-sheet-ru-2.png",
+      "sha256": "93b8e415d32cf748dcbfa4540d35cf8dba5e9b5ac085497886d9a95563f6b0ea",
+      "width": 1800,
+      "height": 2100,
+      "visually_reviewed": true,
+      "variants": 28
+    }
+  ],
+  "gallery_offline_relative_links": "PASS; 112 local SVG previews, no script or remote requests",
+  "shared_display_frame": {
+    "crop": [
+      108,
+      132,
+      1428,
+      892
+    ],
+    "display_size": [
+      960,
+      553
+    ],
+    "gallery_uses_same_central_frame": true
+  },
+  "font": {
+    "family": "Russo One",
+    "weight": 400,
+    "package": "@fontsource/russo-one",
+    "package_version": "5.3.1",
+    "license": "OFL-1.1",
+    "license_copy_SHA_match": true
+  },
+  "typography": "Shared actual font size across primary lines; initials cap245 and reserved bars; NAP bracket clearance>=36px; proportions unchanged.",
+  "rights_basis": "own_work; code-native project-created typographic navigation artwork, not official manufacturer marks",
+  "v1_preservation": {
+    "package_files_verified_unchanged": 233,
+    "archive_sha256_unchanged": true
+  },
+  "scope": "Only ignored helper copies, newly completed external v2 export and adjacent v2 ZIP/checksum. No tracked files, Git, environment changes or production mutations."
+}

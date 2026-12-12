@@ -112,34 +112,49 @@ a:hover {
 .catalogue-overview-grid li {
   min-width: 0;
 }
+.catalogue-overview-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 .catalogue-overview-grid a {
   display: grid;
   height: 100%;
-  min-height: 112px;
-  grid-template-columns: 90px minmax(0, 1fr);
+  min-height: 176px;
+  grid-template-columns: 200px minmax(0, 1fr);
   align-items: center;
-  gap: 14px;
+  gap: 20px;
   border-radius: 20px;
   padding: 16px;
-  background: #d3d6da;
+  background: #243447;
   box-shadow: 0 3px 4px rgb(0 0 0 / 15%);
-  color: #243447;
+  color: #f5efe8;
   text-decoration: none;
 }
 .catalogue-overview-grid a:hover strong {
-  color: #a8393c;
+  color: #f17b7f;
   text-decoration: none;
 }
 .catalogue-logo {
   display: grid;
-  width: 90px;
-  height: 76px;
+  width: 200px;
+  height: 144px;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
+  border-radius: 12px;
+  padding: 16px;
+  background: #192431;
   overflow: hidden;
 }
 .catalogue-logo img {
+  display: block;
   width: 100%;
   height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
 }
 .catalogue-overview-copy {
@@ -154,7 +169,7 @@ a:hover {
   overflow-wrap: anywhere;
 }
 .catalogue-overview-copy small {
-  color: #243447;
+  color: #d3d6da;
   font-size: 14px;
 }
 .catalogue-model-browser > h2 {
@@ -273,6 +288,16 @@ summary:focus-visible {
   .catalogue-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .catalogue-overview-grid a {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    text-align: center;
+  }
+  .catalogue-logo {
+    width: 100%;
+    height: 144px;
+    padding: 12px;
+  }
   .catalogue-results-heading h2 {
     font-size: 36px;
   }
@@ -306,6 +331,16 @@ summary:focus-visible {
   .catalogue-overview-grid,
   .catalogue-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .catalogue-overview-grid a {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px;
+    text-align: center;
+  }
+  .catalogue-logo {
+    width: 100%;
+    height: 144px;
+    padding: 16px;
   }
   .catalogue-results-heading h2 {
     font-size: 32px;

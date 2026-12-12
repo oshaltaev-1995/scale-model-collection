@@ -595,6 +595,66 @@ except ValueError: pass
 else: raise AssertionError('Animated vector source accepted')
 """)
 
+    def test_shared_frame_preserves_uniform_glyph_scale_without_acronym_upscaling(self):
+        self.run_vector_program("""
+source=root/'shared-masters'; source.mkdir(); rows=[]; originals={}
+navy=(36,52,71,255); cream=(245,239,232,255)
+for locale,box,colour in [('ru',(168,392,1367,631),navy),('en',(618,392,917,631),cream)]:
+    image=Image.new('RGBA',(1536,1024),(0,0,0,0)); ImageDraw.Draw(image).rectangle(box,fill=colour)
+    filename=locale+'.png'; image.save(source/filename); originals[locale]=(source/filename).read_bytes()
+    rows.append({'target_kind':'manufacturer','target_key':'11111111-1111-4111-8111-111111111111',
+                 'locale_scope':locale,'filename':filename,'sha256':hashlib.sha256(originals[locale]).hexdigest()})
+manifest=root/'shared.json'; manifest.write_text(json.dumps({'schema':'OMA_LOCAL_LOGO_OVERRIDES_V2','items':rows}))
+before=manifest.read_bytes(); output=root/'shared-display'
+sys.argv=['prepare','--manifest',str(manifest),'--logo-directory',str(source),
+          '--output-directory',str(output),'--lossless-vector','--shared-frame']; main()
+metadata=json.loads((output/'preview-manifest.json').read_text())
+assert metadata['preview_preparation_mode']=='lossless_vector_shared_frame'
+assert metadata['preview_shared_frame']=={'master_size':[1536,1024],'crop':[108,132,1428,892],'display_size':[960,553]}
+assert manifest.read_bytes()==before
+checked=LocalLogoOverrides.load(output/'preview-manifest.json',output); bounds=[]
+for row,colour in zip(rows,[navy,cream]):
+    assert (source/row['filename']).read_bytes()==originals[row['locale_scope']]
+    derived=next(x for x in metadata['items'] if x['locale_scope']==row['locale_scope'])
+    assert derived['source_sha256']==row['sha256']
+    assert checked.for_target('manufacturer',row['target_key'],row['locale_scope']).sha256==derived['sha256']
+    with Image.open(output/row['filename']) as image:
+        assert image.size==(960,553) and image.mode=='RGBA'
+        assert image.getpixel((480,276))==colour
+        bounds.append(image.getchannel('A').point(lambda value:255 if value>=128 else 0).getbbox())
+assert abs((bounds[0][3]-bounds[0][1])-(bounds[1][3]-bounds[1][1]))<=1
+assert 173<=bounds[0][3]-bounds[0][1]<=177
+assert abs((bounds[0][2]-bounds[0][0])/(bounds[1][2]-bounds[1][0])-4)<0.05
+""")
+
+    def test_shared_frame_rejects_clipping_wrong_master_size_and_incompatible_mode(
+        self,
+    ):
+        self.run_vector_program("""
+source=root/'invalid-shared'; source.mkdir(); manifest=root/'invalid-shared.json'
+try: prepare(manifest,source,root/'wrong-mode',shared_frame=True)
+except ValueError: pass
+else: raise AssertionError('Shared frame accepted without lossless vector mode')
+sys.argv=['prepare','--manifest',str(manifest),'--logo-directory',str(source),
+          '--output-directory',str(root/'wrong-cli'),'--shared-frame']
+try: main()
+except SystemExit as error: assert error.code==2
+else: raise AssertionError('CLI shared frame accepted without lossless vector mode')
+for index,(size,point) in enumerate([((1536,1024),(107,200)),((1536,1024),(1428,200)),
+                                   ((1536,1024),(200,131)),((1536,1024),(200,892)),
+                                   ((1500,1024),(200,200))]):
+    image=Image.new('RGBA',size,(0,0,0,0)); image.putpixel(point,(36,52,71,1)); image.save(source/'logo.png')
+    data=(source/'logo.png').read_bytes()
+    manifest.write_text(json.dumps({'schema':'OMA_LOCAL_LOGO_OVERRIDES_V2','items':[
+        {'target_kind':'manufacturer','target_key':'11111111-1111-4111-8111-111111111111',
+         'locale_scope':'ru','filename':'logo.png','sha256':hashlib.sha256(data).hexdigest()}]}))
+    target=root/('clipped-'+str(index))
+    try: prepare(manifest,source,target,lossless_vector=True,shared_frame=True)
+    except ValueError: pass
+    else: raise AssertionError('Visible alpha was cropped or wrong master size accepted')
+    assert not target.exists() and (source/'logo.png').read_bytes()==data
+""")
+
     def test_hash_and_png_header_must_match_reviewed_assets(self):
         for contents, digest in [
             (self.png, "0" * 64),

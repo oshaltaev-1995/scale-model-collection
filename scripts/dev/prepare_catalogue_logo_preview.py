@@ -16,9 +16,11 @@ from pathlib import Path
 from catalogue_preview import LocalLogoOverrides
 from PIL import Image
 
+SHARED_LOGO_FRAME = (108, 132, 1428, 892)
 
-def lossless_vector_image(data: bytes) -> Image.Image:
-    """Trim a reviewed transparent RGBA PNG without a lossy WebP intermediate."""
+
+def lossless_vector_image(data: bytes, *, shared_frame: bool = False) -> Image.Image:
+    """Prepare a reviewed transparent RGBA PNG without a lossy WebP intermediate."""
     with Image.open(BytesIO(data), formats=["PNG"]) as opened:
         if opened.mode != "RGBA" or getattr(opened, "n_frames", 1) != 1:
             raise ValueError("Lossless vector mode requires a single-frame RGBA PNG")
@@ -30,6 +32,19 @@ def lossless_vector_image(data: bytes) -> Image.Image:
         raise ValueError(
             "Lossless vector mode requires visible artwork and transparency"
         )
+    if shared_frame:
+        if image.size != (1536, 1024):
+            raise ValueError("Shared frame requires a 1536x1024 master")
+        if (
+            bounds[0] < SHARED_LOGO_FRAME[0]
+            or bounds[1] < SHARED_LOGO_FRAME[1]
+            or bounds[2] > SHARED_LOGO_FRAME[2]
+            or bounds[3] > SHARED_LOGO_FRAME[3]
+        ):
+            raise ValueError("Visible artwork extends outside the shared frame")
+        image = image.crop(SHARED_LOGO_FRAME)
+        image.thumbnail((960, 640), Image.Resampling.LANCZOS)
+        return image
     left, top, right, bottom = bounds
     padding = max(8, round(max(right - left, bottom - top) * 0.04))
     image = image.crop(
@@ -50,7 +65,10 @@ def prepare(
     output_directory: Path,
     *,
     lossless_vector: bool = False,
+    shared_frame: bool = False,
 ) -> dict:
+    if shared_frame and not lossless_vector:
+        raise ValueError("Shared frame requires lossless vector mode")
     source_root = logo_directory.resolve(strict=True)
     output_root = output_directory.resolve()
     if (
@@ -92,7 +110,7 @@ def prepare(
             if source is None:
                 raise ValueError("Checked locale/target logo is missing")
             if lossless_vector:
-                image = lossless_vector_image(source.data)
+                image = lossless_vector_image(source.data, shared_frame=shared_frame)
             else:
                 processed = process_image(source.data, "image/png", settings)
                 gallery = next(
@@ -131,6 +149,18 @@ def prepare(
             "RGBA PNG decode -> alpha bounds + 4% (min 8px) padding -> "
             "thumbnail 960x640 LANCZOS -> PNG compress_level=9; no WebP intermediate"
         )
+        if shared_frame:
+            result["preview_preparation_mode"] = "lossless_vector_shared_frame"
+            result["preview_shared_frame"] = {
+                "master_size": [1536, 1024],
+                "crop": list(SHARED_LOGO_FRAME),
+                "display_size": [960, 553],
+            }
+            result["preview_processing"] = (
+                "RGBA PNG decode -> validate all visible alpha within fixed "
+                "1320x760 frame (108,132,1428,892) -> 960x553 LANCZOS -> "
+                "PNG compress_level=9; no individual alpha-fit or WebP intermediate"
+            )
     # Do all decoding and validation before writing any generated files.
     output_root.mkdir(parents=True, exist_ok=True)
     for filename, body in bodies.items():
@@ -162,7 +192,14 @@ def main() -> None:
         action="store_true",
         help="Local preview only: trim reviewed transparent RGBA PNGs without WebP encoding",
     )
+    parser.add_argument(
+        "--shared-frame",
+        action="store_true",
+        help="With --lossless-vector: use the common 1320x760 master frame without alpha-fit",
+    )
     args = parser.parse_args()
+    if args.shared_frame and not args.lossless_vector:
+        parser.error("--shared-frame requires --lossless-vector")
     print(
         json.dumps(
             prepare(
@@ -170,6 +207,7 @@ def main() -> None:
                 args.logo_directory,
                 args.output_directory,
                 lossless_vector=args.lossless_vector,
+                shared_frame=args.shared_frame,
             ),
             indent=2,
         )

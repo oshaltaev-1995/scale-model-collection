@@ -160,6 +160,28 @@ The optional local V2 preview supports independent RU/EN bindings and lossless d
 No production upload, activation or migration was performed. See the
 [implementation report](renovation-2026/reports/2026-12-12-russo-navigation-artwork.md).
 
+### Readability V2 — local preview, 12 December 2026
+
+The additive source
+[`catalogue-navigation-artwork-russo-v2.json`](../reference/catalogue/catalogue-navigation-artwork-russo-v2.json)
+keeps all 118 locale/target bindings from V1: 56 signs, 112 RU/EN variants and 59 existing targets,
+including the hidden remakes-container alias. Primary lines share a type size within each wordmark;
+IST/DiP initials, their rules and NAP bracket clearances were adjusted for readable small display.
+The previous 224 SVG/PNG masters were verified unchanged. These remain project-created,
+Codex-assisted vector outlines using the same licensed font under `own_work`, not official marks.
+
+Local preparation uses `--lossless-vector --shared-frame`: a fixed transparent master crop
+`(108,132,1428,892)` becomes a 960×553 PNG, preserving a common scale instead of enlarging each
+alpha-trimmed acronym. Visible alpha outside the crop is rejected. The loader's independent RU/EN
+bindings, UUID/label preservation, source checksums and historical activation boundaries remain
+unchanged. Compact cards use a dark logo area with cream captions; their responsive layout and
+Home/series image containment were checked separately from source-artwork geometry.
+
+V1 source links and original production logo evidence above remain authoritative for their own
+files. V2 binaries remain outside Git; no production upload, activation or migration is recorded
+by this local follow-up. See the [readability report](renovation-2026/reports/2026-12-12-navigation-artwork-readability.md)
+and [local preview contract](development/CATALOGUE_PREVIEW.md).
+
 ## Exact external-folder review
 
 Snapshot of `/Users/olegshaltaev/Desktop/каталог/logo` on 2026-10-21 contains

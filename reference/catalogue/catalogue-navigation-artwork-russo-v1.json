@@ -1,0 +1,2640 @@
+{
+  "schema": "OMA_NAVIGATION_ARTWORK_DESIGN_V1",
+  "version": "russo-navigation-v1",
+  "requested_on": "2026-12-12",
+  "scope": "Owner-requested local manufacturer, group and series wordmarks; existing UUIDs and canonical names preserved.",
+  "font": {
+    "family": "Russo One",
+    "weight": 400,
+    "package": "@fontsource/russo-one",
+    "package_version": "5.3.1",
+    "license": "OFL-1.1"
+  },
+  "palette": {
+    "cream": "#F5EFE8",
+    "navy": "#243447",
+    "red": "#A63D40"
+  },
+  "rights_basis": "own_work",
+  "artwork_note": "Codex-assisted project-created typography using licensed Russo One outlines for OMA VERSTAS Catalogue navigation. Not an official manufacturer/publisher mark or a partnership claim.",
+  "originals_policy": "New SVG/PNG masters and display derivatives remain outside Git; previous originals stay unchanged.",
+  "artworks": [
+    {
+      "key": "classicbus",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "CLASSICBUS",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "CLASSICBUS",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "start-scale-models-ssm",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "START SCALE",
+              "role": "primary"
+            },
+            {
+              "text": "MODELS",
+              "role": "primary"
+            },
+            {
+              "text": "SSM",
+              "role": "secondary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "START SCALE",
+              "role": "primary"
+            },
+            {
+              "text": "MODELS",
+              "role": "primary"
+            },
+            {
+              "text": "SSM",
+              "role": "secondary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "avtoistoria-aist",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "АВТОИСТОРИЯ",
+              "role": "primary"
+            },
+            {
+              "text": "АИСТ",
+              "role": "secondary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "AVTOISTORIA",
+              "role": "primary"
+            },
+            {
+              "text": "AIST",
+              "role": "secondary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dosug",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "ДОСУГ",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "DOSUG",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "companion",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "КОМПАНЬОН",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "COMPANION",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "lomo-lomo-avm",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "ЛОМО",
+              "role": "primary"
+            },
+            {
+              "text": "ЛОМО-АВМ",
+              "role": "secondary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "LOMO",
+              "role": "primary"
+            },
+            {
+              "text": "LOMO-AVM",
+              "role": "secondary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "miniclassic",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "МИНИКЛАССИК",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "MINICLASSIC",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "sarlab",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "САРЛАБ",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "SARLAB",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "technopark",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "ТЕХНОПАРК",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "TECHNOPARK",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "finoko",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "ФИНОКО",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "FINOKO",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "elecon-arek",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "ЭЛЕКОН",
+              "role": "primary"
+            },
+            {
+              "text": "АРЕК",
+              "role": "secondary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "ELECON",
+              "role": "primary"
+            },
+            {
+              "text": "AREK",
+              "role": "secondary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "modimio",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "MODIMIO",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "MODIMIO",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "russian-miniature",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "РУССКАЯ",
+              "role": "primary"
+            },
+            {
+              "text": "МИНИАТЮРА",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "RUSSIAN",
+              "role": "primary"
+            },
+            {
+              "text": "MINIATURE",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "alf",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "ALF",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "ALF",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "kimmeria",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "КИММЕРИЯ",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "KIMMERIA",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "minigrad",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "МИНИГРАД",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "MINIGRAD",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "sova-soviet-bus",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "СОВА",
+              "role": "primary"
+            },
+            {
+              "text": "СОВЕТСКИЙ АВТОБУС",
+              "role": "secondary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "SOVA",
+              "role": "primary"
+            },
+            {
+              "text": "SOVIET BUS",
+              "role": "secondary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "modelpro",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "MODELPRO",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "MODELPRO",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "ultra-models",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "ULTRA",
+              "role": "primary"
+            },
+            {
+              "text": "MODELS",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "ULTRA",
+              "role": "primary"
+            },
+            {
+              "text": "MODELS",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "vector-models",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "VECTOR",
+              "role": "primary"
+            },
+            {
+              "text": "MODELS",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "VECTOR",
+              "role": "primary"
+            },
+            {
+              "text": "MODELS",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "icv-models",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "ICV",
+              "role": "primary"
+            },
+            {
+              "text": "MODELS",
+              "role": "secondary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "ICV",
+              "role": "primary"
+            },
+            {
+              "text": "MODELS",
+              "role": "secondary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "nashi-gruzoviki",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "НАШИ",
+              "role": "primary"
+            },
+            {
+              "text": "ГРУЗОВИКИ",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "NASHI",
+              "role": "primary"
+            },
+            {
+              "text": "GRUZOVIKI",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "ist-models",
+      "layout": "ist",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "IST",
+              "role": "primary"
+            },
+            {
+              "text": "MODELS",
+              "role": "secondary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "IST",
+              "role": "primary"
+            },
+            {
+              "text": "MODELS",
+              "role": "secondary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dip-models",
+      "layout": "dip",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "DIP",
+              "role": "primary"
+            },
+            {
+              "text": "MODELS",
+              "role": "secondary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "DIP",
+              "role": "primary"
+            },
+            {
+              "text": "MODELS",
+              "role": "secondary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "auto-legends-of-the-ussr",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "АВТОЛЕГЕНДЫ",
+              "role": "primary"
+            },
+            {
+              "text": "СССР",
+              "role": "secondary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "AUTO LEGENDS",
+              "role": "primary"
+            },
+            {
+              "text": "OF THE USSR",
+              "role": "secondary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "auto-legends-of-the-ussr-trucks",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "АВТОЛЕГЕНДЫ",
+              "role": "primary"
+            },
+            {
+              "text": "СССР · ГРУЗОВИКИ",
+              "role": "secondary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "AUTO LEGENDS",
+              "role": "primary"
+            },
+            {
+              "text": "OF THE USSR",
+              "role": "secondary"
+            },
+            {
+              "text": "TRUCKS",
+              "role": "secondary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "auto-legends-a-new-era",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "АВТОЛЕГЕНДЫ",
+              "role": "primary"
+            },
+            {
+              "text": "НОВАЯ ЭПОХА",
+              "role": "secondary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "AUTO LEGENDS",
+              "role": "primary"
+            },
+            {
+              "text": "A NEW ERA",
+              "role": "secondary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "service-vehicles",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "АВТОМОБИЛЬ",
+              "role": "primary"
+            },
+            {
+              "text": "НА СЛУЖБЕ",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "SERVICE",
+              "role": "primary"
+            },
+            {
+              "text": "VEHICLES",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "legendary-trucks-of-the-ussr",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "ЛЕГЕНДАРНЫЕ",
+              "role": "primary"
+            },
+            {
+              "text": "ГРУЗОВИКИ",
+              "role": "primary"
+            },
+            {
+              "text": "СССР",
+              "role": "secondary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "LEGENDARY",
+              "role": "primary"
+            },
+            {
+              "text": "TRUCKS",
+              "role": "primary"
+            },
+            {
+              "text": "OF THE USSR",
+              "role": "secondary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "our-buses",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "НАШИ",
+              "role": "primary"
+            },
+            {
+              "text": "АВТОБУСЫ",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "OUR",
+              "role": "primary"
+            },
+            {
+              "text": "BUSES",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "our-buses-special-issues",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "НАШИ",
+              "role": "primary"
+            },
+            {
+              "text": "АВТОБУСЫ",
+              "role": "primary"
+            },
+            {
+              "text": "СПЕЦВЫПУСКИ",
+              "role": "secondary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "OUR",
+              "role": "primary"
+            },
+            {
+              "text": "BUSES",
+              "role": "primary"
+            },
+            {
+              "text": "SPECIAL ISSUES",
+              "role": "secondary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "the-best-of-auto-legends-of-the-ussr",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "АВТОЛЕГЕНДЫ",
+              "role": "primary"
+            },
+            {
+              "text": "СССР · ЛУЧШЕЕ",
+              "role": "secondary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "THE BEST OF",
+              "role": "secondary"
+            },
+            {
+              "text": "AUTO LEGENDS",
+              "role": "primary"
+            },
+            {
+              "text": "OF THE USSR",
+              "role": "secondary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "auto-legends-of-the-ussr-motorsport-special",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "АВТОЛЕГЕНДЫ",
+              "role": "primary"
+            },
+            {
+              "text": "СССР",
+              "role": "secondary"
+            },
+            {
+              "text": "СПЕЦВЫПУСК «СПОРТ»",
+              "role": "secondary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "AUTO LEGENDS",
+              "role": "primary"
+            },
+            {
+              "text": "OF THE USSR",
+              "role": "secondary"
+            },
+            {
+              "text": "MOTORSPORT SPECIAL",
+              "role": "secondary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "auto-legends-of-the-ussr-soviet-police",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "АВТОЛЕГЕНДЫ",
+              "role": "primary"
+            },
+            {
+              "text": "СССР · МИЛИЦИЯ СССР",
+              "role": "secondary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "AUTO LEGENDS",
+              "role": "primary"
+            },
+            {
+              "text": "OF THE USSR",
+              "role": "secondary"
+            },
+            {
+              "text": "SOVIET POLICE",
+              "role": "secondary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "auto-legends-of-the-ussr-and-socialist-countries",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "АВТОЛЕГЕНДЫ",
+              "role": "primary"
+            },
+            {
+              "text": "СССР И СОЦСТРАН",
+              "role": "secondary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "AUTO LEGENDS",
+              "role": "primary"
+            },
+            {
+              "text": "OF THE USSR AND",
+              "role": "secondary"
+            },
+            {
+              "text": "SOCIALIST COUNTRIES",
+              "role": "secondary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "auto-legends-of-the-ussr-special-editions",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "АВТОЛЕГЕНДЫ",
+              "role": "primary"
+            },
+            {
+              "text": "СССР · СПЕЦВЫПУСКИ",
+              "role": "secondary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "AUTO LEGENDS",
+              "role": "primary"
+            },
+            {
+              "text": "OF THE USSR",
+              "role": "secondary"
+            },
+            {
+              "text": "SPECIAL EDITIONS",
+              "role": "secondary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "auto-legends-of-the-ussr-uaz-in-service",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "АВТОЛЕГЕНДЫ",
+              "role": "primary"
+            },
+            {
+              "text": "СССР · УАЗ НА СЛУЖБЕ",
+              "role": "secondary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "AUTO LEGENDS",
+              "role": "primary"
+            },
+            {
+              "text": "OF THE USSR",
+              "role": "secondary"
+            },
+            {
+              "text": "UAZ IN SERVICE",
+              "role": "secondary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "vega",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "ВЕГА",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "VEGA",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "gaz",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "ГАЗ",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "GAZ",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dvigatel",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "ДВИГАТЕЛЬ",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "DVIGATEL",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "kyiv-toy-factory",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "КИЕВСКАЯ",
+              "role": "primary"
+            },
+            {
+              "text": "ФАБРИКА ИГРУШЕК",
+              "role": "secondary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "KYIV",
+              "role": "primary"
+            },
+            {
+              "text": "TOY FACTORY",
+              "role": "secondary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "kemz",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "КЭМЗ",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "KEMZ",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "progress-moscow",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "ПРОГРЕСС",
+              "role": "primary"
+            },
+            {
+              "text": "МОСКВА",
+              "role": "secondary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "PROGRESS",
+              "role": "primary"
+            },
+            {
+              "text": "MOSCOW",
+              "role": "secondary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "raaz",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "РААЗ",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "RAAZ",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "soviet-model-remakes",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "СОВЕТСКИЕ",
+              "role": "primary"
+            },
+            {
+              "text": "РЕМЕЙКИ",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "SOVIET",
+              "role": "primary"
+            },
+            {
+              "text": "MODEL REMAKES",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "uaz",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "УАЗ",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "UAZ",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "elektromash-kherson",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "ЭЛЕКТРОМАШ",
+              "role": "primary"
+            },
+            {
+              "text": "ХЕРСОН",
+              "role": "secondary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "ELEKTROMASH",
+              "role": "primary"
+            },
+            {
+              "text": "KHERSON",
+              "role": "secondary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "elektropribor",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "ЭЛЕКТРОПРИБОР",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "ELEKTROPRIBOR",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "deagostini",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "DEAGOSTINI",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "DEAGOSTINI",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "nash-avtoprom",
+      "layout": "nap",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "НАШ",
+              "role": "primary"
+            },
+            {
+              "text": "АВТОПРОМ",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "NASH",
+              "role": "primary"
+            },
+            {
+              "text": "AVTOPROM",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "saratov-lineage",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "САРАТОВСКАЯ",
+              "role": "primary"
+            },
+            {
+              "text": "ЛИНИЯ",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "SARATOV",
+              "role": "primary"
+            },
+            {
+              "text": "LINE",
+              "role": "primary"
+            }
+          ]
+        }
+      },
+      "presentation_note": "English lettering follows the existing localized public UI label Saratov line; canonical backend name and group key remain unchanged."
+    },
+    {
+      "key": "soviet-factory-models",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "СОВЕТСКИЕ",
+              "role": "primary"
+            },
+            {
+              "text": "ЗАВОДСКИЕ МОДЕЛИ",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "SOVIET",
+              "role": "primary"
+            },
+            {
+              "text": "FACTORY MODELS",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "radon",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "РАДОН",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "RADON",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "argon",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "АРГОН",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "ARGON",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "tantal-production-association",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "ТАНТАЛ",
+              "role": "primary"
+            },
+            {
+              "text": "ПРОИЗВОДСТВЕННОЕ ОБЪЕДИНЕНИЕ",
+              "role": "secondary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "TANTAL",
+              "role": "primary"
+            },
+            {
+              "text": "PRODUCTION ASSOCIATION",
+              "role": "secondary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "agat",
+      "layout": "stacked",
+      "variants": {
+        "ru": {
+          "lines": [
+            {
+              "text": "АГАТ",
+              "role": "primary"
+            }
+          ]
+        },
+        "en": {
+          "lines": [
+            {
+              "text": "AGAT",
+              "role": "primary"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "target_kind": "manufacturer",
+      "target_key": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+      "name_ru": "Classicbus",
+      "name_en": "Classicbus",
+      "artwork_key": "classicbus",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+      "name_ru": "Classicbus",
+      "name_en": "Classicbus",
+      "artwork_key": "classicbus",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "0268042b-96f1-4b37-9dae-681535d84003",
+      "name_ru": "Start Scale Models (SSM)",
+      "name_en": "Start Scale Models (SSM)",
+      "artwork_key": "start-scale-models-ssm",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "0268042b-96f1-4b37-9dae-681535d84003",
+      "name_ru": "Start Scale Models (SSM)",
+      "name_en": "Start Scale Models (SSM)",
+      "artwork_key": "start-scale-models-ssm",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "836e1ee5-7942-44e9-b348-dfece17459c9",
+      "name_ru": "Автоистория (АИСТ)",
+      "name_en": "Avtoistoria (AIST)",
+      "artwork_key": "avtoistoria-aist",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "836e1ee5-7942-44e9-b348-dfece17459c9",
+      "name_ru": "Автоистория (АИСТ)",
+      "name_en": "Avtoistoria (AIST)",
+      "artwork_key": "avtoistoria-aist",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name_ru": "Досуг",
+      "name_en": "Dosug",
+      "artwork_key": "dosug",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name_ru": "Досуг",
+      "name_en": "Dosug",
+      "artwork_key": "dosug",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "0bd0d63e-01fa-410c-99df-693d95d4b06e",
+      "name_ru": "Компаньон",
+      "name_en": "Companion",
+      "artwork_key": "companion",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "0bd0d63e-01fa-410c-99df-693d95d4b06e",
+      "name_ru": "Компаньон",
+      "name_en": "Companion",
+      "artwork_key": "companion",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "82bd4087-1b86-408c-989a-ee4ff9cfbecb",
+      "name_ru": "ЛОМО / ЛОМО-АВМ",
+      "name_en": "LOMO / LOMO-AVM",
+      "artwork_key": "lomo-lomo-avm",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "82bd4087-1b86-408c-989a-ee4ff9cfbecb",
+      "name_ru": "ЛОМО / ЛОМО-АВМ",
+      "name_en": "LOMO / LOMO-AVM",
+      "artwork_key": "lomo-lomo-avm",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "c7faf5bf-5a97-448a-86dd-f7e091d804dc",
+      "name_ru": "Миниклассик",
+      "name_en": "MiniClassic",
+      "artwork_key": "miniclassic",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "c7faf5bf-5a97-448a-86dd-f7e091d804dc",
+      "name_ru": "Миниклассик",
+      "name_en": "MiniClassic",
+      "artwork_key": "miniclassic",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "ee4b3eef-4dd1-42ec-9fa4-ba553d59003e",
+      "name_ru": "СарЛаб",
+      "name_en": "SarLab",
+      "artwork_key": "sarlab",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "ee4b3eef-4dd1-42ec-9fa4-ba553d59003e",
+      "name_ru": "СарЛаб",
+      "name_en": "SarLab",
+      "artwork_key": "sarlab",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "c3cac1d9-86c5-4620-a5a0-d87fc82f6661",
+      "name_ru": "Технопарк",
+      "name_en": "Technopark",
+      "artwork_key": "technopark",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "c3cac1d9-86c5-4620-a5a0-d87fc82f6661",
+      "name_ru": "Технопарк",
+      "name_en": "Technopark",
+      "artwork_key": "technopark",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "e7b7a035-61ca-4e09-8903-4f4d6e81bd51",
+      "name_ru": "ФиНоКо",
+      "name_en": "Finoko",
+      "artwork_key": "finoko",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "e7b7a035-61ca-4e09-8903-4f4d6e81bd51",
+      "name_ru": "ФиНоКо",
+      "name_en": "Finoko",
+      "artwork_key": "finoko",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "326bba57-9a0b-41dc-b1df-e3e55907bc8f",
+      "name_ru": "Элекон (АРЕК)",
+      "name_en": "Elecon (AREK)",
+      "artwork_key": "elecon-arek",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "326bba57-9a0b-41dc-b1df-e3e55907bc8f",
+      "name_ru": "Элекон (АРЕК)",
+      "name_en": "Elecon (AREK)",
+      "artwork_key": "elecon-arek",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+      "name_ru": "MODIMIO",
+      "name_en": "MODIMIO",
+      "artwork_key": "modimio",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+      "name_ru": "MODIMIO",
+      "name_en": "MODIMIO",
+      "artwork_key": "modimio",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+      "name_ru": "Русская миниатюра",
+      "name_en": "Russian Miniature",
+      "artwork_key": "russian-miniature",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+      "name_ru": "Русская миниатюра",
+      "name_en": "Russian Miniature",
+      "artwork_key": "russian-miniature",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "19043478-ff2a-4595-9348-971be67aab60",
+      "name_ru": "ALF",
+      "name_en": "ALF",
+      "artwork_key": "alf",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "19043478-ff2a-4595-9348-971be67aab60",
+      "name_ru": "ALF",
+      "name_en": "ALF",
+      "artwork_key": "alf",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+      "name_ru": "Киммерия",
+      "name_en": "Kimmeria",
+      "artwork_key": "kimmeria",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+      "name_ru": "Киммерия",
+      "name_en": "Kimmeria",
+      "artwork_key": "kimmeria",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+      "name_ru": "Миниград",
+      "name_en": "MiniGrad",
+      "artwork_key": "minigrad",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+      "name_ru": "Миниград",
+      "name_en": "MiniGrad",
+      "artwork_key": "minigrad",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "06e08179-3f21-4227-85b6-64bb3c590e08",
+      "name_ru": "Советский Автобус (СОВА)",
+      "name_en": "SOVA (Soviet Bus)",
+      "artwork_key": "sova-soviet-bus",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "06e08179-3f21-4227-85b6-64bb3c590e08",
+      "name_ru": "Советский Автобус (СОВА)",
+      "name_en": "SOVA (Soviet Bus)",
+      "artwork_key": "sova-soviet-bus",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "590714d5-2e5b-45be-b2f5-4a65e12bfd8c",
+      "name_ru": "ModelPro",
+      "name_en": "ModelPro",
+      "artwork_key": "modelpro",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "590714d5-2e5b-45be-b2f5-4a65e12bfd8c",
+      "name_ru": "ModelPro",
+      "name_en": "ModelPro",
+      "artwork_key": "modelpro",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+      "name_ru": "Ultra Models",
+      "name_en": "Ultra Models",
+      "artwork_key": "ultra-models",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+      "name_ru": "Ultra Models",
+      "name_en": "Ultra Models",
+      "artwork_key": "ultra-models",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "040596c4-a10c-43c5-82b8-71d4a60ad344",
+      "name_ru": "Vector Models",
+      "name_en": "Vector Models",
+      "artwork_key": "vector-models",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "040596c4-a10c-43c5-82b8-71d4a60ad344",
+      "name_ru": "Vector Models",
+      "name_en": "Vector Models",
+      "artwork_key": "vector-models",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+      "name_ru": "ICV Models",
+      "name_en": "ICV Models",
+      "artwork_key": "icv-models",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+      "name_ru": "ICV Models",
+      "name_en": "ICV Models",
+      "artwork_key": "icv-models",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+      "name_ru": "Наши Грузовики",
+      "name_en": "Nashi Gruzoviki",
+      "artwork_key": "nashi-gruzoviki",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+      "name_ru": "Наши Грузовики",
+      "name_en": "Nashi Gruzoviki",
+      "artwork_key": "nashi-gruzoviki",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "36be965d-6008-5df4-9d2c-872123272b57",
+      "name_ru": "IST Models",
+      "name_en": "IST Models",
+      "artwork_key": "ist-models",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "36be965d-6008-5df4-9d2c-872123272b57",
+      "name_ru": "IST Models",
+      "name_en": "IST Models",
+      "artwork_key": "ist-models",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+      "name_ru": "DiP Models",
+      "name_en": "DiP Models",
+      "artwork_key": "dip-models",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+      "name_ru": "DiP Models",
+      "name_en": "DiP Models",
+      "artwork_key": "dip-models",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "9247bf3c-4983-4377-9e6b-b305c685d627",
+      "name_ru": "Автолегенды СССР",
+      "name_en": "Auto Legends of the USSR",
+      "artwork_key": "auto-legends-of-the-ussr",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "9247bf3c-4983-4377-9e6b-b305c685d627",
+      "name_ru": "Автолегенды СССР",
+      "name_en": "Auto Legends of the USSR",
+      "artwork_key": "auto-legends-of-the-ussr",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "cbc4c49c-28d8-4b74-8c13-aa57633ce4bb",
+      "name_ru": "Автолегенды СССР. Грузовики",
+      "name_en": "Auto Legends of the USSR — Trucks",
+      "artwork_key": "auto-legends-of-the-ussr-trucks",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "cbc4c49c-28d8-4b74-8c13-aa57633ce4bb",
+      "name_ru": "Автолегенды СССР. Грузовики",
+      "name_en": "Auto Legends of the USSR — Trucks",
+      "artwork_key": "auto-legends-of-the-ussr-trucks",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "e852564d-fb53-4e64-a41c-43e808315426",
+      "name_ru": "Автолегенды. Новая эпоха",
+      "name_en": "Auto Legends — A New Era",
+      "artwork_key": "auto-legends-a-new-era",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "e852564d-fb53-4e64-a41c-43e808315426",
+      "name_ru": "Автолегенды. Новая эпоха",
+      "name_en": "Auto Legends — A New Era",
+      "artwork_key": "auto-legends-a-new-era",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+      "name_ru": "Автомобиль на службе",
+      "name_en": "Service Vehicles",
+      "artwork_key": "service-vehicles",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+      "name_ru": "Автомобиль на службе",
+      "name_en": "Service Vehicles",
+      "artwork_key": "service-vehicles",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "2940a219-4f1c-42ab-8fd0-815a42cb4b98",
+      "name_ru": "Легендарные грузовики СССР",
+      "name_en": "Legendary Trucks of the USSR",
+      "artwork_key": "legendary-trucks-of-the-ussr",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "2940a219-4f1c-42ab-8fd0-815a42cb4b98",
+      "name_ru": "Легендарные грузовики СССР",
+      "name_en": "Legendary Trucks of the USSR",
+      "artwork_key": "legendary-trucks-of-the-ussr",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "99973169-b81c-4725-b5df-1fae30f020c9",
+      "name_ru": "Наши автобусы",
+      "name_en": "Our Buses",
+      "artwork_key": "our-buses",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "99973169-b81c-4725-b5df-1fae30f020c9",
+      "name_ru": "Наши автобусы",
+      "name_en": "Our Buses",
+      "artwork_key": "our-buses",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "b872d0fc-a711-4597-8a95-e192fbdf8525",
+      "name_ru": "Наши автобусы — спецвыпуски",
+      "name_en": "Our Buses — Special Issues",
+      "artwork_key": "our-buses-special-issues",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "b872d0fc-a711-4597-8a95-e192fbdf8525",
+      "name_ru": "Наши автобусы — спецвыпуски",
+      "name_en": "Our Buses — Special Issues",
+      "artwork_key": "our-buses-special-issues",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "b39b47e8-658c-5487-87c6-9ca780b71962",
+      "name_ru": "Автолегенды СССР — Лучшее",
+      "name_en": "The Best of Auto Legends of the USSR",
+      "artwork_key": "the-best-of-auto-legends-of-the-ussr",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "b39b47e8-658c-5487-87c6-9ca780b71962",
+      "name_ru": "Автолегенды СССР — Лучшее",
+      "name_en": "The Best of Auto Legends of the USSR",
+      "artwork_key": "the-best-of-auto-legends-of-the-ussr",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "56ba47cd-f38e-55f7-9665-6c4697f38e99",
+      "name_ru": "Автолегенды СССР. Спецвыпуск «Спорт»",
+      "name_en": "Auto Legends of the USSR — Motorsport Special",
+      "artwork_key": "auto-legends-of-the-ussr-motorsport-special",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "56ba47cd-f38e-55f7-9665-6c4697f38e99",
+      "name_ru": "Автолегенды СССР. Спецвыпуск «Спорт»",
+      "name_en": "Auto Legends of the USSR — Motorsport Special",
+      "artwork_key": "auto-legends-of-the-ussr-motorsport-special",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+      "name_ru": "Автолегенды СССР — Милиция СССР",
+      "name_en": "Auto Legends of the USSR — Soviet Police",
+      "artwork_key": "auto-legends-of-the-ussr-soviet-police",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+      "name_ru": "Автолегенды СССР — Милиция СССР",
+      "name_en": "Auto Legends of the USSR — Soviet Police",
+      "artwork_key": "auto-legends-of-the-ussr-soviet-police",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "91697757-c5b4-5114-a000-862b113d3a41",
+      "name_ru": "Автолегенды СССР и Соцстран",
+      "name_en": "Auto Legends of the USSR and Socialist Countries",
+      "artwork_key": "auto-legends-of-the-ussr-and-socialist-countries",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "91697757-c5b4-5114-a000-862b113d3a41",
+      "name_ru": "Автолегенды СССР и Соцстран",
+      "name_en": "Auto Legends of the USSR and Socialist Countries",
+      "artwork_key": "auto-legends-of-the-ussr-and-socialist-countries",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "c3226fef-4772-5210-a351-192f2f7f24b6",
+      "name_ru": "Автолегенды СССР. Спецвыпуски",
+      "name_en": "Auto Legends of the USSR — Special Editions",
+      "artwork_key": "auto-legends-of-the-ussr-special-editions",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "c3226fef-4772-5210-a351-192f2f7f24b6",
+      "name_ru": "Автолегенды СССР. Спецвыпуски",
+      "name_en": "Auto Legends of the USSR — Special Editions",
+      "artwork_key": "auto-legends-of-the-ussr-special-editions",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "7244ab28-1462-5965-9302-acdee28e1f7f",
+      "name_ru": "Автолегенды СССР. УАЗ на службе",
+      "name_en": "Auto Legends of the USSR — UAZ in Service",
+      "artwork_key": "auto-legends-of-the-ussr-uaz-in-service",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "7244ab28-1462-5965-9302-acdee28e1f7f",
+      "name_ru": "Автолегенды СССР. УАЗ на службе",
+      "name_en": "Auto Legends of the USSR — UAZ in Service",
+      "artwork_key": "auto-legends-of-the-ussr-uaz-in-service",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+      "name_ru": "Вега",
+      "name_en": "Vega",
+      "artwork_key": "vega",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+      "name_ru": "Вега",
+      "name_en": "Vega",
+      "artwork_key": "vega",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "name_ru": "ГАЗ",
+      "name_en": "GAZ",
+      "artwork_key": "gaz",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "name_ru": "ГАЗ",
+      "name_en": "GAZ",
+      "artwork_key": "gaz",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+      "name_ru": "Двигатель",
+      "name_en": "Dvigatel",
+      "artwork_key": "dvigatel",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+      "name_ru": "Двигатель",
+      "name_en": "Dvigatel",
+      "artwork_key": "dvigatel",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "6bebc258-124e-4b5a-af88-3a6351ea5a06",
+      "name_ru": "Киевская фабрика игрушек",
+      "name_en": "Kyiv Toy Factory",
+      "artwork_key": "kyiv-toy-factory",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "6bebc258-124e-4b5a-af88-3a6351ea5a06",
+      "name_ru": "Киевская фабрика игрушек",
+      "name_en": "Kyiv Toy Factory",
+      "artwork_key": "kyiv-toy-factory",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "d5feefa5-97be-4b19-b330-735c578d6aef",
+      "name_ru": "КЭМЗ",
+      "name_en": "KEMZ",
+      "artwork_key": "kemz",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "d5feefa5-97be-4b19-b330-735c578d6aef",
+      "name_ru": "КЭМЗ",
+      "name_en": "KEMZ",
+      "artwork_key": "kemz",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+      "name_ru": "Прогресс (Москва)",
+      "name_en": "Progress (Moscow)",
+      "artwork_key": "progress-moscow",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+      "name_ru": "Прогресс (Москва)",
+      "name_en": "Progress (Moscow)",
+      "artwork_key": "progress-moscow",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "f4e9b9f8-5516-44b1-a555-d6871144e88b",
+      "name_ru": "РААЗ",
+      "name_en": "RAAZ",
+      "artwork_key": "raaz",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "f4e9b9f8-5516-44b1-a555-d6871144e88b",
+      "name_ru": "РААЗ",
+      "name_en": "RAAZ",
+      "artwork_key": "raaz",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+      "name_ru": "Советские ремейки",
+      "name_en": "Soviet Model Remakes",
+      "artwork_key": "soviet-model-remakes",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+      "name_ru": "Советские ремейки",
+      "name_en": "Soviet Model Remakes",
+      "artwork_key": "soviet-model-remakes",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "94dbeed7-1eb1-4b4e-9f52-69535dace5a8",
+      "name_ru": "УАЗ",
+      "name_en": "UAZ",
+      "artwork_key": "uaz",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "94dbeed7-1eb1-4b4e-9f52-69535dace5a8",
+      "name_ru": "УАЗ",
+      "name_en": "UAZ",
+      "artwork_key": "uaz",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "96c44123-4381-4e57-90c7-d30952afbde0",
+      "name_ru": "Электромаш (Херсон)",
+      "name_en": "Elektromash (Kherson)",
+      "artwork_key": "elektromash-kherson",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "96c44123-4381-4e57-90c7-d30952afbde0",
+      "name_ru": "Электромаш (Херсон)",
+      "name_en": "Elektromash (Kherson)",
+      "artwork_key": "elektromash-kherson",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "name_ru": "Электроприбор",
+      "name_en": "Elektropribor",
+      "artwork_key": "elektropribor",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "name_ru": "Электроприбор",
+      "name_en": "Elektropribor",
+      "artwork_key": "elektropribor",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer_group",
+      "target_key": "deagostini",
+      "name_ru": "DeAgostini",
+      "name_en": "DeAgostini",
+      "artwork_key": "deagostini",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer_group",
+      "target_key": "deagostini",
+      "name_ru": "DeAgostini",
+      "name_en": "DeAgostini",
+      "artwork_key": "deagostini",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer_group",
+      "target_key": "nash-avtoprom",
+      "name_ru": "Наш автопром",
+      "name_en": "Nash Avtoprom",
+      "artwork_key": "nash-avtoprom",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer_group",
+      "target_key": "nash-avtoprom",
+      "name_ru": "Наш автопром",
+      "name_en": "Nash Avtoprom",
+      "artwork_key": "nash-avtoprom",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer_group",
+      "target_key": "saratov-lineage",
+      "name_ru": "Саратовская линия",
+      "name_en": "Saratov Lineage",
+      "artwork_key": "saratov-lineage",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer_group",
+      "target_key": "saratov-lineage",
+      "name_ru": "Саратовская линия",
+      "name_en": "Saratov Lineage",
+      "artwork_key": "saratov-lineage",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer_group",
+      "target_key": "soviet-factory-models",
+      "name_ru": "Советские заводские модели",
+      "name_en": "Soviet Factory Models",
+      "artwork_key": "soviet-factory-models",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer_group",
+      "target_key": "soviet-factory-models",
+      "name_ru": "Советские заводские модели",
+      "name_en": "Soviet Factory Models",
+      "artwork_key": "soviet-factory-models",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "name_ru": "DeAgostini",
+      "name_en": "DeAgostini",
+      "artwork_key": "deagostini",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "name_ru": "DeAgostini",
+      "name_en": "DeAgostini",
+      "artwork_key": "deagostini",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+      "name_ru": "Наш Автопром",
+      "name_en": "Nash Avtoprom (NAP)",
+      "artwork_key": "nash-avtoprom",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+      "name_ru": "Наш Автопром",
+      "name_en": "Nash Avtoprom (NAP)",
+      "artwork_key": "nash-avtoprom",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+      "name_ru": "Радон",
+      "name_en": "Radon",
+      "artwork_key": "radon",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+      "name_ru": "Радон",
+      "name_en": "Radon",
+      "artwork_key": "radon",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "3c2cd934-4486-4b19-9872-a8f2f1eaaadd",
+      "name_ru": "Аргон",
+      "name_en": "Argon",
+      "artwork_key": "argon",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "3c2cd934-4486-4b19-9872-a8f2f1eaaadd",
+      "name_ru": "Аргон",
+      "name_en": "Argon",
+      "artwork_key": "argon",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "aa2e7ebf-29d3-48ed-840c-447a08c579ba",
+      "name_ru": "ПО «Тантал»",
+      "name_en": "Tantal Production Association",
+      "artwork_key": "tantal-production-association",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "aa2e7ebf-29d3-48ed-840c-447a08c579ba",
+      "name_ru": "ПО «Тантал»",
+      "name_en": "Tantal Production Association",
+      "artwork_key": "tantal-production-association",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "a7d1aa6b-a7c5-4cd4-92ad-d41f78c5e778",
+      "name_ru": "Агат",
+      "name_en": "Agat",
+      "artwork_key": "agat",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "a7d1aa6b-a7c5-4cd4-92ad-d41f78c5e778",
+      "name_ru": "Агат",
+      "name_en": "Agat",
+      "artwork_key": "agat",
+      "locale_scope": "en",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "e259db9a-93eb-4019-95d3-d084618362bd",
+      "name_ru": "Советские ремейки",
+      "name_en": "Soviet Model Remakes",
+      "artwork_key": "soviet-model-remakes",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": true
+    },
+    {
+      "target_kind": "series",
+      "target_key": "e259db9a-93eb-4019-95d3-d084618362bd",
+      "name_ru": "Советские ремейки",
+      "name_en": "Soviet Model Remakes",
+      "artwork_key": "soviet-model-remakes",
+      "locale_scope": "en",
+      "legacy_hidden_alias": true
+    }
+  ]
+}

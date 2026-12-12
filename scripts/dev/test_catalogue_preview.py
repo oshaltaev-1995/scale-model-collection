@@ -5,6 +5,7 @@ import hashlib
 import http.client
 import json
 import struct
+import subprocess
 import sys
 import tempfile
 import threading
@@ -21,6 +22,7 @@ from catalogue_preview import (
     EDITORIAL_SCHEMA,
     LOCAL_LOGO_ROUTE,
     LOCAL_LOGO_SCHEMA,
+    LOCAL_LOGO_SCHEMA_V2,
     MEDIA_ROUTE,
     NAVIGATION_SCHEMA,
     LocalLogoOverrides,
@@ -42,6 +44,23 @@ MEDIA = (
     + ITEM
     + "/v1/detail.webp"
 )
+
+
+def logo_png(pixel=b"\xff\xff\xff\x00"):
+    def chunk(kind, payload):
+        return (
+            struct.pack(">I", len(payload))
+            + kind
+            + payload
+            + struct.pack(">I", zlib.crc32(kind + payload))
+        )
+
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 6, 0, 0, 0))
+        + chunk(b"IDAT", zlib.compress(b"\x00" + pixel))
+        + chunk(b"IEND", b"")
+    )
 
 
 class FakeSource:
@@ -232,20 +251,7 @@ class LocalLogoTests(unittest.TestCase):
         self.directory.mkdir()
         self.manifest = Path(self.temporary.name) / "manifest.json"
 
-        def chunk(kind, payload):
-            return (
-                struct.pack(">I", len(payload))
-                + kind
-                + payload
-                + struct.pack(">I", zlib.crc32(kind + payload))
-            )
-
-        self.png = b"\x89PNG\r\n\x1a\n" + chunk(
-            b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 6, 0, 0, 0)
-        )
-        self.png += chunk(b"IDAT", zlib.compress(b"\x00\xff\xff\xff\x00")) + chunk(
-            b"IEND", b""
-        )
+        self.png = logo_png()
         (self.directory / "logo.png").write_bytes(self.png)
         self.row = {
             "target_kind": "manufacturer",
@@ -255,12 +261,339 @@ class LocalLogoTests(unittest.TestCase):
             "sha256": hashlib.sha256(self.png).hexdigest(),
         }
 
-    def load(self, rows=None):
+    def load(self, rows=None, schema=LOCAL_LOGO_SCHEMA):
         # Portable metadata deliberately has no asset_directory field.
         self.manifest.write_text(
-            json.dumps({"schema": LOCAL_LOGO_SCHEMA, "items": rows or [self.row]})
+            json.dumps(
+                {"schema": schema, "items": rows if rows is not None else [self.row]}
+            )
         )
         return LocalLogoOverrides.load(self.manifest, self.directory)
+
+    def bilingual_rows(self):
+        rows = []
+        for locale, pixel in [("ru", b"\xff\x00\x00\xff"), ("en", b"\x00\xff\x00\xff")]:
+            filename = "logo-" + locale + ".png"
+            data = logo_png(pixel)
+            (self.directory / filename).write_bytes(data)
+            rows.append(
+                {
+                    **self.row,
+                    "locale_scope": locale,
+                    "filename": filename,
+                    "sha256": hashlib.sha256(data).hexdigest(),
+                }
+            )
+        return rows
+
+    def test_v2_preserves_independent_locale_and_entity_kind_bindings(self):
+        rows = self.bilingual_rows()
+        logos = self.load(
+            rows + [{**row, "target_kind": "series"} for row in rows],
+            LOCAL_LOGO_SCHEMA_V2,
+        )
+        for locale in ("ru", "en"):
+            maker = logos.for_target("manufacturer", ITEM, locale)
+            series = logos.for_target("series", ITEM, locale)
+            self.assertNotEqual(maker.token, series.token)
+            self.assertEqual(maker.data, series.data)
+            self.assertEqual(
+                maker.sha256,
+                next(row["sha256"] for row in rows if row["locale_scope"] == locale),
+            )
+        self.assertNotEqual(
+            logos.for_target("manufacturer", ITEM, "ru").data,
+            logos.for_target("manufacturer", ITEM, "en").data,
+        )
+        only_ru = self.load([rows[0]], LOCAL_LOGO_SCHEMA_V2)
+        self.assertIsNone(only_ru.for_target("manufacturer", ITEM, "en"))
+        self.assertIsNone(only_ru.for_target("manufacturer", ITEM, "default"))
+        self.assertIsNone(only_ru.for_target("manufacturer", ITEM, "RU"))
+
+    def test_v2_rejects_duplicate_locale_bindings_and_unsupported_scopes(self):
+        rows = self.bilingual_rows()
+        for items in (
+            [rows[0], rows[0]],
+            [{**rows[0], "locale_scope": "default"}],
+            [{**rows[0], "locale_scope": "RU"}],
+            [{**rows[0], "target_kind": "manufacturer_group", "target_key": "unknown"}],
+        ):
+            with self.subTest(items=items), self.assertRaises(PreviewError):
+                self.load(items, LOCAL_LOGO_SCHEMA_V2)
+
+    def test_v2_keeps_path_checksum_png_and_size_boundaries(self):
+        for row in [
+            {**self.row, "filename": "../logo.png"},
+            {**self.row, "filename": "https://example.test/logo.png"},
+            {**self.row, "sha256": "0" * 64},
+            {**self.row, "size_bytes": len(self.png) + 1},
+            {**self.row, "width": 2},
+            {**self.row, "target_key": "not-a-uuid"},
+        ]:
+            with self.subTest(row=row), self.assertRaises(PreviewError):
+                self.load([row], LOCAL_LOGO_SCHEMA_V2)
+        (self.directory / "logo.png").write_bytes(b"not a PNG")
+        with self.assertRaises(PreviewError):
+            self.load(
+                [{**self.row, "sha256": hashlib.sha256(b"not a PNG").hexdigest()}],
+                LOCAL_LOGO_SCHEMA_V2,
+            )
+
+    def test_v2_rewrites_both_languages_on_nested_details_and_overview_groups(self):
+        rows = self.bilingual_rows()
+        logos = self.load(
+            rows
+            + [{**row, "target_kind": "series"} for row in rows]
+            + [
+                {**row, "target_kind": "manufacturer_group", "target_key": group}
+                for row in rows
+                for group in (
+                    "deagostini",
+                    "nash-avtoprom",
+                    "saratov-lineage",
+                    "soviet-factory-models",
+                )
+            ],
+            LOCAL_LOGO_SCHEMA_V2,
+        )
+        maker = {"id": ITEM, "name": "Stable maker", "logo_url": MEDIA}
+        series = {"id": ITEM, "name": "Stable series", "logo_url": MEDIA}
+        groups = [
+            {"key": key, "display_name": key, "logo_url": MEDIA}
+            for key in (
+                "deagostini",
+                "nash-avtoprom",
+                "saratov-lineage",
+                "soviet-factory-models",
+            )
+        ]
+        documents = {
+            "manufacturers": ({"items": [maker]}, [("items", 0, "manufacturer", ITEM)]),
+            "series": ({"items": [series]}, [("items", 0, "series", ITEM)]),
+            "manufacturer-groups": (
+                {"items": groups},
+                [
+                    ("items", i, "manufacturer_group", g["key"])
+                    for i, g in enumerate(groups)
+                ],
+            ),
+            "manufacturers/" + ITEM: (
+                {"manufacturer": maker, "series": [series]},
+                [
+                    ("manufacturer", None, "manufacturer", ITEM),
+                    ("series", 0, "series", ITEM),
+                ],
+            ),
+            "items/" + ITEM: (
+                {"id": ITEM, "manufacturer": maker, "series": series},
+                [
+                    ("manufacturer", None, "manufacturer", ITEM),
+                    ("series", None, "series", ITEM),
+                ],
+            ),
+            "overview": (
+                {"item_count": 17, "presentation_groups": groups},
+                [
+                    ("presentation_groups", i, "manufacturer_group", g["key"])
+                    for i, g in enumerate(groups)
+                ],
+            ),
+        }
+        for endpoint, (document, targets) in documents.items():
+            source = SimpleNamespace(get_json=lambda _p, _l: copy.deepcopy(document))
+            bridge = PreviewBridge(source, logo_overrides=logos)
+            for locale in ("ru", "en"):
+                result = bridge.public_json(API_PREFIX + endpoint, locale)
+                for field, index, kind, key in targets:
+                    node = result[field] if index is None else result[field][index]
+                    self.assertEqual(
+                        node["logo_url"],
+                        LOCAL_LOGO_ROUTE + logos.for_target(kind, key, locale).token,
+                    )
+                    self.assertIsNone(node["logo_attribution"])
+                if endpoint == "overview":
+                    self.assertEqual(result["item_count"], 17)
+                    self.assertEqual(
+                        [x["display_name"] for x in result["presentation_groups"]],
+                        [x["display_name"] for x in groups],
+                    )
+
+    def test_preparer_uses_real_pipeline_for_both_locales_and_preserves_originals(self):
+        backend_python = (
+            Path(__file__).resolve().parents[2] / "backend/.venv/bin/python"
+        )
+        if not backend_python.is_file():
+            self.skipTest(
+                "Install the backend environment for the optional image-pipeline check"
+            )
+        rows = self.bilingual_rows()
+        self.load(
+            rows
+            + [
+                {
+                    **rows[0],
+                    "target_kind": "manufacturer_group",
+                    "target_key": "deagostini",
+                }
+            ],
+            LOCAL_LOGO_SCHEMA_V2,
+        )
+        originals = {
+            row["filename"]: (self.directory / row["filename"]).read_bytes()
+            for row in rows
+        }
+        output = Path(self.temporary.name) / "display"
+        result = subprocess.run(
+            [
+                str(backend_python),
+                "-B",
+                str(Path(__file__).with_name("prepare_catalogue_logo_preview.py")),
+                "--manifest",
+                str(self.manifest),
+                "--logo-directory",
+                str(self.directory),
+                "--output-directory",
+                str(output),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr[-1500:])
+        manifest = json.loads((output / "preview-manifest.json").read_text())
+        self.assertEqual(manifest["schema"], LOCAL_LOGO_SCHEMA_V2)
+        self.assertEqual(len(manifest["items"]), 3)
+        checked = LocalLogoOverrides.load(output / "preview-manifest.json", output)
+        for row in rows:
+            self.assertEqual(
+                (self.directory / row["filename"]).read_bytes(),
+                originals[row["filename"]],
+            )
+            derived = next(
+                x
+                for x in manifest["items"]
+                if x["target_kind"] == "manufacturer"
+                and x["locale_scope"] == row["locale_scope"]
+            )
+            self.assertEqual(derived["source_sha256"], row["sha256"])
+            logo = checked.for_target("manufacturer", ITEM, row["locale_scope"])
+            self.assertEqual(logo.sha256, derived["sha256"])
+        self.assertNotEqual(
+            checked.for_target("manufacturer", ITEM, "ru").data,
+            checked.for_target("manufacturer", ITEM, "en").data,
+        )
+        self.assertEqual(
+            checked.for_target("manufacturer_group", "deagostini", "ru").data,
+            checked.for_target("manufacturer", ITEM, "ru").data,
+        )
+
+    def run_vector_program(self, program):
+        backend_python = (
+            Path(__file__).resolve().parents[2] / "backend/.venv/bin/python"
+        )
+        if not backend_python.is_file():
+            self.skipTest(
+                "Install the backend environment for the image-pipeline check"
+            )
+        imports = (
+            "import hashlib,json,sys\nfrom pathlib import Path\n"
+            "from PIL import Image,ImageDraw\n"
+            "sys.path.insert(0,sys.argv[1])\n"
+            "from catalogue_preview import LocalLogoOverrides\n"
+            "from prepare_catalogue_logo_preview import prepare,main\n"
+            "root=Path(sys.argv[2])\n"
+        )
+        result = subprocess.run(
+            [
+                str(backend_python),
+                "-B",
+                "-c",
+                imports + program,
+                str(Path(__file__).parent.resolve()),
+                self.temporary.name,
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr[-1500:])
+
+    def test_lossless_vector_cli_preserves_palette_trim_padding_and_original_hashes(
+        self,
+    ):
+        self.run_vector_program("""
+source=root/'vectors'; source.mkdir()
+rows=[]; originals={}; navy=(36,52,71,255); cream=(245,239,232,255)
+for locale,colours in [('ru',(navy,cream)),('en',(cream,navy))]:
+    image=Image.new('RGBA',(240,160),(0,0,0,0)); draw=ImageDraw.Draw(image)
+    draw.rectangle((50,40,109,99),fill=colours[0])
+    draw.rectangle((110,40,169,99),fill=colours[1])
+    filename=locale+'.png'; image.save(source/filename)
+    originals[locale]=(source/filename).read_bytes()
+    rows.append({'target_kind':'manufacturer','target_key':'11111111-1111-4111-8111-111111111111',
+                 'locale_scope':locale,'filename':filename,'sha256':hashlib.sha256(originals[locale]).hexdigest()})
+manifest=root/'vector.json'; manifest.write_text(json.dumps({'schema':'OMA_LOCAL_LOGO_OVERRIDES_V2','items':rows}))
+before=manifest.read_bytes(); output=root/'vector-display'
+sys.argv=['prepare','--manifest',str(manifest),'--logo-directory',str(source),
+          '--output-directory',str(output),'--lossless-vector']
+main()
+assert manifest.read_bytes()==before
+metadata=json.loads((output/'preview-manifest.json').read_text())
+assert metadata['preview_preparation_mode']=='lossless_vector'
+assert metadata['source_manifest_sha256']==hashlib.sha256(before).hexdigest()
+assert 'no WebP intermediate' in metadata['preview_processing']
+checked=LocalLogoOverrides.load(output/'preview-manifest.json',output)
+for row in rows:
+    locale=row['locale_scope']; assert (source/row['filename']).read_bytes()==originals[locale]
+    entry=next(x for x in metadata['items'] if x['locale_scope']==locale)
+    assert entry['source_sha256']==row['sha256']
+    data=(output/row['filename']).read_bytes()
+    assert entry['sha256']==hashlib.sha256(data).hexdigest()
+    assert checked.for_target('manufacturer',row['target_key'],locale).data==data
+    with Image.open(output/row['filename']) as image:
+        assert image.mode=='RGBA' and image.size==(136,76)
+        assert image.getchannel('A').getbbox()==(8,8,128,68)
+        assert image.getpixel((0,0))[3]==0
+        assert image.getpixel((20,20))==(navy if locale=='ru' else cream)
+        assert image.getpixel((80,20))==(cream if locale=='ru' else navy)
+""")
+
+    def test_lossless_vector_caps_resize_and_rejects_nontransparent_empty_or_animated_input(
+        self,
+    ):
+        self.run_vector_program("""
+source=root/'large-vectors'; source.mkdir(); manifest=root/'large-vector.json'
+navy=(36,52,71,255); cream=(245,239,232,255)
+def store(image):
+    image.save(source/'logo.png')
+    data=(source/'logo.png').read_bytes()
+    manifest.write_text(json.dumps({'schema':'OMA_LOCAL_LOGO_OVERRIDES_V2','items':[
+        {'target_kind':'manufacturer','target_key':'11111111-1111-4111-8111-111111111111',
+         'locale_scope':'ru','filename':'logo.png','sha256':hashlib.sha256(data).hexdigest()}]}))
+large=Image.new('RGBA',(1536,1024),(0,0,0,0)); draw=ImageDraw.Draw(large)
+draw.rectangle((120,100,769,899),fill=navy); draw.rectangle((770,100,1419,899),fill=cream)
+store(large); output=root/'large-display'
+prepare(manifest,source,output,lossless_vector=True)
+with Image.open(output/'logo.png') as image:
+    assert image.size==(960,618) and image.width<=960 and image.height<=640
+    assert image.getpixel((240,300))==navy and image.getpixel((720,300))==cream
+    assert image.getchannel('A').getextrema()==(0,255)
+for i,image in enumerate([Image.new('RGB',(16,16),'white'),
+                          Image.new('RGBA',(16,16),navy),
+                          Image.new('RGBA',(16,16),(0,0,0,0))]):
+    store(image); target=root/('invalid-'+str(i))
+    try: prepare(manifest,source,target,lossless_vector=True)
+    except ValueError: pass
+    else: raise AssertionError('Invalid vector source accepted')
+    assert not target.exists()
+frames=[Image.new('RGBA',(16,16),(0,0,0,0)),Image.new('RGBA',(16,16),navy)]
+frames[0].save(source/'logo.png',save_all=True,append_images=frames[1:],duration=100,loop=0)
+payload=json.loads(manifest.read_text()); payload['items'][0]['sha256']=hashlib.sha256((source/'logo.png').read_bytes()).hexdigest()
+manifest.write_text(json.dumps(payload))
+try: prepare(manifest,source,root/'animated-display',lossless_vector=True)
+except ValueError: pass
+else: raise AssertionError('Animated vector source accepted')
+""")
 
     def test_hash_and_png_header_must_match_reviewed_assets(self):
         for contents, digest in [
@@ -698,6 +1031,86 @@ class NavigationPresentationTests(unittest.TestCase):
         self.assertEqual(
             bridge.public_json(API_PREFIX + "manufacturers", "en")["total"], 4
         )
+
+    def test_v2_factory_group_and_children_prefer_local_assets_in_both_languages(self):
+        payload = copy.deepcopy(self.payload)
+        payload["group_logo_paths"] = {
+            "ru": "/ru/assets/catalogue-groups/soviet-factory-models-ru.png",
+            "en": "/en/assets/catalogue-groups/soviet-factory-models-en.png",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            rows = []
+            for locale, pixel in [
+                ("ru", b"\xff\x00\x00\xff"),
+                ("en", b"\x00\xff\x00\xff"),
+            ]:
+                data = logo_png(pixel)
+                filename = locale + ".png"
+                (root / filename).write_bytes(data)
+                for kind, key in [
+                    ("manufacturer_group", payload["key"]),
+                    ("manufacturer", self.source.maker),
+                ]:
+                    rows.append(
+                        {
+                            "target_kind": kind,
+                            "target_key": key,
+                            "locale_scope": locale,
+                            "filename": filename,
+                            "sha256": hashlib.sha256(data).hexdigest(),
+                        }
+                    )
+            manifest = root / "logos.json"
+            manifest.write_text(
+                json.dumps({"schema": LOCAL_LOGO_SCHEMA_V2, "items": rows})
+            )
+            logos = LocalLogoOverrides.load(manifest, root)
+        bridge = PreviewBridge(
+            self.source,
+            curated_ids=[ITEM],
+            navigation=self.load(payload),
+            logo_overrides=logos,
+        )
+        for locale in ("ru", "en"):
+            group_logo = (
+                LOCAL_LOGO_ROUTE
+                + logos.for_target("manufacturer_group", payload["key"], locale).token
+            )
+            maker_logo = (
+                LOCAL_LOGO_ROUTE
+                + logos.for_target("manufacturer", self.source.maker, locale).token
+            )
+            groups = bridge.public_json(API_PREFIX + "manufacturer-groups", locale)[
+                "items"
+            ]
+            group = next(x for x in groups if x["key"] == payload["key"])
+            self.assertEqual(group["logo_url"], group_logo)
+            self.assertEqual(
+                (group["id"], group["item_count"], group["manufacturer_count"]),
+                (payload["id"], 3, 3),
+            )
+            overview = bridge.public_json(API_PREFIX + "overview", locale)
+            self.assertEqual(
+                overview["presentation_groups"][-1]["logo_url"], group_logo
+            )
+            child = next(
+                x
+                for x in bridge.public_json(bridge.navigation.children_path, locale)[
+                    "items"
+                ]
+                if x["id"] == self.source.maker
+            )
+            self.assertEqual(child["logo_url"], maker_logo)
+            detail = bridge.public_json(
+                API_PREFIX + "manufacturers/" + self.source.maker, locale
+            )
+            self.assertEqual(detail["manufacturer"]["logo_url"], maker_logo)
+            home = bridge.discovery(locale)
+            self.assertEqual(home["manufacturer_groups"][-1]["logo_url"], group_logo)
+            self.assertEqual(
+                bridge.public_json(API_PREFIX + "items", locale)["total"], 3
+            )
 
     def test_root_manufacturers_filter_before_paginating_and_children_include_real_empty_maker(
         self,

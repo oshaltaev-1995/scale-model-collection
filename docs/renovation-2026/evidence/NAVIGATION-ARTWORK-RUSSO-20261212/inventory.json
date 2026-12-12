@@ -1,0 +1,642 @@
+{
+  "schema": "OMA_NAVIGATION_ARTWORK_INVENTORY_V1",
+  "targets": [
+    {
+      "target_kind": "manufacturer",
+      "target_key": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+      "name_ru": "Classicbus",
+      "name_en": "Classicbus",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "63954ba723267e2e58ef82b5b9b476a4a1a35f076229ce32ea727e8144b24e58",
+        "en": "63954ba723267e2e58ef82b5b9b476a4a1a35f076229ce32ea727e8144b24e58"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "0268042b-96f1-4b37-9dae-681535d84003",
+      "name_ru": "Start Scale Models (SSM)",
+      "name_en": "Start Scale Models (SSM)",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "d413541f1dfde0f926a86f4f397ffd27e6f707fe5c3e9ac57cc0d9c682864e6d",
+        "en": "d413541f1dfde0f926a86f4f397ffd27e6f707fe5c3e9ac57cc0d9c682864e6d"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "836e1ee5-7942-44e9-b348-dfece17459c9",
+      "name_ru": "Автоистория (АИСТ)",
+      "name_en": "Avtoistoria (AIST)",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "f67c1408643be83e7db1fc92d84100032f7276df136d933dfb23a6a53d86e935",
+        "en": "38636bea53773b9d108239124ee6f8a04cd38d394a7f90b8f2c699ad956e185c"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "name_ru": "Досуг",
+      "name_en": "Dosug",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "b402cf6178868ebbc929efdfdc524d26ed02ff35ea09bf8c5d47c4c3a9def655",
+        "en": "1f8816d7cbcf991c2695dfa906d3c1214427270a292296e2f01dadb76cd090a1"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "0bd0d63e-01fa-410c-99df-693d95d4b06e",
+      "name_ru": "Компаньон",
+      "name_en": "Companion",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "cd026176aff391e17bd9da0278725545e3b10565a5986412f9bf758c7de7c7b1",
+        "en": "ce55a894c2d568eb193ba0ca3e10767b810f3d7e273daa97f74647e2e42ed927"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "82bd4087-1b86-408c-989a-ee4ff9cfbecb",
+      "name_ru": "ЛОМО / ЛОМО-АВМ",
+      "name_en": "LOMO / LOMO-AVM",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "208128333276b963c19be0e8ad1c44dec8f1b062d47892decc343656f72b80f9",
+        "en": "76159991bab9787520469eec92ece60343dcec272376a00b3f032fb6e9a9d094"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "c7faf5bf-5a97-448a-86dd-f7e091d804dc",
+      "name_ru": "Миниклассик",
+      "name_en": "MiniClassic",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "71395d4fcbb39d35a3f295f5a25998edd5dab29c80e69a80316b7eb59974f914",
+        "en": "0d7ba41d92b7586ff004768a5ebb7e75975c48d454d9141f166bf3be23c6d548"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "ee4b3eef-4dd1-42ec-9fa4-ba553d59003e",
+      "name_ru": "СарЛаб",
+      "name_en": "SarLab",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "348fe89c189b57f6106c954723d752c20e2ba9fba4a6e424cfa35d6b14aa618c",
+        "en": "68b6a3aea536ba53937ea8f57d12c5bc4c0aa6467116aeaa6e7f9b9c3c3c4997"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "c3cac1d9-86c5-4620-a5a0-d87fc82f6661",
+      "name_ru": "Технопарк",
+      "name_en": "Technopark",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "9a14560b440ccdebc910341a98e2dbc141d30d651dedd34a23bf6a9e600aae7a",
+        "en": "6de3801c45f6fdc20e9f2d245b51aff0a0fa1ca1f7f6947034461f40fe54f309"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "e7b7a035-61ca-4e09-8903-4f4d6e81bd51",
+      "name_ru": "ФиНоКо",
+      "name_en": "Finoko",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "d23d296fba282de716ac381c5f9de1ec52980bd9bd90ea6dac1b1ec3809a3b62",
+        "en": "9cdde3b256015e640e09f155e63a2a0ace9487421a935a8f7c1009e01b45d1ee"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "326bba57-9a0b-41dc-b1df-e3e55907bc8f",
+      "name_ru": "Элекон (АРЕК)",
+      "name_en": "Elecon (AREK)",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "058c92b63d9312b91034d5b8a9884286f01adc22c9a9f849771e1c8ec763e944",
+        "en": "fafca3a27195846798fea666e8d3666688396f072545cc6c38f39a4fa5af2e2b"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+      "name_ru": "MODIMIO",
+      "name_en": "MODIMIO",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "c2e3fbc646bfed27f1ee7fa902fed3dce99fbdf420ac0c6a4e0f35db84fad36e",
+        "en": "c2e3fbc646bfed27f1ee7fa902fed3dce99fbdf420ac0c6a4e0f35db84fad36e"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+      "name_ru": "Русская миниатюра",
+      "name_en": "Russian Miniature",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "de84929653af873aaef5ea31f4634653cfdd8bf2736dc92b725ba951154312d9",
+        "en": "289c0a6839ce82da30a8cf38bb8f801559d81dcaa0ef425a29fe8a5a57948ead"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "19043478-ff2a-4595-9348-971be67aab60",
+      "name_ru": "ALF",
+      "name_en": "ALF",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "cc2eacf6c6db586fb41be5f4afbd51407919d31f2f777cd0890f14c12cda0be6",
+        "en": "cc2eacf6c6db586fb41be5f4afbd51407919d31f2f777cd0890f14c12cda0be6"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+      "name_ru": "Киммерия",
+      "name_en": "Kimmeria",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "fb5f577d5112331f7b6fff193d500dba25633c6cd5d166ec169efb4cf02c71f1",
+        "en": "028ce1a059ac768b246b38a25a29fd9229ea5919024eddb31b081dcffbd3f9eb"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+      "name_ru": "Миниград",
+      "name_en": "MiniGrad",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "f33c232953d4103940eae049150840501489ee7230c31fc2025b361ce7c42ad4",
+        "en": "fe9c2f98092f34d2f2690d94996c55936b5a6af3fb3787de7628f3f55f16d523"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "06e08179-3f21-4227-85b6-64bb3c590e08",
+      "name_ru": "Советский Автобус (СОВА)",
+      "name_en": "SOVA (Soviet Bus)",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "f849d40213b16d6c172049eda343980da13a24e54814e536e707622bd4aacf34",
+        "en": "fbe3069f905c4d421fc573165d43fee38901bbd5f9632e23a41bbc7e5b9c35c3"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "590714d5-2e5b-45be-b2f5-4a65e12bfd8c",
+      "name_ru": "ModelPro",
+      "name_en": "ModelPro",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "8e40906f4cb3b47b48cf486146e41ee2d54c48b7b54254b0b943de5e0d57ff60",
+        "en": "8e40906f4cb3b47b48cf486146e41ee2d54c48b7b54254b0b943de5e0d57ff60"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+      "name_ru": "Ultra Models",
+      "name_en": "Ultra Models",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "fb4b8c2cda211660f49a67968df2b0d119f5b31a434fa895e7935ef3966529b3",
+        "en": "fb4b8c2cda211660f49a67968df2b0d119f5b31a434fa895e7935ef3966529b3"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "040596c4-a10c-43c5-82b8-71d4a60ad344",
+      "name_ru": "Vector Models",
+      "name_en": "Vector Models",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "48219401a86ec99cfea1b8578db1ad534d1405e42dea4ae28d5f97fe26bdc99b",
+        "en": "48219401a86ec99cfea1b8578db1ad534d1405e42dea4ae28d5f97fe26bdc99b"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+      "name_ru": "ICV Models",
+      "name_en": "ICV Models",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "9f0168f817539005eb78c5e812092730bdd978962b5a8c4d2f810e2bc824eb49",
+        "en": "9f0168f817539005eb78c5e812092730bdd978962b5a8c4d2f810e2bc824eb49"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+      "name_ru": "Наши Грузовики",
+      "name_en": "Nashi Gruzoviki",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "32c83c6b30086e47f88cbee490b4b4d152126e0facec93b31e4eae695a95e7cf",
+        "en": "76cdbe2c8e24f4b10136b33f4ac00287e939207cd1ed222253efc83e80702b78"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "36be965d-6008-5df4-9d2c-872123272b57",
+      "name_ru": "IST Models",
+      "name_en": "IST Models",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "bb6653ea6b0672ec65e2aea728008634e763dc869a0bada272abe9f8f40b8cb2",
+        "en": "bb6653ea6b0672ec65e2aea728008634e763dc869a0bada272abe9f8f40b8cb2"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+      "name_ru": "DiP Models",
+      "name_en": "DiP Models",
+      "surfaces": ["top_level"],
+      "original_SHA256": {
+        "ru": "b9c0a0f4f9276c659faa5470bf306412890662d9b6bab0595e64c9c83c0b9c14",
+        "en": "b9c0a0f4f9276c659faa5470bf306412890662d9b6bab0595e64c9c83c0b9c14"
+      }
+    },
+    {
+      "target_kind": "series",
+      "target_key": "9247bf3c-4983-4377-9e6b-b305c685d627",
+      "name_ru": "Автолегенды СССР",
+      "name_en": "Auto Legends of the USSR",
+      "surfaces": ["real_series"],
+      "original_SHA256": {
+        "ru": "4df1c682573655579f588732f0f7bc2de9d804e6b78e22aa09514d5077bd6700",
+        "en": "deffe7c8a5e011c35df667f1ee0248773eb7d0d63ec5a175e5a91120146ef6a0"
+      }
+    },
+    {
+      "target_kind": "series",
+      "target_key": "cbc4c49c-28d8-4b74-8c13-aa57633ce4bb",
+      "name_ru": "Автолегенды СССР. Грузовики",
+      "name_en": "Auto Legends of the USSR — Trucks",
+      "surfaces": ["real_series"],
+      "original_SHA256": {
+        "ru": "08436a573684d5acd899d909a38c67e4d07146a959504b43b969ef7e096c8ff6",
+        "en": "20c07c8e110be419a9edcdf4f88d0b6c6cb80babb8a2f87cf33aa0640f899bee"
+      }
+    },
+    {
+      "target_kind": "series",
+      "target_key": "e852564d-fb53-4e64-a41c-43e808315426",
+      "name_ru": "Автолегенды. Новая эпоха",
+      "name_en": "Auto Legends — A New Era",
+      "surfaces": ["real_series"],
+      "original_SHA256": {
+        "ru": "4611b598c934ad508b9929c82013eee290b0bdb749332fe92d7c580f04586a70",
+        "en": "d82687ecc66b029e9e322e67b9953369dd46e1a617bab0e5b2179a8e29ae5047"
+      }
+    },
+    {
+      "target_kind": "series",
+      "target_key": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+      "name_ru": "Автомобиль на службе",
+      "name_en": "Service Vehicles",
+      "surfaces": ["real_series"],
+      "original_SHA256": {
+        "ru": "a2d42baf7a84b37a6eeb937e8bd6a4e3181885b4a3df5de89948418ad572a96a",
+        "en": "11f02ad2559db431e25fb4246f325eb6af981f4a2b0e5f60ab74bd2f8a46724e"
+      }
+    },
+    {
+      "target_kind": "series",
+      "target_key": "2940a219-4f1c-42ab-8fd0-815a42cb4b98",
+      "name_ru": "Легендарные грузовики СССР",
+      "name_en": "Legendary Trucks of the USSR",
+      "surfaces": ["real_series"],
+      "original_SHA256": {
+        "ru": "06e4f4060f4e494ff85a87cca77d067c7f3ed127aafcb0648ed3da8ac3344352",
+        "en": "73e98502d715736d32c2579f1cd0976b6d9db74ee397cded05fab6131e860ede"
+      }
+    },
+    {
+      "target_kind": "series",
+      "target_key": "99973169-b81c-4725-b5df-1fae30f020c9",
+      "name_ru": "Наши автобусы",
+      "name_en": "Our Buses",
+      "surfaces": ["real_series"],
+      "original_SHA256": {
+        "ru": "8ac1bbda39c87b94666fe93014e79f75802dc9af8c3d9a59d710c74017dde5e2",
+        "en": "7cb7c1662e08daa35c42a9c733456c9aab2e96b1ec451e2a132f646eecfe477d"
+      }
+    },
+    {
+      "target_kind": "series",
+      "target_key": "b872d0fc-a711-4597-8a95-e192fbdf8525",
+      "name_ru": "Наши автобусы — спецвыпуски",
+      "name_en": "Our Buses — Special Issues",
+      "surfaces": ["real_series"],
+      "original_SHA256": {
+        "ru": "8d3bce5747f57ce03f6f20a4c5482c06dd271eecd6ec04294eaa6faf18201ecd",
+        "en": "374fb965a5d31bcec6077d985bdebafb16bca4edf2640b4ed6aafe265a0c0e0b"
+      }
+    },
+    {
+      "target_kind": "series",
+      "target_key": "b39b47e8-658c-5487-87c6-9ca780b71962",
+      "name_ru": "Автолегенды СССР — Лучшее",
+      "name_en": "The Best of Auto Legends of the USSR",
+      "surfaces": ["real_series"],
+      "original_SHA256": {
+        "ru": "b1a595c693aff7e0ff5f961848559724ce899130b9cb238c867966470589fa05",
+        "en": "7405011566f2d2192e48932ea572709e8c7729bc2851e3316ed986db6e09db19"
+      }
+    },
+    {
+      "target_kind": "series",
+      "target_key": "56ba47cd-f38e-55f7-9665-6c4697f38e99",
+      "name_ru": "Автолегенды СССР. Спецвыпуск «Спорт»",
+      "name_en": "Auto Legends of the USSR — Motorsport Special",
+      "surfaces": ["real_series"],
+      "original_SHA256": {
+        "ru": "4dee5a75f21e6c64bac2e4835ea9ab91dc4426c2d01e31a5fe64db4287ed95f0",
+        "en": "e934f104a7a5c54a688dd83e0a8373ff3149a6c183a9879546d77daf146765ab"
+      }
+    },
+    {
+      "target_kind": "series",
+      "target_key": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+      "name_ru": "Автолегенды СССР — Милиция СССР",
+      "name_en": "Auto Legends of the USSR — Soviet Police",
+      "surfaces": ["real_series"],
+      "original_SHA256": {
+        "ru": "6b859314f5c97421037f2d651d5bee73168710ec011d2a8ae16f1f3b0b4c1cf0",
+        "en": "3a3b094a9863bb669b5385e36327d3fadf00e6660a49a4ef735c8436237cd233"
+      }
+    },
+    {
+      "target_kind": "series",
+      "target_key": "91697757-c5b4-5114-a000-862b113d3a41",
+      "name_ru": "Автолегенды СССР и Соцстран",
+      "name_en": "Auto Legends of the USSR and Socialist Countries",
+      "surfaces": ["real_series"],
+      "original_SHA256": {
+        "ru": "7306c8af063c0426c962001bba94fe7c97398ddfb8e3119e67bbe4722ce1ca16",
+        "en": "7dbabd69f7e7455785dde15541419877a1f6c27daff5bab0ce0bb81940ccbe8a"
+      }
+    },
+    {
+      "target_kind": "series",
+      "target_key": "c3226fef-4772-5210-a351-192f2f7f24b6",
+      "name_ru": "Автолегенды СССР. Спецвыпуски",
+      "name_en": "Auto Legends of the USSR — Special Editions",
+      "surfaces": ["real_series"],
+      "original_SHA256": {
+        "ru": "02dd1cd7331b1f499bcde6b76268f5a45060fd30d58b7a77bba93cbcf8392f3c",
+        "en": "8f0df4eb61fcdab70b4030186d77cda9c7c7fd3cf6185e8f1279b6d4643984ea"
+      }
+    },
+    {
+      "target_kind": "series",
+      "target_key": "7244ab28-1462-5965-9302-acdee28e1f7f",
+      "name_ru": "Автолегенды СССР. УАЗ на службе",
+      "name_en": "Auto Legends of the USSR — UAZ in Service",
+      "surfaces": ["real_series"],
+      "original_SHA256": {
+        "ru": "99eba5e83314366fdc1d8b559f24478a09549a4702afeda984aa5c907d3dcfd3",
+        "en": "4051b5132b116aeb5c9a30a03b902534b448f88c69d17e01483d4d87b0a53eca"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+      "name_ru": "Вега",
+      "name_en": "Vega",
+      "surfaces": ["factory_child"],
+      "original_SHA256": {
+        "ru": "8d5a56c90d31aef3e98c615683efe7982e3120df2eb5baf2d21362e44de10ce5",
+        "en": "c0c602cdc368c0b247a6447e87585d54b659410a70809660dae20fe9b5a6b7c0"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "name_ru": "ГАЗ",
+      "name_en": "GAZ",
+      "surfaces": ["factory_child"],
+      "original_SHA256": {
+        "ru": "f502ac1a276c2a12841627d97b3834d8000c50486a6fc1005b3812da3ce8a79d",
+        "en": "376564718c77a21605f54b6a56df3863171a03b463eceb3beebef51cbd74dbda"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+      "name_ru": "Двигатель",
+      "name_en": "Dvigatel",
+      "surfaces": ["factory_child"],
+      "original_SHA256": {
+        "ru": "708a4247236eeb061d38baae13b47ee6db4113602d0c95553d584a21cbb3d7f3",
+        "en": "856478c3ef5e13d5f5f760854cdabeeecab571bee6e8e077b3abe950c64af396"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "6bebc258-124e-4b5a-af88-3a6351ea5a06",
+      "name_ru": "Киевская фабрика игрушек",
+      "name_en": "Kyiv Toy Factory",
+      "surfaces": ["factory_child"],
+      "original_SHA256": {
+        "ru": "8e6d1ed1b810268ec65a739025a6b7ad2e3fe3228c511b6c079e2bb980165e08",
+        "en": "6d6209c05bedb2ea0ccdb52e4facf54700a8b28eb0d159165a81c03137158b77"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "d5feefa5-97be-4b19-b330-735c578d6aef",
+      "name_ru": "КЭМЗ",
+      "name_en": "KEMZ",
+      "surfaces": ["factory_child"],
+      "original_SHA256": {
+        "ru": "4e2f59e8c63c7e1e0cdbf3b76e04ab37f587c1a40a8d5392fa547632ef548bd4",
+        "en": "db2175b622bf81c962843418bb3590956763f8bbd3c0915df3471c9d507c3693"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+      "name_ru": "Прогресс (Москва)",
+      "name_en": "Progress (Moscow)",
+      "surfaces": ["factory_child"],
+      "original_SHA256": {
+        "ru": "2dbc8242257f9a78d519f956fef16222758e9854b52029bc086d5e87375ed4ab",
+        "en": "718c48e2b3618b7ba3f9bbaac02b6e330598c52c1027196b98f072ac32f2049d"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "f4e9b9f8-5516-44b1-a555-d6871144e88b",
+      "name_ru": "РААЗ",
+      "name_en": "RAAZ",
+      "surfaces": ["factory_child"],
+      "original_SHA256": {
+        "ru": "8809fa2023547235c53194cf4b5c2b25f1dbc472842a856bb321dd0894259cba",
+        "en": "a2123e155c7c03dc961a0521d330bb9708c3339ebb1a859fa91a8241e80d66dc"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+      "name_ru": "Советские ремейки",
+      "name_en": "Soviet Model Remakes",
+      "surfaces": ["factory_child"],
+      "original_SHA256": {
+        "ru": "2d29674b8530451fc6bdcdde0f1585ced1301bab02ddcfd70d9b4b0f21ee6854",
+        "en": "70f9cd11954bd447034dfa6d862a0555936ca0c81395c9cce7409c7e5b7e3ea8"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "94dbeed7-1eb1-4b4e-9f52-69535dace5a8",
+      "name_ru": "УАЗ",
+      "name_en": "UAZ",
+      "surfaces": ["factory_child"],
+      "original_SHA256": {
+        "ru": "b290d58641c4559c0984f3d321a3e893cafb6a6156a2fb74f2f1fa1f5fa67bd9",
+        "en": "0d0a03cc89c0c1d315071c50bc3045117dc1fe4e14d69a68c4599f8c4277df9a"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "96c44123-4381-4e57-90c7-d30952afbde0",
+      "name_ru": "Электромаш (Херсон)",
+      "name_en": "Elektromash (Kherson)",
+      "surfaces": ["factory_child"],
+      "original_SHA256": {
+        "ru": "d022a6b840b85f829bd2029f0a497dd58761d634c55938471121ba4e2f285342",
+        "en": "deff54a2ee22c5dc59fa6aea3d669250eae8eca4ab144e04ae9edd6ff02fa976"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "name_ru": "Электроприбор",
+      "name_en": "Elektropribor",
+      "surfaces": ["factory_child"],
+      "original_SHA256": {
+        "ru": "a770ed2d048858939fbe2b70c83974376492b35d737b2c803a54506aff1219ac",
+        "en": "23b37e80f8aa3c4b44d87d3ba800678d760da2c73b84d3f10dc0047e6ad3c546"
+      }
+    },
+    {
+      "target_kind": "manufacturer_group",
+      "target_key": "deagostini",
+      "name_ru": "DeAgostini",
+      "name_en": "DeAgostini",
+      "surfaces": ["group_or_section"],
+      "original_SHA256": {
+        "ru": "5c1342c81747125c03a5072ef9a85eeeee1923b8cce3d5527e6c16a9abe2c9db",
+        "en": "5c1342c81747125c03a5072ef9a85eeeee1923b8cce3d5527e6c16a9abe2c9db"
+      }
+    },
+    {
+      "target_kind": "manufacturer_group",
+      "target_key": "nash-avtoprom",
+      "name_ru": "Наш автопром",
+      "name_en": "Nash Avtoprom",
+      "surfaces": ["group_or_section"],
+      "original_SHA256": {
+        "ru": "165771eef08575a35efebff47d212c90895f3e37d3a087dae699c93f50c4d28e",
+        "en": "48834b7e83d638c9598309adeffeed8a0a9485f969d5530565fc50d97ce952b2"
+      }
+    },
+    {
+      "target_kind": "manufacturer_group",
+      "target_key": "saratov-lineage",
+      "name_ru": "Саратовская линия",
+      "name_en": "Saratov Lineage",
+      "surfaces": ["group_or_section"],
+      "original_SHA256": {
+        "ru": "1eff438e110cd59f386e1a6e7bd3c50338d5768be3eccaee78ab209ee94223b5",
+        "en": "0c176506f8fb1cdb4f3cccd9bc5174c4d20bfc524cbdfd8626aa00b50620d178"
+      }
+    },
+    {
+      "target_kind": "manufacturer_group",
+      "target_key": "soviet-factory-models",
+      "name_ru": "Советские заводские модели",
+      "name_en": "Soviet Factory Models",
+      "surfaces": ["group_or_section"],
+      "original_SHA256": {
+        "ru": "9ac86edad5bd506bacf73863c13d9624e89958f948e85c2968918e0b26ea63a2",
+        "en": "2596009942bc9278346da614423afc1baa480a96d32fa72e7dacd0e5b3ecc015"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "name_ru": "DeAgostini",
+      "name_en": "DeAgostini",
+      "surfaces": ["published_items_in_deagostini"],
+      "original_SHA256": {
+        "ru": "5c1342c81747125c03a5072ef9a85eeeee1923b8cce3d5527e6c16a9abe2c9db",
+        "en": "5c1342c81747125c03a5072ef9a85eeeee1923b8cce3d5527e6c16a9abe2c9db"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+      "name_ru": "Наш Автопром",
+      "name_en": "Nash Avtoprom (NAP)",
+      "surfaces": ["published_items_in_nash-avtoprom"],
+      "original_SHA256": {
+        "ru": "165771eef08575a35efebff47d212c90895f3e37d3a087dae699c93f50c4d28e",
+        "en": "48834b7e83d638c9598309adeffeed8a0a9485f969d5530565fc50d97ce952b2"
+      }
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+      "name_ru": "Радон",
+      "name_en": "Radon",
+      "surfaces": ["published_items_in_saratov-lineage"],
+      "original_SHA256": {}
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "3c2cd934-4486-4b19-9872-a8f2f1eaaadd",
+      "name_ru": "Аргон",
+      "name_en": "Argon",
+      "surfaces": ["published_items_in_saratov-lineage"],
+      "original_SHA256": {}
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "aa2e7ebf-29d3-48ed-840c-447a08c579ba",
+      "name_ru": "ПО «Тантал»",
+      "name_en": "Tantal Production Association",
+      "surfaces": ["published_items_in_saratov-lineage"],
+      "original_SHA256": {}
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "a7d1aa6b-a7c5-4cd4-92ad-d41f78c5e778",
+      "name_ru": "Агат",
+      "name_en": "Agat",
+      "surfaces": ["published_items_in_saratov-lineage"],
+      "original_SHA256": {}
+    },
+    {
+      "target_kind": "series",
+      "target_key": "e259db9a-93eb-4019-95d3-d084618362bd",
+      "name_ru": "Советские ремейки",
+      "name_en": "Soviet Model Remakes",
+      "surfaces": ["hidden_legacy_navigation_container"],
+      "original_SHA256": {
+        "ru": "2d29674b8530451fc6bdcdde0f1585ced1301bab02ddcfd70d9b4b0f21ee6854",
+        "en": "70f9cd11954bd447034dfa6d862a0555936ca0c81395c9cce7409c7e5b7e3ea8"
+      }
+    }
+  ]
+}

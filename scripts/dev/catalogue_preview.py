@@ -56,6 +56,7 @@ PUBLIC_QUERY = {
 MEDIA_ROUTE = "/api/v1/preview/media/"
 LOCAL_LOGO_ROUTE = "/api/v1/preview/logos/"
 LOCAL_LOGO_SCHEMA = "OMA_LOCAL_EN_LOGO_OVERRIDES_V1"
+LOCAL_LOGO_SCHEMA_V2 = "OMA_LOCAL_LOGO_OVERRIDES_V2"
 EDITORIAL_SCHEMA = "OMA_CATALOGUE_EDITORIAL_DESCRIPTIONS_V1"
 NAVIGATION_SCHEMA = "OMA_CATALOGUE_NAVIGATION_PRESENTATION_V1"
 LOCAL_LOGO_GROUPS = {
@@ -145,10 +146,10 @@ class LocalLogo:
 
 
 class LocalLogoOverrides:
-    """Only explicitly mapped EN assets, verified once and served from memory."""
+    """Explicit locale/target assets, verified once and served from memory."""
 
     def __init__(self):
-        self.targets: dict[tuple[str, str], LocalLogo] = {}
+        self.targets: dict[tuple[str, str, str], LocalLogo] = {}
         self.tokens: dict[str, LocalLogo] = {}
 
     @classmethod
@@ -163,8 +164,10 @@ class LocalLogoOverrides:
             if len(raw) > 1024 * 1024:
                 raise invalid
             payload = json.loads(raw)
-            if payload.get("schema") != LOCAL_LOGO_SCHEMA:
+            schema = payload.get("schema")
+            if schema not in {LOCAL_LOGO_SCHEMA, LOCAL_LOGO_SCHEMA_V2}:
                 raise invalid
+            scopes = {"en"} if schema == LOCAL_LOGO_SCHEMA else {"ru", "en"}
             items = payload.get("items")
             if not isinstance(items, list) or len(items) > 512:
                 raise invalid
@@ -173,8 +176,9 @@ class LocalLogoOverrides:
             total = 0
             for item in items:
                 kind, key = item.get("target_kind"), item.get("target_key")
+                locale = item.get("locale_scope")
                 if (
-                    item.get("locale_scope") != "en"
+                    locale not in scopes
                     or not isinstance(key, str)
                     or kind not in {"manufacturer", "series", "manufacturer_group"}
                     or (kind == "manufacturer_group" and key not in LOCAL_LOGO_GROUPS)
@@ -182,7 +186,7 @@ class LocalLogoOverrides:
                         kind != "manufacturer_group"
                         and not re.fullmatch(UUID_PATTERN, key)
                     )
-                    or (kind, key) in result.targets
+                    or (kind, key, locale) in result.targets
                 ):
                     raise invalid
                 filename, expected = item.get("filename"), item.get("sha256")
@@ -221,7 +225,7 @@ class LocalLogoOverrides:
                 ):
                     raise invalid
                 logo = LocalLogo(secrets.token_urlsafe(24), data, digest)
-                result.targets[(kind, key)] = logo
+                result.targets[(kind, key, locale)] = logo
                 result.tokens[logo.token] = logo
             return result
         except (OSError, ValueError, TypeError, AttributeError, RuntimeError):
@@ -230,7 +234,7 @@ class LocalLogoOverrides:
     def for_target(
         self, kind: str | None, key: str | None, locale: str
     ) -> LocalLogo | None:
-        return self.targets.get((kind, key)) if locale == "en" else None
+        return self.targets.get((kind, key, locale))
 
     def image(self, token: str) -> bytes:
         logo = self.tokens.get(token)
@@ -680,6 +684,14 @@ class PreviewBridge:
             return "manufacturer"
         if pointer and pointer[-1] == "series":
             return "series"
+        if pointer and pointer[-1] == "manufacturer_group":
+            return "manufacturer_group"
+        if (
+            len(pointer) >= 2
+            and pointer[-2] in {"manufacturer_groups", "presentation_groups"}
+            and isinstance(pointer[-1], int)
+        ):
+            return "manufacturer_group"
         if (
             len(pointer) >= 2
             and pointer[-2] == "series"
@@ -1228,7 +1240,7 @@ def main():
     )
     print(
         f"Read-only catalogue preview: http://127.0.0.1:{args.port}; "
-        f"{len(logos.targets)} local EN logo bindings, {len(editorial)} editorial descriptions; "
+        f"{len(logos.targets)} local logo bindings, {len(editorial)} editorial descriptions; "
         f"navigation projection {'enabled' if navigation else 'disabled'}; "
         "no account or write routes",
         flush=True,

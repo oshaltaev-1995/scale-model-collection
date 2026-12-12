@@ -1,0 +1,119 @@
+{
+  "schema": "OMA_NAVIGATION_ARTWORK_RENDERER_QA_V1",
+  "checked_at": "2026-12-12T17:31:51.606057+00:00",
+  "source_manifest": "reference/catalogue/catalogue-navigation-artwork-russo-v1.json",
+  "source_manifest_sha256": "ec6a46e5ce416a859f721537588d2ee78f8d2db32e6883ecafbf381de2ac35e6",
+  "output_directory": "External owner export folder: OMA_VERSTAS_Logos_Russo_20261212",
+  "output_manifest_sha256": "c10e5c175c2bb3f3b683ffc50f9079c5d000614b31fba95914c660ef741ce83d",
+  "counts": {
+    "artworks": 56,
+    "locale_variants": 112,
+    "SVG": 112,
+    "PNG": 112,
+    "bindings": 118,
+    "unique_PNG_SHA": 101
+  },
+  "font": {
+    "family": "Russo One",
+    "weight": 400,
+    "package": "@fontsource/russo-one",
+    "package_version": "5.3.1",
+    "font_version": "v18",
+    "source_font_files": [
+      {
+        "filename": "russo-one-latin-400-normal.woff",
+        "sha256": "e71371cdf766e09640a98917550c8b1517236ea897ac6b0fbbf5d30886344100"
+      },
+      {
+        "filename": "russo-one-cyrillic-400-normal.woff",
+        "sha256": "9569a3afd5cc2ac1fd3d62c582dd8324702bef4799791b081860c22ad35628fb"
+      },
+      {
+        "filename": "russo-one-latin-ext-400-normal.woff",
+        "sha256": "3119763085b7a6377aa25d42aa7bee98a2693e1a2d6bd1a0f1779d4b2e9cc4aa"
+      }
+    ],
+    "units_per_em": 1000,
+    "merged_cmap_glyphs": 402,
+    "merge_font_files_distributed": false,
+    "shaping": "HarfBuzz from decompressed/merged in-memory SFNT; actual advances/offsets and GPOS; no system-font fallback",
+    "license_file": "frontend/node_modules/@fontsource/russo-one/LICENSE",
+    "license": "OFL-1.1",
+    "copyright": "2011–2012 Jovanny Lemonad; Reserved Font Name Russo",
+    "font_license_note": "Original font files remain unchanged; only artwork paths/PNGs are outputs, no renamed/modified font is distributed."
+  },
+  "palette": {
+    "cream": "#F5EFE8",
+    "navy": "#243447",
+    "red": "#A63D40"
+  },
+  "rights_basis": "own_work",
+  "creation_method": "Codex-assisted project-created deterministic typographic artwork with licensed font; not official manufacturer marks; no AI raster generation",
+  "renderer": {
+    "vector": "path-only SVG; no fonts/text/image/filter references",
+    "raster": "ImageMagick MVG from exact same validated SVG path/rect geometry and transform",
+    "native_MSVG_not_used": "Host MSVG ignores path strokes; minimal reproduction verified. MVG renders them correctly.",
+    "text_visible_outer_outline_cap_fraction": 0.035,
+    "rules": "red fill with thin navy border",
+    "shadows_or_filters": false,
+    "python": "3.11.10",
+    "FontTools": "4.56.0",
+    "Pillow": "11.2.0"
+  },
+  "full_checks": {
+    "PNG_SHA": 112,
+    "SVG_SHA": 112,
+    "text_lines_exact_to_latest_manifest": 112,
+    "RGBA_1536x1024": 112,
+    "PNG_metadata_empty": 112,
+    "transparent_corner_and_clip_guards": 112,
+    "min_actual_alpha_margin_px": 167,
+    "navy_letter_region_guard": 112,
+    "min_solid_navy_cream_pixel_ratio_in_letter_region": 0.1968,
+    "NAP_corner_red_pixel_guards": 4,
+    "V2_loader_target_count": 118,
+    "all_GPOS_shaping_glyphs_nonzero": true,
+    "palette_font_manifest_mismatch_rejected": true,
+    "old_originals_overwritten": false
+  },
+  "checks": {
+    "renderer_unit_tests": 7,
+    "Ruff_scoped": "PASS",
+    "Python_format": "PASS"
+  },
+  "developer_files": [
+    {
+      "path": "scripts/dev/build_catalogue_navigation_artwork.py",
+      "sha256": "70d3321654e3caa08f06a9c0f4234710eb3c34b6b5e653d74da8eda5f781c384"
+    },
+    {
+      "path": "scripts/dev/test_build_catalogue_navigation_artwork.py",
+      "sha256": "8cff4d04a3531231b494eedb47a94db4813aefa38b824b16a272cb3f69569228"
+    }
+  ],
+  "scope": "New external/local artwork only; no frontend/backend assets edited, no production uploads/deployment, no Git operation.",
+  "final_reading_order_correction": {
+    "key": "the-best-of-auto-legends-of-the-ussr",
+    "locale": "en",
+    "reading_order": ["THE BEST OF", "AUTO LEGENDS", "OF THE USSR"],
+    "full_rebuild_variants": 112,
+    "changed_PNG_filenames": ["the-best-of-auto-legends-of-the-ussr.en.png"],
+    "changed_SVG_filenames": ["the-best-of-auto-legends-of-the-ussr.en.svg"],
+    "unchanged_PNG_variants": 111,
+    "unchanged_SVG_variants": 111,
+    "PNG_sha256": "7c08da76ee25a44dd5942267bbfda7c5c2941bacb10e34ced8cfaef41e32ed10",
+    "SVG_sha256": "16c605252b4da818f6cdcf9f2d50e352707b1f97026860abd2415abb6d4fdc9a"
+  },
+  "final_saratov_label_correction": {
+    "key": "saratov-lineage",
+    "locale": "en",
+    "reading_order": ["SARATOV", "LINE"],
+    "full_rebuild_variants": 112,
+    "changed_PNG_filenames": ["saratov-lineage.en.png"],
+    "changed_SVG_filenames": ["saratov-lineage.en.svg"],
+    "unchanged_PNG_variants": 111,
+    "unchanged_SVG_variants": 111,
+    "PNG_sha256": "822ef553ec7231eb1a41162232b61367314394aa53fb0f2299052f8e0505ea07",
+    "SVG_sha256": "468b4ae73e54778e213d39a0819b8a724d7049ee1526e5eb4b1572a06708cee4"
+  }
+}

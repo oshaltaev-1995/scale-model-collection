@@ -1,0 +1,730 @@
+{
+  "schema": "OMA_NAVIGATION_ARTWORK_LIVE_V1",
+  "local_origin": "http://127.0.0.1:28100",
+  "checked_exact_public_logo_bodies": 116,
+  "preserved_hidden_aliases_404": 2,
+  "navigation_metadata_surfaces_unchanged": [
+    "ru/overview",
+    "ru/manufacturer-groups",
+    "ru/manufacturers?page=1&page_size=100",
+    "ru/series?page=1&page_size=100",
+    "en/overview",
+    "en/manufacturer-groups",
+    "en/manufacturers?page=1&page_size=100",
+    "en/series?page=1&page_size=100"
+  ],
+  "targets": [
+    {
+      "target_kind": "manufacturer",
+      "target_key": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+      "locale_scope": "ru",
+      "sha256": "bb8a6e507497fb6ab1105258d52cd8acb8f7c82872b2475c7fcc28bc13fa0b05"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+      "locale_scope": "en",
+      "sha256": "bb8a6e507497fb6ab1105258d52cd8acb8f7c82872b2475c7fcc28bc13fa0b05"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "0268042b-96f1-4b37-9dae-681535d84003",
+      "locale_scope": "ru",
+      "sha256": "437a1ed28a0be076f23867cdf8b3b624d713e72cdcea82b15c2794559126d3a4"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "0268042b-96f1-4b37-9dae-681535d84003",
+      "locale_scope": "en",
+      "sha256": "437a1ed28a0be076f23867cdf8b3b624d713e72cdcea82b15c2794559126d3a4"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "836e1ee5-7942-44e9-b348-dfece17459c9",
+      "locale_scope": "ru",
+      "sha256": "8d15a703d573f2f5d803062ffa44f48c5d7295e8a5f93d511bf99d313e002805"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "836e1ee5-7942-44e9-b348-dfece17459c9",
+      "locale_scope": "en",
+      "sha256": "b946b719e8e910daa6444af850e350bc4354945bf1efd78d1c287180afa584a1"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "locale_scope": "ru",
+      "sha256": "4dbf4a0760cb5b1d866033552e773560760e56bdd3f42f8a92fdfe2426f4d9c2"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+      "locale_scope": "en",
+      "sha256": "75411a643528272102ed0e430355e37822fe9b98fd5c3234a44695228c242cf9"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "0bd0d63e-01fa-410c-99df-693d95d4b06e",
+      "locale_scope": "ru",
+      "sha256": "aae4a12ef52762988ddd0ca5f7cd591d459281e6510c8c07beac1b5a25cce218"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "0bd0d63e-01fa-410c-99df-693d95d4b06e",
+      "locale_scope": "en",
+      "sha256": "c1a9b4baae55003c9e177f10c4364bf10fe75ebf0145d7628c409d92fa80c4f2"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "82bd4087-1b86-408c-989a-ee4ff9cfbecb",
+      "locale_scope": "ru",
+      "sha256": "a896a89e9fe874af975c23acf38d109d62375afabda2cce87a66ec7f88472afd"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "82bd4087-1b86-408c-989a-ee4ff9cfbecb",
+      "locale_scope": "en",
+      "sha256": "49be82a7b5e47419c5f3abe0559f591b3e7e78ff8b5658e4cfe579ec3cbad1e4"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "c7faf5bf-5a97-448a-86dd-f7e091d804dc",
+      "locale_scope": "ru",
+      "sha256": "0602d910254c1bc851b58516d32728438582c9fb28e4ab8d8255b18e1efe2d61"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "c7faf5bf-5a97-448a-86dd-f7e091d804dc",
+      "locale_scope": "en",
+      "sha256": "d48825f0d8f49e89094e3692d960b3a03fdee8687e6e26a6dc7be1e57b5c67ee"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "ee4b3eef-4dd1-42ec-9fa4-ba553d59003e",
+      "locale_scope": "ru",
+      "sha256": "bf65a5320699f02cc1f5f494376a26b591f59aca55baf7621ffaf9c6f03fe812"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "ee4b3eef-4dd1-42ec-9fa4-ba553d59003e",
+      "locale_scope": "en",
+      "sha256": "8d0e40c862976f96dbf8567345ea5416ac12b1d1bd6d2fd45bab56635d7b3552"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "c3cac1d9-86c5-4620-a5a0-d87fc82f6661",
+      "locale_scope": "ru",
+      "sha256": "b66a34c823c67de8cc0024fa7c14cb92c7a8656fd081a9c0df70b99a16aa24ee"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "c3cac1d9-86c5-4620-a5a0-d87fc82f6661",
+      "locale_scope": "en",
+      "sha256": "c2d887956f23a6dc92022c6b76fa3f3ab3f88db2d68d65d8f7f2865492fd7147"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "e7b7a035-61ca-4e09-8903-4f4d6e81bd51",
+      "locale_scope": "ru",
+      "sha256": "35af45d17ecc6e47f004b2e50c5041f1647f3f69191e28d96b392f6b7a0de1f9"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "e7b7a035-61ca-4e09-8903-4f4d6e81bd51",
+      "locale_scope": "en",
+      "sha256": "99c02af6c24456b54ab3446c2b9d56fa73023dbfb8e8148606a33d0df94d1f14"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "326bba57-9a0b-41dc-b1df-e3e55907bc8f",
+      "locale_scope": "ru",
+      "sha256": "7340399ed3ba6b47fb8cfce7ad194708f01f894d53200deb9d73183f0fea8963"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "326bba57-9a0b-41dc-b1df-e3e55907bc8f",
+      "locale_scope": "en",
+      "sha256": "388461daedf869f8f816f27ff07942f2be2832506b5959d284ef4a15beb30c66"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+      "locale_scope": "ru",
+      "sha256": "104373081501a71b1a5b17f4634aea66196b054df4f39b3951d39e76ba6178f9"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+      "locale_scope": "en",
+      "sha256": "104373081501a71b1a5b17f4634aea66196b054df4f39b3951d39e76ba6178f9"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+      "locale_scope": "ru",
+      "sha256": "543dd0ff463a3e847ac30ba22fc181ca7c722fa24cb7bb2212788f78a7b090ad"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+      "locale_scope": "en",
+      "sha256": "6c901caf42e2e3746d96a25ebca7f07c9b0a9639c425e582d3a087227eb4aedb"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "19043478-ff2a-4595-9348-971be67aab60",
+      "locale_scope": "ru",
+      "sha256": "b1dca4454c6a4086125325af42961f9d7ef2a6b4cfc72828bdc01af358ae83b3"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "19043478-ff2a-4595-9348-971be67aab60",
+      "locale_scope": "en",
+      "sha256": "b1dca4454c6a4086125325af42961f9d7ef2a6b4cfc72828bdc01af358ae83b3"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+      "locale_scope": "ru",
+      "sha256": "225b2548158bb15b5beb66ec905a82fef9825b4bf31354e637fb7a4c4b8119f4"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+      "locale_scope": "en",
+      "sha256": "128b128d50a4b9671d884b4c525f5fd1dd60e2e53caf968a7d9624660aa9166c"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+      "locale_scope": "ru",
+      "sha256": "137bda03e987a276a7cd24a3e7af6c9ffd85c7bb8c01c05e940c3bdfc6778159"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+      "locale_scope": "en",
+      "sha256": "aa728f2d780da56fbacc69e943d24a0fa36ca7912df81f8047a8618b465d5046"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "06e08179-3f21-4227-85b6-64bb3c590e08",
+      "locale_scope": "ru",
+      "sha256": "7fffb22bf8906191bb6a83a2418bca834064756bf0cfbd6dc3522b2bd627ddea"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "06e08179-3f21-4227-85b6-64bb3c590e08",
+      "locale_scope": "en",
+      "sha256": "0e6031c8a2e14f4e9c9064b8b1b00ec0c132456dad4bd2f11d220b3f3a5de857"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "590714d5-2e5b-45be-b2f5-4a65e12bfd8c",
+      "locale_scope": "ru",
+      "sha256": "9f11a1278e80aa9df62f81eee3c788d36607718921d17b44235672a7ef42cc5f"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "590714d5-2e5b-45be-b2f5-4a65e12bfd8c",
+      "locale_scope": "en",
+      "sha256": "9f11a1278e80aa9df62f81eee3c788d36607718921d17b44235672a7ef42cc5f"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+      "locale_scope": "ru",
+      "sha256": "08b5a6750fae98e5f09cd58e148407e93a2c75ad389edf650c1a9a81e6c116be"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+      "locale_scope": "en",
+      "sha256": "08b5a6750fae98e5f09cd58e148407e93a2c75ad389edf650c1a9a81e6c116be"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "040596c4-a10c-43c5-82b8-71d4a60ad344",
+      "locale_scope": "ru",
+      "sha256": "50bd95ee32d8bf6c96fa7e9c42eea6973f86a905afb4ed2afb6b706d7cc3cfaa"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "040596c4-a10c-43c5-82b8-71d4a60ad344",
+      "locale_scope": "en",
+      "sha256": "50bd95ee32d8bf6c96fa7e9c42eea6973f86a905afb4ed2afb6b706d7cc3cfaa"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+      "locale_scope": "ru",
+      "sha256": "99092f5e6fe2711d9a5c5cb7bf9d3b7cd9364d82e1a3ae32636df8d708fed881"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+      "locale_scope": "en",
+      "sha256": "99092f5e6fe2711d9a5c5cb7bf9d3b7cd9364d82e1a3ae32636df8d708fed881"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+      "locale_scope": "ru",
+      "sha256": "dd60d5ee326d0b30a5ab3f9cd9b471adca51c4c7db72b0254cb7a51b13fc1155"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+      "locale_scope": "en",
+      "sha256": "05c39be55442b858390cb2d54936a554a70cf6476d14476cc9d587e1920758ef"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "36be965d-6008-5df4-9d2c-872123272b57",
+      "locale_scope": "ru",
+      "sha256": "8cb46efa11f9beb827853dae05de56626e96e8aa9f3a7d439713018af1c12332"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "36be965d-6008-5df4-9d2c-872123272b57",
+      "locale_scope": "en",
+      "sha256": "8cb46efa11f9beb827853dae05de56626e96e8aa9f3a7d439713018af1c12332"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+      "locale_scope": "ru",
+      "sha256": "d87320e3bb6ac4378634ea94cbf474764583be7565b429485f46837212e37706"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+      "locale_scope": "en",
+      "sha256": "d87320e3bb6ac4378634ea94cbf474764583be7565b429485f46837212e37706"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "9247bf3c-4983-4377-9e6b-b305c685d627",
+      "locale_scope": "ru",
+      "sha256": "4e2e9856bf0d37fcf39773a37291c110c9b440a36060ea2b4431f628b3a0bcb3"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "9247bf3c-4983-4377-9e6b-b305c685d627",
+      "locale_scope": "en",
+      "sha256": "46cb8940382d34b7cf7ca9af26115d79f54ec6290b11eeee0bd72161abc4eb08"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "cbc4c49c-28d8-4b74-8c13-aa57633ce4bb",
+      "locale_scope": "ru",
+      "sha256": "b526ad44fcc509034a9ff31aa39a5df97df35d494c172357ec8f66e7e63fe0f2"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "cbc4c49c-28d8-4b74-8c13-aa57633ce4bb",
+      "locale_scope": "en",
+      "sha256": "af008d29295627485d4ae8385ce573288b840bf4be9b0e8129abfab5513b2897"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "e852564d-fb53-4e64-a41c-43e808315426",
+      "locale_scope": "ru",
+      "sha256": "caaa3a02866182b2303c67c07a6b5628946428eb4c07fc8db087a326c0d373b8"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "e852564d-fb53-4e64-a41c-43e808315426",
+      "locale_scope": "en",
+      "sha256": "2819f62349f65d9a83a39e2e6b7604120fc26621d311f38f46f1996658b7108d"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+      "locale_scope": "ru",
+      "sha256": "9d1b16228d60afe3fac61496c734fb69074b1dc9caed4f87dd47bc3837d2b511"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+      "locale_scope": "en",
+      "sha256": "b4ba2237f3f901e9241d5e81bd51c1a4a0e3d01b4a81695575d03674318a4b32"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "2940a219-4f1c-42ab-8fd0-815a42cb4b98",
+      "locale_scope": "ru",
+      "sha256": "017a45a0f3f002b83c4b147eae1569f7fc9f56f18047dbc9478ead6715274220"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "2940a219-4f1c-42ab-8fd0-815a42cb4b98",
+      "locale_scope": "en",
+      "sha256": "4a58349f2e1f3d9b26d39147b668b1ee1e27c9a5f42f83a407e903c2c6b473e6"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "99973169-b81c-4725-b5df-1fae30f020c9",
+      "locale_scope": "ru",
+      "sha256": "3bc569c48ad851a5cc1def60016930019a94042ce69ab479e7a5d4d2d9aee39b"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "99973169-b81c-4725-b5df-1fae30f020c9",
+      "locale_scope": "en",
+      "sha256": "c1b99ad363bb9feb3fb7445eed126e8eb5f3cbe69e7a49d91eacef7f0015fa72"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "b872d0fc-a711-4597-8a95-e192fbdf8525",
+      "locale_scope": "ru",
+      "sha256": "1313f036a991f7df29f2391f17ab2eac283e184d51a880860beefb386a4c4477"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "b872d0fc-a711-4597-8a95-e192fbdf8525",
+      "locale_scope": "en",
+      "sha256": "176bd0929f48df7ce2b3c8bdba29db1542ba34edc51c2f5a7e6cdd6bb97b40fd"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "b39b47e8-658c-5487-87c6-9ca780b71962",
+      "locale_scope": "ru",
+      "sha256": "b082111c195580823f0b6b1f038a0e91006481d639f02478a0aa37e3f64f5b85"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "b39b47e8-658c-5487-87c6-9ca780b71962",
+      "locale_scope": "en",
+      "sha256": "503c366a6c909513607d3879aafa72ef6692be78690548b124eeadd75f2bd1b4"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "56ba47cd-f38e-55f7-9665-6c4697f38e99",
+      "locale_scope": "ru",
+      "sha256": "30a1c4024648993552b54adbcc00e77fa697ec8d1a58fb3a5250900fc1d24124"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "56ba47cd-f38e-55f7-9665-6c4697f38e99",
+      "locale_scope": "en",
+      "sha256": "bd7eb9d669c57a8cd9acbd27d657dfd7168b3429a57c3af09a389d9e5cdf976b"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+      "locale_scope": "ru",
+      "sha256": "8dd8e863f56ce83058b25e40e93f364e8a96e1dd37e114d58e7ae3351e001a3a"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+      "locale_scope": "en",
+      "sha256": "1699c4438f211323e31964a50c14993bdda54564f78af63799639928d6782c67"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "91697757-c5b4-5114-a000-862b113d3a41",
+      "locale_scope": "ru",
+      "sha256": "a03958920962b8fada13ef38fc4adf410157c9bbdacf7d6df34ace91a76f1d76"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "91697757-c5b4-5114-a000-862b113d3a41",
+      "locale_scope": "en",
+      "sha256": "d9764464ab547d703a461832a67e554b960e400f832ba2e1d9cae11d3c79b1bd"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "c3226fef-4772-5210-a351-192f2f7f24b6",
+      "locale_scope": "ru",
+      "sha256": "b574ff8a0ab544d5642341b58a9d730895f7922c6236ed0bcccb5deec49b8895"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "c3226fef-4772-5210-a351-192f2f7f24b6",
+      "locale_scope": "en",
+      "sha256": "4218373723481c33124db482991a6d9fc384bb158fff15fae90cfe271eadcdff"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "7244ab28-1462-5965-9302-acdee28e1f7f",
+      "locale_scope": "ru",
+      "sha256": "b08fd45b9e8eb07c8ebfc26db71af0e021d0e51a2c785a8d352f0700b664fc34"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "7244ab28-1462-5965-9302-acdee28e1f7f",
+      "locale_scope": "en",
+      "sha256": "0fa52b7d7463ac83ff30d9dc7b064a1d2b1c969d89493f57f23ce9aa6438ee1f"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+      "locale_scope": "ru",
+      "sha256": "96e65b8d948a3b089c6ea143bab0946a27e34298d427402f6e155ed3a24414c0"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+      "locale_scope": "en",
+      "sha256": "bfda64d54084f710cccd22e9a146486e9cd22e74522b1dc5a04306ee04fd88fd"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "locale_scope": "ru",
+      "sha256": "36b6e5642ce5537599a3bb6b3918ee095e9e3a7bfdaef8d1bc064765bb7dd113"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+      "locale_scope": "en",
+      "sha256": "f4c496dd38d7b2420271849b4ea035ac0dbc11180358cdfe8633a7b57240fc93"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+      "locale_scope": "ru",
+      "sha256": "a524deeadb1d7554b02f9ea09c62f17bbd724aee4562521b5dc4c6e2795092a9"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+      "locale_scope": "en",
+      "sha256": "09891c1640f467fdbef34fa45b92be4205239b8de9c9fcdbd761971ab03c288b"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "6bebc258-124e-4b5a-af88-3a6351ea5a06",
+      "locale_scope": "ru",
+      "sha256": "9b8fc9bb92d86c5be2753febef013f925899e4b5e4628c3ec19ead96091b0a55"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "6bebc258-124e-4b5a-af88-3a6351ea5a06",
+      "locale_scope": "en",
+      "sha256": "d61f8089452d4dce036bea57a24106d15672991079dd0c75a80c93820d2dcdc6"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "d5feefa5-97be-4b19-b330-735c578d6aef",
+      "locale_scope": "ru",
+      "sha256": "a21295b48625ce244ec11929a1cbee7fa2e0e4e6cbc910b031f03875e0ae31be"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "d5feefa5-97be-4b19-b330-735c578d6aef",
+      "locale_scope": "en",
+      "sha256": "84f4220b58807f091bc17e4a60007940bacfb28fad6543a87e5404fb8d7ad49d"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+      "locale_scope": "ru",
+      "sha256": "92dd8a29bb919ead41712d847a8814b46469d4c2e14e4390bbee43151d13b2d3"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+      "locale_scope": "en",
+      "sha256": "bcb76a93016c25a0403b7f3910ba6ffafced99b09757dcaa74c7e765bbb21b08"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "f4e9b9f8-5516-44b1-a555-d6871144e88b",
+      "locale_scope": "ru",
+      "sha256": "a2d37afacf40411663e431eecc58ed65ebb878344a7f060cf82fd01484cf7555"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "f4e9b9f8-5516-44b1-a555-d6871144e88b",
+      "locale_scope": "en",
+      "sha256": "72bb3451580aa053684d6310402695e60ccd816c0f64139dec26314cc0db5698"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+      "locale_scope": "ru",
+      "sha256": "ae508d341bb6c744cb1baea856a76a470b5c590ba081a602135a77846ef63060"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+      "locale_scope": "en",
+      "sha256": "eaca0eaec50a6a3a3f85626d49c52277df05cbb46380166a76665476889efd0a"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "94dbeed7-1eb1-4b4e-9f52-69535dace5a8",
+      "locale_scope": "ru",
+      "sha256": "268f826f5bf0e2818bf6370726c252e1b1cc6b9a3f6675d99b89ab298611c86e"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "94dbeed7-1eb1-4b4e-9f52-69535dace5a8",
+      "locale_scope": "en",
+      "sha256": "40f8d10be59820b65fc90a1512fb9ab5e830d673c8e1c059de976699a329a1c2"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "96c44123-4381-4e57-90c7-d30952afbde0",
+      "locale_scope": "ru",
+      "sha256": "719c7d71e392ee966b81a90ed7b1462e98fc90f18b57def8baa6dff0257c7d07"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "96c44123-4381-4e57-90c7-d30952afbde0",
+      "locale_scope": "en",
+      "sha256": "014baaaf43b163ae1b7d5fc8907c6704855b0c61f00328aabbe889684a48941f"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "locale_scope": "ru",
+      "sha256": "59ea5f5f89c944c8580655ab7c48330538b366d7faacd2352757e2ac5361b955"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "341af179-ae8e-42fe-8385-0d87dab124c6",
+      "locale_scope": "en",
+      "sha256": "138344d70642ded1f7f8b963d006ca8a0819beb7749663ebaa020aa289134376"
+    },
+    {
+      "target_kind": "manufacturer_group",
+      "target_key": "deagostini",
+      "locale_scope": "ru",
+      "sha256": "55f8771494b976320ac7e80ffbb70d0ea8a2dcf720ce92528389860eb40d8a5f"
+    },
+    {
+      "target_kind": "manufacturer_group",
+      "target_key": "deagostini",
+      "locale_scope": "en",
+      "sha256": "55f8771494b976320ac7e80ffbb70d0ea8a2dcf720ce92528389860eb40d8a5f"
+    },
+    {
+      "target_kind": "manufacturer_group",
+      "target_key": "nash-avtoprom",
+      "locale_scope": "ru",
+      "sha256": "08f416e127f279ed8d2a85ce12780b3c03326653aed8093aa2f479c93bd8d3b3"
+    },
+    {
+      "target_kind": "manufacturer_group",
+      "target_key": "nash-avtoprom",
+      "locale_scope": "en",
+      "sha256": "4f1008e9fd40a8ae20c772faa1c3bb75d2ee07435b83cf39667339cf5d363dc4"
+    },
+    {
+      "target_kind": "manufacturer_group",
+      "target_key": "saratov-lineage",
+      "locale_scope": "ru",
+      "sha256": "c59e68586cd7a54e580ce2a109049ecf1de5da1c46202d08fa3f5d84dec23c76"
+    },
+    {
+      "target_kind": "manufacturer_group",
+      "target_key": "saratov-lineage",
+      "locale_scope": "en",
+      "sha256": "7826fa78f596fb4ba6fe37cb0a0bad5419959b9263b9cf33e217ac89232b6714"
+    },
+    {
+      "target_kind": "manufacturer_group",
+      "target_key": "soviet-factory-models",
+      "locale_scope": "ru",
+      "sha256": "3d3dc506236869b6cd924ec15e24d8076168a56bad716765851e78192c4378ae"
+    },
+    {
+      "target_kind": "manufacturer_group",
+      "target_key": "soviet-factory-models",
+      "locale_scope": "en",
+      "sha256": "77ea3f8d3a3a368e7b46b9b1d98782933b49f913c852008878ca4a4c733cdb8c"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "locale_scope": "ru",
+      "sha256": "55f8771494b976320ac7e80ffbb70d0ea8a2dcf720ce92528389860eb40d8a5f"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "locale_scope": "en",
+      "sha256": "55f8771494b976320ac7e80ffbb70d0ea8a2dcf720ce92528389860eb40d8a5f"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+      "locale_scope": "ru",
+      "sha256": "08f416e127f279ed8d2a85ce12780b3c03326653aed8093aa2f479c93bd8d3b3"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+      "locale_scope": "en",
+      "sha256": "4f1008e9fd40a8ae20c772faa1c3bb75d2ee07435b83cf39667339cf5d363dc4"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+      "locale_scope": "ru",
+      "sha256": "001459b86f6f57b9a0a5d50e2e2148aa80ddfc6e6098d212a6a522dafc1dc4e8"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+      "locale_scope": "en",
+      "sha256": "d4fc13d6abc09b401f7ab68523ffb8b91365ae86e48aec5282f5d3a1b49340a7"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "3c2cd934-4486-4b19-9872-a8f2f1eaaadd",
+      "locale_scope": "ru",
+      "sha256": "08ba2c9f131889354dd3635a1fae5c4faadff6e98234a855f137d963d7d0175c"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "3c2cd934-4486-4b19-9872-a8f2f1eaaadd",
+      "locale_scope": "en",
+      "sha256": "86905cbcec9e7d095c4d475a925b645dabc427bcc1170296643265e69eb723f7"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "aa2e7ebf-29d3-48ed-840c-447a08c579ba",
+      "locale_scope": "ru",
+      "sha256": "6fb6e09276bb102fe7f46f0e59312b26419410ed76b69a8e5d075a06d2f05a81"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "aa2e7ebf-29d3-48ed-840c-447a08c579ba",
+      "locale_scope": "en",
+      "sha256": "cc714b74f012504cea19f8a8e769cb89ddd406e39272fec3d0434fcbd85cd8d1"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "a7d1aa6b-a7c5-4cd4-92ad-d41f78c5e778",
+      "locale_scope": "ru",
+      "sha256": "fb5dcb761d5ec3a3a5385fdb5af99e50c9ffaab069c06b596b7bc0f473a9f686"
+    },
+    {
+      "target_kind": "manufacturer",
+      "target_key": "a7d1aa6b-a7c5-4cd4-92ad-d41f78c5e778",
+      "locale_scope": "en",
+      "sha256": "82d5f34bde8b02b98ba1702e92ced954d53798b5efd6955a168f193c34f67c2f"
+    },
+    {
+      "target_kind": "series",
+      "target_key": "e259db9a-93eb-4019-95d3-d084618362bd",
+      "locale_scope": "ru",
+      "legacy_hidden_alias": true,
+      "public_status": 404
+    },
+    {
+      "target_kind": "series",
+      "target_key": "e259db9a-93eb-4019-95d3-d084618362bd",
+      "locale_scope": "en",
+      "legacy_hidden_alias": true,
+      "public_status": 404
+    }
+  ],
+  "production_mutations": 0,
+  "private_cookies_used": false
+}

@@ -1,0 +1,109 @@
+{
+  "schema": "OMA_NAVIGATION_ARTWORK_VALIDATION_V1",
+  "checked_at": "2026-12-12T17:34:47.284369+00:00",
+  "scope": "Owner-requested local manufacturer/group/series artwork refresh with explicit cream/navy/red correction.",
+  "counts": {
+    "manufacturers": 41,
+    "groups": 4,
+    "public_series": 13,
+    "existing_hidden_series_alias": 1,
+    "targets": 59,
+    "artworks": 56,
+    "locale_variants": 112,
+    "SVG": 112,
+    "PNG": 112,
+    "target_locale_bindings": 118
+  },
+  "palette": {
+    "cream": "#F5EFE8",
+    "navy": "#243447",
+    "red": "#A63D40"
+  },
+  "font": {
+    "family": "Russo One",
+    "weight": 400,
+    "package": "@fontsource/russo-one",
+    "version": "5.3.1"
+  },
+  "checks": {
+    "renderer_unit_tests": 7,
+    "preview_protocol_and_preparation_tests": 38,
+    "all_112_asset_guards": "PASS",
+    "RU_EN_118_bindings": "PASS",
+    "old_originals_preserved": true,
+    "solid_palette_and_alpha_preserved_in_lossless_preview": true,
+    "live_public_logo_hashes": 116,
+    "hidden_alias_404_preserved": 2,
+    "navigation_metadata_surfaces_unchanged": 8,
+    "renderer_Ruff_and_scoped_format": "PASS",
+    "preview_Ruff_and_scoped_format": "PASS",
+    "archive_CRC": "PASS"
+  },
+  "browser": {
+    "RU_catalogue_compact_logos": "16/16 loaded from new local logo route",
+    "RU_home_carousel": "PASS",
+    "EN_home_carousel": "PASS; Saratov line final lettering observed",
+    "EN_DeAgostini_series_cards": "PASS; 10 series plus manufacturer logo",
+    "EN_series_mobile_402": "PASS; no horizontal overflow",
+    "default_viewport_restored": true,
+    "local_tab_left_on_RU_home": true,
+    "synthetic_session_preserved": true
+  },
+  "export": {
+    "folder_name": "OMA_VERSTAS_Logos_Russo_20261212",
+    "master_manifest_sha256": "c10e5c175c2bb3f3b683ffc50f9079c5d000614b31fba95914c660ef741ce83d",
+    "design_manifest_sha256": "ec6a46e5ce416a859f721537588d2ee78f8d2db32e6883ecafbf381de2ac35e6",
+    "zip_filename": "OMA_VERSTAS_Logos_Russo_20261212.zip",
+    "zip_bytes": 6501996,
+    "zip_sha256": "d98dadf952b9f714d27abf27c7496f5b0570c5289ab23c3bfb392e956afc5bdc",
+    "contact_sheets": [
+      {
+        "filename": "contact-sheet-en-1.png",
+        "sha256": "9eef0716502dbefd3ea06b052aaefe545473477f97f6045ea5f3af34bbc1a4aa"
+      },
+      {
+        "filename": "contact-sheet-en-2.png",
+        "sha256": "894cffa33fc5882b3c2579fbb99acb3f7930112d41e5a6e19fdcb2081dd5718c"
+      },
+      {
+        "filename": "contact-sheet-ru-1.png",
+        "sha256": "b1cd6ad54c9678a15f1fe92dc7e45a28f84dc977494dfe89ec90ce011fced45f"
+      },
+      {
+        "filename": "contact-sheet-ru-2.png",
+        "sha256": "212a96fea357e06fa63266274ba4742d3327f5f4ba497a388a5a0382c77a9b80"
+      }
+    ],
+    "font_license_copied": true
+  },
+  "limits": [
+    "No production upload, activation, schema migration or model/media publication.",
+    "Full application suites not repeated because product frontend/backend code did not change; focused tool tests and browser checks cover this package."
+  ],
+  "source_files": [
+    {
+      "path": "scripts/dev/build_catalogue_navigation_artwork.py",
+      "sha256": "70d3321654e3caa08f06a9c0f4234710eb3c34b6b5e653d74da8eda5f781c384"
+    },
+    {
+      "path": "scripts/dev/test_build_catalogue_navigation_artwork.py",
+      "sha256": "8cff4d04a3531231b494eedb47a94db4813aefa38b824b16a272cb3f69569228"
+    },
+    {
+      "path": "scripts/dev/catalogue_preview.py",
+      "sha256": "eaf62b3bb73da26deace0b333a33ecc434b9b37de07be1f557dbdfa39ac5cbd1"
+    },
+    {
+      "path": "scripts/dev/prepare_catalogue_logo_preview.py",
+      "sha256": "ea43e3c8a347a1866f590d69e3d49d2f62710857eba2b4c0fe1b3f0a99660f71"
+    },
+    {
+      "path": "scripts/dev/test_catalogue_preview.py",
+      "sha256": "64ea8e90051eb8dd81bdb8e760164b26c48b961b5029638e3482177414debb7c"
+    },
+    {
+      "path": "reference/catalogue/catalogue-navigation-artwork-russo-v1.json",
+      "sha256": "ec6a46e5ce416a859f721537588d2ee78f8d2db32e6883ecafbf381de2ac35e6"
+    }
+  ]
+}

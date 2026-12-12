@@ -43,11 +43,12 @@ Image bytes are cached in bounded process memory, and uncached grants older than
 from the public API before fetching. Upstream forbidden/expired grants trigger one refresh. No
 persistent photo copies are created.
 
-## Local English logos
+## Local catalogue logos (RU and EN)
 
-An optional, explicit manifest can replace logos in the English preview without uploading or
-changing anything in production. Prepare display copies with the backend's existing logo
-normalization first; originals and the source manifest remain unchanged:
+An optional, explicit manifest can replace catalogue logos independently in RU and EN without
+uploading or changing anything in production. The existing EN manifest remains supported. Prepare
+display copies from originals with the backend's existing logo normalization when required; originals
+and the source manifest remain unchanged:
 
 ```sh
 backend/.venv/bin/python3.14 scripts/dev/prepare_catalogue_logo_preview.py \
@@ -64,29 +65,62 @@ python3 -B scripts/dev/catalogue_preview.py --port 28100 \
   --logo-directory work/english-logos-20261210/display
 ```
 
-Both flags must be supplied together. The display assets use the existing production logo
-processing pipeline so transparent margins do not make EN logos appear smaller than RU. Original
-source files and their canonical checksums remain separate. The loader never edits an image.
+Both flags must be supplied together. By default, preparation uses the existing production logo
+processing pipeline, including its WebP intermediate, so transparent margins do not make EN logos
+appear smaller than RU. Original source files and their canonical checksums remain separate. The
+loader never edits an image.
 
-Manifest schema is `OMA_LOCAL_EN_LOGO_OVERRIDES_V1`, with `items` containing `target_kind`
-(`manufacturer`, `series`, `manufacturer_group`), `target_key` (exact UUID or supported group key),
-`locale_scope: "en"`, relative PNG `filename`, and lowercase `sha256`. Optional `width`, `height`
-and `size_bytes` must also match. Additional provenance fields may be retained. No
-`asset_directory` is required or trusted for file access: only the explicit directory argument
-sets the allowed root.
+For newly rendered flat-colour vector artwork, add `--lossless-vector` to the preparation command.
+This opt-in **local preview** mode requires a single-frame transparent RGBA PNG with visible artwork.
+It fully decodes the original, crops to alpha bounds with 4% optical padding (minimum 8px, clipped to
+the source canvas), applies a 960×640 LANCZOS thumbnail bound, and writes PNG at compression level 9.
+There is no WebP intermediate, avoiding lossy shifts of solid navy/cream colours; resampling may
+still introduce antialiased edge colours. Original bytes and source hashes remain unchanged.
+The output manifest records `preview_preparation_mode: "lossless_vector"` and the actual processing
+steps. This mode does not change the production logo processor or its activation workflow. Without
+the flag, the legacy processing path and metadata remain unchanged.
 
-Startup rejects duplicate targets, unsupported scopes, absolute/traversing paths, symlink escapes,
-checksum mismatches, oversized files and invalid PNG signature/IHDR/dimensions. This is a bounded
+Two manifest versions are supported:
+
+- `OMA_LOCAL_EN_LOGO_OVERRIDES_V1`: the unchanged legacy contract, accepting only `locale_scope: "en"`.
+- `OMA_LOCAL_LOGO_OVERRIDES_V2`: independent `locale_scope: "ru"` or `"en"` entries. Bindings are keyed
+  by `(target_kind, target_key, locale_scope)`, so one target can have distinct RU/EN artwork.
+
+Each `items` entry contains `target_kind` (`manufacturer`, `series`, `manufacturer_group`),
+`target_key` (exact UUID or supported group key), `locale_scope`, relative PNG `filename` and
+lowercase `sha256`. Optional `width`, `height` and `size_bytes` must also match. A duplicate exact
+locale/target binding is rejected; multiple exact targets may intentionally reuse one checked file.
+Manufacturer and series UUIDs remain separate kinds. Supported group keys are `deagostini`,
+`nash-avtoprom`, `saratov-lineage` and `soviet-factory-models`.
+
+Additional provenance fields may be retained as metadata; they do not prove review, grant file
+access or activate production artwork. Record original hashes and rights evidence under the existing
+[logo-source workflow](../CATALOGUE_LOGO_SOURCES.md). No `asset_directory` is required or trusted for
+file access: only the explicit directory argument sets the allowed root. Preparation requires PNG
+basenames; use distinct names such as `maker.ru.png` and `maker.en.png` for different artwork. Do not
+feed already-normalized display copies through the original-to-display pipeline again merely to
+merge manifests. Use the generated V2 manifest with the same `--logo-manifest`/`--logo-directory`
+flags; restarting the adapter loads its checked bytes.
+
+Startup rejects duplicate locale/target bindings, unsupported scopes, absolute/traversing paths,
+symlink escapes, checksum mismatches, oversized files and invalid PNG signature/IHDR/dimensions.
+Limits remain 1 MiB per manifest, 512 entries, 8 MiB per file and 128 MiB of unique file bytes. This is a bounded
 header check for separately reviewed, checksum-pinned static 8-bit RGB/RGBA PNG assets, not a
 general-purpose image upload validator. Verified bytes stay in bounded memory; changing a file
 after startup does not alter the served image. Restart after preparing a revised manifest.
 
-Bindings are applied to the exact entity kind and ID in public manufacturer, series and group
-lists/details, nested catalogue entities, and the same local discovery response. They apply only
-to EN. RU, unlisted targets and missing EN assets retain the upstream logo; fallback artwork is
-not automatically classified as English or language-neutral. The 10 December source manifest
-covers all 45 targets after the Owner supplied the English Dosug original. Local logos use opaque
-`/api/v1/preview/logos/<token>` URLs. This route
+Bindings are applied to the exact entity kind, ID and locale in public manufacturer, series and
+group lists/details, nested catalogue entities, overview presentation groups and the same local
+discovery response. The Soviet factory group prefers an explicit local override to its static
+`group_logo_paths`, including its group banner and home projection; child manufacturer details use
+their own bindings. Names, UUIDs, counts and navigation roles are unchanged.
+
+Unlisted targets and missing locale entries retain the upstream logo; the opposite locale is never
+substituted. Legacy EN-only manifests still leave RU unchanged. Fallback artwork is not automatically
+classified as English or language-neutral. The original 10 December source manifest covers 45 EN
+targets after the Owner supplied the English Dosug original; later working manifests may add exact
+targets separately. That historical inventory is not a completeness claim for a new logo package.
+Local logos use opaque `/api/v1/preview/logos/<token>` URLs. This route
 serves only verified in-memory PNGs, not arbitrary filenames or remote URLs. No account session,
 production upload, owner API call or additional write route is introduced.
 
@@ -200,3 +234,28 @@ For this local review, set `SMC_LOCALIZED_DISABLE_SERVICE_WORKER=true`. The serv
 for locale `ngsw.json` and serves Angular's bundled official safety worker in place of
 `ngsw-worker.js`, retiring an older cached local application. This affects the development
 server only; production PWA files and normal default server behaviour are unchanged.
+
+## Rebuilding the unified typographic artwork
+
+The bilingual lettering, hierarchy and exact target bindings live in
+`reference/catalogue/catalogue-navigation-artwork-russo-v1.json`. The offline renderer requires
+FontTools/Pillow, `hb-shape`, ImageMagick and the pinned frontend Russo One files. It writes
+path-only SVG and transparent PNG originals; no system-font fallback or old-logo raster editing
+is used. The font subsets merge only in memory, and the original OFL font is not redistributed.
+
+```sh
+backend/.venv/bin/python3.14 scripts/dev/build_catalogue_navigation_artwork.py \
+  --manifest reference/catalogue/catalogue-navigation-artwork-russo-v1.json \
+  --font-directory frontend/node_modules/@fontsource/russo-one/files \
+  --output-directory work/navigation-artwork-russo/originals
+
+backend/.venv/bin/python3.14 scripts/dev/prepare_catalogue_logo_preview.py \
+  --manifest work/navigation-artwork-russo/originals/preview-manifest.json \
+  --logo-directory work/navigation-artwork-russo/originals \
+  --output-directory work/navigation-artwork-russo/display \
+  --lossless-vector
+```
+
+Use the prepared display manifest/directory with the adapter flags above. Original and display
+roots must remain separate. This offline/local process does not activate production logos; the
+existing Owner/Admin upload and exact locale-slot workflow remains separate.

@@ -144,6 +144,22 @@ or activation. The production database was read-only checked at revision
 uploads there. Keep original binaries outside Git. See
 `docs/development/CATALOGUE_PREVIEW.md` for the optional local preview manifest.
 
+## Unified Russo One artwork — local preview, 12 December 2026
+
+The owner requested a common typeface and palette for manufacturers, groups and series in both
+languages: Russo One 400, cream #F5EFE8, navy #243447 and red #A63D40. This is newly created,
+Codex-assisted project typography under `own_work`, using the licensed Russo One font. It is not
+an official manufacturer/publisher mark and does not change the earlier source/activation records.
+
+The editable source is
+[`catalogue-navigation-artwork-russo-v1.json`](../reference/catalogue/catalogue-navigation-artwork-russo-v1.json).
+It binds 59 existing targets to 56 signs and 112 RU/EN variants, including the existing hidden remakes
+container alias. New path-only SVG and transparent PNG masters remain in the owner's external
+working folder; old originals, production active rows and rights history remain unchanged.
+The optional local V2 preview supports independent RU/EN bindings and lossless display preparation.
+No production upload, activation or migration was performed. See the
+[implementation report](renovation-2026/reports/2026-12-12-russo-navigation-artwork.md).
+
 ## Exact external-folder review
 
 Snapshot of `/Users/olegshaltaev/Desktop/каталог/logo` on 2026-10-21 contains

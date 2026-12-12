@@ -96,8 +96,52 @@ a:hover {
   display: none;
 }
 .catalogue-overview .catalogue-results-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
   text-align: center;
   margin-bottom: 16px;
+}
+.catalogue-results-heading > div {
+  grid-column: 2;
+}
+.create-manufacturer {
+  display: inline-flex;
+  grid-column: 3;
+  justify-self: end;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  border: 1px solid #243447;
+  border-radius: 999px;
+  padding: 11px 20px;
+  background: #243447;
+  color: #f5efe8;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.create-manufacturer svg {
+  flex-shrink: 0;
+}
+.create-manufacturer:hover {
+  border-color: #a63d40;
+  background: #a63d40;
+  color: #f5efe8;
+}
+@media (width <= 1200px) {
+  .catalogue-overview .catalogue-results-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .catalogue-results-heading > div,
+  .create-manufacturer {
+    grid-column: 1;
+    justify-self: center;
+  }
 }
 .catalogue-overview-grid,
 .catalogue-grid {

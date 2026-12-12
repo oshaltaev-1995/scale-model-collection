@@ -62,15 +62,25 @@
               Manufacturers
             </h2>
           </div>
+          @if (!workspace.demo && auth.user()?.is_owner_admin) {
+            <a
+              class="create-manufacturer"
+              routerLink="/catalogue/manage"
+              [queryParams]="{ kind: 'manufacturers', create: 1 }"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path
+                  d="M12 5v14M5 12h14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span i18n="@@catalogueContextCreateManufacturer">Create a manufacturer</span>
+            </a>
+          }
         </div>
-        @if (!workspace.demo && auth.user()?.is_owner_admin) {
-          <a
-            routerLink="/catalogue/manage"
-            [queryParams]="{ kind: 'manufacturers', create: 1 }"
-            i18n="@@catalogueContextCreateManufacturer"
-            >Create a manufacturer</a
-          >
-        }
         <ul class="catalogue-overview-grid">
           @for (catalogue of visibleCatalogues(); track catalogue.key) {
             <li>

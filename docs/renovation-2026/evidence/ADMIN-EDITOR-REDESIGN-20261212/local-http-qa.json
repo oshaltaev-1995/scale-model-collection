@@ -1,0 +1,22 @@
+{
+  "schema": "OMA_LOCAL_ADMIN_HTTP_QA_V1",
+  "created_at": "2026-12-12T19:44:08.827855+00:00",
+  "database": "smc_account_ui_visual_test",
+  "production_mutations": 0,
+  "tests": {
+    "anonymous_admin_denied": true,
+    "real_owner_auth": true,
+    "maker_create_edit_refetch": true,
+    "draft_logo_upload_activate_and_same_origin_read": true,
+    "series_item_create_edit_refetch": true,
+    "real_media_worker_quick_publish_public_refetch": true,
+    "only_qa_records_archived_baseline_restored": true,
+    "ordinary_account_not_admin_and_favourites_images_preserved": true
+  },
+  "public_items_after_qa": 4057,
+  "synthetic_fixture_ids": {
+    "manufacturer": "75055cc6-2241-40eb-80fd-bc7e10b89184",
+    "series": "c917addc-a58a-42e1-b068-2179dc0893f3",
+    "item": "33ef5fe6-7e5d-4c14-88f8-9c080c8f0686"
+  }
+}

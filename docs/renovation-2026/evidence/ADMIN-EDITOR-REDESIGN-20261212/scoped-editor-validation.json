@@ -1,0 +1,70 @@
+{
+  "schema": "OMA_CATALOGUE_INLINE_EDITORS_QA_V1",
+  "checked_at": "2026-12-12T19:43:38.131636+00:00",
+  "checks": {
+    "focused_suites": {
+      "tests": 38,
+      "files": 2,
+      "result": "PASS",
+      "command": "npm test -- --include=src/app/catalogue/catalogue-manage-page.spec.ts --include=src/app/catalogue/catalogue-logo-page.spec.ts"
+    },
+    "preserved_standalone_logo_regressions": 21,
+    "ESLint_scoped": "PASS",
+    "Prettier_8_files": "PASS"
+  },
+  "coverage": [
+    "manufacturer/series editor without duplicate index or all-item queries",
+    "stable draft creation and same-editor inline logo",
+    "exact authoring lock version, explicit publication and archive, conflict reload",
+    "fixed logo target and language/CAS isolation; no parent URL mutation",
+    "explicit own-work/generated file attestation and invalidation on file/basis change",
+    "existing logo history, disable, upload/resume/retry retained",
+    "late identity response ignored and duplicate embedded DOM IDs prevented",
+    "Reviewer sees no write forms or privileged initial requests",
+    "optional group logo only for matching actual landing manufacturer"
+  ],
+  "inline_contract": {
+    "component": "CatalogueLogoPage",
+    "inputs": [
+      "embeddedTarget:{kind,key}|null",
+      "authorName:string"
+    ],
+    "output": "busyChange:boolean",
+    "author_prefill": "Account profile account_name only after explicit own_work selection; email is not used as author"
+  },
+  "scope": "Frontend editor components/specs only; no shared-service, route, locale, backend, production, Docker or Git mutations by this agent. Root owns full build/browser acceptance.",
+  "files": [
+    {
+      "path": "frontend/src/app/catalogue/catalogue-manage-page.ts",
+      "sha256": "8a3034dcbf6b4c13cca9eed6e590e4a6c4a7c4ff257282d3aaf7c2dd43b9bdef"
+    },
+    {
+      "path": "frontend/src/app/catalogue/catalogue-manage-page.html",
+      "sha256": "784adc568028b4a603c793d8c122791024a8ddc15cb90a91719dd0136a7aa6b3"
+    },
+    {
+      "path": "frontend/src/app/catalogue/catalogue-manage-page.scss",
+      "sha256": "0ead4fd3d62f8833e3133a6b92b77519e87ed4877c4f5467d9912af651897a0f"
+    },
+    {
+      "path": "frontend/src/app/catalogue/catalogue-manage-page.spec.ts",
+      "sha256": "e06323875019935fa79aaa4f80cc4c9e56f4c8db9ff955144d5919970038c6e4"
+    },
+    {
+      "path": "frontend/src/app/catalogue/catalogue-logo-page.ts",
+      "sha256": "218ebda0e61a250e5c1a029f09cf99fbf9acd35f341b16335a08648c162bd806"
+    },
+    {
+      "path": "frontend/src/app/catalogue/catalogue-logo-page.html",
+      "sha256": "9a43105d13910ac046b625e158af60ca3163df5e3f8d56acb190821d6b121e8a"
+    },
+    {
+      "path": "frontend/src/app/catalogue/catalogue-logo-page.scss",
+      "sha256": "10469d02125e1ff7f3786b96ed58f83baa1cb38b3080ac9807e75a813f663502"
+    },
+    {
+      "path": "frontend/src/app/catalogue/catalogue-logo-page.spec.ts",
+      "sha256": "4eb727a5e8337073b009d8a33249eeec81002608ae5a673f09c7d7940725c6f0"
+    }
+  ]
+}

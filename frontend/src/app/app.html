@@ -84,68 +84,6 @@
       ><span class="nav-icon" aria-hidden="true"></span
       ><span i18n="@@navCatalogueBrowse">Catalogue</span></a
     >
-    @if (auth.user()?.is_owner_admin) {
-      <a
-        data-nav-icon="records"
-        routerLink="/catalogue/manage"
-        routerLinkActive="active"
-        ariaCurrentWhenActive="page"
-        (click)="mobile && closeMobileMenu(false)"
-        ><span class="nav-icon" aria-hidden="true"></span
-        ><span i18n="@@navCatalogueRecords">Catalogue records</span></a
-      >
-      <a
-        data-nav-icon="images"
-        routerLink="/catalogue/media"
-        [class.active]="catalogueMediaSection() === 'images'"
-        [attr.aria-current]="catalogueMediaSection() === 'images' ? 'page' : null"
-        (click)="mobile && closeMobileMenu(false)"
-        ><span class="nav-icon" aria-hidden="true"></span
-        ><span i18n="@@navCatalogueImages">Images</span></a
-      >
-    } @else if (canManageCatalogue(auth.user())) {
-      <a
-        data-nav-icon="images"
-        routerLink="/catalogue/media-review"
-        [queryParams]="{ view: 'images' }"
-        [class.active]="catalogueMediaSection() === 'images'"
-        [attr.aria-current]="catalogueMediaSection() === 'images' ? 'page' : null"
-        (click)="mobile && closeMobileMenu(false)"
-        ><span class="nav-icon" aria-hidden="true"></span
-        ><span i18n="@@navCatalogueImages">Images</span></a
-      >
-    }
-    @if (canManageCatalogue(auth.user())) {
-      <a
-        data-nav-icon="review"
-        routerLink="/catalogue/media-review"
-        [class.active]="catalogueMediaSection() === 'review'"
-        [attr.aria-current]="catalogueMediaSection() === 'review' ? 'page' : null"
-        (click)="mobile && closeMobileMenu(false)"
-        ><span class="nav-icon" aria-hidden="true"></span
-        ><span i18n="@@catalogueIllustrationReviewTitle">Review queue</span></a
-      >
-      <a
-        data-nav-icon="duplicates"
-        routerLink="/catalogue/duplicates"
-        routerLinkActive="active"
-        ariaCurrentWhenActive="page"
-        (click)="mobile && closeMobileMenu(false)"
-        ><span class="nav-icon" aria-hidden="true"></span
-        ><span i18n="@@navCatalogueDuplicates">Duplicates</span></a
-      >
-    }
-    @if (auth.user()?.is_owner_admin) {
-      <a
-        data-nav-icon="logos"
-        routerLink="/catalogue/logos"
-        routerLinkActive="active"
-        ariaCurrentWhenActive="page"
-        (click)="mobile && closeMobileMenu(false)"
-        ><span class="nav-icon" aria-hidden="true"></span
-        ><span i18n="@@navCatalogueLogos">Logos</span></a
-      >
-    }
   </div>
 
   <div class="nav-group">
@@ -292,7 +230,7 @@
         ariaCurrentWhenActive="page"
         (click)="mobile && closeMobileMenu(false)"
         ><span class="nav-icon" aria-hidden="true"></span
-        ><span i18n="@@navAdministration">Administration</span></a
+        ><span i18n="@@managementTitle">Management</span></a
       >
     }
   </div>

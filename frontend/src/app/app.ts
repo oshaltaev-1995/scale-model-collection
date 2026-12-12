@@ -81,6 +81,8 @@ export class App implements OnInit, OnDestroy {
           '/forgot-password',
           '/reset-password',
           '/account',
+          '/admin',
+          '/catalogue/manage',
           '/account/confirm-email',
           '/account/recover',
           '/wishlist',
@@ -92,6 +94,7 @@ export class App implements OnInit, OnDestroy {
         ].includes(path) ||
         path === '/catalogue' ||
         path === '/catalogue/search' ||
+        /^\/catalogue\/manage\/items\/[^/]+$/u.test(path) ||
         /^\/catalogue\/(?:manufacturers|manufacturer-groups|sections|series|items)\/[^/]+$/u.test(
           path,
         ))

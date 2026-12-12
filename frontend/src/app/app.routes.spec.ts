@@ -456,7 +456,7 @@ describe('catalogueItemWorkspaceGuard', () => {
     }
   });
 
-  it('keeps Reviewer access read-only to existing items and blocks creation', async () => {
+  it('keeps the modern model editor exclusive to Owner/Admin for existing and new items', async () => {
     const tree = {} as UrlTree;
     const router = { createUrlTree: vi.fn(() => tree) };
     TestBed.configureTestingModule({
@@ -478,7 +478,7 @@ describe('catalogueItemWorkspaceGuard', () => {
           catalogueItemWorkspaceGuard(route('item-a'), {} as never),
         ) as Observable<boolean | UrlTree>,
       ),
-    ).toBe(true);
+    ).toBe(tree);
     expect(
       await firstValueFrom(
         TestBed.runInInjectionContext(() =>

@@ -1,8 +1,10 @@
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
 import { BehaviorSubject, of, Subject, throwError } from 'rxjs';
 
 import { routes } from '../app.routes';
+import { AuthService } from '../core/auth.service';
 import {
   CatalogueManufacturer,
   CatalogueManufacturerGroup,
@@ -63,6 +65,7 @@ describe('CatalogueManufacturerGroupPage', () => {
       imports: [CatalogueManufacturerGroupPage],
       providers: [
         provideRouter([]),
+        { provide: AuthService, useValue: { user: signal(null) } },
         {
           provide: ActivatedRoute,
           useValue: {

@@ -3,11 +3,17 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  Input,
+  LOCALE_ID,
+  OnChanges,
   OnDestroy,
   OnInit,
+  SimpleChanges,
   ViewChild,
   computed,
+  effect,
   inject,
+  output,
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -37,6 +43,7 @@ import {
   CatalogueLogoUploadCommand,
   CatalogueLogoUploadIntent,
 } from '../core/catalogue-logo.service';
+import { AuthService } from '../core/auth.service';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { InfoDisclosure } from '../ui/info-disclosure';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
@@ -67,7 +74,16 @@ interface TargetSearchRequest {
   styleUrl: './catalogue-logo-page.scss',
   templateUrl: './catalogue-logo-page.html',
 })
-export class CatalogueLogoPage implements OnInit, OnDestroy {
+export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
+  @Input() embeddedTarget: Pick<CatalogueLogoTarget, 'kind' | 'key'> | null = null;
+  @Input() authorName = '';
+  readonly busyChange = output<boolean>();
+  private readonly auth = inject(AuthService);
+  private readonly locale = inject(LOCALE_ID);
+  protected readonly isOwner = computed(() => Boolean(this.auth.user()?.is_owner_admin));
+  private initialized = false;
+  private embeddedIdentity = '';
+  private generatedAttestation = false;
   private readonly api = inject(CatalogueLogoService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -126,7 +142,29 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   protected returnTo = '/catalogue/manage';
   private commandKey = crypto.randomUUID();
 
+  constructor() {
+    effect(() => this.busyChange.emit(this.busy()));
+  }
+
+  protected elementId(name: string): string {
+    return this.embedded() ? `${name}-${this.targetKind}-${this.targetKey}` : name;
+  }
+
+  protected embedded(): boolean {
+    return this.embeddedTarget !== null;
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (!this.initialized || !this.isOwner()) return;
+    if (changes['embeddedTarget'] && this.embeddedTarget) this.loadEmbeddedTarget();
+    if (changes['authorName'] && this.rightsBasis === 'own_work' && !this.author.trim()) {
+      this.author = this.authorName.trim();
+    }
+  }
+
   ngOnInit(): void {
+    this.initialized = true;
+    if (!this.isOwner()) return;
     this.searches
       .pipe(
         debounceTime(180),
@@ -159,6 +197,10 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
         this.targetNextCursor.set(result.next_cursor);
       });
 
+    if (this.embeddedTarget) {
+      this.loadEmbeddedTarget();
+      return;
+    }
     const params = this.route.snapshot.queryParamMap;
     const requestedKind = params.get('kind');
     if (this.isTargetKind(requestedKind)) this.targetKind = requestedKind;
@@ -221,7 +263,7 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   }
 
   protected changeTargetKind(): void {
-    if (this.busy()) return;
+    if (this.busy() || this.embedded()) return;
     this.targetLoadVersion += 1;
     this.operationLoadVersion += 1;
     this.targetKey = '';
@@ -239,7 +281,7 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   }
 
   protected selectTarget(key: string): void {
-    if (this.busy() || key === this.targetKey) return;
+    if (this.busy() || this.embedded() || key === this.targetKey) return;
     this.targetLoadVersion += 1;
     this.operationLoadVersion += 1;
     this.targetKey = key;
@@ -326,8 +368,42 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   }
 
   protected invalidateReview(): void {
+    if (this.generatedAttestation) {
+      this.legalNote = '';
+      this.generatedAttestation = false;
+    }
     this.rightsConfirmed = false;
     this.commandKey = crypto.randomUUID();
+  }
+
+  protected rightsBasisChanged(): void {
+    this.invalidateReview();
+    if (this.rightsBasis === 'own_work' && !this.author.trim()) {
+      this.author = this.authorName.trim();
+    }
+  }
+
+  protected legalNoteChanged(): void {
+    this.generatedAttestation = false;
+    this.invalidateReview();
+  }
+
+  protected confirmRights(confirmed: boolean): void {
+    this.rightsConfirmed = confirmed;
+    if (!confirmed || !this.embedded() || !this.selectedFile) return;
+    if (!['own_work', 'generated'].includes(this.rightsBasis)) return;
+    const target = this.detail()?.target.label ?? '';
+    if (!this.usageContext.trim()) {
+      this.usageContext = $localize`:@@catalogueLogoInlineUsage:Catalogue navigation artwork for ${target}:TARGET_NAME: on OMA VERSTAS.`;
+    }
+    if (!this.legalNote.trim()) {
+      const filename = this.selectedFile.name;
+      this.legalNote =
+        this.rightsBasis === 'own_work'
+          ? $localize`:@@catalogueLogoInlineOwnWorkAttestation:The uploader explicitly confirmed own-work provenance and permission to use ${filename}:FILE_NAME: for this Catalogue target.`
+          : $localize`:@@catalogueLogoInlineGeneratedAttestation:The uploader explicitly confirmed that ${filename}:FILE_NAME: is generated OMA navigation artwork permitted for this Catalogue target.`;
+      this.generatedAttestation = true;
+    }
   }
 
   protected startNewAttempt(): void {
@@ -407,6 +483,7 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   }
 
   protected async resumeOperation(): Promise<void> {
+    if (!this.isOwner()) return;
     const selected = this.operation();
     if (!selected || this.busy()) return;
     if (!this.operationMatchesTarget(selected)) {
@@ -524,6 +601,7 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   }
 
   protected async confirmDisable(): Promise<void> {
+    if (!this.isOwner()) return;
     const active = this.detail()?.active;
     if (!active || active.locale_scope !== this.localeScope || this.busy()) return;
     this.busy.set(true);
@@ -591,6 +669,7 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
     const loaded = this.detail();
     const currentOperation = this.operation();
     if (
+      !this.isOwner() ||
       this.busy() ||
       !this.editing() ||
       this.newAttemptRequired() ||
@@ -719,6 +798,39 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   protected canEditRights(): boolean {
     const current = this.operation();
     return !current || this.operationIsSuccess(current);
+  }
+
+  private loadEmbeddedTarget(): void {
+    const target = this.embeddedTarget;
+    if (!target || `${target.kind}:${target.key}` === this.embeddedIdentity) return;
+    this.embeddedIdentity = `${target.kind}:${target.key}`;
+    this.targetLoadVersion += 1;
+    this.operationLoadVersion += 1;
+    this.targetSearchGeneration += 1;
+    this.targetKind = target.kind;
+    this.targetKey = target.key;
+    this.localeScope = this.locale.toLowerCase().startsWith('ru') ? 'ru' : 'en';
+    this.detail.set(null);
+    this.targets.set([]);
+    this.history.set([]);
+    this.historyNextCursor.set(null);
+    this.operation.set(null);
+    this.editing.set(false);
+    this.disableDialogOpen.set(false);
+    this.newAttemptRequired.set(false);
+    this.clearSelectedFile();
+    this.rightsBasis = '';
+    this.author = '';
+    this.sourceUrl = '';
+    this.rightsHolder = '';
+    this.usageContext = '';
+    this.legalNote = '';
+    this.publicAttribution = '';
+    this.generatedAttestation = false;
+    this.invalidateReview();
+    this.error.set('');
+    this.notice.set('');
+    void this.loadTarget();
   }
 
   private async loadTarget(
@@ -955,6 +1067,7 @@ export class CatalogueLogoPage implements OnInit, OnDestroy {
   }
 
   private async updateUrl(operationId: string | null): Promise<void> {
+    if (this.embedded()) return;
     await this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {

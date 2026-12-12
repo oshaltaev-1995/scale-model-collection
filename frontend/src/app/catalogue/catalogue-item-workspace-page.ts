@@ -217,14 +217,15 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
 
   protected selectedFile: File | null = null;
   protected filePreviewUrl = '';
-  protected contentKind: CatalogueMediaContentKind | '' = '';
+  protected contentKind: CatalogueMediaContentKind | '' = 'prototype_illustration';
   protected prototypeGranularity: CatalogueMediaPrototypeGranularity = 'exact_modification';
-  protected rightsBasis: CatalogueMediaSubmissionRightsBasis | '' = '';
+  protected rightsBasis: CatalogueMediaSubmissionRightsBasis | '' = 'generated';
   protected sourceUrl = '';
   protected licenceName = '';
   protected licenceUrl = '';
   protected permissionReference = '';
-  protected evidenceNote = '';
+  protected evidenceNote =
+    'File supplied directly by the catalogue administrator through the model editor.';
   protected attributionRequired = false;
   protected publicAttribution = '';
   protected caption = '';
@@ -895,7 +896,8 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     const candidate = this.candidate();
     const entries = this.catalogueCandidates();
     if (!candidate && this.review()?.selection) return 'refresh';
-    if (!entries.length && !candidate) return 'upload';
+    if (!entries.length && !candidate)
+      return this.publicImageUrl() && this.recordState() === 'published' ? 'replace' : 'upload';
     if (!candidate) return 'none';
     if (PROCESSING_STATUSES.has(candidate.status)) return 'refresh';
     if (candidate.technical_recheck_required) {
@@ -961,7 +963,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     }
     const labels: Record<WorkspaceAction, string> = {
       save: $localize`:@@catalogueWorkspaceNextSaveBody:Create the stable draft before uploading rights-documented media.`,
-      upload: $localize`:@@catalogueWorkspaceNextUploadBody:Choose a photograph or illustration and add its source information.`,
+      upload: $localize`:@@catalogueWorkspaceNextUploadBody:Choose a photograph or illustration for this model.`,
       refresh: $localize`:@@catalogueWorkspaceNextProcessingBody:The image is still being prepared. Check again in a moment.`,
       approve: $localize`:@@catalogueWorkspaceNextApproveBody:Inspect the processed candidate and approve its technical result.`,
       recheck: $localize`:@@catalogueWorkspaceNextRecheckBody:Inspect this candidate again. The system will check the stored image and its current rights before you proceed.`,
@@ -1017,6 +1019,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     if (this.filePreviewUrl) URL.revokeObjectURL(this.filePreviewUrl);
     this.filePreviewUrl = '';
     this.selectedFile = null;
+    this.rightsConfirmed = false;
     this.clientRequestId = null;
     this.transferredSubmission = null;
     this.uploadError.set('');
@@ -1045,7 +1048,8 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   protected contentKindChanged(): void {
-    this.rightsBasis = '';
+    this.rightsBasis = this.contentKind === 'photograph' ? 'own_work' : 'generated';
+    this.rightsConfirmed = false;
   }
 
   protected uploadDisabledReason(mode: UploadMode = 'candidate'): string {
@@ -1058,9 +1062,6 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     }
     if (!this.rightsBasis) {
       return $localize`:@@catalogueWorkspaceChooseImageSource:Choose how the image was obtained.`;
-    }
-    if (!this.rightsConfirmed) {
-      return $localize`:@@catalogueMediaErrorConfirmation:Confirm that you have the right to submit this image to the shared Catalogue.`;
     }
     if (
       this.rightsBasis === 'licensed' &&
@@ -1094,6 +1095,9 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   protected async uploadCandidate(mode: UploadMode = 'candidate'): Promise<void> {
+    if (!this.isOwner()) return;
+    // The explicit save action confirms this exact file; no separate provenance gate.
+    this.rightsConfirmed = true;
     const file = this.selectedFile;
     const contentKind = this.contentKind;
     if (
@@ -2007,16 +2011,18 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     if (this.filePreviewUrl) URL.revokeObjectURL(this.filePreviewUrl);
     this.filePreviewUrl = '';
     this.selectedFile = null;
+    this.rightsConfirmed = false;
     this.clientRequestId = null;
     this.transferredSubmission = null;
-    this.contentKind = '';
+    this.contentKind = 'prototype_illustration';
     this.prototypeGranularity = 'exact_modification';
-    this.rightsBasis = '';
+    this.rightsBasis = 'generated';
     this.sourceUrl = '';
     this.licenceName = '';
     this.licenceUrl = '';
     this.permissionReference = '';
-    this.evidenceNote = '';
+    this.evidenceNote =
+      'File supplied directly by the catalogue administrator through the model editor.';
     this.attributionRequired = false;
     this.publicAttribution = '';
     this.caption = '';

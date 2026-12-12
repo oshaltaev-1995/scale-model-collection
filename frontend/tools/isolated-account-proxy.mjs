@@ -1,4 +1,4 @@
-// Optional local review API. Public production catalogue access remains read-only.
+// Optional loopback-only review API; catalogue reads and writes share its isolated DB.
 export function isolatedAccountTarget(value) {
   if (!value) return null;
   const url = new URL(value);
@@ -18,9 +18,16 @@ export function isolatedAccountTarget(value) {
 }
 
 export function usesIsolatedAccountApi(requestUrl) {
-  // Match the raw path: never decode/normalize a path into another upstream.
-  return /^\/api\/v1\/(?:auth|account|wishlist|collections|items|legal|notifications|moderation)(?:\/|\?|$)/u.test(
-    requestUrl ?? '',
+  // Raw path only: reject encoded separators/dot-segments before URL normalization.
+  if (typeof requestUrl !== 'string') return false;
+  const path = requestUrl.split('?')[0];
+  if (
+    /[\\%\u0000-\u0020\u007f]/u.test(path) ||
+    path.split('/').some((part) => part === '.' || part === '..')
+  )
+    return false;
+  return /^\/api\/v1\/(?:auth|account|wishlist|collections|items|legal|notifications|moderation|catalogue|admin|owner-admin|local-admin-storage)(?:\/|$)/u.test(
+    path,
   );
 }
 

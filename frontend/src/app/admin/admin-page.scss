@@ -1,20 +1,33 @@
 :host {
+  --smc-surface: #fff;
+  --smc-surface-subtle: #f5efe8;
+  --smc-border: #d8d5d0;
+  --smc-text-muted: #526170;
+  --smc-accent-strong: #a8393c;
+  --smc-brass: #a8393c;
+  --smc-success: #276247;
+  --color-text-muted: #526170;
+  --color-surface-muted: #d3d6da;
+  --color-border: #d8d5d0;
+  --color-danger: #852d30;
   display: block;
+  width: 100%;
+  background: #f5efe8;
+  color: #192431;
+  font-family: 'IBM Plex Sans Variable', 'IBM Plex Sans', sans-serif;
 }
 
 .admin-page {
   display: grid;
   gap: 1.5rem;
-  max-width: 92rem;
-  margin: 0 auto;
-  padding: clamp(1rem, 3vw, 2.5rem);
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 64px;
 }
 
-.page-heading,
 .section-heading,
 .card-actions,
 .audit-actions,
-.queue-links,
 .search-form > div,
 .invitation-form > div {
   display: flex;
@@ -24,7 +37,117 @@
 }
 
 .page-heading {
-  align-items: end;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 280px;
+  place-items: center;
+  padding: 48px 24px;
+  background: #243447;
+  color: #f5efe8;
+  text-align: center;
+}
+.page-heading > div {
+  max-width: 760px;
+}
+.page-heading h1 {
+  font:
+    400 clamp(40px, 6vw, 64px)/1.15 'Russo One',
+    sans-serif;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.page-heading p {
+  margin-bottom: 0;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.admin-page > :not(.page-heading) {
+  width: min(calc(100% - 48px), 1100px);
+  margin-inline: auto;
+}
+.admin-section h2 {
+  font:
+    400 28px/1.3 'Russo One',
+    sans-serif;
+}
+.catalogue-management > h2 {
+  border-bottom: 1px solid #d8d5d0;
+  padding-bottom: 16px;
+}
+.management-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.management-actions a {
+  display: grid;
+  min-height: 80px;
+  align-items: center;
+  border-radius: 16px;
+  padding: 20px 24px;
+  background: #243447;
+  color: #f5efe8;
+  font:
+    400 22px/1.3 'Russo One',
+    sans-serif;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.management-actions a:first-child {
+  background: #a8393c;
+}
+.management-actions a:hover {
+  color: #f5efe8;
+  background: #192431;
+}
+.section-utility {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-block: 8px;
+  color: #852d30;
+  text-decoration: none;
+}
+.section-utility:hover {
+  text-decoration: underline;
+}
+button {
+  min-height: 44px;
+  border: 1px solid #243447;
+  border-radius: 999px;
+  padding: 10px 24px;
+  background: #fff;
+  color: #243447;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.primary {
+  border-color: #243447;
+  background: #243447;
+  color: #f5efe8;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+input[type='search'],
+input[type='email'] {
+  min-height: 48px;
+  border: 1px solid #b5bec8;
+  border-radius: 8px;
+  padding: 10px 16px;
+  background: #fff;
+  color: #192431;
+  font: inherit;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #a8393c;
+  outline-offset: 4px;
 }
 
 .page-heading h1,
@@ -32,34 +155,17 @@
   margin: 0;
 }
 
-.page-heading p,
 .section-heading p {
   color: var(--color-text-muted);
 }
 
-.eyebrow {
-  margin: 0 0 0.35rem;
-  color: var(--smc-accent-strong) !important;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.queue-links {
-  flex-wrap: wrap;
-}
-
-.queue-links a {
-  white-space: nowrap;
-}
-
 .admin-section {
   border: 1px solid var(--smc-border);
-  border-radius: var(--ov-radius-lg);
+  border-radius: 16px;
   background: var(--smc-surface);
   box-shadow: var(--smc-shadow-soft);
   min-width: 0;
-  padding: clamp(0.8rem, 2.4vw, 1.4rem);
+  padding: 32px;
 }
 
 .title-with-info {
@@ -237,7 +343,6 @@ input[type='email'] {
 }
 
 @media (max-width: 48rem) {
-  .page-heading,
   .section-heading,
   .card-actions,
   .search-form > div,
@@ -265,8 +370,20 @@ input[type='email'] {
 
 @media (max-width: 29rem) {
   .admin-page {
-    gap: 0.75rem;
-    padding: 0;
+    gap: 16px;
+  }
+  .page-heading {
+    min-height: 240px;
+    padding: 32px 24px;
+  }
+  .page-heading h1 {
+    font-size: 40px;
+  }
+  .admin-section {
+    padding: 24px;
+  }
+  .management-actions {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .audit-list summary {

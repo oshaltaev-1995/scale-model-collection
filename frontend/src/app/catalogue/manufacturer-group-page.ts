@@ -30,9 +30,11 @@ import { WorkspaceScope } from '../core/workspace-scope';
 import { CataloguePagination } from './catalogue-pagination';
 import { CatalogueSectionHeader } from './catalogue-section-header';
 
+import { CatalogueEditLink } from './catalogue-edit-link';
+
 @Component({
   selector: 'app-catalogue-manufacturer-group-page',
-  imports: [CataloguePagination, CatalogueSectionHeader, RouterLink],
+  imports: [CatalogueEditLink, CataloguePagination, CatalogueSectionHeader, RouterLink],
   templateUrl: './manufacturer-group-page.html',
   styleUrl: './manufacturer-group-page.scss',
 })

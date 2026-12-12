@@ -81,6 +81,7 @@ describe('App', () => {
             'forgot-password',
             'reset-password',
             'account',
+            'admin',
             'account/confirm-email',
             'account/recover',
             'wishlist',
@@ -92,6 +93,7 @@ describe('App', () => {
           ].map((path) => ({ path, component: HomeTestPage })),
           { path: 'collections', component: CollectionsTestPage },
           { path: 'catalogue', component: FocusedSearchTestPage },
+          { path: 'catalogue/manage', component: HomeTestPage },
           { path: 'catalogue/items/:catalogueItemId', component: HomeTestPage },
           { path: 'catalogue/manage/items/:catalogueItemId', component: HomeTestPage },
           { path: 'catalogue/media', component: HomeTestPage },
@@ -198,7 +200,7 @@ describe('App', () => {
   });
 
   it.each([false, true])(
-    'keeps model details in the public design and management outside it (signed in: %s)',
+    'keeps model details and management in the public design (signed in: %s)',
     async (signedIn) => {
       if (signedIn) {
         user.set({
@@ -221,9 +223,15 @@ describe('App', () => {
       expect(root.querySelector('app-public-shell .mila-header')).not.toBeNull();
       expect(root.querySelector('app-public-shell .mila-footer')).not.toBeNull();
       expect(root.querySelector('.app-sidebar')).toBeNull();
-      await TestBed.inject(Router).navigateByUrl('/catalogue/manage/items/model-a');
-      fixture.detectChanges();
-      expect(root.querySelector('app-public-shell')).toBeNull();
+      for (const path of ['/admin', '/catalogue/manage', '/catalogue/manage/items/model-a']) {
+        await TestBed.inject(Router).navigateByUrl(path);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        expect(root.querySelector('app-public-shell .mila-header')).not.toBeNull();
+        expect(root.querySelector('app-public-shell .mila-footer')).not.toBeNull();
+        expect(root.querySelector('.app-sidebar')).toBeNull();
+        expect(root.querySelectorAll('#main-content')).toHaveLength(1);
+      }
     },
   );
 
@@ -487,7 +495,7 @@ describe('App', () => {
     expect(fixture.nativeElement.querySelector('a[routerlink="/messages"]')).toBeNull();
   });
 
-  it('exposes the exact Catalogue workspace directions allowed for each role', async () => {
+  it('keeps only the public Catalogue direction in the sidebar for every role', async () => {
     user.set({
       id: 'collector-a',
       email: 'collector@example.test',
@@ -503,42 +511,28 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const catalogueLinks = () =>
-      [
-        ...fixture.nativeElement.querySelectorAll(
-          '.app-sidebar .nav-group:nth-of-type(2) a[routerlink]',
-        ),
-      ].map((link: Element) => ({
-        path: link.getAttribute('routerlink'),
-        text: link.textContent?.replace(/\s+/gu, ' ').trim(),
-      }));
+      [...fixture.nativeElement.querySelectorAll('.app-sidebar a[routerlink^="/catalogue"]')].map(
+        (link: Element) => ({
+          path: link.getAttribute('routerlink'),
+          text: link.textContent?.replace(/\s+/gu, ' ').trim(),
+        }),
+      );
 
     expect(catalogueLinks()).toEqual([{ path: '/catalogue', text: 'Catalogue' }]);
 
     user.set({ ...user()!, is_catalogue_reviewer: true });
     fixture.detectChanges();
-    expect(catalogueLinks()).toEqual([
-      { path: '/catalogue', text: 'Catalogue' },
-      { path: '/catalogue/media-review', text: 'Images' },
-      { path: '/catalogue/media-review', text: 'Review queue' },
-      { path: '/catalogue/duplicates', text: 'Duplicates' },
-    ]);
+    expect(catalogueLinks()).toEqual([{ path: '/catalogue', text: 'Catalogue' }]);
 
     user.set({ ...user()!, is_catalogue_reviewer: false, is_owner_admin: true });
     fixture.detectChanges();
-    expect(catalogueLinks()).toEqual([
-      { path: '/catalogue', text: 'Catalogue' },
-      { path: '/catalogue/manage', text: 'Catalogue records' },
-      { path: '/catalogue/media', text: 'Images' },
-      { path: '/catalogue/media-review', text: 'Review queue' },
-      { path: '/catalogue/duplicates', text: 'Duplicates' },
-      { path: '/catalogue/logos', text: 'Logos' },
-    ]);
+    expect(catalogueLinks()).toEqual([{ path: '/catalogue', text: 'Catalogue' }]);
     expect(
       fixture.nativeElement.querySelector('a[routerlink="/catalogue/contributions"]'),
     ).toBeNull();
   });
 
-  it('marks Images current on both library tabs and Review queue only for its queue routes', async () => {
+  it('keeps legacy image routes reachable without adding technical navigation for owner or reviewer', async () => {
     user.set({
       id: 'owner-a',
       email: 'collector@example.test',
@@ -553,26 +547,27 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     const router = TestBed.inject(Router);
     fixture.detectChanges();
-    const checkCurrent = async (url: string, icon: string) => {
+    const checkLegacyRoute = async (url: string) => {
       await router.navigateByUrl(url);
       fixture.detectChanges();
       await fixture.whenStable();
-      const active = fixture.nativeElement.querySelectorAll(
-        '.app-sidebar :is([data-nav-icon="images"], [data-nav-icon="review"]).active',
-      ) as NodeListOf<HTMLAnchorElement>;
-      expect([...active].map((link) => link.dataset['navIcon'])).toEqual([icon]);
-      expect(active[0].getAttribute('aria-current')).toBe('page');
+      expect(router.url).toBe(url);
+      expect(fixture.nativeElement.querySelector('app-home-test')).not.toBeNull();
+      expect(
+        fixture.nativeElement.querySelectorAll(
+          '.app-sidebar :is([data-nav-icon="images"], [data-nav-icon="review"], [data-nav-icon="duplicates"], [data-nav-icon="logos"], a[routerlink="/catalogue/manage"])',
+        ),
+      ).toHaveLength(0);
+      expect(
+        fixture.nativeElement.querySelectorAll('.app-sidebar a[routerlink="/catalogue"]'),
+      ).toHaveLength(1);
     };
-    await checkCurrent('/catalogue/media-review', 'review');
-    await checkCurrent('/catalogue/media-review?view=images&q=Volga', 'images');
-    await checkCurrent('/catalogue/media?return=%2Fcatalogue%2Fmedia-review', 'images');
-    await checkCurrent('/catalogue/media-review?view=attention', 'review');
+    await checkLegacyRoute('/catalogue/media-review');
+    await checkLegacyRoute('/catalogue/media-review?view=images&q=Volga');
+    await checkLegacyRoute('/catalogue/media?return=%2Fcatalogue%2Fmedia-review');
+    await checkLegacyRoute('/catalogue/media-review?view=attention');
     user.set({ ...user()!, is_owner_admin: false, is_catalogue_reviewer: true });
-    await checkCurrent('/catalogue/media-review?view=images', 'images');
-    const reviewerLink = fixture.nativeElement.querySelector(
-      '.app-sidebar [data-nav-icon="images"]',
-    ) as HTMLAnchorElement;
-    expect(reviewerLink.getAttribute('href')).toBe('/catalogue/media-review?view=images');
+    await checkLegacyRoute('/catalogue/media-review?view=images');
   });
 
   it('exposes the current page in authenticated mobile navigation', async () => {

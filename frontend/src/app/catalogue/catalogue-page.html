@@ -74,6 +74,13 @@
         <ul class="catalogue-overview-grid">
           @for (catalogue of visibleCatalogues(); track catalogue.key) {
             <li>
+              @if (catalogue.landing_manufacturer_id || catalogue.key.startsWith('manufacturer:')) {
+                <app-catalogue-edit-link
+                  kind="manufacturers"
+                  [identity]="catalogue.landing_manufacturer_id || catalogue.key.slice(13)"
+                  [logoGroup]="catalogue.key.startsWith('manufacturer:') ? '' : catalogue.key"
+                />
+              }
               <a
                 [routerLink]="catalogueSectionLink(catalogue)"
                 [queryParams]="catalogueSectionQuery(catalogue)"

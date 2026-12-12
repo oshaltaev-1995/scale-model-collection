@@ -1,0 +1,80 @@
+{
+  "schema": "OMA_ISOLATED_LOCAL_ADMIN_VALIDATION_V1",
+  "validated_at": "2026-12-12T19:48:40.998510+00:00",
+  "target": {
+    "database": "smc_account_ui_visual_test",
+    "postgres_port": 55439,
+    "api_port": 18139,
+    "frontend_port": 24300,
+    "storage_port": 13939
+  },
+  "production_mutations": 0,
+  "ordinary_account_preserved_during_seed": true,
+  "separate_admin_audited_owner_grant": true,
+  "credential_file_mode": "0600",
+  "source": {
+    "public_base_uuids": 4057,
+    "manufacturers": 41,
+    "public_series": 13,
+    "brands": 50,
+    "scales": 1,
+    "signed_urls_or_private_accounts_copied": false
+  },
+  "local_public": {
+    "base_items": 4057,
+    "root_manufacturers": 24,
+    "public_series": 13,
+    "groups": {
+      "deagostini": 640,
+      "nash-avtoprom": 548,
+      "saratov-lineage": 54,
+      "soviet-factory-models": 76
+    },
+    "factory_nonempty_manufacturers": 10,
+    "preview_only_production_listings_not_fabricated": 5
+  },
+  "tests": {
+    "adapter_security_unit": {
+      "passed": 6
+    },
+    "node_proxy_security_unit": {
+      "passed": 3
+    },
+    "http": {
+      "anonymous_admin_denied": true,
+      "real_owner_auth": true,
+      "maker_create_edit_refetch": true,
+      "draft_logo_upload_activate_and_same_origin_read": true,
+      "series_item_create_edit_refetch": true,
+      "real_media_worker_quick_publish_public_refetch": true,
+      "only_qa_records_archived_baseline_restored": true,
+      "ordinary_account_not_admin_and_favourites_images_preserved": true
+    },
+    "same_origin_proxy": {
+      "public_metadata_same_isolated_db_and_original_image_via_anonymous_bridge": true,
+      "real_admin_users_invitations_audit_through_isolated_proxy": true,
+      "versioned_create_patch_refetch_archive_through_same_origin_proxy": true,
+      "issued_garage_read_grant_relay_works_through_same_origin_proxy": true
+    }
+  },
+  "policy": {
+    "illustrations_rights_basis": "generated",
+    "photograph_own_work_supported": true,
+    "existing_generated_shape_constraint_preserved": true,
+    "rights_note": "File supplied directly by the catalogue administrator through the model editor.",
+    "public_original_artwork": "anonymous visual fallback only; new local publication wins",
+    "old_fallback_after_facts_change_or_local_revocation": false,
+    "production_csp_changed": false,
+    "incoming_private_headers_forwarded_to_public_or_storage": false
+  },
+  "source_sha256": {
+    "admin_visual_app.py": "408a3347d81a21b5c7fd2097d1f688b945b761500340d199e9477a3bb8dc476b",
+    "seed_admin_catalogue.py": "1b5abf55c37ba611ab16f7f50380a5be352af05b40bdffe5cdee197031715631",
+    "complete_navigation_seed.py": "f892a2284b9583d9defe6d4821137cc18b87fe093e109c3c9f27488cbad0b040",
+    "capture_baseline.py": "c0c4de4b3054728e91e79a0ecc8a8f59e77ffc78fba5135e9b19da68a092f307",
+    "launch_admin_visual.py": "496e7f08d0c43863894a570522aca3c17fe029cc1bb549a682e96630520d0fff",
+    "test_admin_visual_app.py": "11061a9c78157116178f6211d51e9e720c18d3eee816c211a027444704cce932",
+    "verify_admin_visual.py": "c390c153fcc46469de26840e8b769b9a127b96ea10a7e55dbaf901af19af33ac",
+    "verify_proxy.py": "bd5747dddb866830e0bfb3a03d42491589453b12439128b09c22512a94a39537"
+  }
+}

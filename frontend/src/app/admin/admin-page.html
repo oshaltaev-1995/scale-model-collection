@@ -1,18 +1,30 @@
-<main class="admin-page">
+<section class="admin-page">
   <header class="page-heading">
     <div>
-      <p class="eyebrow" i18n="@@adminEyebrow">Closed Alpha operations</p>
-      <h1 i18n="@@adminTitle">Application administration</h1>
-      <p i18n="@@adminIntroduction">
-        Manage participants, delegated moderation capabilities and invitations. Owner/Admin access
-        remains protected and host-managed.
-      </p>
+      <h1 i18n="@@managementTitle">Management</h1>
+      <p i18n="@@managementIntroduction">Manage the catalogue and account access.</p>
     </div>
-    <nav class="queue-links" aria-label="Moderation queues" i18n-aria-label="@@adminQueueLinks">
-      <a routerLink="/catalogue/media-review" i18n="@@adminCatalogueQueue">Catalogue review</a>
-      <a routerLink="/moderation" i18n="@@adminCommunityQueue">Community moderation</a>
-    </nav>
   </header>
+
+  <section class="admin-section catalogue-management" aria-labelledby="management-catalogue-title">
+    <h2 id="management-catalogue-title" i18n="@@catalogueBrowseTitle">Catalogue</h2>
+    <div class="management-actions">
+      <a routerLink="/catalogue" i18n="@@managementOpenCatalogue">Open Catalogue</a>
+      <a
+        routerLink="/catalogue/manage"
+        [queryParams]="{ kind: 'manufacturers', create: 1 }"
+        i18n="@@managementNewManufacturer"
+        >New manufacturer</a
+      >
+      <a
+        routerLink="/catalogue/manage"
+        [queryParams]="{ kind: 'series', create: 1 }"
+        i18n="@@managementNewSeries"
+        >New series</a
+      >
+      <a routerLink="/catalogue/manage/items/new" i18n="@@managementNewModel">New model</a>
+    </div>
+  </section>
 
   @if (error()) {
     <p class="message error" role="alert">{{ error() }}</p>
@@ -46,6 +58,9 @@
         </div>
       </form>
     </div>
+    <a class="section-utility" routerLink="/moderation" i18n="@@adminCommunityQueue"
+      >Community moderation</a
+    >
 
     @if (loading()) {
       <p role="status" i18n="@@adminLoading">Loading administration data…</p>
@@ -335,4 +350,4 @@
       </div>
     }
   </section>
-</main>
+</section>

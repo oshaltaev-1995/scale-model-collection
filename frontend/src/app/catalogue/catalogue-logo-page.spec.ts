@@ -1,5 +1,6 @@
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { Subject, of } from 'rxjs';
 import { afterEach, vi } from 'vitest';
 
@@ -11,6 +12,7 @@ import {
   CatalogueLogoTargetDetail,
   CatalogueLogoTargetSearch,
 } from '../core/catalogue-logo.service';
+import { AuthService } from '../core/auth.service';
 import { CatalogueLogoPage } from './catalogue-logo-page';
 
 const TARGET = {
@@ -105,6 +107,9 @@ interface PageHarness {
   resumeOperation(): Promise<void>;
   startNewAttempt(): void;
   invalidateReview(): void;
+  rightsBasisChanged(): void;
+  confirmRights(confirmed: boolean): void;
+  legalNoteChanged(): void;
   loadOperation(id: string): Promise<void>;
   canSubmit(): boolean;
   detail: () => CatalogueLogoTargetDetail | null;
@@ -185,7 +190,11 @@ describe('CatalogueLogoPage', () => {
 
     await TestBed.configureTestingModule({
       imports: [CatalogueLogoPage],
-      providers: [provideRouter([]), { provide: CatalogueLogoService, useValue: api }],
+      providers: [
+        provideRouter([]),
+        { provide: CatalogueLogoService, useValue: api },
+        { provide: AuthService, useValue: { user: signal({ is_owner_admin: true }) } },
+      ],
     }).compileComponents();
     fixture = TestBed.createComponent(CatalogueLogoPage);
     fixture.detectChanges();
@@ -739,6 +748,143 @@ describe('CatalogueLogoPage', () => {
 
     expect(page().operation()).toBeNull();
     expect(page().error()).toContain('another Catalogue target');
+  });
+  async function embedded(target = TARGET) {
+    api.getTarget.mockImplementation((kind, key, _cursor, locale) =>
+      of({
+        ...EMPTY_DETAIL,
+        target: { ...target, kind, key },
+        locale_scope: locale,
+      }),
+    );
+    const child = TestBed.createComponent(CatalogueLogoPage);
+    child.componentRef.setInput('embeddedTarget', { kind: target.kind, key: target.key });
+    child.componentRef.setInput('authorName', 'Mila');
+    child.detectChanges();
+    await child.whenStable();
+    child.detectChanges();
+    return child;
+  }
+
+  it('keeps an inline target fixed and never rewrites its parent metadata route', async () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    api.searchTargets.mockClear();
+    const child = await embedded();
+    const inline = child.componentInstance as unknown as PageHarness;
+    expect(api.getTarget).toHaveBeenLastCalledWith(TARGET.kind, TARGET.key, undefined, 'en');
+    expect(child.nativeElement.querySelector('.target-picker')).toBeNull();
+    expect(child.nativeElement.querySelector('.breadcrumb')).toBeNull();
+    expect(api.searchTargets).not.toHaveBeenCalled();
+    inline.selectTarget(TARGET_B.key);
+    expect(inline.targetKey).toBe(TARGET.key);
+    inline.changeLocaleScope('ru');
+    await child.whenStable();
+    child.detectChanges();
+    expect(api.getTarget).toHaveBeenLastCalledWith(TARGET.kind, TARGET.key, undefined, 'ru');
+    expect(navigate).not.toHaveBeenCalled();
+    child.destroy();
+  });
+
+  it('records compact own-work attestation only after explicit confirmation for the selected file', async () => {
+    const child = await embedded();
+    const inline = child.componentInstance as unknown as PageHarness;
+    const file = pngFile('specific-logo.png');
+    inline.chooseFile({ target: { files: [file] } } as unknown as Event);
+    expect(inline.rightsBasis).toBe('');
+    expect(inline.rightsConfirmed).toBe(false);
+    inline.rightsBasis = 'own_work';
+    inline.rightsBasisChanged();
+    expect(inline.author).toBe('Mila');
+    expect(inline.legalNote).toBe('');
+    expect(inline.canSubmit()).toBe(false);
+    inline.confirmRights(true);
+    expect(inline.legalNote).toContain(file.name);
+    expect(inline.usageContext).toContain(TARGET.label);
+    expect(inline.canSubmit()).toBe(true);
+    inline.legalNote = 'Custom evidence for this exact navigation artwork.';
+    inline.legalNoteChanged();
+    expect(inline.rightsConfirmed).toBe(false);
+    inline.confirmRights(true);
+    expect(inline.legalNote).toBe('Custom evidence for this exact navigation artwork.');
+    inline.chooseFile({ target: { files: [pngFile('other.png')] } } as unknown as Event);
+    expect(inline.rightsConfirmed).toBe(false);
+    child.destroy();
+  });
+
+  it('discards generated attestation when its exact file or rights basis changes', async () => {
+    const child = await embedded();
+    const inline = child.componentInstance as unknown as PageHarness;
+    inline.chooseFile({ target: { files: [pngFile('first.png')] } } as unknown as Event);
+    inline.rightsBasis = 'own_work';
+    inline.rightsBasisChanged();
+    inline.confirmRights(true);
+    expect(inline.legalNote).toContain('first.png');
+    inline.chooseFile({ target: { files: [pngFile('second.png')] } } as unknown as Event);
+    expect(inline.rightsConfirmed).toBe(false);
+    expect(inline.legalNote).toBe('');
+    inline.confirmRights(true);
+    expect(inline.legalNote).toContain('second.png');
+    inline.rightsBasis = 'licensed';
+    inline.rightsBasisChanged();
+    expect(inline.legalNote).toBe('');
+    expect(inline.rightsConfirmed).toBe(false);
+    expect(inline.canSubmit()).toBe(false);
+    child.destroy();
+  });
+
+  it('invalidates an inline file and ignores late details when its parent switches identities', async () => {
+    const child = await embedded();
+    const inline = child.componentInstance as unknown as PageHarness;
+    inline.chooseFile({ target: { files: [pngFile('old-target.png')] } } as unknown as Event);
+    inline.rightsBasis = 'own_work';
+    inline.rightsBasisChanged();
+    inline.confirmRights(true);
+    const delayed = new Subject<CatalogueLogoTargetDetail>();
+    api.getTarget.mockReturnValueOnce(delayed);
+    inline.changeLocaleScope('ru');
+    child.componentRef.setInput('embeddedTarget', { kind: TARGET_B.kind, key: TARGET_B.key });
+    child.detectChanges();
+    await child.whenStable();
+    delayed.next(scoped('ru', EMPTY_DETAIL));
+    delayed.complete();
+    await child.whenStable();
+    child.detectChanges();
+    expect(inline.detail()?.target.key).toBe(TARGET_B.key);
+    expect(inline.selectedFile).toBeNull();
+    expect(inline.rightsBasis).toBe('');
+    expect(inline.rightsConfirmed).toBe(false);
+    expect(URL.revokeObjectURL).toHaveBeenCalled();
+    child.destroy();
+  });
+
+  it('keeps two inline language controls independently labelled without duplicate IDs', async () => {
+    const first = await embedded();
+    const second = await embedded(TARGET_B);
+    const a = first.nativeElement.querySelector(
+      'select[name="logoLocaleScope"]',
+    ) as HTMLSelectElement;
+    const b = second.nativeElement.querySelector(
+      'select[name="logoLocaleScope"]',
+    ) as HTMLSelectElement;
+    expect(a.id).not.toBe(b.id);
+    expect(first.nativeElement.querySelector(`label[for="${a.id}"]`)).not.toBeNull();
+    expect(second.nativeElement.querySelector(`label[for="${b.id}"]`)).not.toBeNull();
+    first.destroy();
+    second.destroy();
+  });
+
+  it('does not expose logo mutation forms or privileged reads to a Reviewer', async () => {
+    (TestBed.inject(AuthService).user as unknown as ReturnType<typeof signal>).set({
+      is_owner_admin: false,
+    });
+    api.getTarget.mockClear();
+    api.searchTargets.mockClear();
+    const child = await embedded();
+    expect(child.nativeElement.querySelector('form')).toBeNull();
+    expect(child.nativeElement.querySelector('input[type="file"]')).toBeNull();
+    expect(api.getTarget).not.toHaveBeenCalled();
+    expect(api.searchTargets).not.toHaveBeenCalled();
+    child.destroy();
   });
 });
 

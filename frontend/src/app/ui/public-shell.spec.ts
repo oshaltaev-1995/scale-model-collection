@@ -4,7 +4,7 @@ import { provideRouter, Router } from '@angular/router';
 import { of } from 'rxjs';
 import { vi } from 'vitest';
 
-import { AuthService } from '../core/auth.service';
+import { AuthService, AuthUser } from '../core/auth.service';
 import { LocaleService } from '../core/locale.service';
 import { CatalogueNavigationService } from './catalogue-navigation.service';
 import { PublicShell } from './public-shell';
@@ -18,10 +18,15 @@ describe('PublicShell catalogue navigation', () => {
   let router: Router;
   const menu = vi.fn();
   const series = vi.fn();
+  const viewer = signal<Pick<
+    AuthUser,
+    'is_owner_admin' | 'is_catalogue_reviewer' | 'is_community_moderator'
+  > | null>(null);
 
   beforeEach(async () => {
     menu.mockReset().mockReturnValue(of({ manufacturers: [], groups: [] }));
     series.mockReset().mockReturnValue(of([]));
+    viewer.set(null);
     vi.stubGlobal(
       'matchMedia',
       vi.fn(() => ({ matches: true })),
@@ -30,7 +35,7 @@ describe('PublicShell catalogue navigation', () => {
       imports: [PublicShell],
       providers: [
         provideRouter([{ path: '**', component: NavigationTestPage }]),
-        { provide: AuthService, useValue: { user: signal(null) } },
+        { provide: AuthService, useValue: { user: viewer } },
         { provide: CatalogueNavigationService, useValue: { menu, series } },
         {
           provide: LocaleService,
@@ -62,6 +67,43 @@ describe('PublicShell catalogue navigation', () => {
     await fixture.whenStable();
     return trigger;
   }
+
+  it.each([
+    ['guest', null],
+    ['ordinary account', { is_owner_admin: false, is_catalogue_reviewer: false }],
+    ['catalogue reviewer', { is_owner_admin: false, is_catalogue_reviewer: true }],
+    [
+      'community moderator',
+      { is_owner_admin: false, is_catalogue_reviewer: false, is_community_moderator: true },
+    ],
+  ] as const)('does not expose Management to a %s in either navigation', async (_label, user) => {
+    viewer.set(user);
+    fixture.detectChanges();
+    expect(root.querySelector('.main-navigation a[href="/admin"]')).toBeNull();
+    root.querySelector<HTMLButtonElement>('.menu-toggle')!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(root.querySelector('#mila-public-navigation a[href="/admin"]')).toBeNull();
+  });
+
+  it('exposes Management only to the owner and closes the mobile drawer on navigation', async () => {
+    viewer.set({ is_owner_admin: true, is_catalogue_reviewer: true });
+    fixture.detectChanges();
+    expect(root.querySelector('.main-navigation a[href="/admin"]')?.textContent?.trim()).toBe(
+      'Management',
+    );
+    root.querySelector<HTMLButtonElement>('.menu-toggle')!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    root.querySelector<HTMLAnchorElement>('#mila-public-navigation a[href="/admin"]')!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(router.url).toBe('/admin');
+    expect(root.querySelector('#mila-public-navigation')).toBeNull();
+    viewer.set({ is_owner_admin: false, is_catalogue_reviewer: true });
+    fixture.detectChanges();
+    expect(root.querySelector('.main-navigation a[href="/admin"]')).toBeNull();
+  });
 
   it('loads the menu lazily and supports keyboard focus, Shift+Tab and Escape without a route change', async () => {
     expect(menu).not.toHaveBeenCalled();

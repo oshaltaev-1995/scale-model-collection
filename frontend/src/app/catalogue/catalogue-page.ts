@@ -36,8 +36,11 @@ import { CatalogueSectionHeader } from './catalogue-section-header';
 
 import { WorkspaceScope } from '../core/workspace-scope';
 
+import { CatalogueEditLink } from './catalogue-edit-link';
+
 @Component({
   imports: [
+    CatalogueEditLink,
     CatalogueCard,
     CatalogueFilterToolbar,
     CataloguePagination,

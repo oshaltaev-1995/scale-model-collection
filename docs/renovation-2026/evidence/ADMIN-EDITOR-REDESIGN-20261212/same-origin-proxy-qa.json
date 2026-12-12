@@ -1,0 +1,15 @@
+{
+  "schema": "OMA_LOCAL_ADMIN_PROXY_QA_V1",
+  "created_at": "2026-12-12T19:47:38.886137+00:00",
+  "database": "smc_account_ui_visual_test",
+  "frontend_port": 24300,
+  "api_port": 18139,
+  "tests": {
+    "public_metadata_same_isolated_db_and_original_image_via_anonymous_bridge": true,
+    "real_admin_users_invitations_audit_through_isolated_proxy": true,
+    "versioned_create_patch_refetch_archive_through_same_origin_proxy": true,
+    "issued_garage_read_grant_relay_works_through_same_origin_proxy": true
+  },
+  "public_items": 4057,
+  "production_mutations": 0
+}

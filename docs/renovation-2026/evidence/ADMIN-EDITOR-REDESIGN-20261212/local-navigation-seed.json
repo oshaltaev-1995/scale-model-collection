@@ -1,0 +1,10 @@
+{
+  "schema": "OMA_LOCAL_NAVIGATION_SEED_V1",
+  "saratov_group_id": "53ab2cd4-13b0-4d97-b94c-32e0ab184f4c",
+  "saratov_items": 54,
+  "nap_legacy_identity_predicate_preserved": true,
+  "public_items_unchanged": 4057,
+  "production_mutations": 0,
+  "source": "anonymous fixed-origin public GET",
+  "five_staged_factory_assignments_not_fabricated": true
+}

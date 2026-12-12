@@ -43,6 +43,14 @@ button:focus-visible {
 .main-navigation .active {
   text-decoration: none;
 }
+.main-navigation:has(.management-link) {
+  flex-wrap: wrap;
+  column-gap: 20px;
+  row-gap: 8px;
+}
+.management-link {
+  flex: 0 0 auto;
+}
 .project-logo {
   display: flex;
   align-items: center;

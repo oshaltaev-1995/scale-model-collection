@@ -5631,7 +5631,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceNextUploadBody" datatype="html">
-        <source>Choose a photograph or illustration and add its source information.</source>
+        <source>Choose a photograph or illustration for this model.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
           <context context-type="linenumber">460</context>
@@ -25780,7 +25780,7 @@
         <source>Processing continues on the server. You can close this page and check the result later.</source>
       </trans-unit>
       <trans-unit id="catalogueQuickPublishVisibleConsequence" datatype="html">
-        <source> “Save and publish” makes this image public after the required checks. “Save as candidate” keeps it for later review. </source>
+        <source>“Save and publish” makes this image public after the required checks.</source>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceAboutDraftPublication" datatype="html">
         <source>About publishing this draft</source>
@@ -31319,6 +31319,114 @@
         <source>Removing…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="managementTitle" datatype="html">
+        <source>Management</source>
+      </trans-unit>
+      <trans-unit id="managementIntroduction" datatype="html">
+        <source>Manage the catalogue and account access.</source>
+      </trans-unit>
+      <trans-unit id="managementOpenCatalogue" datatype="html">
+        <source>Open Catalogue</source>
+      </trans-unit>
+      <trans-unit id="managementNewManufacturer" datatype="html">
+        <source>New manufacturer</source>
+      </trans-unit>
+      <trans-unit id="managementNewSeries" datatype="html">
+        <source>New series</source>
+      </trans-unit>
+      <trans-unit id="managementNewModel" datatype="html">
+        <source>New model</source>
+      </trans-unit>
+      <trans-unit id="catalogueEditCard" datatype="html">
+        <source>Edit Catalogue card</source>
+      </trans-unit>
+      <trans-unit id="adminImageDetails" datatype="html">
+        <source>Image type, source and attribution</source>
+      </trans-unit>
+      <trans-unit id="adminImageAttestation" datatype="html">
+        <source>By saving this file, you confirm that it may be published in the Catalogue.</source>
+      </trans-unit>
+      <trans-unit id="catalogueInlineLogoHeading" datatype="html">
+        <source>Logo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.html</context>
+          <context context-type="linenumber">24,27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueLogoProvenanceDetails" datatype="html">
+        <source> Usage and provenance details </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.html</context>
+          <context context-type="linenumber">439,441</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueOwnerEditorRequired" datatype="html">
+        <source> Catalogue editing is available to the project administrator. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.html</context>
+          <context context-type="linenumber">621,624</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">339,342</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueLogoInlineUsage" datatype="html">
+        <source>Catalogue navigation artwork for <x id="TARGET_NAME" equiv-text="target"/> on OMA VERSTAS.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.ts</context>
+          <context context-type="linenumber">397</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueLogoInlineOwnWorkAttestation" datatype="html">
+        <source>The uploader explicitly confirmed own-work provenance and permission to use <x id="FILE_NAME" equiv-text="filename"/> for this Catalogue target.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.ts</context>
+          <context context-type="linenumber">403</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueLogoInlineGeneratedAttestation" datatype="html">
+        <source>The uploader explicitly confirmed that <x id="FILE_NAME" equiv-text="filename"/> is generated OMA navigation artwork permitted for this Catalogue target.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.ts</context>
+          <context context-type="linenumber">404</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueEditorMoreOptions" datatype="html">
+        <source>More options</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">105,106</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueEditorOtherActions" datatype="html">
+        <source>Other actions</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">296,298</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueSectionLogoHeading" datatype="html">
+        <source>Catalogue section logo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">320,321</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueLogoAfterRecordSave" datatype="html">
+        <source> Save this record to add its logo here. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">331,334</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueFinishLogoFirst" datatype="html">
+        <source>Finish the current logo upload before changing this record.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.ts</context>
+          <context context-type="linenumber">215</context>
         </context-group>
       </trans-unit>
     </body>

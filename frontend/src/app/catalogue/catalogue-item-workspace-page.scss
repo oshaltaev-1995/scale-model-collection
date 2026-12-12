@@ -456,3 +456,165 @@
     padding: 0.85rem;
   }
 }
+
+// The model editor shares the modern account page's visual language.
+:host {
+  --smc-bg: #f5efe8;
+  --smc-surface: #fbf8f4;
+  --smc-surface-subtle: #f5efe8;
+  --smc-text: #243447;
+  --smc-muted: #526274;
+  --smc-border: #d8d5d0;
+  --smc-accent: #243447;
+  --ov-accent: #243447;
+  --ov-danger: #a63d40;
+  background: #f5efe8;
+  color: #243447;
+  font-family: 'IBM Plex Sans Variable', 'IBM Plex Sans', sans-serif;
+}
+.item-workspace {
+  max-width: none;
+  padding: 0 0 64px;
+  gap: 24px;
+}
+.item-workspace > .back-link {
+  width: fit-content;
+  max-width: calc(100% - 52px);
+  justify-self: start;
+  margin: 24px 0 0 max(26px, calc((100% - 1200px) / 2));
+}
+.workspace-header {
+  min-height: 220px;
+  padding: 40px max(26px, calc((100% - 1200px) / 2));
+  border: 0;
+  background: #243447;
+  color: #f5efe8;
+}
+.workspace-header :is(.eyebrow, .context-line) {
+  color: #d3d6da;
+}
+.workspace-header h1 {
+  font:
+    400 clamp(28px, 3.2vw, 48px) / 1.15 'Russo One',
+    sans-serif;
+  letter-spacing: normal;
+}
+.item-workspace
+  > :is(
+    .record-editor,
+    .workspace-flow,
+    .upload-panel,
+    .candidate-panel,
+    .technical-panel,
+    .record-actions,
+    .feedback,
+    .loading-card,
+    app-catalogue-timeline-panel
+  ) {
+  width: min(1200px, calc(100% - 52px));
+  margin-inline: auto;
+}
+:is(.record-editor, .visual-panel, .task-panel, .upload-panel, .candidate-panel, .technical-panel) {
+  border: 1px solid #d8d5d0;
+  border-radius: 16px;
+  background: #fbf8f4;
+  box-shadow: none;
+  padding: 28px;
+}
+:is(.record-editor > summary strong, .section-heading h2, .task-heading h2) {
+  font:
+    400 26px / 1.25 'Russo One',
+    sans-serif;
+}
+.record-editor > summary {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #d8d5d0;
+}
+.record-form {
+  margin-top: 24px;
+  gap: 20px 24px;
+}
+.item-workspace :is(input:not([type='checkbox']):not([type='file']), select, textarea) {
+  min-height: 48px;
+  border: 1px solid #b7c0ca;
+  border-radius: 8px;
+  background: #fff;
+  color: #243447;
+  font: inherit;
+  padding: 10px 12px;
+}
+.item-workspace :is(input, select, textarea, button, a):focus-visible {
+  outline: 1px solid #a63d40;
+  outline-offset: 3px;
+}
+.item-workspace :is(button.primary, button.quiet, .button-link) {
+  min-height: 48px;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font:
+    600 17px / 1.4 'IBM Plex Sans Variable',
+    'IBM Plex Sans',
+    sans-serif;
+}
+.item-workspace button.primary {
+  border: 1px solid #243447;
+  background: #243447;
+  color: #f5efe8;
+}
+.item-workspace button.quiet {
+  border: 1px solid #243447;
+  color: #243447;
+  background: transparent;
+}
+.item-workspace button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.image-source-details {
+  display: grid;
+  gap: 16px;
+  border: 1px solid #d8d5d0;
+  border-radius: 12px;
+  padding: 16px;
+}
+.image-source-details > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.image-source-details[open] > summary {
+  margin-bottom: 16px;
+}
+.admin-upload-attestation {
+  color: #526274;
+  font-size: 15px;
+}
+@media (width <= 600px) {
+  .workspace-header {
+    min-height: 180px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: 32px;
+  }
+  :is(
+    .record-editor,
+    .visual-panel,
+    .task-panel,
+    .upload-panel,
+    .candidate-panel,
+    .technical-panel
+  ) {
+    padding: 20px;
+  }
+  .workspace-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.other-image-actions {
+  width: 100%;
+  color: #526274;
+  font-size: 15px;
+}
+.other-image-actions > summary {
+  cursor: pointer;
+  padding-block: 10px;
+}

@@ -13,11 +13,14 @@ import { CatalogueGalleryImage } from './catalogue-gallery-image';
 
 import { WorkspaceScope } from '../core/workspace-scope';
 
+import { CatalogueEditLink } from './catalogue-edit-link';
+
 @Component({
   selector: 'app-catalogue-card',
-  imports: [CatalogueCollectActions, CatalogueGalleryImage, RouterLink],
+  imports: [CatalogueEditLink, CatalogueCollectActions, CatalogueGalleryImage, RouterLink],
   styleUrl: './catalogue-card.scss',
   template: `
+    <app-catalogue-edit-link [identity]="item().id" />
     <div class="card-preview">
       <a
         class="catalogue-card"

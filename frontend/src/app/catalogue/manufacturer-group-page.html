@@ -36,6 +36,7 @@
       <ul class="manufacturer-grid">
         @for (manufacturer of manufacturers(); track manufacturer.id) {
           <li>
+            <app-catalogue-edit-link kind="manufacturers" [identity]="manufacturer.id" />
             <a
               [routerLink]="workspace.link('/catalogue/manufacturers', manufacturer.id)"
               [queryParams]="{ addToCollection: selectedCollection() }"

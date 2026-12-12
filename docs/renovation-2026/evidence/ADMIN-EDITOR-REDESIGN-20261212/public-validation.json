@@ -1,0 +1,19 @@
+{
+  "schema": "OMA_ADMIN_FRONTEND_PUBLIC_SYNC_V1",
+  "verified_allowlisted_files": 613,
+  "changed_files": 38,
+  "new_files": [
+    "oma-verstas-ui/src/app/catalogue/catalogue-edit-link.spec.ts",
+    "oma-verstas-ui/src/app/catalogue/catalogue-edit-link.ts"
+  ],
+  "all_hashes_match": true,
+  "course_root_files_unchanged": [
+    "index.html",
+    "basic.js",
+    ".vscode/settings.json"
+  ],
+  "high_risk_findings": 0,
+  "reviewed_existing_synthetic_fixture_findings": 3,
+  "private_git_backend_credentials_and_artifacts_copied": false,
+  "author_requested": "Oleg Shaltaev"
+}

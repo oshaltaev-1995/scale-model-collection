@@ -1,0 +1,19 @@
+{
+  "schema": "OMA_LOCAL_ADMIN_SEED_V1",
+  "database": "smc_account_ui_visual_test",
+  "catalogue_items": 4057,
+  "source_public_items": 4057,
+  "inserted": {
+    "catalogue_manufacturers": 32,
+    "catalogue_brands": 42,
+    "catalogue_series": 12,
+    "catalogue_items": 4039
+  },
+  "ordinary_account_unchanged": true,
+  "source": "anonymous GET-only fixed production public API; no cookies",
+  "media_rows_fabricated": 0,
+  "production_mutations": 0,
+  "audited_owner_grant": true,
+  "admin_credentials_mode": "0600",
+  "staged_production_assignment_source_import": "not fabricated; 5 preview-only mappings remain outside local DB"
+}

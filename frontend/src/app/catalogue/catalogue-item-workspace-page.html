@@ -85,7 +85,7 @@
       />
     } @else {
       @if (isOwner()) {
-        <details class="ui-surface record-editor" [open]="isNew() || openRecordDetails()">
+        <details class="ui-surface record-editor" [open]="true">
           <summary>
             @if (!isNew()) {
               <span>
@@ -919,7 +919,7 @@
               </button>
             </div>
 
-            <form class="upload-form" (ngSubmit)="uploadCandidate('candidate')">
+            <form class="upload-form" (ngSubmit)="uploadCandidate('quick_publish')">
               <div class="file-preview">
                 <div class="image-frame">
                   @if (filePreviewUrl) {
@@ -947,251 +947,245 @@
               </div>
 
               <div class="rights-form">
-                <div class="field-pair">
-                  <label for="workspace-content-kind">
-                    <span class="field-label-with-help">
-                      <span i18n="@@catalogueWorkspaceImageTypeLabel">Image type</span>
-                      <app-info-disclosure
-                        label="About image type"
-                        i18n-label="@@catalogueWorkspaceAboutImageType"
-                      >
-                        <p i18n="@@catalogueWorkspaceImageTypeHelp">
-                          Choose Photograph for an image made with a camera. Choose Illustration for
-                          a generated or digitally prepared prototype image. This choice does not
-                          claim that AI was used.
-                        </p>
-                      </app-info-disclosure>
-                    </span>
-                    <select
-                      id="workspace-content-kind"
-                      name="workspaceContentKind"
-                      [(ngModel)]="contentKind"
-                      (ngModelChange)="contentKindChanged()"
-                    >
-                      <option value="" disabled i18n="@@catalogueWorkspaceChooseImageTypeOption">
-                        Choose a type
-                      </option>
-                      <option value="photograph" i18n="@@catalogueWorkspacePhotographOption">
-                        Photograph
-                      </option>
-                      <option
-                        value="prototype_illustration"
-                        i18n="@@catalogueWorkspaceIllustrationOption"
-                      >
-                        Illustration
-                      </option>
-                    </select>
-                  </label>
-                  @if (contentKind === 'prototype_illustration') {
-                    <label for="workspace-granularity">
+                <details class="image-source-details">
+                  <summary i18n="@@adminImageDetails">Image type, source and attribution</summary>
+                  <div class="field-pair">
+                    <label for="workspace-content-kind">
                       <span class="field-label-with-help">
-                        <span i18n="@@catalogueWorkspaceIllustrationMatchLabel"
-                          >What does it show?</span
-                        >
+                        <span i18n="@@catalogueWorkspaceImageTypeLabel">Image type</span>
                         <app-info-disclosure
-                          label="About illustration matching"
-                          i18n-label="@@catalogueWorkspaceAboutIllustrationMatch"
+                          label="About image type"
+                          i18n-label="@@catalogueWorkspaceAboutImageType"
                         >
-                          <p i18n="@@catalogueWorkspaceIllustrationMatchHelp">
-                            Choose how closely the illustration matches this exact model. This stays
-                            with the image when it is reviewed later.
+                          <p i18n="@@catalogueWorkspaceImageTypeHelp">
+                            Choose Photograph for an image made with a camera. Choose Illustration
+                            for a generated or digitally prepared prototype image. This choice does
+                            not claim that AI was used.
                           </p>
                         </app-info-disclosure>
                       </span>
                       <select
-                        id="workspace-granularity"
-                        name="workspaceGranularity"
-                        [(ngModel)]="prototypeGranularity"
+                        id="workspace-content-kind"
+                        name="workspaceContentKind"
+                        [(ngModel)]="contentKind"
+                        (ngModelChange)="contentKindChanged()"
                       >
-                        <option value="exact_modification" i18n="@@catalogueMediaExactModification">
-                          Exact modification
+                        <option value="" disabled i18n="@@catalogueWorkspaceChooseImageTypeOption">
+                          Choose a type
                         </option>
-                        <option value="base_vehicle" i18n="@@catalogueMediaBaseVehicle">
-                          Base vehicle
+                        <option value="photograph" i18n="@@catalogueWorkspacePhotographOption">
+                          Photograph
                         </option>
-                        <option value="vehicle_family" i18n="@@catalogueMediaVehicleFamily">
-                          Vehicle family
+                        <option
+                          value="prototype_illustration"
+                          i18n="@@catalogueWorkspaceIllustrationOption"
+                        >
+                          Illustration
                         </option>
                       </select>
                     </label>
-                  }
-                </div>
-
-                <label for="workspace-rights-basis">
-                  <span class="field-label-with-help">
-                    <span i18n="@@catalogueWorkspaceImageSourceLabel"
-                      >How was the image obtained?</span
-                    >
-                    <app-info-disclosure
-                      label="About image source"
-                      i18n-label="@@catalogueWorkspaceAboutImageSource"
-                    >
-                      <p i18n="@@catalogueWorkspaceImageSourceHelp">
-                        Choose the option that truthfully describes how this image may be used. Only
-                        the fields needed for that option will appear.
-                      </p>
-                    </app-info-disclosure>
-                  </span>
-                  <select
-                    id="workspace-rights-basis"
-                    name="workspaceRightsBasis"
-                    [(ngModel)]="rightsBasis"
-                    [disabled]="!contentKind"
-                  >
-                    <option value="" disabled i18n="@@catalogueWorkspaceChooseImageSourceOption">
-                      Choose a source
-                    </option>
-                    @if (contentKind === 'photograph') {
-                      <option value="own_work" i18n="@@catalogueWorkspaceSourceOwnPhoto">
-                        My photograph
-                      </option>
-                      <option value="licensed" i18n="@@catalogueWorkspaceSourceLicensed">
-                        Licensed source
-                      </option>
-                      <option
-                        value="rights_holder_permission"
-                        i18n="@@catalogueWorkspaceSourcePermission"
-                      >
-                        Permission from the rights holder
-                      </option>
-                      <option value="public_domain" i18n="@@catalogueWorkspaceSourcePublicDomain">
-                        Public domain
-                      </option>
-                    }
                     @if (contentKind === 'prototype_illustration') {
-                      <option value="generated" i18n="@@catalogueWorkspaceSourceGenerated">
-                        Generated or digitally prepared illustration
-                      </option>
-                    }
-                  </select>
-                </label>
-
-                @if (rightsBasis === 'licensed' || rightsBasis === 'public_domain') {
-                  <label for="workspace-source-url">
-                    <span i18n="@@catalogueWorkspaceSourceLink">Source link</span>
-                    <input
-                      id="workspace-source-url"
-                      name="workspaceSourceUrl"
-                      type="url"
-                      [(ngModel)]="sourceUrl"
-                    />
-                  </label>
-                }
-                @if (rightsBasis === 'licensed') {
-                  <div class="field-pair">
-                    <label for="workspace-licence-name">
-                      <span i18n="@@catalogueMediaLicenceName">Licence name</span>
-                      <input
-                        id="workspace-licence-name"
-                        name="workspaceLicenceName"
-                        [(ngModel)]="licenceName"
-                      />
-                    </label>
-                    <label for="workspace-licence-url">
-                      <span i18n="@@catalogueMediaLicenceUrl">Licence URL</span>
-                      <input
-                        id="workspace-licence-url"
-                        name="workspaceLicenceUrl"
-                        type="url"
-                        [(ngModel)]="licenceUrl"
-                      />
-                    </label>
-                  </div>
-                }
-                @if (rightsBasis === 'rights_holder_permission') {
-                  <label for="workspace-permission-reference">
-                    <span i18n="@@catalogueWorkspacePermissionDetails">Permission details</span>
-                    <input
-                      id="workspace-permission-reference"
-                      name="workspacePermissionReference"
-                      [(ngModel)]="permissionReference"
-                    />
-                  </label>
-                }
-                @if (rightsBasis === 'public_domain' || rightsBasis === 'generated') {
-                  <label for="workspace-evidence-note">
-                    <span class="field-label-with-help">
-                      @if (rightsBasis === 'public_domain') {
-                        <span i18n="@@catalogueWorkspacePublicDomainBasis"
-                          >Why is it in the public domain?</span
+                      <label for="workspace-granularity">
+                        <span class="field-label-with-help">
+                          <span i18n="@@catalogueWorkspaceIllustrationMatchLabel"
+                            >What does it show?</span
+                          >
+                          <app-info-disclosure
+                            label="About illustration matching"
+                            i18n-label="@@catalogueWorkspaceAboutIllustrationMatch"
+                          >
+                            <p i18n="@@catalogueWorkspaceIllustrationMatchHelp">
+                              Choose how closely the illustration matches this exact model. This
+                              stays with the image when it is reviewed later.
+                            </p>
+                          </app-info-disclosure>
+                        </span>
+                        <select
+                          id="workspace-granularity"
+                          name="workspaceGranularity"
+                          [(ngModel)]="prototypeGranularity"
                         >
-                      } @else {
-                        <span i18n="@@catalogueWorkspaceSourceOfImage">Source of image</span>
-                      }
-                      <app-info-disclosure
-                        label="About source details"
-                        i18n-label="@@catalogueWorkspaceAboutSourceDetails"
-                      >
-                        <p i18n="@@catalogueWorkspaceSourceDetailsHelp">
-                          Record enough information to trace how the image was created or prepared.
-                          Name the artist, tool or generator when known; do not claim AI use or
-                          authorship that you did not verify.
-                        </p>
-                      </app-info-disclosure>
-                    </span>
-                    <textarea
-                      id="workspace-evidence-note"
-                      name="workspaceEvidenceNote"
-                      rows="3"
-                      [(ngModel)]="evidenceNote"
-                    ></textarea>
-                  </label>
-                }
-
-                <details class="optional-media-details">
-                  <summary i18n="@@catalogueWorkspaceOptionalMediaDetails">
-                    Optional caption and attribution
-                  </summary>
-                  <div>
-                    <label for="workspace-caption">
-                      <span i18n="@@catalogueWorkspaceCaption">Caption</span>
-                      <input id="workspace-caption" name="workspaceCaption" [(ngModel)]="caption" />
-                    </label>
-                    <label class="check-row">
-                      <input
-                        type="checkbox"
-                        name="workspaceAttributionRequired"
-                        [(ngModel)]="attributionRequired"
-                      />
-                      <span i18n="@@catalogueWorkspaceAttributionRequired"
-                        >Public attribution is required</span
-                      >
-                    </label>
-                    @if (attributionRequired) {
-                      <label for="workspace-public-attribution">
-                        <span i18n="@@catalogueWorkspacePublicAttribution">Public attribution</span>
-                        <input
-                          id="workspace-public-attribution"
-                          name="workspacePublicAttribution"
-                          [(ngModel)]="publicAttribution"
-                        />
+                          <option
+                            value="exact_modification"
+                            i18n="@@catalogueMediaExactModification"
+                          >
+                            Exact modification
+                          </option>
+                          <option value="base_vehicle" i18n="@@catalogueMediaBaseVehicle">
+                            Base vehicle
+                          </option>
+                          <option value="vehicle_family" i18n="@@catalogueMediaVehicleFamily">
+                            Vehicle family
+                          </option>
+                        </select>
                       </label>
                     }
                   </div>
-                </details>
 
-                <div class="confirmation-list">
-                  <label class="check-row rights-confirmation">
-                    <input
-                      type="checkbox"
-                      name="workspaceRightsConfirmed"
-                      [(ngModel)]="rightsConfirmed"
-                    />
-                    <span class="confirmation-copy">
-                      <span i18n="@@catalogueWorkspaceRightsConfirmation"
-                        >I confirm the right to use this image in the Catalogue.</span
+                  <label for="workspace-rights-basis">
+                    <span class="field-label-with-help">
+                      <span i18n="@@catalogueWorkspaceImageSourceLabel"
+                        >How was the image obtained?</span
                       >
                       <app-info-disclosure
-                        label="About rights confirmation"
-                        i18n-label="@@catalogueWorkspaceAboutRightsConfirmation"
+                        label="About image source"
+                        i18n-label="@@catalogueWorkspaceAboutImageSource"
                       >
-                        <p i18n="@@catalogueWorkspaceRightsConfirmationHelp">
-                          This confirmation applies to this exact file and the source information
-                          entered above. It is required for either save option.
+                        <p i18n="@@catalogueWorkspaceImageSourceHelp">
+                          Choose the option that truthfully describes how this image may be used.
+                          Only the fields needed for that option will appear.
                         </p>
                       </app-info-disclosure>
                     </span>
+                    <select
+                      id="workspace-rights-basis"
+                      name="workspaceRightsBasis"
+                      [(ngModel)]="rightsBasis"
+                      [disabled]="!contentKind"
+                    >
+                      <option value="" disabled i18n="@@catalogueWorkspaceChooseImageSourceOption">
+                        Choose a source
+                      </option>
+                      @if (contentKind === 'photograph') {
+                        <option value="own_work" i18n="@@catalogueWorkspaceSourceOwnPhoto">
+                          My photograph
+                        </option>
+                        <option value="licensed" i18n="@@catalogueWorkspaceSourceLicensed">
+                          Licensed source
+                        </option>
+                        <option
+                          value="rights_holder_permission"
+                          i18n="@@catalogueWorkspaceSourcePermission"
+                        >
+                          Permission from the rights holder
+                        </option>
+                        <option value="public_domain" i18n="@@catalogueWorkspaceSourcePublicDomain">
+                          Public domain
+                        </option>
+                      }
+                      @if (contentKind === 'prototype_illustration') {
+                        <option value="generated" i18n="@@catalogueWorkspaceSourceGenerated">
+                          Generated or digitally prepared illustration
+                        </option>
+                      }
+                    </select>
                   </label>
+
+                  @if (rightsBasis === 'licensed' || rightsBasis === 'public_domain') {
+                    <label for="workspace-source-url">
+                      <span i18n="@@catalogueWorkspaceSourceLink">Source link</span>
+                      <input
+                        id="workspace-source-url"
+                        name="workspaceSourceUrl"
+                        type="url"
+                        [(ngModel)]="sourceUrl"
+                      />
+                    </label>
+                  }
+                  @if (rightsBasis === 'licensed') {
+                    <div class="field-pair">
+                      <label for="workspace-licence-name">
+                        <span i18n="@@catalogueMediaLicenceName">Licence name</span>
+                        <input
+                          id="workspace-licence-name"
+                          name="workspaceLicenceName"
+                          [(ngModel)]="licenceName"
+                        />
+                      </label>
+                      <label for="workspace-licence-url">
+                        <span i18n="@@catalogueMediaLicenceUrl">Licence URL</span>
+                        <input
+                          id="workspace-licence-url"
+                          name="workspaceLicenceUrl"
+                          type="url"
+                          [(ngModel)]="licenceUrl"
+                        />
+                      </label>
+                    </div>
+                  }
+                  @if (rightsBasis === 'rights_holder_permission') {
+                    <label for="workspace-permission-reference">
+                      <span i18n="@@catalogueWorkspacePermissionDetails">Permission details</span>
+                      <input
+                        id="workspace-permission-reference"
+                        name="workspacePermissionReference"
+                        [(ngModel)]="permissionReference"
+                      />
+                    </label>
+                  }
+                  @if (rightsBasis === 'public_domain' || rightsBasis === 'generated') {
+                    <label for="workspace-evidence-note">
+                      <span class="field-label-with-help">
+                        @if (rightsBasis === 'public_domain') {
+                          <span i18n="@@catalogueWorkspacePublicDomainBasis"
+                            >Why is it in the public domain?</span
+                          >
+                        } @else {
+                          <span i18n="@@catalogueWorkspaceSourceOfImage">Source of image</span>
+                        }
+                        <app-info-disclosure
+                          label="About source details"
+                          i18n-label="@@catalogueWorkspaceAboutSourceDetails"
+                        >
+                          <p i18n="@@catalogueWorkspaceSourceDetailsHelp">
+                            Record enough information to trace how the image was created or
+                            prepared. Name the artist, tool or generator when known; do not claim AI
+                            use or authorship that you did not verify.
+                          </p>
+                        </app-info-disclosure>
+                      </span>
+                      <textarea
+                        id="workspace-evidence-note"
+                        name="workspaceEvidenceNote"
+                        rows="3"
+                        [(ngModel)]="evidenceNote"
+                      ></textarea>
+                    </label>
+                  }
+
+                  <details class="optional-media-details">
+                    <summary i18n="@@catalogueWorkspaceOptionalMediaDetails">
+                      Optional caption and attribution
+                    </summary>
+                    <div>
+                      <label for="workspace-caption">
+                        <span i18n="@@catalogueWorkspaceCaption">Caption</span>
+                        <input
+                          id="workspace-caption"
+                          name="workspaceCaption"
+                          [(ngModel)]="caption"
+                        />
+                      </label>
+                      <label class="check-row">
+                        <input
+                          type="checkbox"
+                          name="workspaceAttributionRequired"
+                          [(ngModel)]="attributionRequired"
+                        />
+                        <span i18n="@@catalogueWorkspaceAttributionRequired"
+                          >Public attribution is required</span
+                        >
+                      </label>
+                      @if (attributionRequired) {
+                        <label for="workspace-public-attribution">
+                          <span i18n="@@catalogueWorkspacePublicAttribution"
+                            >Public attribution</span
+                          >
+                          <input
+                            id="workspace-public-attribution"
+                            name="workspacePublicAttribution"
+                            [(ngModel)]="publicAttribution"
+                          />
+                        </label>
+                      }
+                    </div>
+                  </details>
+                </details>
+
+                <div class="confirmation-list">
+                  <p class="admin-upload-attestation" i18n="@@adminImageAttestation">
+                    By saving this file, you confirm that it may be published in the Catalogue.
+                  </p>
 
                   @if (recordState() === 'draft') {
                     <label class="check-row quick-record-confirmation">
@@ -1272,8 +1266,7 @@
                     class="publish-consequence"
                     i18n="@@catalogueQuickPublishVisibleConsequence"
                   >
-                    “Save and publish” makes this image public after the required checks. “Save as
-                    candidate” keeps it for later review.
+                    “Save and publish” makes this image public after the required checks.
                   </p>
                   <div class="upload-actions">
                     <button
@@ -1292,19 +1285,23 @@
                     >
                       Save and publish
                     </button>
-                    <button
-                      class="quiet secondary-action"
-                      type="submit"
-                      [disabled]="!!uploadDisabledReason('candidate') || busy()"
-                      [attr.aria-describedby]="
-                        uploadDisabledReason('candidate')
-                          ? 'workspace-upload-reason'
-                          : 'workspace-publish-consequence'
-                      "
-                      i18n="@@catalogueQuickPublishSaveCandidate"
-                    >
-                      Save as candidate
-                    </button>
+                    <details class="other-image-actions">
+                      <summary i18n="@@catalogueEditorOtherActions">Other actions</summary>
+                      <button
+                        class="quiet secondary-action"
+                        type="button"
+                        (click)="uploadCandidate('candidate')"
+                        [disabled]="!!uploadDisabledReason('candidate') || busy()"
+                        [attr.aria-describedby]="
+                          uploadDisabledReason('candidate')
+                            ? 'workspace-upload-reason'
+                            : 'workspace-publish-consequence'
+                        "
+                        i18n="@@catalogueQuickPublishSaveCandidate"
+                      >
+                        Save as candidate
+                      </button>
+                    </details>
                   </div>
                 }
               </div>
@@ -1456,19 +1453,7 @@
             </section>
 
             @let attempts = factoryAttempts();
-            @if (attempts.length) {
-              <section>
-                <h3 i18n="@@catalogueWorkspaceFactoryHistory">Factory history</h3>
-                <ul>
-                  @for (attempt of attempts; track attempt.id) {
-                    <li>
-                      <span i18n="@@catalogueWorkspaceFactoryAttempt">Factory attempt</span>
-                      {{ attempt.attempt_number }}
-                    </li>
-                  }
-                </ul>
-              </section>
-            }
+            @if (attempts.length) {}
 
             @if (isOwner() && review()?.selection) {
               <section>

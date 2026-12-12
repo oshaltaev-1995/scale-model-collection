@@ -625,35 +625,31 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(root.querySelector<HTMLInputElement>('#workspace-name')?.value).toBe('');
   });
 
-  it('starts with explicit choices and unselected legal confirmations', async () => {
+  it('offers compact illustration defaults while keeping source details optional and editable', async () => {
     await render();
     const component = fixture.componentInstance as unknown as {
       showUpload: { set(value: boolean): void };
+      rightsConfirmed: boolean;
     };
     component.showUpload.set(true);
     fixture.detectChanges();
-
+    await fixture.whenStable();
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.querySelector<HTMLSelectElement>('#workspace-content-kind')?.value).toBe('');
-    expect(root.querySelector<HTMLSelectElement>('#workspace-rights-basis')?.options).toHaveLength(
-      1,
+    expect(root.querySelector<HTMLSelectElement>('#workspace-content-kind')?.value).toBe(
+      'prototype_illustration',
     );
-    expect(root.querySelector<HTMLInputElement>('[name="workspaceRightsConfirmed"]')?.checked).toBe(
-      false,
+    expect(root.querySelector<HTMLSelectElement>('#workspace-rights-basis')?.value).toBe(
+      'generated',
     );
-    expect(root.querySelectorAll('app-info-disclosure').length).toBeGreaterThanOrEqual(3);
-
-    const infoButton = root.querySelector<HTMLButtonElement>('app-info-disclosure .info-trigger');
-    infoButton?.click();
-    fixture.detectChanges();
-    expect(root.querySelector('[role="note"]')?.textContent).toContain(
-      'This choice does not claim that AI was used',
+    expect(root.querySelector<HTMLDetailsElement>('.image-source-details')?.open).toBe(false);
+    expect(root.querySelector('[name="workspaceRightsConfirmed"]')).toBeNull();
+    expect(component.rightsConfirmed).toBe(false);
+    expect(root.querySelector('.admin-upload-attestation')?.textContent).toContain(
+      'By saving this file',
     );
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-    fixture.detectChanges();
-    await Promise.resolve();
-    expect(infoButton?.getAttribute('aria-expanded')).toBe('false');
-    expect(document.activeElement).toBe(infoButton);
+    expect(root.querySelector<HTMLTextAreaElement>('#workspace-evidence-note')?.value).toBe(
+      'File supplied directly by the catalogue administrator through the model editor.',
+    );
   });
 
   it('shows only source fields relevant to the explicit image and rights choices', async () => {
@@ -1057,7 +1053,7 @@ describe('CatalogueItemWorkspacePage', () => {
     );
   });
 
-  it('rejects unsupported files and keeps the rights requirement visible before upload', async () => {
+  it('rejects unsupported files and explains the explicit save attestation without an extra gate', async () => {
     await render();
     const root = fixture.nativeElement as HTMLElement;
     const component = fixture.componentInstance as unknown as {
@@ -1090,13 +1086,13 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(root.querySelector('.visual-panel .empty-image-state')).toBeNull();
     expect(root.textContent).toContain('Not published yet');
     expect(root.textContent).toContain(
-      'Confirm that you have the right to submit this image to the shared Catalogue.',
+      'By saving this file, you confirm that it may be published in the Catalogue.',
     );
     expect(
       [...root.querySelectorAll<HTMLButtonElement>('button')].find((button) =>
         button.textContent?.includes('Save as candidate'),
       )?.disabled,
-    ).toBe(true);
+    ).toBe(false);
   });
 
   it('does not duplicate the prepared image once the same media is publicly active', async () => {
@@ -1146,6 +1142,32 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(root.querySelector('a.public-link.primary-action')).not.toBeNull();
     expect(root.textContent).not.toContain('Public image verified');
     expect(root.querySelector('.task-panel.complete')).not.toBeNull();
+  });
+
+  it('offers replacement for a visible published image even without a local candidate row', async () => {
+    await render();
+    const component = fixture.componentInstance as unknown as {
+      record: { set(value: AuthoringRecord): void };
+      review: { set(value: CatalogueIllustrationReviewDetail): void };
+      candidate: { set(value: null): void };
+      publicItem: { set(value: ReturnType<typeof publicItemWithImage>): void };
+    };
+    component.record.set({ ...record(), editorial_state: 'published' });
+    component.review.set({
+      ...review(),
+      selection: null,
+      media_history: [],
+      review_state: 'no_image',
+    });
+    component.candidate.set(null);
+    component.publicItem.set(publicItemWithImage());
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.task-panel')?.textContent).toContain(
+      'Replace image',
+    );
+    expect(fixture.nativeElement.querySelector('.task-panel')?.textContent).not.toContain(
+      'Add an image',
+    );
   });
 
   it('keeps image options discoverable and remembers an explicit candidate choice', async () => {

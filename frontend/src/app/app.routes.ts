@@ -92,13 +92,12 @@ const catalogueSectionRedirect: CanActivateFn = (route) => {
   });
 };
 
-export const catalogueItemWorkspaceGuard: CanActivateFn = (route) => {
+export const catalogueItemWorkspaceGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   const router = inject(Router);
-  const isCreateRoute = route.paramMap.get('catalogueItemId') === 'new';
   return auth.ensureInitialized().pipe(
     map((user) => {
-      const allowed = isCreateRoute ? Boolean(user?.is_owner_admin) : canManageCatalogue(user);
+      const allowed = Boolean(user?.is_owner_admin);
       return allowed ? true : router.createUrlTree(user ? ['/home'] : ['/login']);
     }),
   );

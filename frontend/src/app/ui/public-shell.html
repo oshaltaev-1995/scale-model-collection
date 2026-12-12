@@ -35,6 +35,16 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </button>
     </span>
+    @if (auth.user()?.is_owner_admin) {
+      <a
+        class="management-link"
+        routerLink="/admin"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        i18n="@@managementTitle"
+        >Management</a
+      >
+    }
   </nav>
   <button
     class="menu-toggle"
@@ -163,6 +173,9 @@
         Catalogue
       </button>
       <a routerLink="/wishlist" (click)="closeMobileMenu()" i18n="@@navWishlist">Favourites</a>
+      @if (auth.user()?.is_owner_admin) {
+        <a routerLink="/admin" (click)="closeMobileMenu()" i18n="@@managementTitle">Management</a>
+      }
       <a
         [routerLink]="auth.user() ? '/account' : '/login'"
         (click)="closeMobileMenu()"

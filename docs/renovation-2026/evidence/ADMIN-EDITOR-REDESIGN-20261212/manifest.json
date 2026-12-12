@@ -1,0 +1,50 @@
+{
+  "schema": "OMA_ADMIN_EDITOR_EVIDENCE_MANIFEST_V1",
+  "generated_at": "2026-12-12T19:55:47.416770+00:00",
+  "privacy": "Summary receipts only; no credentials, environment files, private cookies, signed URLs, media grants, raw account data or screenshots.",
+  "files": [
+    {
+      "filename": "global-validation.json",
+      "sha256": "a235e03605d0fb04ec2d8d5e21c239e3e13d8c7cf3dc2714cc7881217f04d35f",
+      "bytes": 2585
+    },
+    {
+      "filename": "isolated-local-admin-validation.json",
+      "sha256": "f9c8347a48dee7595e6a9d8e1067d5844cc4a8a05bb368a90cf3c41ae4a7eb64",
+      "bytes": 3226
+    },
+    {
+      "filename": "local-http-qa.json",
+      "sha256": "7a6409ac16a30bda5cb1f4a2317bf3a06c96a7ccb16b7bfddca79ac6384ba25f",
+      "bytes": 817
+    },
+    {
+      "filename": "local-navigation-seed.json",
+      "sha256": "90be04562660eb99fffebf86835e8b113cb3dc83213370b8da919c3015518586",
+      "bytes": 353
+    },
+    {
+      "filename": "local-seed.json",
+      "sha256": "8196236712767ebf375d9ba046a349ce541c5d905c30b94d8f5e0b983a26bd99",
+      "bytes": 637
+    },
+    {
+      "filename": "public-validation.json",
+      "sha256": "895b9c22c7828731e5e978c57ea71016eb54e72a80a985caabb130fefd26d1fa",
+      "bytes": 578
+    },
+    {
+      "filename": "same-origin-proxy-qa.json",
+      "sha256": "c9027973da00a998060fb3c55f43f4df29f42859f378e746800a6bac36042cf1",
+      "bytes": 570
+    },
+    {
+      "filename": "scoped-editor-validation.json",
+      "sha256": "2ebdd8741a12d2cdbf856cd6fc24adbc55077848bf7418dfe5fc2dd7c6f85edc",
+      "bytes": 3012
+    }
+  ],
+  "report": "reports/2026-12-12-admin-editor-redesign.md",
+  "report_sha256": "d4838825b8a78972a7b8f15626007172249dd7053b57cfd4a3f3cd67389706e1",
+  "additional_root_browser_receipt": "May be appended by root; existing browser observations are attributed to live root review, not saved screenshots."
+}

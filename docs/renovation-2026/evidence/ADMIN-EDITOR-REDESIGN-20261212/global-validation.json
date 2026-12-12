@@ -1,0 +1,84 @@
+{
+  "schema": "OMA_ADMIN_EDITOR_GLOBAL_VALIDATION_V1",
+  "recorded_at": "2026-12-12T19:55:47.415788+00:00",
+  "source_freeze": "Root confirmed all product sources frozen after final1143-test run and localized build.",
+  "frontend": {
+    "passed_tests": 1143,
+    "passed_files": 128,
+    "status": "PASS",
+    "focused_counts_included_not_additional": [
+      38,
+      43,
+      84,
+      70
+    ],
+    "additional_replace_image_regression_included": true
+  },
+  "lint": "PASS",
+  "editor_formatting": "PASS",
+  "i18n": {
+    "en_messages": 4280,
+    "ru_translations": 4280,
+    "check": "PASS",
+    "current_XLF_ID_parity": true,
+    "current_RU_targets_nonempty_or_valid_placeholders": true,
+    "current_XLF": {
+      "messages.xlf": {
+        "units": 4280,
+        "sha256": "1a9cd8fb3721ced64f6777f9275e5440701353510e1e360b5a1ab715d76b643e"
+      },
+      "messages.ru.xlf": {
+        "units": 4280,
+        "sha256": "70d1e1caf2ca74a82ea5942fdd372667697508a6e1f2822822a68abb6d05848c"
+      }
+    }
+  },
+  "optimized_localized_build": {
+    "status": "PASS",
+    "locales": [
+      "ru",
+      "en"
+    ],
+    "budgets_raised": false,
+    "after_final_mobile_CSS_and_replace_image_fix": true
+  },
+  "browser_observations": {
+    "reported_by": "root live browser review",
+    "RU_1440": [
+      "management with2 synthetic accounts",
+      "manufacturer editor",
+      "model editor",
+      "inline logo"
+    ],
+    "RU_744": [
+      "management"
+    ],
+    "RU_402": [
+      "management",
+      "series editor"
+    ],
+    "EN_402": {
+      "back_button_overflow": "corrected and rechecked",
+      "document_scroll_width_px": 402,
+      "viewport_width_px": 402,
+      "back_button_width_px": 129,
+      "existing_model_search_pencil_return_query": "PASS",
+      "image_loaded": true,
+      "source_details_initially_closed": true,
+      "separate_image_rights_checkbox": false
+    },
+    "after_final_build": {
+      "existing_public_image_action": "Replace image",
+      "EN_1440_management_heading": true,
+      "EN_1440_no_errors_or_overflow": true
+    },
+    "screenshots_saved": false
+  },
+  "log_fingerprints": {
+    "frontend-tests.log": "f7c40a2100be95ba53bcb4c201a96b6085fadc97d56ef819519e2615616d2e0d",
+    "frontend-lint.log": "35f628ce358b73529c8571153d0fab6cb6e6644930c923de3ba80bb06804120c",
+    "i18n-check.log": "aee6a9f167bbb594d0927c72ac33f609565b68ea570fd3f2f61eb7a4e6d6692c",
+    "build.log": "86120098780e20f542c0aa995af77c0f63ca6c4df04e591a654be8e45a09d437"
+  },
+  "scope": "Local UI acceptance only; no production deployment or production mutation."
+}

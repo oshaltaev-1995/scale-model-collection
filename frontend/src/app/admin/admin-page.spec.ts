@@ -65,18 +65,31 @@ describe('AdminPage', () => {
     fixture.detectChanges();
   });
 
-  it('renders protected owner state, delegated capabilities and queue links', () => {
+  it('renders protected owner state and delegated capabilities without technical queue navigation', () => {
     const text = fixture.nativeElement.textContent as string;
     expect(text).toContain('owner@example.com');
     expect(text).toContain('participant@example.com');
     expect(text).toContain('Owner/Admin');
-    expect(text).toContain('Catalogue review');
     expect(text).toContain('Community moderation');
     const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('h1')?.textContent?.trim()).toBe('Management');
+    expect(root.querySelector('a[href="/catalogue/media-review"]')).toBeNull();
+    expect(root.querySelector('a[href="/moderation"]')).not.toBeNull();
     const ownerCard = root.querySelector<HTMLDetailsElement>('.user-card.owner');
     expect(ownerCard?.open).toBe(false);
     expect(ownerCard?.querySelector<HTMLFieldSetElement>('fieldset')?.disabled).toBe(true);
     expect(text).toContain('No invitations yet.');
+  });
+
+  it('opens the public catalogue and contextual creation routes from Management', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('.management-actions a'));
+    expect(links.map((link) => [link.textContent?.trim(), link.getAttribute('href')])).toEqual([
+      ['Open Catalogue', '/catalogue'],
+      ['New manufacturer', '/catalogue/manage?kind=manufacturers&create=1'],
+      ['New series', '/catalogue/manage?kind=series&create=1'],
+      ['New model', '/catalogue/manage/items/new'],
+    ]);
   });
 
   it('saves the three delegated capabilities independently', () => {

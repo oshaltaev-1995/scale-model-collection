@@ -1,0 +1,9 @@
+# Simplified local administration and Catalogue editors
+
+Owner-authorized scope, 12 December 2026: add an Owner/Admin-only Management entry to the modern header and restyle the existing administrative page. Use the existing Figma account design (file OMA VERSTAS, account-content node 131:2665) as the visual basis; the inspected file contains no dedicated administration frame.
+
+Provide two focused editing experiences: manufacturer/series metadata with an embedded target-bound logo panel, and model metadata with illustration upload/replacement. Remove duplicate technical navigation, route item editing to one workspace, and expose contextual Owner-only create/edit controls in the public Catalogue. Preserve existing authorization, immutable identities, optimistic locking, upload validation, publication checkpoints, history and backend factory functionality. Simplify the manual image form without inventing evidence or claiming external marks as own work.
+
+The local stand must use the same isolated Catalogue database for writes and subsequent reads. Preserve the existing synthetic ordinary user and create a separate synthetic administrator, with credentials retained only in ignored mode-0600 local files. Seed public Catalogue metadata by anonymous reads only, preserve UUIDs, and keep storage/workers isolated. No production deployment, production mutation, database reset or private-data export is authorized.
+
+Validate ordinary-user/Reviewer exclusion, both editors and their error/conflict handling, local create/edit/publication and image/logo workflows, RU/EN translations, responsive layouts and the final signed-in administrator stand. Commit with Oleg attribution as explicitly requested for this administration package and mirror only the allowlisted frontend into the independent educational repository.

@@ -45,6 +45,7 @@
         <ul class="taxonomy-cards">
           @for (series of visibleSeries(); track series.id) {
             <li>
+              <app-catalogue-edit-link kind="series" [identity]="series.id" />
               <a
                 [routerLink]="workspace.link('/catalogue/series', series.public_slug || series.id)"
                 [queryParams]="{ addToCollection: selectedCollection() }"

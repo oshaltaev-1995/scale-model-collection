@@ -1,11 +1,4 @@
 <section class="taxonomy-page">
-  <nav class="breadcrumbs" aria-label="Breadcrumbs" i18n-aria-label="@@breadcrumbsLabel">
-    <ol>
-      <li>
-        <a [routerLink]="workspace.path('/catalogue')" i18n="@@catalogueBrowseTitle">Catalogue</a>
-      </li>
-    </ol>
-  </nav>
   @if (loading()) {
     <p role="status" i18n="@@catalogueMakerLoading">Loading manufacturer…</p>
   } @else if (error()) {
@@ -76,7 +69,9 @@
         />
       </section>
     }
-    @if (!detail.manufacturer.is_catalogue_placeholder || detail.item_count) {
+    @if (
+      !detail.series.length && (!detail.manufacturer.is_catalogue_placeholder || detail.item_count)
+    ) {
       <section class="model-browser" aria-labelledby="maker-records-title">
         <h2 id="maker-records-title" #makerModelsHeading tabindex="-1" i18n="@@catalogueModelsTab">
           Models

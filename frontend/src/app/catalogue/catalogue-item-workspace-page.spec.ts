@@ -142,7 +142,7 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(root.querySelector<HTMLInputElement>('#workspace-name')?.readOnly).toBe(true);
     for (const language of ['ru', 'en']) {
       const field = root.querySelector<HTMLInputElement>(`#workspace-name-${language}`)!;
-      expect(field.closest('details')?.classList.contains('record-editor')).toBe(true);
+      expect(field.closest('section')?.classList.contains('record-editor')).toBe(true);
       expect(field.value).toBe(language === 'ru' ? saved.display_name_ru : saved.display_name_en);
     }
   });
@@ -186,6 +186,7 @@ describe('CatalogueItemWorkspacePage', () => {
     const group = root.querySelector<HTMLSelectElement>('#workspace-presentation-group')!;
     expect(root.textContent).toContain('Test manufacturer · Test series');
     expect(group.value).toBe('saratov-historical-lineage-v1');
+    expect(group.closest<HTMLDetailsElement>('details')?.open).toBe(false);
 
     field.value = 'Contextual model';
     field.dispatchEvent(new Event('input'));
@@ -621,7 +622,8 @@ describe('CatalogueItemWorkspacePage', () => {
 
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).not.toContain('Merged duplicate record');
-    expect(root.textContent).toContain('Create a Catalogue model');
+    expect(root.querySelector('h1')?.textContent?.trim()).toBe('New Catalogue model');
+    expect(root.querySelector('.record-editor')).not.toBeNull();
     expect(root.querySelector<HTMLInputElement>('#workspace-name')?.value).toBe('');
   });
 
@@ -1115,7 +1117,7 @@ describe('CatalogueItemWorkspacePage', () => {
     expect((fixture.nativeElement as HTMLElement).querySelectorAll('.image-stage')).toHaveLength(1);
   });
 
-  it('presents publication as complete with one optional replacement action', async () => {
+  it('keeps a published image with one replacement action and collapsed technical details', async () => {
     await render();
     const component = fixture.componentInstance as unknown as {
       publication: { set(value: CatalogueIllustrationItemPublication): void };
@@ -1133,15 +1135,22 @@ describe('CatalogueItemWorkspacePage', () => {
     fixture.detectChanges();
 
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.textContent).toContain('Image published');
-    expect(root.querySelector('.task-panel')?.textContent).toContain('View in Catalogue');
-    expect(root.querySelector('.task-panel .eyebrow')).toBeNull();
+    expect(root.querySelector('.task-panel')).toBeNull();
+    expect(root.querySelector('.visual-panel .replace-image-action')?.textContent).toContain(
+      'Replace image',
+    );
+    expect(root.querySelector('.workspace-header .eyebrow')).toBeNull();
+    expect(root.querySelector('.record-state')).toBeNull();
+    expect(root.querySelector('.back-link')).toBeNull();
     expect(root.textContent).not.toContain('Next step');
     expect(root.textContent?.match(/Replace image/g)).toHaveLength(1);
-    expect(root.textContent?.match(/View in Catalogue/g)).toHaveLength(1);
-    expect(root.querySelector('a.public-link.primary-action')).not.toBeNull();
+    expect(root.querySelectorAll('.catalogue-editor-actions a')).toHaveLength(1);
+    expect(root.querySelector('a.public-link.primary-action')).toBeNull();
     expect(root.textContent).not.toContain('Public image verified');
-    expect(root.querySelector('.task-panel.complete')).not.toBeNull();
+    const technical = root.querySelector<HTMLDetailsElement>('.technical-panel')!;
+    expect(technical.open).toBe(false);
+    expect(technical.querySelector('.state-summary')).not.toBeNull();
+    expect(technical.querySelector('app-catalogue-timeline-panel')).not.toBeNull();
   });
 
   it('offers replacement for a visible published image even without a local candidate row', async () => {
@@ -1162,10 +1171,11 @@ describe('CatalogueItemWorkspacePage', () => {
     component.candidate.set(null);
     component.publicItem.set(publicItemWithImage());
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.task-panel')?.textContent).toContain(
-      'Replace image',
-    );
-    expect(fixture.nativeElement.querySelector('.task-panel')?.textContent).not.toContain(
+    expect(
+      fixture.nativeElement.querySelector('.visual-panel .replace-image-action')?.textContent,
+    ).toContain('Replace image');
+    expect(fixture.nativeElement.querySelector('.task-panel')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.visual-panel')?.textContent).not.toContain(
       'Add an image',
     );
   });

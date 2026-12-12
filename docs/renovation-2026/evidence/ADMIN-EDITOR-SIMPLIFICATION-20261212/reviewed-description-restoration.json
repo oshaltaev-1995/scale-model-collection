@@ -1,0 +1,46 @@
+{
+  "schema": "OMA_LOCAL_REVIEWED_EDITORIAL_RESTORE_V1",
+  "created_at": "2026-12-12T20:32:45.205976+00:00",
+  "database": "smc_account_ui_visual_test",
+  "source": "existing reviewed anonymous presentation bridge editorial; not new text",
+  "source_origins": [
+    "http://127.0.0.1:28100"
+  ],
+  "production_mutations": 0,
+  "ordinary_account_mutations": 0,
+  "account_resets": 0,
+  "updates": [
+    {
+      "key": "deagostini",
+      "id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+      "status": "restored_through_audited_patch",
+      "fields": [
+        "description_en",
+        "description_ru"
+      ],
+      "lock_version_before": 1,
+      "lock_version_after": 2,
+      "source_sha256": {
+        "ru": "d9c4e0d2d7528a8a1d29d91f12b910b716e3aa454363e0a6dfcbae04042477da",
+        "en": "aa95a53460193b0337325de65bc9c388fad86aefe37962e6e937dd72b8400786"
+      },
+      "public_and_authoring_refetch_match": true
+    },
+    {
+      "key": "nash-avtoprom",
+      "id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+      "status": "restored_through_audited_patch",
+      "fields": [
+        "description_en",
+        "description_ru"
+      ],
+      "lock_version_before": 1,
+      "lock_version_after": 2,
+      "source_sha256": {
+        "ru": "b04c108a784dbe2286959d13fa94c0bc80c33dccfab5df711e0faf5740505a8a",
+        "en": "1f25397f056d80037edc0560f60fe84009c6f25c159268cf2492eb1ff95e4e4c"
+      },
+      "public_and_authoring_refetch_match": true
+    }
+  ]
+}

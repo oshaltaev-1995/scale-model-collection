@@ -4,6 +4,14 @@ import { inject } from '@angular/core';
 
 export const appLocaleInterceptor: HttpInterceptorFn = (request, next) => {
   if (!request.url.startsWith('/api/')) return next(request);
-  const language = inject(DOCUMENT).documentElement.lang === 'ru' ? 'ru' : 'en';
+  const selected = request.headers.get('X-OMA-Locale');
+  const explicitCatalogueLocale =
+    /^\/api\/v1\/catalogue(?:\/|\?|$)/u.test(request.url) &&
+    (selected === 'ru' || selected === 'en');
+  const language = explicitCatalogueLocale
+    ? selected
+    : inject(DOCUMENT).documentElement.lang === 'ru'
+      ? 'ru'
+      : 'en';
   return next(request.clone({ setHeaders: { 'X-OMA-Locale': language } }));
 };

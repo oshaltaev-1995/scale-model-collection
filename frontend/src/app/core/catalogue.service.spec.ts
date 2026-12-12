@@ -95,6 +95,25 @@ describe('CatalogueService', () => {
     scales.flush({ items: [], page: 1, page_size: 100, total: 0 });
   });
 
+  it('requests an explicit public logo language without changing ordinary reads', () => {
+    service.getManufacturer('maker', 'ru').subscribe();
+    const maker = http.expectOne('/api/v1/catalogue/manufacturers/maker');
+    expect(maker.request.headers.get('X-OMA-Locale')).toBe('ru');
+    maker.flush({});
+    service.getSeries('series', 'en').subscribe();
+    const series = http.expectOne('/api/v1/catalogue/series/series');
+    expect(series.request.headers.get('X-OMA-Locale')).toBe('en');
+    series.flush({});
+    service.listManufacturerGroups('ru').subscribe();
+    const group = http.expectOne('/api/v1/catalogue/manufacturer-groups');
+    expect(group.request.headers.get('X-OMA-Locale')).toBe('ru');
+    group.flush({});
+    service.getManufacturer('ordinary').subscribe();
+    const ordinary = http.expectOne('/api/v1/catalogue/manufacturers/ordinary');
+    expect(ordinary.request.headers.has('X-OMA-Locale')).toBe(false);
+    ordinary.flush({});
+  });
+
   it('maps not-found and general failures to collector-safe messages', () => {
     expect(service.isNotFound(new HttpErrorResponse({ status: 404 }))).toBe(true);
     expect(service.errorMessage(new HttpErrorResponse({ status: 404 }))).toContain('unavailable');

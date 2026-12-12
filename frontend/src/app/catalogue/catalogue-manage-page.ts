@@ -45,7 +45,6 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
   private readonly locale = inject(LOCALE_ID);
   private readonly subscriptions = new Subscription();
   private recordRequest?: Subscription;
-  private exportRequest?: Subscription;
   private focusTimer?: ReturnType<typeof setTimeout>;
   private generation = 0;
   private routeIdentity = '';
@@ -53,6 +52,8 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
   private creationManufacturer = '';
   private profileLoaded = false;
   protected readonly logoGroup = signal<'deagostini' | 'nash-avtoprom' | null>(null);
+  protected readonly logoTargetLoading = signal(false);
+  protected readonly logoTargetFailed = signal(false);
   private groupLoadVersion = 0;
   protected readonly isOwner = computed(() => Boolean(this.auth.user()?.is_owner_admin));
   protected readonly kind = signal<EditorKind>('manufacturers');
@@ -62,11 +63,9 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
   protected readonly loadFailed = signal(false);
   protected readonly saving = signal(false);
   protected readonly logoBusy = signal(false);
-  protected readonly groupLogoBusy = signal(false);
   protected readonly error = signal('');
   protected readonly notice = signal('');
   protected readonly conflict = signal(false);
-  protected readonly exportParts = signal<number[]>([]);
   protected readonly accountName = signal('');
   protected returnUrl = '/catalogue';
   protected name = '';
@@ -103,7 +102,6 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
     this.generation += 1;
     this.subscriptions.unsubscribe();
     this.recordRequest?.unsubscribe();
-    this.exportRequest?.unsubscribe();
     if (this.focusTimer) clearTimeout(this.focusTimer);
   }
 
@@ -134,30 +132,14 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
       void this.router.navigate(['/catalogue'], { replaceUrl: true });
       return;
     }
+    const identity = `${kind}:${id || 'new'}`;
+    if (identity === this.routeIdentity) return;
     this.editId = id || '';
-    const group = params.get('logoGroup');
+    this.groupLoadVersion += 1;
     this.logoGroup.set(null);
-    const groupVersion = ++this.groupLoadVersion;
-    if (kind === 'manufacturers' && id && (group === 'deagostini' || group === 'nash-avtoprom')) {
-      const targetId = id;
-      this.subscriptions.add(
-        this.catalogue.listManufacturerGroups().subscribe({
-          next: (page) => {
-            if (
-              groupVersion === this.groupLoadVersion &&
-              this.editId === targetId &&
-              page.items.some(
-                (entry) => entry.key === group && entry.landing_manufacturer_id === targetId,
-              )
-            )
-              this.logoGroup.set(group);
-          },
-          error: () => {
-            /* The manufacturer editor remains available without optional group artwork. */
-          },
-        }),
-      );
-    }
+    this.logoTargetLoading.set(false);
+    this.logoTargetFailed.set(false);
+    if (kind === 'manufacturers' && id) this.resolveLogoTarget(id);
     if (!this.profileLoaded) {
       this.profileLoaded = true;
       this.subscriptions.add(
@@ -169,8 +151,6 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
         }),
       );
     }
-    const identity = `${kind}:${id || 'new'}`;
-    if (identity === this.routeIdentity) return;
     this.generation += 1;
     this.routeIdentity = identity;
     this.kind.set(kind);
@@ -203,7 +183,6 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
       !this.loadFailed() &&
       !this.saving() &&
       !this.logoBusy() &&
-      !this.groupLogoBusy() &&
       this.selected()?.editorial_state !== 'deleted' &&
       this.name.trim() &&
       (this.kind() === 'manufacturers' || this.manufacturerId),
@@ -212,7 +191,7 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
 
   protected saveDisabledReason(): string {
     if (this.saving()) return $localize`:@@catalogueSaveInProgress:Saving changes…`;
-    if (this.logoBusy() || this.groupLogoBusy())
+    if (this.logoBusy())
       return $localize`:@@catalogueFinishLogoFirst:Finish the current logo upload before changing this record.`;
     if (!this.name.trim() && this.kind() === 'series' && !this.manufacturerId)
       return $localize`:@@catalogueSaveNameAndManufacturerRequired:Enter a canonical name and choose a manufacturer / publisher to enable saving.`;
@@ -294,7 +273,6 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
       !record ||
       this.saving() ||
       this.logoBusy() ||
-      this.groupLogoBusy() ||
       record.editorial_state === 'deleted'
     )
       return;
@@ -345,23 +323,43 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
   protected publicRecordPath(record: AuthoringRecord): string[] {
     return ['/catalogue', this.kind(), record.id];
   }
-  protected logoTarget(record: AuthoringRecord): { kind: 'manufacturer' | 'series'; key: string } {
-    return { kind: this.kind() === 'series' ? 'series' : 'manufacturer', key: record.id };
+  protected retryLogoTarget(): void {
+    if (this.isOwner() && this.editId && !this.logoBusy()) this.resolveLogoTarget(this.editId);
   }
-  protected statusLabel(status: AuthoringRecord['editorial_state']): string {
-    return {
-      archived: $localize`:@@catalogueStatusArchived:Archived`,
-      deleted: $localize`:@@catalogueStatusDeleted:Deleted`,
-      draft: $localize`:@@catalogueStatusDraft:Draft`,
-      published: $localize`:@@catalogueStatusPublished:Published`,
-    }[status];
-  }
-  protected exportUrl(record: AuthoringRecord, part = 1): string {
-    return this.api.materialsExportUrl(
-      this.kind() === 'series' ? 'series' : 'manufacturer',
-      record.id,
-      part,
+  private resolveLogoTarget(targetId: string): void {
+    const groupVersion = ++this.groupLoadVersion;
+    this.logoTargetLoading.set(true);
+    this.logoTargetFailed.set(false);
+    this.subscriptions.add(
+      this.catalogue.listManufacturerGroups().subscribe({
+        next: (page) => {
+          if (groupVersion !== this.groupLoadVersion || this.editId !== targetId) return;
+          const group = page.items.find(
+            (entry) =>
+              (entry.key === 'deagostini' || entry.key === 'nash-avtoprom') &&
+              entry.landing_manufacturer_id === targetId,
+          );
+          this.logoGroup.set(
+            group?.key === 'deagostini' || group?.key === 'nash-avtoprom' ? group.key : null,
+          );
+          this.logoTargetLoading.set(false);
+        },
+        error: () => {
+          if (groupVersion !== this.groupLoadVersion) return;
+          this.logoTargetLoading.set(false);
+          this.logoTargetFailed.set(true);
+        },
+      }),
     );
+  }
+  protected logoTarget(record: AuthoringRecord): {
+    kind: 'manufacturer' | 'series' | 'manufacturer_group';
+    key: string;
+  } {
+    const group = this.logoGroup();
+    return group
+      ? { kind: 'manufacturer_group', key: group }
+      : { kind: this.kind() === 'series' ? 'series' : 'manufacturer', key: record.id };
   }
 
   private loadRecord(id: string): void {
@@ -422,18 +420,9 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
     this.releaseEnd = record.release_end ?? '';
     this.releaseDatePrecision = record.release_date_precision ?? 'unknown';
     this.conflict.set(false);
-    this.exportRequest?.unsubscribe();
-    this.exportRequest = this.api
-      .materialsExportPlan(this.kind() === 'series' ? 'series' : 'manufacturer', record.id)
-      .subscribe({
-        next: (plan) =>
-          this.exportParts.set(Array.from({ length: plan.part_count }, (_, index) => index + 1)),
-        error: () => this.exportParts.set([]),
-      });
   }
   private resetForm(): void {
     this.recordRequest?.unsubscribe();
-    this.exportRequest?.unsubscribe();
     this.selected.set(null);
     this.name = '';
     this.displayNameEn = '';
@@ -452,13 +441,11 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
     this.releaseStart = '';
     this.releaseEnd = '';
     this.releaseDatePrecision = 'unknown';
-    this.exportParts.set([]);
     this.error.set('');
     this.notice.set('');
     this.conflict.set(false);
     this.loadFailed.set(false);
     this.logoBusy.set(false);
-    this.groupLogoBusy.set(false);
     this.saving.set(false);
   }
   private input(): AuthoringInput {

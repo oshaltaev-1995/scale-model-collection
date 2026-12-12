@@ -78,9 +78,7 @@ describe('CatalogueManagePage inline record editor', () => {
     profile = vi.fn(() =>
       of({ account_name: 'Mila', email: 'private@example.test', pending_email: null }),
     );
-    groups = vi.fn(() =>
-      of({ items: [{ key: 'deagostini', landing_manufacturer_id: MAKER.id }], total: 1 }),
-    );
+    groups = vi.fn(() => of({ items: [], total: 0 }));
     await TestBed.configureTestingModule({
       imports: [CatalogueManagePage],
       providers: [
@@ -163,7 +161,12 @@ describe('CatalogueManagePage inline record editor', () => {
       expect.objectContaining({ name: MAKER.name, display_name_en: 'Revised display' }),
     );
     expect(api.action).not.toHaveBeenCalled();
-    expect(root.textContent).toContain('Version 4');
+    expect(
+      (
+        fixture.componentInstance as unknown as { selected: () => { lock_version: number } }
+      ).selected().lock_version,
+    ).toBe(4);
+    expect(root.querySelector('.editor-sources')).toBeNull();
   });
 
   it('keeps publication and archive separate and uses the returned record version', async () => {
@@ -286,26 +289,75 @@ describe('CatalogueManagePage inline record editor', () => {
     expect(logo.getTarget).toHaveBeenLastCalledWith('manufacturer', next.id, undefined, 'en');
   });
 
-  it('adds a separately scoped group logo only for its actual landing manufacturer', async () => {
-    const root = await render({ kind: 'manufacturers', edit: MAKER.id, logoGroup: 'deagostini' });
-    expect(root.querySelectorAll('app-catalogue-logo-page')).toHaveLength(2);
-    expect(logo.getTarget).toHaveBeenCalledWith('manufacturer', MAKER.id, undefined, 'en');
-    expect(logo.getTarget).toHaveBeenCalledWith(
+  it('edits one visible logo target for the actual group landing manufacturer without requiring query hints', async () => {
+    groups.mockReturnValue(
+      of({ items: [{ key: 'deagostini', landing_manufacturer_id: MAKER.id }] }),
+    );
+    const root = await render({ kind: 'manufacturers', edit: MAKER.id });
+    expect(root.querySelectorAll('app-catalogue-logo-page')).toHaveLength(1);
+    expect(logo.getTarget).not.toHaveBeenCalledWith('manufacturer', MAKER.id, undefined, 'en');
+    expect(logo.getTarget).toHaveBeenLastCalledWith(
       'manufacturer_group',
       'deagostini',
       undefined,
       'en',
     );
-    const ids = [...root.querySelectorAll<HTMLElement>('[id]')].map((e) => e.id);
-    expect(new Set(ids).size).toBe(ids.length);
+    expect(root.querySelector('.group-logo')).toBeNull();
+  });
+
+  it('ignores a group query hint that does not belong to this manufacturer', async () => {
     groups.mockReturnValue(
       of({ items: [{ key: 'deagostini', landing_manufacturer_id: 'other-maker' }] }),
     );
-    params.next(
-      convertToParamMap({ kind: 'manufacturers', edit: MAKER.id, logoGroup: 'deagostini' }),
-    );
-    fixture.detectChanges();
+    const root = await render({ kind: 'manufacturers', edit: MAKER.id, logoGroup: 'deagostini' });
     expect(root.querySelectorAll('app-catalogue-logo-page')).toHaveLength(1);
+    expect(logo.getTarget).toHaveBeenLastCalledWith('manufacturer', MAKER.id, undefined, 'en');
+  });
+
+  it('keeps hidden display settings when saving a simplified manufacturer form and places archive after the logo', async () => {
+    api.get.mockReturnValue(of({ ...MAKER, display_order: 12, is_catalogue_placeholder: true }));
+    const root = await render({ kind: 'manufacturers', edit: MAKER.id });
+    expect(root.querySelector('.editor-hero a')).toBeNull();
+    expect(root.querySelector('.editor-hero p')).toBeNull();
+    expect(root.querySelector('details.advanced-fields')).toBeNull();
+    expect(root.querySelector('#record-website')).not.toBeNull();
+    expect(root.querySelector('.lifecycle-options')).toBeNull();
+    expect(
+      root
+        .querySelector('.inline-logo')!
+        .compareDocumentPosition(root.querySelector('.archive-panel')!) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    await submit(root);
+    expect(api.update).toHaveBeenCalledWith(
+      'manufacturers',
+      expect.anything(),
+      expect.objectContaining({ display_order: 12, is_catalogue_placeholder: true }),
+    );
+    expect(api.materialsExportPlan).not.toHaveBeenCalled();
+  });
+
+  it('withholds the logo editor on unresolved grouping and retries without losing form edits', async () => {
+    groups.mockReturnValueOnce(throwError(() => new Error('offline')));
+    const root = await render({ kind: 'manufacturers', edit: MAKER.id });
+    expect(root.querySelector('app-catalogue-logo-page')).toBeNull();
+    await type(root, '#record-name-ru', 'Unsaved name');
+    groups.mockReturnValue(
+      of({ items: [{ key: 'deagostini', landing_manufacturer_id: MAKER.id }] }),
+    );
+    [...root.querySelectorAll<HTMLButtonElement>('button')]
+      .find((b) => b.textContent?.trim() === 'Retry')!
+      .click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(logo.getTarget).toHaveBeenLastCalledWith(
+      'manufacturer_group',
+      'deagostini',
+      undefined,
+      'en',
+    );
+    expect(root.querySelector<HTMLInputElement>('#record-name-ru')!.value).toBe('Unsaved name');
     expect(api.get).toHaveBeenCalledTimes(1);
   });
 

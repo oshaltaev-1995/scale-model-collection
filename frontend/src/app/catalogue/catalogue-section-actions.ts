@@ -21,13 +21,18 @@ import { RouterLink } from '@angular/router';
         @if (manufacturerPage()) {
           <a
             routerLink="/catalogue/manage"
-            [queryParams]="{ kind: 'series', create: '1', manufacturer: manufacturerId() }"
+            [queryParams]="{
+              kind: 'series',
+              create: '1',
+              manufacturer: manufacturerId(),
+              return: returnUrl(),
+            }"
             i18n="@@catalogueContextCreateSeries"
             >Create a series</a
           >
           <a
             routerLink="/catalogue/manage"
-            [queryParams]="{ kind: 'manufacturers', edit: manufacturerId() }"
+            [queryParams]="{ kind: 'manufacturers', edit: manufacturerId(), return: returnUrl() }"
             i18n="@@catalogueContextEditManufacturer"
             >Edit manufacturer</a
           >
@@ -36,7 +41,7 @@ import { RouterLink } from '@angular/router';
       @if (seriesId()) {
         <a
           routerLink="/catalogue/manage"
-          [queryParams]="{ kind: 'series', edit: seriesId() }"
+          [queryParams]="{ kind: 'series', edit: seriesId(), return: returnUrl() }"
           i18n="@@catalogueContextEditSeries"
           >Edit series</a
         >
@@ -46,13 +51,50 @@ import { RouterLink } from '@angular/router';
   styles: `
     :host {
       display: block;
-      margin-block-start: var(--ov-space-3);
+      margin-block-start: 28px;
     }
     .section-actions {
       align-items: center;
       display: flex;
       flex-wrap: wrap;
-      gap: var(--ov-space-2) var(--ov-space-4);
+      justify-content: center;
+      gap: 12px;
+    }
+    a {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #f5efe8;
+      border-radius: 999px;
+      padding: 11px 22px;
+      color: #f5efe8;
+      background: transparent;
+      font:
+        500 16px/1.4 'IBM Plex Sans Variable',
+        'IBM Plex Sans',
+        sans-serif;
+      text-align: center;
+      text-decoration: none;
+    }
+    a:first-child {
+      background: #f5efe8;
+      color: #243447;
+    }
+    a:hover {
+      border-color: #f17b7f;
+      background: #f17b7f;
+      color: #192431;
+      text-decoration: none;
+    }
+    a:focus-visible {
+      outline: 2px solid #f5efe8;
+      outline-offset: 4px;
+    }
+    @media (width <= 540px) {
+      a {
+        width: 100%;
+      }
     }
   `,
 })

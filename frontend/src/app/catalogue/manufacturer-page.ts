@@ -17,6 +17,7 @@ import {
   EMPTY,
   finalize,
   map,
+  of,
   Subscription,
   switchMap,
   tap,
@@ -158,6 +159,15 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
                 page: requestedPage,
                 pageSize: this.pageSize,
               };
+              // A maker with series is a navigation page. Models are browsed in the series,
+              // so it does not fetch or render a second maker-wide model index below them.
+              if (manufacturer.series.length) {
+                return of({
+                  items: { items: [], page: 1, page_size: this.pageSize, total: 0 },
+                  manufacturer,
+                  query,
+                });
+              }
               return this.api
                 .listItems(query)
                 .pipe(map((items) => ({ items, manufacturer, query })));

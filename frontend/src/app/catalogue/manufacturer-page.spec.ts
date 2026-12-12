@@ -80,8 +80,7 @@ describe('CatalogueManufacturerPage', () => {
         {
           provide: CatalogueService,
           useValue: {
-            getManufacturer: () =>
-              of({ manufacturer, series: [series, ...expandedSeries], item_count: 641 }),
+            getManufacturer: () => of({ manufacturer, series: [], item_count: 641 }),
             listItems,
             errorMessage: () => 'Unavailable',
           },
@@ -106,7 +105,8 @@ describe('CatalogueManufacturerPage', () => {
       manufacturer.logo_url,
     );
     expect(root.textContent).toContain('Page 4 of 26');
-    expect(root.textContent).toContain('In the Catalogue: 310 models');
+    expect(root.textContent).toContain('In the Catalogue: 641 models');
+    expect(root.querySelector('.breadcrumbs')).toBeNull();
   });
 
   it('refreshes a late card image with the displayed manufacturer filters and page', () => {
@@ -143,10 +143,20 @@ describe('CatalogueManufacturerPage', () => {
     expect(root.textContent).toContain('Page 4 of 26');
   });
 
-  it('renders all six expanded series with managed logos and exact counts', () => {
+  it('renders series as the only maker browser, without duplicate model filters or requests', () => {
+    TestBed.inject(CatalogueService).getManufacturer = vi.fn(() =>
+      of({ manufacturer, series: [series, ...expandedSeries], item_count: 641 }),
+    );
+    listItems.mockClear();
+    query.next(convertToParamMap({ q: 'old maker search', page: '4' }));
+    fixture.detectChanges();
     const element = fixture.nativeElement as HTMLElement;
     const cards = [...element.querySelectorAll<HTMLAnchorElement>('.taxonomy-cards a')];
     expect(cards).toHaveLength(7);
+    expect(element.querySelector('.model-browser')).toBeNull();
+    expect(element.querySelector('app-catalogue-filter-toolbar')).toBeNull();
+    expect(element.querySelector('.item-grid')).toBeNull();
+    expect(listItems).not.toHaveBeenCalled();
     for (const expected of expandedSeries) {
       const card = cards.find((value) => value.textContent?.includes(expected.name));
       expect(card).toBeDefined();
@@ -330,16 +340,12 @@ describe('CatalogueManufacturerPage', () => {
         name: `Series ${index}`,
       })),
     };
-    TestBed.inject(CatalogueService).getManufacturer = vi.fn(() => of(detail));
+    const pending = new Subject<typeof detail>();
+    const getManufacturer = vi.fn(() => of(detail));
+    TestBed.inject(CatalogueService).getManufacturer = getManufacturer;
     query.next(convertToParamMap({ seriesPage: '1' }));
     fixture.detectChanges();
-    const pending = new Subject<{
-      items: never[];
-      page: number;
-      page_size: number;
-      total: number;
-    }>();
-    listItems.mockReturnValueOnce(pending.asObservable());
+    getManufacturer.mockReturnValueOnce(pending.asObservable());
     vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     const originalScroll = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView');
     const scroll = vi.fn();
@@ -357,7 +363,7 @@ describe('CatalogueManufacturerPage', () => {
       fixture.detectChanges();
       expect(root.querySelector('#maker-series-title')).toBeNull();
       expect(scroll).not.toHaveBeenCalled();
-      pending.next({ items: [], page: 1, page_size: 12, total: 20 });
+      pending.next(detail);
       pending.complete();
       fixture.detectChanges();
       await fixture.whenStable();

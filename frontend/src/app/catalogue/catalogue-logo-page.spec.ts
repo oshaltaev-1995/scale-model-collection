@@ -13,6 +13,7 @@ import {
   CatalogueLogoTargetSearch,
 } from '../core/catalogue-logo.service';
 import { AuthService } from '../core/auth.service';
+import { CatalogueService } from '../core/catalogue.service';
 import { CatalogueLogoPage } from './catalogue-logo-page';
 
 const TARGET = {
@@ -122,6 +123,7 @@ interface PageHarness {
   targets: () => CatalogueLogoTarget[];
   targetNextCursor: () => string | null;
   targetLoading: () => boolean;
+  publicPreviewLoading: () => boolean;
   targetKey: string;
   targetKind: 'manufacturer' | 'series' | 'manufacturer_group';
   selectedFile: File | null;
@@ -138,6 +140,11 @@ interface PageHarness {
 
 describe('CatalogueLogoPage', () => {
   let fixture: ComponentFixture<CatalogueLogoPage>;
+  let catalogue: {
+    getManufacturer: ReturnType<typeof vi.fn>;
+    getSeries: ReturnType<typeof vi.fn>;
+    listManufacturerGroups: ReturnType<typeof vi.fn>;
+  };
   let api: {
     searchTargets: ReturnType<typeof vi.fn>;
     getTarget: ReturnType<typeof vi.fn>;
@@ -150,6 +157,11 @@ describe('CatalogueLogoPage', () => {
   };
 
   beforeEach(async () => {
+    catalogue = {
+      getManufacturer: vi.fn(() => of({ manufacturer: { logo_url: null } })),
+      getSeries: vi.fn(() => of({ series: { logo_url: null } })),
+      listManufacturerGroups: vi.fn(() => of({ items: [] })),
+    };
     api = {
       searchTargets: vi.fn(() => of({ items: [TARGET, TARGET_B], next_cursor: null, limit: 20 })),
       getTarget: vi.fn(() => of(EMPTY_DETAIL)),
@@ -193,6 +205,7 @@ describe('CatalogueLogoPage', () => {
       providers: [
         provideRouter([]),
         { provide: CatalogueLogoService, useValue: api },
+        { provide: CatalogueService, useValue: catalogue },
         { provide: AuthService, useValue: { user: signal({ is_owner_admin: true }) } },
       ],
     }).compileComponents();
@@ -749,19 +762,22 @@ describe('CatalogueLogoPage', () => {
     expect(page().operation()).toBeNull();
     expect(page().error()).toContain('another Catalogue target');
   });
-  async function embedded(target = TARGET) {
+  async function embedded(target: CatalogueLogoTarget = TARGET, detail = EMPTY_DETAIL) {
     api.getTarget.mockImplementation((kind, key, _cursor, locale) =>
-      of({
-        ...EMPTY_DETAIL,
-        target: { ...target, kind, key },
-        locale_scope: locale,
-      }),
+      of(scoped(locale, { ...detail, target: { ...target, kind, key } })),
     );
     const child = TestBed.createComponent(CatalogueLogoPage);
     child.componentRef.setInput('embeddedTarget', { kind: target.kind, key: target.key });
     child.componentRef.setInput('authorName', 'Mila');
     child.detectChanges();
     await child.whenStable();
+    if (TestBed.inject(AuthService).user()?.is_owner_admin) {
+      await vi.waitFor(() => {
+        const inline = child.componentInstance as unknown as PageHarness;
+        expect(inline.detail()).not.toBeNull();
+        expect(inline.publicPreviewLoading()).toBe(false);
+      });
+    }
     child.detectChanges();
     return child;
   }
@@ -782,6 +798,117 @@ describe('CatalogueLogoPage', () => {
     child.detectChanges();
     expect(api.getTarget).toHaveBeenLastCalledWith(TARGET.kind, TARGET.key, undefined, 'ru');
     expect(navigate).not.toHaveBeenCalled();
+    child.destroy();
+  });
+
+  it('shows the actual public language logo without inventing activation metadata', async () => {
+    catalogue.getManufacturer.mockReturnValue(
+      of({ manufacturer: { logo_url: '/api/v1/preview/logos/current-en.webp' } }),
+    );
+    const child = await embedded();
+    const inline = child.componentInstance as unknown as PageHarness;
+    const root = child.nativeElement as HTMLElement;
+    expect(catalogue.getManufacturer).toHaveBeenLastCalledWith(TARGET.key, 'en');
+    expect(root.querySelector<HTMLImageElement>('.current-stage img')?.getAttribute('src')).toBe(
+      '/api/v1/preview/logos/current-en.webp',
+    );
+    expect(root.textContent).toContain('Shown in the Catalogue');
+    expect(root.textContent).toContain('Replace logo');
+    expect(root.querySelector('.disable-action')).toBeNull();
+    expect(inline.detail()?.active).toBeNull();
+    expect(inline.history()).toEqual([]);
+    inline.chooseLogo();
+    child.detectChanges();
+    expect(root.querySelector('.image-comparison .image-card img')?.getAttribute('src')).toBe(
+      '/api/v1/preview/logos/current-en.webp',
+    );
+    expect(root.querySelector('.editor-heading')?.textContent).toContain('Replace logo');
+    child.destroy();
+  });
+
+  it('loads the configured group projection instead of manufacturing a UUID logo', async () => {
+    const target: CatalogueLogoTarget = {
+      ...TARGET,
+      kind: 'manufacturer_group',
+      key: 'deagostini',
+    };
+    catalogue.listManufacturerGroups.mockReturnValue(
+      of({
+        items: [
+          { key: 'other', logo_url: '/other.webp' },
+          { key: target.key, logo_url: '/deag-en.webp' },
+        ],
+      }),
+    );
+    const child = await embedded(target);
+    expect(catalogue.listManufacturerGroups).toHaveBeenLastCalledWith('en');
+    expect(catalogue.getManufacturer).not.toHaveBeenCalled();
+    expect(child.nativeElement.querySelector('.current-stage img')?.getAttribute('src')).toBe(
+      '/deag-en.webp',
+    );
+    child.destroy();
+  });
+
+  it('does not resurrect a public fallback after recorded local disable or pending mutation', async () => {
+    catalogue.getManufacturer.mockReturnValue(of({ manufacturer: { logo_url: '/old.webp' } }));
+    const history = {
+      ...ACTIVE_DETAIL.active!,
+      actor_label: 'Owner',
+      result_code: null,
+      failure_code: null,
+      disabled_at: '2026-12-12T20:00:00Z',
+      status: 'disabled',
+    };
+    const disabled = await embedded(TARGET, { ...EMPTY_DETAIL, history: [history] });
+    expect(catalogue.getManufacturer).not.toHaveBeenCalled();
+    expect(disabled.nativeElement.querySelector('.public-current-logo')).toBeNull();
+    disabled.destroy();
+    const pending = await embedded(TARGET, {
+      ...EMPTY_DETAIL,
+      latest_operation: { ...OPERATION, status: 'processing' },
+    });
+    expect(catalogue.getManufacturer).not.toHaveBeenCalled();
+    expect(pending.nativeElement.querySelector('.public-current-logo')).toBeNull();
+    pending.destroy();
+  });
+
+  it('ignores a late public preview after switching language and never infers a General slot', async () => {
+    catalogue.getManufacturer.mockReturnValue(of({ manufacturer: { logo_url: '/en.webp' } }));
+    const child = await embedded();
+    const inline = child.componentInstance as unknown as PageHarness;
+    const delayed = new Subject<{ manufacturer: { logo_url: string } }>();
+    catalogue.getManufacturer.mockReturnValueOnce(delayed);
+    inline.changeLocaleScope('ru');
+    await vi.waitFor(() =>
+      expect(catalogue.getManufacturer).toHaveBeenLastCalledWith(TARGET.key, 'ru'),
+    );
+    inline.changeLocaleScope('en');
+    await child.whenStable();
+    delayed.next({ manufacturer: { logo_url: '/old-ru.webp' } });
+    delayed.complete();
+    await child.whenStable();
+    child.detectChanges();
+    expect(child.nativeElement.querySelector('.current-stage img')?.getAttribute('src')).toBe(
+      '/en.webp',
+    );
+    const calls = catalogue.getManufacturer.mock.calls.length;
+    inline.changeLocaleScope('default');
+    await child.whenStable();
+    child.detectChanges();
+    expect(catalogue.getManufacturer.mock.calls.length).toBe(calls);
+    expect(child.nativeElement.querySelector('.public-current-logo')).toBeNull();
+    child.destroy();
+  });
+
+  it('keeps an unavailable public preview honest and permits replacement', async () => {
+    catalogue.getManufacturer.mockReturnValue(of({ manufacturer: { logo_url: '/missing.webp' } }));
+    const child = await embedded();
+    child.nativeElement.querySelector('.current-stage img').dispatchEvent(new Event('error'));
+    child.detectChanges();
+    expect(child.nativeElement.querySelector('.current-stage img')).toBeNull();
+    expect(child.nativeElement.textContent).toContain('Preview unavailable');
+    expect(child.nativeElement.textContent).toContain('Shown in the Catalogue');
+    expect(child.nativeElement.textContent).toContain('Replace logo');
     child.destroy();
   });
 

@@ -44,6 +44,7 @@ import {
   CatalogueLogoUploadIntent,
 } from '../core/catalogue-logo.service';
 import { AuthService } from '../core/auth.service';
+import { CatalogueService } from '../core/catalogue.service';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { InfoDisclosure } from '../ui/info-disclosure';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
@@ -85,6 +86,7 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
   private embeddedIdentity = '';
   private generatedAttestation = false;
   private readonly api = inject(CatalogueLogoService);
+  private readonly catalogue = inject(CatalogueService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
@@ -103,6 +105,9 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
   protected readonly targetNextCursor = signal<string | null>(null);
   protected readonly detail = signal<CatalogueLogoTargetDetail | null>(null);
   protected readonly history = signal<CatalogueLogoHistoryItem[]>([]);
+  protected readonly publicPreviewUrl = signal<string | null>(null);
+  protected readonly publicPreviewFailed = signal(false);
+  protected readonly publicPreviewLoading = signal(false);
   protected readonly historyNextCursor = signal<string | null>(null);
   protected readonly busy = signal(false);
   protected readonly error = signal('');
@@ -268,6 +273,9 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
     this.operationLoadVersion += 1;
     this.targetKey = '';
     this.detail.set(null);
+    this.publicPreviewUrl.set(null);
+    this.publicPreviewFailed.set(false);
+    this.publicPreviewLoading.set(false);
     this.history.set([]);
     this.historyNextCursor.set(null);
     this.disableDialogOpen.set(false);
@@ -286,6 +294,9 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
     this.operationLoadVersion += 1;
     this.targetKey = key;
     this.detail.set(null);
+    this.publicPreviewUrl.set(null);
+    this.publicPreviewFailed.set(false);
+    this.publicPreviewLoading.set(false);
     this.history.set([]);
     this.historyNextCursor.set(null);
     this.disableDialogOpen.set(false);
@@ -310,6 +321,9 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
     this.operationLoadVersion += 1;
     this.localeScope = scope;
     this.detail.set(null);
+    this.publicPreviewUrl.set(null);
+    this.publicPreviewFailed.set(false);
+    this.publicPreviewLoading.set(false);
     this.history.set([]);
     this.historyNextCursor.set(null);
     this.operation.set(null);
@@ -811,6 +825,9 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
     this.targetKey = target.key;
     this.localeScope = this.locale.toLowerCase().startsWith('ru') ? 'ru' : 'en';
     this.detail.set(null);
+    this.publicPreviewUrl.set(null);
+    this.publicPreviewFailed.set(false);
+    this.publicPreviewLoading.set(false);
     this.targets.set([]);
     this.history.set([]);
     this.historyNextCursor.set(null);
@@ -841,6 +858,9 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
     if (!key) return;
     const version = ++this.targetLoadVersion;
     this.targetLoading.set(true);
+    this.publicPreviewUrl.set(null);
+    this.publicPreviewFailed.set(false);
+    this.publicPreviewLoading.set(false);
     try {
       const result = await firstValueFrom(this.api.getTarget(kind, key, undefined, scope));
       if (
@@ -853,6 +873,9 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
       }
       if (!this.detailMatchesContext(result, kind, key, scope)) {
         this.detail.set(null);
+        this.publicPreviewUrl.set(null);
+        this.publicPreviewFailed.set(false);
+        this.publicPreviewLoading.set(false);
         this.showError(
           $localize`:@@catalogueLogoDetailMismatch:The Catalogue target response did not match the selected target.`,
         );
@@ -861,6 +884,16 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
       this.detail.set(result);
       this.history.set(result.history);
       this.historyNextCursor.set(result.history_next_cursor);
+      if (
+        this.embedded() &&
+        scope !== 'default' &&
+        !result.active &&
+        !result.history.length &&
+        !result.latest_operation
+      ) {
+        this.publicPreviewLoading.set(true);
+        void this.loadPublicPreview(kind, key, scope, version);
+      }
       const existing = this.targets().some((target) => target.key === result.target.key);
       if (!existing) this.targets.update((targets) => [result.target, ...targets]);
       if (
@@ -878,12 +911,48 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
         this.localeScope === scope
       ) {
         this.detail.set(null);
+        this.publicPreviewUrl.set(null);
+        this.publicPreviewFailed.set(false);
+        this.publicPreviewLoading.set(false);
         this.showError(
           $localize`:@@catalogueLogoDetailError:Could not load this Catalogue target.`,
         );
       }
     } finally {
       if (version === this.targetLoadVersion) this.targetLoading.set(false);
+    }
+  }
+
+  private async loadPublicPreview(
+    kind: CatalogueLogoTargetKind,
+    key: string,
+    scope: 'ru' | 'en',
+    version: number,
+  ): Promise<void> {
+    try {
+      let url: string | null | undefined;
+      if (kind === 'manufacturer') {
+        const result = await firstValueFrom(this.catalogue.getManufacturer(key, scope));
+        url = result.manufacturer.logo_url;
+      } else if (kind === 'series') {
+        const result = await firstValueFrom(this.catalogue.getSeries(key, scope));
+        url = result.series.logo_url;
+      } else {
+        const result = await firstValueFrom(this.catalogue.listManufacturerGroups(scope));
+        url = result.items.find((row) => row.key === key)?.logo_url;
+      }
+      if (
+        version === this.targetLoadVersion &&
+        this.targetKind === kind &&
+        this.targetKey === key &&
+        this.localeScope === scope
+      ) {
+        this.publicPreviewUrl.set(url || null);
+      }
+    } catch {
+      // A missing public projection never creates an active logo or alters its CAS/history.
+    } finally {
+      if (version === this.targetLoadVersion) this.publicPreviewLoading.set(false);
     }
   }
 

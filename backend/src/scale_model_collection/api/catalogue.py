@@ -64,6 +64,9 @@ from scale_model_collection.storage import ObjectStorage, StorageError
 
 router = APIRouter(prefix="/api/v1/catalogue", tags=["catalogue"])
 
+# These overview groups land on one canonical manufacturer; they share its visible mark.
+_MANUFACTURER_LANDING_GROUPS = {"deagostini": "deagostini", "наш автопром": "nash-avtoprom"}
+
 
 def _viewer_locale(request: Request, auth: OptionalAuth) -> str:
     return requested_locale(request, auth.user.preferred_locale if auth is not None else "en")
@@ -1323,12 +1326,11 @@ async def list_catalogue_manufacturer_groups(
     storage: Storage,
 ) -> CatalogueManufacturerGroupPage:
     locale = _viewer_locale(request, _auth)
-    maker_groups = {"deagostini": "deagostini", "наш автопром": "nash-avtoprom"}
     landing_manufacturer_ids = {
-        maker_groups[name]: maker_id
+        _MANUFACTURER_LANDING_GROUPS[name]: maker_id
         for name, maker_id in await session.execute(
             select(CatalogueManufacturer.normalized_name, CatalogueManufacturer.id).where(
-                CatalogueManufacturer.normalized_name.in_(maker_groups),
+                CatalogueManufacturer.normalized_name.in_(_MANUFACTURER_LANDING_GROUPS),
                 CatalogueManufacturer.editorial_state == "published",
             )
         )
@@ -1806,20 +1808,25 @@ async def get_catalogue_manufacturer(
         )
         or 0
     )
+    landing_group = _MANUFACTURER_LANDING_GROUPS.get(manufacturer.normalized_name)
     logos = await active_logo_projection(
         session,
         storage,
         cast(Settings, request.app.state.settings),
         [
             ("manufacturer", str(manufacturer.id)),
+            *((("manufacturer_group", landing_group),) if landing_group else ()),
             *(("series", str(series_row.id)) for series_row in series_rows),
         ],
         locale=locale,
     )
+    # Match the overview group's existing group-first, manufacturer-fallback semantics.
+    # Other makers, including members of multi-manufacturer groups, remain independent.
+    manufacturer_logo = logos.get(("manufacturer_group", landing_group)) if landing_group else None
+    if manufacturer_logo is None:
+        manufacturer_logo = logos.get(("manufacturer", str(manufacturer.id)))
     return CatalogueManufacturerDetailResponse(
-        manufacturer=_manufacturer_response(
-            manufacturer, locale, logos.get(("manufacturer", str(manufacturer.id)))
-        ),
+        manufacturer=_manufacturer_response(manufacturer, locale, manufacturer_logo),
         series=[
             CatalogueSeriesSummaryResponse(
                 **_series_response(row, locale, logos.get(("series", str(row.id)))).model_dump(),

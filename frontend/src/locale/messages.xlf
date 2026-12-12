@@ -31429,6 +31429,48 @@
           <context context-type="linenumber">215</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="catalogueOriginalNameFixed" datatype="html">
+        <source> The original name is fixed. Edit the RU/EN display names below. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
+          <context context-type="linenumber">82,84</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueLogoPublicCurrent" datatype="html">
+        <source>Shown in the Catalogue</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.html</context>
+          <context context-type="linenumber">129,131</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueLogoPublicCurrentHelp" datatype="html">
+        <source> This is the logo currently shown in this language. Replace it here to update the Catalogue. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-logo-page.html</context>
+          <context context-type="linenumber">199,201</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveRecordHeading" datatype="html">
+        <source>Archive record</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">286,287</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveRecordHelp" datatype="html">
+        <source> Hide this record from the Catalogue. Its data and links will be kept. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">288,290</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueEditorLogoUnavailable" datatype="html">
+        <source> The logo could not be loaded. Retry to edit the correct Catalogue logo. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">261,263</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

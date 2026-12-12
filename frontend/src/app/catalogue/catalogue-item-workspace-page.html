@@ -1,24 +1,6 @@
 <section class="item-workspace">
-  <button class="back-link" type="button" (click)="back()">
-    <span aria-hidden="true">←</span>
-    @if (returnUrl.startsWith('/catalogue/items/') && recordState() !== 'deleted') {
-      <span i18n="@@catalogueWorkspaceBackToModel">Back to model</span>
-    } @else if (returnUrl === '/catalogue/media') {
-      <span i18n="@@catalogueWorkspaceBackToImages">Back to Catalogue images</span>
-    } @else if (
-      !returnUrl.startsWith('/catalogue/items/') &&
-      returnUrl !== '/catalogue/manage' &&
-      !returnUrl.startsWith('/catalogue/manage?')
-    ) {
-      <span i18n="@@catalogueWorkspaceBackToSection">Back to Catalogue section</span>
-    } @else {
-      <span i18n="@@catalogueBackToRecords">Back to list</span>
-    }
-  </button>
-
   <header class="workspace-header">
     <div>
-      <p class="eyebrow" i18n="@@catalogueWorkspaceEyebrow">Model editor</p>
       <h1>{{ title() }}</h1>
       @if (contextLine()) {
         <p class="context-line">{{ contextLine() }}</p>
@@ -34,16 +16,6 @@
         </a>
       }
     </div>
-    <span
-      class="status-badge record-state"
-      [class.ui-status-current]="recordState() === 'published'"
-      [attr.data-state]="recordState()"
-    >
-      @if (recordState() === 'published') {
-        <span aria-hidden="true">✓</span>
-      }
-      {{ recordStateLabel() }}
-    </span>
   </header>
 
   @if (error() && !confirmRecordLifecycle()) {
@@ -85,26 +57,7 @@
       />
     } @else {
       @if (isOwner()) {
-        <details class="ui-surface record-editor" [open]="true">
-          <summary>
-            @if (!isNew()) {
-              <span>
-                <strong i18n="@@catalogueWorkspaceEditDetails">Edit model details</strong>
-                <small i18n="@@catalogueWorkspaceEditDetailsHint"
-                  >Names, identification and descriptions</small
-                >
-              </span>
-            } @else {
-              <span class="record-form-heading">
-                <span class="eyebrow" i18n="@@catalogueWorkspaceFirstStep">First step</span>
-                <strong i18n="@@catalogueWorkspaceCreateTitle">Create a Catalogue model</strong>
-                <small i18n="@@catalogueWorkspaceCreateIntro">
-                  Save a stable draft, then continue with its image in this same workspace.
-                </small>
-              </span>
-            }
-          </summary>
-
+        <section class="ui-surface record-editor">
           <form id="catalogue-workspace-record-form" class="record-form" (ngSubmit)="saveRecord()">
             <label for="workspace-name" class="wide-field">
               <span class="field-label">
@@ -117,23 +70,18 @@
                 required
                 [readonly]="record() !== null"
                 [(ngModel)]="name"
-                aria-describedby="workspace-canonical-name"
+                [attr.aria-describedby]="record() ? 'workspace-canonical-name' : null"
               />
             </label>
-            <p id="workspace-canonical-name" class="canonical-note">
-              @if (record()) {
-                <span i18n="@@catalogueCanonicalNameHint"
-                  >The canonical identity name is immutable after creation. Use the localized
-                  display names below for editorial changes.</span
-                >
-              } @else {
-                <span i18n="@@catalogueCanonicalNameCreateHint"
-                  >This name becomes immutable when the record is created. Check the identity and
-                  spelling before saving; later wording changes belong in the localized display
-                  names.</span
-                >
-              }
-            </p>
+            @if (record()) {
+              <p
+                id="workspace-canonical-name"
+                class="canonical-note"
+                i18n="@@catalogueOriginalNameFixed"
+              >
+                The original name is fixed. Edit the RU/EN display names below.
+              </p>
+            }
 
             <label for="workspace-name-ru">
               <span i18n="@@catalogueDisplayNameRu">Display name (RU)</span>
@@ -182,36 +130,6 @@
               [value]="scaleId"
               (valueChange)="scaleId = $event"
             />
-            @if (
-              isNew() &&
-              (presentationGroups().length || presentationGroupKey || presentationGroupsError())
-            ) {
-              <label for="workspace-presentation-group" class="wide-field">
-                <span i18n="@@catalogueGroupingLabel">Catalogue grouping</span>
-                <select
-                  id="workspace-presentation-group"
-                  name="workspacePresentationGroup"
-                  [(ngModel)]="presentationGroupKey"
-                >
-                  <option value="" i18n="@@catalogueNoGrouping">No grouping</option>
-                  @for (group of presentationGroups(); track group.key) {
-                    <option [value]="group.key">{{ groupName(group) }}</option>
-                  }
-                </select>
-                <small i18n="@@catalogueGroupingsPurpose">
-                  A model can appear in a grouping while keeping its manufacturer and series.
-                </small>
-              </label>
-              @if (presentationGroupsError()) {
-                <div class="wide-field" role="alert">
-                  <p>{{ presentationGroupsError() }}</p>
-                  <button type="button" (click)="loadPresentationGroups()" i18n="@@retryAction">
-                    Retry
-                  </button>
-                </div>
-              }
-            }
-
             <label for="workspace-article">
               <span i18n="@@catalogueFactArticle">Article</span>
               <input id="workspace-article" name="workspaceArticle" [(ngModel)]="articleNumber" />
@@ -238,6 +156,36 @@
                 Descriptions and additional facts
               </summary>
               <div class="localized-grid">
+                @if (
+                  isNew() &&
+                  (presentationGroups().length || presentationGroupKey || presentationGroupsError())
+                ) {
+                  <label for="workspace-presentation-group" class="wide-field">
+                    <span i18n="@@catalogueGroupingLabel">Catalogue grouping</span>
+                    <select
+                      id="workspace-presentation-group"
+                      name="workspacePresentationGroup"
+                      [(ngModel)]="presentationGroupKey"
+                    >
+                      <option value="" i18n="@@catalogueNoGrouping">No grouping</option>
+                      @for (group of presentationGroups(); track group.key) {
+                        <option [value]="group.key">{{ groupName(group) }}</option>
+                      }
+                    </select>
+                    <small i18n="@@catalogueGroupingsPurpose">
+                      A model can appear in a grouping while keeping its manufacturer and series.
+                    </small>
+                  </label>
+                  @if (presentationGroupsError()) {
+                    <div class="wide-field" role="alert">
+                      <p>{{ presentationGroupsError() }}</p>
+                      <button type="button" (click)="loadPresentationGroups()" i18n="@@retryAction">
+                        Retry
+                      </button>
+                    </div>
+                  }
+                }
+
                 <label for="workspace-prototype-years">
                   <span i18n="@@cataloguePrototypeProductionYears">Prototype production years</span>
                   <input
@@ -346,10 +294,13 @@
             </div>
           </form>
           @if (record(); as currentRecord) {
-            <app-catalogue-item-group-memberships
-              [itemId]="currentRecord.id"
-              [recordVersion]="currentRecord.lock_version"
-            />
+            <details class="localized-details grouping-details">
+              <summary i18n="@@catalogueGroupingsTitle">Catalogue groupings</summary>
+              <app-catalogue-item-group-memberships
+                [itemId]="currentRecord.id"
+                [recordVersion]="currentRecord.lock_version"
+              />
+            </details>
             <details class="record-lifecycle">
               <summary i18n="@@catalogueRecordManagement">Record actions</summary>
               @if (confirmRecordLifecycle(); as action) {
@@ -446,7 +397,7 @@
               }
             </details>
           }
-        </details>
+        </section>
         @if (
           record() &&
           recordState() !== 'published' &&
@@ -461,15 +412,25 @@
 
       @if (itemId) {
         <div class="workspace-flow">
-          <div class="workspace-main">
+          <div class="workspace-main" [class.image-only]="nextAction() === 'replace'">
             <section class="ui-surface visual-panel" aria-labelledby="workspace-visual-title">
               <div class="section-heading">
                 <div>
-                  <p class="eyebrow" i18n="@@catalogueWorkspaceVisualEyebrow">Image</p>
-                  <h2 id="workspace-visual-title" i18n="@@catalogueWorkspaceVisualTitle">
-                    Model images
+                  <h2 id="workspace-visual-title" i18n="@@catalogueWorkspaceUploadTitle">
+                    Model image
                   </h2>
                 </div>
+                @if (isOwner() && nextAction() === 'replace') {
+                  <button
+                    class="quiet replace-image-action"
+                    type="button"
+                    (click)="openUpload()"
+                    [disabled]="showUpload()"
+                    i18n="@@catalogueWorkspaceStageReplacement"
+                  >
+                    Replace image
+                  </button>
+                }
               </div>
 
               <div
@@ -480,11 +441,13 @@
               >
                 @if (publicImageUrl(); as imageUrl) {
                   <figure class="image-stage public-stage">
-                    <figcaption>
-                      <strong i18n="@@catalogueWorkspaceVisibleInCatalogue"
-                        >Visible in Catalogue</strong
-                      >
-                    </figcaption>
+                    @if (isReplacement() || filePreviewUrl) {
+                      <figcaption>
+                        <strong i18n="@@catalogueWorkspaceVisibleInCatalogue"
+                          >Visible in Catalogue</strong
+                        >
+                      </figcaption>
+                    }
                     <button
                       class="image-frame image-open"
                       type="button"
@@ -580,269 +543,6 @@
                   >
                 </p>
               }
-            </section>
-
-            <section
-              class="ui-surface task-panel"
-              [class.complete]="nextAction() === 'replace'"
-              [class.read-only]="!isOwner()"
-              [class.replacement-ready]="nextAction() === 'publish_image' && isReplacement()"
-              aria-labelledby="workspace-next-title"
-            >
-              @if (isOwner() && nextAction() !== 'replace') {
-                <p class="eyebrow">{{ taskEyebrow() }}</p>
-              }
-              <div class="task-heading">
-                <h2 id="workspace-next-title">{{ nextActionTitle() }}</h2>
-                @if (!isOwner()) {
-                  <app-info-disclosure
-                    label="About review access"
-                    i18n-label="@@catalogueWorkspaceReviewAccess"
-                  >
-                    <p i18n="@@catalogueWorkspaceReadOnlyBody">
-                      You can inspect candidates, evidence and publication readiness. Only an
-                      Owner/Admin can change global Catalogue media.
-                    </p>
-                  </app-info-disclosure>
-                }
-              </div>
-              @if (isOwner() && nextAction() !== 'replace') {
-                <p>{{ nextActionBody() }}</p>
-              }
-
-              @switch (nextAction()) {
-                @case ('save') {
-                  <button
-                    class="primary primary-action"
-                    type="submit"
-                    form="catalogue-workspace-record-form"
-                    [disabled]="!canSaveRecord()"
-                    i18n="@@catalogueWorkspaceSaveDraft"
-                  >
-                    Save draft
-                  </button>
-                }
-                @case ('upload') {
-                  <button
-                    class="primary primary-action"
-                    type="button"
-                    (click)="openUpload()"
-                    [disabled]="showUpload()"
-                    i18n="@@catalogueWorkspaceAddImage"
-                  >
-                    Add image
-                  </button>
-                }
-                @case ('refresh') {
-                  @if (uploadStage() === 'uploading') {
-                    <span class="task-processing-indicator" aria-hidden="true">
-                      <span class="processing-indicator"></span>
-                    </span>
-                  } @else {
-                    <button
-                      class="primary primary-action"
-                      type="button"
-                      (click)="refreshProcessing()"
-                      [disabled]="busy()"
-                      i18n="@@catalogueWorkspaceRefreshProcessing"
-                    >
-                      Refresh processing state
-                    </button>
-                  }
-                }
-                @case ('approve') {
-                  <button
-                    class="primary primary-action"
-                    type="button"
-                    (click)="approveCandidate()"
-                    [disabled]="busy()"
-                    i18n="@@catalogueWorkspaceApproveCandidate"
-                  >
-                    Approve technical result
-                  </button>
-                }
-                @case ('select') {
-                  <button
-                    class="primary primary-action"
-                    type="button"
-                    (click)="selectCandidate()"
-                    [disabled]="busy()"
-                    i18n="@@catalogueMediaSelectCandidate"
-                  >
-                    Select this candidate
-                  </button>
-                }
-                @case ('recheck') {
-                  <button
-                    class="primary primary-action"
-                    type="button"
-                    (click)="recheckCandidate()"
-                    [disabled]="busy()"
-                    i18n="@@catalogueWorkspaceRecheckCandidate"
-                  >
-                    Repeat technical review
-                  </button>
-                }
-                @case ('suitability') {
-                  <button
-                    class="primary primary-action"
-                    type="button"
-                    (click)="decide('suitable')"
-                    [disabled]="busy()"
-                    i18n="@@catalogueWorkspaceConfirmSuitability"
-                  >
-                    Confirm suitability
-                  </button>
-                }
-                @case ('publish_record') {
-                  <ng-container [ngTemplateOutlet]="publishRecordAction" />
-                }
-                @case ('publish_image') {
-                  @if (!confirmImagePublication()) {
-                    <button
-                      class="primary primary-action"
-                      type="button"
-                      (click)="confirmImagePublication.set(true)"
-                    >
-                      @if (isReplacement()) {
-                        <ng-container i18n="@@catalogueWorkspaceReplacePublishedImage"
-                          >Replace published image</ng-container
-                        >
-                      } @else {
-                        <ng-container i18n="@@catalogueWorkspacePublishImage"
-                          >Publish public image</ng-container
-                        >
-                      }
-                    </button>
-                  } @else {
-                    <div
-                      class="inline-confirm"
-                      role="group"
-                      aria-label="Confirm image publication"
-                      i18n-aria-label="@@catalogueWorkspaceConfirmImageAria"
-                    >
-                      @if (isReplacement()) {
-                        <strong i18n="@@catalogueWorkspaceConfirmReplacementTitle"
-                          >Replace the published image?</strong
-                        >
-                      } @else {
-                        <strong i18n="@@catalogueWorkspaceConfirmImageTitle"
-                          >Publish this image?</strong
-                        >
-                      }
-                      <p i18n="@@catalogueWorkspaceConfirmImageBody">
-                        We will check the selected image, rights and readiness again before it
-                        becomes visible.
-                      </p>
-                      <div>
-                        <button
-                          class="primary primary-action"
-                          type="button"
-                          (click)="publishImage()"
-                          [disabled]="busy()"
-                        >
-                          @if (isReplacement()) {
-                            <ng-container i18n="@@catalogueWorkspaceConfirmReplaceImage"
-                              >Replace image now</ng-container
-                            >
-                          } @else {
-                            <ng-container i18n="@@catalogueWorkspaceConfirmPublishImage"
-                              >Publish image</ng-container
-                            >
-                          }
-                        </button>
-                        <button
-                          class="quiet"
-                          type="button"
-                          (click)="confirmImagePublication.set(false)"
-                          i18n="@@cancelAction"
-                        >
-                          Cancel
-                        </button>
-                      </div>
-                    </div>
-                  }
-                }
-                @case ('quick_publish') {
-                  <span class="task-processing-indicator" aria-hidden="true">
-                    <span class="processing-indicator"></span>
-                  </span>
-                  @if (quickPollingPaused()) {
-                    <button
-                      class="quiet secondary-action"
-                      type="button"
-                      (click)="refreshProcessing()"
-                      [disabled]="busy()"
-                      i18n="@@catalogueQuickPublishRefresh"
-                    >
-                      Check status
-                    </button>
-                  }
-                }
-                @case ('replace') {
-                  @if (publicItem()?.primary_image) {
-                    <a
-                      class="primary primary-action public-link"
-                      [routerLink]="['/catalogue/items', itemId]"
-                      i18n="@@catalogueWorkspaceOpenPublic"
-                    >
-                      View in Catalogue
-                    </a>
-                  }
-                  <button
-                    class="quiet secondary-action"
-                    type="button"
-                    (click)="openUpload()"
-                    [disabled]="showUpload()"
-                    i18n="@@catalogueWorkspaceStageReplacement"
-                  >
-                    Replace image
-                  </button>
-                }
-                @default {
-                  @if (relevantQuickIntent()?.can_retry_verification) {
-                    <button
-                      class="primary primary-action"
-                      type="button"
-                      (click)="retryQuickPublishVerification()"
-                      [disabled]="busy()"
-                      i18n="@@catalogueQuickPublishRetryVerification"
-                    >
-                      Check published image
-                    </button>
-                  } @else {
-                    <button
-                      class="quiet"
-                      type="button"
-                      (click)="loadWorkspace(false)"
-                      i18n="@@refreshAction"
-                    >
-                      Refresh
-                    </button>
-                  }
-                }
-              }
-
-              @if (
-                isOwner() &&
-                hasCandidate() &&
-                !showUpload() &&
-                nextAction() !== 'upload' &&
-                nextAction() !== 'replace' &&
-                nextAction() !== 'refresh' &&
-                nextAction() !== 'quick_publish'
-              ) {
-                <button
-                  class="quiet secondary-action"
-                  type="button"
-                  (click)="openUpload()"
-                  [disabled]="busy()"
-                  i18n="@@catalogueWorkspaceUploadAlternative"
-                >
-                  Upload a different image
-                </button>
-              }
-
               @if (publicImageFailed()) {
                 <p
                   class="verification-error"
@@ -853,46 +553,250 @@
                 </p>
               }
             </section>
-          </div>
-          <details class="readiness-details">
-            <summary>
-              <span i18n="@@catalogueWorkspaceReadinessDetails">Technical status</span>
-            </summary>
-            <section
-              class="state-summary"
-              aria-label="Model readiness"
-              i18n-aria-label="@@catalogueWorkspaceStateSummary"
-            >
-              <div [attr.data-state]="recordState()">
-                <span i18n="@@catalogueWorkspaceStateRecord">Catalogue record</span>
-                <strong>{{ recordStateLabel() }}</strong>
-              </div>
-              <div
-                [attr.data-state]="
-                  uploadStage() !== 'idle'
-                    ? uploadStage()
-                    : relevantQuickIntent()?.status
-                      ? relevantQuickIntent()!.status
-                      : (candidate()?.status ?? candidateEntry()?.status ?? 'missing')
-                "
+
+            @if (nextAction() !== 'replace') {
+              <section
+                class="ui-surface task-panel"
+                [class.read-only]="!isOwner()"
+                [class.replacement-ready]="nextAction() === 'publish_image' && isReplacement()"
+                aria-labelledby="workspace-next-title"
               >
-                <span i18n="@@catalogueWorkspaceStateMedia">Media</span>
-                <strong>{{ mediaSummaryLabel() }}</strong>
-              </div>
-              <div [attr.data-state]="review()?.selection ? 'selected' : 'missing'">
-                <span i18n="@@catalogueWorkspaceStateSelection">Selected image</span>
-                <strong>{{ selectionLabel() }}</strong>
-              </div>
-              <div [attr.data-state]="review()?.review_state ?? 'no_image'">
-                <span i18n="@@catalogueWorkspaceStateSuitability">Suitability</span>
-                <strong>{{ reviewStateLabel() }}</strong>
-              </div>
-              <div [attr.data-state]="publication()?.publication_state ?? 'unpublished'">
-                <span i18n="@@catalogueWorkspaceStatePublic">Public image</span>
-                <strong>{{ publicationStateLabel(publication()?.publication_state) }}</strong>
-              </div>
-            </section>
-          </details>
+                @if (isOwner() && nextAction() !== 'replace') {
+                  <p class="eyebrow">{{ taskEyebrow() }}</p>
+                }
+                <div class="task-heading">
+                  <h2 id="workspace-next-title">{{ nextActionTitle() }}</h2>
+                  @if (!isOwner()) {
+                    <app-info-disclosure
+                      label="About review access"
+                      i18n-label="@@catalogueWorkspaceReviewAccess"
+                    >
+                      <p i18n="@@catalogueWorkspaceReadOnlyBody">
+                        You can inspect candidates, evidence and publication readiness. Only an
+                        Owner/Admin can change global Catalogue media.
+                      </p>
+                    </app-info-disclosure>
+                  }
+                </div>
+                @if (isOwner() && nextAction() !== 'replace') {
+                  <p>{{ nextActionBody() }}</p>
+                }
+
+                @switch (nextAction()) {
+                  @case ('save') {
+                    <button
+                      class="primary primary-action"
+                      type="submit"
+                      form="catalogue-workspace-record-form"
+                      [disabled]="!canSaveRecord()"
+                      i18n="@@catalogueWorkspaceSaveDraft"
+                    >
+                      Save draft
+                    </button>
+                  }
+                  @case ('upload') {
+                    <button
+                      class="primary primary-action"
+                      type="button"
+                      (click)="openUpload()"
+                      [disabled]="showUpload()"
+                      i18n="@@catalogueWorkspaceAddImage"
+                    >
+                      Add image
+                    </button>
+                  }
+                  @case ('refresh') {
+                    @if (uploadStage() === 'uploading') {
+                      <span class="task-processing-indicator" aria-hidden="true">
+                        <span class="processing-indicator"></span>
+                      </span>
+                    } @else {
+                      <button
+                        class="primary primary-action"
+                        type="button"
+                        (click)="refreshProcessing()"
+                        [disabled]="busy()"
+                        i18n="@@catalogueWorkspaceRefreshProcessing"
+                      >
+                        Refresh processing state
+                      </button>
+                    }
+                  }
+                  @case ('approve') {
+                    <button
+                      class="primary primary-action"
+                      type="button"
+                      (click)="approveCandidate()"
+                      [disabled]="busy()"
+                      i18n="@@catalogueWorkspaceApproveCandidate"
+                    >
+                      Approve technical result
+                    </button>
+                  }
+                  @case ('select') {
+                    <button
+                      class="primary primary-action"
+                      type="button"
+                      (click)="selectCandidate()"
+                      [disabled]="busy()"
+                      i18n="@@catalogueMediaSelectCandidate"
+                    >
+                      Select this candidate
+                    </button>
+                  }
+                  @case ('recheck') {
+                    <button
+                      class="primary primary-action"
+                      type="button"
+                      (click)="recheckCandidate()"
+                      [disabled]="busy()"
+                      i18n="@@catalogueWorkspaceRecheckCandidate"
+                    >
+                      Repeat technical review
+                    </button>
+                  }
+                  @case ('suitability') {
+                    <button
+                      class="primary primary-action"
+                      type="button"
+                      (click)="decide('suitable')"
+                      [disabled]="busy()"
+                      i18n="@@catalogueWorkspaceConfirmSuitability"
+                    >
+                      Confirm suitability
+                    </button>
+                  }
+                  @case ('publish_record') {
+                    <ng-container [ngTemplateOutlet]="publishRecordAction" />
+                  }
+                  @case ('publish_image') {
+                    @if (!confirmImagePublication()) {
+                      <button
+                        class="primary primary-action"
+                        type="button"
+                        (click)="confirmImagePublication.set(true)"
+                      >
+                        @if (isReplacement()) {
+                          <ng-container i18n="@@catalogueWorkspaceReplacePublishedImage"
+                            >Replace published image</ng-container
+                          >
+                        } @else {
+                          <ng-container i18n="@@catalogueWorkspacePublishImage"
+                            >Publish public image</ng-container
+                          >
+                        }
+                      </button>
+                    } @else {
+                      <div
+                        class="inline-confirm"
+                        role="group"
+                        aria-label="Confirm image publication"
+                        i18n-aria-label="@@catalogueWorkspaceConfirmImageAria"
+                      >
+                        @if (isReplacement()) {
+                          <strong i18n="@@catalogueWorkspaceConfirmReplacementTitle"
+                            >Replace the published image?</strong
+                          >
+                        } @else {
+                          <strong i18n="@@catalogueWorkspaceConfirmImageTitle"
+                            >Publish this image?</strong
+                          >
+                        }
+                        <p i18n="@@catalogueWorkspaceConfirmImageBody">
+                          We will check the selected image, rights and readiness again before it
+                          becomes visible.
+                        </p>
+                        <div>
+                          <button
+                            class="primary primary-action"
+                            type="button"
+                            (click)="publishImage()"
+                            [disabled]="busy()"
+                          >
+                            @if (isReplacement()) {
+                              <ng-container i18n="@@catalogueWorkspaceConfirmReplaceImage"
+                                >Replace image now</ng-container
+                              >
+                            } @else {
+                              <ng-container i18n="@@catalogueWorkspaceConfirmPublishImage"
+                                >Publish image</ng-container
+                              >
+                            }
+                          </button>
+                          <button
+                            class="quiet"
+                            type="button"
+                            (click)="confirmImagePublication.set(false)"
+                            i18n="@@cancelAction"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </div>
+                    }
+                  }
+                  @case ('quick_publish') {
+                    <span class="task-processing-indicator" aria-hidden="true">
+                      <span class="processing-indicator"></span>
+                    </span>
+                    @if (quickPollingPaused()) {
+                      <button
+                        class="quiet secondary-action"
+                        type="button"
+                        (click)="refreshProcessing()"
+                        [disabled]="busy()"
+                        i18n="@@catalogueQuickPublishRefresh"
+                      >
+                        Check status
+                      </button>
+                    }
+                  }
+                  @default {
+                    @if (relevantQuickIntent()?.can_retry_verification) {
+                      <button
+                        class="primary primary-action"
+                        type="button"
+                        (click)="retryQuickPublishVerification()"
+                        [disabled]="busy()"
+                        i18n="@@catalogueQuickPublishRetryVerification"
+                      >
+                        Check published image
+                      </button>
+                    } @else {
+                      <button
+                        class="quiet"
+                        type="button"
+                        (click)="loadWorkspace(false)"
+                        i18n="@@refreshAction"
+                      >
+                        Refresh
+                      </button>
+                    }
+                  }
+                }
+
+                @if (
+                  isOwner() &&
+                  hasCandidate() &&
+                  !showUpload() &&
+                  nextAction() !== 'upload' &&
+                  nextAction() !== 'replace' &&
+                  nextAction() !== 'refresh' &&
+                  nextAction() !== 'quick_publish'
+                ) {
+                  <button
+                    class="quiet secondary-action"
+                    type="button"
+                    (click)="openUpload()"
+                    [disabled]="busy()"
+                    i18n="@@catalogueWorkspaceUploadAlternative"
+                  >
+                    Upload a different image
+                  </button>
+                }
+              </section>
+            }
+          </div>
         </div>
 
         @if (showUpload() && isOwner()) {
@@ -903,7 +807,6 @@
           >
             <div class="section-heading">
               <div>
-                <p class="eyebrow" i18n="@@catalogueWorkspaceUploadEyebrow">Image editor</p>
                 <h2 id="workspace-upload-title" i18n="@@catalogueWorkspaceUploadTitle">
                   Model image
                 </h2>
@@ -1309,99 +1212,136 @@
           </section>
         }
 
-        @let candidates = catalogueCandidates();
-        @if (candidates.length) {
-          <section class="ui-surface candidate-panel" aria-labelledby="workspace-candidates-title">
-            <div class="section-heading">
-              <div>
-                <p class="eyebrow" i18n="@@catalogueWorkspaceCandidatesEyebrow">Image options</p>
-                <h2 id="workspace-candidates-title" i18n="@@catalogueWorkspaceCandidatesTitle">
-                  Choose without re-uploading
-                </h2>
-              </div>
-              <span class="candidate-count">
-                <span i18n="@@catalogueWorkspaceImageCount">Images:</span>
-                {{ candidates.length }}
-              </span>
-            </div>
-            <div class="candidate-carousel">
-              @if (candidates.length > 1) {
-                <button
-                  class="candidate-nav previous"
-                  type="button"
-                  (click)="scrollCandidates(-1)"
-                  aria-label="Previous image option"
-                  i18n-aria-label="@@catalogueWorkspacePreviousCandidate"
-                >
-                  <span aria-hidden="true">‹</span>
-                </button>
-              }
-              <div
-                #candidateStrip
-                class="candidate-strip"
-                tabindex="0"
-                role="group"
-                aria-label="Image options"
-                i18n-aria-label="@@catalogueWorkspaceCandidateStrip"
-              >
-                @for (entry of candidates; track entry.id) {
-                  <button
-                    type="button"
-                    class="candidate-card"
-                    [class.active]="entry.id === activeCandidateId()"
-                    [attr.aria-pressed]="entry.id === activeCandidateId()"
-                    (click)="chooseCandidate(entry)"
-                  >
-                    <span class="candidate-thumb">
-                      @if (entry.url && !mediaImageFailed(entry.id)) {
-                        <img [src]="entry.url" alt="" (error)="mediaImageDidFail(entry.id)" />
-                      } @else {
-                        <span class="candidate-thumb-empty" aria-hidden="true">—</span>
-                      }
-                    </span>
-                    <span class="candidate-copy">
-                      <strong i18n="@@catalogueWorkspaceManualCandidate"
-                        >Catalogue candidate</strong
-                      >
-                      <span>{{ candidateStatusLabel(entry.status) }}</span>
-                    </span>
-                  </button>
-                }
-              </div>
-              @if (candidates.length > 1) {
-                <button
-                  class="candidate-nav next"
-                  type="button"
-                  (click)="scrollCandidates(1)"
-                  aria-label="Next image option"
-                  i18n-aria-label="@@catalogueWorkspaceNextCandidate"
-                >
-                  <span aria-hidden="true">›</span>
-                </button>
-              }
-            </div>
-          </section>
-        }
-
-        <app-catalogue-timeline-panel
-          class="workspace-history"
-          [itemId]="itemId"
-          [initialPage]="initialTimeline()"
-          [openInitially]="openHistoryInitially"
-          [returnUrl]="returnUrl"
-        />
-
         <details class="ui-surface technical-panel">
           <summary>
             <span>
               <strong i18n="@@catalogueWorkspaceDetailsTitle">Rights and technical details</strong>
-              <small i18n="@@catalogueWorkspaceDetailsHint"
-                >Evidence, blockers and technical IDs</small
-              >
             </span>
           </summary>
 
           <div class="detail-sections">
+            <section
+              class="state-summary"
+              aria-label="Model readiness"
+              i18n-aria-label="@@catalogueWorkspaceStateSummary"
+            >
+              <div [attr.data-state]="recordState()">
+                <span i18n="@@catalogueWorkspaceStateRecord">Catalogue record</span>
+                <strong>{{ recordStateLabel() }}</strong>
+              </div>
+              <div
+                [attr.data-state]="
+                  uploadStage() !== 'idle'
+                    ? uploadStage()
+                    : relevantQuickIntent()?.status
+                      ? relevantQuickIntent()!.status
+                      : (candidate()?.status ?? candidateEntry()?.status ?? 'missing')
+                "
+              >
+                <span i18n="@@catalogueWorkspaceStateMedia">Media</span>
+                <strong>{{ mediaSummaryLabel() }}</strong>
+              </div>
+              <div [attr.data-state]="review()?.selection ? 'selected' : 'missing'">
+                <span i18n="@@catalogueWorkspaceStateSelection">Selected image</span>
+                <strong>{{ selectionLabel() }}</strong>
+              </div>
+              <div [attr.data-state]="review()?.review_state ?? 'no_image'">
+                <span i18n="@@catalogueWorkspaceStateSuitability">Suitability</span>
+                <strong>{{ reviewStateLabel() }}</strong>
+              </div>
+              <div [attr.data-state]="publication()?.publication_state ?? 'unpublished'">
+                <span i18n="@@catalogueWorkspaceStatePublic">Public image</span>
+                <strong>{{ publicationStateLabel(publication()?.publication_state) }}</strong>
+              </div>
+            </section>
+
+            @let candidates = catalogueCandidates();
+            @if (candidates.length) {
+              <section
+                class="ui-surface candidate-panel"
+                aria-labelledby="workspace-candidates-title"
+              >
+                <div class="section-heading">
+                  <div>
+                    <p class="eyebrow" i18n="@@catalogueWorkspaceCandidatesEyebrow">
+                      Image options
+                    </p>
+                    <h2 id="workspace-candidates-title" i18n="@@catalogueWorkspaceCandidatesTitle">
+                      Choose without re-uploading
+                    </h2>
+                  </div>
+                  <span class="candidate-count">
+                    <span i18n="@@catalogueWorkspaceImageCount">Images:</span>
+                    {{ candidates.length }}
+                  </span>
+                </div>
+                <div class="candidate-carousel">
+                  @if (candidates.length > 1) {
+                    <button
+                      class="candidate-nav previous"
+                      type="button"
+                      (click)="scrollCandidates(-1)"
+                      aria-label="Previous image option"
+                      i18n-aria-label="@@catalogueWorkspacePreviousCandidate"
+                    >
+                      <span aria-hidden="true">‹</span>
+                    </button>
+                  }
+                  <div
+                    #candidateStrip
+                    class="candidate-strip"
+                    tabindex="0"
+                    role="group"
+                    aria-label="Image options"
+                    i18n-aria-label="@@catalogueWorkspaceCandidateStrip"
+                  >
+                    @for (entry of candidates; track entry.id) {
+                      <button
+                        type="button"
+                        class="candidate-card"
+                        [class.active]="entry.id === activeCandidateId()"
+                        [attr.aria-pressed]="entry.id === activeCandidateId()"
+                        (click)="chooseCandidate(entry)"
+                      >
+                        <span class="candidate-thumb">
+                          @if (entry.url && !mediaImageFailed(entry.id)) {
+                            <img [src]="entry.url" alt="" (error)="mediaImageDidFail(entry.id)" />
+                          } @else {
+                            <span class="candidate-thumb-empty" aria-hidden="true">—</span>
+                          }
+                        </span>
+                        <span class="candidate-copy">
+                          <strong i18n="@@catalogueWorkspaceManualCandidate"
+                            >Catalogue candidate</strong
+                          >
+                          <span>{{ candidateStatusLabel(entry.status) }}</span>
+                        </span>
+                      </button>
+                    }
+                  </div>
+                  @if (candidates.length > 1) {
+                    <button
+                      class="candidate-nav next"
+                      type="button"
+                      (click)="scrollCandidates(1)"
+                      aria-label="Next image option"
+                      i18n-aria-label="@@catalogueWorkspaceNextCandidate"
+                    >
+                      <span aria-hidden="true">›</span>
+                    </button>
+                  }
+                </div>
+              </section>
+            }
+
+            <app-catalogue-timeline-panel
+              class="workspace-history"
+              [itemId]="itemId"
+              [initialPage]="initialTimeline()"
+              [openInitially]="openHistoryInitially"
+              [returnUrl]="returnUrl"
+            />
+
             <section>
               <h3 i18n="@@catalogueWorkspaceRightsTitle">Candidate rights and provenance</h3>
               @if (candidate(); as selectedCandidate) {

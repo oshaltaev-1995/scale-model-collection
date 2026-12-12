@@ -1,0 +1,9 @@
+{
+  "schema": "OMA_ADMIN_SIMPLIFICATION_EVIDENCE_V1",
+  "files": {
+    "live-followup-validation.json": "ae9d99ae17e444be4462dadf0f171f955a083f4a8c2be883b4606534494a49e7",
+    "reviewed-description-restoration.json": "d5ee806d9125868686a195c9365f9fe5f8bce4f4608c938950017693d5f9fe55",
+    "backend-followup-validation.json": "0b829cffcc2264ec45f4c59fdb193e0e714239ff7c20cec7875ad032b8023025",
+    "final-validation.json": "61d6054d834f2dab6894ed63998f8dde6c93e01f8282699fe74d58bc3e2c8726"
+  }
+}

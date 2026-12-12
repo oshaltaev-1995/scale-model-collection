@@ -280,15 +280,17 @@ export class CatalogueService {
     return this.http.get<CatalogueOverview>(`${this.apiBase}/catalogue/overview`);
   }
 
-  getManufacturer(id: string): Observable<CatalogueManufacturerDetail> {
+  getManufacturer(id: string, locale?: 'ru' | 'en'): Observable<CatalogueManufacturerDetail> {
     return this.http.get<CatalogueManufacturerDetail>(
       `${this.apiBase}/catalogue/manufacturers/${encodeURIComponent(id)}`,
+      { headers: locale ? { 'X-OMA-Locale': locale } : undefined },
     );
   }
 
-  getSeries(id: string): Observable<CatalogueSeriesDetail> {
+  getSeries(id: string, locale?: 'ru' | 'en'): Observable<CatalogueSeriesDetail> {
     return this.http.get<CatalogueSeriesDetail>(
       `${this.apiBase}/catalogue/series/${encodeURIComponent(id)}`,
+      { headers: locale ? { 'X-OMA-Locale': locale } : undefined },
     );
   }
 
@@ -335,9 +337,10 @@ export class CatalogueService {
     });
   }
 
-  listManufacturerGroups(): Observable<CatalogueManufacturerGroupPage> {
+  listManufacturerGroups(locale?: 'ru' | 'en'): Observable<CatalogueManufacturerGroupPage> {
     return this.http.get<CatalogueManufacturerGroupPage>(
       `${this.apiBase}/catalogue/manufacturer-groups`,
+      { headers: locale ? { 'X-OMA-Locale': locale } : undefined },
     );
   }
 

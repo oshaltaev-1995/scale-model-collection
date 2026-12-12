@@ -382,9 +382,6 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 @media (max-width: 54rem) {
-  .record-editor:not([open]) {
-    order: 5;
-  }
   .workspace-flow {
     order: 1;
   }
@@ -476,12 +473,6 @@
   max-width: none;
   padding: 0 0 64px;
   gap: 24px;
-}
-.item-workspace > .back-link {
-  width: fit-content;
-  max-width: calc(100% - 52px);
-  justify-self: start;
-  margin: 24px 0 0 max(26px, calc((100% - 1200px) / 2));
 }
 .workspace-header {
   min-height: 220px;
@@ -617,4 +608,30 @@
 .other-image-actions > summary {
   cursor: pointer;
   padding-block: 10px;
+}
+
+// Completed images need a single edit control, rather than a second status card.
+.workspace-main.image-only {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'visual';
+}
+.workspace-main.image-only .image-comparison {
+  width: min(100%, 650px);
+  margin-inline: auto;
+}
+.workspace-main.image-only .image-frame {
+  max-height: 420px;
+}
+.canonical-note {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #526274;
+  font-size: 15px;
+}
+.grouping-details {
+  margin-top: 24px;
+}
+.technical-panel .state-summary {
+  margin-top: 24px;
 }

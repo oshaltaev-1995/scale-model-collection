@@ -31,6 +31,35 @@ describe('appLocaleInterceptor', () => {
     },
   );
 
+  it.each([
+    ['/api/v1/catalogue/manufacturers/example', 'ru', 'ru'],
+    ['/api/v1/catalogue/series/example', 'en', 'en'],
+    ['/api/v1/catalogue/manufacturer-groups', 'default', 'en'],
+    ['/api/v1/account', 'ru', 'en'],
+    ['/api/v1/catalogue-extra', 'ru', 'en'],
+  ])(
+    'keeps only explicit supported Catalogue language overrides for %s',
+    (url, selected, expected) => {
+      const testDocument = window.document.implementation.createHTMLDocument();
+      testDocument.documentElement.lang = 'en';
+      TestBed.configureTestingModule({
+        providers: [
+          provideHttpClient(withInterceptors([appLocaleInterceptor])),
+          provideHttpClientTesting(),
+          { provide: DOCUMENT, useValue: testDocument },
+        ],
+      });
+      TestBed.inject(HttpClient)
+        .get(url, { headers: { 'X-OMA-Locale': selected } })
+        .subscribe();
+      const controller = TestBed.inject(HttpTestingController);
+      const request = controller.expectOne(url);
+      expect(request.request.headers.get('X-OMA-Locale')).toBe(expected);
+      request.flush({});
+      controller.verify();
+    },
+  );
+
   it('does not attach application headers to an external request', () => {
     TestBed.configureTestingModule({
       providers: [

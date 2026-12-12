@@ -312,3 +312,68 @@ async def test_series_and_group_choose_exact_locale_without_replacing_default(
     assert default_slot.status_code == 200, default_slot.text
     assert default_slot.json()["active"]["id"] == created_by_scope["default"]["logo"]["id"]
     assert len(default_slot.json()["history"]) == 1
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    ("name", "group_key"), (("DeAgostini", "deagostini"), ("Наш Автопром", "nash-avtoprom"))
+)
+async def test_landing_manufacturer_and_overview_share_localized_group_logo(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+    name: str,
+    group_key: str,
+) -> None:
+    client, _reviewer, database, _settings, storage = catalogue_media_context
+    headers, _, _, _ = await _authenticate(catalogue_media_context)
+    target = await _manufacturer(database, name)
+    unrelated = await _manufacturer(database, "Independent factory")
+    legacy, _ = await _localized_intent(client, headers, storage, target, "default", "orange")
+    independent, _ = await _localized_intent(
+        client, headers, storage, unrelated, "default", "purple"
+    )
+    assert (await _finish(client, headers, legacy))["status"] == "succeeded"
+    assert (await _finish(client, headers, independent))["status"] == "succeeded"
+    group_logos = {}
+    for scope, colour in (("default", "red"), ("ru", "green"), ("en", "blue")):
+        body = _jpeg(colour)
+        payload = {
+            **_payload(target, body),
+            "target_kind": "manufacturer_group",
+            "target_key": group_key,
+            "locale_scope": scope,
+        }
+        created = await _intent(client, headers, storage, payload, body)
+        assert (await _finish(client, headers, created))["status"] == "succeeded"
+        group_logos[scope] = created
+
+    async def visible_operation(locale: str) -> str:
+        public = await client.get(
+            f"/api/v1/catalogue/manufacturers/{target}", headers={"X-Oma-Locale": locale}
+        )
+        groups = await client.get(
+            "/api/v1/catalogue/manufacturer-groups", headers={"X-Oma-Locale": locale}
+        )
+        assert public.status_code == groups.status_code == 200
+        group = next(row for row in groups.json()["items"] if row["key"] == group_key)
+        maker_url = public.json()["manufacturer"]["logo_url"]
+        assert maker_url == group["logo_url"]
+        other = await client.get(
+            f"/api/v1/catalogue/manufacturers/{unrelated}", headers={"X-Oma-Locale": locale}
+        )
+        assert independent["operation"]["id"] in other.json()["manufacturer"]["logo_url"]
+        return maker_url
+
+    for locale in ("ru", "en"):
+        assert group_logos[locale]["operation"]["id"] in await visible_operation(locale)
+
+    # Disabling a language slot retains the pre-existing default-then-maker fallback.
+    for scope, expected in (("en", group_logos["default"]), ("default", legacy)):
+        logo_id = group_logos[scope]["logo"]["id"]
+        disabled = await client.post(
+            f"/api/v1/catalogue/logos/{logo_id}/disable",
+            headers=headers,
+            json={"idempotency_key": str(uuid4()), "expected_active_logo_id": logo_id},
+        )
+        assert disabled.status_code == 200, disabled.text
+        assert expected["operation"]["id"] in await visible_operation("en")
+        assert group_logos["ru"]["operation"]["id"] in await visible_operation("ru")

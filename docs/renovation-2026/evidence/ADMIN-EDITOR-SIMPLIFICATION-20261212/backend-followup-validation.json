@@ -1,0 +1,25 @@
+{
+  "schema": "OMA_ADMIN_FOLLOWUP_BACKEND_V1",
+  "created_at": "2026-12-12T20:36:55.273821+00:00",
+  "source_sha256": {
+    "backend/src/scale_model_collection/api/catalogue.py": "7616b1fec78c93c571a82a568f36944e7782bb499ce91ef1923586d6722ac43b",
+    "backend/tests/integration/test_catalogue_logo_locales.py": "abd0fbe66671b24bf2bffcbb4f02bc4ddefa98a94e620555ad1529b5c60d2ce5"
+  },
+  "validation": {
+    "localized_backend_tests_passed": 8,
+    "adapter_unit_tests_passed": 7,
+    "ruff_check": "PASS",
+    "ruff_format": "PASS",
+    "broader_logo_suite": {
+      "passed": 18,
+      "failed": 1,
+      "failure": "Existing /logos/targets query budget expects<=3 SELECTs; actual4",
+      "unchanged_HEAD_baseline_reproduction": "same failure",
+      "changed_endpoint": "/catalogue/manufacturers/:id only; target history search untouched"
+    }
+  },
+  "integration_database": "smc_admin_logo_regression_test",
+  "visual_database_never_reset": true,
+  "public_landing_mapping": "only existing DeAgostini and Nash Avtoprom exact normalized-name keys, same mapping as overview; no multi-maker alias",
+  "semantics": "group-first, maker fallback; RU/EN/default selection uses unchanged existing active-logo projection"
+}

@@ -202,6 +202,12 @@ input.sr-file {
   overflow: hidden;
   background: #f5efe8;
 }
+.image-stage {
+  background: #172430;
+}
+.image-stage .image-empty {
+  color: #f5efe8;
+}
 .image-stage img {
   width: 100%;
   height: 100%;

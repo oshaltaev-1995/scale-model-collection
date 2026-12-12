@@ -117,9 +117,16 @@
                 <p>{{ targetDetail.target.parent_label }}</p>
               }
             </div>
-            <span class="status-chip" [class.active]="!!targetDetail.active">
+            <span
+              class="status-chip"
+              [class.active]="!!targetDetail.active || !!publicPreviewUrl()"
+            >
               @if (targetDetail.active) {
                 <span i18n="@@catalogueLogoActiveNow">Logo active</span>
+              } @else if (publicPreviewLoading()) {
+                <span i18n="@@loading">Loading…</span>
+              } @else if (publicPreviewUrl()) {
+                <span i18n="@@catalogueLogoPublicCurrent">Shown in the Catalogue</span>
               } @else {
                 <span i18n="@@catalogueLogoNoLogo">No logo</span>
               }
@@ -168,6 +175,33 @@
                     <span i18n="@@catalogueLogoCheckPreview">Check preview</span>
                   </button>
                 }
+              </div>
+            </div>
+          } @else if (publicPreviewLoading()) {
+            <p role="status" i18n="@@loading">Loading…</p>
+          } @else if (publicPreviewUrl(); as publishedUrl) {
+            <div class="current-layout public-current-logo">
+              <div class="image-stage current-stage">
+                @if (!publicPreviewFailed()) {
+                  <img
+                    [src]="publishedUrl"
+                    [alt]="targetDetail.target.label"
+                    (error)="publicPreviewFailed.set(true)"
+                  />
+                } @else {
+                  <div class="image-empty" i18n="@@catalogueLogoPreviewUnavailable">
+                    Preview unavailable
+                  </div>
+                }
+              </div>
+              <div class="current-actions">
+                <p i18n="@@catalogueLogoPublicCurrentHelp">
+                  This is the logo currently shown in this language. Replace it here to update the
+                  Catalogue.
+                </p>
+                <button type="button" class="primary" (click)="chooseLogo()" [disabled]="busy()">
+                  <span i18n="@@catalogueLogoReplace">Replace logo</span>
+                </button>
               </div>
             </div>
           } @else {
@@ -269,7 +303,7 @@
           <header class="editor-heading">
             <div>
               <h2>
-                @if (targetDetail.active) {
+                @if (targetDetail.active || publicPreviewUrl()) {
                   <span i18n="@@catalogueLogoReplace">Replace logo</span>
                 } @else {
                   <span i18n="@@catalogueLogoAdd">Add logo</span>
@@ -290,13 +324,34 @@
             </button>
           </header>
 
-          <section class="image-comparison" [class.single]="!targetDetail.active">
+          <section
+            class="image-comparison"
+            [class.single]="!targetDetail.active && !publicPreviewUrl()"
+          >
             @if (targetDetail.active; as active) {
               <article class="image-card">
                 <h3 i18n="@@catalogueLogoCurrent">Current logo</h3>
                 <div class="image-stage">
                   @if (active.preview_url) {
                     <img [src]="active.preview_url" [alt]="targetDetail.target.label" />
+                  } @else {
+                    <div class="image-empty" i18n="@@catalogueLogoPreviewUnavailable">
+                      Preview unavailable
+                    </div>
+                  }
+                </div>
+              </article>
+            }
+            @if (!targetDetail.active && publicPreviewUrl(); as publishedUrl) {
+              <article class="image-card">
+                <h3 i18n="@@catalogueLogoCurrent">Current logo</h3>
+                <div class="image-stage">
+                  @if (!publicPreviewFailed()) {
+                    <img
+                      [src]="publishedUrl"
+                      [alt]="targetDetail.target.label"
+                      (error)="publicPreviewFailed.set(true)"
+                    />
                   } @else {
                     <div class="image-empty" i18n="@@catalogueLogoPreviewUnavailable">
                       Preview unavailable

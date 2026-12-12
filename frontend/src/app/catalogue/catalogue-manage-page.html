@@ -1,11 +1,7 @@
 @if (isOwner()) {
   <section class="manage-page">
     <header class="editor-hero">
-      <a [routerLink]="returnUrl" class="back-link" i18n="@@catalogueBrowseTitle">Catalogue</a>
       <h1 #editorHeading tabindex="-1">{{ editorTitle() }}</h1>
-      @if (selected(); as current) {
-        <p>{{ statusLabel(current.editorial_state) }}</p>
-      }
     </header>
     <div class="editor-content">
       @if (error()) {
@@ -26,9 +22,7 @@
       } @else if (!loadFailed()) {
         <form class="record-editor editor-card" (ngSubmit)="save()">
           <fieldset
-            [disabled]="
-              saving() || logoBusy() || groupLogoBusy() || selected()?.editorial_state === 'deleted'
-            "
+            [disabled]="saving() || logoBusy() || selected()?.editorial_state === 'deleted'"
           >
             <label for="record-name">
               <span class="field-label"
@@ -66,7 +60,7 @@
                 i18n-placeholder="@@catalogueChooseManufacturer"
                 [options]="manufacturerOptions()"
                 [value]="manufacturerId"
-                [disabled]="selected() !== null || saving() || logoBusy() || groupLogoBusy()"
+                [disabled]="selected() !== null || saving() || logoBusy()"
                 [required]="true"
                 (valueChange)="manufacturerId = $event"
               />
@@ -101,29 +95,19 @@
                 ></textarea>
               </label>
             </div>
-            <details class="advanced-fields">
-              <summary i18n="@@catalogueEditorMoreOptions">More options</summary>
-              <div class="advanced-content">
-                @if (kind() === 'manufacturers') {
-                  <label class="placeholder-option"
-                    ><input
-                      id="record-placeholder"
-                      name="recordPlaceholder"
-                      type="checkbox"
-                      [(ngModel)]="showEmptyManufacturer"
-                    /><span i18n="@@catalogueShowEmptyManufacturer"
-                      >Show this manufacturer in the Catalogue before adding models</span
-                    ></label
-                  >
-                  <label for="record-website"
-                    ><span i18n="@@catalogueOfficialWebsite">Official website</span
-                    ><input
-                      id="record-website"
-                      name="recordWebsite"
-                      type="url"
-                      [(ngModel)]="officialWebsiteUrl"
-                  /></label>
-                } @else {
+            @if (kind() === 'manufacturers') {
+              <label for="record-website"
+                ><span i18n="@@catalogueOfficialWebsite">Official website</span
+                ><input
+                  id="record-website"
+                  name="recordWebsite"
+                  type="url"
+                  [(ngModel)]="officialWebsiteUrl"
+              /></label>
+            } @else {
+              <details class="advanced-fields">
+                <summary i18n="@@catalogueEditorMoreOptions">More options</summary>
+                <div class="advanced-content">
                   <div class="field-row">
                     <label for="series-release-state"
                       ><span i18n="@@catalogueReleaseState">Release status</span
@@ -220,33 +204,9 @@
                       [(ngModel)]="compositionSourceNote"
                     ></textarea>
                   </label>
-                }
-                <label for="record-order"
-                  ><span i18n="@@catalogueDisplayOrder">Display order</span
-                  ><input
-                    id="record-order"
-                    name="recordOrder"
-                    type="number"
-                    min="0"
-                    [(ngModel)]="displayOrder"
-                /></label>
-                @if (selected(); as current) {
-                  <div class="editor-sources">
-                    <span i18n="@@catalogueVersionLabel">Version {{ current.lock_version }}</span>
-                    @for (part of exportParts(); track part) {
-                      <a [href]="exportUrl(current, part)"
-                        ><span i18n="@@catalogueDownloadMaterials">Download source materials</span>
-                        @if (exportParts().length > 1) {
-                          <span i18n="@@catalogueExportPart"
-                            >· part {{ part }} of {{ exportParts().length }}</span
-                          >
-                        }
-                      </a>
-                    }
-                  </div>
-                }
-              </div>
-            </details>
+                </div>
+              </details>
+            }
           </fieldset>
           @if (saveDisabledReason(); as reason) {
             <p id="catalogue-save-requirement" class="field-help" role="status">{{ reason }}</p>
@@ -262,23 +222,28 @@
             >
               Save
             </button>
-            <button
-              type="button"
-              [disabled]="!canSave()"
-              (click)="save(true)"
-              i18n="@@catalogueSaveAndNext"
-            >
-              Save and create another
-            </button>
+            @if (!selected()) {
+              <button
+                type="button"
+                [disabled]="!canSave()"
+                (click)="save(true)"
+                i18n="@@catalogueSaveAndNext"
+              >
+                Save and create another
+              </button>
+            }
             @if (selected(); as current) {
               @if (current.editorial_state === 'published') {
-                <a [routerLink]="publicRecordPath(current)" i18n="@@catalogueOpenPublicRecord"
+                <a
+                  class="secondary-link"
+                  [routerLink]="publicRecordPath(current)"
+                  i18n="@@catalogueOpenPublicRecord"
                   >Open in Catalogue</a
                 >
               } @else if (current.editorial_state !== 'deleted') {
                 <button
                   type="button"
-                  [disabled]="saving() || logoBusy() || groupLogoBusy()"
+                  [disabled]="saving() || logoBusy()"
                   (click)="lifecycle('publish')"
                   i18n="@@cataloguePublishAction"
                 >
@@ -287,49 +252,53 @@
               }
             }
           </div>
-          @if (
-            selected() &&
-            selected()?.editorial_state !== 'archived' &&
-            selected()?.editorial_state !== 'deleted'
-          ) {
-            <details class="lifecycle-options">
-              <summary i18n="@@catalogueEditorOtherActions">Other actions</summary>
-              <button
-                class="danger-outline"
-                type="button"
-                [disabled]="saving() || logoBusy() || groupLogoBusy()"
-                (click)="lifecycle('archive')"
-                i18n="@@archiveAction"
-              >
-                Archive
-              </button>
-            </details>
-          }
         </form>
         @if (selected(); as current) {
           @if (current.editorial_state !== 'deleted') {
-            <section class="editor-card inline-logo">
-              <app-catalogue-logo-page
-                [embeddedTarget]="logoTarget(current)"
-                [authorName]="accountName()"
-                (busyChange)="logoBusy.set($event)"
-              />
-            </section>
-            @if (logoGroup()) {
-              <details class="editor-card group-logo">
-                <summary i18n="@@catalogueSectionLogoHeading">Catalogue section logo</summary>
+            @if (logoTargetFailed()) {
+              <div class="feedback inline-error" role="alert">
+                <p i18n="@@catalogueEditorLogoUnavailable">
+                  The logo could not be loaded. Retry to edit the correct Catalogue logo.
+                </p>
+                <button type="button" (click)="retryLogoTarget()" i18n="@@retryAction">
+                  Retry
+                </button>
+              </div>
+            } @else if (!logoTargetLoading()) {
+              <section class="editor-card inline-logo">
                 <app-catalogue-logo-page
-                  [embeddedTarget]="{ kind: 'manufacturer_group', key: logoGroup()! }"
+                  [embeddedTarget]="logoTarget(current)"
                   [authorName]="accountName()"
-                  (busyChange)="groupLogoBusy.set($event)"
+                  (busyChange)="logoBusy.set($event)"
                 />
-              </details>
+              </section>
             }
           }
         } @else {
           <p class="logo-after-save" i18n="@@catalogueLogoAfterRecordSave">
             Save this record to add its logo here.
           </p>
+        }
+        @if (selected(); as current) {
+          @if (current.editorial_state !== 'archived' && current.editorial_state !== 'deleted') {
+            <section class="archive-panel">
+              <div>
+                <h2 i18n="@@catalogueArchiveRecordHeading">Archive record</h2>
+                <p i18n="@@catalogueArchiveRecordHelp">
+                  Hide this record from the Catalogue. Its data and links will be kept.
+                </p>
+              </div>
+              <button
+                class="danger-outline"
+                type="button"
+                [disabled]="saving() || logoBusy()"
+                (click)="lifecycle('archive')"
+                i18n="@@archiveAction"
+              >
+                Archive
+              </button>
+            </section>
+          }
         }
       }
     </div>

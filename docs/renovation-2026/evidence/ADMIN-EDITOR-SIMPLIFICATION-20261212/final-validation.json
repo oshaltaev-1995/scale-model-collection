@@ -1,0 +1,39 @@
+{
+  "schema": "OMA_ADMIN_SIMPLIFICATION_FINAL_V1",
+  "validation": {
+    "frontend_test_files": 128,
+    "frontend_tests_passed": 1157,
+    "frontend_lint": "PASS",
+    "localized_build": "EN/RU PASS",
+    "i18n_messages_per_locale": 4286,
+    "focused_backend_passed": 8,
+    "adapter_unit_passed": 7
+  },
+  "browser": {
+    "local_admin_preserved": true,
+    "RU_1440": [
+      "model editor single title,image and replacement",
+      "manufacturer editor one logo and both descriptions,archive below logo",
+      "manufacturer series without repeated model index"
+    ],
+    "RU_402": [
+      "manufacturer pill actions no overflow",
+      "manufacturer editor EN logo selected and visible"
+    ],
+    "EN_402": [
+      "model editor no overflow,one collapsed technical panel,image loaded"
+    ],
+    "viewport_restored": true,
+    "screenshot_files": 0
+  },
+  "public_snapshot": {
+    "allowlisted_files": 613,
+    "modified_frontend_files": 21,
+    "all_source_hashes_match": true,
+    "course_roots_unchanged": true,
+    "high_risk_findings": 0,
+    "reviewed_existing_fixture_findings": 3
+  },
+  "production_mutations": 0,
+  "known_baseline_failure": "Broader logo suite:18pass/1existing /logos/targets query budget failure, actual4 SELECTs vs<=3; reproduced unchangedHEAD."
+}

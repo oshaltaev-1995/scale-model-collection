@@ -8,13 +8,23 @@
         bring together models, series and variations in one place, making it easy to discover new
         releases, build your personal collection and save models to your favourites.
       </p>
-      <a class="hero-support" routerLink="/support-project">
-        <span i18n="@@discoverySupport">Support project</span>
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" />
-        </svg>
-      </a>
     </div>
+    <div class="hero-cars" aria-hidden="true">
+      <img
+        src="images/mila-home-hero.webp"
+        alt=""
+        width="900"
+        height="600"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+    <a class="hero-support" routerLink="/support-project">
+      <span i18n="@@discoverySupport">Support project</span>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" />
+      </svg>
+    </a>
   </section>
 
   @if (error()) {

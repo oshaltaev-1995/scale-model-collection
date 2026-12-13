@@ -75,19 +75,19 @@
   gap: 0.8rem;
   padding: 1rem;
 }
-:is(.record-editor, .visual-panel, .task-panel, .upload-panel, .candidate-panel, .technical-panel) {
+:is(.record-editor, .visual-panel, .task-panel, .upload-panel, .candidate-panel) {
   min-width: 0;
   padding: clamp(1rem, 2.2vw, 1.4rem);
 }
 
-:is(.record-editor, .technical-panel) > summary {
+:is(.record-editor) > summary {
   align-items: center;
   display: flex;
   justify-content: space-between;
   min-height: 2.75rem;
 }
 
-:is(.record-editor, .technical-panel) > summary > span,
+:is(.record-editor) > summary > span,
 .record-form-heading {
   display: grid;
   gap: 0.25rem;
@@ -100,18 +100,18 @@
   margin-top: 1rem;
 }
 
-:is(.record-form, .rights-form, .technical-panel) label {
+:is(.record-form, .rights-form, .image-admin-actions) label {
   display: grid;
   gap: 0.4rem;
   min-width: 0;
 }
 :is(.record-form, .rights-form) :is(input, textarea, select),
-.technical-panel textarea {
+.image-admin-actions textarea {
   max-width: 100%;
   min-width: 0;
   width: 100%;
 }
-:is(.record-form, .rights-form, .technical-panel) textarea {
+:is(.record-form, .rights-form, .image-admin-actions) textarea {
   min-height: 5.5rem;
 }
 :is(.wide-field, .canonical-note, .localized-details, .record-actions) {
@@ -155,8 +155,7 @@
   gap: 0.65rem;
 }
 
-.workspace-flow,
-.readiness-details {
+.workspace-flow {
   display: grid;
   gap: 1rem;
   min-width: 0;
@@ -221,9 +220,6 @@
   .candidate-panel {
     order: 3;
   }
-  .technical-panel {
-    order: 4;
-  }
   .workspace-history {
     order: 6;
   }
@@ -236,12 +232,6 @@
   .workspace-main {
     grid-template-areas: 'task' 'visual';
     order: 1;
-  }
-  .readiness-details {
-    order: 2;
-  }
-  .state-summary {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -256,9 +246,6 @@
   :is(.wide-field, .canonical-note, .localized-details, .record-actions) {
     grid-column: auto;
   }
-  .state-summary {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   :is(.record-actions, .detail-actions, .inline-confirm > div) {
     display: grid;
   }
@@ -269,17 +256,7 @@
 }
 
 @media (max-width: 23rem) {
-  .state-summary {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  :is(
-    .record-editor,
-    .visual-panel,
-    .task-panel,
-    .upload-panel,
-    .candidate-panel,
-    .technical-panel
-  ) {
+  :is(.record-editor, .visual-panel, .task-panel, .upload-panel, .candidate-panel) {
     padding: 0.85rem;
   }
 }
@@ -316,7 +293,6 @@
     .workspace-flow,
     .upload-panel,
     .candidate-panel,
-    .technical-panel,
     .record-actions,
     .feedback,
     .loading-card,
@@ -325,7 +301,7 @@
   width: min(1200px, calc(100% - 52px));
   margin-inline: auto;
 }
-:is(.record-editor, .visual-panel, .task-panel, .upload-panel, .candidate-panel, .technical-panel) {
+:is(.record-editor, .visual-panel, .task-panel, .upload-panel, .candidate-panel) {
   border: 1px solid #d8d5d0;
   border-radius: 16px;
   background: #fbf8f4;
@@ -352,14 +328,7 @@
     align-items: flex-start;
     padding-block: 32px;
   }
-  :is(
-    .record-editor,
-    .visual-panel,
-    .task-panel,
-    .upload-panel,
-    .candidate-panel,
-    .technical-panel
-  ) {
+  :is(.record-editor, .visual-panel, .task-panel, .upload-panel, .candidate-panel) {
     padding: 20px;
   }
   .workspace-flow {
@@ -386,9 +355,6 @@
   font-size: 15px;
 }
 .grouping-details {
-  margin-top: 24px;
-}
-.technical-panel .state-summary {
   margin-top: 24px;
 }
 
@@ -433,4 +399,19 @@
   .inline-confirm .primary-action {
     width: 100%;
   }
+}
+
+.image-action-content,
+.image-options-content {
+  display: grid;
+  gap: 20px;
+  padding-top: 16px;
+}
+.image-action-content > section {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.image-admin-actions textarea {
+  width: 100%;
 }

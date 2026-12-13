@@ -202,54 +202,6 @@ app-catalogue-item-workspace-page {
   .candidate-nav.next {
     right: 0.45rem;
   }
-  .technical-panel[open] > summary {
-    border-bottom: 1px solid var(--smc-border);
-    margin-bottom: 1rem;
-  }
-  .detail-sections {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .detail-sections > section {
-    background: var(--smc-surface-subtle);
-    display: grid;
-    gap: 0.7rem;
-    min-width: 0;
-    padding: 1rem;
-  }
-  .detail-sections :is(h3, p) {
-    margin: 0;
-  }
-  :is(.detail-list, .technical-list) {
-    display: grid;
-    gap: 0.55rem;
-    margin: 0;
-  }
-  :is(.detail-list, .technical-list) > div {
-    display: grid;
-  }
-  :is(.detail-list, .technical-list) dt {
-    color: var(--smc-muted);
-    font-size: var(--ov-text-xs);
-  }
-  :is(.detail-list, .technical-list) dd {
-    margin: 0;
-    overflow-wrap: anywhere;
-  }
-  .technical-list code {
-    font-size: 0.78rem;
-    word-break: break-all;
-  }
-  :is(.blocker-list, .history-list) {
-    display: grid;
-    gap: 0.4rem;
-    margin: 0;
-    padding-inline-start: 1.25rem;
-  }
-  .danger-zone {
-    border: 1px solid var(--smc-danger-border);
-  }
 }
 
 @keyframes workspace-processing {
@@ -261,12 +213,6 @@ app-catalogue-item-workspace-page {
 @media (prefers-reduced-motion: reduce) {
   app-catalogue-item-workspace-page .processing-indicator {
     animation-duration: 1.8s;
-  }
-}
-
-@media (max-width: 54rem) {
-  app-catalogue-item-workspace-page .detail-sections {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -282,73 +228,8 @@ app-catalogue-item-workspace-page {
   }
 }
 
-// Route-only presentation for image, upload and readiness states.
+// Route-only presentation for image and upload states.
 app-catalogue-item-workspace-page {
-  .readiness-details > summary {
-    background: var(--smc-surface-subtle);
-    border: 1px solid var(--smc-border);
-    border-radius: var(--ov-radius-md);
-    color: var(--smc-muted);
-    cursor: pointer;
-    padding: 0.8rem 1rem;
-  }
-  .state-summary {
-    display: grid;
-    gap: 0.55rem;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-  .state-summary > div {
-    background: var(--smc-surface-subtle);
-    border-block-start: 0.2rem solid var(--smc-border-strong);
-    display: grid;
-    gap: 0.25rem;
-    min-width: 0;
-    padding: 0.7rem;
-  }
-  .state-summary span {
-    color: var(--smc-muted);
-    font-size: var(--ov-text-xs);
-  }
-  .state-summary strong {
-    font-size: var(--ov-text-sm);
-    overflow-wrap: anywhere;
-  }
-  .state-summary
-    :is(
-      [data-state='published'],
-      [data-state='approved'],
-      [data-state='selected'],
-      [data-state='suitable'],
-      [data-state='active'],
-      [data-state='legacy_cohort']
-    ) {
-    border-block-start-color: var(--ov-success);
-  }
-  .state-summary
-    :is(
-      [data-state='processing'],
-      [data-state='advancing'],
-      [data-state='awaiting_upload'],
-      [data-state='quarantined'],
-      [data-state='pending_review'],
-      [data-state='requires_review'],
-      [data-state='draft']
-    ) {
-    border-block-start-color: var(--ov-warning);
-  }
-  .state-summary
-    :is(
-      [data-state='failed'],
-      [data-state='blocked'],
-      [data-state='stale'],
-      [data-state='verification_failed'],
-      [data-state='replacement_required'],
-      [data-state='update_required'],
-      [data-state='revoked']
-    ) {
-    border-block-start-color: var(--ov-error);
-  }
-
   .image-comparison {
     display: grid;
     gap: 1rem;

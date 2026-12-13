@@ -863,12 +863,14 @@ describe('CatalogueItemWorkspacePage', () => {
     },
   );
 
-  it('shows five compact states and reuses an existing candidate without forcing re-upload', async () => {
+  it('uses an existing candidate without diagnostics or forcing re-upload', async () => {
     await render();
     const root = fixture.nativeElement as HTMLElement;
 
-    expect(root.querySelectorAll('.state-summary > div')).toHaveLength(5);
-    expect(root.textContent).toContain('Choose without re-uploading');
+    expect(root.querySelector('.state-summary')).toBeNull();
+    expect(root.querySelector('.technical-panel')).toBeNull();
+    expect(root.querySelector('app-catalogue-timeline-panel')).toBeNull();
+    expect(root.querySelector('.image-options')).toBeNull();
     expect(root.textContent).toContain('Publish this model image');
     expect(media.getForReview).toHaveBeenCalledWith('media-a');
     expect(media.createUploadIntent).not.toHaveBeenCalled();
@@ -945,13 +947,14 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(root.textContent).toContain('Public image load failed; do not treat it as verified.');
   });
 
-  it('keeps the Reviewer workspace read-only while preserving the same evidence context', async () => {
+  it('keeps the Reviewer workspace read-only without exposing administrative diagnostics', async () => {
     await render({ owner: false });
     const root = fixture.nativeElement as HTMLElement;
 
     expect(root.textContent).toContain('Review only');
-    expect(root.textContent).toContain('History');
-    expect(root.textContent).toContain('Rights and technical details');
+    expect(root.querySelector('app-catalogue-timeline-panel')).toBeNull();
+    expect(root.querySelector('.image-admin-actions')).toBeNull();
+    expect(root.textContent).not.toContain('Rights and technical details');
     expect(root.querySelector('.record-editor')).toBeNull();
     expect(root.querySelector('.upload-panel')).toBeNull();
     expect(root.textContent).not.toContain('Review the current blockers');
@@ -982,7 +985,8 @@ describe('CatalogueItemWorkspacePage', () => {
 
     const root = fixture.nativeElement as HTMLElement;
     expect(component.nextAction()).toBe('publish_image');
-    expect(root.textContent).toContain('Selected from the factory lineage');
+    expect(root.textContent).not.toContain('Selected from the factory lineage');
+    expect(root.querySelector('.technical-panel')).toBeNull();
     expect(root.textContent).not.toContain('Add image');
   });
 
@@ -1117,7 +1121,7 @@ describe('CatalogueItemWorkspacePage', () => {
     expect((fixture.nativeElement as HTMLElement).querySelectorAll('.image-stage')).toHaveLength(1);
   });
 
-  it('keeps a published image with one replacement action and collapsed technical details', async () => {
+  it('keeps a published image with one replacement action and no technical section', async () => {
     await render();
     const component = fixture.componentInstance as unknown as {
       publication: { set(value: CatalogueIllustrationItemPublication): void };
@@ -1147,10 +1151,13 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(root.querySelectorAll('.catalogue-editor-actions a')).toHaveLength(1);
     expect(root.querySelector('a.public-link.primary-action')).toBeNull();
     expect(root.textContent).not.toContain('Public image verified');
-    const technical = root.querySelector<HTMLDetailsElement>('.technical-panel')!;
-    expect(technical.open).toBe(false);
-    expect(technical.querySelector('.state-summary')).not.toBeNull();
-    expect(technical.querySelector('app-catalogue-timeline-panel')).not.toBeNull();
+    expect(root.querySelector('.technical-panel')).toBeNull();
+    expect(root.querySelector('.state-summary')).toBeNull();
+    expect(root.querySelector('app-catalogue-timeline-panel')).toBeNull();
+    expect(root.textContent).not.toContain('Candidate rights and provenance');
+    expect(root.textContent).not.toContain('Publication blockers');
+    expect(root.textContent).not.toContain('Technical identity');
+    expect(root.querySelector<HTMLDetailsElement>('.image-admin-actions')?.open).toBe(false);
   });
 
   it('offers replacement for a visible published image even without a local candidate row', async () => {
@@ -1198,7 +1205,10 @@ describe('CatalogueItemWorkspacePage', () => {
     fixture.detectChanges();
 
     const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector<HTMLDetailsElement>('.image-options')?.open).toBe(false);
+    expect(root.querySelector('.visual-panel .image-options')).not.toBeNull();
     expect(root.textContent).toContain('Images: 2');
+    expect(root.querySelector('.technical-panel')).toBeNull();
     expect(root.querySelector('.candidate-strip')?.getAttribute('role')).toBe('group');
     const options = root.querySelectorAll<HTMLButtonElement>('.candidate-card');
     options[1]?.click();
@@ -1211,6 +1221,57 @@ describe('CatalogueItemWorkspacePage', () => {
       replaceUrl: true,
     });
     expect(root.querySelectorAll('.candidate-nav')).toHaveLength(2);
+  });
+
+  it('keeps replacement decisions beside the image and requires a review comment', async () => {
+    await render();
+    const root = fixture.nativeElement as HTMLElement;
+    const actions = root.querySelector<HTMLDetailsElement>('.visual-panel .image-admin-actions')!;
+    expect(actions).not.toBeNull();
+    expect(actions.open).toBe(false);
+    actions.open = true;
+    const replace = actions.querySelector<HTMLButtonElement>('.image-review-action button.danger')!;
+    expect(replace.disabled).toBe(true);
+    replace.click();
+    expect(media.decideIllustration).not.toHaveBeenCalled();
+    const reason = actions.querySelector<HTMLTextAreaElement>('#workspace-decision-comment')!;
+    reason.value = 'The execution does not match the model.';
+    reason.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(replace.disabled).toBe(false);
+    replace.click();
+    fixture.detectChanges();
+    expect(media.decideIllustration).toHaveBeenCalledWith(
+      expect.objectContaining({ id: 'item-a' }),
+      'replacement_required',
+      'The execution does not match the model.',
+    );
+    expect(root.querySelector('.technical-panel')).toBeNull();
+  });
+
+  it('keeps image revocation in image actions with a required reason and owner guards', async () => {
+    await render();
+    const component = fixture.componentInstance as unknown as {
+      publication: { set(value: CatalogueIllustrationItemPublication): void };
+    };
+    component.publication.set(publication({ latest_event_number: 1, publication_state: 'active' }));
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const actions = root.querySelector<HTMLDetailsElement>('.visual-panel .image-admin-actions')!;
+    actions.open = true;
+    actions.querySelector<HTMLButtonElement>('.image-revoke-action button')!.click();
+    fixture.detectChanges();
+    const confirm = actions.querySelector<HTMLButtonElement>('.image-revoke-action button.danger')!;
+    expect(confirm.disabled).toBe(true);
+    const reason = actions.querySelector<HTMLTextAreaElement>('#workspace-revoke-reason')!;
+    reason.value = 'Replace the incorrect image.';
+    reason.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(confirm.disabled).toBe(false);
+    confirm.click();
+    fixture.detectChanges();
+    expect(media.revokeItem).toHaveBeenCalledWith('item-a', 'Replace the incorrect image.');
+    expect(root.querySelector('.technical-panel')).toBeNull();
   });
 
   it('opens the existing accessible photo viewer for the candidate', async () => {
@@ -1257,7 +1318,8 @@ describe('CatalogueItemWorkspacePage', () => {
     );
     await render({ mediaOverride: api });
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.textContent).toContain('Catalogue record published');
+    expect(root.querySelector('.state-summary')).toBeNull();
+    expect(root.querySelector('.technical-panel')).toBeNull();
     const recheck = [...root.querySelectorAll('button')].find(
       (button) => button.textContent?.trim() === 'Repeat technical review',
     );

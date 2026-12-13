@@ -29,34 +29,36 @@
           <fieldset
             [disabled]="saving() || logoBusy() || selected()?.editorial_state === 'deleted'"
           >
-            <label for="record-name">
-              <span class="field-label"
-                ><span i18n="@@catalogueCanonicalNameLabel">Original name</span
-                ><span class="required-label" i18n="@@requiredField">Required</span></span
-              >
+            <div class="canonical-name-field">
+              <div class="field-label">
+                <label for="record-name" i18n="@@catalogueCanonicalNameLabel">Original name</label>
+                <app-info-disclosure
+                  label="Original name"
+                  i18n-label="@@catalogueCanonicalNameLabel"
+                >
+                  @if (selected()) {
+                    <p i18n="@@catalogueCanonicalNameHint">
+                      The canonical identity name is immutable after creation. Use the localized
+                      display names below for editorial changes.
+                    </p>
+                  } @else {
+                    <p i18n="@@catalogueCanonicalNameCreateHint">
+                      This name becomes immutable when the record is created. Check the identity and
+                      spelling before saving; later wording changes belong in the localized display
+                      names.
+                    </p>
+                  }
+                </app-info-disclosure>
+                <span class="required-label" i18n="@@requiredField">Required</span>
+              </div>
               <input
                 id="record-name"
                 name="recordName"
                 required
-                aria-describedby="catalogue-canonical-name-note"
                 [readonly]="selected() !== null"
                 [(ngModel)]="name"
               />
-            </label>
-            <p id="catalogue-canonical-name-note" class="field-help">
-              @if (selected()) {
-                <span i18n="@@catalogueCanonicalNameHint"
-                  >The canonical identity name is immutable after creation. Use the localized
-                  display names below for editorial changes.</span
-                >
-              } @else {
-                <span i18n="@@catalogueCanonicalNameCreateHint"
-                  >This name becomes immutable when the record is created. Check the identity and
-                  spelling before saving; later wording changes belong in the localized display
-                  names.</span
-                >
-              }
-            </p>
+            </div>
             @if (kind() === 'series') {
               <app-searchable-picker
                 label="Manufacturer / publisher"
@@ -294,11 +296,16 @@
         @if (selected(); as current) {
           @if (current.editorial_state !== 'archived' && current.editorial_state !== 'deleted') {
             <section class="archive-panel">
-              <div>
+              <div class="archive-heading">
                 <h2 i18n="@@catalogueArchiveRecordHeading">Archive record</h2>
-                <p i18n="@@catalogueArchiveRecordHelp">
-                  Hide this record from the Catalogue. Its data and links will be kept.
-                </p>
+                <app-info-disclosure
+                  label="Archive record"
+                  i18n-label="@@catalogueArchiveRecordHeading"
+                >
+                  <p i18n="@@catalogueArchiveRecordHelp">
+                    Hide this record from the Catalogue. Its data and links will be kept.
+                  </p>
+                </app-info-disclosure>
               </div>
               <button
                 class="danger-outline"

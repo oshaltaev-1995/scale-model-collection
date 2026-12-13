@@ -30900,7 +30900,7 @@
         <source>EN</source>
       </trans-unit>
       <trans-unit id="catalogueLogoLanguageHelp" datatype="html">
-        <source>General is the fallback when a language has no separate logo. RU and EN are managed separately.</source>
+        <source>RU and EN are managed separately. A general logo may be used until you save or delete a language logo.</source>
       </trans-unit>
       <trans-unit id="catalogueLogoLocaleEmptyHelp" datatype="html">
         <source>No logo is active in this slot. The Catalogue can use the general logo or text name.</source>
@@ -31482,6 +31482,33 @@
       </trans-unit>
       <trans-unit id="catalogueAddModelSeriesHint" datatype="html">
         <source>Choose its series in the model editor.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoLanguageInfoLabel" datatype="html">
+        <source>About this logo language</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoCurrentInfoLabel" datatype="html">
+        <source>About the current logo</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDeleteAction" datatype="html">
+        <source>Delete logo</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoSaveLabel" datatype="html">
+        <source>Save logo</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDeletedShort" datatype="html">
+        <source>Logo deleted</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDeleteError" datatype="html">
+        <source>Could not delete the logo. Refresh and try again.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDeleteConfirmTitle" datatype="html">
+        <source>Delete this logo?</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoDeleteConfirmText" datatype="html">
+        <source>The logo for this language will be removed from the Catalogue. Previous versions remain in history.</source>
+      </trans-unit>
+      <trans-unit id="catalogueLogoSavingLabel" datatype="html">
+        <source>Saving logo…</source>
       </trans-unit>
     </body>
   </file>

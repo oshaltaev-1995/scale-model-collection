@@ -31,7 +31,7 @@
         />
       }
     </app-catalogue-section-header>
-    @if (detail.series.length || (!workspace.demo && auth.user()?.is_owner_admin)) {
+    @if (detail.series.length) {
       <section aria-labelledby="maker-series-title" class="maker-series">
         <div class="catalogue-list-heading">
           <h2
@@ -48,9 +48,6 @@
             [returnUrl]="'/catalogue/manufacturers/' + detail.manufacturer.id"
           />
         </div>
-        @if (!detail.series.length) {
-          <p class="empty-series" i18n="@@catalogueNoSeriesYet">No series yet.</p>
-        }
         <ul class="taxonomy-cards">
           @for (series of visibleSeries(); track series.id) {
             <li>
@@ -100,10 +97,13 @@
       </section>
     }
     @if (
-      !detail.series.length && (!detail.manufacturer.is_catalogue_placeholder || detail.item_count)
+      !detail.series.length &&
+      (!detail.manufacturer.is_catalogue_placeholder ||
+        detail.item_count ||
+        (!workspace.demo && auth.user()?.is_owner_admin))
     ) {
       <section class="model-browser" aria-labelledby="maker-records-title">
-        <div class="catalogue-list-heading">
+        <div class="catalogue-list-heading has-grouped-actions">
           <h2
             id="maker-records-title"
             #makerModelsHeading
@@ -112,10 +112,19 @@
           >
             Models
           </h2>
-          <app-catalogue-section-actions
-            [manufacturerId]="detail.manufacturer.id"
-            [returnUrl]="'/catalogue/manufacturers/' + detail.manufacturer.id"
-          />
+          @if (!workspace.demo && auth.user()?.is_owner_admin) {
+            <div class="list-heading-actions">
+              <app-catalogue-section-actions
+                action="series"
+                [manufacturerId]="detail.manufacturer.id"
+                [returnUrl]="'/catalogue/manufacturers/' + detail.manufacturer.id"
+              />
+              <app-catalogue-section-actions
+                [manufacturerId]="detail.manufacturer.id"
+                [returnUrl]="'/catalogue/manufacturers/' + detail.manufacturer.id"
+              />
+            </div>
+          }
         </div>
         <app-catalogue-filter-toolbar
           idPrefix="manufacturer"

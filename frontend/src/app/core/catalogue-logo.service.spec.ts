@@ -64,4 +64,23 @@ describe('CatalogueLogoService language slots', () => {
     });
     disable.flush({});
   });
+  it('clears only a reviewed target and locale, including a fallback-only slot', () => {
+    const command = {
+      locale_scope: 'ru' as const,
+      expected_active_logo_id: null,
+      idempotency_key: 'clear-command',
+    };
+    api.clearTarget('manufacturer_group', 'nash-avtoprom', command).subscribe();
+    const clear = http.expectOne(
+      '/api/v1/catalogue/logos/targets/manufacturer_group/nash-avtoprom/clear',
+    );
+    expect(clear.request.method).toBe('POST');
+    expect(clear.request.body).toEqual(command);
+    clear.flush({
+      operation_kind: 'clear',
+      logo_id: null,
+      locale_scope: 'ru',
+      status: 'succeeded',
+    });
+  });
 });

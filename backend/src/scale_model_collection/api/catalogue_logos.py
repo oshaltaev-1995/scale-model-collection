@@ -20,7 +20,7 @@ from pydantic import (
     field_validator,
     model_validator,
 )
-from sqlalchemy import String, and_, func, or_, select, text, tuple_
+from sqlalchemy import String, and_, column, func, literal, or_, select, text, values
 from sqlalchemy import cast as sql_cast
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
@@ -150,6 +150,12 @@ class LogoDisableRequest(StrictRequest):
     expected_active_logo_id: UUID
 
 
+class LogoClearRequest(StrictRequest):
+    locale_scope: LogoLocaleScope
+    idempotency_key: UUID
+    expected_active_logo_id: UUID | None = Field(...)
+
+
 class LogoUploadGrant(BaseModel):
     url: str
     fields: dict[str, str]
@@ -228,11 +234,11 @@ class ActiveLogoResponse(BaseModel):
 
 class LogoOperationResponse(BaseModel):
     id: UUID
-    operation_kind: Literal["activate", "disable"]
+    operation_kind: Literal["activate", "disable", "clear"]
     target_kind: LogoTargetKind
     target_key: str
     locale_scope: LogoLocaleScope = "default"
-    logo_id: UUID
+    logo_id: UUID | None
     expected_active_logo_id: UUID | None
     status: LogoOperationStatus
     result_code: str | None
@@ -250,6 +256,7 @@ class LogoTargetDetailResponse(BaseModel):
     target: LogoTargetResponse
     locale_scope: LogoLocaleScope = "default"
     active: ActiveLogoResponse | None
+    cleared: bool
     history: list[LogoHistoryResponse]
     history_next_cursor: str | None
     latest_operation: LogoOperationResponse | None
@@ -451,6 +458,27 @@ async def _locked_operation(
     return cast(CatalogueLogoOperation | None, await session.scalar(statement))
 
 
+async def _latest_clear_operation(
+    session: DBSession, kind: str, key: str, locale_scope: str
+) -> CatalogueLogoOperation | None:
+    """Read the slot generation while holding its target advisory lock."""
+    return cast(
+        CatalogueLogoOperation | None,
+        await session.scalar(
+            select(CatalogueLogoOperation)
+            .where(
+                CatalogueLogoOperation.target_kind == kind,
+                CatalogueLogoOperation.target_key == key,
+                CatalogueLogoOperation.locale_scope == locale_scope,
+                CatalogueLogoOperation.operation_kind == "clear",
+                CatalogueLogoOperation.status == "succeeded",
+            )
+            .order_by(CatalogueLogoOperation.created_at.desc(), CatalogueLogoOperation.id.desc())
+            .limit(1)
+        ),
+    )
+
+
 def _technical(row: CatalogueLogo) -> LogoTechnicalSummary:
     return LogoTechnicalSummary(
         logo_id=row.id,
@@ -482,7 +510,7 @@ def _evidence(row: CatalogueLogo) -> LogoEvidenceResponse:
 def _operation(row: CatalogueLogoOperation) -> LogoOperationResponse:
     return LogoOperationResponse(
         id=row.id,
-        operation_kind=cast(Literal["activate", "disable"], row.operation_kind),
+        operation_kind=cast(Literal["activate", "disable", "clear"], row.operation_kind),
         target_kind=cast(LogoTargetKind, row.target_kind),
         target_key=row.target_key,
         locale_scope=cast(LogoLocaleScope, row.locale_scope),
@@ -529,6 +557,27 @@ async def _public_response(
     )
 
 
+class LogoProjection(dict[tuple[str, str], LogoResponse]):
+    """Public images plus clear tombstones; no invented asset or private command DTO."""
+
+    def __init__(
+        self,
+        images: dict[tuple[str, str], LogoResponse] | None = None,
+        *,
+        cleared_targets: set[tuple[str, str]] | None = None,
+    ) -> None:
+        super().__init__(images or {})
+        self.cleared_targets = cleared_targets or set()
+
+    def resolve(self, *targets: tuple[str, str]) -> LogoResponse | None:
+        for target in targets:
+            if target in self:
+                return self[target]
+            if target in self.cleared_targets:
+                return None
+        return None
+
+
 async def active_logo_projection(
     session: DBSession,
     storage: ObjectStorage,
@@ -536,45 +585,99 @@ async def active_logo_projection(
     targets: list[tuple[str, str]],
     *,
     locale: str | None = None,
-) -> dict[tuple[str, str], LogoResponse]:
-    """Select the viewer's logo, falling back only to a legacy/default asset.
+) -> LogoProjection:
+    """Select exact/default assets while preserving explicit locale-clear intent.
 
-    An omitted locale preserves the old default-scope contract. Explicit RU/EN
-    assets never substitute for the opposite language. Missing/disabled logos
-    retain the existing text-fallback semantics.
+    The requested-target anchor retains clear markers even when no asset exists.
+    Exact active artwork wins; a locale clear blocks its default fallback and a
+    clear of an overview group also stops fallback to its manufacturer mark.
+    Legacy disable alone preserves the historical default fallback contract.
     """
-
-    scopes = {"default"}
-    if locale in {"ru", "en"}:
-        scopes.add(locale)
+    scope = locale if locale in {"ru", "en"} else "default"
+    scopes = {"default", scope}
     exact_targets = list(dict.fromkeys(targets))
     if not exact_targets:
-        return {}
-    rows = list(
-        await session.scalars(
-            select(CatalogueLogo).where(
-                CatalogueLogo.status == "active",
-                CatalogueLogo.locale_scope.in_(scopes),
-                tuple_(CatalogueLogo.target_kind, CatalogueLogo.target_key).in_(exact_targets),
+        return LogoProjection()
+    requested = (
+        values(
+            column("target_kind", String(32)),
+            column("target_key", String(200)),
+        )
+        .data(exact_targets)
+        .cte("requested_logo_targets")
+    )
+    exact_clear = (
+        select(CatalogueLogoOperation.id)
+        .where(
+            CatalogueLogoOperation.target_kind == requested.c.target_kind,
+            CatalogueLogoOperation.target_key == requested.c.target_key,
+            CatalogueLogoOperation.locale_scope == scope,
+            CatalogueLogoOperation.operation_kind == "clear",
+            CatalogueLogoOperation.status == "succeeded",
+        )
+        .correlate(requested)
+        .exists()
+    )
+    default_clear = (
+        select(CatalogueLogoOperation.id)
+        .where(
+            CatalogueLogoOperation.target_kind == requested.c.target_kind,
+            CatalogueLogoOperation.target_key == requested.c.target_key,
+            CatalogueLogoOperation.locale_scope == "default",
+            CatalogueLogoOperation.operation_kind == "clear",
+            CatalogueLogoOperation.status == "succeeded",
+        )
+        .correlate(requested)
+        .exists()
+    )
+    rows = (
+        await session.execute(
+            select(
+                requested.c.target_kind,
+                requested.c.target_key,
+                CatalogueLogo,
+                exact_clear,
+                default_clear,
+            )
+            .select_from(requested)
+            .outerjoin(
+                CatalogueLogo,
+                and_(
+                    CatalogueLogo.target_kind == requested.c.target_kind,
+                    CatalogueLogo.target_key == requested.c.target_key,
+                    CatalogueLogo.locale_scope.in_(scopes),
+                    CatalogueLogo.status == "active",
+                ),
             )
         )
-    )
+    ).all()
     preferred: dict[tuple[str, str], CatalogueLogo] = {}
-    for row in rows:
-        target = (row.target_kind, row.target_key)
-        if target not in preferred or row.locale_scope == locale:
+    cleared: set[tuple[str, str]] = set()
+    for kind, key, row, locale_cleared, default_cleared in rows:
+        target = (kind, key)
+        if locale_cleared or default_cleared:
+            cleared.add(target)
+        if row is None:
+            continue
+        if scope != "default" and row.locale_scope == "default" and locale_cleared:
+            continue
+        if target not in preferred or row.locale_scope == scope:
             preferred[target] = row
+    cleared.difference_update(preferred)
     selected = list(preferred.values())
     try:
         projected = await asyncio.gather(
             *(_public_response(row, storage, settings) for row in selected)
         )
     except StorageError:
-        return {}
-    return {
-        (row.target_kind, row.target_key): value
-        for row, value in zip(selected, projected, strict=True)
-    }
+        return LogoProjection(cleared_targets=cleared)
+    return LogoProjection(
+        {
+            (row.target_kind, row.target_key): value
+            for row, value in zip(selected, projected, strict=True)
+        },
+        cleared_targets=cleared,
+    )
 
 
 @router.get("/targets", response_model=LogoTargetSearchResponse)
@@ -814,7 +917,35 @@ async def get_logo_target(
 ) -> LogoTargetDetailResponse:
     locale = requested_locale(request, auth.user.preferred_locale)
     target = await _validate_target(session, target_kind, target_key, locale)
-    active = await _active_logo(session, target_kind, target_key, locale_scope=locale_scope)
+    clear_marker = (
+        select(CatalogueLogoOperation.id)
+        .where(
+            CatalogueLogoOperation.target_kind == target_kind,
+            CatalogueLogoOperation.target_key == target_key,
+            CatalogueLogoOperation.locale_scope == locale_scope,
+            CatalogueLogoOperation.operation_kind == "clear",
+            CatalogueLogoOperation.status == "succeeded",
+        )
+        .exists()
+    )
+    # Anchor the outer join so an empty slot still reports its global clear state,
+    # without exposing another Owner's private durable command or adding a query.
+    singleton = select(literal(1).label("singleton")).subquery()
+    active, cleared = (
+        await session.execute(
+            select(CatalogueLogo, clear_marker)
+            .select_from(singleton)
+            .outerjoin(
+                CatalogueLogo,
+                and_(
+                    CatalogueLogo.target_kind == target_kind,
+                    CatalogueLogo.target_key == target_key,
+                    CatalogueLogo.locale_scope == locale_scope,
+                    CatalogueLogo.status == "active",
+                ),
+            )
+        )
+    ).one()
     statement = select(CatalogueLogo).where(
         CatalogueLogo.target_kind == target_kind,
         CatalogueLogo.target_key == target_key,
@@ -884,7 +1015,8 @@ async def get_logo_target(
             )
         )
         for operation in operation_rows:
-            operations[operation.logo_id] = operation
+            if operation.logo_id is not None:
+                operations[operation.logo_id] = operation
     latest_operation = await session.scalar(
         select(CatalogueLogoOperation)
         .where(
@@ -911,6 +1043,7 @@ async def get_logo_target(
         active=await _active_admin_response(
             active, storage, cast(Settings, request.app.state.settings)
         ),
+        cleared=bool(cleared and active is None),
         history=[
             LogoHistoryResponse(
                 id=row.id,
@@ -1058,6 +1191,9 @@ async def create_logo_upload_intent(
                 )
                 if (active.id if active else None) != payload.expected_active_logo_id:
                     raise auth_error("CATALOGUE_LOGO_ACTIVE_STALE", status.HTTP_409_CONFLICT)
+                latest_clear = await _latest_clear_operation(
+                    session, payload.target_kind, payload.target_key, payload.locale_scope
+                )
                 logo_id = uuid4()
                 row = CatalogueLogo(
                     id=logo_id,
@@ -1088,6 +1224,7 @@ async def create_logo_upload_intent(
                     locale_scope=payload.locale_scope,
                     logo_id=logo_id,
                     expected_active_logo_id=payload.expected_active_logo_id,
+                    expected_clear_operation_id=latest_clear.id if latest_clear else None,
                     expected_content_sha256=bytes.fromhex(payload.expected_content_sha256),
                     status="awaiting_upload",
                 )
@@ -1411,9 +1548,14 @@ async def finalize_logo_operation(
                 locale_scope=operation.locale_scope,
                 for_update=True,
             )
+            latest_clear = await _latest_clear_operation(
+                session, operation.target_kind, operation.target_key, operation.locale_scope
+            )
             if logo is None:
                 raise auth_error("CATALOGUE_LOGO_NOT_FOUND", status.HTTP_404_NOT_FOUND)
-            if (current.id if current else None) != operation.expected_active_logo_id:
+            if (current.id if current else None) != operation.expected_active_logo_id or (
+                latest_clear.id if latest_clear else None
+            ) != operation.expected_clear_operation_id:
                 operation.status = "stale"
                 operation.result_code = "CATALOGUE_LOGO_ACTIVE_STALE"
                 operation.failure_code = "CATALOGUE_LOGO_ACTIVE_STALE"
@@ -1498,6 +1640,121 @@ async def retry_logo_verification(
         return _operation(operation)
     await session.rollback()
     return _operation(await _verify_activation(session, storage, operation_id))
+
+
+@router.post("/targets/{target_kind}/{target_key}/clear", response_model=LogoOperationResponse)
+async def clear_logo_target(
+    target_kind: LogoTargetKind,
+    target_key: str,
+    payload: LogoClearRequest,
+    request: Request,
+    auth: OwnerAdminUnsafeAuth,
+    session: DBSession,
+) -> LogoOperationResponse:
+    owner_id = auth.user.id
+    locale = requested_locale(request, auth.user.preferred_locale)
+    if target_kind != "manufacturer_group":
+        try:
+            target_key = str(UUID(target_key))
+        except ValueError as exc:
+            raise auth_error("CATALOGUE_LOGO_TARGET_NOT_FOUND", status.HTTP_404_NOT_FOUND) from exc
+    fingerprint = _request_fingerprint(
+        "clear",
+        {
+            "target_kind": target_kind,
+            "target_key": target_key,
+            **payload.model_dump(mode="json"),
+        },
+    )
+    try:
+        async with session.begin():
+            await _lock_target(session, target_kind, target_key)
+            operation = await session.scalar(
+                select(CatalogueLogoOperation).where(
+                    CatalogueLogoOperation.owner_user_id == owner_id,
+                    CatalogueLogoOperation.idempotency_key == payload.idempotency_key,
+                )
+            )
+            if operation is not None:
+                if operation.request_fingerprint != fingerprint:
+                    raise auth_error(
+                        "CATALOGUE_LOGO_IDEMPOTENCY_CONFLICT", status.HTTP_409_CONFLICT
+                    )
+            else:
+                await _validate_target(session, target_kind, target_key, locale)
+                current = await _active_logo(
+                    session,
+                    target_kind,
+                    target_key,
+                    locale_scope=payload.locale_scope,
+                    for_update=True,
+                )
+                if (current.id if current else None) != payload.expected_active_logo_id:
+                    raise auth_error("CATALOGUE_LOGO_ACTIVE_STALE", status.HTTP_409_CONFLICT)
+                latest_clear = await _latest_clear_operation(
+                    session, target_kind, target_key, payload.locale_scope
+                )
+                # CURRENT_TIMESTAMP is transaction-start time, which can predate
+                # waiting for this lock. Keep clear generations strictly ordered
+                # even if the database wall clock moves backwards.
+                clear_clock = func.clock_timestamp()
+                if latest_clear is not None:
+                    clear_clock = func.greatest(
+                        clear_clock, latest_clear.created_at + timedelta(microseconds=1)
+                    )
+                now = cast(datetime, await session.scalar(select(clear_clock)))
+                operation = CatalogueLogoOperation(
+                    id=uuid4(),
+                    owner_user_id=owner_id,
+                    idempotency_key=payload.idempotency_key,
+                    operation_kind="clear",
+                    request_fingerprint=fingerprint,
+                    target_kind=target_kind,
+                    target_key=target_key,
+                    locale_scope=payload.locale_scope,
+                    logo_id=current.id if current else None,
+                    expected_active_logo_id=payload.expected_active_logo_id,
+                    expected_content_sha256=None,
+                    status="succeeded",
+                    result_code="CATALOGUE_LOGO_CLEARED",
+                    verified_at=now,
+                    completed_at=now,
+                    created_at=now,
+                )
+                if current is not None:
+                    current.status = "disabled"
+                    current.disabled_at = now
+                    current.disabled_by_user_id = owner_id
+                session.add(operation)
+                audit(
+                    session,
+                    action="catalogue.logo_cleared",
+                    actor_user_id=owner_id,
+                    target_user_id=None,
+                    resource_type="catalogue_logo_operation",
+                    resource_id=operation.id,
+                    request_id=getattr(request.state, "request_id", None),
+                    metadata={
+                        "target_kind": target_kind,
+                        "target_key": target_key,
+                        "locale_scope": payload.locale_scope,
+                        "logo_id": str(current.id) if current else None,
+                    },
+                )
+                await session.flush()
+    except IntegrityError:
+        await session.rollback()
+        operation = await session.scalar(
+            select(CatalogueLogoOperation).where(
+                CatalogueLogoOperation.owner_user_id == owner_id,
+                CatalogueLogoOperation.idempotency_key == payload.idempotency_key,
+            )
+        )
+        if operation is None or operation.request_fingerprint != fingerprint:
+            raise auth_error(
+                "CATALOGUE_LOGO_IDEMPOTENCY_CONFLICT", status.HTTP_409_CONFLICT
+            ) from None
+    return _operation(operation)
 
 
 @router.post("/{logo_id}/disable", response_model=LogoOperationResponse)

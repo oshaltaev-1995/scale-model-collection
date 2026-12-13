@@ -136,7 +136,7 @@ describe('CatalogueManagePage inline record editor', () => {
       expect.objectContaining({ name: 'New maker' }),
     );
     expect(api.action).not.toHaveBeenCalled();
-    expect(root.querySelectorAll('app-catalogue-logo-page')).toHaveLength(1);
+    expect(root.querySelectorAll('app-catalogue-logo-page')).toHaveLength(2);
     expect(logo.getTarget).toHaveBeenCalledWith('manufacturer', MAKER.id, undefined, 'en');
     expect(logo.searchTargets).not.toHaveBeenCalled();
     expect(navigate).toHaveBeenCalledWith(
@@ -294,7 +294,7 @@ describe('CatalogueManagePage inline record editor', () => {
       of({ items: [{ key: 'deagostini', landing_manufacturer_id: MAKER.id }] }),
     );
     const root = await render({ kind: 'manufacturers', edit: MAKER.id });
-    expect(root.querySelectorAll('app-catalogue-logo-page')).toHaveLength(1);
+    expect(root.querySelectorAll('app-catalogue-logo-page')).toHaveLength(2);
     expect(logo.getTarget).not.toHaveBeenCalledWith('manufacturer', MAKER.id, undefined, 'en');
     expect(logo.getTarget).toHaveBeenLastCalledWith(
       'manufacturer_group',
@@ -310,7 +310,7 @@ describe('CatalogueManagePage inline record editor', () => {
       of({ items: [{ key: 'deagostini', landing_manufacturer_id: 'other-maker' }] }),
     );
     const root = await render({ kind: 'manufacturers', edit: MAKER.id, logoGroup: 'deagostini' });
-    expect(root.querySelectorAll('app-catalogue-logo-page')).toHaveLength(1);
+    expect(root.querySelectorAll('app-catalogue-logo-page')).toHaveLength(2);
     expect(logo.getTarget).toHaveBeenLastCalledWith('manufacturer', MAKER.id, undefined, 'en');
   });
 

@@ -24,12 +24,12 @@ import {
   CatalogueAuthoringService,
 } from '../core/catalogue-authoring.service';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
-import { CatalogueLogoPage } from './catalogue-logo-page';
+import { CatalogueLocalizedLogos } from './catalogue-localized-logos';
 
 type EditorKind = 'manufacturers' | 'series';
 
 @Component({
-  imports: [FormsModule, RouterLink, SearchablePicker, CatalogueLogoPage],
+  imports: [FormsModule, RouterLink, SearchablePicker, CatalogueLocalizedLogos],
   selector: 'app-catalogue-manage-page',
   styleUrl: './catalogue-manage-page.scss',
   templateUrl: './catalogue-manage-page.html',

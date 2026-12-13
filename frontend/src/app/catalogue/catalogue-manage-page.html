@@ -278,8 +278,8 @@
               </div>
             } @else if (!logoTargetLoading()) {
               <section class="editor-card inline-logo">
-                <app-catalogue-logo-page
-                  [embeddedTarget]="logoTarget(current)"
+                <app-catalogue-localized-logos
+                  [target]="logoTarget(current)"
                   [authorName]="accountName()"
                   (busyChange)="logoBusy.set($event)"
                 />

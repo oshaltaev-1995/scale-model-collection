@@ -75,10 +75,10 @@ export interface CatalogueLogoHistoryItem {
 export interface CatalogueLogoOperation {
   locale_scope: CatalogueLogoLocaleScope;
   id: string;
-  operation_kind: 'activate' | 'disable';
+  operation_kind: 'activate' | 'disable' | 'clear';
   target_kind: CatalogueLogoTargetKind;
   target_key: string;
-  logo_id: string;
+  logo_id: string | null;
   expected_active_logo_id: string | null;
   status: CatalogueLogoOperationStatus;
   result_code: string | null;
@@ -93,6 +93,7 @@ export interface CatalogueLogoOperation {
 }
 
 export interface CatalogueLogoTargetDetail {
+  cleared?: boolean;
   locale_scope: CatalogueLogoLocaleScope;
   target: CatalogueLogoTarget;
   active: CatalogueLogoActive | null;
@@ -216,6 +217,21 @@ export class CatalogueLogoService {
     return this.http.post<CatalogueLogoOperation>(
       `${this.apiBase}/catalogue/logos/operations/${encodeURIComponent(id)}/retry-verification`,
       {},
+    );
+  }
+
+  clearTarget(
+    kind: CatalogueLogoTargetKind,
+    key: string,
+    command: {
+      locale_scope: CatalogueLogoLocaleScope;
+      expected_active_logo_id: string | null;
+      idempotency_key: string;
+    },
+  ): Observable<CatalogueLogoOperation> {
+    return this.http.post<CatalogueLogoOperation>(
+      `${this.apiBase}/catalogue/logos/targets/${encodeURIComponent(kind)}/${encodeURIComponent(key)}/clear`,
+      command,
     );
   }
 

@@ -200,37 +200,54 @@ describe('CatalogueManufacturerPage', () => {
       pageSize: 12,
     });
   });
-  it('lets an Owner create the first series while keeping model creation in its own list', () => {
-    const auth = TestBed.inject(AuthService) as unknown as {
-      user: { set(value: { id: string; is_owner_admin: boolean }): void };
-    };
-    auth.user.set({ id: 'owner', is_owner_admin: true });
-    fixture.detectChanges();
-    const root = fixture.nativeElement as HTMLElement;
-    expect(root.querySelector('.maker-series')).not.toBeNull();
-    expect(root.querySelector('.empty-series')?.textContent?.trim()).toBe('No series yet.');
-    const createSeries = root.querySelector<HTMLAnchorElement>(
-      '.maker-series .catalogue-list-heading app-catalogue-section-actions a',
-    )!;
-    const createModel = root.querySelector<HTMLAnchorElement>(
-      '.model-browser .catalogue-list-heading app-catalogue-section-actions a',
-    )!;
-    const seriesTarget = new URL(createSeries.getAttribute('href')!, 'https://example.test');
-    expect(Object.fromEntries(seriesTarget.searchParams)).toEqual({
-      kind: 'series',
-      create: '1',
-      manufacturer: 'maker-a',
-      return: '/catalogue/manufacturers/maker-a',
-    });
-    const modelTarget = new URL(createModel.getAttribute('href')!, 'https://example.test');
-    expect(modelTarget.pathname).toBe('/catalogue/manage/items/new');
-    expect(modelTarget.searchParams.get('manufacturer')).toBe('maker-a');
-    expect(
-      root.querySelector('app-catalogue-section-header app-catalogue-section-actions'),
-    ).toBeNull();
-    expect(root.querySelector('.taxonomy-title a[aria-label="Edit manufacturer"]')).not.toBeNull();
-    expect(root.querySelector('app-catalogue-filter-toolbar')).not.toBeNull();
-  });
+  it.each([false, true])(
+    'groups first-series and model creation under Models without an empty Series section (placeholder=%s)',
+    (placeholder) => {
+      const auth = TestBed.inject(AuthService) as unknown as {
+        user: { set(value: { id: string; is_owner_admin: boolean }): void };
+      };
+      auth.user.set({ id: 'owner', is_owner_admin: true });
+      TestBed.inject(CatalogueService).getManufacturer = vi.fn(() =>
+        of({
+          manufacturer: { ...manufacturer, is_catalogue_placeholder: placeholder },
+          series: [],
+          item_count: placeholder ? 0 : 641,
+        }),
+      );
+      query.next(convertToParamMap({}));
+      fixture.detectChanges();
+      const root = fixture.nativeElement as HTMLElement;
+      expect(root.querySelector('.maker-series')).toBeNull();
+      expect(root.textContent).not.toContain('No series yet.');
+      const creationLinks = [
+        ...root.querySelectorAll<HTMLAnchorElement>(
+          '.model-browser .list-heading-actions app-catalogue-section-actions a',
+        ),
+      ];
+      expect(creationLinks.map((link) => link.textContent?.trim())).toEqual([
+        'Create a series',
+        'Add a model',
+      ]);
+      const [createSeries, createModel] = creationLinks;
+      const seriesTarget = new URL(createSeries.getAttribute('href')!, 'https://example.test');
+      expect(Object.fromEntries(seriesTarget.searchParams)).toEqual({
+        kind: 'series',
+        create: '1',
+        manufacturer: 'maker-a',
+        return: '/catalogue/manufacturers/maker-a',
+      });
+      const modelTarget = new URL(createModel.getAttribute('href')!, 'https://example.test');
+      expect(modelTarget.pathname).toBe('/catalogue/manage/items/new');
+      expect(modelTarget.searchParams.get('manufacturer')).toBe('maker-a');
+      expect(
+        root.querySelector('app-catalogue-section-header app-catalogue-section-actions'),
+      ).toBeNull();
+      expect(
+        root.querySelector('.taxonomy-title a[aria-label="Edit manufacturer"]'),
+      ).not.toBeNull();
+      expect(root.querySelector('app-catalogue-filter-toolbar')).not.toBeNull();
+    },
+  );
 
   it('keeps contextual model creation for an Owner with series without restoring the duplicate model browser', () => {
     const auth = TestBed.inject(AuthService) as unknown as {

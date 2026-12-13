@@ -78,6 +78,7 @@ interface TargetSearchRequest {
 export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
   @Input() embeddedTarget: Pick<CatalogueLogoTarget, 'kind' | 'key'> | null = null;
   @Input() authorName = '';
+  @Input() embeddedLocale: 'ru' | 'en' | null = null;
   readonly busyChange = output<boolean>();
   private readonly auth = inject(AuthService);
   private readonly locale = inject(LOCALE_ID);
@@ -85,6 +86,12 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
   private initialized = false;
   private embeddedIdentity = '';
   private generatedAttestation = false;
+  private deleteReview: {
+    kind: CatalogueLogoTargetKind;
+    key: string;
+    scope: CatalogueLogoLocaleScope;
+    expectedActiveLogoId: string | null;
+  } | null = null;
   private readonly api = inject(CatalogueLogoService);
   private readonly catalogue = inject(CatalogueService);
   private readonly route = inject(ActivatedRoute);
@@ -152,7 +159,9 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
   }
 
   protected elementId(name: string): string {
-    return this.embedded() ? `${name}-${this.targetKind}-${this.targetKey}` : name;
+    return this.embedded()
+      ? `${name}-${this.targetKind}-${this.targetKey}-${this.localeScope}`
+      : name;
   }
 
   protected embedded(): boolean {
@@ -161,7 +170,8 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (!this.initialized || !this.isOwner()) return;
-    if (changes['embeddedTarget'] && this.embeddedTarget) this.loadEmbeddedTarget();
+    if ((changes['embeddedTarget'] || changes['embeddedLocale']) && this.embeddedTarget)
+      this.loadEmbeddedTarget();
     if (changes['authorName'] && this.rightsBasis === 'own_work' && !this.author.trim()) {
       this.author = this.authorName.trim();
     }
@@ -316,7 +326,13 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
   }
 
   protected changeLocaleScope(scope: CatalogueLogoLocaleScope): void {
-    if (this.busy() || !this.isLocaleScope(scope) || scope === this.localeScope) return;
+    if (
+      this.busy() ||
+      !this.isLocaleScope(scope) ||
+      scope === this.localeScope ||
+      (this.embeddedLocale && scope !== this.embeddedLocale)
+    )
+      return;
     this.targetLoadVersion += 1;
     this.operationLoadVersion += 1;
     this.localeScope = scope;
@@ -367,7 +383,6 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
   protected chooseLogo(): void {
     if (this.busy()) return;
     this.notice.set('');
-    this.editing.set(true);
     queueMicrotask(() => this.fileInput?.nativeElement.click());
   }
 
@@ -600,48 +615,75 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
     }
   }
 
-  protected openDisableDialog(): void {
+  protected canDeleteLogo(): boolean {
     const detail = this.detail();
-    if (
+    return Boolean(
+      this.isOwner() &&
       !this.busy() &&
-      detail?.locale_scope === this.localeScope &&
-      detail.active?.locale_scope === this.localeScope
-    )
-      this.disableDialogOpen.set(true);
+      detail &&
+      detail.locale_scope === this.localeScope &&
+      detail.target.kind === this.targetKind &&
+      detail.target.key === this.targetKey &&
+      (detail.active?.locale_scope === this.localeScope || this.publicPreviewUrl()),
+    );
+  }
+
+  protected openDisableDialog(): void {
+    if (!this.canDeleteLogo()) return;
+    this.deleteReview = {
+      kind: this.targetKind,
+      key: this.targetKey,
+      scope: this.localeScope,
+      expectedActiveLogoId: this.detail()?.active?.id ?? null,
+    };
+    this.disableDialogOpen.set(true);
   }
 
   protected closeDisableDialog(): void {
     this.disableDialogOpen.set(false);
+    this.deleteReview = null;
   }
 
   protected async confirmDisable(): Promise<void> {
-    if (!this.isOwner()) return;
-    const active = this.detail()?.active;
-    if (!active || active.locale_scope !== this.localeScope || this.busy()) return;
+    const reviewed = this.deleteReview;
+    if (
+      !this.isOwner() ||
+      this.busy() ||
+      !reviewed ||
+      reviewed.kind !== this.targetKind ||
+      reviewed.key !== this.targetKey ||
+      reviewed.scope !== this.localeScope
+    )
+      return;
     this.busy.set(true);
     this.error.set('');
     try {
-      const result = await firstValueFrom(this.api.disable(active.id, crypto.randomUUID()));
-      if (!this.operationMatchesTarget(result)) {
+      const result = await firstValueFrom(
+        this.api.clearTarget(reviewed.kind, reviewed.key, {
+          locale_scope: reviewed.scope,
+          expected_active_logo_id: reviewed.expectedActiveLogoId,
+          idempotency_key: crypto.randomUUID(),
+        }),
+      );
+      if (!this.operationMatchesTarget(result) || result.operation_kind !== 'clear') {
         this.showOperationMismatch(result);
         return;
       }
       this.operation.set(result);
-      this.disableDialogOpen.set(false);
+      this.closeDisableDialog();
       await this.updateUrl(result.id);
       await this.loadTarget();
       if (result.status === 'succeeded') {
-        this.notice.set(
-          $localize`:@@catalogueLogoDisabledLocale:Selected logo disabled. The Catalogue uses its remaining logo or text fallback.`,
-        );
+        this.resetFormAfterSuccess();
+        this.notice.set($localize`:@@catalogueLogoDeletedShort:Logo deleted`);
         queueMicrotask(() => this.successStatus?.nativeElement.focus());
       } else {
         this.showOperationFailure(result);
       }
     } catch {
-      this.disableDialogOpen.set(false);
+      this.closeDisableDialog();
       this.showError(
-        $localize`:@@catalogueLogoDisableError:Could not disable the exact active logo. Refresh and try again.`,
+        $localize`:@@catalogueLogoDeleteError:Could not delete the logo. Refresh and try again.`,
       );
     } finally {
       this.busy.set(false);
@@ -769,6 +811,8 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
 
   protected operationTitle(operation: CatalogueLogoOperation): string {
     if (operation.status === 'succeeded') {
+      if (operation.operation_kind === 'clear')
+        return $localize`:@@catalogueLogoDeletedShort:Logo deleted`;
       return operation.operation_kind === 'disable'
         ? $localize`:@@catalogueLogoDisabledShort:Logo disabled`
         : $localize`:@@catalogueLogoActivatedShort:Logo activated`;
@@ -816,14 +860,16 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
 
   private loadEmbeddedTarget(): void {
     const target = this.embeddedTarget;
-    if (!target || `${target.kind}:${target.key}` === this.embeddedIdentity) return;
-    this.embeddedIdentity = `${target.kind}:${target.key}`;
+    const identity = target ? `${target.kind}:${target.key}:${this.embeddedLocale ?? ''}` : '';
+    if (!target || identity === this.embeddedIdentity) return;
+    this.embeddedIdentity = identity;
     this.targetLoadVersion += 1;
     this.operationLoadVersion += 1;
     this.targetSearchGeneration += 1;
     this.targetKind = target.kind;
     this.targetKey = target.key;
-    this.localeScope = this.locale.toLowerCase().startsWith('ru') ? 'ru' : 'en';
+    this.localeScope =
+      this.embeddedLocale ?? (this.locale.toLowerCase().startsWith('ru') ? 'ru' : 'en');
     this.detail.set(null);
     this.publicPreviewUrl.set(null);
     this.publicPreviewFailed.set(false);
@@ -888,6 +934,7 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
         this.embedded() &&
         scope !== 'default' &&
         !result.active &&
+        !result.cleared &&
         !result.history.length &&
         !result.latest_operation
       ) {

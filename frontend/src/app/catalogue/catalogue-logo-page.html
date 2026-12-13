@@ -1,5 +1,5 @@
 @if (isOwner()) {
-  <section class="logo-page" [class.embedded]="embedded()">
+  <section class="logo-page" [class.embedded]="embedded()" [class.language-card]="!!embeddedLocale">
     @if (!embedded()) {
       <nav class="breadcrumb">
         <a [routerLink]="returnTo" i18n="@@catalogueBackToWorkspace">Back to Catalogue workspace</a>
@@ -20,6 +20,25 @@
           Add or replace the logo shown beside a Catalogue name.
         </p>
       </header>
+    } @else if (embeddedLocale) {
+      <header class="language-heading">
+        <h3>{{ embeddedLocale.toUpperCase() }}</h3>
+        <app-info-disclosure
+          label="About this logo language"
+          i18n-label="@@catalogueLogoLanguageInfoLabel"
+        >
+          <p i18n="@@catalogueLogoLanguageHelp">
+            RU and EN are managed separately. A general logo may be used until you save or delete a
+            language logo.
+          </p>
+          @if (publicPreviewUrl()) {
+            <p i18n="@@catalogueLogoPublicCurrentHelp">
+              This is the logo currently shown in this language. Replace it here to update the
+              Catalogue.
+            </p>
+          }
+        </app-info-disclosure>
+      </header>
     } @else {
       <header class="inline-heading"><h2 i18n="@@catalogueInlineLogoHeading">Logo</h2></header>
     }
@@ -30,71 +49,73 @@
       <p #successStatus class="success" role="status" tabindex="-1">{{ notice() }}</p>
     }
 
-    <section
-      class="target-controls"
-      [class.fixed-target]="embedded()"
-      aria-label="Catalogue target"
-      i18n-aria-label="@@catalogueLogoTarget"
-    >
-      @if (!embedded()) {
-        <label>
-          <span i18n="@@catalogueLogoTargetType">Category</span>
+    @if (!embeddedLocale) {
+      <section
+        class="target-controls"
+        [class.fixed-target]="embedded()"
+        aria-label="Catalogue target"
+        i18n-aria-label="@@catalogueLogoTarget"
+      >
+        @if (!embedded()) {
+          <label>
+            <span i18n="@@catalogueLogoTargetType">Category</span>
+            <select
+              name="logoTargetKind"
+              [(ngModel)]="targetKind"
+              (ngModelChange)="changeTargetKind()"
+              [disabled]="busy()"
+            >
+              <option value="manufacturer" i18n="@@manufacturerLabel">Manufacturer</option>
+              <option value="series" i18n="@@series">Series</option>
+              <option value="manufacturer_group" i18n="@@catalogueLogoCatalogueSection">
+                Catalogue section
+              </option>
+            </select>
+          </label>
+        }
+        <label [for]="elementId('logo-locale-scope')">
+          <span i18n="@@catalogueLogoLanguage">Logo language</span>
           <select
-            name="logoTargetKind"
-            [(ngModel)]="targetKind"
-            (ngModelChange)="changeTargetKind()"
+            [id]="elementId('logo-locale-scope')"
+            name="logoLocaleScope"
+            [ngModel]="localeScope"
+            (ngModelChange)="changeLocaleScope($event)"
             [disabled]="busy()"
+            [attr.aria-describedby]="elementId('logo-locale-help')"
           >
-            <option value="manufacturer" i18n="@@manufacturerLabel">Manufacturer</option>
-            <option value="series" i18n="@@series">Series</option>
-            <option value="manufacturer_group" i18n="@@catalogueLogoCatalogueSection">
-              Catalogue section
-            </option>
+            <option value="default" i18n="@@catalogueLogoLanguageGeneral">General</option>
+            <option value="ru" i18n="@@catalogueLogoLanguageRussian">RU</option>
+            <option value="en" i18n="@@catalogueLogoLanguageEnglish">EN</option>
           </select>
         </label>
-      }
-      <label [for]="elementId('logo-locale-scope')">
-        <span i18n="@@catalogueLogoLanguage">Logo language</span>
-        <select
-          [id]="elementId('logo-locale-scope')"
-          name="logoLocaleScope"
-          [ngModel]="localeScope"
-          (ngModelChange)="changeLocaleScope($event)"
-          [disabled]="busy()"
-          [attr.aria-describedby]="elementId('logo-locale-help')"
+        @if (!embedded()) {
+          <app-searchable-picker
+            class="target-picker"
+            [label]="targetPickerLabel"
+            [placeholder]="targetPickerPlaceholder"
+            [emptyLabel]="targetPickerEmpty"
+            [options]="pickerOptions()"
+            [value]="targetKey"
+            [loading]="targetLoading()"
+            [hasMore]="!!targetNextCursor()"
+            [remote]="true"
+            [disabled]="busy()"
+            [showSelectedSummary]="false"
+            (queryChange)="searchTargets($event)"
+            (loadMore)="loadMoreTargets()"
+            (valueChange)="selectTarget($event)"
+          />
+        }
+        <p
+          [id]="elementId('logo-locale-help')"
+          class="locale-help"
+          i18n="@@catalogueLogoLanguageHelp"
         >
-          <option value="default" i18n="@@catalogueLogoLanguageGeneral">General</option>
-          <option value="ru" i18n="@@catalogueLogoLanguageRussian">RU</option>
-          <option value="en" i18n="@@catalogueLogoLanguageEnglish">EN</option>
-        </select>
-      </label>
-      @if (!embedded()) {
-        <app-searchable-picker
-          class="target-picker"
-          [label]="targetPickerLabel"
-          [placeholder]="targetPickerPlaceholder"
-          [emptyLabel]="targetPickerEmpty"
-          [options]="pickerOptions()"
-          [value]="targetKey"
-          [loading]="targetLoading()"
-          [hasMore]="!!targetNextCursor()"
-          [remote]="true"
-          [disabled]="busy()"
-          [showSelectedSummary]="false"
-          (queryChange)="searchTargets($event)"
-          (loadMore)="loadMoreTargets()"
-          (valueChange)="selectTarget($event)"
-        />
-      }
-      <p
-        [id]="elementId('logo-locale-help')"
-        class="locale-help"
-        i18n="@@catalogueLogoLanguageHelp"
-      >
-        General is the fallback when a language has no separate logo. RU and EN are managed
-        separately.
-      </p>
-    </section>
+          RU and EN are managed separately. A general logo may be used until you save or delete a
+          language logo.
+        </p>
+      </section>
+    }
 
     <input
       #fileInput
@@ -117,20 +138,6 @@
                 <p>{{ targetDetail.target.parent_label }}</p>
               }
             </div>
-            <span
-              class="status-chip"
-              [class.active]="!!targetDetail.active || !!publicPreviewUrl()"
-            >
-              @if (targetDetail.active) {
-                <span i18n="@@catalogueLogoActiveNow">Logo active</span>
-              } @else if (publicPreviewLoading()) {
-                <span i18n="@@loading">Loading…</span>
-              } @else if (publicPreviewUrl()) {
-                <span i18n="@@catalogueLogoPublicCurrent">Shown in the Catalogue</span>
-              } @else {
-                <span i18n="@@catalogueLogoNoLogo">No logo</span>
-              }
-            </span>
           </header>
 
           @if (targetDetail.active; as active) {
@@ -153,8 +160,10 @@
               </div>
 
               <div class="current-actions">
-                <p>{{ active.original_filename }}</p>
-                <p>{{ rightsLabel(active.rights_basis) }}</p>
+                @if (!embeddedLocale) {
+                  <p>{{ active.original_filename }}</p>
+                  <p>{{ rightsLabel(active.rights_basis) }}</p>
+                }
                 <button type="button" class="primary" (click)="chooseLogo()" [disabled]="busy()">
                   <span i18n="@@catalogueLogoReplace">Replace logo</span>
                 </button>
@@ -163,7 +172,7 @@
                   class="danger-outline disable-action"
                   (click)="openDisableDialog()"
                 >
-                  <span i18n="@@catalogueLogoDisable">Disable logo</span>
+                  <span i18n="@@catalogueLogoDeleteAction">Delete logo</span>
                 </button>
                 @if (operation()?.status === 'succeeded_preview_unavailable') {
                   <button
@@ -195,23 +204,41 @@
                 }
               </div>
               <div class="current-actions">
-                <p i18n="@@catalogueLogoPublicCurrentHelp">
-                  This is the logo currently shown in this language. Replace it here to update the
-                  Catalogue.
-                </p>
+                @if (!embeddedLocale) {
+                  <app-info-disclosure
+                    label="About the current logo"
+                    i18n-label="@@catalogueLogoCurrentInfoLabel"
+                  >
+                    <p i18n="@@catalogueLogoPublicCurrentHelp">
+                      This is the logo currently shown in this language. Replace it here to update
+                      the Catalogue.
+                    </p>
+                  </app-info-disclosure>
+                }
                 <button type="button" class="primary" (click)="chooseLogo()" [disabled]="busy()">
                   <span i18n="@@catalogueLogoReplace">Replace logo</span>
+                </button>
+                <button
+                  type="button"
+                  class="danger-outline disable-action"
+                  (click)="openDisableDialog()"
+                  [disabled]="!canDeleteLogo()"
+                >
+                  <span i18n="@@catalogueLogoDeleteAction">Delete logo</span>
                 </button>
               </div>
             </div>
           } @else {
             <div class="no-logo-state current-actions">
+              @if (embeddedLocale) {
+                <div class="image-stage current-stage empty-logo-preview">
+                  <div class="image-empty"><span i18n="@@catalogueLogoNoLogo">No logo</span></div>
+                </div>
+              }
               <div>
-                <strong i18n="@@catalogueLogoNoLogo">No logo</strong>
-                <p i18n="@@catalogueLogoLocaleEmptyHelp">
-                  No logo is active in this slot. The Catalogue can use the general logo or text
-                  name.
-                </p>
+                @if (!embeddedLocale) {
+                  <strong i18n="@@catalogueLogoNoLogo">No logo</strong>
+                }
                 <p class="muted" i18n="@@catalogueLogoAddFirstHint">
                   Choose a transparent PNG, JPEG or WebP file when it is ready.
                 </p>
@@ -326,9 +353,9 @@
 
           <section
             class="image-comparison"
-            [class.single]="!targetDetail.active && !publicPreviewUrl()"
+            [class.single]="!!embeddedLocale || (!targetDetail.active && !publicPreviewUrl())"
           >
-            @if (targetDetail.active; as active) {
+            @if (!embeddedLocale && targetDetail.active; as active) {
               <article class="image-card">
                 <h3 i18n="@@catalogueLogoCurrent">Current logo</h3>
                 <div class="image-stage">
@@ -342,7 +369,7 @@
                 </div>
               </article>
             }
-            @if (!targetDetail.active && publicPreviewUrl(); as publishedUrl) {
+            @if (!embeddedLocale && !targetDetail.active && publicPreviewUrl(); as publishedUrl) {
               <article class="image-card">
                 <h3 i18n="@@catalogueLogoCurrent">Current logo</h3>
                 <div class="image-stage">
@@ -557,9 +584,9 @@
                 </p>
                 <button class="primary" type="submit" [disabled]="!canSubmit()">
                   @if (busy()) {
-                    <span i18n="@@catalogueLogoActivating">Saving and activating…</span>
+                    <span i18n="@@catalogueLogoSavingLabel">Saving logo…</span>
                   } @else {
-                    <span i18n="@@catalogueLogoSaveActivate">Save and activate</span>
+                    <span i18n="@@catalogueLogoSaveLabel">Save logo</span>
                   }
                 </button>
               </div>
@@ -629,7 +656,7 @@
     }
   </section>
 
-  @if (disableDialogOpen() && detail()?.active; as active) {
+  @if (disableDialogOpen() && detail(); as deletionTarget) {
     <div class="dialog-backdrop">
       <button
         type="button"
@@ -647,14 +674,15 @@
         [attr.aria-labelledby]="elementId('disable-logo-dialog-title')"
         (keydown.escape)="closeDisableDialog()"
       >
-        <h2 [id]="elementId('disable-logo-dialog-title')" i18n="@@catalogueLogoDisableConfirmTitle">
-          Disable this logo?
+        <h2 [id]="elementId('disable-logo-dialog-title')" i18n="@@catalogueLogoDeleteConfirmTitle">
+          Delete this logo?
         </h2>
         <p>
           <strong>{{ detail()?.target?.label }}</strong>
         </p>
-        <p i18n="@@catalogueLogoDisableConfirmText">
-          The public Catalogue will return to its text label. History is preserved.
+        <p i18n="@@catalogueLogoDeleteConfirmText">
+          The logo for this language will be removed from the Catalogue. Previous versions remain in
+          history.
         </p>
         <div class="dialog-actions">
           <button type="button" class="secondary" (click)="closeDisableDialog()" i18n="@@cancel">
@@ -665,10 +693,10 @@
             class="primary danger"
             data-dialog-initial-focus
             (click)="confirmDisable()"
-            [disabled]="busy() || !active"
-            i18n="@@catalogueLogoDisableConfirm"
+            [disabled]="busy()"
+            i18n="@@catalogueLogoDeleteAction"
           >
-            Disable current logo
+            Delete logo
           </button>
         </div>
       </section>

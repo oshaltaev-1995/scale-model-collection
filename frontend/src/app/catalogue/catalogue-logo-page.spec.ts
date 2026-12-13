@@ -113,6 +113,9 @@ interface PageHarness {
   legalNoteChanged(): void;
   loadOperation(id: string): Promise<void>;
   canSubmit(): boolean;
+  canDeleteLogo(): boolean;
+  openDisableDialog(): void;
+  confirmDisable(): Promise<void>;
   detail: () => CatalogueLogoTargetDetail | null;
   operation: () => CatalogueLogoOperation | null;
   editing: () => boolean;
@@ -154,6 +157,7 @@ describe('CatalogueLogoPage', () => {
     finalizeOperation: ReturnType<typeof vi.fn>;
     retryVerification: ReturnType<typeof vi.fn>;
     disable: ReturnType<typeof vi.fn>;
+    clearTarget: ReturnType<typeof vi.fn>;
   };
 
   beforeEach(async () => {
@@ -177,6 +181,14 @@ describe('CatalogueLogoPage', () => {
       ),
       finalizeOperation: vi.fn(() => of(OPERATION)),
       retryVerification: vi.fn(() => of(OPERATION)),
+      clearTarget: vi.fn(() =>
+        of({
+          ...OPERATION,
+          operation_kind: 'clear',
+          logo_id: ACTIVE_DETAIL.active!.id,
+          result_code: 'CATALOGUE_LOGO_CLEARED',
+        }),
+      ),
       disable: vi.fn(() =>
         of({
           ...OPERATION,
@@ -287,7 +299,7 @@ describe('CatalogueLogoPage', () => {
     expect(root.querySelector('.current-stage')).toBeNull();
     expect(root.querySelector('.no-logo-state')).not.toBeNull();
     expect(root.textContent).toContain(
-      'No logo is active in this slot. The Catalogue can use the general logo or text name.',
+      'Choose a transparent PNG, JPEG or WebP file when it is ready.',
     );
     expect(root.textContent).toContain('Add logo');
   });
@@ -539,7 +551,7 @@ describe('CatalogueLogoPage', () => {
     expect(page().notice()).toContain('Logo activated');
   });
 
-  it('disables only the exact active version after confirmation', async () => {
+  it('clears only the reviewed target, language and active version after confirmation', async () => {
     await selectTarget(ACTIVE_DETAIL);
     const root = fixture.nativeElement as HTMLElement;
     root.querySelector<HTMLButtonElement>('.disable-action')!.click();
@@ -548,9 +560,16 @@ describe('CatalogueLogoPage', () => {
       .querySelector<HTMLElement>('[role="dialog"]')!
       .querySelector<HTMLButtonElement>('.danger')!
       .click();
-    await vi.waitFor(() => expect(api.disable).toHaveBeenCalledOnce());
-
-    expect(api.disable.mock.calls[0][0]).toBe(ACTIVE_DETAIL.active!.id);
+    await vi.waitFor(() => expect(api.clearTarget).toHaveBeenCalledOnce());
+    expect(api.clearTarget).toHaveBeenCalledWith(
+      TARGET.kind,
+      TARGET.key,
+      expect.objectContaining({
+        locale_scope: 'default',
+        expected_active_logo_id: ACTIVE_DETAIL.active!.id,
+      }),
+    );
+    expect(api.disable).not.toHaveBeenCalled();
   });
 
   function scoped(
@@ -586,7 +605,9 @@ describe('CatalogueLogoPage', () => {
     const root = fixture.nativeElement as HTMLElement;
     const scope = root.querySelector<HTMLSelectElement>('#logo-locale-scope')!;
     expect(scope.value).toBe('default');
-    expect(root.textContent).toContain('General is the fallback');
+    expect(root.textContent).toContain(
+      'A general logo may be used until you save or delete a language logo.',
+    );
     const pending = new Subject<CatalogueLogoTargetDetail>();
     api.getTarget.mockReturnValueOnce(pending);
     scope.value = 'en';
@@ -726,7 +747,7 @@ describe('CatalogueLogoPage', () => {
     expect(api.finalizeOperation).not.toHaveBeenCalled();
   });
 
-  it('keeps history cursors and disable commands inside the selected language', async () => {
+  it('keeps history cursors and clear commands inside the selected language', async () => {
     const english = scoped('en', ACTIVE_DETAIL);
     english.active = { ...english.active!, id: '55555555-5555-4555-8555-555555555555' };
     english.history_next_cursor = 'english-cursor';
@@ -737,11 +758,11 @@ describe('CatalogueLogoPage', () => {
     api.getTarget.mockReturnValueOnce(of({ ...english, history_next_cursor: null }));
     await page().loadMoreHistory();
     expect(api.getTarget).toHaveBeenLastCalledWith(TARGET.kind, TARGET.key, 'english-cursor', 'en');
-    api.disable.mockReturnValue(
+    api.clearTarget.mockReturnValue(
       of({
         ...OPERATION,
         locale_scope: 'en',
-        operation_kind: 'disable',
+        operation_kind: 'clear',
         logo_id: english.active.id,
       }),
     );
@@ -750,9 +771,16 @@ describe('CatalogueLogoPage', () => {
     root.querySelector<HTMLButtonElement>('.disable-action')!.click();
     fixture.detectChanges();
     root.querySelector<HTMLButtonElement>('[role="dialog"] .danger')!.click();
-    await vi.waitFor(() => expect(api.disable).toHaveBeenCalledOnce());
-    expect(api.disable.mock.calls[0][0]).toBe(english.active.id);
-    expect(api.disable.mock.calls[0][0]).not.toBe(ACTIVE_DETAIL.active!.id);
+    await vi.waitFor(() => expect(api.clearTarget).toHaveBeenCalledOnce());
+    expect(api.clearTarget).toHaveBeenCalledWith(
+      TARGET.kind,
+      TARGET.key,
+      expect.objectContaining({ locale_scope: 'en', expected_active_logo_id: english.active.id }),
+    );
+    expect(api.clearTarget.mock.calls[0][2].expected_active_logo_id).not.toBe(
+      ACTIVE_DETAIL.active!.id,
+    );
+    expect(api.disable).not.toHaveBeenCalled();
   });
 
   it('rejects a saved operation that belongs to another selected target', async () => {
@@ -762,13 +790,18 @@ describe('CatalogueLogoPage', () => {
     expect(page().operation()).toBeNull();
     expect(page().error()).toContain('another Catalogue target');
   });
-  async function embedded(target: CatalogueLogoTarget = TARGET, detail = EMPTY_DETAIL) {
+  async function embedded(
+    target: CatalogueLogoTarget = TARGET,
+    detail = EMPTY_DETAIL,
+    locale?: 'ru' | 'en',
+  ) {
     api.getTarget.mockImplementation((kind, key, _cursor, locale) =>
       of(scoped(locale, { ...detail, target: { ...target, kind, key } })),
     );
     const child = TestBed.createComponent(CatalogueLogoPage);
     child.componentRef.setInput('embeddedTarget', { kind: target.kind, key: target.key });
     child.componentRef.setInput('authorName', 'Mila');
+    if (locale) child.componentRef.setInput('embeddedLocale', locale);
     child.detectChanges();
     await child.whenStable();
     if (TestBed.inject(AuthService).user()?.is_owner_admin) {
@@ -812,12 +845,15 @@ describe('CatalogueLogoPage', () => {
     expect(root.querySelector<HTMLImageElement>('.current-stage img')?.getAttribute('src')).toBe(
       '/api/v1/preview/logos/current-en.webp',
     );
-    expect(root.textContent).toContain('Shown in the Catalogue');
+    expect(root.textContent).not.toContain('Shown in the Catalogue');
     expect(root.textContent).toContain('Replace logo');
-    expect(root.querySelector('.disable-action')).toBeNull();
+    expect(root.querySelector('.disable-action')?.textContent).toContain('Delete logo');
     expect(inline.detail()?.active).toBeNull();
     expect(inline.history()).toEqual([]);
     inline.chooseLogo();
+    child.detectChanges();
+    expect(root.querySelector('.logo-editor')).toBeNull();
+    inline.chooseFile({ target: { files: [pngFile('replacement.png')] } } as unknown as Event);
     child.detectChanges();
     expect(root.querySelector('.image-comparison .image-card img')?.getAttribute('src')).toBe(
       '/api/v1/preview/logos/current-en.webp',
@@ -907,8 +943,98 @@ describe('CatalogueLogoPage', () => {
     child.detectChanges();
     expect(child.nativeElement.querySelector('.current-stage img')).toBeNull();
     expect(child.nativeElement.textContent).toContain('Preview unavailable');
-    expect(child.nativeElement.textContent).toContain('Shown in the Catalogue');
+    expect(child.nativeElement.textContent).not.toContain('Shown in the Catalogue');
     expect(child.nativeElement.textContent).toContain('Replace logo');
+    child.destroy();
+  });
+
+  it('shows a fixed language card without a locale selector or a usage badge', async () => {
+    catalogue.getManufacturer.mockReturnValue(of({ manufacturer: { logo_url: '/ru.webp' } }));
+    const child = await embedded(TARGET, EMPTY_DETAIL, 'ru');
+    const inline = child.componentInstance as unknown as PageHarness;
+    const root = child.nativeElement as HTMLElement;
+    expect(api.getTarget).toHaveBeenLastCalledWith(TARGET.kind, TARGET.key, undefined, 'ru');
+    expect(root.querySelector('.language-heading h3')?.textContent).toBe('RU');
+    expect(root.querySelector('select[name="logoLocaleScope"]')).toBeNull();
+    expect(root.querySelector('.locale-help')).toBeNull();
+    expect(root.querySelector('.status-chip')).toBeNull();
+    expect(root.querySelector('.language-heading app-info-disclosure')).not.toBeNull();
+    inline.changeLocaleScope('en');
+    expect(inline.localeScope).toBe('ru');
+    child.destroy();
+  });
+
+  it('selects and previews a file locally before the separate Save logo action creates an intent', async () => {
+    const child = await embedded(TARGET, EMPTY_DETAIL, 'ru');
+    const inline = child.componentInstance as unknown as PageHarness;
+    const root = child.nativeElement as HTMLElement;
+    inline.chooseLogo();
+    child.detectChanges();
+    expect(inline.editing()).toBe(false);
+    expect(api.createUploadIntent).not.toHaveBeenCalled();
+    inline.chooseFile({ target: { files: [pngFile('selected-ru.png')] } } as unknown as Event);
+    inline.rightsBasis = 'generated';
+    inline.rightsBasisChanged();
+    inline.confirmRights(true);
+    child.detectChanges();
+    expect(root.querySelector('.proposed-preview img')?.getAttribute('src')).toBe(
+      'blob:logo-preview',
+    );
+    expect(api.createUploadIntent).not.toHaveBeenCalled();
+    const save = root.querySelector<HTMLButtonElement>('.activation-actions button[type=submit]')!;
+    expect(save.textContent?.trim()).toBe('Save logo');
+    expect(save.disabled).toBe(false);
+    api.createUploadIntent.mockReturnValue(
+      of(uploadIntent({ ...OPERATION, locale_scope: 'ru', status: 'awaiting_upload' })),
+    );
+    api.finalizeOperation.mockReturnValue(of({ ...OPERATION, locale_scope: 'ru' }));
+    await inline.saveAndActivate();
+    expect(api.createUploadIntent).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        locale_scope: 'ru',
+        filename: 'selected-ru.png',
+        expected_active_logo_id: null,
+      }),
+    );
+    child.destroy();
+  });
+
+  it('clears a fallback-only logo and shows the server-confirmed empty state', async () => {
+    catalogue.getManufacturer.mockReturnValue(of({ manufacturer: { logo_url: '/ru.webp' } }));
+    const child = await embedded(TARGET, EMPTY_DETAIL, 'ru');
+    const inline = child.componentInstance as unknown as PageHarness;
+    inline.openDisableDialog();
+    child.detectChanges();
+    expect(child.nativeElement.querySelector('[role=dialog]')).not.toBeNull();
+    expect(api.clearTarget).not.toHaveBeenCalled();
+    const clear = {
+      ...OPERATION,
+      operation_kind: 'clear' as const,
+      locale_scope: 'ru' as const,
+      logo_id: null,
+    };
+    api.clearTarget.mockReturnValue(of(clear));
+    api.getTarget.mockReturnValue(of({ ...scoped('ru'), cleared: true, latest_operation: clear }));
+    await inline.confirmDisable();
+    child.detectChanges();
+    expect(api.clearTarget).toHaveBeenCalledWith(
+      TARGET.kind,
+      TARGET.key,
+      expect.objectContaining({ locale_scope: 'ru', expected_active_logo_id: null }),
+    );
+    expect(child.nativeElement.querySelector('.current-stage img')).toBeNull();
+    expect(child.nativeElement.querySelector('.empty-logo-preview')).not.toBeNull();
+    expect(child.nativeElement.textContent).toContain('Logo deleted');
+    expect(inline.canDeleteLogo()).toBe(false);
+    child.destroy();
+  });
+
+  it('honours a global cleared slot even when another Owner performed the deletion', async () => {
+    catalogue.getManufacturer.mockReturnValue(of({ manufacturer: { logo_url: '/stale-ru.webp' } }));
+    const child = await embedded(TARGET, { ...EMPTY_DETAIL, cleared: true }, 'ru');
+    expect(catalogue.getManufacturer).not.toHaveBeenCalled();
+    expect(child.nativeElement.querySelector('.empty-logo-preview')).not.toBeNull();
+    expect(child.nativeElement.querySelector('.current-stage img')).toBeNull();
     child.destroy();
   });
 

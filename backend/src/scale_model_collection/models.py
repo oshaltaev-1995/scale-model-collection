@@ -5137,7 +5137,7 @@ class CatalogueLogo(TimestampMixin, Base):
 
 
 class CatalogueLogoOperation(TimestampMixin, Base):
-    """Durable exact Owner command for one Catalogue-logo activation or disable."""
+    """Durable exact Owner command for one Catalogue-logo activation, disable or exact-scope clear."""
 
     __tablename__ = "catalogue_logo_operations"
     __table_args__ = (
@@ -5147,7 +5147,7 @@ class CatalogueLogoOperation(TimestampMixin, Base):
             name="uq_catalogue_logo_operations_owner_key",
         ),
         CheckConstraint(
-            "operation_kind IN ('activate', 'disable')",
+            "operation_kind IN ('activate', 'disable', 'clear')",
             name="ck_catalogue_logo_operations_kind",
         ),
         CheckConstraint(
@@ -5180,8 +5180,11 @@ class CatalogueLogoOperation(TimestampMixin, Base):
             name="ck_catalogue_logo_operations_expected_checksum",
         ),
         CheckConstraint(
-            "(operation_kind = 'activate' AND expected_content_sha256 IS NOT NULL) OR "
-            "(operation_kind = 'disable' AND expected_content_sha256 IS NULL)",
+            "(operation_kind = 'activate' AND expected_content_sha256 IS NOT NULL "
+            "AND logo_id IS NOT NULL) OR "
+            "(operation_kind = 'disable' AND expected_content_sha256 IS NULL "
+            "AND logo_id IS NOT NULL) OR "
+            "(operation_kind = 'clear' AND expected_content_sha256 IS NULL)",
             name="ck_catalogue_logo_operations_command_shape",
         ),
         CheckConstraint(
@@ -5194,6 +5197,13 @@ class CatalogueLogoOperation(TimestampMixin, Base):
             "target_kind",
             "target_key",
             "created_at",
+        ),
+        Index(
+            "ix_catalogue_logo_operations_cleared_target",
+            "target_kind",
+            "target_key",
+            "locale_scope",
+            postgresql_where=text("operation_kind = 'clear' AND status = 'succeeded'"),
         ),
         Index(
             "ix_catalogue_logo_operations_status_updated",
@@ -5220,20 +5230,28 @@ class CatalogueLogoOperation(TimestampMixin, Base):
     locale_scope: Mapped[str] = mapped_column(
         String(16), nullable=False, default="default", server_default="default"
     )
-    logo_id: Mapped[UUID] = mapped_column(
+    logo_id: Mapped[UUID | None] = mapped_column(
         PGUUID(as_uuid=True),
         ForeignKey(
             "catalogue_logos.id",
             name="fk_catalogue_logo_operations_logo",
             ondelete="RESTRICT",
         ),
-        nullable=False,
+        nullable=True,
     )
     expected_active_logo_id: Mapped[UUID | None] = mapped_column(
         PGUUID(as_uuid=True),
         ForeignKey(
             "catalogue_logos.id",
             name="fk_catalogue_logo_operations_expected_active",
+            ondelete="RESTRICT",
+        ),
+    )
+    expected_clear_operation_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_logo_operations.id",
+            name="fk_catalogue_logo_operations_expected_clear",
             ondelete="RESTRICT",
         ),
     )

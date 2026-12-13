@@ -1,0 +1,19 @@
+<section class="localized-logos" aria-labelledby="localized-logos-title">
+  <h2 id="localized-logos-title" i18n="@@catalogueInlineLogoHeading">Logo</h2>
+  <div class="localized-logo-grid">
+    <app-catalogue-logo-page
+      data-logo-language="ru"
+      [embeddedTarget]="target()"
+      embeddedLocale="ru"
+      [authorName]="authorName()"
+      (busyChange)="setLanguageBusy('ru', $event)"
+    />
+    <app-catalogue-logo-page
+      data-logo-language="en"
+      [embeddedTarget]="target()"
+      embeddedLocale="en"
+      [authorName]="authorName()"
+      (busyChange)="setLanguageBusy('en', $event)"
+    />
+  </div>
+</section>

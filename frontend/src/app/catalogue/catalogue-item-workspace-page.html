@@ -63,101 +63,105 @@
       @if (isOwner()) {
         <section class="ui-surface record-editor">
           <form id="catalogue-workspace-record-form" class="record-form" (ngSubmit)="saveRecord()">
-            <label for="workspace-name" class="wide-field">
-              <span class="field-label">
-                <span i18n="@@catalogueCanonicalNameLabel">Original name</span>
+            <div class="canonical-name-field wide-field">
+              <div class="canonical-name-label">
+                <label for="workspace-name" i18n="@@catalogueCanonicalNameLabel"
+                  >Original name</label
+                >
+                @if (record()) {
+                  <app-info-disclosure
+                    label="Original name"
+                    i18n-label="@@catalogueCanonicalNameLabel"
+                  >
+                    <p i18n="@@catalogueOriginalNameFixed">
+                      The original name is fixed. Edit the RU/EN display names below.
+                    </p>
+                  </app-info-disclosure>
+                }
                 <span class="required" i18n="@@requiredField">Required</span>
-              </span>
+              </div>
               <input
                 id="workspace-name"
                 name="workspaceName"
                 required
                 [readonly]="record() !== null"
                 [(ngModel)]="name"
-                [attr.aria-describedby]="record() ? 'workspace-canonical-name' : null"
               />
-            </label>
-            @if (record()) {
-              <p
-                id="workspace-canonical-name"
-                class="canonical-note"
-                i18n="@@catalogueOriginalNameFixed"
-              >
-                The original name is fixed. Edit the RU/EN display names below.
-              </p>
-            }
+            </div>
 
-            <div class="record-photo wide-field">
+            <div class="record-photo">
               <ng-container [ngTemplateOutlet]="editorPhoto" />
             </div>
 
-            <label for="workspace-name-ru">
-              <span i18n="@@catalogueDisplayNameRu">Display name (RU)</span>
-              <input id="workspace-name-ru" name="workspaceNameRu" [(ngModel)]="displayNameRu" />
-            </label>
-            <label for="workspace-name-en">
-              <span i18n="@@catalogueDisplayNameEn">Display name (EN)</span>
-              <input id="workspace-name-en" name="workspaceNameEn" [(ngModel)]="displayNameEn" />
-            </label>
+            <div class="record-primary-fields">
+              <label for="workspace-name-ru">
+                <span i18n="@@catalogueDisplayNameRu">Display name (RU)</span>
+                <input id="workspace-name-ru" name="workspaceNameRu" [(ngModel)]="displayNameRu" />
+              </label>
+              <label for="workspace-name-en">
+                <span i18n="@@catalogueDisplayNameEn">Display name (EN)</span>
+                <input id="workspace-name-en" name="workspaceNameEn" [(ngModel)]="displayNameEn" />
+              </label>
 
-            <app-searchable-picker
-              label="Manufacturer / publisher"
-              i18n-label="@@catalogueManufacturerFilter"
-              placeholder="Choose a manufacturer"
-              i18n-placeholder="@@catalogueChooseManufacturer"
-              [options]="manufacturerOptions()"
-              [value]="manufacturerId"
-              [required]="true"
-              (valueChange)="manufacturerChanged($event)"
-            />
-            <app-searchable-picker
-              label="Series"
-              i18n-label="@@catalogueSeriesFilter"
-              placeholder="No series"
-              i18n-placeholder="@@catalogueNoSeries"
-              [options]="seriesOptions()"
-              [value]="seriesId"
-              [disabled]="!manufacturerId"
-              (valueChange)="seriesId = $event"
-            />
-            <app-searchable-picker
-              label="Prototype marque"
-              i18n-label="@@catalogueBrandFilter"
-              placeholder="No prototype marque"
-              i18n-placeholder="@@catalogueNoBrand"
-              [options]="brandOptions()"
-              [value]="brandId"
-              (valueChange)="brandId = $event"
-            />
-            <app-searchable-picker
-              label="Scale"
-              i18n-label="@@catalogueScaleFilter"
-              placeholder="No scale"
-              i18n-placeholder="@@catalogueNoScale"
-              [options]="scaleOptions()"
-              [value]="scaleId"
-              (valueChange)="scaleId = $event"
-            />
-            <label for="workspace-article">
-              <span i18n="@@catalogueFactArticle">Article</span>
-              <input id="workspace-article" name="workspaceArticle" [(ngModel)]="articleNumber" />
-            </label>
-            <label for="workspace-issue">
-              <span i18n="@@catalogueFactIssue">Issue</span>
-              <input id="workspace-issue" name="workspaceIssue" [(ngModel)]="issueNumber" />
-            </label>
-            <label for="workspace-prototype">
-              <span i18n="@@cataloguePrototypeModel">Prototype model</span>
-              <input
-                id="workspace-prototype"
-                name="workspacePrototype"
-                [(ngModel)]="prototypeModel"
+              <app-searchable-picker
+                label="Manufacturer / publisher"
+                i18n-label="@@catalogueManufacturerFilter"
+                placeholder="Choose a manufacturer"
+                i18n-placeholder="@@catalogueChooseManufacturer"
+                [options]="manufacturerOptions()"
+                [value]="manufacturerId"
+                [required]="true"
+                (valueChange)="manufacturerChanged($event)"
               />
-            </label>
-            <label for="workspace-colour">
-              <span i18n="@@catalogueColourName">Colour / execution</span>
-              <input id="workspace-colour" name="workspaceColour" [(ngModel)]="colourName" />
-            </label>
+              <app-searchable-picker
+                label="Series"
+                i18n-label="@@catalogueSeriesFilter"
+                placeholder="No series"
+                i18n-placeholder="@@catalogueNoSeries"
+                [options]="seriesOptions()"
+                [value]="seriesId"
+                [disabled]="!manufacturerId"
+                (valueChange)="seriesId = $event"
+              />
+              <app-searchable-picker
+                label="Prototype marque"
+                i18n-label="@@catalogueBrandFilter"
+                placeholder="No prototype marque"
+                i18n-placeholder="@@catalogueNoBrand"
+                [options]="brandOptions()"
+                [value]="brandId"
+                (valueChange)="brandId = $event"
+              />
+              <app-searchable-picker
+                label="Scale"
+                i18n-label="@@catalogueScaleFilter"
+                placeholder="No scale"
+                i18n-placeholder="@@catalogueNoScale"
+                [options]="scaleOptions()"
+                [value]="scaleId"
+                (valueChange)="scaleId = $event"
+              />
+              <label for="workspace-article">
+                <span i18n="@@catalogueFactArticle">Article</span>
+                <input id="workspace-article" name="workspaceArticle" [(ngModel)]="articleNumber" />
+              </label>
+              <label for="workspace-issue">
+                <span i18n="@@catalogueFactIssue">Issue</span>
+                <input id="workspace-issue" name="workspaceIssue" [(ngModel)]="issueNumber" />
+              </label>
+              <label for="workspace-prototype">
+                <span i18n="@@cataloguePrototypeModel">Prototype model</span>
+                <input
+                  id="workspace-prototype"
+                  name="workspacePrototype"
+                  [(ngModel)]="prototypeModel"
+                />
+              </label>
+              <label for="workspace-colour">
+                <span i18n="@@catalogueColourName">Colour / execution</span>
+                <input id="workspace-colour" name="workspaceColour" [(ngModel)]="colourName" />
+              </label>
+            </div>
 
             <details class="localized-details wide-field">
               <summary i18n="@@catalogueWorkspaceDescriptions">

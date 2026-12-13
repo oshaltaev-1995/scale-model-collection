@@ -20,11 +20,21 @@
     text-transform: uppercase;
     overflow-wrap: anywhere;
   }
-  .catalogue-list-heading > app-catalogue-section-actions {
+  .catalogue-list-heading > :is(app-catalogue-section-actions, .list-heading-actions) {
     grid-column: 3;
     justify-self: end;
     min-width: 0;
     max-width: 100%;
+  }
+  .catalogue-list-heading.has-grouped-actions {
+    column-gap: 40px;
+  }
+  .list-heading-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
   }
   .list-heading-copy > p {
     margin: 8px 0 0;
@@ -35,9 +45,13 @@
       grid-template-columns: minmax(0, 1fr);
       gap: 20px;
     }
-    .catalogue-list-heading > :is(h2, .list-heading-copy, app-catalogue-section-actions) {
+    .catalogue-list-heading
+      > :is(h2, .list-heading-copy, app-catalogue-section-actions, .list-heading-actions) {
       grid-column: 1;
       justify-self: center;
+    }
+    .list-heading-actions {
+      justify-content: center;
     }
   }
 }

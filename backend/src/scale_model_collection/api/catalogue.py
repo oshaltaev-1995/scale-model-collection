@@ -1445,11 +1445,16 @@ async def list_catalogue_manufacturer_groups(
                 if ids & visible_ids
             )
             manufacturer_count = len(member_ids & nonempty)
-        logo = logos.get(("manufacturer_group", key))
-        if logo is None and landing_manufacturer_id is not None:
-            # A group landing on one canonical manufacturer may reuse that manufacturer's
-            # already-reviewed active logo. This does not create or activate another asset.
-            logo = logos.get(("manufacturer", str(landing_manufacturer_id)))
+        # Explicit group clears stop a secondary manufacturer fallback, while
+        # ordinary absence and legacy disable retain the existing fallback.
+        logo = logos.resolve(
+            ("manufacturer_group", key),
+            *(
+                (("manufacturer", str(landing_manufacturer_id)),)
+                if landing_manufacturer_id is not None
+                else ()
+            ),
+        )
         rows.append(
             CatalogueManufacturerGroupResponse(
                 key=key,
@@ -1822,9 +1827,10 @@ async def get_catalogue_manufacturer(
     )
     # Match the overview group's existing group-first, manufacturer-fallback semantics.
     # Other makers, including members of multi-manufacturer groups, remain independent.
-    manufacturer_logo = logos.get(("manufacturer_group", landing_group)) if landing_group else None
-    if manufacturer_logo is None:
-        manufacturer_logo = logos.get(("manufacturer", str(manufacturer.id)))
+    manufacturer_logo = logos.resolve(
+        *((("manufacturer_group", landing_group),) if landing_group else ()),
+        ("manufacturer", str(manufacturer.id)),
+    )
     return CatalogueManufacturerDetailResponse(
         manufacturer=_manufacturer_response(manufacturer, locale, manufacturer_logo),
         series=[

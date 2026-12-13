@@ -114,7 +114,7 @@
 :is(.record-form, .rights-form, .image-admin-actions) textarea {
   min-height: 5.5rem;
 }
-:is(.wide-field, .canonical-note, .localized-details, .record-actions) {
+:is(.wide-field, .localized-details, .record-actions) {
   grid-column: 1 / -1;
 }
 .field-label {
@@ -126,14 +126,6 @@
 .required {
   color: var(--smc-danger);
   font-size: var(--ov-text-xs);
-}
-.canonical-note {
-  background: var(--smc-surface-subtle);
-  border-inline-start: 0.2rem solid var(--smc-accent);
-  display: grid;
-  gap: 0.3rem;
-  margin: 0;
-  padding: 0.8rem 1rem;
 }
 .localized-details {
   border-top: 1px solid var(--smc-border);
@@ -243,7 +235,7 @@
   :is(.record-form, .localized-grid, .field-pair, .image-comparison.has-replacement) {
     grid-template-columns: minmax(0, 1fr);
   }
-  :is(.wide-field, .canonical-note, .localized-details, .record-actions) {
+  :is(.wide-field, .localized-details, .record-actions) {
     grid-column: auto;
   }
   :is(.record-actions, .detail-actions, .inline-confirm > div) {
@@ -334,13 +326,6 @@
   .workspace-flow {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-.canonical-note {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #526274;
-  font-size: 15px;
 }
 .grouping-details {
   margin-top: 24px;

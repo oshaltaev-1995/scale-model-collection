@@ -1731,12 +1731,15 @@ Post deletion cascades Post terms. See
 `CatalogueLogo` is an append-only rights/provenance-bearing asset for exactly one manufacturer,
 series or configured public manufacturer-group key. It is not `CatalogueMedia`, a personal photo,
 or a publication checkpoint. At most one row is active for one `(target_kind, target_key, locale_scope)`; disabled,
-failed and superseded rows and their evidence remain history. Absence, disable or unavailable
-display bytes resolves to localized text and never blocks Catalogue publication.
+failed and superseded rows and their evidence remain history. Missing or unavailable artwork
+never blocks Catalogue publication; visible artwork follows the locale/default rules below.
 
-`CatalogueLogoOperation` is the durable Owner command/result for one exact activation or disable.
-It binds Owner, idempotency key, command fingerprint, target, logo, explicitly expected active logo
-and (for activation) the exact expected content checksum. Logo and operation share the same
+`CatalogueLogoOperation` is the durable Owner command/result for one exact activation, disable
+or explicit scope clear. It binds Owner, idempotency key, command fingerprint, target, explicitly
+expected active logo and (for activation) the exact expected content checksum. Activation and
+disable require a logo UUID. Clear retains the observed exact-slot logo UUID when present, or
+`NULL` when clearing a missing slot/default-only public preview; it never invents an asset.
+An operation and any referenced logo share the same
 `locale_scope` (`default`, `ru` or `en`), enforced by composite foreign keys. `default` preserves
 historical language-unspecified artwork and does not assert that it contains neutral lettering.
 Public RU/EN projections prefer their exact language and then `default`; they never substitute
@@ -1753,3 +1756,32 @@ disables the observed old active row and activates the new row under target seri
 before commit preserves the old active row. Preview availability is not the source of truth for
 activation. Quarantine remains referenced by its `CatalogueLogo`; original/display keys are owned
 by the operation and reconciliation can remove only its exact unreferenced partial writes.
+
+The Owner-authorized 13 December 2026 clear command independently expresses “show the placeholder
+for this slot”. It serializes and checks the exact active UUID (including explicit `NULL`),
+disables only that active asset if present, records a completed idempotent command and an audit
+event, and retains all bytes, rights evidence and prior history. Legacy disable is unchanged and
+can still fall back to `default`. Clear of RU/EN blocks that language's default fallback; the
+opposite language is untouched. Clear of `default` preserves exact RU/EN artwork. A newly active
+exact asset wins over prior clears; a new default activation restores default fallback except
+where an explicit RU/EN clear remains. No clear can authorize different bytes or bypass the
+normal upload, rights and activation checks.
+
+Activation authorization additionally snapshots the latest successful exact-slot clear UUID
+under the target lock. Final cutover compares that internal snapshot as well as the expected
+active asset, so a newer clear invalidates even a pending activation with expected active `NULL`.
+Only a fresh upload authorization after the clear can restore artwork. Clear markers use a
+database-clock timestamp strictly above the prior marker under the same lock, rather than a
+transaction-start timestamp, so waiting transactions and clock changes cannot reorder generations.
+Pre-snapshot authorizations retain `NULL`; an existing clear makes them stale. The snapshot is
+not a client-selected authorization or public operation field, and does not change fingerprints.
+
+Public projection retains clear tombstones even when no asset exists. An explicit clear of a
+single-manufacturer overview group stops fallback to its manufacturer mark in both the overview
+and manufacturer landing page. Ordinary absence and legacy disable preserve that fallback.
+The target-detail `cleared` flag exposes only the exact empty-slot visibility effect, including a
+clear by another Owner; another Owner's private durable command is not exposed as `latest_operation`.
+Downgrade from the clear schema refuses while any clear operation history exists rather than
+silently dropping the Owner's instruction or fabricating an asset UUID.
+Downgrade of the activation-snapshot schema likewise refuses to discard nonempty authorization
+snapshots without an explicit recovery plan.

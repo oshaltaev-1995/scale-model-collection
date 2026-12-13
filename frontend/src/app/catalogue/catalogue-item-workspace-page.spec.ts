@@ -147,13 +147,17 @@ describe('CatalogueItemWorkspacePage', () => {
     }
   });
 
-  it('places one accessible photo editor after the original name and before localized fields', async () => {
+  it('keeps one photo beside primary fields beneath the original name', async () => {
     await render();
     const root = fixture.nativeElement as HTMLElement;
     const form = root.querySelector<HTMLFormElement>('#catalogue-workspace-record-form')!;
     const original = form.querySelector('#workspace-name')!;
     const photo = form.querySelector('.record-photo')!;
     const localized = form.querySelector('#workspace-name-ru')!;
+    const primaryFields = form.querySelector('.record-primary-fields')!;
+    expect(primaryFields).not.toBeNull();
+    expect(localized.closest('.record-primary-fields')).toBe(primaryFields);
+    expect(photo.parentElement).toBe(primaryFields.parentElement);
     expect(original.compareDocumentPosition(photo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(
       photo.compareDocumentPosition(localized) & Node.DOCUMENT_POSITION_FOLLOWING,
@@ -168,6 +172,32 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(root.querySelector('input[type=file]')).not.toBeNull();
     expect(authoring.update).not.toHaveBeenCalled();
     expect(authoring.create).not.toHaveBeenCalled();
+  });
+
+  it('opens immutable-name help only from the adjacent information control', async () => {
+    await render();
+    const root = fixture.nativeElement as HTMLElement;
+    const name = root.querySelector<HTMLInputElement>('#workspace-name')!;
+    const help = root.querySelector<HTMLButtonElement>(
+      '.canonical-name-label app-info-disclosure button',
+    )!;
+    expect(help.getAttribute('aria-label')).toBe('Original name');
+    expect(help.getAttribute('aria-expanded')).toBe('false');
+    expect(root.textContent).not.toContain('The original name is fixed.');
+    expect(root.querySelector('.canonical-note')).toBeNull();
+    expect(name.getAttribute('aria-describedby')).toBeNull();
+    help.click();
+    fixture.detectChanges();
+    expect(help.getAttribute('aria-expanded')).toBe('true');
+    expect(root.querySelector('[role=note]')?.textContent).toContain(
+      'The original name is fixed. Edit the RU/EN display names below.',
+    );
+    expect(name.readOnly).toBe(true);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    fixture.detectChanges();
+    expect(root.querySelector('[role=note]')).toBeNull();
+    expect(authoring.create).not.toHaveBeenCalled();
+    expect(authoring.update).not.toHaveBeenCalled();
   });
 
   it('saves a real draft before opening photo upload for a new model', async () => {

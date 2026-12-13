@@ -16,6 +16,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
+import { safeReleaseReturnUrl } from '../core/release-features';
 import { PRIVACY_POLICY_VERSION, TERMS_VERSION } from '../core/legal-documents';
 import { LocaleService } from '../core/locale.service';
 import { AccountPasswordField } from '../account/password-field';
@@ -252,11 +253,13 @@ export class AuthPage implements OnInit {
 
   private requestedReturnUrl(): string | null {
     const value = this.route.snapshot.queryParamMap.get('returnUrl');
-    return value?.startsWith('/') && !value.startsWith('//') ? value : null;
+    if (!value) return null;
+    const destination = safeReleaseReturnUrl(value);
+    return destination === '/' ? null : destination;
   }
 
   private returnUrl(): string {
-    return this.requestedReturnUrl() ?? '/home';
+    return this.requestedReturnUrl() ?? '/';
   }
 
   private successMessage(): string {

@@ -227,4 +227,37 @@ describe('PublicShell catalogue navigation', () => {
       expect(footer.querySelector('a[lang="ru"]')?.getAttribute('href')).toBe('/ru/privacy-policy');
     },
   );
+  it.each([
+    null,
+    { is_owner_admin: false, is_catalogue_reviewer: false },
+    { is_owner_admin: true, is_catalogue_reviewer: true },
+  ])('offers no deferred workspace links in desktop, drawer or footer for %j', async (user) => {
+    viewer.set(user);
+    fixture.detectChanges();
+    root.querySelector<HTMLButtonElement>('.menu-toggle')!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    for (const path of [
+      '/collections',
+      '/collections/local',
+      '/items/item-a',
+      '/analytics',
+      '/transfers',
+      '/profile',
+      '/privacy',
+      '/community',
+      '/feed',
+      '/messages',
+      '/notifications',
+      '/apps',
+      '/demo',
+      '/catalogue/logos',
+      '/catalogue/media',
+      '/catalogue/media-review',
+      '/catalogue/duplicates',
+    ])
+      expect(root.querySelector(`a[href="${path}"]`)).toBeNull();
+    expect(root.querySelector('.utility-navigation a[href="/wishlist"]')).not.toBeNull();
+    expect(root.querySelector('.main-navigation a[href="/catalogue"]')).not.toBeNull();
+  });
 });

@@ -143,11 +143,13 @@
           </p>
           <h1>{{ record.name }}</h1>
           <div class="detail-actions">
-            <app-catalogue-collect-actions
-              [item]="record"
-              [collectionOnly]="true"
-              presentation="detail"
-            />
+            @if (release.personalCollectionsEnabled) {
+              <app-catalogue-collect-actions
+                [item]="record"
+                [collectionOnly]="true"
+                presentation="detail"
+              />
+            }
             @if (!workspace.demo && auth.user()?.is_owner_admin) {
               <a
                 class="button-link"
@@ -275,7 +277,7 @@
         </section>
       </div>
 
-      @if (!workspace.demo && capabilities.messagingExchangeEnabled()) {
+      @if (release.exchangeEnabled && !workspace.demo && capabilities.messagingExchangeEnabled()) {
         <section class="exchange-section ui-surface" aria-labelledby="catalogue-exchange-title">
           <div class="section-heading">
             <div>
@@ -394,7 +396,10 @@
 </section>
 
 @if (
-  !workspace.demo && capabilities.messagingExchangeEnabled() && exchangeComposeOffer();
+  release.exchangeEnabled &&
+    !workspace.demo &&
+    capabilities.messagingExchangeEnabled() &&
+    exchangeComposeOffer();
   as offer
 ) {
   <app-exchange-message-dialog [offer]="offer" (closed)="exchangeComposeOffer.set(null)" />

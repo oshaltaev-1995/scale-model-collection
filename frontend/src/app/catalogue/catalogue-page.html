@@ -143,7 +143,9 @@
         [activeFilters]="hasFilters()"
         [expanded]="searchOpen()"
         (expandedChange)="searchOpen.set($event)"
-        [hasContextFilters]="!sectionKey || workspace.demo || !!auth.user()"
+        [hasContextFilters]="
+          !sectionKey || (release.personalCollectionsEnabled && (workspace.demo || !!auth.user()))
+        "
         (submitted)="applyFilters()"
         (cleared)="clearFilters()"
         (retryFilters)="loadReferenceData()"
@@ -161,7 +163,7 @@
               (valueChange)="manufacturerChanged($event)"
             />
           }
-          @if (workspace.demo || auth.user()) {
+          @if (release.personalCollectionsEnabled && (workspace.demo || auth.user())) {
             <label for="catalogue-ownership">
               <span i18n="@@catalogueOwnershipFilter">Collection status</span>
               <select

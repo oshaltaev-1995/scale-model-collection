@@ -37,6 +37,7 @@ interface CollectContext {
 }
 
 import { WorkspaceScope } from '../core/workspace-scope';
+import { ReleaseFeatures } from '../core/release-features';
 
 @Component({
   selector: 'app-catalogue-collect-actions',
@@ -46,6 +47,7 @@ import { WorkspaceScope } from '../core/workspace-scope';
 })
 export class CatalogueCollectActions {
   protected readonly workspace = inject(WorkspaceScope);
+  protected readonly release = inject(ReleaseFeatures);
   readonly item = input.required<CatalogueItemReference>();
   readonly compact = input(false);
   readonly favouritesOnly = input(false);
@@ -90,7 +92,10 @@ export class CatalogueCollectActions {
   protected readonly moreCopies = this.scoped(false);
   protected readonly saved = this.scoped<{ id: string; collectionName: string } | null>(null);
   protected readonly owned = computed(() =>
-    Boolean(this.saved() || (this.projectionApplies() && this.item().owned)),
+    Boolean(
+      this.release.personalCollectionsEnabled &&
+      (this.saved() || (this.projectionApplies() && this.item().owned)),
+    ),
   );
   protected readonly wishlist = this.scoped<{ id: string; active: boolean } | null>(null);
   protected readonly wishlistActive = computed(
@@ -115,8 +120,18 @@ export class CatalogueCollectActions {
   }
 
   protected signIn(action: 'collection' | 'wishlist'): void {
+    if (action === 'collection' && !this.release.personalCollectionsEnabled) return;
     this.error.set('');
     this.dialog.set(action === 'collection' ? 'sign-in-collection' : 'sign-in-wishlist');
+  }
+
+  protected signInReturnUrl(): string {
+    const url = this.router.parseUrl(this.router.url);
+    if (!this.release.personalCollectionsEnabled) {
+      delete url.queryParams['addToCollection'];
+      delete url.queryParams['ownership'];
+    }
+    return this.router.serializeUrl(url);
   }
 
   protected toggleWishlist(): void {
@@ -159,6 +174,7 @@ export class CatalogueCollectActions {
   }
 
   protected openAdd(): void {
+    if (!this.release.personalCollectionsEnabled) return;
     if (!this.workspace.collectorId(this.auth.user()?.id)) {
       this.signIn('collection');
       return;
@@ -170,6 +186,7 @@ export class CatalogueCollectActions {
   }
 
   protected loadCollections(): void {
+    if (!this.release.personalCollectionsEnabled) return;
     this.request?.unsubscribe();
     this.error.set('');
     this.loading.set(true);
@@ -204,6 +221,7 @@ export class CatalogueCollectActions {
 
   protected save(event: Event): void {
     event.preventDefault();
+    if (!this.release.personalCollectionsEnabled) return;
     const userId = this.workspace.collectorId(this.auth.user()?.id);
     const target = this.choices().find((choice) => choice.id === this.destination());
     if (!userId || !target || this.saving()) return;
@@ -244,6 +262,7 @@ export class CatalogueCollectActions {
   }
 
   protected openCopies(): void {
+    if (!this.release.personalCollectionsEnabled) return;
     this.dialog.set('copies');
     this.copies.set([]);
     this.copyPage.set(1);
@@ -252,6 +271,7 @@ export class CatalogueCollectActions {
   }
 
   protected loadCopies(page: number): void {
+    if (!this.release.personalCollectionsEnabled) return;
     this.request?.unsubscribe();
     this.error.set('');
     this.loading.set(true);

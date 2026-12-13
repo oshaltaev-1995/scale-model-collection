@@ -9,6 +9,7 @@ import { CatalogueSeries, CatalogueService } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
 import { CatalogueFilterOptionsService } from '../core/catalogue-filter-options.service';
 import { CatalogueFilterToolbar } from './catalogue-filter-toolbar';
+import { ReleaseFeatures } from '../core/release-features';
 import { CollectionService } from '../core/collection.service';
 import { CatalogueSeriesPage } from './series-page';
 
@@ -41,6 +42,15 @@ describe('CatalogueSeriesPage', () => {
       imports: [CatalogueSeriesPage],
       providers: [
         provideRouter([]),
+        {
+          provide: ReleaseFeatures,
+          useValue: {
+            personalCollectionsEnabled: true,
+            exchangeEnabled: true,
+            socialEnabled: true,
+            legacyWorkspaceEnabled: true,
+          },
+        },
         { provide: CatalogueFilterOptionsService, useValue: { brands } },
         {
           provide: AuthService,
@@ -109,6 +119,26 @@ describe('CatalogueSeriesPage', () => {
     expect(root.querySelector('.series-progress')?.textContent).toContain(
       'In my collection: 2 of 153',
     );
+  });
+
+  it('ignores collection query state and does not request progress in the current web release', () => {
+    fixture.destroy();
+    Object.assign(TestBed.inject(ReleaseFeatures), { personalCollectionsEnabled: false });
+    const progress = vi.spyOn(TestBed.inject(CatalogueService), 'getSeriesProgress');
+    query.next(
+      convertToParamMap({ ownership: 'owned', addToCollection: 'legacy-collection', q: 'GAZ' }),
+    );
+    listItems.mockClear();
+    fixture = TestBed.createComponent(CatalogueSeriesPage);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('#series-ownership')).toBeNull();
+    expect(root.querySelector('.series-progress')).toBeNull();
+    expect(progress).not.toHaveBeenCalled();
+    expect(listItems).toHaveBeenLastCalledWith(
+      expect.objectContaining({ ownership: 'all', q: 'GAZ' }),
+    );
+    expect(root.querySelector('a[href*="addToCollection"]')).toBeNull();
   });
 
   it('shows no matches for submitted query or collection filters and a separate unfiltered empty state', () => {

@@ -35,6 +35,7 @@ import { CatalogueEditLink } from './catalogue-edit-link';
 import { CatalogueSectionHeader } from './catalogue-section-header';
 
 import { WorkspaceScope } from '../core/workspace-scope';
+import { ReleaseFeatures } from '../core/release-features';
 
 @Component({
   imports: [
@@ -53,6 +54,7 @@ import { WorkspaceScope } from '../core/workspace-scope';
 })
 export class CatalogueSeriesPage implements OnInit, OnDestroy {
   protected readonly workspace = inject(WorkspaceScope);
+  protected readonly release = inject(ReleaseFeatures);
   private readonly api = inject(CatalogueService);
   private readonly filterOptions = inject(CatalogueFilterOptionsService);
   protected readonly auth = inject(AuthService);
@@ -103,13 +105,23 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
         }),
         switchMap(([params, query]) => {
           this.returnQuery.set(
-            Object.fromEntries(query.keys.map((key) => [key, query.getAll(key)])),
+            Object.fromEntries(
+              query.keys
+                .filter(
+                  (key) =>
+                    this.release.personalCollectionsEnabled ||
+                    !['addToCollection', 'ownership'].includes(key),
+                )
+                .map((key) => [key, query.getAll(key)]),
+            ),
           );
           const parentKey = catalogueSectionKey(query.get('fromGroup'));
           this.parentContextQuery.set({
             fromGroup: parentKey ?? null,
             groupPage: parentKey ? query.get('groupPage') : null,
-            addToCollection: query.get('addToCollection'),
+            addToCollection: this.release.personalCollectionsEnabled
+              ? query.get('addToCollection')
+              : null,
           });
           const requestedPage = this.validPage(query.get('page'));
           this.search = query.get('q') ?? '';
@@ -119,6 +131,7 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
             requestedSort === 'title' || requestedSort === 'article' ? requestedSort : 'catalogue';
           const requestedOwnership = query.get('ownership');
           this.ownership =
+            this.release.personalCollectionsEnabled &&
             (this.workspace.demo || this.auth.user()) &&
             (requestedOwnership === 'owned' || requestedOwnership === 'missing')
               ? requestedOwnership
@@ -130,14 +143,15 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
                 q: this.search,
                 ...(this.brandId ? { brandId: this.brandId } : {}),
                 sort: this.sort,
-                ownership: this.ownership,
+                ownership: this.release.personalCollectionsEnabled ? this.ownership : 'all',
                 page: requestedPage,
                 pageSize: this.pageSize,
               };
               return forkJoin({
                 items: this.api.listItems(query),
                 progress:
-                  this.workspace.demo || this.auth.user()
+                  this.release.personalCollectionsEnabled &&
+                  (this.workspace.demo || this.auth.user())
                     ? this.api.getSeriesProgress(series.series.id).pipe(catchError(() => of(null)))
                     : of(null),
               }).pipe(map(({ items, progress }) => ({ items, progress, series, query })));
@@ -173,6 +187,7 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
   }
 
   protected refreshAfterCollectionChange(): void {
+    if (!this.release.personalCollectionsEnabled) return;
     if (this.ownership === 'missing') {
       this.retry();
       return;
@@ -261,7 +276,10 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
         q: this.search.trim() || null,
         brand: this.brandId || null,
         sort: this.sort === 'catalogue' ? null : this.sort,
-        ownership: this.ownership === 'all' ? null : this.ownership,
+        ownership:
+          this.release.personalCollectionsEnabled && this.ownership !== 'all'
+            ? this.ownership
+            : null,
         page: null,
       },
       queryParamsHandling: 'merge',

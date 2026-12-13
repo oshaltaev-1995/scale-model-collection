@@ -23,6 +23,7 @@ import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
 import { CatalogueCollectActions } from './catalogue-collect-actions';
 
 import { WorkspaceScope } from '../core/workspace-scope';
+import { ReleaseFeatures } from '../core/release-features';
 
 @Component({
   imports: [
@@ -39,6 +40,7 @@ import { WorkspaceScope } from '../core/workspace-scope';
 })
 export class CatalogueDetailPage implements OnInit, OnDestroy {
   protected readonly workspace = inject(WorkspaceScope);
+  protected readonly release = inject(ReleaseFeatures);
   protected readonly conditionLabel = conditionLabel;
   private readonly api = inject(CatalogueService);
   protected readonly auth = inject(AuthService);
@@ -87,7 +89,7 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   }
 
   private initializePage(): void {
-    if (!this.workspace.demo && this.auth.user()) {
+    if (this.release.exchangeEnabled && !this.workspace.demo && this.auth.user()) {
       this.ownProfileRequest = this.profiles
         .getOwn()
         .pipe(catchError(() => of(null)))
@@ -172,6 +174,7 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
 
   protected mayProposeExchange(offer: PublicExchangeOffer): boolean {
     return (
+      this.release.exchangeEnabled &&
       offer.proposal_state === 'available' &&
       this.ownHandle() !== null &&
       this.ownHandle() !== offer.collector.handle
@@ -233,7 +236,7 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   }
 
   private loadOffers(id: string, generation: number, append: boolean): void {
-    if (this.workspace.demo || !this.auth.user()) return;
+    if (!this.release.exchangeEnabled || this.workspace.demo || !this.auth.user()) return;
     this.offersRequest?.unsubscribe();
     const cursor = append ? (this.offersCursor() ?? undefined) : undefined;
     if (append) {

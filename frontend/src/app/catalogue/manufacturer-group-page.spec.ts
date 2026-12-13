@@ -4,6 +4,7 @@ import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angul
 import { BehaviorSubject, of, Subject, throwError } from 'rxjs';
 
 import { routes } from '../app.routes';
+import { ReleaseFeatures } from '../core/release-features';
 import { AuthService } from '../core/auth.service';
 import {
   CatalogueManufacturer,
@@ -65,6 +66,15 @@ describe('CatalogueManufacturerGroupPage', () => {
       imports: [CatalogueManufacturerGroupPage],
       providers: [
         provideRouter([]),
+        {
+          provide: ReleaseFeatures,
+          useValue: {
+            personalCollectionsEnabled: true,
+            exchangeEnabled: true,
+            socialEnabled: true,
+            legacyWorkspaceEnabled: true,
+          },
+        },
         { provide: AuthService, useValue: { user: signal(null) } },
         {
           provide: ActivatedRoute,
@@ -164,6 +174,21 @@ describe('CatalogueManufacturerGroupPage', () => {
     expect(target.searchParams.get('kind')).toBe('manufacturers');
     expect(target.searchParams.get('return')).toBe(
       '/catalogue/sections/soviet-factory-models?page=2&addToCollection=collection-a',
+    );
+  });
+
+  it('does not forward legacy collection query state from current-web group links', async () => {
+    Object.assign(TestBed.inject(ReleaseFeatures), { personalCollectionsEnabled: false });
+    query.next(
+      convertToParamMap({ page: '2', addToCollection: 'legacy-collection', ownership: 'owned' }),
+    );
+    const root = await create();
+    expect(root.querySelector('a[href*="addToCollection"]')).toBeNull();
+    expect(root.querySelector('.manufacturer-grid a')?.getAttribute('href')).toBe(
+      '/catalogue/manufacturers/maker-12?fromGroup=soviet-factory-models&groupPage=2',
+    );
+    expect(root.querySelector('.all-models-link')?.getAttribute('href')).toBe(
+      '/catalogue/search?maker=soviet-factory-models',
     );
   });
 

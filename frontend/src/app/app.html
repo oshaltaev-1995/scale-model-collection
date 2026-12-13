@@ -8,13 +8,19 @@
 
 @if (!demoActive() && !pwa.online()) {
   <aside class="network-status offline" role="status">
-    <span i18n="@@offlineStatusMessage"
-      >The OMA VERSTAS server is unavailable. On-device collections remain available; account and
-      server features will return when the connection is restored.</span
-    >
-    <a routerLink="/collections/local" i18n="@@openLocalCollectionsOffline"
-      >Open on-device collections</a
-    >
+    @if (release.personalCollectionsEnabled) {
+      <span i18n="@@offlineStatusMessage">
+        The OMA VERSTAS server is unavailable. On-device collections remain available; account and
+        server features will return when the connection is restored.
+      </span>
+      <a routerLink="/collections/local" i18n="@@openLocalCollectionsOffline"
+        >Open on-device collections</a
+      >
+    } @else {
+      <span i18n="@@releaseWebOffline"
+        >The server is unavailable. Reconnect to continue using OMA VERSTAS.</span
+      >
+    }
   </aside>
 }
 @if (pwa.updateAvailable()) {
@@ -236,13 +242,13 @@
   </div>
 </ng-template>
 
-@if (demoActive()) {
+@if (demoActive() && release.legacyWorkspaceEnabled) {
   <main id="main-content" tabindex="-1"><router-outlet /></main>
 } @else if (publicDesign()) {
   <app-public-shell
     ><main id="main-content" class="mila-main" tabindex="-1"><router-outlet /></main
   ></app-public-shell>
-} @else if (auth.user()) {
+} @else if (auth.user() && release.legacyWorkspaceEnabled) {
   <div class="app-shell">
     <aside class="app-sidebar">
       <a class="brand app-brand" routerLink="/home">

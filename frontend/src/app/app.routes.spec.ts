@@ -1,10 +1,14 @@
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { Router, UrlTree } from '@angular/router';
+import { provideRouter, Router, UrlTree } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { firstValueFrom, Observable, of } from 'rxjs';
 import { vi } from 'vitest';
 
 import {
   authenticatedGuard,
+  deferredWorkspaceGuard,
+  legacyHomeGuard,
   catalogueItemWorkspaceGuard,
   catalogueManagerGuard,
   communityNetworkGuard,
@@ -17,6 +21,7 @@ import {
 import { AuthService, AuthUser } from './core/auth.service';
 import { ModerationService } from './core/moderation.service';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
+import { ReleaseFeatures } from './core/release-features';
 import { catalogueEditorPendingChangesGuard } from './ui/editor-unsaved-changes';
 
 describe('Catalogue editor navigation', () => {
@@ -73,7 +78,7 @@ describe('guestOnlyGuard', () => {
     );
 
     expect(result).toBe(tree);
-    expect(router.createUrlTree).toHaveBeenCalledWith(['/home']);
+    expect(router.createUrlTree).toHaveBeenCalledWith(['/']);
   });
 
   it('allows an unauthenticated user to open an auth route', async () => {
@@ -119,7 +124,7 @@ describe('communityNetworkGuard', () => {
         ) as Observable<boolean | UrlTree>,
       ),
     ).toBe(tree);
-    expect(router.createUrlTree).toHaveBeenCalledWith(['/home']);
+    expect(router.createUrlTree).toHaveBeenCalledWith(['/']);
   });
 });
 
@@ -206,7 +211,7 @@ describe('authenticatedGuard', () => {
       ),
     ).toBe(tree);
     expect(router.createUrlTree).toHaveBeenCalledWith(['/login'], {
-      queryParams: { returnUrl: '/home', session: undefined },
+      queryParams: { returnUrl: '/', session: undefined },
     });
   });
 });
@@ -258,7 +263,7 @@ describe('ownerAdminGuard', () => {
         ) as Observable<boolean | UrlTree>,
       ),
     ).toBe(tree);
-    expect(router.createUrlTree).toHaveBeenCalledWith(['/home']);
+    expect(router.createUrlTree).toHaveBeenCalledWith(['/']);
   });
 });
 
@@ -281,8 +286,9 @@ describe('public project-support route', () => {
 });
 
 describe('public apps route', () => {
-  it('keeps platform information public during Closed Alpha', () => {
+  it('retains the platform route behind release availability', () => {
     const route = routes.find((candidate) => candidate.path === 'apps');
+    expect(route?.canMatch).toContain(deferredWorkspaceGuard);
     expect(route?.canActivate).toBeUndefined();
     expect(route?.loadComponent).toBeDefined();
   });
@@ -329,7 +335,7 @@ describe('messagingExchangeGuard', () => {
         ) as Observable<boolean | UrlTree>,
       ),
     ).toBe(tree);
-    expect(router.createUrlTree).toHaveBeenCalledWith(['/home']);
+    expect(router.createUrlTree).toHaveBeenCalledWith(['/']);
   });
 });
 
@@ -398,7 +404,7 @@ describe('catalogueManagerGuard', () => {
         ) as Observable<boolean | UrlTree>,
       ),
     ).toBe(tree);
-    expect(router.createUrlTree).toHaveBeenCalledWith(['/home']);
+    expect(router.createUrlTree).toHaveBeenCalledWith(['/']);
   });
 
   it('allows Owner/Admin through the shared Catalogue management capability', async () => {
@@ -504,7 +510,7 @@ describe('catalogueItemWorkspaceGuard', () => {
         ) as Observable<boolean | UrlTree>,
       ),
     ).toBe(tree);
-    expect(router.createUrlTree).toHaveBeenCalledWith(['/home']);
+    expect(router.createUrlTree).toHaveBeenCalledWith(['/']);
   });
 });
 
@@ -561,6 +567,190 @@ describe('communityModeratorGuard', () => {
         ) as Observable<boolean | UrlTree>,
       ),
     ).toBe(tree);
-    expect(router.createUrlTree).toHaveBeenCalledWith(['/home']);
+    expect(router.createUrlTree).toHaveBeenCalledWith(['/']);
+  });
+});
+
+@Component({ selector: 'app-current-release-test', template: '<p>Allowed current page</p>' })
+class CurrentReleasePage {
+  canDeactivate() {
+    return true;
+  }
+}
+@Component({ selector: 'app-legacy-release-test', template: '<p>Legacy page</p>' })
+class LegacyReleasePage {}
+
+const DEFERRED_DESTINATIONS = [
+  '/demo',
+  '/demo/collections',
+  '/getting-started',
+  '/collections',
+  '/collections/local',
+  '/collections/old-list',
+  '/items/item-a',
+  '/items/old/deep',
+  '/transfers',
+  '/analytics',
+  '/profile',
+  '/privacy',
+  '/feed',
+  '/following',
+  '/followers',
+  '/collectors',
+  '/saved',
+  '/community',
+  '/community/posts/post-a',
+  '/messages',
+  '/messages/conversation-a',
+  '/notifications',
+  '/notifications/preferences',
+  '/moderation',
+  '/s/share-token',
+  '/u/collector',
+  '/u/collector/collections/garage',
+  '/u/collector/items/item-a',
+  '/apps',
+  '/catalogue/contributions',
+  '/catalogue/media',
+  '/catalogue/media-review',
+  '/catalogue/duplicates',
+  '/catalogue/logos',
+  '/catalogue/media/legacy',
+  '/catalogue/media-review/legacy',
+  '/catalogue/logos/legacy',
+  '/catalogue/contributions/legacy',
+  '/catalogue/duplicates/legacy',
+  '/%63ollections;view=all',
+];
+
+describe('Catalogue-only web release routing', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  async function prepare(user: { id: string; is_owner_admin?: boolean } | null, native = false) {
+    const auth = { ensureInitialized: vi.fn(() => of(user)) };
+    const capabilities = { load: vi.fn(() => of(true)), loadCommunity: vi.fn(() => of(true)) };
+    const moderation = { loadCapabilities: vi.fn(() => of({ can_moderate_community: true })) };
+    const legacyLoad = vi.fn(() => Promise.resolve(LegacyReleasePage));
+    const demoLoad = vi.fn(() => Promise.resolve([{ path: '**', component: LegacyReleasePage }]));
+    const testRoutes = routes.map((route) => {
+      if (route.path === 'unavailable' || route.path === '**') return route;
+      if (route.path === 'demo' && route.loadChildren) return { ...route, loadChildren: demoLoad };
+      if (route.canMatch?.includes(deferredWorkspaceGuard)) {
+        return {
+          ...route,
+          component: route.component ? LegacyReleasePage : undefined,
+          loadComponent: route.loadComponent ? legacyLoad : undefined,
+        };
+      }
+      if (route.path === 'home') return { ...route, loadComponent: legacyLoad };
+      return { ...route, component: CurrentReleasePage, loadComponent: undefined };
+    });
+    await TestBed.configureTestingModule({
+      providers: [
+        provideRouter(testRoutes),
+        { provide: AuthService, useValue: auth },
+        { provide: RuntimeCapabilityService, useValue: capabilities },
+        { provide: ModerationService, useValue: moderation },
+        {
+          provide: ReleaseFeatures,
+          useValue: {
+            personalCollectionsEnabled: native,
+            legacyWorkspaceEnabled: native,
+            socialEnabled: false,
+            exchangeEnabled: false,
+          },
+        },
+      ],
+    }).compileComponents();
+    const harness = await RouterTestingHarness.create('/');
+    return {
+      harness,
+      router: TestBed.inject(Router),
+      auth,
+      capabilities,
+      moderation,
+      legacyLoad,
+      demoLoad,
+    };
+  }
+
+  it.each([null, { id: 'ordinary' }, { id: 'owner', is_owner_admin: true }])(
+    'blocks legacy pages before component, auth or capability calls for %j',
+    async (user) => {
+      const { harness, router, auth, capabilities, moderation, legacyLoad, demoLoad } =
+        await prepare(user);
+      for (const destination of DEFERRED_DESTINATIONS) {
+        await harness.navigateByUrl(destination);
+        expect(router.url).toBe('/unavailable');
+        expect(harness.routeNativeElement?.textContent).toContain('Not available yet');
+        expect(harness.routeNativeElement?.querySelector('a[href="/catalogue"]')).not.toBeNull();
+        expect(harness.routeNativeElement?.querySelector('a[href="/collections"]')).toBeNull();
+      }
+      expect(legacyLoad).not.toHaveBeenCalled();
+      expect(demoLoad).not.toHaveBeenCalled();
+      expect(auth.ensureInitialized).not.toHaveBeenCalled();
+      expect(capabilities.load).not.toHaveBeenCalled();
+      expect(capabilities.loadCommunity).not.toHaveBeenCalled();
+      expect(moderation.loadCapabilities).not.toHaveBeenCalled();
+      await harness.navigateByUrl('/home');
+      expect(router.url).toBe('/');
+      expect(legacyLoad).not.toHaveBeenCalled();
+    },
+  );
+
+  it('keeps current public routes, private account/favourites and Owner editors behind their own auth rules', async () => {
+    const { harness, router, auth } = await prepare({ id: 'owner', is_owner_admin: true });
+    for (const path of [
+      '/catalogue',
+      '/catalogue/search?q=bus&page=2',
+      '/catalogue/items/model-a',
+      '/account',
+      '/wishlist',
+      '/admin',
+      '/admin/catalogue-archive',
+      '/catalogue/manage?kind=manufacturers&create=1',
+      '/catalogue/manage/items/new',
+    ]) {
+      await harness.navigateByUrl(path);
+      expect(router.url).toBe(path);
+    }
+    expect(auth.ensureInitialized).toHaveBeenCalled();
+    await harness.navigateByUrl('/login');
+    expect(router.url).toBe('/');
+  });
+
+  it('drops stale collection intent from legacy section redirects while keeping Catalogue filters', async () => {
+    const { harness, router } = await prepare(null);
+    await harness.navigateByUrl(
+      '/catalogue?maker=soviet-factory-models&addToCollection=collection-a&ownership=owned',
+    );
+    expect(router.url).toBe('/catalogue/sections/soviet-factory-models');
+    await harness.navigateByUrl(
+      '/catalogue?maker=soviet-factory-models&q=GAZ&page=2&addToCollection=collection-a&ownership=owned',
+    );
+    const url = router.parseUrl(router.url);
+    expect(router.url.split('?')[0]).toBe('/catalogue/search');
+    expect(url.queryParams).toEqual({ maker: 'soviet-factory-models', q: 'GAZ', page: '2' });
+  });
+
+  it('keeps private current pages behind login and renders an unknown address as a real 404', async () => {
+    const { harness, router } = await prepare(null);
+    await harness.navigateByUrl('/wishlist');
+    expect(router.url).toBe('/login?returnUrl=%2Fwishlist');
+    await harness.navigateByUrl('/unrecognized-page');
+    expect(router.url).toBe('/unrecognized-page');
+    expect(harness.routeNativeElement?.textContent).toContain('Page not found');
+    expect(harness.routeNativeElement?.textContent).not.toContain('Your collection is unchanged');
+  });
+
+  it('retains the existing native local workspace and native Home route', async () => {
+    expect(routes.find((route) => route.path === 'home')?.canMatch).toContain(legacyHomeGuard);
+    const { harness, router, legacyLoad } = await prepare(null, true);
+    await harness.navigateByUrl('/collections/local');
+    expect(router.url).toBe('/collections/local');
+    expect(harness.routeNativeElement?.textContent).toContain('Legacy page');
+    await harness.navigateByUrl('/home');
+    expect(router.url).toBe('/home');
+    expect(legacyLoad).toHaveBeenCalledOnce();
   });
 });

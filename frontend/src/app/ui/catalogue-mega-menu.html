@@ -1,9 +1,9 @@
 <section id="mila-catalogue-menu" aria-label="Catalogue" i18n-aria-label="@@navCatalogueBrowse">
   <div class="catalogue-menu-top">
-    <h2 i18n="@@catalogueManufacturers">Manufacturers</h2>
+    <h2 i18n="@@catalogueSectionsTitle">Catalogue sections</h2>
     <nav aria-label="Catalogue shortcuts" i18n-aria-label="@@catalogueNavigationShortcuts">
-      <a routerLink="/catalogue" (click)="dismissed.emit()" i18n="@@catalogueAllManufacturers"
-        >All manufacturers</a
+      <a routerLink="/catalogue" (click)="dismissed.emit()" i18n="@@catalogueAllSections"
+        >All catalogue sections</a
       >
       <a routerLink="/catalogue/search" (click)="dismissed.emit()" i18n="@@catalogueOwnershipAll"
         >All models</a
@@ -18,7 +18,7 @@
       <button type="button" (click)="load()" i18n="@@retryAction">Retry</button>
     </div>
   } @else if (!entries().length) {
-    <p i18n="@@catalogueNavigationEmpty">No manufacturers are available yet.</p>
+    <p i18n="@@catalogueNavigationSectionsEmpty">No catalogue sections are available yet.</p>
   } @else {
     <div class="catalogue-menu-layout" [class.has-selection]="selected()">
       <div class="manufacturer-list-panel">

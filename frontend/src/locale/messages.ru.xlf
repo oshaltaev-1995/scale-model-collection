@@ -21515,8 +21515,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="notFoundDescription" datatype="html">
-        <source> The page may have moved, or the address may be incomplete. Your collection is unchanged. </source>
-        <target state="final"> Страница могла переместиться, или адрес указан не полностью. С вашей коллекцией всё в порядке. </target>
+        <source>The page may have moved, or the address may be incomplete.</source>
+        <target>Страница могла переместиться, или адрес указан не полностью.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/not-found/not-found-page.html</context>
           <context context-type="linenumber">7,9</context>
@@ -35761,6 +35761,54 @@
       <trans-unit id="catalogueEditorImageUnsaved" datatype="html">
         <source>Image changes are not saved.</source>
         <target>Изменения изображения не сохранены.</target>
+      </trans-unit>
+      <trans-unit id="discoveryCatalogueTagline" datatype="html">
+        <source>Your models. Your diecast world.</source>
+        <target>Ваши модели. Ваш мир миниатюр.</target>
+      </trans-unit>
+      <trans-unit id="discoveryCatalogueDescription" datatype="html">
+        <source>An independent catalogue of Soviet vehicle scale models from different manufacturers. We bring together models, series and variations in one place, making it easy to discover new releases and save models to your favourites.</source>
+        <target>Независимый каталог масштабных моделей советских автомобилей разных производителей. Мы собираем модели, серии и варианты в одном месте, чтобы было удобно следить за новинками и сохранять понравившиеся модели в избранное.</target>
+      </trans-unit>
+      <trans-unit id="discoveryPreviousSections" datatype="html">
+        <source>Previous catalogue sections</source>
+        <target>Предыдущие разделы каталога</target>
+      </trans-unit>
+      <trans-unit id="discoveryNextSections" datatype="html">
+        <source>Next catalogue sections</source>
+        <target>Следующие разделы каталога</target>
+      </trans-unit>
+      <trans-unit id="discoveryNoSections" datatype="html">
+        <source>Published catalogue sections will appear here.</source>
+        <target>Здесь появятся опубликованные разделы каталога.</target>
+      </trans-unit>
+      <trans-unit id="releaseUnavailableTitle" datatype="html">
+        <source>Not available yet</source>
+        <target>Пока недоступно</target>
+      </trans-unit>
+      <trans-unit id="releaseUnavailableDescription" datatype="html">
+        <source>This section is not included in the current version. Catalogue and favourites are available now.</source>
+        <target>Этот раздел пока недоступен. Сейчас можно пользоваться каталогом и избранным.</target>
+      </trans-unit>
+      <trans-unit id="releaseAvailableSections" datatype="html">
+        <source>Available sections</source>
+        <target>Доступные разделы</target>
+      </trans-unit>
+      <trans-unit id="releaseWebOffline" datatype="html">
+        <source>The server is unavailable. Reconnect to continue using OMA VERSTAS.</source>
+        <target>Сервер недоступен. Восстановите соединение, чтобы продолжить работу с OMA VERSTAS.</target>
+      </trans-unit>
+      <trans-unit id="catalogueAllSections" datatype="html">
+        <source>All catalogue sections</source>
+        <target>Все разделы каталога</target>
+      </trans-unit>
+      <trans-unit id="catalogueNavigationSectionsEmpty" datatype="html">
+        <source>No catalogue sections are available yet.</source>
+        <target>Разделов каталога пока нет.</target>
+      </trans-unit>
+      <trans-unit id="catalogueBackToSections" datatype="html">
+        <source>Back to catalogue sections</source>
+        <target>К разделам каталога</target>
       </trans-unit>
     </body>
   </file>

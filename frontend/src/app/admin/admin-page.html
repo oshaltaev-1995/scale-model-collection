@@ -59,9 +59,11 @@
         </div>
       </form>
     </div>
-    <a class="section-utility button-link" routerLink="/moderation" i18n="@@adminCommunityQueue"
-      >Community moderation</a
-    >
+    @if (release.socialEnabled) {
+      <a class="section-utility button-link" routerLink="/moderation" i18n="@@adminCommunityQueue"
+        >Community moderation</a
+      >
+    }
 
     @if (loading()) {
       <p role="status" i18n="@@adminLoading">Loading administration data…</p>

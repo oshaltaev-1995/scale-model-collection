@@ -19329,7 +19329,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="notFoundDescription" datatype="html">
-        <source> The page may have moved, or the address may be incomplete. Your collection is unchanged. </source>
+        <source>The page may have moved, or the address may be incomplete.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/not-found/not-found-page.html</context>
           <context context-type="linenumber">7,9</context>
@@ -31605,6 +31605,42 @@
       </trans-unit>
       <trans-unit id="catalogueEditorImageUnsaved" datatype="html">
         <source>Image changes are not saved.</source>
+      </trans-unit>
+      <trans-unit id="discoveryCatalogueTagline" datatype="html">
+        <source>Your models. Your diecast world.</source>
+      </trans-unit>
+      <trans-unit id="discoveryCatalogueDescription" datatype="html">
+        <source>An independent catalogue of Soviet vehicle scale models from different manufacturers. We bring together models, series and variations in one place, making it easy to discover new releases and save models to your favourites.</source>
+      </trans-unit>
+      <trans-unit id="discoveryPreviousSections" datatype="html">
+        <source>Previous catalogue sections</source>
+      </trans-unit>
+      <trans-unit id="discoveryNextSections" datatype="html">
+        <source>Next catalogue sections</source>
+      </trans-unit>
+      <trans-unit id="discoveryNoSections" datatype="html">
+        <source>Published catalogue sections will appear here.</source>
+      </trans-unit>
+      <trans-unit id="releaseUnavailableTitle" datatype="html">
+        <source>Not available yet</source>
+      </trans-unit>
+      <trans-unit id="releaseUnavailableDescription" datatype="html">
+        <source>This section is not included in the current version. Catalogue and favourites are available now.</source>
+      </trans-unit>
+      <trans-unit id="releaseAvailableSections" datatype="html">
+        <source>Available sections</source>
+      </trans-unit>
+      <trans-unit id="releaseWebOffline" datatype="html">
+        <source>The server is unavailable. Reconnect to continue using OMA VERSTAS.</source>
+      </trans-unit>
+      <trans-unit id="catalogueAllSections" datatype="html">
+        <source>All catalogue sections</source>
+      </trans-unit>
+      <trans-unit id="catalogueNavigationSectionsEmpty" datatype="html">
+        <source>No catalogue sections are available yet.</source>
+      </trans-unit>
+      <trans-unit id="catalogueBackToSections" datatype="html">
+        <source>Back to catalogue sections</source>
       </trans-unit>
     </body>
   </file>

@@ -22,6 +22,7 @@ import {
   CatalogueService,
 } from '../core/catalogue.service';
 import { AuthService, AuthUser } from '../core/auth.service';
+import { ReleaseFeatures } from '../core/release-features';
 import { CollectionService } from '../core/collection.service';
 import { CataloguePage } from './catalogue-page';
 import { CatalogueFilterOptionsService } from '../core/catalogue-filter-options.service';
@@ -83,6 +84,15 @@ describe('CataloguePage', () => {
       imports: [CataloguePage],
       providers: [
         provideRouter([]),
+        {
+          provide: ReleaseFeatures,
+          useValue: {
+            personalCollectionsEnabled: true,
+            exchangeEnabled: true,
+            socialEnabled: true,
+            legacyWorkspaceEnabled: true,
+          },
+        },
         {
           provide: AuthService,
           useValue: {
@@ -195,6 +205,31 @@ describe('CataloguePage', () => {
   });
 
   afterEach(() => TestBed.resetTestingModule());
+
+  it('ignores legacy collection intent/ownership in current web browse and search', async () => {
+    fixture.destroy();
+    Object.assign(TestBed.inject(ReleaseFeatures), { personalCollectionsEnabled: false });
+    queryParams.next(
+      convertToParamMap({ ownership: 'owned', addToCollection: 'legacy-collection' }),
+    );
+    listItems.mockClear();
+    fixture = TestBed.createComponent(CataloguePage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelector('#catalogue-model-browser')).toBeNull();
+    queryParams.next(
+      convertToParamMap({ q: 'GAZ', ownership: 'missing', addToCollection: 'legacy-collection' }),
+    );
+    fixture.detectChanges();
+    expect(listItems).toHaveBeenLastCalledWith(
+      expect.objectContaining({ q: 'GAZ', ownership: 'all' }),
+    );
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('#catalogue-ownership')).toBeNull();
+    expect(root.querySelector('button.primary')).toBeNull();
+    expect(root.querySelector('a[href*="addToCollection"]')).toBeNull();
+    expect(root.querySelector('.wishlist-action')).not.toBeNull();
+  });
 
   it('opens the preserved search panel and focuses its field from header navigation', async () => {
     queryParams.next(convertToParamMap({ focusSearch: 'true' }));
@@ -932,6 +967,15 @@ describe('Catalogue section routes', () => {
     );
     TestBed.configureTestingModule({
       providers: [
+        {
+          provide: ReleaseFeatures,
+          useValue: {
+            personalCollectionsEnabled: true,
+            exchangeEnabled: false,
+            socialEnabled: false,
+            legacyWorkspaceEnabled: true,
+          },
+        },
         provideRouter(
           routes.filter(
             ({ path }) =>

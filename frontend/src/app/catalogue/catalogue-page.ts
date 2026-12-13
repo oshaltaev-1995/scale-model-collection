@@ -35,6 +35,7 @@ import { CatalogueSectionActions } from './catalogue-section-actions';
 import { CatalogueSectionHeader } from './catalogue-section-header';
 
 import { WorkspaceScope } from '../core/workspace-scope';
+import { ReleaseFeatures } from '../core/release-features';
 
 import { CatalogueEditLink } from './catalogue-edit-link';
 
@@ -56,6 +57,7 @@ import { CatalogueEditLink } from './catalogue-edit-link';
 })
 export class CataloguePage implements OnInit, OnDestroy {
   protected readonly workspace = inject(WorkspaceScope);
+  protected readonly release = inject(ReleaseFeatures);
   private readonly api = inject(CatalogueService);
   protected readonly auth = inject(AuthService);
   private readonly route = inject(ActivatedRoute);
@@ -195,6 +197,7 @@ export class CataloguePage implements OnInit, OnDestroy {
       this.scaleId = params.get('scale') ?? '';
       const requestedOwnership = params.get('ownership');
       this.ownership =
+        this.release.personalCollectionsEnabled &&
         (this.workspace.demo || this.auth.user()) &&
         (requestedOwnership === 'owned' || requestedOwnership === 'missing')
           ? requestedOwnership
@@ -217,7 +220,7 @@ export class CataloguePage implements OnInit, OnDestroy {
           this.searchPage ||
           this.hasFilters() ||
           params.get('page') ||
-          params.get('addToCollection') ||
+          (this.release.personalCollectionsEnabled && params.get('addToCollection')) ||
           params.get('focusSearch') === 'true',
         ),
       );
@@ -259,16 +262,21 @@ export class CataloguePage implements OnInit, OnDestroy {
           scale: this.scaleId || null,
           group: null,
           sort: this.sort === 'catalogue' ? null : this.sort,
-          ownership: this.ownership === 'all' ? null : this.ownership,
+          ownership:
+            this.release.personalCollectionsEnabled && this.ownership !== 'all'
+              ? this.ownership
+              : null,
           page: null,
-          addToCollection: this.route.snapshot.queryParamMap.get('addToCollection'),
+          addToCollection: this.release.personalCollectionsEnabled
+            ? this.route.snapshot.queryParamMap.get('addToCollection')
+            : null,
         },
       },
     );
   }
 
   protected refreshAfterCollectionChange(): void {
-    if (this.ownership !== 'all') this.loadItems();
+    if (this.release.personalCollectionsEnabled && this.ownership !== 'all') this.loadItems();
   }
 
   protected clearFilters(): void {
@@ -286,13 +294,22 @@ export class CataloguePage implements OnInit, OnDestroy {
         ? ['/catalogue/sections', this.sectionKey]
         : this.workspace.link(this.searchPage ? '/catalogue/search' : '/catalogue'),
       {
-        queryParams: { addToCollection: this.route.snapshot.queryParamMap.get('addToCollection') },
+        queryParams: {
+          addToCollection: this.release.personalCollectionsEnabled
+            ? this.route.snapshot.queryParamMap.get('addToCollection')
+            : null,
+        },
       },
     );
   }
 
   protected creationReturnUrl(): string {
-    return this.router.url || '/catalogue';
+    const url = this.router.parseUrl(this.router.url || '/catalogue');
+    if (!this.release.personalCollectionsEnabled) {
+      delete url.queryParams['addToCollection'];
+      delete url.queryParams['ownership'];
+    }
+    return this.router.serializeUrl(url);
   }
 
   protected manufacturerChanged(value: string): void {
@@ -365,7 +382,9 @@ export class CataloguePage implements OnInit, OnDestroy {
       group.landing_manufacturer_id;
     return {
       maker: dedicated ? null : group.key,
-      addToCollection: this.route.snapshot.queryParamMap.get('addToCollection'),
+      addToCollection: this.release.personalCollectionsEnabled
+        ? this.route.snapshot.queryParamMap.get('addToCollection')
+        : null,
     };
   }
 
@@ -443,7 +462,7 @@ export class CataloguePage implements OnInit, OnDestroy {
       this.scaleId ||
       this.presentationGroup ||
       this.sort !== 'catalogue' ||
-      this.ownership !== 'all',
+      (this.release.personalCollectionsEnabled && this.ownership !== 'all'),
     );
   }
 
@@ -510,7 +529,7 @@ export class CataloguePage implements OnInit, OnDestroy {
       scaleId: this.scaleId,
       presentationGroup: this.presentationGroup,
       sort: this.sort,
-      ownership: this.ownership,
+      ownership: this.release.personalCollectionsEnabled ? this.ownership : 'all',
       page: this.page(),
       pageSize: this.pageSize,
     };

@@ -2,11 +2,13 @@
   <section class="discovery-hero" aria-labelledby="discovery-title">
     <div class="hero-copy">
       <h1 id="discovery-title" i18n="@@applicationBrand">OMA VERSTAS</h1>
-      <p class="hero-tagline" i18n="@@discoveryTagline">Your collection. Your diecast world.</p>
-      <p class="hero-description" i18n="@@discoveryDescription">
+      <p class="hero-tagline" i18n="@@discoveryCatalogueTagline">
+        Your models. Your diecast world.
+      </p>
+      <p class="hero-description" i18n="@@discoveryCatalogueDescription">
         An independent catalogue of Soviet vehicle scale models from different manufacturers. We
         bring together models, series and variations in one place, making it easy to discover new
-        releases, build your personal collection and save models to your favourites.
+        releases and save models to your favourites.
       </p>
     </div>
     <div class="hero-cars" aria-hidden="true">
@@ -35,7 +37,7 @@
   }
 
   <section class="discovery-section" aria-labelledby="discovery-makers-title">
-    <h2 id="discovery-makers-title" i18n="@@discoveryManufacturers">Manufacturers</h2>
+    <h2 id="discovery-makers-title" i18n="@@catalogueSectionsTitle">Catalogue sections</h2>
     @if (loading() && !data()) {
       <p class="discovery-loading" role="status" i18n="@@discoveryLoading">Loading catalogue…</p>
     } @else if (catalogues().length) {
@@ -43,8 +45,8 @@
         <button
           class="carousel-arrow previous"
           type="button"
-          aria-label="Previous manufacturers"
-          i18n-aria-label="@@discoveryPreviousManufacturers"
+          aria-label="Previous catalogue sections"
+          i18n-aria-label="@@discoveryPreviousSections"
           aria-controls="discovery-manufacturers"
           (click)="manufacturersTrack.move(-1)"
         >
@@ -93,8 +95,8 @@
         <button
           class="carousel-arrow next"
           type="button"
-          aria-label="Next manufacturers"
-          i18n-aria-label="@@discoveryNextManufacturers"
+          aria-label="Next catalogue sections"
+          i18n-aria-label="@@discoveryNextSections"
           aria-controls="discovery-manufacturers"
           (click)="manufacturersTrack.move(1)"
         >
@@ -104,8 +106,8 @@
         </button>
       </div>
     } @else if (!error()) {
-      <p class="discovery-loading" i18n="@@discoveryNoManufacturers">
-        Published manufacturers will appear here.
+      <p class="discovery-loading" i18n="@@discoveryNoSections">
+        Published catalogue sections will appear here.
       </p>
     }
   </section>

@@ -25,6 +25,7 @@ import { finalize, of, Subscription, switchMap, tap } from 'rxjs';
 import { AuthService, LegalAcceptanceStatus } from '../core/auth.service';
 import { PRIVACY_POLICY_VERSION, TERMS_VERSION } from '../core/legal-documents';
 import { localizedCountNoun } from '../core/localized-count';
+import { ReleaseFeatures } from '../core/release-features';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { AccountApiService, AccountDeletionReceipt, AccountProfile } from './account-api.service';
 import { AccountPasswordField } from './password-field';
@@ -44,6 +45,7 @@ function passwordsMatch(control: AbstractControl): ValidationErrors | null {
 export class AccountPage implements OnInit {
   protected readonly auth = inject(AuthService);
   private readonly api = inject(AccountApiService);
+  private readonly release = inject(ReleaseFeatures);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
@@ -435,7 +437,12 @@ export class AccountPage implements OnInit {
             this.legalChoices.reset();
             const item = this.safeId(this.route.snapshot.queryParamMap.get('exchangeItem'));
             const context = this.safeId(this.route.snapshot.queryParamMap.get('returnContext'));
-            if (item && status.terms_accepted && status.privacy_policy_acknowledged)
+            if (
+              this.release.exchangeEnabled &&
+              item &&
+              status.terms_accepted &&
+              status.privacy_policy_acknowledged
+            )
               void this.router.navigate(['/items', item], {
                 queryParams: { returnContext: context || null },
                 fragment: 'item-exchange-heading',

@@ -62,6 +62,18 @@ describe('DiscoveryHomePage', () => {
   let getManufacturer: ReturnType<typeof vi.fn>;
   const viewer = signal<{ id: string } | null>(null);
 
+  it('describes the catalogue and Favourites without promising a live personal collection', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('#discovery-makers-title')?.textContent).toBe('Catalogue sections');
+    expect(root.querySelector('.hero-description')?.textContent).not.toContain(
+      'build your personal collection',
+    );
+    expect(root.querySelector('.hero-description')?.textContent).toContain(
+      'save models to your favourites',
+    );
+    expect(root.querySelector('a[href^="/collections"], a[href^="/items"]')).toBeNull();
+  });
+
   beforeEach(async () => {
     vi.stubGlobal(
       'matchMedia',

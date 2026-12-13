@@ -12,6 +12,7 @@ import { CatalogueCollectActions } from './catalogue-collect-actions';
 import { CatalogueGalleryImage } from './catalogue-gallery-image';
 
 import { WorkspaceScope } from '../core/workspace-scope';
+import { ReleaseFeatures } from '../core/release-features';
 
 import { CatalogueEditLink } from './catalogue-edit-link';
 
@@ -25,7 +26,7 @@ import { CatalogueEditLink } from './catalogue-edit-link';
       <a
         class="catalogue-card"
         [routerLink]="workspace.link('/catalogue/items', item().id)"
-        [queryParams]="{ addToCollection: routeParams()?.get('addToCollection') }"
+        [queryParams]="{ addToCollection: collectionIntent() }"
       >
         <span
           class="card-image"
@@ -59,16 +60,17 @@ import { CatalogueEditLink } from './catalogue-edit-link';
     </div>
     <app-catalogue-collect-actions
       class="card-actions"
-      [class.full-actions]="routeParams()?.get('addToCollection')"
+      [class.full-actions]="collectionIntent()"
       [item]="item()"
       [compact]="true"
-      [favouritesOnly]="!routeParams()?.get('addToCollection')"
+      [favouritesOnly]="!collectionIntent()"
       (created)="created.emit()"
     />
   `,
 })
 export class CatalogueCard {
   protected readonly workspace = inject(WorkspaceScope);
+  protected readonly release = inject(ReleaseFeatures);
   readonly item = input.required<CatalogueItemReference>();
   readonly showSeries = input(true);
   readonly query = input.required<CatalogueItemQuery>();
@@ -78,6 +80,10 @@ export class CatalogueCard {
   protected readonly routeParams = toSignal(this.route.queryParamMap, {
     initialValue: this.route.snapshot?.queryParamMap,
   });
+
+  protected readonly collectionIntent = computed(() =>
+    this.release.personalCollectionsEnabled ? this.routeParams()?.get('addToCollection') : null,
+  );
 
   protected readonly meta = computed(() => {
     const item = this.item();

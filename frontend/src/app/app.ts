@@ -31,6 +31,7 @@ import { NativeRuntimeService } from './core/native-runtime.service';
 import { NotificationService } from './core/notification.service';
 import { PwaStatusService } from './core/pwa-status.service';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
+import { ReleaseFeatures } from './core/release-features';
 import { isDemoPath } from './core/workspace-scope';
 import { ThemeService } from './core/theme.service';
 import { DialogFocusDirective } from './ui/dialog-focus.directive';
@@ -58,6 +59,7 @@ export class App implements OnInit, OnDestroy {
   protected readonly notifications = inject(NotificationService);
   protected readonly pwa = inject(PwaStatusService);
   protected readonly capabilities = inject(RuntimeCapabilityService);
+  protected readonly release = inject(ReleaseFeatures);
   protected readonly theme = inject(ThemeService);
   protected readonly demoActive = signal(isDemoPath(inject(DOCUMENT).location?.pathname ?? ''));
   private webInitialized = false;
@@ -69,43 +71,9 @@ export class App implements OnInit, OnDestroy {
   protected readonly canManageCatalogue = canManageCatalogue;
   private readonly router = inject(Router);
   private readonly routePath = signal(this.router.url.split(/[?#]/u, 1)[0]);
-  protected readonly publicDesign = computed(() => {
-    const path = this.routePath();
-    return (
-      !this.native.isNative &&
-      (path === '/' ||
-        [
-          '/login',
-          '/register',
-          '/verify-email',
-          '/forgot-password',
-          '/reset-password',
-          '/account',
-          '/admin',
-          '/admin/catalogue-archive',
-          '/moderation',
-          '/catalogue/logos',
-          '/catalogue/media',
-          '/catalogue/media-review',
-          '/catalogue/duplicates',
-          '/catalogue/manage',
-          '/account/confirm-email',
-          '/account/recover',
-          '/wishlist',
-          '/terms',
-          '/privacy-policy',
-          '/contacts',
-          '/community-guidelines',
-          '/support-project',
-        ].includes(path) ||
-        path === '/catalogue' ||
-        path === '/catalogue/search' ||
-        /^\/catalogue\/manage\/items\/[^/]+$/u.test(path) ||
-        /^\/catalogue\/(?:manufacturers|manufacturer-groups|sections|series|items)\/[^/]+$/u.test(
-          path,
-        ))
-    );
-  });
+  protected readonly publicDesign = computed(
+    () => !this.native.isNative || !this.release.legacyWorkspaceEnabled,
+  );
   protected readonly catalogueMediaSection = computed(() => {
     const url =
       this.router.lastSuccessfulNavigation()?.finalUrl ?? this.router.parseUrl(this.router.url);
@@ -128,10 +96,11 @@ export class App implements OnInit, OnDestroy {
     effect(() => {
       if (this.demoActive()) return;
       const userId = this.auth.user()?.id ?? null;
-      const enabled = this.capabilities.messagingExchangeEnabled();
-      if (userId !== notificationUserId) {
-        notificationUserId = userId;
-        if (userId) {
+      const socialUserId = this.release.socialEnabled ? userId : null;
+      const enabled = this.release.exchangeEnabled && this.capabilities.messagingExchangeEnabled();
+      if (socialUserId !== notificationUserId) {
+        notificationUserId = socialUserId;
+        if (socialUserId) {
           this.notifications.loadUnreadCount();
           this.moderation.refreshCapabilities();
         } else {
@@ -192,7 +161,8 @@ export class App implements OnInit, OnDestroy {
   private initializeWebOutsideDemo(): void {
     if (this.native.isNative || this.demoActive() || this.webInitialized) return;
     this.webInitialized = true;
-    this.capabilities.load().subscribe();
+    if (this.release.socialEnabled || this.release.exchangeEnabled)
+      this.capabilities.load().subscribe();
     this.auth.initialize();
   }
 

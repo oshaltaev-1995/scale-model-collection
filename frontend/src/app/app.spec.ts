@@ -93,6 +93,8 @@ describe('App', () => {
             'contacts',
             'community-guidelines',
             'support-project',
+            'unavailable',
+            'missing-page',
           ].map((path) => ({ path, component: HomeTestPage })),
           { path: 'collections', component: CollectionsTestPage },
           { path: 'catalogue', component: FocusedSearchTestPage },
@@ -144,7 +146,7 @@ describe('App', () => {
 
   afterEach(() => vi.restoreAllMocks());
 
-  it('shows the designed public navigation without replacing the private dashboard route', () => {
+  it('shows the designed Catalogue navigation without legacy workspace entries', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const root = fixture.nativeElement as HTMLElement;
@@ -271,7 +273,7 @@ describe('App', () => {
     expect(document.activeElement).toBe(trigger);
   });
 
-  it('announces bounded offline and update states without changing shell destinations', () => {
+  it('announces offline and update states without promoting deferred collections', () => {
     online.set(false);
     updateAvailable.set(true);
     updateError.set(true);
@@ -283,7 +285,8 @@ describe('App', () => {
     expect([...statuses].every((status: Element) => status.getAttribute('role') === 'status')).toBe(
       true,
     );
-    expect(statuses[0].querySelector('a')?.getAttribute('routerlink')).toBe('/collections/local');
+    expect(statuses[0].querySelector('a')).toBeNull();
+    expect(statuses[0].textContent).toContain('Reconnect to continue');
     const update = statuses[1].querySelector('button') as HTMLButtonElement;
     update.click();
     expect(activateUpdate).toHaveBeenCalledOnce();
@@ -403,9 +406,9 @@ describe('App', () => {
     expect(focus).not.toHaveBeenCalled();
   });
 
-  it('provides a deliberate short product label for the authenticated mobile header', async () => {
+  it('keeps authenticated users in the designed Catalogue shell on old and unknown paths', async () => {
     user.set({
-      id: 'owner-a',
+      id: 'collector-a',
       email: 'collector@example.test',
       preferred_locale: 'en',
       preferred_currency: 'EUR',
@@ -414,77 +417,57 @@ describe('App', () => {
       default_collection_name: 'My Collection',
       is_catalogue_reviewer: false,
     });
-    await TestBed.inject(Router).navigateByUrl('/home');
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
-
-    expect(fixture.nativeElement.querySelector('.mobile-header .app-brand')?.textContent).toContain(
-      'OMA VERSTAS',
-    );
-    expect(fixture.nativeElement.querySelector('.mobile-brand-wordmark')?.getAttribute('src')).toBe(
-      'brand/oma-verstas-wordmark-light.svg',
-    );
-    expect(
-      Array.from(fixture.nativeElement.querySelectorAll('.app-sidebar .nav-group-label')).map(
-        (label) => (label as HTMLElement).textContent?.trim(),
-      ),
-    ).toEqual(['Collection', 'Catalogue', 'Community', 'Manage']);
-    expect(
-      fixture.nativeElement.querySelector('.app-sidebar .account-summary')?.textContent,
-    ).toContain('collector@example.test');
-    expect(
-      fixture.nativeElement.querySelector('.app-sidebar a[routerlink="/support-project"]')
-        ?.textContent,
-    ).toContain('Support OMA VERSTAS');
-    expect(
-      fixture.nativeElement.querySelector('.app-sidebar a[routerlink="/apps"]')?.textContent,
-    ).toContain('Apps');
-    expect(
-      [...fixture.nativeElement.querySelectorAll('.app-sidebar .nav-group:last-child a')].map(
-        (link: Element) => link.getAttribute('routerlink'),
-      ),
-    ).toEqual(['/transfers', '/profile', '/privacy', '/apps']);
-    expect(
-      [...fixture.nativeElement.querySelectorAll('.workspace-footer nav a')].map((link: Element) =>
-        link.getAttribute('routerlink'),
-      ),
-    ).toEqual([
-      '/apps',
-      '/terms',
-      '/privacy-policy',
-      '/community-guidelines',
-      '/contacts',
-      '/support-project',
-    ]);
+    for (const path of ['/home', '/collections', '/unavailable', '/missing-page']) {
+      await TestBed.inject(Router).navigateByUrl(path);
+      await fixture.whenStable();
+      const root = fixture.nativeElement as HTMLElement;
+      expect(root.querySelector('app-public-shell .mila-header')).not.toBeNull();
+      expect(root.querySelector('.app-sidebar')).toBeNull();
+      expect(root.querySelector('.mobile-header')).toBeNull();
+      for (const legacy of [
+        '/collections',
+        '/collections/local',
+        '/transfers',
+        '/analytics',
+        '/profile',
+        '/privacy',
+        '/messages',
+        '/feed',
+        '/apps',
+      ])
+        expect(root.querySelector(`a[routerlink="${legacy}"]`)).toBeNull();
+      expect(
+        root.querySelector('.utility-navigation a[aria-label="Account"]')?.getAttribute('href'),
+      ).toBe('/account');
+    }
   });
 
-  it('places Messages before Notifications and caps its unread badge visibly at 99+', async () => {
+  it('does not start social or messaging background calls even when the server capabilities are true', async () => {
     user.set({
       id: 'owner-a',
-      email: 'collector@example.test',
+      email: 'owner@example.test',
       preferred_locale: 'en',
       preferred_currency: 'EUR',
       status: 'active',
       default_collection_id: 'collection-a',
       default_collection_name: 'My Collection',
       is_catalogue_reviewer: false,
+      is_owner_admin: true,
     });
     unreadConversations.set(127);
-    await TestBed.inject(Router).navigateByUrl('/home');
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
-    const community = [...fixture.nativeElement.querySelectorAll('.app-sidebar .nav-group')].at(2);
-    const communityLinks = [...(community?.querySelectorAll('a') ?? [])].map((link: Element) =>
-      link.textContent?.replace(/\s+/gu, ' ').trim(),
-    );
-    expect(communityLinks).toEqual([
-      'Community',
-      'Following',
-      'Find collectors',
-      'Saved',
-      'Messages99+',
-      'Notifications',
-    ]);
+    await fixture.whenStable();
+    expect(TestBed.inject(NotificationService).loadUnreadCount).not.toHaveBeenCalled();
+    expect(TestBed.inject(MessagingService).loadUnreadCount).not.toHaveBeenCalled();
+    expect(TestBed.inject(ModerationService).refreshCapabilities).not.toHaveBeenCalled();
+    expect(fixture.nativeElement.querySelector('a[routerlink="/messages"]')).toBeNull();
+    expect(fixture.nativeElement.querySelector('a[routerlink="/notifications"]')).toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('.management-link')?.getAttribute('routerlink'),
+    ).toBe('/admin');
   });
 
   it('omits Messages navigation and unread work when the capability is off', async () => {
@@ -505,7 +488,7 @@ describe('App', () => {
     expect(fixture.nativeElement.querySelector('a[routerlink="/messages"]')).toBeNull();
   });
 
-  it('keeps only the public Catalogue direction in the sidebar for every role', async () => {
+  it('keeps the public Catalogue navigation for every role and exposes Management only to Owner', async () => {
     user.set({
       id: 'collector-a',
       email: 'collector@example.test',
@@ -517,32 +500,24 @@ describe('App', () => {
       is_catalogue_reviewer: false,
       is_owner_admin: false,
     });
-    await TestBed.inject(Router).navigateByUrl('/home');
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
-    const catalogueLinks = () =>
-      [...fixture.nativeElement.querySelectorAll('.app-sidebar a[routerlink^="/catalogue"]')].map(
-        (link: Element) => ({
-          path: link.getAttribute('routerlink'),
-          text: link.textContent?.replace(/\s+/gu, ' ').trim(),
-        }),
-      );
-
-    expect(catalogueLinks()).toEqual([{ path: '/catalogue', text: 'Catalogue' }]);
-
-    user.set({ ...user()!, is_catalogue_reviewer: true });
-    fixture.detectChanges();
-    expect(catalogueLinks()).toEqual([{ path: '/catalogue', text: 'Catalogue' }]);
-
-    user.set({ ...user()!, is_catalogue_reviewer: false, is_owner_admin: true });
-    fixture.detectChanges();
-    expect(catalogueLinks()).toEqual([{ path: '/catalogue', text: 'Catalogue' }]);
-    expect(
-      fixture.nativeElement.querySelector('a[routerlink="/catalogue/contributions"]'),
-    ).toBeNull();
+    const root = fixture.nativeElement as HTMLElement;
+    for (const role of [
+      { is_catalogue_reviewer: false, is_owner_admin: false },
+      { is_catalogue_reviewer: true, is_owner_admin: false },
+      { is_catalogue_reviewer: false, is_owner_admin: true },
+    ]) {
+      user.set({ ...user()!, ...role });
+      fixture.detectChanges();
+      expect(root.querySelector('.main-navigation a[routerlink="/catalogue"]')).not.toBeNull();
+      expect(root.querySelector('.app-sidebar')).toBeNull();
+      expect(Boolean(root.querySelector('.management-link'))).toBe(role.is_owner_admin);
+      expect(root.querySelector('a[routerlink="/catalogue/contributions"]')).toBeNull();
+    }
   });
 
-  it('keeps legacy image routes reachable without adding technical navigation for owner or reviewer', async () => {
+  it('never adds a legacy sidebar when a compatibility component is mounted in isolation', async () => {
     user.set({
       id: 'owner-a',
       email: 'collector@example.test',
@@ -579,9 +554,9 @@ describe('App', () => {
     await checkLegacyRoute('/catalogue/media-review?view=images');
   });
 
-  it('exposes the current page in authenticated mobile navigation', async () => {
+  it('uses the designed mobile menu for an authenticated Catalogue visitor', async () => {
     user.set({
-      id: 'owner-a',
+      id: 'collector-a',
       email: 'collector@example.test',
       preferred_locale: 'en',
       preferred_currency: 'EUR',
@@ -591,36 +566,24 @@ describe('App', () => {
       is_catalogue_reviewer: false,
     });
     const fixture = TestBed.createComponent(App);
-    const router = TestBed.inject(Router);
     fixture.detectChanges();
-    await router.navigateByUrl('/collections');
-    fixture.detectChanges();
+    await TestBed.inject(Router).navigateByUrl('/account');
     await fixture.whenStable();
-    const menu = fixture.nativeElement.querySelector('.mobile-menu-button') as HTMLButtonElement;
+    const root = fixture.nativeElement as HTMLElement;
+    const menu = root.querySelector<HTMLButtonElement>('.menu-toggle')!;
+    menu.focus();
     menu.click();
     fixture.detectChanges();
     await fixture.whenStable();
-
-    expect(fixture.nativeElement.querySelector('.mobile-header')?.hasAttribute('inert')).toBe(true);
-    expect(fixture.nativeElement.querySelector('.workspace-stage')?.hasAttribute('inert')).toBe(
-      true,
-    );
-
-    const current = fixture.nativeElement.querySelector(
-      '.mobile-drawer a[aria-current="page"]',
-    ) as HTMLAnchorElement;
-    expect(current?.textContent).toContain('Collections');
-    expect(
-      fixture.nativeElement.querySelector('.mobile-drawer a[routerlink="/support-project"]')
-        ?.textContent,
-    ).toContain('Support OMA VERSTAS');
-
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-    fixture.detectChanges();
+    expect(root.querySelector('#mila-public-navigation')).not.toBeNull();
+    expect(root.querySelector('#mobile-navigation')).toBeNull();
+    expect(root.querySelector('.mila-header')?.hasAttribute('inert')).toBe(true);
+    expect(root.querySelector('#mila-public-navigation a[routerlink="/collections"]')).toBeNull();
+    root
+      .querySelector<HTMLElement>('#mila-public-navigation')!
+      .dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     await fixture.whenStable();
-    await new Promise((resolve) => setTimeout(resolve));
-    expect(fixture.nativeElement.querySelector('#mobile-navigation')).toBeNull();
-    expect(menu.getAttribute('aria-expanded')).toBe('false');
+    expect(root.querySelector('#mila-public-navigation')).toBeNull();
     expect(document.activeElement).toBe(menu);
   });
 });

@@ -70,11 +70,10 @@ describe('AdminPage', () => {
     expect(text).toContain('owner@example.com');
     expect(text).toContain('participant@example.com');
     expect(text).toContain('Owner/Admin');
-    expect(text).toContain('Community moderation');
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('h1')?.textContent?.trim()).toBe('Management');
     expect(root.querySelector('a[href="/catalogue/media-review"]')).toBeNull();
-    expect(root.querySelector('a[href="/moderation"]')).not.toBeNull();
+    expect(root.querySelector('a[href="/moderation"]')).toBeNull();
     const ownerCard = root.querySelector<HTMLDetailsElement>('.user-card.owner');
     expect(ownerCard?.open).toBe(false);
     expect(ownerCard?.querySelector<HTMLFieldSetElement>('fieldset')?.disabled).toBe(true);

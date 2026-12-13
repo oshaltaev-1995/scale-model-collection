@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { CanActivateFn, CanDeactivateFn, Router, Routes } from '@angular/router';
+import { CanActivateFn, CanDeactivateFn, CanMatchFn, Router, Routes } from '@angular/router';
 import { catchError, map, of, switchMap } from 'rxjs';
 
 import { AuthPage } from './auth/auth-page';
@@ -12,15 +12,14 @@ import {
 } from './core/catalogue.service';
 import { ModerationService } from './core/moderation.service';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
+import { isDeferredWebPath, ReleaseFeatures, safeReleaseReturnUrl } from './core/release-features';
 import { LocalCollectionsPage } from './local-collections/local-collections-page';
 import { catalogueEditorPendingChangesGuard } from './ui/editor-unsaved-changes';
 
 export const guestOnlyGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   const router = inject(Router);
-  return auth
-    .ensureInitialized()
-    .pipe(map((user) => (user ? router.createUrlTree(['/home']) : true)));
+  return auth.ensureInitialized().pipe(map((user) => (user ? router.createUrlTree(['/']) : true)));
 };
 
 export const authenticatedGuard: CanActivateFn = (_route, state) => {
@@ -41,7 +40,7 @@ export const authenticatedGuard: CanActivateFn = (_route, state) => {
 };
 
 function safeReturnUrl(value: string | null | undefined): string {
-  return value?.startsWith('/') && !value.startsWith('//') ? value : '/home';
+  return safeReleaseReturnUrl(value);
 }
 
 export const catalogueManagerGuard: CanActivateFn = () => {
@@ -51,7 +50,7 @@ export const catalogueManagerGuard: CanActivateFn = () => {
     .ensureInitialized()
     .pipe(
       map((user) =>
-        canManageCatalogue(user) ? true : router.createUrlTree(user ? ['/home'] : ['/login']),
+        canManageCatalogue(user) ? true : router.createUrlTree(user ? ['/'] : ['/login']),
       ),
     );
 };
@@ -63,6 +62,11 @@ const catalogueSectionRedirect: CanActivateFn = (route) => {
     (!maker && route.queryParamMap.get('group') === SARATOV_HISTORICAL_LINEAGE_GROUP);
   const section = catalogueSectionKey(isHistoricalGroup ? 'saratov-lineage' : maker);
   if (!section) return true;
+  const queryParams = { ...route.queryParams };
+  if (!inject(ReleaseFeatures).personalCollectionsEnabled) {
+    delete queryParams['ownership'];
+    delete queryParams['addToCollection'];
+  }
   if (
     section === 'soviet-factory-models' &&
     [
@@ -76,15 +80,14 @@ const catalogueSectionRedirect: CanActivateFn = (route) => {
       'manufacturer',
       'addToCollection',
       'focusSearch',
-    ].some((key) => route.queryParamMap.has(key))
+    ].some((key) => Object.hasOwn(queryParams, key))
   ) {
     return inject(Router).createUrlTree(['/catalogue/search'], {
-      queryParams: { ...route.queryParams, maker: section },
+      queryParams: { ...queryParams, maker: section },
       fragment: route.fragment ?? undefined,
     });
   }
 
-  const queryParams = { ...route.queryParams };
   delete queryParams['maker'];
   if (section === 'saratov-lineage') delete queryParams['group'];
   return inject(Router).createUrlTree(['/catalogue/sections', section], {
@@ -99,7 +102,7 @@ export const catalogueItemWorkspaceGuard: CanActivateFn = () => {
   return auth.ensureInitialized().pipe(
     map((user) => {
       const allowed = Boolean(user?.is_owner_admin);
-      return allowed ? true : router.createUrlTree(user ? ['/home'] : ['/login']);
+      return allowed ? true : router.createUrlTree(user ? ['/'] : ['/login']);
     }),
   );
 };
@@ -111,7 +114,7 @@ export const ownerAdminGuard: CanActivateFn = () => {
     .ensureInitialized()
     .pipe(
       map((user) =>
-        user?.is_owner_admin ? true : router.createUrlTree(user ? ['/home'] : ['/login']),
+        user?.is_owner_admin ? true : router.createUrlTree(user ? ['/'] : ['/login']),
       ),
     );
 };
@@ -125,9 +128,9 @@ export const communityModeratorGuard: CanActivateFn = () => {
       if (!user) return of(router.createUrlTree(['/login']));
       return moderation.loadCapabilities().pipe(
         map((capabilities) =>
-          capabilities.can_moderate_community ? true : router.createUrlTree(['/home']),
+          capabilities.can_moderate_community ? true : router.createUrlTree(['/']),
         ),
-        catchError(() => of(router.createUrlTree(['/home']))),
+        catchError(() => of(router.createUrlTree(['/']))),
       );
     }),
   );
@@ -136,9 +139,7 @@ export const communityModeratorGuard: CanActivateFn = () => {
 export const messagingExchangeGuard: CanActivateFn = () => {
   const capabilities = inject(RuntimeCapabilityService);
   const router = inject(Router);
-  return capabilities
-    .load()
-    .pipe(map((enabled) => (enabled ? true : router.createUrlTree(['/home']))));
+  return capabilities.load().pipe(map((enabled) => (enabled ? true : router.createUrlTree(['/']))));
 };
 
 interface PendingChangesComponent {
@@ -153,10 +154,24 @@ export const communityNetworkGuard: CanActivateFn = () => {
   const router = inject(Router);
   return capabilities
     .loadCommunity()
-    .pipe(map((enabled) => (enabled ? true : router.createUrlTree(['/home']))));
+    .pipe(map((enabled) => (enabled ? true : router.createUrlTree(['/']))));
 };
 
-export const routes: Routes = [
+/** Release availability precedes authentication and lazy legacy component loading. */
+export const deferredWorkspaceGuard: CanMatchFn = () =>
+  inject(ReleaseFeatures).legacyWorkspaceEnabled
+    ? true
+    : inject(Router).createUrlTree(['/unavailable']);
+
+export const legacyHomeGuard: CanMatchFn = () =>
+  inject(ReleaseFeatures).legacyWorkspaceEnabled ? true : inject(Router).createUrlTree(['/']);
+
+const deferredWebPrefixGuard: CanMatchFn = () =>
+  inject(ReleaseFeatures).legacyWorkspaceEnabled
+    ? false
+    : inject(Router).createUrlTree(['/unavailable']);
+
+const configuredRoutes: Routes = [
   {
     path: '',
     pathMatch: 'full',
@@ -354,6 +369,7 @@ export const routes: Routes = [
   },
   {
     path: 'home',
+    canMatch: [legacyHomeGuard],
     loadComponent: () => import('./daily/home-page').then((module) => module.HomePage),
   },
   {
@@ -481,7 +497,56 @@ export const routes: Routes = [
     loadComponent: () => import('./collections/item-page').then((module) => module.ItemPage),
   },
   {
+    path: 'unavailable',
+    loadComponent: () =>
+      import('./unavailable/unavailable-page').then((module) => module.UnavailablePage),
+  },
+  // Preserve a useful destination for old links beneath deferred sections too.
+  ...[
+    'demo',
+    'getting-started',
+    'collections',
+    'items',
+    'transfers',
+    'analytics',
+    'profile',
+    'privacy',
+    'feed',
+    'following',
+    'followers',
+    'collectors',
+    'saved',
+    'community',
+    'messages',
+    'notifications',
+    'moderation',
+    's',
+    'u',
+    'apps',
+    'catalogue/contributions',
+    'catalogue/media',
+    'catalogue/media-review',
+    'catalogue/duplicates',
+    'catalogue/logos',
+  ].map((path) => ({
+    path,
+    canMatch: [deferredWebPrefixGuard],
+    children: [
+      {
+        path: '**',
+        loadComponent: () =>
+          import('./unavailable/unavailable-page').then((module) => module.UnavailablePage),
+      },
+    ],
+  })),
+  {
     path: '**',
     loadComponent: () => import('./not-found/not-found-page').then((module) => module.NotFoundPage),
   },
 ];
+
+export const routes: Routes = configuredRoutes.map((route) =>
+  route.path && route.path !== 'home' && isDeferredWebPath(`/${route.path}`)
+    ? { ...route, canMatch: [deferredWorkspaceGuard, ...(route.canMatch ?? [])] }
+    : route,
+);

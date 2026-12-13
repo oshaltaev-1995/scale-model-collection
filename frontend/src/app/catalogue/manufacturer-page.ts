@@ -44,6 +44,7 @@ import { CatalogueSectionActions } from './catalogue-section-actions';
 import { CatalogueSectionHeader } from './catalogue-section-header';
 
 import { WorkspaceScope } from '../core/workspace-scope';
+import { ReleaseFeatures } from '../core/release-features';
 
 import { CatalogueEditLink } from './catalogue-edit-link';
 
@@ -63,6 +64,7 @@ import { CatalogueEditLink } from './catalogue-edit-link';
 })
 export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   protected readonly workspace = inject(WorkspaceScope);
+  protected readonly release = inject(ReleaseFeatures);
   private readonly api = inject(CatalogueService);
   private readonly filterOptions = inject(CatalogueFilterOptionsService);
   protected readonly auth = inject(AuthService);
@@ -149,9 +151,19 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
         switchMap(([params, query]) => {
           this.parentGroup.set(null);
           this.parentGroupPage.set(this.validPage(query.get('groupPage')));
-          this.collectionId.set(query.get('addToCollection'));
+          this.collectionId.set(
+            this.release.personalCollectionsEnabled ? query.get('addToCollection') : null,
+          );
           this.returnQuery.set(
-            Object.fromEntries(query.keys.map((key) => [key, query.getAll(key)])),
+            Object.fromEntries(
+              query.keys
+                .filter(
+                  (key) =>
+                    this.release.personalCollectionsEnabled ||
+                    !['addToCollection', 'ownership'].includes(key),
+                )
+                .map((key) => [key, query.getAll(key)]),
+            ),
           );
           const parentKey = catalogueSectionKey(query.get('fromGroup'));
           this.seriesPage.set(this.validPage(query.get('seriesPage')));

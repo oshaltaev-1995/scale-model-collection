@@ -10,6 +10,7 @@ import {
   CatalogueService,
 } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
+import { ReleaseFeatures } from '../core/release-features';
 import { CollectionService } from '../core/collection.service';
 import { ExchangeService, PublicExchangeOfferPage } from '../core/exchange.service';
 import { PublicProfileService } from '../core/public-profile.service';
@@ -76,6 +77,15 @@ describe('CatalogueDetailPage', () => {
       providers: [
         provideRouter([]),
         {
+          provide: ReleaseFeatures,
+          useValue: {
+            personalCollectionsEnabled: true,
+            exchangeEnabled: true,
+            socialEnabled: true,
+            legacyWorkspaceEnabled: true,
+          },
+        },
+        {
           provide: AuthService,
           useValue: {
             user: signal({ id: 'viewer' }),
@@ -137,6 +147,47 @@ describe('CatalogueDetailPage', () => {
     TestBed.resetTestingModule();
     document.body.style.overflow = originalOverflow;
   });
+
+  it.each(['guest', 'user', 'owner'])(
+    'keeps personal collection and exchange closed for current-web %s despite legacy query/capability',
+    async (role) => {
+      await configure({ ...record, owned: true });
+      Object.assign(TestBed.inject(ReleaseFeatures), {
+        personalCollectionsEnabled: false,
+        exchangeEnabled: false,
+        socialEnabled: false,
+        legacyWorkspaceEnabled: false,
+      });
+      const user = TestBed.inject(AuthService).user as WritableSignal<unknown>;
+      user.set(role === 'guest' ? null : { id: 'viewer', is_owner_admin: role === 'owner' });
+      Object.assign(TestBed.inject(ActivatedRoute).snapshot, {
+        queryParamMap: convertToParamMap({ addToCollection: 'legacy-collection' }),
+      });
+      const ownProfile = vi.spyOn(TestBed.inject(PublicProfileService), 'getOwn');
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      const root = fixture.nativeElement as HTMLElement;
+      expect(root.querySelector('.detail-actions app-catalogue-collect-actions')).toBeNull();
+      expect(root.querySelector('app-catalogue-collect-actions button.primary')).toBeNull();
+      expect(root.querySelector('.exchange-section')).toBeNull();
+      expect(root.querySelector('.detail-image .wishlist-action')).not.toBeNull();
+      expect(
+        root.querySelector('a[href^="/collections"], a[href^="/items"], a[href^="/u/"]'),
+      ).toBeNull();
+      expect(ownProfile).not.toHaveBeenCalled();
+      expect(listCatalogueOffers).not.toHaveBeenCalled();
+      expect(TestBed.inject(CollectionService).listCollections).not.toHaveBeenCalled();
+      expect(TestBed.inject(CollectionService).createItem).not.toHaveBeenCalled();
+      const actions = fixture.componentInstance as unknown as {
+        retryOffers(): void;
+        loadMoreOffers(): void;
+      };
+      actions.retryOffers();
+      actions.loadMoreOffers();
+      expect(listCatalogueOffers).not.toHaveBeenCalled();
+    },
+  );
 
   it('renders public model facts without technical provenance or a contribution entry point', async () => {
     await configure({ ...record, brand: { id: 'brand-a', name: 'Москвич' } });

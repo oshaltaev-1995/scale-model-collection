@@ -27,6 +27,7 @@ import {
 } from '../core/catalogue.service';
 import { catalogueModelCount } from '../core/localized-count';
 import { WorkspaceScope } from '../core/workspace-scope';
+import { ReleaseFeatures } from '../core/release-features';
 import { CataloguePagination } from './catalogue-pagination';
 import { CatalogueSectionHeader } from './catalogue-section-header';
 
@@ -47,6 +48,7 @@ import { CatalogueSectionActions } from './catalogue-section-actions';
 })
 export class CatalogueManufacturerGroupPage implements OnInit, OnDestroy {
   protected readonly workspace = inject(WorkspaceScope);
+  protected readonly release = inject(ReleaseFeatures);
   private readonly api = inject(CatalogueService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -99,9 +101,19 @@ export class CatalogueManufacturerGroupPage implements OnInit, OnDestroy {
           if (!focus || focus.key !== key || focus.page !== requestedPage)
             this.paginationFocus.set(null);
           this.groupKey.set(key);
-          this.selectedCollection.set(query.get('addToCollection'));
+          this.selectedCollection.set(
+            this.release.personalCollectionsEnabled ? query.get('addToCollection') : null,
+          );
           this.returnQuery.set(
-            Object.fromEntries(query.keys.map((key) => [key, query.getAll(key)])),
+            Object.fromEntries(
+              query.keys
+                .filter(
+                  (key) =>
+                    this.release.personalCollectionsEnabled ||
+                    !['addToCollection', 'ownership'].includes(key),
+                )
+                .map((key) => [key, query.getAll(key)]),
+            ),
           );
           this.loading.set(true);
           this.error.set('');

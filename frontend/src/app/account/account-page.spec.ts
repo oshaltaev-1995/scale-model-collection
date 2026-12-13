@@ -1,9 +1,16 @@
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
+import {
+  ActivatedRoute,
+  convertToParamMap,
+  ParamMap,
+  provideRouter,
+  Router,
+} from '@angular/router';
 import { of, Subject, throwError } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
+import { ReleaseFeatures } from '../core/release-features';
 import { AccountApiService, AccountDeletionReceipt, AccountProfile } from './account-api.service';
 import { AccountPage } from './account-page';
 
@@ -22,6 +29,7 @@ const legalCurrent = {
 describe('AccountPage', () => {
   let fixture: ComponentFixture<AccountPage>;
   let root: HTMLElement;
+  let release: { exchangeEnabled: boolean };
   let api: {
     profile: ReturnType<typeof vi.fn>;
     saveName: ReturnType<typeof vi.fn>;
@@ -40,6 +48,7 @@ describe('AccountPage', () => {
     logoutAll: ReturnType<typeof vi.fn>;
   };
   beforeEach(async () => {
+    release = { exchangeEnabled: false };
     api = {
       profile: vi.fn(() => of(profile)),
       saveName: vi.fn((name: string | null) => of({ ...profile, account_name: name })),
@@ -63,6 +72,7 @@ describe('AccountPage', () => {
         provideRouter([]),
         { provide: AuthService, useValue: auth },
         { provide: AccountApiService, useValue: api },
+        { provide: ReleaseFeatures, useValue: release },
         {
           provide: ActivatedRoute,
           useValue: { snapshot: { queryParamMap: convertToParamMap({}) } },
@@ -218,6 +228,49 @@ describe('AccountPage', () => {
     expect(auth.acceptCurrentLegalDocuments).toHaveBeenCalledOnce();
     expect(root.querySelector('.legal-panel')).toBeNull();
   });
+  it.each([false, true])(
+    'returns to a pending exchange item only with explicit release enablement: %s',
+    async (enabled) => {
+      fixture.destroy();
+      release.exchangeEnabled = enabled;
+      const route = TestBed.inject(ActivatedRoute) as unknown as {
+        snapshot: { queryParamMap: ParamMap };
+      };
+      route.snapshot.queryParamMap = convertToParamMap({
+        exchangeItem: 'physical-item-a',
+        returnContext: 'context-a',
+      });
+      auth.legalAcceptanceStatus.mockReturnValue(
+        of({ ...legalCurrent, terms_accepted: false, privacy_policy_acknowledged: false }),
+      );
+      const navigation = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+      fixture = TestBed.createComponent(AccountPage);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      root = fixture.nativeElement;
+      const choices = root.querySelectorAll<HTMLInputElement>(
+        '.legal-panel input[type="checkbox"]',
+      );
+      choices[0].click();
+      choices[1].click();
+      fixture.detectChanges();
+      submit('.legal-panel form');
+
+      expect(auth.acceptCurrentLegalDocuments).toHaveBeenCalledOnce();
+      expect(root.querySelector('.legal-panel')).toBeNull();
+      expect(root.querySelector('.personal-panel')).not.toBeNull();
+      expect(api.saveName).not.toHaveBeenCalled();
+      if (enabled) {
+        expect(navigation).toHaveBeenCalledExactlyOnceWith(['/items', 'physical-item-a'], {
+          queryParams: { returnContext: 'context-a' },
+          fragment: 'item-exchange-heading',
+        });
+      } else {
+        expect(navigation).not.toHaveBeenCalled();
+      }
+    },
+  );
   it('does not replace a failed Favourites count with a fabricated zero', () => {
     fixture.destroy();
     api.favouritesCount.mockReturnValue(throwError(() => new Error('unavailable')));

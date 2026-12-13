@@ -12,6 +12,7 @@ import {
   AdminUser,
 } from '../core/admin.service';
 import { AuthService } from '../core/auth.service';
+import { ReleaseFeatures } from '../core/release-features';
 import { InfoDisclosure } from '../ui/info-disclosure';
 
 @Component({
@@ -23,6 +24,7 @@ import { InfoDisclosure } from '../ui/info-disclosure';
 export class AdminPage implements OnInit {
   private readonly admin = inject(AdminService);
   protected readonly auth = inject(AuthService);
+  protected readonly release = inject(ReleaseFeatures);
   protected readonly users = signal<AdminUser[]>([]);
   protected readonly invitations = signal<AdminInvitation[]>([]);
   protected readonly auditEvents = signal<AdminAuditEvent[]>([]);

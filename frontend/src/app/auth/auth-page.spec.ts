@@ -98,7 +98,7 @@ describe('AuthPage mode-specific submission', () => {
   );
 
   it('preserves an internal return destination between auth pages without copying token or session parameters', async () => {
-    const destination = '/collections?addToCollection=garage';
+    const destination = '/catalogue/search?q=GAZ&page=2';
     const fixture = await render('login', 'private-verification-token', true, false, destination);
     const root = fixture.nativeElement as HTMLElement;
     for (const selector of [
@@ -117,7 +117,7 @@ describe('AuthPage mode-specific submission', () => {
     expect(navigate).toHaveBeenCalledExactlyOnceWith(destination);
   });
 
-  it('omits an external return destination from auth links and uses the existing home fallback', async () => {
+  it('omits an external return destination from auth links and uses the public Home fallback', async () => {
     const fixture = await render('login', '', false, false, '//external.invalid');
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('.auth-switch a[routerLink="/register"]')?.getAttribute('href')).toBe(
@@ -127,7 +127,28 @@ describe('AuthPage mode-specific submission', () => {
     fill(fixture, '#email', 'collector@example.com');
     fill(fixture, '#password', 'correct horse battery staple');
     submit(fixture);
-    expect(navigate).toHaveBeenCalledExactlyOnceWith('/home');
+    expect(navigate).toHaveBeenCalledExactlyOnceWith('/');
+  });
+
+  it.each([
+    '/collections?addToCollection=garage',
+    '/items/item-a',
+    '/home',
+    '/demo',
+    '/catalogue/media',
+    '/messages/conversation-a',
+    '/ru/analytics',
+  ])('does not return a signed-in visitor to deferred %s', async (destination) => {
+    const fixture = await render('login', '', false, false, destination);
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.auth-switch a[routerLink="/register"]')?.getAttribute('href')).toBe(
+      '/register',
+    );
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    fill(fixture, '#email', 'collector@example.com');
+    fill(fixture, '#password', 'correct horse battery staple');
+    submit(fixture);
+    expect(navigate).toHaveBeenCalledExactlyOnceWith('/');
   });
 
   it('requires credentials and two separate unchecked legal acknowledgements', async () => {

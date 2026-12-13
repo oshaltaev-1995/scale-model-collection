@@ -201,7 +201,7 @@ export class CatalogueMegaMenu implements OnDestroy {
     const parent = this.parent();
     return parent
       ? $localize`:@@catalogueBackToSection:Back to ${parent.label}:SECTION_NAME:`
-      : $localize`:@@catalogueBackToManufacturers:Back to manufacturers`;
+      : $localize`:@@catalogueBackToSections:Back to catalogue sections`;
   }
 
   protected seriesName(series: CatalogueSeries): string {

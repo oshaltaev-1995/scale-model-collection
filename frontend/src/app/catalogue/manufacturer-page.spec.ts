@@ -9,6 +9,7 @@ import { CatalogueService } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
 import { CatalogueFilterOptionsService } from '../core/catalogue-filter-options.service';
 import { CatalogueFilterToolbar } from './catalogue-filter-toolbar';
+import { ReleaseFeatures } from '../core/release-features';
 import { CollectionService } from '../core/collection.service';
 import { CatalogueManufacturerPage } from './manufacturer-page';
 
@@ -58,6 +59,15 @@ describe('CatalogueManufacturerPage', () => {
       imports: [CatalogueManufacturerPage],
       providers: [
         provideRouter([]),
+        {
+          provide: ReleaseFeatures,
+          useValue: {
+            personalCollectionsEnabled: true,
+            exchangeEnabled: true,
+            socialEnabled: true,
+            legacyWorkspaceEnabled: true,
+          },
+        },
         { provide: CatalogueFilterOptionsService, useValue: { brands } },
         {
           provide: AuthService,
@@ -107,6 +117,26 @@ describe('CatalogueManufacturerPage', () => {
     expect(root.textContent).toContain('Page 4 of 26');
     expect(root.textContent).toContain('In the Catalogue: 641 models');
     expect(root.querySelector('.breadcrumbs')).toBeNull();
+  });
+
+  it('does not forward a legacy collection destination from current-web maker links or creation return', () => {
+    Object.assign(TestBed.inject(ReleaseFeatures), { personalCollectionsEnabled: false });
+    (TestBed.inject(AuthService).user as unknown as { set(value: unknown): void }).set({
+      id: 'owner',
+      is_owner_admin: true,
+    });
+    TestBed.inject(CatalogueService).getManufacturer = vi.fn(() =>
+      of({ manufacturer, series: [series], item_count: 4 }),
+    );
+    query.next(convertToParamMap({ addToCollection: 'legacy-collection', ownership: 'owned' }));
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.taxonomy-cards li > a')?.getAttribute('href')).toBe(
+      '/catalogue/series/series-a',
+    );
+    const create = root.querySelector<HTMLAnchorElement>('app-catalogue-section-actions a')!;
+    const target = new URL(create.getAttribute('href')!, 'https://example.test');
+    expect(target.searchParams.get('return')).toBe('/catalogue/manufacturers/maker-a');
   });
 
   it('distinguishes no search matches from a genuinely empty section and clears only filters', () => {

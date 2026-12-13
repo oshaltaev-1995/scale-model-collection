@@ -10,6 +10,7 @@ import {
 import { of, Subject, throwError } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
+import { PendingLocaleNavigationService } from '../core/pending-locale-navigation.service';
 import { ReleaseFeatures } from '../core/release-features';
 import { AccountApiService, AccountDeletionReceipt, AccountProfile } from './account-api.service';
 import { AccountPage } from './account-page';
@@ -116,6 +117,44 @@ describe('AccountPage', () => {
     window.dispatchEvent(event);
     expect(event.defaultPrevented).toBe(expected);
   }
+  it('registers account drafts for explicit locale decisions and suppresses only one approved unload', async () => {
+    const navigation = TestBed.inject(PendingLocaleNavigationService);
+    input('account-name', 'Keep private locale draft');
+    const pending = navigation.request();
+    await decideLeave('Stay');
+    expect(await pending).toBe(false);
+    expect(root.querySelector<HTMLInputElement>('#account-name')?.value).toBe(
+      'Keep private locale draft',
+    );
+    expectUnloadProtected(true);
+    const leave = navigation.request();
+    await decideLeave('Leave without saving');
+    expect(await leave).toBe(true);
+    expect(root.querySelector('.account-page')?.hasAttribute('inert')).toBe(true);
+    expect(navigation.armUnload()).toBe(true);
+    expectUnloadProtected(false);
+    expectUnloadProtected(true);
+    expect(api.saveName).not.toHaveBeenCalled();
+    navigation.cancel();
+  });
+  it('keeps unsent legal checkbox choices when staying on the current language', async () => {
+    fixture.destroy();
+    auth.legalAcceptanceStatus.mockReturnValue(
+      of({ ...legalCurrent, terms_accepted: false, privacy_policy_acknowledged: false }),
+    );
+    fixture = TestBed.createComponent(AccountPage);
+    fixture.detectChanges();
+    root = fixture.nativeElement;
+    const choices = root.querySelectorAll<HTMLInputElement>('.legal-panel input[type="checkbox"]');
+    choices[0].click();
+    fixture.detectChanges();
+    const pending = TestBed.inject(PendingLocaleNavigationService).request();
+    await decideLeave('Stay');
+    expect(await pending).toBe(false);
+    expect(choices[0].checked).toBe(true);
+    expect(choices[1].checked).toBe(false);
+    expect(auth.acceptCurrentLegalDocuments).not.toHaveBeenCalled();
+  });
   it('renders actual private details and saved count without a permanent accepted-legal card', () => {
     expect(root.querySelector<HTMLInputElement>('#account-name')?.value).toBe('Private name');
     expect(root.querySelector<HTMLInputElement>('#account-email')?.value).toBe(profile.email);

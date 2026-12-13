@@ -46,6 +46,10 @@ import {
 } from '../core/catalogue-logo.service';
 import { AuthService } from '../core/auth.service';
 import { CatalogueService } from '../core/catalogue.service';
+import {
+  PendingLocaleGuard,
+  PendingLocaleNavigationService,
+} from '../core/pending-locale-navigation.service';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { InfoDisclosure } from '../ui/info-disclosure';
 import {
@@ -90,6 +94,8 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
   readonly busyChange = output<boolean>();
   readonly dirtyChange = output<boolean>();
   readonly leaveState = new EditorLeaveState();
+  protected readonly localeNavigation = inject(PendingLocaleNavigationService);
+  private localeGuard?: PendingLocaleGuard;
   private readonly auth = inject(AuthService);
   private readonly locale = inject(LOCALE_ID);
   protected readonly isOwner = computed(() => Boolean(this.auth.user()?.is_owner_admin));
@@ -196,6 +202,7 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
 
   @HostListener('window:beforeunload', ['$event'])
   protected beforeUnload(event: BeforeUnloadEvent): void {
+    if (this.localeGuard?.consumeApprovedUnload()) return;
     if (this.embedded() || !this.hasUnsavedChanges()) return;
     event.preventDefault();
     event.returnValue = '';
@@ -222,6 +229,11 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
 
   ngOnInit(): void {
     this.initialized = true;
+    if (!this.embedded())
+      this.localeGuard = this.localeNavigation.register(
+        () => this.canDeactivate(),
+        () => !this.embedded(),
+      );
     if (!this.isOwner()) return;
     this.searches
       .pipe(
@@ -274,6 +286,7 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.localeGuard?.destroy();
     this.leaveState.destroy();
     this.targetSearchGeneration += 1;
     this.targetLoadVersion += 1;

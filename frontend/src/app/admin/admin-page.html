@@ -1,4 +1,7 @@
-<section class="admin-page">
+<section
+  class="admin-page"
+  [attr.inert]="leaveState.open() || localeNavigation.leaving() ? '' : null"
+>
   <header class="page-heading">
     <div>
       <h1 i18n="@@managementTitle">Management</h1>
@@ -122,14 +125,16 @@
                   />
                   <span i18n="@@adminCatalogueReviewer">Catalogue reviewer</span>
                 </label>
-                <label>
-                  <input
-                    type="checkbox"
-                    [(ngModel)]="user.is_community_moderator"
-                    [ngModelOptions]="{ standalone: true }"
-                  />
-                  <span i18n="@@adminCommunityModerator">Community moderator</span>
-                </label>
+                @if (release.socialEnabled) {
+                  <label>
+                    <input
+                      type="checkbox"
+                      [(ngModel)]="user.is_community_moderator"
+                      [ngModelOptions]="{ standalone: true }"
+                    />
+                    <span i18n="@@adminCommunityModerator">Community moderator</span>
+                  </label>
+                }
               </fieldset>
 
               <div class="card-actions">
@@ -267,7 +272,11 @@
     <div class="section-heading">
       <div>
         <h2 id="admin-audit-heading" i18n="@@adminAuditTitle">Administrative audit trail</h2>
-        <p i18n="@@adminAuditSummary">{{ auditTotal() }} recorded actions</p>
+        <!-- prettier-ignore -->
+        <p i18n="@@adminAuditSummary">{auditTotal(), plural,
+          one {{{ auditTotal() }} recorded action}
+          other {{{ auditTotal() }} recorded actions}
+        }</p>
       </div>
     </div>
     <ol class="record-list audit-list" [attr.aria-busy]="auditLoading()">
@@ -355,3 +364,5 @@
     }
   </section>
 </section>
+
+<app-editor-unsaved-changes [state]="leaveState" [busy]="busy()" />

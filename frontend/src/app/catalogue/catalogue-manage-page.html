@@ -1,5 +1,8 @@
 @if (isOwner()) {
-  <section class="manage-page">
+  <section
+    class="manage-page"
+    [attr.inert]="leaveState.open() || localeNavigation.leaving() ? '' : null"
+  >
     <header class="editor-hero">
       <a class="editor-back-link" [routerLink]="returnTree()"
         ><span aria-hidden="true">←</span

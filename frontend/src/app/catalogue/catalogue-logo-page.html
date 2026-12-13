@@ -3,7 +3,7 @@
     class="logo-page"
     [class.embedded]="embedded()"
     [class.language-card]="!!embeddedLocale"
-    [attr.inert]="leaveState.open() ? '' : null"
+    [attr.inert]="leaveState.open() || localeNavigation.leaving() ? '' : null"
   >
     @if (!embedded()) {
       <nav class="breadcrumb">

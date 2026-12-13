@@ -1,9 +1,11 @@
 import { DOCUMENT } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { catchError, map, Observable, of } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { catchError, map, Observable, of, Subscription, timeout } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
+import { PendingLocaleNavigationService } from './pending-locale-navigation.service';
 
 export type AppLocale = 'en' | 'ru';
 
@@ -12,10 +14,19 @@ export class LocaleService {
   private readonly apiBase = inject(API_BASE_URL);
   private readonly document = inject(DOCUMENT);
   private readonly http = inject(HttpClient);
+  private readonly navigation = inject(PendingLocaleNavigationService);
+  private switchPending = false;
+  private switchGeneration = 0;
+  private preferenceRequest?: Subscription;
   readonly current: AppLocale = this.document.documentElement.lang === 'ru' ? 'ru' : 'en';
 
   constructor() {
     this.remember(this.current);
+    this.navigation.cancelled$.pipe(takeUntilDestroyed()).subscribe(() => {
+      this.switchGeneration += 1;
+      this.switchPending = false;
+      this.preferenceRequest?.unsubscribe();
+    });
   }
 
   url(locale: AppLocale): string {
@@ -31,21 +42,42 @@ export class LocaleService {
   }
 
   switch(event: Event, locale: AppLocale, authenticated: boolean): void {
-    if (locale === this.current) {
-      event.preventDefault();
-      return;
-    }
     event.preventDefault();
-    this.remember(locale);
-    const navigate = () =>
-      this.document.location.assign(
-        '__TAURI_INTERNALS__' in globalThis ? this.nativeUrl(locale) : this.url(locale),
-      );
-    if (!authenticated) {
-      navigate();
-      return;
-    }
-    this.updatePreference(locale).subscribe({ next: navigate });
+    if (locale === this.current || this.switchPending) return;
+    this.switchPending = true;
+    const generation = ++this.switchGeneration;
+    const destination =
+      '__TAURI_INTERNALS__' in globalThis ? this.nativeUrl(locale) : this.url(locale);
+    const proceed = (allowed: boolean) => {
+      if (generation !== this.switchGeneration) return;
+      if (!allowed) {
+        this.switchPending = false;
+        return;
+      }
+      const navigate = () => {
+        if (generation !== this.switchGeneration || !this.navigation.armUnload()) return;
+        try {
+          this.document.location.assign(destination);
+        } catch {
+          this.navigation.cancel();
+          this.remember(this.current);
+        }
+      };
+      if (!authenticated) {
+        this.remember(locale);
+        navigate();
+        return;
+      }
+      this.preferenceRequest = this.updatePreference(locale)
+        .pipe(
+          timeout(2500),
+          catchError(() => of(false)),
+        )
+        .subscribe({ next: navigate });
+    };
+    const decision = this.navigation.request();
+    if (typeof decision === 'boolean') proceed(decision);
+    else void decision.then(proceed);
   }
 
   updatePreference(locale: AppLocale): Observable<boolean> {

@@ -1,4 +1,7 @@
-<section class="auth-shell">
+<section
+  class="auth-shell"
+  [attr.inert]="leaveState.open() || localeNavigation.leaving() ? '' : null"
+>
   <div class="auth-hero" aria-hidden="true">
     <img src="brand/oma-verstas-auth-car-grey-red-v1.png" width="1671" height="941" alt="" />
   </div>
@@ -272,3 +275,5 @@
     }
   </section>
 </section>
+
+<app-editor-unsaved-changes [state]="leaveState" [busy]="busy()" />

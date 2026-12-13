@@ -4,6 +4,7 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  HostListener,
   inject,
   Injector,
   OnInit,
@@ -19,12 +20,14 @@ import { AuthService } from '../core/auth.service';
 import { safeReleaseReturnUrl } from '../core/release-features';
 import { PRIVACY_POLICY_VERSION, TERMS_VERSION } from '../core/legal-documents';
 import { LocaleService } from '../core/locale.service';
+import { PendingLocaleNavigationService } from '../core/pending-locale-navigation.service';
 import { AccountPasswordField } from '../account/password-field';
+import { EditorLeaveState, EditorUnsavedChangesDialog } from '../ui/editor-unsaved-changes';
 
 type AuthMode = 'login' | 'register' | 'verify' | 'forgot' | 'reset';
 
 @Component({
-  imports: [AccountPasswordField, ReactiveFormsModule, RouterLink],
+  imports: [AccountPasswordField, EditorUnsavedChangesDialog, ReactiveFormsModule, RouterLink],
   selector: 'app-auth-page',
   styleUrl: './auth-page.scss',
   templateUrl: './auth-page.html',
@@ -36,6 +39,9 @@ export class AuthPage implements OnInit {
   private readonly router = inject(Router);
   private readonly injector = inject(Injector);
   private readonly destroyRef = inject(DestroyRef);
+  protected readonly localeNavigation = inject(PendingLocaleNavigationService);
+  readonly leaveState = new EditorLeaveState();
+  private localeBaseline: string | null = null;
   private readonly verificationTarget = viewChild<ElementRef<HTMLElement>>('verificationTarget');
   protected readonly authLinkQuery = { returnUrl: this.requestedReturnUrl() };
   protected readonly mode = this.route.snapshot.data['mode'] as AuthMode;
@@ -76,14 +82,43 @@ export class AuthPage implements OnInit {
       validators: [Validators.requiredTrue],
     }),
   });
+  private readonly localeGuard = this.localeNavigation.register(() =>
+    this.leaveState.request(this.hasUnsavedChanges()),
+  );
+
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      this.localeGuard.destroy();
+      this.leaveState.destroy();
+      this.localeBaseline = null;
+    });
+  }
 
   ngOnInit(): void {
+    this.localeBaseline = this.formSnapshot();
     if (this.mode === 'register') {
       this.auth.registrationInviteOnly().subscribe({
         next: (inviteOnly) => this.inviteOnly.set(inviteOnly),
         error: () => this.inviteOnly.set(null),
       });
     }
+  }
+
+  hasUnsavedChanges(): boolean {
+    return (
+      this.busy() || (this.localeBaseline !== null && this.formSnapshot() !== this.localeBaseline)
+    );
+  }
+
+  private formSnapshot(): string {
+    return JSON.stringify(this.form.getRawValue());
+  }
+
+  @HostListener('window:beforeunload', ['$event'])
+  protected beforeUnload(event: BeforeUnloadEvent): void {
+    if (this.localeGuard.consumeApprovedUnload() || !this.hasUnsavedChanges()) return;
+    event.preventDefault();
+    event.returnValue = '';
   }
 
   protected canSubmit(): boolean {
@@ -118,6 +153,7 @@ export class AuthPage implements OnInit {
     this.loginNeedsVerification.set(false);
     this.busy.set(true);
     const value = this.form.getRawValue();
+    const submittedSnapshot = this.formSnapshot();
     let request;
     switch (this.mode) {
       case 'register':
@@ -146,6 +182,7 @@ export class AuthPage implements OnInit {
           .pipe(finalize(() => this.busy.set(false)))
           .subscribe({
             next: (user) => {
+              this.localeBaseline = submittedSnapshot;
               const navigate = () => void this.router.navigateByUrl(this.returnUrl());
               if (user.preferred_locale === this.locale.current) navigate();
               else this.locale.updatePreference(this.locale.current).subscribe({ next: navigate });
@@ -158,12 +195,16 @@ export class AuthPage implements OnInit {
         return;
     }
     request.pipe(finalize(() => this.busy.set(false))).subscribe({
-      next: () => this.success.set(this.successMessage()),
+      next: () => {
+        this.localeBaseline = submittedSnapshot;
+        this.success.set(this.successMessage());
+      },
       error: (error: unknown) => this.error.set(this.auth.handleError(error)),
     });
   }
 
   private confirmAddress(token: string): void {
+    const submittedSnapshot = this.formSnapshot();
     this.auth
       .verifyEmail(token)
       .pipe(
@@ -172,6 +213,7 @@ export class AuthPage implements OnInit {
       )
       .subscribe({
         next: (result) => {
+          this.localeBaseline = submittedSnapshot;
           this.success.set(
             result.already_verified
               ? $localize`:@@verificationAlreadyComplete:Your email is already confirmed. Sign in to continue.`

@@ -1,4 +1,7 @@
-<section class="account-page" [attr.inert]="leaveState.open() ? '' : null">
+<section
+  class="account-page"
+  [attr.inert]="leaveState.open() || localeNavigation.leaving() ? '' : null"
+>
   <header class="account-hero">
     <h1 i18n="@@accountMyAccountTitle">My account</h1>
     <p i18n="@@accountHeroDescription">
@@ -282,15 +285,15 @@
   <div
     class="account-modal-backdrop"
     role="presentation"
-    [attr.inert]="leaveState.open() ? '' : null"
-    [attr.aria-hidden]="leaveState.open() ? 'true' : null"
+    [attr.inert]="leaveState.open() || localeNavigation.leaving() ? '' : null"
+    [attr.aria-hidden]="leaveState.open() || localeNavigation.leaving() ? 'true' : null"
     (mousedown)="closeModal()"
   >
     <section
       appDialogFocus
       class="account-modal"
       role="dialog"
-      [attr.aria-modal]="!leaveState.open()"
+      [attr.aria-modal]="!leaveState.open() && !localeNavigation.leaving()"
       aria-labelledby="account-modal-title"
       [attr.aria-describedby]="
         kind !== 'email' && hasAccountDraftChanges()

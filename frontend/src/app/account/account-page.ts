@@ -26,6 +26,7 @@ import { AuthService, LegalAcceptanceStatus } from '../core/auth.service';
 import { PRIVACY_POLICY_VERSION, TERMS_VERSION } from '../core/legal-documents';
 import { localizedCountNoun } from '../core/localized-count';
 import { ReleaseFeatures } from '../core/release-features';
+import { PendingLocaleNavigationService } from '../core/pending-locale-navigation.service';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { EditorLeaveState, EditorUnsavedChangesDialog } from '../ui/editor-unsaved-changes';
 import { AccountApiService, AccountDeletionReceipt, AccountProfile } from './account-api.service';
@@ -53,6 +54,8 @@ function passwordsMatch(control: AbstractControl): ValidationErrors | null {
 export class AccountPage implements OnInit {
   protected readonly auth = inject(AuthService);
   readonly leaveState = new EditorLeaveState();
+  protected readonly localeNavigation = inject(PendingLocaleNavigationService);
+  private readonly localeGuard = this.localeNavigation.register(() => this.canDeactivate());
   private readonly api = inject(AccountApiService);
   private readonly release = inject(ReleaseFeatures);
   private readonly route = inject(ActivatedRoute);
@@ -141,6 +144,7 @@ export class AccountPage implements OnInit {
 
   constructor() {
     this.destroyRef.onDestroy(() => {
+      this.localeGuard.destroy();
       this.leaveState.destroy();
       this.requests.unsubscribe();
     });
@@ -193,6 +197,7 @@ export class AccountPage implements OnInit {
   }
   @HostListener('window:beforeunload', ['$event'])
   protected beforeUnload(event: BeforeUnloadEvent): void {
+    if (this.localeGuard.consumeApprovedUnload()) return;
     if (!this.hasUnsavedChanges()) return;
     event.preventDefault();
     event.returnValue = '';
@@ -203,7 +208,8 @@ export class AccountPage implements OnInit {
   protected hasAccountDraftChanges(): boolean {
     return (
       this.detailsChanged() ||
-      Object.values(this.passwords.getRawValue()).some((value) => value.length > 0)
+      Object.values(this.passwords.getRawValue()).some((value) => value.length > 0) ||
+      Object.values(this.legalChoices.getRawValue()).some(Boolean)
     );
   }
   protected load(): void {

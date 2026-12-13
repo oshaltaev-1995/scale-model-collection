@@ -31,4 +31,25 @@ describe('AdminService', () => {
     expect(request.request.headers.get('Content-Type')).toBe('application/json');
     request.flush({});
   });
+  it('omits a hidden moderator role from a partial delegated-capability update', () => {
+    service
+      .updateRoles('participant/a', {
+        closed_alpha_participant: false,
+        is_catalogue_reviewer: true,
+      })
+      .subscribe();
+    const request = http.expectOne('/api/v1/admin/users/participant%2Fa/roles');
+    expect(request.request.method).toBe('PATCH');
+    expect(request.request.body).toEqual({
+      closed_alpha_participant: false,
+      is_catalogue_reviewer: true,
+    });
+    expect(request.request.body).not.toHaveProperty('is_community_moderator');
+    request.flush({
+      user_id: 'participant/a',
+      closed_alpha_participant: false,
+      is_catalogue_reviewer: true,
+      is_community_moderator: true,
+    });
+  });
 });

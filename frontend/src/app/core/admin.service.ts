@@ -78,7 +78,10 @@ export class AdminService {
     return this.http.get<AdminUserPage>(`${this.apiBase}/admin/users`, { params });
   }
 
-  updateRoles(userId: string, roles: Omit<DelegatedRoles, 'user_id'>): Observable<DelegatedRoles> {
+  updateRoles(
+    userId: string,
+    roles: Partial<Omit<DelegatedRoles, 'user_id'>>,
+  ): Observable<DelegatedRoles> {
     return this.http.patch<DelegatedRoles>(
       `${this.apiBase}/admin/users/${encodeURIComponent(userId)}/roles`,
       roles,

@@ -13,6 +13,7 @@ import {
   CatalogueLogoTargetSearch,
 } from '../core/catalogue-logo.service';
 import { AuthService } from '../core/auth.service';
+import { PendingLocaleNavigationService } from '../core/pending-locale-navigation.service';
 import { CatalogueService } from '../core/catalogue.service';
 import { CatalogueLogoPage } from './catalogue-logo-page';
 
@@ -481,6 +482,30 @@ describe('CatalogueLogoPage', () => {
     expect(page().selectedFile).toBeNull();
   });
 
+  it('keeps a selected standalone logo on locale Stay and consumes only its approved unload', async () => {
+    await selectTarget();
+    const file = pngFile('language-draft.png');
+    completeOwnWork(file);
+    const navigation = TestBed.inject(PendingLocaleNavigationService);
+    const pending = navigation.request();
+    await reviewContextChange('Stay');
+    expect(await pending).toBe(false);
+    expect(page().selectedFile).toBe(file);
+    expect(page().rightsConfirmed).toBe(true);
+    expect(page().previewUrl()).toBe('blob:logo-preview');
+    expect(api.createUploadIntent).not.toHaveBeenCalled();
+    const leave = navigation.request();
+    await reviewContextChange('Leave without saving');
+    expect(await leave).toBe(true);
+    expect(navigation.armUnload()).toBe(true);
+    const approved = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(approved);
+    expect(approved.defaultPrevented).toBe(false);
+    const ordinary = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(ordinary);
+    expect(ordinary.defaultPrevented).toBe(true);
+    navigation.cancel();
+  });
   it('uses a natural-height text fallback instead of an empty logo frame', async () => {
     await selectTarget(EMPTY_DETAIL);
     const root = fixture.nativeElement as HTMLElement;

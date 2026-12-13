@@ -17,6 +17,7 @@ import { finalize, Subscription } from 'rxjs';
 
 import { AccountApiService } from '../account/account-api.service';
 import { AuthService } from '../core/auth.service';
+import { PendingLocaleNavigationService } from '../core/pending-locale-navigation.service';
 import { CatalogueService } from '../core/catalogue.service';
 import {
   authoringDisplayName,
@@ -68,6 +69,8 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
   private creationManufacturer = '';
   private formBaseline: string | null = null;
   protected readonly leaveState = new EditorLeaveState();
+  protected readonly localeNavigation = inject(PendingLocaleNavigationService);
+  private readonly localeGuard = this.localeNavigation.register(() => this.canDeactivate());
   private profileLoaded = false;
   protected readonly logoGroup = signal<'deagostini' | 'nash-avtoprom' | null>(null);
   protected readonly logoTargetLoading = signal(false);
@@ -118,6 +121,7 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.localeGuard.destroy();
     this.leaveState.destroy();
     this.generation += 1;
     this.subscriptions.unsubscribe();
@@ -142,6 +146,7 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
 
   @HostListener('window:beforeunload', ['$event'])
   protected beforeUnload(event: BeforeUnloadEvent): void {
+    if (this.localeGuard.consumeApprovedUnload()) return;
     if (!this.hasPendingChanges()) return;
     event.preventDefault();
     event.returnValue = '';

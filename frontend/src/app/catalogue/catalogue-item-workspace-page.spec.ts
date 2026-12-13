@@ -7,6 +7,7 @@ import { BehaviorSubject, Observable, of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { AuthService } from '../core/auth.service';
+import { PendingLocaleNavigationService } from '../core/pending-locale-navigation.service';
 import { AuthoringRecord, CatalogueAuthoringService } from '../core/catalogue-authoring.service';
 import {
   CatalogueIllustrationItemPublication,
@@ -1555,6 +1556,41 @@ describe('CatalogueItemWorkspacePage', () => {
       'Object storage is temporarily unavailable.',
     );
     expect(media.finalize).not.toHaveBeenCalled();
+  });
+  it('registers model and pending image drafts for a language change without a same-item bypass', async () => {
+    await render();
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const component = fixture.componentInstance as unknown as {
+      colourName: string;
+      selectedFile: File | null;
+    };
+    const file = new File(['unuploaded'], 'pending-language.png', { type: 'image/png' });
+    component.colourName = 'Uncommitted blue';
+    component.selectedFile = file;
+    const navigation = TestBed.inject(PendingLocaleNavigationService);
+    const guard = vi.spyOn(fixture.componentInstance, 'canDeactivate');
+    const pending = navigation.request();
+    fixture.detectChanges();
+    expect(guard).toHaveBeenLastCalledWith();
+    root.querySelector<HTMLButtonElement>('[role=alertdialog] .primary')!.click();
+    expect(await pending).toBe(false);
+    expect(component.colourName).toBe('Uncommitted blue');
+    expect(component.selectedFile).toBe(file);
+    expect(authoring.update).not.toHaveBeenCalled();
+    expect(media.finalize).not.toHaveBeenCalled();
+    const leave = navigation.request();
+    fixture.detectChanges();
+    root.querySelector<HTMLButtonElement>('[role=alertdialog] .danger-outline')!.click();
+    expect(await leave).toBe(true);
+    expect(navigation.armUnload()).toBe(true);
+    const approved = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(approved);
+    expect(approved.defaultPrevented).toBe(false);
+    const ordinary = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(ordinary);
+    expect(ordinary.defaultPrevented).toBe(true);
+    navigation.cancel();
   });
   it('protects model colour edits, accepts successful Save, and detects edits after that save', async () => {
     await render();

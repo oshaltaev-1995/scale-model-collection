@@ -5,6 +5,7 @@ import { of, Subject, throwError } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
 import { LocaleService } from '../core/locale.service';
+import { PendingLocaleNavigationService } from '../core/pending-locale-navigation.service';
 import { AuthPage } from './auth-page';
 
 type AuthMode = 'login' | 'register' | 'verify' | 'forgot' | 'reset';
@@ -75,6 +76,111 @@ function submit(fixture: ComponentFixture<AuthPage>): void {
 
 describe('AuthPage mode-specific submission', () => {
   afterEach(() => TestBed.resetTestingModule());
+
+  it.each(['login', 'register', 'forgot', 'reset', 'verify'] as const)(
+    'protects current %s input on locale leave while Stay preserves all entered values',
+    async (mode) => {
+      const fixture = await render(mode, mode === 'reset' ? 'synthetic-prefilled-token' : '');
+      const navigation = TestBed.inject(PendingLocaleNavigationService);
+      expect(fixture.componentInstance.hasUnsavedChanges()).toBe(false);
+      expect(navigation.request()).toBe(true);
+      navigation.cancel();
+      if (mode === 'verify') {
+        fill(fixture, '#resend-email', 'draft@example.test');
+        fill(fixture, '#token', 'synthetic-manual-token');
+      } else if (mode === 'reset') {
+        fill(fixture, '#password', 'synthetic unsaved password');
+        fill(fixture, '#token', 'synthetic-modified-token');
+      } else {
+        fill(fixture, '#email', 'draft@example.test');
+        if (mode !== 'forgot') fill(fixture, '#password', 'synthetic unsaved password');
+      }
+      if (mode === 'register') {
+        for (const id of ['accept-terms', 'acknowledge-privacy']) {
+          const checkbox = fixture.nativeElement.querySelector('#' + id) as HTMLInputElement;
+          checkbox.checked = true;
+          checkbox.dispatchEvent(new Event('change'));
+        }
+      }
+      const form = (fixture.componentInstance as unknown as { form: { getRawValue(): unknown } })
+        .form;
+      const draft = form.getRawValue();
+      const updateLocale = vi.spyOn(TestBed.inject(LocaleService), 'updatePreference');
+      const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+      const cookie = document.cookie;
+      const decision = navigation.request();
+      fixture.detectChanges();
+      const root = fixture.nativeElement as HTMLElement;
+      expect(root.querySelector('[role="alertdialog"]')?.textContent).toContain('Unsaved changes');
+      expect(root.querySelector('.auth-shell')?.hasAttribute('inert')).toBe(true);
+      root.querySelector<HTMLButtonElement>('app-editor-unsaved-changes .primary')!.click();
+      expect(await decision).toBe(false);
+      fixture.detectChanges();
+      expect(form.getRawValue()).toEqual(draft);
+      expect(fixture.componentInstance.hasUnsavedChanges()).toBe(true);
+      expect(root.querySelector('.auth-shell')?.hasAttribute('inert')).toBe(false);
+      expect(updateLocale).not.toHaveBeenCalled();
+      expect(navigate).not.toHaveBeenCalled();
+      expect(document.cookie).toBe(cookie);
+      const reload = new Event('beforeunload', { cancelable: true });
+      window.dispatchEvent(reload);
+      expect(reload.defaultPrevented).toBe(true);
+    },
+  );
+
+  it('treats a URL-prefilled verification token as clean and suppresses only one approved document unload', async () => {
+    const fixture = await render('verify', 'synthetic-prefilled-token');
+    expect(fixture.componentInstance.hasUnsavedChanges()).toBe(false);
+    const clean = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(clean);
+    expect(clean.defaultPrevented).toBe(false);
+    const form = (
+      fixture.componentInstance as unknown as {
+        form: { controls: { token: { setValue(value: string): void } } };
+      }
+    ).form;
+    form.controls.token.setValue('synthetic-new-token');
+    const navigation = TestBed.inject(PendingLocaleNavigationService);
+    const decision = navigation.request();
+    fixture.detectChanges();
+    fixture.nativeElement.querySelector('app-editor-unsaved-changes .danger-outline').click();
+    expect(await decision).toBe(true);
+    expect(navigation.armUnload()).toBe(true);
+    const approved = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(approved);
+    expect(approved.defaultPrevented).toBe(false);
+    navigation.cancel();
+    const laterReload = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(laterReload);
+    expect(laterReload.defaultPrevented).toBe(true);
+  });
+
+  it('keeps an active verification request pending while Stay closes the locale warning', async () => {
+    const fixture = await render('verify', 'synthetic-prefilled-token');
+    const pending = new Subject<{ code: string }>();
+    vi.mocked(TestBed.inject(AuthService).verifyEmail).mockReturnValueOnce(pending);
+    submit(fixture);
+    const navigation = TestBed.inject(PendingLocaleNavigationService);
+    const decision = navigation.request();
+    fixture.detectChanges();
+    const leave = fixture.nativeElement.querySelector(
+      'app-editor-unsaved-changes .danger-outline',
+    ) as HTMLButtonElement;
+    expect(leave.disabled).toBe(true);
+    expect(fixture.nativeElement.querySelector('[role="alertdialog"]')?.textContent).toContain(
+      'Wait for the current action',
+    );
+    fixture.nativeElement.querySelector('app-editor-unsaved-changes .primary').click();
+    expect(await decision).toBe(false);
+    expect(pending.observed).toBe(true);
+    pending.next({ code: 'AUTH_EMAIL_VERIFIED' });
+    pending.complete();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.hasUnsavedChanges()).toBe(false);
+    fixture.destroy();
+    expect(navigation.request()).toBe(true);
+    navigation.cancel();
+  });
 
   it.each(['login', 'register'] as const)(
     'presents the %s form with the standalone car artwork and no demo or marketing block',

@@ -30,6 +30,7 @@ import {
 } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
+import { PendingLocaleNavigationService } from '../core/pending-locale-navigation.service';
 import {
   authoringDisplayName,
   AuthoringInput,
@@ -246,6 +247,8 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   protected revokeReason = '';
 
   protected readonly leaveState = new EditorLeaveState();
+  protected readonly localeNavigation = inject(PendingLocaleNavigationService);
+  private readonly localeGuard = this.localeNavigation.register(() => this.canDeactivate());
   private formBaseline: string | null = null;
   private imageBaseline: string | null = null;
   private uploadReturnFocus: HTMLElement | null = null;
@@ -304,6 +307,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.localeGuard.destroy();
     this.leaveState.destroy();
     this.destroyed = true;
     this.viewGeneration += 1;
@@ -334,6 +338,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
 
   @HostListener('window:beforeunload', ['$event'])
   protected beforeUnload(event: BeforeUnloadEvent): void {
+    if (this.localeGuard.consumeApprovedUnload()) return;
     if (!this.hasPendingChanges()) return;
     event.preventDefault();
     event.returnValue = '';

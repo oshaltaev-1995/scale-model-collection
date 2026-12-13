@@ -1,4 +1,7 @@
-<section class="item-workspace">
+<section
+  class="item-workspace"
+  [attr.inert]="leaveState.open() || localeNavigation.leaving() ? '' : null"
+>
   <header class="workspace-header">
     <div>
       <a class="editor-back-link" [routerLink]="returnTree()"

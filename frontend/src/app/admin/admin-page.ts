@@ -1,5 +1,13 @@
 import { DatePipe, JsonPipe } from '@angular/common';
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  HostListener,
+  inject,
+  OnDestroy,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { finalize, forkJoin } from 'rxjs';
@@ -13,24 +21,42 @@ import {
 } from '../core/admin.service';
 import { AuthService } from '../core/auth.service';
 import { ReleaseFeatures } from '../core/release-features';
+import { PendingLocaleNavigationService } from '../core/pending-locale-navigation.service';
+import { EditorLeaveState, EditorUnsavedChangesDialog } from '../ui/editor-unsaved-changes';
 import { InfoDisclosure } from '../ui/info-disclosure';
 
 @Component({
-  imports: [DatePipe, FormsModule, InfoDisclosure, JsonPipe, RouterLink],
+  imports: [
+    DatePipe,
+    FormsModule,
+    InfoDisclosure,
+    JsonPipe,
+    RouterLink,
+    EditorUnsavedChangesDialog,
+  ],
   selector: 'app-admin-page',
   styleUrl: './admin-page.scss',
   templateUrl: './admin-page.html',
 })
-export class AdminPage implements OnInit {
+export class AdminPage implements OnInit, OnDestroy {
   private readonly admin = inject(AdminService);
   protected readonly auth = inject(AuthService);
   protected readonly release = inject(ReleaseFeatures);
+  protected readonly localeNavigation = inject(PendingLocaleNavigationService);
+  protected readonly leaveState = new EditorLeaveState();
+  private readonly localeGuard = this.localeNavigation.register(() =>
+    this.leaveState.request(this.hasPendingChanges()),
+  );
+  private readonly roleBaselines = new Map<string, string>();
   protected readonly users = signal<AdminUser[]>([]);
   protected readonly invitations = signal<AdminInvitation[]>([]);
   protected readonly auditEvents = signal<AdminAuditEvent[]>([]);
   protected readonly loading = signal(true);
   protected readonly pendingUserId = signal<string | null>(null);
   protected readonly pendingInvitationId = signal<string | null>(null);
+  protected readonly busy = computed(() =>
+    Boolean(this.pendingUserId() || this.pendingInvitationId()),
+  );
   protected readonly error = signal('');
   protected readonly notice = signal('');
   protected readonly userTotal = signal(0);
@@ -53,6 +79,43 @@ export class AdminPage implements OnInit {
     this.loadAll();
   }
 
+  ngOnDestroy(): void {
+    this.leaveState.destroy();
+    this.localeGuard.destroy();
+  }
+
+  @HostListener('window:beforeunload', ['$event'])
+  protected beforeUnload(event: BeforeUnloadEvent): void {
+    if (this.localeGuard.consumeApprovedUnload() || !this.hasPendingChanges()) return;
+    event.preventDefault();
+    event.returnValue = '';
+  }
+
+  private hasPendingChanges(): boolean {
+    return (
+      this.busy() ||
+      Boolean(this.invitationEmail.trim()) ||
+      this.users().some((user) => {
+        const baseline = this.roleBaselines.get(user.id);
+        return baseline !== undefined && baseline !== this.roleSnapshot(user);
+      })
+    );
+  }
+
+  private roleSnapshot(user: AdminUser): string {
+    return JSON.stringify([
+      user.closed_alpha_participant,
+      user.is_catalogue_reviewer,
+      ...(this.release.socialEnabled ? [user.is_community_moderator] : []),
+    ]);
+  }
+
+  private applyUsers(users: AdminUser[]): void {
+    this.users.set(users);
+    this.roleBaselines.clear();
+    for (const user of users) this.roleBaselines.set(user.id, this.roleSnapshot(user));
+  }
+
   protected loadAll(): void {
     this.loading.set(true);
     this.error.set('');
@@ -64,7 +127,7 @@ export class AdminPage implements OnInit {
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: ({ users, invitations, audit }) => {
-          this.users.set(users.users);
+          this.applyUsers(users.users);
           this.userTotal.set(users.total);
           this.invitations.set(invitations.invitations);
           this.invitationTotal.set(invitations.total);
@@ -82,7 +145,7 @@ export class AdminPage implements OnInit {
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: (page) => {
-          this.users.set(page.users);
+          this.applyUsers(page.users);
           this.userTotal.set(page.total);
         },
         error: (error) => this.error.set(this.admin.errorMessage(error)),
@@ -91,6 +154,7 @@ export class AdminPage implements OnInit {
 
   protected saveRoles(user: AdminUser): void {
     if (user.is_owner_admin || user.id === this.auth.user()?.id) return;
+    const submittedRoles = this.roleSnapshot(user);
     this.pendingUserId.set(user.id);
     this.error.set('');
     this.notice.set('');
@@ -98,17 +162,20 @@ export class AdminPage implements OnInit {
       .updateRoles(user.id, {
         closed_alpha_participant: user.closed_alpha_participant,
         is_catalogue_reviewer: user.is_catalogue_reviewer,
-        is_community_moderator: user.is_community_moderator,
+        // The backend supports partial capability updates. Hidden roles are not written.
+        ...(this.release.socialEnabled
+          ? { is_community_moderator: user.is_community_moderator }
+          : {}),
       })
       .pipe(finalize(() => this.pendingUserId.set(null)))
       .subscribe({
         next: () => {
+          this.roleBaselines.set(user.id, submittedRoles);
           this.notice.set($localize`:@@adminRolesSaved:Capabilities were saved and audited.`);
           this.refreshAudit();
         },
         error: (error) => {
           this.error.set(this.admin.errorMessage(error));
-          this.findUsers();
         },
       });
   }
@@ -148,7 +215,7 @@ export class AdminPage implements OnInit {
       .pipe(finalize(() => this.pendingInvitationId.set(null)))
       .subscribe({
         next: () => {
-          this.invitationEmail = '';
+          if (this.invitationEmail.trim() === email) this.invitationEmail = '';
           this.notice.set($localize`:@@adminInvitationCreated:The invitation is active.`);
           this.refreshInvitations();
           this.refreshAudit();

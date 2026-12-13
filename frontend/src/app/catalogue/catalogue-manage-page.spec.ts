@@ -6,6 +6,7 @@ import { afterEach, vi } from 'vitest';
 
 import { AccountApiService } from '../account/account-api.service';
 import { AuthService } from '../core/auth.service';
+import { PendingLocaleNavigationService } from '../core/pending-locale-navigation.service';
 import { CatalogueAuthoringService } from '../core/catalogue-authoring.service';
 import { CatalogueLogoService } from '../core/catalogue-logo.service';
 import { CatalogueService } from '../core/catalogue.service';
@@ -394,6 +395,38 @@ describe('CatalogueManagePage inline record editor', () => {
     expect(component.canDeactivate('/catalogue')).toBe(true);
   });
 
+  it.each([
+    { kind: 'manufacturers', edit: MAKER.id },
+    { kind: 'series', edit: SERIES.id },
+  ])('checks a document language change even for the same record identity: %j', async (query) => {
+    const root = await render(query);
+    await type(root, '#record-description-ru', 'Pending locale description');
+    const navigation = TestBed.inject(PendingLocaleNavigationService);
+    const guard = vi.spyOn(fixture.componentInstance, 'canDeactivate');
+    const pending = navigation.request();
+    fixture.detectChanges();
+    expect(guard).toHaveBeenLastCalledWith();
+    root.querySelector<HTMLButtonElement>('[role=alertdialog] .primary')!.click();
+    expect(await pending).toBe(false);
+    expect(root.querySelector<HTMLTextAreaElement>('#record-description-ru')!.value).toBe(
+      'Pending locale description',
+    );
+    expect(api.update).not.toHaveBeenCalled();
+    const leave = navigation.request();
+    fixture.detectChanges();
+    root.querySelector<HTMLButtonElement>('[role=alertdialog] .danger-outline')!.click();
+    expect(await leave).toBe(true);
+    fixture.detectChanges();
+    expect(root.querySelector('.manage-page')?.hasAttribute('inert')).toBe(true);
+    expect(navigation.armUnload()).toBe(true);
+    const approved = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(approved);
+    expect(approved.defaultPrevented).toBe(false);
+    const nextReload = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(nextReload);
+    expect(nextReload.defaultPrevented).toBe(true);
+    navigation.cancel();
+  });
   it('warns on reload only while modified, and accepts a successful save as the baseline', async () => {
     const root = await render({ kind: 'manufacturers', edit: MAKER.id });
     const clean = new Event('beforeunload', { cancelable: true });

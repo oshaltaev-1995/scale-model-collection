@@ -9,20 +9,19 @@
       [details]="current.description"
     >
       <p class="section-count">{{ modelCount(current.item_count) }}</p>
-      @if (
-        auth.user()?.is_owner_admin &&
-        (sectionKey === 'saratov-lineage' || current.landing_manufacturer_id)
-      ) {
-        <app-catalogue-section-actions
-          [manufacturerId]="current.landing_manufacturer_id || ''"
-          [groupKey]="sectionKey === 'saratov-lineage' ? saratovGroupKey : ''"
-          [returnUrl]="'/catalogue/sections/' + sectionKey"
+      @if (!workspace.demo && auth.user()?.is_owner_admin && current.landing_manufacturer_id) {
+        <app-catalogue-edit-link
+          headingAction
+          kind="manufacturers"
+          [identity]="current.landing_manufacturer_id!"
+          [logoGroup]="current.key"
+          [inline]="true"
         />
       }
     </app-catalogue-section-header>
   } @else {
     <header class="catalogue-header">
-      <div>
+      <div class="catalogue-hero-copy">
         <p class="ui-eyebrow" i18n="@@catalogueBrowseEyebrow">OMA VERSTAS reference library</p>
         @if (modelBrowserVisible()) {
           <h1 i18n="@@catalogueSearchLabel">Search Catalogue</h1>
@@ -42,6 +41,16 @@
           }
         </div>
       </div>
+      <div class="catalogue-hero-cars" aria-hidden="true">
+        <img
+          src="images/mila-catalogue-hero.webp"
+          alt=""
+          width="900"
+          height="600"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
     </header>
 
     @if (
@@ -50,8 +59,8 @@
       (catalogueSections().length || auth.user()?.is_owner_admin)
     ) {
       <section class="catalogue-overview" aria-labelledby="catalogue-makers-title">
-        <div class="catalogue-results-heading">
-          <div>
+        <div class="catalogue-results-heading catalogue-list-heading">
+          <div class="list-heading-copy">
             <p class="ui-eyebrow" i18n="@@catalogueBrowseByMakerEyebrow">Browse the library</p>
             <h2
               id="catalogue-makers-title"
@@ -62,24 +71,7 @@
               Manufacturers
             </h2>
           </div>
-          @if (!workspace.demo && auth.user()?.is_owner_admin) {
-            <a
-              class="create-manufacturer"
-              routerLink="/catalogue/manage"
-              [queryParams]="{ kind: 'manufacturers', create: 1 }"
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                <path
-                  d="M12 5v14M5 12h14"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                />
-              </svg>
-              <span i18n="@@catalogueContextCreateManufacturer">Create a manufacturer</span>
-            </a>
-          }
+          <app-catalogue-section-actions action="manufacturer" [returnUrl]="creationReturnUrl()" />
         </div>
         <ul class="catalogue-overview-grid">
           @for (catalogue of visibleCatalogues(); track catalogue.key) {
@@ -127,7 +119,15 @@
       id="catalogue-model-browser"
       aria-labelledby="catalogue-records-title"
     >
-      <h2 id="catalogue-records-title" i18n="@@catalogueModelsTab">Models</h2>
+      <div class="catalogue-list-heading">
+        <h2 id="catalogue-records-title" i18n="@@catalogueModelsTab">Models</h2>
+        <app-catalogue-section-actions
+          [manufacturerId]="manufacturerId || section()?.landing_manufacturer_id || ''"
+          [seriesId]="seriesId"
+          [groupKey]="sectionKey === 'saratov-lineage' ? saratovGroupKey : presentationGroup"
+          [returnUrl]="creationReturnUrl()"
+        />
+      </div>
       <app-catalogue-filter-toolbar
         idPrefix="catalogue"
         [search]="search"

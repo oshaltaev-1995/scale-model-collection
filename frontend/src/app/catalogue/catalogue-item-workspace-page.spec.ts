@@ -147,6 +147,84 @@ describe('CatalogueItemWorkspacePage', () => {
     }
   });
 
+  it('places one accessible photo editor after the original name and before localized fields', async () => {
+    await render();
+    const root = fixture.nativeElement as HTMLElement;
+    const form = root.querySelector<HTMLFormElement>('#catalogue-workspace-record-form')!;
+    const original = form.querySelector('#workspace-name')!;
+    const photo = form.querySelector('.record-photo')!;
+    const localized = form.querySelector('#workspace-name-ru')!;
+    expect(original.compareDocumentPosition(photo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(
+      photo.compareDocumentPosition(localized) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(root.querySelectorAll('.visual-panel')).toHaveLength(1);
+    expect(form.querySelector('form')).toBeNull();
+    const pencil = photo.querySelector<HTMLButtonElement>('.photo-edit-action')!;
+    expect(pencil.getAttribute('aria-label')).toBe('Replace image');
+    expect(pencil.getAttribute('type')).toBe('button');
+    pencil.click();
+    fixture.detectChanges();
+    expect(root.querySelector('input[type=file]')).not.toBeNull();
+    expect(authoring.update).not.toHaveBeenCalled();
+    expect(authoring.create).not.toHaveBeenCalled();
+  });
+
+  it('saves a real draft before opening photo upload for a new model', async () => {
+    await render({ itemId: 'new' });
+    const saved = { ...record(), id: 'item-created', editorial_state: 'draft' as const };
+    const response = new Subject<typeof saved>();
+    authoring.create.mockReturnValue(response);
+    authoring.get.mockReturnValue(of(saved));
+    const root = fixture.nativeElement as HTMLElement;
+    const add = root.querySelector<HTMLButtonElement>('.photo-add-action')!;
+    expect(add.disabled).toBe(true);
+    expect(root.querySelector('input[type=file]')).toBeNull();
+    const component = fixture.componentInstance as unknown as {
+      name: string;
+      manufacturerId: string;
+    };
+    component.name = 'New photo model';
+    component.manufacturerId = 'maker-a';
+    fixture.detectChanges();
+    expect(add.disabled).toBe(false);
+    add.click();
+    fixture.detectChanges();
+    expect(authoring.create).toHaveBeenCalledTimes(1);
+    expect(root.querySelector('input[type=file]')).toBeNull();
+    expect(media.createUploadIntent).not.toHaveBeenCalled();
+    expect(media.createQuickPublishIntent).not.toHaveBeenCalled();
+    response.next(saved);
+    response.complete();
+    fixture.detectChanges();
+    expect(router.navigate).toHaveBeenCalledWith(['/catalogue/manage/items', 'item-created'], {
+      queryParams: { return: '/catalogue/manage?page=2' },
+      replaceUrl: true,
+    });
+    expect(root.querySelector('input[type=file]')).not.toBeNull();
+    expect(media.createUploadIntent).not.toHaveBeenCalled();
+    expect(media.createQuickPublishIntent).not.toHaveBeenCalled();
+  });
+
+  it('pairs localized descriptions before additional facts and keeps grouping controls separate', async () => {
+    await render();
+    const root = fixture.nativeElement as HTMLElement;
+    const grid = root.querySelector('.localized-grid')!;
+    const labels = [...grid.querySelectorAll('label')].map((label) => label.getAttribute('for'));
+    expect(labels).toEqual([
+      'workspace-description-ru',
+      'workspace-description-en',
+      'workspace-prototype-years',
+      'workspace-release-date',
+      'workspace-order',
+      'workspace-aliases',
+    ]);
+    expect(
+      root.querySelector('.grouping-details app-catalogue-item-group-memberships'),
+    ).not.toBeNull();
+    expect(root.querySelector('.grouping-details h3')).toBeNull();
+  });
+
   it('uses the server-projected legacy fallback for the workspace title', async () => {
     await render({
       locale: 'ru',
@@ -186,6 +264,7 @@ describe('CatalogueItemWorkspacePage', () => {
     const group = root.querySelector<HTMLSelectElement>('#workspace-presentation-group')!;
     expect(root.textContent).toContain('Test manufacturer · Test series');
     expect(group.value).toBe('saratov-historical-lineage-v1');
+    expect(group.selectedOptions[0]?.textContent?.trim()).toBe('Saratov line');
     expect(group.closest<HTMLDetailsElement>('details')?.open).toBe(false);
 
     field.value = 'Contextual model';
@@ -1302,8 +1381,10 @@ describe('CatalogueItemWorkspacePage', () => {
     fixture.detectChanges();
 
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.textContent).toContain('No image yet');
-    expect(root.textContent).not.toContain('No Catalogue image yet');
+    expect(root.querySelector('.photo-empty app-catalogue-media-placeholder')).not.toBeNull();
+    expect(root.querySelector('.photo-add-action')?.textContent).toContain('Add photo');
+    expect(root.textContent).toContain('No Catalogue image yet');
+    expect(root.querySelector('.task-panel')).toBeNull();
   });
 
   it('offers a separate technical recheck of the exact stale candidate', async () => {

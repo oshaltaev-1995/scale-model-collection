@@ -31,10 +31,17 @@ import { CataloguePagination } from './catalogue-pagination';
 import { CatalogueSectionHeader } from './catalogue-section-header';
 
 import { CatalogueEditLink } from './catalogue-edit-link';
+import { CatalogueSectionActions } from './catalogue-section-actions';
 
 @Component({
   selector: 'app-catalogue-manufacturer-group-page',
-  imports: [CatalogueEditLink, CataloguePagination, CatalogueSectionHeader, RouterLink],
+  imports: [
+    CatalogueEditLink,
+    CataloguePagination,
+    CatalogueSectionActions,
+    CatalogueSectionHeader,
+    RouterLink,
+  ],
   templateUrl: './manufacturer-group-page.html',
   styleUrl: './manufacturer-group-page.scss',
 })

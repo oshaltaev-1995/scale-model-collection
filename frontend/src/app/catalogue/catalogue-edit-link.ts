@@ -7,6 +7,7 @@ import { WorkspaceScope } from '../core/workspace-scope';
 @Component({
   selector: 'app-catalogue-edit-link',
   imports: [RouterLink],
+  host: { '[class.inline]': 'inline()' },
   template: `
     @if (allowed() && identity()) {
       <a
@@ -14,10 +15,8 @@ import { WorkspaceScope } from '../core/workspace-scope';
           kind() === 'items' ? ['/catalogue/manage/items', identity()] : ['/catalogue/manage']
         "
         [queryParams]="queryParams()"
-        aria-label="Edit Catalogue card"
-        i18n-aria-label="@@catalogueEditCard"
-        title="Edit Catalogue card"
-        i18n-title="@@catalogueEditCard"
+        [attr.aria-label]="accessibleLabel()"
+        [attr.title]="accessibleLabel()"
       >
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
           <path
@@ -37,6 +36,17 @@ import { WorkspaceScope } from '../core/workspace-scope';
       position: absolute;
       inset: 12px 12px auto auto;
       z-index: 2;
+    }
+    :host(.inline) {
+      position: static;
+      inset: auto;
+      z-index: auto;
+      flex: 0 0 auto;
+    }
+    :host(.inline) a {
+      width: 48px;
+      height: 48px;
+      box-shadow: none;
     }
     a {
       display: grid;
@@ -61,6 +71,7 @@ import { WorkspaceScope } from '../core/workspace-scope';
 })
 export class CatalogueEditLink {
   readonly kind = input<'items' | 'manufacturers' | 'series'>('items');
+  readonly inline = input(false);
   readonly identity = input.required<string>();
   private readonly auth = inject(AuthService);
   private readonly workspace = inject(WorkspaceScope);
@@ -69,6 +80,13 @@ export class CatalogueEditLink {
     () => !this.workspace.demo && !!this.auth.user()?.is_owner_admin,
   );
   readonly logoGroup = input('');
+
+  protected accessibleLabel(): string {
+    if (this.kind() === 'manufacturers')
+      return $localize`:@@catalogueContextEditManufacturer:Edit manufacturer`;
+    if (this.kind() === 'series') return $localize`:@@catalogueContextEditSeries:Edit series`;
+    return $localize`:@@catalogueEditCard:Edit Catalogue card`;
+  }
 
   protected queryParams() {
     const navigation = this.router.lastSuccessfulNavigation?.();

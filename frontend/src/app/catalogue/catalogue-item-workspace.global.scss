@@ -366,3 +366,138 @@ app-catalogue-item-workspace-page {
     width: auto;
   }
 }
+
+// Compact editor photograph; this scope does not change public card illustrations.
+app-catalogue-item-workspace-page {
+  .photo-preview {
+    position: relative;
+  }
+  .record-photo .image-frame {
+    aspect-ratio: 3 / 2;
+  }
+  .photo-edit-action {
+    position: absolute;
+    inset: 12px 12px auto auto;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    min-height: 48px;
+    padding: 0;
+    border: 1px solid #243447;
+    border-radius: 50%;
+    background: #f5efe8;
+    color: #243447;
+    box-shadow: 0 2px 6px #17243020;
+    cursor: pointer;
+  }
+  .photo-preview:has(figcaption) .photo-edit-action {
+    top: 44px;
+  }
+  .photo-edit-action:not(:disabled):hover {
+    background: #243447;
+    color: #f5efe8;
+  }
+  .photo-edit-action:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .photo-edit-action:focus-visible {
+    outline: 2px solid #a63d40;
+    outline-offset: 3px;
+  }
+  .photo-edit-action svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .photo-edit-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .empty-image-state.photo-empty {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0;
+    padding: 0;
+    aspect-ratio: 3 / 2;
+    border: 1px solid #d8d5d0;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .photo-empty app-catalogue-media-placeholder {
+    align-self: stretch;
+    min-height: 0;
+  }
+  .photo-empty .catalogue-media-placeholder {
+    padding: 12px;
+    gap: 8px;
+  }
+  .photo-empty .catalogue-media-placeholder img {
+    max-height: 70px;
+    max-width: 60%;
+    width: auto;
+  }
+  .photo-add-action {
+    justify-self: center;
+    margin: 0 12px 16px;
+  }
+  .photo-help {
+    margin: 0;
+    color: #526170;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+app-catalogue-item-workspace-page {
+  // The image is part of the record form; pending image tasks remain a separate flow.
+  .workspace-main.owner-flow {
+    width: min(100%, 480px);
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'task';
+  }
+  .record-photo {
+    width: min(100%, 480px);
+    margin-inline: auto;
+  }
+  .record-photo .editor-photo-panel {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    grid-area: auto;
+  }
+  .record-photo #workspace-visual-title {
+    font:
+      600 17px / 1.4 'IBM Plex Sans Variable',
+      'IBM Plex Sans',
+      sans-serif;
+  }
+  .record-form .localized-grid {
+    align-items: start;
+    gap: 20px 24px;
+  }
+  :is(#workspace-description-ru, #workspace-description-en) {
+    min-height: 132px;
+    resize: vertical;
+  }
+  .record-editor .existing-aliases {
+    overflow-wrap: anywhere;
+  }
+  .creation-grouping-content {
+    display: grid;
+    gap: 16px;
+    padding-top: 16px;
+  }
+}

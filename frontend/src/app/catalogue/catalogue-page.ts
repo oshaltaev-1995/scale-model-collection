@@ -291,6 +291,10 @@ export class CataloguePage implements OnInit, OnDestroy {
     );
   }
 
+  protected creationReturnUrl(): string {
+    return this.router.url || '/catalogue';
+  }
+
   protected manufacturerChanged(value: string): void {
     this.manufacturerId = value.startsWith('manufacturer:') ? value.slice(13) : '';
     this.manufacturerGroup = value.startsWith('group:') ? value.slice(6) : '';

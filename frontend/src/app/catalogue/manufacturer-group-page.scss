@@ -1,3 +1,4 @@
+@use 'catalogue-list-actions' as list;
 :host {
   display: block;
   width: 100%;
@@ -238,3 +239,5 @@ button:focus-visible {
 .manufacturer-grid li {
   position: relative;
 }
+
+@include list.headings;

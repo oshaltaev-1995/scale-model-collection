@@ -28,6 +28,10 @@
   gap: 16px;
 }
 .taxonomy-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
   width: 100%;
   min-width: 0;
 }

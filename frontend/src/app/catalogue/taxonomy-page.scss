@@ -1,3 +1,4 @@
+@use 'catalogue-list-actions' as list;
 @use 'catalogue-card-layout';
 :host {
   display: block;
@@ -54,6 +55,7 @@ a:hover {
   color: #d3d6da;
 }
 .maker-series,
+.maker-model-management,
 .series-records,
 .model-browser {
   width: min(100%, 1440px);
@@ -215,6 +217,7 @@ button:focus-visible {
     padding-inline: 56px;
   }
   .maker-series,
+  .maker-model-management,
   .series-records,
   .model-browser {
     padding: 40px 56px 48px;
@@ -237,6 +240,7 @@ button:focus-visible {
     padding: 20px 26px;
   }
   .maker-series,
+  .maker-model-management,
   .series-records,
   .model-browser {
     padding: 32px 26px 40px;
@@ -262,4 +266,24 @@ button:focus-visible {
 
 .taxonomy-cards li {
   position: relative;
+}
+
+@include list.headings;
+
+.empty-series {
+  margin: 0;
+  padding: 24px;
+  border: 1px solid #d8d5d0;
+  border-radius: 16px;
+  color: #526170;
+  text-align: center;
+}
+
+.maker-model-management {
+  padding-top: 16px;
+}
+.model-creation-hint {
+  margin: 0;
+  color: #526170;
+  text-align: center;
 }

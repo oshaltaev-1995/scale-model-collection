@@ -1,0 +1,43 @@
+@mixin headings {
+  .catalogue-list-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+    min-width: 0;
+    margin-bottom: 32px;
+    text-align: center;
+  }
+  .catalogue-list-heading > :is(h2, .list-heading-copy) {
+    grid-column: 2;
+    min-width: 0;
+  }
+  .catalogue-list-heading h2 {
+    margin: 0;
+    font:
+      400 clamp(32px, 4vw, 48px)/1.2 'Russo One',
+      sans-serif;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+  .catalogue-list-heading > app-catalogue-section-actions {
+    grid-column: 3;
+    justify-self: end;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .list-heading-copy > p {
+    margin: 8px 0 0;
+    color: #526170;
+  }
+  @media (width <= 1200px) {
+    .catalogue-list-heading {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    .catalogue-list-heading > :is(h2, .list-heading-copy, app-catalogue-section-actions) {
+      grid-column: 1;
+      justify-self: center;
+    }
+  }
+}

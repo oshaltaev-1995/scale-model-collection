@@ -1,107 +1,71 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+
+import { AuthService } from '../core/auth.service';
+import { WorkspaceScope } from '../core/workspace-scope';
 
 @Component({
   selector: 'app-catalogue-section-actions',
   imports: [RouterLink],
+  host: { '[style.display]': 'allowed() ? null : "none"' },
+  styleUrl: './catalogue-section-actions.scss',
   template: `
-    <div class="section-actions">
+    @if (allowed()) {
       <a
-        routerLink="/catalogue/manage/items/new"
-        [queryParams]="{
-          manufacturer: manufacturerId() || null,
-          series: seriesId() || null,
-          group: groupKey() || null,
-          return: returnUrl(),
-        }"
-        i18n="@@catalogueContextAddModel"
-        >Add a model</a
+        [routerLink]="action() === 'model' ? '/catalogue/manage/items/new' : '/catalogue/manage'"
+        [queryParams]="creationQuery()"
       >
-      @if (manufacturerId() && !seriesId() && !groupKey()) {
-        @if (manufacturerPage()) {
-          <a
-            routerLink="/catalogue/manage"
-            [queryParams]="{
-              kind: 'series',
-              create: '1',
-              manufacturer: manufacturerId(),
-              return: returnUrl(),
-            }"
-            i18n="@@catalogueContextCreateSeries"
-            >Create a series</a
-          >
-          <a
-            routerLink="/catalogue/manage"
-            [queryParams]="{ kind: 'manufacturers', edit: manufacturerId(), return: returnUrl() }"
-            i18n="@@catalogueContextEditManufacturer"
-            >Edit manufacturer</a
-          >
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path
+            d="M12 5v14M5 12h14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </svg>
+        @switch (action()) {
+          @case ('manufacturer') {
+            <span i18n="@@catalogueContextCreateManufacturer">Create a manufacturer</span>
+          }
+          @case ('series') {
+            <span i18n="@@catalogueContextCreateSeries">Create a series</span>
+          }
+          @default {
+            <span i18n="@@catalogueContextAddModel">Add a model</span>
+          }
         }
-      }
-      @if (seriesId()) {
-        <a
-          routerLink="/catalogue/manage"
-          [queryParams]="{ kind: 'series', edit: seriesId(), return: returnUrl() }"
-          i18n="@@catalogueContextEditSeries"
-          >Edit series</a
-        >
-      }
-    </div>
-  `,
-  styles: `
-    :host {
-      display: block;
-      margin-block-start: 28px;
-    }
-    .section-actions {
-      align-items: center;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
-    a {
-      display: inline-flex;
-      min-height: 48px;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid #f5efe8;
-      border-radius: 999px;
-      padding: 11px 22px;
-      color: #f5efe8;
-      background: transparent;
-      font:
-        500 16px/1.4 'IBM Plex Sans Variable',
-        'IBM Plex Sans',
-        sans-serif;
-      text-align: center;
-      text-decoration: none;
-    }
-    a:first-child {
-      background: #f5efe8;
-      color: #243447;
-    }
-    a:hover {
-      border-color: #f17b7f;
-      background: #f17b7f;
-      color: #192431;
-      text-decoration: none;
-    }
-    a:focus-visible {
-      outline: 2px solid #f5efe8;
-      outline-offset: 4px;
-    }
-    @media (width <= 540px) {
-      a {
-        width: 100%;
-      }
+      </a>
     }
   `,
 })
 export class CatalogueSectionActions {
+  readonly action = input<'model' | 'series' | 'manufacturer'>('model');
   readonly manufacturerId = input('');
   readonly seriesId = input('');
   readonly groupKey = input('');
-  readonly manufacturerPage = input(false);
   readonly returnUrl = input.required<string>();
+  private readonly auth = inject(AuthService);
+  private readonly workspace = inject(WorkspaceScope);
+  protected readonly allowed = computed(
+    () => !this.workspace.demo && !!this.auth.user()?.is_owner_admin,
+  );
+
+  protected creationQuery() {
+    const context = { return: this.returnUrl() };
+    if (this.action() === 'manufacturer') return { ...context, kind: 'manufacturers', create: '1' };
+    if (this.action() === 'series')
+      return {
+        ...context,
+        kind: 'series',
+        create: '1',
+        manufacturer: this.manufacturerId() || null,
+      };
+    return {
+      ...context,
+      manufacturer: this.manufacturerId() || null,
+      series: this.seriesId() || null,
+      group: this.groupKey() || null,
+    };
+  }
 }

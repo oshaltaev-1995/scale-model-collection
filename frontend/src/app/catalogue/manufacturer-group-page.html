@@ -18,14 +18,20 @@
       <p class="section-count">{{ modelCount(current.item_count) }}</p>
     </app-catalogue-section-header>
     <section class="group-manufacturers" aria-labelledby="group-manufacturers-title">
-      <h2
-        id="group-manufacturers-title"
-        #manufacturersHeading
-        tabindex="-1"
-        i18n="@@catalogueManufacturers"
-      >
-        Manufacturers
-      </h2>
+      <div class="catalogue-list-heading">
+        <h2
+          id="group-manufacturers-title"
+          #manufacturersHeading
+          tabindex="-1"
+          i18n="@@catalogueManufacturers"
+        >
+          Manufacturers
+        </h2>
+        <app-catalogue-section-actions
+          action="manufacturer"
+          [returnUrl]="'/catalogue/sections/' + groupKey()"
+        />
+      </div>
       <a
         class="all-models-link"
         [routerLink]="workspace.path('/catalogue/search')"

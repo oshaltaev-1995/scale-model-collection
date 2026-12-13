@@ -55,6 +55,7 @@ import {
   CatalogueItemReference,
   CatalogueScale,
   CatalogueService,
+  SARATOV_HISTORICAL_LINEAGE_GROUP,
 } from '../core/catalogue.service';
 import {
   CatalogueTimelinePage,
@@ -609,6 +610,9 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   protected groupName(group: CataloguePresentationGroup): string {
+    if (group.key === SARATOV_HISTORICAL_LINEAGE_GROUP || group.key === 'saratov-lineage') {
+      return $localize`:@@cataloguePublicMakerSaratov:Saratov line`;
+    }
     return this.locale.startsWith('ru') ? group.display_name_ru : group.display_name_en;
   }
 
@@ -1006,6 +1010,16 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       replacement_required: $localize`:@@catalogueWorkspaceBlockerReplacement:A replacement is required before publication.`,
     };
     return labels[blocker] ?? blocker.replaceAll('_', ' ');
+  }
+
+  protected beginPhotoUpload(): void {
+    if (!this.isOwner() || this.busy() || this.showUpload()) return;
+    if (this.isNew()) {
+      // A real stable record is required before the existing upload flow can start.
+      this.saveRecord();
+      return;
+    }
+    this.openUpload();
   }
 
   protected openUpload(): void {

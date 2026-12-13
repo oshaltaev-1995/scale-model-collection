@@ -7,9 +7,9 @@
         </li>
         @if (item(); as breadcrumbRecord) {
           <li>
-            @if (breadcrumbRecord.catalogue_section; as section) {
-              <a [routerLink]="workspace.link('/catalogue/sections', section.key)">{{
-                section.display_name
+            @if (publicSectionKey(breadcrumbRecord); as sectionKey) {
+              <a [routerLink]="workspace.link('/catalogue/sections', sectionKey)">{{
+                publicSectionName(breadcrumbRecord)
               }}</a>
             } @else {
               <a
@@ -25,7 +25,7 @@
               >
             }
           </li>
-          @if (breadcrumbRecord.series && !breadcrumbRecord.catalogue_section) {
+          @if (breadcrumbRecord.series && !publicSectionKey(breadcrumbRecord)) {
             <li>
               <a
                 [routerLink]="
@@ -43,14 +43,7 @@
     </nav>
     @if (item(); as record) {
       <div class="detail-section-title">
-        <h2>
-          {{
-            record.series?.display_name ||
-              record.series?.name ||
-              record.manufacturer.display_name ||
-              record.manufacturer.name
-          }}
-        </h2>
+        <h2>{{ sectionTitle(record) }}</h2>
       </div>
     }
   </header>
@@ -119,47 +112,20 @@
               presentation="detail"
             />
           </div>
-          @if (!workspace.demo && auth.user()?.is_owner_admin) {
-            <a
-              class="button-link image-edit-action"
-              [routerLink]="['/catalogue/manage/items', record.id]"
-              [queryParams]="{ return: '/catalogue/items/' + record.id }"
-            >
-              @if (record.primary_image) {
-                <span i18n="@@catalogueChangeImage">Change image</span>
-              } @else {
-                <span i18n="@@catalogueAddImage">Add image</span>
-              }
-            </a>
-          }
           @if (record.primary_image; as image) {
-            <div class="detail-image-caption">
-              @if (image.content_kind === 'prototype_illustration') {
-                <span class="image-kind-label" i18n="@@cataloguePrototypeIllustration"
-                  >Prototype illustration</span
-                >
-                <app-info-disclosure
-                  label="About Catalogue illustrations"
-                  i18n-label="@@catalogueIllustrationDisclosureLabel"
-                >
-                  <p i18n="@@catalogueIllustrationDisclosure">
-                    The Catalogue uses generated illustrations of vehicle prototypes. They may
-                    differ from a specific scale model.
-                  </p>
-                </app-info-disclosure>
-              }
-              @if (image.attribution_required && image.public_attribution) {
+            @if (image.attribution_required && image.public_attribution) {
+              <div class="detail-image-caption">
                 <small class="catalogue-image-credit">{{ image.public_attribution }}</small>
-              }
-            </div>
+              </div>
+            }
           }
         </div>
         <div class="detail-heading">
           <p class="record-maker-heading">
-            @if (record.catalogue_section; as section) {
+            @if (publicSectionKey(record); as sectionKey) {
               <a
                 class="record-maker"
-                [routerLink]="workspace.link('/catalogue/sections', section.key)"
+                [routerLink]="workspace.link('/catalogue/sections', sectionKey)"
                 >{{ record.manufacturer.display_name || record.manufacturer.name }}</a
               >
             } @else {
@@ -211,8 +177,8 @@
                   Scale-model maker / publisher
                 </th>
                 <td>
-                  @if (record.catalogue_section; as section) {
-                    <a [routerLink]="workspace.link('/catalogue/sections', section.key)">{{
+                  @if (publicSectionKey(record); as sectionKey) {
+                    <a [routerLink]="workspace.link('/catalogue/sections', sectionKey)">{{
                       record.manufacturer.display_name || record.manufacturer.name
                     }}</a>
                   } @else {
@@ -238,7 +204,7 @@
                 <tr data-catalogue-fact="series">
                   <th scope="row" i18n="@@catalogueFactSeries">Series</th>
                   <td>
-                    @if (record.catalogue_section) {
+                    @if (publicSectionKey(record)) {
                       {{ record.series.display_name || record.series.name }}
                     } @else {
                       <a

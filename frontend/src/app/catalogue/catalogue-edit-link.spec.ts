@@ -96,7 +96,13 @@ describe('CatalogueEditLink', () => {
       fixture.componentRef.setInput('identity', id);
       fixture.detectChanges();
       const link = fixture.nativeElement.querySelector('a') as HTMLAnchorElement;
-      expect(link.getAttribute('aria-label')).toBe('Edit Catalogue card');
+      expect(link.getAttribute('aria-label')).toBe(
+        kind === 'manufacturers'
+          ? 'Edit manufacturer'
+          : kind === 'series'
+            ? 'Edit series'
+            : 'Edit Catalogue card',
+      );
       const target = new URL(link.getAttribute('href')!, 'https://example.test');
       expect(target.pathname).toBe(path);
       expect(Object.fromEntries(target.searchParams)).toEqual({ ...query, return: returnContext });

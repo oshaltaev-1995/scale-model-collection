@@ -42,19 +42,27 @@
         </p>
       }
       @if (!workspace.demo && auth.user()?.is_owner_admin) {
+        <app-catalogue-edit-link
+          headingAction
+          kind="series"
+          [identity]="row.series.id"
+          [inline]="true"
+        />
+      }
+    </app-catalogue-section-header>
+    <section aria-labelledby="series-records-title" class="series-records">
+      <div class="catalogue-list-heading">
+        <div class="list-heading-copy">
+          <h2 id="series-records-title" i18n="@@catalogueModelsTab">Models</h2>
+          @if (activeFilters()) {
+            <p i18n="@@catalogueMatchingRecordCount">{{ total() }} matching records</p>
+          }
+        </div>
         <app-catalogue-section-actions
           [manufacturerId]="row.manufacturer.id"
           [seriesId]="row.series.id"
           [returnUrl]="'/catalogue/series/' + row.series.id"
         />
-      }
-    </app-catalogue-section-header>
-    <section aria-labelledby="series-records-title" class="series-records">
-      <div class="section-heading">
-        <h2 id="series-records-title" i18n="@@catalogueModelsTab">Models</h2>
-        @if (activeFilters()) {
-          <p i18n="@@catalogueMatchingRecordCount">{{ total() }} matching records</p>
-        }
       </div>
       <app-catalogue-filter-toolbar
         idPrefix="series"

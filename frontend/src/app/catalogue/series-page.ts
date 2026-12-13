@@ -30,6 +30,7 @@ import { catalogueModelCount, localizedCountNoun } from '../core/localized-count
 import { CatalogueCard } from './catalogue-card';
 import { CataloguePagination } from './catalogue-pagination';
 import { CatalogueSectionActions } from './catalogue-section-actions';
+import { CatalogueEditLink } from './catalogue-edit-link';
 import { CatalogueSectionHeader } from './catalogue-section-header';
 
 import { WorkspaceScope } from '../core/workspace-scope';
@@ -37,6 +38,7 @@ import { WorkspaceScope } from '../core/workspace-scope';
 @Component({
   imports: [
     CatalogueCard,
+    CatalogueEditLink,
     CatalogueFilterToolbar,
     CataloguePagination,
     CatalogueSectionActions,

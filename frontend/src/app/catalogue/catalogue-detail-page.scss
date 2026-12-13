@@ -192,6 +192,9 @@
   position: absolute;
   right: 12px;
   bottom: 12px;
+  display: block;
+  width: 44px;
+  height: 44px;
 }
 
 .detail-image-caption {
@@ -206,22 +209,10 @@
   overflow-wrap: anywhere;
 }
 
-.image-kind-label {
-  font-weight: 600;
-}
-
 .catalogue-image-credit {
   flex-basis: 100%;
   color: inherit;
   font-size: inherit;
-}
-
-.detail-image-caption p {
-  color: #192431;
-}
-
-.image-edit-action {
-  width: fit-content;
 }
 
 .record-maker-heading {

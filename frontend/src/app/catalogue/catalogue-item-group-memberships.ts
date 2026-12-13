@@ -6,6 +6,7 @@ import {
   CatalogueAuthoringService,
   CataloguePresentationGroup,
 } from '../core/catalogue-authoring.service';
+import { SARATOV_HISTORICAL_LINEAGE_GROUP } from '../core/catalogue.service';
 
 @Component({
   selector: 'app-catalogue-item-group-memberships',
@@ -37,6 +38,9 @@ export class CatalogueItemGroupMemberships implements OnChanges, OnDestroy {
   }
 
   protected name(group: CataloguePresentationGroup): string {
+    if (group.key === SARATOV_HISTORICAL_LINEAGE_GROUP || group.key === 'saratov-lineage') {
+      return $localize`:@@cataloguePublicMakerSaratov:Saratov line`;
+    }
     return this.locale.startsWith('ru') ? group.display_name_ru : group.display_name_en;
   }
 

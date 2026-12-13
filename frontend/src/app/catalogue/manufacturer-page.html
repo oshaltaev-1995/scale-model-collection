@@ -23,18 +23,34 @@
         <p class="section-count">{{ modelCount(detail.item_count) }}</p>
       }
       @if (!workspace.demo && auth.user()?.is_owner_admin) {
-        <app-catalogue-section-actions
-          [manufacturerId]="detail.manufacturer.id"
-          [manufacturerPage]="true"
-          [returnUrl]="'/catalogue/manufacturers/' + detail.manufacturer.id"
+        <app-catalogue-edit-link
+          headingAction
+          kind="manufacturers"
+          [identity]="detail.manufacturer.id"
+          [inline]="true"
         />
       }
     </app-catalogue-section-header>
-    @if (detail.series.length) {
+    @if (detail.series.length || (!workspace.demo && auth.user()?.is_owner_admin)) {
       <section aria-labelledby="maker-series-title" class="maker-series">
-        <h2 id="maker-series-title" #makerSeriesHeading tabindex="-1" i18n="@@catalogueSeriesTitle">
-          Series
-        </h2>
+        <div class="catalogue-list-heading">
+          <h2
+            id="maker-series-title"
+            #makerSeriesHeading
+            tabindex="-1"
+            i18n="@@catalogueSeriesTitle"
+          >
+            Series
+          </h2>
+          <app-catalogue-section-actions
+            action="series"
+            [manufacturerId]="detail.manufacturer.id"
+            [returnUrl]="'/catalogue/manufacturers/' + detail.manufacturer.id"
+          />
+        </div>
+        @if (!detail.series.length) {
+          <p class="empty-series" i18n="@@catalogueNoSeriesYet">No series yet.</p>
+        }
         <ul class="taxonomy-cards">
           @for (series of visibleSeries(); track series.id) {
             <li>
@@ -69,13 +85,38 @@
         />
       </section>
     }
+    @if (detail.series.length && !workspace.demo && auth.user()?.is_owner_admin) {
+      <section class="maker-model-management" aria-labelledby="maker-model-management-title">
+        <div class="catalogue-list-heading">
+          <h2 id="maker-model-management-title" i18n="@@catalogueModelsTab">Models</h2>
+          <app-catalogue-section-actions
+            [manufacturerId]="detail.manufacturer.id"
+            [returnUrl]="'/catalogue/manufacturers/' + detail.manufacturer.id"
+          />
+        </div>
+        <p class="model-creation-hint" i18n="@@catalogueAddModelSeriesHint">
+          Choose its series in the model editor.
+        </p>
+      </section>
+    }
     @if (
       !detail.series.length && (!detail.manufacturer.is_catalogue_placeholder || detail.item_count)
     ) {
       <section class="model-browser" aria-labelledby="maker-records-title">
-        <h2 id="maker-records-title" #makerModelsHeading tabindex="-1" i18n="@@catalogueModelsTab">
-          Models
-        </h2>
+        <div class="catalogue-list-heading">
+          <h2
+            id="maker-records-title"
+            #makerModelsHeading
+            tabindex="-1"
+            i18n="@@catalogueModelsTab"
+          >
+            Models
+          </h2>
+          <app-catalogue-section-actions
+            [manufacturerId]="detail.manufacturer.id"
+            [returnUrl]="'/catalogue/manufacturers/' + detail.manufacturer.id"
+          />
+        </div>
         <app-catalogue-filter-toolbar
           idPrefix="manufacturer"
           [search]="search"

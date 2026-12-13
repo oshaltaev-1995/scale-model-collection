@@ -335,18 +335,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
-// Completed images need a single edit control, rather than a second status card.
-.workspace-main.image-only {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'visual';
-}
-.workspace-main.image-only .image-comparison {
-  width: min(100%, 650px);
-  margin-inline: auto;
-}
-.workspace-main.image-only .image-frame {
-  max-height: 420px;
-}
 .canonical-note {
   padding: 0;
   border: 0;

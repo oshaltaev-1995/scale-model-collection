@@ -200,6 +200,63 @@ describe('CatalogueManufacturerPage', () => {
       pageSize: 12,
     });
   });
+  it('lets an Owner create the first series while keeping model creation in its own list', () => {
+    const auth = TestBed.inject(AuthService) as unknown as {
+      user: { set(value: { id: string; is_owner_admin: boolean }): void };
+    };
+    auth.user.set({ id: 'owner', is_owner_admin: true });
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.maker-series')).not.toBeNull();
+    expect(root.querySelector('.empty-series')?.textContent?.trim()).toBe('No series yet.');
+    const createSeries = root.querySelector<HTMLAnchorElement>(
+      '.maker-series .catalogue-list-heading app-catalogue-section-actions a',
+    )!;
+    const createModel = root.querySelector<HTMLAnchorElement>(
+      '.model-browser .catalogue-list-heading app-catalogue-section-actions a',
+    )!;
+    const seriesTarget = new URL(createSeries.getAttribute('href')!, 'https://example.test');
+    expect(Object.fromEntries(seriesTarget.searchParams)).toEqual({
+      kind: 'series',
+      create: '1',
+      manufacturer: 'maker-a',
+      return: '/catalogue/manufacturers/maker-a',
+    });
+    const modelTarget = new URL(createModel.getAttribute('href')!, 'https://example.test');
+    expect(modelTarget.pathname).toBe('/catalogue/manage/items/new');
+    expect(modelTarget.searchParams.get('manufacturer')).toBe('maker-a');
+    expect(
+      root.querySelector('app-catalogue-section-header app-catalogue-section-actions'),
+    ).toBeNull();
+    expect(root.querySelector('.taxonomy-title a[aria-label="Edit manufacturer"]')).not.toBeNull();
+    expect(root.querySelector('app-catalogue-filter-toolbar')).not.toBeNull();
+  });
+
+  it('keeps contextual model creation for an Owner with series without restoring the duplicate model browser', () => {
+    const auth = TestBed.inject(AuthService) as unknown as {
+      user: { set(value: { id: string; is_owner_admin: boolean }): void };
+    };
+    auth.user.set({ id: 'owner', is_owner_admin: true });
+    TestBed.inject(CatalogueService).getManufacturer = vi.fn(() =>
+      of({ manufacturer, series: [series, ...expandedSeries], item_count: 641 }),
+    );
+    listItems.mockClear();
+    query.next(convertToParamMap({}));
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const createModel = root.querySelector<HTMLAnchorElement>(
+      '.maker-model-management app-catalogue-section-actions a',
+    )!;
+    const target = new URL(createModel.getAttribute('href')!, 'https://example.test');
+    expect(target.pathname).toBe('/catalogue/manage/items/new');
+    expect(target.searchParams.get('manufacturer')).toBe('maker-a');
+    expect(root.querySelector('.maker-model-management h2')?.textContent?.trim()).toBe('Models');
+    expect(root.querySelector('.model-browser')).toBeNull();
+    expect(root.querySelector('app-catalogue-filter-toolbar')).toBeNull();
+    expect(root.querySelector('.item-grid')).toBeNull();
+    expect(listItems).not.toHaveBeenCalled();
+  });
+
   it('paginates all series without truncating later catalogues', () => {
     const api = TestBed.inject(CatalogueService);
     api.getManufacturer = vi.fn(() =>

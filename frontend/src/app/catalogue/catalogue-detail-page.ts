@@ -3,7 +3,11 @@ import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, finalize, of, Subscription } from 'rxjs';
 
-import { CatalogueItemReference, CatalogueService } from '../core/catalogue.service';
+import {
+  CatalogueItemReference,
+  CatalogueService,
+  SARATOV_HISTORICAL_LINEAGE_GROUP,
+} from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
 import { conditionLabel } from '../core/condition-label';
 import {
@@ -15,7 +19,6 @@ import { PublicProfileService } from '../core/public-profile.service';
 import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { ExchangeMessageDialog } from '../messages/exchange-message-dialog';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
-import { InfoDisclosure } from '../ui/info-disclosure';
 import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
 import { CatalogueCollectActions } from './catalogue-collect-actions';
 
@@ -27,7 +30,6 @@ import { WorkspaceScope } from '../core/workspace-scope';
     CatalogueMediaPlaceholder,
     DatePipe,
     ExchangeMessageDialog,
-    InfoDisclosure,
     PhotoViewer,
     RouterLink,
   ],
@@ -106,6 +108,27 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
     this.itemRequest?.unsubscribe();
     this.offersRequest?.unsubscribe();
     this.ownProfileRequest?.unsubscribe();
+  }
+
+  protected publicSectionKey(record: CatalogueItemReference): string | null {
+    const key = record.catalogue_section?.key;
+    return key === SARATOV_HISTORICAL_LINEAGE_GROUP ? 'saratov-lineage' : (key ?? null);
+  }
+
+  protected publicSectionName(record: CatalogueItemReference): string {
+    return this.publicSectionKey(record) === 'saratov-lineage'
+      ? $localize`:@@cataloguePublicMakerSaratov:Saratov line`
+      : (record.catalogue_section?.display_name ?? '');
+  }
+
+  protected sectionTitle(record: CatalogueItemReference): string {
+    if (this.publicSectionKey(record) === 'saratov-lineage') return this.publicSectionName(record);
+    return (
+      record.series?.display_name ||
+      record.series?.name ||
+      record.manufacturer.display_name ||
+      record.manufacturer.name
+    );
   }
 
   protected retry(): void {

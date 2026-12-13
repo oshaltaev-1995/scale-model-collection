@@ -1,7 +1,7 @@
 // Preserve public model controls while keeping the component CSS within budget.
 app-catalogue-detail-page {
   .button-link,
-  button {
+  button:not(.wishlist-action):not(.detail-image-zoom) {
     display: inline-flex;
     min-height: 44px;
     align-items: center;
@@ -18,7 +18,7 @@ app-catalogue-detail-page {
   }
 
   .button-link:hover,
-  button:hover {
+  button:not(.wishlist-action):not(.detail-image-zoom):hover {
     border-color: #852d30;
     background: #852d30;
     color: #f5efe8;
@@ -30,18 +30,24 @@ app-catalogue-detail-page {
     outline-offset: 4px;
   }
 
-  .image-edit-action {
-    min-height: 48px;
-    border-color: #243447;
-    background: #243447;
-    font-size: 16px;
+  .detail-image-favourite .wishlist-action {
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    max-width: 44px;
+    max-height: 44px;
+    aspect-ratio: 1;
+    padding: 0;
+    flex: 0 0 44px;
   }
-  .image-edit-action:hover {
-    border-color: #172430;
-    background: #172430;
-  }
-  .image-edit-action:focus-visible {
-    outline: 2px solid #a63d40;
-    outline-offset: 3px;
+
+  .detail-image-favourite .wishlist-heart {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    line-height: 1;
   }
 }

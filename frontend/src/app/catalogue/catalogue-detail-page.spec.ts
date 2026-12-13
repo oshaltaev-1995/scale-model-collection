@@ -242,13 +242,16 @@ describe('CatalogueDetailPage', () => {
     expect((fixture.nativeElement as HTMLElement).textContent).not.toContain(
       'Catalogue illustration',
     );
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Prototype illustration');
+    expect((fixture.nativeElement as HTMLElement).textContent).not.toContain(
+      'Prototype illustration',
+    );
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('.detail-image-caption'),
+    ).toBeNull();
     expect(
       (fixture.nativeElement as HTMLElement).querySelector('.catalogue-image-credit'),
     ).toBeNull();
-    expect(
-      (fixture.nativeElement as HTMLElement).querySelector('app-info-disclosure'),
-    ).not.toBeNull();
+    expect((fixture.nativeElement as HTMLElement).querySelector('app-info-disclosure')).toBeNull();
   });
 
   it.each(['Escape', 'close', 'backdrop'] as const)(
@@ -342,12 +345,9 @@ describe('CatalogueDetailPage', () => {
     expect(TestBed.inject(CatalogueService).getProvenance).not.toHaveBeenCalled();
   });
 
-  it.each([
-    { image: null, label: 'Add image' },
-    { image: detailImage, label: 'Change image' },
-  ])(
-    'shows one Owner image entry point named $label with a safe return',
-    async ({ image, label }) => {
+  it.each([{ image: null }, { image: detailImage }])(
+    'keeps one Owner model editor entry point without a separate image action',
+    async ({ image }) => {
       await configure({ ...record, primary_image: image });
       fixture.detectChanges();
       await fixture.whenStable();
@@ -355,15 +355,19 @@ describe('CatalogueDetailPage', () => {
       auth.user.update((user) => (user ? { ...user, is_owner_admin: true } : user));
       fixture.detectChanges();
       const root = fixture.nativeElement as HTMLElement;
-      const actions = root.querySelectorAll<HTMLAnchorElement>('.detail-image a');
+      expect(root.querySelectorAll('.detail-image a')).toHaveLength(0);
+      const actions = root.querySelectorAll<HTMLAnchorElement>('.detail-actions a');
       expect(actions).toHaveLength(1);
-      expect(actions[0]?.textContent?.trim()).toBe(label);
+      expect(actions[0]?.textContent?.trim()).toBe('Edit model');
       expect(actions[0]?.getAttribute('href')).toBe(
-        '/catalogue/manage/items/catalogue-a?return=%2Fcatalogue%2Fitems%2Fcatalogue-a',
+        '/catalogue/manage/items/catalogue-a?edit=1&return=%2Fcatalogue%2Fitems%2Fcatalogue-a',
       );
+      expect(root.textContent).not.toContain('Change image');
+      expect(root.textContent).not.toContain('Add image');
       auth.user.update((user) => (user ? { ...user, is_owner_admin: false } : user));
       fixture.detectChanges();
       expect(root.querySelector('.image-edit-action')).toBeNull();
+      expect(root.querySelector('.detail-actions a')).toBeNull();
     },
   );
 
@@ -515,31 +519,71 @@ describe('CatalogueDetailPage', () => {
     },
   );
 
-  it('returns grouped Saratov records to the authoritative public section', async () => {
+  it.each(['saratov-lineage', 'saratov-historical-lineage-v1'])(
+    'uses the short Saratov section label for the canonical %s grouping',
+    async (sectionKey) => {
+      await configure({
+        ...record,
+        series: {
+          id: 'radon-series',
+          manufacturer_id: 'maker-a',
+          name: 'Radon',
+          created_at: '',
+          updated_at: '',
+        },
+        catalogue_section: { key: sectionKey, display_name: 'Saratov historical lineage' },
+      });
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+
+      const root = fixture.nativeElement as HTMLElement;
+      expect(
+        root.querySelector('a[href="/catalogue/sections/saratov-lineage"]')?.textContent,
+      ).toContain('Saratov line');
+      expect(root.querySelector('a[href="/catalogue/series/radon-series"]')).toBeNull();
+      expect(root.querySelector('.detail-section-title h2')?.textContent?.trim()).toBe(
+        'Saratov line',
+      );
+      expect(root.querySelector('.record-maker-heading')?.textContent?.trim()).toBe('Тантал');
+      expect(root.querySelector('[data-catalogue-fact=manufacturer] td')?.textContent?.trim()).toBe(
+        'Тантал',
+      );
+      expect(root.querySelector('[data-catalogue-fact=series] td')?.textContent?.trim()).toBe(
+        'Radon',
+      );
+      expect(root.textContent).not.toContain('Saratov historical lineage');
+      expect(
+        [...root.querySelectorAll('.detail-breadcrumbs a')].map((link) =>
+          link.getAttribute('href'),
+        ),
+      ).toEqual(['/catalogue', '/catalogue/sections/saratov-lineage']);
+    },
+  );
+
+  it('does not rename user-entered maker or series labels outside the canonical Saratov section', async () => {
     await configure({
       ...record,
+      manufacturer: { ...record.manufacturer, display_name: 'Saratov historical lineage workshop' },
       series: {
-        id: 'radon-series',
+        id: 'authored-series',
         manufacturer_id: 'maker-a',
-        name: 'Radon',
+        name: 'Saratov historical lineage',
         created_at: '',
         updated_at: '',
       },
-      catalogue_section: { key: 'saratov-lineage', display_name: 'Saratov line' },
     });
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
-
     const root = fixture.nativeElement as HTMLElement;
-    expect(
-      root.querySelector('a[href="/catalogue/sections/saratov-lineage"]')?.textContent,
-    ).toContain('Saratov line');
-    expect(root.querySelector('a[href="/catalogue/series/radon-series"]')).toBeNull();
-    expect(root.textContent).toContain('Тантал');
-    expect(
-      [...root.querySelectorAll('.detail-breadcrumbs a')].map((link) => link.getAttribute('href')),
-    ).toEqual(['/catalogue', '/catalogue/sections/saratov-lineage']);
+    expect(root.querySelector('.detail-section-title h2')?.textContent?.trim()).toBe(
+      'Saratov historical lineage',
+    );
+    expect(root.querySelector('.record-maker-heading')?.textContent?.trim()).toBe(
+      'Saratov historical lineage workshop',
+    );
+    expect(root.querySelector('a[href="/catalogue/sections/saratov-lineage"]')).toBeNull();
   });
 
   it('renders safe collector rows and appends cursor pages without marketplace wording', async () => {

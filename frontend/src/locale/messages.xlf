@@ -31471,6 +31471,18 @@
           <context context-type="linenumber">261,263</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="catalogueWorkspaceAddPhoto" datatype="html">
+        <source>Add photo</source>
+      </trans-unit>
+      <trans-unit id="catalogueWorkspacePhotoSaveFirst" datatype="html">
+        <source>Complete the required fields. Adding a photo saves the draft first.</source>
+      </trans-unit>
+      <trans-unit id="catalogueNoSeriesYet" datatype="html">
+        <source>No series yet.</source>
+      </trans-unit>
+      <trans-unit id="catalogueAddModelSeriesHint" datatype="html">
+        <source>Choose its series in the model editor.</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

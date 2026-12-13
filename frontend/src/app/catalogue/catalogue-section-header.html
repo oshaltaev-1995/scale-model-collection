@@ -8,6 +8,7 @@
     <div class="taxonomy-eyebrow"><ng-content select="[eyebrow]" /></div>
     <div class="taxonomy-title">
       <h1>{{ title() }}</h1>
+      <ng-content select="[headingAction]" />
     </div>
     @if (description(); as text) {
       <p class="taxonomy-description">{{ text }}</p>

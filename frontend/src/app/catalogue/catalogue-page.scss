@@ -1,3 +1,4 @@
+@use 'catalogue-list-actions' as list;
 @use 'catalogue-card-layout';
 :host {
   display: block;
@@ -13,21 +14,41 @@
 .catalogue-header {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  min-height: 380px;
-  justify-content: center;
-  place-items: center;
-  padding: 48px 62px;
+  justify-items: center;
+  gap: 24px;
+  padding-top: 48px;
   background: #243447;
-  background-image:
-    linear-gradient(rgb(36 52 71 / 50%), rgb(36 52 71 / 50%)),
-    url('../../../public/images/mila-catalogue-hero.webp');
-  background-position: center;
-  background-size: cover;
   color: #f5efe8;
   text-align: center;
 }
-.catalogue-header > div {
-  width: min(100%, 1100px);
+.catalogue-hero-copy {
+  width: min(calc(100% - 124px), 1100px);
+}
+.catalogue-hero-cars {
+  position: relative;
+  width: min(100%, 1440px);
+  height: clamp(150px, 27vw, 360px);
+  overflow: hidden;
+}
+.catalogue-hero-cars img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 75%;
+}
+.catalogue-hero-cars::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    #243447,
+    rgb(36 52 71 / 12%) 20%,
+    rgb(36 52 71 / 12%) 80%,
+    #243447
+  );
+  content: '';
+  pointer-events: none;
 }
 .catalogue-header .ui-eyebrow {
   display: none;
@@ -94,54 +115,6 @@ a:hover {
 }
 .catalogue-overview .catalogue-results-heading .ui-eyebrow {
   display: none;
-}
-.catalogue-overview .catalogue-results-heading {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 24px;
-  text-align: center;
-  margin-bottom: 16px;
-}
-.catalogue-results-heading > div {
-  grid-column: 2;
-}
-.create-manufacturer {
-  display: inline-flex;
-  grid-column: 3;
-  justify-self: end;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 48px;
-  border: 1px solid #243447;
-  border-radius: 999px;
-  padding: 11px 20px;
-  background: #243447;
-  color: #f5efe8;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.4;
-  text-decoration: none;
-}
-.create-manufacturer svg {
-  flex-shrink: 0;
-}
-.create-manufacturer:hover {
-  border-color: #a63d40;
-  background: #a63d40;
-  color: #f5efe8;
-}
-@media (width <= 1200px) {
-  .catalogue-overview .catalogue-results-heading {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-  }
-  .catalogue-results-heading > div,
-  .create-manufacturer {
-    grid-column: 1;
-    justify-self: center;
-  }
 }
 .catalogue-overview-grid,
 .catalogue-grid {
@@ -215,14 +188,6 @@ a:hover {
 .catalogue-overview-copy small {
   color: #d3d6da;
   font-size: 14px;
-}
-.catalogue-model-browser > h2 {
-  margin: 0 0 32px;
-  text-align: center;
-  font:
-    400 48px/1.2 'Russo One',
-    sans-serif;
-  text-transform: uppercase;
 }
 .catalogue-model-browser {
   padding: 40px 62px 64px;
@@ -320,17 +285,13 @@ summary:focus-visible {
 }
 @media (width <= 1000px) {
   .catalogue-header {
-    min-height: 280px;
-    padding: 40px 56px;
+    padding-top: 40px;
   }
   .catalogue-header h1 {
     font-size: 64px;
   }
   .catalogue-overview {
     padding: 40px 56px 48px;
-  }
-  .catalogue-model-browser > h2 {
-    font-size: 36px;
   }
   .catalogue-model-browser {
     padding: 32px 56px 48px;
@@ -358,8 +319,14 @@ summary:focus-visible {
 }
 @media (width <= 540px) {
   .catalogue-header {
-    min-height: 260px;
-    padding: 32px 26px;
+    gap: 20px;
+    padding-top: 32px;
+  }
+  .catalogue-hero-copy {
+    width: calc(100% - 52px);
+  }
+  .catalogue-hero-cars {
+    height: clamp(130px, 34vw, 180px);
   }
   .catalogue-header h1 {
     font-size: 40px;
@@ -372,9 +339,6 @@ summary:focus-visible {
   }
   .catalogue-overview {
     padding: 32px 26px 48px;
-  }
-  .catalogue-model-browser > h2 {
-    font-size: 32px;
   }
   .catalogue-model-browser {
     padding: 24px 26px 40px;
@@ -411,3 +375,5 @@ summary:focus-visible {
 .catalogue-overview-grid li {
   position: relative;
 }
+
+@include list.headings;

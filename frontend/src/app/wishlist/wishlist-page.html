@@ -28,8 +28,8 @@
               <a
                 class="card-open-link"
                 [routerLink]="workspace.link('/catalogue/items', item.catalogue_item_id!)"
-                [attr.aria-label]="item.name"
-                ><span class="sr-only">{{ item.name }}</span></a
+                [attr.aria-label]="displayName(item)"
+                ><span class="sr-only">{{ displayName(item) }}</span></a
               >
               @let image = item.catalogue_preview?.image;
               @let preview = image && !failedPreviewUrls().has(image.url) ? image : null;
@@ -37,7 +37,7 @@
                 @if (preview) {
                   <img
                     [src]="preview.url"
-                    [alt]="preview.alt_text"
+                    [alt]="imageAlt(item, preview)"
                     [attr.width]="preview.width"
                     [attr.height]="preview.height"
                     loading="lazy"
@@ -49,10 +49,10 @@
                 }
               </div>
               <div class="card-body">
-                @if (item.manufacturer) {
-                  <p class="card-maker">{{ item.manufacturer }}</p>
+                @if (displayManufacturer(item); as manufacturer) {
+                  <p class="card-maker">{{ manufacturer }}</p>
                 }
-                <h3>{{ item.name }}</h3>
+                <h3>{{ displayName(item) }}</h3>
                 @if (wishlistCardMetadata(item); as metadata) {
                   <p class="card-metadata">{{ metadata }}</p>
                 }
@@ -62,7 +62,7 @@
                 <button
                   class="favourite-toggle"
                   type="button"
-                  [attr.aria-label]="removalLabel(item.name)"
+                  [attr.aria-label]="removalLabel(displayName(item))"
                   aria-pressed="true"
                   aria-haspopup="dialog"
                   (click)="requestRemoval(item)"
@@ -99,7 +99,7 @@
         <h2 id="wishlist-remove-title" i18n="@@wishlistDeleteConfirm">
           Remove this Favourites item?
         </h2>
-        <p class="removal-model-name">{{ item.name }}</p>
+        <p class="removal-model-name">{{ displayName(item) }}</p>
         <p id="wishlist-remove-help" i18n="@@wishlistRemovalHelp">
           You can add it to Favourites again from the catalogue.
         </p>

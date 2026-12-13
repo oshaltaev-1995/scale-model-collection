@@ -27,6 +27,7 @@ import { PRIVACY_POLICY_VERSION, TERMS_VERSION } from '../core/legal-documents';
 import { localizedCountNoun } from '../core/localized-count';
 import { ReleaseFeatures } from '../core/release-features';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
+import { EditorLeaveState, EditorUnsavedChangesDialog } from '../ui/editor-unsaved-changes';
 import { AccountApiService, AccountDeletionReceipt, AccountProfile } from './account-api.service';
 import { AccountPasswordField } from './password-field';
 
@@ -38,12 +39,20 @@ function passwordsMatch(control: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-account-settings-page',
-  imports: [DatePipe, DialogFocusDirective, ReactiveFormsModule, RouterLink, AccountPasswordField],
+  imports: [
+    DatePipe,
+    DialogFocusDirective,
+    EditorUnsavedChangesDialog,
+    ReactiveFormsModule,
+    RouterLink,
+    AccountPasswordField,
+  ],
   templateUrl: './account-page.html',
   styleUrl: './account-page.scss',
 })
 export class AccountPage implements OnInit {
   protected readonly auth = inject(AuthService);
+  readonly leaveState = new EditorLeaveState();
   private readonly api = inject(AccountApiService);
   private readonly release = inject(ReleaseFeatures);
   private readonly route = inject(ActivatedRoute);
@@ -131,12 +140,16 @@ export class AccountPage implements OnInit {
   protected readonly confirmPasswordLabel = $localize`:@@accountConfirmNewPassword:Confirm new password`;
 
   constructor() {
-    this.destroyRef.onDestroy(() => this.requests.unsubscribe());
+    this.destroyRef.onDestroy(() => {
+      this.leaveState.destroy();
+      this.requests.unsubscribe();
+    });
     effect(() => {
       const viewer = this.auth.user()?.id;
       untracked(() => {
         if (viewer === this.viewer) return;
         this.viewer = viewer;
+        this.leaveState.destroy();
         this.requests.unsubscribe();
         this.requests = new Subscription();
         this.profile.set(null);
@@ -160,9 +173,38 @@ export class AccountPage implements OnInit {
         }
       });
     });
+    effect(() => {
+      // A requested navigation can continue after its pending save finishes cleanly.
+      if (this.leaveState.open() && !this.hasUnsavedChanges()) this.leaveState.leave();
+    });
   }
   ngOnInit(): void {
     this.load();
+  }
+  hasUnsavedChanges(): boolean {
+    return Boolean(
+      this.auth.user() && !this.deletionReceipt() && (this.busy() || this.hasDraftChanges()),
+    );
+  }
+  canDeactivate(): boolean | Promise<boolean> {
+    // Session expiry and completed deletion must not be held behind a private draft.
+    if (!this.auth.user() || this.deletionReceipt()) return true;
+    return this.leaveState.request(this.hasUnsavedChanges());
+  }
+  @HostListener('window:beforeunload', ['$event'])
+  protected beforeUnload(event: BeforeUnloadEvent): void {
+    if (!this.hasUnsavedChanges()) return;
+    event.preventDefault();
+    event.returnValue = '';
+  }
+  private hasDraftChanges(): boolean {
+    return this.hasAccountDraftChanges() || this.modalPassword.value.length > 0;
+  }
+  protected hasAccountDraftChanges(): boolean {
+    return (
+      this.detailsChanged() ||
+      Object.values(this.passwords.getRawValue()).some((value) => value.length > 0)
+    );
   }
   protected load(): void {
     if (!this.auth.user()) {
@@ -407,7 +449,18 @@ export class AccountPage implements OnInit {
     );
   }
   protected logout(): void {
-    if (this.busy()) return;
+    if (this.busy() || !this.auth.user()) return;
+    const viewer = this.auth.user()?.id;
+    const decision = this.leaveState.request(this.hasDraftChanges());
+    if (typeof decision === 'boolean') {
+      if (decision) this.performLogout();
+      return;
+    }
+    void decision.then((leave) => {
+      if (leave && !this.busy() && this.auth.user()?.id === viewer) this.performLogout();
+    });
+  }
+  private performLogout(): void {
     this.loggingOut.set(true);
     this.detailsError.set('');
     this.requests.add(

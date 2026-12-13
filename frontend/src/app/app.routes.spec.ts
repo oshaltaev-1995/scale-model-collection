@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Location } from '@angular/common';
+import { provideLocationMocks } from '@angular/common/testing';
+import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router, UrlTree } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -18,6 +20,8 @@ import {
   ownerAdminGuard,
   routes,
 } from './app.routes';
+import { AccountApiService } from './account/account-api.service';
+import { AccountPage } from './account/account-page';
 import { AuthService, AuthUser } from './core/auth.service';
 import { ModerationService } from './core/moderation.service';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
@@ -752,5 +756,112 @@ describe('Catalogue-only web release routing', () => {
     await harness.navigateByUrl('/home');
     expect(router.url).toBe('/home');
     expect(legacyLoad).toHaveBeenCalledOnce();
+  });
+});
+
+describe('Account draft navigation', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  async function prepareAccount() {
+    const user = signal({ id: 'account-viewer', email: 'account@example.test' });
+    const accountRoute = routes.find((route) => route.path === 'account')!;
+    expect(accountRoute.canDeactivate).toContain(catalogueEditorPendingChangesGuard);
+    const api = {
+      profile: vi.fn(() =>
+        of({
+          account_name: 'Saved private name',
+          email: 'account@example.test',
+          pending_email: null,
+        }),
+      ),
+      favouritesCount: vi.fn(() => of(2)),
+      saveName: vi.fn(),
+      requestEmail: vi.fn(),
+      errorMessage: vi.fn(() => 'Unavailable'),
+    };
+    await TestBed.configureTestingModule({
+      providers: [
+        provideRouter([accountRoute, { path: 'wishlist', component: CurrentReleasePage }]),
+        provideLocationMocks(),
+        {
+          provide: AuthService,
+          useValue: {
+            user,
+            ensureInitialized: vi.fn(() => of(user())),
+            legalAcceptanceStatus: vi.fn(() =>
+              of({ terms_accepted: true, privacy_policy_acknowledged: true }),
+            ),
+            handleError: vi.fn(() => 'Unavailable'),
+          },
+        },
+        { provide: AccountApiService, useValue: api },
+        { provide: ReleaseFeatures, useValue: { exchangeEnabled: false } },
+      ],
+    }).compileComponents();
+    const harness = await RouterTestingHarness.create('/wishlist');
+    // Harness navigation is imperative; install the normal popstate listener for Back.
+    TestBed.inject(Router).initialNavigation();
+    await harness.navigateByUrl('/account', AccountPage);
+    const root = harness.routeNativeElement!;
+    const name = root.querySelector<HTMLInputElement>('#account-name')!;
+    name.value = 'Draft private name';
+    name.dispatchEvent(new Event('input', { bubbles: true }));
+    harness.detectChanges();
+    return { harness, router: TestBed.inject(Router), root, name, api };
+  }
+
+  async function leaveDialog(harness: RouterTestingHarness): Promise<HTMLElement> {
+    let dialog: HTMLElement | null = null;
+    await vi.waitFor(() => {
+      harness.detectChanges();
+      dialog =
+        harness.routeNativeElement?.querySelector<HTMLElement>('[role="alertdialog"]') ?? null;
+      expect(dialog).not.toBeNull();
+    });
+    return dialog!;
+  }
+
+  function choose(dialog: HTMLElement, label: string): void {
+    [...dialog.querySelectorAll<HTMLButtonElement>('button')]
+      .find((button) => button.textContent?.trim() === label)!
+      .click();
+  }
+
+  it('uses the real account route guard for a Favourites link, preserving Stay and disposing only on Leave', async () => {
+    const { harness, router, root, name, api } = await prepareAccount();
+    const favourites = root.querySelector<HTMLAnchorElement>('a[href="/wishlist"]')!;
+    favourites.focus();
+    favourites.click();
+    choose(await leaveDialog(harness), 'Stay');
+    await vi.waitFor(() => expect(router.url).toBe('/account'));
+    harness.detectChanges();
+    expect(name.value).toBe('Draft private name');
+    expect(document.activeElement).toBe(favourites);
+    expect(api.saveName).not.toHaveBeenCalled();
+
+    const navigation = router.navigateByUrl('/wishlist');
+    choose(await leaveDialog(harness), 'Leave without saving');
+    expect(await navigation).toBe(true);
+    expect(router.url).toBe('/wishlist');
+    expect(harness.routeNativeElement?.textContent).toContain('Allowed current page');
+    await harness.navigateByUrl('/account', AccountPage);
+    expect(
+      harness.routeNativeElement?.querySelector<HTMLInputElement>('#account-name')?.value,
+    ).toBe('Saved private name');
+    expect(api.saveName).not.toHaveBeenCalled();
+    expect(api.requestEmail).not.toHaveBeenCalled();
+  });
+
+  it('protects the same account draft on browser Back and restores it when staying', async () => {
+    const { harness, router, name, api } = await prepareAccount();
+    name.focus();
+    TestBed.inject(Location).back();
+    choose(await leaveDialog(harness), 'Stay');
+    await vi.waitFor(() => expect(router.url).toBe('/account'));
+    harness.detectChanges();
+    expect(name.value).toBe('Draft private name');
+    expect(document.activeElement).toBe(name);
+    expect(api.saveName).not.toHaveBeenCalled();
+    expect(api.requestEmail).not.toHaveBeenCalled();
   });
 });

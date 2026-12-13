@@ -1,8 +1,10 @@
-import { provideHttpClient } from '@angular/common/http';
+import { DOCUMENT } from '@angular/common';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 
 import { API_BASE_URL } from './api-base-url';
+import { appLocaleInterceptor } from './app-locale.interceptor';
 import {
   CollectionItem,
   CollectionService,
@@ -557,3 +559,56 @@ function expectEmptyJsonDelete(request: {
   expect(request.body).toEqual({});
   expect(request.headers.get('Content-Type')).toBe('application/json');
 }
+
+describe('Wishlist active-locale transport', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('uses the current RU/EN bundle language for both reads and adds without translating private fields', () => {
+    const activeDocument = window.document.implementation.createHTMLDocument();
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(withInterceptors([appLocaleInterceptor])),
+        provideHttpClientTesting(),
+        { provide: DOCUMENT, useValue: activeDocument },
+        { provide: API_BASE_URL, useValue: '/api/v1' },
+      ],
+    });
+    const service = TestBed.inject(CollectionService);
+    const http = TestBed.inject(HttpTestingController);
+    const saved = {
+      id: 'wish-a',
+      catalogue_item_id: 'catalogue-a',
+      name: 'Private saved name',
+      manufacturer: 'Private saved maker',
+      notes: 'My private note',
+    };
+    for (const locale of ['ru', 'en', 'ru']) {
+      activeDocument.documentElement.lang = locale;
+      const projection = {
+        catalogue_display_name: locale === 'ru' ? 'ГАЗ-24-12 «Волга»' : 'GAZ-24-12 “Volga”',
+        catalogue_manufacturer: locale === 'ru' ? 'Радон' : 'Radon',
+        catalogue_series: locale === 'ru' ? 'Саратовская линия' : 'Saratov line',
+      };
+      service.listWishlist({ state: 'active', catalogue_only: true }).subscribe(({ items }) => {
+        expect(items[0].name).toBe(saved.name);
+        expect(items[0].manufacturer).toBe(saved.manufacturer);
+        expect(items[0].catalogue_display_name).toBe(projection.catalogue_display_name);
+        expect(items[0].catalogue_manufacturer).toBe(projection.catalogue_manufacturer);
+      });
+      const list = http.expectOne((request) => request.url === '/api/v1/wishlist');
+      expect(list.request.headers.get('X-OMA-Locale')).toBe(locale);
+      list.flush({ items: [{ ...saved, ...projection }], page: 1, page_size: 12, total: 1 });
+      const input = { notes: saved.notes };
+      service.addCatalogueWishlist('catalogue-a', input).subscribe((item) => {
+        expect(item.name).toBe(saved.name);
+        expect(item.notes).toBe(saved.notes);
+        expect(item.catalogue_display_name).toBe(projection.catalogue_display_name);
+      });
+      const add = http.expectOne('/api/v1/wishlist/catalogue/catalogue-a');
+      expect(add.request.headers.get('X-OMA-Locale')).toBe(locale);
+      expect(add.request.body).toEqual(input);
+      add.flush({ ...saved, ...projection });
+    }
+    http.verify();
+  });
+});

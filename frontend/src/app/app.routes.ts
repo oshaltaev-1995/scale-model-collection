@@ -250,6 +250,7 @@ const configuredRoutes: Routes = [
   {
     path: 'account',
     canActivate: [authenticatedGuard],
+    canDeactivate: [catalogueEditorPendingChangesGuard],
     loadComponent: () => import('./account/account-page').then((module) => module.AccountPage),
   },
   {

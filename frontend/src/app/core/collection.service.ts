@@ -499,6 +499,9 @@ export interface WishlistItem {
   notes: string | null;
   target_collection_id: string | null;
   catalogue_item_id: string | null;
+  catalogue_display_name?: string | null;
+  catalogue_manufacturer?: string | null;
+  catalogue_series?: string | null;
   catalogue_preview?: {
     issue_number: string | null;
     image: CataloguePrimaryImage | null;

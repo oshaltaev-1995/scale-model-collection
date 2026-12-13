@@ -397,3 +397,9 @@ input:not([type='checkbox']):focus-visible {
   padding-inline: 14px;
   font-size: 16px;
 }
+
+// Keep the leave decision above an existing email, deletion or logout confirmation.
+app-editor-unsaved-changes {
+  position: relative;
+  z-index: 1200;
+}

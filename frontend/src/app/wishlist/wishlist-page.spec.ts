@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Observable, of, Subject, throwError } from 'rxjs';
 import { CollectionService, WishlistItem, WishlistPageResult } from '../core/collection.service';
+import { CataloguePrimaryImage } from '../core/catalogue.service';
 import { WishlistPage } from './wishlist-page';
 
 const linked: WishlistItem = {
@@ -67,6 +68,9 @@ interface Harness {
   removing(): WishlistItem | null;
   requestRemoval(item: WishlistItem): void;
   confirmRemoval(): void;
+  displayName(item: WishlistItem): string;
+  displayManufacturer(item: WishlistItem): string | null;
+  imageAlt(item: WishlistItem, image: CataloguePrimaryImage): string;
 }
 describe('WishlistPage active catalogue Favourites', () => {
   let fixture: ComponentFixture<WishlistPage>;
@@ -134,6 +138,95 @@ describe('WishlistPage active catalogue Favourites', () => {
     expect(svg.getAttribute('viewBox')).toBe('0 0 24 24');
     expect(svg.getAttribute('width')).toBe(svg.getAttribute('height'));
     expect(heart().getAttribute('aria-haspopup')).toBe('dialog');
+  });
+  it('renders current RU and EN catalogue labels consistently without changing saved private text', () => {
+    const snapshot = {
+      ...linked,
+      name: 'Private saved name',
+      manufacturer: 'Private saved maker',
+      notes: 'My private note',
+    };
+    const russian = {
+      ...snapshot,
+      catalogue_display_name: 'ГАЗ-24-12 «Волга»',
+      catalogue_manufacturer: 'Радон',
+      catalogue_series: 'Саратовская линия',
+    };
+    render(result([russian]));
+    const expectLabels = (name: string, maker: string) => {
+      expect(root.querySelector('.card-body h3')?.textContent).toBe(name);
+      expect(root.querySelector('.card-maker')?.textContent).toBe(maker);
+      expect(root.querySelector('img')?.getAttribute('alt')).toBe(`${maker} ${name}`);
+      expect(root.querySelector('.card-open-link')?.getAttribute('aria-label')).toBe(name);
+      expect(heart().getAttribute('aria-label')).toContain(name);
+      open();
+      expect(root.querySelector('.removal-model-name')?.textContent).toBe(name);
+      root.querySelector<HTMLButtonElement>('.dialog button')!.click();
+      fixture.detectChanges();
+    };
+    expectLabels(russian.catalogue_display_name, russian.catalogue_manufacturer);
+    const english = {
+      ...snapshot,
+      catalogue_display_name: 'GAZ-24-12 “Volga”',
+      catalogue_manufacturer: 'Radon',
+      catalogue_series: 'Saratov line',
+    };
+    api.listWishlist.mockReturnValueOnce(of(result([english])));
+    page.load();
+    fixture.detectChanges();
+    expectLabels(english.catalogue_display_name, english.catalogue_manufacturer);
+    expect(page.items()[0].name).toBe(snapshot.name);
+    expect(page.items()[0].manufacturer).toBe(snapshot.manufacturer);
+    expect(page.items()[0].notes).toBe(snapshot.notes);
+    expect(snapshot.name).toBe('Private saved name');
+    expect(api.dismissWishlist).not.toHaveBeenCalled();
+    expect(api.createWishlist).not.toHaveBeenCalled();
+    expect(api.listCollections).not.toHaveBeenCalled();
+  });
+  it('falls back to stored text when catalogue labels are missing, unavailable or blank and never translates manual text', () => {
+    render(result([{ ...linked, catalogue_display_name: null, catalogue_manufacturer: null }]));
+    expect(root.querySelector('.card-body h3')?.textContent).toBe(linked.name);
+    expect(root.querySelector('.card-maker')?.textContent).toBe(linked.manufacturer);
+    expect(root.querySelector('img')?.getAttribute('alt')).toBe(
+      linked.catalogue_preview?.image?.alt_text,
+    );
+    expect(page.displayName({ ...linked, catalogue_display_name: '  ' })).toBe(linked.name);
+    expect(page.displayManufacturer({ ...linked, catalogue_manufacturer: '  ' })).toBe(
+      linked.manufacturer,
+    );
+    const privateEntry = {
+      ...manual,
+      catalogue_display_name: 'Do not use this projection',
+      catalogue_manufacturer: 'Do not use this maker',
+    };
+    expect(page.displayName(privateEntry)).toBe(manual.name);
+    expect(page.displayManufacturer(privateEntry)).toBe(manual.manufacturer);
+    expect(page.imageAlt(privateEntry, linked.catalogue_preview!.image!)).toBe(
+      linked.catalogue_preview!.image!.alt_text,
+    );
+    expect(
+      page.imageAlt({ ...linked, catalogue_display_name: '  ' }, linked.catalogue_preview!.image!),
+    ).toBe(linked.catalogue_preview!.image!.alt_text);
+    expect(api.createWishlist).not.toHaveBeenCalled();
+    expect(api.listCollections).not.toHaveBeenCalled();
+  });
+  it('refreshes only catalogue display fields alongside preview renewal while preserving the saved snapshot', () => {
+    render(result([{ ...linked, catalogue_display_name: 'Old published label' }]));
+    const updated = {
+      ...linked,
+      name: 'Different server snapshot',
+      manufacturer: 'Different saved maker',
+      catalogue_display_name: 'Москвич-426',
+      catalogue_manufacturer: 'Тантал',
+      catalogue_series: 'Саратовская линия',
+    };
+    api.listWishlist.mockReturnValueOnce(of(result([updated])));
+    root.querySelector('img')!.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    expect(root.querySelector('.card-body h3')?.textContent).toBe(updated.catalogue_display_name);
+    expect(root.querySelector('.card-maker')?.textContent).toBe(updated.catalogue_manufacturer);
+    expect(page.items()[0].name).toBe(linked.name);
+    expect(page.items()[0].manufacturer).toBe(linked.manufacturer);
   });
   it('opens confirmation without mutation; Cancel preserves data and returns focus to the heart', () => {
     render();

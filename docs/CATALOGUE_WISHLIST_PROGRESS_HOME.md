@@ -19,6 +19,17 @@ history intact. Catalogue identity snapshot fields cannot be edited through a
 linked Wishlist row; private priority, target, notes, desired condition and
 variant remain editable.
 
+Current Favourites cards use an additive read-only Catalogue label projection in the
+requested RU/EN locale. The stored Wishlist name, manufacturer and series remain
+snapshots; language switching never rewrites them or translates a manual row. When
+the linked public Catalogue record is unavailable, the UI retains those snapshots.
+New Catalogue additions take their initial snapshot from the requested locale;
+idempotent retries preserve the existing row. This presentation correction does
+not enable personal Collection routes or conversion in the current web release.
+Generated manufacturer/series snapshots fit the existing 160-character columns,
+with an explicit ellipsis when needed; the public Catalogue label projection
+retains the complete label. This bound never changes a manual or existing row.
+
 The one Add dialog has two explicit modes:
 
 - **From Catalogue** searches by text or common maker/series/scale filters and saves the exact

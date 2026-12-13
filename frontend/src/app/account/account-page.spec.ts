@@ -100,6 +100,22 @@ describe('AccountPage', () => {
   function deletionButton(): HTMLButtonElement {
     return root.querySelector<HTMLButtonElement>('.account-settings .danger-outline')!;
   }
+  async function decideLeave(choice: 'Stay' | 'Leave without saving'): Promise<void> {
+    fixture.detectChanges();
+    const dialog = root.querySelector('[role="alertdialog"]')!;
+    expect(dialog).not.toBeNull();
+    [...dialog.querySelectorAll<HTMLButtonElement>('button')]
+      .find((button) => button.textContent?.trim() === choice)!
+      .click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+  }
+  function expectUnloadProtected(expected: boolean): void {
+    const event = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(expected);
+  }
   it('renders actual private details and saved count without a permanent accepted-legal card', () => {
     expect(root.querySelector<HTMLInputElement>('#account-name')?.value).toBe('Private name');
     expect(root.querySelector<HTMLInputElement>('#account-email')?.value).toBe(profile.email);
@@ -119,6 +135,200 @@ describe('AccountPage', () => {
     expect(api.saveName).toHaveBeenCalledWith('Updated name');
     expect(api.requestEmail).not.toHaveBeenCalled();
     expect(root.querySelector('[role="status"]')?.textContent).toContain('saved');
+  });
+  it.each(['account-name', 'account-email'])(
+    'preserves an unsaved %s draft and focus when the administrator stays',
+    async (id) => {
+      const draft = id === 'account-name' ? 'Unsaved private name' : 'unsaved@example.test';
+      input(id, draft);
+      const field = root.querySelector<HTMLInputElement>('#' + id)!;
+      field.focus();
+      const pending = fixture.componentInstance.canDeactivate();
+      fixture.detectChanges();
+      expect(fixture.componentInstance.hasUnsavedChanges()).toBe(true);
+      expect(root.querySelector('.account-page')?.hasAttribute('inert')).toBe(true);
+      expectUnloadProtected(true);
+      await decideLeave('Stay');
+      expect(await pending).toBe(false);
+      expect(field.value).toBe(draft);
+      expect(document.activeElement).toBe(field);
+      expect(root.querySelector('.account-page')?.hasAttribute('inert')).toBe(false);
+      expect(api.saveName).not.toHaveBeenCalled();
+      expect(api.requestEmail).not.toHaveBeenCalled();
+    },
+  );
+  it('allows clean, reverted, cancelled and successfully saved personal details to leave without alerts', () => {
+    const component = fixture.componentInstance;
+    expect(component.canDeactivate()).toBe(true);
+    expectUnloadProtected(false);
+    input('account-name', 'Private name  ');
+    input('account-email', 'OWNER@example.test');
+    expect(component.canDeactivate()).toBe(true);
+    input('account-name', 'Draft name');
+    root.querySelector<HTMLButtonElement>('.personal-panel button.secondary')!.click();
+    fixture.detectChanges();
+    expect(component.canDeactivate()).toBe(true);
+    expectUnloadProtected(false);
+    input('account-name', 'Saved private name');
+    submit('.personal-panel form');
+    expect(component.canDeactivate()).toBe(true);
+    expectUnloadProtected(false);
+    expect(root.querySelector('[role="alertdialog"]')).toBeNull();
+  });
+  it('keeps an invalid password draft in memory on Stay and becomes clean after a successful change', async () => {
+    input('account-current-password', 'current-synthetic-password');
+    const pending = fixture.componentInstance.canDeactivate();
+    expectUnloadProtected(true);
+    await decideLeave('Stay');
+    expect(await pending).toBe(false);
+    expect(root.querySelector<HTMLInputElement>('#account-current-password')?.value).toBe(
+      'current-synthetic-password',
+    );
+    expect(api.changePassword).not.toHaveBeenCalled();
+    input('account-new-password', 'new-synthetic-password');
+    input('account-confirm-password', 'new-synthetic-password');
+    submit('.password-panel form');
+    expect(fixture.componentInstance.canDeactivate()).toBe(true);
+    expectUnloadProtected(false);
+    expect(auth.user()?.id).toBe('viewer-a');
+  });
+  it('prevents leaving a pending save and preserves a failed draft for another review', async () => {
+    const save = new Subject<AccountProfile>();
+    api.saveName.mockReturnValueOnce(save);
+    input('account-name', 'Draft while saving');
+    submit('.personal-panel form');
+    const pending = fixture.componentInstance.canDeactivate();
+    fixture.detectChanges();
+    const dialog = root.querySelector('[role="alertdialog"]')!;
+    expect(dialog.textContent).toContain('Wait for the current action');
+    expect(
+      [...dialog.querySelectorAll<HTMLButtonElement>('button')].find((button) =>
+        button.textContent?.includes('Leave without saving'),
+      )?.disabled,
+    ).toBe(true);
+    expectUnloadProtected(true);
+    await decideLeave('Stay');
+    expect(await pending).toBe(false);
+    expect(save.observed).toBe(true);
+    save.error(new Error('unavailable'));
+    fixture.detectChanges();
+    expect(root.querySelector<HTMLInputElement>('#account-name')?.value).toBe('Draft while saving');
+    const retryLeave = fixture.componentInstance.canDeactivate();
+    await decideLeave('Stay');
+    expect(await retryLeave).toBe(false);
+    expect(root.querySelector('.personal-panel [role="alert"]')?.textContent).toContain(
+      'Unavailable',
+    );
+  });
+  it.each([false, true])(
+    'continues a waiting navigation after saving only when no other password draft remains: %s',
+    async (passwordDraft) => {
+      const save = new Subject<AccountProfile>();
+      api.saveName.mockReturnValueOnce(save);
+      input('account-name', 'Saved after waiting');
+      if (passwordDraft) input('account-current-password', 'remaining-synthetic-password');
+      submit('.personal-panel form');
+      const pending = fixture.componentInstance.canDeactivate();
+      fixture.detectChanges();
+      expect(root.querySelector('[role="alertdialog"]')).not.toBeNull();
+      save.next({ ...profile, account_name: 'Saved after waiting' });
+      save.complete();
+      fixture.detectChanges();
+      if (passwordDraft) {
+        expect(root.querySelector('[role="alertdialog"]')).not.toBeNull();
+        await decideLeave('Stay');
+        expect(await pending).toBe(false);
+        expect(root.querySelector<HTMLInputElement>('#account-current-password')?.value).toBe(
+          'remaining-synthetic-password',
+        );
+      } else {
+        expect(await pending).toBe(true);
+        expect(root.querySelector('[role="alertdialog"]')).toBeNull();
+        expect(fixture.componentInstance.canDeactivate()).toBe(true);
+        expectUnloadProtected(false);
+      }
+    },
+  );
+  it.each(['email', 'delete', 'logout-all'] as const)(
+    'keeps the existing %s confirmation inert under a leave decision and restores its focus',
+    async (kind) => {
+      input('account-name', 'Unsaved private name');
+      if (kind === 'email') {
+        input('account-email', 'new@example.test');
+        submit('.personal-panel form');
+      } else {
+        root
+          .querySelector<HTMLButtonElement>(
+            kind === 'delete' ? '.account-settings .danger-outline' : '.session-action',
+          )!
+          .click();
+        fixture.detectChanges();
+      }
+      expect(root.querySelector('#account-modal-unsaved') !== null).toBe(kind !== 'email');
+      if (kind !== 'logout-all') input('account-modal-password', 'synthetic-current-password');
+      const focus = root.querySelector<HTMLElement>(
+        kind === 'logout-all' ? '.account-modal button.secondary' : '#account-modal-password',
+      )!;
+      focus.focus();
+      const pending = fixture.componentInstance.canDeactivate();
+      fixture.detectChanges();
+      const backdrop = root.querySelector('.account-modal-backdrop')!;
+      expect(backdrop.hasAttribute('inert')).toBe(true);
+      expect(backdrop.getAttribute('aria-hidden')).toBe('true');
+      expect(root.querySelector('.account-modal')?.getAttribute('aria-modal')).toBe('false');
+      expect(root.querySelector('[role="alertdialog"]')?.contains(document.activeElement)).toBe(
+        true,
+      );
+      await decideLeave('Stay');
+      expect(await pending).toBe(false);
+      expect(document.activeElement).toBe(focus);
+      expect(backdrop.hasAttribute('inert')).toBe(false);
+      expect(root.querySelector('.account-modal')?.getAttribute('aria-modal')).toBe('true');
+      if (kind !== 'logout-all')
+        expect((focus as HTMLInputElement).value).toBe('synthetic-current-password');
+      expect(root.querySelector<HTMLInputElement>('#account-name')?.value).toBe(
+        'Unsaved private name',
+      );
+      expect(api.requestEmail).not.toHaveBeenCalled();
+      expect(api.requestDeletion).not.toHaveBeenCalled();
+      expect(auth.logoutAll).not.toHaveBeenCalled();
+    },
+  );
+  it('reviews a dirty logout before sending it and lets the ended session leave', async () => {
+    const logout = new Subject<{ code: string }>();
+    auth.logout.mockReturnValueOnce(logout);
+    input('account-name', 'Draft before logout');
+    root.querySelector<HTMLButtonElement>('.account-settings button.secondary')!.click();
+    fixture.detectChanges();
+    expect(auth.logout).not.toHaveBeenCalled();
+    await decideLeave('Stay');
+    expect(root.querySelector<HTMLInputElement>('#account-name')?.value).toBe(
+      'Draft before logout',
+    );
+    root.querySelector<HTMLButtonElement>('.account-settings button.secondary')!.click();
+    await decideLeave('Leave without saving');
+    expect(auth.logout).toHaveBeenCalledOnce();
+    expectUnloadProtected(true);
+    auth.user.set(null);
+    logout.next({ code: 'AUTH_LOGGED_OUT' });
+    logout.complete();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.canDeactivate()).toBe(true);
+    expectUnloadProtected(false);
+    expect(root.querySelector('[role="alertdialog"]')).toBeNull();
+  });
+  it('dismisses the old leave decision when the authenticated account disappears', async () => {
+    input('account-name', 'Private draft before expiry');
+    input('account-current-password', 'synthetic-private-password');
+    const pending = fixture.componentInstance.canDeactivate();
+    fixture.detectChanges();
+    auth.user.set(null);
+    fixture.detectChanges();
+    expect(await pending).toBe(false);
+    expect(fixture.componentInstance.canDeactivate()).toBe(true);
+    expectUnloadProtected(false);
+    expect(root.querySelector('[role="alertdialog"]')).toBeNull();
+    expect(root.querySelector<HTMLInputElement>('#account-current-password')?.value).toBe('');
   });
   it('requires explicit current-password confirmation for email changes and cancels without mutation', async () => {
     input('account-email', 'new@example.test');
@@ -159,6 +369,8 @@ describe('AccountPage', () => {
     expect(root.querySelector('[role="dialog"]')).toBeNull();
     expect(root.querySelector<HTMLInputElement>('#account-email')?.value).toBe(profile.email);
     expect(root.textContent).toContain('Awaiting confirmation: new@example.test');
+    expect(fixture.componentInstance.canDeactivate()).toBe(true);
+    expectUnloadProtected(false);
   });
   it('rejects mismatched passwords locally and clears successful password drafts without signing out this session', () => {
     input('account-current-password', 'current-secret');
@@ -199,6 +411,8 @@ describe('AccountPage', () => {
       purge_after: '2027-01-10T12:00:00Z',
     });
     pending.complete();
+    expect(fixture.componentInstance.canDeactivate()).toBe(true);
+    expectUnloadProtected(false);
     auth.user.set(null);
     fixture.detectChanges();
     await fixture.whenStable();
@@ -281,6 +495,7 @@ describe('AccountPage', () => {
     expect(root.querySelector('.favourites-stripe')?.textContent).not.toContain('0 saved');
   });
   it('keeps logout-all behind an explicit confirmation and allows cancellation without a protected call', () => {
+    input('account-name', 'Unsaved name before logout-all');
     input('account-current-password', 'current-synthetic-password');
     input('account-new-password', 'new-synthetic-password');
     input('account-confirm-password', 'new-synthetic-password');
@@ -293,15 +508,47 @@ describe('AccountPage', () => {
     expect(root.querySelector('[role="dialog"]')?.textContent).toContain(
       'including the one on this device',
     );
+    expect(root.querySelector('#account-modal-unsaved')?.textContent).toContain(
+      'your unsaved changes will be lost',
+    );
     expect(auth.logoutAll).not.toHaveBeenCalled();
     expect(api.changePassword).not.toHaveBeenCalled();
     root.querySelector<HTMLButtonElement>('.account-modal .secondary')!.click();
     fixture.detectChanges();
     expect(root.querySelector('[role="dialog"]')).toBeNull();
+    expect(root.querySelector<HTMLInputElement>('#account-name')?.value).toBe(
+      'Unsaved name before logout-all',
+    );
+    expect(root.querySelector<HTMLInputElement>('#account-new-password')?.value).toBe(
+      'new-synthetic-password',
+    );
     root.querySelector<HTMLButtonElement>('.session-action')!.click();
     fixture.detectChanges();
     submit('.account-modal form');
     expect(auth.logoutAll).toHaveBeenCalledOnce();
+    expect(root.querySelector('[role="alertdialog"]')).toBeNull();
+  });
+  it('retains the unsaved account fields after logout-all fails without adding another confirmation', () => {
+    auth.logoutAll.mockReturnValueOnce(throwError(() => new Error('unavailable')));
+    input('account-name', 'Retained name');
+    input('account-current-password', 'retained-synthetic-password');
+    root.querySelector<HTMLButtonElement>('.session-action')!.click();
+    fixture.detectChanges();
+    expect(root.querySelector('#account-modal-unsaved')?.textContent).toContain(
+      'your unsaved changes will be lost',
+    );
+    submit('.account-modal form');
+    expect(auth.logoutAll).toHaveBeenCalledOnce();
+    expect(root.querySelector('.account-modal [role="alert"]')?.textContent).toContain(
+      'Unavailable',
+    );
+    expect(root.querySelector('[role="alertdialog"]')).toBeNull();
+    expect(root.querySelector<HTMLInputElement>('#account-name')?.value).toBe('Retained name');
+    expect(root.querySelector<HTMLInputElement>('#account-current-password')?.value).toBe(
+      'retained-synthetic-password',
+    );
+    expect(fixture.componentInstance.hasUnsavedChanges()).toBe(true);
+    expect(auth.user()?.id).toBe('viewer-a');
   });
   it("cancels the previous viewer's pending save and never displays it over another account", () => {
     const pending = new Subject<AccountProfile>();

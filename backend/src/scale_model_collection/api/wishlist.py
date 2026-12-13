@@ -162,6 +162,10 @@ class WishlistResponse(BaseModel):
     notes: str | None
     target_collection_id: UUID | None
     catalogue_item_id: UUID | None
+    # Current public Catalogue labels are a read projection, never private snapshot updates.
+    catalogue_display_name: str | None = None
+    catalogue_manufacturer: str | None = None
+    catalogue_series: str | None = None
     state: WishlistState
     fulfilled_at: datetime | None
     fulfilled_collection_item_id: UUID | None
@@ -301,7 +305,27 @@ def _wishlist_state(row: WishlistItem) -> WishlistState:
     return "active"
 
 
-def _wishlist_response(row: WishlistItem) -> WishlistResponse:
+def _catalogue_context_label(row: CatalogueManufacturer | CatalogueSeries, locale: str) -> str:
+    display = row.display_name_ru if locale == "ru" else row.display_name_en
+    return display.strip() if display and display.strip() else row.name
+
+
+def _wishlist_snapshot_context_label(
+    row: CatalogueManufacturer | CatalogueSeries, locale: str
+) -> str:
+    # Generated historical labels fit the existing Wishlist columns. The exact UUID and
+    # full current Catalogue read projection retain the complete identity and display text.
+    label = _catalogue_context_label(row, locale)
+    return label if len(label) <= 160 else label[:159] + "…"
+
+
+CatalogueWishlistLabels = tuple[CatalogueItem, CatalogueManufacturer, CatalogueSeries | None]
+
+
+def _wishlist_response(
+    row: WishlistItem, *, catalogue: CatalogueWishlistLabels | None = None, locale: str = "en"
+) -> WishlistResponse:
+    item, manufacturer, series = catalogue if catalogue else (None, None, None)
     return WishlistResponse(
         id=row.id,
         name=row.name,
@@ -318,6 +342,13 @@ def _wishlist_response(row: WishlistItem) -> WishlistResponse:
         notes=row.notes,
         target_collection_id=row.target_collection_id,
         catalogue_item_id=row.catalogue_item_id,
+        catalogue_display_name=catalogue_item_display_name(item, locale) if item else None,
+        catalogue_manufacturer=_catalogue_context_label(manufacturer, locale)
+        if manufacturer
+        else None,
+        catalogue_series=_catalogue_context_label(series, locale)
+        if series and series.editorial_state == "published"
+        else None,
         state=_wishlist_state(row),
         fulfilled_at=row.fulfilled_at,
         fulfilled_collection_item_id=row.fulfilled_collection_item_id,
@@ -325,6 +356,34 @@ def _wishlist_response(row: WishlistItem) -> WishlistResponse:
         created_at=row.created_at,
         updated_at=row.updated_at,
     )
+
+
+async def _wishlist_catalogue_labels(
+    session: AsyncSession, catalogue_ids: set[UUID]
+) -> dict[UUID, CatalogueWishlistLabels]:
+    if not catalogue_ids:
+        return {}
+    rows = (
+        await session.execute(
+            select(CatalogueItem, CatalogueManufacturer, CatalogueSeries)
+            .join(CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id)
+            .outerjoin(
+                CatalogueSeries,
+                and_(
+                    CatalogueSeries.id == CatalogueItem.series_id,
+                    CatalogueSeries.manufacturer_id == CatalogueItem.manufacturer_id,
+                    CatalogueSeries.editorial_state == "published",
+                ),
+            )
+            .where(
+                CatalogueItem.id.in_(catalogue_ids),
+                CatalogueItem.editorial_state == "published",
+                CatalogueItem.merged_into_id.is_(None),
+                CatalogueManufacturer.editorial_state == "published",
+            )
+        )
+    ).tuples()
+    return {item.id: (item, maker, series) for item, maker, series in rows}
 
 
 async def _owned_wishlist(
@@ -434,42 +493,36 @@ async def list_wishlist(
         .all()
     )
     previews: dict[UUID, WishlistCataloguePreview] = {}
+    locale = requested_locale(request, auth.user.preferred_locale or "en")
     catalogue_ids = {row.catalogue_item_id for row in rows if row.catalogue_item_id is not None}
-    if catalogue_ids:
-        catalogue_rows = list(
-            (
-                await session.execute(
-                    select(CatalogueItem, CatalogueManufacturer)
-                    .join(CatalogueManufacturer)
-                    .where(
-                        CatalogueItem.id.in_(catalogue_ids),
-                        CatalogueItem.editorial_state == "published",
-                        CatalogueItem.merged_into_id.is_(None),
-                        CatalogueManufacturer.editorial_state == "published",
-                    )
-                )
-            ).tuples()
-        )
+    catalogue_labels = await _wishlist_catalogue_labels(session, catalogue_ids)
+    if catalogue_labels:
         images = await primary_image_projections(
             session,
             storage,
             request.app.state.settings,
-            catalogue_rows,
+            [(item, maker) for item, maker, _series in catalogue_labels.values()],
             derivative_kind="thumbnail",
-            locale=requested_locale(request, auth.user.preferred_locale or "en"),
+            locale=locale,
             skip_unavailable=True,
         )
         previews = {
             item.id: WishlistCataloguePreview(
                 issue_number=item.issue_number, image=images.get(item.id)
             )
-            for item, _manufacturer in catalogue_rows
+            for item, _manufacturer, _series in catalogue_labels.values()
         }
     response.headers["Cache-Control"] = "private, no-store"
     return WishlistPage(
         items=[
             WishlistListItemResponse(
-                **_wishlist_response(row).model_dump(),
+                **_wishlist_response(
+                    row,
+                    catalogue=catalogue_labels.get(row.catalogue_item_id)
+                    if row.catalogue_item_id
+                    else None,
+                    locale=locale,
+                ).model_dump(),
                 catalogue_preview=previews.get(row.catalogue_item_id)
                 if row.catalogue_item_id
                 else None,
@@ -527,7 +580,7 @@ async def add_catalogue_wishlist_item(
         if catalogue_row is None:
             raise auth_error("CATALOGUE_ITEM_NOT_FOUND", status.HTTP_404_NOT_FOUND)
         item, manufacturer, _series, scale = catalogue_row
-        locale = auth.user.preferred_locale or "en"
+        locale = requested_locale(request, auth.user.preferred_locale or "en")
         active_predicate = and_(
             WishlistItem.catalogue_item_id.is_not(None),
             WishlistItem.fulfilled_at.is_(None),
@@ -540,10 +593,10 @@ async def add_catalogue_wishlist_item(
                 user_id=auth.user.id,
                 catalogue_item_id=item.id,
                 name=catalogue_item_display_name(item, locale),
-                manufacturer=manufacturer.name,
+                manufacturer=_wishlist_snapshot_context_label(manufacturer, locale),
                 model_number=item.issue_number,
                 article_number=item.article_number,
-                series=_series.name if _series else None,
+                series=_wishlist_snapshot_context_label(_series, locale) if _series else None,
                 scale=scale.display_name if scale else None,
                 desired_variant=item.colour_name,
                 priority=payload.priority,
@@ -582,15 +635,22 @@ async def add_catalogue_wishlist_item(
                 request_id=_request_id(request),
                 actor_user_id=auth.user.id,
             )
-    return _wishlist_response(row)
+    return _wishlist_response(row, catalogue=(item, manufacturer, _series), locale=locale)
 
 
 @router.get("/wishlist/{wishlist_id}", response_model=WishlistResponse)
 async def get_wishlist_item(
-    wishlist_id: UUID, auth: CurrentAuth, session: DBSession
+    wishlist_id: UUID, request: Request, response: Response, auth: CurrentAuth, session: DBSession
 ) -> WishlistResponse:
+    row = await _owned_wishlist(session, owner_user_id=auth.user.id, wishlist_id=wishlist_id)
+    labels = await _wishlist_catalogue_labels(
+        session, {row.catalogue_item_id} if row.catalogue_item_id else set()
+    )
+    response.headers["Cache-Control"] = "private, no-store"
     return _wishlist_response(
-        await _owned_wishlist(session, owner_user_id=auth.user.id, wishlist_id=wishlist_id)
+        row,
+        catalogue=labels.get(row.catalogue_item_id) if row.catalogue_item_id else None,
+        locale=requested_locale(request, auth.user.preferred_locale or "en"),
     )
 
 

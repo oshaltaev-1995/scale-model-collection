@@ -135,6 +135,21 @@ export class WishlistPage implements OnInit, OnDestroy {
     return { state: 'active', catalogue_only: true, page: this.page(), page_size: this.pageSize };
   }
 
+  protected displayName(item: WishlistItem): string {
+    return (item.catalogue_item_id && item.catalogue_display_name?.trim()) || item.name;
+  }
+
+  protected displayManufacturer(item: WishlistItem): string | null {
+    return (item.catalogue_item_id && item.catalogue_manufacturer?.trim()) || item.manufacturer;
+  }
+
+  protected imageAlt(item: WishlistItem, image: CataloguePrimaryImage): string {
+    const name = item.catalogue_item_id && item.catalogue_display_name?.trim();
+    return name
+      ? [item.catalogue_manufacturer?.trim(), name].filter(Boolean).join(' ')
+      : image.alt_text;
+  }
+
   protected wishlistCardMetadata(item: WishlistItem): string {
     const issue = item.catalogue_preview?.issue_number;
     return [item.scale, issue ? '#' + issue : item.model_number || item.article_number]
@@ -171,7 +186,14 @@ export class WishlistPage implements OnInit, OnDestroy {
               )
                 failed.add(grant.url);
             }
-            return { ...row, catalogue_preview: preview };
+            const sameCatalogueItem = refreshed?.catalogue_item_id === row.catalogue_item_id;
+            return {
+              ...row,
+              catalogue_preview: preview,
+              catalogue_display_name: sameCatalogueItem ? refreshed?.catalogue_display_name : null,
+              catalogue_manufacturer: sameCatalogueItem ? refreshed?.catalogue_manufacturer : null,
+              catalogue_series: sameCatalogueItem ? refreshed?.catalogue_series : null,
+            };
           }),
         );
         this.failedPreviewUrls.set(failed);

@@ -1,4 +1,4 @@
-<section class="account-page">
+<section class="account-page" [attr.inert]="leaveState.open() ? '' : null">
   <header class="account-hero">
     <h1 i18n="@@accountMyAccountTitle">My account</h1>
     <p i18n="@@accountHeroDescription">
@@ -279,14 +279,24 @@
   }
 </section>
 @if (modal(); as kind) {
-  <div class="account-modal-backdrop" role="presentation" (mousedown)="closeModal()">
+  <div
+    class="account-modal-backdrop"
+    role="presentation"
+    [attr.inert]="leaveState.open() ? '' : null"
+    [attr.aria-hidden]="leaveState.open() ? 'true' : null"
+    (mousedown)="closeModal()"
+  >
     <section
       appDialogFocus
       class="account-modal"
       role="dialog"
-      aria-modal="true"
+      [attr.aria-modal]="!leaveState.open()"
       aria-labelledby="account-modal-title"
-      aria-describedby="account-modal-help"
+      [attr.aria-describedby]="
+        kind !== 'email' && hasAccountDraftChanges()
+          ? 'account-modal-help account-modal-unsaved'
+          : 'account-modal-help'
+      "
       [attr.aria-busy]="busy()"
       (mousedown)="$event.stopPropagation()"
     >
@@ -317,6 +327,15 @@
           >
         }
       </p>
+      @if (kind !== 'email' && hasAccountDraftChanges()) {
+        <p
+          id="account-modal-unsaved"
+          class="message error"
+          i18n="@@catalogueEditorLeaveDescription"
+        >
+          If you leave this page, your unsaved changes will be lost.
+        </p>
+      }
       <form
         (submit)="
           $event.preventDefault();
@@ -368,3 +387,5 @@
     </section>
   </div>
 }
+
+<app-editor-unsaved-changes [state]="leaveState" [busy]="busy()" />

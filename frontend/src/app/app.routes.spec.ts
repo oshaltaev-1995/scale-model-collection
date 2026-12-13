@@ -17,6 +17,24 @@ import {
 import { AuthService, AuthUser } from './core/auth.service';
 import { ModerationService } from './core/moderation.service';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
+import { catalogueEditorPendingChangesGuard } from './ui/editor-unsaved-changes';
+
+describe('Catalogue editor navigation', () => {
+  it('protects editor changes on routes and query-context transitions', () => {
+    for (const path of [
+      'catalogue/manage',
+      'catalogue/manage/items/:catalogueItemId',
+      'catalogue/logos',
+    ]) {
+      const route = routes.find((candidate) => candidate.path === path);
+      expect(route?.canDeactivate).toContain(catalogueEditorPendingChangesGuard);
+      expect(route?.runGuardsAndResolvers).toBe('paramsOrQueryParamsChange');
+    }
+    expect(routes.find((route) => route.path === 'admin/catalogue-archive')?.canActivate).toContain(
+      ownerAdminGuard,
+    );
+  });
+});
 
 describe('guestOnlyGuard', () => {
   const user: AuthUser = {

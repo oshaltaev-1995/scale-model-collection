@@ -278,12 +278,12 @@ describe('CataloguePage', () => {
     ).not.toBeNull();
   });
 
-  it('uses the public manufacturer heading and plain catalogue introduction while keeping illustration information accessible', () => {
+  it('labels the mixed manufacturer and collection overview as catalogue sections', () => {
     queryParams.next(convertToParamMap({}));
     fixture.detectChanges();
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('#catalogue-makers-title')?.textContent?.trim()).toBe(
-      'Manufacturers',
+      'Catalogue sections',
     );
     expect(root.querySelector('#catalogue-model-browser')).toBeNull();
     expect(root.querySelector('input[type="search"]')).toBeNull();
@@ -1096,6 +1096,35 @@ describe('Catalogue section routes', () => {
     expect(listItems).toHaveBeenLastCalledWith(
       expect.objectContaining({ manufacturerGroup: 'saratov-lineage', q: '', page: 1 }),
     );
+  });
+
+  it('distinguishes an empty section from no search matches and restores models when cleared', async () => {
+    listItems.mockImplementation((query: CatalogueItemQuery) =>
+      of({ items: query.q ? [] : [item], page: 1, page_size: 12, total: query.q ? 0 : 1 }),
+    );
+    const sectionUrl = '/catalogue/sections/saratov-lineage';
+    const harness = await RouterTestingHarness.create(
+      `${sectionUrl}?q=VAZ&addToCollection=collection-a`,
+    );
+    const root = harness.routeNativeElement!;
+    expect(root.querySelector('label[for="catalogue-query"]')?.textContent).toContain(
+      'Search in this section',
+    );
+    expect(root.querySelector('.catalogue-state')?.textContent).toContain('No matching records');
+    root.querySelector<HTMLButtonElement>('.catalogue-state button')!.click();
+    await harness.fixture.whenStable();
+    harness.detectChanges();
+    expect(TestBed.inject(Router).url).toBe(`${sectionUrl}?addToCollection=collection-a`);
+    expect(root.querySelector('.catalogue-state')).toBeNull();
+    expect(root.querySelector('.catalogue-grid app-catalogue-card')).not.toBeNull();
+    listItems.mockReturnValue(of({ items: [], page: 1, page_size: 12, total: 0 }));
+    await harness.navigateByUrl(`${sectionUrl}?sort=title`, CataloguePage);
+    expect(harness.routeNativeElement?.querySelector('.catalogue-state')?.textContent).toContain(
+      'There are no models in this section yet.',
+    );
+    expect(
+      harness.routeNativeElement?.querySelector('.catalogue-state')?.textContent,
+    ).not.toContain('No matching records');
   });
 
   it('redirects a legacy link from the mounted browse page and restores browse with Back', async () => {

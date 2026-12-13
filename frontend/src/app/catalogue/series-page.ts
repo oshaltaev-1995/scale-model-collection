@@ -20,6 +20,7 @@ import {
   CatalogueItemReference,
   CatalogueProgress,
   CatalogueSeriesDetail,
+  catalogueSectionKey,
   CatalogueService,
 } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
@@ -76,6 +77,8 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
   protected readonly filtersLoading = signal(false);
   protected readonly filtersError = signal('');
   protected readonly filtersExpanded = signal(true);
+  protected readonly parentContextQuery = signal<Record<string, string | null>>({});
+  private readonly returnQuery = signal<Record<string, string[]>>({});
   protected brandId = '';
   protected search = '';
   protected sort: 'catalogue' | 'title' | 'article' = 'catalogue';
@@ -99,6 +102,15 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
           this.error.set('');
         }),
         switchMap(([params, query]) => {
+          this.returnQuery.set(
+            Object.fromEntries(query.keys.map((key) => [key, query.getAll(key)])),
+          );
+          const parentKey = catalogueSectionKey(query.get('fromGroup'));
+          this.parentContextQuery.set({
+            fromGroup: parentKey ?? null,
+            groupPage: parentKey ? query.get('groupPage') : null,
+            addToCollection: query.get('addToCollection'),
+          });
           const requestedPage = this.validPage(query.get('page'));
           this.search = query.get('q') ?? '';
           this.brandId = query.get('brand') ?? '';
@@ -205,6 +217,20 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
       !!this.brandId ||
       this.sort !== 'catalogue' ||
       this.ownership !== 'all'
+    );
+  }
+
+  protected filteredResults(): boolean {
+    const query = this.itemsQuery();
+    return !!query.q?.trim() || !!query.brandId || (!!query.ownership && query.ownership !== 'all');
+  }
+
+  protected creationReturnUrl(): string {
+    return this.router.serializeUrl(
+      this.router.createUrlTree(
+        this.workspace.link('/catalogue/series', this.series()?.series.id ?? ''),
+        { queryParams: this.returnQuery() },
+      ),
     );
   }
 

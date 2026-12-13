@@ -1,0 +1,208 @@
+@if (isOwner()) {
+  <section class="catalogue-archive">
+    <header class="archive-header">
+      <a class="button-link" routerLink="/admin" i18n="@@catalogueArchiveBackManagement"
+        >Back to Management</a
+      >
+      <h1 i18n="@@catalogueArchiveTitle">Catalogue archive</h1>
+      <p i18n="@@catalogueArchiveIntro">
+        Find archived manufacturers, series and models, then restore them to the Catalogue.
+      </p>
+    </header>
+    <div class="archive-content">
+      <details class="archive-help">
+        <summary i18n="@@catalogueArchiveHelpTitle">How archiving works</summary>
+        <p i18n="@@catalogueArchiveHierarchyHelp">
+          Archiving does not cascade. A manufacturer can be archived only after its published series
+          and models without a series; a series only after its published models. Archived records
+          keep their data and links.
+        </p>
+        <p i18n="@@catalogueArchiveRestoreHelp">
+          Restore publishes the selected record again. Restore its manufacturer and series first
+          when needed; child records are restored separately.
+        </p>
+      </details>
+      <nav
+        class="archive-tabs"
+        aria-label="Record type"
+        i18n-aria-label="@@catalogueArchiveTypeLabel"
+      >
+        <button
+          type="button"
+          [class.primary]="kind() === 'manufacturers'"
+          [attr.aria-pressed]="kind() === 'manufacturers'"
+          [disabled]="restoring()"
+          (click)="setKind('manufacturers')"
+          i18n="@@catalogueManufacturers"
+        >
+          Manufacturers
+        </button>
+        <button
+          type="button"
+          [class.primary]="kind() === 'series'"
+          [attr.aria-pressed]="kind() === 'series'"
+          [disabled]="restoring()"
+          (click)="setKind('series')"
+          i18n="@@catalogueSeriesTitle"
+        >
+          Series
+        </button>
+        <button
+          type="button"
+          [class.primary]="kind() === 'items'"
+          [attr.aria-pressed]="kind() === 'items'"
+          [disabled]="restoring()"
+          (click)="setKind('items')"
+          i18n="@@catalogueModelsTab"
+        >
+          Models
+        </button>
+      </nav>
+      <form class="archive-search" (ngSubmit)="applySearch()">
+        <label for="catalogue-archive-search" i18n="@@catalogueArchiveSearchLabel"
+          >Search the archive</label
+        >
+        <div>
+          <input
+            id="catalogue-archive-search"
+            name="catalogueArchiveSearch"
+            type="search"
+            maxlength="200"
+            [(ngModel)]="search"
+            [disabled]="restoring()"
+          />
+          <button type="submit" class="primary" [disabled]="restoring()" i18n="@@searchAction">
+            Search
+          </button>
+        </div>
+      </form>
+      @if (notice()) {
+        <p class="feedback success" role="status">{{ notice() }}</p>
+      }
+      @if (loading()) {
+        <p role="status" i18n="@@loading">Loading…</p>
+      } @else if (error()) {
+        <div class="feedback error" role="alert">
+          <p>{{ error() }}</p>
+          <button type="button" (click)="retry()" i18n="@@retryAction">Retry</button>
+        </div>
+      } @else {
+        <p class="archive-count">
+          <span i18n="@@catalogueArchiveCountLabel">Records found:</span> {{ total() }}
+        </p>
+        <ul class="archive-records">
+          @for (record of records(); track record.id) {
+            <li>
+              <div class="record-copy">
+                <h2>{{ recordName(record) }}</h2>
+              </div>
+              <div class="record-actions">
+                <a
+                  class="button-link"
+                  [routerLink]="editorRoute(record)"
+                  [queryParams]="editorQuery(record)"
+                  i18n="@@catalogueArchiveOpenEditor"
+                  >Open editor</a
+                >
+                <button
+                  type="button"
+                  class="primary"
+                  [disabled]="restoring()"
+                  (click)="openRestore(record)"
+                  i18n="@@catalogueArchiveRestoreAction"
+                >
+                  Restore
+                </button>
+              </div>
+            </li>
+          } @empty {
+            <li class="archive-empty">
+              @if (hasSearch()) {
+                <p i18n="@@catalogueArchiveNoMatches">No archived records match this search.</p>
+              } @else {
+                <p i18n="@@catalogueArchiveEmpty">No archived records in this category.</p>
+              }
+            </li>
+          }
+        </ul>
+        <app-catalogue-pagination
+          [page]="page()"
+          [pageCount]="pageCount()"
+          (pageChange)="goToPage($event)"
+        />
+      }
+    </div>
+  </section>
+  @if (restoreRecord(); as record) {
+    <div class="restore-backdrop">
+      <button
+        type="button"
+        class="dialog-dismiss"
+        aria-label="Close"
+        i18n-aria-label="@@closeDialog"
+        tabindex="-1"
+        [disabled]="restoring()"
+        (click)="closeRestore()"
+      ></button>
+      <section
+        class="restore-dialog"
+        appDialogFocus
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="archive-restore-title"
+        (keydown.escape)="closeRestore()"
+      >
+        <h2 id="archive-restore-title" i18n="@@catalogueArchiveRestoreConfirmTitle">
+          Restore and publish this record?
+        </h2>
+        <strong class="restore-name">{{ recordName(record) }}</strong>
+        <p i18n="@@catalogueArchiveRestoreConfirmBody">
+          The record will become published again. Child records are restored separately. This does
+          not create a new image publication.
+        </p>
+        @if (restoreError()) {
+          <p class="feedback error" role="alert">{{ restoreError() }}</p>
+        }
+        <div class="dialog-actions">
+          <button
+            type="button"
+            [disabled]="restoring()"
+            data-dialog-initial-focus
+            (click)="closeRestore()"
+            i18n="@@cancelAction"
+          >
+            Cancel
+          </button>
+          @if (restoreConflict()) {
+            <button
+              type="button"
+              class="primary"
+              (click)="reloadAfterConflict()"
+              i18n="@@catalogueReloadLatest"
+            >
+              Reload latest version
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="primary"
+              [disabled]="restoring()"
+              [attr.aria-busy]="restoring()"
+              (click)="confirmRestore()"
+            >
+              @if (restoring()) {
+                <span i18n="@@catalogueArchiveRestoring">Restoring…</span>
+              } @else {
+                <span i18n="@@catalogueArchiveRestoreConfirmAction">Restore and publish</span>
+              }
+            </button>
+          }
+        </div>
+      </section>
+    </div>
+  }
+} @else {
+  <p role="status" i18n="@@catalogueOwnerEditorRequired">
+    Catalogue editing is available to the project administrator.
+  </p>
+}

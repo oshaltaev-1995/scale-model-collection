@@ -68,6 +68,7 @@ export class CatalogueManufacturerGroupPage implements OnInit, OnDestroy {
   );
   protected readonly modelCount = catalogueModelCount;
   protected readonly selectedCollection = signal<string | null>(null);
+  private readonly returnQuery = signal<Record<string, string[]>>({});
 
   constructor() {
     afterRenderEffect(() => {
@@ -99,6 +100,9 @@ export class CatalogueManufacturerGroupPage implements OnInit, OnDestroy {
             this.paginationFocus.set(null);
           this.groupKey.set(key);
           this.selectedCollection.set(query.get('addToCollection'));
+          this.returnQuery.set(
+            Object.fromEntries(query.keys.map((key) => [key, query.getAll(key)])),
+          );
           this.loading.set(true);
           this.error.set('');
           return forkJoin({
@@ -137,6 +141,14 @@ export class CatalogueManufacturerGroupPage implements OnInit, OnDestroy {
 
   protected manufacturerName(manufacturer: CatalogueManufacturer): string {
     return manufacturer.navigation_label || manufacturer.display_name || manufacturer.name;
+  }
+
+  protected creationReturnUrl(): string {
+    return this.router.serializeUrl(
+      this.router.createUrlTree(this.workspace.link('/catalogue/sections', this.groupKey()), {
+        queryParams: this.returnQuery(),
+      }),
+    );
   }
 
   protected goToPage(page: number): void {

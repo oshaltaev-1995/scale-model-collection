@@ -66,9 +66,9 @@
               id="catalogue-makers-title"
               #catalogueManufacturersHeading
               tabindex="-1"
-              i18n="@@catalogueManufacturers"
+              i18n="@@catalogueSectionsTitle"
             >
-              Manufacturers
+              Catalogue sections
             </h2>
           </div>
           <app-catalogue-section-actions action="manufacturer" [returnUrl]="creationReturnUrl()" />
@@ -130,6 +130,7 @@
       </div>
       <app-catalogue-filter-toolbar
         idPrefix="catalogue"
+        [scopedSearch]="!!sectionKey"
         [search]="search"
         (searchChange)="search = $event"
         [brandId]="brandId"
@@ -212,14 +213,14 @@
       } @else if (!items().length) {
         <div class="catalogue-state">
           <span class="catalogue-state-mark" aria-hidden="true">◇</span>
-          @if (hasFilters()) {
+          @if (sectionKey ? filteredResults() : hasFilters()) {
             <h2 i18n="@@catalogueNoResultsTitle">No matching records</h2>
             <p i18n="@@catalogueNoResultsBody">Try a broader search or clear one of the filters.</p>
             <button type="button" (click)="clearFilters()" i18n="@@catalogueClearFilters">
               Clear filters
             </button>
           } @else if (sectionKey) {
-            <p i18n="@@catalogueNoPublishedRecords">No published records yet.</p>
+            <p i18n="@@catalogueSectionEmpty">There are no models in this section yet.</p>
           } @else {
             <h2 i18n="@@catalogueEmptyTitle">The Catalogue is empty</h2>
             <p i18n="@@catalogueEmptyBody">Reference records will appear here when available.</p>

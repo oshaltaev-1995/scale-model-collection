@@ -89,6 +89,7 @@ describe('AdminPage', () => {
       ['New manufacturer', '/catalogue/manage?kind=manufacturers&create=1'],
       ['New series', '/catalogue/manage?kind=series&create=1'],
       ['New model', '/catalogue/manage/items/new'],
+      ['Catalogue archive', '/admin/catalogue-archive'],
     ]);
   });
 

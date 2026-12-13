@@ -98,7 +98,7 @@ describe('CatalogueManagePage inline record editor', () => {
     fixture?.destroy();
     vi.restoreAllMocks();
   });
-  async function render(query?: Record<string, string>) {
+  async function render(query?: Record<string, string | undefined>) {
     if (query) params.next(convertToParamMap(query));
     fixture = TestBed.createComponent(CatalogueManagePage);
     fixture.detectChanges();
@@ -317,7 +317,9 @@ describe('CatalogueManagePage inline record editor', () => {
   it('keeps hidden display settings when saving a simplified manufacturer form and places archive after the logo', async () => {
     api.get.mockReturnValue(of({ ...MAKER, display_order: 12, is_catalogue_placeholder: true }));
     const root = await render({ kind: 'manufacturers', edit: MAKER.id });
-    expect(root.querySelector('.editor-hero a')).toBeNull();
+    expect(
+      root.querySelector<HTMLAnchorElement>('.editor-hero .editor-back-link')?.getAttribute('href'),
+    ).toBe('/catalogue');
     expect(root.querySelector('.editor-hero p')).toBeNull();
     expect(root.querySelector('details.advanced-fields')).toBeNull();
     expect(root.querySelector('#record-website')).not.toBeNull();
@@ -369,5 +371,131 @@ describe('CatalogueManagePage inline record editor', () => {
     expect(api.get).not.toHaveBeenCalled();
     expect(api.list).not.toHaveBeenCalled();
     expect(profile).not.toHaveBeenCalled();
+  });
+  it.each([
+    { kind: 'manufacturers', create: '1' },
+    { kind: 'manufacturers', edit: MAKER.id },
+    { kind: 'series', create: '1', manufacturer: MAKER.id },
+    { kind: 'series', edit: SERIES.id },
+  ])('protects edited descriptions and becomes clean again after reverting: %j', async (query) => {
+    const root = await render(query);
+    const component = fixture.componentInstance;
+    expect(component.canDeactivate('/catalogue')).toBe(true);
+    await type(root, '#record-description-ru', 'Description draft');
+    const decision = component.canDeactivate('/catalogue');
+    fixture.detectChanges();
+    expect(root.querySelector('[role=alertdialog]')?.textContent).toContain('Leave without saving');
+    root.querySelector<HTMLButtonElement>('[role=alertdialog] .primary')!.click();
+    expect(await decision).toBe(false);
+    expect(root.querySelector<HTMLTextAreaElement>('#record-description-ru')!.value).toBe(
+      'Description draft',
+    );
+    await type(root, '#record-description-ru', '');
+    expect(component.canDeactivate('/catalogue')).toBe(true);
+  });
+
+  it('warns on reload only while modified, and accepts a successful save as the baseline', async () => {
+    const root = await render({ kind: 'manufacturers', edit: MAKER.id });
+    const clean = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(clean);
+    expect(clean.defaultPrevented).toBe(false);
+    await type(root, '#record-name-ru', 'New display');
+    const dirty = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(dirty);
+    expect(dirty.defaultPrevented).toBe(true);
+    await submit(root);
+    expect(fixture.componentInstance.canDeactivate('/catalogue')).toBe(true);
+    expect(root.textContent).not.toContain('Unsaved changes');
+    await type(root, '#record-name-ru', 'Another display');
+    const decision = fixture.componentInstance.canDeactivate('/catalogue');
+    fixture.detectChanges();
+    root.querySelector<HTMLButtonElement>('[role=alertdialog] .danger-outline')!.click();
+    expect(await decision).toBe(true);
+  });
+
+  it('retains failed/conflicting edits and pending logo edits after a metadata save', async () => {
+    const root = await render({ kind: 'manufacturers', edit: MAKER.id });
+    await type(root, '#record-description-en', 'Unsaved description');
+    api.update.mockReturnValueOnce(throwError(() => new Error('conflict')));
+    api.isConflict.mockReturnValueOnce(true);
+    await submit(root);
+    const component = fixture.componentInstance as unknown as {
+      hasPendingChanges(): boolean;
+      logoDirty: { set(value: boolean): void };
+    };
+    expect(component.hasPendingChanges()).toBe(true);
+    expect(root.querySelector<HTMLTextAreaElement>('#record-description-en')!.value).toBe(
+      'Unsaved description',
+    );
+    component.logoDirty.set(true);
+    await submit(root);
+    expect(component.hasPendingChanges()).toBe(true);
+    component.logoDirty.set(false);
+    expect(component.hasPendingChanges()).toBe(false);
+  });
+
+  it('allows harmless query changes but guards a different record or creation context', async () => {
+    await render({ kind: 'series', create: '1', manufacturer: MAKER.id });
+    const component = fixture.componentInstance;
+    Object.assign(component, { name: 'Pending series' });
+    expect(
+      component.canDeactivate(
+        `/catalogue/manage?kind=series&create=1&manufacturer=${MAKER.id}&return=%2Fcatalogue%3Fpage%3D2`,
+      ),
+    ).toBe(true);
+    const decision = component.canDeactivate(
+      '/catalogue/manage?kind=series&create=1&manufacturer=other',
+    );
+    expect(decision).toBeInstanceOf(Promise);
+    fixture.destroy();
+    expect(await decision).toBe(false);
+  });
+
+  it('preserves description edits when publishing and withholds logo editing for archived records', async () => {
+    const root = await render({ kind: 'manufacturers', edit: MAKER.id });
+    await type(root, '#record-description-en', 'Pending description');
+    [...root.querySelectorAll<HTMLButtonElement>('button')]
+      .find((button) => button.textContent?.trim() === 'Publish')!
+      .click();
+    fixture.detectChanges();
+    expect(root.querySelector<HTMLTextAreaElement>('#record-description-en')!.value).toBe(
+      'Pending description',
+    );
+    expect(root.textContent).toContain('Unsaved changes');
+    vi.spyOn(globalThis, 'confirm').mockReturnValue(true);
+    root.querySelector<HTMLButtonElement>('.archive-panel .danger-outline')!.click();
+    fixture.detectChanges();
+    expect(root.querySelector('app-catalogue-localized-logos')).toBeNull();
+    expect(root.textContent).toContain('Restore this record to edit its logo.');
+    expect(root.querySelector<HTMLTextAreaElement>('#record-description-en')!.value).toBe(
+      'Pending description',
+    );
+  });
+  it('keeps a pending logo until an explicit discard decision before archive removes its editor', async () => {
+    const root = await render({ kind: 'manufacturers', edit: MAKER.id });
+    const component = fixture.componentInstance as unknown as {
+      logoDirty: { set(value: boolean): void };
+    };
+    component.logoDirty.set(true);
+    vi.spyOn(globalThis, 'confirm').mockReturnValue(true);
+    root.querySelector<HTMLButtonElement>('.archive-panel .danger-outline')!.click();
+    fixture.detectChanges();
+    expect(api.action).not.toHaveBeenCalled();
+    root.querySelector<HTMLButtonElement>('[role=alertdialog] .primary')!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(root.querySelector('app-catalogue-localized-logos')).not.toBeNull();
+    expect(api.action).not.toHaveBeenCalled();
+    root.querySelector<HTMLButtonElement>('.archive-panel .danger-outline')!.click();
+    fixture.detectChanges();
+    root.querySelector<HTMLButtonElement>('[role=alertdialog] .danger-outline')!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(api.action).toHaveBeenCalledWith(
+      'manufacturers',
+      expect.objectContaining({ id: MAKER.id }),
+      'archive',
+    );
+    expect(root.querySelector('app-catalogue-localized-logos')).toBeNull();
   });
 });

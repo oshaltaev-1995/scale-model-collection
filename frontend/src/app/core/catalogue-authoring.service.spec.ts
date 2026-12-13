@@ -29,6 +29,26 @@ describe('CatalogueAuthoringService', () => {
 
   afterEach(() => http.verify());
 
+  it('filters archived models on the server while retaining default pagination semantics', () => {
+    service
+      .listItemsPage({ editorialState: 'archived', q: '  Moskvich  ', page: 2, pageSize: 24 })
+      .subscribe();
+    const archived = http.expectOne(
+      (request) => request.url === '/api/v1/catalogue/authoring/items/page',
+    );
+    expect(archived.request.params.get('editorial_state')).toBe('archived');
+    expect(archived.request.params.get('q')).toBe('Moskvich');
+    expect(archived.request.params.get('page')).toBe('2');
+    expect(archived.request.params.get('page_size')).toBe('24');
+    archived.flush({ items: [], total: 0, page: 2, page_size: 24 });
+    service.listItemsPage().subscribe();
+    const ordinary = http.expectOne(
+      (request) => request.url === '/api/v1/catalogue/authoring/items/page',
+    );
+    expect(ordinary.request.params.has('editorial_state')).toBe(false);
+    ordinary.flush({ items: [], total: 0, page: 1, page_size: 24 });
+  });
+
   it('carries the lock version through updates and publication actions', () => {
     service.update('items', record, { name: record.name }).subscribe();
     const update = http.expectOne('/api/v1/catalogue/authoring/items/a9');

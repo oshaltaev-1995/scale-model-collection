@@ -7,6 +7,7 @@
       embeddedLocale="ru"
       [authorName]="authorName()"
       (busyChange)="setLanguageBusy('ru', $event)"
+      (dirtyChange)="setLanguageDirty('ru', $event)"
     />
     <app-catalogue-logo-page
       data-logo-language="en"
@@ -14,6 +15,7 @@
       embeddedLocale="en"
       [authorName]="authorName()"
       (busyChange)="setLanguageBusy('en', $event)"
+      (dirtyChange)="setLanguageDirty('en', $event)"
     />
   </div>
 </section>

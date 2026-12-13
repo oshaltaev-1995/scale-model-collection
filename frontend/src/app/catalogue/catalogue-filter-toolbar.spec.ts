@@ -35,6 +35,19 @@ describe('CatalogueFilterToolbar', () => {
 
   afterEach(() => fixture.destroy());
 
+  it('uses a scoped search label only when the caller identifies a section', () => {
+    const label = () =>
+      fixture.nativeElement.querySelector('label[for="catalogue-query"]') as HTMLElement;
+    expect(label().textContent).toContain('Search Catalogue');
+    fixture.componentRef.setInput('scopedSearch', true);
+    fixture.detectChanges();
+    expect(label().textContent).toContain('Search in this section');
+    expect(label().textContent).not.toContain('Search Catalogue');
+    fixture.componentRef.setInput('scopedSearch', false);
+    fixture.detectChanges();
+    expect(label().textContent).toContain('Search Catalogue');
+  });
+
   async function enterSearch(value: string): Promise<void> {
     const input = fixture.nativeElement.querySelector('#catalogue-query') as HTMLInputElement;
     input.value = value;

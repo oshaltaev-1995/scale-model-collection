@@ -447,6 +447,19 @@ export class CataloguePage implements OnInit, OnDestroy {
     );
   }
 
+  protected filteredResults(): boolean {
+    const query = this.itemsQuery();
+    return !!(
+      query.q?.trim() ||
+      query.manufacturerId ||
+      query.brandId ||
+      query.seriesId ||
+      query.scaleId ||
+      query.presentationGroup ||
+      (query.ownership && query.ownership !== 'all')
+    );
+  }
+
   protected loadReferenceData(): void {
     this.filtersLoading.set(true);
     this.filtersError.set('');

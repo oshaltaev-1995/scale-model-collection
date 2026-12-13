@@ -1,0 +1,51 @@
+@use './admin-controls' as admin;
+
+@include admin.tokens;
+@include admin.controls;
+
+.editor-leave-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #172430a8;
+}
+.editor-leave-dialog {
+  display: grid;
+  gap: 20px;
+  width: min(100%, 560px);
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+  padding: 32px;
+  border: 1px solid #d8d5d0;
+  border-radius: 20px;
+  background: #f5efe8;
+  box-shadow: 0 16px 64px #17243040;
+}
+h2,
+p {
+  margin: 0;
+}
+h2 {
+  font:
+    400 clamp(24px, 4vw, 32px)/1.2 'Russo One',
+    sans-serif;
+}
+p {
+  line-height: 1.6;
+}
+.editor-leave-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (width <= 600px) {
+  .editor-leave-dialog {
+    padding: 24px;
+  }
+  .editor-leave-actions {
+    display: grid;
+  }
+}

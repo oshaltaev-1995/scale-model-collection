@@ -97,6 +97,7 @@ describe('App', () => {
           { path: 'collections', component: CollectionsTestPage },
           { path: 'catalogue', component: FocusedSearchTestPage },
           { path: 'catalogue/manage', component: HomeTestPage },
+          { path: 'admin/catalogue-archive', component: HomeTestPage },
           { path: 'catalogue/items/:catalogueItemId', component: HomeTestPage },
           { path: 'catalogue/manage/items/:catalogueItemId', component: HomeTestPage },
           { path: 'catalogue/media', component: HomeTestPage },
@@ -228,6 +229,7 @@ describe('App', () => {
       expect(root.querySelector('.app-sidebar')).toBeNull();
       for (const path of [
         '/admin',
+        '/admin/catalogue-archive',
         '/moderation',
         '/catalogue/manage',
         '/catalogue/manage/items/model-a',

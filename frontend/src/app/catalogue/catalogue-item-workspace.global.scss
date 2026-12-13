@@ -545,4 +545,27 @@ app-catalogue-item-workspace-page {
   app-catalogue-item-workspace-page .record-primary-fields {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .workspace-header .editor-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    min-height: 44px;
+    color: #f5efe8;
+    text-decoration: none;
+  }
+  .workspace-header .editor-back-link:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  .workspace-header .editor-back-link:focus-visible {
+    outline: 2px solid #f5efe8;
+    outline-offset: 3px;
+  }
+  .field-help {
+    margin: 0;
+    color: #526170;
+    font-size: 14px;
+  }
 }

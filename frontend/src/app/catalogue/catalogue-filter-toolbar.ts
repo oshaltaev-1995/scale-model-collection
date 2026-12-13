@@ -15,6 +15,7 @@ export type CatalogueFilterSort = 'catalogue' | 'title' | 'article';
 export class CatalogueFilterToolbar {
   @Input() idPrefix = 'catalogue';
   @Input() search = '';
+  @Input() scopedSearch = false;
   @Input() brandId = '';
   @Input() sort: CatalogueFilterSort = 'catalogue';
   @Input() brandOptions: SearchablePickerOption[] = [];

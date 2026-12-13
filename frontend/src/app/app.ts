@@ -82,6 +82,7 @@ export class App implements OnInit, OnDestroy {
           '/reset-password',
           '/account',
           '/admin',
+          '/admin/catalogue-archive',
           '/moderation',
           '/catalogue/logos',
           '/catalogue/media',

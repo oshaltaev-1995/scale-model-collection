@@ -1,7 +1,16 @@
 <section class="item-workspace">
   <header class="workspace-header">
     <div>
+      <a class="editor-back-link" [routerLink]="returnTree()"
+        ><span aria-hidden="true">←</span
+        ><span i18n="@@catalogueEditorBackToList">Back to list</span></a
+      >
       <h1>{{ title() }}</h1>
+      @if (creationGroupLabel(); as groupLabel) {
+        <p class="context-line">
+          <span i18n="@@catalogueEditorSectionLabel">Section:</span> {{ groupLabel }}
+        </p>
+      }
       @if (contextLine()) {
         <p class="context-line">{{ contextLine() }}</p>
       }
@@ -74,7 +83,9 @@
                     i18n-label="@@catalogueCanonicalNameLabel"
                   >
                     <p i18n="@@catalogueOriginalNameFixed">
-                      The original name is fixed. Edit the RU/EN display names below.
+                      The original name is set when the record is created and cannot be changed
+                      afterwards. To change the name shown on the site, use the RU and EN fields
+                      below.
                     </p>
                   </app-info-disclosure>
                 }
@@ -86,7 +97,13 @@
                 required
                 [readonly]="record() !== null"
                 [(ngModel)]="name"
+                [disabled]="busy()"
               />
+              @if (isNew()) {
+                <small class="field-help" i18n="@@catalogueEditorNameImmutableHint"
+                  >Cannot be changed after creation.</small
+                >
+              }
             </div>
 
             <div class="record-photo">
@@ -96,11 +113,21 @@
             <div class="record-primary-fields">
               <label for="workspace-name-ru">
                 <span i18n="@@catalogueDisplayNameRu">Display name (RU)</span>
-                <input id="workspace-name-ru" name="workspaceNameRu" [(ngModel)]="displayNameRu" />
+                <input
+                  id="workspace-name-ru"
+                  name="workspaceNameRu"
+                  [(ngModel)]="displayNameRu"
+                  [disabled]="busy()"
+                />
               </label>
               <label for="workspace-name-en">
                 <span i18n="@@catalogueDisplayNameEn">Display name (EN)</span>
-                <input id="workspace-name-en" name="workspaceNameEn" [(ngModel)]="displayNameEn" />
+                <input
+                  id="workspace-name-en"
+                  name="workspaceNameEn"
+                  [(ngModel)]="displayNameEn"
+                  [disabled]="busy()"
+                />
               </label>
 
               <app-searchable-picker
@@ -112,6 +139,7 @@
                 [value]="manufacturerId"
                 [required]="true"
                 (valueChange)="manufacturerChanged($event)"
+                [disabled]="busy()"
               />
               <app-searchable-picker
                 label="Series"
@@ -120,7 +148,7 @@
                 i18n-placeholder="@@catalogueNoSeries"
                 [options]="seriesOptions()"
                 [value]="seriesId"
-                [disabled]="!manufacturerId"
+                [disabled]="busy() || !manufacturerId"
                 (valueChange)="seriesId = $event"
               />
               <app-searchable-picker
@@ -131,6 +159,7 @@
                 [options]="brandOptions()"
                 [value]="brandId"
                 (valueChange)="brandId = $event"
+                [disabled]="busy()"
               />
               <app-searchable-picker
                 label="Scale"
@@ -140,14 +169,25 @@
                 [options]="scaleOptions()"
                 [value]="scaleId"
                 (valueChange)="scaleId = $event"
+                [disabled]="busy()"
               />
               <label for="workspace-article">
                 <span i18n="@@catalogueFactArticle">Article</span>
-                <input id="workspace-article" name="workspaceArticle" [(ngModel)]="articleNumber" />
+                <input
+                  id="workspace-article"
+                  name="workspaceArticle"
+                  [(ngModel)]="articleNumber"
+                  [disabled]="busy()"
+                />
               </label>
               <label for="workspace-issue">
                 <span i18n="@@catalogueFactIssue">Issue</span>
-                <input id="workspace-issue" name="workspaceIssue" [(ngModel)]="issueNumber" />
+                <input
+                  id="workspace-issue"
+                  name="workspaceIssue"
+                  [(ngModel)]="issueNumber"
+                  [disabled]="busy()"
+                />
               </label>
               <label for="workspace-prototype">
                 <span i18n="@@cataloguePrototypeModel">Prototype model</span>
@@ -155,11 +195,17 @@
                   id="workspace-prototype"
                   name="workspacePrototype"
                   [(ngModel)]="prototypeModel"
+                  [disabled]="busy()"
                 />
               </label>
               <label for="workspace-colour">
                 <span i18n="@@catalogueColourName">Colour / execution</span>
-                <input id="workspace-colour" name="workspaceColour" [(ngModel)]="colourName" />
+                <input
+                  id="workspace-colour"
+                  name="workspaceColour"
+                  [(ngModel)]="colourName"
+                  [disabled]="busy()"
+                />
               </label>
             </div>
 
@@ -175,6 +221,7 @@
                     name="workspaceDescriptionRu"
                     rows="4"
                     [(ngModel)]="descriptionRu"
+                    [disabled]="busy()"
                   ></textarea>
                 </label>
                 <label for="workspace-description-en">
@@ -184,6 +231,7 @@
                     name="workspaceDescriptionEn"
                     rows="4"
                     [(ngModel)]="descriptionEn"
+                    [disabled]="busy()"
                   ></textarea>
                 </label>
                 <label for="workspace-prototype-years">
@@ -193,6 +241,7 @@
                     name="workspacePrototypeYears"
                     maxlength="80"
                     [(ngModel)]="prototypeProductionYears"
+                    [disabled]="busy()"
                   />
                 </label>
                 <label for="workspace-release-date">
@@ -202,6 +251,7 @@
                     name="workspaceReleaseDate"
                     type="date"
                     [(ngModel)]="releaseDate"
+                    [disabled]="busy()"
                   />
                 </label>
                 @if (prototypeProductionYears.trim()) {
@@ -212,6 +262,7 @@
                       name="workspacePrototypeYearsSource"
                       maxlength="500"
                       [(ngModel)]="prototypeProductionYearsSource"
+                      [disabled]="busy()"
                     />
                   </label>
                 }
@@ -223,6 +274,7 @@
                     type="number"
                     min="0"
                     [(ngModel)]="displayOrder"
+                    [disabled]="busy()"
                   />
                 </label>
                 <label for="workspace-aliases">
@@ -232,6 +284,7 @@
                     name="workspaceAliases"
                     rows="2"
                     [(ngModel)]="aliasesToAdd"
+                    [disabled]="busy()"
                   ></textarea>
                 </label>
                 @if (record()?.aliases?.length) {
@@ -256,6 +309,7 @@
                       id="workspace-presentation-group"
                       name="workspacePresentationGroup"
                       [(ngModel)]="presentationGroupKey"
+                      [disabled]="busy()"
                     >
                       <option value="" i18n="@@catalogueNoGrouping">No grouping</option>
                       @for (group of presentationGroups(); track group.key) {
@@ -286,6 +340,11 @@
             @if (saveDisabledReason(); as reason) {
               <p id="workspace-save-reason" class="action-reason wide-field" role="status">
                 {{ reason }}
+              </p>
+            }
+            @if (hasMetadataChanges()) {
+              <p class="field-help wide-field" role="status" i18n="@@unsavedChanges">
+                Unsaved changes
               </p>
             }
             <div class="catalogue-editor-actions wide-field">
@@ -495,7 +554,7 @@
                       <button
                         class="primary primary-action"
                         type="button"
-                        (click)="openUpload()"
+                        (click)="openUpload($event)"
                         [disabled]="showUpload()"
                         i18n="@@catalogueWorkspaceAddImage"
                       >
@@ -684,7 +743,7 @@
                     <button
                       class="quiet secondary-action"
                       type="button"
-                      (click)="openUpload()"
+                      (click)="openUpload($event)"
                       [disabled]="busy()"
                       i18n="@@catalogueWorkspaceUploadAlternative"
                     >
@@ -709,12 +768,7 @@
                 </h2>
                 <p i18n="@@catalogueWorkspaceUploadIntro">Add a photograph or illustration.</p>
               </div>
-              <button
-                class="quiet"
-                type="button"
-                (click)="showUpload.set(false)"
-                i18n="@@closeAction"
-              >
+              <button class="quiet" type="button" (click)="closeUpload()" i18n="@@closeAction">
                 Close
               </button>
             </div>
@@ -1219,7 +1273,7 @@
                 <button
                   class="primary photo-add-action"
                   type="button"
-                  (click)="beginPhotoUpload()"
+                  (click)="beginPhotoUpload($event)"
                   [disabled]="busy() || showUpload() || (isNew() && !canSaveRecord())"
                   [attr.aria-describedby]="isNew() ? 'workspace-photo-draft-note' : null"
                 >
@@ -1234,7 +1288,7 @@
           <button
             class="photo-edit-action replace-image-action"
             type="button"
-            (click)="beginPhotoUpload()"
+            (click)="beginPhotoUpload($event)"
             [disabled]="busy() || showUpload()"
             aria-label="Replace image"
             i18n-aria-label="@@catalogueWorkspaceStageReplacement"
@@ -1257,6 +1311,12 @@
           i18n="@@catalogueWorkspacePhotoSaveFirst"
         >
           Complete the required fields. Adding a photo saves the draft first.
+        </p>
+      }
+
+      @if (selectedFile) {
+        <p class="field-help" role="status" i18n="@@catalogueEditorImageUnsaved">
+          Image changes are not saved.
         </p>
       }
 
@@ -1470,3 +1530,5 @@
     }
   </ng-template>
 </section>
+
+<app-editor-unsaved-changes [state]="leaveState" [busy]="busy()" />

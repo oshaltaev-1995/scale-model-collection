@@ -3969,7 +3969,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueCanonicalNameHint" datatype="html">
-        <source>The canonical identity name is immutable after creation. Use the localized display names below for editorial changes.</source>
+        <source>The original name is set when the record is created and cannot be changed afterwards. To change the name shown on the site, use the RU and EN fields below.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">88,91</context>
@@ -3980,7 +3980,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueCanonicalNameCreateHint" datatype="html">
-        <source>This name becomes immutable when the record is created. Check the identity and spelling before saving; later wording changes belong in the localized display names.</source>
+        <source>Choose the original name carefully. After creation, use the RU and EN fields to change the name shown on the site.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">93,96</context>
@@ -5190,7 +5190,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueSaveNameAndManufacturerRequired" datatype="html">
-        <source>Enter a canonical name and choose a manufacturer / publisher to enable saving.</source>
+        <source>Enter the original name and choose a manufacturer / publisher.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
           <context context-type="linenumber">203</context>
@@ -5201,7 +5201,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueSaveNameRequired" datatype="html">
-        <source>Enter a canonical name to enable saving.</source>
+        <source>Enter the original name.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
           <context context-type="linenumber">206</context>
@@ -5212,7 +5212,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueSaveManufacturerRequired" datatype="html">
-        <source>Choose a manufacturer / publisher to enable saving.</source>
+        <source>Choose a manufacturer / publisher.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.ts</context>
           <context context-type="linenumber">209</context>
@@ -31430,7 +31430,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueOriginalNameFixed" datatype="html">
-        <source> The original name is fixed. Edit the RU/EN display names below. </source>
+        <source>The original name is set when the record is created and cannot be changed afterwards. To change the name shown on the site, use the RU and EN fields below.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">82,84</context>
@@ -31458,7 +31458,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueArchiveRecordHelp" datatype="html">
-        <source> Hide this record from the Catalogue. Its data and links will be kept. </source>
+        <source>Hide this record from the Catalogue. Its data and links will be kept. Published child records must be archived first. Restore records from the Catalogue archive.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
           <context context-type="linenumber">288,290</context>
@@ -31509,6 +31509,102 @@
       </trans-unit>
       <trans-unit id="catalogueLogoSavingLabel" datatype="html">
         <source>Saving logo…</source>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveBackManagement" datatype="html">
+        <source>Back to Management</source>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveTitle" datatype="html">
+        <source>Catalogue archive</source>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveIntro" datatype="html">
+        <source>Find archived manufacturers, series and models, then restore them to the Catalogue.</source>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveHelpTitle" datatype="html">
+        <source>How archiving works</source>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveHierarchyHelp" datatype="html">
+        <source>Archiving does not cascade. A manufacturer can be archived only after its published series and models without a series; a series only after its published models. Archived records keep their data and links.</source>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveRestoreHelp" datatype="html">
+        <source>Restore publishes the selected record again. Restore its manufacturer and series first when needed; child records are restored separately.</source>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveSearchLabel" datatype="html">
+        <source>Search the archive</source>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveCountLabel" datatype="html">
+        <source>Records found:</source>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveOpenEditor" datatype="html">
+        <source>Open editor</source>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveRestoreAction" datatype="html">
+        <source>Restore</source>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveNoMatches" datatype="html">
+        <source>No archived records match this search.</source>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveEmpty" datatype="html">
+        <source>No archived records in this category.</source>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveRestoreConfirmTitle" datatype="html">
+        <source>Restore and publish this record?</source>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveRestoreConfirmBody" datatype="html">
+        <source>The record will become published again. Child records are restored separately. This does not create a new image publication.</source>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveRestoring" datatype="html">
+        <source>Restoring…</source>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveRestoreConfirmAction" datatype="html">
+        <source>Restore and publish</source>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveRestoreNotVerified" datatype="html">
+        <source>Could not confirm that this record was restored. Reload the archive before trying again.</source>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveRestored" datatype="html">
+        <source>Record restored to the Catalogue.</source>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveParentsRequired" datatype="html">
+        <source>Restore the manufacturer first and, for a model in a series, restore that series too.</source>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveLoadError" datatype="html">
+        <source>Could not load the Catalogue archive. Try again.</source>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveTypeLabel" datatype="html">
+        <source>Record type</source>
+      </trans-unit>
+      <trans-unit id="catalogueSectionSearchLabel" datatype="html">
+        <source>Search in this section</source>
+      </trans-unit>
+      <trans-unit id="catalogueSectionsTitle" datatype="html">
+        <source>Catalogue sections</source>
+      </trans-unit>
+      <trans-unit id="catalogueSectionEmpty" datatype="html">
+        <source>There are no models in this section yet.</source>
+      </trans-unit>
+      <trans-unit id="catalogueEditorLeaveDescription" datatype="html">
+        <source>If you leave this page, your unsaved changes will be lost.</source>
+      </trans-unit>
+      <trans-unit id="catalogueEditorWaitToLeave" datatype="html">
+        <source>Wait for the current action to finish before leaving.</source>
+      </trans-unit>
+      <trans-unit id="catalogueEditorStay" datatype="html">
+        <source>Stay</source>
+      </trans-unit>
+      <trans-unit id="catalogueEditorBackToList" datatype="html">
+        <source>Back to list</source>
+      </trans-unit>
+      <trans-unit id="catalogueEditorNameImmutableHint" datatype="html">
+        <source>Cannot be changed after creation.</source>
+      </trans-unit>
+      <trans-unit id="catalogueRestoreToEditLogo" datatype="html">
+        <source>Restore this record to edit its logo.</source>
+      </trans-unit>
+      <trans-unit id="catalogueEditorSectionLabel" datatype="html">
+        <source>Section:</source>
+      </trans-unit>
+      <trans-unit id="catalogueEditorImageUnsaved" datatype="html">
+        <source>Image changes are not saved.</source>
       </trans-unit>
     </body>
   </file>

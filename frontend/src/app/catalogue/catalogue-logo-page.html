@@ -1,5 +1,10 @@
 @if (isOwner()) {
-  <section class="logo-page" [class.embedded]="embedded()" [class.language-card]="!!embeddedLocale">
+  <section
+    class="logo-page"
+    [class.embedded]="embedded()"
+    [class.language-card]="!!embeddedLocale"
+    [attr.inert]="leaveState.open() ? '' : null"
+  >
     @if (!embedded()) {
       <nav class="breadcrumb">
         <a [routerLink]="returnTo" i18n="@@catalogueBackToWorkspace">Back to Catalogue workspace</a>
@@ -60,9 +65,10 @@
           <label>
             <span i18n="@@catalogueLogoTargetType">Category</span>
             <select
+              #targetKindSelect
               name="logoTargetKind"
-              [(ngModel)]="targetKind"
-              (ngModelChange)="changeTargetKind()"
+              [value]="targetKind"
+              (change)="changeTargetKind(targetKindSelect.value)"
               [disabled]="busy()"
             >
               <option value="manufacturer" i18n="@@manufacturerLabel">Manufacturer</option>
@@ -77,9 +83,10 @@
           <span i18n="@@catalogueLogoLanguage">Logo language</span>
           <select
             [id]="elementId('logo-locale-scope')"
+            #localeScopeSelect
             name="logoLocaleScope"
-            [ngModel]="localeScope"
-            (ngModelChange)="changeLocaleScope($event)"
+            [value]="localeScope"
+            (change)="changeLocaleScope(localeScopeSelect.value)"
             [disabled]="busy()"
             [attr.aria-describedby]="elementId('logo-locale-help')"
           >
@@ -701,6 +708,9 @@
         </div>
       </section>
     </div>
+  }
+  @if (!embedded()) {
+    <app-editor-unsaved-changes [state]="leaveState" [busy]="busy()" />
   }
 } @else {
   <p role="status" i18n="@@catalogueOwnerEditorRequired">

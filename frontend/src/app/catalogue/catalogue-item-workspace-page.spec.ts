@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { LOCALE_ID, signal } from '@angular/core';
+import { Component, LOCALE_ID, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -21,6 +21,10 @@ import {
   CatalogueTimelineService,
 } from '../core/catalogue-timeline.service';
 import { CatalogueItemWorkspacePage } from './catalogue-item-workspace-page';
+import { catalogueEditorPendingChangesGuard } from '../ui/editor-unsaved-changes';
+
+@Component({ template: '<p>Original filtered list</p>' })
+class OriginalCatalogueList {}
 
 describe('CatalogueItemWorkspacePage', () => {
   let fixture: ComponentFixture<CatalogueItemWorkspacePage>;
@@ -190,7 +194,7 @@ describe('CatalogueItemWorkspacePage', () => {
     fixture.detectChanges();
     expect(help.getAttribute('aria-expanded')).toBe('true');
     expect(root.querySelector('[role=note]')?.textContent).toContain(
-      'The original name is fixed. Edit the RU/EN display names below.',
+      'The original name is set when the record is created and cannot be changed afterwards. To change the name shown on the site, use the RU and EN fields below.',
     );
     expect(name.readOnly).toBe(true);
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
@@ -644,7 +648,10 @@ describe('CatalogueItemWorkspacePage', () => {
           {
             path: 'catalogue/manage/items/:catalogueItemId',
             component: CatalogueItemWorkspacePage,
+            canDeactivate: [catalogueEditorPendingChangesGuard],
+            runGuardsAndResolvers: 'paramsOrQueryParamsChange',
           },
+          { path: 'catalogue/manufacturers/:id', component: OriginalCatalogueList },
         ]),
         { provide: AuthService, useValue: { user: actualAuthUser } },
         { provide: CatalogueAuthoringService, useValue: actualAuthoring },
@@ -656,8 +663,9 @@ describe('CatalogueItemWorkspacePage', () => {
         },
       ],
     }).compileComponents();
+    const returnUrl = '/catalogue/manufacturers/maker-a?page=2&brand=brand-a&sort=name_asc';
     const harness = await RouterTestingHarness.create(
-      '/catalogue/manage/items/item-a?return=%2Fcatalogue%2Fmanage',
+      `/catalogue/manage/items/item-a?return=${encodeURIComponent(returnUrl)}`,
     );
     await vi.waitFor(() => {
       harness.detectChanges();
@@ -665,7 +673,7 @@ describe('CatalogueItemWorkspacePage', () => {
     });
 
     await harness.navigateByUrl(
-      '/catalogue/manage/items/new?return=%2Fcatalogue%2Fmanage',
+      `/catalogue/manage/items/new?return=${encodeURIComponent(returnUrl)}`,
       CatalogueItemWorkspacePage,
     );
     harness.detectChanges();
@@ -696,6 +704,9 @@ describe('CatalogueItemWorkspacePage', () => {
       harness.routeNativeElement?.querySelector<HTMLInputElement>('#workspace-name')?.value,
     ).toBe(saved.name);
 
+    Object.assign(harness.routeDebugElement!.componentInstance, {
+      colourName: 'Saved before next',
+    });
     const actions = harness.routeNativeElement!.querySelector('.catalogue-editor-actions')!;
     actions.querySelector<HTMLButtonElement>('button[type=button]')!.click();
     await vi.waitFor(() => expect(actualRouter.url).toContain('/catalogue/manage/items/new'));
@@ -706,6 +717,10 @@ describe('CatalogueItemWorkspacePage', () => {
     ).toBe('');
     expect(actualAuthoring.update).toHaveBeenCalledTimes(1);
     expect(actualAuthoring.create).toHaveBeenCalledTimes(1);
+    expect(harness.routeNativeElement?.querySelector('[role=alertdialog]')).toBeNull();
+    harness.routeNativeElement!.querySelector<HTMLAnchorElement>('.editor-back-link')!.click();
+    await vi.waitFor(() => expect(actualRouter.url).toBe(returnUrl));
+    expect(harness.routeNativeElement?.textContent).toContain('Original filtered list');
   });
 
   it('clears a merged tombstone when the reused route moves to the create workspace', async () => {
@@ -811,6 +826,7 @@ describe('CatalogueItemWorkspacePage', () => {
       contentKind: 'photograph';
       rightsBasis: 'own_work';
       rightsConfirmed: boolean;
+      hasPendingChanges(): boolean;
       uploadCandidate(mode: 'quick_publish'): Promise<void>;
     };
     component.selectedFile = new File(['synthetic'], 'owner-checked.png', {
@@ -823,6 +839,7 @@ describe('CatalogueItemWorkspacePage', () => {
     await component.uploadCandidate('quick_publish');
     fixture.detectChanges();
 
+    expect(component.hasPendingChanges()).toBe(false);
     expect(media.createQuickPublishIntent).toHaveBeenCalledWith(
       'item-a',
       'owner-checked.png',
@@ -1538,6 +1555,215 @@ describe('CatalogueItemWorkspacePage', () => {
       'Object storage is temporarily unavailable.',
     );
     expect(media.finalize).not.toHaveBeenCalled();
+  });
+  it('protects model colour edits, accepts successful Save, and detects edits after that save', async () => {
+    await render();
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const component = fixture.componentInstance;
+    expect(component.canDeactivate('/catalogue')).toBe(true);
+    const colour = root.querySelector<HTMLInputElement>('#workspace-colour')!;
+    colour.value = 'Blue';
+    colour.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const dirtyUnload = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(dirtyUnload);
+    expect(dirtyUnload.defaultPrevented).toBe(true);
+    const decision = component.canDeactivate('/catalogue');
+    fixture.detectChanges();
+    root.querySelector<HTMLButtonElement>('[role=alertdialog] .primary')!.click();
+    expect(await decision).toBe(false);
+    expect(colour.value).toBe('Blue');
+    root
+      .querySelector<HTMLFormElement>('#catalogue-workspace-record-form')!
+      .dispatchEvent(new Event('submit'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(component.canDeactivate('/catalogue')).toBe(true);
+    const cleanUnload = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(cleanUnload);
+    expect(cleanUnload.defaultPrevented).toBe(false);
+    colour.value = 'Red';
+    colour.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(root.textContent).toContain('Unsaved changes');
+    const leave = component.canDeactivate('/catalogue');
+    fixture.detectChanges();
+    root.querySelector<HTMLButtonElement>('[role=alertdialog] .danger-outline')!.click();
+    expect(await leave).toBe(true);
+  });
+
+  it('retains failed metadata and leaves image drafts dirty after the metadata is saved', async () => {
+    await render();
+    await fixture.whenStable();
+    const component = fixture.componentInstance as unknown as {
+      colourName: string;
+      selectedFile: File | null;
+      hasPendingChanges(): boolean;
+      saveRecord(): void;
+    };
+    component.colourName = 'Uncommitted colour';
+    authoring.update.mockReturnValueOnce(throwError(() => new Error('conflict')));
+    authoring.isConflict.mockReturnValueOnce(true);
+    component.saveRecord();
+    expect(component.hasPendingChanges()).toBe(true);
+    expect(component.colourName).toBe('Uncommitted colour');
+    component.selectedFile = new File(['image'], 'pending.png', { type: 'image/png' });
+    component.saveRecord();
+    expect(component.hasPendingChanges()).toBe(true);
+    component.selectedFile = null;
+    expect(component.hasPendingChanges()).toBe(false);
+  });
+
+  it('does not replace pending metadata when image workflow refreshes the record', async () => {
+    await render();
+    await fixture.whenStable();
+    const component = fixture.componentInstance as unknown as {
+      colourName: string;
+      loadWorkspace(refresh: boolean): void;
+      hasPendingChanges(): boolean;
+    };
+    component.colourName = 'Pending blue';
+    authoring.get.mockReturnValue(of({ ...record(), colour_name: 'Server red', lock_version: 99 }));
+    component.loadWorkspace(false);
+    fixture.detectChanges();
+    expect(component.colourName).toBe('Pending blue');
+    expect(component.hasPendingChanges()).toBe(true);
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Unsaved changes');
+  });
+
+  it.each([true, false])(
+    'returns image-panel focus to its opener while retaining an unuploaded file (existing image %s)',
+    async (hasImage) => {
+      await render();
+      if (!hasImage) {
+        const emptyReview = {
+          ...review(),
+          selection: null,
+          decision: null,
+          review_state: 'no_image',
+          media_history: [],
+        } as CatalogueIllustrationReviewDetail;
+        const state = fixture.componentInstance as unknown as {
+          review: { set(value: CatalogueIllustrationReviewDetail): void };
+          candidate: { set(value: null): void };
+          activeCandidateId: { set(value: string): void };
+        };
+        state.review.set(emptyReview);
+        state.candidate.set(null);
+        state.activeCandidateId.set('');
+        fixture.detectChanges();
+      }
+      const root = fixture.nativeElement as HTMLElement;
+      const opener = root.querySelector<HTMLButtonElement>(
+        hasImage ? '.photo-edit-action' : '.photo-add-action',
+      )!;
+      opener.focus();
+      opener.click();
+      fixture.detectChanges();
+      const component = fixture.componentInstance as unknown as {
+        selectFile(event: Event): void;
+        selectedFile: File | null;
+        hasPendingChanges(): boolean;
+        closeUpload(): void;
+      };
+      const file = new File(['image'], 'pending.png', { type: 'image/png' });
+      component.selectFile({ target: { files: [file] } } as unknown as Event);
+      component.closeUpload();
+      fixture.detectChanges();
+      await Promise.resolve();
+      expect(document.activeElement).toBe(
+        hasImage ? opener : root.querySelector('.photo-edit-action'),
+      );
+      expect(root.querySelector('input[type=file]')).toBeNull();
+      expect(root.textContent).toContain('Image changes are not saved.');
+      expect(component.selectedFile).toBe(file);
+      expect(component.hasPendingChanges()).toBe(true);
+    },
+  );
+
+  it('allows harmless candidate queries but guards a different item and new-record context', async () => {
+    await render();
+    Object.assign(fixture.componentInstance, { colourName: 'Pending' });
+    expect(
+      fixture.componentInstance.canDeactivate(
+        '/catalogue/manage/items/item-a?candidate=media-b&history=1',
+      ),
+    ).toBe(true);
+    const decision = fixture.componentInstance.canDeactivate('/catalogue/manage/items/item-b');
+    expect(decision).toBeInstanceOf(Promise);
+    fixture.destroy();
+    expect(await decision).toBe(false);
+  });
+  it('guards a changed manufacturer context when reusing the new-model route', async () => {
+    await render({ itemId: 'new', query: { manufacturer: 'maker-a' } });
+    Object.assign(fixture.componentInstance, { name: 'Uncommitted model' });
+    expect(
+      fixture.componentInstance.canDeactivate(
+        '/catalogue/manage/items/new?manufacturer=maker-a&return=%2Fcatalogue%3Fpage%3D2',
+      ),
+    ).toBe(true);
+    const decision = fixture.componentInstance.canDeactivate(
+      '/catalogue/manage/items/new?manufacturer=maker-b',
+    );
+    expect(decision).toBeInstanceOf(Promise);
+    fixture.destroy();
+    expect(await decision).toBe(false);
+  });
+  it('returns keyboard focus only after the closed panel render re-enables its photo trigger', async () => {
+    await render();
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const opener = root.querySelector<HTMLButtonElement>('.photo-edit-action')!;
+    opener.focus();
+    opener.click();
+    await fixture.whenStable();
+    expect(opener.disabled).toBe(true);
+    const close = root.querySelector<HTMLButtonElement>(
+      '#workspace-upload-panel .section-heading button',
+    )!;
+    close.focus();
+    close.click();
+    // Do not force change detection: the event handler runs while the opener is still disabled.
+    expect(opener.disabled).toBe(true);
+    await Promise.resolve();
+    await fixture.whenStable();
+    expect(opener.disabled).toBe(false);
+    expect(root.querySelector('#workspace-upload-panel')).toBeNull();
+    expect(document.activeElement).toBe(opener);
+  });
+
+  it('returns to Add photo when closing an empty image form without selecting a file', async () => {
+    await render();
+    const state = fixture.componentInstance as unknown as {
+      review: { set(value: CatalogueIllustrationReviewDetail): void };
+      candidate: { set(value: null): void };
+      activeCandidateId: { set(value: string): void };
+      closeUpload(): void;
+    };
+    state.review.set({
+      ...review(),
+      selection: null,
+      decision: null,
+      review_state: 'no_image',
+      media_history: [],
+    });
+    state.candidate.set(null);
+    state.activeCandidateId.set('');
+    fixture.detectChanges();
+    const add = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>(
+      '.photo-add-action',
+    )!;
+    add.focus();
+    add.click();
+    fixture.detectChanges();
+    state.closeUpload();
+    fixture.detectChanges();
+    await Promise.resolve();
+    expect(document.activeElement).toBe(add);
+    expect(fixture.componentInstance.canDeactivate('/catalogue')).toBe(true);
   });
 });
 

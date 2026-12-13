@@ -576,8 +576,11 @@ async def item_page(
     manufacturer_id: UUID | None = None,
     manufacturer_group: Annotated[str | None, Query(max_length=80)] = None,
     series_id: UUID | None = None,
+    editorial_state: ItemEditorialState | None = None,
 ) -> ItemPage:
     predicates: list[ColumnElement[bool]] = [CatalogueItem.merged_into_id.is_(None)]
+    if editorial_state is not None:
+        predicates.append(CatalogueItem.editorial_state == editorial_state)
     if manufacturer_id is not None:
         predicates.append(CatalogueItem.manufacturer_id == manufacturer_id)
     if series_id is not None:

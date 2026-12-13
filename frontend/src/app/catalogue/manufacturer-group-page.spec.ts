@@ -111,7 +111,9 @@ describe('CatalogueManufacturerGroupPage', () => {
     expect(root.querySelector('.section-count')?.textContent).toBe('In the Catalogue: 45 models');
     const cards = [...root.querySelectorAll('.manufacturer-grid a')];
     expect(cards).toHaveLength(12);
-    expect(cards[0].getAttribute('href')).toBe('/catalogue/manufacturers/maker-0');
+    expect(cards[0].getAttribute('href')).toBe(
+      '/catalogue/manufacturers/maker-0?fromGroup=soviet-factory-models',
+    );
     expect(cards[0].querySelector('strong')?.textContent).toBe('Factory 0');
     expect(cards[0].querySelector('img')?.getAttribute('src')).toBe('/maker-logo.webp');
     expect(cards[1].querySelector('img')).toBeNull();
@@ -137,7 +139,7 @@ describe('CatalogueManufacturerGroupPage', () => {
     const cards = [...root.querySelectorAll('.manufacturer-grid a')];
     expect(cards).toHaveLength(2);
     expect(cards[0].getAttribute('href')).toBe(
-      '/catalogue/manufacturers/maker-12?addToCollection=collection-a',
+      '/catalogue/manufacturers/maker-12?fromGroup=soviet-factory-models&groupPage=2&addToCollection=collection-a',
     );
     expect(root.querySelector('.all-models-link')?.getAttribute('href')).toBe(
       '/catalogue/search?maker=soviet-factory-models&addToCollection=collection-a',
@@ -148,6 +150,21 @@ describe('CatalogueManufacturerGroupPage', () => {
       fixture!.detectChanges();
       expect(listManufacturers).toHaveBeenLastCalledWith(group.key, 1, 12);
     }
+  });
+
+  it('keeps the source group page and collection intent when creating a manufacturer', async () => {
+    const auth = TestBed.inject(AuthService) as unknown as {
+      user: { set(value: { id: string; is_owner_admin: boolean }): void };
+    };
+    auth.user.set({ id: 'owner', is_owner_admin: true });
+    query.next(convertToParamMap({ page: '2', addToCollection: 'collection-a' }));
+    const root = await create();
+    const creation = root.querySelector<HTMLAnchorElement>('app-catalogue-section-actions a')!;
+    const target = new URL(creation.getAttribute('href')!, 'https://example.test');
+    expect(target.searchParams.get('kind')).toBe('manufacturers');
+    expect(target.searchParams.get('return')).toBe(
+      '/catalogue/sections/soviet-factory-models?page=2&addToCollection=collection-a',
+    );
   });
 
   it('cancels stale page requests and does not replace newer metadata or cards with late responses', async () => {
@@ -167,7 +184,7 @@ describe('CatalogueManufacturerGroupPage', () => {
     first.complete();
     fixture!.detectChanges();
     expect(root.querySelector('.manufacturer-grid a')?.getAttribute('href')).toBe(
-      '/catalogue/manufacturers/maker-12',
+      '/catalogue/manufacturers/maker-12?fromGroup=soviet-factory-models&groupPage=2',
     );
     expect(root.querySelector('[role="status"]')).toBeNull();
     expect(root.querySelector('app-catalogue-pagination')?.textContent).toContain('Page 2 of 2');

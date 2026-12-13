@@ -89,4 +89,18 @@ describe('CatalogueLocalizedLogos', () => {
     en.busyChange.emit(false);
     expect(busy).toHaveBeenLastCalledWith(false);
   });
+
+  it('keeps navigation dirty while either language still has an unsaved replacement', () => {
+    const dirty = vi.fn();
+    fixture.componentInstance.dirtyChange.subscribe(dirty);
+    const editors = fixture.debugElement.queryAll(By.directive(CatalogueLogoPage));
+    const ru = editors[0].componentInstance as CatalogueLogoPage;
+    const en = editors[1].componentInstance as CatalogueLogoPage;
+    ru.dirtyChange.emit(true);
+    en.dirtyChange.emit(true);
+    ru.dirtyChange.emit(false);
+    expect(dirty).toHaveBeenLastCalledWith(true);
+    en.dirtyChange.emit(false);
+    expect(dirty).toHaveBeenLastCalledWith(false);
+  });
 });

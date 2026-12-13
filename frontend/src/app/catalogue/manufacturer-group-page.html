@@ -27,10 +27,7 @@
         >
           Manufacturers
         </h2>
-        <app-catalogue-section-actions
-          action="manufacturer"
-          [returnUrl]="'/catalogue/sections/' + groupKey()"
-        />
+        <app-catalogue-section-actions action="manufacturer" [returnUrl]="creationReturnUrl()" />
       </div>
       <a
         class="all-models-link"
@@ -45,7 +42,11 @@
             <app-catalogue-edit-link kind="manufacturers" [identity]="manufacturer.id" />
             <a
               [routerLink]="workspace.link('/catalogue/manufacturers', manufacturer.id)"
-              [queryParams]="{ addToCollection: selectedCollection() }"
+              [queryParams]="{
+                fromGroup: groupKey(),
+                groupPage: page() > 1 ? page() : null,
+                addToCollection: selectedCollection(),
+              }"
             >
               <span class="manufacturer-logo" aria-hidden="true">
                 @if (manufacturer.logo_url) {

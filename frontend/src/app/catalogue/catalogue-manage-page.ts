@@ -1,5 +1,6 @@
 import {
   AfterViewInit,
+  HostListener,
   Component,
   ElementRef,
   inject,
@@ -25,12 +26,26 @@ import {
 } from '../core/catalogue-authoring.service';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
 import { InfoDisclosure } from '../ui/info-disclosure';
+import {
+  catalogueEditorDestination,
+  catalogueEditorReturnTree,
+  EditorLeaveState,
+  EditorUnsavedChangesDialog,
+  safeCatalogueEditorReturn,
+} from '../ui/editor-unsaved-changes';
 import { CatalogueLocalizedLogos } from './catalogue-localized-logos';
 
 type EditorKind = 'manufacturers' | 'series';
 
 @Component({
-  imports: [FormsModule, RouterLink, SearchablePicker, InfoDisclosure, CatalogueLocalizedLogos],
+  imports: [
+    FormsModule,
+    RouterLink,
+    SearchablePicker,
+    InfoDisclosure,
+    CatalogueLocalizedLogos,
+    EditorUnsavedChangesDialog,
+  ],
   selector: 'app-catalogue-manage-page',
   styleUrl: './catalogue-manage-page.scss',
   templateUrl: './catalogue-manage-page.html',
@@ -51,6 +66,8 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
   private routeIdentity = '';
   private editId = '';
   private creationManufacturer = '';
+  private formBaseline: string | null = null;
+  protected readonly leaveState = new EditorLeaveState();
   private profileLoaded = false;
   protected readonly logoGroup = signal<'deagostini' | 'nash-avtoprom' | null>(null);
   protected readonly logoTargetLoading = signal(false);
@@ -64,6 +81,7 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
   protected readonly loadFailed = signal(false);
   protected readonly saving = signal(false);
   protected readonly logoBusy = signal(false);
+  protected readonly logoDirty = signal(false);
   protected readonly error = signal('');
   protected readonly notice = signal('');
   protected readonly conflict = signal(false);
@@ -100,10 +118,66 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.leaveState.destroy();
     this.generation += 1;
     this.subscriptions.unsubscribe();
     this.recordRequest?.unsubscribe();
     if (this.focusTimer) clearTimeout(this.focusTimer);
+  }
+
+  protected returnTree() {
+    return catalogueEditorReturnTree(this.returnUrl);
+  }
+
+  canDeactivate(nextUrl?: string): boolean | Promise<boolean> {
+    const next = catalogueEditorDestination(nextUrl);
+    if (next?.pathname === '/catalogue/manage') {
+      const kind = next.searchParams.get('kind');
+      const id = next.searchParams.get('edit');
+      const identity = `${kind}:${id || 'new'}${id ? '' : `:${next.searchParams.get('manufacturer') || ''}`}`;
+      if (identity === this.routeIdentity) return true;
+    }
+    return this.leaveState.request(this.hasPendingChanges());
+  }
+
+  @HostListener('window:beforeunload', ['$event'])
+  protected beforeUnload(event: BeforeUnloadEvent): void {
+    if (!this.hasPendingChanges()) return;
+    event.preventDefault();
+    event.returnValue = '';
+  }
+
+  protected hasPendingChanges(): boolean {
+    return Boolean(
+      this.isOwner() &&
+      (this.saving() || this.logoBusy() || this.logoDirty() || this.metadataDirty()),
+    );
+  }
+
+  protected metadataDirty(): boolean {
+    return this.formBaseline !== null && this.formSnapshot() !== this.formBaseline;
+  }
+
+  private formSnapshot(): string {
+    return JSON.stringify([
+      this.name,
+      this.displayNameEn,
+      this.displayNameRu,
+      this.descriptionEn,
+      this.descriptionRu,
+      this.manufacturerId,
+      this.officialWebsiteUrl,
+      this.displayOrder,
+      this.showEmptyManufacturer,
+      this.releaseState,
+      this.catalogueCompleteness,
+      this.expectedItemCount,
+      this.compositionSourceUrl,
+      this.compositionSourceNote,
+      this.releaseStart,
+      this.releaseEnd,
+      this.releaseDatePrecision,
+    ]);
   }
 
   private applyRoute(params: ParamMap): void {
@@ -133,7 +207,7 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
       void this.router.navigate(['/catalogue'], { replaceUrl: true });
       return;
     }
-    const identity = `${kind}:${id || 'new'}`;
+    const identity = `${kind}:${id || 'new'}${id ? '' : `:${params.get('manufacturer') || ''}`}`;
     if (identity === this.routeIdentity) return;
     this.editId = id || '';
     this.groupLoadVersion += 1;
@@ -195,11 +269,10 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
     if (this.logoBusy())
       return $localize`:@@catalogueFinishLogoFirst:Finish the current logo upload before changing this record.`;
     if (!this.name.trim() && this.kind() === 'series' && !this.manufacturerId)
-      return $localize`:@@catalogueSaveNameAndManufacturerRequired:Enter a canonical name and choose a manufacturer / publisher to enable saving.`;
-    if (!this.name.trim())
-      return $localize`:@@catalogueSaveNameRequired:Enter a canonical name to enable saving.`;
+      return $localize`:@@catalogueSaveNameAndManufacturerRequired:Enter the original name and choose a manufacturer / publisher.`;
+    if (!this.name.trim()) return $localize`:@@catalogueSaveNameRequired:Enter the original name.`;
     if (this.kind() === 'series' && !this.manufacturerId)
-      return $localize`:@@catalogueSaveManufacturerRequired:Choose a manufacturer / publisher to enable saving.`;
+      return $localize`:@@catalogueSaveManufacturerRequired:Choose a manufacturer / publisher.`;
     return '';
   }
 
@@ -224,39 +297,47 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
         .subscribe({
           next: (record) => {
             if (generation !== this.generation) return;
+            this.saving.set(false);
+            this.populate(record);
             if (addNext) {
-              this.creationManufacturer = this.manufacturerId;
-              this.routeIdentity = `${this.kind()}:new`;
-              this.editId = '';
-              this.resetForm();
-              void this.router.navigate([], {
-                relativeTo: this.route,
-                replaceUrl: true,
-                queryParams: {
-                  kind: this.kind(),
-                  create: '1',
-                  edit: null,
-                  manufacturer: this.creationManufacturer || null,
-                  return: this.returnUrl,
-                },
-              });
-            } else {
-              this.populate(record);
-              if (!selected) {
-                this.routeIdentity = `${this.kind()}:${record.id}`;
-                this.editId = record.id;
+              const decision = this.leaveState.request(this.logoDirty() || this.logoBusy());
+              const proceed = () => {
+                if (generation !== this.generation || this.logoBusy()) return;
+                this.creationManufacturer = this.manufacturerId;
+                this.routeIdentity = `${this.kind()}:new:${this.creationManufacturer}`;
+                this.editId = '';
+                this.resetForm();
                 void this.router.navigate([], {
                   relativeTo: this.route,
                   replaceUrl: true,
                   queryParams: {
                     kind: this.kind(),
-                    edit: record.id,
-                    create: null,
+                    create: '1',
+                    edit: null,
+                    manufacturer: this.creationManufacturer || null,
                     return: this.returnUrl,
-                    logoGroup: this.logoGroup(),
                   },
                 });
-              }
+              };
+              if (decision === true) proceed();
+              else if (decision !== false)
+                void decision.then((leave) => {
+                  if (leave) proceed();
+                });
+            } else if (!selected) {
+              this.routeIdentity = `${this.kind()}:${record.id}`;
+              this.editId = record.id;
+              void this.router.navigate([], {
+                relativeTo: this.route,
+                replaceUrl: true,
+                queryParams: {
+                  kind: this.kind(),
+                  edit: record.id,
+                  create: null,
+                  return: this.returnUrl,
+                  logoGroup: this.logoGroup(),
+                },
+              });
             }
             this.notice.set($localize`:@@catalogueAuthoringSaved:Catalogue record saved.`);
           },
@@ -267,7 +348,7 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
     );
   }
 
-  protected lifecycle(action: 'publish' | 'archive'): void {
+  protected lifecycle(action: 'publish' | 'archive', discardLogoDraft = false): void {
     const record = this.selected();
     if (
       !this.isOwner() ||
@@ -277,6 +358,15 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
       record.editorial_state === 'deleted'
     )
       return;
+    if (action === 'archive' && this.logoDirty() && !discardLogoDraft) {
+      const generation = this.generation;
+      const decision = this.leaveState.request(true);
+      if (decision !== true && decision !== false)
+        void decision.then((leave) => {
+          if (leave && generation === this.generation) this.lifecycle(action, true);
+        });
+      return;
+    }
     if (
       action === 'archive' &&
       !globalThis.confirm(
@@ -299,7 +389,8 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
         .subscribe({
           next: (result) => {
             if (generation !== this.generation) return;
-            this.populate(result);
+            if (this.metadataDirty()) this.selected.set(result);
+            else this.populate(result);
             this.notice.set(
               action === 'publish'
                 ? $localize`:@@cataloguePublishedNotice:Record published.`
@@ -420,6 +511,7 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
     this.releaseStart = record.release_start ?? '';
     this.releaseEnd = record.release_end ?? '';
     this.releaseDatePrecision = record.release_date_precision ?? 'unknown';
+    this.formBaseline = this.formSnapshot();
     this.conflict.set(false);
   }
   private resetForm(): void {
@@ -448,6 +540,8 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
     this.loadFailed.set(false);
     this.logoBusy.set(false);
     this.saving.set(false);
+    this.logoDirty.set(false);
+    this.formBaseline = this.formSnapshot();
   }
   private input(): AuthoringInput {
     return {
@@ -475,9 +569,7 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
     this.conflict.set(this.api.isConflict(error));
   }
   private safeReturn(value: string | null): string {
-    return value?.startsWith('/catalogue') && !value.startsWith('//') && !/[\\\r\n]/.test(value)
-      ? value
-      : '/catalogue';
+    return safeCatalogueEditorReturn(value);
   }
   private focusHeading(): void {
     if (this.focusTimer) clearTimeout(this.focusTimer);

@@ -1,6 +1,10 @@
 @if (isOwner()) {
   <section class="manage-page">
     <header class="editor-hero">
+      <a class="editor-back-link" [routerLink]="returnTree()"
+        ><span aria-hidden="true">←</span
+        ><span i18n="@@catalogueEditorBackToList">Back to list</span></a
+      >
       <h1 #editorHeading tabindex="-1">{{ editorTitle() }}</h1>
     </header>
     <div class="editor-content">
@@ -38,14 +42,14 @@
                 >
                   @if (selected()) {
                     <p i18n="@@catalogueCanonicalNameHint">
-                      The canonical identity name is immutable after creation. Use the localized
-                      display names below for editorial changes.
+                      The original name is set when the record is created and cannot be changed
+                      afterwards. To change the name shown on the site, use the RU and EN fields
+                      below.
                     </p>
                   } @else {
                     <p i18n="@@catalogueCanonicalNameCreateHint">
-                      This name becomes immutable when the record is created. Check the identity and
-                      spelling before saving; later wording changes belong in the localized display
-                      names.
+                      Choose the original name carefully. After creation, use the RU and EN fields
+                      to change the name shown on the site.
                     </p>
                   }
                 </app-info-disclosure>
@@ -58,6 +62,11 @@
                 [readonly]="selected() !== null"
                 [(ngModel)]="name"
               />
+              @if (!selected()) {
+                <small class="field-help" i18n="@@catalogueEditorNameImmutableHint"
+                  >Cannot be changed after creation.</small
+                >
+              }
             </div>
             @if (kind() === 'series') {
               <app-searchable-picker
@@ -218,6 +227,9 @@
           @if (saveDisabledReason(); as reason) {
             <p id="catalogue-save-requirement" class="field-help" role="status">{{ reason }}</p>
           }
+          @if (metadataDirty()) {
+            <p class="field-help" role="status" i18n="@@unsavedChanges">Unsaved changes</p>
+          }
           <div class="editor-actions">
             <button
               class="primary"
@@ -263,7 +275,11 @@
           </div>
         </form>
         @if (selected(); as current) {
-          @if (current.editorial_state !== 'deleted') {
+          @if (current.editorial_state === 'archived') {
+            <p class="field-help" i18n="@@catalogueRestoreToEditLogo">
+              Restore this record to edit its logo.
+            </p>
+          } @else if (current.editorial_state !== 'deleted') {
             @if (logoTargetFailed()) {
               <div class="feedback inline-error" role="alert">
                 <p i18n="@@catalogueEditorLogoUnavailable">
@@ -284,6 +300,7 @@
                   [target]="logoTarget(current)"
                   [authorName]="accountName()"
                   (busyChange)="logoBusy.set($event)"
+                  (dirtyChange)="logoDirty.set($event)"
                 />
               </section>
             }
@@ -303,7 +320,9 @@
                   i18n-label="@@catalogueArchiveRecordHeading"
                 >
                   <p i18n="@@catalogueArchiveRecordHelp">
-                    Hide this record from the Catalogue. Its data and links will be kept.
+                    Hide this record from the Catalogue. Its data and links will be kept. Published
+                    child records must be archived first. Restore records from the Catalogue
+                    archive.
                   </p>
                 </app-info-disclosure>
               </div>
@@ -327,3 +346,5 @@
     Catalogue editing is available to the project administrator.
   </p>
 }
+
+<app-editor-unsaved-changes [state]="leaveState" [busy]="saving() || logoBusy()" />

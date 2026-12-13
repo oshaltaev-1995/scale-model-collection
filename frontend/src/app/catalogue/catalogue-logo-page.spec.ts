@@ -94,6 +94,7 @@ const DETAIL_B: CatalogueLogoTargetDetail = {
 
 interface PageHarness {
   selectTarget(key: string): void;
+  changeTargetKind(kind: string): void;
   changeLocaleScope(scope: CatalogueLogoLocaleScope): void;
   loadMoreHistory(): Promise<void>;
   localeScope: CatalogueLogoLocaleScope;
@@ -104,6 +105,7 @@ interface PageHarness {
   loadMoreTargets(): Promise<void>;
   chooseFile(event: Event): void;
   chooseLogo(): void;
+  cancelEditing(): void;
   saveAndActivate(): Promise<void>;
   resumeOperation(): Promise<void>;
   startNewAttempt(): void;
@@ -127,6 +129,7 @@ interface PageHarness {
   targetNextCursor: () => string | null;
   targetLoading: () => boolean;
   publicPreviewLoading: () => boolean;
+  previewUrl: () => string | null;
   targetKey: string;
   targetKind: 'manufacturer' | 'series' | 'manufacturer_group';
   selectedFile: File | null;
@@ -264,6 +267,34 @@ describe('CatalogueLogoPage', () => {
     fixture.detectChanges();
   }
 
+  async function reviewContextChange(choice: 'Stay' | 'Leave without saving'): Promise<void> {
+    fixture.detectChanges();
+    const dialog = (fixture.nativeElement as HTMLElement).querySelector('[role=alertdialog]');
+    expect(dialog?.textContent).toContain('Unsaved changes');
+    [...dialog!.querySelectorAll<HTMLButtonElement>('button')]
+      .find((button) => button.textContent?.trim() === choice)!
+      .click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+  }
+
+  function changeContext(choice: 'category' | 'target' | 'language'): void {
+    const root = fixture.nativeElement as HTMLElement;
+    if (choice === 'target') {
+      root.querySelector<HTMLInputElement>('[role=combobox]')!.dispatchEvent(new Event('focus'));
+      fixture.detectChanges();
+      [...root.querySelectorAll<HTMLElement>('[role=option]')]
+        .find((option) => option.textContent?.includes(TARGET_B.label))!
+        .click();
+    } else {
+      const selector = choice === 'category' ? '[name=logoTargetKind]' : '[name=logoLocaleScope]';
+      const control = root.querySelector<HTMLSelectElement>(selector)!;
+      control.value = choice === 'category' ? 'series' : 'en';
+      control.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    fixture.detectChanges();
+  }
+
   it('keeps malformed local preview readable without a broken image or hiding rights', async () => {
     await selectTarget(ACTIVE_DETAIL);
     completeOwnWork();
@@ -290,6 +321,164 @@ describe('CatalogueLogoPage', () => {
     expect(root.textContent).toContain('Category');
     expect(root.textContent).toContain('Manufacturer');
     expect(root.querySelector('.picker-selection:not(.sr-only)')).toBeNull();
+  });
+
+  it('protects a selected local logo until cancellation or a successful save', async () => {
+    await selectTarget();
+    const dirty = vi.fn();
+    fixture.componentInstance.dirtyChange.subscribe(dirty);
+    expect(fixture.componentInstance.hasUnsavedChanges()).toBe(false);
+    selectFile(pngFile('unsaved-logo.png'));
+    expect(dirty).toHaveBeenLastCalledWith(true);
+    expect(fixture.componentInstance.hasUnsavedChanges()).toBe(true);
+    expect(api.createUploadIntent).not.toHaveBeenCalled();
+    page().cancelEditing();
+    fixture.detectChanges();
+    expect(dirty).toHaveBeenLastCalledWith(false);
+    completeOwnWork();
+    await page().saveAndActivate();
+    fixture.detectChanges();
+    expect(dirty).toHaveBeenLastCalledWith(false);
+    expect(fixture.componentInstance.hasUnsavedChanges()).toBe(false);
+  });
+
+  it('lets the administrator stay with a local logo and guards a browser reload', async () => {
+    await selectTarget();
+    const component = fixture.componentInstance;
+    expect(component.canDeactivate('/catalogue')).toBe(true);
+    selectFile(pngFile('keep-this-logo.png'));
+    const pending = component.canDeactivate('/catalogue');
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const dialog = root.querySelector('[role=alertdialog]');
+    expect(dialog?.textContent).toContain('Unsaved changes');
+    [...dialog!.querySelectorAll<HTMLButtonElement>('button')]
+      .find((button) => button.textContent?.trim() === 'Stay')!
+      .click();
+    fixture.detectChanges();
+    expect(await pending).toBe(false);
+    expect(page().selectedFile?.name).toBe('keep-this-logo.png');
+    const reload = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(reload);
+    expect(reload.defaultPrevented).toBe(true);
+    page().cancelEditing();
+    const cleanReload = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(cleanReload);
+    expect(cleanReload.defaultPrevented).toBe(false);
+    expect(api.createUploadIntent).not.toHaveBeenCalled();
+  });
+
+  it.each(['category', 'target', 'language'] as const)(
+    'reviews a dirty %s choice before changing the exact logo context',
+    async (choice) => {
+      await selectTarget(ACTIVE_DETAIL);
+      await vi.waitFor(() => expect(page().targets()).toContainEqual(TARGET_B));
+      const file = pngFile('keep-reviewed-logo.png');
+      completeOwnWork(file);
+      const currentDetail = page().detail();
+      const readsBefore = api.getTarget.mock.calls.length;
+      const hash = vi.spyOn(page(), 'sha256');
+      const navigation = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+      const root = fixture.nativeElement as HTMLElement;
+
+      const expectPreserved = () => {
+        expect(page().targetKind).toBe('manufacturer');
+        expect(page().targetKey).toBe(TARGET.key);
+        expect(page().localeScope).toBe('default');
+        expect(page().selectedFile).toBe(file);
+        expect(page().previewUrl()).toBe('blob:logo-preview');
+        expect(page().rightsBasis).toBe('own_work');
+        expect(page().rightsConfirmed).toBe(true);
+        expect(page().author).toBe('Owner artist');
+        expect(page().legalNote).toBe('Owner reviewed this exact local file.');
+        expect(page().detail()).toBe(currentDetail);
+        expect(root.querySelector<HTMLSelectElement>('[name=logoTargetKind]')!.value).toBe(
+          'manufacturer',
+        );
+        expect(root.querySelector<HTMLSelectElement>('[name=logoLocaleScope]')!.value).toBe(
+          'default',
+        );
+        expect(root.querySelector<HTMLInputElement>('[role=combobox]')!.placeholder).toBe(
+          TARGET.label,
+        );
+        expect(api.getTarget).toHaveBeenCalledTimes(readsBefore);
+        expect(navigation).not.toHaveBeenCalled();
+        expect(URL.revokeObjectURL).not.toHaveBeenCalled();
+      };
+      const expectNoWrite = () => {
+        expect(hash).not.toHaveBeenCalled();
+        expect(api.createUploadIntent).not.toHaveBeenCalled();
+        expect(api.finalizeOperation).not.toHaveBeenCalled();
+        expect(api.clearTarget).not.toHaveBeenCalled();
+        expect(api.disable).not.toHaveBeenCalled();
+        expect(fetch).not.toHaveBeenCalled();
+      };
+
+      changeContext(choice);
+      expectPreserved();
+      expectNoWrite();
+      await reviewContextChange('Stay');
+      expectPreserved();
+      expectNoWrite();
+      expect(fixture.componentInstance.hasUnsavedChanges()).toBe(true);
+
+      api.getTarget.mockImplementation((_kind, key, _cursor, scope) =>
+        of(scoped(scope, key === TARGET_B.key ? DETAIL_B : EMPTY_DETAIL)),
+      );
+      changeContext(choice);
+      await reviewContextChange('Leave without saving');
+      expect(page().targetKind).toBe(choice === 'category' ? 'series' : 'manufacturer');
+      expect(page().targetKey).toBe(
+        choice === 'category' ? '' : choice === 'target' ? TARGET_B.key : TARGET.key,
+      );
+      expect(page().localeScope).toBe(choice === 'language' ? 'en' : 'default');
+      expect(page().selectedFile).toBeNull();
+      expect(page().previewUrl()).toBeNull();
+      expect(page().rightsConfirmed).toBe(false);
+      expect(page().editing()).toBe(false);
+      expect(fixture.componentInstance.hasUnsavedChanges()).toBe(false);
+      expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:logo-preview');
+      expect(navigation).toHaveBeenCalledOnce();
+      expectNoWrite();
+    },
+  );
+
+  it('guards another logo URL even when it shares the editor pathname', async () => {
+    await selectTarget();
+    const file = pngFile('same-editor-navigation.png');
+    completeOwnWork(file);
+    const pending = fixture.componentInstance.canDeactivate(
+      `/catalogue/logos?kind=manufacturer&target=${TARGET_B.key}&locale_scope=en`,
+    );
+    await reviewContextChange('Stay');
+    expect(await pending).toBe(false);
+    expect(page().targetKey).toBe(TARGET.key);
+    expect(page().selectedFile).toBe(file);
+    expect(api.createUploadIntent).not.toHaveBeenCalled();
+  });
+
+  it('keeps saving URL updates inside the reviewed target without a leave prompt', async () => {
+    await selectTarget();
+    completeOwnWork();
+    const component = fixture.componentInstance;
+    const navigation = vi
+      .spyOn(TestBed.inject(Router), 'navigate')
+      .mockImplementation((_commands, extras) => {
+        const params = new URLSearchParams();
+        for (const [key, value] of Object.entries(extras?.queryParams ?? {})) {
+          if (value !== null && value !== undefined) params.set(key, String(value));
+        }
+        expect(component.canDeactivate(`/ru/catalogue/logos?${params}`)).toBe(true);
+        return Promise.resolve(true);
+      });
+
+    await page().saveAndActivate();
+    fixture.detectChanges();
+    expect(navigation).toHaveBeenCalled();
+    expect(component.leaveState.open()).toBe(false);
+    expect(api.createUploadIntent).toHaveBeenCalledOnce();
+    expect(api.finalizeOperation).toHaveBeenCalledOnce();
+    expect(page().selectedFile).toBeNull();
   });
 
   it('uses a natural-height text fallback instead of an empty logo frame', async () => {
@@ -470,6 +659,8 @@ describe('CatalogueLogoPage', () => {
     expect(page().rightsConfirmed).toBe(false);
     page().rightsConfirmed = true;
     page().selectTarget(TARGET_B.key);
+    expect(page().rightsConfirmed).toBe(true);
+    await reviewContextChange('Leave without saving');
     expect(page().rightsConfirmed).toBe(false);
   });
 
@@ -587,7 +778,7 @@ describe('CatalogueLogoPage', () => {
     };
   }
 
-  it('defaults to General and clears every reviewed slot when the language changes', async () => {
+  it('clears every reviewed language slot only after an explicit discard', async () => {
     const oldHistory = {
       ...ACTIVE_DETAIL.active!,
       actor_label: 'Owner',
@@ -613,6 +804,10 @@ describe('CatalogueLogoPage', () => {
     scope.value = 'en';
     scope.dispatchEvent(new Event('change', { bubbles: true }));
     fixture.detectChanges();
+    expect(page().localeScope).toBe('default');
+    expect(page().selectedFile?.name).toBe('new.png');
+    expect(page().rightsConfirmed).toBe(true);
+    await reviewContextChange('Leave without saving');
     expect(page().localeScope).toBe('en');
     expect(page().detail()).toBeNull();
     expect(page().history()).toEqual([]);
@@ -682,7 +877,14 @@ describe('CatalogueLogoPage', () => {
       ).toBe(true),
     );
     page().changeLocaleScope('ru');
+    page().changeTargetKind('series');
+    page().selectTarget(TARGET_B.key);
     expect(page().localeScope).toBe('en');
+    expect(page().targetKind).toBe('manufacturer');
+    expect(page().targetKey).toBe(TARGET.key);
+    expect(page().selectedFile?.name).toBe('new.png');
+    expect(page().rightsConfirmed).toBe(true);
+    expect(fixture.componentInstance.leaveState.open()).toBe(false);
     release('c'.repeat(64));
     await saving;
     fixture.detectChanges();

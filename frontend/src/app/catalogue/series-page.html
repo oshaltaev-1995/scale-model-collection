@@ -13,6 +13,7 @@
                 row.manufacturer.public_slug || row.manufacturer.id
               )
             "
+            [queryParams]="parentContextQuery()"
             >{{ row.manufacturer.display_name || row.manufacturer.name }}</a
           >
         </li>
@@ -61,11 +62,12 @@
         <app-catalogue-section-actions
           [manufacturerId]="row.manufacturer.id"
           [seriesId]="row.series.id"
-          [returnUrl]="'/catalogue/series/' + row.series.id"
+          [returnUrl]="creationReturnUrl()"
         />
       </div>
       <app-catalogue-filter-toolbar
         idPrefix="series"
+        [scopedSearch]="true"
         [search]="search"
         [brandId]="brandId"
         [sort]="sort"
@@ -110,7 +112,19 @@
             />
           </li>
         } @empty {
-          <li class="empty" i18n="@@catalogueNoPublishedRecords">No published records yet.</li>
+          <li class="empty">
+            @if (filteredResults()) {
+              <strong i18n="@@catalogueNoResultsTitle">No matching records</strong>
+              <p i18n="@@catalogueNoResultsBody">
+                Try a broader search or clear one of the filters.
+              </p>
+              <button type="button" (click)="clearFilters()" i18n="@@catalogueClearFilters">
+                Clear filters
+              </button>
+            } @else {
+              <p i18n="@@catalogueSectionEmpty">There are no models in this section yet.</p>
+            }
+          </li>
         }
       </ul>
       <app-catalogue-pagination

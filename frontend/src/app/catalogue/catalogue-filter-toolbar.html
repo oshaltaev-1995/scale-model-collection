@@ -14,7 +14,11 @@
     <form (ngSubmit)="submitted.emit()">
       <div class="search-row">
         <label [for]="idPrefix + '-query'">
-          <span i18n="@@catalogueSearchLabel">Search Catalogue</span>
+          @if (scopedSearch) {
+            <span i18n="@@catalogueSectionSearchLabel">Search in this section</span>
+          } @else {
+            <span i18n="@@catalogueSearchLabel">Search Catalogue</span>
+          }
           <input
             #queryInput
             [id]="idPrefix + '-query'"

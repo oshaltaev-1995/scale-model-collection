@@ -63,6 +63,7 @@ export interface AuthoringItemPage {
 }
 
 export interface AuthoringItemQuery {
+  editorialState?: CatalogueRecordStatus;
   q?: string;
   manufacturerId?: string;
   manufacturerGroup?: string;
@@ -151,6 +152,7 @@ export class CatalogueAuthoringService {
       .set('page_size', query.pageSize ?? 24);
     for (const [key, value] of [
       ['q', query.q?.trim()],
+      ['editorial_state', query.editorialState],
       ['manufacturer_id', query.manufacturerId],
       ['manufacturer_group', query.manufacturerGroup],
       ['series_id', query.seriesId],

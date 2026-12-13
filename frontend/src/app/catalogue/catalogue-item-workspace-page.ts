@@ -1,10 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
+  afterNextRender,
   Component,
+  HostListener,
   computed,
   ElementRef,
   inject,
+  Injector,
   LOCALE_ID,
   OnDestroy,
   OnInit,
@@ -65,6 +68,13 @@ import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 import { InfoDisclosure } from '../ui/info-disclosure';
 import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
+import {
+  catalogueEditorDestination,
+  catalogueEditorReturnTree,
+  EditorLeaveState,
+  EditorUnsavedChangesDialog,
+  safeCatalogueEditorReturn,
+} from '../ui/editor-unsaved-changes';
 import { CatalogueItemGroupMemberships } from './catalogue-item-group-memberships';
 import { CatalogueTimelinePanel } from './catalogue-timeline-panel';
 
@@ -107,6 +117,7 @@ const MAX_PROCESSING_POLLS = 18;
 @Component({
   imports: [
     CatalogueItemGroupMemberships,
+    EditorUnsavedChangesDialog,
     CatalogueMediaPlaceholder,
     CatalogueTimelinePanel,
     CommonModule,
@@ -234,6 +245,13 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   protected decisionComment = '';
   protected revokeReason = '';
 
+  protected readonly leaveState = new EditorLeaveState();
+  private formBaseline: string | null = null;
+  private imageBaseline: string | null = null;
+  private uploadReturnFocus: HTMLElement | null = null;
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
+
   private clientRequestId: string | null = null;
   private transferredSubmission: { id: string; operation: string; mode: UploadMode } | null = null;
   private pollTimer?: ReturnType<typeof setTimeout>;
@@ -286,11 +304,104 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.leaveState.destroy();
     this.destroyed = true;
     this.viewGeneration += 1;
     this.subscriptions.unsubscribe();
     if (this.pollTimer) clearTimeout(this.pollTimer);
     if (this.filePreviewUrl) URL.revokeObjectURL(this.filePreviewUrl);
+  }
+
+  protected returnTree() {
+    return catalogueEditorReturnTree(this.returnUrl);
+  }
+
+  canDeactivate(nextUrl?: string): boolean | Promise<boolean> {
+    const next = catalogueEditorDestination(nextUrl);
+    if (next?.pathname === `/catalogue/manage/items/${this.itemId || 'new'}`) {
+      if (
+        this.itemId ||
+        JSON.stringify([
+          next.searchParams.get('manufacturer') || '',
+          next.searchParams.get('series') || '',
+          next.searchParams.get('group') || '',
+        ]) === this.creationRouteKey
+      )
+        return true;
+    }
+    return this.leaveState.request(this.hasPendingChanges());
+  }
+
+  @HostListener('window:beforeunload', ['$event'])
+  protected beforeUnload(event: BeforeUnloadEvent): void {
+    if (!this.hasPendingChanges()) return;
+    event.preventDefault();
+    event.returnValue = '';
+  }
+
+  protected hasPendingChanges(): boolean {
+    return Boolean(
+      this.isOwner() &&
+      (this.busy() ||
+        this.hasMetadataChanges() ||
+        this.selectedFile ||
+        (this.imageBaseline !== null && this.imageSnapshot() !== this.imageBaseline) ||
+        this.decisionComment.trim() ||
+        this.revokeReason.trim()),
+    );
+  }
+
+  protected hasMetadataChanges(): boolean {
+    return this.formBaseline !== null && this.formSnapshot() !== this.formBaseline;
+  }
+
+  private formSnapshot(): string {
+    return JSON.stringify({
+      name: this.name,
+      displayNameEn: this.displayNameEn,
+      displayNameRu: this.displayNameRu,
+      descriptionEn: this.descriptionEn,
+      descriptionRu: this.descriptionRu,
+      manufacturerId: this.manufacturerId,
+      seriesId: this.seriesId,
+      brandId: this.brandId,
+      scaleId: this.scaleId,
+      articleNumber: this.articleNumber,
+      issueNumber: this.issueNumber,
+      prototypeModel: this.prototypeModel,
+      prototypeProductionYears: this.prototypeProductionYears,
+      prototypeProductionYearsSource: this.prototypeProductionYearsSource,
+      colourName: this.colourName,
+      releaseDate: this.releaseDate,
+      displayOrder: this.displayOrder,
+      aliasesToAdd: this.aliasesToAdd,
+      presentationGroupKey: this.isNew() ? this.presentationGroupKey : '',
+    });
+  }
+
+  private imageSnapshot(): string {
+    return JSON.stringify([
+      this.contentKind,
+      this.prototypeGranularity,
+      this.rightsBasis,
+      this.sourceUrl,
+      this.licenceName,
+      this.licenceUrl,
+      this.permissionReference,
+      this.evidenceNote,
+      this.attributionRequired,
+      this.publicAttribution,
+      this.caption,
+      this.quickPublishDraftConfirmed(),
+    ]);
+  }
+
+  protected creationGroupLabel(): string {
+    if (!this.isNew() || !this.presentationGroupKey) return '';
+    const group = this.presentationGroups().find(
+      (candidate) => candidate.key === this.presentationGroupKey,
+    );
+    return group ? this.groupName(group) : '';
   }
 
   protected back(): void {
@@ -373,13 +484,13 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   protected saveDisabledReason(): string {
     if (this.busy()) return $localize`:@@catalogueSaveInProgress:Saving changes…`;
     if (!this.name.trim() && !this.manufacturerId) {
-      return $localize`:@@catalogueSaveNameAndManufacturerRequired:Enter a canonical name and choose a manufacturer / publisher to enable saving.`;
+      return $localize`:@@catalogueSaveNameAndManufacturerRequired:Enter the original name and choose a manufacturer / publisher.`;
     }
     if (!this.name.trim()) {
-      return $localize`:@@catalogueSaveNameRequired:Enter a canonical name to enable saving.`;
+      return $localize`:@@catalogueSaveNameRequired:Enter the original name.`;
     }
     if (!this.manufacturerId) {
-      return $localize`:@@catalogueSaveManufacturerRequired:Choose a manufacturer / publisher to enable saving.`;
+      return $localize`:@@catalogueSaveManufacturerRequired:Choose a manufacturer / publisher.`;
     }
     if (
       this.isNew() &&
@@ -413,6 +524,11 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
           if (!this.isCurrentView(generation, itemId)) return;
           this.busy.set(false);
           if (createAnother) {
+            if (existing) {
+              this.record.set(saved);
+              this.populateRecordForm(saved);
+              this.recordConflict.set(false);
+            }
             this.continueCreating(input.manufacturer_id ?? '', input.series_id ?? '', group);
             return;
           }
@@ -512,8 +628,9 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       .subscribe({
         next: (published) => {
           if (!this.isCurrentView(generation, itemId)) return;
+          const metadataDirty = this.hasMetadataChanges();
           this.record.set(published);
-          this.populateRecordForm(published);
+          if (!metadataDirty) this.populateRecordForm(published);
           this.confirmRecordPublication.set(false);
           this.notice.set(
             $localize`:@@catalogueWorkspaceRecordPublished:The Catalogue record is public. Its image remains a separate publication decision.`,
@@ -1012,7 +1129,8 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     return labels[blocker] ?? blocker.replaceAll('_', ' ');
   }
 
-  protected beginPhotoUpload(): void {
+  protected beginPhotoUpload(event?: Event): void {
+    this.rememberUploadFocus(event);
     if (!this.isOwner() || this.busy() || this.showUpload()) return;
     if (this.isNew()) {
       // A real stable record is required before the existing upload flow can start.
@@ -1022,8 +1140,36 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     this.openUpload();
   }
 
-  protected openUpload(): void {
+  private rememberUploadFocus(event?: Event): void {
+    if (event?.currentTarget instanceof HTMLElement) this.uploadReturnFocus = event.currentTarget;
+    else if (
+      !this.uploadReturnFocus &&
+      document.activeElement instanceof HTMLElement &&
+      document.activeElement !== document.body
+    )
+      this.uploadReturnFocus = document.activeElement;
+  }
+
+  protected closeUpload(): void {
+    this.showUpload.set(false);
+    const trigger = this.uploadReturnFocus;
+    const generation = this.viewGeneration;
+    this.uploadReturnFocus = null;
+    afterNextRender(
+      () => {
+        if (this.destroyed || this.showUpload() || generation !== this.viewGeneration) return;
+        const fallback = this.host.nativeElement.querySelector<HTMLElement>(
+          '.photo-edit-action, .photo-add-action',
+        );
+        (trigger?.isConnected ? trigger : fallback)?.focus({ preventScroll: true });
+      },
+      { injector: this.injector },
+    );
+  }
+
+  protected openUpload(event?: Event): void {
     if (this.showUpload()) return;
+    this.rememberUploadFocus(event);
     this.uploadEntryPending = true;
     this.showUpload.set(true);
   }
@@ -1622,6 +1768,8 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     this.decisionComment = '';
     this.revokeReason = '';
     this.resetUploadForm();
+    this.formBaseline = this.formSnapshot();
+    this.uploadReturnFocus = null;
   }
 
   private isCurrentView(generation: number, itemId: string): boolean {
@@ -1656,6 +1804,13 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       : '';
     this.seriesId =
       this.manufacturerId && series?.manufacturer_id === this.manufacturerId ? series.id : '';
+    if (this.formBaseline !== null) {
+      const baseline = JSON.parse(this.formBaseline) as Record<string, unknown>;
+      baseline['manufacturerId'] = this.manufacturerId;
+      baseline['seriesId'] = this.seriesId;
+      baseline['presentationGroupKey'] = this.presentationGroupKey;
+      this.formBaseline = JSON.stringify(baseline);
+    }
   }
 
   protected loadPresentationGroups(): void {
@@ -1753,7 +1908,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
           this.quickIntent.set(quickIntent);
           this.publicImageFailed.set(false);
           this.failedMediaImages.set(new Set());
-          if (record) {
+          if (record && !this.hasMetadataChanges()) {
             this.record.set(record);
             this.populateRecordForm(record);
           }
@@ -1954,6 +2109,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     this.releaseDate = record.release_date ?? '';
     this.displayOrder = record.display_order ?? 0;
     this.aliasesToAdd = '';
+    this.formBaseline = this.formSnapshot();
   }
 
   private recordInput(): AuthoringInput {
@@ -2042,6 +2198,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     this.caption = '';
     this.rightsConfirmed = false;
     this.quickPublishDraftConfirmed.set(false);
+    this.imageBaseline = this.imageSnapshot();
   }
 
   private uploadMediaType(file: File): string {
@@ -2060,9 +2217,6 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   private safeReturnUrl(value: string | null): string {
-    if (!value || !value.startsWith('/catalogue') || value.startsWith('//')) {
-      return '/catalogue/manage';
-    }
-    return value;
+    return safeCatalogueEditorReturn(value);
   }
 }

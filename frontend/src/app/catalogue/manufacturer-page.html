@@ -1,4 +1,26 @@
 <section class="taxonomy-page">
+  @if (parentGroup(); as group) {
+    <nav class="breadcrumbs" aria-label="Breadcrumbs" i18n-aria-label="@@breadcrumbsLabel">
+      <ol>
+        <li>
+          <a [routerLink]="workspace.path('/catalogue')" i18n="@@catalogueBrowseTitle">Catalogue</a>
+        </li>
+        <li>
+          <a
+            [routerLink]="workspace.link('/catalogue/sections', group.key)"
+            [queryParams]="{
+              page: parentGroupPage() > 1 ? parentGroupPage() : null,
+              addToCollection: selectedCollection(),
+            }"
+            >{{ group.display_name || group.name || group.key }}</a
+          >
+        </li>
+        <li aria-current="page">
+          {{ manufacturer()?.manufacturer?.display_name || manufacturer()?.manufacturer?.name }}
+        </li>
+      </ol>
+    </nav>
+  }
   @if (loading()) {
     <p role="status" i18n="@@catalogueMakerLoading">Loading manufacturer…</p>
   } @else if (error()) {
@@ -45,7 +67,7 @@
           <app-catalogue-section-actions
             action="series"
             [manufacturerId]="detail.manufacturer.id"
-            [returnUrl]="'/catalogue/manufacturers/' + detail.manufacturer.id"
+            [returnUrl]="creationReturnUrl()"
           />
         </div>
         <ul class="taxonomy-cards">
@@ -54,7 +76,11 @@
               <app-catalogue-edit-link kind="series" [identity]="series.id" />
               <a
                 [routerLink]="workspace.link('/catalogue/series', series.public_slug || series.id)"
-                [queryParams]="{ addToCollection: selectedCollection() }"
+                [queryParams]="{
+                  addToCollection: selectedCollection(),
+                  fromGroup: parentGroup()?.key || null,
+                  groupPage: parentGroup() && parentGroupPage() > 1 ? parentGroupPage() : null,
+                }"
               >
                 <span class="series-logo">
                   @if (series.logo_url) {
@@ -88,7 +114,7 @@
           <h2 id="maker-model-management-title" i18n="@@catalogueModelsTab">Models</h2>
           <app-catalogue-section-actions
             [manufacturerId]="detail.manufacturer.id"
-            [returnUrl]="'/catalogue/manufacturers/' + detail.manufacturer.id"
+            [returnUrl]="creationReturnUrl()"
           />
         </div>
         <p class="model-creation-hint" i18n="@@catalogueAddModelSeriesHint">
@@ -117,17 +143,18 @@
               <app-catalogue-section-actions
                 action="series"
                 [manufacturerId]="detail.manufacturer.id"
-                [returnUrl]="'/catalogue/manufacturers/' + detail.manufacturer.id"
+                [returnUrl]="creationReturnUrl()"
               />
               <app-catalogue-section-actions
                 [manufacturerId]="detail.manufacturer.id"
-                [returnUrl]="'/catalogue/manufacturers/' + detail.manufacturer.id"
+                [returnUrl]="creationReturnUrl()"
               />
             </div>
           }
         </div>
         <app-catalogue-filter-toolbar
           idPrefix="manufacturer"
+          [scopedSearch]="true"
           [search]="search"
           [brandId]="brandId"
           [sort]="sort"
@@ -148,7 +175,19 @@
           @for (item of items(); track item.id) {
             <li><app-catalogue-card [item]="item" [query]="itemsQuery()" /></li>
           } @empty {
-            <li class="empty" i18n="@@catalogueNoPublishedRecords">No published records yet.</li>
+            <li class="empty">
+              @if (filteredResults()) {
+                <strong i18n="@@catalogueNoResultsTitle">No matching records</strong>
+                <p i18n="@@catalogueNoResultsBody">
+                  Try a broader search or clear one of the filters.
+                </p>
+                <button type="button" (click)="clearFilters()" i18n="@@catalogueClearFilters">
+                  Clear filters
+                </button>
+              } @else {
+                <p i18n="@@catalogueSectionEmpty">There are no models in this section yet.</p>
+              }
+            </li>
           }
         </ul>
         <app-catalogue-pagination

@@ -1,0 +1,207 @@
+@use '../ui/admin-controls' as admin;
+
+@include admin.tokens;
+
+:host {
+  display: block;
+  min-width: 0;
+  background: #f5efe8;
+}
+.catalogue-archive {
+  min-height: 65vh;
+}
+.archive-header {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  padding: 40px max(24px, calc((100% - 1100px) / 2));
+  background: #243447;
+  color: #f5efe8;
+}
+.archive-header h1 {
+  margin: 0;
+  font:
+    400 clamp(32px, 5vw, 56px)/1.2 'Russo One',
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.archive-header p {
+  max-width: 760px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.archive-content {
+  display: grid;
+  gap: 24px;
+  width: min(calc(100% - 48px), 1100px);
+  margin-inline: auto;
+  padding-block: 36px 64px;
+}
+.archive-help,
+.archive-search,
+.archive-records > li,
+.feedback {
+  border: 1px solid #d8d5d0;
+  border-radius: 16px;
+  padding: 24px;
+  background: #fff;
+}
+.archive-help summary {
+  color: #243447;
+  font-weight: 600;
+  cursor: pointer;
+}
+.archive-help p {
+  margin: 16px 0 0;
+  line-height: 1.5;
+}
+.archive-tabs,
+.record-actions,
+.archive-search > div,
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.archive-search {
+  display: grid;
+  gap: 12px;
+}
+.archive-search label {
+  font-weight: 600;
+}
+.archive-search input {
+  flex: 1 1 16rem;
+  width: auto;
+}
+.archive-count {
+  margin: 0;
+  color: #526170;
+}
+.archive-records {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.archive-records > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 0;
+}
+.record-copy {
+  min-width: 0;
+}
+.record-copy h2 {
+  margin: 0;
+  font:
+    400 22px/1.35 'Russo One',
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.record-actions {
+  flex-shrink: 0;
+}
+.archive-empty p {
+  margin: 0;
+  color: #526170;
+}
+.feedback {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.feedback p {
+  margin: 0 0 12px;
+}
+.success {
+  color: #285d43;
+}
+.error {
+  color: #8f292d;
+}
+.restore-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(25 36 49 / 65%);
+}
+.dialog-dismiss {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.restore-dialog {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 20px;
+  width: min(100%, 560px);
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+  border: 1px solid #d8d5d0;
+  border-radius: 16px;
+  padding: 32px;
+  background: #f5efe8;
+}
+.restore-dialog h2,
+.restore-dialog p {
+  margin: 0;
+}
+.restore-dialog h2 {
+  font:
+    400 28px/1.3 'Russo One',
+    sans-serif;
+}
+.restore-name {
+  overflow-wrap: anywhere;
+}
+.dialog-actions {
+  justify-content: end;
+}
+
+@include admin.controls($buttons: 'button:not(.dialog-dismiss)');
+
+.archive-header .button-link {
+  border-color: #f5efe8;
+  color: #f5efe8;
+}
+.archive-header .button-link:hover {
+  background: #f5efe8;
+  color: #243447;
+}
+@media (max-width: 48rem) {
+  .archive-records > li {
+    align-items: start;
+    flex-direction: column;
+  }
+}
+@media (max-width: 30rem) {
+  .archive-header {
+    padding: 32px 16px;
+  }
+  .archive-content {
+    width: calc(100% - 32px);
+  }
+  .archive-help,
+  .archive-search,
+  .archive-records > li {
+    padding: 20px 16px;
+  }
+  .restore-dialog {
+    padding: 24px;
+  }
+  .dialog-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

@@ -207,3 +207,22 @@ a:not(.secondary-link):focus-visible {
   outline: 2px solid #a63d40;
   outline-offset: 3px;
 }
+
+.editor-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  min-height: 44px;
+  color: #f5efe8;
+  font-size: 16px;
+  text-decoration: none;
+}
+.editor-back-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.editor-back-link:focus-visible {
+  outline: 2px solid #f5efe8;
+  outline-offset: 3px;
+}

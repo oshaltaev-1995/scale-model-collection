@@ -5,7 +5,7 @@ import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angul
 import { BehaviorSubject, of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
-import { CatalogueService } from '../core/catalogue.service';
+import { CatalogueSeries, CatalogueService } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
 import { CatalogueFilterOptionsService } from '../core/catalogue-filter-options.service';
 import { CatalogueFilterToolbar } from './catalogue-filter-toolbar';
@@ -13,7 +13,7 @@ import { CollectionService } from '../core/collection.service';
 import { CatalogueSeriesPage } from './series-page';
 
 const manufacturer = { id: 'maker-a', name: 'DeAgostini', created_at: '', updated_at: '' };
-const series = {
+const series: CatalogueSeries = {
   id: 'series-a',
   manufacturer_id: 'maker-a',
   name: 'Автолегенды СССР',
@@ -108,6 +108,76 @@ describe('CatalogueSeriesPage', () => {
     );
     expect(root.querySelector('.series-progress')?.textContent).toContain(
       'In my collection: 2 of 153',
+    );
+  });
+
+  it('shows no matches for submitted query or collection filters and a separate unfiltered empty state', () => {
+    listItems.mockReturnValue(of({ items: [], page: 1, page_size: 12, total: 0 }));
+    query.next(convertToParamMap({ q: 'VAZ', ownership: 'missing' }));
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('label[for="series-query"]')?.textContent).toContain(
+      'Search in this section',
+    );
+    expect(root.querySelector('.empty')?.textContent).toContain('No matching records');
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    root.querySelector<HTMLButtonElement>('.empty button')!.click();
+    expect(navigate).toHaveBeenLastCalledWith([], {
+      relativeTo: TestBed.inject(ActivatedRoute),
+      queryParams: {
+        q: null,
+        brand: null,
+        sort: null,
+        page: null,
+        series: null,
+        scale: null,
+        ownership: null,
+      },
+      queryParamsHandling: 'merge',
+    });
+    TestBed.inject(CatalogueService).getSeries = vi.fn(() =>
+      of({ series, manufacturer, item_count: 0 }),
+    );
+    query.next(convertToParamMap({}));
+    fixture.detectChanges();
+    expect(root.querySelector('.empty')?.textContent).toContain(
+      'There are no models in this section yet.',
+    );
+    expect(root.querySelector('.empty button')).toBeNull();
+  });
+
+  it('keeps the source page, filters and parent context in model creation and maker navigation', () => {
+    const auth = TestBed.inject(AuthService) as unknown as {
+      user: { set(value: { id: string; is_owner_admin: boolean }): void };
+    };
+    auth.user.set({ id: 'owner', is_owner_admin: true });
+    query.next(
+      convertToParamMap({
+        page: '2',
+        q: 'GAZ',
+        fromGroup: 'soviet-factory-models',
+        groupPage: '2',
+        addToCollection: 'collection-a',
+      }),
+    );
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const creation = root.querySelector<HTMLAnchorElement>('app-catalogue-section-actions a')!;
+    const target = new URL(creation.getAttribute('href')!, 'https://example.test');
+    expect(target.searchParams.get('manufacturer')).toBe(manufacturer.id);
+    expect(target.searchParams.get('series')).toBe(series.id);
+    const back = new URL(target.searchParams.get('return')!, 'https://example.test');
+    expect(back.pathname).toBe('/catalogue/series/series-a');
+    expect(Object.fromEntries(back.searchParams)).toEqual({
+      page: '2',
+      q: 'GAZ',
+      fromGroup: 'soviet-factory-models',
+      groupPage: '2',
+      addToCollection: 'collection-a',
+    });
+    const maker = root.querySelectorAll<HTMLAnchorElement>('.breadcrumbs a')[1];
+    expect(maker.getAttribute('href')).toBe(
+      '/catalogue/manufacturers/maker-a?fromGroup=soviet-factory-models&groupPage=2&addToCollection=collection-a',
     );
   });
 

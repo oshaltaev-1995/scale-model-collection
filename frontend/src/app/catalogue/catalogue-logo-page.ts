@@ -4,6 +4,7 @@ import {
   DestroyRef,
   ElementRef,
   Input,
+  HostListener,
   LOCALE_ID,
   OnChanges,
   OnDestroy,
@@ -47,6 +48,12 @@ import { AuthService } from '../core/auth.service';
 import { CatalogueService } from '../core/catalogue.service';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { InfoDisclosure } from '../ui/info-disclosure';
+import {
+  catalogueEditorDestination,
+  EditorLeaveState,
+  EditorUnsavedChangesDialog,
+  safeCatalogueEditorReturn,
+} from '../ui/editor-unsaved-changes';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
 
 type SupportedMediaType = 'image/jpeg' | 'image/png' | 'image/webp';
@@ -68,6 +75,7 @@ interface TargetSearchRequest {
     DialogFocusDirective,
     FormsModule,
     InfoDisclosure,
+    EditorUnsavedChangesDialog,
     RouterLink,
     SearchablePicker,
   ],
@@ -80,12 +88,16 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
   @Input() authorName = '';
   @Input() embeddedLocale: 'ru' | 'en' | null = null;
   readonly busyChange = output<boolean>();
+  readonly dirtyChange = output<boolean>();
+  readonly leaveState = new EditorLeaveState();
   private readonly auth = inject(AuthService);
   private readonly locale = inject(LOCALE_ID);
   protected readonly isOwner = computed(() => Boolean(this.auth.user()?.is_owner_admin));
   private initialized = false;
   private embeddedIdentity = '';
   private generatedAttestation = false;
+  private contextChoicePending = false;
+  private urlUpdateDepth = 0;
   private deleteReview: {
     kind: CatalogueLogoTargetKind;
     key: string;
@@ -106,6 +118,9 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
   @ViewChild('errorAlert') private errorAlert?: ElementRef<HTMLElement>;
   @ViewChild('successStatus') private successStatus?: ElementRef<HTMLElement>;
   @ViewChild('fileInput') private fileInput?: ElementRef<HTMLInputElement>;
+  @ViewChild('targetKindSelect') private targetKindSelect?: ElementRef<HTMLSelectElement>;
+  @ViewChild('localeScopeSelect') private localeScopeSelect?: ElementRef<HTMLSelectElement>;
+  @ViewChild(SearchablePicker) private targetPicker?: SearchablePicker;
 
   protected readonly targets = signal<CatalogueLogoTarget[]>([]);
   protected readonly targetLoading = signal(false);
@@ -156,6 +171,34 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
 
   constructor() {
     effect(() => this.busyChange.emit(this.busy()));
+    effect(() => this.dirtyChange.emit(this.hasUnsavedChanges()));
+  }
+
+  hasUnsavedChanges(): boolean {
+    return this.editing() || this.busy();
+  }
+
+  canDeactivate(nextUrl?: string): boolean | Promise<boolean> {
+    if (this.embedded()) return true;
+    // Saving and resuming update the durable command in the current URL without
+    // disposing this editor or its local file.
+    const destination = catalogueEditorDestination(nextUrl);
+    if (
+      this.urlUpdateDepth > 0 &&
+      destination?.pathname === '/catalogue/logos' &&
+      (destination.searchParams.get('kind') ?? 'manufacturer') === this.targetKind &&
+      (destination.searchParams.get('target') ?? '') === this.targetKey &&
+      (destination.searchParams.get('locale_scope') ?? 'default') === this.localeScope
+    )
+      return true;
+    return this.leaveState.request(this.hasUnsavedChanges());
+  }
+
+  @HostListener('window:beforeunload', ['$event'])
+  protected beforeUnload(event: BeforeUnloadEvent): void {
+    if (this.embedded() || !this.hasUnsavedChanges()) return;
+    event.preventDefault();
+    event.returnValue = '';
   }
 
   protected elementId(name: string): string {
@@ -222,7 +265,7 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
     const requestedScope = params.get('locale_scope');
     if (this.isLocaleScope(requestedScope)) this.localeScope = requestedScope;
     const requestedReturn = params.get('returnTo');
-    if (requestedReturn?.startsWith('/catalogue/')) this.returnTo = requestedReturn;
+    if (requestedReturn) this.returnTo = safeCatalogueEditorReturn(requestedReturn);
     this.targetKey = params.get('target') ?? '';
     this.queueTargetSearch('');
     if (this.targetKey) void this.loadTarget();
@@ -231,6 +274,7 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.leaveState.destroy();
     this.targetSearchGeneration += 1;
     this.targetLoadVersion += 1;
     this.operationLoadVersion += 1;
@@ -277,55 +321,64 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
     }
   }
 
-  protected changeTargetKind(): void {
-    if (this.busy() || this.embedded()) return;
-    this.targetLoadVersion += 1;
-    this.operationLoadVersion += 1;
-    this.targetKey = '';
-    this.detail.set(null);
-    this.publicPreviewUrl.set(null);
-    this.publicPreviewFailed.set(false);
-    this.publicPreviewLoading.set(false);
-    this.history.set([]);
-    this.historyNextCursor.set(null);
-    this.disableDialogOpen.set(false);
-    this.operation.set(null);
-    this.editing.set(false);
-    this.newAttemptRequired.set(false);
-    this.clearSelectedFile();
-    this.invalidateReview();
-    this.queueTargetSearch('');
-    void this.updateUrl(null);
+  protected changeTargetKind(kind: string): void {
+    this.restoreContextControls();
+    if (this.busy() || this.embedded() || !this.isTargetKind(kind) || kind === this.targetKind)
+      return;
+    this.requestContextChange(() => {
+      this.targetKind = kind;
+      this.targetLoadVersion += 1;
+      this.operationLoadVersion += 1;
+      this.targetKey = '';
+      this.detail.set(null);
+      this.publicPreviewUrl.set(null);
+      this.publicPreviewFailed.set(false);
+      this.publicPreviewLoading.set(false);
+      this.history.set([]);
+      this.historyNextCursor.set(null);
+      this.disableDialogOpen.set(false);
+      this.operation.set(null);
+      this.editing.set(false);
+      this.newAttemptRequired.set(false);
+      this.clearSelectedFile();
+      this.invalidateReview();
+      this.queueTargetSearch('');
+      void this.updateUrl(null);
+    });
   }
 
   protected selectTarget(key: string): void {
+    this.restoreContextControls();
     if (this.busy() || this.embedded() || key === this.targetKey) return;
-    this.targetLoadVersion += 1;
-    this.operationLoadVersion += 1;
-    this.targetKey = key;
-    this.detail.set(null);
-    this.publicPreviewUrl.set(null);
-    this.publicPreviewFailed.set(false);
-    this.publicPreviewLoading.set(false);
-    this.history.set([]);
-    this.historyNextCursor.set(null);
-    this.disableDialogOpen.set(false);
-    this.operation.set(null);
-    this.editing.set(false);
-    this.newAttemptRequired.set(false);
-    this.clearSelectedFile();
-    this.invalidateReview();
-    this.error.set('');
-    this.notice.set('');
-    if (!key) {
+    this.requestContextChange(() => {
+      this.targetLoadVersion += 1;
+      this.operationLoadVersion += 1;
+      this.targetKey = key;
+      this.detail.set(null);
+      this.publicPreviewUrl.set(null);
+      this.publicPreviewFailed.set(false);
+      this.publicPreviewLoading.set(false);
+      this.history.set([]);
+      this.historyNextCursor.set(null);
+      this.disableDialogOpen.set(false);
+      this.operation.set(null);
+      this.editing.set(false);
+      this.newAttemptRequired.set(false);
+      this.clearSelectedFile();
+      this.invalidateReview();
+      this.error.set('');
+      this.notice.set('');
+      if (!key) {
+        void this.updateUrl(null);
+        return;
+      }
       void this.updateUrl(null);
-      return;
-    }
-    void this.updateUrl(null);
-    void this.loadTarget();
+      void this.loadTarget();
+    });
   }
 
-  protected changeLocaleScope(scope: CatalogueLogoLocaleScope): void {
+  protected changeLocaleScope(scope: string): void {
+    this.restoreContextControls();
     if (
       this.busy() ||
       !this.isLocaleScope(scope) ||
@@ -333,26 +386,63 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
       (this.embeddedLocale && scope !== this.embeddedLocale)
     )
       return;
-    this.targetLoadVersion += 1;
-    this.operationLoadVersion += 1;
-    this.localeScope = scope;
-    this.detail.set(null);
-    this.publicPreviewUrl.set(null);
-    this.publicPreviewFailed.set(false);
-    this.publicPreviewLoading.set(false);
-    this.history.set([]);
-    this.historyNextCursor.set(null);
-    this.operation.set(null);
-    this.disableDialogOpen.set(false);
-    this.editing.set(false);
-    this.newAttemptRequired.set(false);
-    this.clearSelectedFile();
-    this.unavailablePreviewUrl.set(null);
-    this.invalidateReview();
-    this.error.set('');
-    this.notice.set('');
-    void this.updateUrl(null);
-    if (this.targetKey) void this.loadTarget();
+    this.requestContextChange(() => {
+      this.targetLoadVersion += 1;
+      this.operationLoadVersion += 1;
+      this.localeScope = scope;
+      this.detail.set(null);
+      this.publicPreviewUrl.set(null);
+      this.publicPreviewFailed.set(false);
+      this.publicPreviewLoading.set(false);
+      this.history.set([]);
+      this.historyNextCursor.set(null);
+      this.operation.set(null);
+      this.disableDialogOpen.set(false);
+      this.editing.set(false);
+      this.newAttemptRequired.set(false);
+      this.clearSelectedFile();
+      this.unavailablePreviewUrl.set(null);
+      this.invalidateReview();
+      this.error.set('');
+      this.notice.set('');
+      void this.updateUrl(null);
+      if (this.targetKey) void this.loadTarget();
+    });
+  }
+
+  private restoreContextControls(): void {
+    if (this.targetKindSelect) this.targetKindSelect.nativeElement.value = this.targetKind;
+    if (this.localeScopeSelect) this.localeScopeSelect.nativeElement.value = this.localeScope;
+    if (this.targetPicker) this.targetPicker.value = this.targetKey;
+  }
+
+  private requestContextChange(apply: () => void): void {
+    if (this.busy() || this.contextChoicePending) return;
+    // Parent editor navigation guards own the fixed embedded language cards.
+    if (this.embedded()) {
+      apply();
+      return;
+    }
+    const generation = this.targetLoadVersion;
+    const identity = `${this.targetKind}:${this.targetKey}:${this.localeScope}`;
+    const reviewedFile = this.selectedFile;
+    const decision = this.leaveState.request(this.hasUnsavedChanges());
+    if (typeof decision === 'boolean') {
+      if (decision) apply();
+      return;
+    }
+    this.contextChoicePending = true;
+    void decision.then((leave) => {
+      this.contextChoicePending = false;
+      if (
+        leave &&
+        !this.busy() &&
+        generation === this.targetLoadVersion &&
+        identity === `${this.targetKind}:${this.targetKey}:${this.localeScope}` &&
+        reviewedFile === this.selectedFile
+      )
+        apply();
+    });
   }
 
   protected chooseFile(event: Event): void {
@@ -1184,18 +1274,23 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
 
   private async updateUrl(operationId: string | null): Promise<void> {
     if (this.embedded()) return;
-    await this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: {
-        kind: this.targetKind,
-        target: this.targetKey || null,
-        locale_scope: this.localeScope === 'default' ? null : this.localeScope,
-        operation: operationId,
-        returnTo: this.returnTo,
-      },
-      queryParamsHandling: 'merge',
-      replaceUrl: true,
-    });
+    this.urlUpdateDepth += 1;
+    try {
+      await this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: {
+          kind: this.targetKind,
+          target: this.targetKey || null,
+          locale_scope: this.localeScope === 'default' ? null : this.localeScope,
+          operation: operationId,
+          returnTo: this.returnTo,
+        },
+        queryParamsHandling: 'merge',
+        replaceUrl: true,
+      });
+    } finally {
+      this.urlUpdateDepth -= 1;
+    }
   }
 
   private async sha256(file: File): Promise<string> {

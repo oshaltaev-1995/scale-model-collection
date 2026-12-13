@@ -16,7 +16,9 @@ import {
   combineLatest,
   EMPTY,
   finalize,
+  forkJoin,
   map,
+  Observable,
   of,
   Subscription,
   switchMap,
@@ -27,6 +29,8 @@ import {
   CatalogueItemQuery,
   CatalogueItemReference,
   CatalogueManufacturerDetail,
+  CatalogueManufacturerGroup,
+  catalogueSectionKey,
   CatalogueService,
 } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
@@ -76,6 +80,10 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
     target: 'series' | 'models';
   } | null>(null);
   protected readonly manufacturer = signal<CatalogueManufacturerDetail | null>(null);
+  protected readonly parentGroup = signal<CatalogueManufacturerGroup | null>(null);
+  protected readonly parentGroupPage = signal(1);
+  private readonly returnQuery = signal<Record<string, string | string[]>>({});
+  private readonly collectionId = signal<string | null>(null);
   protected readonly items = signal<CatalogueItemReference[]>([]);
   protected readonly itemsQuery = signal<CatalogueItemQuery>({});
   protected readonly loading = signal(true);
@@ -139,6 +147,13 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
           this.error.set('');
         }),
         switchMap(([params, query]) => {
+          this.parentGroup.set(null);
+          this.parentGroupPage.set(this.validPage(query.get('groupPage')));
+          this.collectionId.set(query.get('addToCollection'));
+          this.returnQuery.set(
+            Object.fromEntries(query.keys.map((key) => [key, query.getAll(key)])),
+          );
+          const parentKey = catalogueSectionKey(query.get('fromGroup'));
           this.seriesPage.set(this.validPage(query.get('seriesPage')));
           const requestedPage = this.validPage(query.get('page'));
           const focus = this.paginationFocus();
@@ -161,16 +176,14 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
               };
               // A maker with series is a navigation page. Models are browsed in the series,
               // so it does not fetch or render a second maker-wide model index below them.
-              if (manufacturer.series.length) {
-                return of({
-                  items: { items: [], page: 1, page_size: this.pageSize, total: 0 },
-                  manufacturer,
-                  query,
-                });
-              }
-              return this.api
-                .listItems(query)
-                .pipe(map((items) => ({ items, manufacturer, query })));
+              return forkJoin({
+                items: manufacturer.series.length
+                  ? of({ items: [], page: 1, page_size: this.pageSize, total: 0 })
+                  : this.api.listItems(query),
+                parentGroup: this.loadParentGroup(parentKey, manufacturer.manufacturer.id),
+              }).pipe(
+                map(({ items, parentGroup }) => ({ items, parentGroup, manufacturer, query })),
+              );
             }),
             catchError((error) => {
               this.error.set(this.api.errorMessage(error));
@@ -182,8 +195,9 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
         finalize(() => this.loading.set(false)),
       )
       .subscribe({
-        next: ({ items, manufacturer, query }) => {
+        next: ({ items, parentGroup, manufacturer, query }) => {
           this.manufacturer.set(manufacturer);
+          this.parentGroup.set(parentGroup);
           this.itemsQuery.set(query);
           this.items.set(items.items);
           this.page.set(items.page);
@@ -206,7 +220,42 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   }
 
   protected selectedCollection(): string | null {
-    return this.route.snapshot?.queryParamMap.get('addToCollection') ?? null;
+    return this.collectionId();
+  }
+
+  protected creationReturnUrl(): string {
+    return this.router.serializeUrl(
+      this.router.createUrlTree(
+        this.workspace.link('/catalogue/manufacturers', this.manufacturer()?.manufacturer.id ?? ''),
+        { queryParams: this.returnQuery() },
+      ),
+    );
+  }
+
+  private loadParentGroup(
+    key: string | undefined,
+    manufacturerId: string,
+  ): Observable<CatalogueManufacturerGroup | null> {
+    if (!key || this.workspace.demo) return of(null);
+    return this.api.listManufacturerGroups().pipe(
+      switchMap(({ items }) => {
+        const group = items.find(
+          (row) => row.key === key && row.navigation_kind === 'manufacturer_children',
+        );
+        if (!group) return of(null);
+        return this.api
+          .listGroupManufacturers(key, this.parentGroupPage(), 12)
+          .pipe(
+            map((page) => (page.items.some((maker) => maker.id === manufacturerId) ? group : null)),
+          );
+      }),
+      catchError(() => of(null)),
+    );
+  }
+
+  protected filteredResults(): boolean {
+    const query = this.itemsQuery();
+    return !!query.q?.trim() || !!query.brandId;
   }
 
   protected retryFilters(): void {

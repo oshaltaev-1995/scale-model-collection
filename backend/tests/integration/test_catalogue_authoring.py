@@ -1,5 +1,8 @@
 """Focused acceptance coverage for owner Catalogue authoring."""
 
+from datetime import UTC, datetime
+from uuid import uuid4
+
 import pytest
 from httpx import AsyncClient
 from sqlalchemy import select
@@ -8,7 +11,103 @@ from tests.integration.test_collections_items import _register_verify_login
 
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
-from scale_model_collection.models import AuditEvent, CatalogueContentRevision, User
+from scale_model_collection.models import (
+    AuditEvent,
+    CatalogueContentRevision,
+    CatalogueItem,
+    CatalogueManufacturer,
+    CatalogueSeries,
+    User,
+)
+
+
+@pytest.mark.integration
+async def test_owner_archive_filter_is_paged_scoped_and_preserves_unfiltered_reads(
+    catalogue_context: tuple[AsyncClient, Database, Settings],  # noqa: F811
+) -> None:
+    client, database, settings = catalogue_context
+    email = "catalogue-archive-owner@example.com"
+    headers = await _register_verify_login(client, database, settings, email=email)
+    maker_id, other_maker_id, series_id = [uuid4() for _ in range(3)]
+    archived_ids = [uuid4(), uuid4()]
+    async with database.sessions.begin() as session:
+        owner = await session.scalar(select(User).where(User.email == email))
+        assert owner is not None
+        owner.is_owner_admin = True
+        for key, name in ((maker_id, "Archive maker"), (other_maker_id, "Other maker")):
+            session.add(
+                CatalogueManufacturer(
+                    id=key, name=name, normalized_name=name.lower(), editorial_state="published"
+                )
+            )
+        await session.flush()
+        session.add(
+            CatalogueSeries(
+                id=series_id,
+                manufacturer_id=maker_id,
+                name="Archive series",
+                normalized_name="archive series",
+                editorial_state="published",
+            )
+        )
+        await session.flush()
+        rows = [
+            (archived_ids[0], maker_id, series_id, "Sample 01", "archived"),
+            (archived_ids[1], maker_id, series_id, "Sample 02", "archived"),
+            (uuid4(), other_maker_id, None, "Sample 03", "archived"),
+            (uuid4(), maker_id, series_id, "Sample 04", "published"),
+            (uuid4(), maker_id, series_id, "Sample 05", "draft"),
+            (uuid4(), maker_id, series_id, "Sample 06", "deleted"),
+        ]
+        for key, manufacturer, series, name, state in rows:
+            session.add(
+                CatalogueItem(
+                    id=key,
+                    manufacturer_id=manufacturer,
+                    series_id=series,
+                    name=name,
+                    normalized_name=name.lower(),
+                    editorial_state=state,
+                    archived_at=datetime.now(UTC) if state == "archived" else None,
+                    deleted_at=datetime.now(UTC) if state == "deleted" else None,
+                )
+            )
+    path = "/api/v1/catalogue/authoring/items/page"
+    params = {
+        "editorial_state": "archived",
+        "manufacturer_id": str(maker_id),
+        "series_id": str(series_id),
+        "q": "sample",
+        "page_size": 1,
+    }
+    for page, expected in ((1, archived_ids[0]), (2, archived_ids[1])):
+        response = await client.get(path, headers=headers, params={**params, "page": page})
+        assert response.status_code == 200, response.text
+        assert response.json()["total"] == 2
+        assert response.json()["page_size"] == 1
+        assert [(row["id"], row["editorial_state"]) for row in response.json()["items"]] == [
+            (str(expected), "archived")
+        ]
+    mismatched = await client.get(
+        path, headers=headers, params={**params, "manufacturer_id": str(other_maker_id)}
+    )
+    assert mismatched.status_code == 200 and mismatched.json()["total"] == 0
+    unfiltered = await client.get(path, headers=headers)
+    assert unfiltered.status_code == 200 and unfiltered.json()["total"] == 6
+    assert {row["editorial_state"] for row in unfiltered.json()["items"]} == {
+        "archived",
+        "published",
+        "draft",
+        "deleted",
+    }
+    invalid = await client.get(path, headers=headers, params={"editorial_state": "missing"})
+    assert invalid.status_code == 422
+    async with database.sessions.begin() as session:
+        owner = await session.scalar(select(User).where(User.email == email))
+        assert owner is not None
+        owner.is_owner_admin = False
+    denied = await client.get(path, headers=headers, params={"editorial_state": "archived"})
+    assert denied.status_code == 403
 
 
 @pytest.mark.integration

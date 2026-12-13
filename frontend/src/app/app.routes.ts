@@ -13,6 +13,7 @@ import {
 import { ModerationService } from './core/moderation.service';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
 import { LocalCollectionsPage } from './local-collections/local-collections-page';
+import { catalogueEditorPendingChangesGuard } from './ui/editor-unsaved-changes';
 
 export const guestOnlyGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
@@ -319,6 +320,12 @@ export const routes: Routes = [
       import('./moderation/moderation-page').then((module) => module.ModerationPage),
   },
   {
+    path: 'admin/catalogue-archive',
+    canActivate: [ownerAdminGuard],
+    loadComponent: () =>
+      import('./catalogue/catalogue-archive-page').then((module) => module.CatalogueArchivePage),
+  },
+  {
     path: 'admin',
     canActivate: [ownerAdminGuard],
     loadComponent: () => import('./admin/admin-page').then((module) => module.AdminPage),
@@ -421,6 +428,8 @@ export const routes: Routes = [
   {
     path: 'catalogue/manage/items/:catalogueItemId',
     canActivate: [catalogueItemWorkspaceGuard],
+    canDeactivate: [catalogueEditorPendingChangesGuard],
+    runGuardsAndResolvers: 'paramsOrQueryParamsChange',
     loadComponent: () =>
       import('./catalogue/catalogue-item-workspace-page').then(
         (module) => module.CatalogueItemWorkspacePage,
@@ -429,12 +438,16 @@ export const routes: Routes = [
   {
     path: 'catalogue/manage',
     canActivate: [ownerAdminGuard],
+    canDeactivate: [catalogueEditorPendingChangesGuard],
+    runGuardsAndResolvers: 'paramsOrQueryParamsChange',
     loadComponent: () =>
       import('./catalogue/catalogue-manage-page').then((module) => module.CatalogueManagePage),
   },
   {
     path: 'catalogue/logos',
     canActivate: [ownerAdminGuard],
+    canDeactivate: [catalogueEditorPendingChangesGuard],
+    runGuardsAndResolvers: 'paramsOrQueryParamsChange',
     loadComponent: () =>
       import('./catalogue/catalogue-logo-page').then((module) => module.CatalogueLogoPage),
   },

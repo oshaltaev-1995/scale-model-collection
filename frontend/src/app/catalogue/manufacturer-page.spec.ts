@@ -109,6 +109,130 @@ describe('CatalogueManufacturerPage', () => {
     expect(root.querySelector('.breadcrumbs')).toBeNull();
   });
 
+  it('distinguishes no search matches from a genuinely empty section and clears only filters', () => {
+    listItems.mockReturnValue(of({ items: [], page: 1, page_size: 12, total: 0 }));
+    query.next(
+      convertToParamMap({ q: 'VAZ', brand: 'brand-gaz', addToCollection: 'collection-a' }),
+    );
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('label[for="manufacturer-query"]')?.textContent).toContain(
+      'Search in this section',
+    );
+    expect(root.querySelector('.empty')?.textContent).toContain('No matching records');
+    expect(root.querySelector('.empty')?.textContent).not.toContain('No published records');
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    root.querySelector<HTMLButtonElement>('.empty button')!.click();
+    expect(navigate).toHaveBeenLastCalledWith([], {
+      relativeTo: TestBed.inject(ActivatedRoute),
+      queryParams: { q: null, brand: null, sort: null, page: null, series: null, scale: null },
+      queryParamsHandling: 'merge',
+    });
+    listItems.mockReturnValue(
+      of({
+        items: [{ id: 'model-a', name: 'Existing model', manufacturer }],
+        page: 1,
+        page_size: 12,
+        total: 1,
+      }),
+    );
+    query.next(convertToParamMap({ addToCollection: 'collection-a' }));
+    fixture.detectChanges();
+    expect(root.querySelector('.empty')).toBeNull();
+    expect(root.textContent).toContain('Existing model');
+    TestBed.inject(CatalogueService).getManufacturer = vi.fn(() =>
+      of({ manufacturer, series: [], item_count: 0 }),
+    );
+    listItems.mockReturnValue(of({ items: [], page: 1, page_size: 12, total: 0 }));
+    query.next(convertToParamMap({}));
+    fixture.detectChanges();
+    expect(root.querySelector('.empty')?.textContent).toContain(
+      'There are no models in this section yet.',
+    );
+    expect(root.querySelector('.empty button')).toBeNull();
+  });
+
+  it('preserves a verified parent group and its original page without changing maker identity', () => {
+    const api = TestBed.inject(CatalogueService);
+    const group = {
+      key: 'soviet-factory-models',
+      display_name: 'Soviet Factory Models',
+      item_count: 40,
+      navigation_kind: 'manufacturer_children' as const,
+    };
+    api.listManufacturerGroups = vi.fn(() => of({ items: [group], total: 1 }));
+    api.listGroupManufacturers = vi.fn(() =>
+      of({ items: [manufacturer], page: 2, page_size: 12, total: 14 }),
+    );
+    api.getManufacturer = vi.fn(() => of({ manufacturer, series: [], item_count: 4 }));
+    const auth = TestBed.inject(AuthService) as unknown as {
+      user: { set(value: { id: string; is_owner_admin: boolean }): void };
+    };
+    auth.user.set({ id: 'owner', is_owner_admin: true });
+    query.next(
+      convertToParamMap({
+        fromGroup: group.key,
+        groupPage: '2',
+        q: 'van',
+        page: '3',
+        addToCollection: 'collection-a',
+      }),
+    );
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(api.getManufacturer).toHaveBeenCalledWith('maker-a');
+    expect(api.listGroupManufacturers).toHaveBeenCalledWith(group.key, 2, 12);
+    const breadcrumbs = root.querySelector('.breadcrumbs')!;
+    expect(breadcrumbs.textContent).toContain('Catalogue');
+    expect(breadcrumbs.textContent).toContain('Soviet Factory Models');
+    expect(breadcrumbs.querySelector('[aria-current="page"]')?.textContent).toContain(
+      manufacturer.name,
+    );
+    expect(breadcrumbs.querySelectorAll('a')[1].getAttribute('href')).toBe(
+      '/catalogue/sections/soviet-factory-models?page=2&addToCollection=collection-a',
+    );
+    const creation = root.querySelector<HTMLAnchorElement>(
+      '.list-heading-actions app-catalogue-section-actions a',
+    )!;
+    const target = new URL(creation.getAttribute('href')!, 'https://example.test');
+    const back = new URL(target.searchParams.get('return')!, 'https://example.test');
+    expect(back.pathname).toBe('/catalogue/manufacturers/maker-a');
+    expect(Object.fromEntries(back.searchParams)).toEqual({
+      fromGroup: group.key,
+      groupPage: '2',
+      q: 'van',
+      page: '3',
+      addToCollection: 'collection-a',
+    });
+    expect(listItems).toHaveBeenLastCalledWith(
+      expect.objectContaining({ manufacturerId: 'maker-a', q: 'van', page: 3 }),
+    );
+  });
+
+  it('does not invent parent membership from an unknown, unrelated or unavailable query context', () => {
+    const api = TestBed.inject(CatalogueService);
+    const group = {
+      key: 'soviet-factory-models',
+      item_count: 40,
+      navigation_kind: 'manufacturer_children' as const,
+    };
+    api.listManufacturerGroups = vi.fn(() => of({ items: [group], total: 1 }));
+    api.listGroupManufacturers = vi.fn(() => of({ items: [], page: 1, page_size: 12, total: 0 }));
+    query.next(convertToParamMap({ fromGroup: 'invented-group' }));
+    fixture.detectChanges();
+    expect(api.listManufacturerGroups).not.toHaveBeenCalled();
+    query.next(convertToParamMap({ fromGroup: group.key }));
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelector('.breadcrumbs')).toBeNull();
+    api.listManufacturerGroups = vi.fn(() => throwError(() => new Error('unavailable context')));
+    query.next(convertToParamMap({ fromGroup: group.key, groupPage: '2' }));
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.breadcrumbs')).toBeNull();
+    expect(root.querySelector('[role="alert"]')).toBeNull();
+    expect(root.querySelector('h1')?.textContent).toBe(manufacturer.name);
+  });
+
   it('refreshes a late card image with the displayed manufacturer filters and page', () => {
     const record = {
       id: 'record-a',

@@ -323,7 +323,7 @@ def bundle_manufacturer_id(payload):
     return UUID(payload["manufacturer_id"])
 
 
-async def published_media_bundle(context):
+async def published_media_bundle(context, *, with_brand=False):
     """Use ordinary authenticated review and publication before exporting the fixture."""
     from io import BytesIO
     from uuid import UUID
@@ -347,6 +347,12 @@ async def published_media_bundle(context):
 
     collector, reviewer, db, settings, storage = context
     payload, owner, unrelated = await prepared(context)
+    if with_brand:
+        async with db.sessions.begin() as s:
+            brand = await CatalogueMutationService(s).resolve_or_create_brand(
+                "Reviewed existing brand"
+            )
+            payload["rows"]["catalogue_items"][0]["brand_id"] = str(brand.id)
     headers = {
         "Origin": "http://testserver",
         "Content-Type": "application/json",
@@ -857,3 +863,85 @@ async def test_live_worker_heartbeat_does_not_invalidate_canonical_private_plan(
             },
         )
     assert await protected(db, unrelated) == before
+
+
+@pytest.mark.integration
+async def test_exported_semantic_references_allow_distinct_target_history(catalogue_media_context):
+    from datetime import timedelta
+
+    from scale_model_collection.catalogue_selective_append import (
+        AppendObjectReceipt,
+        bundle_sha256,
+        object_manifest_sha256,
+    )
+    from scale_model_collection.models import CatalogueBrand, CatalogueScale
+
+    _, _, db, _, _ = catalogue_media_context
+    bundle, owner, unrelated, _ = await published_media_bundle(
+        catalogue_media_context, with_brand=True
+    )
+    expected = {
+        "catalogue_brands": {"id", "name", "normalized_name"},
+        "catalogue_scales": {"id", "denominator", "display_name"},
+    }
+    assert {r.table for r in bundle.references} == set(expected)
+    distinct_target_history = {}
+    async with db.sessions.begin() as s:
+        for ref in bundle.references:
+            assert set(ref.values) == expected[ref.table]
+            model = CatalogueBrand if ref.table == "catalogue_brands" else CatalogueScale
+            row = await s.get(model, ref.values["id"])
+            changed = row.created_at - timedelta(days=1)
+            distinct_target_history[(ref.table, ref.values["id"])] = changed
+            row.created_at = row.updated_at = changed
+    before = await protected(db, unrelated)
+    proposed = await plan(db, bundle, owner)
+    async with db.sessions.begin() as s:
+        await apply_append(
+            s,
+            bundle,
+            owner_id=owner,
+            expected_plan_sha256=proposed.plan_sha256,
+            object_receipt=AppendObjectReceipt(
+                bundle_sha256(bundle), object_manifest_sha256(bundle)
+            ),
+        )
+    assert await protected(db, unrelated) == before
+    async with db.sessions() as s:
+        for ref in bundle.references:
+            model = CatalogueBrand if ref.table == "catalogue_brands" else CatalogueScale
+            row = await s.get(model, ref.values["id"])
+            changed = distinct_target_history[(ref.table, ref.values["id"])]
+            assert row.created_at == changed and row.updated_at == changed
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("change", ["semantic_identity", "timestamp_after_plan"])
+async def test_semantic_reference_identity_and_current_target_history_still_strict(
+    catalogue_media_context, change
+):
+    from datetime import timedelta
+
+    from scale_model_collection.models import CatalogueBrand
+
+    _, _, db, _, _ = catalogue_media_context
+    bundle, owner, _, _ = await published_media_bundle(catalogue_media_context, with_brand=True)
+    ref = next(r for r in bundle.references if r.table == "catalogue_brands")
+    proposed = await plan(db, bundle, owner)
+    async with db.sessions.begin() as s:
+        row = await s.get(CatalogueBrand, ref.values["id"])
+        if change == "semantic_identity":
+            changed_name = "Different brand identity " + str(uuid4())
+            row.name = changed_name
+            row.normalized_name = changed_name.lower()
+        else:
+            row.created_at = row.updated_at = row.created_at - timedelta(days=1)
+    if change == "semantic_identity":
+        with pytest.raises(SelectiveAppendError, match="APPEND_REFERENCE_CHANGED"):
+            await plan(db, bundle, owner)
+    else:
+        with pytest.raises(SelectiveAppendError, match="APPEND_PLAN_CHANGED"):
+            async with db.sessions.begin() as s:
+                await apply_append(
+                    s, bundle, owner_id=owner, expected_plan_sha256=proposed.plan_sha256
+                )

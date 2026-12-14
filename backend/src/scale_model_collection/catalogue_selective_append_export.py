@@ -22,6 +22,13 @@ from scale_model_collection.catalogue_selective_append import (
     encode_value,
 )
 
+# Source database restoration timestamps do not identify a reference. These
+# exact semantic values and UUIDs must match; target history stays untouched.
+REFERENCE_FIELDS = {
+    "catalogue_brands": ("id", "name", "normalized_name"),
+    "catalogue_scales": ("id", "denominator", "display_name"),
+}
+
 
 async def export_avd_bundle(
     session: AsyncSession,
@@ -135,7 +142,10 @@ async def export_avd_bundle(
         table = metadata.tables[table_name]
         reference_ids = {row[field] for row in rows[items.name] if row[field] is not None}
         references += [
-            {"table": table_name, "values": {k: encode_value(v) for k, v in row.items()}}
+            {
+                "table": table_name,
+                "values": {key: encode_value(row[key]) for key in REFERENCE_FIELDS[table_name]},
+            }
             for row in await read(table_name, table.c.id.in_(reference_ids))
         ]
 

@@ -99,6 +99,41 @@ export interface CataloguePrimaryImage {
   public_attribution: string | null;
 }
 
+export type CatalogueExecutionImage = Omit<CataloguePrimaryImage, 'view_type'>;
+
+export interface CatalogueExecutionColour {
+  id: string;
+  execution_id: string;
+  colour_key: string;
+  name: string;
+  name_ru: string;
+  name_en: string | null;
+  colour_hex: string | null;
+  image: CatalogueExecutionImage | null;
+}
+
+export interface CatalogueExecution {
+  id: string;
+  catalogue_item_id: string;
+  designation: string | null;
+  execution_type: string;
+  name: string | null;
+  name_ru: string | null;
+  name_en: string | null;
+  livery: string | null;
+  modification: string | null;
+  equipment: string | null;
+  colours: CatalogueExecutionColour[];
+}
+
+export interface CatalogueExecutionPage {
+  catalogue_item_id: string;
+  page: number;
+  page_size: number;
+  has_more: boolean;
+  items: CatalogueExecution[];
+}
+
 export interface CatalogueItemReference {
   id: string;
   manufacturer: CatalogueManufacturer;
@@ -306,6 +341,19 @@ export class CatalogueService {
 
   getItem(id: string): Observable<CatalogueItemReference> {
     return this.http.get<CatalogueItemReference>(`${this.apiBase}/catalogue/items/${id}`);
+  }
+
+  getExecutions(id: string, page = 1, pageSize = 100): Observable<CatalogueExecutionPage> {
+    return this.http.get<CatalogueExecutionPage>(
+      `${this.apiBase}/catalogue/items/${encodeURIComponent(id)}/executions`,
+      {
+        params: {
+          page: Math.max(1, Math.floor(page)),
+          page_size: Math.max(1, Math.min(100, Math.floor(pageSize))),
+          image_size: 'detail',
+        },
+      },
+    );
   }
 
   listOwnedCopies(id: string, page: number): Observable<OwnedCatalogueCopies> {

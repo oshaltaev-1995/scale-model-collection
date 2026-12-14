@@ -1,0 +1,82 @@
+@if (loading()) {
+  <p class="execution-status" role="status" i18n="@@catalogueExecutionsLoading">
+    Loading executions…
+  </p>
+} @else if (failed()) {
+  <div class="execution-status" role="status">
+    <p i18n="@@catalogueExecutionsUnavailable">We couldn't load the available executions.</p>
+    <button type="button" (click)="retried.emit()" i18n="@@retryAction">Retry</button>
+  </div>
+} @else if (executions().length) {
+  <section
+    class="execution-choices"
+    aria-label="Model execution and colour"
+    i18n-aria-label="@@catalogueExecutionChoices"
+  >
+    <div class="execution-heading">
+      <label for="catalogue-execution" i18n="@@catalogueExecutionLabel">Execution</label>
+      @if (selectedExecution()) {
+        <button
+          class="clear-choice"
+          type="button"
+          (click)="clearSelection()"
+          i18n="@@catalogueClearExecution"
+        >
+          Clear selection
+        </button>
+      }
+    </div>
+    <select
+      #executionSelect
+      id="catalogue-execution"
+      [value]="selectedExecutionId()"
+      (change)="selectExecution($event)"
+    >
+      <option value="" i18n="@@catalogueChooseExecution">Choose an execution</option>
+      @for (execution of executions(); track execution.id) {
+        <option [value]="execution.id">{{ executionName(execution) }}</option>
+      }
+    </select>
+    @if (selectedDetails(); as details) {
+      <p class="execution-details">{{ details }}</p>
+    }
+    @if (selectedExecution(); as execution) {
+      <div class="colour-heading">
+        <span id="catalogue-colour-label" i18n="@@catalogueColourLabel">Colour</span>
+        <span class="colour-current" aria-live="polite">
+          @if (selectedColour(); as colour) {
+            {{ colour.name }}
+          } @else {
+            <span i18n="@@catalogueColourNotSelected">Not selected</span>
+          }
+        </span>
+      </div>
+      @if (execution.colours.length) {
+        <div class="colour-choices" role="radiogroup" aria-labelledby="catalogue-colour-label">
+          @for (colour of execution.colours; track colour.id) {
+            <label class="colour-choice" [title]="colour.name">
+              <input
+                type="radio"
+                name="catalogue-colour"
+                [value]="colour.id"
+                [checked]="selectedColourId() === colour.id"
+                [attr.aria-label]="colour.name"
+                (change)="colourChanged.emit(colour.id)"
+              />
+              <span
+                class="colour-swatch"
+                [class.unmapped]="!colour.colour_hex"
+                [style.background-color]="colour.colour_hex"
+                aria-hidden="true"
+              ></span>
+            </label>
+          }
+        </div>
+      } @else {
+        <p class="colour-empty" i18n="@@catalogueExecutionColoursEmpty">
+          Colours for this execution have not been added yet.
+        </p>
+      }
+    }
+  </section>
+}

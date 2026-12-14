@@ -65,6 +65,52 @@ describe('CatalogueService', () => {
     provenance.flush({});
   });
 
+  it('loads one bounded execution page with exact detail images without writing personal selections', () => {
+    service.getExecutions('catalogue/a').subscribe();
+    const first = http.expectOne(
+      (candidate) => candidate.url === '/api/v1/catalogue/items/catalogue%2Fa/executions',
+    );
+    expect(first.request.method).toBe('GET');
+    expect(first.request.params.get('page')).toBe('1');
+    expect(first.request.params.get('page_size')).toBe('100');
+    expect(first.request.params.get('image_size')).toBe('detail');
+    first.flush({
+      catalogue_item_id: 'catalogue/a',
+      page: 1,
+      page_size: 100,
+      has_more: true,
+      items: [],
+    });
+
+    service.getExecutions('catalogue-a', 2, 20).subscribe();
+    const next = http.expectOne(
+      (candidate) => candidate.url === '/api/v1/catalogue/items/catalogue-a/executions',
+    );
+    expect(next.request.params.get('page')).toBe('2');
+    expect(next.request.params.get('page_size')).toBe('20');
+    next.flush({
+      catalogue_item_id: 'catalogue-a',
+      page: 2,
+      page_size: 20,
+      has_more: false,
+      items: [],
+    });
+
+    service.getExecutions('catalogue-a', -1, 200).subscribe();
+    const bounded = http.expectOne((candidate) =>
+      candidate.url.endsWith('/catalogue-a/executions'),
+    );
+    expect(bounded.request.params.get('page')).toBe('1');
+    expect(bounded.request.params.get('page_size')).toBe('100');
+    bounded.flush({
+      catalogue_item_id: 'catalogue-a',
+      page: 1,
+      page_size: 100,
+      has_more: false,
+      items: [],
+    });
+  });
+
   it('loads bounded filter reference pages and scopes Series by public maker group', () => {
     service.listBrands().subscribe();
     service.listManufacturers().subscribe();

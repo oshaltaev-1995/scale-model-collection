@@ -1,10 +1,11 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { catchError, finalize, of, Subscription } from 'rxjs';
+import { catchError, EMPTY, expand, finalize, of, reduce, Subscription, throwError } from 'rxjs';
 
 import {
   CatalogueItemReference,
+  CatalogueExecution,
   CatalogueService,
   SARATOV_HISTORICAL_LINEAGE_GROUP,
 } from '../core/catalogue.service';
@@ -21,6 +22,7 @@ import { ExchangeMessageDialog } from '../messages/exchange-message-dialog';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
 import { CatalogueCollectActions } from './catalogue-collect-actions';
+import { CatalogueExecutionSelector } from './catalogue-execution-selector';
 
 import { WorkspaceScope } from '../core/workspace-scope';
 import { ReleaseFeatures } from '../core/release-features';
@@ -28,6 +30,7 @@ import { ReleaseFeatures } from '../core/release-features';
 @Component({
   imports: [
     CatalogueCollectActions,
+    CatalogueExecutionSelector,
     CatalogueMediaPlaceholder,
     DatePipe,
     ExchangeMessageDialog,
@@ -51,21 +54,54 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   private routeSubscription?: Subscription;
   private itemRequest?: Subscription;
+  private executionRequest?: Subscription;
   private offersRequest?: Subscription;
   private ownProfileRequest?: Subscription;
   private authRequest?: Subscription;
   private requestGeneration = 0;
 
   protected readonly item = signal<CatalogueItemReference | null>(null);
+  protected readonly executions = signal<CatalogueExecution[]>([]);
+  protected readonly executionsLoading = signal(false);
+  protected readonly executionsFailed = signal(false);
+  protected readonly selectedExecutionId = signal('');
+  protected readonly selectedColourId = signal('');
+  protected readonly selectedExecution = computed(
+    () => this.executions().find((row) => row.id === this.selectedExecutionId()) ?? null,
+  );
+  protected readonly selectedColour = computed(
+    () =>
+      this.selectedExecution()?.colours.find((row) => row.id === this.selectedColourId()) ?? null,
+  );
+  protected readonly displayedImage = computed(() =>
+    this.selectedExecution()
+      ? (this.selectedColour()?.image ?? null)
+      : (this.item()?.primary_image ?? null),
+  );
+  protected readonly displayedImageAlt = computed(() => {
+    const execution = this.selectedExecution();
+    const colour = this.selectedColour();
+    return execution && colour
+      ? [this.item()?.name, execution.name || execution.designation, colour.name]
+          .filter(Boolean)
+          .join(' · ')
+      : (this.displayedImage()?.alt_text ?? '');
+  });
   protected readonly imageViewerOpen = signal(false);
   protected readonly viewerImages = computed<PhotoViewerImage[]>(() => {
     const record = this.item();
-    const image = record?.primary_image;
+    const image = this.displayedImage();
     if (!record || !image) return [];
-    const caption = [record.name, image.attribution_required ? image.public_attribution : null]
+    const execution = this.selectedExecution();
+    const caption = [
+      record.name,
+      execution?.name || execution?.designation,
+      this.selectedColour()?.name,
+      image.attribution_required ? image.public_attribution : null,
+    ]
       .filter(Boolean)
       .join(' · ');
-    return [{ id: image.media_id, src: image.url, alt: image.alt_text, caption }];
+    return [{ id: image.media_id, src: image.url, alt: this.displayedImageAlt(), caption }];
   });
   protected readonly loading = signal(true);
   protected readonly notFound = signal(false);
@@ -108,6 +144,7 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
     this.routeSubscription?.unsubscribe();
     this.authRequest?.unsubscribe();
     this.itemRequest?.unsubscribe();
+    this.executionRequest?.unsubscribe();
     this.offersRequest?.unsubscribe();
     this.ownProfileRequest?.unsubscribe();
   }
@@ -139,11 +176,36 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   }
 
   protected openImageViewer(event: Event): void {
-    if (!this.item()?.primary_image) return;
+    if (!this.displayedImage()) return;
     if (event.currentTarget instanceof HTMLElement) {
       event.currentTarget.focus({ preventScroll: true });
     }
     this.imageViewerOpen.set(true);
+  }
+
+  protected selectExecution(id: string): void {
+    if (id && !this.executions().some((row) => row.id === id)) return;
+    if (id === this.selectedExecutionId()) return;
+    this.imageViewerOpen.set(false);
+    this.selectedExecutionId.set(id);
+    this.selectedColourId.set('');
+  }
+
+  protected selectColour(id: string): void {
+    if (!this.selectedExecution()?.colours.some((row) => row.id === id)) return;
+    this.imageViewerOpen.set(false);
+    this.selectedColourId.set(id);
+  }
+
+  protected clearExecutionSelection(): void {
+    this.imageViewerOpen.set(false);
+    this.selectedExecutionId.set('');
+    this.selectedColourId.set('');
+  }
+
+  protected retryExecutions(): void {
+    const record = this.item();
+    if (record && !this.executionsLoading()) this.loadExecutions(record, this.requestGeneration);
   }
 
   protected retryOffers(): void {
@@ -189,8 +251,13 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
     this.imageViewerOpen.set(false);
     const generation = ++this.requestGeneration;
     this.itemRequest?.unsubscribe();
+    this.executionRequest?.unsubscribe();
     this.offersRequest?.unsubscribe();
     this.item.set(null);
+    this.executions.set([]);
+    this.executionsLoading.set(false);
+    this.executionsFailed.set(false);
+    this.clearExecutionSelection();
     this.error.set('');
     this.resetOffers();
     this.notFound.set(false);
@@ -215,12 +282,58 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
             return;
           }
           this.item.set(item);
+          this.loadExecutions(item, generation);
           this.loadOffers(item.id, generation, false);
         },
         error: (error) => {
           if (generation !== this.requestGeneration) return;
           if (this.api.isNotFound(error)) this.notFound.set(true);
           else this.error.set(this.api.errorMessage(error));
+        },
+      });
+  }
+
+  private loadExecutions(record: CatalogueItemReference, generation: number): void {
+    if (this.publicSectionKey(record) !== 'saratov-lineage') return;
+    this.executionRequest?.unsubscribe();
+    this.clearExecutionSelection();
+    this.executions.set([]);
+    this.executionsFailed.set(false);
+    this.executionsLoading.set(true);
+    let expectedPage = 1;
+    this.executionRequest = this.api
+      .getExecutions(record.id)
+      .pipe(
+        expand((page) => {
+          // Fail as one retryable read rather than present an incomplete or foreign option list.
+          if (
+            page.catalogue_item_id !== record.id ||
+            page.page !== expectedPage++ ||
+            page.items.some(
+              (row) =>
+                row.catalogue_item_id !== record.id ||
+                row.colours.some((colour) => colour.execution_id !== row.id),
+            )
+          )
+            return throwError(() => new Error('Invalid execution page'));
+          if (!page.has_more) return EMPTY;
+          if (page.page >= 100)
+            return throwError(() => new Error('Execution pagination limit reached'));
+          return this.api.getExecutions(record.id, page.page + 1);
+        }),
+        reduce((rows, page) => [...rows, ...page.items], [] as CatalogueExecution[]),
+        finalize(() => {
+          if (generation === this.requestGeneration) this.executionsLoading.set(false);
+        }),
+      )
+      .subscribe({
+        next: (rows) => {
+          if (generation !== this.requestGeneration || this.item()?.id !== record.id) return;
+          this.executions.set([...new Map(rows.map((row) => [row.id, row])).values()]);
+        },
+        error: (error) => {
+          if (generation !== this.requestGeneration || this.item()?.id !== record.id) return;
+          this.executionsFailed.set(!this.api.isNotFound(error));
         },
       });
   }

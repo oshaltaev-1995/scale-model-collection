@@ -393,9 +393,22 @@ changes the base UUID, base image publication or personal-item data.
 
 Public execution reads require a published canonical Item/manufacturer and confirmed executions
 and colours whose exact source facts still match a reviewed `approved`/`applied` SourceRecord
-candidate hash. This foundation supplies read/service checks, not an Owner editor, importer or
-frontend selector. Catalogue and personal Wishlist/Collection links still store their existing base
-references; per-execution personal selection requires a separate compatible implementation.
+candidate hash. The 14 December 2026 Saratov extension adds a bounded, dry-run-first manifest
+importer and a public browsing selector only for the Saratov presentation cohort. An import binds
+explicit execution/colour pairs to preserved base UUIDs, reviewed source evidence and individually
+approved media checksums. Its current CLI accepts only explicitly named isolated local test targets;
+deploying application code does not transfer local catalogue data or artwork to production.
+An independently confirmed execution may have no documented body-colour pairs. Such an execution
+remains selectable with an empty colour list; it does not inherit colours or images from another
+execution merely to fill the interface.
+
+The selector starts with the existing base cover. Choosing an execution clears an incompatible
+colour; choosing an exact colour displays only its currently eligible image, otherwise a placeholder.
+It does not invent combinations or fall back to another colour. Other manufacturers retain the
+existing detail layout. Catalogue and personal Wishlist/Collection links still store their existing
+base references; browsing choices do not create or update personal items. Collection entry points
+remain closed for the current launch. Persisting a selected execution/colour when adding a physical
+item is explicit follow-up work and requires a separately compatible implementation.
 
 `CatalogueArticleCode` is unique within a namespace after Unicode trim/NFKC/casefold normalization;
 display script and punctuation are preserved without transliteration. `CatalogueArticleAssignment`

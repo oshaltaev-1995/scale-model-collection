@@ -180,7 +180,12 @@ async def record_colour_media_review(
     decision: Literal["approved", "withdrawn"] = "approved",
 ) -> CatalogueColourMediaReview:
     """Internal Owner-only exact review, never a base-cover publication command."""
-    owner = await session.get(User, reviewer_user_id)
+    owner = await session.scalar(
+        select(User)
+        .where(User.id == reviewer_user_id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )
     if (
         owner is None
         or not owner.is_owner_admin
@@ -194,17 +199,27 @@ async def record_colour_media_review(
         select(CatalogueColourVariant)
         .where(CatalogueColourVariant.id == colour_variant_id)
         .with_for_update()
+        .execution_options(populate_existing=True)
     )
     if colour is None:
         raise ExecutionReviewError("EXECUTION_COLOUR_NOT_FOUND")
     execution = await session.scalar(
-        select(CatalogueVariant).where(CatalogueVariant.id == colour.execution_id).with_for_update()
+        select(CatalogueVariant)
+        .where(CatalogueVariant.id == colour.execution_id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
     )
     item = await session.scalar(
-        select(CatalogueItem).where(CatalogueItem.id == colour.catalogue_item_id).with_for_update()
+        select(CatalogueItem)
+        .where(CatalogueItem.id == colour.catalogue_item_id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
     )
     media = await session.scalar(
-        select(CatalogueMedia).where(CatalogueMedia.id == catalogue_media_id).with_for_update()
+        select(CatalogueMedia)
+        .where(CatalogueMedia.id == catalogue_media_id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
     )
     if execution is None or item is None or media is None or media.catalogue_item_id != item.id:
         raise ExecutionReviewError("EXECUTION_MEDIA_TARGET_MISMATCH")
@@ -216,6 +231,7 @@ async def record_colour_media_review(
                 CatalogueSourceRecord.id.in_([execution.source_record_id, colour.source_record_id])
             )
             .with_for_update()
+            .execution_options(populate_existing=True)
         )
     }
     derivatives = list(
@@ -223,6 +239,7 @@ async def record_colour_media_review(
             select(CatalogueMediaDerivative)
             .where(CatalogueMediaDerivative.catalogue_media_id == media.id)
             .with_for_update()
+            .execution_options(populate_existing=True)
         )
     )
     if len(sources) != len({execution.source_record_id, colour.source_record_id}):

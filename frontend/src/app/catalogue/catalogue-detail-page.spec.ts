@@ -1,11 +1,13 @@
 import { signal, WritableSignal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
-import { BehaviorSubject, of, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import {
   CatalogueItemReference,
+  CatalogueExecution,
+  CatalogueExecutionPage,
   CataloguePrimaryImage,
   CatalogueService,
 } from '../core/catalogue.service';
@@ -56,6 +58,7 @@ describe('CatalogueDetailPage', () => {
   let fixture: ComponentFixture<CatalogueDetailPage>;
   let params: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
   let getItem: ReturnType<typeof vi.fn>;
+  let getExecutions: ReturnType<typeof vi.fn>;
   let isNotFound: ReturnType<typeof vi.fn>;
   let listCatalogueOffers: ReturnType<typeof vi.fn>;
   let originalOverflow: string;
@@ -67,9 +70,13 @@ describe('CatalogueDetailPage', () => {
   async function configure(
     item: CatalogueItemReference = record,
     exchangeResult = of<PublicExchangeOfferPage>({ items: [], total: 0, next_cursor: null }),
+    executionResult: Observable<CatalogueExecutionPage> = of(
+      executionPage([], { catalogue_item_id: item.id }),
+    ),
   ): Promise<void> {
     params = new BehaviorSubject(convertToParamMap({ catalogueItemId: item.id }));
     getItem = vi.fn(() => of(item));
+    getExecutions = vi.fn(() => executionResult);
     isNotFound = vi.fn(() => false);
     listCatalogueOffers = vi.fn(() => exchangeResult);
     await TestBed.configureTestingModule({
@@ -106,6 +113,7 @@ describe('CatalogueDetailPage', () => {
           provide: CatalogueService,
           useValue: {
             getItem,
+            getExecutions,
             getProvenance: vi.fn(),
             isNotFound,
             errorMessage: () => 'Catalogue unavailable',
@@ -146,6 +154,319 @@ describe('CatalogueDetailPage', () => {
   afterEach(() => {
     TestBed.resetTestingModule();
     document.body.style.overflow = originalOverflow;
+  });
+
+  async function render(): Promise<HTMLElement> {
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    return fixture.nativeElement as HTMLElement;
+  }
+
+  function chooseExecution(id: string): void {
+    const select = (fixture.nativeElement as HTMLElement).querySelector<HTMLSelectElement>(
+      '#catalogue-execution',
+    )!;
+    select.value = id;
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+    fixture.detectChanges();
+  }
+
+  function chooseColour(id: string): void {
+    const radio = (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>(
+      `input[type=radio][value="${id}"]`,
+    )!;
+    radio.checked = true;
+    radio.dispatchEvent(new Event('change', { bubbles: true }));
+    fixture.detectChanges();
+  }
+
+  it('does not request executions or change the ordinary card for a similarly named non-Saratov maker', async () => {
+    await configure({
+      ...record,
+      primary_image: detailImage,
+      manufacturer: { ...record.manufacturer, name: 'Saratov line workshop' },
+    });
+    const root = await render();
+    expect(getExecutions).not.toHaveBeenCalled();
+    expect(root.querySelector('app-catalogue-execution-selector')).toBeNull();
+    expect(root.querySelector('.detail-image img')?.getAttribute('src')).toBe(detailImage.url);
+  });
+
+  it.each(['saratov-lineage', 'saratov-historical-lineage-v1'])(
+    'places the choices below the name only for canonical %s without preselecting a colour',
+    async (key) => {
+      await configure(
+        {
+          ...record,
+          primary_image: detailImage,
+          catalogue_section: { key, display_name: 'Saratov line' },
+        },
+        undefined,
+        of(executionPage(executionFixtures())),
+      );
+      const root = await render();
+      expect(getExecutions).toHaveBeenCalledExactlyOnceWith(record.id);
+      expect(
+        root.querySelector('.detail-heading h1 + app-catalogue-execution-selector'),
+      ).not.toBeNull();
+      const select = root.querySelector<HTMLSelectElement>('#catalogue-execution')!;
+      expect(root.querySelector('label[for=catalogue-execution]')?.textContent?.trim()).toBe(
+        'Execution',
+      );
+      expect(select.value).toBe('');
+      expect([...select.options].map((option) => option.textContent?.trim())).toEqual([
+        'Choose an execution',
+        'Standard',
+        'Taxi',
+      ]);
+      expect(root.querySelector('[role=radiogroup]')).toBeNull();
+      expect(root.querySelector('.clear-choice')).toBeNull();
+      expect(root.querySelector('.detail-image img')?.getAttribute('src')).toBe(detailImage.url);
+    },
+  );
+
+  it.each(['ru', 'en'] as const)(
+    'shows localized %s execution/colour names and uses only the exact selected image and credit',
+    async (locale) => {
+      const choices = executionFixtures(locale);
+      await configure(saratovRecord(), undefined, of(executionPage(choices)));
+      Object.assign(TestBed.inject(ReleaseFeatures), {
+        personalCollectionsEnabled: false,
+        exchangeEnabled: false,
+      });
+      const root = await render();
+      chooseExecution('standard');
+      expect(root.querySelector('.detail-image img')?.getAttribute('src')).not.toBe(
+        detailImage.url,
+      );
+      expect(root.querySelector('.detail-image-zoom')).toBeNull();
+      expect(root.textContent).toContain('Choose a colour to see its image.');
+      const radios = [
+        ...root.querySelectorAll<HTMLInputElement>('[role=radiogroup] input[type=radio]'),
+      ];
+      expect(radios.map((radio) => radio.getAttribute('aria-label'))).toEqual(
+        choices[0].colours.map((colour) => colour.name),
+      );
+      expect(radios.every((radio) => radio.name === 'catalogue-colour' && !radio.checked)).toBe(
+        true,
+      );
+      expect(root.querySelector('[role=radiogroup]')?.getAttribute('aria-labelledby')).toBe(
+        'catalogue-colour-label',
+      );
+      chooseColour('red');
+      const image = root.querySelector<HTMLImageElement>('.detail-image-frame img')!;
+      expect(image.getAttribute('src')).toBe('/standard-red.webp');
+      expect(image.getAttribute('alt')).toBe(
+        `${record.name} · ${choices[0].name} · ${choices[0].colours[0].name}`,
+      );
+      expect(root.querySelector<HTMLInputElement>('input[value=red]')?.checked).toBe(true);
+      expect(root.querySelector('.colour-current')?.textContent).toContain(
+        choices[0].colours[0].name,
+      );
+      expect(root.querySelector('.catalogue-image-credit')?.textContent).toBe(
+        'Permitted red credit',
+      );
+      root.querySelector<HTMLButtonElement>('.detail-image-zoom')!.click();
+      await render();
+      expect(root.querySelector('.photo-viewer img')?.getAttribute('src')).toBe(
+        '/standard-red.webp',
+      );
+      expect(root.querySelector('.photo-viewer img')?.getAttribute('alt')).toBe(
+        image.getAttribute('alt'),
+      );
+      expect(root.querySelector('.photo-viewer figcaption')?.textContent).toContain(
+        'Permitted red credit',
+      );
+      (
+        fixture.componentInstance as unknown as { selectExecution(id: string): void }
+      ).selectExecution('taxi');
+      fixture.detectChanges();
+      expect(root.querySelector('.photo-viewer')).toBeNull();
+      expect(root.querySelector('.catalogue-image-credit')).toBeNull();
+      expect(root.querySelector('.detail-actions app-catalogue-collect-actions')).toBeNull();
+      expect(TestBed.inject(CollectionService).createItem).not.toHaveBeenCalled();
+    },
+  );
+
+  it('resets incompatible colours, keeps missing images as placeholders and restores the base cover only on clear', async () => {
+    await configure(saratovRecord(), undefined, of(executionPage(executionFixtures())));
+    const root = await render();
+    chooseExecution('standard');
+    chooseColour('red');
+    chooseExecution('taxi');
+    expect(root.querySelector('input[value=red]')).toBeNull();
+    expect(root.querySelector<HTMLInputElement>('input[value=white-taxi]')?.checked).toBe(false);
+    expect(root.querySelector('.detail-image img')?.getAttribute('src')).not.toBe(
+      '/standard-red.webp',
+    );
+    chooseColour('white-taxi');
+    expect(root.querySelector('.detail-image img')?.getAttribute('src')).toBe('/white-taxi.webp');
+    chooseExecution('standard');
+    chooseColour('beige');
+    expect(root.querySelector('app-catalogue-media-placeholder')).not.toBeNull();
+    expect(root.querySelector('.detail-image-zoom')).toBeNull();
+    expect(root.querySelector('.detail-image img')?.getAttribute('src')).not.toBe(detailImage.url);
+    expect(root.querySelector('.detail-image img')?.getAttribute('src')).not.toBe(
+      '/standard-red.webp',
+    );
+    root.querySelector<HTMLButtonElement>('.clear-choice')!.click();
+    fixture.detectChanges();
+    expect(root.querySelector<HTMLSelectElement>('#catalogue-execution')!.value).toBe('');
+    expect(document.activeElement).toBe(root.querySelector('#catalogue-execution'));
+    expect(root.querySelector('[role=radiogroup]')).toBeNull();
+    expect(root.querySelector('.detail-image img')?.getAttribute('src')).toBe(detailImage.url);
+  });
+
+  it.each(['ru', 'en'] as const)(
+    'shows an evidenced %s execution without asking for an unavailable colour',
+    async (locale) => {
+      const execution = {
+        ...executionFixtures(locale)[0],
+        equipment: locale === 'ru' ? 'Подсветка фар' : 'Illuminated headlights',
+        colours: [],
+      };
+      await configure(saratovRecord(), undefined, of(executionPage([execution])));
+      const root = await render();
+      chooseExecution(execution.id);
+      expect(root.querySelector('#catalogue-execution')?.textContent).toContain(execution.name);
+      expect(root.querySelector('.execution-details')?.textContent).toContain(execution.equipment);
+      expect(root.querySelector('.colour-empty')?.textContent).toContain(
+        'Colours for this execution have not been added yet.',
+      );
+      expect(root.querySelector('[role=radiogroup]')).toBeNull();
+      expect(root.querySelector('app-catalogue-media-placeholder')).not.toBeNull();
+      expect(root.querySelector('.detail-image-frame > img')).toBeNull();
+      expect(root.querySelector('.detail-image-zoom')).toBeNull();
+      expect(root.querySelector('.detail-image-caption')).toBeNull();
+      expect(root.textContent).not.toContain('Choose a colour to see its image.');
+      root.querySelector<HTMLButtonElement>('.clear-choice')!.click();
+      fixture.detectChanges();
+      expect(root.querySelector('.detail-image img')?.getAttribute('src')).toBe(detailImage.url);
+    },
+  );
+
+  it('keeps the existing Favourites link on the base Item after selecting a colour', async () => {
+    await configure(saratovRecord(), undefined, of(executionPage(executionFixtures())));
+    Object.assign(TestBed.inject(ReleaseFeatures), {
+      personalCollectionsEnabled: false,
+      exchangeEnabled: false,
+    });
+    const root = await render();
+    chooseExecution('taxi');
+    chooseColour('white-taxi');
+    root.querySelector<HTMLButtonElement>('.wishlist-action')!.click();
+    await render();
+    expect(TestBed.inject(CollectionService).addCatalogueWishlist).toHaveBeenCalledExactlyOnceWith(
+      record.id,
+    );
+    expect(root.querySelectorAll('.wishlist-action')).toHaveLength(1);
+    expect(root.querySelector('.detail-actions app-catalogue-collect-actions')).toBeNull();
+    expect(TestBed.inject(CollectionService).createItem).not.toHaveBeenCalled();
+  });
+
+  it('waits for all execution pages before showing choices and never invents cross-execution colours', async () => {
+    const nextPage = new Subject<CatalogueExecutionPage>();
+    const [standard, taxi] = executionFixtures();
+    await configure(saratovRecord());
+    getExecutions
+      .mockReturnValueOnce(of(executionPage([standard], { has_more: true })))
+      .mockReturnValueOnce(nextPage);
+    const root = await render();
+    expect(getExecutions).toHaveBeenNthCalledWith(2, record.id, 2);
+    expect(root.textContent).toContain('Loading executions');
+    expect(root.querySelector('#catalogue-execution')).toBeNull();
+    expect(root.querySelector('.detail-image img')?.getAttribute('src')).toBe(detailImage.url);
+    nextPage.next(executionPage([taxi], { page: 2 }));
+    nextPage.complete();
+    await render();
+    expect(root.querySelectorAll('#catalogue-execution option')).toHaveLength(3);
+    chooseExecution('taxi');
+    expect(
+      [...root.querySelectorAll<HTMLInputElement>('input[type=radio]')].map((radio) => radio.value),
+    ).toEqual(['white-taxi']);
+  });
+
+  it('does not expose a partial page on failure and retries without losing the model card', async () => {
+    const [standard] = executionFixtures();
+    await configure(saratovRecord());
+    getExecutions
+      .mockReturnValueOnce(of(executionPage([standard], { has_more: true })))
+      .mockReturnValueOnce(throwError(() => new Error('private read detail')));
+    const root = await render();
+    expect(root.querySelector('#catalogue-execution')).toBeNull();
+    expect(root.textContent).toContain("We couldn't load the available executions.");
+    expect(root.textContent).not.toContain('private read detail');
+    expect(root.querySelector('h1')?.textContent).toBe(record.name);
+    getExecutions.mockReturnValueOnce(of(executionPage(executionFixtures())));
+    root.querySelector<HTMLButtonElement>('app-catalogue-execution-selector button')!.click();
+    await render();
+    expect(root.querySelectorAll('#catalogue-execution option')).toHaveLength(3);
+    expect(root.textContent).not.toContain("We couldn't load");
+  });
+
+  it('stops a repeated or foreign page rather than silently dropping options or reading forever', async () => {
+    await configure(saratovRecord());
+    getExecutions.mockReturnValue(of(executionPage(executionFixtures(), { has_more: true })));
+    const root = await render();
+    expect(getExecutions).toHaveBeenCalledTimes(2);
+    expect(root.querySelector('#catalogue-execution')).toBeNull();
+    expect(root.textContent).toContain("We couldn't load");
+    const foreign = executionFixtures();
+    foreign[0].colours[0].execution_id = 'foreign-execution';
+    getExecutions.mockReturnValueOnce(of(executionPage(foreign)));
+    root.querySelector<HTMLButtonElement>('app-catalogue-execution-selector button')!.click();
+    await render();
+    expect(root.querySelector('#catalogue-execution')).toBeNull();
+    expect(root.textContent).toContain("We couldn't load");
+  });
+
+  it('ignores a cancelled execution response and clears the choice when navigating to another Item', async () => {
+    const pending = new Subject<CatalogueExecutionPage>();
+    await configure(saratovRecord(), undefined, pending);
+    const root = await render();
+    expect(pending.observed).toBe(true);
+    getItem.mockReturnValueOnce(
+      of({
+        ...record,
+        id: 'catalogue-b',
+        primary_image: { ...detailImage, url: '/another-base.webp' },
+      }),
+    );
+    params.next(convertToParamMap({ catalogueItemId: 'catalogue-b' }));
+    await render();
+    expect(pending.observed).toBe(false);
+    pending.next(executionPage(executionFixtures()));
+    await render();
+    expect(root.querySelector('app-catalogue-execution-selector')).toBeNull();
+    expect(root.querySelector('.detail-image img')?.getAttribute('src')).toBe('/another-base.webp');
+  });
+
+  it.each(['empty', 'not-found'] as const)(
+    'keeps a clean card when executions are %s',
+    async (state) => {
+      await configure(
+        saratovRecord(),
+        undefined,
+        state === 'empty'
+          ? of(executionPage([]))
+          : throwError(() => new Error('optional endpoint not found')),
+      );
+      isNotFound.mockReturnValue(true);
+      const root = await render();
+      expect(root.querySelector('#catalogue-execution')).toBeNull();
+      expect(root.querySelector('app-catalogue-execution-selector')?.textContent?.trim()).toBe('');
+      expect(root.querySelector('.detail-image img')?.getAttribute('src')).toBe(detailImage.url);
+    },
+  );
+
+  it('cancels the optional execution read when the page is destroyed', async () => {
+    const pending = new Subject<CatalogueExecutionPage>();
+    await configure(saratovRecord(), undefined, pending);
+    await render();
+    expect(pending.observed).toBe(true);
+    fixture.destroy();
+    expect(pending.observed).toBe(false);
   });
 
   it.each(['guest', 'user', 'owner'])(
@@ -719,6 +1040,91 @@ describe('CatalogueDetailPage', () => {
     expect(root.textContent).not.toContain('Москвич-426');
   });
 });
+
+function saratovRecord(): CatalogueItemReference {
+  return {
+    ...record,
+    primary_image: detailImage,
+    catalogue_section: { key: 'saratov-lineage', display_name: 'Saratov line' },
+  };
+}
+
+function executionPage(
+  items: CatalogueExecution[],
+  overrides: Partial<CatalogueExecutionPage> = {},
+): CatalogueExecutionPage {
+  return {
+    catalogue_item_id: record.id,
+    page: 1,
+    page_size: 100,
+    has_more: false,
+    items,
+    ...overrides,
+  };
+}
+
+function executionFixtures(locale: 'ru' | 'en' = 'en'): CatalogueExecution[] {
+  const standard: CatalogueExecution = {
+    id: 'standard',
+    catalogue_item_id: record.id,
+    designation: 'A1',
+    execution_type: 'factory_execution',
+    name: locale === 'ru' ? 'Обычное' : 'Standard',
+    name_ru: 'Обычное',
+    name_en: 'Standard',
+    livery: null,
+    modification: null,
+    equipment: null,
+    colours: [
+      {
+        id: 'red',
+        execution_id: 'standard',
+        colour_key: 'red',
+        name: locale === 'ru' ? 'Красный' : 'Red',
+        name_ru: 'Красный',
+        name_en: 'Red',
+        colour_hex: '#b34040',
+        image: {
+          ...detailImage,
+          media_id: 'standard-red',
+          url: '/standard-red.webp',
+          attribution_required: true,
+          public_attribution: 'Permitted red credit',
+        },
+      },
+      {
+        id: 'beige',
+        execution_id: 'standard',
+        colour_key: 'beige',
+        name: locale === 'ru' ? 'Бежевый' : 'Beige',
+        name_ru: 'Бежевый',
+        name_en: 'Beige',
+        colour_hex: null,
+        image: null,
+      },
+    ],
+  };
+  const taxi: CatalogueExecution = {
+    ...standard,
+    id: 'taxi',
+    name: locale === 'ru' ? 'Такси' : 'Taxi',
+    name_ru: 'Такси',
+    name_en: 'Taxi',
+    colours: [
+      {
+        id: 'white-taxi',
+        execution_id: 'taxi',
+        colour_key: 'white',
+        name: locale === 'ru' ? 'Белый' : 'White',
+        name_ru: 'Белый',
+        name_en: 'White',
+        colour_hex: '#fffaf1',
+        image: { ...detailImage, media_id: 'taxi-white', url: '/white-taxi.webp' },
+      },
+    ],
+  };
+  return [standard, taxi];
+}
 
 function offer(offerId: string, itemId: string) {
   return {

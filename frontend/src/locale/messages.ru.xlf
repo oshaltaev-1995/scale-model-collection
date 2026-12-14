@@ -35810,6 +35810,46 @@
         <source>Back to catalogue sections</source>
         <target>К разделам каталога</target>
       </trans-unit>
+      <trans-unit id="catalogueExecutionLabel" datatype="html">
+        <source>Execution</source>
+        <target>Исполнение</target>
+      </trans-unit>
+      <trans-unit id="catalogueExecutionChoices" datatype="html">
+        <source>Model execution and colour</source>
+        <target>Исполнение и цвет модели</target>
+      </trans-unit>
+      <trans-unit id="catalogueExecutionsLoading" datatype="html">
+        <source>Loading executions…</source>
+        <target>Загружаем исполнения…</target>
+      </trans-unit>
+      <trans-unit id="catalogueExecutionsUnavailable" datatype="html">
+        <source>We couldn't load the available executions.</source>
+        <target>Не удалось загрузить доступные исполнения.</target>
+      </trans-unit>
+      <trans-unit id="catalogueClearExecution" datatype="html">
+        <source>Clear selection</source>
+        <target>Сбросить выбор</target>
+      </trans-unit>
+      <trans-unit id="catalogueChooseExecution" datatype="html">
+        <source>Choose an execution</source>
+        <target>Выберите исполнение</target>
+      </trans-unit>
+      <trans-unit id="catalogueColourLabel" datatype="html">
+        <source>Colour</source>
+        <target>Цвет</target>
+      </trans-unit>
+      <trans-unit id="catalogueColourNotSelected" datatype="html">
+        <source>Not selected</source>
+        <target>Не выбран</target>
+      </trans-unit>
+      <trans-unit id="catalogueExecutionColoursEmpty" datatype="html">
+        <source>Colours for this execution have not been added yet.</source>
+        <target>Цвета этого исполнения пока не добавлены.</target>
+      </trans-unit>
+      <trans-unit id="catalogueChooseColourForImage" datatype="html">
+        <source>Choose a colour to see its image.</source>
+        <target>Выберите цвет, чтобы увидеть изображение.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -31642,6 +31642,36 @@
       <trans-unit id="catalogueBackToSections" datatype="html">
         <source>Back to catalogue sections</source>
       </trans-unit>
+      <trans-unit id="catalogueExecutionLabel" datatype="html">
+        <source>Execution</source>
+      </trans-unit>
+      <trans-unit id="catalogueExecutionChoices" datatype="html">
+        <source>Model execution and colour</source>
+      </trans-unit>
+      <trans-unit id="catalogueExecutionsLoading" datatype="html">
+        <source>Loading executions…</source>
+      </trans-unit>
+      <trans-unit id="catalogueExecutionsUnavailable" datatype="html">
+        <source>We couldn't load the available executions.</source>
+      </trans-unit>
+      <trans-unit id="catalogueClearExecution" datatype="html">
+        <source>Clear selection</source>
+      </trans-unit>
+      <trans-unit id="catalogueChooseExecution" datatype="html">
+        <source>Choose an execution</source>
+      </trans-unit>
+      <trans-unit id="catalogueColourLabel" datatype="html">
+        <source>Colour</source>
+      </trans-unit>
+      <trans-unit id="catalogueColourNotSelected" datatype="html">
+        <source>Not selected</source>
+      </trans-unit>
+      <trans-unit id="catalogueExecutionColoursEmpty" datatype="html">
+        <source>Colours for this execution have not been added yet.</source>
+      </trans-unit>
+      <trans-unit id="catalogueChooseColourForImage" datatype="html">
+        <source>Choose a colour to see its image.</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

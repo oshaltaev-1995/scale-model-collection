@@ -18,6 +18,17 @@ source, limitations and review status. Do not claim that the interface lets the 
 execution, or that a personal item stores that selection, until those paths are implemented and
 verified. A neutral title or null colour field is not evidence that every colour was issued.
 
+On 14 December 2026 the Owner explicitly approved shared overview illustrations for the four
+closely related A8 GAI collector types. Showing those types does not require separate photographs
+of every bonnet-tooling revision, trunk marking, underside or screw. Preserve their distinct
+documented text facts and record the shared-image decision in provenance; a repeated overview is
+not photographic verification of hidden construction details. Keep visible colour/livery and the
+relevant beacon family consistent: bonnet type 3 has tampo printing and a teardrop beacon, early
+bonnet type 4 also retains the teardrop, and the cylindrical cup is a later transition. The Owner
+places that transition approximately in 1984, continuing through the reported end of production
+in 2012; these are attributed historical observations, not exact factory dates for every specimen.
+Private correspondence screenshots are not public assets or external generation inputs.
+
 Each new generation still requires actual geometry-image inputs, their roles and SHA, the accepted
 canvas/composition checks, and source comparison before publication. A real vehicle photograph may
 support geometry while the exact miniature supplies its factory decoration; do not invent a real
@@ -46,6 +57,6 @@ as colour and equipment. Preserve previous assets and lineage when replacements 
 
 The 4 December request prioritises the earlier Elecon/AREK, MiniGrad, SOVA and related campaigns.
 Autolegends and NAP are currently audit-and-correction-list work; their new generations were
-explicitly deferred. Newly prepared Gazelle execution assets are retained while the representation
-of executions is assessed; this is not approval for merging their current base identities or for a
-production deployment.
+explicitly deferred. The 14 December Saratov work uses the existing execution/colour foundation
+and publishes accepted Gazelle artwork on the isolated local stand, retaining each existing base
+identity. Production data/media transfer and deployment remain separate actions.

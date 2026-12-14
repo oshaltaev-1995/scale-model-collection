@@ -76,10 +76,10 @@
       <div class="detail-header">
         <div class="detail-image">
           <div class="detail-image-frame">
-            @if (record.primary_image; as image) {
+            @if (displayedImage(); as image) {
               <img
                 [src]="image.url"
-                [alt]="image.alt_text"
+                [alt]="displayedImageAlt()"
                 [attr.width]="image.width"
                 [attr.height]="image.height"
                 decoding="async"
@@ -112,12 +112,16 @@
               presentation="detail"
             />
           </div>
-          @if (record.primary_image; as image) {
+          @if (displayedImage(); as image) {
             @if (image.attribution_required && image.public_attribution) {
               <div class="detail-image-caption">
                 <small class="catalogue-image-credit">{{ image.public_attribution }}</small>
               </div>
             }
+          } @else if ((selectedExecution()?.colours.length ?? 0) > 0 && !selectedColour()) {
+            <p class="detail-image-caption" role="status" i18n="@@catalogueChooseColourForImage">
+              Choose a colour to see its image.
+            </p>
           }
         </div>
         <div class="detail-heading">
@@ -142,6 +146,19 @@
             }
           </p>
           <h1>{{ record.name }}</h1>
+          @if (publicSectionKey(record) === 'saratov-lineage') {
+            <app-catalogue-execution-selector
+              [executions]="executions()"
+              [selectedExecutionId]="selectedExecutionId()"
+              [selectedColourId]="selectedColourId()"
+              [loading]="executionsLoading()"
+              [failed]="executionsFailed()"
+              (executionChanged)="selectExecution($event)"
+              (colourChanged)="selectColour($event)"
+              (cleared)="clearExecutionSelection()"
+              (retried)="retryExecutions()"
+            />
+          }
           <div class="detail-actions">
             @if (release.personalCollectionsEnabled) {
               <app-catalogue-collect-actions
@@ -405,7 +422,7 @@
   <app-exchange-message-dialog [offer]="offer" (closed)="exchangeComposeOffer.set(null)" />
 }
 
-@if (imageViewerOpen() && item()?.primary_image) {
+@if (imageViewerOpen() && displayedImage()) {
   <app-photo-viewer
     class="catalogue-image-viewer"
     [images]="viewerImages()"

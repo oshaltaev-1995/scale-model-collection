@@ -322,7 +322,7 @@ a {
   text-decoration: none;
 }
 
-a:hover {
+a:not(.button-link):hover {
   color: #a8393c;
   text-decoration: none;
 }

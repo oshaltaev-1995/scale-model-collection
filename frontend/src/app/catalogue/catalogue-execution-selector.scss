@@ -1,0 +1,136 @@
+:host {
+  display: block;
+  min-width: 0;
+  color: #f5efe8;
+}
+.execution-choices,
+.execution-status {
+  margin: 28px 0 0;
+}
+.execution-heading,
+.colour-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  min-height: 44px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.execution-heading label {
+  color: #f5efe8;
+  font-size: inherit;
+  font-weight: inherit;
+}
+select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 6px;
+  border: 1px solid #d3d6da;
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: #243447;
+  color: inherit;
+  font: inherit;
+}
+.colour-heading {
+  margin-top: 18px;
+}
+.execution-details {
+  margin: 12px 0 0;
+  color: #d3d6da;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.colour-current {
+  max-width: 100%;
+  color: #d3d6da;
+  font-size: 16px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.colour-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 6px -6px 0;
+}
+.colour-choice {
+  position: relative;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  cursor: pointer;
+}
+.colour-choice input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.colour-swatch {
+  box-sizing: border-box;
+  display: block;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #d3d6da;
+  border-radius: 50%;
+}
+.colour-swatch.unmapped {
+  border-style: dashed;
+}
+.colour-choice input:checked + .colour-swatch {
+  outline: 2px solid #f5efe8;
+  outline-offset: 3px;
+}
+.colour-choice input:focus-visible + .colour-swatch {
+  box-shadow: 0 0 0 7px #a8393c;
+}
+.colour-empty,
+.execution-status p {
+  margin: 6px 0 12px;
+  color: #d3d6da;
+}
+:host .execution-status button,
+:host .execution-heading button.clear-choice {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d3d6da;
+  border-radius: 999px;
+  padding: 8px 16px;
+  background: transparent;
+  color: #f5efe8;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+  cursor: pointer;
+  text-decoration: none;
+}
+:host .execution-heading button.clear-choice {
+  border-color: transparent;
+  padding-inline: 8px;
+  font-size: 14px;
+}
+:host .execution-status button:hover,
+:host .execution-heading button.clear-choice:hover {
+  border-color: #d3d6da;
+  background: rgb(245 239 232 / 8%);
+  color: #f5efe8;
+}
+select:focus-visible,
+:host .execution-status button:focus-visible,
+:host .execution-heading button.clear-choice:focus-visible {
+  outline: 3px solid #f5efe8;
+  outline-offset: 3px;
+}

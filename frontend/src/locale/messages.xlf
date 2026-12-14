@@ -3310,6 +3310,9 @@
       <trans-unit id="catalogueModelInformation" datatype="html">
         <source>Model information</source>
       </trans-unit>
+      <trans-unit id="catalogueEnlargeImageShort" datatype="html">
+        <source>Enlarge</source>
+      </trans-unit>
       <trans-unit id="catalogueEnlargeImage" datatype="html">
         <source>Enlarge image</source>
       </trans-unit>
@@ -31710,6 +31713,9 @@
       </trans-unit>
       <trans-unit id="cataloguePeriodApproximate" datatype="html">
         <source>Approx. <x id="PERIOD" equiv-text="range"/></source>
+      </trans-unit>
+      <trans-unit id="catalogueChooseModelColour" datatype="html">
+        <source>Choose a model colour</source>
       </trans-unit>
     </body>
   </file>

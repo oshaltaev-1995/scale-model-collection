@@ -341,7 +341,7 @@ describe('CatalogueDetailPage', () => {
     expect(getExecutions).toHaveBeenCalledTimes(2);
     expect(root.querySelector('.detail-image-frame > img')).toBeNull();
     expect(root.querySelector('.detail-image-zoom')).toBeNull();
-    expect(root.querySelector('.image-retry')?.textContent).toContain(
+    expect(root.querySelector('app-catalogue-media-placeholder')?.textContent).toContain(
       "We couldn't load this image.",
     );
     expect(queryParams.value.get('colour')).toBe('red');
@@ -537,6 +537,58 @@ describe('CatalogueDetailPage', () => {
     expect(getExecutions).not.toHaveBeenCalled();
     expect(root.querySelector('app-catalogue-execution-selector')).toBeNull();
     expect(root.querySelector('.detail-image img')?.getAttribute('src')).toBe(detailImage.url);
+    expect(root.querySelector<HTMLElement>('.detail-header')?.style.alignItems).toBe('');
+    expect(root.querySelector<HTMLElement>('.record-maker')?.style.font).toBe('');
+    expect(root.querySelector('.model-edit')).toBeNull();
+  });
+
+  it('keeps waiting-for-colour, exact missing image and the real selected image as distinct states', async () => {
+    await configure(saratovRecord(), undefined, of(executionPage(executionFixtures())));
+    const root = await render();
+    chooseExecution('standard');
+    expect(root.querySelector('.placeholder-copy')?.textContent).toBe('Choose a model colour');
+    expect(root.querySelector('.colour-dot')).toBeNull();
+    expect(root.querySelector('.colour-current')?.textContent).toContain(
+      'Choose a colour to see its image.',
+    );
+    expect(root.querySelector('.execution-select select')?.getAttribute('id')).toBe(
+      'catalogue-execution',
+    );
+    expect(root.querySelector('.execution-select svg')?.getAttribute('aria-hidden')).toBe('true');
+    chooseColour('beige');
+    expect(root.querySelector('.placeholder-copy')?.textContent).toBe('No Catalogue image yet');
+    expect(root.querySelector('.colour-current')?.textContent).toContain('Beige');
+    expect(root.querySelector('.colour-dot')?.getAttribute('aria-hidden')).toBe('true');
+    expect(root.querySelector('.detail-image-zoom')).toBeNull();
+    chooseColour('red');
+    expect(root.querySelector('.placeholder-copy')).toBeNull();
+    expect(root.querySelector('.detail-image-frame > img')?.getAttribute('src')).toBe(
+      '/standard-red.webp',
+    );
+    expect(root.querySelector('.colour-current')?.textContent).toContain('Red');
+    expect(queryParams.value.get('execution')).toBe('standard');
+    expect(queryParams.value.get('colour')).toBe('red');
+  });
+
+  it('scopes the top-aligned compact maker and pencil editor presentation to the Saratov card', async () => {
+    await configure(saratovRecord(), undefined, of(executionPage(executionFixtures())));
+    const user = TestBed.inject(AuthService).user as WritableSignal<{
+      id: string;
+      is_owner_admin?: boolean;
+    }>;
+    user.set({ id: 'viewer', is_owner_admin: true });
+    const root = await render();
+    expect(root.querySelector<HTMLElement>('.detail-header')?.style.alignItems).toBe('start');
+    expect(root.querySelector<HTMLElement>('.record-maker')?.style.font).toBe('inherit');
+    expect(root.querySelector('.detail-heading h1')?.textContent).toBe(saratovRecord().name);
+    const editor = root.querySelector<HTMLAnchorElement>('.detail-actions .model-edit')!;
+    expect(editor.getAttribute('href')).toContain('/catalogue/manage/items/catalogue-a');
+    expect(editor.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+    expect(editor.textContent).toContain('Edit model');
+    expect(editor.style.background).toBe('transparent');
+    user.set({ id: 'viewer', is_owner_admin: false });
+    await render();
+    expect(root.querySelector('.model-edit')).toBeNull();
   });
 
   it.each(['saratov-lineage', 'saratov-historical-lineage-v1'])(
@@ -1030,6 +1082,17 @@ describe('CatalogueDetailPage', () => {
       expect(document.activeElement).toBe(trigger);
     },
   );
+
+  it('keeps the favourite action outside the image surface without opening the viewer', async () => {
+    await configure({ ...record, primary_image: detailImage });
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    root.querySelector<HTMLButtonElement>('.detail-image-favourite button')!.click();
+    fixture.detectChanges();
+    expect(root.querySelector('.photo-viewer')).toBeNull();
+    expect(root.querySelector('.detail-image-zoom .wishlist-action')).toBeNull();
+  });
 
   it('keeps required image credit in the enlarged view and closes it on catalogue navigation', async () => {
     await configure({

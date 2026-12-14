@@ -2,9 +2,9 @@
   class="catalogue-media-placeholder"
   [class.detail]="variant() === 'detail'"
   role="img"
-  aria-label="No Catalogue image yet"
-  i18n-aria-label="@@catalogueMediaNotPublished"
+  [attr.aria-label]="message()"
+  [attr.aria-live]="state() === 'loading' || state() === 'error' ? 'polite' : null"
 >
   <img [src]="wordmark()" alt="" aria-hidden="true" />
-  <span class="placeholder-copy" i18n="@@catalogueMediaNotPublished">No Catalogue image yet</span>
+  <span class="placeholder-copy">{{ message() }}</span>
 </span>

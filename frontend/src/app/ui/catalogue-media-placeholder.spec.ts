@@ -36,4 +36,31 @@ describe('CatalogueMediaPlaceholder', () => {
       'brand/oma-verstas-wordmark-light.svg',
     );
   });
+
+  it.each([
+    ['choose-colour', 'Choose a model colour'],
+    ['loading', 'Loading image…'],
+    ['error', "We couldn't load this image."],
+  ] as const)(
+    'announces the distinct %s state without claiming the image is missing',
+    (state, copy) => {
+      fixture.componentRef.setInput('variant', 'detail');
+      fixture.componentRef.setInput('state', state);
+      fixture.detectChanges();
+      const root = fixture.nativeElement as HTMLElement;
+      expect(root.querySelector('[role=img]')?.getAttribute('aria-label')).toBe(copy);
+      expect(root.querySelector('.placeholder-copy')?.textContent?.trim()).toBe(copy);
+      expect(root.textContent).not.toContain('No Catalogue image yet');
+    },
+  );
+
+  it('returns to the existing missing-image copy after a selection becomes exact', () => {
+    fixture.componentRef.setInput('state', 'choose-colour');
+    fixture.detectChanges();
+    fixture.componentRef.setInput('state', 'missing');
+    fixture.detectChanges();
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('.placeholder-copy')?.textContent,
+    ).toBe('No Catalogue image yet');
+  });
 });

@@ -1,0 +1,116 @@
+:host {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.image-actions,
+.detail-image-zoom,
+.detail-image-zoom:hover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.detail-image-zoom,
+.detail-image-zoom:hover {
+  display: block;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #192431;
+  cursor: zoom-in;
+  pointer-events: auto;
+}
+
+.detail-image-zoom:focus-visible {
+  outline: 3px solid #a63d40;
+  outline-offset: -4px;
+}
+
+.image-corner-actions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: var(--ov-space-2);
+  max-width: calc(100% - 24px);
+}
+
+.zoom-affordance {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  gap: var(--ov-space-2);
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d3d6da;
+  border-radius: 999px;
+  background: #f5efe8;
+  color: #192431;
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity 140ms ease;
+}
+
+.image-additional-actions {
+  display: contents;
+  pointer-events: auto;
+}
+
+.zoom-affordance svg {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.zoom-label {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .zoom-affordance {
+    width: auto;
+    padding: 8px 12px;
+    opacity: var(--catalogue-image-action-opacity, 0);
+  }
+
+  .zoom-label {
+    display: inline;
+  }
+
+  :host(:hover) .zoom-affordance,
+  :host(:focus-within) .zoom-affordance {
+    opacity: 1;
+  }
+}
+
+// Keep the touch affordance available on a hybrid even when its primary pointer is a mouse.
+@media (hover: none), (pointer: coarse), (any-pointer: coarse) {
+  .zoom-affordance {
+    width: 44px;
+    padding: 0;
+    opacity: 1;
+  }
+
+  .zoom-label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoom-affordance {
+    transition: none;
+  }
+}

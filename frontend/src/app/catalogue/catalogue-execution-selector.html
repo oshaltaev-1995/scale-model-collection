@@ -26,16 +26,19 @@
         </button>
       }
     </div>
-    <select #executionSelect id="catalogue-execution" (change)="selectExecution($event)">
-      <option value="" [selected]="!selectedExecutionId()" i18n="@@catalogueChooseExecution">
-        Choose an execution
-      </option>
-      @for (execution of executions(); track execution.id) {
-        <option [value]="execution.id" [selected]="selectedExecutionId() === execution.id">
-          {{ executionName(execution) }}
+    <div class="execution-select">
+      <select #executionSelect id="catalogue-execution" (change)="selectExecution($event)">
+        <option value="" [selected]="!selectedExecutionId()" i18n="@@catalogueChooseExecution">
+          Choose an execution
         </option>
-      }
-    </select>
+        @for (execution of executions(); track execution.id) {
+          <option [value]="execution.id" [selected]="selectedExecutionId() === execution.id">
+            {{ executionName(execution) }}
+          </option>
+        }
+      </select>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
+    </div>
     @if (selectedDetails(); as details) {
       <p class="execution-details">{{ details }}</p>
     }
@@ -44,9 +47,10 @@
         <span id="catalogue-colour-label" i18n="@@catalogueColourLabel">Colour</span>
         <span class="colour-current" aria-live="polite">
           @if (selectedColour(); as colour) {
+            <span class="colour-dot" aria-hidden="true">·</span>
             {{ colour.name }}
-          } @else {
-            <span i18n="@@catalogueColourNotSelected">Not selected</span>
+          } @else if (execution.colours.length) {
+            <span i18n="@@catalogueChooseColourForImage">Choose a colour to see its image.</span>
           }
         </span>
       </div>

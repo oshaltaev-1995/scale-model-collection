@@ -3667,6 +3667,10 @@
         <source>Model information</source>
         <target state="final">Информация о модели</target>
       </trans-unit>
+      <trans-unit id="catalogueEnlargeImageShort" datatype="html">
+        <source>Enlarge</source>
+        <target>Увеличить</target>
+      </trans-unit>
       <trans-unit id="catalogueEnlargeImage" datatype="html">
         <source>Enlarge image</source>
         <target state="final">Увеличить изображение</target>
@@ -35901,6 +35905,10 @@
       <trans-unit id="cataloguePeriodApproximate" datatype="html">
         <source>Approx. <x id="PERIOD" equiv-text="range"/></source>
         <target>Примерно <x id="PERIOD" equiv-text="range"/></target>
+      </trans-unit>
+      <trans-unit id="catalogueChooseModelColour" datatype="html">
+        <source>Choose a model colour</source>
+        <target>Выберите цвет модели</target>
       </trans-unit>
     </body>
   </file>

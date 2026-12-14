@@ -1,0 +1,24 @@
+<div class="image-actions">
+  <button
+    class="detail-image-zoom"
+    type="button"
+    aria-label="Enlarge image"
+    i18n-aria-label="@@catalogueEnlargeImage"
+    aria-haspopup="dialog"
+    [attr.aria-expanded]="expanded()"
+    (click)="zoomed.emit($event)"
+  ></button>
+  <div class="image-corner-actions">
+    <span class="zoom-affordance" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false">
+        <circle cx="10" cy="10" r="6" />
+        <path d="m14.5 14.5 5.5 5.5M10 7v6M7 10h6" />
+      </svg>
+      <span class="zoom-label" i18n="@@catalogueEnlargeImageShort">Enlarge</span>
+    </span>
+    <!-- A future personal-photo button belongs here, as a sibling of the surface button. -->
+    <div class="image-additional-actions">
+      <ng-content select="[catalogue-image-action]" />
+    </div>
+  </div>
+</div>

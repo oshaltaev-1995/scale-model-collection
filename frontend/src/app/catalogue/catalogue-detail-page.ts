@@ -31,6 +31,7 @@ import { PublicProfileService } from '../core/public-profile.service';
 import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { ExchangeMessageDialog } from '../messages/exchange-message-dialog';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
+import { CatalogueImageActions } from '../ui/catalogue-image-actions';
 import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
 import { CatalogueCollectActions } from './catalogue-collect-actions';
 import { CatalogueExecutionSelector } from './catalogue-execution-selector';
@@ -42,6 +43,7 @@ import { ReleaseFeatures } from '../core/release-features';
   imports: [
     CatalogueCollectActions,
     CatalogueExecutionSelector,
+    CatalogueImageActions,
     CatalogueMediaPlaceholder,
     DatePipe,
     ExchangeMessageDialog,

@@ -128,8 +128,24 @@
               type="email"
               autocomplete="email"
               [formControl]="form.controls.email"
+              [attr.aria-invalid]="
+                form.controls.email.touched && form.controls.email.invalid ? 'true' : null
+              "
+              [attr.aria-describedby]="
+                form.controls.email.touched && form.controls.email.invalid
+                  ? 'resend-email-error'
+                  : null
+              "
               required
             />
+            @if (form.controls.email.touched && form.controls.email.invalid) {
+              <p
+                id="resend-email-error"
+                class="field-error"
+                role="alert"
+                [textContent]="emailInvalidMessage"
+              ></p>
+            }
             @if (resendError()) {
               <p class="message error" role="alert">{{ resendError() }}</p>
             }
@@ -167,6 +183,18 @@
           </details>
         }
       }
+    } @else if (mode === 'reset' && success()) {
+      <div class="verification-result">
+        <p class="message success" role="status">{{ success() }}</p>
+        <a
+          class="button-link primary"
+          routerLink="/login"
+          [queryParams]="authLinkQuery"
+          i18n="@@loginAction"
+        >
+          Sign in
+        </a>
+      </div>
     } @else {
       <form [formGroup]="form" (ngSubmit)="submit()">
         @if (mode === 'login' || mode === 'register' || mode === 'forgot') {
@@ -176,8 +204,22 @@
             type="email"
             autocomplete="email"
             [formControl]="form.controls.email"
+            [attr.aria-invalid]="
+              form.controls.email.touched && form.controls.email.invalid ? 'true' : null
+            "
+            [attr.aria-describedby]="
+              form.controls.email.touched && form.controls.email.invalid ? 'auth-email-error' : null
+            "
             required
           />
+          @if (form.controls.email.touched && form.controls.email.invalid) {
+            <p
+              id="auth-email-error"
+              class="field-error"
+              role="alert"
+              [textContent]="emailInvalidMessage"
+            ></p>
+          }
         }
         @if (mode === 'login' || mode === 'register' || mode === 'reset') {
           <app-account-password-field
@@ -260,7 +302,10 @@
       </a>
     }
 
-    @if (mode === 'login' || (mode !== 'register' && !verificationFinished())) {
+    @if (
+      mode === 'login' ||
+      (mode !== 'register' && !verificationFinished() && !(mode === 'reset' && success()))
+    ) {
       <nav class="auth-links" aria-label="Account links" i18n-aria-label="@@accountLinksLabel">
         @if (mode !== 'login') {
           <a routerLink="/login" [queryParams]="authLinkQuery" i18n="@@haveAccount"

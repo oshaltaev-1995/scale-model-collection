@@ -3,12 +3,23 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
 import { of, Subject, throwError } from 'rxjs';
 
-import { AuthService } from '../core/auth.service';
+import { AuthService, AuthUser } from '../core/auth.service';
 import { LocaleService } from '../core/locale.service';
 import { PendingLocaleNavigationService } from '../core/pending-locale-navigation.service';
 import { AuthPage } from './auth-page';
 
 type AuthMode = 'login' | 'register' | 'verify' | 'forgot' | 'reset';
+
+const signedInUser: AuthUser = {
+  id: 'synthetic-user',
+  email: 'collector@example.test',
+  preferred_locale: 'ru',
+  preferred_currency: 'EUR',
+  status: 'active',
+  default_collection_id: 'synthetic-default-collection',
+  default_collection_name: 'Synthetic default collection',
+  is_catalogue_reviewer: false,
+};
 
 async function render(
   mode: AuthMode,
@@ -75,7 +86,10 @@ function submit(fixture: ComponentFixture<AuthPage>): void {
 }
 
 describe('AuthPage mode-specific submission', () => {
-  afterEach(() => TestBed.resetTestingModule());
+  afterEach(() => {
+    TestBed.resetTestingModule();
+    vi.useRealTimers();
+  });
 
   it.each(['login', 'register', 'forgot', 'reset', 'verify'] as const)(
     'protects current %s input on locale leave while Stay preserves all entered values',
@@ -330,6 +344,104 @@ describe('AuthPage mode-specific submission', () => {
     expect(submitButton(fixture).disabled).toBe(false);
   });
 
+  it.each([
+    ['login', '#email', 'auth-email-error'],
+    ['register', '#email', 'auth-email-error'],
+    ['forgot', '#email', 'auth-email-error'],
+    ['verify', '#resend-email', 'resend-email-error'],
+  ] as const)(
+    'explains a touched invalid email in %s and clears its accessible error after correction',
+    async (mode, selector, messageId) => {
+      const fixture = await render(mode);
+      const root = fixture.nativeElement as HTMLElement;
+      const email = root.querySelector<HTMLInputElement>(selector)!;
+      expect(root.querySelector('#' + messageId)).toBeNull();
+      expect(email.getAttribute('aria-invalid')).toBeNull();
+      fill(fixture, selector, 'not-an-email');
+      expect(root.querySelector('#' + messageId)).toBeNull();
+      email.dispatchEvent(new Event('blur'));
+      fixture.detectChanges();
+      expect(root.querySelector('#' + messageId)?.textContent?.trim()).toBe(
+        'Enter a valid email address.',
+      );
+      expect(email.getAttribute('aria-invalid')).toBe('true');
+      expect(email.getAttribute('aria-describedby')).toBe(messageId);
+      fill(fixture, selector, 'collector@example.test');
+      expect(root.querySelector('#' + messageId)).toBeNull();
+      expect(email.getAttribute('aria-invalid')).toBeNull();
+      expect(email.getAttribute('aria-describedby')).toBeNull();
+    },
+  );
+
+  it('finishes sign-in once when the locale preference request stalls', async () => {
+    vi.useFakeTimers();
+    const fixture = await render('login', '', false, false, '/wishlist?page=2');
+    vi.mocked(TestBed.inject(AuthService).login).mockReturnValueOnce(of(signedInUser));
+    const preference = new Subject<boolean>();
+    vi.spyOn(TestBed.inject(LocaleService), 'updatePreference').mockReturnValueOnce(preference);
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    fill(fixture, '#email', 'collector@example.test');
+    fill(fixture, '#password', 'synthetic sign-in password');
+    submit(fixture);
+    expect(preference.observed).toBe(true);
+    expect(submitButton(fixture).disabled).toBe(true);
+    await vi.advanceTimersByTimeAsync(2499);
+    expect(navigate).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(1);
+    fixture.detectChanges();
+    expect(preference.observed).toBe(false);
+    expect(navigate).toHaveBeenCalledExactlyOnceWith('/wishlist?page=2');
+    expect(fixture.componentInstance.hasUnsavedChanges()).toBe(false);
+    preference.next(true);
+    expect(navigate).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(['credentials', 'locale'] as const)(
+    'cancels a destroyed sign-in during %s without stale navigation',
+    async (stage) => {
+      const fixture = await render('login');
+      const login = new Subject<AuthUser>();
+      const preference = new Subject<boolean>();
+      vi.mocked(TestBed.inject(AuthService).login).mockReturnValueOnce(login);
+      const updatePreference = vi
+        .spyOn(TestBed.inject(LocaleService), 'updatePreference')
+        .mockReturnValueOnce(preference);
+      const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+      fill(fixture, '#email', 'collector@example.test');
+      fill(fixture, '#password', 'synthetic sign-in password');
+      submit(fixture);
+      if (stage === 'locale') {
+        login.next(signedInUser);
+        expect(preference.observed).toBe(true);
+      } else expect(updatePreference).not.toHaveBeenCalled();
+      fixture.destroy();
+      expect(login.observed).toBe(false);
+      expect(preference.observed).toBe(false);
+      login.next(signedInUser);
+      preference.next(true);
+      expect(navigate).not.toHaveBeenCalled();
+    },
+  );
+
+  it('navigates only once after the first locale response despite duplicate success emissions', async () => {
+    const fixture = await render('login');
+    const login = new Subject<AuthUser>();
+    const preference = new Subject<boolean>();
+    vi.mocked(TestBed.inject(AuthService).login).mockReturnValueOnce(login);
+    vi.spyOn(TestBed.inject(LocaleService), 'updatePreference').mockReturnValueOnce(preference);
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    fill(fixture, '#email', 'collector@example.test');
+    fill(fixture, '#password', 'synthetic sign-in password');
+    submit(fixture);
+    login.next(signedInUser);
+    login.next(signedInUser);
+    preference.next(true);
+    preference.next(true);
+    expect(navigate).toHaveBeenCalledExactlyOnceWith('/');
+    expect(login.observed).toBe(false);
+    expect(preference.observed).toBe(false);
+  });
+
   it.each(['login', 'register', 'reset'] as const)(
     'shows and hides the %s password without submitting or changing the draft',
     async (mode) => {
@@ -480,6 +592,164 @@ describe('AuthPage mode-specific submission', () => {
     expect(fixture.nativeElement.querySelector('#token')).toBeNull();
   });
 
+  it.each(['AUTH_TOKEN_INVALID', 'AUTH_TOKEN_EXPIRED', 'validation'])(
+    'keeps manual verification retryable after %s and accepts the corrected code',
+    async (code) => {
+      const fixture = await render('verify');
+      const root = fixture.nativeElement as HTMLElement;
+      const verify = vi.mocked(TestBed.inject(AuthService).verifyEmail);
+      verify.mockReturnValueOnce(
+        throwError(
+          () =>
+            new HttpErrorResponse({
+              status: code === 'validation' ? 422 : 400,
+              error: { detail: { code } },
+            }),
+        ),
+      );
+      root.querySelector<HTMLDetailsElement>('.verification-manual')!.open = true;
+      fill(fixture, '#token', 'synthetic-incorrect-verification-token');
+      root
+        .querySelector<HTMLFormElement>('.verification-manual form')!
+        .dispatchEvent(new Event('submit', { cancelable: true }));
+      fixture.detectChanges();
+      expect(root.querySelector('.verification-manual [role=alert]')).not.toBeNull();
+      expect(root.querySelector('#resend-email')).not.toBeNull();
+      expect(root.querySelector('#token')).not.toBeNull();
+      fill(fixture, '#token', 'synthetic-corrected-verification-token');
+      root
+        .querySelector<HTMLFormElement>('.verification-manual form')!
+        .dispatchEvent(new Event('submit', { cancelable: true }));
+      fixture.detectChanges();
+      expect(verify).toHaveBeenNthCalledWith(1, 'synthetic-incorrect-verification-token');
+      expect(verify).toHaveBeenNthCalledWith(2, 'synthetic-corrected-verification-token');
+      expect(root.querySelector('.verification-result [role=status]')?.textContent).toContain(
+        'Email verified. You can now sign in.',
+      );
+      expect(root.querySelector('form')).toBeNull();
+    },
+  );
+
+  it.each(['', 'synthetic-invalid-link-token'])(
+    'does not warn about a successfully submitted verification resend email with link %j',
+    async (token) => {
+      const fixture = await render('verify', token);
+      if (token) {
+        vi.mocked(TestBed.inject(AuthService).verifyEmail).mockReturnValueOnce(
+          throwError(
+            () =>
+              new HttpErrorResponse({
+                status: 400,
+                error: { detail: { code: 'AUTH_TOKEN_INVALID' } },
+              }),
+          ),
+        );
+        submit(fixture);
+      }
+      const root = fixture.nativeElement as HTMLElement;
+      const resend = vi.spyOn(TestBed.inject(AuthService), 'resendVerification');
+      fill(fixture, '#resend-email', 'collector@example.test');
+      root
+        .querySelector<HTMLFormElement>('form.secondary')!
+        .dispatchEvent(new Event('submit', { cancelable: true }));
+      fixture.detectChanges();
+      expect(resend).toHaveBeenCalledExactlyOnceWith('collector@example.test');
+      expect(root.querySelector('form.secondary [role=status]')?.textContent).toContain(
+        'a new email is on its way',
+      );
+      expect(fixture.componentInstance.hasUnsavedChanges()).toBe(false);
+      const navigation = TestBed.inject(PendingLocaleNavigationService);
+      expect(navigation.request()).toBe(true);
+      navigation.cancel();
+      fixture.detectChanges();
+      expect(root.querySelector('[role=alertdialog]')).toBeNull();
+      const reload = new Event('beforeunload', { cancelable: true });
+      window.dispatchEvent(reload);
+      expect(reload.defaultPrevented).toBe(false);
+    },
+  );
+
+  it('protects a pending or failed verification resend email without clearing its draft', async () => {
+    const fixture = await render('verify');
+    const response = new Subject<{ code: string }>();
+    vi.spyOn(TestBed.inject(AuthService), 'resendVerification').mockReturnValueOnce(response);
+    const root = fixture.nativeElement as HTMLElement;
+    fill(fixture, '#resend-email', 'collector@example.test');
+    root
+      .querySelector<HTMLFormElement>('form.secondary')!
+      .dispatchEvent(new Event('submit', { cancelable: true }));
+    fixture.detectChanges();
+    const decision = TestBed.inject(PendingLocaleNavigationService).request();
+    fixture.detectChanges();
+    expect(
+      root.querySelector<HTMLButtonElement>('[role=alertdialog] .danger-outline')?.disabled,
+    ).toBe(true);
+    root.querySelector<HTMLButtonElement>('[role=alertdialog] .primary')!.click();
+    expect(await decision).toBe(false);
+    response.error(new HttpErrorResponse({ status: 503 }));
+    fixture.detectChanges();
+    expect(root.querySelector<HTMLInputElement>('#resend-email')?.value).toBe(
+      'collector@example.test',
+    );
+    expect(root.querySelector('form.secondary [role=alert]')).not.toBeNull();
+    expect(fixture.componentInstance.hasUnsavedChanges()).toBe(true);
+    const reload = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(reload);
+    expect(reload.defaultPrevented).toBe(true);
+  });
+
+  it.each(['before', 'pending'] as const)(
+    'keeps an unsent manual verification code protected when it was entered %s the resend',
+    async (stage) => {
+      const fixture = await render('verify');
+      const response = new Subject<{ code: string }>();
+      vi.spyOn(TestBed.inject(AuthService), 'resendVerification').mockReturnValueOnce(response);
+      const root = fixture.nativeElement as HTMLElement;
+      if (stage === 'before') fill(fixture, '#token', 'synthetic-unsent-manual-token');
+      fill(fixture, '#resend-email', 'collector@example.test');
+      root
+        .querySelector<HTMLFormElement>('form.secondary')!
+        .dispatchEvent(new Event('submit', { cancelable: true }));
+      if (stage === 'pending') fill(fixture, '#token', 'synthetic-unsent-manual-token');
+      response.next({ code: 'AUTH_VERIFICATION_ACCEPTED' });
+      response.complete();
+      fixture.detectChanges();
+      expect(fixture.componentInstance.hasUnsavedChanges()).toBe(true);
+      const decision = TestBed.inject(PendingLocaleNavigationService).request();
+      fixture.detectChanges();
+      expect(root.querySelector('[role=alertdialog]')).not.toBeNull();
+      root.querySelector<HTMLButtonElement>('[role=alertdialog] .primary')!.click();
+      expect(await decision).toBe(false);
+      expect(root.querySelector<HTMLInputElement>('#token')?.value).toBe(
+        'synthetic-unsent-manual-token',
+      );
+      expect(root.querySelector<HTMLInputElement>('#resend-email')?.value).toBe(
+        'collector@example.test',
+      );
+    },
+  );
+
+  it('marks only the submitted verification email clean when the field changes during its request', async () => {
+    const fixture = await render('verify');
+    const response = new Subject<{ code: string }>();
+    vi.spyOn(TestBed.inject(AuthService), 'resendVerification').mockReturnValueOnce(response);
+    const root = fixture.nativeElement as HTMLElement;
+    fill(fixture, '#resend-email', 'submitted@example.test');
+    root
+      .querySelector<HTMLFormElement>('form.secondary')!
+      .dispatchEvent(new Event('submit', { cancelable: true }));
+    fill(fixture, '#resend-email', 'unsent@example.test');
+    response.next({ code: 'AUTH_VERIFICATION_ACCEPTED' });
+    response.complete();
+    fixture.detectChanges();
+    expect(root.querySelector<HTMLInputElement>('#resend-email')?.value).toBe(
+      'unsent@example.test',
+    );
+    expect(fixture.componentInstance.hasUnsavedChanges()).toBe(true);
+    fill(fixture, '#resend-email', 'submitted@example.test');
+    expect(fixture.componentInstance.hasUnsavedChanges()).toBe(false);
+  });
+
   it('requires only a valid email for forgot password', async () => {
     const fixture = await render('forgot');
     expect(submitButton(fixture).disabled).toBe(true);
@@ -500,6 +770,73 @@ describe('AuthPage mode-specific submission', () => {
 
     fill(fixture, '#password', 'correct horse battery staple');
     expect(submitButton(fixture).disabled).toBe(false);
+  });
+
+  it('finishes password reset without allowing a repeated submit to replace its success', async () => {
+    const fixture = await render('reset', 'synthetic-password-reset-token');
+    const reset = vi.spyOn(TestBed.inject(AuthService), 'resetPassword');
+    fill(fixture, '#password', 'synthetic password for reset');
+    submit(fixture);
+    const root = fixture.nativeElement as HTMLElement;
+    expect(reset).toHaveBeenCalledExactlyOnceWith(
+      'synthetic-password-reset-token',
+      'synthetic password for reset',
+    );
+    expect(root.querySelector('form')).toBeNull();
+    expect(root.querySelector('#password')).toBeNull();
+    expect(root.querySelector('#token')).toBeNull();
+    expect(root.querySelector('[role=status]')?.textContent).toContain(
+      'Password updated. Sign in with your new password.',
+    );
+    expect(root.querySelector('.verification-result a')?.getAttribute('href')).toBe('/login');
+    const component = fixture.componentInstance as unknown as {
+      canSubmit(): boolean;
+      submit(): void;
+    };
+    expect(component.canSubmit()).toBe(false);
+    component.submit();
+    fixture.detectChanges();
+    expect(reset).toHaveBeenCalledTimes(1);
+    expect(root.querySelector('[role=status]')?.textContent).toContain(
+      'Password updated. Sign in with your new password.',
+    );
+    expect(root.querySelector('[role=alert]')).toBeNull();
+    expect(fixture.componentInstance.hasUnsavedChanges()).toBe(false);
+  });
+
+  it('preserves a rejected reset draft and allows correction before its terminal success', async () => {
+    const fixture = await render('reset', 'synthetic-password-reset-token');
+    const reset = vi.spyOn(TestBed.inject(AuthService), 'resetPassword').mockReturnValueOnce(
+      throwError(
+        () =>
+          new HttpErrorResponse({
+            status: 422,
+            error: { detail: { code: 'AUTH_PASSWORD_BLOCKED' } },
+          }),
+      ),
+    );
+    fill(fixture, '#password', 'synthetic rejected password');
+    submit(fixture);
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('[role=alert]')).not.toBeNull();
+    expect(root.querySelector('[role=status]')).toBeNull();
+    expect(root.querySelector<HTMLInputElement>('#token')?.value).toBe(
+      'synthetic-password-reset-token',
+    );
+    expect(root.querySelector<HTMLInputElement>('#password')?.value).toBe(
+      'synthetic rejected password',
+    );
+    expect(submitButton(fixture).disabled).toBe(false);
+    fill(fixture, '#password', 'synthetic corrected password');
+    submit(fixture);
+    expect(reset).toHaveBeenNthCalledWith(
+      2,
+      'synthetic-password-reset-token',
+      'synthetic corrected password',
+    );
+    expect(root.querySelector('form')).toBeNull();
+    expect(root.querySelector('[role=status]')?.textContent).toContain('Password updated.');
+    expect(root.querySelector('[role=alert]')).toBeNull();
   });
 
   it('presents an unavailable session check as a bounded alert with one retry action', async () => {

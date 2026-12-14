@@ -45,7 +45,10 @@ def _settings(request: Request) -> Settings:
 
 
 def _canonical_origin(value: str, *, allow_path: bool) -> str | None:
-    parsed = urlparse(value)
+    try:
+        parsed = urlparse(value)
+    except ValueError:
+        return None
     if parsed.scheme not in {"http", "https"} or not parsed.netloc:
         return None
     if parsed.username or parsed.password:

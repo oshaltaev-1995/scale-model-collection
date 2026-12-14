@@ -257,7 +257,6 @@ async def register(
 async def verify_email(
     payload: TokenRequest, request: Request, session: DBSession, _: PublicCsrf
 ) -> EmailVerificationResponse:
-    now = utcnow()
     digest = token_digest(payload.token)
     async with session.begin():
         # Resolve the owner without locking a purpose token before its User row.
@@ -291,6 +290,8 @@ async def verify_email(
             raise auth_error("AUTH_TOKEN_INVALID", status.HTTP_400_BAD_REQUEST)
         if token.used_at is not None:
             return EmailVerificationResponse(code="AUTH_EMAIL_VERIFIED", already_verified=True)
+        # A capability can expire while waiting for either authoritative row lock.
+        now = utcnow()
         if token.expires_at <= now:
             raise auth_error("AUTH_TOKEN_EXPIRED", status.HTTP_400_BAD_REQUEST)
         token.used_at = now
@@ -530,7 +531,6 @@ async def reset_password(
     payload: ResetPasswordRequest, request: Request, session: DBSession, _: PublicCsrf
 ) -> StatusResponse:
     settings = request.app.state.settings
-    now = utcnow()
     async with session.begin():
         digest = token_digest(payload.token)
         token_user_id = await session.scalar(
@@ -564,6 +564,8 @@ async def reset_password(
             or user.deleted_at is not None
         ):
             raise auth_error("AUTH_TOKEN_INVALID", status.HTTP_400_BAD_REQUEST)
+        # Check expiry after lock waits, immediately before consuming the token.
+        now = utcnow()
         if token.expires_at <= now:
             raise auth_error("AUTH_TOKEN_EXPIRED", status.HTTP_400_BAD_REQUEST)
         try:

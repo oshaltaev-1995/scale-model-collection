@@ -205,6 +205,30 @@ def test_origin_validation_rejects_confusing_or_malformed_values(
     assert caught.value.detail == {"code": "AUTH_ORIGIN_INVALID"}
 
 
+@pytest.mark.parametrize("header", ["Origin", "Referer"])
+@pytest.mark.parametrize("value", ["https://[", "https://[::1"])
+def test_origin_validation_rejects_malformed_ipv6(tmp_path: Path, header: str, value: str) -> None:
+    settings = _deployed_settings(tmp_path)
+    request = _request_with_headers({header: value, "Content-Type": "application/json"})
+
+    with pytest.raises(HTTPException) as caught:
+        validate_origin_and_content_type(request, settings)
+
+    assert caught.value.status_code == 403
+    assert caught.value.detail == {"code": "AUTH_ORIGIN_INVALID"}
+
+
+@pytest.mark.parametrize("header", ["Origin", "Referer"])
+def test_origin_validation_accepts_the_exact_configured_ipv6_origin(
+    tmp_path: Path, header: str
+) -> None:
+    settings = _deployed_settings(tmp_path, public_app_url="https://[::1]")
+    value = "https://[::1]" if header == "Origin" else "https://[::1]/ru/login"
+    request = _request_with_headers({header: value, "Content-Type": "application/json"})
+
+    validate_origin_and_content_type(request, settings)
+
+
 def test_origin_validation_accepts_only_the_exact_configured_origin(tmp_path: Path) -> None:
     settings = _deployed_settings(tmp_path)
     request = _request_with_headers(

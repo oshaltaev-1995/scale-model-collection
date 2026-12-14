@@ -14,7 +14,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { finalize } from 'rxjs';
+import { catchError, finalize, of, switchMap, take, timeout } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
 import { safeReleaseReturnUrl } from '../core/release-features';
@@ -51,6 +51,7 @@ export class AuthPage implements OnInit {
   protected readonly inviteOnly = signal<boolean | null>(null);
   protected readonly hasVerificationLink = !!this.route.snapshot.queryParamMap.get('token')?.trim();
   protected readonly confirmEmailLabel = $localize`:@@verifyAction:Confirm email`;
+  protected readonly emailInvalidMessage = $localize`:@@accountEmailInvalid:Enter a valid email address.`;
   protected readonly verificationFinished = signal(false);
   protected readonly verificationLinkRejected = signal(false);
   protected readonly resendStatus = signal('');
@@ -142,7 +143,7 @@ export class AuthPage implements OnInit {
       case 'forgot':
         return controls.email.valid;
       case 'reset':
-        return controls.token.value.trim().length > 0 && controls.password.valid;
+        return !this.success() && controls.token.value.trim().length > 0 && controls.password.valid;
     }
   }
 
@@ -179,13 +180,24 @@ export class AuthPage implements OnInit {
       default:
         this.auth
           .login(value.email, value.password)
-          .pipe(finalize(() => this.busy.set(false)))
+          .pipe(
+            take(1),
+            switchMap((user) =>
+              user.preferred_locale === this.locale.current
+                ? of(true)
+                : this.locale.updatePreference(this.locale.current).pipe(
+                    timeout(2500),
+                    catchError(() => of(false)),
+                    take(1),
+                  ),
+            ),
+            takeUntilDestroyed(this.destroyRef),
+            finalize(() => this.busy.set(false)),
+          )
           .subscribe({
-            next: (user) => {
+            next: () => {
               this.localeBaseline = submittedSnapshot;
-              const navigate = () => void this.router.navigateByUrl(this.returnUrl());
-              if (user.preferred_locale === this.locale.current) navigate();
-              else this.locale.updatePreference(this.locale.current).subscribe({ next: navigate });
+              void this.router.navigateByUrl(this.returnUrl());
             },
             error: (error: unknown) => {
               this.loginNeedsVerification.set(this.errorCode(error) === 'AUTH_EMAIL_NOT_VERIFIED');
@@ -234,8 +246,8 @@ export class AuthPage implements OnInit {
                 ? this.auth.handleError(error)
                 : $localize`:@@verificationLinkInvalid:This verification link or code is invalid. Request a new email.`,
             );
-            this.verificationLinkRejected.set(true);
-            this.focusVerificationTarget();
+            this.verificationLinkRejected.set(this.hasVerificationLink);
+            if (this.hasVerificationLink) this.focusVerificationTarget();
           } else {
             this.error.set(this.auth.handleError(error));
           }
@@ -256,20 +268,26 @@ export class AuthPage implements OnInit {
 
   protected resend(): void {
     if (this.busy() || this.form.controls.email.invalid) return;
+    const submittedEmail = this.form.controls.email.value;
     this.resendStatus.set('');
     this.resendError.set('');
     this.busy.set(true);
     this.auth
-      .resendVerification(this.form.controls.email.value)
+      .resendVerification(submittedEmail)
       .pipe(
         takeUntilDestroyed(this.destroyRef),
         finalize(() => this.busy.set(false)),
       )
       .subscribe({
-        next: () =>
+        next: () => {
+          if (this.localeBaseline !== null) {
+            const baseline = JSON.parse(this.localeBaseline) as Record<string, unknown>;
+            this.localeBaseline = JSON.stringify({ ...baseline, email: submittedEmail });
+          }
           this.resendStatus.set(
             $localize`:@@verificationGeneric:If the account is eligible, a new email is on its way.`,
-          ),
+          );
+        },
         error: (error: unknown) => this.resendError.set(this.auth.handleError(error)),
       });
   }

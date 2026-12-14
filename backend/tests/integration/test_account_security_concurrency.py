@@ -1,6 +1,7 @@
 """Real PostgreSQL races at the account credential and public-capability boundaries."""
 
 import asyncio
+from datetime import timedelta
 
 import pytest
 from httpx import ASGITransport, AsyncClient
@@ -16,6 +17,7 @@ from scale_model_collection.models import (
     BackgroundJob,
     EmailVerificationToken,
     PasswordResetToken,
+    Session,
     User,
     UserStatus,
 )
@@ -347,6 +349,84 @@ async def test_purpose_token_redemption_waits_on_user_without_locking_token_firs
                 if purpose == "verification":
                     assert user.status == UserStatus.PENDING_VERIFICATION
                     assert user.email_verified_at is None
+        finally:
+            if redeem_task is not None:
+                await asyncio.wait_for(
+                    asyncio.gather(redeem_task, return_exceptions=True), timeout=5
+                )
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("purpose", ["reset", "verification"])
+async def test_purpose_token_expiring_during_user_lock_wait_is_not_consumed(
+    identity_context, monkeypatch: pytest.MonkeyPatch, purpose: str
+):
+    owner, database, settings = identity_context
+    if purpose == "reset":
+        await ready(identity_context)
+    else:
+        await _register(owner)
+    async with AsyncClient(
+        transport=ASGITransport(app=create_app(settings, database)), base_url=ORIGIN
+    ) as anonymous:
+        await _bootstrap(anonymous)
+        if purpose == "reset":
+            assert (
+                await anonymous.post(
+                    "/api/v1/auth/request-password-reset",
+                    headers=headers(anonymous),
+                    json={"email": "owner@example.com"},
+                )
+            ).status_code == 202
+            token = await _latest_token(database, settings, "send_password_reset_email")
+            path = "/api/v1/auth/reset-password"
+            payload = {"token": token, "password": NEW_PASSWORD}
+            model = PasswordResetToken
+        else:
+            token = await _latest_token(database, settings, "send_verification_email")
+            path = "/api/v1/auth/verify-email"
+            payload = {"token": token}
+            model = EmailVerificationToken
+
+        clock = utcnow()
+        expires_at = clock + timedelta(seconds=30)
+        async with database.sessions.begin() as setup:
+            await setup.execute(update(model).values(expires_at=expires_at))
+        monkeypatch.setattr(auth_api, "utcnow", lambda: clock)
+        redeem_task = None
+        try:
+            async with database.sessions.begin() as locker:
+                user = await locker.scalar(select(User).with_for_update())
+                assert user is not None
+                original_hash = user.password_hash
+                original_status = user.status
+                original_verified_at = user.email_verified_at
+                blocking_pid = await locker.scalar(text("SELECT pg_backend_pid()"))
+                redeem_task = asyncio.create_task(
+                    anonymous.post(path, headers=headers(anonymous), json=payload)
+                )
+                await wait_for_blocked_request(database, blocking_pid)
+                # The request started while valid, but the capability expires before
+                # it acquires the authoritative user/token locks. No wall-clock sleep.
+                clock = expires_at + timedelta(seconds=1)
+            response = await asyncio.wait_for(redeem_task, timeout=5)
+            assert response.status_code == 400
+            assert response.json()["detail"]["code"] == "AUTH_TOKEN_EXPIRED"
+            async with database.sessions() as observer:
+                user = await observer.scalar(select(User))
+                assert user is not None
+                assert user.password_hash == original_hash
+                assert user.status == original_status
+                assert user.email_verified_at == original_verified_at
+                assert await observer.scalar(select(model.used_at)) is None
+                assert (
+                    await observer.scalar(
+                        select(func.count())
+                        .select_from(Session)
+                        .where(Session.revoked_at.is_not(None))
+                    )
+                    == 0
+                )
         finally:
             if redeem_task is not None:
                 await asyncio.wait_for(

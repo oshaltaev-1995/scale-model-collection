@@ -23,6 +23,8 @@ from scale_model_collection.email import FileEmailService, SMTPEmailService
 from scale_model_collection.factory import create_app
 from scale_model_collection.jobs import Worker, claim_job, complete_job, renew_lease
 from scale_model_collection.models import (
+    AuditEvent,
+    AuthRateLimit,
     BackgroundJob,
     Collection,
     EmailVerificationToken,
@@ -138,6 +140,52 @@ async def _login(client: AsyncClient) -> None:
         json={"email": "owner@example.com", "password": "a secure password for tests"},
     )
     assert response.status_code == 200, response.text
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("header", ["Origin", "Referer"])
+@pytest.mark.parametrize("value", ["http://[", "http://[::1"])
+async def test_malformed_origin_or_referer_rejects_registration_without_mutation(
+    identity_context: tuple[AsyncClient, Database, Settings], header: str, value: str
+) -> None:
+    _, database, settings = identity_context
+    app = create_app(settings, database)
+    async with AsyncClient(
+        transport=ASGITransport(app=app, raise_app_exceptions=False), base_url=ORIGIN
+    ) as anonymous:
+        headers = await _bootstrap(anonymous)
+        headers.pop("Origin")
+        headers[header] = value
+        if header == "Origin":
+            # An invalid Origin must not silently fall back to a valid Referer.
+            headers["Referer"] = f"{ORIGIN}/en/register"
+        response = await anonymous.post(
+            "/api/v1/auth/register",
+            headers=headers,
+            json={
+                "email": "denied-registration@example.com",
+                "password": "a secure password for tests",
+                "preferred_locale": "en",
+                "terms_version": "2026-11-17",
+                "accept_terms": True,
+                "privacy_policy_version": "2026-11-17",
+                "acknowledge_privacy_policy": True,
+            },
+        )
+    assert response.status_code == 403
+    assert response.json() == {"detail": {"code": "AUTH_ORIGIN_INVALID"}}
+    async with database.sessions() as observer:
+        for model in (
+            User,
+            Collection,
+            LegalAcceptance,
+            EmailVerificationToken,
+            Session,
+            BackgroundJob,
+            AuditEvent,
+            AuthRateLimit,
+        ):
+            assert await observer.scalar(select(func.count()).select_from(model)) == 0
 
 
 @pytest.mark.integration

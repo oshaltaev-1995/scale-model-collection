@@ -283,6 +283,12 @@ summary:focus-visible {
     width: 100%;
   }
 }
+@media (1000px < width <= 1200px) {
+  .catalogue-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (width <= 1000px) {
   .catalogue-header {
     padding-top: 40px;

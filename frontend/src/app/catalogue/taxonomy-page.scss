@@ -222,6 +222,13 @@ button:focus-visible {
   outline: 3px solid #a8393c;
   outline-offset: 4px;
 }
+@media (1000px < width <= 1200px) {
+  .taxonomy-cards,
+  .item-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (width <= 1000px) {
   .breadcrumbs {
     padding-inline: 56px;

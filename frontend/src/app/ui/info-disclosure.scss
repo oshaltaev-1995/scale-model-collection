@@ -60,9 +60,14 @@
 }
 
 @media (hover: none) and (pointer: coarse) {
-  :host(.taxonomy-info) .info-trigger {
+  .info-trigger {
     min-height: 2.75rem;
     min-width: 2.75rem;
+    // Keep the existing inline icon position while enlarging its touch area.
+    margin: -0.5rem;
+  }
+  :host(.taxonomy-info) .info-trigger {
+    margin: 0;
   }
 }
 

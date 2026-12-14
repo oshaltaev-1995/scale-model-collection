@@ -51,6 +51,14 @@
                   autocomplete="name"
                   maxlength="100"
                   [readOnly]="busy()"
+                  [attr.aria-invalid]="
+                    details.touched && details.controls.name.invalid ? 'true' : null
+                  "
+                  [attr.aria-describedby]="
+                    details.touched && details.controls.name.invalid
+                      ? 'account-details-error'
+                      : null
+                  "
               /></label>
               <label for="account-email"
                 ><span i18n="@@accountEmailAddress">Email address</span
@@ -61,9 +69,22 @@
                   autocomplete="email"
                   maxlength="320"
                   [readOnly]="busy()"
+                  [attr.aria-invalid]="
+                    details.touched && details.controls.email.invalid ? 'true' : null
+                  "
+                  [attr.aria-describedby]="
+                    details.touched && details.controls.email.invalid
+                      ? 'account-details-error'
+                      : null
+                  "
               /></label>
               @if (details.touched && details.invalid) {
-                <p class="message error" role="alert" i18n="@@accountDetailsInvalid">
+                <p
+                  id="account-details-error"
+                  class="message error"
+                  role="alert"
+                  i18n="@@accountDetailsInvalid"
+                >
                   Enter a valid email address and a name of up to 100 characters.
                 </p>
               }

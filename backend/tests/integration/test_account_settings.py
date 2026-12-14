@@ -93,6 +93,29 @@ async def test_profile_is_private_strict_and_csrf_protected(identity_context):
 
 
 @pytest.mark.integration
+@pytest.mark.parametrize("control", ["\u0085", "\u009f"])
+async def test_profile_rejects_unicode_control_characters_without_rewriting_name(
+    identity_context, control: str
+):
+    client = await ready(identity_context)
+    saved = await client.patch(
+        "/api/v1/account/profile",
+        headers=headers(client),
+        json={"account_name": "  Мила Шалтаева  "},
+    )
+    assert saved.status_code == 200
+    assert saved.json()["account_name"] == "Мила Шалтаева"
+    denied = await client.patch(
+        "/api/v1/account/profile",
+        headers=headers(client),
+        json={"account_name": f"Private{control}name"},
+    )
+    assert denied.status_code == 422
+    assert denied.json()["detail"]["code"] == "ACCOUNT_NAME_INVALID"
+    assert (await client.get("/api/v1/account/profile")).json() == saved.json()
+
+
+@pytest.mark.integration
 async def test_failed_password_guesses_are_rate_limited_without_changes(identity_context):
     client = await ready(identity_context)
     identity_context[2].auth_rate_limit_count = 2

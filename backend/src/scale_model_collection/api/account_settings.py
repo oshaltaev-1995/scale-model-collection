@@ -205,7 +205,7 @@ async def update_profile(
     payload: ProfileUpdate, request: Request, auth: UnsafeAuth, session: DBSession
 ) -> ProfileResponse:
     name = payload.account_name.strip() if payload.account_name is not None else None
-    if name == "" or (name and any(ord(char) < 32 or ord(char) == 127 for char in name)):
+    if name == "" or (name and any(ord(char) < 32 or 127 <= ord(char) <= 159 for char in name)):
         raise auth_error("ACCOUNT_NAME_INVALID", 422)
     async with session.begin():
         user = await _locked_user(session, auth.user.id)
@@ -269,7 +269,6 @@ async def confirm_email_change(
     payload: ActionToken, request: Request, response: Response, session: DBSession, _: PublicCsrf
 ) -> StatusResponse:
     settings = request.app.state.settings
-    now = utcnow()
     await _public_rate(session, request, "account_email_confirm")
     # The token is a capability; no caller-supplied user ID is accepted.
     try:
@@ -288,6 +287,8 @@ async def confirm_email_change(
                 .with_for_update()
                 .execution_options(populate_existing=True)
             )
+            # Use the time after both locks: the link may expire while waiting.
+            now = utcnow()
             if (
                 token is None
                 or token.used_at

@@ -9,11 +9,15 @@ from sqlalchemy import func, select, text, update
 from tests.integration.test_account_settings import NEW_PASSWORD, PASSWORD, headers, ready
 from tests.integration.test_identity import ORIGIN, _bootstrap, _latest_token, _login, _register
 
+from scale_model_collection.api import account_settings as account_api
 from scale_model_collection.api import auth as auth_api
 from scale_model_collection.auth import issue_password_reset
 from scale_model_collection.database import Database
 from scale_model_collection.factory import create_app
 from scale_model_collection.models import (
+    AccountDeletionRequest,
+    AccountEmailChange,
+    AuditEvent,
     BackgroundJob,
     EmailVerificationToken,
     PasswordResetToken,
@@ -447,3 +451,107 @@ async def test_password_reset_issuer_refreshes_stale_recipient_under_user_lock(i
         assert job.payload_encrypted is not None
         payload = decrypt_job_payload(job.payload_encrypted, job_id=str(job.id), settings=settings)
         assert payload["recipient"] == "new@example.com"
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("action", ["email_confirmation", "recovery"])
+async def test_account_capability_expiring_during_user_lock_wait_preserves_account(
+    identity_context, monkeypatch: pytest.MonkeyPatch, action: str
+):
+    owner = await ready(identity_context)
+    _, database, settings = identity_context
+    if action == "email_confirmation":
+        assert (
+            await owner.post(
+                "/api/v1/account/email-change",
+                headers=headers(owner),
+                json={"current_password": PASSWORD, "email": "new@example.com"},
+            )
+        ).status_code == 202
+        token = await _latest_token(database, settings, "send_email_change_email")
+        path = "/api/v1/account/email-change/confirm"
+        model = AccountEmailChange
+        expected_code = "ACCOUNT_TOKEN_EXPIRED"
+    else:
+        assert (
+            await owner.post(
+                "/api/v1/account/deletion",
+                headers=headers(owner),
+                json={"current_password": PASSWORD, "confirm": True},
+            )
+        ).status_code == 202
+        token = await _latest_token(database, settings, "send_account_deletion_email")
+        path = "/api/v1/account/deletion/cancel"
+        model = AccountDeletionRequest
+        expected_code = "ACCOUNT_DELETION_EXPIRED"
+
+    clock = utcnow()
+    expires_at = clock + timedelta(seconds=30)
+    async with database.sessions.begin() as setup:
+        if action == "email_confirmation":
+            await setup.execute(update(AccountEmailChange).values(expires_at=expires_at))
+        else:
+            requested_at = expires_at - timedelta(days=30)
+            await setup.execute(
+                update(AccountDeletionRequest).values(
+                    requested_at=requested_at, purge_after=expires_at
+                )
+            )
+            await setup.execute(update(User).values(deleted_at=requested_at))
+    monkeypatch.setattr(account_api, "utcnow", lambda: clock)
+
+    async with AsyncClient(
+        transport=ASGITransport(app=create_app(settings, database)), base_url=ORIGIN
+    ) as anonymous:
+        await _bootstrap(anonymous)
+        command = None
+        try:
+            async with database.sessions.begin() as locker:
+                user = await locker.scalar(select(User).with_for_update())
+                assert user is not None
+                original_identity = (user.email, user.status, user.deleted_at, user.password_hash)
+                original_audit_count = await locker.scalar(
+                    select(func.count()).select_from(AuditEvent)
+                )
+                original_revoked_count = await locker.scalar(
+                    select(func.count()).select_from(Session).where(Session.revoked_at.is_not(None))
+                )
+                blocking_pid = await locker.scalar(text("SELECT pg_backend_pid()"))
+                command = asyncio.create_task(
+                    anonymous.post(path, headers=headers(anonymous), json={"token": token})
+                )
+                await wait_for_blocked_request(database, blocking_pid)
+                clock = expires_at + timedelta(seconds=1)
+            response = await asyncio.wait_for(command, timeout=5)
+            assert response.status_code == 400
+            assert response.json()["detail"]["code"] == expected_code
+            async with database.sessions() as observer:
+                user = await observer.scalar(select(User))
+                assert user is not None
+                assert (
+                    user.email,
+                    user.status,
+                    user.deleted_at,
+                    user.password_hash,
+                ) == original_identity
+                record = await observer.scalar(select(model))
+                assert record is not None
+                if action == "email_confirmation":
+                    assert record.used_at is None
+                else:
+                    assert record.cancelled_at is None
+                assert (
+                    await observer.scalar(select(func.count()).select_from(AuditEvent))
+                    == original_audit_count
+                )
+                assert (
+                    await observer.scalar(
+                        select(func.count())
+                        .select_from(Session)
+                        .where(Session.revoked_at.is_not(None))
+                    )
+                    == original_revoked_count
+                )
+        finally:
+            if command is not None:
+                await asyncio.wait_for(asyncio.gather(command, return_exceptions=True), timeout=5)

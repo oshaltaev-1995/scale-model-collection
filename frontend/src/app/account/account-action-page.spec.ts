@@ -4,6 +4,7 @@ import { BehaviorSubject, of, Subject } from 'rxjs';
 
 import { AccountApiService } from './account-api.service';
 import { AccountActionPage } from './account-action-page';
+import { PendingLocaleNavigationService } from '../core/pending-locale-navigation.service';
 
 const token = 'synthetic-action-token-long-enough';
 describe('AccountActionPage', () => {
@@ -72,6 +73,105 @@ describe('AccountActionPage', () => {
     fixture.detectChanges();
     expect(api.cancelDeletion).toHaveBeenCalledExactlyOnceWith(token);
     expect(root.textContent).toContain('Your account has been restored');
+  });
+  it.each(['confirm-email', 'recover'] as const)(
+    'waits for a pending %s command and cancels its old token-bearing locale destination on success',
+    async (mode) => {
+      const response = new Subject<{ code: string }>();
+      if (mode === 'recover') {
+        data.next({ mode });
+        api.cancelDeletion.mockReturnValueOnce(response);
+      } else api.confirmEmail.mockReturnValueOnce(response);
+      fixture.detectChanges();
+      root.querySelector<HTMLButtonElement>('button.primary')!.click();
+      fixture.detectChanges();
+      const reload = new Event('beforeunload', { cancelable: true });
+      window.dispatchEvent(reload);
+      expect(reload.defaultPrevented).toBe(true);
+      const navigation = TestBed.inject(PendingLocaleNavigationService);
+      const decision = navigation.request();
+      fixture.detectChanges();
+      expect(root.querySelector('[role=alertdialog]')).not.toBeNull();
+      expect(root.querySelector('.account-page')?.hasAttribute('inert')).toBe(true);
+      expect(
+        root.querySelector<HTMLButtonElement>('[role=alertdialog] .danger-outline')?.disabled,
+      ).toBe(true);
+      response.next({
+        code: mode === 'recover' ? 'ACCOUNT_DELETION_CANCELLED' : 'ACCOUNT_EMAIL_CHANGED',
+      });
+      response.complete();
+      fixture.detectChanges();
+      expect(await decision).toBe(false);
+      expect(navigation.leaving()).toBe(false);
+      expect(root.querySelector('[role=alertdialog]')).toBeNull();
+      expect(root.querySelector('.account-page')?.hasAttribute('inert')).toBe(false);
+      expect(root.textContent).toContain('Request completed');
+      expect(TestBed.inject(Router).navigate).toHaveBeenCalledWith(
+        [],
+        expect.objectContaining({ queryParams: { token: null }, replaceUrl: true }),
+      );
+      query.next(convertToParamMap({}));
+      fixture.detectChanges();
+      const cleanReload = new Event('beforeunload', { cancelable: true });
+      window.dispatchEvent(cleanReload);
+      expect(cleanReload.defaultPrevented).toBe(false);
+      expect(navigation.request()).toBe(true);
+      navigation.cancel();
+    },
+  );
+  it('lets Stay preserve an in-flight confirmation and makes a failed action retryable', async () => {
+    const response = new Subject<{ code: string }>();
+    api.confirmEmail.mockReturnValueOnce(response);
+    root.querySelector<HTMLButtonElement>('button.primary')!.click();
+    fixture.detectChanges();
+    const navigation = TestBed.inject(PendingLocaleNavigationService);
+    const decision = navigation.request();
+    fixture.detectChanges();
+    root.querySelector<HTMLButtonElement>('[role=alertdialog] .primary')!.click();
+    expect(await decision).toBe(false);
+    expect(response.observed).toBe(true);
+    response.error(new Error('Unavailable'));
+    fixture.detectChanges();
+    expect(root.querySelector('[role=alert]')?.textContent).toContain('Unavailable');
+    expect(root.textContent).not.toContain('Request completed');
+    expect(root.querySelector<HTMLButtonElement>('button.primary')?.disabled).toBe(false);
+    root.querySelector<HTMLButtonElement>('button.primary')!.click();
+    fixture.detectChanges();
+    expect(api.confirmEmail).toHaveBeenNthCalledWith(2, token);
+    expect(root.textContent).toContain('Request completed');
+  });
+  it('cancels an old pending locale choice if a different account action token replaces the route', async () => {
+    const response = new Subject<{ code: string }>();
+    api.confirmEmail.mockReturnValueOnce(response);
+    root.querySelector<HTMLButtonElement>('button.primary')!.click();
+    fixture.detectChanges();
+    const navigation = TestBed.inject(PendingLocaleNavigationService);
+    const decision = navigation.request();
+    fixture.detectChanges();
+    query.next(convertToParamMap({ token: 'replacement-synthetic-token-long-enough' }));
+    fixture.detectChanges();
+    expect(await decision).toBe(false);
+    expect(response.observed).toBe(false);
+    expect(root.querySelector('[role=alertdialog]')).toBeNull();
+    expect(navigation.request()).toBe(true);
+    navigation.cancel();
+  });
+  it('allows locale navigation during a read-only recovery-status check and unregisters on destroy', () => {
+    const response = new Subject<never>();
+    api.deletionStatus.mockReturnValueOnce(response);
+    data.next({ mode: 'recover' });
+    fixture.detectChanges();
+    expect(response.observed).toBe(true);
+    const navigation = TestBed.inject(PendingLocaleNavigationService);
+    expect(navigation.request()).toBe(true);
+    navigation.cancel();
+    const reload = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(reload);
+    expect(reload.defaultPrevented).toBe(false);
+    fixture.destroy();
+    expect(response.observed).toBe(false);
+    expect(navigation.request()).toBe(true);
+    navigation.cancel();
   });
   it('cancels a stale action when a different token replaces the route without letting the old response complete the new action', () => {
     const pending = new Subject<{ code: string }>();

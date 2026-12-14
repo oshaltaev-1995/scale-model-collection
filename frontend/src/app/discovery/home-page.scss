@@ -277,6 +277,12 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
+@media (1000px < width <= 1200px) {
+  .carousel-track {
+    grid-auto-columns: calc((100% - 32px) / 3);
+  }
+}
+
 @media (width <= 1000px) {
   .discovery-hero {
     padding-top: 48px;

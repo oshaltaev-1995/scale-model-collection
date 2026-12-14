@@ -20,11 +20,14 @@
   color: #f5efe8;
 }
 .account-hero h1 {
+  min-width: 0;
+  max-width: 100%;
   margin: 0;
   font:
-    400 96px/1.15 'Russo One',
+    400 clamp(48px, 7vw, 96px)/1.15 'Russo One',
     sans-serif;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 .account-hero p {
   margin: 0;
@@ -198,6 +201,7 @@ input:not([type='checkbox']):focus-visible {
 }
 .favourites-stripe {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
@@ -310,6 +314,7 @@ input:not([type='checkbox']):focus-visible {
   font:
     400 28px/1.3 'Russo One',
     sans-serif;
+  overflow-wrap: anywhere;
 }
 .account-modal p {
   line-height: 1.5;

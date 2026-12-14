@@ -1,4 +1,7 @@
-<section class="account-page">
+<section
+  class="account-page"
+  [attr.inert]="leaveState.open() || localeNavigation.leaving() ? '' : null"
+>
   <header class="account-hero">
     <h1>
       @if (mode() === 'recover') {
@@ -62,3 +65,5 @@
     }
   </section>
 </section>
+
+<app-editor-unsaved-changes [state]="leaveState" [busy]="submitting()" />

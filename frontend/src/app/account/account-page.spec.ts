@@ -175,6 +175,30 @@ describe('AccountPage', () => {
     expect(api.requestEmail).not.toHaveBeenCalled();
     expect(root.querySelector('[role="status"]')?.textContent).toContain('saved');
   });
+  it.each([
+    ['account-email', 'not-an-email', 'corrected@example.test'],
+    ['account-name', 'x'.repeat(101), 'Corrected private name'],
+  ])(
+    'associates the visible validation message with invalid %s until corrected',
+    (id, invalid, valid) => {
+      const field = root.querySelector<HTMLInputElement>('#' + id)!;
+      input(id, invalid);
+      expect(root.querySelector('#account-details-error')).toBeNull();
+      field.dispatchEvent(new Event('blur'));
+      fixture.detectChanges();
+      expect(root.querySelector('#account-details-error')?.textContent).toContain(
+        'Enter a valid email address',
+      );
+      expect(field.getAttribute('aria-invalid')).toBe('true');
+      expect(field.getAttribute('aria-describedby')).toBe('account-details-error');
+      input(id, valid);
+      expect(root.querySelector('#account-details-error')).toBeNull();
+      expect(field.getAttribute('aria-invalid')).toBeNull();
+      expect(field.getAttribute('aria-describedby')).toBeNull();
+      expect(api.saveName).not.toHaveBeenCalled();
+      expect(api.requestEmail).not.toHaveBeenCalled();
+    },
+  );
   it.each(['account-name', 'account-email'])(
     'preserves an unsaved %s draft and focus when the administrator stays',
     async (id) => {

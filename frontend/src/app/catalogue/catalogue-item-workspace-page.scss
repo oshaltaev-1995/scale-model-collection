@@ -273,6 +273,22 @@
 .workspace-header :is(.eyebrow, .context-line) {
   color: #d3d6da;
 }
+.workspace-header .editor-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: #f5efe8;
+  text-decoration: none;
+}
+.workspace-header .editor-back-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.workspace-header .editor-back-link:focus-visible {
+  outline: 2px solid #f5efe8;
+  outline-offset: 3px;
+}
 .workspace-header h1 {
   font:
     400 clamp(28px, 3.2vw, 48px) / 1.15 'Russo One',

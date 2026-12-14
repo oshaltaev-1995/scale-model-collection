@@ -809,3 +809,51 @@ async def test_export_requires_one_read_only_repeatable_snapshot(catalogue_media
         await s.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ WRITE"))
         with pytest.raises(SelectiveAppendError, match="READ_ONLY_TRANSACTION"):
             await export_avd_bundle(s, **kwargs)
+
+
+@pytest.mark.integration
+async def test_live_worker_heartbeat_does_not_invalidate_canonical_private_plan(
+    catalogue_media_context, tmp_path
+):
+    from tests.integration.test_private_media import MemoryStorage
+
+    from scale_model_collection.catalogue_selective_append import apply_append_with_reserved_objects
+    from scale_model_collection.jobs import register_worker, update_worker_state
+    from scale_model_collection.models import WorkerState
+
+    _, _, db, _, _ = catalogue_media_context
+    bundle, owner, unrelated, assets = await published_media_bundle(catalogue_media_context)
+    worker = "append-operational-heartbeat-" + str(uuid4())
+    async with db.sessions.begin() as s:
+        await register_worker(s, worker_id=worker)
+    proposed = await plan(db, bundle, owner)
+    async with db.sessions.begin() as s:
+        assert await update_worker_state(s, worker_id=worker, state=WorkerState.RUNNING)
+    refreshed = await plan(db, bundle, owner)
+    assert proposed.plan_sha256 == refreshed.plan_sha256
+    before = await protected(db, unrelated)
+
+    class HeartbeatStorage(MemoryStorage):
+        async def put(self, *, key, body, content_type):
+            async with db.sessions.begin() as heartbeat:
+                assert await update_worker_state(
+                    heartbeat, worker_id=worker, state=WorkerState.RUNNING
+                )
+            await super().put(key=key, body=body, content_type=content_type)
+
+    async with db.sessions.begin() as s:
+        await apply_append_with_reserved_objects(
+            s,
+            bundle,
+            owner_id=owner,
+            expected_plan_sha256=proposed.plan_sha256,
+            storage=HeartbeatStorage(),
+            assets=assets,
+            journal_path=tmp_path / "heartbeat.jsonl",
+            target_identity={
+                "environment": "test",
+                "database": "smc_avd_selective_append_test",
+                "bucket": "heartbeat",
+            },
+        )
+    assert await protected(db, unrelated) == before

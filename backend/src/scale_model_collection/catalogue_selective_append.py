@@ -699,7 +699,13 @@ async def _protected_hashes(
 ) -> dict[str, str]:
     result = {}
     for name, table in sorted(metadata.tables.items()):
-        if name in {"audit_events", "background_jobs", "auth_rate_limits", "alembic_version"}:
+        if name in {
+            "audit_events",
+            "background_jobs",
+            "auth_rate_limits",
+            "alembic_version",
+            "worker_instances",
+        }:
             continue
         ordering = (
             table.c.id if "id" in table.c else sql_cast(func.to_jsonb(table.table_valued()), Text)

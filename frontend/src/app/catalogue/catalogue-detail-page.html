@@ -1,5 +1,9 @@
 <section class="catalogue-detail">
-  <header class="detail-section-header" [class.has-record]="item()">
+  <header
+    class="detail-section-header"
+    [class.has-record]="item()"
+    [class.compact-record]="item() && publicSectionKey(item()!) === 'saratov-lineage'"
+  >
     <nav class="detail-breadcrumbs" aria-label="Breadcrumbs" i18n-aria-label="@@breadcrumbsLabel">
       <ol>
         <li>
@@ -76,7 +80,7 @@
       <div class="detail-header">
         <div class="detail-image">
           <div class="detail-image-frame">
-            @if (displayedImage(); as image) {
+            @if (!imageUnavailable() && !imageRefreshing() && displayedImage(); as image) {
               <img
                 [src]="image.url"
                 [alt]="displayedImageAlt()"
@@ -84,6 +88,7 @@
                 [attr.height]="image.height"
                 decoding="async"
                 fetchpriority="high"
+                (error)="imageLoadFailed(image.url)"
               />
               <button
                 class="detail-image-zoom"
@@ -112,7 +117,21 @@
               presentation="detail"
             />
           </div>
-          @if (displayedImage(); as image) {
+          @if (imageRefreshing()) {
+            <p class="detail-image-caption" role="status" i18n="@@catalogueImageRefreshing">
+              Loading image…
+            </p>
+          } @else if (imageUnavailable()) {
+            <div class="detail-image-caption image-retry" role="status">
+              <p i18n="@@catalogueImageUnavailable">We couldn't load this image.</p>
+              <button type="button" (click)="retryImage()" i18n="@@retryAction">Retry</button>
+            </div>
+          } @else if (displayedImage(); as image) {
+            @if (!selectedExecutionId() && publicSectionKey(record) === 'saratov-lineage') {
+              <p class="detail-image-caption" i18n="@@catalogueModelExampleImage">
+                Example image of the model.
+              </p>
+            }
             @if (image.attribution_required && image.public_attribution) {
               <div class="detail-image-caption">
                 <small class="catalogue-image-credit">{{ image.public_attribution }}</small>
@@ -126,24 +145,16 @@
         </div>
         <div class="detail-heading">
           <p class="record-maker-heading">
-            @if (publicSectionKey(record); as sectionKey) {
-              <a
-                class="record-maker"
-                [routerLink]="workspace.link('/catalogue/sections', sectionKey)"
-                >{{ record.manufacturer.display_name || record.manufacturer.name }}</a
-              >
-            } @else {
-              <a
-                class="record-maker"
-                [routerLink]="
-                  workspace.link(
-                    '/catalogue/manufacturers',
-                    record.manufacturer.public_slug || record.manufacturer.id
-                  )
-                "
-                >{{ record.manufacturer.display_name || record.manufacturer.name }}</a
-              >
-            }
+            <a
+              class="record-maker"
+              [routerLink]="
+                workspace.link(
+                  '/catalogue/manufacturers',
+                  record.manufacturer.public_slug || record.manufacturer.id
+                )
+              "
+              >{{ record.manufacturer.display_name || record.manufacturer.name }}</a
+            >
           </p>
           <h1>{{ record.name }}</h1>
           @if (publicSectionKey(record) === 'saratov-lineage') {
@@ -196,27 +207,21 @@
                   Scale-model maker / publisher
                 </th>
                 <td>
-                  @if (publicSectionKey(record); as sectionKey) {
-                    <a [routerLink]="workspace.link('/catalogue/sections', sectionKey)">{{
-                      record.manufacturer.display_name || record.manufacturer.name
-                    }}</a>
-                  } @else {
-                    <a
-                      [routerLink]="
-                        workspace.link(
-                          '/catalogue/manufacturers',
-                          record.manufacturer.public_slug || record.manufacturer.id
-                        )
-                      "
-                      >{{ record.manufacturer.display_name || record.manufacturer.name }}</a
-                    >
-                  }
+                  <a
+                    [routerLink]="
+                      workspace.link(
+                        '/catalogue/manufacturers',
+                        record.manufacturer.public_slug || record.manufacturer.id
+                      )
+                    "
+                    >{{ record.manufacturer.display_name || record.manufacturer.name }}</a
+                  >
                 </td>
               </tr>
               @if (record.brand) {
                 <tr>
                   <th scope="row" i18n="@@catalogueFactBrand">Prototype marque</th>
-                  <td>{{ record.brand.name }}</td>
+                  <td>{{ record.brand.display_name || record.brand.name }}</td>
                 </tr>
               }
               @if (record.series) {
@@ -245,7 +250,70 @@
                   <td>{{ record.scale.display_name }}</td>
                 </tr>
               }
-              @if (record.article_number) {
+              @for (number of modelNumbers(); track number.code + number.scope) {
+                <tr data-catalogue-fact="model-number">
+                  <th scope="row">
+                    @if (number.scope === 'model_family') {
+                      <span i18n="@@catalogueFactFamilyModelNumber">Model number (family)</span>
+                    } @else {
+                      <span i18n="@@catalogueFactModelNumber">Model number</span>
+                    }
+                  </th>
+                  <td>{{ number.code }}</td>
+                </tr>
+              }
+              @for (article of tradeArticles(); track article.code + article.scope) {
+                <tr data-catalogue-fact="trade-article">
+                  <th scope="row">
+                    @if (article.scope === 'model_family') {
+                      <span i18n="@@catalogueFactFamilyTradeArticle">Trade article (family)</span>
+                    } @else {
+                      <span i18n="@@catalogueFactTradeArticle">Trade article</span>
+                    }
+                  </th>
+                  <td>
+                    {{ article.code }}
+                    @if (article.period && periodLabel(article.period); as period) {
+                      <small class="fact-period">{{ period }}</small>
+                    }
+                  </td>
+                </tr>
+              }
+              @for (period of executionPeriods(); track $index) {
+                @if (periodLabel(period); as label) {
+                  <tr data-catalogue-fact="execution-period">
+                    <th scope="row" i18n="@@catalogueFactExecutionPeriod">
+                      Execution production period
+                    </th>
+                    <td>{{ label }}</td>
+                  </tr>
+                }
+              }
+              @if (selectedExecution(); as execution) {
+                <tr data-catalogue-fact="execution">
+                  <th scope="row" i18n="@@catalogueExecutionLabel">Execution</th>
+                  <td>{{ execution.name || execution.designation }}</td>
+                </tr>
+                @if (execution.livery) {
+                  <tr data-catalogue-fact="livery">
+                    <th scope="row" i18n="@@catalogueFactLivery">Livery</th>
+                    <td>{{ execution.livery }}</td>
+                  </tr>
+                }
+                @if (execution.modification) {
+                  <tr data-catalogue-fact="modification">
+                    <th scope="row" i18n="@@catalogueFactModification">Modification</th>
+                    <td>{{ execution.modification }}</td>
+                  </tr>
+                }
+                @if (execution.equipment) {
+                  <tr data-catalogue-fact="equipment">
+                    <th scope="row" i18n="@@catalogueFactEquipment">Equipment</th>
+                    <td>{{ execution.equipment }}</td>
+                  </tr>
+                }
+              }
+              @if (record.article_number && !tradeArticles().length) {
                 <tr>
                   <th scope="row" i18n="@@catalogueFactArticle">Article</th>
                   <td>{{ record.article_number }}</td>
@@ -263,10 +331,10 @@
                   <td>{{ record.prototype_model }}</td>
                 </tr>
               }
-              @if (record.colour_name) {
+              @if (selectedColour()?.name || (!selectedExecutionId() && record.colour_name)) {
                 <tr>
                   <th scope="row" i18n="@@catalogueFactColour">Colour</th>
-                  <td>{{ record.colour_name }}</td>
+                  <td>{{ selectedColour()?.name || record.colour_name }}</td>
                 </tr>
               }
               @if (record.prototype_production_years) {

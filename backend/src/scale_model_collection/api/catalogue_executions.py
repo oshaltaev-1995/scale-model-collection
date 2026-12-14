@@ -5,11 +5,17 @@ from typing import Annotated, Literal, cast
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, Request, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
+from scale_model_collection.api.catalogue_historical_facts import (
+    HistoricalModelNumberResponse,
+    HistoricalPeriodResponse,
+    HistoricalTradeArticleResponse,
+)
 from scale_model_collection.auth import DBSession, OptionalAuth, auth_error
 from scale_model_collection.catalogue_display_names import requested_locale
 from scale_model_collection.catalogue_executions import ExecutionReviewError, public_execution_rows
+from scale_model_collection.catalogue_historical_facts import HistoricalFacts, public_saratov_facts
 from scale_model_collection.config import Settings
 from scale_model_collection.storage import ObjectStorage, StorageError
 
@@ -49,6 +55,9 @@ class CatalogueColourVariantResponse(BaseModel):
 
 
 class CatalogueExecutionResponse(BaseModel):
+    model_numbers: list[HistoricalModelNumberResponse] = Field(default_factory=list)
+    trade_articles: list[HistoricalTradeArticleResponse] = Field(default_factory=list)
+    periods: list[HistoricalPeriodResponse] = Field(default_factory=list)
     id: UUID
     catalogue_item_id: UUID
     designation: str | None
@@ -99,6 +108,7 @@ async def list_catalogue_executions(
         )
     except ExecutionReviewError as exc:
         raise auth_error(str(exc), status.HTTP_404_NOT_FOUND) from exc
+    historical = await public_saratov_facts(session, {catalogue_item_id})
     result = []
     for row in rows:
         execution = row.execution
@@ -142,8 +152,16 @@ async def list_catalogue_executions(
                     image=image,
                 )
             )
+        facts = historical.executions.get(execution.id, HistoricalFacts())
         result.append(
             CatalogueExecutionResponse(
+                model_numbers=[
+                    HistoricalModelNumberResponse.model_validate(f) for f in facts.model_numbers
+                ],
+                trade_articles=[
+                    HistoricalTradeArticleResponse.model_validate(f) for f in facts.trade_articles
+                ],
+                periods=[HistoricalPeriodResponse.model_validate(f) for f in facts.periods],
                 id=execution.id,
                 catalogue_item_id=execution.catalogue_item_id,
                 designation=execution.designation,

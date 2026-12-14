@@ -19,6 +19,7 @@ from scale_model_collection.catalogue_media_review import (
     _publication_rights_complete,
     item_facts_fingerprint,
 )
+from scale_model_collection.catalogue_reviewed_sources import public_reviewed_sources
 from scale_model_collection.models import (
     AuditEvent,
     CatalogueColourMediaReview,
@@ -353,12 +354,7 @@ async def public_execution_rows(
     source_ids = {row.source_record_id for row in executions} | {
         row.source_record_id for row in colours
     }
-    sources = {
-        row.id: row
-        for row in await session.scalars(
-            select(CatalogueSourceRecord).where(CatalogueSourceRecord.id.in_(source_ids))
-        )
-    }
+    sources = await public_reviewed_sources(session, record_ids=source_ids)
     review_rows = list(
         await session.scalars(
             select(CatalogueColourMediaReview)

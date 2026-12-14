@@ -42,7 +42,7 @@ const record: CatalogueItemReference = {
 const detailImage: CataloguePrimaryImage = {
   media_id: 'media-detail',
   url: '/catalogue-detail.webp',
-  url_expires_at: '2026-10-16T04:00:00Z',
+  url_expires_at: '2099-10-16T04:00:00Z',
   media_type: 'image/webp',
   width: 1536,
   height: 1024,
@@ -57,6 +57,7 @@ const detailImage: CataloguePrimaryImage = {
 describe('CatalogueDetailPage', () => {
   let fixture: ComponentFixture<CatalogueDetailPage>;
   let params: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
+  let queryParams: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
   let getItem: ReturnType<typeof vi.fn>;
   let getExecutions: ReturnType<typeof vi.fn>;
   let isNotFound: ReturnType<typeof vi.fn>;
@@ -73,8 +74,10 @@ describe('CatalogueDetailPage', () => {
     executionResult: Observable<CatalogueExecutionPage> = of(
       executionPage([], { catalogue_item_id: item.id }),
     ),
+    initialQuery: Record<string, string | string[] | undefined> = {},
   ): Promise<void> {
     params = new BehaviorSubject(convertToParamMap({ catalogueItemId: item.id }));
+    queryParams = new BehaviorSubject(convertToParamMap(initialQuery));
     getItem = vi.fn(() => of(item));
     getExecutions = vi.fn(() => executionResult);
     isNotFound = vi.fn(() => false);
@@ -103,9 +106,17 @@ describe('CatalogueDetailPage', () => {
           provide: ActivatedRoute,
           useValue: {
             paramMap: params,
+            queryParamMap: queryParams,
             snapshot: {
-              paramMap: convertToParamMap({ catalogueItemId: item.id }),
-              queryParamMap: convertToParamMap({}),
+              get paramMap() {
+                return params.value;
+              },
+              get queryParamMap() {
+                return queryParams.value;
+              },
+              set queryParamMap(value: ReturnType<typeof convertToParamMap>) {
+                queryParams.next(value);
+              },
             },
           },
         },
@@ -149,6 +160,18 @@ describe('CatalogueDetailPage', () => {
       ],
     }).compileComponents();
     fixture = TestBed.createComponent(CatalogueDetailPage);
+    vi.spyOn(TestBed.inject(Router), 'navigate').mockImplementation((commands, extras) => {
+      if (!commands.length && extras?.queryParams) {
+        const merged: Record<string, string | string[]> = {};
+        for (const key of queryParams.value.keys) merged[key] = queryParams.value.getAll(key);
+        for (const [key, value] of Object.entries(extras.queryParams)) {
+          if (value === null || value === undefined) delete merged[key];
+          else merged[key] = value;
+        }
+        queryParams.next(convertToParamMap(merged));
+      }
+      return Promise.resolve(true);
+    });
   }
 
   afterEach(() => {
@@ -180,6 +203,329 @@ describe('CatalogueDetailPage', () => {
     radio.dispatchEvent(new Event('change', { bubbles: true }));
     fixture.detectChanges();
   }
+
+  it.each(['ru', 'en'] as const)(
+    'restores a direct %s execution/colour link and changes only its query without reloading the Item',
+    async (locale) => {
+      await configure(saratovRecord(), undefined, of(executionPage(executionFixtures(locale))), {
+        execution: 'taxi',
+        colour: 'white-taxi',
+        return: 'kept',
+      });
+      const root = await render();
+      expect(root.querySelector<HTMLSelectElement>('#catalogue-execution')?.value).toBe('taxi');
+      expect(root.querySelector<HTMLInputElement>('input[value=white-taxi]')?.checked).toBe(true);
+      expect(root.querySelector('.colour-current')?.textContent).toContain(
+        locale === 'ru' ? 'Белый' : 'White',
+      );
+      expect(root.querySelector('.detail-image-frame > img')?.getAttribute('src')).toBe(
+        '/white-taxi.webp',
+      );
+      chooseExecution('standard');
+      chooseColour('red');
+      expect(queryParams.value.get('execution')).toBe('standard');
+      expect(queryParams.value.get('colour')).toBe('red');
+      expect(queryParams.value.get('return')).toBe('kept');
+      queryParams.next(convertToParamMap({ execution: 'standard', colour: 'beige' }));
+      await render();
+      expect(root.querySelector<HTMLInputElement>('input[value=beige]')?.checked).toBe(true);
+      expect(root.querySelector('.detail-image-frame > img')).toBeNull();
+      expect(getItem).toHaveBeenCalledTimes(1);
+      expect(getExecutions).toHaveBeenCalledTimes(1);
+      expect(TestBed.inject(Router).navigate).toHaveBeenCalledWith(
+        [],
+        expect.objectContaining({ queryParamsHandling: 'merge', preserveFragment: true }),
+      );
+    },
+  );
+
+  it.each([
+    { execution: 'another-item', colour: 'red' },
+    { colour: 'red' },
+    { execution: ['standard', 'taxi'], colour: 'red' },
+  ])(
+    'clears foreign, orphan or ambiguous direct-link IDs without choosing an invented combination: %j',
+    async (query) => {
+      await configure(saratovRecord(), undefined, of(executionPage(executionFixtures())), query);
+      const root = await render();
+      expect(root.querySelector<HTMLSelectElement>('#catalogue-execution')?.value).toBe('');
+      expect(root.querySelector('[role=radiogroup]')).toBeNull();
+      expect(queryParams.value.has('execution')).toBe(false);
+      expect(queryParams.value.has('colour')).toBe(false);
+      expect(root.querySelector('.detail-image-caption')?.textContent).toContain('Example image');
+    },
+  );
+
+  it('rejects a colour belonging to another execution and keeps the valid execution uncoloured', async () => {
+    await configure(saratovRecord(), undefined, of(executionPage(executionFixtures())), {
+      execution: 'standard',
+      colour: 'white-taxi',
+    });
+    const root = await render();
+    expect(root.querySelector<HTMLSelectElement>('#catalogue-execution')?.value).toBe('standard');
+    expect(root.querySelector('input:checked')).toBeNull();
+    expect(root.querySelector('.detail-image-frame > img')).toBeNull();
+    expect(queryParams.value.get('execution')).toBe('standard');
+    expect(queryParams.value.has('colour')).toBe(false);
+  });
+
+  it('automatically selects sole documented execution/colour with visible names and still permits an explicit base example', async () => {
+    const taxi = executionFixtures()[1];
+    await configure(saratovRecord(), undefined, of(executionPage([taxi])));
+    const root = await render();
+    expect(root.querySelector<HTMLSelectElement>('#catalogue-execution')?.value).toBe('taxi');
+    expect(root.querySelector('.colour-current')?.textContent).toContain('White');
+    expect(root.querySelector<HTMLInputElement>('input[value=white-taxi]')?.checked).toBe(true);
+    expect(queryParams.value.get('execution')).toBe('taxi');
+    expect(queryParams.value.get('colour')).toBe('white-taxi');
+    root.querySelector<HTMLButtonElement>('.clear-choice')!.click();
+    await render();
+    expect(root.querySelector<HTMLSelectElement>('#catalogue-execution')?.value).toBe('');
+    expect(root.querySelector('.detail-image-frame > img')?.getAttribute('src')).toBe(
+      detailImage.url,
+    );
+    expect(root.querySelector('.detail-image-caption')?.textContent).toContain('Example image');
+  });
+
+  it('refreshes an expired exact colour grant before display without losing its URL selection', async () => {
+    const original = executionFixtures();
+    original[0].colours[0].image!.url_expires_at = '2000-01-01T00:00:00Z';
+    await configure(saratovRecord(), undefined, of(executionPage(original)));
+    const root = await render();
+    const refreshed = executionFixtures();
+    refreshed[0].colours[0].image!.url = '/fresh-red.webp';
+    getExecutions.mockReturnValueOnce(of(executionPage(refreshed)));
+    chooseExecution('standard');
+    chooseColour('red');
+    expect(getExecutions).toHaveBeenCalledTimes(2);
+    expect(getItem).toHaveBeenCalledTimes(1);
+    expect(root.querySelector('.detail-image-frame > img')?.getAttribute('src')).toBe(
+      '/fresh-red.webp',
+    );
+    expect(queryParams.value.get('execution')).toBe('standard');
+    expect(queryParams.value.get('colour')).toBe('red');
+  });
+
+  it('refreshes an expired base grant on zoom while preserving browsing metadata', async () => {
+    await configure({
+      ...record,
+      primary_image: { ...detailImage, url_expires_at: '2000-01-01T00:00:00Z' },
+    });
+    const root = await render();
+    getItem.mockReturnValueOnce(
+      of({ ...record, primary_image: { ...detailImage, url: '/fresh-base.webp' } }),
+    );
+    root.querySelector<HTMLButtonElement>('.detail-image-zoom')!.click();
+    await render();
+    expect(getItem).toHaveBeenCalledTimes(2);
+    expect(root.querySelector('.photo-viewer img')?.getAttribute('src')).toBe('/fresh-base.webp');
+    expect(getExecutions).not.toHaveBeenCalled();
+  });
+
+  it('bounds unexpected image-error refresh to one exact retry, disables zoom and permits manual retry', async () => {
+    await configure(saratovRecord(), undefined, of(executionPage(executionFixtures())), {
+      execution: 'standard',
+      colour: 'red',
+    });
+    const root = await render();
+    const refreshed = executionFixtures();
+    refreshed[0].colours[0].image!.url = '/retry-red.webp';
+    getExecutions.mockReturnValueOnce(of(executionPage(refreshed)));
+    root.querySelector('.detail-image-frame > img')!.dispatchEvent(new Event('error'));
+    await render();
+    expect(root.querySelector('.detail-image-frame > img')?.getAttribute('src')).toBe(
+      '/retry-red.webp',
+    );
+    root.querySelector('.detail-image-frame > img')!.dispatchEvent(new Event('error'));
+    await render();
+    expect(getExecutions).toHaveBeenCalledTimes(2);
+    expect(root.querySelector('.detail-image-frame > img')).toBeNull();
+    expect(root.querySelector('.detail-image-zoom')).toBeNull();
+    expect(root.querySelector('.image-retry')?.textContent).toContain(
+      "We couldn't load this image.",
+    );
+    expect(queryParams.value.get('colour')).toBe('red');
+    const manual = executionFixtures();
+    manual[0].colours[0].image!.url = '/manual-red.webp';
+    getExecutions.mockReturnValueOnce(of(executionPage(manual)));
+    root.querySelector<HTMLButtonElement>('.image-retry button')!.click();
+    await render();
+    expect(getExecutions).toHaveBeenCalledTimes(3);
+    expect(root.querySelector('.detail-image-frame > img')?.getAttribute('src')).toBe(
+      '/manual-red.webp',
+    );
+  });
+
+  it('cancels a pending exact-image refresh on colour change and ignores its stale response', async () => {
+    await configure(saratovRecord(), undefined, of(executionPage(executionFixtures())), {
+      execution: 'standard',
+      colour: 'red',
+    });
+    const root = await render();
+    const pending = new Subject<CatalogueExecutionPage>();
+    getExecutions.mockReturnValueOnce(pending);
+    root.querySelector('.detail-image-frame > img')!.dispatchEvent(new Event('error'));
+    await render();
+    expect(pending.observed).toBe(true);
+    chooseColour('beige');
+    expect(pending.observed).toBe(false);
+    pending.next(executionPage(executionFixtures()));
+    await render();
+    expect(root.querySelector('.detail-image-frame > img')).toBeNull();
+    expect(queryParams.value.get('colour')).toBe('beige');
+    expect(root.querySelector('.image-retry')).toBeNull();
+  });
+
+  it('cancels an image refresh on Item navigation and cannot apply old media to the new card', async () => {
+    await configure(saratovRecord(), undefined, of(executionPage(executionFixtures())), {
+      execution: 'standard',
+      colour: 'red',
+    });
+    const root = await render();
+    const pending = new Subject<CatalogueExecutionPage>();
+    getExecutions.mockReturnValueOnce(pending);
+    root.querySelector('.detail-image-frame > img')!.dispatchEvent(new Event('error'));
+    await render();
+    getItem.mockReturnValueOnce(
+      of({
+        ...record,
+        id: 'catalogue-b',
+        primary_image: { ...detailImage, url: '/new-base.webp' },
+      }),
+    );
+    params.next(convertToParamMap({ catalogueItemId: 'catalogue-b' }));
+    await render();
+    expect(pending.observed).toBe(false);
+    pending.next(executionPage(executionFixtures()));
+    await render();
+    expect(root.querySelector('.detail-image-frame > img')?.getAttribute('src')).toBe(
+      '/new-base.webp',
+    );
+    expect(root.querySelector('.image-retry')).toBeNull();
+  });
+
+  it('does not replace a withdrawn selected-image binding with the base cover during refresh', async () => {
+    await configure(saratovRecord(), undefined, of(executionPage(executionFixtures())), {
+      execution: 'standard',
+      colour: 'red',
+    });
+    const root = await render();
+    const changed = executionFixtures();
+    changed[0].colours[0].image = null;
+    getExecutions.mockReturnValueOnce(of(executionPage(changed)));
+    root.querySelector('.detail-image-frame > img')!.dispatchEvent(new Event('error'));
+    await render();
+    expect(root.querySelector('.detail-image-frame > img')).toBeNull();
+    expect(root.querySelector('.detail-image-zoom')).toBeNull();
+    expect(root.querySelector('.image-retry')).not.toBeNull();
+    expect(queryParams.value.get('execution')).toBe('standard');
+    expect(queryParams.value.get('colour')).toBe('red');
+  });
+
+  it('keeps a requested exact deep link on a placeholder while execution evidence is loading', async () => {
+    const pending = new Subject<CatalogueExecutionPage>();
+    await configure(saratovRecord(), undefined, pending, {
+      execution: 'taxi',
+      colour: 'white-taxi',
+    });
+    const root = await render();
+    expect(root.querySelector('.detail-image-frame > img')).toBeNull();
+    expect(root.querySelector('.detail-image-zoom')).toBeNull();
+    pending.next(executionPage(executionFixtures()));
+    pending.complete();
+    await render();
+    expect(root.querySelector('.detail-image-frame > img')?.getAttribute('src')).toBe(
+      '/white-taxi.webp',
+    );
+  });
+
+  it('does not silently repair a foreign colour into the sole available colour', async () => {
+    await configure(saratovRecord(), undefined, of(executionPage([executionFixtures()[1]])), {
+      execution: 'taxi',
+      colour: 'red',
+    });
+    const root = await render();
+    expect(root.querySelector<HTMLSelectElement>('#catalogue-execution')?.value).toBe('taxi');
+    expect(root.querySelector('input:checked')).toBeNull();
+    expect(queryParams.value.has('colour')).toBe(false);
+    expect(root.querySelector('.detail-image-frame > img')).toBeNull();
+  });
+
+  it('refreshes an exact selected grant that expires later before opening zoom', async () => {
+    const original = executionFixtures();
+    await configure(saratovRecord(), undefined, of(executionPage(original)), {
+      execution: 'standard',
+      colour: 'red',
+    });
+    const root = await render();
+    original[0].colours[0].image!.url_expires_at = '2000-01-01T00:00:00Z';
+    const fresh = executionFixtures();
+    fresh[0].colours[0].image!.url = '/fresh-zoom-red.webp';
+    getExecutions.mockReturnValueOnce(of(executionPage(fresh)));
+    root.querySelector<HTMLButtonElement>('.detail-image-zoom')!.click();
+    await render();
+    expect(root.querySelector('.photo-viewer img')?.getAttribute('src')).toBe(
+      '/fresh-zoom-red.webp',
+    );
+    expect(queryParams.value.get('execution')).toBe('standard');
+    expect(queryParams.value.get('colour')).toBe('red');
+  });
+
+  it.each(['ru', 'en'] as const)(
+    'shows only evidenced selected %s model numbers, trade articles, periods and facts',
+    async (locale) => {
+      const execution = executionFixtures(locale)[0];
+      execution.model_numbers = [{ code: 'А1', scope: 'model_family' }];
+      execution.trade_articles = [
+        {
+          code: 'С-СО-51Д',
+          scope: 'execution',
+          period: { start: '1970-01-01', end: '1975-12-31', precision: 'year', display_text: null },
+        },
+      ];
+      execution.periods = [
+        { start: '1971-01-01', end: '1974-12-31', precision: 'year', display_text: null },
+      ];
+      execution.livery = locale === 'ru' ? 'Такси' : 'Taxi';
+      execution.modification = locale === 'ru' ? 'Седан' : 'Saloon';
+      execution.equipment = locale === 'ru' ? 'Фонарь такси' : 'Taxi sign';
+      await configure(saratovRecord(), undefined, of(executionPage([execution])), {
+        execution: 'standard',
+        colour: 'red',
+      });
+      const root = await render();
+      expect(root.querySelector('[data-catalogue-fact=model-number] th')?.textContent).toContain(
+        'Model number (family)',
+      );
+      expect(root.querySelector('[data-catalogue-fact=model-number] td')?.textContent).toContain(
+        'А1',
+      );
+      expect(root.querySelector('[data-catalogue-fact=trade-article] td')?.textContent).toContain(
+        'С-СО-51Д',
+      );
+      expect(root.querySelector('.fact-period')?.textContent).toBe('1970–1975');
+      expect(root.querySelector('[data-catalogue-fact=execution-period] td')?.textContent).toBe(
+        '1971–1974',
+      );
+      expect(root.querySelector('[data-catalogue-fact=livery] td')?.textContent).toBe(
+        execution.livery,
+      );
+      expect(root.querySelector('[data-catalogue-fact=modification] td')?.textContent).toBe(
+        execution.modification,
+      );
+      expect(root.querySelector('[data-catalogue-fact=equipment] td')?.textContent).toBe(
+        execution.equipment,
+      );
+      expect(root.querySelector('.record-maker')?.getAttribute('href')).toBe(
+        '/catalogue/manufacturers/maker-a',
+      );
+      expect(root.querySelector('[data-catalogue-fact=manufacturer] a')?.getAttribute('href')).toBe(
+        '/catalogue/manufacturers/maker-a',
+      );
+      expect(root.querySelector('.compact-record')).not.toBeNull();
+      expect(root.textContent).not.toContain('stamped');
+    },
+  );
 
   it('does not request executions or change the ordinary card for a similarly named non-Saratov maker', async () => {
     await configure({
@@ -296,7 +642,7 @@ describe('CatalogueDetailPage', () => {
     chooseColour('red');
     chooseExecution('taxi');
     expect(root.querySelector('input[value=red]')).toBeNull();
-    expect(root.querySelector<HTMLInputElement>('input[value=white-taxi]')?.checked).toBe(false);
+    expect(root.querySelector<HTMLInputElement>('input[value=white-taxi]')?.checked).toBe(true);
     expect(root.querySelector('.detail-image img')?.getAttribute('src')).not.toBe(
       '/standard-red.webp',
     );

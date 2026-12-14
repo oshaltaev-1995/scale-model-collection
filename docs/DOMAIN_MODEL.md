@@ -402,9 +402,15 @@ An independently confirmed execution may have no documented body-colour pairs. S
 remains selectable with an empty colour list; it does not inherit colours or images from another
 execution merely to fill the interface.
 
-The selector starts with the existing base cover. Choosing an execution clears an incompatible
-colour; choosing an exact colour displays only its currently eligible image, otherwise a placeholder.
-It does not invent combinations or fall back to another colour. Other manufacturers retain the
+The selector starts with the existing base cover, labelled as an example when several executions
+remain available. A sole execution or sole documented colour is selected automatically and shown
+explicitly. Choosing an execution clears an incompatible colour; choosing an exact colour displays
+only its currently eligible image, otherwise a placeholder. Valid Item-local `execution` and
+`colour` URL parameters preserve a browsing choice across reloads, direct links and locale changes;
+foreign, withdrawn or unsupported combinations cannot authorize an image. Expiring image grants
+are refreshed without replacing the selected pair, and repeated failures show a retry placeholder
+with enlargement unavailable. The selector does not invent combinations or fall back to another
+colour. Other manufacturers retain the
 existing detail layout. Catalogue and personal Wishlist/Collection links still store their existing
 base references; browsing choices do not create or update personal items. Collection entry points
 remain closed for the current launch. Persisting a selected execution/colour when adding a physical
@@ -414,6 +420,16 @@ item is explicit follow-up work and requires a separately compatible implementat
 display script and punctuation are preserved without transliteration. `CatalogueArticleAssignment`
 is many-to-many evidence between a code and Item/Item-local Variant. It permits relative sequence
 without exact dates. Article alone is never CatalogueItem identity.
+
+Public Saratov family-number and trade-article projections require current reviewed source facts.
+A family designation such as A1, P1 or T1 is labelled as a family number, not proof of a numbered
+stamp on every specimen. Commodity articles and their periods remain separately evidenced facts;
+research keys and unverified code claims cannot supply them. Search includes current confirmed
+execution names and characteristics, reviewed family numbers (including explicit Latin/Cyrillic
+prefix equivalence), and verified commodity articles. Matched-execution links explain a result
+without changing base Item identity. Known legacy imports whose EN title exactly duplicates the
+source may use an explicitly reviewed English display projection; custom saved titles and raw
+source facts remain unchanged.
 
 `CataloguePriceEvidence` stores a positive exact Decimal, three-letter currency including historical
 `SUR`, raw display text, optional Item-local Variant/ArticleAssignment, historical period, and

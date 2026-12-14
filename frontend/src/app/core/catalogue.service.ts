@@ -112,6 +112,22 @@ export interface CatalogueExecutionColour {
   image: CatalogueExecutionImage | null;
 }
 
+export interface CatalogueHistoricalPeriod {
+  start: string | null;
+  end: string | null;
+  precision: string | null;
+  display_text: string | null;
+}
+
+export interface CatalogueModelNumber {
+  code: string;
+  scope: 'model_family' | 'execution';
+}
+
+export interface CatalogueTradeArticle extends CatalogueModelNumber {
+  period: CatalogueHistoricalPeriod | null;
+}
+
 export interface CatalogueExecution {
   id: string;
   catalogue_item_id: string;
@@ -123,6 +139,9 @@ export interface CatalogueExecution {
   livery: string | null;
   modification: string | null;
   equipment: string | null;
+  model_numbers?: CatalogueModelNumber[];
+  trade_articles?: CatalogueTradeArticle[];
+  periods?: CatalogueHistoricalPeriod[];
   colours: CatalogueExecutionColour[];
 }
 
@@ -137,7 +156,11 @@ export interface CatalogueExecutionPage {
 export interface CatalogueItemReference {
   id: string;
   manufacturer: CatalogueManufacturer;
-  brand: { id: string; name: string } | null;
+  brand: CatalogueBrand | null;
+  model_numbers?: CatalogueModelNumber[];
+  trade_articles?: CatalogueTradeArticle[];
+  periods?: CatalogueHistoricalPeriod[];
+  matched_executions?: { id: string; name: string }[];
   series: CatalogueSeries | null;
   scale: CatalogueScale | null;
   name: string;

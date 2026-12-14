@@ -47,6 +47,22 @@ import { CatalogueEditLink } from './catalogue-edit-link';
           }
         </span>
       </a>
+      @if (executionMatches().length) {
+        <div class="card-matches">
+          <span i18n="@@catalogueMatchedExecutions">Matched executions</span>
+          <ul>
+            @for (match of executionMatches(); track match.id) {
+              <li>
+                <a
+                  [routerLink]="workspace.link('/catalogue/items', item().id)"
+                  [queryParams]="{ execution: match.id, addToCollection: collectionIntent() }"
+                  >{{ match.name }}</a
+                >
+              </li>
+            }
+          </ul>
+        </div>
+      }
       @if (photo.unavailable()) {
         <button
           type="button"
@@ -84,6 +100,17 @@ export class CatalogueCard {
   protected readonly collectionIntent = computed(() =>
     this.release.personalCollectionsEnabled ? this.routeParams()?.get('addToCollection') : null,
   );
+
+  protected readonly executionMatches = computed(() => {
+    if (!this.query().q?.trim()) return [];
+    return [
+      ...new Map(
+        (this.item().matched_executions ?? [])
+          .filter((match) => match.id && match.name?.trim())
+          .map((match) => [match.id, match]),
+      ).values(),
+    ].slice(0, 5);
+  });
 
   protected readonly meta = computed(() => {
     const item = this.item();

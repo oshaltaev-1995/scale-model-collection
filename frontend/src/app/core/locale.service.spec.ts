@@ -80,6 +80,28 @@ describe('LocaleService', () => {
     http.verify();
   });
 
+  it.each(['ru', 'en'] as const)(
+    'preserves the exact Saratov execution/colour link when changing from %s',
+    (from) => {
+      const to = from === 'ru' ? 'en' : 'ru';
+      const route =
+        '/catalogue/items/model-a?execution=execution-a&colour=colour-a&return=%2Fcatalogue%3Fq%3Dtaxi#catalogue-facts-title';
+      const parsed = new URL(`/${from}${route}`, 'http://localhost');
+      Object.assign(documentStub.location, {
+        pathname: parsed.pathname,
+        search: parsed.search,
+        hash: parsed.hash,
+        href: parsed.href,
+      });
+      documentStub.documentElement.lang = from;
+      const locale = TestBed.inject(LocaleService);
+      expect(locale.url(to)).toBe(`/${to}${route}`);
+      locale.switch(new Event('click'), to, false);
+      expect(assign).toHaveBeenCalledExactlyOnceWith(`/${to}${route}`);
+      documentStub.documentElement.lang = 'ru';
+    },
+  );
+
   it('loads the physical localized entry before restoring a native route', () => {
     (globalThis as typeof globalThis & { __TAURI_INTERNALS__?: object }).__TAURI_INTERNALS__ = {};
     const locale = TestBed.inject(LocaleService);

@@ -26,15 +26,14 @@
         </button>
       }
     </div>
-    <select
-      #executionSelect
-      id="catalogue-execution"
-      [value]="selectedExecutionId()"
-      (change)="selectExecution($event)"
-    >
-      <option value="" i18n="@@catalogueChooseExecution">Choose an execution</option>
+    <select #executionSelect id="catalogue-execution" (change)="selectExecution($event)">
+      <option value="" [selected]="!selectedExecutionId()" i18n="@@catalogueChooseExecution">
+        Choose an execution
+      </option>
       @for (execution of executions(); track execution.id) {
-        <option [value]="execution.id">{{ executionName(execution) }}</option>
+        <option [value]="execution.id" [selected]="selectedExecutionId() === execution.id">
+          {{ executionName(execution) }}
+        </option>
       }
     </select>
     @if (selectedDetails(); as details) {

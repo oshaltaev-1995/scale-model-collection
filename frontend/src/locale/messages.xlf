@@ -31672,6 +31672,45 @@
       <trans-unit id="catalogueChooseColourForImage" datatype="html">
         <source>Choose a colour to see its image.</source>
       </trans-unit>
+      <trans-unit id="catalogueFactEquipment" datatype="html">
+        <source>Equipment</source>
+      </trans-unit>
+      <trans-unit id="catalogueFactExecutionPeriod" datatype="html">
+        <source>Execution production period</source>
+      </trans-unit>
+      <trans-unit id="catalogueFactFamilyModelNumber" datatype="html">
+        <source>Model number (family)</source>
+      </trans-unit>
+      <trans-unit id="catalogueFactFamilyTradeArticle" datatype="html">
+        <source>Trade article (family)</source>
+      </trans-unit>
+      <trans-unit id="catalogueFactLivery" datatype="html">
+        <source>Livery</source>
+      </trans-unit>
+      <trans-unit id="catalogueFactModelNumber" datatype="html">
+        <source>Model number</source>
+      </trans-unit>
+      <trans-unit id="catalogueFactModification" datatype="html">
+        <source>Modification</source>
+      </trans-unit>
+      <trans-unit id="catalogueFactTradeArticle" datatype="html">
+        <source>Trade article</source>
+      </trans-unit>
+      <trans-unit id="catalogueImageRefreshing" datatype="html">
+        <source>Loading image…</source>
+      </trans-unit>
+      <trans-unit id="catalogueImageUnavailable" datatype="html">
+        <source>We couldn&apos;t load this image.</source>
+      </trans-unit>
+      <trans-unit id="catalogueMatchedExecutions" datatype="html">
+        <source>Matched executions</source>
+      </trans-unit>
+      <trans-unit id="catalogueModelExampleImage" datatype="html">
+        <source>Example image of the model.</source>
+      </trans-unit>
+      <trans-unit id="cataloguePeriodApproximate" datatype="html">
+        <source>Approx. <x id="PERIOD" equiv-text="range"/></source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

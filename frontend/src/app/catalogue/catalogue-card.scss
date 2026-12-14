@@ -89,6 +89,34 @@
   line-height: 1.4;
 }
 
+.card-matches {
+  padding: 0 58px 16px 20px;
+  color: #d3d6da;
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.card-matches ul {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-matches a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: #f5efe8;
+  text-underline-offset: 3px;
+}
+
+.card-matches a:focus-visible {
+  outline: 2px solid #f5efe8;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
 .card-actions {
   position: absolute;
   right: 10px;

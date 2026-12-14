@@ -35850,6 +35850,58 @@
         <source>Choose a colour to see its image.</source>
         <target>Выберите цвет, чтобы увидеть изображение.</target>
       </trans-unit>
+      <trans-unit id="catalogueFactEquipment" datatype="html">
+        <source>Equipment</source>
+        <target>Оснащение</target>
+      </trans-unit>
+      <trans-unit id="catalogueFactExecutionPeriod" datatype="html">
+        <source>Execution production period</source>
+        <target>Период выпуска исполнения</target>
+      </trans-unit>
+      <trans-unit id="catalogueFactFamilyModelNumber" datatype="html">
+        <source>Model number (family)</source>
+        <target>Номер модели (семейство)</target>
+      </trans-unit>
+      <trans-unit id="catalogueFactFamilyTradeArticle" datatype="html">
+        <source>Trade article (family)</source>
+        <target>Товарный артикул (семейство)</target>
+      </trans-unit>
+      <trans-unit id="catalogueFactLivery" datatype="html">
+        <source>Livery</source>
+        <target>Оформление</target>
+      </trans-unit>
+      <trans-unit id="catalogueFactModelNumber" datatype="html">
+        <source>Model number</source>
+        <target>Номер модели</target>
+      </trans-unit>
+      <trans-unit id="catalogueFactModification" datatype="html">
+        <source>Modification</source>
+        <target>Модификация</target>
+      </trans-unit>
+      <trans-unit id="catalogueFactTradeArticle" datatype="html">
+        <source>Trade article</source>
+        <target>Товарный артикул</target>
+      </trans-unit>
+      <trans-unit id="catalogueImageRefreshing" datatype="html">
+        <source>Loading image…</source>
+        <target>Загружаем изображение…</target>
+      </trans-unit>
+      <trans-unit id="catalogueImageUnavailable" datatype="html">
+        <source>We couldn&apos;t load this image.</source>
+        <target>Не удалось загрузить это изображение.</target>
+      </trans-unit>
+      <trans-unit id="catalogueMatchedExecutions" datatype="html">
+        <source>Matched executions</source>
+        <target>Найдены исполнения</target>
+      </trans-unit>
+      <trans-unit id="catalogueModelExampleImage" datatype="html">
+        <source>Example image of the model.</source>
+        <target>Пример изображения модели.</target>
+      </trans-unit>
+      <trans-unit id="cataloguePeriodApproximate" datatype="html">
+        <source>Approx. <x id="PERIOD" equiv-text="range"/></source>
+        <target>Примерно <x id="PERIOD" equiv-text="range"/></target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

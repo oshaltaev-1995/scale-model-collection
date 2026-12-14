@@ -14,6 +14,7 @@ from fastapi import Request
 from sqlalchemy import func
 
 from scale_model_collection.catalogue_domain import normalize_catalogue_name
+from scale_model_collection.catalogue_english_names import LEGACY_ENGLISH_CATALOGUE_NAMES
 from scale_model_collection.models import CatalogueItem
 
 _TOKEN_MAP = {
@@ -51,6 +52,20 @@ _TOKEN_MAP = {
     "ZIS": "ЗИС",
     "ZIM": "ЗИМ",
 }
+
+# Catalogue marque labels are shared reference vocabulary, not personal names or
+# arbitrary release text. Only these already reviewed names have locale forms.
+_BRAND_EN = {russian.casefold(): english for english, russian in _TOKEN_MAP.items()}
+_BRAND_EN.update({"ер-аз": "ErAZ", "ераз": "ErAZ"})
+_BRAND_RU = {english.casefold(): russian for english, russian in _TOKEN_MAP.items()}
+
+
+def catalogue_brand_display_name(source_name: str, locale: str) -> str:
+    """Project a known marque label; leave unrecognized source names unchanged."""
+
+    known = _BRAND_RU if locale == "ru" else _BRAND_EN
+    return known.get(source_name.strip().casefold(), source_name)
+
 
 # Product names with an established Russian form.  We replace only quoted or word-bounded tokens;
 # unknown foreign/source wording is retained for owner review rather than guessed.
@@ -139,10 +154,29 @@ def catalogue_item_display_name(item: Any, locale: str) -> str:
     field = "display_name_ru" if locale == "ru" else "display_name_en"
     persisted = getattr(item, field, None)
     if isinstance(persisted, str) and persisted.strip():
+        # A reviewed legacy import copied its Russian source into both locale
+        # fields. Project only an exact known duplicate, never a custom EN title.
+        if locale == "en" and persisted.strip() == item.name.strip():
+            return LEGACY_ENGLISH_CATALOGUE_NAMES.get(item.name.strip(), persisted.strip())
         return persisted.strip()
     if locale == "ru":
         return conservative_russian_catalogue_name(item.name)
-    return cast(str, item.name)
+    return LEGACY_ENGLISH_CATALOGUE_NAMES.get(item.name.strip(), cast(str, item.name))
+
+
+def reviewed_english_catalogue_search_titles(query: str) -> tuple[str, ...]:
+    """Return exact source titles whose reviewed English display matches a query."""
+
+    from scale_model_collection.catalogue_search import normalize_catalogue_search_text
+
+    if not query.strip():
+        return ()
+    needle = normalize_catalogue_search_text(query)
+    return tuple(
+        source
+        for source, english in LEGACY_ENGLISH_CATALOGUE_NAMES.items()
+        if needle in normalize_catalogue_search_text(english)
+    )
 
 
 def catalogue_item_sort_expression(locale: str) -> Any:

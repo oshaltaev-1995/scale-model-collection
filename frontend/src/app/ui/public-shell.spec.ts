@@ -203,6 +203,18 @@ describe('PublicShell catalogue navigation', () => {
     );
   });
 
+  it('refreshes locale links after query-only execution/colour navigation without replacing the base card path', async () => {
+    const first = '/catalogue/items/model-a?execution=standard&colour=red';
+    await router.navigateByUrl(first);
+    fixture.detectChanges();
+    expect(root.querySelector('a[lang="ru"]')?.getAttribute('href')).toBe('/ru' + first);
+    const next = '/catalogue/items/model-a?execution=taxi&colour=white#catalogue-facts-title';
+    await router.navigateByUrl(next);
+    fixture.detectChanges();
+    expect(root.querySelector('a[lang="ru"]')?.getAttribute('href')).toBe('/ru' + next);
+    expect(root.querySelector('a[lang="en"]')?.getAttribute('href')).toBe('/en' + next);
+  });
+
   it.each(['en', 'ru'])(
     'keeps public footer legal links and language navigation available for %s',
     async (locale) => {

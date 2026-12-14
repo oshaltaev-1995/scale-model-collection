@@ -7,18 +7,34 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, Request, Response, status
 from pydantic import BaseModel, Field
-from sqlalchemy import Integer, SQLColumnExpression, String, case, exists, func, or_, select
+from sqlalchemy import Integer, SQLColumnExpression, String, and_, case, exists, func, or_, select
 from sqlalchemy import cast as sql_cast
 from sqlalchemy.orm import aliased
 from sqlalchemy.sql.elements import ColumnElement
 
+from scale_model_collection.api.catalogue_historical_facts import (
+    HistoricalModelNumberResponse,
+    HistoricalPeriodResponse,
+    HistoricalTradeArticleResponse,
+    MatchedExecutionResponse,
+)
 from scale_model_collection.api.catalogue_logos import LogoResponse, active_logo_projection
 from scale_model_collection.auth import CurrentAuth, DBSession, OptionalAuth, auth_error
 from scale_model_collection.catalogue_discovery import CURATED_MODEL_IDS, DISCOVERY_MODEL_LIMIT
 from scale_model_collection.catalogue_display_names import (
+    catalogue_brand_display_name,
     catalogue_item_display_name,
     catalogue_item_sort_expression,
     requested_locale,
+    reviewed_english_catalogue_search_titles,
+)
+from scale_model_collection.catalogue_historical_facts import (
+    HistoricalFacts,
+    MatchedExecution,
+    is_historical_model_number_query,
+    matching_saratov_facts,
+    model_number_search_key,
+    public_saratov_facts,
 )
 from scale_model_collection.catalogue_manufacturer_scope import (
     maker_scope_predicate,
@@ -194,6 +210,10 @@ class CatalogueSectionReferenceResponse(BaseModel):
 
 
 class CatalogueItemResponse(BaseModel):
+    model_numbers: list[HistoricalModelNumberResponse] = Field(default_factory=list)
+    trade_articles: list[HistoricalTradeArticleResponse] = Field(default_factory=list)
+    periods: list[HistoricalPeriodResponse] = Field(default_factory=list)
+    matched_executions: list[MatchedExecutionResponse] = Field(default_factory=list)
     id: UUID
     manufacturer: CatalogueManufacturerResponse
     brand: CatalogueBrandResponse | None
@@ -532,12 +552,37 @@ def _item_response(
     wishlist_item_id: UUID | None = None,
     locale: str = "en",
     catalogue_section: CatalogueSectionReferenceResponse | None = None,
+    historical_facts: HistoricalFacts | None = None,
+    matched_executions: list[MatchedExecution] | None = None,
 ) -> CatalogueItemResponse:
+    facts = historical_facts or HistoricalFacts()
+    article_number = item.article_number
+    if article_number and any(
+        model_number_search_key(number.code) == model_number_search_key(article_number)
+        for number in facts.model_numbers
+    ):
+        # A reviewed family designation is not a commodity article, even when a
+        # legacy import stored the same text in the generic article field.
+        article_number = None
     return CatalogueItemResponse(
+        model_numbers=[
+            HistoricalModelNumberResponse.model_validate(f) for f in facts.model_numbers
+        ],
+        trade_articles=[
+            HistoricalTradeArticleResponse.model_validate(f) for f in facts.trade_articles
+        ],
+        periods=[HistoricalPeriodResponse.model_validate(f) for f in facts.periods],
+        matched_executions=[
+            MatchedExecutionResponse.model_validate(f) for f in (matched_executions or [])[:5]
+        ],
         id=item.id,
         manufacturer=_manufacturer_response(manufacturer, locale),
         brand=(
-            CatalogueBrandResponse.model_validate(brand, from_attributes=True) if brand else None
+            CatalogueBrandResponse(
+                id=brand.id, name=catalogue_brand_display_name(brand.name, locale)
+            )
+            if brand
+            else None
         ),
         series=_series_response(series, locale)
         if series and not series.is_navigation_container
@@ -546,7 +591,7 @@ def _item_response(
             CatalogueScaleResponse.model_validate(scale, from_attributes=True) if scale else None
         ),
         name=catalogue_item_display_name(item, locale),
-        article_number=item.article_number,
+        article_number=article_number,
         issue_number=item.issue_number,
         prototype_model=item.prototype_model,
         prototype_production_years=item.prototype_production_years,
@@ -904,6 +949,7 @@ async def list_catalogue_items(
             predicates.append(owned_exists)
         elif ownership == "missing":
             predicates.append(~owned_exists)
+    execution_matches: dict[UUID, list[MatchedExecution]] = {}
     if q and (term := q.strip()):
         try:
             normalized_term = normalize_catalogue_search_text(term)
@@ -911,7 +957,27 @@ async def list_catalogue_items(
             raise auth_error(
                 "CATALOGUE_QUERY_INVALID", status.HTTP_422_UNPROCESSABLE_ENTITY
             ) from exc
-        predicates.append(catalogue_search_predicate(normalized_term))
+        historical_snapshot = await public_saratov_facts(session)
+        historical_ids, execution_matches = matching_saratov_facts(
+            historical_snapshot, normalized_term, locale=locale
+        )
+        english_source_titles = reviewed_english_catalogue_search_titles(normalized_term)
+        generic_match = or_(
+            catalogue_search_predicate(normalized_term),
+            and_(
+                CatalogueItem.name.in_(english_source_titles),
+                or_(
+                    CatalogueItem.display_name_en.is_(None),
+                    func.trim(CatalogueItem.display_name_en) == "",
+                    func.trim(CatalogueItem.display_name_en) == func.trim(CatalogueItem.name),
+                ),
+            ),
+        )
+        if is_historical_model_number_query(normalized_term):
+            # In this cohort a historical-number query uses the reviewed
+            # namespace, never partial raw or displayed fields (A1 ≠ A10).
+            generic_match = and_(generic_match, CatalogueItem.id.notin_(historical_snapshot.items))
+        predicates.append(or_(generic_match, CatalogueItem.id.in_(historical_ids)))
     total = int(
         (
             await session.scalar(
@@ -957,6 +1023,7 @@ async def list_catalogue_items(
         if auth is not None
         else (set(), {})
     )
+    historical = await public_saratov_facts(session, {row[0].id for row in rows})
     return CatalogueItemPage(
         items=[
             _item_response(
@@ -970,6 +1037,8 @@ async def list_catalogue_items(
                     wishlist_states[row[0].id][1] if row[0].id in wishlist_states else None
                 ),
                 locale=locale,
+                historical_facts=historical.items.get(row[0].id),
+                matched_executions=execution_matches.get(row[0].id),
             )
             for row in rows
         ],
@@ -1024,6 +1093,7 @@ async def get_catalogue_item(
         else (set(), {})
     )
     catalogue_section = await _item_catalogue_section(session, row[0].id, locale)
+    historical = await public_saratov_facts(session, {row[0].id})
     return _item_response(
         *row,
         aliases=aliases,
@@ -1033,6 +1103,7 @@ async def get_catalogue_item(
         wishlist_item_id=(wishlist_states[row[0].id][1] if row[0].id in wishlist_states else None),
         locale=locale,
         catalogue_section=catalogue_section,
+        historical_facts=historical.items.get(row[0].id),
     )
 
 
@@ -1111,7 +1182,8 @@ async def get_catalogue_item_provenance(
 
 @router.get("/brands", response_model=CatalogueBrandPage)
 async def list_catalogue_brands(
-    _auth: OptionalAuth,
+    request: Request,
+    auth: OptionalAuth,
     session: DBSession,
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 100,
@@ -1142,7 +1214,13 @@ async def list_catalogue_brands(
         ).scalars()
     )
     return CatalogueBrandPage(
-        items=[CatalogueBrandResponse.model_validate(row, from_attributes=True) for row in rows],
+        items=[
+            CatalogueBrandResponse(
+                id=row.id,
+                name=catalogue_brand_display_name(row.name, _viewer_locale(request, auth)),
+            )
+            for row in rows
+        ],
         page=page,
         page_size=page_size,
         total=total,
@@ -2150,6 +2228,7 @@ async def catalogue_discovery(
     selection: Literal["favourites", "curated", "mixed"] = "curated"
     if popular_count:
         selection = "favourites" if popular_count == len(selected_ids) else "mixed"
+    historical = await public_saratov_facts(session, set(selected_ids))
     return CatalogueDiscoveryResponse(
         manufacturers=manufacturers,
         manufacturer_groups=[group for group in groups.items if group.item_count > 0],
@@ -2161,6 +2240,7 @@ async def catalogue_discovery(
                 wishlist_state=wishlist[item_id][0] if item_id in wishlist else None,
                 wishlist_item_id=wishlist[item_id][1] if item_id in wishlist else None,
                 locale=locale,
+                historical_facts=historical.items.get(item_id),
             )
             for item_id in selected_ids
         ],

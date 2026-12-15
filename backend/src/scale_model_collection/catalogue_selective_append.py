@@ -18,7 +18,7 @@ from decimal import Decimal
 from io import BytesIO
 from pathlib import Path, PurePosixPath
 from types import SimpleNamespace
-from typing import Any, Literal, cast
+from typing import Any, Literal, Protocol, cast
 from uuid import UUID, uuid4
 
 from PIL import Image, UnidentifiedImageError
@@ -138,6 +138,24 @@ class AppendObject(StrictModel):
         if not self.content_type.startswith("image/"):
             raise ValueError("only Catalogue raster objects are transferable")
         return self
+
+
+class AppendRowsSnapshot(Protocol):
+    @property
+    def rows(self) -> dict[str, list[dict[str, Any]]]: ...
+
+
+class AppendObjectSnapshot(Protocol):
+    @property
+    def objects(self) -> list[AppendObject]: ...
+
+
+class ReservedAppendSnapshot(AppendRowsSnapshot, AppendObjectSnapshot, Protocol):
+    @property
+    def source_revision(self) -> str: ...
+
+    @property
+    def target_revision(self) -> str: ...
 
 
 class ExistingReference(StrictModel):
@@ -607,7 +625,7 @@ async def preview_append(
 
 
 async def _verify_imported_rows(
-    session: AsyncSession, metadata: MetaData, bundle: SelectiveAppendBundle
+    session: AsyncSession, metadata: MetaData, bundle: AppendRowsSnapshot
 ) -> None:
     for name, rows in bundle.rows.items():
         table = metadata.tables[name]
@@ -695,7 +713,7 @@ async def _validate_fingerprints(
 
 
 async def _protected_hashes(
-    session: AsyncSession, metadata: MetaData, bundle: SelectiveAppendBundle
+    session: AsyncSession, metadata: MetaData, bundle: AppendRowsSnapshot
 ) -> dict[str, str]:
     result = {}
     for name, table in sorted(metadata.tables.items()):
@@ -868,7 +886,7 @@ class _ReservedObjects:
 
 async def _install_reserved_objects(
     session: AsyncSession,
-    bundle: SelectiveAppendBundle,
+    bundle: ReservedAppendSnapshot,
     plan: AppendPlan,
     reserved: _ReservedObjects,
 ) -> None:
@@ -1029,7 +1047,7 @@ class ConditionalS3AppendStorage(S3ObjectStorage):
         await self._put_conditional(key=key, body=body, content_type=content_type)
 
 
-def _validate_assets(bundle: SelectiveAppendBundle, assets: dict[str, bytes]) -> None:
+def _validate_assets(bundle: AppendObjectSnapshot, assets: dict[str, bytes]) -> None:
     if set(assets) != {o.asset_path for o in bundle.objects}:
         raise SelectiveAppendError("APPEND_OBJECT_ASSET_CLOSURE")
     # Validate all source bytes before installing any object.

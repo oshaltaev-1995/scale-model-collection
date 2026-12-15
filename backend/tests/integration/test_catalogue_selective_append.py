@@ -323,7 +323,7 @@ def bundle_manufacturer_id(payload):
     return UUID(payload["manufacturer_id"])
 
 
-async def published_media_bundle(context, *, with_brand=False):
+async def published_media_bundle(context, *, with_brand=False, keep_source=False):
     """Use ordinary authenticated review and publication before exporting the fixture."""
     from io import BytesIO
     from uuid import UUID
@@ -437,6 +437,8 @@ async def published_media_bundle(context, *, with_brand=False):
             storage=storage,
             target_revision="20261213_0086",
         )
+    if keep_source:
+        return bundle, owner, unrelated, assets
     # Remove only this new source fixture to simulate a separate populated target.
     async with db.sessions.begin() as s:
         metadata = await _reflect(s, [*TABLE_ORDER, "catalogue_logo_operations"])

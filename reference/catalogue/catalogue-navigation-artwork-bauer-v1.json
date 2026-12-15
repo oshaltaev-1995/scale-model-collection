@@ -1,0 +1,82 @@
+{
+  "schema": "OMA_NAVIGATION_ARTWORK_DESIGN_V1",
+  "version": "bauer-autobahn-cararama-navigation-v1",
+  "requested_on": "2026-12-15",
+  "scope": "Owner-authorized Bauer manufacturer with Autobahn and Cararama series. Three language-neutral Latin wordmarks, each activated in one shared default RU/EN slot after exact target review.",
+  "font": {
+    "family": "Russo One",
+    "weight": 400,
+    "package": "@fontsource/russo-one",
+    "package_version": "5.3.1",
+    "license": "OFL-1.1"
+  },
+  "palette": {
+    "cream": "#F5EFE8",
+    "navy": "#243447",
+    "red": "#A63D40"
+  },
+  "rights_basis": "own_work",
+  "artwork_note": "Original OMA VERSTAS deterministic typographic navigation artwork using licensed Russo One outlines and the approved OMA palette/frame. Descriptive catalogue lettering, not an official manufacturer or series logo asset or partnership claim. No outside logo pixels used.",
+  "originals_policy": "New path-only SVG and transparent PNG masters remain outside Git. Existing targets and all earlier originals remain unchanged.",
+  "display_frame": {
+    "master_width": 1536,
+    "master_height": 1024,
+    "left": 108,
+    "top": 132,
+    "width": 1320,
+    "height": 760,
+    "mode": "fixed_shared_frame_lossless"
+  },
+  "artworks": [
+    {
+      "key": "bauer",
+      "layout": "stacked",
+      "typography": {"common_primary_size": true},
+      "variants": {"en": {"lines": [{"text": "BAUER", "role": "primary"}]}}
+    },
+    {
+      "key": "autobahn",
+      "layout": "stacked",
+      "typography": {"common_primary_size": true},
+      "variants": {"en": {"lines": [{"text": "AUTOBAHN", "role": "primary"}]}}
+    },
+    {
+      "key": "cararama",
+      "layout": "stacked",
+      "typography": {"common_primary_size": true},
+      "variants": {"en": {"lines": [{"text": "CARARAMA", "role": "primary"}]}}
+    }
+  ],
+  "bindings": [
+    {
+      "target_kind": "manufacturer",
+      "target_key": "3bdf62d3-544c-426c-ad0d-54b6f76978d7",
+      "name_ru": "Bauer",
+      "name_en": "Bauer",
+      "artwork_key": "bauer",
+      "locale_scope": "en",
+      "activation_locale_scope": "default",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "a4261dab-2b7b-42e2-a6c2-1cd6b58daa03",
+      "name_ru": "Autobahn",
+      "name_en": "Autobahn",
+      "artwork_key": "autobahn",
+      "locale_scope": "en",
+      "activation_locale_scope": "default",
+      "legacy_hidden_alias": false
+    },
+    {
+      "target_kind": "series",
+      "target_key": "82b271f6-deb9-4075-b5a3-5dca54f1c886",
+      "name_ru": "Cararama",
+      "name_en": "Cararama",
+      "artwork_key": "cararama",
+      "locale_scope": "en",
+      "activation_locale_scope": "default",
+      "legacy_hidden_alias": false
+    }
+  ]
+}

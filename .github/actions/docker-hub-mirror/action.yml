@@ -1,0 +1,30 @@
+name: Configure Docker Hub mirror
+description: Route public image pulls through the verified mirror on GitHub-hosted Linux runners.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        set -euo pipefail
+        [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$RUNNER_OS" == Linux ]]
+        mirror=https://mirror.gcr.io
+        configuration=$(mktemp "$RUNNER_TEMP/oma-docker.XXXXXX")
+        trap 'rm -f "$configuration"' EXIT
+        if sudo test -f /etc/docker/daemon.json; then
+          sudo cat /etc/docker/daemon.json
+        else
+          printf '{}\n'
+        fi | jq --arg mirror "$mirror" '
+          .["registry-mirrors"] = ([$mirror] + ((.["registry-mirrors"] // []) - [$mirror]))
+        ' > "$configuration"
+        sudo dockerd --validate --config-file "$configuration"
+        sudo install -m 0600 "$configuration" /etc/docker/daemon.json
+        sudo systemctl reload docker
+        for attempt in {1..10}; do
+          if docker info --format '{{json .RegistryConfig.Mirrors}}' |
+            jq -e --arg mirror "$mirror" 'any(.[]; rtrimstr("/") == $mirror)' >/dev/null; then
+            exit 0
+          fi
+          sleep 1
+        done
+        exit 1

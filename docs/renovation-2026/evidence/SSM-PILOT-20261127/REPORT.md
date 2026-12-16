@@ -16,4 +16,4 @@
 
 Проверка готовых изображений охватывала выбранные семейства и конкретные найденные оригиналы. Происхождение файла по SHA само по себе не означает совместимость кузова. Полный попарный перебор всей библиотеки не заявлен.
 
-[Поартикульная сверка](../evidence/SSM-PILOT-20261127/SSM_MATCH_MATRIX.csv), [HOLD и исключения](../evidence/SSM-PILOT-20261127/SSM_HOLD_DECISIONS.csv), [привязки изображений](../evidence/SSM-PILOT-20261127/SSM_IMAGE_DONOR_MATRIX.csv), [проверки и контрольные суммы](../evidence/SSM-PILOT-20261127/manifest.json).
+[Поартикульная сверка](SSM_MATCH_MATRIX.csv), [HOLD и исключения](SSM_HOLD_DECISIONS.csv), [привязки изображений](SSM_IMAGE_DONOR_MATRIX.csv), [проверки и контрольные суммы](manifest.json).

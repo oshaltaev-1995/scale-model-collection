@@ -9,12 +9,16 @@ on:
 permissions:
   contents: read
 
+env:
+  CI_POSTGRES_IMAGE: mirror.gcr.io/library/postgres@sha256:9ba53c7d41ea093baf5c1ba635ba5434c4f979880527d49bb7d9237d3193085b
+
 jobs:
   backend:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:18.6-alpine
+        # The official postgres:18.6-alpine index, mirrored byte-for-byte to avoid Hub rate limits.
+        image: mirror.gcr.io/library/postgres@sha256:9ba53c7d41ea093baf5c1ba635ba5434c4f979880527d49bb7d9237d3193085b
         env:
           POSTGRES_DB: smc_test
           POSTGRES_PASSWORD: test-only-password
@@ -95,6 +99,10 @@ jobs:
             await browser.close();
           }
           JS
+      - name: Cache the verified postgres:18.6-alpine image for Compose tests
+        run: |
+          docker pull "$CI_POSTGRES_IMAGE"
+          docker tag "$CI_POSTGRES_IMAGE" postgres:18.6-alpine
       - name: Run isolated Playwright journey with the real R1B Catalogue fixture
         run: make e2e
         working-directory: .
@@ -144,6 +152,10 @@ jobs:
       - run: docker compose --env-file .env.example config --quiet
       - run: docker compose -f compose.automation.yaml config --quiet
       - run: docker compose -f compose.automation.yaml -f compose.selectel-gate.yaml config --quiet
+      - name: Cache the verified postgres:18.6-alpine image for Compose tests
+        run: |
+          docker pull "$CI_POSTGRES_IMAGE"
+          docker tag "$CI_POSTGRES_IMAGE" postgres:18.6-alpine
       - run: docker compose --env-file .env.example build
       - name: Offline HTTPS edge contract
         run: python3 scripts/p7_5_edge_smoke.py

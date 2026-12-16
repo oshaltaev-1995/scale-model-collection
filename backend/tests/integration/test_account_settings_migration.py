@@ -61,7 +61,7 @@ async def test_account_migration_round_trip_preserves_existing_identity_and_defa
                 )
             ).all() == before_users
             assert await session.scalar(text("SELECT to_regclass('account_email_changes')")) is None
-        await migration("upgrade", "head")
+        await migration("upgrade", "20261211_0084")
         async with database.sessions() as session:
             assert (
                 await session.execute(

@@ -42,7 +42,7 @@ smc-r7-recovery = "scale_model_collection.r7_recovery_cli:main"
 
 [dependency-groups]
 dev = [
-    "filelock==4.2.1",
+    "filelock==4.3.0",
     "httpx==0.28.1",
     "mypy==2.3.0",
     "msgpack==1.2.3",

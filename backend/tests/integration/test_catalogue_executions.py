@@ -5,7 +5,7 @@ from uuid import UUID, uuid4
 
 import pytest
 from httpx import AsyncClient
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from tests.integration.test_catalogue_ingestion import _batch, _source
 from tests.integration.test_catalogue_media import (
@@ -30,6 +30,7 @@ from scale_model_collection.database import Database
 from scale_model_collection.models import (
     CatalogueColourMediaReview,
     CatalogueColourVariant,
+    CatalogueIngestionBatch,
     CatalogueItem,
     CatalogueMedia,
     CatalogueMediaDerivative,
@@ -106,6 +107,19 @@ async def _seed(context: Context) -> dict[str, Any]:
     ]
     candidate = {"variants": executions, "colour_variants": colours}
     async with database.sessions.begin() as session:
+        # The execution import links applied evidence to a closed ingestion batch.
+        now = utcnow()
+        await session.execute(
+            update(CatalogueIngestionBatch)
+            .where(CatalogueIngestionBatch.id == batch.id)
+            .values(
+                status="closed",
+                started_at=now,
+                completed_at=now,
+                discovered_count=1,
+                applied_count=1,
+            )
+        )
         session.add(
             CatalogueSourceRecord(
                 id=record_id,
@@ -119,7 +133,7 @@ async def _seed(context: Context) -> dict[str, Any]:
                 candidate_json=candidate,
                 candidate_sha256=sha256_json(candidate),
                 reviewed_candidate_sha256=sha256_json(candidate),
-                reviewed_at=utcnow(),
+                reviewed_at=now,
                 status="applied",
                 proposed_action="link",
                 target_catalogue_item_id=item_id,
@@ -265,6 +279,10 @@ async def test_changed_facts_or_evidence_never_reuse_an_old_colour_approval(
     client, _, database, _, _ = catalogue_media_context
     ids = await _seed(catalogue_media_context)
     await _review(database, ids)
+    path = f"/api/v1/catalogue/items/{ids['item_id']}/executions"
+    before = await client.get(path)
+    assert before.status_code == 200, before.text
+    assert before.json()["items"][0]["colours"][0]["image"]["media_id"] == str(ids["media_id"])
     async with database.sessions.begin() as session:
         if mutation == "base_facts":
             item = await session.get(CatalogueItem, ids["item_id"])
@@ -294,7 +312,7 @@ async def test_changed_facts_or_evidence_never_reuse_an_old_colour_approval(
                 record.raw_payload_json = {"fixture": "changed evidence"}
             else:
                 record.candidate_json = {**record.candidate_json, "changed": True}
-    result = await client.get(f"/api/v1/catalogue/items/{ids['item_id']}/executions")
+    result = await client.get(path)
     assert result.status_code == 200, result.text
     assert all(
         colour["image"] is None for row in result.json()["items"] for colour in row["colours"]

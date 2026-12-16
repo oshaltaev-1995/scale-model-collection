@@ -10,6 +10,7 @@ from sqlalchemy import delete, func, select, text, update
 from tests.integration.test_catalogue_media import _approve_candidate, _authenticate, _submit
 from tests.integration.test_catalogue_records_append import row as source_row
 from tests.integration.test_catalogue_records_append import source_batch
+from tests.integration.test_p2_3a_migration import _alembic
 from tests.integration.test_private_media import MemoryStorage
 
 from scale_model_collection.catalogue_domain import CatalogueMutationService
@@ -534,22 +535,17 @@ async def test_any_destination_object_blocks_install_even_equal(
 
 @pytest.mark.integration
 async def test_real_0086_to_0080_preserves_existing124_and_old_images(
-    catalogue_media_context, tmp_path
+    catalogue_media_migration_context, tmp_path
 ):
-    import asyncio
-
-    from alembic import command
-    from alembic.config import Config
-
-    _, _, db, settings, _ = catalogue_media_context
-    assert (
-        settings.database_url.get_secret_value().rsplit("/", 1)[-1]
-        == "smc_reviewed_catalogue_media_test"
+    _, _, db, settings, _ = catalogue_media_migration_context
+    database_url = settings.database_url.get_secret_value()
+    bundle, assets, owner, targets, old, storage, _scope = await prepare(
+        catalogue_media_migration_context
     )
-    bundle, assets, owner, targets, old, storage, _scope = await prepare(catalogue_media_context)
     await db.dispose()
     try:
-        await asyncio.to_thread(command.downgrade, Config("alembic.ini"), "20261117_0080")
+        downgraded = await _alembic(database_url, "downgrade", "20261117_0080")
+        assert downgraded.returncode == 0, downgraded.stderr
         data = bundle.model_dump(mode="json")
         data["target_revision"] = "20261117_0080"
         async with db.sessions() as s:
@@ -574,7 +570,8 @@ async def test_real_0086_to_0080_preserves_existing124_and_old_images(
             assert len(public) == 4
     finally:
         await db.dispose()
-        await asyncio.to_thread(command.upgrade, Config("alembic.ini"), "head")
+        restored = await _alembic(database_url, "upgrade", "head")
+        assert restored.returncode == 0, restored.stderr
 
 
 @pytest.mark.integration

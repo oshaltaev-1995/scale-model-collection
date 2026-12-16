@@ -3,6 +3,7 @@
 import asyncio
 import hashlib
 from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from datetime import timedelta
 from io import BytesIO
 from uuid import UUID, uuid4
@@ -13,6 +14,7 @@ from PIL import Image
 from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import event, func, select, text
 from tests.destructive_safety import isolated_database_url
+from tests.integration.test_p2_3a_migration import _alembic, _migration_database
 from tests.integration.test_private_media import MemoryStorage, _register_login
 
 from scale_model_collection.catalogue_domain import CatalogueMutationService
@@ -58,11 +60,10 @@ from scale_model_collection.security import utcnow
 ORIGIN = "http://testserver"
 
 
-@pytest.fixture
-async def catalogue_media_context() -> AsyncIterator[
-    tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage]
-]:
-    database_url = isolated_database_url()
+@asynccontextmanager
+async def _catalogue_media_context(
+    database_url: str,
+) -> AsyncIterator[tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage]]:
     settings = Settings(
         environment=RuntimeEnvironment.TEST,
         database_url=SecretStr(database_url),
@@ -81,28 +82,49 @@ async def catalogue_media_context() -> AsyncIterator[
         )
         await connection.execute(
             text(
-                "TRUNCATE audit_events, background_jobs, users, "
+                "TRUNCATE auth_rate_limits, audit_events, background_jobs, users, "
                 "catalogue_manufacturers RESTART IDENTITY CASCADE"
             )
         )
     storage = MemoryStorage()
     app = create_app(settings=settings, database=database, storage=storage)
-    async with (
-        AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as collector,
-        AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as reviewer,
-    ):
-        yield collector, reviewer, database, settings, storage
-    async with database.engine.begin() as connection:
-        await connection.execute(
-            text("DELETE FROM catalogue_presentation_groups WHERE key LIKE 'r2b1-test-%'")
-        )
-        await connection.execute(
-            text(
-                "TRUNCATE audit_events, background_jobs, users, "
-                "catalogue_manufacturers RESTART IDENTITY CASCADE"
+    try:
+        async with (
+            AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as collector,
+            AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as reviewer,
+        ):
+            yield collector, reviewer, database, settings, storage
+    finally:
+        async with database.engine.begin() as connection:
+            await connection.execute(
+                text("DELETE FROM catalogue_presentation_groups WHERE key LIKE 'r2b1-test-%'")
             )
-        )
-    await database.dispose()
+            await connection.execute(
+                text(
+                    "TRUNCATE auth_rate_limits, audit_events, background_jobs, users, "
+                    "catalogue_manufacturers RESTART IDENTITY CASCADE"
+                )
+            )
+        await database.dispose()
+
+
+@pytest.fixture
+async def catalogue_media_context() -> AsyncIterator[
+    tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage]
+]:
+    async with _catalogue_media_context(isolated_database_url()) as context:
+        yield context
+
+
+@pytest.fixture
+async def catalogue_media_migration_context() -> AsyncIterator[
+    tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage]
+]:
+    async with _migration_database() as database_url:
+        upgraded = await _alembic(database_url, "upgrade", "head")
+        assert upgraded.returncode == 0, upgraded.stderr
+        async with _catalogue_media_context(database_url) as context:
+            yield context
 
 
 def _jpeg(colour: str = "orange") -> bytes:

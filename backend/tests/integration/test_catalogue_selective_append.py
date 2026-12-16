@@ -6,6 +6,7 @@ import pytest
 from sqlalchemy import func, select, text
 from sqlalchemy.exc import IntegrityError
 from tests.integration.test_catalogue_media import _authenticate, _catalogue_item
+from tests.integration.test_p2_3a_migration import _alembic
 from tests.unit.test_catalogue_selective_append_contract import bundle_payload
 
 from scale_model_collection.catalogue_domain import CatalogueMutationService
@@ -515,31 +516,25 @@ async def test_exact_published_media_recomputed_after_append(catalogue_media_con
 
 @pytest.mark.integration
 async def test_real_0086_to_0080_projection_preserves_public_media(
-    catalogue_media_context, tmp_path
+    catalogue_media_migration_context, tmp_path
 ):
-    import asyncio
-
-    from alembic import command
-    from alembic.config import Config
-
     from scale_model_collection.catalogue_media_review import public_rows_from_cohort_publications
     from scale_model_collection.catalogue_selective_append import (
         apply_append_with_reserved_objects,
     )
 
-    _, _, db, settings, _ = catalogue_media_context
-    assert (
-        settings.database_url.get_secret_value().rsplit("/", 1)[-1]
-        == "smc_avd_selective_append_test"
+    _, _, db, settings, _ = catalogue_media_migration_context
+    database_url = settings.database_url.get_secret_value()
+    bundle, owner, unrelated, assets = await published_media_bundle(
+        catalogue_media_migration_context
     )
-    bundle, owner, unrelated, assets = await published_media_bundle(catalogue_media_context)
     payload = bundle.model_dump(mode="json")
     payload["target_revision"] = "20261117_0080"
     bundle = SelectiveAppendBundle.model_validate(payload)
-    cfg = Config("alembic.ini")
     await db.dispose()
     try:
-        await asyncio.to_thread(command.downgrade, cfg, "20261117_0080")
+        downgraded = await _alembic(database_url, "downgrade", "20261117_0080")
+        assert downgraded.returncode == 0, downgraded.stderr
         before = await protected(db, unrelated)
         proposed = await plan(db, bundle, owner)
         async with db.sessions.begin() as s:
@@ -556,7 +551,7 @@ async def test_real_0086_to_0080_projection_preserves_public_media(
                 journal_path=tmp_path / "schema0080.jsonl",
                 target_identity={
                     "environment": "test",
-                    "database": "smc_avd_selective_append_test",
+                    "database": (await s.execute(text("SELECT current_database()"))).scalar_one(),
                     "bucket": "schema0080",
                 },
             )
@@ -590,7 +585,8 @@ async def test_real_0086_to_0080_projection_preserves_public_media(
         assert await protected(db, unrelated) == before
     finally:
         await db.dispose()
-        await asyncio.to_thread(command.upgrade, cfg, "head")
+        restored = await _alembic(database_url, "upgrade", "head")
+        assert restored.returncode == 0, restored.stderr
 
 
 @pytest.mark.integration

@@ -1065,13 +1065,12 @@ async def test_logo_target_and_history_reads_are_bounded_stable_and_cursor_scope
                 )
                 operation_count += 1
 
-    query_count = 0
+    statements: list[str] = []
 
-    def count_query(*_args: object, **_kwargs: object) -> None:
-        nonlocal query_count
-        query_count += 1
+    def record_query(_connection: object, _cursor: object, statement: str, *_args: object) -> None:
+        statements.append(statement)
 
-    event.listen(database.engine.sync_engine, "before_cursor_execute", count_query)
+    event.listen(database.engine.sync_engine, "before_cursor_execute", record_query)
     try:
         first = await owner.get(
             "/api/v1/catalogue/logos/targets",
@@ -1079,11 +1078,16 @@ async def test_logo_target_and_history_reads_are_bounded_stable_and_cursor_scope
             params={"q": "same label", "limit": 5},
         )
     finally:
-        event.remove(database.engine.sync_engine, "before_cursor_execute", count_query)
+        event.remove(database.engine.sync_engine, "before_cursor_execute", record_query)
     assert first.status_code == 200, first.text
     assert len(first.json()["items"]) == 5
     assert first.json()["next_cursor"] is not None
-    assert query_count <= 3
+    # Public navigation groups are loaded in one batch alongside auth, makers and series.
+    navigation_group_queries = sum(
+        "FROM catalogue_presentation_groups" in statement for statement in statements
+    )
+    assert navigation_group_queries == 1
+    assert len(statements) - navigation_group_queries <= 3
     assert all(item["parent_label"] for item in first.json()["items"] if item["kind"] == "series")
 
     second = await owner.get(

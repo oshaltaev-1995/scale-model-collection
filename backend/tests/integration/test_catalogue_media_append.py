@@ -9,6 +9,7 @@ from PIL import Image
 from sqlalchemy import delete, func, select, text
 from tests.integration.test_catalogue_media import _approve_candidate, _submit
 from tests.integration.test_catalogue_selective_append import published_media_bundle
+from tests.integration.test_p2_3a_migration import _alembic
 from tests.integration.test_private_media import MemoryStorage
 
 from scale_model_collection.catalogue_domain import CatalogueMutationService
@@ -410,23 +411,19 @@ async def test_late_constraint_failure_leaves_only_journaled_new_orphans(
 
 
 @pytest.mark.integration
-async def test_real_0086_media_to_existing_0080_items(catalogue_media_context, tmp_path):
-    import asyncio
-
-    from alembic import command
-    from alembic.config import Config
-
-    _, _, db, settings, _ = catalogue_media_context
-    assert (
-        settings.database_url.get_secret_value().rsplit("/", 1)[-1] == "smc_avd_media_append_test"
+async def test_real_0086_media_to_existing_0080_items(catalogue_media_migration_context, tmp_path):
+    _, _, db, settings, _ = catalogue_media_migration_context
+    database_url = settings.database_url.get_secret_value()
+    bundle, assets, owner, target, old, preserved, storage = await prepare(
+        catalogue_media_migration_context
     )
-    bundle, assets, owner, target, old, preserved, storage = await prepare(catalogue_media_context)
     data = bundle.model_dump(mode="json")
     data["target_revision"] = "20261117_0080"
     bundle = MediaAppendBundle.model_validate(data)
     await db.dispose()
     try:
-        await asyncio.to_thread(command.downgrade, Config("alembic.ini"), "20261117_0080")
+        downgraded = await _alembic(database_url, "downgrade", "20261117_0080")
+        assert downgraded.returncode == 0, downgraded.stderr
         before = await hashes(db, bundle)
         plan = await planned(db, bundle, owner)
         await apply(db, bundle, assets, owner, storage, tmp_path / "0080.jsonl", plan.plan_sha256)
@@ -438,7 +435,8 @@ async def test_real_0086_media_to_existing_0080_items(catalogue_media_context, t
             assert set(public) == {target, old} and public[old][0].id == preserved[old][0]
     finally:
         await db.dispose()
-        await asyncio.to_thread(command.upgrade, Config("alembic.ini"), "head")
+        restored = await _alembic(database_url, "upgrade", "head")
+        assert restored.returncode == 0, restored.stderr
 
 
 @pytest.mark.integration

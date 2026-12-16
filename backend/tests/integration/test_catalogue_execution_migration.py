@@ -5,7 +5,6 @@ from uuid import uuid4
 import pytest
 from sqlalchemy import text
 from tests.integration.test_catalogue_ingestion import _batch, _source
-from tests.integration.test_catalogue_media import _catalogue_item
 from tests.integration.test_p2_3a_migration import _alembic, _migration_database
 from tests.schema_head import EXPECTED_ALEMBIC_HEAD_OUTPUT
 
@@ -19,7 +18,22 @@ async def test_execution_foundation_preserves_legacy_variants_and_guards_downgra
         upgraded = await _alembic(database_url, "upgrade", "20261209_0081")
         assert upgraded.returncode == 0, upgraded.stderr
         database = Database(database_url)
-        item_id = await _catalogue_item(database, "Legacy base identity")
+        manufacturer_id, item_id = uuid4(), uuid4()
+        async with database.engine.begin() as connection:
+            await connection.execute(
+                text(
+                    "INSERT INTO catalogue_manufacturers (id,name,normalized_name) "
+                    "VALUES (:id,'Legacy maker','legacy maker')"
+                ),
+                {"id": manufacturer_id},
+            )
+            await connection.execute(
+                text(
+                    "INSERT INTO catalogue_items (id,manufacturer_id,name,normalized_name) "
+                    "VALUES (:id,:maker,'Legacy base identity','legacy base identity')"
+                ),
+                {"id": item_id, "maker": manufacturer_id},
+            )
         source = await _source(database, key="execution-migration-fixture")
         batch = await _batch(database, source.id, "execution-migration-fixture")
         record_id, execution_id, colour_id = uuid4(), uuid4(), uuid4()
@@ -51,12 +65,8 @@ async def test_execution_foundation_preserves_legacy_variants_and_guards_downgra
                 {"id": execution_id, "item": item_id, "record": record_id},
             )
         await database.dispose()
-        upgraded = await _alembic(database_url, "upgrade", "head")
+        upgraded = await _alembic(database_url, "upgrade", "20261209_0082")
         assert upgraded.returncode == 0, upgraded.stderr
-        assert (
-            await _alembic(database_url, "heads")
-        ).stdout.strip() == EXPECTED_ALEMBIC_HEAD_OUTPUT
-        assert (check := await _alembic(database_url, "check")).returncode == 0, check.stderr
         database = Database(database_url)
         async with database.engine.begin() as connection:
             preserved = (
@@ -130,4 +140,7 @@ async def test_execution_foundation_preserves_legacy_variants_and_guards_downgra
             )
         await database.dispose()
         assert (await _alembic(database_url, "upgrade", "head")).returncode == 0
+        assert (
+            await _alembic(database_url, "heads")
+        ).stdout.strip() == EXPECTED_ALEMBIC_HEAD_OUTPUT
         assert (check := await _alembic(database_url, "check")).returncode == 0, check.stderr

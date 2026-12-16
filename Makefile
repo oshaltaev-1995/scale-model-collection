@@ -20,7 +20,7 @@ BACKEND_TEST_REPO_MOUNTS = -v ./backend:/backend:ro -v ./reference:/reference:ro
 VISUAL_ENV = SMC_AUTOMATION_POSTGRES_DB=smc_visual_test SMC_AUTOMATION_S3_BUCKET=smc-visual-private-media-test SMC_AUTOMATION_POSTGRES_PORT=55433 SMC_AUTOMATION_GARAGE_PORT=23900 SMC_AUTOMATION_BACKEND_PORT=28100 SMC_AUTOMATION_MAILPIT_SMTP_PORT=21025 SMC_AUTOMATION_MAILPIT_UI_PORT=28025 SMC_AUTOMATION_PUBLIC_APP_URL=http://127.0.0.1:24300
 VISUAL_COMPOSE = $(VISUAL_ENV) docker compose -p scale-model-collection-visual -f compose.automation.yaml
 
-.PHONY: help up stop low-memory-build low-memory-dev dev-reset logs migrate worker-once automation-infra automation-build automation-migrate automation-up automation-down automation-reset backend-test backend-check mail-test frontend-test frontend-check e2e r2b2a-real-e2e r2b2b-real-e2e r2b2c-real-e2e r2c1-real-e2e r2c2-real-e2e r2d2a-real-e2e r2d2b-real-e2e r2d2b1-real-e2e r2d2c-real-e2e r2d2c1-real-e2e r2d2c2-real-e2e r2d2d-real-e2e r2d2d2-real-e2e r2d2d3-real-e2e r3b-real-e2e r4d-real-e2e r5b-real-e2e r5c-real-e2e r5d-real-e2e visual-review-up visual-review-check visual-review-down visual-review-reset check
+.PHONY: help up stop low-memory-build low-memory-dev dev-reset logs migrate worker-once automation-infra automation-build automation-migrate automation-up automation-down automation-reset backend-test backend-check mail-test frontend-test frontend-check e2e e2e-web r2b2a-real-e2e r2b2b-real-e2e r2b2c-real-e2e r2c1-real-e2e r2c2-real-e2e r2d2a-real-e2e r2d2b-real-e2e r2d2b1-real-e2e r2d2c-real-e2e r2d2c1-real-e2e r2d2c2-real-e2e r2d2d-real-e2e r2d2d2-real-e2e r2d2d3-real-e2e r3b-real-e2e r4d-real-e2e r5b-real-e2e r5c-real-e2e r5d-real-e2e visual-review-up visual-review-check visual-review-down visual-review-reset check
 
 help:
 	@echo "Manual local development:"
@@ -33,7 +33,8 @@ help:
 	@echo "Automation (isolated from dev data):"
 	@echo "  make backend-test               Backend tests on isolated DB/media"
 	@echo "  make frontend-test              Frontend unit tests"
-	@echo "  make e2e                        Playwright on isolated ports/services"
+	@echo "  make e2e                        Full historical Playwright suite on isolated ports/services"
+	@echo "  make e2e-web                    Current web release on the real Catalogue fixture"
 	@echo "  make r2b2a-real-e2e              Real Reviewer role/API/browser regression"
 	@echo "  make r2b2b-real-e2e              Real Owner guided media publication regression"
 	@echo "  make r2b2c-real-e2e              Real Owner durable Quick Publish regression"
@@ -123,12 +124,16 @@ frontend-check:
 	npm --prefix frontend test
 	npm --prefix frontend run build
 
+# Preserve the full historical runner; the public release uses tagged active workflows.
+e2e-web: E2E_PLAYWRIGHT_ARGS = --grep @web-release
+e2e-web: e2e
+
 e2e: automation-up
 	$(R1B_E2E_FIXTURE) seed
 	@set -eu; \
 		cleanup() { $(R1B_E2E_FIXTURE) cleanup; }; \
 		trap cleanup EXIT HUP INT TERM; \
-		SMC_R1B_REAL_CATALOGUE=1 SMC_E2E_ORIGIN=http://127.0.0.1:14300/en SMC_E2E_RU_ORIGIN=http://127.0.0.1:14300/ru SMC_E2E_BACKEND_PROXY_TARGET=http://127.0.0.1:18100 npm --prefix frontend run test:e2e
+		SMC_R1B_REAL_CATALOGUE=1 SMC_E2E_ORIGIN=http://127.0.0.1:14300/en SMC_E2E_RU_ORIGIN=http://127.0.0.1:14300/ru SMC_E2E_BACKEND_PROXY_TARGET=http://127.0.0.1:18100 npm --prefix frontend run test:e2e -- $(E2E_PLAYWRIGHT_ARGS)
 
 r2b2a-real-e2e: automation-up
 	$(R2B2A_E2E_FIXTURE) seed

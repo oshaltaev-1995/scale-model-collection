@@ -6,49 +6,80 @@ const ownerId = '99000000-0000-4000-8000-000000000001';
 const userId = '99000000-0000-4000-8000-000000000002';
 
 for (const locale of [
-  { origin: englishOrigin, heading: 'Application administration' },
-  { origin: russianOrigin, heading: 'Администрирование приложения' },
+  { origin: englishOrigin, heading: 'Management' },
+  { origin: russianOrigin, heading: 'Управление' },
 ]) {
-  test(`${locale.origin} owner can use the responsive Closed Alpha admin panel`, async ({
-    page,
-  }) => {
-    await mockAdmin(page, true);
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(`${locale.origin}/admin`);
-    await expect(page.getByRole('heading', { name: locale.heading })).toBeVisible();
-    const primary = page.locator('.user-card.owner');
-    const ownerSummary = primary.locator('summary');
-    await expect(ownerSummary).toContainText('owner@example.com');
-    await expect(
-      page.locator('.user-card summary').filter({ hasText: 'participant@example.com' }),
-    ).toBeVisible();
-    await expect(primary).not.toHaveAttribute('open');
-    await ownerSummary.focus();
-    await page.keyboard.press('Enter');
-    await expect(primary).toHaveAttribute('open', '');
-    await expect(primary.locator('fieldset')).toHaveAttribute('disabled', '');
-    for (const control of await primary.locator('fieldset input, .card-actions button').all()) {
-      await expect(control).toBeDisabled();
-    }
-    await page.keyboard.press('Space');
-    await expect(primary).not.toHaveAttribute('open');
-    await expect(ownerSummary).toBeFocused();
-    await expect(
-      page.getByRole('link', { name: /Catalogue review|Проверка каталога/ }),
-    ).toBeVisible();
-    await expectNoOverflow(page);
+  test(
+    `${locale.origin} owner can use responsive Management`,
+    { tag: '@web-release' },
+    async ({ page }) => {
+      await mockAdmin(page, true);
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(`${locale.origin}/admin`);
+      await expect(page.getByRole('heading', { name: locale.heading })).toBeVisible();
+      const primary = page.locator('.user-card.owner');
+      const ownerSummary = primary.locator('summary');
+      await expect(ownerSummary).toContainText('owner@example.com');
+      await expect(
+        page.locator('.user-card summary').filter({ hasText: 'participant@example.com' }),
+      ).toBeVisible();
+      await expect(primary).not.toHaveAttribute('open');
+      await ownerSummary.focus();
+      await page.keyboard.press('Enter');
+      await expect(primary).toHaveAttribute('open', '');
+      await expect(primary.locator('fieldset')).toHaveAttribute('disabled', '');
+      for (const control of await primary.locator('fieldset input, .card-actions button').all()) {
+        await expect(control).toBeDisabled();
+      }
+      await page.keyboard.press('Space');
+      await expect(primary).not.toHaveAttribute('open');
+      await expect(ownerSummary).toBeFocused();
+      const prefix = new URL(locale.origin).pathname;
+      const links = page.locator('.management-actions');
+      for (const path of [
+        '/catalogue',
+        '/catalogue/manage?kind=manufacturers&create=1',
+        '/catalogue/manage?kind=series&create=1',
+        '/catalogue/manage/items/new',
+        '/admin/catalogue-archive',
+      ]) {
+        await expect(links.locator(`a[href="${prefix}${path}"]`)).toBeVisible();
+      }
+      await expect(page.locator('a[href$="/catalogue/media-review"]')).toHaveCount(0);
+      await expectNoOverflow(page);
 
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await expectNoOverflow(page);
-  });
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await expectNoOverflow(page);
+    },
+  );
 }
 
-test('ordinary authenticated user is redirected away from /admin', async ({ page }) => {
-  await mockAdmin(page, false);
-  await page.goto(`${englishOrigin}/admin`);
-  await expect(page).toHaveURL(/\/en\/home$/u);
-  await expect(page.getByRole('heading', { name: 'Application administration' })).toHaveCount(0);
-});
+for (const { role, destination } of [
+  { role: 'ordinary user', destination: '/' },
+  { role: 'guest', destination: '/login' },
+]) {
+  test(
+    `${role} cannot load Management or its private data`,
+    { tag: '@web-release' },
+    async ({ page }) => {
+      await mockAdmin(page, false);
+      if (role === 'guest') {
+        await page.route('**/api/v1/auth/me', (route) =>
+          route.fulfill({ ...json({ detail: { code: 'AUTH_SESSION_EXPIRED' } }), status: 401 }),
+        );
+      }
+      const adminRequests: string[] = [];
+      page.on('request', (request) => {
+        const path = new URL(request.url()).pathname;
+        if (path.startsWith('/api/v1/admin/')) adminRequests.push(path);
+      });
+      await page.goto(`${englishOrigin}/admin`);
+      await expect(page).toHaveURL(`${englishOrigin}${destination}`);
+      await expect(page.getByRole('heading', { name: 'Management' })).toHaveCount(0);
+      expect(adminRequests).toEqual([]);
+    },
+  );
+}
 
 async function mockAdmin(page: Page, owner: boolean): Promise<void> {
   await page

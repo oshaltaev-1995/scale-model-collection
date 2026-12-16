@@ -320,185 +320,192 @@ test('guest Catalogue remains continuous in EN/RU while the protected Exchange A
   }
 });
 
-test('real isolated Catalogue APIs keep guest hard-load and refresh on the public detail', async ({
-  page,
-}) => {
-  test.skip(
-    process.env['SMC_R1B_REAL_CATALOGUE'] !== '1',
-    'requires the guarded fixture installed by the supported make e2e runner',
-  );
-  const cataloguePage = await page.request.get(
-    `${gatewayOrigin}/api/v1/catalogue/items?q=${encodeURIComponent(realCatalogueQuery)}&page=1&page_size=1`,
-  );
-  expect(cataloguePage.status()).toBe(200);
-  const pagePayload = (await cataloguePage.json()) as {
-    items: Array<{
-      id: string;
-      name: string;
-      manufacturer: { id: string; name: string; public_slug: string | null };
-      series: { id: string; name: string; public_slug: string | null } | null;
-    }>;
-  };
-  expect(pagePayload.items).toHaveLength(1);
-  const published = pagePayload.items[0]!;
-  expect(published.id).toBe(realCatalogueId);
-  const realExchangePath = `/api/v1/catalogue/items/${published.id}/exchange-offers`;
-  const realExchangeRequests: string[] = [];
-  page.on('request', (request) => {
-    if (new URL(request.url()).pathname === realExchangePath) {
-      realExchangeRequests.push(request.url());
+test(
+  'real isolated Catalogue APIs keep guest hard-load and refresh on the public detail',
+  { tag: '@web-release' },
+  async ({ page }) => {
+    test.skip(
+      process.env['SMC_R1B_REAL_CATALOGUE'] !== '1',
+      'requires the guarded fixture installed by make e2e-web or make e2e',
+    );
+    const cataloguePage = await page.request.get(
+      `${gatewayOrigin}/api/v1/catalogue/items?q=${encodeURIComponent(realCatalogueQuery)}&page=1&page_size=1`,
+    );
+    expect(cataloguePage.status()).toBe(200);
+    const pagePayload = (await cataloguePage.json()) as {
+      items: Array<{
+        id: string;
+        name: string;
+        manufacturer: { id: string; name: string; public_slug: string | null };
+        series: { id: string; name: string; public_slug: string | null } | null;
+      }>;
+    };
+    expect(pagePayload.items).toHaveLength(1);
+    const published = pagePayload.items[0]!;
+    expect(published.id).toBe(realCatalogueId);
+    const realExchangePath = `/api/v1/catalogue/items/${published.id}/exchange-offers`;
+    const realExchangeRequests: string[] = [];
+    page.on('request', (request) => {
+      if (new URL(request.url()).pathname === realExchangePath) {
+        realExchangeRequests.push(request.url());
+      }
+    });
+    await page
+      .context()
+      .addCookies([
+        { name: 'smc-test-session', value: 'expired-r1b-real-session', url: gatewayOrigin },
+      ]);
+    const authStatus = (await page.request.get(`${gatewayOrigin}/api/v1/auth/me`)).status();
+    const protectedExchangeStatus = (
+      await page.request.get(`${gatewayOrigin}${realExchangePath}`)
+    ).status();
+    const publicDetail = await page.request.get(
+      `${gatewayOrigin}/api/v1/catalogue/items/${published.id}`,
+    );
+    expect(authStatus).toBe(401);
+    expect(protectedExchangeStatus).toBe(401);
+    expect(publicDetail.status()).toBe(200);
+    const publicDetailPayload = (await publicDetail.json()) as Record<string, unknown>;
+    expect(publicDetailPayload['owned']).toBe(false);
+    expect(publicDetailPayload['wishlist_state']).toBeNull();
+    expect(publicDetailPayload['wishlist_item_id']).toBeNull();
+    for (const privateKey of [
+      'owner_user_id',
+      'purchase_price',
+      'private_notes',
+      'tags',
+      'photos',
+      'acquisition',
+    ]) {
+      expect(publicDetailPayload).not.toHaveProperty(privateKey);
     }
-  });
-  await page
-    .context()
-    .addCookies([
-      { name: 'smc-test-session', value: 'expired-r1b-real-session', url: gatewayOrigin },
-    ]);
-  const authStatus = (await page.request.get(`${gatewayOrigin}/api/v1/auth/me`)).status();
-  const protectedExchangeStatus = (
-    await page.request.get(`${gatewayOrigin}${realExchangePath}`)
-  ).status();
-  const publicDetail = await page.request.get(
-    `${gatewayOrigin}/api/v1/catalogue/items/${published.id}`,
-  );
-  expect(authStatus).toBe(401);
-  expect(protectedExchangeStatus).toBe(401);
-  expect(publicDetail.status()).toBe(200);
-  const publicDetailPayload = (await publicDetail.json()) as Record<string, unknown>;
-  expect(publicDetailPayload['owned']).toBe(false);
-  expect(publicDetailPayload['wishlist_state']).toBeNull();
-  expect(publicDetailPayload['wishlist_item_id']).toBeNull();
-  for (const privateKey of [
-    'owner_user_id',
-    'purchase_price',
-    'private_notes',
-    'tags',
-    'photos',
-    'acquisition',
-  ]) {
-    expect(publicDetailPayload).not.toHaveProperty(privateKey);
-  }
-  await page.setViewportSize({ width: 390, height: 844 });
+    await page.setViewportSize({ width: 390, height: 844 });
 
-  await page.goto(`${englishOrigin}/catalogue/items/${published.id}`);
-  await expect(page).toHaveURL(`${englishOrigin}/catalogue/items/${published.id}`);
-  await expect(page.getByRole('heading', { level: 1, name: published.name })).toBeVisible();
-  await expect(page.getByText('Sign in to view exchange offers from collectors.')).toBeVisible();
-  await expectNoOverflow(page);
-  await page.reload();
-  await expect(page.getByRole('heading', { level: 1, name: published.name })).toBeVisible();
+    await page.goto(`${englishOrigin}/catalogue/items/${published.id}`);
+    await expect(page).toHaveURL(`${englishOrigin}/catalogue/items/${published.id}`);
+    await expect(page.getByRole('heading', { level: 1, name: published.name })).toBeVisible();
+    await expect(page.getByText('Sign in to view exchange offers from collectors.')).toHaveCount(0);
+    await expectNoOverflow(page);
+    await page.reload();
+    await expect(page.getByRole('heading', { level: 1, name: published.name })).toBeVisible();
 
-  await page.goto(`${englishOrigin}/catalogue?q=${encodeURIComponent(realCatalogueQuery)}`);
-  await page
-    .getByRole('link', { name: new RegExp(escapeRegExp(published.name), 'u') })
-    .first()
-    .click();
-  await expect(page).toHaveURL(`${englishOrigin}/catalogue/items/${published.id}`);
-  await page.goBack();
-  await expect(page).toHaveURL(
-    `${englishOrigin}/catalogue?q=${encodeURIComponent(realCatalogueQuery)}`,
-  );
+    await page.goto(
+      `${englishOrigin}/catalogue/search?q=${encodeURIComponent(realCatalogueQuery)}`,
+    );
+    await page
+      .getByRole('link', { name: new RegExp(escapeRegExp(published.name), 'u') })
+      .first()
+      .click();
+    await expect(page).toHaveURL(`${englishOrigin}/catalogue/items/${published.id}`);
+    await page.goBack();
+    await expect(page).toHaveURL(
+      `${englishOrigin}/catalogue/search?q=${encodeURIComponent(realCatalogueQuery)}`,
+    );
 
-  const manufacturerPath = published.manufacturer.public_slug ?? published.manufacturer.id;
-  await page.goto(`${englishOrigin}/catalogue/items/${published.id}`);
-  await page
-    .getByRole('navigation', { name: 'Breadcrumbs' })
-    .getByRole('link', { name: published.manufacturer.name })
-    .click();
-  await expect(page).toHaveURL(`${englishOrigin}/catalogue/manufacturers/${manufacturerPath}`);
-  await expect(
-    page.getByRole('heading', { level: 1, name: published.manufacturer.name }),
-  ).toBeVisible();
-  if (published.series) {
-    const seriesPath = published.series.public_slug ?? published.series.id;
+    const manufacturerPath = published.manufacturer.public_slug ?? published.manufacturer.id;
     await page.goto(`${englishOrigin}/catalogue/items/${published.id}`);
     await page
       .getByRole('navigation', { name: 'Breadcrumbs' })
-      .getByRole('link', { name: published.series.name })
+      .getByRole('link', { name: published.manufacturer.name })
       .click();
-    await expect(page).toHaveURL(`${englishOrigin}/catalogue/series/${seriesPath}`);
+    await expect(page).toHaveURL(`${englishOrigin}/catalogue/manufacturers/${manufacturerPath}`);
     await expect(
-      page.getByRole('heading', { level: 1, name: published.series.name }),
+      page.getByRole('heading', { level: 1, name: published.manufacturer.name }),
     ).toBeVisible();
-  }
+    if (published.series) {
+      const seriesPath = published.series.public_slug ?? published.series.id;
+      await page.goto(`${englishOrigin}/catalogue/items/${published.id}`);
+      await page
+        .getByRole('navigation', { name: 'Breadcrumbs' })
+        .getByRole('link', { name: published.series.name })
+        .click();
+      await expect(page).toHaveURL(`${englishOrigin}/catalogue/series/${seriesPath}`);
+      await expect(
+        page.getByRole('heading', { level: 1, name: published.series.name }),
+      ).toBeVisible();
+    }
 
-  await page.goto(`${russianOrigin}/catalogue/items/${published.id}`);
-  await expect(page.getByRole('heading', { level: 1, name: published.name })).toBeVisible();
-  await expect(
-    page.getByText('Войдите, чтобы посмотреть предложения коллекционеров по обмену.'),
-  ).toBeVisible();
-  await capture(page, 'guest-catalogue-real-api-detail-ru-390.png');
-  await page.reload();
-  await expect(page.getByRole('heading', { level: 1, name: published.name })).toBeVisible();
-  await page.goto(`${russianOrigin}/catalogue?q=${encodeURIComponent(realCatalogueQuery)}`);
-  await expect(page.getByRole('heading', { level: 1, name: 'Каталог' })).toBeVisible();
-  await page
-    .getByRole('link', { name: new RegExp(escapeRegExp(published.name), 'u') })
-    .first()
-    .click();
-  await expect(page).toHaveURL(`${russianOrigin}/catalogue/items/${published.id}`);
-  await page.goBack();
-  await expect(page).toHaveURL(
-    `${russianOrigin}/catalogue?q=${encodeURIComponent(realCatalogueQuery)}`,
-  );
+    await page.goto(`${russianOrigin}/catalogue/items/${published.id}`);
+    await expect(page.getByRole('heading', { level: 1, name: published.name })).toBeVisible();
+    await expect(
+      page.getByText('Войдите, чтобы посмотреть предложения коллекционеров по обмену.'),
+    ).toHaveCount(0);
+    await capture(page, 'guest-catalogue-real-api-detail-ru-390.png');
+    await page.reload();
+    await expect(page.getByRole('heading', { level: 1, name: published.name })).toBeVisible();
+    await page.goto(
+      `${russianOrigin}/catalogue/search?q=${encodeURIComponent(realCatalogueQuery)}`,
+    );
+    await page
+      .getByRole('link', { name: new RegExp(escapeRegExp(published.name), 'u') })
+      .first()
+      .click();
+    await expect(page).toHaveURL(`${russianOrigin}/catalogue/items/${published.id}`);
+    await page.goBack();
+    await expect(page).toHaveURL(
+      `${russianOrigin}/catalogue/search?q=${encodeURIComponent(realCatalogueQuery)}`,
+    );
 
-  await page.goto(`${russianOrigin}/catalogue/items/${published.id}`);
-  await page
-    .getByRole('navigation', { name: 'Навигационная цепочка' })
-    .getByRole('link', { name: published.manufacturer.name })
-    .click();
-  await expect(page).toHaveURL(`${russianOrigin}/catalogue/manufacturers/${manufacturerPath}`);
-  if (published.series) {
-    const seriesPath = published.series.public_slug ?? published.series.id;
     await page.goto(`${russianOrigin}/catalogue/items/${published.id}`);
     await page
       .getByRole('navigation', { name: 'Навигационная цепочка' })
-      .getByRole('link', { name: published.series.name })
+      .getByRole('link', { name: published.manufacturer.name })
       .click();
-    await expect(page).toHaveURL(`${russianOrigin}/catalogue/series/${seriesPath}`);
-  }
-  expect(realExchangeRequests).toEqual([]);
-  if (process.env['SMC_CAPTURE_R1B'] === '1') {
-    await writeFile(
-      resolve(evidenceDirectory, 'real-api-network-summary.json'),
-      `${JSON.stringify(
-        {
-          run_id: 'R1B-20261027-01',
-          synthetic_catalogue_fixture: false,
-          auth_me_status: authStatus,
-          public_detail_status: publicDetail.status(),
-          protected_exchange_status: protectedExchangeStatus,
-          guest_page_exchange_requests: realExchangeRequests,
-          locales: ['en', 'ru'],
-          viewport_widths: [390],
-          checked_navigation: ['list-detail-back', 'manufacturer', 'series'],
-        },
-        null,
-        2,
-      )}\n`,
-      'utf8',
+    await expect(page).toHaveURL(`${russianOrigin}/catalogue/manufacturers/${manufacturerPath}`);
+    if (published.series) {
+      const seriesPath = published.series.public_slug ?? published.series.id;
+      await page.goto(`${russianOrigin}/catalogue/items/${published.id}`);
+      await page
+        .getByRole('navigation', { name: 'Навигационная цепочка' })
+        .getByRole('link', { name: published.series.name })
+        .click();
+      await expect(page).toHaveURL(`${russianOrigin}/catalogue/series/${seriesPath}`);
+    }
+    expect(realExchangeRequests).toEqual([]);
+    if (process.env['SMC_CAPTURE_R1B'] === '1') {
+      await writeFile(
+        resolve(evidenceDirectory, 'real-api-network-summary.json'),
+        `${JSON.stringify(
+          {
+            run_id: 'R1B-20261027-01',
+            synthetic_catalogue_fixture: false,
+            auth_me_status: authStatus,
+            public_detail_status: publicDetail.status(),
+            protected_exchange_status: protectedExchangeStatus,
+            guest_page_exchange_requests: realExchangeRequests,
+            locales: ['en', 'ru'],
+            viewport_widths: [390],
+            checked_navigation: ['list-detail-back', 'manufacturer', 'series'],
+          },
+          null,
+          2,
+        )}\n`,
+        'utf8',
+      );
+    }
+  },
+);
+
+test(
+  'disabled Exchange capability keeps guest Catalogue free of Exchange UI and requests',
+  { tag: '@web-release' },
+  async ({ page }) => {
+    await page.route('**/api/v1/runtime-capabilities', (route) =>
+      route.fulfill(json({ messaging_exchange_enabled: false, community_network_enabled: false })),
     );
-  }
-});
+    await mockCatalogueApis(page);
+    const exchangeRequests: string[] = [];
+    page.on('request', (request) => {
+      if (new URL(request.url()).pathname === exchangePath) exchangeRequests.push(request.url());
+    });
 
-test('disabled Exchange capability keeps guest Catalogue free of Exchange UI and requests', async ({
-  page,
-}) => {
-  await page.route('**/api/v1/runtime-capabilities', (route) =>
-    route.fulfill(json({ messaging_exchange_enabled: false, community_network_enabled: false })),
-  );
-  await mockCatalogueApis(page);
-  const exchangeRequests: string[] = [];
-  page.on('request', (request) => {
-    if (new URL(request.url()).pathname === exchangePath) exchangeRequests.push(request.url());
-  });
-
-  await page.goto(`${englishOrigin}/catalogue/items/${catalogueId}`);
-  await expect(page.getByRole('heading', { level: 1, name: 'Москвич-426' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Available for exchange' })).toHaveCount(0);
-  await expect(page.getByText('Sign in to view exchange offers from collectors.')).toHaveCount(0);
-  expect(exchangeRequests).toEqual([]);
-});
+    await page.goto(`${englishOrigin}/catalogue/items/${catalogueId}`);
+    await expect(page.getByRole('heading', { level: 1, name: 'Москвич-426' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Available for exchange' })).toHaveCount(0);
+    await expect(page.getByText('Sign in to view exchange offers from collectors.')).toHaveCount(0);
+    expect(exchangeRequests).toEqual([]);
+  },
+);
 
 test('an expired authenticated shell still redirects on the real protected Exchange 401', async ({
   page,

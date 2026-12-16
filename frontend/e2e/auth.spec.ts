@@ -23,186 +23,192 @@ async function mockAnonymousSession(page: Page, origin: string): Promise<void> {
   });
 }
 
-test('an anonymous session probe does not redirect public legal routes to login', async ({
-  page,
-}) => {
-  const unauthorizedResponses: string[] = [];
-  page.on('response', (response) => {
-    if (response.status() === 401) unauthorizedResponses.push(response.url());
-  });
-  await mockAnonymousSession(page, englishOrigin);
-  await page.route('**/api/v1/legal/configuration', (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({
-        operator_name: 'Test Operator',
-        terms_version: '2026-11-17',
-        privacy_policy_version: '2026-11-17',
-        public_profile_consent_version: '2026-10-17',
-        privacy_contact_email: 'privacy@omaverstas.com',
-        rkn_notification_status: 'registry_included',
+test(
+  'an anonymous session probe does not redirect public legal routes to login',
+  { tag: '@web-release' },
+  async ({ page }) => {
+    const unauthorizedResponses: string[] = [];
+    page.on('response', (response) => {
+      if (response.status() === 401) unauthorizedResponses.push(response.url());
+    });
+    await mockAnonymousSession(page, englishOrigin);
+    await page.route('**/api/v1/legal/configuration', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          operator_name: 'Test Operator',
+          terms_version: '2026-11-17',
+          privacy_policy_version: '2026-11-17',
+          public_profile_consent_version: '2026-10-17',
+          privacy_contact_email: 'privacy@omaverstas.com',
+          rkn_notification_status: 'registry_included',
+        }),
       }),
-    }),
-  );
+    );
 
-  const sessionProbe = page.waitForResponse('**/api/v1/auth/me');
-  await page.goto(`${englishOrigin}/contacts`);
-  await sessionProbe;
+    const sessionProbe = page.waitForResponse('**/api/v1/auth/me');
+    await page.goto(`${englishOrigin}/contacts`);
+    await sessionProbe;
 
-  expect(unauthorizedResponses).toEqual([`${new URL(englishOrigin).origin}/api/v1/auth/me`]);
-  await expect(page).toHaveURL(`${englishOrigin}/contacts`);
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'Contacts & privacy requests' }),
-  ).toBeVisible();
-  await expect(page.getByRole('link', { name: 'support@omaverstas.com' })).toHaveAttribute(
-    'href',
-    'mailto:support@omaverstas.com',
-  );
-  await expect(page.getByRole('link', { name: 'privacy@omaverstas.com' })).toHaveAttribute(
-    'href',
-    'mailto:privacy@omaverstas.com',
-  );
-  await expect(page.getByRole('link', { name: '10-26-011557' })).toHaveAttribute(
-    'href',
-    'https://pd.rkn.gov.ru/operators-registry/operators-list/?id=10-26-011557',
-  );
-});
+    expect(unauthorizedResponses).toEqual([`${new URL(englishOrigin).origin}/api/v1/auth/me`]);
+    await expect(page).toHaveURL(`${englishOrigin}/contacts`);
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Contacts & privacy requests' }),
+    ).toBeVisible();
+    await expect(page.getByRole('link', { name: 'support@omaverstas.com' })).toHaveAttribute(
+      'href',
+      'mailto:support@omaverstas.com',
+    );
+    await expect(page.getByRole('link', { name: 'privacy@omaverstas.com' })).toHaveAttribute(
+      'href',
+      'mailto:privacy@omaverstas.com',
+    );
+    await expect(page.getByRole('link', { name: '10-26-011557' })).toHaveAttribute(
+      'href',
+      'https://pd.rkn.gov.ru/operators-registry/operators-list/?id=10-26-011557',
+    );
+  },
+);
 
-test('root locale chooser prefers an authenticated account and otherwise remembers a guest', async ({
-  page,
-}) => {
-  const gateway = new URL(englishOrigin).origin;
-  const scriptErrors: string[] = [];
-  let rootCsp = '';
-  page.on('console', (message) => {
-    if (
-      message.type() === 'error' &&
-      /content security policy|refused to execute/iu.test(message.text())
-    ) {
-      scriptErrors.push(message.text());
-    }
-  });
-  page.on('pageerror', (error) => scriptErrors.push(error.message));
-  page.on('response', (response) => {
-    if (response.url() === `${gateway}/`) {
-      rootCsp = response.headers()['content-security-policy'] ?? '';
-    }
-  });
-  await page.context().addCookies([{ name: 'smc-locale', value: 'en', url: gateway }]);
-  await page.route('**/api/v1/auth/me', (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({
-        id: 'owner-root-locale',
-        email: 'root-locale@example.test',
-        preferred_locale: 'ru',
-        preferred_currency: 'RUB',
-        status: 'active',
-        default_collection_id: 'collection-root-locale',
-        default_collection_name: 'Моя коллекция',
+test(
+  'root locale chooser prefers an authenticated account and otherwise remembers a guest',
+  { tag: '@web-release' },
+  async ({ page }) => {
+    const gateway = new URL(englishOrigin).origin;
+    const scriptErrors: string[] = [];
+    let rootCsp = '';
+    page.on('console', (message) => {
+      if (
+        message.type() === 'error' &&
+        /content security policy|refused to execute/iu.test(message.text())
+      ) {
+        scriptErrors.push(message.text());
+      }
+    });
+    page.on('pageerror', (error) => scriptErrors.push(error.message));
+    page.on('response', (response) => {
+      if (response.url() === `${gateway}/`) {
+        rootCsp = response.headers()['content-security-policy'] ?? '';
+      }
+    });
+    await page.context().addCookies([{ name: 'smc-locale', value: 'en', url: gateway }]);
+    await page.route('**/api/v1/auth/me', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          id: 'owner-root-locale',
+          email: 'root-locale@example.test',
+          preferred_locale: 'ru',
+          preferred_currency: 'RUB',
+          status: 'active',
+          default_collection_id: 'collection-root-locale',
+          default_collection_name: 'Моя коллекция',
+        }),
       }),
-    }),
-  );
-  await page.route('**/api/v1/collections', (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify([
-        {
-          id: 'collection-root-locale',
-          name: 'Моя коллекция',
-          description: null,
-          is_default: true,
-          slug: 'moya-kollektsiya',
-          created_at: '2026-08-28T10:00:00Z',
-          updated_at: '2026-08-28T10:00:00Z',
-          archived_at: null,
-          item_count: 1,
-          duplicate_count: 0,
-        },
-      ]),
-    }),
-  );
-  await page.route('**/api/v1/search/items**', (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: '{"items":[],"page":1,"page_size":12,"total":0}',
-    }),
-  );
-  await page.route('**/api/v1/catalogue/progress', (route) =>
-    route.fulfill({ status: 200, contentType: 'application/json', body: '{"items":[]}' }),
-  );
-  await page.route('**/api/v1/catalogue/items**', (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: '{"items":[],"page":1,"page_size":6,"total":0}',
-    }),
-  );
-  await page.route('**/api/v1/feed**', (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: '{"items":[],"next_cursor":null}',
-    }),
-  );
+    );
+    await page.route('**/api/v1/collections', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify([
+          {
+            id: 'collection-root-locale',
+            name: 'Моя коллекция',
+            description: null,
+            is_default: true,
+            slug: 'moya-kollektsiya',
+            created_at: '2026-08-28T10:00:00Z',
+            updated_at: '2026-08-28T10:00:00Z',
+            archived_at: null,
+            item_count: 1,
+            duplicate_count: 0,
+          },
+        ]),
+      }),
+    );
+    await page.route('**/api/v1/search/items**', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: '{"items":[],"page":1,"page_size":12,"total":0}',
+      }),
+    );
+    await page.route('**/api/v1/catalogue/progress', (route) =>
+      route.fulfill({ status: 200, contentType: 'application/json', body: '{"items":[]}' }),
+    );
+    await page.route('**/api/v1/catalogue/items**', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: '{"items":[],"page":1,"page_size":6,"total":0}',
+      }),
+    );
+    await page.route('**/api/v1/feed**', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: '{"items":[],"next_cursor":null}',
+      }),
+    );
 
-  await page.goto(gateway);
-  await expect(page).toHaveURL(`${russianOrigin}/home`, { timeout: 15_000 });
-  await expect(page).toHaveTitle('OMA VERSTAS — Коллекции масштабных моделей');
-  expect(rootCsp).toContain("script-src 'self'");
-  expect(cspDirective(rootCsp, 'script-src')).not.toContain("'unsafe-inline'");
+    await page.goto(gateway);
+    await expect(page).toHaveURL(`${russianOrigin}/`, { timeout: 15_000 });
+    await expect(page).toHaveTitle('OMA VERSTAS — Коллекции масштабных моделей');
+    expect(rootCsp).toContain("script-src 'self'");
+    expect(cspDirective(rootCsp, 'script-src')).not.toContain("'unsafe-inline'");
 
-  await page.unroute('**/api/v1/auth/me');
-  await page.context().clearCookies();
-  await page.context().addCookies([{ name: 'smc-locale', value: 'ru', url: gateway }]);
-  await page.route('**/api/v1/auth/me', (route) =>
-    route.fulfill({
-      status: 401,
-      contentType: 'application/json',
-      body: '{"detail":{"code":"AUTH_SESSION_EXPIRED"}}',
-    }),
-  );
+    await page.unroute('**/api/v1/auth/me');
+    await page.context().clearCookies();
+    await page.context().addCookies([{ name: 'smc-locale', value: 'ru', url: gateway }]);
+    await page.route('**/api/v1/auth/me', (route) =>
+      route.fulfill({
+        status: 401,
+        contentType: 'application/json',
+        body: '{"detail":{"code":"AUTH_SESSION_EXPIRED"}}',
+      }),
+    );
 
-  await page.goto(gateway);
-  await expect(page).toHaveURL(`${russianOrigin}/login`);
-  await expect(page).toHaveTitle('OMA VERSTAS — Коллекции масштабных моделей');
-  expect(scriptErrors).toEqual([]);
-});
+    await page.goto(gateway);
+    await expect(page).toHaveURL(`${russianOrigin}/`);
+    await expect(page).toHaveTitle('OMA VERSTAS — Коллекции масштабных моделей');
+    expect(scriptErrors).toEqual([]);
+  },
+);
 
-test('English and Russian entrypoints load under the production CSP without browser errors', async ({
-  page,
-}) => {
-  const scriptErrors: string[] = [];
-  page.on('console', (message) => {
-    if (
-      message.type() === 'error' &&
-      /content security policy|refused to execute/iu.test(message.text())
-    ) {
-      scriptErrors.push(message.text());
+test(
+  'English and Russian entrypoints load under the production CSP without browser errors',
+  { tag: '@web-release' },
+  async ({ page }) => {
+    const scriptErrors: string[] = [];
+    page.on('console', (message) => {
+      if (
+        message.type() === 'error' &&
+        /content security policy|refused to execute/iu.test(message.text())
+      ) {
+        scriptErrors.push(message.text());
+      }
+    });
+    page.on('pageerror', (error) => scriptErrors.push(error.message));
+    await page.setExtraHTTPHeaders({ 'x-smc-production-csp': '1' });
+    await page.unroute('**/api/v1/auth/me');
+    await mockAnonymousSession(page, new URL(englishOrigin).origin);
+
+    for (const [origin, title] of [
+      [englishOrigin, 'OMA VERSTAS — Scale Model Collections'],
+      [russianOrigin, 'OMA VERSTAS — Коллекции масштабных моделей'],
+    ] as const) {
+      const response = await page.goto(`${origin}/login`);
+      const csp = response?.headers()['content-security-policy'] ?? '';
+      expect(csp).toContain("script-src 'self'");
+      expect(cspDirective(csp, 'script-src')).not.toContain("'unsafe-inline'");
+      await expect(page).toHaveTitle(title);
     }
-  });
-  page.on('pageerror', (error) => scriptErrors.push(error.message));
-  await page.setExtraHTTPHeaders({ 'x-smc-production-csp': '1' });
-  await page.unroute('**/api/v1/auth/me');
-  await mockAnonymousSession(page, new URL(englishOrigin).origin);
 
-  for (const [origin, title] of [
-    [englishOrigin, 'OMA VERSTAS — Scale Model Collections'],
-    [russianOrigin, 'OMA VERSTAS — Коллекции масштабных моделей'],
-  ] as const) {
-    const response = await page.goto(`${origin}/login`);
-    const csp = response?.headers()['content-security-policy'] ?? '';
-    expect(csp).toContain("script-src 'self'");
-    expect(cspDirective(csp, 'script-src')).not.toContain("'unsafe-inline'");
-    await expect(page).toHaveTitle(title);
-  }
-
-  expect(scriptErrors).toEqual([]);
-});
+    expect(scriptErrors).toEqual([]);
+  },
+);
 
 function cspDirective(policy: string, name: string): string {
   return (
@@ -221,206 +227,166 @@ async function expectNoHorizontalOverflow(page: Page): Promise<void> {
   expect(rootDimensions.scrollWidth).toBeLessThanOrEqual(rootDimensions.clientWidth + 1);
 }
 
-test('English login is mobile-safe and sends the CSRF header', async ({ page }) => {
-  const origin = englishOrigin;
-  await mockAnonymousSession(page, origin);
-  let csrfHeader = '';
-  await page.route('**/api/v1/auth/login', async (route) => {
-    csrfHeader = route.request().headers()['x-xsrf-token'] ?? '';
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({
-        id: '51b932bb-0068-45ce-bf85-df2fc8a0a367',
-        email: 'collector@example.com',
-        preferred_locale: 'en',
-        preferred_currency: 'EUR',
-        status: 'active',
-        default_collection_id: 'ba30ef72-aa56-44d9-8573-6eb634ff9743',
-        default_collection_name: 'My Collection',
+test(
+  'English login is mobile-safe and sends the CSRF header',
+  { tag: '@web-release' },
+  async ({ page }) => {
+    const origin = englishOrigin;
+    await mockAnonymousSession(page, origin);
+    let csrfHeader = '';
+    await page.route('**/api/v1/auth/login', async (route) => {
+      csrfHeader = route.request().headers()['x-xsrf-token'] ?? '';
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          id: '51b932bb-0068-45ce-bf85-df2fc8a0a367',
+          email: 'collector@example.com',
+          preferred_locale: 'en',
+          preferred_currency: 'EUR',
+          status: 'active',
+          default_collection_id: 'ba30ef72-aa56-44d9-8573-6eb634ff9743',
+          default_collection_name: 'My Collection',
+        }),
+      });
+    });
+    const deferredRequests: string[] = [];
+    page.on('request', (request) => {
+      const path = new URL(request.url()).pathname;
+      if (/^\/api\/v1\/(?:collections|feed)(?:\/|$)/u.test(path)) deferredRequests.push(path);
+    });
+    await page.route('**/api/v1/catalogue/items**', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: '{"items":[],"page":1,"page_size":6,"total":0}',
       }),
-    });
-  });
-  await page.route('**/api/v1/collections', async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify([
-        {
-          id: 'ba30ef72-aa56-44d9-8573-6eb634ff9743',
-          name: 'My Collection',
-          description: null,
-          is_default: true,
-          slug: 'my-collection',
-          created_at: '2026-08-28T10:00:00Z',
-          updated_at: '2026-08-28T10:00:00Z',
-          archived_at: null,
-          item_count: 0,
-          duplicate_count: 0,
-        },
-      ]),
-    });
-  });
-  await page.route('**/api/v1/collections/*/items**', async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: '{"items":[],"page":1,"page_size":24,"total":0}',
-    });
-  });
-  await page.route('**/api/v1/search/items**', async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: '{"items":[],"page":1,"page_size":12,"total":0}',
-    });
-  });
-  await page.route('**/api/v1/collections/*/categories', async (route) => {
-    await route.fulfill({ status: 200, contentType: 'application/json', body: '[]' });
-  });
-  await page.route('**/api/v1/collections/*/characteristics', async (route) => {
-    await route.fulfill({ status: 200, contentType: 'application/json', body: '[]' });
-  });
-  await page.route('**/api/v1/account/onboarding', async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: '{"version":1,"outcome":null,"completed_at":null}',
-    });
-  });
-  await page.route('**/api/v1/catalogue/progress', (route) =>
-    route.fulfill({ status: 200, contentType: 'application/json', body: '{"items":[]}' }),
-  );
-  await page.route('**/api/v1/catalogue/items**', (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: '{"items":[],"page":1,"page_size":6,"total":0}',
-    }),
-  );
-  await page.route('**/api/v1/feed**', (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: '{"items":[],"next_cursor":null}',
-    }),
-  );
+    );
 
-  const sessionCheck = page.waitForResponse('**/api/v1/auth/me');
-  await page.goto(`${origin}/login`);
-  await sessionCheck;
-  await page.unroute('**/api/v1/auth/me');
-  await page.route('**/api/v1/auth/me', (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({
-        id: '51b932bb-0068-45ce-bf85-df2fc8a0a367',
-        email: 'collector@example.com',
-        preferred_locale: 'en',
-        preferred_currency: 'EUR',
-        status: 'active',
-        default_collection_id: 'ba30ef72-aa56-44d9-8573-6eb634ff9743',
-        default_collection_name: 'My Collection',
+    const sessionCheck = page.waitForResponse('**/api/v1/auth/me');
+    await page.goto(`${origin}/login`);
+    await sessionCheck;
+    await page.unroute('**/api/v1/auth/me');
+    await page.route('**/api/v1/auth/me', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          id: '51b932bb-0068-45ce-bf85-df2fc8a0a367',
+          email: 'collector@example.com',
+          preferred_locale: 'en',
+          preferred_currency: 'EUR',
+          status: 'active',
+          default_collection_id: 'ba30ef72-aa56-44d9-8573-6eb634ff9743',
+          default_collection_name: 'My Collection',
+        }),
       }),
-    }),
-  );
-  await expect(page.getByRole('heading', { name: 'Return to your collection' })).toBeVisible();
-  await page.getByLabel('Email').fill('collector@example.com');
-  await page.getByLabel('Password').fill('a secure password for browser tests');
-  const signIn = page.getByRole('button', { name: 'Sign in' });
-  await expect(signIn).toBeEnabled();
-  await signIn.click();
-  await expect.poll(() => csrfHeader).toBe('browser-csrf');
-  await expect(page).toHaveURL(/\/home$/);
-  await expect(page.getByRole('heading', { name: 'Home' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'New to OMA VERSTAS?' })).toBeVisible();
-  const mobileMenu = page.getByRole('button', { name: 'Menu' });
-  await expect(mobileMenu).toBeVisible();
-  await mobileMenu.click();
-  const navigation = page.getByRole('dialog', { name: 'Workspace' });
-  await expect(navigation.getByRole('link', { name: 'Import & export' })).toBeVisible();
-  await expect(navigation.getByRole('link', { name: 'Account' })).toBeVisible();
-  await expect(navigation.getByRole('button', { name: 'Log out' })).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(navigation).toBeHidden();
-  await expect(mobileMenu).toBeFocused();
-  await expectNoHorizontalOverflow(page);
-  expect(
-    await page.evaluate(() => ({
-      localKeys: Object.keys(localStorage).sort(),
-      sessionKeys: Object.keys(sessionStorage).sort(),
-    })),
-  ).toEqual({ localKeys: ['oma-verstas.locale'], sessionKeys: [] });
-});
+    );
+    await expect(page.getByRole('heading', { level: 1, name: 'Sign in' })).toBeVisible();
+    await page.getByLabel('Email').fill('collector@example.com');
+    await page.getByLabel('Password', { exact: true }).fill('a secure password for browser tests');
+    const signIn = page.getByRole('button', { name: 'Sign in' });
+    await expect(signIn).toBeEnabled();
+    await signIn.click();
+    await expect.poll(() => csrfHeader).toBe('browser-csrf');
+    await expect(page).toHaveURL(`${origin}/`);
+    await expect(page.getByRole('heading', { level: 1, name: 'OMA VERSTAS' })).toBeVisible();
+    const mobileMenu = page.getByRole('button', { name: 'Open navigation' });
+    await expect(mobileMenu).toBeVisible();
+    await mobileMenu.click();
+    const navigation = page.getByRole('dialog', { name: 'Navigate' });
+    await expect(navigation.getByRole('link', { name: 'Favourites' })).toBeVisible();
+    await expect(navigation.getByRole('link', { name: 'Account' })).toHaveAttribute(
+      'href',
+      '/en/account',
+    );
+    await expect(navigation.getByRole('link', { name: 'Collections' })).toHaveCount(0);
+    await expect(navigation.getByRole('link', { name: 'Management' })).toHaveCount(0);
+    expect(deferredRequests).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(navigation).toBeHidden();
+    await expect(mobileMenu).toBeFocused();
+    await expectNoHorizontalOverflow(page);
+    expect(
+      await page.evaluate(() => ({
+        localKeys: Object.keys(localStorage).sort(),
+        sessionKeys: Object.keys(sessionStorage).sort(),
+      })),
+    ).toEqual({ localKeys: ['oma-verstas.locale', 'oma-verstas.theme'], sessionKeys: [] });
+  },
+);
 
-test('verification link hides the token and only posts after explicit confirmation', async ({
-  page,
-}) => {
-  const origin = englishOrigin;
-  const token = 'browser-token_+/=';
-  await mockAnonymousSession(page, origin);
-  let submittedToken = '';
-  await page.route('**/api/v1/auth/verify-email', async (route) => {
-    submittedToken = String((route.request().postDataJSON() as { token: string }).token);
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: '{"code":"AUTH_EMAIL_VERIFIED"}',
+test(
+  'verification link hides the token and only posts after explicit confirmation',
+  { tag: '@web-release' },
+  async ({ page }) => {
+    const origin = englishOrigin;
+    const token = 'browser-token_+/=';
+    await mockAnonymousSession(page, origin);
+    let submittedToken = '';
+    await page.route('**/api/v1/auth/verify-email', async (route) => {
+      submittedToken = String((route.request().postDataJSON() as { token: string }).token);
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: '{"code":"AUTH_EMAIL_VERIFIED"}',
+      });
     });
-  });
 
-  await page.goto(`${origin}/verify-email?token=${encodeURIComponent(token)}`);
-  const card = page.locator('.auth-card');
-  const verify = card.getByRole('button', { name: 'Confirm email' });
-  await expect(verify).toBeVisible();
-  await expect(card.locator('input')).toHaveCount(0);
-  expect(submittedToken).toBe('');
-  await expect(verify).toBeEnabled();
-  await verify.click();
+    await page.goto(`${origin}/verify-email?token=${encodeURIComponent(token)}`);
+    const card = page.locator('.auth-card');
+    const verify = card.getByRole('button', { name: 'Confirm email' });
+    await expect(verify).toBeVisible();
+    await expect(card.locator('input')).toHaveCount(0);
+    expect(submittedToken).toBe('');
+    await expect(verify).toBeEnabled();
+    await verify.click();
 
-  await expect.poll(() => submittedToken).toBe(token);
-  await expect(page.getByText('Email verified. You can now sign in.')).toBeVisible();
-  await expect(verify).toHaveCount(0);
-  const login = card.getByRole('link', { name: 'Sign in', exact: true });
-  await expect(login).toBeFocused();
-  await login.click();
-  await expect(page).toHaveURL(`${origin}/login`);
-});
+    await expect.poll(() => submittedToken).toBe(token);
+    await expect(page.getByText('Email verified. You can now sign in.')).toBeVisible();
+    await expect(verify).toHaveCount(0);
+    const login = card.getByRole('link', { name: 'Sign in', exact: true });
+    await expect(login).toBeFocused();
+    await login.click();
+    await expect(page).toHaveURL(`${origin}/login`);
+  },
+);
 
-test('Russian local reset link resolves at its locale mount and preserves its token', async ({
-  page,
-}) => {
-  const origin = russianOrigin;
-  const token = 'reset-browser-token_+/=';
-  await mockAnonymousSession(page, origin);
-  let submitted: { token: string; password: string } | undefined;
-  await page.route('**/api/v1/auth/reset-password', async (route) => {
-    submitted = route.request().postDataJSON() as { token: string; password: string };
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: '{"code":"AUTH_PASSWORD_RESET"}',
+test(
+  'Russian local reset link resolves at its locale mount and preserves its token',
+  { tag: '@web-release' },
+  async ({ page }) => {
+    const origin = russianOrigin;
+    const token = 'reset-browser-token_+/=';
+    await mockAnonymousSession(page, origin);
+    let submitted: { token: string; password: string } | undefined;
+    await page.route('**/api/v1/auth/reset-password', async (route) => {
+      submitted = route.request().postDataJSON() as { token: string; password: string };
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: '{"code":"AUTH_PASSWORD_RESET"}',
+      });
     });
-  });
 
-  await page.goto(`${origin}/reset-password?token=${encodeURIComponent(token)}`);
-  await expect(page.getByRole('heading', { name: 'Выберите новый пароль' })).toBeVisible();
-  await expect(page.getByLabel('Защищённый токен')).toHaveValue(token);
-  const reset = page.getByRole('button', { name: 'Обновить пароль' });
-  await expect(reset).toBeDisabled();
-  await page.getByLabel('Пароль').fill('correct horse battery staple');
-  await expect(reset).toBeEnabled();
-  await reset.click();
+    await page.goto(`${origin}/reset-password?token=${encodeURIComponent(token)}`);
+    await expect(page.getByRole('heading', { name: 'Выберите новый пароль' })).toBeVisible();
+    await expect(page.getByLabel('Защищённый токен')).toHaveValue(token);
+    const reset = page.getByRole('button', { name: 'Обновить пароль' });
+    await expect(reset).toBeDisabled();
+    await page.getByLabel('Пароль', { exact: true }).fill('correct horse battery staple');
+    await expect(reset).toBeEnabled();
+    await reset.click();
 
-  await expect
-    .poll(() => submitted)
-    .toEqual({
-      token,
-      password: 'correct horse battery staple',
-    });
-  await expect(page.getByText('Пароль обновлён. Войдите с новым паролем.')).toBeVisible();
-});
+    await expect
+      .poll(() => submitted)
+      .toEqual({
+        token,
+        password: 'correct horse battery staple',
+      });
+    await expect(page.getByText('Пароль обновлён. Войдите с новым паролем.')).toBeVisible();
+  },
+);
 
 test('Quick Add is mobile-safe and switches between collection and duplicates', async ({
   page,
@@ -554,50 +520,54 @@ test('Quick Add is mobile-safe and switches between collection and duplicates', 
   await expectNoHorizontalOverflow(page);
 });
 
-test('Russian registration is localized and fits a representative phone viewport', async ({
-  page,
-}) => {
-  const origin = russianOrigin;
-  await mockAnonymousSession(page, origin);
-  let registrationPayload: Record<string, unknown> = {};
-  await page.route('**/api/v1/auth/register', async (route) => {
-    registrationPayload = route.request().postDataJSON() as Record<string, unknown>;
-    await route.fulfill({
-      status: 202,
-      contentType: 'application/json',
-      body: '{"code":"AUTH_REGISTRATION_ACCEPTED"}',
+test(
+  'Russian registration is localized and fits a representative phone viewport',
+  { tag: '@web-release' },
+  async ({ page }) => {
+    const origin = russianOrigin;
+    await mockAnonymousSession(page, origin);
+    let registrationPayload: Record<string, unknown> = {};
+    await page.route('**/api/v1/auth/register', async (route) => {
+      registrationPayload = route.request().postDataJSON() as Record<string, unknown>;
+      await route.fulfill({
+        status: 202,
+        contentType: 'application/json',
+        body: '{"code":"AUTH_REGISTRATION_ACCEPTED"}',
+      });
     });
-  });
-  await page.goto(`${origin}/register`);
+    await page.goto(`${origin}/register`);
 
-  await expect(page.getByRole('heading', { name: 'Управляйте своей коллекцией' })).toBeVisible();
-  await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
-  await expect(page.locator('.auth-card select')).toHaveCount(0);
-  await expect(page.getByLabel('Предпочитаемая валюта')).toHaveCount(0);
-  const mailNote = page.getByText('После регистрации мы отправим письмо для подтверждения адреса.');
-  const submitted = page.getByText(
-    'Проверьте почту. Мы отправили письмо для подтверждения адреса.',
-  );
-  await expect(mailNote).toBeVisible();
-  await expect(submitted).toHaveCount(0);
-  await page.getByLabel('Электронная почта').fill('new-collector@example.test');
-  await page.getByLabel('Пароль').fill('a secure password for registration');
-  await page.locator('#accept-terms').check();
-  await page.locator('#acknowledge-privacy').check();
-  await page.getByRole('button', { name: 'Создать аккаунт' }).click();
-  await expect(submitted).toBeVisible();
-  await expect(mailNote).toHaveCount(0);
-  expect(registrationPayload).toEqual({
-    email: 'new-collector@example.test',
-    password: 'a secure password for registration',
-    preferred_locale: 'ru',
-    terms_version: '2026-11-17',
-    accept_terms: true,
-    privacy_policy_version: '2026-11-17',
-    acknowledge_privacy_policy: true,
-  });
-  await expectNoHorizontalOverflow(page);
-});
+    await expect(page.getByRole('heading', { level: 1, name: 'Регистрация' })).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+    await expect(page.locator('.auth-card select')).toHaveCount(0);
+    await expect(page.getByLabel('Предпочитаемая валюта')).toHaveCount(0);
+    const mailNote = page.getByText(
+      'После регистрации мы отправим письмо для подтверждения адреса.',
+    );
+    const submitted = page.getByText(
+      'Проверьте почту. Мы отправили письмо для подтверждения адреса.',
+    );
+    await expect(mailNote).toBeVisible();
+    await expect(submitted).toHaveCount(0);
+    await page.getByLabel('Электронная почта').fill('new-collector@example.test');
+    await page.getByLabel('Пароль', { exact: true }).fill('a secure password for registration');
+    await page.locator('#accept-terms').check();
+    await page.locator('#acknowledge-privacy').check();
+    await page.getByRole('button', { name: 'Создать аккаунт' }).click();
+    await expect(submitted).toBeVisible();
+    await expect(mailNote).toHaveCount(0);
+    expect(registrationPayload).toEqual({
+      email: 'new-collector@example.test',
+      password: 'a secure password for registration',
+      preferred_locale: 'ru',
+      terms_version: '2026-11-17',
+      accept_terms: true,
+      privacy_policy_version: '2026-11-17',
+      acknowledge_privacy_policy: true,
+    });
+    await expectNoHorizontalOverflow(page);
+  },
+);
 
 test('Russian Phase 3 disposition and history labels are localized', async ({ page }) => {
   const origin = russianOrigin;

@@ -79,7 +79,7 @@ function catalogueImage(width: number, height: number, suffix: string) {
   return {
     media_id: `media-${suffix}`,
     url: `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`,
-    url_expires_at: '2026-10-16T04:00:00Z',
+    url_expires_at: new Date(Date.now() + 3_600_000).toISOString(),
     media_type: 'image/webp',
     width,
     height,
@@ -417,6 +417,10 @@ async function mockOwnerCatalogueTools(page: Page, locale: 'en' | 'ru' = 'en'): 
   await page.route('**/api/v1/catalogue/authoring/manufacturers**', (route) =>
     route.fulfill(json(manufacturers)),
   );
+  await page.route(
+    `**/api/v1/catalogue/authoring/manufacturers/${catalogueItem.manufacturer.id}`,
+    (route) => route.fulfill(json(manufacturers[0])),
+  );
   await page.route('**/api/v1/catalogue/authoring/series**', (route) =>
     route.fulfill(json(series)),
   );
@@ -439,6 +443,7 @@ async function mockOwnerCatalogueTools(page: Page, locale: 'en' | 'ru' = 'en'): 
       route.fulfill(
         json({
           target: logoTarget,
+          locale_scope: new URL(route.request().url()).searchParams.get('locale_scope'),
           active: null,
           history: [],
           history_next_cursor: null,
@@ -460,317 +465,364 @@ async function expectPlaceholderBrandAsset(page: Page): Promise<void> {
     .toBeGreaterThan(0);
 }
 
-test('collector browses, filters, and opens a public detail without technical provenance', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 1000 });
-  await mockCatalogue(page);
-  await page.goto(`${englishOrigin}/catalogue`);
-  await expect(page.getByRole('heading', { level: 1, name: 'Catalogue' })).toBeVisible();
-  await expect(page.getByText('Москвич-426')).toBeVisible();
-  await expect(page.getByText('not a shop or marketplace')).toBeVisible();
-  await expect(page.getByRole('img', { name: 'No Catalogue image yet' })).toBeVisible();
-  await expectPlaceholderBrandAsset(page);
-  await capture(page, 'catalogue-browse-desktop.png');
-  await page.getByLabel('Search Catalogue').fill('Москвич');
-  const makerPicker = page.getByLabel('Scale-model maker / publisher');
-  await makerPicker.fill('Saratov');
-  await page.getByRole('option', { name: /Saratov line/ }).click();
-  await expect(page).toHaveURL(/\/catalogue\/sections\/saratov-lineage\?/u);
-  await expect(page.getByRole('heading', { level: 1, name: 'Saratov line' })).toBeVisible();
-  const marquePicker = page.getByLabel('Prototype marque');
-  await marquePicker.fill('Москвич');
-  await page.getByRole('option', { name: /Москвич/ }).click();
-  await expect(page).toHaveURL(/\/catalogue\/sections\/saratov-lineage\?q=.*brand=/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Saratov line' })).toBeVisible();
-  await page.getByRole('link', { name: /Москвич-426/ }).click();
-  await expect(page).toHaveURL(`${englishOrigin}/catalogue/items/${catalogueId}`);
-  await expect(page.getByRole('heading', { name: 'Sources and provenance' })).toHaveCount(0);
-  await expect(page.getByRole('img', { name: 'No Catalogue image yet' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Available for exchange' })).toBeVisible();
-  await expect(
-    page.getByText('No collectors have marked this model for exchange yet.'),
-  ).toBeVisible();
-  await expect(page.getByText('Original name', { exact: true })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Factory register' })).toHaveCount(0);
-  await expectAccessible(page);
-  await capture(page, 'catalogue-detail-desktop.png');
-  await page
-    .getByRole('navigation', { name: 'Breadcrumbs' })
-    .getByRole('link', { name: 'Catalogue' })
-    .click();
-  await expect(page).toHaveURL(`${englishOrigin}/catalogue`);
-});
-
-test('Saratov detail breadcrumb returns to the complete public section', async ({ page }) => {
-  await mockCatalogue(page);
-  await page.goto(`${englishOrigin}/catalogue/items/${catalogueId}`);
-  const section = page
-    .getByRole('navigation', { name: 'Breadcrumbs' })
-    .getByRole('link', { name: 'Saratov line' });
-  await expect(section).toHaveAttribute('href', '/en/catalogue/sections/saratov-lineage');
-  await section.click();
-  await expect(page).toHaveURL(`${englishOrigin}/catalogue/sections/saratov-lineage`);
-  await expect(page.getByRole('heading', { level: 1, name: 'Saratov line' })).toBeVisible();
-});
-
-test('Catalogue overview opens DeAgostini series and keeps empty placeholders out of filters', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 1000 });
-  await mockCatalogue(page);
-  await page.goto(`${englishOrigin}/catalogue`);
-
-  const istCard = page.getByRole('link', { name: /IST Models/ });
-  await expect(istCard).toContainText('Coming soon');
-  await expect(istCard).not.toContainText('0 records');
-  await expect(istCard).not.toContainText('prepared for future verified records');
-
-  const overviewCards = page.locator('.catalogue-overview-grid > li > a');
-  const desktopBoxes = await overviewCards.evaluateAll((cards) =>
-    cards.map((card) => {
-      const box = card.getBoundingClientRect();
-      return { height: box.height, left: box.left, top: box.top };
-    }),
-  );
-  expect(Math.max(...desktopBoxes.map(({ height }) => height))).toBeCloseTo(
-    Math.min(...desktopBoxes.map(({ height }) => height)),
-    0,
-  );
-  const desktopColumns = new Set(
-    desktopBoxes.filter(({ top }) => top === desktopBoxes[0]?.top).map(({ left }) => left),
-  ).size;
-  expect(desktopColumns).toBeGreaterThanOrEqual(3);
-  expect(desktopColumns).toBeLessThanOrEqual(4);
-  await capture(page, 'catalogue-overview-cards-en-1440-light.png');
-
-  await page.setViewportSize({ width: 900, height: 1000 });
-  await expectNoOverflow(page);
-  const mediumBoxes = await overviewCards.evaluateAll((cards) =>
-    cards.map((card) => {
-      const box = card.getBoundingClientRect();
-      return { left: box.left, top: box.top };
-    }),
-  );
-  expect(
-    new Set(mediumBoxes.filter(({ top }) => top === mediumBoxes[0]?.top).map(({ left }) => left))
-      .size,
-  ).toBeLessThanOrEqual(3);
-  await capture(page, 'catalogue-overview-cards-en-900-light.png');
-
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.evaluate(() => localStorage.setItem('oma-verstas.theme', 'dark'));
-  await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expectNoOverflow(page);
-  const mobileBoxes = await overviewCards.evaluateAll((cards) =>
-    cards.map((card) => card.getBoundingClientRect().left),
-  );
-  expect(new Set(mobileBoxes).size).toBe(1);
-  await capture(page, 'catalogue-overview-cards-en-390-dark.png');
-
-  await page.goto(`${russianOrigin}/catalogue`);
-  await expect(page.getByRole('link', { name: /Саратовская линия/ })).toBeVisible();
-  await expect(page.getByRole('link', { name: /IST Models/ })).toContainText('Готовится');
-  await expectNoOverflow(page);
-  await capture(page, 'catalogue-overview-cards-ru-390-dark.png');
-
-  await page.goto(`${englishOrigin}/catalogue`);
-
-  const makerPicker = page.getByLabel('Scale-model maker / publisher');
-  await makerPicker.click();
-  await expect(page.getByRole('option', { name: /IST Models/ })).toHaveCount(0);
-  await page.keyboard.press('Escape');
-
-  await page.getByRole('link', { name: /DeAgostini/ }).click();
-  await expect(page).toHaveURL(`${englishOrigin}/catalogue/manufacturers/${deagostiniId}`);
-  await expect(page.getByRole('heading', { level: 1, name: 'DeAgostini' })).toBeVisible();
-  for (const [seriesId, name, count] of deagostiniSeries) {
-    const card = page.locator(`a[href="/en/catalogue/series/${seriesId}"]`);
-    await expect(card).toContainText(name);
-    await expect(card).toContainText(String(count));
-    await expect(card.getByRole('img')).toBeVisible();
-  }
-  await expectNoOverflow(page);
-});
-
-test('owner Catalogue tools and empty Wishlist stay bounded at desktop and mobile widths', async ({
-  page,
-}) => {
-  await mockOwnerCatalogueTools(page);
-  for (const [width, name] of [
-    [1440, 'desktop'],
-    [390, 'mobile'],
-  ] as const) {
-    await page.setViewportSize({ width, height: width === 390 ? 844 : 1000 });
-    if (width === 390)
-      await page.addInitScript(() => localStorage.setItem('oma-verstas.theme', 'dark'));
-
-    await page.goto(`${englishOrigin}/catalogue/manage`);
-    await expect(page.getByRole('heading', { level: 1, name: 'Catalogue records' })).toBeVisible();
-    await expect(page.locator('.record-list li')).toHaveCount(24);
-    await expect(page.getByText('1042 records')).toBeVisible();
-    await expect(page.getByText('Page 1 of 44')).toBeVisible();
-    await expectNoOverflow(page);
-    await captureCompletion(page, `owner-workspace-${name}.png`);
-
-    await page.goto(`${englishOrigin}/catalogue/logos`);
-    await expect(page.getByRole('heading', { level: 1, name: 'Logos' })).toBeVisible();
-    const manufacturerPicker = page.getByRole('combobox', { name: 'Manufacturer' });
-    await manufacturerPicker.fill('Radon');
-    await page.getByRole('option', { name: /Radon/ }).click();
-    await page.getByRole('button', { name: 'Add logo' }).click();
-    await page.locator('input[type="file"]').setInputFiles({
-      name: 'radon-logo.png',
-      mimeType: 'image/png',
-      buffer: Buffer.from(
-        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
-        'base64',
-      ),
-    });
-    await page.locator('select[name="logoRights"]').selectOption('generated');
-    await expect(page.getByLabel('Original source URL')).toHaveCount(0);
-    await expectNoOverflow(page);
-    await captureCompletion(page, `logos-${name}.png`);
-
-    await page.goto(`${englishOrigin}/wishlist`);
-    await expect(page.getByRole('heading', { level: 1, name: 'Wishlist' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Add wanted model' })).toHaveCount(1);
-    await expect(
-      page.getByText(/choose an exact Catalogue record or add a model manually/),
-    ).toBeVisible();
-    await expectNoOverflow(page);
-    await captureCompletion(page, `wishlist-${name}.png`);
-  }
-});
-
-test('Russian logo form stays bounded at the intermediate width', async ({ page }) => {
-  await page.setViewportSize({ width: 900, height: 1000 });
-  await mockOwnerCatalogueTools(page, 'ru');
-  await page.goto(`${russianOrigin}/catalogue/logos`);
-  await expect(page.getByRole('heading', { level: 1, name: 'Логотипы' })).toBeVisible();
-  await expectNoOverflow(page);
-  await captureCompletion(page, 'logos-ru-900.png');
-});
-
-test('merged URLs adopt the backend canonical Catalogue identity', async ({ page }) => {
-  await mockCatalogue(page);
-  await page.goto(`${englishOrigin}/catalogue/items/retired-record`);
-  await expect(page).toHaveURL(`${englishOrigin}/catalogue/items/${canonicalId}`);
-  await expect(page.getByRole('heading', { level: 1, name: 'Москвич-426' })).toBeVisible();
-});
-
-test('invalid Catalogue identity fails safely without rendering record detail', async ({
-  page,
-}) => {
-  await mockCatalogue(page);
-  await page.goto(`${englishOrigin}/catalogue/items/missing-record`);
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'Catalogue record not found' }),
-  ).toBeVisible();
-  await expect(page.getByRole('heading', { level: 1, name: 'Москвич-426' })).toHaveCount(0);
-});
-
-test('mobile drawer, filters, detail, and back navigation form one bounded flow', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.addInitScript(() => localStorage.setItem('oma-verstas.theme', 'dark'));
-  await mockCatalogue(page);
-  await page.goto(`${englishOrigin}/catalogue`);
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(page.getByRole('img', { name: 'No Catalogue image yet' })).toBeVisible();
-  await expectPlaceholderBrandAsset(page);
-  await capture(page, 'catalogue-browse-mobile-dark.png');
-  await page.getByRole('button', { name: 'Menu' }).click();
-  const drawer = page.locator('#mobile-navigation');
-  await drawer.getByRole('link', { name: 'Catalogue', exact: true }).click();
-  await page.getByLabel('Search Catalogue').fill('Москвич');
-  await page.getByRole('button', { name: 'Search', exact: true }).click();
-  await page.getByRole('link', { name: /Москвич-426/ }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Москвич-426' })).toBeVisible();
-  await expectNoOverflow(page);
-  await page
-    .getByRole('navigation', { name: 'Breadcrumbs' })
-    .getByRole('link', { name: 'Catalogue' })
-    .click();
-  await expect(page).toHaveURL(`${englishOrigin}/catalogue`);
-});
-
-test('Catalogue browse and detail remain bounded at required viewport widths', async ({ page }) => {
-  await mockCatalogue(page);
-  for (const width of [320, 390, 768, 1440, 1920]) {
-    await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
+test(
+  'collector browses, filters, and opens a public detail without technical provenance',
+  { tag: '@web-release' },
+  async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await mockCatalogue(page);
     await page.goto(`${englishOrigin}/catalogue`);
     await expect(page.getByRole('heading', { level: 1, name: 'Catalogue' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Manufacturers' })).toBeVisible();
+    await expect(page.locator('app-catalogue-card')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Search catalogue' }).click();
+    const headerSearch = page.getByRole('dialog', { name: 'Search' });
+    await headerSearch.getByLabel('Search Catalogue').fill('Москвич');
+    await headerSearch.getByRole('button', { name: 'Search', exact: true }).click();
+    await expect(page).toHaveURL(/\/catalogue\/search\?q=/u);
+    await expect(page.getByText('Москвич-426')).toBeVisible();
     await expect(page.getByRole('img', { name: 'No Catalogue image yet' })).toBeVisible();
-    await expectNoOverflow(page);
+    await expectPlaceholderBrandAsset(page);
+    await capture(page, 'catalogue-browse-desktop.png');
+    await page.getByText('Search and filters', { exact: true }).click();
+    const makerPicker = page.getByLabel('Scale-model maker / publisher');
+    await makerPicker.fill('Saratov');
+    await page.getByRole('option', { name: /Saratov line/ }).click();
+    await expect(page).toHaveURL(/\/catalogue\/sections\/saratov-lineage\?/u);
+    await expect(page.getByRole('heading', { level: 1, name: 'Saratov line' })).toBeVisible();
+    const marquePicker = page.getByLabel('Prototype marque');
+    if (!(await marquePicker.isVisible())) {
+      await page.getByText('Search and filters', { exact: true }).click();
+    }
+    await marquePicker.fill('Москвич');
+    await page.getByRole('option', { name: /Москвич/ }).click();
+    await expect(page).toHaveURL(/\/catalogue\/sections\/saratov-lineage\?q=.*brand=/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Saratov line' })).toBeVisible();
+    await page.getByRole('link', { name: /Москвич-426/ }).click();
+    await expect(page).toHaveURL(`${englishOrigin}/catalogue/items/${catalogueId}`);
+    await expect(page.getByRole('heading', { name: 'Sources and provenance' })).toHaveCount(0);
+    await expect(page.getByRole('img', { name: 'No Catalogue image yet' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Available for exchange' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Add to Favourites' })).toBeVisible();
+    await expect(page.getByText('Original name', { exact: true })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'Factory register' })).toHaveCount(0);
+    await expectAccessible(page);
+    await capture(page, 'catalogue-detail-desktop.png');
+    await page
+      .getByRole('navigation', { name: 'Breadcrumbs' })
+      .getByRole('link', { name: 'Catalogue' })
+      .click();
+    await expect(page).toHaveURL(`${englishOrigin}/catalogue`);
+  },
+);
+
+test(
+  'Saratov detail breadcrumb returns to the complete public section',
+  { tag: '@web-release' },
+  async ({ page }) => {
+    await mockCatalogue(page);
     await page.goto(`${englishOrigin}/catalogue/items/${catalogueId}`);
-    await expect(page.getByRole('heading', { level: 1, name: 'Москвич-426' })).toBeVisible();
-    await expect(page.getByRole('img', { name: 'No Catalogue image yet' })).toBeVisible();
+    const section = page
+      .getByRole('navigation', { name: 'Breadcrumbs' })
+      .getByRole('link', { name: 'Saratov line' });
+    await expect(section).toHaveAttribute('href', '/en/catalogue/sections/saratov-lineage');
+    await section.click();
+    await expect(page).toHaveURL(`${englishOrigin}/catalogue/sections/saratov-lineage`);
+    await expect(page.getByRole('heading', { level: 1, name: 'Saratov line' })).toBeVisible();
+  },
+);
+
+test(
+  'Catalogue overview opens DeAgostini series and keeps empty placeholders out of filters',
+  { tag: '@web-release' },
+  async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await mockCatalogue(page);
+    await page.goto(`${englishOrigin}/catalogue`);
+
+    const istCard = page.getByRole('link', { name: /IST Models/ });
+    await expect(istCard).toContainText('Coming soon');
+    await expect(istCard).not.toContainText('0 records');
+    await expect(istCard).not.toContainText('prepared for future verified records');
+
+    const overviewCards = page.locator('.catalogue-overview-grid > li > a');
+    const desktopBoxes = await overviewCards.evaluateAll((cards) =>
+      cards.map((card) => {
+        const box = card.getBoundingClientRect();
+        return { height: box.height, left: box.left, top: box.top };
+      }),
+    );
+    expect(Math.max(...desktopBoxes.map(({ height }) => height))).toBeCloseTo(
+      Math.min(...desktopBoxes.map(({ height }) => height)),
+      0,
+    );
+    const desktopColumns = new Set(
+      desktopBoxes.filter(({ top }) => top === desktopBoxes[0]?.top).map(({ left }) => left),
+    ).size;
+    expect(desktopColumns).toBeGreaterThanOrEqual(3);
+    expect(desktopColumns).toBeLessThanOrEqual(4);
+    await capture(page, 'catalogue-overview-cards-en-1440-light.png');
+
+    await page.setViewportSize({ width: 900, height: 1000 });
     await expectNoOverflow(page);
-    if (width === 390) await capture(page, 'catalogue-detail-mobile.png');
-  }
-});
+    const mediumBoxes = await overviewCards.evaluateAll((cards) =>
+      cards.map((card) => {
+        const box = card.getBoundingClientRect();
+        return { left: box.left, top: box.top };
+      }),
+    );
+    expect(
+      new Set(mediumBoxes.filter(({ top }) => top === mediumBoxes[0]?.top).map(({ left }) => left))
+        .size,
+    ).toBeLessThanOrEqual(3);
+    await capture(page, 'catalogue-overview-cards-en-900-light.png');
 
-test('published Catalogue media preserves resolution in browse and detail frames', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 1000 });
-  await mockCatalogue(page);
-  await mockPublishedCatalogueImages(page);
-  await page.goto(`${englishOrigin}/catalogue`);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expectNoOverflow(page);
+    const mobileBoxes = await overviewCards.evaluateAll((cards) =>
+      cards.map((card) => card.getBoundingClientRect().left),
+    );
+    expect(new Set(mobileBoxes).size).toBe(1);
+    await capture(page, 'catalogue-overview-cards-en-390-light.png');
 
-  const browseImage = page.getByAltText('Тантал Москвич-426');
-  await expect(browseImage).toBeVisible();
-  await expect(browseImage).toHaveAttribute('width', '960');
-  await expect(browseImage).toHaveAttribute('height', '640');
-  await expect
-    .poll(() => browseImage.evaluate((image: HTMLImageElement) => image.naturalWidth))
-    .toBe(960);
-  expect(await browseImage.evaluate((image) => getComputedStyle(image).objectFit)).toBe('contain');
-  expect(
-    await browseImage.evaluate((image) => getComputedStyle(image.parentElement!).aspectRatio),
-  ).toBe('4 / 3');
+    await page.goto(`${russianOrigin}/catalogue`);
+    await expect(page.getByRole('link', { name: /Саратовская линия/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: /IST Models/ })).toContainText('Готовится');
+    await expectNoOverflow(page);
+    await capture(page, 'catalogue-overview-cards-ru-390-light.png');
 
-  await page.getByRole('link', { name: /Москвич-426/ }).click();
-  const detailImage = page.getByAltText('Тантал Москвич-426');
-  await expect(detailImage).toHaveAttribute('width', '1536');
-  await expect(detailImage).toHaveAttribute('height', '1024');
-  await expect
-    .poll(() => detailImage.evaluate((image: HTMLImageElement) => image.naturalWidth))
-    .toBe(1536);
-  expect(await detailImage.evaluate((image) => getComputedStyle(image).objectFit)).toBe('contain');
-  expect(
-    await detailImage.evaluate((image) => getComputedStyle(image.parentElement!).aspectRatio),
-  ).toBe('620 / 343');
+    await page.goto(`${englishOrigin}/catalogue/search?focusSearch=true`);
+    const makerPicker = page.getByLabel('Scale-model maker / publisher');
+    await makerPicker.click();
+    await expect(page.getByRole('option', { name: /IST Models/ })).toHaveCount(0);
+    await page.keyboard.press('Escape');
 
-  const imageSource = await detailImage.getAttribute('src');
-  const enlarge = page.getByRole('button', { name: 'Enlarge image', exact: true });
-  await enlarge.click();
-  const viewer = page.getByRole('dialog', { name: 'Photo viewer', exact: true });
-  await expect(viewer).toBeVisible();
-  await expect(viewer.locator('img')).toHaveAttribute('src', imageSource!);
-  await viewer.getByRole('button', { name: 'Close photo viewer', exact: true }).press('Escape');
-  await expect(viewer).toHaveCount(0);
-  await expect(enlarge).toBeFocused();
+    await page.goto(`${englishOrigin}/catalogue`);
+    await page.getByRole('link', { name: /DeAgostini/ }).click();
+    await expect(page).toHaveURL(`${englishOrigin}/catalogue/manufacturers/${deagostiniId}`);
+    await expect(page.getByRole('heading', { level: 1, name: 'DeAgostini' })).toBeVisible();
+    for (const [seriesId, name, count] of deagostiniSeries) {
+      const card = page.locator(`a[href="/en/catalogue/series/${seriesId}"]`);
+      await expect(card).toContainText(name);
+      await expect(card).toContainText(String(count));
+      await expect(card.getByRole('img')).toBeVisible();
+    }
+    await expectNoOverflow(page);
+  },
+);
 
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.evaluate(() => localStorage.setItem('oma-verstas.theme', 'dark'));
-  await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(detailImage).toBeVisible();
-  await expectNoOverflow(page);
-});
+test(
+  'owner Catalogue tools and empty Favourites stay bounded at desktop and mobile widths',
+  { tag: '@web-release' },
+  async ({ page }) => {
+    await mockOwnerCatalogueTools(page);
+    for (const [width, name] of [
+      [1440, 'desktop'],
+      [390, 'mobile'],
+    ] as const) {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 1000 });
 
-test('Russian Catalogue route is translated and functional', async ({ page }) => {
-  await mockCatalogue(page, 'ru');
-  await page.goto(`${russianOrigin}/catalogue`);
-  await expect(page.getByRole('heading', { level: 1, name: 'Каталог' })).toBeVisible();
-  await expect(page.getByLabel('Поиск по Каталогу')).toBeVisible();
-  await expect(page.getByLabel('Изготовитель модели / издатель')).toBeVisible();
-  await expect(page.getByLabel('Марка автомобиля')).toBeVisible();
-  await expect(page.getByText('Результатов в каталоге: 1')).toBeVisible();
-  await expect(page.getByRole('img', { name: 'Изображения пока нет' })).toBeVisible();
-  await capture(page, 'catalogue-browse-ru.png');
-});
+      await page.goto(
+        `${englishOrigin}/catalogue/manage?kind=manufacturers&edit=${catalogueItem.manufacturer.id}`,
+      );
+      await expect(
+        page.getByRole('heading', { level: 1, name: 'Edit manufacturer: Radon' }),
+      ).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Save', exact: true })).toBeVisible();
+      await expectNoOverflow(page);
+      await captureCompletion(page, `owner-workspace-${name}.png`);
+
+      const englishLogo = page.locator('[data-logo-language="en"]');
+      await englishLogo.getByRole('button', { name: 'Add logo' }).click();
+      await englishLogo.locator('input[type="file"]').setInputFiles({
+        name: 'radon-logo.png',
+        mimeType: 'image/png',
+        buffer: Buffer.from(
+          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
+          'base64',
+        ),
+      });
+      await englishLogo.locator('select[name="logoRights"]').selectOption('generated');
+      await expect(englishLogo.getByLabel('Original source URL')).toHaveCount(0);
+      await expectNoOverflow(page);
+      await captureCompletion(page, `logos-${name}.png`);
+
+      await page.goto(`${englishOrigin}/catalogue/logos`);
+      await expect(
+        page.getByRole('heading', { level: 1, name: 'Not available yet' }),
+      ).toBeVisible();
+      await page.goto(`${englishOrigin}/wishlist`);
+      await expect(page.getByRole('heading', { level: 1, name: 'My Favourites' })).toBeVisible();
+      await expect(page.getByText('No Favourites items in this view')).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Add wanted model' })).toHaveCount(0);
+      await expectNoOverflow(page);
+      await captureCompletion(page, `wishlist-${name}.png`);
+    }
+  },
+);
+
+test(
+  'Russian logo form stays bounded at the intermediate width',
+  { tag: '@web-release' },
+  async ({ page }) => {
+    await page.setViewportSize({ width: 900, height: 1000 });
+    await mockOwnerCatalogueTools(page, 'ru');
+    await page.goto(
+      `${russianOrigin}/catalogue/manage?kind=manufacturers&edit=${catalogueItem.manufacturer.id}`,
+    );
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Радон');
+    await expect(page.getByRole('heading', { name: 'Логотип', exact: true })).toBeVisible();
+    await expectNoOverflow(page);
+    await captureCompletion(page, 'logos-ru-900.png');
+  },
+);
+
+test(
+  'merged URLs adopt the backend canonical Catalogue identity',
+  { tag: '@web-release' },
+  async ({ page }) => {
+    await mockCatalogue(page);
+    await page.goto(`${englishOrigin}/catalogue/items/retired-record`);
+    await expect(page).toHaveURL(`${englishOrigin}/catalogue/items/${canonicalId}`);
+    await expect(page.getByRole('heading', { level: 1, name: 'Москвич-426' })).toBeVisible();
+  },
+);
+
+test(
+  'invalid Catalogue identity fails safely without rendering record detail',
+  { tag: '@web-release' },
+  async ({ page }) => {
+    await mockCatalogue(page);
+    await page.goto(`${englishOrigin}/catalogue/items/missing-record`);
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Catalogue record not found' }),
+    ).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Москвич-426' })).toHaveCount(0);
+  },
+);
+
+test(
+  'mobile drawer, filters, detail, and back navigation form one bounded flow',
+  { tag: '@web-release' },
+  async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await mockCatalogue(page);
+    await page.goto(`${englishOrigin}/catalogue`);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await capture(page, 'catalogue-browse-mobile-light.png');
+    await page.getByRole('button', { name: 'Open navigation' }).click();
+    const drawer = page.getByRole('dialog', { name: 'Navigate' });
+    await drawer.getByRole('button', { name: 'Catalogue', exact: true }).click();
+    await drawer.getByRole('link', { name: /Saratov line/ }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Saratov line' })).toBeVisible();
+    await expect(page.getByRole('img', { name: 'No Catalogue image yet' })).toBeVisible();
+    await expectPlaceholderBrandAsset(page);
+    await page.getByText('Search and filters', { exact: true }).click();
+    await page.getByLabel('Search in this section').fill('Москвич');
+    await page
+      .locator('.catalogue-model-browser')
+      .getByRole('button', { name: 'Search', exact: true })
+      .click();
+    await page.getByRole('link', { name: /Москвич-426/ }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Москвич-426' })).toBeVisible();
+    await expectNoOverflow(page);
+    await page
+      .getByRole('navigation', { name: 'Breadcrumbs' })
+      .getByRole('link', { name: 'Catalogue' })
+      .click();
+    await expect(page).toHaveURL(`${englishOrigin}/catalogue`);
+  },
+);
+
+test(
+  'Catalogue browse and detail remain bounded at required viewport widths',
+  { tag: '@web-release' },
+  async ({ page }) => {
+    await mockCatalogue(page);
+    for (const width of [320, 390, 768, 1440, 1920]) {
+      await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
+      await page.goto(`${englishOrigin}/catalogue/search`);
+      await expect(page.getByRole('heading', { level: 1, name: 'Search Catalogue' })).toBeVisible();
+      await expect(page.getByRole('img', { name: 'No Catalogue image yet' })).toBeVisible();
+      await expectNoOverflow(page);
+      await page.goto(`${englishOrigin}/catalogue/items/${catalogueId}`);
+      await expect(page.getByRole('heading', { level: 1, name: 'Москвич-426' })).toBeVisible();
+      await expect(page.getByRole('img', { name: 'No Catalogue image yet' })).toBeVisible();
+      await expectNoOverflow(page);
+      if (width === 390) await capture(page, 'catalogue-detail-mobile.png');
+    }
+  },
+);
+
+test(
+  'published Catalogue media preserves resolution in browse and detail frames',
+  { tag: '@web-release' },
+  async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await mockCatalogue(page);
+    await mockPublishedCatalogueImages(page);
+    await page.goto(`${englishOrigin}/catalogue/search`);
+
+    const browseImage = page.getByAltText('Тантал Москвич-426');
+    await expect(browseImage).toBeVisible();
+    await expect(browseImage).toHaveAttribute('width', '960');
+    await expect(browseImage).toHaveAttribute('height', '640');
+    await expect
+      .poll(() => browseImage.evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBe(960);
+    expect(await browseImage.evaluate((image) => getComputedStyle(image).objectFit)).toBe(
+      'contain',
+    );
+    expect(
+      await browseImage.evaluate((image) => getComputedStyle(image.parentElement!).aspectRatio),
+    ).toBe('3 / 2');
+
+    await page.getByRole('link', { name: /Москвич-426/ }).click();
+    const detailImage = page.getByAltText('Тантал Москвич-426');
+    await expect(detailImage).toHaveAttribute('width', '1536');
+    await expect(detailImage).toHaveAttribute('height', '1024');
+    await expect
+      .poll(() => detailImage.evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBe(1536);
+    expect(await detailImage.evaluate((image) => getComputedStyle(image).objectFit)).toBe(
+      'contain',
+    );
+    expect(
+      await detailImage.evaluate((image) => getComputedStyle(image.parentElement!).aspectRatio),
+    ).toBe('620 / 343');
+
+    const imageSource = await detailImage.getAttribute('src');
+    const enlarge = page.getByRole('button', { name: 'Enlarge image', exact: true });
+    await enlarge.click();
+    const viewer = page.getByRole('dialog', { name: 'Photo viewer', exact: true });
+    await expect(viewer).toBeVisible();
+    await expect(viewer.locator('img')).toHaveAttribute('src', imageSource!);
+    await viewer.getByRole('button', { name: 'Close photo viewer', exact: true }).press('Escape');
+    await expect(viewer).toHaveCount(0);
+    await expect(enlarge).toBeFocused();
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(detailImage).toBeVisible();
+    await expectNoOverflow(page);
+  },
+);
+
+test(
+  'Russian Catalogue route is translated and functional',
+  { tag: '@web-release' },
+  async ({ page }) => {
+    await mockCatalogue(page, 'ru');
+    await page.goto(`${russianOrigin}/catalogue`);
+    await expect(page.getByRole('heading', { level: 1, name: 'Каталог' })).toBeVisible();
+    await page.goto(`${russianOrigin}/catalogue/search?focusSearch=true`);
+    await expect(page.getByRole('searchbox', { name: 'Поиск по Каталогу' })).toBeVisible();
+    await expect(page.getByLabel('Изготовитель модели / издатель')).toBeVisible();
+    await expect(page.getByLabel('Марка автомобиля')).toBeVisible();
+    await expect(page.getByText('Результатов в каталоге: 1')).toBeVisible();
+    await expect(page.getByRole('img', { name: 'Изображения пока нет' })).toBeVisible();
+    await capture(page, 'catalogue-browse-ru.png');
+  },
+);

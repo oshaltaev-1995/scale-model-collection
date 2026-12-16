@@ -102,8 +102,8 @@ jobs:
             await browser.close();
           }
           JS
-      - name: Run isolated Playwright journey with the real R1B Catalogue fixture
-        run: make e2e
+      - name: Verify the public web release with the real R1B Catalogue fixture
+        run: make e2e-web
         working-directory: .
       - name: Collect E2E diagnostics
         if: failure()

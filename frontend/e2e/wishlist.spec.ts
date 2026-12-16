@@ -10,7 +10,7 @@ const secondCollectionId = '33333333-3333-4333-8333-333333333333';
 const wishlistId = '44444444-4444-4444-8444-444444444444';
 const itemId = '55555555-5555-4555-8555-555555555555';
 
-async function mockSession(page: Page): Promise<void> {
+async function mockSession(page: Page, locale: 'en' | 'ru' = 'en'): Promise<void> {
   await mockSharedAuthenticatedApis(page);
   await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'phase5-csrf', url: origin }]);
   await page.route('**/api/v1/auth/csrf', (route) =>
@@ -23,7 +23,7 @@ async function mockSession(page: Page): Promise<void> {
       body: JSON.stringify({
         id: userId,
         email: 'phase5@example.com',
-        preferred_locale: 'en',
+        preferred_locale: locale,
         preferred_currency: 'EUR',
         status: 'active',
         default_collection_id: defaultCollectionId,
@@ -109,116 +109,213 @@ async function mockSession(page: Page): Promise<void> {
   );
 }
 
-test('Catalogue Wishlist selection keeps one exact canonical relationship across retries', async ({
-  page,
-}) => {
-  await mockSession(page);
-  const catalogueItemId = '66666666-6666-4666-8666-666666666666';
-  const catalogueItem = {
-    id: catalogueItemId,
+const releaseCatalogueId = '66666666-6666-4666-8666-666666666666';
+
+function releaseModel(name: string, manufacturer: string) {
+  return {
+    id: releaseCatalogueId,
     manufacturer: {
       id: '77777777-7777-4777-8777-777777777777',
-      name: 'Saratov',
+      name: manufacturer,
       created_at: '2026-08-23T10:00:00Z',
       updated_at: '2026-08-23T10:00:00Z',
     },
     brand: { id: '88888888-8888-4888-8888-888888888888', name: 'VAZ' },
-    series: {
-      id: '99999999-9999-4999-8999-999999999999',
-      manufacturer_id: '77777777-7777-4777-8777-777777777777',
-      name: 'Saratov historical lineage',
-      created_at: '2026-08-23T10:00:00Z',
-      updated_at: '2026-08-23T10:00:00Z',
-    },
+    series: null,
     scale: null,
-    name: 'VAZ-2101',
+    name,
     article_number: 'A9',
     issue_number: null,
     prototype_model: 'VAZ-2101',
-    colour_name: 'red',
+    colour_name: null,
     release_date: null,
     created_at: '2026-08-23T10:00:00Z',
     updated_at: '2026-08-23T10:00:00Z',
     aliases: [],
     primary_image: null,
   };
-  let cataloguePutCount = 0;
-  let activeItems: Record<string, unknown>[] = [];
-  await page.route('**/api/v1/catalogue/items?**', (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({ items: [catalogueItem], page: 1, page_size: 24, total: 1 }),
-    }),
-  );
-  await page.route('**/api/v1/wishlist**', async (route) => {
-    if (
-      route.request().method() === 'PUT' &&
-      new URL(route.request().url()).pathname.endsWith(`/wishlist/catalogue/${catalogueItemId}`)
-    ) {
-      cataloguePutCount += 1;
-      const row = {
+}
+
+const releaseLocales = [
+  {
+    locale: 'en',
+    origin: englishOrigin,
+    model: 'VAZ-2101',
+    manufacturer: 'Saratov',
+    add: 'Add to Favourites',
+    added: 'In Favourites',
+    addError: 'Could not update this Favourites item.',
+    navigation: 'Favourites',
+    heading: 'My Favourites',
+    removal: 'Remove this Favourites item?',
+    cancel: 'Cancel',
+    remove: 'Remove',
+    empty: 'No Favourites items in this view',
+  },
+  {
+    locale: 'ru',
+    origin: russianOrigin,
+    model: 'ВАЗ-2101',
+    manufacturer: 'Саратов',
+    add: 'В избранное',
+    added: 'В избранном',
+    addError: 'Не удалось обновить эту запись избранного.',
+    navigation: 'Избранное',
+    heading: 'Моё избранное',
+    removal: 'Удалить эту модель из избранного?',
+    cancel: 'Отмена',
+    remove: 'Удалить',
+    empty: 'В этом разделе избранного пока пусто',
+  },
+] as const;
+
+for (const copy of releaseLocales) {
+  test(
+    `Favourites keeps canonical identity through retry and removal (${copy.locale})`,
+    {
+      tag: '@web-release',
+    },
+    async ({ page }) => {
+      await mockSession(page, copy.locale);
+      const detailPath = '/catalogue/items/' + releaseCatalogueId;
+      await page.route('**/api/v1' + detailPath, (route) =>
+        route.fulfill({ json: releaseModel(copy.model, copy.manufacturer) }),
+      );
+      const saved = {
         id: wishlistId,
-        name: catalogueItem.name,
-        manufacturer: catalogueItem.manufacturer.name,
-        model_number: null,
-        article_number: catalogueItem.article_number,
-        series: catalogueItem.series.name,
-        scale: null,
-        desired_variant: null,
-        desired_condition: null,
-        maximum_price: null,
-        currency: null,
-        priority: 'normal',
-        notes: null,
-        target_collection_id: null,
-        catalogue_item_id: catalogueItemId,
+        name: 'Original saved name',
+        manufacturer: 'Original saved manufacturer',
+        catalogue_item_id: releaseCatalogueId,
+        catalogue_display_name: copy.model,
+        catalogue_manufacturer: copy.manufacturer,
+        article_number: 'A9',
         state: 'active',
-        fulfilled_at: null,
-        fulfilled_collection_item_id: null,
-        dismissed_at: null,
-        created_at: '2026-08-23T10:00:00Z',
-        updated_at: '2026-08-23T10:00:00Z',
       };
-      activeItems = [row];
-      await route.fulfill({
-        status: 200,
-        contentType: 'application/json',
-        body: JSON.stringify(row),
-      });
-      return;
-    }
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({
-        items: activeItems,
-        page: 1,
-        page_size: 24,
-        total: activeItems.length,
-      }),
-    });
-  });
+      let active = false;
+      const writes: { method: string; path: string }[] = [];
+      const savedPath = '/api/v1/wishlist/catalogue/' + releaseCatalogueId;
+      const dismissPath = '/api/v1/wishlist/' + wishlistId + '/dismiss';
+      await page.route(
+        (url) =>
+          url.pathname === '/api/v1/wishlist' || url.pathname.startsWith('/api/v1/wishlist/'),
+        async (route) => {
+          const request = route.request();
+          const url = new URL(request.url());
+          const method = request.method();
+          if (method !== 'GET') writes.push({ method, path: url.pathname });
+          if (method === 'PUT' && url.pathname === savedPath) {
+            if (writes.length === 1) {
+              await route.fulfill({ status: 503, json: { detail: { code: 'TEST_RETRY' } } });
+            } else {
+              active = true;
+              await route.fulfill({ json: saved });
+            }
+          } else if (method === 'GET' && url.pathname === '/api/v1/wishlist') {
+            expect(url.searchParams.get('state')).toBe('active');
+            expect(url.searchParams.get('catalogue_only')).toBe('true');
+            const rows = active ? [saved] : [];
+            await route.fulfill({
+              json: { items: rows, page: 1, page_size: 12, total: rows.length },
+            });
+          } else if (method === 'POST' && url.pathname === dismissPath) {
+            active = false;
+            await route.fulfill({ json: { ...saved, state: 'dismissed' } });
+          } else {
+            await route.fulfill({
+              status: 400,
+              json: { detail: { code: 'UNEXPECTED_FAVOURITES_ROUTE' } },
+            });
+          }
+        },
+      );
 
-  await page.goto(`${origin}/wishlist`);
-  await page.getByRole('button', { name: 'Add wanted model' }).first().click();
-  let dialog = page.getByRole('dialog');
-  await dialog.getByLabel('Search Catalogue').fill('VAZ-2101');
-  await dialog.getByRole('button', { name: 'Search', exact: true }).click();
-  await expect(dialog.locator('app-catalogue-media-placeholder')).toBeVisible();
-  await dialog.getByRole('button', { name: /VAZ-2101/ }).click();
-  await dialog.getByRole('button', { name: 'Save' }).click();
-  await expect(page.getByRole('heading', { name: 'VAZ-2101' })).toHaveCount(1);
+      await page.goto(copy.origin + detailPath);
+      const add = page.getByRole('button', { name: copy.add, exact: true });
+      await add.click();
+      await expect(page.getByRole('alert')).toContainText(copy.addError);
+      await expect(add).toHaveAttribute('aria-pressed', 'false');
+      await add.click();
+      await expect(page.getByRole('button', { name: copy.added, exact: true })).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      await page.getByRole('link', { name: copy.navigation, exact: true }).click();
+      await expect(page.getByRole('heading', { level: 1, name: copy.heading })).toBeVisible();
+      const card = page.locator('.wishlist-card');
+      await expect(card).toHaveCount(1);
+      await expect(card.getByRole('link', { name: copy.model })).toHaveAttribute(
+        'href',
+        new URL(copy.origin).pathname + detailPath,
+      );
+      await expect(card).toContainText(copy.manufacturer);
+      await expect(card).not.toContainText('Original saved name');
 
-  await page.getByRole('button', { name: 'Add wanted model' }).first().click();
-  dialog = page.getByRole('dialog');
-  await dialog.getByLabel('Search Catalogue').fill('VAZ-2101');
-  await dialog.getByRole('button', { name: 'Search', exact: true }).click();
-  await dialog.getByRole('button', { name: /VAZ-2101/ }).click();
-  await dialog.getByRole('button', { name: 'Save' }).click();
-  await expect(page.getByRole('heading', { name: 'VAZ-2101' })).toHaveCount(1);
-  expect(cataloguePutCount).toBe(2);
-});
+      const remove = card.getByRole('button', { pressed: true });
+      const dialog = page.getByRole('dialog', { name: copy.removal });
+      await remove.click();
+      await dialog.getByRole('button', { name: copy.cancel, exact: true }).click();
+      await expect(remove).toBeFocused();
+      expect(writes).toEqual([
+        { method: 'PUT', path: savedPath },
+        { method: 'PUT', path: savedPath },
+      ]);
+
+      await remove.click();
+      await dialog.getByRole('button', { name: copy.remove, exact: true }).click();
+      await expect(page.getByText(copy.empty, { exact: true })).toBeVisible();
+      await expect(card).toHaveCount(0);
+      expect(writes).toEqual([
+        { method: 'PUT', path: savedPath },
+        { method: 'PUT', path: savedPath },
+        { method: 'POST', path: dismissPath },
+      ]);
+    },
+  );
+}
+
+test(
+  'guest Favourites asks for sign-in and preserves the public model destination',
+  {
+    tag: '@web-release',
+  },
+  async ({ page }) => {
+    await mockSession(page);
+    await page.route('**/api/v1/auth/me', (route) =>
+      route.fulfill({ status: 401, json: { detail: { code: 'AUTH_SESSION_EXPIRED' } } }),
+    );
+    const detailPath = '/catalogue/items/' + releaseCatalogueId;
+    await page.route('**/api/v1' + detailPath, (route) =>
+      route.fulfill({ json: releaseModel('VAZ-2101', 'Saratov') }),
+    );
+    const wishlistRequests: string[] = [];
+    await page.route(
+      (url) => url.pathname === '/api/v1/wishlist' || url.pathname.startsWith('/api/v1/wishlist/'),
+      async (route) => {
+        wishlistRequests.push(route.request().method());
+        await route.fulfill({ status: 401, json: { detail: { code: 'AUTH_REQUIRED' } } });
+      },
+    );
+
+    await page.goto(
+      englishOrigin + detailPath + '?addToCollection=legacy&ownership=owned&from=catalogue',
+    );
+    const heart = page.getByRole('button', { name: 'Add to Favourites', exact: true });
+    await heart.click();
+    const invitation = page.getByRole('dialog', { name: 'Sign in to use Favourites' });
+    const signIn = invitation.getByRole('link', { name: 'Sign in', exact: true });
+    await expect(signIn).toHaveAttribute(
+      'href',
+      '/en/login?returnUrl=' + encodeURIComponent(detailPath + '?from=catalogue'),
+    );
+    await page.keyboard.press('Escape');
+    await expect(invitation).toHaveCount(0);
+    await expect(heart).toBeFocused();
+    await page.getByRole('link', { name: 'Favourites', exact: true }).click();
+    await expect(page).toHaveURL(englishOrigin + '/login?returnUrl=%2Fwishlist');
+    await expect(page.getByRole('heading', { level: 1, name: 'Sign in' })).toBeVisible();
+    expect(wishlistRequests).toEqual([]);
+  },
+);
 
 test('phone Wishlist add, priority, target, and transactional acquired conversion', async ({
   page,

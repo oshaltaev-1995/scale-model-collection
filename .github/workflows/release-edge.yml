@@ -103,6 +103,7 @@ jobs:
               raise SystemExit("immutable edge image has Critical/High findings")
 
       - name: Retain sanitized scan evidence
+        if: ${{ !cancelled() && steps.image.conclusion == 'success' }}
         uses: actions/upload-artifact@v6
         with:
           name: edge-image-security-${{ github.sha }}

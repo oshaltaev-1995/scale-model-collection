@@ -10,6 +10,12 @@
         bring together models, series and variations in one place, making it easy to discover new
         releases and save models to your favourites.
       </p>
+      <a class="hero-support" routerLink="/support-project">
+        <span i18n="@@discoverySupport">Support project</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" />
+        </svg>
+      </a>
     </div>
     <div class="hero-cars" aria-hidden="true">
       <img
@@ -21,12 +27,6 @@
         decoding="async"
       />
     </div>
-    <a class="hero-support" routerLink="/support-project">
-      <span i18n="@@discoverySupport">Support project</span>
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-        <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" />
-      </svg>
-    </a>
   </section>
 
   @if (error()) {
@@ -37,7 +37,7 @@
   }
 
   <section class="discovery-section" aria-labelledby="discovery-makers-title">
-    <h2 id="discovery-makers-title" i18n="@@catalogueSectionsTitle">Catalogue sections</h2>
+    <h2 id="discovery-makers-title" i18n="@@catalogueSectionsTitle">Manufacturers</h2>
     @if (loading() && !data()) {
       <p class="discovery-loading" role="status" i18n="@@discoveryLoading">Loading catalogue…</p>
     } @else if (catalogues().length) {
@@ -45,7 +45,7 @@
         <button
           class="carousel-arrow previous"
           type="button"
-          aria-label="Previous catalogue sections"
+          aria-label="Previous manufacturers"
           i18n-aria-label="@@discoveryPreviousSections"
           aria-controls="discovery-manufacturers"
           (click)="manufacturersTrack.move(-1)"
@@ -95,7 +95,7 @@
         <button
           class="carousel-arrow next"
           type="button"
-          aria-label="Next catalogue sections"
+          aria-label="Next manufacturers"
           i18n-aria-label="@@discoveryNextSections"
           aria-controls="discovery-manufacturers"
           (click)="manufacturersTrack.move(1)"
@@ -107,7 +107,7 @@
       </div>
     } @else if (!error()) {
       <p class="discovery-loading" i18n="@@discoveryNoSections">
-        Published catalogue sections will appear here.
+        Published manufacturers will appear here.
       </p>
     }
   </section>
@@ -143,6 +143,7 @@
                 [query]="itemQuery"
                 [refreshItems]="refreshPopularModels"
                 [showSeries]="false"
+                [compactVehicleTitle]="true"
                 (created)="load()"
               />
             </li>

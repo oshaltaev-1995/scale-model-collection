@@ -78,7 +78,7 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
   protected readonly brandOptions = signal<SearchablePickerOption[]>([]);
   protected readonly filtersLoading = signal(false);
   protected readonly filtersError = signal('');
-  protected readonly filtersExpanded = signal(true);
+  protected readonly filtersExpanded = signal(false);
   protected readonly parentContextQuery = signal<Record<string, string | null>>({});
   private readonly returnQuery = signal<Record<string, string[]>>({});
   protected brandId = '';

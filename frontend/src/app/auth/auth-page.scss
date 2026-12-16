@@ -117,9 +117,10 @@ button,
   min-height: 48px;
   padding: 12px 20px;
   border: 1px solid #243447;
-  border-radius: 24px;
+  border-radius: 999px;
   background: #243447;
   color: #f5efe8;
+  box-shadow: 0 2px 5px rgb(36 52 71 / 12%);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -129,15 +130,18 @@ button,
 
 button:hover:not(:disabled),
 .verification-result .button-link:hover {
-  background: #192431;
+  border-color: #a8393c;
+  background: #a8393c;
   color: #f5efe8;
   text-decoration: none;
 }
 
 button:disabled {
-  background: #d3d6da;
-  border-color: #d3d6da;
-  color: #526170;
+  background: #243447;
+  border-color: #243447;
+  color: #f5efe8;
+  box-shadow: none;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
@@ -154,10 +158,16 @@ a:hover {
 
 a:focus-visible,
 button:focus-visible,
-input:focus-visible,
 summary:focus-visible {
-  outline: 3px solid #a8393c;
-  outline-offset: 3px;
+  outline: 2px solid #243447;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+input:focus-visible {
+  outline: 2px solid #243447;
+  outline-offset: 2px;
+  box-shadow: none;
 }
 
 .auth-links {

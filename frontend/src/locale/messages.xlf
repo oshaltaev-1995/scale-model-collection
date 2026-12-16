@@ -31580,7 +31580,7 @@
         <source>Search in this section</source>
       </trans-unit>
       <trans-unit id="catalogueSectionsTitle" datatype="html">
-        <source>Catalogue sections</source>
+        <source>Manufacturers</source>
       </trans-unit>
       <trans-unit id="catalogueSectionEmpty" datatype="html">
         <source>There are no models in this section yet.</source>
@@ -31616,13 +31616,13 @@
         <source>An independent catalogue of Soviet vehicle scale models from different manufacturers. We bring together models, series and variations in one place, making it easy to discover new releases and save models to your favourites.</source>
       </trans-unit>
       <trans-unit id="discoveryPreviousSections" datatype="html">
-        <source>Previous catalogue sections</source>
+        <source>Previous manufacturers</source>
       </trans-unit>
       <trans-unit id="discoveryNextSections" datatype="html">
-        <source>Next catalogue sections</source>
+        <source>Next manufacturers</source>
       </trans-unit>
       <trans-unit id="discoveryNoSections" datatype="html">
-        <source>Published catalogue sections will appear here.</source>
+        <source>Published manufacturers will appear here.</source>
       </trans-unit>
       <trans-unit id="releaseUnavailableTitle" datatype="html">
         <source>Not available yet</source>
@@ -31640,10 +31640,10 @@
         <source>All catalogue sections</source>
       </trans-unit>
       <trans-unit id="catalogueNavigationSectionsEmpty" datatype="html">
-        <source>No catalogue sections are available yet.</source>
+        <source>No manufacturers are available yet.</source>
       </trans-unit>
       <trans-unit id="catalogueBackToSections" datatype="html">
-        <source>Back to catalogue sections</source>
+        <source>Back to manufacturers</source>
       </trans-unit>
       <trans-unit id="catalogueExecutionLabel" datatype="html">
         <source>Execution</source>

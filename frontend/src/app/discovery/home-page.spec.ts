@@ -22,6 +22,7 @@ class CatalogueCardStub {
   readonly query = input.required<CatalogueItemQuery>();
   readonly refreshItems = input<unknown>();
   readonly showSeries = input(true);
+  readonly compactVehicleTitle = input(false);
   readonly created = output<void>();
 }
 
@@ -64,7 +65,7 @@ describe('DiscoveryHomePage', () => {
 
   it('describes the catalogue and Favourites without promising a live personal collection', () => {
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.querySelector('#discovery-makers-title')?.textContent).toBe('Catalogue sections');
+    expect(root.querySelector('#discovery-makers-title')?.textContent).toBe('Manufacturers');
     expect(root.querySelector('.hero-description')?.textContent).not.toContain(
       'build your personal collection',
     );
@@ -72,6 +73,19 @@ describe('DiscoveryHomePage', () => {
       'save models to your favourites',
     );
     expect(root.querySelector('a[href^="/collections"], a[href^="/items"]')).toBeNull();
+  });
+
+  it('keeps the original decorative photo behind one copy block and its support action', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const photo = root.querySelector<HTMLImageElement>('.hero-cars img');
+    expect(photo?.getAttribute('src')).toBe('images/mila-home-hero.webp');
+    expect(photo?.getAttribute('alt')).toBe('');
+    expect(root.querySelector('.hero-cars')?.getAttribute('aria-hidden')).toBe('true');
+    expect(root.querySelector('.hero-copy h1')).not.toBeNull();
+    expect(root.querySelector('.hero-copy .hero-description')).not.toBeNull();
+    expect(root.querySelector('.hero-copy .hero-support')?.getAttribute('href')).toBe(
+      '/support-project',
+    );
   });
 
   beforeEach(async () => {
@@ -139,6 +153,8 @@ describe('DiscoveryHomePage', () => {
     expect(
       fixture.nativeElement.querySelectorAll('#discovery-models app-catalogue-card'),
     ).toHaveLength(22);
+    const cards = fixture.debugElement.queryAll(By.directive(CatalogueCardStub));
+    expect(cards.every((card) => card.componentInstance.compactVehicleTitle())).toBe(true);
   });
 
   it('keeps every published manufacturer available in the carousel with real API counts', () => {

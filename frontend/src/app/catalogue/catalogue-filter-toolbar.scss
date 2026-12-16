@@ -7,6 +7,8 @@
   --smc-border-strong: #243447;
   --smc-control-hover: #d3d6da;
   --smc-accent-strong: #a8393c;
+  --smc-focus: #243447;
+  --smc-focus-edge: transparent;
   --ov-control-height: 44px;
   --ov-radius-sm: 8px;
   display: block;
@@ -142,14 +144,18 @@ button {
 }
 
 .clear-filters {
-  border: 2px solid #a8393c;
-  background: #f1dfda;
-  color: #852d30;
+  border-color: #243447;
+  background: #f5efe8;
+  color: #243447;
 }
 
 .clear-filters:hover:not(:disabled) {
+  border-color: #a8393c;
   background: #a8393c;
   color: #f5efe8;
+}
+.clear-filters:disabled {
+  background: #f5efe8;
 }
 
 button:disabled {
@@ -217,9 +223,12 @@ button:disabled {
 input:focus-visible,
 select:focus-visible,
 button:focus-visible,
-summary:focus-visible {
-  outline: 3px solid #a8393c;
-  outline-offset: 4px;
+summary:focus-visible,
+:host ::ng-deep app-searchable-picker input:focus-visible,
+:host ::ng-deep [catalogueContextFilters] select:focus-visible {
+  outline: 2px solid var(--smc-focus);
+  outline-offset: 3px;
+  box-shadow: none;
 }
 
 @media (width <= 900px) {

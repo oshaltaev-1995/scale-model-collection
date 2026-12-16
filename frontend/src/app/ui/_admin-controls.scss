@@ -13,12 +13,12 @@
   --smc-graphite: #192431;
   --smc-text-inverse: #f5efe8;
   --smc-control-background: #fff;
-  --smc-brass: #a63d40;
+  --smc-brass: #a8393c;
   --surface: #fff;
   --line: #d8d5d0;
   --muted-text: #526170;
-  --smc-accent: #a63d40;
-  --smc-accent-strong: #a63d40;
+  --smc-accent: #a8393c;
+  --smc-accent-strong: #a8393c;
   --smc-control-primary-background: #243447;
   --smc-control-primary-text: #f5efe8;
   --smc-font-ui: 'IBM Plex Sans Variable', 'IBM Plex Sans', sans-serif;
@@ -45,7 +45,7 @@
     border: 1px solid #243447;
     border-radius: 999px;
     padding: 10px 22px;
-    background: transparent;
+    background: #f5efe8;
     color: #243447;
     font:
       600 16px/1.4 'IBM Plex Sans Variable',
@@ -56,40 +56,47 @@
     white-space: normal;
     overflow-wrap: anywhere;
     cursor: pointer;
+    box-shadow: 0 2px 5px rgb(36 52 71 / 12%);
   }
-  :is(#{$buttons}, #{$links}):not(:disabled):hover {
-    background: #e8e1d8;
-    color: #192431;
+  :is(#{$buttons}, #{$links}):not(:disabled, [aria-disabled='true']):hover {
+    background: #f5efe8;
+    color: #243447;
     text-decoration: none;
+    box-shadow: 0 4px 10px rgb(36 52 71 / 16%);
   }
   :is(#{$buttons}, #{$links}).primary {
     border-color: #243447;
     background: #243447;
     color: #f5efe8;
   }
-  :is(#{$buttons}, #{$links}).primary:not(:disabled):hover {
-    border-color: #172430;
-    background: #172430;
+  :is(#{$buttons}, #{$links}).primary:not(:disabled, [aria-disabled='true']):hover {
+    border-color: #243447;
+    background: #243447;
     color: #f5efe8;
   }
   :is(#{$buttons}, #{$links}):is(.danger, .danger-outline, .disable-action) {
-    border-color: #a63d40;
-    color: #a63d40;
+    border-color: #a8393c;
+    color: #a8393c;
   }
-  :is(#{$buttons}, #{$links}):is(.danger, .danger-outline, .disable-action):not(:disabled):hover,
+  :is(#{$buttons}, #{$links}):is(.danger, .danger-outline, .disable-action):not(
+      :disabled,
+      [aria-disabled='true']
+    ):hover,
   :is(#{$buttons}, #{$links}).primary.danger {
-    border-color: #a63d40;
-    background: #a63d40;
+    border-color: #a8393c;
+    background: #a8393c;
     color: #f5efe8;
   }
-  :is(#{$buttons}):disabled {
+  :is(#{$buttons}):is(:disabled, [aria-disabled='true']) {
     opacity: 0.5;
     cursor: default;
+    box-shadow: none;
   }
   :is(#{$buttons}, #{$links}):focus-visible,
   summary:focus-visible {
-    outline: 2px solid #a63d40;
-    outline-offset: 3px;
+    outline: 2px solid #243447;
+    outline-offset: 2px;
+    box-shadow: none;
   }
   :is(input:not([type='checkbox']):not([type='radio']):not([type='file']), select, textarea) {
     box-sizing: border-box;
@@ -104,9 +111,9 @@
     font: inherit;
   }
   :is(input, select, textarea):focus-visible {
-    border-color: #a63d40;
-    outline: 1px solid #a63d40;
-    outline-offset: 1px;
+    border-color: #b5bec8;
+    outline: 2px solid #243447;
+    outline-offset: 2px;
     box-shadow: none;
   }
   .picker-control input[role='combobox'][type='search'] {

@@ -20,6 +20,9 @@
 .catalogue-detail {
   background: #243447;
 }
+.standard-detail {
+  --catalogue-detail-favourite-active: #243447;
+}
 
 .detail-section-header {
   display: flex;
@@ -30,6 +33,28 @@
 
 .detail-section-header.has-record {
   min-height: 380px;
+}
+
+.standard-detail .detail-breadcrumbs ol,
+.standard-detail .detail-breadcrumbs li + li::before,
+.standard-detail .detail-section-title h2 {
+  color: #f5efe8;
+}
+.standard-detail .detail-section-title {
+  width: min(100%, 1100px);
+}
+.standard-detail .detail-section-title h2 {
+  font-size: clamp(32px, 5vw, 72px);
+  text-wrap: balance;
+}
+.standard-detail .detail-section-title h2.long-title {
+  font-size: clamp(28px, 4vw, 56px);
+}
+.standard-detail .record-maker {
+  color: #a8393c;
+}
+.standard-detail .detail-heading h1 {
+  color: #d3d6da;
 }
 
 .detail-breadcrumbs {

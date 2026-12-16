@@ -1,0 +1,53 @@
+{
+  "stand": "http://localhost:24300/ru/",
+  "scope": "Local frontend corrections from 16 December meeting, including shared admin controls and guest invitations",
+  "production_deployment": false,
+  "catalogue_data_changes": false,
+  "collections_enabled": false,
+  "automated_checks": {
+    "full_frontend_suite": {
+      "files": 137,
+      "passed": 1497
+    },
+    "final_focused_shell": 16,
+    "final_focused_auth_release_gates_wishlist": 74,
+    "lint": "PASS",
+    "i18n": {
+      "en": 4368,
+      "ru": 4368,
+      "result": "PASS"
+    },
+    "localized_production_build": "PASS",
+    "prettier_changed_supported_source_files": "PASS",
+    "diff_check": "PASS"
+  },
+  "browser": {
+    "locales": ["ru", "en"],
+    "widths_css_px": [390, 768, 1440],
+    "sessions": ["guest", "regular user", "local owner admin"],
+    "observed_js_errors": 0,
+    "physical_device_testing": false,
+    "account_mutations": "No account forms submitted; temporary name draft cancelled. Normal local owner login/logout and locale switching only."
+  },
+  "guest_checks": [
+    "Onscreen popular-model and detail hearts open sign-in invitation",
+    "Cancel and Escape return focus",
+    "Shift+Tab stays inside invitation",
+    "Login/register/language retain returnUrl",
+    "Wishlist redirects to login with wishlist returnUrl",
+    "No admin or collection entrances",
+    "Matching navy/cream pill buttons with clear primary and secondary actions",
+    "No horizontal overflow at all tested widths in RU and EN"
+  ],
+  "banner_comparison": {
+    "same_viewport_guest_user": "Identical image asset, object-fit, object-position, overlay and measured hero/copy/CTA bounds",
+    "desktop": [1440, 900],
+    "mobile": [390, 844],
+    "previous_preview_difference": "Guest1280x720 compared with user1440x900; responsive min-height and framing differ by viewport, not auth state"
+  },
+  "limits": [
+    "Browser viewport testing; no physical phone/tablet used",
+    "Existing configured build warnings remain; hard CSS budgets pass and no budget increased",
+    "Saratov-specific selector, datasets and illustration bindings were not changed"
+  ]
+}

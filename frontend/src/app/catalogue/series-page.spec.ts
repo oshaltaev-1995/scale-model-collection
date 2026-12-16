@@ -279,7 +279,7 @@ describe('CatalogueSeriesPage', () => {
     fixture.detectChanges();
     const toolbar = fixture.debugElement.query(By.directive(CatalogueFilterToolbar))
       .componentInstance as CatalogueFilterToolbar;
-    expect(toolbar.expanded).toBe(true);
+    expect(toolbar.expanded).toBe(false);
     expect(toolbar.hasContextFilters).toBe(true);
     expect(fixture.nativeElement.querySelector('#series-ownership')).not.toBeNull();
     toolbar.expandedChange.emit(false);

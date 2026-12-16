@@ -1,4 +1,7 @@
-<section class="catalogue-detail">
+<section
+  class="catalogue-detail"
+  [class.standard-detail]="item() && publicSectionKey(item()!) !== 'saratov-lineage'"
+>
   <header
     class="detail-section-header"
     [class.has-record]="item()"
@@ -47,7 +50,7 @@
     </nav>
     @if (item(); as record) {
       <div class="detail-section-title">
-        <h2>{{ sectionTitle(record) }}</h2>
+        <h2 [class.long-title]="sectionTitle(record).length > 36">{{ sectionTitle(record) }}</h2>
       </div>
     }
   </header>

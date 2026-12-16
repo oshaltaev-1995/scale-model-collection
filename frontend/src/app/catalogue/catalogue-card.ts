@@ -25,6 +25,8 @@ import { CatalogueEditLink } from './catalogue-edit-link';
     <div class="card-preview">
       <a
         class="catalogue-card"
+        [class.compact-vehicle-title]="compactVehicleTitle()"
+        [attr.aria-label]="compactVehicleTitle() ? item().name : null"
         [routerLink]="workspace.link('/catalogue/items', item().id)"
         [queryParams]="{ addToCollection: collectionIntent() }"
       >
@@ -41,7 +43,7 @@ import { CatalogueEditLink } from './catalogue-edit-link';
           <span class="card-maker">{{
             item().manufacturer.display_name || item().manufacturer.name
           }}</span>
-          <strong>{{ item().name }}</strong>
+          <strong [title]="item().name">{{ title() }}</strong>
           @if (meta()) {
             <span class="card-meta">{{ meta() }}</span>
           }
@@ -89,6 +91,7 @@ export class CatalogueCard {
   protected readonly release = inject(ReleaseFeatures);
   readonly item = input.required<CatalogueItemReference>();
   readonly showSeries = input(true);
+  readonly compactVehicleTitle = input(false);
   readonly query = input.required<CatalogueItemQuery>();
   readonly refreshItems = input<(() => Observable<CatalogueItemPage>) | null>(null);
   readonly created = output<void>();
@@ -100,6 +103,36 @@ export class CatalogueCard {
   protected readonly collectionIntent = computed(() =>
     this.release.personalCollectionsEnabled ? this.routeParams()?.get('addToCollection') : null,
   );
+
+  protected readonly title = computed(() => {
+    const item = this.item();
+    if (!this.compactVehicleTitle()) return item.name;
+    let vehicle = item.name;
+    const prototype = item.prototype_model?.trim();
+    // Imported prototype text is not necessarily localized. Only shorten a known
+    // prefix of the displayed name; unknown names and meaningful hyphens stay intact.
+    if (prototype && item.name.toLocaleLowerCase().startsWith(prototype.toLocaleLowerCase())) {
+      const remainder = item.name.slice(prototype.length);
+      if (!remainder || /^[\s·,;:—–()]/u.test(remainder)) {
+        vehicle = item.name.slice(0, prototype.length);
+      }
+    }
+    const colour = item.colour_name?.trim();
+    if (colour) {
+      for (const separator of [' · ', ' — ', ' – ', ', ']) {
+        const suffix = separator + colour;
+        if (vehicle.toLocaleLowerCase().endsWith(suffix.toLocaleLowerCase())) {
+          const withoutColour = vehicle.slice(0, -suffix.length).trimEnd();
+          if (withoutColour) vehicle = withoutColour;
+          break;
+        }
+      }
+    }
+    // The homepage presents only the vehicle. Explicit descriptive separators
+    // introduce release/colour qualifiers; internal model hyphens and slashes do not.
+    const qualifier = vehicle.search(/\s+[—–]\s+|,\s+/u);
+    return qualifier > 0 ? vehicle.slice(0, qualifier).trimEnd() : vehicle;
+  });
 
   protected readonly executionMatches = computed(() => {
     if (!this.query().q?.trim()) return [];

@@ -126,6 +126,9 @@ describe('CatalogueFilterToolbar', () => {
   });
 
   it('reports the native collapsed state without reopening on search updates', async () => {
+    fixture.componentRef.setInput('expanded', true);
+    fixture.detectChanges();
+    await fixture.whenStable();
     const expandedChanged = vi.fn();
     fixture.componentInstance.expandedChange.subscribe(expandedChanged);
     const details = fixture.nativeElement.querySelector('details') as HTMLDetailsElement;
@@ -154,13 +157,31 @@ describe('CatalogueFilterToolbar', () => {
     summary.click();
     fixture.detectChanges();
     await fixture.whenStable();
-    expect(details.open).toBe(false);
-    await vi.waitFor(() => expect(expandedChanged).toHaveBeenCalledExactlyOnceWith(false));
+    expect(details.open).toBe(true);
+    await vi.waitFor(() => expect(expandedChanged).toHaveBeenCalledExactlyOnceWith(true));
     summary.click();
     fixture.detectChanges();
     await fixture.whenStable();
-    expect(details.open).toBe(true);
-    await vi.waitFor(() => expect(expandedChanged).toHaveBeenLastCalledWith(true));
+    expect(details.open).toBe(false);
+    await vi.waitFor(() => expect(expandedChanged).toHaveBeenLastCalledWith(false));
+  });
+
+  it('starts collapsed while preserving an active query and filter values', async () => {
+    fixture.componentRef.setInput('search', 'Moskvich');
+    fixture.componentRef.setInput('activeFilters', true);
+    fixture.componentRef.setInput('sort', 'article');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect((fixture.nativeElement.querySelector('details') as HTMLDetailsElement).open).toBe(false);
+    expect(
+      (fixture.nativeElement.querySelector('input[type="search"]') as HTMLInputElement).value,
+    ).toBe('Moskvich');
+    expect((fixture.nativeElement.querySelector('select') as HTMLSelectElement).value).toBe(
+      'article',
+    );
+    expect(
+      (fixture.nativeElement.querySelector('.clear-filters') as HTMLButtonElement).disabled,
+    ).toBe(false);
   });
 
   it('opens the details for an explicit focus request and reveals the search without an arbitrary delay', async () => {

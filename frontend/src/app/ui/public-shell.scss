@@ -1,4 +1,10 @@
 :host {
+  --mila-primary: #f5efe8;
+  --mila-secondary: #243447;
+  --mila-accent: #a8393c;
+  --mila-button-shadow: 0 2px 4px rgb(25 36 49 / 18%);
+  --smc-focus: var(--mila-secondary);
+  --smc-focus-edge: transparent;
   display: block;
   min-height: 100dvh;
   background: #f5efe8;
@@ -22,7 +28,7 @@ a {
   font-weight: 400;
 }
 a:hover {
-  color: #f17b7f;
+  color: var(--mila-accent);
   text-decoration: none;
 }
 a:focus-visible,
@@ -38,7 +44,8 @@ button:focus-visible {
 }
 .main-navigation {
   font-family: 'Russo One', sans-serif;
-  font-size: 24px;
+  font-size: clamp(18px, 1.67vw, 24px);
+  text-transform: uppercase;
 }
 .main-navigation .active {
   text-decoration: none;
@@ -67,7 +74,7 @@ img {
   justify-content: flex-end;
   gap: 24px;
 }
-.utility-navigation a,
+.utility-navigation > a,
 .utility-navigation .utility-search {
   display: grid;
   min-width: 44px;
@@ -82,7 +89,7 @@ img {
   cursor: pointer;
 }
 .utility-navigation .utility-search:hover {
-  color: #f17b7f;
+  color: var(--mila-accent);
 }
 svg {
   width: 30px;
@@ -123,8 +130,11 @@ svg {
 }
 .footer-main a {
   text-align: left;
+  font-size: 24px;
+  text-transform: uppercase;
 }
 .footer-information {
+  gap: 11px;
   min-width: 0;
   align-items: flex-end;
   text-align: right;
@@ -142,6 +152,9 @@ svg {
   gap: 20px;
 }
 .support-button {
+  text-align: center;
+  text-transform: uppercase;
+  box-shadow: var(--mila-button-shadow);
   border-radius: 100px;
   background: #f5efe8;
   color: #192431;
@@ -157,11 +170,32 @@ svg {
   font-size: 14px;
 }
 .languages {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid rgb(245 239 232 / 25%);
+  border-radius: 999px;
   font-family: 'IBM Plex Sans Variable', 'IBM Plex Sans', sans-serif;
+}
+.languages a {
+  display: inline-flex;
+  min-width: 34px;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
 }
 .languages a[aria-current='true'] {
   text-decoration: none;
-  font-weight: 600;
+  background: var(--mila-primary);
+  color: var(--mila-secondary);
+}
+.languages a:hover {
+  background: var(--mila-accent);
+  color: var(--mila-primary);
 }
 .mobile-navigation {
   position: fixed;
@@ -176,6 +210,7 @@ svg {
   color: #f5efe8;
   font-family: 'Russo One', sans-serif;
   font-size: 24px;
+  text-transform: uppercase;
 }
 .close-menu {
   position: absolute;
@@ -203,6 +238,9 @@ svg {
   .utility-navigation {
     gap: 8px;
   }
+  .footer-main {
+    flex-wrap: wrap;
+  }
   .mila-footer {
     padding-inline: 26px;
     gap: 24px;
@@ -212,7 +250,7 @@ svg {
   .mila-header {
     height: 90px;
     padding-inline: 20px;
-    grid-template-columns: 44px 1fr auto;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
     gap: 12px;
   }
   .main-navigation {
@@ -232,15 +270,16 @@ svg {
   }
   .project-logo img {
     width: 115px;
+    max-width: 100%;
     height: 75px;
   }
-  .utility-navigation a:first-child {
+  .utility-navigation .utility-account {
     display: none;
   }
   .utility-navigation {
     gap: 0;
   }
-  .utility-navigation a,
+  .utility-navigation > a,
   .utility-navigation .utility-search {
     min-width: 36px;
   }
@@ -266,13 +305,17 @@ svg {
     align-items: flex-start;
     gap: 22px;
   }
+  .footer-main a {
+    font-size: 20px;
+  }
   .design-credit {
     font-size: 12px;
   }
 }
 
 .support-button:hover {
-  color: #a8393c;
+  background: var(--mila-accent);
+  color: var(--mila-primary);
 }
 
 .mila-header {
@@ -307,7 +350,7 @@ svg {
 .catalogue-disclosure[aria-expanded='true'] {
   background: transparent;
   box-shadow: none;
-  color: #f17b7f;
+  color: var(--mila-accent);
 }
 .catalogue-menu-scrim {
   position: fixed;
@@ -339,6 +382,7 @@ svg {
   color: inherit;
   font: inherit;
   text-align: left;
+  text-transform: inherit;
   cursor: pointer;
 }
 .mobile-catalogue-trigger::after {
@@ -354,7 +398,7 @@ svg {
 }
 .mobile-catalogue-trigger:hover,
 .mobile-catalogue-back:hover {
-  color: #f17b7f;
+  color: var(--mila-accent);
 }
 @media (width <= 720px) {
   .main-navigation {

@@ -65,6 +65,7 @@ input {
   border-radius: 6px;
   background: transparent;
   color: #f5efe8;
+  box-shadow: none;
   cursor: pointer;
   font-size: 18px;
   white-space: nowrap;
@@ -76,8 +77,9 @@ input {
 }
 
 .close-search:hover {
-  background: rgb(245 239 232 / 10%);
-  color: #f17b7f;
+  background: transparent;
+  color: #a8393c;
+  box-shadow: none;
 }
 
 .search-label {
@@ -177,8 +179,9 @@ button:focus-visible {
 
 input:focus-visible,
 .clear-query:focus-visible {
-  outline: 3px solid #192431;
-  outline-offset: -4px;
+  outline: 2px solid #243447;
+  outline-offset: -3px;
+  box-shadow: none;
 }
 
 @media (width <= 900px) {
@@ -189,8 +192,9 @@ input:focus-visible,
 
 @media (width > 380px) {
   .search-controls:focus-within {
-    outline: 3px solid #f17b7f;
-    outline-offset: 3px;
+    outline: 2px solid #243447;
+    outline-offset: 2px;
+    box-shadow: none;
   }
   input:focus-visible {
     outline: none;

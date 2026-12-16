@@ -166,7 +166,8 @@ export class PublicShell implements OnDestroy {
 
   protected cataloguePanelKeydown(event: KeyboardEvent): void {
     if (event.key !== 'Tab' || !event.shiftKey) return;
-    const first = this.cataloguePanel()?.nativeElement.querySelector<HTMLElement>('a, button');
+    const panel = this.cataloguePanel()?.nativeElement;
+    const first = panel?.querySelector<HTMLElement>('a, button') || panel;
     if (document.activeElement === first) {
       event.preventDefault();
       this.catalogueTrigger()?.nativeElement.focus({ preventScroll: true });
@@ -207,8 +208,10 @@ export class PublicShell implements OnDestroy {
     if (focusFirst)
       afterNextRender(
         () => {
-          if (this.catalogueOpen())
-            this.cataloguePanel()?.nativeElement.querySelector<HTMLElement>('a, button')?.focus();
+          if (this.catalogueOpen()) {
+            const panel = this.cataloguePanel()?.nativeElement;
+            (panel?.querySelector<HTMLElement>('a, button') || panel)?.focus();
+          }
         },
         { injector: this.injector },
       );

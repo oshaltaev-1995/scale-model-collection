@@ -910,3 +910,17 @@ app-wishlist-page .filter-actions button {
     grid-template-columns: 1fr;
   }
 }
+
+/* Shared OMA web controls; component-owned text/icon actions keep their own styles. */
+app-public-shell
+  .mila-content
+  :where(button, .button-link, a.primary, .catalogue-editor-actions a) {
+  box-shadow: var(--mila-button-shadow, 0 2px 4px rgb(25 36 49 / 18%));
+}
+
+app-public-shell
+  :is(input, select, textarea):focus-visible:where(:not([id='catalogue-header-query'])) {
+  outline: 2px solid var(--mila-secondary, #243447);
+  outline-offset: 2px;
+  box-shadow: none;
+}

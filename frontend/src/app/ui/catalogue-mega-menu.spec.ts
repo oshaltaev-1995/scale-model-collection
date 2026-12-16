@@ -130,7 +130,7 @@ describe('CatalogueMegaMenu', () => {
       [...root.querySelectorAll('.series-list a')].map((link) => link.textContent?.trim()),
     ).toEqual(['First series', 'Zulu series']);
     expect(root.querySelector('.all-selected-models')?.getAttribute('href')).toBe(
-      '/catalogue/manufacturers/a',
+      '/catalogue/manufacturers/a#maker-series-title',
     );
     root.querySelector<HTMLAnchorElement>('.series-list a[href="/catalogue/series/f"]')!.click();
     expect(dismiss).toHaveBeenCalledOnce();
@@ -206,7 +206,7 @@ describe('CatalogueMegaMenu', () => {
       'Loading manufacturers',
     );
     expect(root.querySelector('.all-selected-models')?.getAttribute('href')).toBe(
-      '/catalogue/search?maker=soviet-factory-models',
+      '/catalogue/sections/soviet-factory-models#group-manufacturers-title',
     );
     expect(
       root.querySelector('a[href="/catalogue/sections/soviet-factory-models"]'),
@@ -235,7 +235,7 @@ describe('CatalogueMegaMenu', () => {
       'Back to Soviet factory models',
     );
     expect(root.querySelector('.all-selected-models')?.getAttribute('href')).toBe(
-      '/catalogue/manufacturers/a',
+      '/catalogue/manufacturers/a#maker-series-title',
     );
     requests[0].next([series('factory-series', 'A real product line')]);
     requests[0].complete();
@@ -365,14 +365,17 @@ describe('CatalogueMegaMenu', () => {
     }
   });
 
-  it('keeps global all-manufacturer and all-model links available and dismisses through them', async () => {
+  it('shows manufacturers without redundant global shortcuts and names the selected series level', async () => {
     const root = await create();
+    expect(root.querySelector('.catalogue-menu-top h2')?.textContent?.trim()).toBe('Manufacturers');
+    expect(root.querySelector('.catalogue-menu-top a')).toBeNull();
+    await toggle(root, 'manufacturer:a');
+    const overview = root.querySelector<HTMLAnchorElement>('.all-selected-models')!;
+    expect(overview.textContent?.trim()).toBe('All series');
+    expect(overview.getAttribute('href')).toBe('/catalogue/manufacturers/a#maker-series-title');
     const dismiss = vi.fn();
     fixture!.componentInstance.dismissed.subscribe(dismiss);
-    expect(root.querySelector('.catalogue-menu-top a[href="/catalogue"]')).not.toBeNull();
-    root
-      .querySelector<HTMLAnchorElement>('.catalogue-menu-top a[href="/catalogue/search"]')!
-      .click();
+    overview.click();
     expect(dismiss).toHaveBeenCalledOnce();
   });
 });

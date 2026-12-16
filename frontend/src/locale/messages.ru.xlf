@@ -7085,7 +7085,7 @@
       </trans-unit>
       <trans-unit id="catalogueAllManufacturers" datatype="html">
         <source>All manufacturers</source>
-        <target state="final">Все изготовители</target>
+        <target state="final">Все производители</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
           <context context-type="linenumber">87,88</context>
@@ -35727,8 +35727,8 @@
         <target>Поиск в этом разделе</target>
       </trans-unit>
       <trans-unit id="catalogueSectionsTitle" datatype="html">
-        <source>Catalogue sections</source>
-        <target>Разделы каталога</target>
+        <source>Manufacturers</source>
+        <target>Производители</target>
       </trans-unit>
       <trans-unit id="catalogueSectionEmpty" datatype="html">
         <source>There are no models in this section yet.</source>
@@ -35775,16 +35775,16 @@
         <target>Независимый каталог масштабных моделей советских автомобилей разных производителей. Мы собираем модели, серии и варианты в одном месте, чтобы было удобно следить за новинками и сохранять понравившиеся модели в избранное.</target>
       </trans-unit>
       <trans-unit id="discoveryPreviousSections" datatype="html">
-        <source>Previous catalogue sections</source>
-        <target>Предыдущие разделы каталога</target>
+        <source>Previous manufacturers</source>
+        <target>Предыдущие производители</target>
       </trans-unit>
       <trans-unit id="discoveryNextSections" datatype="html">
-        <source>Next catalogue sections</source>
-        <target>Следующие разделы каталога</target>
+        <source>Next manufacturers</source>
+        <target>Следующие производители</target>
       </trans-unit>
       <trans-unit id="discoveryNoSections" datatype="html">
-        <source>Published catalogue sections will appear here.</source>
-        <target>Здесь появятся опубликованные разделы каталога.</target>
+        <source>Published manufacturers will appear here.</source>
+        <target>Здесь появятся опубликованные производители.</target>
       </trans-unit>
       <trans-unit id="releaseUnavailableTitle" datatype="html">
         <source>Not available yet</source>
@@ -35807,12 +35807,12 @@
         <target>Все разделы каталога</target>
       </trans-unit>
       <trans-unit id="catalogueNavigationSectionsEmpty" datatype="html">
-        <source>No catalogue sections are available yet.</source>
-        <target>Разделов каталога пока нет.</target>
+        <source>No manufacturers are available yet.</source>
+        <target>Производителей пока нет.</target>
       </trans-unit>
       <trans-unit id="catalogueBackToSections" datatype="html">
-        <source>Back to catalogue sections</source>
-        <target>К разделам каталога</target>
+        <source>Back to manufacturers</source>
+        <target>К производителям</target>
       </trans-unit>
       <trans-unit id="catalogueExecutionLabel" datatype="html">
         <source>Execution</source>

@@ -105,7 +105,7 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   protected readonly brandOptions = signal<SearchablePickerOption[]>([]);
   protected readonly filtersLoading = signal(false);
   protected readonly filtersError = signal('');
-  protected readonly filtersExpanded = signal(true);
+  protected readonly filtersExpanded = signal(false);
   protected brandId = '';
   protected search = '';
   protected sort: 'catalogue' | 'title' | 'article' = 'catalogue';

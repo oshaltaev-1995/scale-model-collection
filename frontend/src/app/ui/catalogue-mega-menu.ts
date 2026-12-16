@@ -201,7 +201,7 @@ export class CatalogueMegaMenu implements OnDestroy {
     const parent = this.parent();
     return parent
       ? $localize`:@@catalogueBackToSection:Back to ${parent.label}:SECTION_NAME:`
-      : $localize`:@@catalogueBackToSections:Back to catalogue sections`;
+      : $localize`:@@catalogueBackToSections:Back to manufacturers`;
   }
 
   protected seriesName(series: CatalogueSeries): string {
@@ -213,13 +213,11 @@ export class CatalogueMegaMenu implements OnDestroy {
   }
 
   protected allModelsLink(entry: NavigationEntry): string[] {
-    return entry.childrenKind === 'manufacturers' ? ['/catalogue/search'] : entry.link;
+    return entry.link;
   }
 
   protected allModelsQuery(entry: NavigationEntry): { maker?: string } {
-    return entry.childrenKind === 'manufacturers' && entry.scope.kind === 'group'
-      ? { maker: entry.scope.key }
-      : entry.query;
+    return entry.query;
   }
 
   protected expandLabel(entry: NavigationEntry): string {

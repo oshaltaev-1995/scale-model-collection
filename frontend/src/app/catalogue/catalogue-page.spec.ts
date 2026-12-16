@@ -313,12 +313,12 @@ describe('CataloguePage', () => {
     ).not.toBeNull();
   });
 
-  it('labels the mixed manufacturer and collection overview as catalogue sections', () => {
+  it('labels the catalogue overview as manufacturers', () => {
     queryParams.next(convertToParamMap({}));
     fixture.detectChanges();
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('#catalogue-makers-title')?.textContent?.trim()).toBe(
-      'Catalogue sections',
+      'Manufacturers',
     );
     expect(root.querySelector('#catalogue-model-browser')).toBeNull();
     expect(root.querySelector('input[type="search"]')).toBeNull();
@@ -670,12 +670,12 @@ describe('CataloguePage', () => {
     ) as HTMLButtonElement;
     expect(button).not.toBeNull();
     expect(button.getAttribute('aria-pressed')).toBe('false');
-    expect(button.querySelector('.wishlist-heart')?.textContent).toBe('♡');
+    expect(button.querySelector('svg.wishlist-heart')?.getAttribute('fill')).toBe('none');
 
     button.click();
     fixture.detectChanges();
     expect(button.getAttribute('aria-pressed')).toBe('true');
-    expect(button.querySelector('.wishlist-heart')?.textContent).toBe('♥');
+    expect(button.querySelector('svg.wishlist-heart')?.getAttribute('fill')).toBe('currentColor');
   });
 
   it('creates one linked copy in the shown collection and keeps browsing available', async () => {
@@ -852,7 +852,7 @@ describe('CataloguePage', () => {
   it('collapses only the shared controls while leaving results and pagination available', async () => {
     const root = fixture.nativeElement as HTMLElement;
     const panel = root.querySelector<HTMLDetailsElement>('app-catalogue-filter-toolbar details')!;
-    expect(panel.open).toBe(true);
+    expect(panel.open).toBe(false);
     panel.open = false;
     panel.dispatchEvent(new Event('toggle'));
     fixture.detectChanges();

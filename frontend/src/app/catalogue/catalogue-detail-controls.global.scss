@@ -1,5 +1,21 @@
 // Preserve public model controls while keeping the component CSS within budget.
 app-catalogue-detail-page {
+  .catalogue-detail.standard-detail .detail-section-header {
+    position: relative;
+    isolation: isolate;
+    background: #243447;
+  }
+
+  .catalogue-detail.standard-detail .detail-section-header::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: url('../../../public/images/mila-favourites-hero.webp') center 53% / cover;
+    opacity: 0.5;
+    content: '';
+    pointer-events: none;
+  }
+
   .button-link,
   button:not(.wishlist-action):not(.detail-image-zoom) {
     display: inline-flex;

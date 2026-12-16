@@ -22,7 +22,7 @@ export class CatalogueFilterToolbar {
   @Input() filtersLoading = false;
   @Input() filtersError = '';
   @Input() activeFilters = false;
-  @Input() expanded = true;
+  @Input() expanded = false;
   @Input() hasContextFilters = false;
 
   @Output() readonly searchChange = new EventEmitter<string>();

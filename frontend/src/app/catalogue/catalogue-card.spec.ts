@@ -84,4 +84,94 @@ describe('Catalogue execution search matches', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.card-matches')).toBeNull();
   });
+
+  it('shortens only an opted-in popular card using its explicit vehicle prototype', () => {
+    const item = {
+      ...record,
+      name: 'Ikarus 256.54 — Red / White',
+      prototype_model: 'Ikarus 256.54',
+      colour_name: 'Red / White',
+    };
+    const fixture = TestBed.createComponent(CatalogueCard);
+    fixture.componentRef.setInput('item', item);
+    fixture.componentRef.setInput('query', {});
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('strong')?.textContent).toBe(item.name);
+    expect(root.querySelector('.compact-vehicle-title')).toBeNull();
+
+    fixture.componentRef.setInput('compactVehicleTitle', true);
+    fixture.detectChanges();
+    expect(root.querySelector('strong')?.textContent).toBe('Ikarus 256.54');
+    expect(root.querySelector('strong')?.getAttribute('title')).toBe(item.name);
+    expect(root.querySelector('a.catalogue-card')?.getAttribute('aria-label')).toBe(item.name);
+    expect(item.name).toBe('Ikarus 256.54 — Red / White');
+
+    fixture.componentRef.setInput('compactVehicleTitle', false);
+    fixture.detectChanges();
+    expect(root.querySelector('strong')?.textContent).toBe(item.name);
+    expect(root.querySelector('a.catalogue-card')?.hasAttribute('aria-label')).toBe(false);
+  });
+
+  it.each([
+    ['Russo-Balt S24/30 Double Phaeton', null],
+    ['GAZ-21R ambulance', 'GAZ-21'],
+    ['ZIL-130 early flatbed truck', 'ЗИЛ-130 ранний'],
+    ['Moskvich-408', null],
+  ])('retains meaningful base names without guessing a vehicle: %s', (name, prototype) => {
+    const fixture = TestBed.createComponent(CatalogueCard);
+    fixture.componentRef.setInput('item', { ...record, name, prototype_model: prototype });
+    fixture.componentRef.setInput('query', {});
+    fixture.componentRef.setInput('compactVehicleTitle', true);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('strong')?.textContent).toBe(name);
+    expect(fixture.nativeElement.querySelector('strong')?.getAttribute('title')).toBe(name);
+  });
+
+  it.each([
+    ['GAZ-14 Chaika — black', null, 'GAZ-14 Chaika'],
+    ['GAZ-22G Volga, export version', 'GAZ-22G Volga, export version', 'GAZ-22G Volga'],
+    ['GAZ-3102 Volga, original Gorky tooling — green', 'ГАЗ-3102 Волга', 'GAZ-3102 Volga'],
+    ['ГАЗ-22Г Волга, экспортный вариант — синий / белый', null, 'ГАЗ-22Г Волга'],
+    ['ГАЗ-14 Чайка – чёрный', null, 'ГАЗ-14 Чайка'],
+  ])('omits explicitly separated homepage qualifiers for %s', (name, prototype, expected) => {
+    const fixture = TestBed.createComponent(CatalogueCard);
+    fixture.componentRef.setInput('item', { ...record, name, prototype_model: prototype });
+    fixture.componentRef.setInput('query', {});
+    fixture.componentRef.setInput('compactVehicleTitle', true);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('strong')?.textContent).toBe(expected);
+    expect(root.querySelector('strong')?.getAttribute('title')).toBe(name);
+    expect(root.querySelector('.catalogue-card')?.getAttribute('aria-label')).toBe(name);
+
+    fixture.componentRef.setInput('compactVehicleTitle', false);
+    fixture.detectChanges();
+    expect(root.querySelector('strong')?.textContent).toBe(name);
+  });
+
+  it('removes only an exact metadata colour suffix after a middle dot', () => {
+    const fixture = TestBed.createComponent(CatalogueCard);
+    fixture.componentRef.setInput('query', {});
+    fixture.componentRef.setInput('compactVehicleTitle', true);
+    fixture.componentRef.setInput('item', {
+      ...record,
+      name: 'Russo-Balt S24/30 Double Phaeton · Ivory',
+      colour_name: 'Ivory',
+    });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('strong')?.textContent).toBe(
+      'Russo-Balt S24/30 Double Phaeton',
+    );
+
+    fixture.componentRef.setInput('item', {
+      ...record,
+      name: 'Russo-Balt S24/30 Double Phaeton · Ivory / Blue',
+      colour_name: 'Blue',
+    });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('strong')?.textContent).toBe(
+      'Russo-Balt S24/30 Double Phaeton · Ivory / Blue',
+    );
+  });
 });

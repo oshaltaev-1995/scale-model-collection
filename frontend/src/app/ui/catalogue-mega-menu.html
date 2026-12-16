@@ -1,14 +1,6 @@
 <section id="mila-catalogue-menu" aria-label="Catalogue" i18n-aria-label="@@navCatalogueBrowse">
   <div class="catalogue-menu-top">
-    <h2 i18n="@@catalogueSectionsTitle">Catalogue sections</h2>
-    <nav aria-label="Catalogue shortcuts" i18n-aria-label="@@catalogueNavigationShortcuts">
-      <a routerLink="/catalogue" (click)="dismissed.emit()" i18n="@@catalogueAllSections"
-        >All catalogue sections</a
-      >
-      <a routerLink="/catalogue/search" (click)="dismissed.emit()" i18n="@@catalogueOwnershipAll"
-        >All models</a
-      >
-    </nav>
+    <h2 i18n="@@catalogueSectionsTitle">Manufacturers</h2>
   </div>
   @if (loading()) {
     <p role="status" i18n="@@catalogueNavigationLoading">Loading Catalogue…</p>
@@ -18,7 +10,7 @@
       <button type="button" (click)="load()" i18n="@@retryAction">Retry</button>
     </div>
   } @else if (!entries().length) {
-    <p i18n="@@catalogueNavigationSectionsEmpty">No catalogue sections are available yet.</p>
+    <p i18n="@@catalogueNavigationSectionsEmpty">No manufacturers are available yet.</p>
   } @else {
     <div class="catalogue-menu-layout" [class.has-selection]="selected()">
       <div class="manufacturer-list-panel">
@@ -71,10 +63,19 @@
             class="all-selected-models"
             [routerLink]="allModelsLink(entry)"
             [queryParams]="allModelsQuery(entry)"
+            [fragment]="
+              entry.childrenKind === 'manufacturers'
+                ? 'group-manufacturers-title'
+                : 'maker-series-title'
+            "
             (click)="dismissed.emit()"
-            i18n="@@catalogueOwnershipAll"
-            >All models</a
           >
+            @if (entry.childrenKind === 'manufacturers') {
+              <span i18n="@@catalogueAllManufacturers">All manufacturers</span>
+            } @else {
+              <span i18n="@@catalogueAllSeries">All series</span>
+            }
+          </a>
           @if (seriesLoading()) {
             @if (entry.childrenKind === 'manufacturers') {
               <p role="status" i18n="@@catalogueNavigationManufacturersLoading">

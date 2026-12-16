@@ -109,7 +109,7 @@ describe('PublicShell catalogue navigation', () => {
     expect(menu).not.toHaveBeenCalled();
     const trigger = await openCatalogue();
     const panel = root.querySelector<HTMLElement>('.catalogue-menu-panel')!;
-    const first = panel.querySelector<HTMLElement>('a,button')!;
+    const first = panel.querySelector<HTMLElement>('a,button') || panel;
     expect(menu).toHaveBeenCalledOnce();
     expect(trigger.getAttribute('aria-expanded')).toBe('true');
     expect(document.activeElement).toBe(first);
@@ -216,7 +216,7 @@ describe('PublicShell catalogue navigation', () => {
   });
 
   it.each(['en', 'ru'])(
-    'keeps public footer legal links and language navigation available for %s',
+    'keeps legal links in the footer and language navigation in the header for %s',
     async (locale) => {
       fixture.destroy();
       Object.assign(TestBed.inject(LocaleService), { current: locale });
@@ -232,11 +232,14 @@ describe('PublicShell catalogue navigation', () => {
       );
       expect(footer.querySelector('a[href="/community-guidelines"]')).toBeNull();
       expect(footer.querySelector('a[href="/support-project"]')).not.toBeNull();
-      expect(footer.querySelector(`a[lang="${locale}"]`)?.getAttribute('aria-current')).toBe(
+      const header = root.querySelector('.mila-header')!;
+      expect(footer.querySelector('a[lang]')).toBeNull();
+      expect(header.querySelectorAll('a[lang]')).toHaveLength(2);
+      expect(header.querySelector(`a[lang="${locale}"]`)?.getAttribute('aria-current')).toBe(
         'true',
       );
-      expect(footer.querySelector('a[lang="en"]')?.getAttribute('href')).toBe('/en/privacy-policy');
-      expect(footer.querySelector('a[lang="ru"]')?.getAttribute('href')).toBe('/ru/privacy-policy');
+      expect(header.querySelector('a[lang="en"]')?.getAttribute('href')).toBe('/en/privacy-policy');
+      expect(header.querySelector('a[lang="ru"]')?.getAttribute('href')).toBe('/ru/privacy-policy');
     },
   );
   it.each([

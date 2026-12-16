@@ -345,7 +345,7 @@ describe('CatalogueManufacturerPage', () => {
     expect(root.querySelector('.model-browser')?.tagName).toBe('SECTION');
     expect(
       fixture.debugElement.query(By.directive(CatalogueFilterToolbar)).componentInstance.expanded,
-    ).toBe(true);
+    ).toBe(false);
     expect(listItems).toHaveBeenLastCalledWith({
       manufacturerId: 'maker-a',
       q: '',

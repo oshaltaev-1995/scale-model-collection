@@ -540,6 +540,7 @@ describe('CatalogueDetailPage', () => {
     expect(root.querySelector<HTMLElement>('.detail-header')?.style.alignItems).toBe('');
     expect(root.querySelector<HTMLElement>('.record-maker')?.style.font).toBe('');
     expect(root.querySelector('.model-edit')).toBeNull();
+    expect(root.querySelector('.catalogue-detail.standard-detail')).not.toBeNull();
   });
 
   it('keeps waiting-for-colour, exact missing image and the real selected image as distinct states', async () => {
@@ -578,6 +579,7 @@ describe('CatalogueDetailPage', () => {
     }>;
     user.set({ id: 'viewer', is_owner_admin: true });
     const root = await render();
+    expect(root.querySelector('.catalogue-detail.standard-detail')).toBeNull();
     expect(root.querySelector<HTMLElement>('.detail-header')?.style.alignItems).toBe('start');
     expect(root.querySelector<HTMLElement>('.record-maker')?.style.font).toBe('inherit');
     expect(root.querySelector('.detail-heading h1')?.textContent).toBe(saratovRecord().name);
@@ -1187,8 +1189,9 @@ describe('CatalogueDetailPage', () => {
     expect(root.querySelectorAll('.wishlist-action')).toHaveLength(1);
     expect(root.querySelector('.detail-actions .wishlist-action')).toBeNull();
     expect(button).toBeTruthy();
-    expect(button.querySelectorAll(':scope > span')).toHaveLength(2);
-    expect(button.querySelector('span[aria-hidden="true"]')?.textContent).toBe('♡');
+    expect(button.querySelectorAll(':scope > span')).toHaveLength(1);
+    expect(button.querySelector('svg.wishlist-heart')?.getAttribute('aria-hidden')).toBe('true');
+    expect(button.querySelector('svg.wishlist-heart')?.getAttribute('fill')).toBe('none');
     expect(button.classList.contains('active')).toBe(false);
     expect(button.getAttribute('aria-pressed')).toBe('false');
 
@@ -1197,7 +1200,7 @@ describe('CatalogueDetailPage', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(button.querySelector('span[aria-hidden="true"]')?.textContent).toBe('♥');
+    expect(button.querySelector('svg.wishlist-heart')?.getAttribute('fill')).toBe('currentColor');
     expect(button.textContent).toContain('In Favourites');
     expect(button.classList.contains('active')).toBe(true);
     expect(button.getAttribute('aria-pressed')).toBe('true');

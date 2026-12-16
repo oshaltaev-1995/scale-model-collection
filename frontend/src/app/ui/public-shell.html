@@ -71,23 +71,6 @@
     aria-label="Your account and catalogue search"
     i18n-aria-label="@@milaUtilityNavigation"
   >
-    <a
-      [routerLink]="auth.user() ? '/account' : '/login'"
-      aria-label="Account"
-      i18n-aria-label="@@navAccount"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="7" r="4" />
-        <path d="M4 22v-3a8 8 0 0 1 16 0v3Z" />
-      </svg>
-    </a>
-    <a routerLink="/wishlist" aria-label="Favourites" i18n-aria-label="@@navWishlist">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"
-        />
-      </svg>
-    </a>
     <button
       type="button"
       class="utility-search"
@@ -103,6 +86,40 @@
         <path d="m15 15 7 7" />
       </svg>
     </button>
+    <a routerLink="/wishlist" aria-label="Favourites" i18n-aria-label="@@navWishlist">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"
+        />
+      </svg>
+    </a>
+    <a
+      class="utility-account"
+      [routerLink]="auth.user() ? '/account' : '/login'"
+      aria-label="Account"
+      i18n-aria-label="@@navAccount"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="7" r="4" />
+        <path d="M4 22v-3a8 8 0 0 1 16 0v3Z" />
+      </svg>
+    </a>
+    <div class="languages" role="group" aria-label="Language" i18n-aria-label="@@languageLabel">
+      <a
+        [href]="localeLinks().en"
+        lang="en"
+        [attr.aria-current]="locale.current === 'en' ? 'true' : null"
+        (click)="changeLocale($event, 'en')"
+        >EN</a
+      >
+      <a
+        [href]="localeLinks().ru"
+        lang="ru"
+        [attr.aria-current]="locale.current === 'ru' ? 'true' : null"
+        (click)="changeLocale($event, 'ru')"
+        >RU</a
+      >
+    </div>
   </nav>
 </header>
 @if (catalogueOpen()) {
@@ -213,23 +230,6 @@
     <a routerLink="/contacts" i18n="@@milaContacts">Contacts</a>
     <a routerLink="/terms" i18n="@@termsLink">Terms of Use</a>
     <a routerLink="/privacy-policy" i18n="@@privacyPolicyTitle">Personal Data Processing Policy</a>
-    <span class="languages">
-      <a
-        [href]="localeLinks().en"
-        lang="en"
-        [attr.aria-current]="locale.current === 'en' ? 'true' : null"
-        (click)="changeLocale($event, 'en')"
-        >EN</a
-      >
-      <span aria-hidden="true"> / </span>
-      <a
-        [href]="localeLinks().ru"
-        lang="ru"
-        [attr.aria-current]="locale.current === 'ru' ? 'true' : null"
-        (click)="changeLocale($event, 'ru')"
-        >RU</a
-      >
-    </span>
   </nav>
   <p class="design-credit" i18n="@@milaDesignCredit">
     © 2026. Designed and developed by Oleg Shaltaev and Mila Shaltaeva.

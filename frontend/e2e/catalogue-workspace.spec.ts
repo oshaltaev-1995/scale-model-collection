@@ -649,9 +649,9 @@ test(
       await captureCompletion(page, `logos-${name}.png`);
 
       await page.goto(`${englishOrigin}/catalogue/logos`);
-      await expect(
-        page.getByRole('heading', { level: 1, name: 'Not available yet' }),
-      ).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1, name: 'Logos' })).toBeVisible();
+      await expect(page.getByLabel('Category', { exact: true })).toBeVisible();
+      await expectNoOverflow(page);
       await page.goto(`${englishOrigin}/wishlist`);
       await expect(page.getByRole('heading', { level: 1, name: 'My Favourites' })).toBeVisible();
       await expect(page.getByText('No Favourites items in this view')).toBeVisible();

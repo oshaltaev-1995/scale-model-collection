@@ -398,7 +398,7 @@ button:focus-visible {
     box-shadow: none;
   }
 
-  .carousel:not(:has(.carousel-track > li:nth-child(4))) .carousel-arrow {
+  .carousel-single-page .carousel-arrow {
     display: none;
   }
 

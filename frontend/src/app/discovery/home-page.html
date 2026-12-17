@@ -41,7 +41,7 @@
     @if (loading() && !data()) {
       <p class="discovery-loading" role="status" i18n="@@discoveryLoading">Loading catalogue…</p>
     } @else if (catalogues().length) {
-      <div class="carousel">
+      <div class="carousel" [class.carousel-single-page]="catalogues().length <= 3">
         <button
           class="carousel-arrow previous"
           type="button"
@@ -117,7 +117,7 @@
     @if (loading() && !data()) {
       <p class="discovery-loading" role="status" i18n="@@discoveryLoading">Loading catalogue…</p>
     } @else if (data()?.popular_models?.length) {
-      <div class="carousel">
+      <div class="carousel" [class.carousel-single-page]="data()!.popular_models.length <= 3">
         <button
           class="carousel-arrow previous"
           type="button"

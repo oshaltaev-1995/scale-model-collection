@@ -6,12 +6,15 @@ import asyncio
 import base64
 import hashlib
 import json
+import re
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Annotated, Literal, cast
+from urllib.parse import quote
 from uuid import UUID, uuid4
 
-from fastapi import APIRouter, Depends, Query, Request, status
+from fastapi import APIRouter, Depends, Path, Query, Request, status
+from fastapi.responses import RedirectResponse
 from pydantic import (
     AnyHttpUrl,
     BaseModel,
@@ -41,6 +44,7 @@ from scale_model_collection.models import (
     CatalogueLogo,
     CatalogueLogoOperation,
     CatalogueManufacturer,
+    CataloguePresentationGroup,
     CatalogueSeries,
 )
 from scale_model_collection.security import utcnow
@@ -78,6 +82,9 @@ _GROUP_LABELS: dict[str, tuple[str, str]] = {
     "saratov-lineage": ("Saratov line", "Саратовская линия"),
 }
 _PROCESSING_LEASE = timedelta(minutes=5)
+_DISPLAY_STORAGE_KEY = re.compile(
+    r"catalogue-logos/(?:operations/)?[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}/display\.webp"
+)
 
 
 def _storage(request: Request) -> ObjectStorage:
@@ -529,16 +536,12 @@ def _operation(row: CatalogueLogoOperation) -> LogoOperationResponse:
     )
 
 
-async def _public_response(
-    row: CatalogueLogo, storage: ObjectStorage, settings: Settings
-) -> LogoResponse:
-    url = None
-    expires_at = None
-    if row.status == "active" and row.display_storage_key:
-        grant = await storage.create_read_grant(
-            key=row.display_storage_key, expires_seconds=settings.s3_read_grant_seconds
-        )
-        url, expires_at = grant.url, grant.expires_at
+def _public_response(row: CatalogueLogo, scope: str) -> LogoResponse:
+    url = (
+        f"{router.prefix}/display/{scope}/{row.target_kind}/{quote(row.target_key, safe='')}"
+        if row.display_storage_key and _DISPLAY_STORAGE_KEY.fullmatch(row.display_storage_key)
+        else None
+    )
     return LogoResponse(
         id=row.id,
         target_kind=cast(LogoTargetKind, row.target_kind),
@@ -552,7 +555,7 @@ async def _public_response(
         width=row.width,
         height=row.height,
         url=url,
-        url_expires_at=expires_at,
+        url_expires_at=None,
         created_at=row.created_at,
     )
 
@@ -578,14 +581,12 @@ class LogoProjection(dict[tuple[str, str], LogoResponse]):
         return None
 
 
-async def active_logo_projection(
+async def _project_active_logo_rows(
     session: DBSession,
-    storage: ObjectStorage,
-    settings: Settings,
     targets: list[tuple[str, str]],
     *,
-    locale: str | None = None,
-) -> LogoProjection:
+    scope: str,
+) -> tuple[dict[tuple[str, str], CatalogueLogo], set[tuple[str, str]]]:
     """Select exact/default assets while preserving explicit locale-clear intent.
 
     The requested-target anchor retains clear markers even when no asset exists.
@@ -593,11 +594,10 @@ async def active_logo_projection(
     clear of an overview group also stops fallback to its manufacturer mark.
     Legacy disable alone preserves the historical default fallback contract.
     """
-    scope = locale if locale in {"ru", "en"} else "default"
     scopes = {"default", scope}
     exact_targets = list(dict.fromkeys(targets))
     if not exact_targets:
-        return LogoProjection()
+        return {}, set()
     requested = (
         values(
             column("target_kind", String(32)),
@@ -664,20 +664,87 @@ async def active_logo_projection(
         if target not in preferred or row.locale_scope == scope:
             preferred[target] = row
     cleared.difference_update(preferred)
-    selected = list(preferred.values())
-    try:
-        projected = await asyncio.gather(
-            *(_public_response(row, storage, settings) for row in selected)
-        )
-    except StorageError:
-        return LogoProjection(cleared_targets=cleared)
+    return preferred, cleared
+
+
+async def active_logo_projection(
+    session: DBSession,
+    targets: list[tuple[str, str]],
+    *,
+    locale: str | None = None,
+) -> LogoProjection:
+    scope = locale if locale in {"ru", "en"} else "default"
+    rows, cleared = await _project_active_logo_rows(session, targets, scope=scope)
     return LogoProjection(
-        {
-            (row.target_kind, row.target_key): value
-            for row, value in zip(selected, projected, strict=True)
-        },
+        {target: _public_response(row, scope) for target, row in rows.items()},
         cleared_targets=cleared,
     )
+
+
+async def _published_display_target(session: DBSession, kind: LogoTargetKind, key: str) -> bool:
+    if kind == "manufacturer_group":
+        if key in PUBLIC_MANUFACTURER_GROUPS:
+            return True
+        return (
+            await session.scalar(
+                select(CataloguePresentationGroup.id).where(
+                    CataloguePresentationGroup.key == key,
+                    CataloguePresentationGroup.navigation_kind == "manufacturer_children",
+                    CataloguePresentationGroup.editorial_state == "published",
+                )
+            )
+            is not None
+        )
+    try:
+        target_id = UUID(key)
+    except ValueError:
+        return False
+    if kind == "manufacturer":
+        statement = select(CatalogueManufacturer.id).where(
+            CatalogueManufacturer.id == target_id,
+            CatalogueManufacturer.editorial_state == "published",
+        )
+    else:
+        statement = (
+            select(CatalogueSeries.id)
+            .join(CatalogueManufacturer)
+            .where(
+                CatalogueSeries.id == target_id,
+                CatalogueSeries.editorial_state == "published",
+                CatalogueManufacturer.editorial_state == "published",
+            )
+        )
+    return await session.scalar(statement) is not None
+
+
+@router.get("/display/{locale_scope}/{target_kind}/{target_key}", response_class=RedirectResponse)
+async def public_logo_display(
+    locale_scope: LogoLocaleScope,
+    target_kind: LogoTargetKind,
+    target_key: Annotated[str, Path(min_length=1, max_length=200)],
+    request: Request,
+    session: DBSession,
+    storage: Storage,
+) -> RedirectResponse:
+    """Issue a short-lived display grant only when the browser requests the image."""
+    if not await _published_display_target(session, target_kind, target_key):
+        raise auth_error("CATALOGUE_LOGO_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    target = (target_kind, target_key)
+    rows, _ = await _project_active_logo_rows(session, [target], scope=locale_scope)
+    row = rows.get(target)
+    object_key = row.display_storage_key if row is not None else None
+    if not object_key or not _DISPLAY_STORAGE_KEY.fullmatch(object_key):
+        raise auth_error("CATALOGUE_LOGO_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    settings = cast(Settings, request.app.state.settings)
+    try:
+        grant = await storage.create_read_grant(
+            key=object_key, expires_seconds=settings.s3_read_grant_seconds
+        )
+    except StorageNotFound as exc:
+        raise auth_error("CATALOGUE_LOGO_NOT_FOUND", status.HTTP_404_NOT_FOUND) from exc
+    except StorageError as exc:
+        raise auth_error("MEDIA_STORAGE_UNAVAILABLE", status.HTTP_503_SERVICE_UNAVAILABLE) from exc
+    return RedirectResponse(grant.url, headers={"Cache-Control": "no-store"})
 
 
 @router.get("/targets", response_model=LogoTargetSearchResponse)

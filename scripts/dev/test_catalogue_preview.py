@@ -12,9 +12,12 @@ import threading
 import time
 import unittest
 import zlib
+from contextlib import nullcontext
+from email.message import Message
+from io import BytesIO
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).parent))
 from catalogue_preview import (
@@ -25,12 +28,14 @@ from catalogue_preview import (
     LOCAL_LOGO_SCHEMA_V2,
     MEDIA_ROUTE,
     NAVIGATION_SCHEMA,
+    PRODUCTION_ORIGIN,
     LocalLogoOverrides,
     NavigationPresentation,
     NoRedirect,
     PreviewBridge,
     PreviewError,
     PreviewHandler,
+    PublicSource,
     ThreadingHTTPServer,
     anonymous_request,
     checked_media_url,
@@ -43,6 +48,12 @@ MEDIA = (
     "https://storage.yandexcloud.net/omaverstas-production-media/catalogue-media/derivatives/"
     + ITEM
     + "/v1/detail.webp"
+)
+STABLE_LOGO = API_PREFIX + "logos/display/ru/manufacturer/" + ITEM
+DISPLAY_LOGO = (
+    "https://storage.yandexcloud.net/omaverstas-production-media/catalogue-logos/"
+    + ITEM
+    + "/display.webp?signature=memory-only"
 )
 
 
@@ -121,6 +132,7 @@ class PreviewSecurityTests(unittest.TestCase):
             "/api/v1/auth/logout",
             "/api/v1/catalogue/items/../review",
             "/api/v1/catalogue/%69tems",
+            STABLE_LOGO,
             "https://evil.example/api/v1/catalogue/items",
             "/api/v1/catalogue/items?redirect=https%3A%2F%2Fevil.example",
             "/api/v1/catalogue/items?ownership=owned",
@@ -241,6 +253,168 @@ class PreviewSecurityTests(unittest.TestCase):
             403,
         )
         self.assertEqual(len(self.source.calls), before)
+
+
+class PublicLogoDisplayTests(unittest.TestCase):
+    @staticmethod
+    def response(
+        status, *, locations=(), content_type="image/webp", body=b"RIFF-fixture"
+    ):
+        headers = Message()
+        headers["Content-Type"] = content_type
+        for location in locations:
+            headers["Location"] = location
+        return nullcontext(
+            SimpleNamespace(status=status, headers=headers, read=BytesIO(body).read)
+        )
+
+    def test_exact_stable_paths_are_allowed_only_for_logo_fields(self):
+        other_paths = (
+            API_PREFIX + "logos/display/default/series/" + ITEM,
+            API_PREFIX + "logos/display/en/manufacturer_group/soviet-factory-models",
+        )
+        for path in (STABLE_LOGO, *other_paths):
+            with self.subTest(path=path):
+                self.assertEqual(checked_media_url(path, allow_stable_logo=True), path)
+                with self.assertRaises(PreviewError):
+                    checked_media_url(path)
+        for path in (
+            PRODUCTION_ORIGIN + STABLE_LOGO,
+            "//evil.example" + STABLE_LOGO,
+            STABLE_LOGO + "?redirect=https://evil.example/",
+            STABLE_LOGO + "#fragment",
+            STABLE_LOGO + "/extra",
+            STABLE_LOGO.replace("/ru/", "/de/"),
+            STABLE_LOGO.replace("/manufacturer/", "/item/"),
+            STABLE_LOGO.replace(ITEM, "a-fake-id"),
+            STABLE_LOGO.replace(ITEM, "%2e%2e"),
+            other_paths[1].replace("soviet-factory-models", "../private"),
+        ):
+            with self.subTest(path=path), self.assertRaises(PreviewError):
+                checked_media_url(path, allow_stable_logo=True)
+
+    def test_stable_logo_is_opaque_and_mutable_without_refreshing_source_json(self):
+        source = SimpleNamespace(
+            get_json=Mock(
+                return_value={"manufacturer": {"id": ITEM, "logo_url": STABLE_LOGO}}
+            ),
+            get_media=Mock(
+                side_effect=[(b"first", "image/webp"), (b"replacement", "image/webp")]
+            ),
+        )
+        bridge = PreviewBridge(source)
+        catalogue = bridge.public_json(API_PREFIX + "manufacturers/" + ITEM, "ru")
+        path = catalogue["manufacturer"]["logo_url"]
+        self.assertTrue(path.startswith(MEDIA_ROUTE))
+        self.assertNotIn(STABLE_LOGO, json.dumps(catalogue))
+        token = path.removeprefix(MEDIA_ROUTE)
+        self.assertEqual(bridge.media(token), (b"first", "image/webp"))
+        bridge.grants[token].updated = 0
+        self.assertEqual(bridge.media(token), (b"replacement", "image/webp"))
+        self.assertEqual(source.get_media.call_count, 2)
+        source.get_media.assert_called_with(STABLE_LOGO, "ru")
+        source.get_json.assert_called_once()
+        self.assertIsNone(bridge.grants[token].data)
+
+    def test_refresh_accepts_a_legacy_logo_migrated_to_the_stable_route(self):
+        source = SimpleNamespace(
+            get_json=Mock(
+                side_effect=[
+                    {"manufacturer": {"id": ITEM, "logo_url": DISPLAY_LOGO}},
+                    {"manufacturer": {"id": ITEM, "logo_url": STABLE_LOGO}},
+                ]
+            ),
+            get_media=Mock(return_value=(b"replacement", "image/webp")),
+        )
+        bridge = PreviewBridge(source)
+        catalogue = bridge.public_json(API_PREFIX + "manufacturers/" + ITEM, "ru")
+        token = catalogue["manufacturer"]["logo_url"].removeprefix(MEDIA_ROUTE)
+        bridge.grants[token].updated = 0
+        self.assertEqual(bridge.media(token), (b"replacement", "image/webp"))
+        source.get_media.assert_called_once_with(STABLE_LOGO, "ru")
+        self.assertIsNone(bridge.grants[token].data)
+
+    def test_validated_logo_location_gets_one_fresh_anonymous_request(self):
+        for destination in (
+            DISPLAY_LOGO,
+            DISPLAY_LOGO.replace("catalogue-logos/", "catalogue-logos/operations/"),
+        ):
+            with self.subTest(destination=destination):
+                source = PublicSource()
+                source.opener = Mock()
+                source.opener.open.side_effect = [
+                    self.response(307, locations=[destination]),
+                    self.response(200),
+                ]
+                self.assertEqual(
+                    source.get_media(STABLE_LOGO, "ru"), (b"RIFF-fixture", "image/webp")
+                )
+                requests = [
+                    entry.args[0] for entry in source.opener.open.call_args_list
+                ]
+                self.assertEqual(
+                    [request.full_url for request in requests],
+                    [PRODUCTION_ORIGIN + STABLE_LOGO, destination],
+                )
+                for request in requests:
+                    self.assertEqual(request.get_method(), "GET")
+                    names = {name.lower() for name, _ in request.header_items()}
+                    self.assertNotIn("cookie", names)
+                    self.assertNotIn("authorization", names)
+
+    def test_wrong_redirect_destinations_or_status_never_get_a_second_request(self):
+        for status, locations in (
+            (302, [DISPLAY_LOGO]),
+            (200, [DISPLAY_LOGO]),
+            (307, []),
+            (307, [DISPLAY_LOGO, DISPLAY_LOGO]),
+            (307, ["https://evil.example/a.webp"]),
+            (307, [PRODUCTION_ORIGIN + STABLE_LOGO]),
+            (307, ["//storage.yandexcloud.net/other/a.webp"]),
+            (307, [DISPLAY_LOGO.replace("/display.webp", "/original.webp")]),
+            (307, [DISPLAY_LOGO.replace("/display.webp", "/invalid/display.webp")]),
+            (307, [DISPLAY_LOGO.replace("/display.webp", "/display.png")]),
+            (307, [DISPLAY_LOGO.replace("/display.webp", "/display.webp\n")]),
+            (307, [MEDIA]),
+        ):
+            with self.subTest(status=status, locations=locations):
+                source = PublicSource()
+                source.opener = Mock()
+                source.opener.open.return_value = self.response(
+                    status, locations=locations
+                )
+                with self.assertRaises(PreviewError):
+                    source.get_media(STABLE_LOGO, "ru")
+                source.opener.open.assert_called_once()
+
+    def test_only_the_initial_logo_request_can_expose_a_redirect_response(self):
+        handler = NoRedirect()
+        response = object()
+        headers = Message()
+        headers["Location"] = DISPLAY_LOGO
+        self.assertIs(
+            handler.http_error_307(
+                anonymous_request(PRODUCTION_ORIGIN + STABLE_LOGO, "ru"),
+                response,
+                307,
+                "Temporary Redirect",
+                headers,
+            ),
+            response,
+        )
+        for url in (
+            DISPLAY_LOGO,
+            PRODUCTION_ORIGIN + API_PREFIX + "items",
+            "https://evil.example" + STABLE_LOGO,
+        ):
+            with self.subTest(url=url), self.assertRaises(PreviewError):
+                handler.http_error_307(
+                    anonymous_request(url, "ru"),
+                    response,
+                    307,
+                    "Temporary Redirect",
+                    headers,
+                )
 
 
 class LocalLogoTests(unittest.TestCase):

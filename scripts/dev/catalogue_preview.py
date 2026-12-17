@@ -25,12 +25,20 @@ from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_ope
 
 PRODUCTION_ORIGIN = "https://omaverstas.com"
 MEDIA_HOST = "storage.yandexcloud.net"
+LOGO_STORAGE_PREFIX = "/omaverstas-production-media/catalogue-logos/"
 MEDIA_PREFIXES = (
     "/omaverstas-production-media/catalogue-media/derivatives/",
-    "/omaverstas-production-media/catalogue-logos/",
+    LOGO_STORAGE_PREFIX,
 )
 API_PREFIX = "/api/v1/catalogue/"
 UUID_PATTERN = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+PUBLIC_LOGO_PATH = re.compile(
+    rf"{API_PREFIX}logos/display/(?:default|ru|en)/"
+    rf"(?:(?:manufacturer|series)/{UUID_PATTERN}|manufacturer_group/[a-z0-9][a-z0-9-]{{0,199}})"
+)
+LOGO_DISPLAY_STORAGE_PATH = re.compile(
+    rf"{LOGO_STORAGE_PREFIX}(?:operations/)?{UUID_PATTERN}/display\.webp"
+)
 PUBLIC_LISTS = {
     "manufacturers",
     "manufacturer-groups",
@@ -109,6 +117,15 @@ class PreviewError(Exception):
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         raise PreviewError(502, "UPSTREAM_REDIRECT_BLOCKED")
+
+    def http_error_307(self, req, fp, code, msg, headers):
+        # Return the original response only for the pinned public logo route.
+        # Nothing follows its Location until the caller validates it.
+        if req.full_url.startswith(PRODUCTION_ORIGIN) and PUBLIC_LOGO_PATH.fullmatch(
+            req.full_url.removeprefix(PRODUCTION_ORIGIN)
+        ):
+            return fp
+        return super().http_error_307(req, fp, code, msg, headers)
 
 
 def checked_logo_png(data: bytes) -> tuple[int, int]:
@@ -476,7 +493,9 @@ def checked_public_path(target: str, *, local_lists=()) -> str:
     return parts.path + ("?" + urlencode(query) if query else "")
 
 
-def checked_media_url(url: str) -> str:
+def checked_media_url(url: str, *, allow_stable_logo: bool = False) -> str:
+    if allow_stable_logo and PUBLIC_LOGO_PATH.fullmatch(url):
+        return url
     parts = urlsplit(url)
     if (
         parts.scheme != "https"
@@ -514,8 +533,29 @@ class PublicSource:
     def __init__(self):
         self.opener = build_opener(ProxyHandler({}), NoRedirect())
 
-    def _read(self, url: str, locale: str, limit: int, image: bool = False):
+    def _read(
+        self,
+        url: str,
+        locale: str,
+        limit: int,
+        image: bool = False,
+        *,
+        stable_logo: bool = False,
+    ):
         try:
+            if stable_logo:
+                with self.opener.open(
+                    anonymous_request(url, locale, image=True), timeout=30
+                ) as response:
+                    locations = response.headers.get_all("Location", [])
+                    if response.status != 307 or len(locations) != 1:
+                        raise PreviewError(502, "UPSTREAM_LOGO_REDIRECT_REJECTED")
+                    url = locations[0]
+                    if any(ord(char) <= 32 or ord(char) == 127 for char in url):
+                        raise PreviewError(502, "UPSTREAM_LOGO_REDIRECT_REJECTED")
+                    checked_media_url(url)
+                    if not LOGO_DISPLAY_STORAGE_PATH.fullmatch(urlsplit(url).path):
+                        raise PreviewError(502, "UPSTREAM_LOGO_REDIRECT_REJECTED")
             with self.opener.open(
                 anonymous_request(url, locale, image), timeout=30
             ) as response:
@@ -548,10 +588,18 @@ class PublicSource:
             raise PreviewError(502, "UPSTREAM_RESPONSE_NOT_JSON") from None
 
     def get_media(self, url: str, locale: str):
+        stable_logo = PUBLIC_LOGO_PATH.fullmatch(url) is not None
         data, content_type = self._read(
-            checked_media_url(url), locale, MAX_MEDIA_BYTES, image=True
+            PRODUCTION_ORIGIN + url if stable_logo else checked_media_url(url),
+            locale,
+            MAX_MEDIA_BYTES,
+            image=True,
+            stable_logo=stable_logo,
         )
-        if content_type not in {"image/webp", "image/png", "image/jpeg"}:
+        allowed_types = (
+            {"image/webp"} if stable_logo else {"image/webp", "image/png", "image/jpeg"}
+        )
+        if content_type not in allowed_types:
             raise PreviewError(502, "UPSTREAM_RESPONSE_NOT_IMAGE")
         return data, content_type
 
@@ -590,7 +638,7 @@ class PreviewBridge:
         self.navigation_fetch_slots = threading.BoundedSemaphore(4)
 
     def _media_token(self, url, path, pointer, locale):
-        checked_media_url(url)
+        checked_media_url(url, allow_stable_logo=pointer[-1] == "logo_url")
         key = (locale, path, pointer)
         with self.lock:
             token = self.keys.get(key)
@@ -600,7 +648,11 @@ class PreviewBridge:
                 token = secrets.token_urlsafe(24)
                 self.keys[key] = token
             prior = self.grants.get(token)
-            same_object = prior and urlsplit(prior.url).path == urlsplit(url).path
+            same_object = (
+                prior
+                and not PUBLIC_LOGO_PATH.fullmatch(url)
+                and urlsplit(prior.url).path == urlsplit(url).path
+            )
             self.grants[token] = MediaGrant(
                 url,
                 path,
@@ -1085,15 +1137,23 @@ class PreviewBridge:
         if grant.data is not None:
             return grant.data, grant.content_type
         for attempt in range(2):
+            if PUBLIC_LOGO_PATH.fullmatch(grant.url):
+                return self.source.get_media(grant.url, grant.locale)
             if time.monotonic() - grant.updated >= 45 or attempt:
                 fresh = self.source.get_json(grant.source_path, grant.locale)
                 try:
                     for component in grant.pointer:
                         fresh = fresh[component]
-                    checked_media_url(fresh)
                 except (KeyError, IndexError, TypeError):
                     raise PreviewError(404, "PREVIEW_MEDIA_NO_LONGER_PRESENT") from None
+                if not isinstance(fresh, str) or not fresh:
+                    raise PreviewError(404, "PREVIEW_MEDIA_NO_LONGER_PRESENT")
+                checked_media_url(
+                    fresh, allow_stable_logo=grant.pointer[-1] == "logo_url"
+                )
                 grant.url, grant.updated = fresh, time.monotonic()
+                if PUBLIC_LOGO_PATH.fullmatch(fresh):
+                    return self.source.get_media(fresh, grant.locale)
             try:
                 data, content_type = self.source.get_media(grant.url, grant.locale)
                 with self.lock:

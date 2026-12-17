@@ -15,6 +15,12 @@
       [details]="current.description"
       [logo]="current"
     >
+      <app-catalogue-edit-link
+        headingAction
+        kind="manufacturer_group"
+        [identity]="current.key"
+        [inline]="true"
+      />
       <p class="section-count">{{ modelCount(current.item_count) }}</p>
     </app-catalogue-section-header>
     <section class="group-manufacturers" aria-labelledby="group-manufacturers-title">

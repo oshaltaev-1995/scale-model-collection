@@ -37,11 +37,14 @@ with that file to load its IDs explicitly.
 
 Images and logos receive opaque local media paths, allowing the existing same-origin content
 security policy. The adapter accepts image URLs only from its own public API responses, with the
-exact production Yandex Storage host, bucket and catalogue derivative/logo prefixes. Remote
-redirects are forbidden. Signed URLs remain in memory; they are neither logged nor written to disk.
-Image bytes are cached in bounded process memory, and uncached grants older than 45 seconds refresh
-from the public API before fetching. Upstream forbidden/expired grants trigger one refresh. No
-persistent photo copies are created.
+exact production Yandex Storage host, bucket and catalogue derivative/logo prefixes. A stable
+public logo path in an upstream `logo_url` field can be resolved through one HTTP 307 response from
+the pinned production site. The preview validates the response location and fetches only the
+canonical `display.webp` for that logo. General redirects and additional hops are blocked. Signed
+URLs stay in memory and are excluded from logs and disk. Stable logos are fetched anew for each media
+request so replacements remain visible. Other image bytes use bounded process memory. Uncached
+grants older than 45 seconds and forbidden or expired grants refresh from the public API before
+fetching. No persistent photo copies are created.
 
 ## Local catalogue logos (RU and EN)
 

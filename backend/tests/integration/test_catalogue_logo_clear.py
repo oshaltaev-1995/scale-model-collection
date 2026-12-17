@@ -8,7 +8,11 @@ from uuid import UUID, uuid4
 import pytest
 from httpx import AsyncClient
 from sqlalchemy import event, select
-from tests.integration.test_catalogue_logo_locales import _finish, _localized_intent
+from tests.integration.test_catalogue_logo_locales import (
+    _finish,
+    _localized_intent,
+    _public_logo_asset,
+)
 from tests.integration.test_catalogue_logos import _intent, _manufacturer, _payload
 from tests.integration.test_catalogue_media import _authenticate, _jpeg
 from tests.integration.test_private_media import MemoryStorage
@@ -43,6 +47,10 @@ async def test_clear_disables_only_exact_locale_and_blocks_its_default_fallback(
         intent, _ = await _localized_intent(client, headers, storage, target, language, colour)
         assert (await _finish(client, headers, intent))["status"] == "succeeded"
         created[language] = intent
+    previous = await client.get(
+        f"/api/v1/catalogue/manufacturers/{target}", headers={"X-OMA-Locale": scope}
+    )
+    previous_url = previous.json()["manufacturer"]["logo_url"]
     logo_id = created[scope]["logo"]["id"]
     cleared = await client.post(
         f"/api/v1/catalogue/logos/targets/manufacturer/{target}/clear",
@@ -54,6 +62,7 @@ async def test_clear_disables_only_exact_locale_and_blocks_its_default_fallback(
     assert result["operation_kind"] == "clear" and result["logo_id"] == logo_id
     assert result["locale_scope"] == scope and result["status"] == "succeeded"
     assert result["result_code"] == "CATALOGUE_LOGO_CLEARED"
+    assert (await client.get(previous_url, follow_redirects=False)).status_code == 404
     for language in (scope, opposite):
         public = await client.get(
             f"/api/v1/catalogue/manufacturers/{target}", headers={"X-OMA-Locale": language}
@@ -62,7 +71,9 @@ async def test_clear_disables_only_exact_locale_and_blocks_its_default_fallback(
         if language == scope:
             assert public.json()["manufacturer"]["logo_url"] is None
         else:
-            assert created[opposite]["operation"]["id"] in public.json()["manufacturer"]["logo_url"]
+            assert created[opposite]["operation"]["id"] in await _public_logo_asset(
+                client, public.json()["manufacturer"]["logo_url"]
+            )
     detail = await client.get(
         f"/api/v1/catalogue/logos/targets/manufacturer/{target}",
         headers=headers,
@@ -128,7 +139,7 @@ async def test_clear_empty_slot_is_durable_idempotent_and_visible_without_exposi
 async def test_clear_default_fallback_without_exact_asset_then_exact_activation_restores_locale(
     catalogue_media_context: Context,
 ) -> None:
-    client, _, database, settings, storage = catalogue_media_context
+    client, _, database, _, storage = catalogue_media_context
     headers, _, _, _ = await _authenticate(catalogue_media_context)
     target = await _manufacturer(database, "Clear default fallback only in Russian")
     default, _ = await _localized_intent(client, headers, storage, target, "default", "red")
@@ -151,7 +162,7 @@ async def test_clear_default_fallback_without_exact_asset_then_exact_activation_
     try:
         async with database.sessions() as session:
             projection = await active_logo_projection(
-                session, storage, settings, [("manufacturer", str(target))], locale="ru"
+                session, [("manufacturer", str(target))], locale="ru"
             )
             assert projection == {}
         assert len(queries) == 1  # Clear tombstone is folded into the existing projection SELECT.
@@ -197,7 +208,9 @@ async def test_clear_default_fallback_without_exact_asset_then_exact_activation_
         public = await client.get(
             f"/api/v1/catalogue/manufacturers/{target}", headers={"X-OMA-Locale": language}
         )
-        assert intent["operation"]["id"] in public.json()["manufacturer"]["logo_url"]
+        assert intent["operation"]["id"] in await _public_logo_asset(
+            client, public.json()["manufacturer"]["logo_url"]
+        )
 
 
 @pytest.mark.integration
@@ -276,13 +289,17 @@ async def test_clear_general_preserves_exact_language_and_new_general_activation
     public_en = await client.get(
         f"/api/v1/catalogue/manufacturers/{target}", headers={"X-OMA-Locale": "en"}
     )
-    assert english["operation"]["id"] in public_en.json()["manufacturer"]["logo_url"]
+    assert english["operation"]["id"] in await _public_logo_asset(
+        client, public_en.json()["manufacturer"]["logo_url"]
+    )
     replacement, _ = await _localized_intent(client, headers, storage, target, "default", "green")
     assert (await _finish(client, headers, replacement))["status"] == "succeeded"
     public_ru = await client.get(
         f"/api/v1/catalogue/manufacturers/{target}", headers={"X-OMA-Locale": "ru"}
     )
-    assert replacement["operation"]["id"] in public_ru.json()["manufacturer"]["logo_url"]
+    assert replacement["operation"]["id"] in await _public_logo_asset(
+        client, public_ru.json()["manufacturer"]["logo_url"]
+    )
 
 
 @pytest.mark.integration
@@ -330,8 +347,10 @@ async def test_group_clear_stops_manufacturer_fallback_on_overview_and_landing_p
             assert group["logo_url"] is None
             assert landing.json()["manufacturer"]["logo_url"] is None
         else:
-            assert english["operation"]["id"] in group["logo_url"]
-            assert english["operation"]["id"] in landing.json()["manufacturer"]["logo_url"]
+            assert english["operation"]["id"] in await _public_logo_asset(client, group["logo_url"])
+            assert english["operation"]["id"] in await _public_logo_asset(
+                client, landing.json()["manufacturer"]["logo_url"]
+            )
     # The independent manufacturer asset and its evidence were not disabled.
     async with database.sessions() as session:
         row = await session.get(CatalogueLogo, UUID(manufacturer_mark["logo"]["id"]))

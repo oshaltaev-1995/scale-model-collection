@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, LOCALE_ID } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../core/auth.service';
@@ -11,9 +11,7 @@ import { WorkspaceScope } from '../core/workspace-scope';
   template: `
     @if (allowed() && identity()) {
       <a
-        [routerLink]="
-          kind() === 'items' ? ['/catalogue/manage/items', identity()] : ['/catalogue/manage']
-        "
+        [routerLink]="editorLink()"
         [queryParams]="queryParams()"
         [attr.aria-label]="accessibleLabel()"
         [attr.title]="accessibleLabel()"
@@ -70,12 +68,13 @@ import { WorkspaceScope } from '../core/workspace-scope';
   `,
 })
 export class CatalogueEditLink {
-  readonly kind = input<'items' | 'manufacturers' | 'series'>('items');
+  readonly kind = input<'items' | 'manufacturers' | 'series' | 'manufacturer_group'>('items');
   readonly inline = input(false);
   readonly identity = input.required<string>();
   private readonly auth = inject(AuthService);
   private readonly workspace = inject(WorkspaceScope);
   private readonly router = inject(Router);
+  private readonly locale = inject(LOCALE_ID);
   protected readonly allowed = computed(
     () => !this.workspace.demo && !!this.auth.user()?.is_owner_admin,
   );
@@ -85,17 +84,34 @@ export class CatalogueEditLink {
     if (this.kind() === 'manufacturers')
       return $localize`:@@catalogueContextEditManufacturer:Edit manufacturer`;
     if (this.kind() === 'series') return $localize`:@@catalogueContextEditSeries:Edit series`;
+    if (this.kind() === 'manufacturer_group')
+      return $localize`:@@catalogueContextEditGroupLogo:Edit section logo`;
     return $localize`:@@catalogueEditCard:Edit Catalogue card`;
+  }
+
+  protected editorLink(): string[] {
+    if (this.kind() === 'items') return ['/catalogue/manage/items', this.identity()];
+    if (this.kind() === 'manufacturer_group') return ['/catalogue/logos'];
+    return ['/catalogue/manage'];
   }
 
   protected queryParams() {
     const navigation = this.router.lastSuccessfulNavigation?.();
+    const returnUrl = navigation?.finalUrl
+      ? this.router.serializeUrl(navigation.finalUrl)
+      : this.router.url || '/catalogue';
+    if (this.kind() === 'manufacturer_group') {
+      return {
+        kind: this.kind(),
+        target: this.identity(),
+        locale_scope: this.locale.toLowerCase().startsWith('ru') ? 'ru' : 'en',
+        returnTo: returnUrl,
+      };
+    }
     return {
       ...(this.kind() === 'items' ? { edit: '1' } : { kind: this.kind(), edit: this.identity() }),
       ...(this.logoGroup() ? { logoGroup: this.logoGroup() } : {}),
-      return: navigation?.finalUrl
-        ? this.router.serializeUrl(navigation.finalUrl)
-        : this.router.url || '/catalogue',
+      return: returnUrl,
     };
   }
 }

@@ -19,17 +19,9 @@
                 publicSectionName(breadcrumbRecord)
               }}</a>
             } @else {
-              <a
-                [routerLink]="
-                  workspace.link(
-                    '/catalogue/manufacturers',
-                    breadcrumbRecord.manufacturer.public_slug || breadcrumbRecord.manufacturer.id
-                  )
-                "
-                >{{
-                  breadcrumbRecord.manufacturer.display_name || breadcrumbRecord.manufacturer.name
-                }}</a
-              >
+              <a [routerLink]="manufacturerLink(breadcrumbRecord)">{{
+                breadcrumbRecord.manufacturer.display_name || breadcrumbRecord.manufacturer.name
+              }}</a>
             }
           </li>
           @if (breadcrumbRecord.series && !publicSectionKey(breadcrumbRecord)) {
@@ -149,12 +141,7 @@
             <a
               class="record-maker"
               [style.font]="publicSectionKey(record) === 'saratov-lineage' ? 'inherit' : null"
-              [routerLink]="
-                workspace.link(
-                  '/catalogue/manufacturers',
-                  record.manufacturer.public_slug || record.manufacturer.id
-                )
-              "
+              [routerLink]="manufacturerLink(record)"
               >{{ record.manufacturer.display_name || record.manufacturer.name }}</a
             >
           </p>
@@ -244,15 +231,9 @@
                   Scale-model maker / publisher
                 </th>
                 <td>
-                  <a
-                    [routerLink]="
-                      workspace.link(
-                        '/catalogue/manufacturers',
-                        record.manufacturer.public_slug || record.manufacturer.id
-                      )
-                    "
-                    >{{ record.manufacturer.display_name || record.manufacturer.name }}</a
-                  >
+                  <a [routerLink]="manufacturerLink(record)">{{
+                    record.manufacturer.display_name || record.manufacturer.name
+                  }}</a>
                 </td>
               </tr>
               @if (record.brand) {

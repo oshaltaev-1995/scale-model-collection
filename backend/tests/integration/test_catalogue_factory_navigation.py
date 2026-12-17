@@ -30,6 +30,46 @@ ROOT = "/api/v1/catalogue"
 KEY = "soviet-factory-models"
 
 
+async def _assign_reviewed_assembly(database, *, source_key, item_id, maker_id, maker_name):
+    source = await _source(database, key=source_key)
+    batch = await _batch(database, source.id, f"{source_key}-batch")
+    candidate = {
+        "production_assignments": [
+            {"source_fact_key": "assembly", "manufacturer": maker_name, "role": "assembled_by"}
+        ]
+    }
+    async with database.sessions.begin() as session:
+        record = CatalogueSourceRecord(
+            id=uuid4(),
+            batch_id=batch.id,
+            source_id=source.id,
+            source_record_key="shared",
+            identity_kind="opaque",
+            identity_stability="snapshot_only",
+            raw_payload_json={"fixture": True},
+            raw_record_sha256=sha256_json({"fixture": True}),
+            candidate_json=candidate,
+            candidate_sha256=sha256_json(candidate),
+            reviewed_candidate_sha256=sha256_json(candidate),
+            reviewed_at=utcnow(),
+            status="applied",
+            proposed_action="link",
+            target_catalogue_item_id=item_id,
+        )
+        session.add(record)
+        await session.flush()
+        session.add(
+            CatalogueProductionAssignment(
+                catalogue_item_id=item_id,
+                manufacturer_id=maker_id,
+                role="assembled_by",
+                source_record_id=record.id,
+                source_fact_key="assembly",
+            )
+        )
+        return record.id
+
+
 @pytest.mark.integration
 @pytest.mark.parametrize(
     "group_key",
@@ -198,43 +238,13 @@ async def test_factory_children_counts_and_evidenced_shared_items(catalogue_cont
             "container": container.id,
             "group": group.id,
         }
-    source = await _source(database, key="factory-navigation")
-    batch = await _batch(database, source.id, "factory-navigation-batch")
-    candidate = {
-        "production_assignments": [
-            {"source_fact_key": "assembly", "manufacturer": "Factory", "role": "assembled_by"}
-        ]
-    }
-    async with database.sessions.begin() as session:
-        record = CatalogueSourceRecord(
-            id=uuid4(),
-            batch_id=batch.id,
-            source_id=source.id,
-            source_record_key="shared",
-            identity_kind="opaque",
-            identity_stability="snapshot_only",
-            raw_payload_json={"fixture": True},
-            raw_record_sha256=sha256_json({"fixture": True}),
-            candidate_json=candidate,
-            candidate_sha256=sha256_json(candidate),
-            reviewed_candidate_sha256=sha256_json(candidate),
-            reviewed_at=utcnow(),
-            status="applied",
-            proposed_action="link",
-            target_catalogue_item_id=ids["item"],
-        )
-        session.add(record)
-        await session.flush()
-        session.add(
-            CatalogueProductionAssignment(
-                catalogue_item_id=ids["item"],
-                manufacturer_id=ids["factory"],
-                role="assembled_by",
-                source_record_id=record.id,
-                source_fact_key="assembly",
-            )
-        )
-        record_id = record.id
+    record_id = await _assign_reviewed_assembly(
+        database,
+        source_key="factory-navigation",
+        item_id=ids["item"],
+        maker_id=ids["factory"],
+        maker_name="Factory",
+    )
     groups = (
         await client.get(ROOT + "/manufacturer-groups", headers={"X-OMA-Locale": "ru"})
     ).json()
@@ -306,6 +316,69 @@ async def test_factory_children_counts_and_evidenced_shared_items(catalogue_cont
             )
             == ids["outside"]
         )
+
+
+@pytest.mark.integration
+async def test_saratov_only_assembly_maker_stays_in_saratov_navigation(catalogue_context):  # noqa: F811
+    client, database, _settings = catalogue_context
+    async with database.sessions.begin() as session:
+        service = CatalogueMutationService(session)
+        primary = await service.create_manufacturer("Agat")
+        assembler = await service.create_manufacturer("Mossar")
+        model = await service.create_item(manufacturer_id=primary.id, name="GAZelle")
+        group = CataloguePresentationGroup(
+            key=SARATOV_HISTORICAL_LINEAGE.key,
+            display_name_ru="Саратовская линия",
+            display_name_en="Saratov Lineage",
+            editorial_state="published",
+        )
+        session.add(group)
+        await session.flush()
+        session.add(
+            CataloguePresentationGroupItem(
+                presentation_group_id=group.id, catalogue_item_id=model.id, ordinal=1
+            )
+        )
+    await _assign_reviewed_assembly(
+        database,
+        source_key="saratov-navigation",
+        item_id=model.id,
+        maker_id=assembler.id,
+        maker_name=assembler.name,
+    )
+
+    roots = (await client.get(ROOT + "/manufacturers")).json()
+    assert roots["total"] == 0
+    overview = (await client.get(ROOT + "/overview")).json()
+    assert overview["manufacturer_count"] == 0 and overview["item_count"] == 1
+    for maker in (primary, assembler):
+        direct = (await client.get(ROOT + f"/manufacturers/{maker.id}")).json()
+        assert direct["item_count"] == 1
+        assert direct["manufacturer"]["id"] == str(maker.id)
+        assert direct["public_section_key"] == PUBLIC_MANUFACTURER_GROUP_SARATOV
+    shared = (
+        await client.get(ROOT + "/items", params={"manufacturer_id": str(assembler.id)})
+    ).json()
+    assert [row["id"] for row in shared["items"]] == [str(model.id)]
+    assert shared["items"][0]["manufacturer"]["id"] == str(primary.id)
+    saratov = (
+        await client.get(
+            ROOT + "/items", params={"manufacturer_group": PUBLIC_MANUFACTURER_GROUP_SARATOV}
+        )
+    ).json()
+    assert [row["id"] for row in saratov["items"]] == [str(model.id)]
+
+    # The same assembly evidence can populate an independent maker outside the public group.
+    async with database.sessions.begin() as session:
+        membership = await session.get(CataloguePresentationGroupItem, (group.id, model.id))
+        await session.delete(membership)
+    roots = (await client.get(ROOT + "/manufacturers")).json()
+    assert {row["id"] for row in roots["items"]} == {str(primary.id), str(assembler.id)}
+    overview = (await client.get(ROOT + "/overview")).json()
+    assert overview["manufacturer_count"] == 2 and overview["item_count"] == 1
+    for maker in (primary, assembler):
+        direct = (await client.get(ROOT + f"/manufacturers/{maker.id}")).json()
+        assert direct["public_section_key"] is None
 
 
 @pytest.mark.integration

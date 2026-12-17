@@ -618,7 +618,6 @@ const DEFERRED_DESTINATIONS = [
   '/catalogue/media',
   '/catalogue/media-review',
   '/catalogue/duplicates',
-  '/catalogue/logos',
   '/catalogue/media/legacy',
   '/catalogue/media-review/legacy',
   '/catalogue/logos/legacy',
@@ -714,6 +713,7 @@ describe('Catalogue-only web release routing', () => {
       '/admin/catalogue-archive',
       '/catalogue/manage?kind=manufacturers&create=1',
       '/catalogue/manage/items/new',
+      '/catalogue/logos?kind=manufacturer_group&target=soviet-factory-models&locale_scope=ru',
     ]) {
       await harness.navigateByUrl(path);
       expect(router.url).toBe(path);
@@ -721,6 +721,19 @@ describe('Catalogue-only web release routing', () => {
     expect(auth.ensureInitialized).toHaveBeenCalled();
     await harness.navigateByUrl('/login');
     expect(router.url).toBe('/');
+  });
+
+  it.each([
+    [null, '/login'],
+    [{ id: 'ordinary' }, '/'],
+    [{ id: 'reviewer', is_catalogue_reviewer: true }, '/'],
+  ] as const)('protects the logo editor with the Owner guard for %j', async (user, destination) => {
+    const { harness, router, auth } = await prepare(user);
+    await harness.navigateByUrl(
+      '/catalogue/logos?kind=manufacturer_group&target=soviet-factory-models',
+    );
+    expect(router.url).toBe(destination);
+    expect(auth.ensureInitialized).toHaveBeenCalled();
   });
 
   it('drops stale collection intent from legacy section redirects while keeping Catalogue filters', async () => {

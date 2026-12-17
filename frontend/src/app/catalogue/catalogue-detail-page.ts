@@ -209,6 +209,16 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
       : (record.catalogue_section?.display_name ?? '');
   }
 
+  protected manufacturerLink(record: CatalogueItemReference): (string | number)[] {
+    if (this.publicSectionKey(record) === 'saratov-lineage') {
+      return this.workspace.link('/catalogue/sections', 'saratov-lineage');
+    }
+    return this.workspace.link(
+      '/catalogue/manufacturers',
+      record.manufacturer.public_slug || record.manufacturer.id,
+    );
+  }
+
   protected sectionTitle(record: CatalogueItemReference): string {
     if (this.publicSectionKey(record) === 'saratov-lineage') return this.publicSectionName(record);
     return (

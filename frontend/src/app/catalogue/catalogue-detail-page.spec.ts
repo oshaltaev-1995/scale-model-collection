@@ -517,10 +517,10 @@ describe('CatalogueDetailPage', () => {
         execution.equipment,
       );
       expect(root.querySelector('.record-maker')?.getAttribute('href')).toBe(
-        '/catalogue/manufacturers/maker-a',
+        '/catalogue/sections/saratov-lineage',
       );
       expect(root.querySelector('[data-catalogue-fact=manufacturer] a')?.getAttribute('href')).toBe(
-        '/catalogue/manufacturers/maker-a',
+        '/catalogue/sections/saratov-lineage',
       );
       expect(root.querySelector('.compact-record')).not.toBeNull();
       expect(root.textContent).not.toContain('stamped');
@@ -1332,6 +1332,12 @@ describe('CatalogueDetailPage', () => {
       expect(root.querySelector('.record-maker-heading')?.textContent?.trim()).toBe('Тантал');
       expect(root.querySelector('[data-catalogue-fact=manufacturer] td')?.textContent?.trim()).toBe(
         'Тантал',
+      );
+      expect(root.querySelector('.record-maker')?.getAttribute('href')).toBe(
+        '/catalogue/sections/saratov-lineage',
+      );
+      expect(root.querySelector('[data-catalogue-fact=manufacturer] a')?.getAttribute('href')).toBe(
+        '/catalogue/sections/saratov-lineage',
       );
       expect(root.querySelector('[data-catalogue-fact=series] td')?.textContent?.trim()).toBe(
         'Radon',

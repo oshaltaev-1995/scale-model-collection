@@ -118,6 +118,7 @@ describe('CatalogueManufacturerGroupPage', () => {
     expect(root.querySelector('h1')?.textContent).toBe(group.display_name);
     expect(root.querySelector('.taxonomy-description')?.textContent).toBe(group.description);
     expect(root.querySelector('.taxonomy-logo img')?.getAttribute('src')).toBe(group.logo_url);
+    expect(root.querySelector('.taxonomy-title app-catalogue-edit-link a')).toBeNull();
     expect(root.querySelector('.section-count')?.textContent).toBe('In the Catalogue: 45 models');
     const cards = [...root.querySelectorAll('.manufacturer-grid a')];
     expect(cards).toHaveLength(12);
@@ -175,6 +176,22 @@ describe('CatalogueManufacturerGroupPage', () => {
     expect(target.searchParams.get('return')).toBe(
       '/catalogue/sections/soviet-factory-models?page=2&addToCollection=collection-a',
     );
+  });
+
+  it('lets an owner edit the section logo in the current web release', async () => {
+    Object.assign(TestBed.inject(ReleaseFeatures), { legacyWorkspaceEnabled: false });
+    const auth = TestBed.inject(AuthService) as unknown as {
+      user: { set(value: { id: string; is_owner_admin: boolean }): void };
+    };
+    auth.user.set({ id: 'owner', is_owner_admin: true });
+    const root = await create();
+    const edit = root.querySelector<HTMLAnchorElement>('.taxonomy-title app-catalogue-edit-link a');
+    expect(edit?.getAttribute('aria-label')).toBe('Edit section logo');
+    const target = new URL(edit!.getAttribute('href')!, 'https://example.test');
+    expect(target.pathname).toBe('/catalogue/logos');
+    expect(target.searchParams.get('kind')).toBe('manufacturer_group');
+    expect(target.searchParams.get('target')).toBe(group.key);
+    expect(target.searchParams.get('locale_scope')).toBe('en');
   });
 
   it('does not forward legacy collection query state from current-web group links', async () => {

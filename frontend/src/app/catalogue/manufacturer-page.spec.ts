@@ -119,6 +119,28 @@ describe('CatalogueManufacturerPage', () => {
     expect(root.querySelector('.breadcrumbs')).toBeNull();
   });
 
+  it('replaces an old Saratov maker URL with its public section without loading a maker list', () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    TestBed.inject(CatalogueService).getManufacturer = vi.fn(() =>
+      of({
+        manufacturer: { ...manufacturer, name: 'Моссар' },
+        series: [],
+        item_count: 5,
+        public_section_key: 'saratov-lineage',
+      }),
+    );
+    listItems.mockClear();
+    query.next(convertToParamMap({}));
+    fixture.detectChanges();
+
+    expect(navigate).toHaveBeenCalledWith(['/catalogue/sections', 'saratov-lineage'], {
+      replaceUrl: true,
+    });
+    expect(listItems).not.toHaveBeenCalled();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.model-browser')).toBeNull();
+  });
+
   it('does not forward a legacy collection destination from current-web maker links or creation return', () => {
     Object.assign(TestBed.inject(ReleaseFeatures), { personalCollectionsEnabled: false });
     (TestBed.inject(AuthService).user as unknown as { set(value: unknown): void }).set({

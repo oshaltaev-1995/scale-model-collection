@@ -17,6 +17,8 @@ import {
   EMPTY,
   finalize,
   forkJoin,
+  from,
+  ignoreElements,
   map,
   Observable,
   of,
@@ -178,6 +180,14 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
             requestedSort === 'title' || requestedSort === 'article' ? requestedSort : 'catalogue';
           return this.api.getManufacturer(params.get('manufacturerId') ?? '').pipe(
             switchMap((manufacturer) => {
+              const publicSection = catalogueSectionKey(manufacturer.public_section_key ?? null);
+              if (publicSection) {
+                return from(
+                  this.router.navigate(this.workspace.link('/catalogue/sections', publicSection), {
+                    replaceUrl: true,
+                  }),
+                ).pipe(ignoreElements());
+              }
               const query: CatalogueItemQuery = {
                 manufacturerId: manufacturer.manufacturer.id,
                 q: this.search,

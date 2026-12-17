@@ -1399,7 +1399,9 @@ async def test_catalogue_logo_is_owner_only_append_only_and_separate_from_vehicl
         row for row in grouped_navigation.json()["items"] if row["key"] == "deagostini"
     )
     assert deagostini_group["landing_manufacturer_id"] == str(manufacturer_id)
-    assert deagostini_group["logo_url"].startswith(
+    display = await owner.get(deagostini_group["logo_url"], follow_redirects=False)
+    assert display.status_code == 307
+    assert display.headers["Location"].startswith(
         "https://storage.test/read/catalogue-logos/operations/"
     )
 
@@ -1421,8 +1423,7 @@ async def test_catalogue_logo_is_owner_only_append_only_and_separate_from_vehicl
     assert history[0].content_sha256 != history[1].content_sha256
     assert catalogue_media_count == 0
 
-    # Navigation identity is optional presentation: a grant/storage outage must
-    # retain the public text fallback rather than fail the Catalogue endpoint.
+    # A missing logo object fails only its image request, leaving navigation intact.
     assert history[1].display_storage_key is not None
     storage.objects.pop(history[1].display_storage_key)
     grouped_navigation = await owner.get("/api/v1/catalogue/manufacturer-groups")
@@ -1430,7 +1431,8 @@ async def test_catalogue_logo_is_owner_only_append_only_and_separate_from_vehicl
     projected = next(
         row for row in grouped_navigation.json()["items"] if row["key"] == "deagostini"
     )
-    assert projected["logo_url"] is None
+    assert projected["logo_url"] == deagostini_group["logo_url"]
+    assert (await owner.get(projected["logo_url"], follow_redirects=False)).status_code == 404
 
 
 @pytest.mark.integration

@@ -6,6 +6,7 @@ import asyncio
 import base64
 import hashlib
 import json
+from datetime import UTC, datetime, timedelta
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -20,7 +21,14 @@ from scale_model_collection.api.catalogue_logos import _request_fingerprint
 from scale_model_collection.catalogue_domain import CatalogueMutationService
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
-from scale_model_collection.models import AuditEvent, CatalogueLogo, CatalogueLogoOperation
+from scale_model_collection.models import (
+    AuditEvent,
+    CatalogueLogo,
+    CatalogueLogoOperation,
+    CatalogueManufacturer,
+    CataloguePresentationGroup,
+)
+from scale_model_collection.storage import ReadGrant
 
 pytest_plugins = ("tests.integration.test_catalogue_media",)
 
@@ -53,6 +61,92 @@ async def _finish(
     )
     assert response.status_code == 200, response.text
     return response.json()
+
+
+async def _public_logo_asset(client: AsyncClient, url: str) -> str:
+    assert url.startswith("/api/v1/catalogue/logos/display/")
+    display = await client.get(url, follow_redirects=False)
+    assert display.status_code == 307, display.text
+    assert display.headers["Cache-Control"] == "no-store"
+    return display.headers["Location"]
+
+
+@pytest.mark.integration
+async def test_public_logo_grants_start_when_an_image_is_requested(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    client, _, database, settings, storage = catalogue_media_context
+    headers, _, _, _ = await _authenticate(catalogue_media_context)
+    maker_id = await _manufacturer(database, "Delayed logo maker")
+    async with database.sessions.begin() as session:
+        series = await CatalogueMutationService(session).create_series(maker_id, "Delayed series")
+        group = CataloguePresentationGroup(
+            key="delayed-logo-group",
+            display_name_ru="Заводские модели",
+            display_name_en="Factory Models",
+            editorial_state="published",
+            navigation_kind="manufacturer_children",
+        )
+        session.add(group)
+        await session.flush()
+
+    operations: list[str] = []
+    for kind, key in (
+        ("manufacturer", str(maker_id)),
+        ("series", str(series.id)),
+        ("manufacturer_group", group.key),
+    ):
+        body = _jpeg("green")
+        intent = await _intent(
+            client,
+            headers,
+            storage,
+            {**_payload(maker_id, body), "target_kind": kind, "target_key": key},
+            body,
+        )
+        assert (await _finish(client, headers, intent))["status"] == "succeeded"
+        operations.append(intent["operation"]["id"])
+
+    now = datetime.now(UTC)
+    grants: list[tuple[str, datetime]] = []
+
+    async def timed_grant(*, key: str, expires_seconds: int) -> ReadGrant:
+        expiry = now + timedelta(seconds=expires_seconds)
+        grants.append((key, expiry))
+        return ReadGrant(url=f"https://storage.test/read/{key}", expires_at=expiry)
+
+    monkeypatch.setattr(storage, "create_read_grant", timed_grant)
+    client.cookies.clear()
+    root = "/api/v1/catalogue"
+    maker = (await client.get(f"{root}/manufacturers/{maker_id}")).json()["manufacturer"]
+    series_detail = (await client.get(f"{root}/series/{series.id}")).json()["series"]
+    groups = (await client.get(f"{root}/manufacturer-groups")).json()["items"]
+    group_detail = next(item for item in groups if item["key"] == group.key)
+    urls = [row["logo_url"] for row in (maker, series_detail, group_detail)]
+    assert grants == []
+
+    lease = timedelta(seconds=settings.s3_read_grant_seconds)
+    now += lease + timedelta(seconds=1)
+    for url, operation_id in zip(urls, operations, strict=True):
+        assert f"/{operation_id}/display.webp" in await _public_logo_asset(client, url)
+        assert grants[-1][1] == now + lease
+
+    # Reloading an unchanged page later can request the same image address again.
+    now += lease + timedelta(seconds=1)
+    await _public_logo_asset(client, urls[0])
+    assert len(grants) == 4 and grants[-1][1] == now + lease
+
+    # Previously rendered links no longer resolve when their public surface is withdrawn.
+    async with database.sessions.begin() as session:
+        stored_maker = await session.get(CatalogueManufacturer, maker_id)
+        stored_group = await session.get(CataloguePresentationGroup, group.id)
+        assert stored_maker is not None and stored_group is not None
+        stored_maker.editorial_state = "archived"
+        stored_group.editorial_state = "draft"
+    for url in urls:
+        assert (await client.get(url, follow_redirects=False)).status_code == 404
+    assert len(grants) == 4
 
 
 @pytest.mark.integration
@@ -88,7 +182,9 @@ async def test_locales_coexist_and_public_language_falls_back_only_to_default(
             f"/api/v1/catalogue/manufacturers/{target}", headers={"X-Oma-Locale": locale}
         )
         assert public.status_code == 200, public.text
-        assert creations[locale]["operation"]["id"] in public.json()["manufacturer"]["logo_url"]
+        assert creations[locale]["operation"]["id"] in await _public_logo_asset(
+            client, public.json()["manufacturer"]["logo_url"]
+        )
         history = await client.get(
             f"/api/v1/catalogue/logos/targets/manufacturer/{target}",
             headers=headers,
@@ -111,11 +207,15 @@ async def test_locales_coexist_and_public_language_falls_back_only_to_default(
     public = await client.get(
         f"/api/v1/catalogue/manufacturers/{target}", headers={"X-Oma-Locale": "en"}
     )
-    assert creations["default"]["operation"]["id"] in public.json()["manufacturer"]["logo_url"]
+    assert creations["default"]["operation"]["id"] in await _public_logo_asset(
+        client, public.json()["manufacturer"]["logo_url"]
+    )
     public_ru = await client.get(
         f"/api/v1/catalogue/manufacturers/{target}", headers={"X-Oma-Locale": "ru"}
     )
-    assert creations["ru"]["operation"]["id"] in public_ru.json()["manufacturer"]["logo_url"]
+    assert creations["ru"]["operation"]["id"] in await _public_logo_asset(
+        client, public_ru.json()["manufacturer"]["logo_url"]
+    )
     # Existing administration clients still address the language-unspecified slot.
     legacy = await client.get(
         f"/api/v1/catalogue/logos/targets/manufacturer/{target}", headers=headers
@@ -227,7 +327,9 @@ async def test_rejected_localized_bytes_preserve_default_and_existing_language(
     public_ru = await client.get(
         f"/api/v1/catalogue/manufacturers/{target}", headers={"X-Oma-Locale": "ru"}
     )
-    assert russian["operation"]["id"] in public_ru.json()["manufacturer"]["logo_url"]
+    assert russian["operation"]["id"] in await _public_logo_asset(
+        client, public_ru.json()["manufacturer"]["logo_url"]
+    )
     invalid_scope = await client.post(
         "/api/v1/catalogue/logos/upload-intent",
         headers=headers,
@@ -300,11 +402,13 @@ async def test_series_and_group_choose_exact_locale_without_replacing_default(
         assert listing.status_code == 200, listing.text
         row = next(row for row in listing.json()["items"] if row.get("id", row.get("key")) == key)
         operation_id = created_by_scope[scope]["operation"]["id"]
-        assert operation_id in row["logo_url"]
+        assert operation_id in await _public_logo_asset(client, row["logo_url"])
         if kind == "series":
             detail = await client.get(f"/api/v1/catalogue/series/{key}", headers=localized_headers)
             assert detail.status_code == 200, detail.text
-            assert operation_id in detail.json()["series"]["logo_url"]
+            assert operation_id in await _public_logo_asset(
+                client, detail.json()["series"]["logo_url"]
+            )
 
     default_slot = await client.get(
         f"/api/v1/catalogue/logos/targets/{kind}/{key}", headers=headers
@@ -360,8 +464,10 @@ async def test_landing_manufacturer_and_overview_share_localized_group_logo(
         other = await client.get(
             f"/api/v1/catalogue/manufacturers/{unrelated}", headers={"X-Oma-Locale": locale}
         )
-        assert independent["operation"]["id"] in other.json()["manufacturer"]["logo_url"]
-        return maker_url
+        assert independent["operation"]["id"] in await _public_logo_asset(
+            client, other.json()["manufacturer"]["logo_url"]
+        )
+        return await _public_logo_asset(client, maker_url)
 
     for locale in ("ru", "en"):
         assert group_logos[locale]["operation"]["id"] in await visible_operation(locale)

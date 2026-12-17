@@ -36,13 +36,7 @@ const DEFERRED_ROOTS = new Set([
   'u',
   'apps',
 ]);
-const DEFERRED_CATALOGUE_PAGES = new Set([
-  'contributions',
-  'media',
-  'media-review',
-  'duplicates',
-  'logos',
-]);
+const DEFERRED_CATALOGUE_PAGES = new Set(['contributions', 'media', 'media-review', 'duplicates']);
 const LOCAL_ORIGIN = 'https://release-navigation.invalid';
 
 interface ReleaseUrl {
@@ -82,11 +76,11 @@ function localReleaseUrl(value: string | null | undefined): ReleaseUrl | null {
 }
 
 function deferred(url: ReleaseUrl): boolean {
+  const [section, page] = url.segments;
   return (
-    DEFERRED_ROOTS.has(url.segments[0] ?? '') ||
-    (url.segments.length >= 2 &&
-      url.segments[0] === 'catalogue' &&
-      DEFERRED_CATALOGUE_PAGES.has(url.segments[1]))
+    DEFERRED_ROOTS.has(section ?? '') ||
+    (section === 'catalogue' &&
+      (DEFERRED_CATALOGUE_PAGES.has(page ?? '') || (page === 'logos' && url.segments.length > 2)))
   );
 }
 

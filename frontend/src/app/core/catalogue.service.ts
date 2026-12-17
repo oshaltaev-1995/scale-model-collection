@@ -222,6 +222,7 @@ export interface CatalogueManufacturerDetail {
   manufacturer: CatalogueManufacturer;
   series: CatalogueSeries[];
   item_count: number;
+  public_section_key?: string | null;
 }
 
 export interface CatalogueSeriesDetail {

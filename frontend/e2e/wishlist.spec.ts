@@ -145,6 +145,8 @@ const releaseLocales = [
     add: 'Add to Favourites',
     added: 'In Favourites',
     addError: 'Could not update this Favourites item.',
+    openNavigation: 'Open navigation',
+    navigationDialog: 'Navigate',
     navigation: 'Favourites',
     heading: 'My Favourites',
     removal: 'Remove this Favourites item?',
@@ -160,6 +162,8 @@ const releaseLocales = [
     add: 'В избранное',
     added: 'В избранном',
     addError: 'Не удалось обновить эту запись избранного.',
+    openNavigation: 'Открыть навигацию',
+    navigationDialog: 'Навигация',
     navigation: 'Избранное',
     heading: 'Моё избранное',
     removal: 'Удалить эту модель из избранного?',
@@ -168,6 +172,17 @@ const releaseLocales = [
     empty: 'В этом разделе избранного пока пусто',
   },
 ] as const;
+
+async function openMobileFavourites(
+  page: Page,
+  copy: (typeof releaseLocales)[number],
+): Promise<void> {
+  await page.getByRole('button', { name: copy.openNavigation, exact: true }).click();
+  await page
+    .getByRole('dialog', { name: copy.navigationDialog, exact: true })
+    .getByRole('link', { name: copy.navigation, exact: true })
+    .click();
+}
 
 for (const copy of releaseLocales) {
   test(
@@ -239,7 +254,7 @@ for (const copy of releaseLocales) {
         'aria-pressed',
         'true',
       );
-      await page.getByRole('link', { name: copy.navigation, exact: true }).click();
+      await openMobileFavourites(page, copy);
       await expect(page.getByRole('heading', { level: 1, name: copy.heading })).toBeVisible();
       const card = page.locator('.wishlist-card');
       await expect(card).toHaveCount(1);
@@ -310,7 +325,7 @@ test(
     await page.keyboard.press('Escape');
     await expect(invitation).toHaveCount(0);
     await expect(heart).toBeFocused();
-    await page.getByRole('link', { name: 'Favourites', exact: true }).click();
+    await openMobileFavourites(page, releaseLocales[0]);
     await expect(page).toHaveURL(englishOrigin + '/login?returnUrl=%2Fwishlist');
     await expect(page.getByRole('heading', { level: 1, name: 'Sign in' })).toBeVisible();
     expect(wishlistRequests).toEqual([]);

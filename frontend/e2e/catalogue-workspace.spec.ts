@@ -650,7 +650,7 @@ test(
 
       await page.goto(`${englishOrigin}/catalogue/logos`);
       await expect(page.getByRole('heading', { level: 1, name: 'Logos' })).toBeVisible();
-      await expect(page.getByLabel('Category', { exact: true })).toBeVisible();
+      await expect(page.getByRole('combobox', { name: 'Category', exact: true })).toBeVisible();
       await expectNoOverflow(page);
       await page.goto(`${englishOrigin}/wishlist`);
       await expect(page.getByRole('heading', { level: 1, name: 'My Favourites' })).toBeVisible();

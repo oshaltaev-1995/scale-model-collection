@@ -55,7 +55,7 @@
     </app-catalogue-section-header>
     @if (detail.series.length) {
       <section aria-labelledby="maker-series-title" class="maker-series">
-        <div class="catalogue-list-heading">
+        <div class="catalogue-list-heading has-grouped-actions">
           <h2
             id="maker-series-title"
             #makerSeriesHeading
@@ -64,11 +64,19 @@
           >
             Series
           </h2>
-          <app-catalogue-section-actions
-            action="series"
-            [manufacturerId]="detail.manufacturer.id"
-            [returnUrl]="creationReturnUrl()"
-          />
+          @if (!workspace.demo && auth.user()?.is_owner_admin) {
+            <div class="list-heading-actions">
+              <app-catalogue-section-actions
+                action="series"
+                [manufacturerId]="detail.manufacturer.id"
+                [returnUrl]="creationReturnUrl()"
+              />
+              <app-catalogue-section-actions
+                [manufacturerId]="detail.manufacturer.id"
+                [returnUrl]="creationReturnUrl()"
+              />
+            </div>
+          }
         </div>
         <ul class="taxonomy-cards">
           @for (series of visibleSeries(); track series.id) {
@@ -106,20 +114,6 @@
           [pageCount]="seriesPageCount()"
           (pageChange)="goToSeriesPage($event)"
         />
-      </section>
-    }
-    @if (detail.series.length && !workspace.demo && auth.user()?.is_owner_admin) {
-      <section class="maker-model-management" aria-labelledby="maker-model-management-title">
-        <div class="catalogue-list-heading">
-          <h2 id="maker-model-management-title" i18n="@@catalogueModelsTab">Models</h2>
-          <app-catalogue-section-actions
-            [manufacturerId]="detail.manufacturer.id"
-            [returnUrl]="creationReturnUrl()"
-          />
-        </div>
-        <p class="model-creation-hint" i18n="@@catalogueAddModelSeriesHint">
-          Choose its series in the model editor.
-        </p>
       </section>
     }
     @if (

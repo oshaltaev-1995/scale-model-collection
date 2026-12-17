@@ -425,7 +425,7 @@ describe('CatalogueManufacturerPage', () => {
     },
   );
 
-  it('keeps contextual model creation for an Owner with series without restoring the duplicate model browser', () => {
+  it('keeps creation actions in the Series heading for an Owner when the maker has series', () => {
     const auth = TestBed.inject(AuthService) as unknown as {
       user: { set(value: { id: string; is_owner_admin: boolean }): void };
     };
@@ -437,13 +437,22 @@ describe('CatalogueManufacturerPage', () => {
     query.next(convertToParamMap({}));
     fixture.detectChanges();
     const root = fixture.nativeElement as HTMLElement;
-    const createModel = root.querySelector<HTMLAnchorElement>(
-      '.maker-model-management app-catalogue-section-actions a',
-    )!;
-    const target = new URL(createModel.getAttribute('href')!, 'https://example.test');
+    const creationLinks = [
+      ...root.querySelectorAll<HTMLAnchorElement>(
+        '.maker-series .list-heading-actions app-catalogue-section-actions a',
+      ),
+    ];
+    expect(creationLinks.map((link) => link.textContent?.trim())).toEqual([
+      'Create a series',
+      'Add a model',
+    ]);
+    const target = new URL(creationLinks[1].getAttribute('href')!, 'https://example.test');
     expect(target.pathname).toBe('/catalogue/manage/items/new');
     expect(target.searchParams.get('manufacturer')).toBe('maker-a');
-    expect(root.querySelector('.maker-model-management h2')?.textContent?.trim()).toBe('Models');
+    expect([...root.querySelectorAll('h2')].map((heading) => heading.textContent?.trim())).toEqual([
+      'Series',
+    ]);
+    expect(root.textContent).not.toContain('Choose its series in the model editor.');
     expect(root.querySelector('.model-browser')).toBeNull();
     expect(root.querySelector('app-catalogue-filter-toolbar')).toBeNull();
     expect(root.querySelector('.item-grid')).toBeNull();

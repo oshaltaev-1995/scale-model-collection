@@ -522,7 +522,9 @@ describe('CatalogueDetailPage', () => {
       expect(root.querySelector('[data-catalogue-fact=manufacturer] a')?.getAttribute('href')).toBe(
         '/catalogue/sections/saratov-lineage',
       );
-      expect(root.querySelector('.compact-record')).not.toBeNull();
+      expect(root.querySelector('.detail-section-header.has-record h2')?.textContent).toBe(
+        'Saratov line',
+      );
       expect(root.textContent).not.toContain('stamped');
     },
   );
@@ -537,10 +539,10 @@ describe('CatalogueDetailPage', () => {
     expect(getExecutions).not.toHaveBeenCalled();
     expect(root.querySelector('app-catalogue-execution-selector')).toBeNull();
     expect(root.querySelector('.detail-image img')?.getAttribute('src')).toBe(detailImage.url);
-    expect(root.querySelector<HTMLElement>('.detail-header')?.style.alignItems).toBe('');
-    expect(root.querySelector<HTMLElement>('.record-maker')?.style.font).toBe('');
     expect(root.querySelector('.model-edit')).toBeNull();
-    expect(root.querySelector('.catalogue-detail.standard-detail')).not.toBeNull();
+    expect(root.querySelector('.detail-section-header.has-record h2')?.textContent).toBe(
+      'Saratov line workshop',
+    );
   });
 
   it('keeps waiting-for-colour, exact missing image and the real selected image as distinct states', async () => {
@@ -571,27 +573,28 @@ describe('CatalogueDetailPage', () => {
     expect(queryParams.value.get('colour')).toBe('red');
   });
 
-  it('scopes the top-aligned compact maker and pencil editor presentation to the Saratov card', async () => {
-    await configure(saratovRecord(), undefined, of(executionPage(executionFixtures())));
-    const user = TestBed.inject(AuthService).user as WritableSignal<{
-      id: string;
-      is_owner_admin?: boolean;
-    }>;
-    user.set({ id: 'viewer', is_owner_admin: true });
-    const root = await render();
-    expect(root.querySelector('.catalogue-detail.standard-detail')).toBeNull();
-    expect(root.querySelector<HTMLElement>('.detail-header')?.style.alignItems).toBe('start');
-    expect(root.querySelector<HTMLElement>('.record-maker')?.style.font).toBe('inherit');
-    expect(root.querySelector('.detail-heading h1')?.textContent).toBe(saratovRecord().name);
-    const editor = root.querySelector<HTMLAnchorElement>('.detail-actions .model-edit')!;
-    expect(editor.getAttribute('href')).toContain('/catalogue/manage/items/catalogue-a');
-    expect(editor.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
-    expect(editor.textContent).toContain('Edit model');
-    expect(editor.style.background).toBe('transparent');
-    user.set({ id: 'viewer', is_owner_admin: false });
-    await render();
-    expect(root.querySelector('.model-edit')).toBeNull();
-  });
+  it.each(['ordinary', 'Saratov'] as const)(
+    'uses the common model header and owner-only pencil editor for %s cards',
+    async (scope) => {
+      const current = scope === 'Saratov' ? saratovRecord() : record;
+      await configure(current, undefined, of(executionPage(executionFixtures())));
+      const user = TestBed.inject(AuthService).user as WritableSignal<{
+        id: string;
+        is_owner_admin?: boolean;
+      }>;
+      user.set({ id: 'viewer', is_owner_admin: true });
+      const root = await render();
+      expect(root.querySelector('.detail-section-header.has-record h2')).not.toBeNull();
+      expect(root.querySelector('.detail-heading h1')?.textContent).toBe(current.name);
+      const editor = root.querySelector<HTMLAnchorElement>('.detail-actions .model-edit')!;
+      expect(editor.getAttribute('href')).toContain('/catalogue/manage/items/catalogue-a');
+      expect(editor.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+      expect(editor.textContent).toContain('Edit model');
+      user.set({ id: 'viewer', is_owner_admin: false });
+      await render();
+      expect(root.querySelector('.model-edit')).toBeNull();
+    },
+  );
 
   it.each(['saratov-lineage', 'saratov-historical-lineage-v1'])(
     'places the choices below the name only for canonical %s without preselecting a colour',

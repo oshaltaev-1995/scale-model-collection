@@ -785,9 +785,7 @@ test(
     await expect
       .poll(() => detailImage.evaluate((image: HTMLImageElement) => image.naturalWidth))
       .toBe(1536);
-    expect(await detailImage.evaluate((image) => getComputedStyle(image).objectFit)).toBe(
-      'contain',
-    );
+    expect(await detailImage.evaluate((image) => getComputedStyle(image).objectFit)).toBe('cover');
     expect(
       await detailImage.evaluate((image) => getComputedStyle(image.parentElement!).aspectRatio),
     ).toBe('620 / 343');

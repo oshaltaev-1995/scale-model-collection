@@ -4,6 +4,22 @@
 
 A responsive RU/EN web application for collectors of scale transport models. The repository is a modular monolith with an Angular frontend, FastAPI backend, and PostgreSQL database.
 
+## OMA VERSTAS project handoff
+
+Open the [public catalogue](https://omaverstas.com/en/catalogue), choose a manufacturer or series,
+and open a model to see its illustration and details. A signed-in visitor can save models to
+Favourites. The language switch is in the header.
+
+This repository contains the complete application. To run it locally, follow [Quick start with Docker](#quick-start-with-docker).
+The public website reflects the deployed version.
+
+- **Mila Shaltaeva** designed the interface in Figma and contributed HTML, SCSS and visual review.
+  [Figma design](https://www.figma.com/design/cgS6fD0GW6z9ld7Rc9auFH/OMA-VERSTAS) ·
+  [Mila’s commits](https://github.com/oshaltaev-1995/scale-model-collection/commits/main/?author=mila-1995) ·
+  [Course UI snapshot](https://github.com/mila-1995/lut-web-programming-1/tree/1d5deee91ba8aad40197ce210a47409b71776472/oma-verstas-ui)
+- **Oleg Shaltaev** led application development, catalogue data, integration and release.
+  [Oleg’s commits](https://github.com/oshaltaev-1995/scale-model-collection/commits/main/?author=oshaltaev-1995)
+
 ## Status
 
 The legacy MVP foundation (Phases 0–7) and Platform Phase 2 Collection Core (P2.1–P2.14) are

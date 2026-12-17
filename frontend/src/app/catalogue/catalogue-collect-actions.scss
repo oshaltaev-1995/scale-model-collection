@@ -80,21 +80,20 @@
 .detail-presentation.favourites-only .wishlist-action {
   width: 44px;
   height: 44px;
-  background: #f3ead8;
-  color: #243447;
+  background: transparent;
+  box-shadow: none;
 }
-.detail-presentation.favourites-only .wishlist-heart {
-  width: 36px;
-  height: 36px;
-  color: #243447;
-  font-size: 36px;
-}
-.detail-presentation.favourites-only .wishlist-action:hover,
-.detail-presentation.favourites-only .wishlist-action:focus-visible {
-  background: #d3d6da;
-}
+.detail-presentation.favourites-only .wishlist-heart,
 .detail-presentation.favourites-only .wishlist-action.active .wishlist-heart {
-  color: var(--catalogue-detail-favourite-active, #a8393c);
+  color: #243447;
+}
+.detail-presentation.favourites-only .wishlist-action:not(.active):focus-visible .wishlist-heart {
+  color: #a8393c;
+}
+@media (hover: hover) {
+  .detail-presentation.favourites-only .wishlist-action:not(.active):hover .wishlist-heart {
+    color: #a8393c;
+  }
 }
 .collect-followup.detail-presentation .add-another {
   color: #f5efe8;

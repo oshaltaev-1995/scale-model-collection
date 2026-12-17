@@ -1,12 +1,5 @@
-<section
-  class="catalogue-detail"
-  [class.standard-detail]="item() && publicSectionKey(item()!) !== 'saratov-lineage'"
->
-  <header
-    class="detail-section-header"
-    [class.has-record]="item()"
-    [class.compact-record]="item() && publicSectionKey(item()!) === 'saratov-lineage'"
-  >
+<section class="catalogue-detail">
+  <header class="detail-section-header" [class.has-record]="item()">
     <nav class="detail-breadcrumbs" aria-label="Breadcrumbs" i18n-aria-label="@@breadcrumbsLabel">
       <ol>
         <li>
@@ -72,11 +65,7 @@
     </div>
   } @else if (item(); as record) {
     <div class="detail-main">
-      <div
-        class="detail-header"
-        [style.align-items]="publicSectionKey(record) === 'saratov-lineage' ? 'start' : null"
-        [style.gap]="publicSectionKey(record) === 'saratov-lineage' ? 'var(--ov-space-6)' : null"
-      >
+      <div class="detail-header">
         <div class="detail-image">
           <div class="detail-image-frame">
             @if (!imageUnavailable() && !imageRefreshing() && displayedImage(); as image) {
@@ -85,6 +74,11 @@
                 [alt]="displayedImageAlt()"
                 [attr.width]="image.width"
                 [attr.height]="image.height"
+                [class.studio-illustration]="
+                  image.content_kind === 'prototype_illustration' &&
+                  image.width > 0 &&
+                  image.width * 2 === image.height * 3
+                "
                 decoding="async"
                 fetchpriority="high"
                 (error)="imageLoadFailed(image.url)"
@@ -132,18 +126,10 @@
           }
         </div>
         <div class="detail-heading">
-          <p
-            class="record-maker-heading"
-            [style.margin-bottom]="
-              publicSectionKey(record) === 'saratov-lineage' ? 'var(--ov-space-2)' : null
-            "
-          >
-            <a
-              class="record-maker"
-              [style.font]="publicSectionKey(record) === 'saratov-lineage' ? 'inherit' : null"
-              [routerLink]="manufacturerLink(record)"
-              >{{ record.manufacturer.display_name || record.manufacturer.name }}</a
-            >
+          <p class="record-maker-heading">
+            <a class="record-maker" [routerLink]="manufacturerLink(record)">{{
+              record.manufacturer.display_name || record.manufacturer.name
+            }}</a>
           </p>
           <h1>{{ record.name }}</h1>
           @if (publicSectionKey(record) === 'saratov-lineage') {
@@ -159,12 +145,7 @@
               (retried)="retryExecutions()"
             />
           }
-          <div
-            class="detail-actions"
-            [style.margin-top]="
-              publicSectionKey(record) === 'saratov-lineage' ? 'var(--ov-space-5)' : null
-            "
-          >
+          <div class="detail-actions">
             @if (release.personalCollectionsEnabled) {
               <app-catalogue-collect-actions
                 [item]="record"
@@ -174,40 +155,26 @@
             }
             @if (!workspace.demo && auth.user()?.is_owner_admin) {
               <a
-                class="button-link"
-                [class.model-edit]="publicSectionKey(record) === 'saratov-lineage'"
-                [style]="
-                  publicSectionKey(record) === 'saratov-lineage'
-                    ? {
-                        background: 'transparent',
-                        'border-color': '#d3d6da',
-                        padding: 'var(--ov-space-2) var(--ov-space-4)',
-                        'font-size': 'var(--ov-text-sm)',
-                        gap: 'var(--ov-space-2)',
-                      }
-                    : null
-                "
+                class="button-link model-edit"
                 [routerLink]="['/catalogue/manage/items', record.id]"
                 [queryParams]="{ edit: '1', return: '/catalogue/items/' + record.id }"
               >
-                @if (publicSectionKey(record) === 'saratov-lineage') {
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="18"
-                    height="18"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <path
-                      d="m14 5 5 5M4 20l5-1L20 8a2 2 0 0 0-5-5L4 14z"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.7"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                }
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="m14 5 5 5M4 20l5-1L20 8a2 2 0 0 0-5-5L4 14z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
                 <span i18n="@@catalogueContextEditModel">Edit model</span>
               </a>
             }

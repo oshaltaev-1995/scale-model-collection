@@ -1,17 +1,17 @@
 // Preserve public model controls while keeping the component CSS within budget.
 app-catalogue-detail-page {
-  .catalogue-detail.standard-detail .detail-section-header {
+  .detail-section-header.has-record {
     position: relative;
     isolation: isolate;
     background: #243447;
   }
 
-  .catalogue-detail.standard-detail .detail-section-header::before {
+  .detail-section-header.has-record::before {
     position: absolute;
     z-index: -1;
     inset: 0;
-    background: url('../../../public/images/mila-favourites-hero.webp') center 53% / cover;
-    opacity: 0.5;
+    background: url('../../../public/images/mila-model-detail-hero.jpg') center / cover;
+    opacity: 0.4;
     content: '';
     pointer-events: none;
   }
@@ -38,6 +38,19 @@ app-catalogue-detail-page {
     border-color: #852d30;
     background: #852d30;
     color: #f5efe8;
+  }
+
+  .detail-actions .model-edit {
+    flex-shrink: 0;
+    gap: var(--ov-space-2);
+    border-color: #d3d6da;
+    padding: var(--ov-space-2) var(--ov-space-4);
+    background: transparent;
+    font-size: var(--ov-text-sm);
+
+    &:hover {
+      background: rgb(245 239 232 / 12%);
+    }
   }
 
   a:focus-visible,

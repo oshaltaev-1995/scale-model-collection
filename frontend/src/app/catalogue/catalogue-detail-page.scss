@@ -10,6 +10,7 @@
   --smc-border-strong: #243447;
   --smc-accent-strong: #a8393c;
   --brand-link: #a8393c;
+  --detail-maker-on-navy: color-mix(in srgb, var(--brand-link) 72%, var(--smc-surface));
   display: block;
   width: 100%;
   min-width: 0;
@@ -20,10 +21,6 @@
 .catalogue-detail {
   background: #243447;
 }
-.standard-detail {
-  --catalogue-detail-favourite-active: #243447;
-}
-
 .detail-section-header {
   display: flex;
   flex-direction: column;
@@ -35,26 +32,10 @@
   min-height: 380px;
 }
 
-.standard-detail .detail-breadcrumbs ol,
-.standard-detail .detail-breadcrumbs li + li::before,
-.standard-detail .detail-section-title h2 {
+.has-record .detail-breadcrumbs ol,
+.has-record .detail-breadcrumbs li + li::before,
+.has-record .detail-section-title h2 {
   color: #f5efe8;
-}
-.standard-detail .detail-section-title {
-  width: min(100%, 1100px);
-}
-.standard-detail .detail-section-title h2 {
-  font-size: clamp(32px, 5vw, 72px);
-  text-wrap: balance;
-}
-.standard-detail .detail-section-title h2.long-title {
-  font-size: clamp(28px, 4vw, 56px);
-}
-.standard-detail .record-maker {
-  color: #a8393c;
-}
-.standard-detail .detail-heading h1 {
-  color: #d3d6da;
 }
 
 .detail-breadcrumbs {
@@ -96,40 +77,21 @@
 
 .detail-section-title h2 {
   margin: 0;
-  color: #a8393c;
   font:
-    400 96px/1.15 'Russo One',
+    400 clamp(44px, 6.67vw, 96px) / 1.15 'Russo One',
     sans-serif;
   overflow-wrap: anywhere;
+  text-wrap: balance;
   text-transform: uppercase;
+}
+
+.detail-section-title h2.long-title {
+  font-size: clamp(32px, 5vw, 64px);
 }
 
 .detail-main {
   padding-bottom: 50px;
   color: #f5efe8;
-}
-
-.detail-section-header.has-record.compact-record {
-  min-height: 0;
-  gap: 8px;
-  padding-block: 18px 22px;
-}
-
-.compact-record .detail-section-title {
-  width: 100%;
-  margin: 0;
-  padding-block: 4px;
-  place-items: start;
-  text-align: left;
-}
-
-.compact-record .detail-section-title h2 {
-  font-size: clamp(24px, 3vw, 36px);
-  line-height: 1.2;
-}
-
-.model-edit:hover {
-  opacity: 0.85;
 }
 
 .fact-period {
@@ -144,7 +106,7 @@
   display: grid;
   grid-template-columns: minmax(0, 620px) minmax(0, 611px);
   justify-content: center;
-  align-items: center;
+  align-items: start;
   width: min(100%, 1440px);
   gap: 25px;
   margin-inline: auto;
@@ -179,6 +141,10 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.detail-image-frame img.studio-illustration {
+  object-fit: cover;
 }
 
 .detail-image-frame:focus-within {
@@ -223,24 +189,34 @@
 }
 
 .record-maker-heading {
-  margin: 0 0 25px;
+  margin: 0 0 var(--ov-space-4);
 }
 
 .record-maker {
   display: inline-block;
-  color: #d3d6da;
+  color: var(--detail-maker-on-navy);
   font:
     400 36px/1.2 'Russo One',
     sans-serif;
   overflow-wrap: anywhere;
 }
 
+.record-maker-heading .record-maker:hover {
+  color: var(--detail-maker-on-navy);
+  text-decoration: underline;
+}
+
 .detail-heading h1 {
   margin: 0;
+  color: #d3d6da;
   font:
     400 48px/1.2 'Russo One',
     sans-serif;
   overflow-wrap: anywhere;
+}
+
+.detail-heading {
+  padding: var(--ov-space-4);
 }
 
 .detail-actions {
@@ -248,7 +224,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 16px;
-  margin-top: 32px;
+  margin-top: var(--ov-space-5);
 }
 
 .detail-columns {
@@ -504,10 +480,6 @@ a:not(.button-link):hover {
     min-height: 320px;
   }
 
-  .detail-section-title h2 {
-    font-size: 64px;
-  }
-
   .detail-header {
     padding: 40px 32px;
   }
@@ -553,16 +525,16 @@ a:not(.button-link):hover {
     padding-block: 24px;
   }
 
-  .detail-section-title h2 {
-    font-size: 44px;
-  }
-
   .detail-breadcrumbs ol {
     font-size: 14px;
   }
 
   .detail-header {
     padding: 32px 20px;
+  }
+
+  .detail-heading {
+    padding: 0;
   }
 
   .record-maker-heading {

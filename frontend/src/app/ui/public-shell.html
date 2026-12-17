@@ -47,6 +47,7 @@
     }
   </nav>
   <button
+    #menuToggle
     class="menu-toggle"
     type="button"
     (click)="openMobileMenu()"
@@ -56,7 +57,7 @@
     [attr.aria-controls]="menuOpen() ? 'mila-public-navigation' : null"
     [attr.aria-expanded]="menuOpen()"
   >
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+    <img src="brand/mila-mobile-menu.svg" width="84" height="84" alt="" />
   </button>
   <a
     class="project-logo"
@@ -64,7 +65,10 @@
     aria-label="OMA VERSTAS home"
     i18n-aria-label="@@milaBrandHome"
   >
-    <img src="brand/oma-verstas-primary-monochrome-light.svg" width="166" height="95" alt="" />
+    <picture>
+      <source media="(max-width: 600px)" srcset="brand/mila-mobile-wordmark.svg" />
+      <img src="brand/oma-verstas-primary-monochrome-light.svg" width="166" height="95" alt="" />
+    </picture>
   </a>
   <nav
     class="utility-navigation"
@@ -104,24 +108,27 @@
         <path d="M4 22v-3a8 8 0 0 1 16 0v3Z" />
       </svg>
     </a>
-    <div class="languages" role="group" aria-label="Language" i18n-aria-label="@@languageLabel">
-      <a
-        [href]="localeLinks().en"
-        lang="en"
-        [attr.aria-current]="locale.current === 'en' ? 'true' : null"
-        (click)="changeLocale($event, 'en')"
-        >EN</a
-      >
-      <a
-        [href]="localeLinks().ru"
-        lang="ru"
-        [attr.aria-current]="locale.current === 'ru' ? 'true' : null"
-        (click)="changeLocale($event, 'ru')"
-        >RU</a
-      >
-    </div>
+    <ng-container [ngTemplateOutlet]="languageLinks" />
   </nav>
 </header>
+<ng-template #languageLinks>
+  <div class="languages" role="group" aria-label="Language" i18n-aria-label="@@languageLabel">
+    <a
+      [href]="localeLinks().en"
+      lang="en"
+      [attr.aria-current]="locale.current === 'en' ? 'true' : null"
+      (click)="changeLocale($event, 'en')"
+      >EN</a
+    >
+    <a
+      [href]="localeLinks().ru"
+      lang="ru"
+      [attr.aria-current]="locale.current === 'ru' ? 'true' : null"
+      (click)="changeLocale($event, 'ru')"
+      >RU</a
+    >
+  </div>
+</ng-template>
 @if (catalogueOpen()) {
   <div
     class="catalogue-menu-scrim"
@@ -190,6 +197,14 @@
         Catalogue
       </button>
       <a routerLink="/wishlist" (click)="closeMobileMenu()" i18n="@@navWishlist">Favourites</a>
+      <button
+        class="mobile-search"
+        type="button"
+        (click)="openSearch(true)"
+        i18n="@@milaSearchCatalogue"
+      >
+        Search catalogue
+      </button>
       @if (auth.user()?.is_owner_admin) {
         <a routerLink="/admin" (click)="closeMobileMenu()" i18n="@@managementTitle">Management</a>
       }
@@ -202,26 +217,36 @@
       <a routerLink="/support-project" (click)="closeMobileMenu()" i18n="@@milaSupportProject"
         >Support project</a
       >
+      <ng-container [ngTemplateOutlet]="languageLinks" />
     }
   </nav>
 }
 @if (searchOpen()) {
-  <app-catalogue-search-dialog [panelTop]="panelTop()" (dismissed)="searchOpen.set(false)" />
+  <app-catalogue-search-dialog [panelTop]="panelTop()" (dismissed)="dismissSearch()" />
 }
 <div class="mila-content" [attr.inert]="overlayOpen() ? '' : null"><ng-content /></div>
 <footer class="mila-footer" [attr.inert]="overlayOpen() ? '' : null">
+  <a
+    class="footer-logo"
+    routerLink="/"
+    aria-label="OMA VERSTAS home"
+    i18n-aria-label="@@milaBrandHome"
+    ><picture>
+      <source media="(max-width: 600px)" srcset="brand/mila-mobile-footer-logo.svg" />
+      <img
+        src="brand/oma-verstas-primary-monochrome-light.svg"
+        width="205"
+        height="117"
+        alt=""
+      /> </picture
+  ></a>
   <nav class="footer-main" aria-label="Footer navigation" i18n-aria-label="@@milaFooterNavigation">
     <a routerLink="/" i18n="@@milaNavHome">Home</a>
     <a routerLink="/catalogue" i18n="@@navCatalogueBrowse">Catalogue</a>
   </nav>
-  <div class="footer-brand">
-    <a routerLink="/" aria-label="OMA VERSTAS home" i18n-aria-label="@@milaBrandHome"
-      ><img src="brand/oma-verstas-primary-monochrome-light.svg" width="205" height="117" alt=""
-    /></a>
-    <a class="support-button" routerLink="/support-project" i18n="@@milaSupportProject"
-      >Support project</a
-    >
-  </div>
+  <a class="support-button" routerLink="/support-project" i18n="@@milaSupportProject"
+    >Support project</a
+  >
   <nav
     class="footer-information"
     aria-label="Information"

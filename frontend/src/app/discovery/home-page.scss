@@ -310,19 +310,25 @@ button:focus-visible {
   }
 }
 
-@media (width <= 540px) {
+@media (width <= 600px) {
   .discovery-hero {
-    min-height: max(660px, calc(100svh - 80px));
-    padding-block: 28px 220px;
+    min-height: 690px;
+    align-content: center;
+    padding-block: 40px;
+  }
+
+  .hero-cars {
+    display: none;
   }
 
   .hero-copy {
-    width: calc(100% - 52px);
+    width: min(calc(100% - 48px), 350px);
+    gap: 25px;
   }
 
   h1 {
-    font-size: 36px;
-    white-space: nowrap;
+    font-size: clamp(32px, 11.5vw, 48px);
+    line-height: 1.1;
   }
 
   .hero-tagline {
@@ -330,14 +336,18 @@ button:focus-visible {
   }
 
   .hero-description {
+    max-width: 322px;
     font-size: 18px;
+    line-height: 1.35;
+    text-align: center;
+    hyphens: none;
   }
 
   .hero-support {
     gap: 4px;
-    max-width: calc(100% - 52px);
+    max-width: 100%;
     padding-inline: 16px;
-    font-size: clamp(18px, 5vw, 24px);
+    font-size: clamp(18px, 5.5vw, 28px);
   }
 
   .hero-support svg {
@@ -345,28 +355,55 @@ button:focus-visible {
   }
 
   .discovery-section {
-    padding: 40px 42px;
+    padding: 36px 24px;
   }
 
   h2 {
-    margin-bottom: 28px;
-    font-size: clamp(26px, 8vw, 32px);
+    max-width: 317px;
+    margin: 0 auto 20px;
+    font-size: clamp(30px, 10.45vw, 42px);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  #discovery-makers-title {
+    font-size: clamp(24px, 7.8vw, 32px);
+  }
+
+  .carousel {
+    display: grid;
+    max-width: 317px;
+    justify-items: center;
+    gap: 10px;
+    margin-inline: auto;
   }
 
   .carousel-track {
-    grid-auto-columns: 100%;
+    --carousel-stack-size: 3;
+    width: 100%;
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    overflow: visible;
+    padding: 0;
+    scroll-snap-type: none;
   }
 
-  .carousel-arrow.previous {
-    left: -42px;
+  .carousel-track > li:nth-child(n + 4) {
+    display: none;
   }
 
-  .carousel-arrow.next {
-    right: -42px;
+  .carousel-arrow:is(.previous, .next) {
+    position: static;
+    box-shadow: none;
   }
 
-  .manufacturer-card {
-    padding: 24px;
+  .carousel:not(:has(.carousel-track > li:nth-child(4))) .carousel-arrow {
+    display: none;
+  }
+
+  .carousel-arrow svg {
+    transform: rotate(90deg);
   }
 }
 

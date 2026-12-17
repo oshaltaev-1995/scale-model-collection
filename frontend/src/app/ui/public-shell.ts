@@ -11,6 +11,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 
@@ -25,6 +26,7 @@ import { CatalogueMegaMenu } from './catalogue-mega-menu';
   imports: [
     RouterLink,
     RouterLinkActive,
+    NgTemplateOutlet,
     DialogFocusDirective,
     CatalogueSearchDialog,
     CatalogueMegaMenu,
@@ -37,6 +39,7 @@ export class PublicShell implements OnDestroy {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
   private readonly header = viewChild<ElementRef<HTMLElement>>('publicHeader');
+  private readonly menuToggle = viewChild<ElementRef<HTMLButtonElement>>('menuToggle');
   private readonly catalogueTrigger = viewChild<ElementRef<HTMLButtonElement>>('catalogueTrigger');
   private readonly catalogueZone = viewChild<ElementRef<HTMLElement>>('catalogueZone');
   private readonly cataloguePanel = viewChild<ElementRef<HTMLElement>>('cataloguePanel');
@@ -45,6 +48,7 @@ export class PublicShell implements OnDestroy {
   private closeTimer?: ReturnType<typeof setTimeout>;
   private hoverPreview = false;
   private mobilePreviousOverflow: string | null = null;
+  private searchFromMobileMenu = false;
   protected readonly auth = inject(AuthService);
   protected readonly locale = inject(LocaleService);
   protected readonly menuOpen = signal(false);
@@ -63,6 +67,7 @@ export class PublicShell implements OnDestroy {
       if (event instanceof NavigationEnd) {
         this.routeUrl.set(event.urlAfterRedirects);
         this.closeMobileMenu();
+        this.searchFromMobileMenu = false;
         this.searchOpen.set(false);
         this.closeCatalogue();
       }
@@ -74,11 +79,21 @@ export class PublicShell implements OnDestroy {
     this.restoreMobileScroll();
   }
 
-  protected openSearch(): void {
+  protected openSearch(fromMobileMenu = false): void {
     this.closeCatalogue();
     this.closeMobileMenu();
     this.measureHeader();
+    this.searchFromMobileMenu = fromMobileMenu;
     this.searchOpen.set(true);
+  }
+
+  protected dismissSearch(): void {
+    this.searchOpen.set(false);
+    if (!this.searchFromMobileMenu) return;
+    this.searchFromMobileMenu = false;
+    afterNextRender(() => this.menuToggle()?.nativeElement.focus({ preventScroll: true }), {
+      injector: this.injector,
+    });
   }
 
   protected openMobileMenu(): void {

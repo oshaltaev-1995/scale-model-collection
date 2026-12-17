@@ -202,8 +202,8 @@
 }
 
 .record-maker-heading .record-maker:hover {
-  color: var(--detail-maker-on-navy);
-  text-decoration: underline;
+  color: var(--mila-accent, var(--brand-link));
+  text-decoration: none;
 }
 
 .detail-heading h1 {

@@ -40,6 +40,7 @@ export class LoopingCarousel<T> implements OnDestroy {
   private observer?: ResizeObserver;
   private timer?: ReturnType<typeof setTimeout>;
   private geometry?: CarouselGeometry;
+  private stackSize = 0;
   private count = -1;
   private anchor = 0;
   private ready = false;
@@ -82,6 +83,13 @@ export class LoopingCarousel<T> implements OnDestroy {
 
   move(direction: -1 | 1): void {
     if (this.destroyed) return;
+    if (this.stackSize) {
+      if (this.count > this.stackSize)
+        this.offset.update((offset) =>
+          this.modulo(offset + direction * this.stackSize, this.count),
+        );
+      return;
+    }
     this.steps.push(direction);
     this.advance();
   }
@@ -122,6 +130,16 @@ export class LoopingCarousel<T> implements OnDestroy {
       return;
     }
     this.resizePending = false;
+    const stackSize = Number(getComputedStyle(this.host).getPropertyValue('--carousel-stack-size'));
+    if (stackSize !== this.stackSize) {
+      this.cancelWork();
+      this.stackSize = stackSize;
+      this.geometry = undefined;
+      this.ready = false;
+      this.anchor = 0;
+      this.host.scrollLeft = 0;
+    }
+    if (this.stackSize) return;
     const geometry = this.measure();
     if (!geometry) return;
     const previous = this.geometry;

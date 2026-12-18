@@ -324,13 +324,13 @@ describe('CatalogueSeriesPage', () => {
       .componentInstance as CatalogueFilterToolbar;
     expect(toolbar.brandOptions).toEqual([{ value: 'brand-gaz', label: 'GAZ' }]);
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    toolbar.brandIdChange.emit('brand-vaz');
+    toolbar.sortChange.emit('title');
     expect(navigate).toHaveBeenLastCalledWith([], {
       relativeTo: TestBed.inject(ActivatedRoute),
       queryParams: {
         q: 'van',
-        brand: 'brand-vaz',
-        sort: 'article',
+        brand: 'brand-gaz',
+        sort: 'title',
         ownership: 'missing',
         page: null,
       },

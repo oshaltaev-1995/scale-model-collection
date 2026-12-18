@@ -2,13 +2,13 @@ import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@
 import { FormsModule } from '@angular/forms';
 
 import { InfoDisclosure } from '../ui/info-disclosure';
-import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
+import { SearchablePickerOption } from '../ui/searchable-picker';
 
 export type CatalogueFilterSort = 'catalogue' | 'title' | 'article';
 
 @Component({
   selector: 'app-catalogue-filter-toolbar',
-  imports: [FormsModule, SearchablePicker, InfoDisclosure],
+  imports: [FormsModule, InfoDisclosure],
   templateUrl: './catalogue-filter-toolbar.html',
   styleUrl: './catalogue-filter-toolbar.scss',
 })
@@ -24,9 +24,9 @@ export class CatalogueFilterToolbar {
   @Input() activeFilters = false;
   @Input() expanded = false;
   @Input() hasContextFilters = false;
+  @Input() hasManufacturerFilter = false;
 
   @Output() readonly searchChange = new EventEmitter<string>();
-  @Output() readonly brandIdChange = new EventEmitter<string>();
   @Output() readonly sortChange = new EventEmitter<CatalogueFilterSort>();
   @Output() readonly expandedChange = new EventEmitter<boolean>();
   @Output() readonly submitted = new EventEmitter<void>();
@@ -61,9 +61,8 @@ export class CatalogueFilterToolbar {
     this.searchChange.emit(value);
   }
 
-  protected updateBrand(value: string): void {
-    this.brandId = value;
-    this.brandIdChange.emit(value);
+  protected get activeBrandLabel(): string {
+    return this.brandOptions.find((option) => option.value === this.brandId)?.label ?? '';
   }
 
   protected updateSort(value: CatalogueFilterSort): void {

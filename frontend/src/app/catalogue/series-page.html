@@ -80,7 +80,6 @@
           release.personalCollectionsEnabled && !!(workspace.demo || auth.user())
         "
         (searchChange)="search = $event"
-        (brandIdChange)="brandId = $event; applyFilters()"
         (sortChange)="sort = $event; applyFilters()"
         (expandedChange)="filtersExpanded.set($event)"
         (submitted)="applyFilters()"

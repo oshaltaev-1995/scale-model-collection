@@ -81,6 +81,19 @@ server {
     }
     location = /en { return 308 /en/$is_args$args; }
     location = /ru { return 308 /ru/$is_args$args; }
+    location ~ ^/demo/?$ { return 301 /; }
+    location ~ ^/(en|ru)/demo/?$ { return 301 /$1/; }
+    location = /sitemap.xml {
+        add_header Cache-Control "public, max-age=3600" always;
+        include /etc/nginx/security-headers.conf;
+        try_files $uri =404;
+    }
+    location ~ ^/(en|ru)/catalogue/$ { return 308 /$1/catalogue$is_args$args; }
+    location ~ ^/(en|ru)/catalogue$ {
+        add_header Cache-Control "no-cache" always;
+        include /etc/nginx/security-headers.conf;
+        try_files /$1/catalogue/index.html =404;
+    }
 
     # Angular outputHashing=all produces e.g. main-EG3ME6YU.js and
     # chunk-CN6tkJW-.js. Only these build-fingerprinted assets are immutable.

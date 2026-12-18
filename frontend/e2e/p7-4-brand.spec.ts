@@ -27,8 +27,8 @@ for (const [locale, origin] of [
       await page.goto(`${origin}/login`);
       await expect(page).toHaveTitle(
         locale === 'en'
-          ? 'OMA VERSTAS — Scale Model Collections'
-          : 'OMA VERSTAS — Коллекции масштабных моделей',
+          ? 'OMA VERSTAS — Scale Model Car Catalogue'
+          : 'OMA VERSTAS — Каталог масштабных моделей автомобилей',
       );
       await expect(page.locator('.site-header .brand').first()).toContainText('OMA VERSTAS');
       await expect(page.locator('.auth-hero-caption strong')).toHaveText(

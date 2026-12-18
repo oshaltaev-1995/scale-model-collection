@@ -181,13 +181,6 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
           return this.api.getManufacturer(params.get('manufacturerId') ?? '').pipe(
             switchMap((manufacturer) => {
               const publicSection = catalogueSectionKey(manufacturer.public_section_key ?? null);
-              if (publicSection) {
-                return from(
-                  this.router.navigate(this.workspace.link('/catalogue/sections', publicSection), {
-                    replaceUrl: true,
-                  }),
-                ).pipe(ignoreElements());
-              }
               const query: CatalogueItemQuery = {
                 manufacturerId: manufacturer.manufacturer.id,
                 q: this.search,
@@ -198,13 +191,31 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
               };
               // A maker with series is a navigation page. Models are browsed in the series,
               // so it does not fetch or render a second maker-wide model index below them.
-              return forkJoin({
-                items: manufacturer.series.length
-                  ? of({ items: [], page: 1, page_size: this.pageSize, total: 0 })
-                  : this.api.listItems(query),
-                parentGroup: this.loadParentGroup(parentKey, manufacturer.manufacturer.id),
-              }).pipe(
-                map(({ items, parentGroup }) => ({ items, parentGroup, manufacturer, query })),
+              const loadPage = (parentGroup: Observable<CatalogueManufacturerGroup | null>) =>
+                forkJoin({
+                  items: manufacturer.series.length
+                    ? of({ items: [], page: 1, page_size: this.pageSize, total: 0 })
+                    : this.api.listItems(query),
+                  parentGroup,
+                }).pipe(
+                  map(({ items, parentGroup }) => ({ items, parentGroup, manufacturer, query })),
+                );
+              const parentGroup = this.loadParentGroup(parentKey, manufacturer.manufacturer.id);
+              if (!publicSection) return loadPage(parentGroup);
+
+              // Older API builds can return an alias for a published factory child.
+              return parentGroup.pipe(
+                switchMap((verifiedParent) => {
+                  if (verifiedParent) return loadPage(of(verifiedParent));
+                  return from(
+                    this.router.navigate(
+                      this.workspace.link('/catalogue/sections', publicSection),
+                      {
+                        replaceUrl: true,
+                      },
+                    ),
+                  ).pipe(ignoreElements());
+                }),
               );
             }),
             catchError((error) => {

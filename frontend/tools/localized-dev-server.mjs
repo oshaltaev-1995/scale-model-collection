@@ -24,6 +24,7 @@ if (accountBackend && !['127.0.0.1', 'localhost'].includes(host)) {
 }
 const rootDocument = resolve(toolsDirectory, 'locale-root.html');
 const rootScript = resolve(toolsDirectory, 'locale-root.js');
+const rootAssets = new Set(['/favicon.ico', '/robots.txt', '/sitemap.xml']);
 const securityHeaders = await readFile(
   resolve(projectDirectory, '..', 'infra', 'proxy', 'security-headers.conf'),
   'utf8',
@@ -44,9 +45,11 @@ const mimeTypes = {
   '.map': 'application/json; charset=utf-8',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
+  '.txt': 'text/plain; charset=utf-8',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',
+  '.xml': 'application/xml; charset=utf-8',
 };
 
 function proxy(req, res) {
@@ -109,6 +112,10 @@ const server = createServer(async (req, res) => {
   }
   if (url.pathname === '/locale-root.js') {
     serveFile(res, rootScript);
+    return;
+  }
+  if (rootAssets.has(url.pathname)) {
+    serveFile(res, resolve(projectDirectory, 'public', url.pathname.slice(1)));
     return;
   }
   if (url.pathname === '/en' || url.pathname === '/ru') {

@@ -70,6 +70,29 @@ img {
   width: 166px;
   height: 95px;
 }
+.project-logo,
+.footer-logo {
+  position: relative;
+}
+.project-logo::after,
+.footer-logo::after {
+  position: absolute;
+  inset: 0;
+  background: var(--mila-accent);
+  mask: url('../../../public/brand/oma-verstas-primary-monochrome-light.svg') center / contain
+    no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  content: '';
+}
+.project-logo:hover::after,
+.footer-logo:hover::after {
+  opacity: 1;
+}
+.project-logo:hover img,
+.footer-logo:hover img {
+  opacity: 0;
+}
 .utility-navigation {
   justify-content: flex-end;
   gap: 24px;
@@ -254,29 +277,37 @@ svg {
 @media (max-width: 600px) {
   .mila-header {
     height: 154px;
-    padding-inline: clamp(24px, 12.44vw, 50px);
-    grid-template-columns: auto 1fr;
+    padding-inline: clamp(16px, 5vw, 30px);
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 8px;
   }
   .main-navigation,
-  .utility-navigation {
+  .utility-navigation > :is(a, button) {
     display: none;
   }
   .menu-toggle {
     display: grid;
-    width: 84px;
-    height: 84px;
+    width: 56px;
+    height: 56px;
     border: 0;
     padding: 0;
     background: transparent;
     color: inherit;
     box-shadow: none;
   }
+  .menu-toggle img {
+    width: 100%;
+    height: auto;
+  }
   .project-logo {
-    justify-content: flex-end;
+    justify-self: center;
   }
   .project-logo img {
-    width: min(142px, 38vw);
+    width: clamp(96px, 28vw, 132px);
     height: auto;
+  }
+  .utility-navigation {
+    justify-self: end;
   }
   .mila-footer {
     min-height: 742px;
@@ -289,8 +320,8 @@ svg {
     text-align: center;
   }
   .footer-logo img {
-    width: 112px;
-    height: 93px;
+    width: 145px;
+    height: auto;
   }
   .footer-main,
   .footer-information {

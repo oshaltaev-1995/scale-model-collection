@@ -585,7 +585,6 @@ class CurrentReleasePage {
 class LegacyReleasePage {}
 
 const DEFERRED_DESTINATIONS = [
-  '/demo',
   '/demo/collections',
   '/getting-started',
   '/collections',
@@ -697,6 +696,9 @@ describe('Catalogue-only web release routing', () => {
       expect(moderation.loadCapabilities).not.toHaveBeenCalled();
       await harness.navigateByUrl('/home');
       expect(router.url).toBe('/');
+      await harness.navigateByUrl('/demo');
+      expect(router.url).toBe('/');
+      expect(demoLoad).not.toHaveBeenCalled();
       expect(legacyLoad).not.toHaveBeenCalled();
     },
   );

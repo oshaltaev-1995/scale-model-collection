@@ -502,7 +502,7 @@ async def list_wishlist(
             storage,
             request.app.state.settings,
             [(item, maker) for item, maker, _series in catalogue_labels.values()],
-            derivative_kind="thumbnail",
+            derivative_kind="gallery",
             locale=locale,
             skip_unavailable=True,
         )

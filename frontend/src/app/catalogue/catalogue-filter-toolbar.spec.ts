@@ -75,28 +75,19 @@ describe('CatalogueFilterToolbar', () => {
     expect(input.maxLength).toBe(200);
   });
 
-  it('emits selected marque and order without submitting the search form', async () => {
-    const brandChanged = vi.fn();
+  it('shows a marque from an older link as context and changes sort without submitting the form', async () => {
     const sortChanged = vi.fn();
     const submitted = vi.fn();
-    fixture.componentInstance.brandIdChange.subscribe(brandChanged);
     fixture.componentInstance.sortChange.subscribe(sortChanged);
     fixture.componentInstance.submitted.subscribe(submitted);
     fixture.componentRef.setInput('brandOptions', [
       { value: 'gaz', label: 'ГАЗ' },
       { value: 'uaz', label: 'УАЗ' },
     ]);
+    fixture.componentRef.setInput('brandId', 'uaz');
     fixture.detectChanges();
-    const pickerInput = fixture.nativeElement.querySelector(
-      'app-searchable-picker input',
-    ) as HTMLInputElement;
-    pickerInput.focus();
-    fixture.detectChanges();
-    const option = fixture.nativeElement.querySelectorAll('[role="option"]')[1] as HTMLElement;
-    option.click();
-    fixture.detectChanges();
-    await fixture.whenStable();
-    expect(brandChanged).toHaveBeenCalledExactlyOnceWith('uaz');
+    expect(fixture.nativeElement.querySelector('app-searchable-picker')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.filter-status').textContent).toContain('УАЗ');
 
     const sort = fixture.nativeElement.querySelector('#catalogue-sort') as HTMLSelectElement;
     sort.value = 'article';
@@ -204,24 +195,19 @@ describe('CatalogueFilterToolbar', () => {
     expect(scroll).toHaveBeenCalledExactlyOnceWith({ block: 'center', behavior: 'auto' });
   });
 
-  it('disables the marque picker while options load and offers an explicit retry after an error', async () => {
+  it('announces loading and offers an explicit retry if filter options fail', async () => {
     const retry = vi.fn();
     fixture.componentInstance.retryFilters.subscribe(retry);
     fixture.componentRef.setInput('filtersLoading', true);
     fixture.detectChanges();
     await fixture.whenStable();
-    const pickerInput = fixture.nativeElement.querySelector(
-      'app-searchable-picker input',
-    ) as HTMLInputElement;
-    expect(pickerInput.disabled).toBe(true);
     expect(fixture.nativeElement.querySelector('[role="status"]').textContent).toContain('Loading');
     fixture.componentRef.setInput('filtersLoading', false);
-    fixture.componentRef.setInput('filtersError', 'Unable to load vehicle marques.');
+    fixture.componentRef.setInput('filtersError', 'Unable to load filter options.');
     fixture.detectChanges();
     await fixture.whenStable();
-    expect(pickerInput.disabled).toBe(false);
     const error = fixture.nativeElement.querySelector('[role="alert"]') as HTMLElement;
-    expect(error.textContent).toContain('Unable to load vehicle marques.');
+    expect(error.textContent).toContain('Unable to load filter options.');
     error.querySelector('button')!.click();
     expect(retry).toHaveBeenCalledOnce();
   });

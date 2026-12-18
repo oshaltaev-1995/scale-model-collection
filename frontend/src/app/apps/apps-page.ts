@@ -45,11 +45,11 @@ export class AppsPage implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     const isRussian = this.locale.current === 'ru';
     const title = isRussian
-      ? 'OMA VERSTAS — Коллекции масштабных моделей'
-      : 'OMA VERSTAS — Scale Model Collections';
+      ? 'OMA VERSTAS — Каталог масштабных моделей автомобилей'
+      : 'OMA VERSTAS — Scale Model Car Catalogue';
     const description = isRussian
-      ? 'Каталог масштабных моделей автомобилей, личные коллекции и сообщество коллекционеров.'
-      : 'A scale model car catalogue, personal collections and a community for collectors.';
+      ? 'Независимый каталог масштабных моделей автомобилей. Изучайте производителей, серии и модели и сохраняйте понравившееся в избранное.'
+      : 'An independent catalogue of scale model cars. Explore manufacturers, series and models, and save your favourites.';
     const canonical = `https://omaverstas.com/${this.locale.current}/`;
     this.title.setTitle(title);
     this.updateMeta('name', 'description', description);

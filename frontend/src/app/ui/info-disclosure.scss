@@ -54,6 +54,16 @@
   color: var(--brand-link);
 }
 
+:host(.catalogue-info) .info-trigger {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border-color: transparent;
+  background: transparent;
+  color: #243447;
+  box-shadow: none;
+}
+
 .info-trigger:focus-visible {
   outline: 3px solid var(--smc-focus);
   outline-offset: 2px;
@@ -66,7 +76,7 @@
     // Keep the existing inline icon position while enlarging its touch area.
     margin: -0.5rem;
   }
-  :host(.taxonomy-info) .info-trigger {
+  :host(:is(.taxonomy-info, .catalogue-info)) .info-trigger {
     margin: 0;
   }
 }

@@ -158,10 +158,12 @@ export const communityNetworkGuard: CanActivateFn = () => {
 };
 
 /** Release availability precedes authentication and lazy legacy component loading. */
-export const deferredWorkspaceGuard: CanMatchFn = () =>
+export const deferredWorkspaceGuard: CanMatchFn = (route, segments) =>
   inject(ReleaseFeatures).legacyWorkspaceEnabled
     ? true
-    : inject(Router).createUrlTree(['/unavailable']);
+    : inject(Router).createUrlTree([
+        route.path === 'demo' && segments.length === 1 ? '/' : '/unavailable',
+      ]);
 
 export const legacyHomeGuard: CanMatchFn = () =>
   inject(ReleaseFeatures).legacyWorkspaceEnabled ? true : inject(Router).createUrlTree(['/']);

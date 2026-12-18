@@ -1029,6 +1029,24 @@ describe('CatalogueDetailPage', () => {
     expect((fixture.nativeElement as HTMLElement).querySelector('app-info-disclosure')).toBeNull();
   });
 
+  it('crops the inset Progress illustration only in the card frame', async () => {
+    await configure({
+      ...record,
+      primary_image: { ...detailImage, media_id: 'd7f64ea4-ec1f-5d5c-a1e0-1891015ca645' },
+    });
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.detail-image-frame img.inset-illustration')).not.toBeNull();
+    root.querySelector<HTMLButtonElement>('.detail-image-zoom')!.click();
+    fixture.detectChanges();
+    const viewerImage = root.querySelector('.photo-viewer img');
+    expect(viewerImage?.getAttribute('src')).toBe(detailImage.url);
+    expect(viewerImage?.classList.contains('inset-illustration')).toBe(false);
+  });
+
   it.each(['Escape', 'close', 'backdrop'] as const)(
     'opens the existing detail image for guests and closes via %s with focus and scroll restored',
     async (method) => {

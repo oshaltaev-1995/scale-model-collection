@@ -1,11 +1,20 @@
 export const publicSiteMetadata = {
   en: {
     site: {
-      title: 'OMA VERSTAS — Scale Model Collections',
-      description: 'A scale model car catalogue and personal collections for collectors.',
+      title: 'OMA VERSTAS — Scale Model Car Catalogue',
+      description:
+        'An independent catalogue of scale model cars. Explore manufacturers, series and models, and save your favourites.',
       path: '/en/',
       locale: 'en_US',
-      imageAlt: 'OMA VERSTAS — a scale model car catalogue and personal collections',
+      imageAlt: 'OMA VERSTAS — scale model car catalogue',
+    },
+    catalogue: {
+      title: 'Catalogue of Scale Model Cars — OMA VERSTAS',
+      description:
+        'Browse scale model cars by manufacturer and series. View illustrations and details for each model.',
+      path: '/en/catalogue',
+      locale: 'en_US',
+      imageAlt: 'OMA VERSTAS — scale model car catalogue',
     },
     apps: {
       title: 'OMA VERSTAS apps — macOS, iPhone and Web',
@@ -18,11 +27,20 @@ export const publicSiteMetadata = {
   },
   ru: {
     site: {
-      title: 'OMA VERSTAS — Коллекции масштабных моделей',
-      description: 'Каталог масштабных моделей автомобилей и личные коллекции.',
+      title: 'OMA VERSTAS — Каталог масштабных моделей автомобилей',
+      description:
+        'Независимый каталог масштабных моделей автомобилей. Изучайте производителей, серии и модели и сохраняйте понравившееся в избранное.',
       path: '/ru/',
       locale: 'ru_RU',
-      imageAlt: 'OMA VERSTAS — каталог масштабных моделей и личные коллекции',
+      imageAlt: 'OMA VERSTAS — каталог масштабных моделей автомобилей',
+    },
+    catalogue: {
+      title: 'Каталог масштабных моделей автомобилей — OMA VERSTAS',
+      description:
+        'Найдите масштабные модели автомобилей по производителю и серии. Смотрите иллюстрации и характеристики моделей.',
+      path: '/ru/catalogue',
+      locale: 'ru_RU',
+      imageAlt: 'OMA VERSTAS — каталог масштабных моделей автомобилей',
     },
     apps: {
       title: 'Приложения OMA VERSTAS — macOS, iPhone и Web',

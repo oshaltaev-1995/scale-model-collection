@@ -20,7 +20,10 @@
       }
     </app-catalogue-section-header>
   } @else {
-    <header class="catalogue-header">
+    <header
+      class="catalogue-header"
+      [class.search-header]="modelBrowserVisible() && !workspace.demo"
+    >
       <div class="catalogue-hero-copy">
         <p class="ui-eyebrow" i18n="@@catalogueBrowseEyebrow">OMA VERSTAS reference library</p>
         @if (modelBrowserVisible()) {
@@ -28,18 +31,24 @@
         } @else {
           <h1 i18n="@@catalogueBrowseTitle">Catalogue</h1>
         }
-        <div class="catalogue-intro-row">
-          @if (workspace.demo) {
-            <p class="catalogue-intro" i18n="@@demoCatalogueSelection">
-              A selection of models from the OMA VERSTAS catalogue.
-            </p>
-          } @else {
-            <p class="catalogue-intro" i18n="@@catalogueBrowseIntro">
-              The catalogue brings together scale models of vehicles from different manufacturers
-              and collector series.
-            </p>
-          }
-        </div>
+        @if (workspace.demo || !modelBrowserVisible()) {
+          <div class="catalogue-intro-row">
+            @if (workspace.demo) {
+              <p class="catalogue-intro" i18n="@@demoCatalogueSelection">
+                A selection of models from the OMA VERSTAS catalogue.
+              </p>
+            } @else {
+              <p class="catalogue-intro" i18n="@@catalogueBrowseIntro">
+                The catalogue brings together scale models of vehicles from different manufacturers
+                and collector series.
+              </p>
+            }
+          </div>
+        } @else {
+          <p class="catalogue-search-intro" i18n="@@catalogueSearchIntro">
+            Find the models you’re looking for
+          </p>
+        }
       </div>
       <div class="catalogue-hero-cars" aria-hidden="true">
         <img
@@ -134,7 +143,7 @@
         [search]="search"
         (searchChange)="search = $event"
         [brandId]="brandId"
-        (brandIdChange)="brandId = $event; applyFilters()"
+        [hasManufacturerFilter]="!sectionKey"
         [sort]="sort"
         (sortChange)="sort = $event; applyFilters()"
         [brandOptions]="brandOptions()"
@@ -144,25 +153,26 @@
         [expanded]="searchOpen()"
         (expandedChange)="searchOpen.set($event)"
         [hasContextFilters]="
-          !sectionKey || (release.personalCollectionsEnabled && (workspace.demo || !!auth.user()))
+          release.personalCollectionsEnabled && (workspace.demo || !!auth.user())
         "
         (submitted)="applyFilters()"
         (cleared)="clearFilters()"
         (retryFilters)="loadReferenceData()"
       >
+        @if (!sectionKey) {
+          <app-searchable-picker
+            catalogueManufacturerFilter
+            label="Model manufacturer"
+            i18n-label="@@catalogueModelManufacturerFilter"
+            placeholder="All manufacturers"
+            i18n-placeholder="@@catalogueAllManufacturers"
+            [options]="manufacturerOptions()"
+            [value]="manufacturerFilterValue()"
+            [disabled]="filtersLoading()"
+            (valueChange)="manufacturerChanged($event)"
+          />
+        }
         <div catalogueContextFilters class="catalogue-context-filters">
-          @if (!sectionKey) {
-            <app-searchable-picker
-              label="Scale-model maker / publisher"
-              i18n-label="@@catalogueManufacturerFilter"
-              placeholder="All manufacturers"
-              i18n-placeholder="@@catalogueAllManufacturers"
-              [options]="manufacturerOptions()"
-              [value]="manufacturerFilterValue()"
-              [disabled]="filtersLoading()"
-              (valueChange)="manufacturerChanged($event)"
-            />
-          }
           @if (release.personalCollectionsEnabled && (workspace.demo || auth.user())) {
             <label for="catalogue-ownership">
               <span i18n="@@catalogueOwnershipFilter">Collection status</span>
@@ -218,7 +228,12 @@
           @if (sectionKey ? filteredResults() : hasFilters()) {
             <h2 i18n="@@catalogueNoResultsTitle">No matching records</h2>
             <p i18n="@@catalogueNoResultsBody">Try a broader search or clear one of the filters.</p>
-            <button type="button" (click)="clearFilters()" i18n="@@catalogueClearFilters">
+            <button
+              type="button"
+              class="clear-filters"
+              (click)="clearFilters()"
+              i18n="@@catalogueClearFilters"
+            >
               Clear filters
             </button>
           } @else if (sectionKey) {

@@ -30,12 +30,14 @@ ROOT = "/api/v1/catalogue"
 KEY = "soviet-factory-models"
 
 
-async def _assign_reviewed_assembly(database, *, source_key, item_id, maker_id, maker_name):
+async def _assign_reviewed_production(
+    database, *, source_key, item_id, maker_id, maker_name, role="assembled_by"
+):
     source = await _source(database, key=source_key)
     batch = await _batch(database, source.id, f"{source_key}-batch")
     candidate = {
         "production_assignments": [
-            {"source_fact_key": "assembly", "manufacturer": maker_name, "role": "assembled_by"}
+            {"source_fact_key": "assembly", "manufacturer": maker_name, "role": role}
         ]
     }
     async with database.sessions.begin() as session:
@@ -62,7 +64,7 @@ async def _assign_reviewed_assembly(database, *, source_key, item_id, maker_id, 
             CatalogueProductionAssignment(
                 catalogue_item_id=item_id,
                 manufacturer_id=maker_id,
-                role="assembled_by",
+                role=role,
                 source_record_id=record.id,
                 source_fact_key="assembly",
             )
@@ -238,7 +240,7 @@ async def test_factory_children_counts_and_evidenced_shared_items(catalogue_cont
             "container": container.id,
             "group": group.id,
         }
-    record_id = await _assign_reviewed_assembly(
+    record_id = await _assign_reviewed_production(
         database,
         source_key="factory-navigation",
         item_id=ids["item"],
@@ -339,7 +341,7 @@ async def test_saratov_only_assembly_maker_stays_in_saratov_navigation(catalogue
                 presentation_group_id=group.id, catalogue_item_id=model.id, ordinal=1
             )
         )
-    await _assign_reviewed_assembly(
+    await _assign_reviewed_production(
         database,
         source_key="saratov-navigation",
         item_id=model.id,
@@ -379,6 +381,72 @@ async def test_saratov_only_assembly_maker_stays_in_saratov_navigation(catalogue
     for maker in (primary, assembler):
         direct = (await client.get(ROOT + f"/manufacturers/{maker.id}")).json()
         assert direct["public_section_key"] is None
+
+
+@pytest.mark.integration
+async def test_saratov_shared_models_keep_curated_factory_maker_page(catalogue_context):  # noqa: F811
+    client, database, _settings = catalogue_context
+    async with database.sessions.begin() as session:
+        service = CatalogueMutationService(session)
+        primary = await service.create_manufacturer("Тантал")
+        factory = await service.create_manufacturer("УАЗ")
+        models = [
+            await service.create_item(manufacturer_id=primary.id, name=name)
+            for name in ("УАЗ-469", "УАЗ-452В", "Другая саратовская модель")
+        ]
+        lineage = CataloguePresentationGroup(
+            key=SARATOV_HISTORICAL_LINEAGE.key,
+            display_name_ru="Саратовская линия",
+            display_name_en="Saratov Lineage",
+            editorial_state="published",
+        )
+        factories = CataloguePresentationGroup(
+            key=KEY,
+            display_name_ru="Советские заводские модели",
+            display_name_en="Soviet Factory Models",
+            navigation_kind="manufacturer_children",
+            editorial_state="published",
+        )
+        session.add_all([lineage, factories])
+        await session.flush()
+        session.add(
+            CataloguePresentationGroupManufacturer(
+                presentation_group_id=factories.id, manufacturer_id=factory.id, ordinal=1
+            )
+        )
+        session.add_all(
+            CataloguePresentationGroupItem(
+                presentation_group_id=lineage.id, catalogue_item_id=model.id, ordinal=ordinal
+            )
+            for ordinal, model in enumerate(models, start=1)
+        )
+
+    for ordinal, model in enumerate(models[:2], start=1):
+        await _assign_reviewed_production(
+            database,
+            source_key=f"uaz-factory-{ordinal}",
+            item_id=model.id,
+            maker_id=factory.id,
+            maker_name=factory.name,
+            role="produced_by",
+        )
+
+    children = (await client.get(ROOT + f"/manufacturer-groups/{KEY}/manufacturers")).json()
+    assert [(row["id"], row["item_count"]) for row in children["items"]] == [(str(factory.id), 2)]
+    for locale in ("ru", "en"):
+        detail = (
+            await client.get(
+                ROOT + f"/manufacturers/{factory.id}", headers={"X-OMA-Locale": locale}
+            )
+        ).json()
+        assert detail["manufacturer"]["id"] == str(factory.id)
+        assert detail["item_count"] == 2
+        assert detail["public_section_key"] is None
+    scoped = (await client.get(ROOT + "/items", params={"manufacturer_id": str(factory.id)})).json()
+    assert {row["id"] for row in scoped["items"]} == {str(model.id) for model in models[:2]}
+    assert {row["manufacturer"]["id"] for row in scoped["items"]} == {str(primary.id)}
+    legacy = (await client.get(ROOT + f"/manufacturers/{primary.id}")).json()
+    assert legacy["public_section_key"] == PUBLIC_MANUFACTURER_GROUP_SARATOV
 
 
 @pytest.mark.integration

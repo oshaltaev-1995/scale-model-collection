@@ -172,9 +172,16 @@
   background: transparent;
   color: #f5efe8;
   font-size: 32px;
+  box-shadow: none;
 }
-.favourite-toggle:hover {
-  background: rgb(245 239 232 / 12%);
+.favourite-toggle:hover,
+.favourite-toggle:focus-visible {
+  background: transparent;
+  box-shadow: none;
+}
+.favourite-toggle:hover svg,
+.favourite-toggle:focus-visible svg {
+  stroke: var(--mila-accent, #a8393c);
 }
 .alert,
 .notice {

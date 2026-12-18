@@ -1,3 +1,5 @@
+@use 'catalogue-list-actions' as list;
+
 :host {
   --smc-text: #192431;
   --smc-text-secondary: #243447;
@@ -85,6 +87,10 @@ form {
 }
 
 .filters-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.filters-row.with-manufacturer {
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
 }
 
@@ -144,18 +150,7 @@ button {
 }
 
 .clear-filters {
-  border-color: #243447;
-  background: #f5efe8;
-  color: #243447;
-}
-
-.clear-filters:hover:not(:disabled) {
-  border-color: #a8393c;
-  background: #a8393c;
-  color: #f5efe8;
-}
-.clear-filters:disabled {
-  background: #f5efe8;
+  @include list.clear-filters-button;
 }
 
 button:disabled {
@@ -214,8 +209,10 @@ button:disabled {
 
 .catalogue-illustration-note {
   display: flex;
-  gap: 8px;
+  gap: 2px;
   align-items: center;
+  border-top: 1px solid #d3d6da;
+  padding-top: 8px;
   color: #526170;
   font-size: 14px;
 }
@@ -232,7 +229,7 @@ summary:focus-visible,
 }
 
 @media (width <= 900px) {
-  .filters-row {
+  .filters-row.with-manufacturer {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
@@ -252,7 +249,8 @@ summary:focus-visible,
   }
 
   .search-row,
-  .filters-row {
+  .filters-row,
+  .filters-row.with-manufacturer {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }

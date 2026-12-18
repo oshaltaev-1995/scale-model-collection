@@ -95,7 +95,7 @@ export class CataloguePage implements OnInit, OnDestroy {
   protected readonly modelBrowserVisible = signal(false);
   protected readonly searchPage = this.route.snapshot.data?.['catalogueSearch'] === true;
   protected readonly cataloguePage = signal(1);
-  protected readonly cataloguePageSize = 16;
+  protected readonly cataloguePageSize = 15;
   protected readonly cataloguePageCount = computed(() =>
     Math.max(1, Math.ceil(this.catalogueSections().length / this.cataloguePageSize)),
   );

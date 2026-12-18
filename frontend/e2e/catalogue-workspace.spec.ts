@@ -292,7 +292,8 @@ async function mockCatalogue(page: Page, locale: 'en' | 'ru' = 'en'): Promise<vo
   );
   await page.route('**/api/v1/catalogue/items?**', (route) => {
     const url = new URL(route.request().url());
-    const matches = !url.searchParams.get('q') || url.searchParams.get('q') === 'Москвич';
+    const query = url.searchParams.get('q');
+    const matches = !query || 'Москвич-426'.includes(query);
     return route.fulfill(
       json({
         items: matches ? [catalogueItem] : [],
@@ -485,18 +486,19 @@ test(
     await expectPlaceholderBrandAsset(page);
     await capture(page, 'catalogue-browse-desktop.png');
     await page.getByText('Search and filters', { exact: true }).click();
-    const makerPicker = page.getByLabel('Scale-model maker / publisher');
+    const makerPicker = page.getByLabel('Model manufacturer');
     await makerPicker.fill('Saratov');
     await page.getByRole('option', { name: /Saratov line/ }).click();
     await expect(page).toHaveURL(/\/catalogue\/sections\/saratov-lineage\?/u);
     await expect(page.getByRole('heading', { level: 1, name: 'Saratov line' })).toBeVisible();
-    const marquePicker = page.getByLabel('Prototype marque');
-    if (!(await marquePicker.isVisible())) {
+    const scopedSearch = page.getByRole('searchbox', { name: 'Search in this section' });
+    if (!(await scopedSearch.isVisible())) {
       await page.getByText('Search and filters', { exact: true }).click();
     }
-    await marquePicker.fill('Москвич');
-    await page.getByRole('option', { name: /Москвич/ }).click();
-    await expect(page).toHaveURL(/\/catalogue\/sections\/saratov-lineage\?q=.*brand=/);
+    await expect(page.getByLabel('Prototype marque')).toHaveCount(0);
+    await scopedSearch.fill('Москвич-426');
+    await scopedSearch.press('Enter');
+    await expect(page).toHaveURL(/\/catalogue\/sections\/saratov-lineage\?q=/);
     await expect(page.getByRole('heading', { level: 1, name: 'Saratov line' })).toBeVisible();
     await page.getByRole('link', { name: /Москвич-426/ }).click();
     await expect(page).toHaveURL(`${englishOrigin}/catalogue/items/${catalogueId}`);
@@ -593,7 +595,7 @@ test(
     await capture(page, 'catalogue-overview-cards-ru-390-light.png');
 
     await page.goto(`${englishOrigin}/catalogue/search?focusSearch=true`);
-    const makerPicker = page.getByLabel('Scale-model maker / publisher');
+    const makerPicker = page.getByLabel('Model manufacturer');
     await makerPicker.click();
     await expect(page.getByRole('option', { name: /IST Models/ })).toHaveCount(0);
     await page.keyboard.press('Escape');
@@ -817,8 +819,8 @@ test(
     await expect(page.getByRole('heading', { level: 1, name: 'Каталог' })).toBeVisible();
     await page.goto(`${russianOrigin}/catalogue/search?focusSearch=true`);
     await expect(page.getByRole('searchbox', { name: 'Поиск по Каталогу' })).toBeVisible();
-    await expect(page.getByLabel('Изготовитель модели / издатель')).toBeVisible();
-    await expect(page.getByLabel('Марка автомобиля')).toBeVisible();
+    await expect(page.getByLabel('Производитель модели')).toBeVisible();
+    await expect(page.getByLabel('Марка автомобиля')).toHaveCount(0);
     await expect(page.getByText('Результатов в каталоге: 1')).toBeVisible();
     await expect(page.getByRole('img', { name: 'Изображения пока нет' })).toBeVisible();
     await capture(page, 'catalogue-browse-ru.png');

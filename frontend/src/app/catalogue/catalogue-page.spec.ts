@@ -405,7 +405,7 @@ describe('CataloguePage', () => {
     expect(card?.textContent).not.toContain('named after Vatutin');
   });
 
-  it('fills every non-final manufacturer page with sixteen real cards and keeps only the final remainder', async () => {
+  it('fills every non-final manufacturer page with fifteen real cards and keeps only the final remainder', async () => {
     fixture.destroy();
     const api = TestBed.inject(CatalogueService);
     const manufacturers = Array.from({ length: 32 }, (_, index) => ({
@@ -423,7 +423,7 @@ describe('CataloguePage', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     const links: string[] = [];
-    for (const [index, count] of [16, 16, 3].entries()) {
+    for (const [index, count] of [15, 15, 5].entries()) {
       queryParams.next(convertToParamMap({ cataloguePage: String(index + 1) }));
       fixture.detectChanges();
       await fixture.whenStable();
@@ -454,8 +454,9 @@ describe('CataloguePage', () => {
     );
     expect(root.querySelector('a[href="/catalogue/items/catalogue-a"]')).not.toBeNull();
     expect(root.textContent).toContain('No Catalogue image yet');
-    expect(root.textContent).toContain('Scale-model maker / publisher');
-    expect(root.textContent).toContain('Prototype marque');
+    expect(root.textContent).toContain('Model manufacturer');
+    expect(root.querySelector('.filters-row app-searchable-picker')).not.toBeNull();
+    expect(root.textContent).not.toContain('Prototype marque');
     expect(root.querySelector('app-catalogue-media-placeholder')).not.toBeNull();
   });
 
@@ -874,12 +875,12 @@ describe('CataloguePage', () => {
     const input = fixture.nativeElement.querySelector('#catalogue-query') as HTMLInputElement;
     input.value = '  Volga  ';
     input.dispatchEvent(new Event('input'));
-    const brandPicker = fixture.nativeElement.querySelector(
-      'app-catalogue-filter-toolbar app-searchable-picker',
+    const makerPicker = fixture.nativeElement.querySelector(
+      'app-catalogue-filter-toolbar [catalogueManufacturerFilter]',
     );
-    (brandPicker.querySelector('input') as HTMLInputElement).dispatchEvent(new FocusEvent('focus'));
+    (makerPicker.querySelector('input') as HTMLInputElement).dispatchEvent(new FocusEvent('focus'));
     fixture.detectChanges();
-    (brandPicker.querySelector('[role="option"]') as HTMLElement).click();
+    (makerPicker.querySelector('[role="option"]') as HTMLElement).click();
     fixture.detectChanges();
     (fixture.nativeElement.querySelector('form') as HTMLFormElement).dispatchEvent(
       new Event('submit'),
@@ -887,7 +888,7 @@ describe('CataloguePage', () => {
     expect(navigate).toHaveBeenCalledWith(
       ['/catalogue'],
       expect.objectContaining({
-        queryParams: expect.objectContaining({ q: 'Volga', brand: 'brand-a' }),
+        queryParams: expect.objectContaining({ q: 'Volga', manufacturer: 'deagostini-id' }),
       }),
     );
   });
@@ -897,7 +898,7 @@ describe('CataloguePage', () => {
     fixture.detectChanges();
 
     const maker = fixture.nativeElement.querySelector(
-      '.catalogue-context-filters app-searchable-picker input',
+      '[catalogueManufacturerFilter] input',
     ) as HTMLInputElement;
     maker.dispatchEvent(new FocusEvent('focus'));
     fixture.detectChanges();

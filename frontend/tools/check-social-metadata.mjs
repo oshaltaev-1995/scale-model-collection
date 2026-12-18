@@ -42,8 +42,8 @@ function attribute(html, attributeName, key, contentName = 'content') {
 }
 
 for (const locale of ['en', 'ru']) {
-  for (const page of ['site', 'apps']) {
-    const path = page === 'site' ? `${locale}/index.html` : `${locale}/apps/index.html`;
+  for (const page of ['site', 'apps', 'catalogue']) {
+    const path = page === 'site' ? `${locale}/index.html` : `${locale}/${page}/index.html`;
     const html = await readFile(resolve(output, path), 'utf8');
     const expected = publicSiteMetadata[locale][page];
     assert(!html.includes('localhost'), `${path} contains a localhost reference`);
@@ -52,6 +52,14 @@ for (const locale of ['en', 'ru']) {
       html.includes(`<link rel="canonical" href="https://omaverstas.com${expected.path}"`),
       `${path} canonical URL is missing`,
     );
+    for (const language of ['en', 'ru']) {
+      assert(
+        html.includes(
+          `<link rel="alternate" hreflang="${language}" href="https://omaverstas.com${publicSiteMetadata[language][page].path}"`,
+        ),
+        `${path} is missing the ${language} alternate URL`,
+      );
+    }
     for (const property of requiredProperties) {
       assert(attribute(html, 'property', property), `${path} is missing ${property}`);
     }
@@ -73,10 +81,29 @@ for (const locale of ['en', 'ru']) {
 const root = await readFile(resolve(output, 'index.html'), 'utf8');
 assert(root.includes(socialImageUrl), 'root metadata image is missing');
 assert(root.includes('property="og:image:secure_url"'), 'root secure image metadata is missing');
+assert(root.includes('itemtype="https://schema.org/WebSite"'), 'root site name markup is missing');
+assert(root.includes('rel="icon" href="/favicon.ico"'), 'root favicon link is missing');
 assert(
   root.includes('<script src="/locale-root.js" defer></script>'),
   'root locale bootstrap is not external',
 );
+const favicon = await readFile(resolve(output, 'favicon.ico'));
+assert(
+  favicon.equals(await readFile(resolve(output, 'en/favicon.ico'))),
+  'root favicon differs from the current site icon',
+);
+const robots = await readFile(resolve(output, 'robots.txt'), 'utf8');
+assert(
+  robots.includes('Sitemap: https://omaverstas.com/sitemap.xml'),
+  'robots.txt sitemap link is missing',
+);
+const sitemap = await readFile(resolve(output, 'sitemap.xml'), 'utf8');
+for (const path of ['/', '/en/', '/ru/', '/en/catalogue', '/ru/catalogue']) {
+  assert(
+    sitemap.includes(`<loc>https://omaverstas.com${path}</loc>`),
+    `sitemap is missing ${path}`,
+  );
+}
 
 const png = await readFile(resolve(output, 'brand/oma-verstas-social-preview.png'));
 assert(png.subarray(1, 4).toString() === 'PNG', 'social image is not a PNG');

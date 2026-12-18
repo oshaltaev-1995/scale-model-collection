@@ -1,3 +1,23 @@
+@mixin clear-filters-button {
+  border-color: #243447;
+  padding-inline: 24px;
+  background: #f5efe8;
+  color: #243447;
+  font-weight: 600;
+
+  &:hover:not(:disabled) {
+    border-color: var(--mila-accent, #a8393c);
+    background: var(--mila-accent, #a8393c);
+    color: #f5efe8;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #243447;
+    outline-offset: 3px;
+    box-shadow: none;
+  }
+}
+
 @mixin headings {
   .catalogue-list-heading {
     display: grid;

@@ -93,8 +93,8 @@ def check(condition: bool, description: str) -> None:
 
 
 def smoke(env: dict[str, str], cert: Path) -> None:
-    english_title = "<title>OMA VERSTAS — Scale Model Collections</title>".encode()
-    russian_title = "<title>OMA VERSTAS — Коллекции масштабных моделей</title>".encode()
+    english_title = "<title>OMA VERSTAS — Scale Model Car Catalogue</title>".encode()
+    russian_title = "<title>OMA VERSTAS — Каталог масштабных моделей автомобилей</title>".encode()
 
     status, headers, _ = request("/en/feed?x=1", env=env, cert=cert, secure=False)
     check(
@@ -122,6 +122,31 @@ def smoke(env: dict[str, str], cert: Path) -> None:
     )
     check(b"<script>" not in body, "locale root contains no inline script")
     root_csp = headers.get("content-security-policy", "")
+    check(b'rel="icon" href="/favicon.ico"' in body, "root links the current favicon")
+    status, _, body = request("/favicon.ico", env=env, cert=cert)
+    check(status == 200 and body.startswith(b"\x00\x00\x01\x00"), "root favicon is a valid ICO")
+    status, _, body = request("/robots.txt", env=env, cert=cert)
+    check(
+        status == 200 and b"Sitemap: https://omaverstas.com/sitemap.xml" in body,
+        "robots.txt points crawlers to the public sitemap",
+    )
+    status, headers, body = request("/sitemap.xml", env=env, cert=cert)
+    check(
+        status == 200 and "xml" in headers.get("content-type", "") and b"<urlset" in body,
+        "public sitemap is reachable as XML",
+    )
+    for locale in ("en", "ru"):
+        status, headers, _ = request(f"/{locale}/demo", env=env, cert=cert)
+        check(
+            status == 301 and headers.get("location") == f"https://omaverstas.com/{locale}/",
+            f"old {locale} demo link permanently redirects to its homepage",
+        )
+        status, _, body = request(f"/{locale}/catalogue", env=env, cert=cert)
+        canonical = f'<link rel="canonical" href="https://omaverstas.com/{locale}/catalogue"'
+        check(
+            status == 200 and canonical.encode() in body,
+            f"{locale} catalogue has its own canonical URL",
+        )
     check("script-src 'self'" in root_csp, "locale root retains the production script CSP")
     script_csp = next(
         (

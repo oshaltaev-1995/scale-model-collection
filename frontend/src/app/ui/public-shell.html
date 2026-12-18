@@ -65,10 +65,7 @@
     aria-label="OMA VERSTAS home"
     i18n-aria-label="@@milaBrandHome"
   >
-    <picture>
-      <source media="(max-width: 600px)" srcset="brand/mila-mobile-wordmark.svg" />
-      <img src="brand/oma-verstas-primary-monochrome-light.svg" width="166" height="95" alt="" />
-    </picture>
+    <img src="brand/oma-verstas-primary-monochrome-light.svg" width="166" height="95" alt="" />
   </a>
   <nav
     class="utility-navigation"
@@ -217,7 +214,6 @@
       <a routerLink="/support-project" (click)="closeMobileMenu()" i18n="@@milaSupportProject"
         >Support project</a
       >
-      <ng-container [ngTemplateOutlet]="languageLinks" />
     }
   </nav>
 }
@@ -231,15 +227,9 @@
     routerLink="/"
     aria-label="OMA VERSTAS home"
     i18n-aria-label="@@milaBrandHome"
-    ><picture>
-      <source media="(max-width: 600px)" srcset="brand/mila-mobile-footer-logo.svg" />
-      <img
-        src="brand/oma-verstas-primary-monochrome-light.svg"
-        width="205"
-        height="117"
-        alt=""
-      /> </picture
-  ></a>
+  >
+    <img src="brand/oma-verstas-primary-monochrome-light.svg" width="205" height="117" alt="" />
+  </a>
   <nav class="footer-main" aria-label="Footer navigation" i18n-aria-label="@@milaFooterNavigation">
     <a routerLink="/" i18n="@@milaNavHome">Home</a>
     <a routerLink="/catalogue" i18n="@@navCatalogueBrowse">Catalogue</a>

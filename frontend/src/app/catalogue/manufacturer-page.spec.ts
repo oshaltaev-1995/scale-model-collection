@@ -141,6 +141,76 @@ describe('CatalogueManufacturerPage', () => {
     expect(root.querySelector('.model-browser')).toBeNull();
   });
 
+  it.each([true, false])(
+    'keeps the factory page despite an older section alias only with verified membership (%s)',
+    (verifiedMember) => {
+      const api = TestBed.inject(CatalogueService);
+      const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+      const factory = { ...manufacturer, name: 'UAZ' };
+      const group = {
+        key: 'soviet-factory-models',
+        display_name: 'Soviet Factory Models',
+        item_count: 40,
+        navigation_kind: 'manufacturer_children' as const,
+      };
+      api.getManufacturer = vi.fn(() =>
+        of({
+          manufacturer: factory,
+          series: [],
+          item_count: 2,
+          public_section_key: 'saratov-lineage',
+        }),
+      );
+      api.listManufacturerGroups = vi.fn(() => of({ items: [group], total: 1 }));
+      api.listGroupManufacturers = vi.fn(() =>
+        of({
+          items: [verifiedMember ? factory : { ...factory, id: 'another-factory' }],
+          page: 2,
+          page_size: 12,
+          total: 14,
+        }),
+      );
+      listItems.mockClear();
+      listItems.mockReturnValue(
+        of({
+          items: [
+            { id: 'uaz-469', name: 'UAZ-469', manufacturer },
+            { id: 'uaz-452', name: 'UAZ-452V', manufacturer },
+          ],
+          page: 1,
+          page_size: 12,
+          total: 2,
+        }),
+      );
+      query.next(convertToParamMap({ fromGroup: group.key, groupPage: '2' }));
+      fixture.detectChanges();
+
+      expect(api.listGroupManufacturers).toHaveBeenCalledWith(group.key, 2, 12);
+      if (verifiedMember) {
+        expect(navigate).not.toHaveBeenCalled();
+        expect(listItems).toHaveBeenCalledExactlyOnceWith(
+          expect.objectContaining({ manufacturerId: factory.id, page: 1 }),
+        );
+        const root = fixture.nativeElement as HTMLElement;
+        expect(root.querySelector('h1')?.textContent).toBe('UAZ');
+        expect(
+          root.querySelector('.breadcrumbs a[href*="soviet-factory-models"]')?.getAttribute('href'),
+        ).toBe('/catalogue/sections/soviet-factory-models?page=2');
+        expect(
+          Array.from(
+            root.querySelectorAll('app-catalogue-card strong'),
+            (card) => card.textContent,
+          ),
+        ).toEqual(['UAZ-469', 'UAZ-452V']);
+      } else {
+        expect(navigate).toHaveBeenCalledWith(['/catalogue/sections', 'saratov-lineage'], {
+          replaceUrl: true,
+        });
+        expect(listItems).not.toHaveBeenCalled();
+      }
+    },
+  );
+
   it('does not forward a legacy collection destination from current-web maker links or creation return', () => {
     Object.assign(TestBed.inject(ReleaseFeatures), { personalCollectionsEnabled: false });
     (TestBed.inject(AuthService).user as unknown as { set(value: unknown): void }).set({
@@ -668,7 +738,7 @@ describe('CatalogueManufacturerPage', () => {
     expect(root.querySelector('.item-grid app-catalogue-card')).not.toBeNull();
   });
 
-  it('combines the global brand selection with manufacturer scope and resets only filter query state', () => {
+  it('preserves an existing brand filter on search and resets only filter query state', () => {
     query.next(
       convertToParamMap({
         brand: 'brand-gaz',
@@ -693,10 +763,11 @@ describe('CatalogueManufacturerPage', () => {
       .componentInstance as CatalogueFilterToolbar;
     expect(toolbar.brandOptions).toEqual([{ value: 'brand-gaz', label: 'GAZ' }]);
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    toolbar.brandIdChange.emit('brand-vaz');
+    toolbar.searchChange.emit(' VAZ ');
+    toolbar.submitted.emit();
     expect(navigate).toHaveBeenLastCalledWith([], {
       relativeTo: TestBed.inject(ActivatedRoute),
-      queryParams: { q: 'van', brand: 'brand-vaz', sort: 'title', page: null },
+      queryParams: { q: 'VAZ', brand: 'brand-gaz', sort: 'title', page: null },
       queryParamsHandling: 'merge',
     });
     toolbar.cleared.emit();

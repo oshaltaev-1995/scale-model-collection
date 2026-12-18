@@ -57,6 +57,16 @@
     sans-serif;
   text-transform: uppercase;
 }
+.search-header h1 {
+  margin-bottom: 0;
+  text-wrap: balance;
+}
+.catalogue-search-intro {
+  margin: 16px 0 0;
+  font-size: 24px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
 .catalogue-intro-row {
   display: flex;
   width: min(100%, 740px);
@@ -201,9 +211,6 @@ a:hover {
   min-width: 0;
   gap: 8px;
 }
-.catalogue-context-filters app-searchable-picker {
-  min-width: 0;
-}
 input,
 select,
 button {
@@ -258,6 +265,9 @@ button:disabled {
 }
 .catalogue-state-mark {
   font-size: 40px;
+}
+.catalogue-state .clear-filters {
+  @include list.clear-filters-button;
 }
 .inline-error {
   color: var(--smc-danger, #9b2d20);
@@ -335,6 +345,13 @@ summary:focus-visible {
   .catalogue-hero-cars img {
     object-fit: contain;
     object-position: center bottom;
+  }
+  .search-header {
+    min-height: 240px;
+  }
+  .search-header .catalogue-hero-cars img {
+    object-fit: cover;
+    object-position: center 76%;
   }
   .catalogue-header h1 {
     font-size: 40px;

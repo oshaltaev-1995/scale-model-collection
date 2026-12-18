@@ -79,6 +79,7 @@
                   image.width > 0 &&
                   image.width * 2 === image.height * 3
                 "
+                [class.inset-illustration]="image.media_id === insetIllustrationMediaId"
                 decoding="async"
                 fetchpriority="high"
                 (error)="imageLoadFailed(image.url)"

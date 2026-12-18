@@ -58,6 +58,8 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   protected readonly workspace = inject(WorkspaceScope);
   protected readonly release = inject(ReleaseFeatures);
   protected readonly conditionLabel = conditionLabel;
+  // The Progress VAZ-2101 illustration includes a cream border in the source image.
+  protected readonly insetIllustrationMediaId = 'd7f64ea4-ec1f-5d5c-a1e0-1891015ca645';
   private readonly api = inject(CatalogueService);
   protected readonly auth = inject(AuthService);
   private readonly exchange = inject(ExchangeService);

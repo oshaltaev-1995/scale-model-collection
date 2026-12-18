@@ -28,6 +28,7 @@ from scale_model_collection.catalogue_display_names import (
     requested_locale,
     reviewed_english_catalogue_search_titles,
 )
+from scale_model_collection.catalogue_domain import normalize_catalogue_name
 from scale_model_collection.catalogue_historical_facts import (
     HistoricalFacts,
     MatchedExecution,
@@ -420,6 +421,20 @@ async def _manufacturer_group_predicate(session: DBSession, group_key: str) -> C
     return await public_manufacturer_group_predicate(session, group_key)
 
 
+def _published_manufacturer_navigation_child(
+    manufacturer_id: SQLColumnExpression[UUID] | UUID,
+) -> ColumnElement[bool]:
+    return exists(
+        select(CataloguePresentationGroupManufacturer.manufacturer_id)
+        .join(CataloguePresentationGroup)
+        .where(
+            CataloguePresentationGroupManufacturer.manufacturer_id == manufacturer_id,
+            CataloguePresentationGroup.navigation_kind == "manufacturer_children",
+            CataloguePresentationGroup.editorial_state == "published",
+        )
+    )
+
+
 async def _public_manufacturer_predicate(session: DBSession) -> ColumnElement[bool]:
     public_item = select(CatalogueItem.id).where(
         CatalogueItem.manufacturer_id == CatalogueManufacturer.id,
@@ -428,15 +443,7 @@ async def _public_manufacturer_predicate(session: DBSession) -> ColumnElement[bo
     )
     saratov_item = await _manufacturer_group_predicate(session, PUBLIC_MANUFACTURER_GROUP_SARATOV)
     grouped_public_item = public_item.where(saratov_item)
-    navigation_child = exists(
-        select(CataloguePresentationGroupManufacturer.manufacturer_id)
-        .join(CataloguePresentationGroup)
-        .where(
-            CataloguePresentationGroupManufacturer.manufacturer_id == CatalogueManufacturer.id,
-            CataloguePresentationGroup.navigation_kind == "manufacturer_children",
-            CataloguePresentationGroup.editorial_state == "published",
-        )
-    )
+    navigation_child = _published_manufacturer_navigation_child(CatalogueManufacturer.id)
     pairs = await verified_production_pairs(session)
     assigned_item_ids = set().union(*pairs.values()) if pairs else set()
     eligible_assigned = (
@@ -948,8 +955,19 @@ async def list_catalogue_items(
             historical_snapshot, normalized_term, locale=locale
         )
         english_source_titles = reviewed_english_catalogue_search_titles(normalized_term)
+        brand_keys = {
+            normalize_catalogue_name(value)[1]
+            for value in (
+                term,
+                catalogue_brand_display_name(term, "en"),
+                catalogue_brand_display_name(term, "ru"),
+            )
+        }
         generic_match = or_(
             catalogue_search_predicate(normalized_term),
+            CatalogueItem.brand_id.in_(
+                select(CatalogueBrand.id).where(CatalogueBrand.normalized_name.in_(brand_keys))
+            ),
             and_(
                 CatalogueItem.name.in_(english_source_titles),
                 or_(
@@ -1873,6 +1891,14 @@ async def get_catalogue_manufacturer(
         *((("manufacturer_group", landing_group),) if landing_group else ()),
         ("manufacturer", str(manufacturer.id)),
     )
+    public_section_key = None
+    if item_count > 0 and item_count == saratov_item_count:
+        # A published factory page can share every model with the Saratov lineage.
+        navigation_child = await session.scalar(
+            select(_published_manufacturer_navigation_child(manufacturer.id))
+        )
+        if not navigation_child:
+            public_section_key = PUBLIC_MANUFACTURER_GROUP_SARATOV
     return CatalogueManufacturerDetailResponse(
         manufacturer=_manufacturer_response(manufacturer, locale, manufacturer_logo),
         series=[
@@ -1883,11 +1909,7 @@ async def get_catalogue_manufacturer(
             for row in series_rows
         ],
         item_count=int(item_count),
-        public_section_key=(
-            PUBLIC_MANUFACTURER_GROUP_SARATOV
-            if item_count > 0 and item_count == saratov_item_count
-            else None
-        ),
+        public_section_key=public_section_key,
     )
 
 

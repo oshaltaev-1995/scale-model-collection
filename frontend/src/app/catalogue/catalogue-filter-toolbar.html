@@ -34,18 +34,8 @@
         <button type="submit" class="search-button" i18n="@@searchAction">Search</button>
       </div>
 
-      <div class="filters-row">
-        <app-searchable-picker
-          label="Prototype marque"
-          i18n-label="@@catalogueBrandFilter"
-          placeholder="All vehicle brands"
-          i18n-placeholder="@@catalogueAllBrands"
-          [options]="brandOptions"
-          [value]="brandId"
-          [disabled]="filtersLoading"
-          [loading]="filtersLoading"
-          (valueChange)="updateBrand($event)"
-        />
+      <div class="filters-row" [class.with-manufacturer]="hasManufacturerFilter">
+        <ng-content select="[catalogueManufacturerFilter]" />
         <label [for]="idPrefix + '-sort'">
           <span i18n="@@catalogueSortLabel">Order</span>
           <select
@@ -70,6 +60,12 @@
         </button>
       </div>
 
+      @if (activeBrandLabel; as marque) {
+        <p class="filter-status">
+          <span i18n="@@catalogueBrandFilter">Prototype marque</span> · {{ marque }}
+        </p>
+      }
+
       @if (hasContextFilters) {
         <div class="context-row">
           <ng-content select="[catalogueContextFilters]" />
@@ -90,6 +86,7 @@
     <div class="catalogue-illustration-note">
       <span i18n="@@catalogueIllustrationDisclosureLabel">About Catalogue illustrations</span>
       <app-info-disclosure
+        class="catalogue-info"
         label="About Catalogue illustrations"
         i18n-label="@@catalogueIllustrationDisclosureLabel"
       >

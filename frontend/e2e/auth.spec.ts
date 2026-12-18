@@ -155,7 +155,7 @@ test(
 
     await page.goto(gateway);
     await expect(page).toHaveURL(`${russianOrigin}/`, { timeout: 15_000 });
-    await expect(page).toHaveTitle('OMA VERSTAS — Коллекции масштабных моделей');
+    await expect(page).toHaveTitle('OMA VERSTAS — Каталог масштабных моделей автомобилей');
     expect(rootCsp).toContain("script-src 'self'");
     expect(cspDirective(rootCsp, 'script-src')).not.toContain("'unsafe-inline'");
 
@@ -172,7 +172,7 @@ test(
 
     await page.goto(gateway);
     await expect(page).toHaveURL(`${russianOrigin}/`);
-    await expect(page).toHaveTitle('OMA VERSTAS — Коллекции масштабных моделей');
+    await expect(page).toHaveTitle('OMA VERSTAS — Каталог масштабных моделей автомобилей');
     expect(scriptErrors).toEqual([]);
   },
 );
@@ -196,8 +196,8 @@ test(
     await mockAnonymousSession(page, new URL(englishOrigin).origin);
 
     for (const [origin, title] of [
-      [englishOrigin, 'OMA VERSTAS — Scale Model Collections'],
-      [russianOrigin, 'OMA VERSTAS — Коллекции масштабных моделей'],
+      [englishOrigin, 'OMA VERSTAS — Scale Model Car Catalogue'],
+      [russianOrigin, 'OMA VERSTAS — Каталог масштабных моделей автомобилей'],
     ] as const) {
       const response = await page.goto(`${origin}/login`);
       const csp = response?.headers()['content-security-policy'] ?? '';

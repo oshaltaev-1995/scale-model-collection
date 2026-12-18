@@ -233,13 +233,13 @@ async def test_wishlist_uses_only_public_previews_for_exact_links_on_the_request
         assert user is not None
         user.is_owner_admin = False
         user.is_catalogue_reviewer = False
-        thumb_key = await session.scalar(
+        gallery_key = await session.scalar(
             select(CatalogueMediaDerivative.storage_key).where(
                 CatalogueMediaDerivative.catalogue_media_id == UUID(media_id),
-                CatalogueMediaDerivative.kind == "thumbnail",
+                CatalogueMediaDerivative.kind == "gallery",
             )
         )
-        assert thumb_key is not None
+        assert gallery_key is not None
 
     preferred = await owner.put(
         f"/api/v1/wishlist/catalogue/{release_id}", headers=owner_headers, json={"priority": "high"}
@@ -265,7 +265,7 @@ async def test_wishlist_uses_only_public_previews_for_exact_links_on_the_request
     assert first_row["catalogue_preview"]["issue_number"] == "42"
     assert first_row["catalogue_preview"]["image"]["media_id"] == media_id
     assert first_row["catalogue_preview"]["image"]["url_expires_at"]
-    assert storage.read_grant_keys == [thumb_key]
+    assert storage.read_grant_keys == [gallery_key]
     assert (
         not {"storage_key", "evidence_note", "private_media"}
         & first_row["catalogue_preview"]["image"].keys()
@@ -277,11 +277,11 @@ async def test_wishlist_uses_only_public_previews_for_exact_links_on_the_request
     assert catalogue_only.json()["total"] == 2
     assert catalogue_only.json()["items"][0]["id"] == preferred.json()["id"]
     assert catalogue_only.json()["items"][0]["catalogue_preview"]["image"]["media_id"] == media_id
-    assert storage.read_grant_keys == [thumb_key]
+    assert storage.read_grant_keys == [gallery_key]
 
     # Missing public storage delivery affects only that preview. A matching
     # private photo, an equal-name manual wish and another owner's wish cannot substitute it.
-    storage.objects.pop(thumb_key)
+    storage.objects.pop(gallery_key)
     listed = await owner.get(url)
     assert listed.status_code == 200
     rows = {row["id"]: row for row in listed.json()["items"]}

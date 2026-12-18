@@ -15,6 +15,7 @@ const localizedOutput = resolve(
 const output = resolve(localizedOutput, 'index.html');
 const nativeBuild = localizedOutput.includes('scale-model-collection-native');
 const execFileAsync = promisify(execFile);
+const locales = ['en', 'ru'];
 
 function escapeAttribute(value) {
   return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
@@ -24,9 +25,19 @@ function withPublicMetadata(index, locale, page) {
   const metadata = publicSiteMetadata[locale][page];
   const canonical = `https://omaverstas.com${metadata.path}`;
   const alternateLocale = locale === 'ru' ? 'en_US' : 'ru_RU';
+  const alternateLinks = locales.map(
+    (language) =>
+      `<link rel="alternate" hreflang="${language}" href="https://omaverstas.com${publicSiteMetadata[language][page].path}" />`,
+  );
+  if (page === 'site') {
+    alternateLinks.push(
+      '<link rel="alternate" hreflang="x-default" href="https://omaverstas.com/" />',
+    );
+  }
   const block = `
     <!-- oma-social-metadata:start -->
     <link rel="canonical" href="${canonical}" />
+    ${alternateLinks.join('\n    ')}
     <meta property="og:title" content="${escapeAttribute(metadata.title)}" />
     <meta property="og:description" content="${escapeAttribute(metadata.description)}" />
     <meta property="og:image" content="${socialImageUrl}" />
@@ -56,7 +67,7 @@ function withPublicMetadata(index, locale, page) {
     .replace('</head>', `${block}\n  </head>`);
 }
 
-for (const locale of ['en', 'ru']) {
+for (const locale of locales) {
   const indexPath = resolve(localizedOutput, locale, 'index.html');
   const index = await readFile(indexPath, 'utf8');
   if (index.includes('data-beasties-media=') || /<link[^>]+media="print"/u.test(index)) {
@@ -68,12 +79,11 @@ for (const locale of ['en', 'ru']) {
   if (!nativeBuild) {
     const localizedIndex = withPublicMetadata(index, locale, 'site');
     await writeFile(indexPath, localizedIndex);
-    const appsDirectory = resolve(localizedOutput, locale, 'apps');
-    await mkdir(appsDirectory, { recursive: true });
-    await writeFile(
-      resolve(appsDirectory, 'index.html'),
-      withPublicMetadata(index, locale, 'apps'),
-    );
+    for (const page of ['apps', 'catalogue']) {
+      const directory = resolve(localizedOutput, locale, page);
+      await mkdir(directory, { recursive: true });
+      await writeFile(resolve(directory, 'index.html'), withPublicMetadata(index, locale, page));
+    }
     // Angular generates ngsw.json before this metadata pass. Regenerate it so
     // the crawler-visible index remains a valid, cacheable offline shell.
     await execFileAsync(
@@ -96,6 +106,9 @@ await copyFile(
   resolve(localizedOutput, 'locale-root.js'),
 );
 if (!nativeBuild) {
+  for (const asset of ['favicon.ico', 'robots.txt', 'sitemap.xml']) {
+    await copyFile(resolve(projectDirectory, 'public', asset), resolve(localizedOutput, asset));
+  }
   const brandDirectory = resolve(localizedOutput, 'brand');
   await mkdir(brandDirectory, { recursive: true });
   await copyFile(

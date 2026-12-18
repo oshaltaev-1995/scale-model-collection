@@ -240,6 +240,23 @@ async def test_empty_explicit_placeholders_are_public_navigation_only(
 
 
 @pytest.mark.integration
+async def test_public_catalogue_read_searches_translated_marque_outside_model_name(
+    catalogue_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, _settings = catalogue_context
+    async with database.sessions.begin() as session:
+        service = CatalogueMutationService(session)
+        maker = await service.create_manufacturer("Factory")
+        marque = await service.create_brand("УАЗ")
+        model = await service.create_item(manufacturer_id=maker.id, brand_id=marque.id, name="452В")
+        model_id = model.id
+    for query in ("УАЗ", "uaz"):
+        response = await client.get("/api/v1/catalogue/items", params={"q": query})
+        assert response.status_code == 200
+        assert [row["id"] for row in response.json()["items"]] == [str(model_id)]
+
+
+@pytest.mark.integration
 async def test_public_catalogue_read_is_bounded_searchable_and_viewer_safe(
     catalogue_context: tuple[AsyncClient, Database, Settings],
 ) -> None:

@@ -1,37 +1,57 @@
-# Scale Model Collection
+# OMA VERSTAS
 
-> **Digitize your collection.**
+**A digital catalogue for collectors of Soviet automobile scale models.**
 
-A responsive RU/EN web application for collectors of scale transport models. The repository is a modular monolith with an Angular frontend, FastAPI backend, and PostgreSQL database.
+OMA VERSTAS brings scattered information about scale models, manufacturers, series and variations into a structured, bilingual catalogue. The project combines catalogue research, consistent model illustrations and a familiar, responsive browsing experience.
+
+[Explore the catalogue](https://omaverstas.com/en/catalogue) · [Russian version](https://omaverstas.com/ru/catalogue) · [Figma design](https://www.figma.com/design/cgS6fD0GW6z9ld7Rc9auFH/OMA-VERSTAS) · [Project board](https://github.com/users/oshaltaev-1995/projects/1)
+
+## Product scope
+
+The current MVP focuses on the public catalogue and personal favourites:
+
+- Browse manufacturers, series and individual models without an account.
+- Explore model details and catalogue illustrations.
+- Find models through search.
+- Register, sign in and manage personal favourites.
+- Use the interface in English or Russian on desktop and mobile.
+
+The repository also contains earlier platform work on personal collections, item history, media, import/export and analytics. These modules are not part of the current public MVP scope. Community features, public profiles and commerce are also outside this release scope.
+
+The deployed website reflects the published version; repository features and planned MVP acceptance criteria should not be interpreted as proof that every feature is live.
+
+## Catalogue and illustrations
+
+Catalogue data is researched and organised by manufacturer, series and model. Uncertain historical information should remain distinguishable from confirmed facts. The illustration workflow uses model-specific visual references and a consistent image contract. Generated illustrations are visual aids, not independent historical evidence.
+
+## Technology
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | Angular, TypeScript, HTML, SCSS |
+| Backend | Python, FastAPI |
+| Database | PostgreSQL, SQLAlchemy, Alembic |
+| Media | S3-compatible object storage |
+| Local development | Docker Compose, Garage, Mailpit |
+| Testing and automation | GitHub Actions, backend and frontend tests, Playwright |
+| Deployment | Selectel; transactional email via Mailganer is part of the MVP plan |
+
+The application follows a modular monolith architecture with separate frontend, backend and durable background jobs.
 
 ## OMA VERSTAS project handoff
 
-Open the [public catalogue](https://omaverstas.com/en/catalogue), choose a manufacturer or series,
-and open a model to see its illustration and details. A signed-in visitor can save models to
-Favourites. The language switch is in the header.
+The [public catalogue](https://omaverstas.com/en/catalogue) is the starting point for reviewing the product. For local setup, see [Quick start with Docker](#quick-start-with-docker).
 
-This repository contains the complete application. To run it locally, follow [Quick start with Docker](#quick-start-with-docker).
-The public website reflects the deployed version.
+### Contributors
 
-- **Mila Shaltaeva** designed the interface in Figma and contributed HTML, SCSS and visual review.
-  [Figma design](https://www.figma.com/design/cgS6fD0GW6z9ld7Rc9auFH/OMA-VERSTAS) ·
-  [Mila’s commits](https://github.com/oshaltaev-1995/scale-model-collection/commits/main/?author=mila-1995) ·
-  [Course UI snapshot](https://github.com/mila-1995/lut-web-programming-1/tree/1d5deee91ba8aad40197ce210a47409b71776472/oma-verstas-ui)
-- **Oleg Shaltaev** led application development, catalogue data, integration and release.
-  [Oleg’s commits](https://github.com/oshaltaev-1995/scale-model-collection/commits/main/?author=oshaltaev-1995)
+- **Mila Shaltaeva** — UX/UI design, sitemap, user flows, Figma, HTML/SCSS contributions, responsive and accessibility review, and documentation. [Figma](https://www.figma.com/design/cgS6fD0GW6z9ld7Rc9auFH/OMA-VERSTAS) · [Commits](https://github.com/oshaltaev-1995/scale-model-collection/commits/main/?author=mila-1995) · [Course UI snapshot](https://github.com/mila-1995/lut-web-programming-1/tree/1d5deee91ba8aad40197ce210a47409b71776472/oma-verstas-ui)
+- **Oleg Shaltaev** — application development, Angular integration, API, database, catalogue datasets, image factory, CI and deployment. [Commits](https://github.com/oshaltaev-1995/scale-model-collection/commits/main/?author=oshaltaev-1995)
 
-## Status
+### Planning and progress
 
-The legacy MVP foundation (Phases 0–7) and Platform Phase 2 Collection Core (P2.1–P2.14) are
-complete. The private application now includes tenant-safe multi-Collection management,
-history-preserving physical Item records, private media, personal Tags, XLSX and CSV import,
-portable export `1.2`, personal Analytics, synchronized RU/EN localization, and a verified
-responsive/accessibility baseline. Platform P3.1 adds the global Catalogue foundation and P3.2
-adds reviewed ingestion, six initial factual source adapters, and repeatable operator population;
-matching/suggestions, public/social, and production-infrastructure work remain later packages.
+The Project Plan (Projektisuunnitelma) and Product Backlog define the overall MVP scope and acceptance criteria. The [UX/UI & Frontend board](https://github.com/users/oshaltaev-1995/projects/1) primarily tracks Mila's contribution; its issues do not represent every task in the overall backlog.
 
-See the [Platform Master Roadmap](docs/PLATFORM_MASTER_ROADMAP.md) — the canonical
-forward-looking product roadmap. Phase records remain the historical implementation record.
+Historical platform design and implementation records remain available in the repository documentation. The [Platform Master Roadmap](docs/PLATFORM_MASTER_ROADMAP.md) describes the earlier broader platform direction and should be read in the context of the current catalogue-first MVP.
 
 ## Quick start with Docker
 
@@ -141,53 +161,6 @@ docker compose exec backend uv run alembic current
 docker compose exec backend uv run alembic upgrade head
 ```
 
-Phase 0 deliberately had no schema revision. See [`docs/PHASE0_FOUNDATION.md`](docs/PHASE0_FOUNDATION.md) for its design and validation details.
-Phase 1 migration `20260822_0001` creates only identity, onboarding collection, session,
-token, audit, rate-limit, and background-job tables. The local `worker` sends verification/reset
-messages through SMTP to the browser inbox at <http://localhost:8025>; it never logs raw links.
-See [`docs/PHASE1_IDENTITY.md`](docs/PHASE1_IDENTITY.md).
-Phase 2 migration `20260823_0002` adds multiple-collection metadata and the personal-item
-aggregate without history, archive, media, or catalogue persistence. See
-[`docs/PHASE2_COLLECTIONS_ITEMS.md`](docs/PHASE2_COLLECTIONS_ITEMS.md).
-Phase 3 migration `20260823_0003` adds valuations, dispositions, custom events, archive/delete
-state, and the purge-job boundary without media or any later-phase persistence. See
-[`docs/PHASE3_HISTORY_LIFECYCLE.md`](docs/PHASE3_HISTORY_LIFECYCLE.md).
-Phase 4 migration `20260823_0004` adds private item media and derivative metadata. It uses
-the existing PostgreSQL durable worker for quarantine processing, expiry, photo cleanup, and
-item-purge integration. See [`docs/PHASE4_PRIVATE_MEDIA.md`](docs/PHASE4_PRIVATE_MEDIA.md).
-Phase 5 migration `20260823_0005` adds the separate user-scoped Wishlist aggregate and
-one-result fulfilment provenance. It adds daily home/personal search without analytics
-aggregates or later-phase persistence. See
-[`docs/PHASE5_DAILY_USE_WISHLIST.md`](docs/PHASE5_DAILY_USE_WISHLIST.md).
-Phase 6 migration `20260823_0006` adds owner-scoped import jobs/frozen preview rows and export
-jobs. Import/export execution reuses the fenced PostgreSQL worker and private object-storage
-adapter; no broker or public object URL is introduced. See
-[`docs/PHASE6_IMPORT_EXPORT.md`](docs/PHASE6_IMPORT_EXPORT.md).
-Phase 7 migration `20260823_0007` adds only owner/date/state indexes justified by canonical
-analytics query review. It adds no aggregate tables or cached analytics persistence. See
-[`docs/PHASE7_ANALYTICS_HARDENING.md`](docs/PHASE7_ANALYTICS_HARDENING.md).
-The collector-facing UX package migration `20260827_0008` adds only export output-kind and locale
-metadata so the existing durable export job can produce either the complete portable backup or a
-readable EN/RU workbook. See
-[`docs/PRODUCT_UX_SIMPLIFICATION.md`](docs/PRODUCT_UX_SIMPLIFICATION.md).
-Platform P2.1 migration `20260828_0009` completes the reconciled Collection-domain constraints.
-Platform P2.3a migration `20260828_0010` preserves fulfilled Wishlist provenance through final item
-purge and database-enforces the existing historical-date and Acquisition/Packaging currency
-shapes. See [`docs/PLATFORM_P2_3A_ITEM_PERSISTENCE.md`](docs/PLATFORM_P2_3A_ITEM_PERSISTENCE.md).
-Platform P2.3b migration `20260828_0011` converts packaging to multi-row, voidable historical
-events with orthogonal presence/kind/condition and adds the `disposed`/`other` disposition
-taxonomy. See
-[`docs/PLATFORM_P2_3B_HISTORICAL_SEMANTICS.md`](docs/PLATFORM_P2_3B_HISTORICAL_SEMANTICS.md).
-Platform P2.9 migration `20260829_0012` adds private user-owned Tags and owner-safe many-to-many
-Item assignments. See
-[`docs/PLATFORM_P2_9_PRIVATE_USER_TAGS.md`](docs/PLATFORM_P2_9_PRIVATE_USER_TAGS.md).
-Platform P3.1 migration `20260831_0014` adds the normalized global Catalogue and optional personal
-Item reference. Platform P3.2a migration `20260831_0015` additively adds Source, Batch, SourceRecord,
-and item-level SourceLink provenance without importing real datasets or changing canonical fields.
-Platform P3.2c migration `20260901_0016` additively adds Saratov factory Variants, many-to-many
-article assignments, historical price evidence, and production/manufacturer history. See
-[`docs/PLATFORM_P3_2C_SARATOV_CATALOGUE.md`](docs/PLATFORM_P3_2C_SARATOV_CATALOGUE.md).
-
 ## Repository map
 
 - `backend/` — FastAPI application, typed settings, SQLAlchemy/Alembic, and tests
@@ -223,6 +196,4 @@ Start documentation review with:
 - [`docs/LOCAL_DEV_ISOLATION_MAIL.md`](docs/LOCAL_DEV_ISOLATION_MAIL.md)
 - [`AGENTS.md`](AGENTS.md)
 
-## Scope boundaries
-
-MVP remains a modular monolith. AI, global catalogue implementation, billing, marketplace, community/social features, microservices, Kubernetes, Redis, and RabbitMQ are outside the MVP. The final commercial brand and `.com` domain remain open.
+Historical README and migration overview: [Legacy platform documentation](docs/README_LEGACY_PLATFORM.md).

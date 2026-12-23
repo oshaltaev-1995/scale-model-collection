@@ -1,0 +1,38 @@
+@use 'controls';
+@include controls.controls;
+@include controls.dialog;
+:host {
+  display: block;
+}
+.garage-toggle {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #f5efe8;
+  &.on-image {
+    color: #243447;
+    --garage-ground: #f3ead8;
+  }
+  &:focus-visible {
+    color: #a8393c;
+  }
+  @media (hover: hover) {
+    &:hover {
+      background: transparent;
+      color: #a8393c;
+      box-shadow: none;
+    }
+  }
+}
+.shelf-dialog > app-garage-icon {
+  --garage-size: 50px;
+  --garage-ground: #f5efe8;
+  margin: 0 auto 15px;
+  color: #a8393c;
+}

@@ -24,7 +24,7 @@ from scale_model_collection.models import (
 )
 from scale_model_collection.tag_domain import item_tag_filter_predicates
 
-ItemView = Literal["all", "current", "former", "archive", "deleted"]
+ItemView = Literal["all", "current", "former", "archive", "deleted", "departed"]
 ItemSort = Literal[
     "name",
     "created_at",
@@ -259,6 +259,14 @@ async def query_owner_items(
             [
                 CollectionItem.lifecycle_status == LifecycleStatus.OWNED,
                 CollectionItem.archived_at.is_(None),
+                CollectionItem.deleted_at.is_(None),
+            ]
+        )
+    elif filters.view == "departed":
+        # The garage archive also includes legacy dispositions that were never hidden.
+        predicates.extend(
+            [
+                CollectionItem.lifecycle_status != LifecycleStatus.OWNED,
                 CollectionItem.deleted_at.is_(None),
             ]
         )

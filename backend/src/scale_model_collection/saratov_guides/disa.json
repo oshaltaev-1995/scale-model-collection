@@ -1,0 +1,43 @@
+{
+  "item_id": "fea677a9-ba02-4b3e-85f1-e602ba100650",
+  "number": "",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "В 2002 году вместе с первым саратовским микроавтобусом появился инкассаторский «Бастион». В основе ДИСА-2952-01 лежит ГАЗ-2705. Знакомые очертания кабины переходят в бронированный кузов с небольшими окнами. Эту модель легче всего узнать сбоку, даже если на ней не сохранились надписи.",
+    "en": "The Bastion cash-in-transit vehicle appeared in 2002 alongside the first Saratov minibus. Based on the GAZ-2705, the DISA-2952-01 combines the familiar cab with an armoured body and small windows. Its profile is distinctive even if the lettering is gone."
+  },
+  "generations": [
+    {
+      "key": "armour",
+      "production_ref": "reissue",
+      "period": "2002+",
+      "label": {
+        "ru": "Бронированный кузов",
+        "en": "Armoured body"
+      },
+      "clue": {
+        "ru": "Узкие окна и особая форма дверей",
+        "en": "Small windows and distinctive doors"
+      },
+      "text": {
+        "ru": "Сравните оконные проёмы, задние двери и линию крыши с обычным фургоном. Чтобы установить выпуск, поищите полное обозначение ДИСА на коробке или днище. Бежевый бронефургон известен с 2004 года, но отнести его именно к этой модели пока не удалось.",
+        "en": "Compare the window openings, rear doors and roofline with a standard van. Look for the full DISA designation on the box or base. A beige armoured van was recorded in 2004, although its precise identity is still uncertain."
+      }
+    }
+  ],
+  "bindings": [],
+  "options": [
+    {
+      "id": "guide-armour",
+      "generations": [
+        "armour"
+      ],
+      "shades": [],
+      "evidence": "Досье «ГАЗели» 04.12, контур модели и карточка каталога · ДИСА-2952-01 «Бастион»",
+      "name": {
+        "ru": "Бронированное",
+        "en": "Armoured"
+      }
+    }
+  ]
+}

@@ -25,12 +25,21 @@ from scale_model_collection.api.collections import (
     _date_values,
     _item_response,
     _owned_collection,
+    _owner_item_response,
 )
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
 from scale_model_collection.catalogue_display_names import (
     catalogue_item_display_name,
     requested_locale,
 )
+from scale_model_collection.catalogue_presentation_groups import (
+    PUBLIC_MANUFACTURER_GROUP_SARATOV,
+    public_saratov_item_ids,
+    saratov_copy_ids,
+    saratov_label,
+    saratov_snapshot_labels,
+)
+from scale_model_collection.catalogue_selection import CatalogueSelection, saved_selection
 from scale_model_collection.models import (
     Acquisition,
     CatalogueItem,
@@ -54,6 +63,7 @@ from scale_model_collection.personal_item_query import (
     resolve_collection_scope,
 )
 from scale_model_collection.security import utcnow
+from scale_model_collection.shelf_query import ShelfOrder, ShelfView, query_shelf
 from scale_model_collection.storage import ObjectStorage
 from scale_model_collection.tag_domain import TAG_FILTER_MAX_COUNT
 
@@ -269,7 +279,7 @@ class PersonalSearchPage(BaseModel):
 
 
 def _personal_search_values(
-    item: CollectionItem, collection_name: str, projection: ItemResponse
+    item: CollectionItem, collection_name: str, projection: ItemResponse, locale: str
 ) -> dict[str, object]:
     return {
         "id": item.id,
@@ -277,7 +287,9 @@ def _personal_search_values(
         "catalogue_item_id": item.catalogue_item_id,
         "collection_name": collection_name,
         "name": item.name,
-        "model_manufacturer": item.model_manufacturer,
+        "model_manufacturer": saratov_label(locale)
+        if projection.catalogue_section_key == PUBLIC_MANUFACTURER_GROUP_SARATOV
+        else item.model_manufacturer,
         "model_number": item.model_number,
         "article_number": item.article_number,
         "scale": item.scale,
@@ -323,7 +335,11 @@ CatalogueWishlistLabels = tuple[CatalogueItem, CatalogueManufacturer, CatalogueS
 
 
 def _wishlist_response(
-    row: WishlistItem, *, catalogue: CatalogueWishlistLabels | None = None, locale: str = "en"
+    row: WishlistItem,
+    *,
+    catalogue: CatalogueWishlistLabels | None = None,
+    locale: str = "en",
+    saratov: bool = False,
 ) -> WishlistResponse:
     item, manufacturer, series = catalogue if catalogue else (None, None, None)
     return WishlistResponse(
@@ -343,7 +359,9 @@ def _wishlist_response(
         target_collection_id=row.target_collection_id,
         catalogue_item_id=row.catalogue_item_id,
         catalogue_display_name=catalogue_item_display_name(item, locale) if item else None,
-        catalogue_manufacturer=_catalogue_context_label(manufacturer, locale)
+        catalogue_manufacturer=saratov_label(locale)
+        if saratov and item
+        else _catalogue_context_label(manufacturer, locale)
         if manufacturer
         else None,
         catalogue_series=_catalogue_context_label(series, locale)
@@ -496,6 +514,7 @@ async def list_wishlist(
     locale = requested_locale(request, auth.user.preferred_locale or "en")
     catalogue_ids = {row.catalogue_item_id for row in rows if row.catalogue_item_id is not None}
     catalogue_labels = await _wishlist_catalogue_labels(session, catalogue_ids)
+    saratov = await saratov_snapshot_labels(session, set(catalogue_labels))
     if catalogue_labels:
         images = await primary_image_projections(
             session,
@@ -518,6 +537,7 @@ async def list_wishlist(
             WishlistListItemResponse(
                 **_wishlist_response(
                     row,
+                    saratov=row.catalogue_item_id in saratov,
                     catalogue=catalogue_labels.get(row.catalogue_item_id)
                     if row.catalogue_item_id
                     else None,
@@ -562,7 +582,13 @@ async def add_catalogue_wishlist_item(
         await _validate_target(session, auth.user.id, payload.target_collection_id)
         catalogue_row = (
             await session.execute(
-                select(CatalogueItem, CatalogueManufacturer, CatalogueSeries, CatalogueScale)
+                select(
+                    CatalogueItem,
+                    CatalogueManufacturer,
+                    CatalogueSeries,
+                    CatalogueScale,
+                    CatalogueItem.id.in_(public_saratov_item_ids()),
+                )
                 .join(
                     CatalogueManufacturer,
                     CatalogueManufacturer.id == CatalogueItem.manufacturer_id,
@@ -579,7 +605,7 @@ async def add_catalogue_wishlist_item(
         ).one_or_none()
         if catalogue_row is None:
             raise auth_error("CATALOGUE_ITEM_NOT_FOUND", status.HTTP_404_NOT_FOUND)
-        item, manufacturer, _series, scale = catalogue_row
+        item, manufacturer, _series, scale, saratov = catalogue_row
         locale = requested_locale(request, auth.user.preferred_locale or "en")
         active_predicate = and_(
             WishlistItem.catalogue_item_id.is_not(None),
@@ -635,7 +661,9 @@ async def add_catalogue_wishlist_item(
                 request_id=_request_id(request),
                 actor_user_id=auth.user.id,
             )
-    return _wishlist_response(row, catalogue=(item, manufacturer, _series), locale=locale)
+    return _wishlist_response(
+        row, catalogue=(item, manufacturer, _series), locale=locale, saratov=saratov
+    )
 
 
 @router.get("/wishlist/{wishlist_id}", response_model=WishlistResponse)
@@ -650,6 +678,7 @@ async def get_wishlist_item(
     return _wishlist_response(
         row,
         catalogue=labels.get(row.catalogue_item_id) if row.catalogue_item_id else None,
+        saratov=row.catalogue_item_id in await saratov_snapshot_labels(session, set(labels)),
         locale=requested_locale(request, auth.user.preferred_locale or "en"),
     )
 
@@ -817,7 +846,9 @@ async def convert_wishlist_item(
                 await session.flush()
                 return WishlistConversionResponse(
                     wishlist=_wishlist_response(row),
-                    collection_item=_item_response(existing_item),
+                    collection_item=await _owner_item_response(
+                        request, session, auth.user.id, existing_item
+                    ),
                     already_fulfilled=False,
                 )
             target: Collection
@@ -897,7 +928,7 @@ async def convert_wishlist_item(
             await session.flush()
     return WishlistConversionResponse(
         wishlist=_wishlist_response(row),
-        collection_item=_item_response(item),
+        collection_item=await _owner_item_response(request, session, auth.user.id, item),
         already_fulfilled=already_fulfilled,
     )
 
@@ -1018,6 +1049,8 @@ async def search_personal_items(
         items=items,
         derivative_kind="thumbnail",
     )
+    locale = requested_locale(request, auth.user.preferred_locale or "en")
+    saratov_ids = await saratov_copy_ids(session, items)
     return PersonalSearchPage(
         items=[
             PersonalSearchResult.model_validate(
@@ -1028,7 +1061,11 @@ async def search_personal_items(
                         item,
                         image_projection=projections[item.id],
                         include_legacy_thumbnail=True,
+                        saratov_ids=saratov_ids,
+                        settings=request.app.state.settings,
+                        locale=locale,
                     ),
+                    locale,
                 )
             )
             for item, collection_name in result.rows
@@ -1038,4 +1075,108 @@ async def search_personal_items(
         total=result.total,
         collection_count=result.collection_count,
         duplicate_count=result.duplicate_count,
+    )
+
+
+class ShelfRecovery(BaseModel):
+    deleted_at: datetime
+    purge_after: datetime
+    deletion_generation_id: UUID | None
+
+
+class ShelfCard(BaseModel):
+    recovery: ShelfRecovery | None = Field(default=None, exclude_if=lambda value: value is None)
+    catalogue_section_key: str | None = Field(default=None, exclude_if=lambda value: value is None)
+    catalogue_selection: CatalogueSelection | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+    id: UUID
+    catalogue_item_id: UUID | None
+    name: str
+    manufacturer: str | None
+    manufacturer_id: UUID | None
+    scale: str | None
+    issue_number: str | None
+    model_number: str | None
+    colour: str | None
+    display_image: OwnerDisplayImageResponse | None
+
+
+class ShelfPage(BaseModel):
+    has_missing_manufacturer: bool | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+    manufacturers: list[str] | None = Field(default=None, exclude_if=lambda value: value is None)
+    items: list[ShelfCard]
+    total: int
+
+
+@router.get("/search/shelf", response_model=ShelfPage)
+async def collection_shelf(
+    request: Request,
+    response: Response,
+    auth: CurrentAuth,
+    session: DBSession,
+    storage: Storage,
+    page: Annotated[int, Query(ge=1)] = 1,
+    page_size: Annotated[int, Query(ge=1, le=50)] = 48,
+    section: ShelfView = "collection",
+    q: Annotated[str, Query(max_length=200)] = "",
+    manufacturer: Annotated[str, Query(max_length=240)] = "",
+    sort: ShelfOrder = "catalogue",
+    include_manufacturers: bool = False,
+    missing_manufacturer: bool = False,
+) -> ShelfPage:
+    """One owner's copies in the selected garage section across active collections."""
+    response.headers["Cache-Control"] = "private, no-store"
+    rows, total, manufacturers, has_missing = await query_shelf(
+        session,
+        auth.user.id,
+        section=section,
+        locale=requested_locale(request, auth.user.preferred_locale or "en"),
+        page=page,
+        page_size=page_size,
+        q=q,
+        manufacturer=manufacturer,
+        sort=sort,
+        include_manufacturers=include_manufacturers,
+        missing_manufacturer=missing_manufacturer,
+    )
+    items = [row.item for row in rows]
+    images = await owner_image_projections(
+        session,
+        storage,
+        request.app.state.settings,
+        owner_user_id=auth.user.id,
+        items=items,
+        derivative_kind="gallery",
+    )
+    cards = []
+    for row in rows:
+        item = row.item
+        cards.append(
+            ShelfCard(
+                id=item.id,
+                name=item.name,
+                catalogue_item_id=row.catalogue_id,
+                catalogue_selection=saved_selection(item) if row.catalogue_id else None,
+                manufacturer=row.manufacturer,
+                catalogue_section_key=PUBLIC_MANUFACTURER_GROUP_SARATOV if row.saratov else None,
+                manufacturer_id=None if row.saratov else row.manufacturer_id,
+                scale=row.scale,
+                issue_number=row.issue_number,
+                model_number=item.model_number,
+                colour=item.colour,
+                display_image=images[item.id].display_image,
+                recovery=ShelfRecovery(
+                    deleted_at=item.deleted_at,
+                    purge_after=item.purge_after,
+                    deletion_generation_id=item.deletion_generation_id,
+                )
+                if section == "trash" and item.deleted_at and item.purge_after
+                else None,
+            )
+        )
+    return ShelfPage(
+        items=cards, total=total, manufacturers=manufacturers, has_missing_manufacturer=has_missing
     )

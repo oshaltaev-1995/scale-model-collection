@@ -1,0 +1,211 @@
+{
+  "item_id": "e11a1fd9-c970-4bd4-8af3-9461d496f158",
+  "number": "A19",
+  "civilian_execution_id": "5559ef94-2497-5ce5-a195-12a60520368a",
+  "description": {
+    "ru": "У пикапа самое интересное место там, где у седана начинается заднее сиденье. Посмотрите на стенку кабины со стороны кузова и проследите, как заканчиваются борта. Ранний вариант узнаётся даже без коробки.\n\nНа упаковке пикапа встречается 98Д. Общая для нескольких «Москвичей» маркировка 51Д сама по себе определить кузов не поможет.",
+    "en": "Look into the bed towards the back of the cab. The rear wall and rails distinguish an early pickup even without its box.\n\nPickup packaging can say 98Д. The shared 51Д alone cannot identify the body."
+  },
+  "generations": [
+    {
+      "key": "initial",
+      "period": "≈1977/78–1979",
+      "label": {
+        "ru": "Ранние выпуски",
+        "en": "First releases"
+      },
+      "clue": {
+        "ru": "Стенка кабины и борта",
+        "en": "Cab wall and bed rails"
+      },
+      "text": {
+        "ru": "У первых пикапов в грузовом отсеке был пол, а вдоль бортов шли отдельные металлизированные поручни. Сверху хорошо видны и сами поручни, и рельеф стенки за сиденьями. Позднее эту часть кузова переработали.",
+        "en": "The first pickups had a floor in the bed and separate metal-plated rails along the sides. The rails and the relief on the back of the cab are easiest to see from above. This part of the body was later revised."
+      }
+    },
+    {
+      "key": "early",
+      "period": "1979–1982",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Новая отливка и стержни",
+        "en": "New casting and rods"
+      },
+      "text": {
+        "ru": "Происхождение следующей отливки предположительно связано с Marx. Около 1980–1981 годов изменилось крепление дверей. Разницу между двумя вариантами видно изнутри по стержням дверных петель.\\n\\nК этому же времени относят белый пикап с олимпийской эмблемой. Пока не удалось установить, наносили ли её на заводе.",
+        "en": "The next casting may have a connection with Marx. Around 1980–81 the door mountings changed. The hinge pins visible inside the cab help distinguish the two versions.\\n\\nA white pickup with an Olympic emblem is also thought to date from this period. Whether the emblem was applied at the factory remains uncertain."
+      }
+    },
+    {
+      "key": "late",
+      "production_ref": "serial",
+      "period": "1983–1986/87",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Решётка и маркировка А19",
+        "en": "Grille and A19 lettering"
+      },
+      "text": {
+        "ru": "У пикапа встречаются все три решётки саратовских «Москвичей». Самая привычная — с прямоугольными фарами. Два других варианта легко узнать по двум или четырём круглым фарам. На ранних стёклах заметна мелкая сеточка, которая к концу номерного периода постепенно исчезла.\n\nК этому времени на днище рядом с А19 уже стояла надпись MADE IN USSR. В 1983–1984 годах у пикапа появился и собственный штамп на коробке — 98Д, хотя часть машин по-прежнему упаковывали в коробки с общим штампом.",
+        "en": "The pickup used all three Saratov Moskvich grilles. Rectangular lights were the most familiar, with two and four round lamps as alternatives. The fine mesh on early round lenses gradually disappeared towards the end of the numbered period.\n\nBy then MADE IN USSR appeared alongside A19. In 1983–84 some boxes carried the pickup’s own 98Д stamp while others retained the general marking."
+      }
+    },
+    {
+      "key": "post",
+      "production_ref": "serial",
+      "period": "1986–1987",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Прежнее основание без номера",
+        "en": "Earlier base without the number"
+      },
+      "text": {
+        "ru": "На первых пикапах без номера сохранились металлическое днище и прежняя гальваника с тёплым оттенком. Примерно с 1987 года на эмблеме АЗЛК исчез красный цвет, а широкие клыки бамперов стали узкими и ромбовидными.",
+        "en": "The first pickups without A19 kept the metal base and the warm plating. Around 1987 the AZLK badge lost its red paint and the broad bumper overriders gave way to narrow diamond-shaped ones."
+      }
+    },
+    {
+      "key": "plain",
+      "production_ref": "radon-agat",
+      "period": "1987–1996/97",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "Борта и отделка",
+        "en": "Bed and trim"
+      },
+      "text": {
+        "ru": "К концу восьмидесятых на решётке с прямоугольными фарами исчезла утолщённая полоса по центру. Фары стали меньше, а их рельеф — менее глубоким. На обеих решётках с круглыми фарами стёкла уже обычно гладкие.\n\nС начала девяностых на пикапы ставили серые или неокрашенные металлические днища. В это же десятилетие встречаются машины со светлым хромом, а также с решёткой и бамперами, окрашенными серебрянкой.",
+        "en": "By the late eighties the grille with rectangular headlights had lost its thick centre bar. The lamps were smaller and their recesses shallower. Both round-lamp grilles usually had smooth lenses.\n\nFrom the early nineties the pickup could have a grey or bare metal base. Trim from the same decade includes pale chrome and grilles and bumpers finished in silver paint."
+      }
+    },
+    {
+      "key": "reissue",
+      "production_ref": "reissue",
+      "period": "≈1997–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Пластиковый низ",
+        "en": "Plastic underside"
+      },
+      "text": {
+        "ru": "У поздних пикапов встречается пластмассовое днище. Даже если снаружи оно блестит как металл, с внутренней стороны колёсной арки виден сам пластик.",
+        "en": "Some later pickups have a plastic base. Even when the outside shines like metal, the plastic is visible inside the wheel arch."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "early",
+      "execution_id": "5559ef94-2497-5ce5-a195-12a60520368a",
+      "colour_id": "73696f73-cbab-566c-8662-6e9d7065f7fd",
+      "colour_key": "green",
+      "evidence": "Y1, без МИН"
+    },
+    {
+      "generation": "post",
+      "execution_id": "ea9cff69-8ee3-5637-b352-f874e8a5fbb3",
+      "colour_id": "88455f75-f100-5dc3-b3eb-829cdacb238d",
+      "colour_key": "orange",
+      "evidence": "U12, около 1986–87"
+    }
+  ],
+  "options": [
+    {
+      "id": "5559ef94-2497-5ce5-a195-12a60520368a",
+      "generations": [
+        "initial",
+        "early",
+        "late",
+        "post",
+        "plain",
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "swamp",
+          "name": {
+            "ru": "Болотный",
+            "en": "Swamp green"
+          },
+          "hex": "#676C47",
+          "generations": [],
+          "evidence": "COL-OBS-050 · S02 · без даты"
+        },
+        {
+          "key": "green",
+          "name": {
+            "ru": "Зелёный",
+            "en": "Green"
+          },
+          "hex": "#558151",
+          "generations": [
+            "early"
+          ],
+          "evidence": "Y1, без МИН"
+        },
+        {
+          "key": "turquoise",
+          "name": {
+            "ru": "Бирюзовый",
+            "en": "Turquoise"
+          },
+          "hex": "#5D9D9C",
+          "generations": [],
+          "evidence": "U11, отдельные изделия со штампом 98Д, точная пара не установлена"
+        },
+        {
+          "key": "light-blue",
+          "name": {
+            "ru": "Голубой",
+            "en": "Light blue"
+          },
+          "hex": "#86B3D5",
+          "generations": [],
+          "evidence": "U11, отдельные изделия со штампом 98Д, точная пара не установлена"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A19"
+    },
+    {
+      "id": "ea9cff69-8ee3-5637-b352-f874e8a5fbb3",
+      "generations": [
+        "post"
+      ],
+      "shades": [
+        {
+          "key": "orange",
+          "name": {
+            "ru": "Оранжевый",
+            "en": "Orange"
+          },
+          "hex": "#D58B43",
+          "generations": [
+            "post"
+          ],
+          "evidence": "U12, около 1986–87"
+        }
+      ],
+      "evidence": "U12, U11, 1986–1987, проверить маркировку",
+      "name": {
+        "ru": "Экспортное исполнение",
+        "en": "Export finish"
+      },
+      "previous_id": "guide-export"
+    }
+  ]
+}

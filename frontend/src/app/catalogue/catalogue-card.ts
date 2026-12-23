@@ -6,19 +6,26 @@ import { Observable } from 'rxjs';
 import {
   CatalogueItemPage,
   CatalogueItemQuery,
+  catalogueMakerLabel,
   CatalogueItemReference,
 } from '../core/catalogue.service';
 import { CatalogueCollectActions } from './catalogue-collect-actions';
 import { CatalogueGalleryImage } from './catalogue-gallery-image';
 
-import { WorkspaceScope } from '../core/workspace-scope';
 import { ReleaseFeatures } from '../core/release-features';
 
+import { GarageAction } from '../shelf/garage-action';
 import { CatalogueEditLink } from './catalogue-edit-link';
 
 @Component({
   selector: 'app-catalogue-card',
-  imports: [CatalogueEditLink, CatalogueCollectActions, CatalogueGalleryImage, RouterLink],
+  imports: [
+    GarageAction,
+    CatalogueEditLink,
+    CatalogueCollectActions,
+    CatalogueGalleryImage,
+    RouterLink,
+  ],
   styleUrl: './catalogue-card.scss',
   template: `
     <app-catalogue-edit-link [identity]="item().id" />
@@ -27,8 +34,8 @@ import { CatalogueEditLink } from './catalogue-edit-link';
         class="catalogue-card"
         [class.compact-vehicle-title]="compactVehicleTitle()"
         [attr.aria-label]="compactVehicleTitle() ? item().name : null"
-        [routerLink]="workspace.link('/catalogue/items', item().id)"
-        [queryParams]="{ addToCollection: collectionIntent() }"
+        [routerLink]="['/catalogue/items', item().id]"
+        [queryParams]="{ addToCollection: collectionIntent(), shelf: routeParams()?.get('shelf') }"
       >
         <span
           class="card-image"
@@ -40,9 +47,7 @@ import { CatalogueEditLink } from './catalogue-edit-link';
           [refreshItems]="refreshItems()"
         ></span>
         <span class="card-body">
-          <span class="card-maker">{{
-            item().manufacturer.display_name || item().manufacturer.name
-          }}</span>
+          <span class="card-maker">{{ catalogueMakerLabel(item()) }}</span>
           <strong [title]="item().name">{{ title() }}</strong>
           @if (meta()) {
             <span class="card-meta">{{ meta() }}</span>
@@ -56,8 +61,12 @@ import { CatalogueEditLink } from './catalogue-edit-link';
             @for (match of executionMatches(); track match.id) {
               <li>
                 <a
-                  [routerLink]="workspace.link('/catalogue/items', item().id)"
-                  [queryParams]="{ execution: match.id, addToCollection: collectionIntent() }"
+                  [routerLink]="['/catalogue/items', item().id]"
+                  [queryParams]="{
+                    execution: match.id,
+                    addToCollection: collectionIntent(),
+                    shelf: routeParams()?.get('shelf'),
+                  }"
                   >{{ match.name }}</a
                 >
               </li>
@@ -76,6 +85,9 @@ import { CatalogueEditLink } from './catalogue-edit-link';
         </button>
       }
     </div>
+    @if (!release.legacyWorkspaceEnabled) {
+      <app-garage-action class="card-garage" [item]="item()" (addedToCollection)="created.emit()" />
+    }
     <app-catalogue-collect-actions
       class="card-actions"
       [class.full-actions]="collectionIntent()"
@@ -87,7 +99,7 @@ import { CatalogueEditLink } from './catalogue-edit-link';
   `,
 })
 export class CatalogueCard {
-  protected readonly workspace = inject(WorkspaceScope);
+  protected readonly catalogueMakerLabel = catalogueMakerLabel;
   protected readonly release = inject(ReleaseFeatures);
   readonly item = input.required<CatalogueItemReference>();
   readonly showSeries = input(true);

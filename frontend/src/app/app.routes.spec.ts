@@ -346,7 +346,7 @@ describe('messagingExchangeGuard', () => {
 describe('catalogueManagerGuard', () => {
   afterEach(() => TestBed.resetTestingModule());
 
-  it('allows an authenticated Catalogue reviewer', async () => {
+  it('allows a site administrator', async () => {
     TestBed.configureTestingModule({
       providers: [
         {
@@ -361,7 +361,7 @@ describe('catalogueManagerGuard', () => {
                 status: 'active',
                 default_collection_id: 'collection-a',
                 default_collection_name: 'Collection',
-                is_catalogue_reviewer: true,
+                is_site_admin: true,
               }),
           },
         },
@@ -377,7 +377,7 @@ describe('catalogueManagerGuard', () => {
     ).toBe(true);
   });
 
-  it('redirects a normal authenticated user away from merge review', async () => {
+  it.each([true, false])('rejects a user regardless of legacy grant %s', async (legacy) => {
     const tree = {} as UrlTree;
     const router = { createUrlTree: vi.fn(() => tree) };
     TestBed.configureTestingModule({
@@ -394,7 +394,7 @@ describe('catalogueManagerGuard', () => {
                 status: 'active',
                 default_collection_id: 'collection-a',
                 default_collection_name: 'Collection',
-                is_catalogue_reviewer: false,
+                is_catalogue_reviewer: legacy,
               }),
           },
         },
@@ -587,7 +587,6 @@ class LegacyReleasePage {}
 const DEFERRED_DESTINATIONS = [
   '/demo/collections',
   '/getting-started',
-  '/collections',
   '/collections/local',
   '/collections/old-list',
   '/items/item-a',
@@ -622,7 +621,7 @@ const DEFERRED_DESTINATIONS = [
   '/catalogue/logos/legacy',
   '/catalogue/contributions/legacy',
   '/catalogue/duplicates/legacy',
-  '/%63ollections;view=all',
+  '/%63ollections/local;view=all',
 ];
 
 describe('Catalogue-only web release routing', () => {
@@ -675,6 +674,16 @@ describe('Catalogue-only web release routing', () => {
       demoLoad,
     };
   }
+
+  it.each(['/collections', '/collections/new', '/collections/models/abc'])(
+    'requires sign-in on %s and preserves the return URL',
+    async (path) => {
+      const { harness, router } = await prepare(null);
+      await harness.navigateByUrl(path);
+      expect(router.url.split('?')[0]).toBe('/login');
+      expect(router.parseUrl(router.url).queryParams['returnUrl']).toBe(path);
+    },
+  );
 
   it.each([null, { id: 'ordinary' }, { id: 'owner', is_owner_admin: true }])(
     'blocks legacy pages before component, auth or capability calls for %j',

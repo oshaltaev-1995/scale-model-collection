@@ -471,6 +471,10 @@ class User(TimestampMixin, Base):
     is_owner_admin: Mapped[bool] = mapped_column(
         Boolean, default=False, server_default=text("false"), nullable=False
     )
+    is_site_admin: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=text("false"), nullable=False
+    )
+
     closed_alpha_participant: Mapped[bool] = mapped_column(
         Boolean, default=False, server_default=text("false"), nullable=False
     )
@@ -478,6 +482,14 @@ class User(TimestampMixin, Base):
     onboarding_outcome: Mapped[str | None] = mapped_column(String(16))
     onboarding_completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    @property
+    def can_administer_site(self) -> bool:
+        return bool(
+            (self.is_owner_admin or self.is_site_admin)
+            and self.status == UserStatus.ACTIVE
+            and self.deleted_at is None
+        )
 
 
 class AccountEmailChange(Base):
@@ -3066,6 +3078,7 @@ class CollectionItem(TimestampMixin, Base):
             ondelete="SET NULL",
         ),
     )
+    catalogue_selection: Mapped[dict[str, object] | None] = mapped_column(JSONB(none_as_null=True))
     name: Mapped[str] = mapped_column(String(240), nullable=False)
     lifecycle_status: Mapped[str] = mapped_column(
         String(20), default=LifecycleStatus.OWNED, nullable=False

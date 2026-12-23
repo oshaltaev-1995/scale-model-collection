@@ -703,7 +703,7 @@ async def test_batch_preview_is_exact_bounded_read_only_and_available_to_reviewe
         reviewer_user = await session.get(User, reviewer_id)
         assert reviewer_user is not None
         reviewer_user.is_owner_admin = False
-        reviewer_user.is_catalogue_reviewer = True
+        reviewer_user.is_site_admin = True
     reviewer_preview = await reviewer.post(
         "/api/v1/catalogue/review/illustrations/items/batch-preview",
         headers=reviewer_headers,
@@ -732,7 +732,7 @@ async def test_batch_preview_is_exact_bounded_read_only_and_available_to_reviewe
     async with database.sessions.begin() as session:
         reviewer_user = await session.get(User, reviewer_id)
         assert reviewer_user is not None
-        reviewer_user.is_catalogue_reviewer = False
+        reviewer_user.is_site_admin = False
     ordinary = await reviewer.post(
         "/api/v1/catalogue/review/illustrations/items/batch-preview",
         headers=reviewer_headers,
@@ -1169,7 +1169,7 @@ async def test_owner_manual_generated_candidate_can_enter_review_without_factory
     reviewer_queue = await _reviewer.get(
         "/api/v1/catalogue/review/media/queue", headers=reviewer_headers
     )
-    assert reviewer_queue.status_code == 200
+    assert reviewer_queue.status_code == 403
     denied_approval = await _reviewer.post(
         f"/api/v1/catalogue/review/media/{media_id}/approve",
         headers=reviewer_headers,
@@ -1656,6 +1656,7 @@ async def test_complete_series_publication_is_owner_only_and_decision_change_fai
         reviewer_user = await session.get(User, reviewer_id)
         assert reviewer_user is not None
         reviewer_user.is_owner_admin = False
+        reviewer_user.is_site_admin = True
         collector_user = await session.get(User, collector_id)
         assert collector_user is not None
         collector_user.is_catalogue_reviewer = False
@@ -3260,7 +3261,7 @@ async def test_manual_item_publication_needs_no_factory_and_enforces_owner_media
         reviewer_user = await session.get(User, reviewer_id)
         assert reviewer_user is not None
         reviewer_user.is_owner_admin = False
-        reviewer_user.is_catalogue_reviewer = True
+        reviewer_user.is_site_admin = True
     reviewer_preview = await reviewer.get(
         f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication",
         headers=reviewer_headers,
@@ -3298,6 +3299,12 @@ async def test_manual_item_publication_needs_no_factory_and_enforces_owner_media
         },
     )
     assert reviewer_reject.status_code == 403
+    # The retired standalone flag cannot initiate a factory action.
+    async with database.sessions.begin() as session:
+        reviewer_user = await session.get(User, reviewer_id)
+        assert reviewer_user is not None
+        reviewer_user.is_site_admin = False
+        reviewer_user.is_catalogue_reviewer = True
     reviewer_factory_action = await reviewer.post(
         f"/api/v1/catalogue/review/media/{media['id']}/illustration-action",
         headers=reviewer_headers,
@@ -3312,7 +3319,7 @@ async def test_manual_item_publication_needs_no_factory_and_enforces_owner_media
     async with database.sessions.begin() as session:
         reviewer_user = await session.get(User, reviewer_id)
         assert reviewer_user is not None
-        reviewer_user.is_catalogue_reviewer = False
+        reviewer_user.is_site_admin = False
     ordinary_preview = await reviewer.get(
         f"/api/v1/catalogue/review/illustrations/items/{item_id}/publication",
         headers=reviewer_headers,
@@ -3778,6 +3785,7 @@ async def test_review_queue_counts_only_open_work_and_keeps_exact_replacement(
         reviewer_user = await session.get(User, reviewer_id)
         assert reviewer_user is not None
         reviewer_user.is_owner_admin = False
+        reviewer_user.is_site_admin = True
 
     endpoint = "/api/v1/catalogue/review/illustrations/items"
     first_id, first_media, preview = await _ready_manual_item_publication(

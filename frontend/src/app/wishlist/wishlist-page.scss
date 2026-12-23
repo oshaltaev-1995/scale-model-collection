@@ -1,3 +1,5 @@
+@use '../ui/mila-hero';
+@include mila-hero.banner('wishlist-hero', 'mila-favourites-hero');
 :host {
   --smc-surface: #f5efe8;
   --smc-paper-raised: #f5efe8;
@@ -26,38 +28,6 @@
 .wishlist-workspace {
   min-width: 0;
   width: 100%;
-}
-.wishlist-hero {
-  display: grid;
-  min-height: 380px;
-  align-content: center;
-  justify-items: center;
-  gap: 25px;
-  padding: 48px 62px;
-  background-color: #243447;
-  background-image:
-    linear-gradient(rgb(36 52 71 / 60%), rgb(36 52 71 / 60%)),
-    url('../../../public/images/mila-favourites-hero.webp');
-  background-position: center;
-  background-size: cover;
-  color: #f5efe8;
-  text-align: center;
-}
-.wishlist-hero h1 {
-  max-width: 1100px;
-  margin: 0;
-  font:
-    400 96px/1.15 'Russo One',
-    sans-serif;
-  text-transform: uppercase;
-  overflow-wrap: anywhere;
-}
-.wishlist-hero p {
-  max-width: 740px;
-  margin: 0;
-  color: #f5efe8;
-  font-size: 24px;
-  line-height: 1.5;
 }
 .saved-models {
   width: min(100%, 1440px);
@@ -259,12 +229,6 @@ textarea:focus-visible {
 }
 
 @media (width <= 1000px) {
-  .wishlist-hero h1 {
-    font-size: 64px;
-  }
-  .wishlist-hero {
-    padding-inline: 56px;
-  }
   .saved-models {
     padding: 40px 56px 48px;
   }
@@ -276,15 +240,6 @@ textarea:focus-visible {
   }
 }
 @media (width <= 540px) {
-  .wishlist-hero {
-    padding: 40px 26px;
-  }
-  .wishlist-hero h1 {
-    font-size: 40px;
-  }
-  .wishlist-hero p {
-    font-size: 18px;
-  }
   .saved-models {
     padding: 32px 26px 40px;
   }

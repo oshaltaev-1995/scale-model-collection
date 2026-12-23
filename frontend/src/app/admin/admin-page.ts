@@ -18,6 +18,7 @@ import {
   AdminInvitation,
   AdminService,
   AdminUser,
+  AdminUserPage,
 } from '../core/admin.service';
 import { AuthService } from '../core/auth.service';
 import { ReleaseFeatures } from '../core/release-features';
@@ -47,7 +48,7 @@ export class AdminPage implements OnInit, OnDestroy {
   private readonly localeGuard = this.localeNavigation.register(() =>
     this.leaveState.request(this.hasPendingChanges()),
   );
-  private readonly roleBaselines = new Map<string, string>();
+  private readonly roleBaselines = new Map<string, ReturnType<AdminPage['roleSnapshot']>>();
   protected readonly users = signal<AdminUser[]>([]);
   protected readonly invitations = signal<AdminInvitation[]>([]);
   protected readonly auditEvents = signal<AdminAuditEvent[]>([]);
@@ -60,6 +61,12 @@ export class AdminPage implements OnInit, OnDestroy {
   protected readonly error = signal('');
   protected readonly notice = signal('');
   protected readonly userTotal = signal(0);
+  protected readonly userPage = signal(1);
+  private readonly userPageSize = signal(25);
+  protected readonly userPageCount = computed(() =>
+    Math.max(1, Math.ceil(this.userTotal() / this.userPageSize())),
+  );
+  private appliedSearch = '';
   protected readonly invitationTotal = signal(0);
   protected readonly auditTotal = signal(0);
   protected readonly showAllAudit = signal(false);
@@ -91,26 +98,48 @@ export class AdminPage implements OnInit, OnDestroy {
     event.returnValue = '';
   }
 
+  canDeactivate(): boolean | Promise<boolean> {
+    return this.leaveState.request(this.hasPendingChanges());
+  }
+
   private hasPendingChanges(): boolean {
-    return (
-      this.busy() ||
-      Boolean(this.invitationEmail.trim()) ||
-      this.users().some((user) => {
-        const baseline = this.roleBaselines.get(user.id);
-        return baseline !== undefined && baseline !== this.roleSnapshot(user);
-      })
-    );
+    return this.busy() || Boolean(this.invitationEmail.trim()) || this.hasRoleDrafts();
   }
 
-  private roleSnapshot(user: AdminUser): string {
-    return JSON.stringify([
-      user.closed_alpha_participant,
-      user.is_catalogue_reviewer,
-      ...(this.release.socialEnabled ? [user.is_community_moderator] : []),
-    ]);
+  private hasRoleDrafts(): boolean {
+    return this.users().some((user) => this.rolesChanged(user));
   }
 
-  private applyUsers(users: AdminUser[]): void {
+  protected rolesChanged(user: AdminUser): boolean {
+    return Object.keys(this.roleChanges(user)).length !== 0;
+  }
+
+  private roleSnapshot(user: AdminUser) {
+    return {
+      is_site_admin: Boolean(user.is_site_admin),
+      closed_alpha_participant: user.closed_alpha_participant,
+    };
+  }
+
+  private roleChanges(user: AdminUser) {
+    const baseline = this.roleBaselines.get(user.id);
+    const current = this.roleSnapshot(user);
+    // A concurrent edit to a different role must survive this partial update.
+    const changes: Partial<typeof current> = {};
+    if (!baseline) return changes;
+    for (const role of Object.keys(current) as (keyof typeof current)[]) {
+      if (role === 'is_site_admin' && !this.auth.user()?.is_owner_admin) continue;
+      if (current[role] !== baseline[role]) changes[role] = current[role];
+    }
+    return changes;
+  }
+
+  private applyUsers(page: AdminUserPage, query: string): void {
+    this.appliedSearch = query;
+    this.userTotal.set(page.total);
+    this.userPage.set(page.page);
+    this.userPageSize.set(page.page_size);
+    const users = page.users;
     this.users.set(users);
     this.roleBaselines.clear();
     for (const user of users) this.roleBaselines.set(user.id, this.roleSnapshot(user));
@@ -127,8 +156,7 @@ export class AdminPage implements OnInit, OnDestroy {
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: ({ users, invitations, audit }) => {
-          this.applyUsers(users.users);
-          this.userTotal.set(users.total);
+          this.applyUsers(users, this.search);
           this.invitations.set(invitations.invitations);
           this.invitationTotal.set(invitations.total);
           this.applyAuditPage(audit);
@@ -137,36 +165,61 @@ export class AdminPage implements OnInit, OnDestroy {
       });
   }
 
-  protected findUsers(): void {
+  protected async findUsers(page = 1, query = this.search.trim()): Promise<void> {
+    if (this.loading() || this.busy() || page < 1 || page > this.userPageCount()) return;
+    if (this.hasRoleDrafts() && !(await this.leaveState.request(true))) return;
     this.loading.set(true);
     this.error.set('');
+    this.notice.set('');
     this.admin
-      .listUsers(this.search)
+      .listUsers(query, page)
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
-        next: (page) => {
-          this.applyUsers(page.users);
-          this.userTotal.set(page.total);
+        next: (result) => {
+          this.applyUsers(result, query);
+          this.search = query;
         },
         error: (error) => this.error.set(this.admin.errorMessage(error)),
       });
   }
 
+  protected changeUserPage(page: number): void {
+    void this.findUsers(page, this.appliedSearch);
+  }
+
+  protected siteAdminGranted(user: AdminUser): boolean {
+    return this.roleBaselines.get(user.id)?.is_site_admin === true;
+  }
+
+  protected accountProtected(user: AdminUser): boolean {
+    const actor = this.auth.user();
+    return (
+      !actor ||
+      user.is_owner_admin ||
+      user.id === actor.id ||
+      (!!user.is_site_admin && !actor.is_owner_admin)
+    );
+  }
+
   protected saveRoles(user: AdminUser): void {
-    if (user.is_owner_admin || user.id === this.auth.user()?.id) return;
+    if (this.busy() || this.accountProtected(user)) return;
     const submittedRoles = this.roleSnapshot(user);
+    const changes = this.roleChanges(user);
+    if (!Object.keys(changes).length) return;
+    if (
+      changes.is_site_admin !== undefined &&
+      !globalThis.confirm(
+        changes.is_site_admin
+          ? $localize`:@@siteGrant:Give ${user.email} access to the catalogue and user accounts?`
+          : $localize`:@@siteRevoke:Remove site administrator access for ${user.email}?`,
+      )
+    )
+      return;
     this.pendingUserId.set(user.id);
     this.error.set('');
     this.notice.set('');
     this.admin
-      .updateRoles(user.id, {
-        closed_alpha_participant: user.closed_alpha_participant,
-        is_catalogue_reviewer: user.is_catalogue_reviewer,
-        // The backend supports partial capability updates. Hidden roles are not written.
-        ...(this.release.socialEnabled
-          ? { is_community_moderator: user.is_community_moderator }
-          : {}),
-      })
+      .updateRoles(user.id, changes)
       .pipe(finalize(() => this.pendingUserId.set(null)))
       .subscribe({
         next: () => {
@@ -181,7 +234,7 @@ export class AdminPage implements OnInit, OnDestroy {
   }
 
   protected toggleStatus(user: AdminUser): void {
-    if (user.is_owner_admin || user.id === this.auth.user()?.id) return;
+    if (this.busy() || this.rolesChanged(user) || this.accountProtected(user)) return;
     const next = user.status === 'disabled' ? 'active' : 'disabled';
     const message =
       next === 'disabled'
@@ -322,6 +375,7 @@ export class AdminPage implements OnInit, OnDestroy {
   }
 
   private replaceUser(updated: AdminUser): void {
+    this.roleBaselines.set(updated.id, this.roleSnapshot(updated));
     this.users.update((rows) => rows.map((row) => (row.id === updated.id ? updated : row)));
   }
 

@@ -1581,7 +1581,7 @@ describe('CollectionsPage collection management', () => {
     expect(root.querySelector<HTMLElement>('.storage-mode-note')?.hidden).toBe(true);
     expect(actions?.querySelector('button')?.textContent).toContain('Add manually');
     expect(actions?.querySelector('a[href="/catalogue?addToCollection=default"]')).not.toBeNull();
-    expect(actions?.querySelector('a[href="/transfers?collectionId=default"]')).not.toBeNull();
+    expect(actions?.querySelector('a[href^="/transfers"]')).toBeNull();
   });
 
   it('distinguishes filtered-zero from a genuinely empty collection and clears search', () => {

@@ -66,7 +66,7 @@ const SARATOV_MAKER_VALUE = 'group:saratov-lineage';
 })
 export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
   private readonly api = inject(CatalogueMediaService);
-  private readonly auth = inject(AuthService);
+  protected readonly auth = inject(AuthService);
   private readonly catalogueApi = inject(CatalogueService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);

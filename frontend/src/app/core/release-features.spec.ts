@@ -4,7 +4,7 @@ import { NativeRuntimeService } from './native-runtime.service';
 import { isDeferredWebPath, ReleaseFeatures, safeReleaseReturnUrl } from './release-features';
 
 describe('ReleaseFeatures', () => {
-  it('keeps the current browser release focused on Catalogue and Favourites', () => {
+  it('keeps legacy multi-collection and social tools out of the web shelf', () => {
     TestBed.configureTestingModule({
       providers: [{ provide: NativeRuntimeService, useValue: { isNative: false } }],
     });
@@ -82,6 +82,9 @@ describe('release navigation', () => {
     '/account/confirm-email?token=example#status',
     '/account/recover?token=example',
     '/wishlist?page=2',
+    '/collections',
+    '/collections/new',
+    '/collections/models/abc',
     '/admin',
     '/admin/catalogue-archive?kind=items&q=bus&page=2',
     '/login?returnUrl=%2Fcatalogue%2Fitems%2Fa',
@@ -113,12 +116,12 @@ describe('release navigation', () => {
 
   it('recognizes localized, encoded and matrix-parameter legacy paths', () => {
     for (const path of [
-      '/ru/collections;view=gallery?sort=name#items',
+      '/ru/collections/local;view=gallery?sort=name#items',
       '/en/%69tems/personal-a',
       '/r%75/catalogue/logos;scope=en/history',
       '/ru%2fcollections/local',
-      '/catalogue/../collections',
-      '/catalogue/%2e%2e/collections',
+      '/catalogue/../collections/local',
+      '/catalogue/%2e%2e/collections/local',
     ]) {
       expect(isDeferredWebPath(path)).toBe(true);
       expect(safeReleaseReturnUrl(path, '/wishlist')).toBe('/wishlist');
@@ -150,7 +153,7 @@ describe('release navigation', () => {
     expect(safeReleaseReturnUrl('/home?legacy=1#recent', '/ru/catalogue?q=bus#results')).toBe(
       '/catalogue?q=bus#results',
     );
-    expect(safeReleaseReturnUrl('/collections', '/messages')).toBe('/');
+    expect(safeReleaseReturnUrl('/collections/local', '/messages')).toBe('/');
     expect(safeReleaseReturnUrl(null, '//example.test')).toBe('/');
     expect(safeReleaseReturnUrl('/ru')).toBe('/');
     expect(safeReleaseReturnUrl('/en/?q=bus#top')).toBe('/?q=bus#top');

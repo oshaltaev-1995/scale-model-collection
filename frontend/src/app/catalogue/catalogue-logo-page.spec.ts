@@ -1044,6 +1044,8 @@ describe('CatalogueLogoPage', () => {
 
   it('keeps an inline target fixed and never rewrites its parent metadata route', async () => {
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    // Cancel the standalone picker's debounced search before testing the embedded editor.
+    fixture.destroy();
     api.searchTargets.mockClear();
     const child = await embedded();
     const inline = child.componentInstance as unknown as PageHarness;

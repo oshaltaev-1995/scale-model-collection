@@ -7,7 +7,7 @@ import re
 from collections.abc import Iterable
 from pathlib import Path
 
-EXPECTED_RELEASE_SCHEMA_HEAD = "20261213_0086"
+EXPECTED_RELEASE_SCHEMA_HEAD = "20261223_0089"
 _REVISION_LINE = re.compile(r"(?P<revision>[A-Za-z0-9][A-Za-z0-9_.-]*)(?:\s+\(head\))?")
 
 

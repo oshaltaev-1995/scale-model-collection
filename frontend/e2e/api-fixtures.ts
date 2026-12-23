@@ -216,7 +216,6 @@ export async function mockP213Workspace(page: Page): Promise<void> {
       }),
     ),
   );
-  await page.route('**/api/v1/imports', (route) => route.fulfill(json([])));
   await page.route('**/api/v1/exports', (route) => route.fulfill(json([])));
   await page.route('**/api/v1/analytics/summary**', (route) =>
     route.fulfill(

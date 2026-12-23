@@ -1,0 +1,314 @@
+{
+  "item_id": "57f7aa6e-4f73-4065-b57e-3337055dc447",
+  "number": "A12",
+  "civilian_execution_id": "b43b5ad5-89cc-53b0-bd23-df021baf3b55",
+  "description": {
+    "ru": "У ИЖ «Комби» своя решётка радиатора. Три варианта передка, знакомые по саратовским седанам, универсалам, фургонам и пикапу, на него не ставили. Капот у «Комби» с самого начала был неподвижным. Зато стоит открыть дверь и заглянуть за спинку заднего сиденья. Устройство багажника помогает отличить эту модель от родственных «Москвичей».\n\nОсобенно интересна судьба номера А12. Спустя годы после его исчезновения он ненадолго вернулся на пластмассовом днище.",
+    "en": "The Izh Combi had its own grille. It did not use the three alternatives shared by Saratov saloons, estates, vans and the pickup. Its bonnet was fixed from the outset. Open a door and look behind the rear seat. The luggage floor helps distinguish this model from its relatives.\n\nThe A12 number has an unusual history. Years after disappearing it briefly returned on a plastic base."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "production_ref": "transfer",
+      "period": "1977–1982/83",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Двери и пол багажника",
+        "en": "Doors and boot floor"
+      },
+      "text": {
+        "ru": "Начало серии относят к 1977 году. У первых машин сравните форму пола и крепление открывающихся дверей. Примерно с 1980 года в механизме появляются стержни. У зелёной машины с коробкой за декабрь 1980 года сохранился белый салон. На днище ещё нет английской надписи о стране производства.",
+        "en": "Production dates from 1977. Compare the boot floor and door hinges. Rods began to appear around 1980. The green car described with a December 1980 box has a white interior. The English country of origin is still absent from the base."
+      }
+    },
+    {
+      "key": "late",
+      "production_ref": "radon",
+      "period": "1983–1986/87",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Номер и страна выпуска",
+        "en": "Number and country mark"
+      },
+      "text": {
+        "ru": "У позднего номерного «Комби» рядом с А12 появилась надпись MADE IN USSR. Сверьте её с материалом днища, прежде чем отнести находку к восьмидесятым.",
+        "en": "MADE IN USSR joined A12. Check the base material before assigning the car to the eighties."
+      }
+    },
+    {
+      "key": "post",
+      "production_ref": "radon",
+      "period": "1986–1987",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Металлическое дно без А12",
+        "en": "Metal base without A12"
+      },
+      "text": {
+        "ru": "У переходных машин сохранилась металлическая нижняя часть, но номер уже исчез. Особенно полезно сравнить крепёж с последним номерным экземпляром.",
+        "en": "The transitional car retains a metal underside after losing the number. Compare its fasteners with the last numbered type."
+      }
+    },
+    {
+      "key": "plain",
+      "production_ref": "radon-agat",
+      "period": "1987–1999",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "Возвращение старой маркировки",
+        "en": "An old mark returns"
+      },
+      "text": {
+        "ru": "В девяностые встречается серое металлическое основание. Около 1995 года небольшая партия получила пластиковое днище с А12. В этом случае материал расскажет об эпохе больше самого номера.",
+        "en": "Grey metal bases occur in the nineties. Around 1995 a small batch received plastic A12 bases. Here the material is a better guide than the number."
+      }
+    },
+    {
+      "key": "reissue",
+      "production_ref": "reissue",
+      "period": "≈2000–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Перевёрнутая надпись",
+        "en": "Inverted inscription"
+      },
+      "text": {
+        "ru": "На некоторых пластиковых днищах 2006–2008 годов надпись MADE IN USSR перевёрнута. Советская надпись на таком экземпляре пережила саму страну на добрых полтора десятилетия.",
+        "en": "Some plastic bases from 2006–08 carry an upside-down MADE IN USSR. The inscription outlived the country by a decade and a half."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "ca6a04df-0805-5284-894c-841a47ea58bf",
+      "generation": "early",
+      "colour_id": "b55fa651-4cab-51c4-b0dc-e27b8b39560e",
+      "colour_key": "cream",
+      "evidence": "Олимпиада 1978–1980"
+    },
+    {
+      "execution_id": "ca6a04df-0805-5284-894c-841a47ea58bf",
+      "generation": "early",
+      "colour_id": "9bc86161-ed3c-55a2-b225-cd278ebfe947",
+      "colour_key": "white",
+      "evidence": "Олимпиада 1978–1980"
+    },
+    {
+      "execution_id": "b43b5ad5-89cc-53b0-bd23-df021baf3b55",
+      "generation": "early",
+      "colour_id": "d056a011-10b8-54ce-becb-4f255e6b478f",
+      "colour_key": "blue",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a12 · early · blue"
+    },
+    {
+      "execution_id": "b43b5ad5-89cc-53b0-bd23-df021baf3b55",
+      "generation": "plain",
+      "colour_id": "8b57aa9a-7e1a-5b07-b33b-315298958fe1",
+      "colour_key": "light-green",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a12 · plain · light-green white"
+    },
+    {
+      "execution_id": "b43b5ad5-89cc-53b0-bd23-df021baf3b55",
+      "generation": "plain",
+      "colour_id": "e6ec06b4-cfe7-5529-be03-a90ce23ce9a0",
+      "colour_key": "white",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a12 · plain · light-green white"
+    },
+    {
+      "generation": "early",
+      "execution_id": "b43b5ad5-89cc-53b0-bd23-df021baf3b55",
+      "colour_id": "4ad11343-c038-5ce0-9c03-4a395bd95296",
+      "colour_key": "green",
+      "evidence": "Y1, XII.1980"
+    },
+    {
+      "generation": "late",
+      "execution_id": "b43b5ad5-89cc-53b0-bd23-df021baf3b55",
+      "colour_id": "eb2292ee-37b1-5fc7-b7cf-fc40d90732f0",
+      "colour_key": "dark-yellow",
+      "evidence": "Y1, IV.1984"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ca6a04df-0805-5284-894c-841a47ea58bf",
+      "colour_id": "241d625a-a6e7-5bc7-aab8-e7c62cba087c",
+      "colour_key": "ivory",
+      "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · белая серия"
+    },
+    {
+      "generation": "early",
+      "execution_id": "31f27a6a-59ff-54fe-b73c-567ceeb64814",
+      "colour_id": "48687a8b-4f3b-56b4-8ba1-c9de0528d2a4",
+      "colour_key": "blue",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №26 (F) · F1; B5 · generation palette · candidate"
+    },
+    {
+      "generation": "early",
+      "execution_id": "31f27a6a-59ff-54fe-b73c-567ceeb64814",
+      "colour_id": "1e02d19a-ecfd-51a3-b252-1d5e1c43608b",
+      "colour_key": "green",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №26 (F) · F1; B5 · generation palette · candidate"
+    }
+  ],
+  "options": [
+    {
+      "id": "ca6a04df-0805-5284-894c-841a47ea58bf",
+      "generations": [
+        "early"
+      ],
+      "shades": [
+        {
+          "key": "ivory",
+          "name": {
+            "ru": "Слоновая кость",
+            "en": "Ivory"
+          },
+          "hex": "#F2E8CF",
+          "generations": [
+            "early"
+          ],
+          "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · белая серия"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A12",
+      "note": {
+        "ru": "Тампопечать, 1978–1980 годы.",
+        "en": "Pad print, 1978–80."
+      }
+    },
+    {
+      "id": "b43b5ad5-89cc-53b0-bd23-df021baf3b55",
+      "generations": [
+        "early",
+        "late",
+        "post",
+        "plain",
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "green",
+          "name": {
+            "ru": "Зелёный",
+            "en": "Green"
+          },
+          "hex": "#558151",
+          "generations": [
+            "early"
+          ],
+          "evidence": "Y1, XII.1980"
+        },
+        {
+          "key": "dark-yellow",
+          "name": {
+            "ru": "Тёмно-жёлтый",
+            "en": "Dark yellow"
+          },
+          "hex": "#DBA41F",
+          "generations": [
+            "late"
+          ],
+          "evidence": "Y1, IV.1984"
+        },
+        {
+          "key": "light-blue",
+          "name": {
+            "ru": "Голубой",
+            "en": "Light blue"
+          },
+          "hex": "#86B3D5",
+          "generations": [],
+          "evidence": "COL-OBS-053 · S02 · без даты"
+        },
+        {
+          "key": "light-gray",
+          "name": {
+            "ru": "Светло-серый",
+            "en": "Light grey"
+          },
+          "hex": "#BDC0C1",
+          "generations": [],
+          "evidence": "COL-OBS-108 · S15 · без даты"
+        },
+        {
+          "key": "light-brown",
+          "name": {
+            "ru": "Светло-коричневый",
+            "en": "Light brown"
+          },
+          "hex": "#A48161",
+          "generations": [],
+          "evidence": "COL-OBS-141 · S28 · без даты"
+        },
+        {
+          "key": "brown",
+          "name": {
+            "ru": "Коричневый",
+            "en": "Brown"
+          },
+          "hex": "#73523F",
+          "generations": [],
+          "evidence": "K26-11, приобретён в 2010. Проверить оттенок кузова"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A12"
+    },
+    {
+      "id": "31f27a6a-59ff-54fe-b73c-567ceeb64814",
+      "name": {
+        "ru": "Олимпиада-80, мишка на капоте",
+        "en": "Olympics, Misha on the bonnet"
+      },
+      "generations": [
+        "early"
+      ],
+      "shades": [
+        {
+          "key": "blue",
+          "name": {
+            "ru": "Синий",
+            "en": "Blue"
+          },
+          "hex": "#356A9F",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №26 (F) · F1; B5 · generation palette · candidate"
+        },
+        {
+          "key": "green",
+          "name": {
+            "ru": "Зелёный",
+            "en": "Green"
+          },
+          "hex": "#558151",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №26 (F) · F1; B5 · generation palette · candidate"
+        }
+      ],
+      "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · ИЖ Комби, капот",
+      "note": {
+        "ru": "В отличие от белой олимпийской серии, для Мишки брали кузова разных цветов. Сам рисунок встречается красный и чёрный. Оттенки кузова подобраны по гражданским моделям тех лет.",
+        "en": "Unlike the white Olympic series, cars with Misha came in a range of body colours. The bear was printed in red or black. The palette uses contemporary civilian shades as a guide."
+      },
+      "previous_id": "guide-bear"
+    }
+  ]
+}

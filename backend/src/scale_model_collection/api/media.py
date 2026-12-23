@@ -369,7 +369,7 @@ async def create_upload_intent(
             )
             or 0
         )
-        if active_count >= settings.media_max_photos_per_item:
+        if active_count >= settings.personal_photos_per_item:
             raise auth_error("MEDIA_PHOTO_LIMIT_REACHED", status.HTTP_409_CONFLICT)
         max_sort = await session.scalar(
             select(func.max(Media.sort_order)).where(
@@ -386,7 +386,7 @@ async def create_upload_intent(
             declared_media_type=payload.media_type,
             processing_status=MediaStatus.AWAITING_UPLOAD,
             photo_type=payload.photo_type,
-            sort_order=int(max_sort or -1) + 1,
+            sort_order=(max_sort + 1) if max_sort is not None else 0,
             upload_expires_at=upload_expires_at,
         )
         session.add(row)

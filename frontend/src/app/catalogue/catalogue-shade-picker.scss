@@ -1,0 +1,106 @@
+:host {
+  display: block;
+}
+.families {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+:host button:is(.tone, .close, .shade) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  border: 0;
+  border-radius: 12px;
+  padding: 0;
+  box-shadow: none;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.sample {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border: 1px solid #d3d6da;
+  border-radius: 50%;
+}
+.sample.two-tone {
+  background: linear-gradient(135deg, white 50%, #86b3d5 50%);
+}
+.sample span {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.tone:hover .sample,
+.tone[aria-pressed='true'] .sample {
+  outline: 2px solid #f5efe8;
+  outline-offset: 3px;
+}
+dialog {
+  width: min(360px, calc(100% - 32px));
+  max-height: 80dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: #f5efe8;
+  color: #192431;
+  box-shadow: 0 12px 40px #19243155;
+}
+dialog::backdrop {
+  background: rgb(10 19 29 / 56%);
+}
+.picker {
+  padding: 16px;
+}
+.picker-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding-left: 8px;
+}
+h3 {
+  font:
+    400 20px/1.2 'Russo One',
+    sans-serif;
+  color: inherit;
+  margin: 0;
+}
+svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:host .picker button.shade {
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 8px;
+  font-size: 17px;
+}
+.shade svg {
+  margin-left: auto;
+}
+:host .picker button:is(.shade, .close):hover,
+:host .picker button.shade[aria-pressed='true'] {
+  background: #243447;
+  color: #f5efe8;
+}
+:host button:focus-visible {
+  outline: 2px solid #d64d50;
+  outline-offset: 1px;
+}

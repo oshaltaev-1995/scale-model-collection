@@ -15,6 +15,7 @@ from scale_model_collection.api.collections import (
     HistoricalDate,
     ItemResponse,
     StrictRequest,
+    _check_departure_date,
     _clean_optional,
     _date_from_columns,
     _date_values,
@@ -23,6 +24,7 @@ from scale_model_collection.api.collections import (
     _request_id,
 )
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
+from scale_model_collection.collection_domain import LIFECYCLE_FOR_DISPOSITION
 from scale_model_collection.collection_item_recovery import (
     RECOVERY_PERIOD,
     DeletionPurpose,
@@ -36,7 +38,6 @@ from scale_model_collection.models import (
     BackgroundJob,
     CustomEvent,
     Disposition,
-    DispositionKind,
     JobStatus,
     LifecycleStatus,
     PackagingRecord,
@@ -50,15 +51,6 @@ DispositionKindValue = Literal["sale", "exchange", "gift", "lost", "disposed", "
 CustomEventTypeValue = Literal[
     "restoration", "repair", "defect", "replaced_part", "provenance", "note", "other"
 ]
-
-LIFECYCLE_FOR_DISPOSITION: dict[str, str] = {
-    DispositionKind.SALE: LifecycleStatus.SOLD,
-    DispositionKind.EXCHANGE: LifecycleStatus.EXCHANGED,
-    DispositionKind.GIFT: LifecycleStatus.GIFTED,
-    DispositionKind.LOST: LifecycleStatus.LOST,
-    DispositionKind.DISPOSED: LifecycleStatus.DISPOSED,
-    DispositionKind.OTHER: LifecycleStatus.DISPOSED,
-}
 
 
 class ValuationWrite(StrictRequest):
@@ -192,10 +184,17 @@ class SoftDeleteCommand(StrictRequest):
         return self
 
 
-class RestoreDeletedCommand(StrictRequest):
+class DeletedItemCommand(StrictRequest):
     confirmed: Literal[True]
     deletion_generation_id: UUID | None
     expected_deleted_at: datetime
+
+    @field_validator("confirmed", mode="before")
+    @classmethod
+    def require_confirmation(cls, value: object) -> object:
+        if value is not True:
+            raise ValueError("explicit confirmation required")
+        return value
 
     @field_validator("expected_deleted_at")
     @classmethod
@@ -577,6 +576,7 @@ async def dispose_item(
             )
             if active is not None:
                 raise auth_error("DISPOSITION_ALREADY_ACTIVE", status.HTTP_409_CONFLICT)
+            await _check_departure_date(session, item, payload.date)
             row = Disposition(
                 collection_item_id=item.id,
                 owner_user_id=auth.user.id,
@@ -776,10 +776,62 @@ async def soft_delete_item(
     return await _owner_item_response(request, session, auth.user.id, item)
 
 
+@router.post("/items/{item_id}/purge", status_code=status.HTTP_202_ACCEPTED)
+async def purge_deleted_item(
+    item_id: UUID,
+    payload: DeletedItemCommand,
+    request: Request,
+    auth: UnsafeAuth,
+    session: DBSession,
+) -> None:
+    """Close recovery and advance only this generation's existing, encrypted cleanup job."""
+    async with session.begin():
+        item = await _owned_item(session, auth.user.id, item_id, lock=True, include_deleted=True)
+        if (
+            item.deleted_at != payload.expected_deleted_at
+            or item.deletion_generation_id != payload.deletion_generation_id
+            or item.purge_after is None
+            or deletion_purpose(item) is None
+        ):
+            raise auth_error("ITEM_STATE_STALE", status.HTTP_409_CONFLICT)
+        now = utcnow()
+        if item.purge_after <= now:
+            return
+        key = purge_intent_key(
+            item.id,
+            generation_id=item.deletion_generation_id,
+            legacy_deleted_at=item.deleted_at,
+        )
+        job_id = await session.scalar(
+            update(BackgroundJob)
+            .where(
+                BackgroundJob.kind == "purge_collection_item",
+                BackgroundJob.idempotency_key == key,
+                BackgroundJob.payload_encrypted.is_not(None),
+                BackgroundJob.status.in_([JobStatus.QUEUED, JobStatus.RETRY_WAIT]),
+            )
+            .values(run_after=now)
+            .returning(BackgroundJob.id)
+        )
+        if job_id is None:
+            raise auth_error("ITEM_STATE_STALE", status.HTTP_409_CONFLICT)
+        item.purge_after = now
+        audit(
+            session,
+            action="item.purge_requested",
+            target_user_id=auth.user.id,
+            resource_type="collection_item",
+            resource_id=item.id,
+            request_id=_request_id(request),
+            actor_user_id=auth.user.id,
+            metadata={"job_id": str(job_id)},
+        )
+
+
 @router.post("/items/{item_id}/restore", response_model=ItemResponse)
 async def restore_deleted_item(
     item_id: UUID,
-    payload: RestoreDeletedCommand,
+    payload: DeletedItemCommand,
     request: Request,
     auth: UnsafeAuth,
     session: DBSession,

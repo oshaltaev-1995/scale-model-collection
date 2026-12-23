@@ -27,7 +27,7 @@ from sqlalchemy import String, and_, column, func, literal, or_, select, text, v
 from sqlalchemy import cast as sql_cast
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
-from scale_model_collection.api.owner_admin_auth import OwnerAdminAuth, OwnerAdminUnsafeAuth
+from scale_model_collection.api.owner_admin_auth import SiteAdminAuth, SiteAdminUnsafeAuth
 from scale_model_collection.auth import DBSession, audit, auth_error
 from scale_model_collection.catalogue_display_names import requested_locale
 from scale_model_collection.catalogue_presentation_groups import (
@@ -750,7 +750,7 @@ async def public_logo_display(
 @router.get("/targets", response_model=LogoTargetSearchResponse)
 async def search_logo_targets(
     request: Request,
-    auth: OwnerAdminAuth,
+    auth: SiteAdminAuth,
     session: DBSession,
     q: Annotated[str, Query(max_length=100)] = "",
     target_kind: Annotated[LogoTargetKind | None, Query()] = None,
@@ -975,7 +975,7 @@ async def get_logo_target(
     target_kind: LogoTargetKind,
     target_key: str,
     request: Request,
-    auth: OwnerAdminAuth,
+    auth: SiteAdminAuth,
     session: DBSession,
     storage: Storage,
     history_limit: Annotated[int, Query(ge=1, le=25)] = 10,
@@ -1135,7 +1135,7 @@ async def get_logo_target(
 
 @router.get("/operations/{operation_id}", response_model=LogoOperationResponse)
 async def get_logo_operation(
-    operation_id: UUID, auth: OwnerAdminAuth, session: DBSession
+    operation_id: UUID, auth: SiteAdminAuth, session: DBSession
 ) -> LogoOperationResponse:
     operation = await session.get(CatalogueLogoOperation, operation_id)
     if operation is None or operation.owner_user_id != auth.user.id:
@@ -1150,7 +1150,7 @@ async def get_logo_operation(
 async def resume_logo_upload(
     operation_id: UUID,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> LogoUploadResumeResponse:
@@ -1179,7 +1179,7 @@ async def resume_logo_upload(
 
 @router.get("/{logo_id}/evidence", response_model=LogoEvidenceResponse)
 async def get_logo_evidence(
-    logo_id: UUID, _auth: OwnerAdminAuth, session: DBSession
+    logo_id: UUID, _auth: SiteAdminAuth, session: DBSession
 ) -> LogoEvidenceResponse:
     row = await session.get(CatalogueLogo, logo_id)
     if row is None:
@@ -1223,7 +1223,7 @@ async def _upload_intent_response(
 async def create_logo_upload_intent(
     payload: LogoUploadIntentRequest,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> LogoUploadIntentResponse:
@@ -1477,7 +1477,7 @@ async def _verify_activation(
 async def finalize_logo_operation(
     operation_id: UUID,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> LogoOperationResponse:
@@ -1693,7 +1693,7 @@ async def finalize_logo_operation(
 @router.post("/operations/{operation_id}/retry-verification", response_model=LogoOperationResponse)
 async def retry_logo_verification(
     operation_id: UUID,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> LogoOperationResponse:
@@ -1715,7 +1715,7 @@ async def clear_logo_target(
     target_key: str,
     payload: LogoClearRequest,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
 ) -> LogoOperationResponse:
     owner_id = auth.user.id
@@ -1829,7 +1829,7 @@ async def disable_logo(
     logo_id: UUID,
     payload: LogoDisableRequest,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
 ) -> LogoOperationResponse:
     owner_id = auth.user.id

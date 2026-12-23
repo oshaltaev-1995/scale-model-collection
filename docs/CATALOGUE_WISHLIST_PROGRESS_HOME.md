@@ -71,6 +71,23 @@ moved, preserving history while satisfying the active uniqueness invariant.
 Portable JSON already contains the FK; readable RU/EN exports now include the
 Catalogue item UUID and series explicitly.
 
+## Web catalogue and the main collection
+
+The signed-in web catalogue shows a private count next to each manufacturer,
+navigation group and series. `GET /api/v1/catalogue/collection-counts` returns
+sparse totals for the current viewer. Each published, unmerged catalogue ID
+counts once per applicable scope across the active main collection. An entry
+must have an explicit catalogue link. Different executions, colours and
+generations of one card count once. Unlinked entries, duplicates, former
+holdings, archived collections, favourites and trash do not add positions.
+
+The checklist appears only for completed series marked complete whose positive
+expected size equals the number of currently published cards. Both the count
+and the paginated `ownership=missing_from_collection` query use this live
+catalogue and the same main collection membership rule. Brand, search and
+page filters affect the displayed list while the progress bar covers the
+whole series. Guests see only the ordinary public catalogue count.
+
 ## Published-scope progress
 
 Progress is calculated from the immutable published Catalogue content

@@ -1425,7 +1425,7 @@ class R7FoundationRepository:
             operation_kind=R7OperationKind(actor.operation_kind),
             user_active=user is not None and user.status == UserStatus.ACTIVE,
             user_is_owner=user is not None and user.is_owner_admin,
-            user_is_reviewer=user is not None and user.is_catalogue_reviewer,
+            user_is_reviewer=user is not None and user.can_administer_site,
         )
 
     async def create_job(

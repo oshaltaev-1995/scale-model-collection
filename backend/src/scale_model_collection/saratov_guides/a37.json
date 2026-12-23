@@ -1,0 +1,98 @@
+{
+  "item_id": "7bb1393d-421d-4ea0-a57a-1d19f0766d80",
+  "number": "A37",
+  "civilian_execution_id": "e12dac86-5323-592f-9d5e-5fe18e8247c4",
+  "description": {
+    "ru": "Лимузин-берлин похож на А32, особенно если обе машинки стоят носом к зрителю. Поверните их боком. Очертания крыши, дверей и багажной части сразу покажут разницу. Затем поищите маленькое зеркало.",
+    "en": "The Berlin resembles the A32 head-on. Turn both sideways and compare roof, door openings and luggage section. Then look for the small mirror."
+  },
+  "generations": [
+    {
+      "key": "numbered",
+      "period": "1982–1985",
+      "label": {
+        "ru": "Номерные",
+        "en": "Numbered"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У первых машин встречаются зеркало, полный набор фонарей и двигатель. Примерно в 1985 году зеркало начали убирать. Осмотрите место крепления, чтобы отличить позднюю отливку от поломки.",
+        "en": "Early cars have a mirror, lamps and an engine. Mirror deletion began around 1985. Inspect the mount for breakage."
+      }
+    },
+    {
+      "key": "transition",
+      "period": "1985–1987",
+      "label": {
+        "ru": "Переходные",
+        "en": "Transitional releases"
+      },
+      "clue": {
+        "ru": "Двигатель и задний фонарь",
+        "en": "Engine and tail lamp"
+      },
+      "text": {
+        "ru": "Около 1986 года исчезли двигатель и глушитель. Следом ушли задний фонарь и номер. Смена деталей заняла несколько партий.",
+        "en": "The engine and silencer disappeared around 1986, followed by the tail lamp and number over several batches."
+      }
+    },
+    {
+      "key": "plain",
+      "period": "1987–1991",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "Руль и ручки",
+        "en": "Wheel and handles"
+      },
+      "text": {
+        "ru": "Маленькие замки на ящиках постепенно исчезли. Сравните дверные ручки и руль с машиной, на которой сохранился А37.",
+        "en": "Tiny box catches gradually disappeared. Compare handles and steering wheel with a numbered A37."
+      }
+    },
+    {
+      "key": "russia",
+      "production_ref": "marks",
+      "period": "1992–2012",
+      "label": {
+        "ru": "Российские выпуски",
+        "en": "Russian releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У поздних берлинов упростили стёкла фар и запасное колесо. При подборе коробки проверьте название кузова. Артикул 273Д в списках относят к разным лимузинам.",
+        "en": "Later cars have simpler lenses and spare wheels. Verify the body name on the box, as lists disagree over article 273Д."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "e12dac86-5323-592f-9d5e-5fe18e8247c4",
+      "generation": "transition",
+      "colour_id": "c3db88fd-b5d5-5a97-b2d1-32857a9ea6b0",
+      "colour_key": "green",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a37 · transition · green"
+    }
+  ],
+  "options": [
+    {
+      "id": "e12dac86-5323-592f-9d5e-5fe18e8247c4",
+      "generations": [
+        "numbered",
+        "transition",
+        "plain",
+        "russia"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · A37"
+    }
+  ]
+}

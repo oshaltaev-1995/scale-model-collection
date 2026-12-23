@@ -147,11 +147,10 @@ codes—never private Item evidence, global provenance payloads, or the internal
 Dismissal audit records contain resource IDs but no personal matching fields.
 
 P3.4 contribution creation is an unsafe Owner/Admin-only compatibility request protected by the
-existing exact Origin and session-bound CSRF controls. Ordinary users and Catalogue Reviewers cannot
-create new proposals. Ordinary users can read and withdraw only their own pending historical rows.
-The review queue and rejection require the persisted `is_catalogue_reviewer` server capability;
-approval into canonical data requires Owner/Admin. This is a narrow Catalogue capability, not
-general RBAC or authorization based on frontend navigation.
+existing exact Origin and session-bound CSRF controls. Ordinary users can read and withdraw
+only their own pending historical rows. The server requires an owner or site administrator for
+catalogue review. The retired reviewer flag grants no access. Owner-only decisions retain
+independent authorisation.
 
 Persisted proposal payloads are type-specific and revalidated before application. Correction keys
 are allow-listed; arbitrary IDs, ownership/audit fields, historical-evidence structures, and unknown
@@ -329,7 +328,7 @@ Enforce:
 - 20 MiB maximum input file;
 - 50 megapixel maximum decoded image;
 - 12,000 px maximum single dimension;
-- 10 active photos per item;
+- 5 active photos per item;
 - agreement among reverse proxy, API, and worker limits where relevant.
 
 Pipeline:

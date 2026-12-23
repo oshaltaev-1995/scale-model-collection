@@ -10,6 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { catalogueShelfQuery } from './catalogue-shelf-query';
 import {
   BehaviorSubject,
   catchError,
@@ -25,8 +26,6 @@ import {
   CatalogueManufacturerGroup,
   CatalogueService,
 } from '../core/catalogue.service';
-import { catalogueModelCount } from '../core/localized-count';
-import { WorkspaceScope } from '../core/workspace-scope';
 import { ReleaseFeatures } from '../core/release-features';
 import { CataloguePagination } from './catalogue-pagination';
 import { CatalogueSectionHeader } from './catalogue-section-header';
@@ -34,9 +33,13 @@ import { CatalogueSectionHeader } from './catalogue-section-header';
 import { CatalogueEditLink } from './catalogue-edit-link';
 import { CatalogueSectionActions } from './catalogue-section-actions';
 
+import { CatalogueCount, CatalogueHoldings } from './catalogue-count';
+
 @Component({
+  providers: [CatalogueHoldings],
   selector: 'app-catalogue-manufacturer-group-page',
   imports: [
+    CatalogueCount,
     CatalogueEditLink,
     CataloguePagination,
     CatalogueSectionActions,
@@ -47,10 +50,10 @@ import { CatalogueSectionActions } from './catalogue-section-actions';
   styleUrl: './manufacturer-group-page.scss',
 })
 export class CatalogueManufacturerGroupPage implements OnInit, OnDestroy {
-  protected readonly workspace = inject(WorkspaceScope);
   protected readonly release = inject(ReleaseFeatures);
   private readonly api = inject(CatalogueService);
   private readonly route = inject(ActivatedRoute);
+  protected readonly shelfQuery = catalogueShelfQuery(this.route);
   private readonly router = inject(Router);
   private readonly reload = new BehaviorSubject(0);
   private readonly heading = viewChild<ElementRef<HTMLHeadingElement>>('manufacturersHeading');
@@ -68,7 +71,6 @@ export class CatalogueManufacturerGroupPage implements OnInit, OnDestroy {
   protected readonly pageCount = computed(() =>
     Math.max(1, Math.ceil(this.total() / this.pageSize)),
   );
-  protected readonly modelCount = catalogueModelCount;
   protected readonly selectedCollection = signal<string | null>(null);
   private readonly returnQuery = signal<Record<string, string[]>>({});
 
@@ -157,7 +159,7 @@ export class CatalogueManufacturerGroupPage implements OnInit, OnDestroy {
 
   protected creationReturnUrl(): string {
     return this.router.serializeUrl(
-      this.router.createUrlTree(this.workspace.link('/catalogue/sections', this.groupKey()), {
+      this.router.createUrlTree(['/catalogue/sections', this.groupKey()], {
         queryParams: this.returnQuery(),
       }),
     );

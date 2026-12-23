@@ -45,6 +45,7 @@ import {
   CatalogueLogoUploadIntent,
 } from '../core/catalogue-logo.service';
 import { AuthService } from '../core/auth.service';
+import { canAdministerSite } from '../core/catalogue-access';
 import { CatalogueService } from '../core/catalogue.service';
 import {
   PendingLocaleGuard,
@@ -98,7 +99,7 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
   private localeGuard?: PendingLocaleGuard;
   private readonly auth = inject(AuthService);
   private readonly locale = inject(LOCALE_ID);
-  protected readonly isOwner = computed(() => Boolean(this.auth.user()?.is_owner_admin));
+  protected readonly isOwner = computed(() => canAdministerSite(this.auth.user()));
   private initialized = false;
   private embeddedIdentity = '';
   private generatedAttestation = false;

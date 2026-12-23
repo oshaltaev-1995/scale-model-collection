@@ -139,3 +139,26 @@
   margin: 0 20px 16px;
   font-size: 14px;
 }
+
+.card-garage {
+  position: absolute;
+  bottom: 11px;
+  right: 56px;
+}
+:host:has(.card-garage) {
+  .card-body {
+    padding-right: 20px;
+    padding-bottom: 14px;
+  }
+  .card-meta {
+    display: flex;
+    align-items: center;
+    min-height: 38px;
+    padding-right: 85px;
+    overflow-wrap: anywhere;
+  }
+  .card-body:not(:has(.card-meta)),
+  .card-matches {
+    padding-bottom: 62px;
+  }
+}

@@ -5,7 +5,6 @@ import { provideRouter, Router } from '@angular/router';
 import { AuthService, AuthUser } from '../core/auth.service';
 import { CatalogueItemReference, CatalogueService } from '../core/catalogue.service';
 import { CollectionService } from '../core/collection.service';
-import { DEMO_WORKSPACE } from '../core/workspace-scope';
 import { CatalogueCard } from './catalogue-card';
 import { CatalogueEditLink } from './catalogue-edit-link';
 
@@ -55,7 +54,6 @@ describe('CatalogueEditLink', () => {
         { provide: AuthService, useValue: { user: viewer } },
         { provide: CatalogueService, useValue: {} },
         { provide: CollectionService, useValue: {} },
-        { provide: DEMO_WORKSPACE, useValue: false },
       ],
     }).compileComponents();
   });
@@ -66,15 +64,6 @@ describe('CatalogueEditLink', () => {
     ['catalogue reviewer', { ...owner, is_owner_admin: false }],
   ] as const)('does not render an editing action for a %s', (_label, user) => {
     viewer.set(user);
-    const fixture = TestBed.createComponent(CatalogueEditLink);
-    fixture.componentRef.setInput('identity', item.id);
-    fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('a')).toBeNull();
-  });
-
-  it('does not expose editing in the demo workspace even for an authenticated owner', () => {
-    TestBed.overrideProvider(DEMO_WORKSPACE, { useValue: true });
-    viewer.set(owner);
     const fixture = TestBed.createComponent(CatalogueEditLink);
     fixture.componentRef.setInput('identity', item.id);
     fixture.detectChanges();

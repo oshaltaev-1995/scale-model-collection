@@ -1,0 +1,149 @@
+.mila-footer {
+  min-height: 353px;
+  padding: 32px 52px 25px;
+  display: grid;
+  grid-template-areas: 'main brand info' 'main support info' 'credit credit credit';
+  grid-template-columns: 1fr auto 1fr;
+  gap: 24px 48px;
+  align-items: center;
+  background: #192431;
+  color: #f5efe8;
+  font-size: 18px;
+}
+.footer-main,
+.footer-information {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  font-family: 'Russo One', sans-serif;
+}
+.footer-main {
+  grid-area: main;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 30px;
+}
+.footer-main a {
+  text-align: left;
+  font-size: 24px;
+  text-transform: uppercase;
+}
+.footer-information {
+  grid-area: info;
+  gap: 11px;
+  min-width: 0;
+  align-items: flex-end;
+  text-align: right;
+}
+.footer-information .report-error {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+  &:hover {
+    color: var(--mila-accent);
+  }
+}
+.footer-information > :is(a, button) {
+  max-width: 100%;
+  line-height: 1.4;
+  text-align: inherit;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.footer-logo {
+  grid-area: brand;
+  align-self: end;
+  justify-self: center;
+}
+.support-button {
+  grid-area: support;
+  align-self: start;
+  justify-self: center;
+  text-align: center;
+  text-transform: uppercase;
+  box-shadow: var(--mila-button-shadow);
+  border-radius: 100px;
+  background: #f5efe8;
+  color: #192431;
+  padding: 11px 28px;
+  font-family: 'Russo One', sans-serif;
+  font-size: 18px;
+}
+.design-credit {
+  grid-area: credit;
+  margin: 0;
+  text-align: center;
+  font-family: 'IBM Plex Sans Variable', 'IBM Plex Sans', sans-serif;
+  font-size: 14px;
+}
+
+@media (600px < width <= 1050px) {
+  .mila-footer {
+    padding-inline: 26px;
+    gap: 24px;
+  }
+  .footer-main {
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+}
+@media (600px < width <= 800px) {
+  .mila-footer {
+    grid-template-areas: 'brand info' 'main info' 'support info' 'credit credit';
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 16px;
+  }
+  .footer-main {
+    justify-content: center;
+    gap: 20px;
+  }
+  .footer-main a {
+    font-size: 20px;
+  }
+  .support-button {
+    font-size: 16px;
+    padding-inline: 20px;
+  }
+}
+@media (max-width: 600px) {
+  .mila-footer {
+    min-height: 742px;
+    grid-template-areas: 'brand' 'main' 'support' 'info' 'credit';
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    justify-items: center;
+    gap: 25px;
+    padding: 56px 26px;
+    text-align: center;
+  }
+  .footer-logo img {
+    width: 145px;
+    height: auto;
+  }
+  .footer-main,
+  .footer-information {
+    align-items: center;
+    text-align: center;
+  }
+  .footer-main {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .footer-main a {
+    font-size: 28px;
+  }
+  .footer-information {
+    font-family: inherit;
+    font-size: 18px;
+  }
+}
+
+.support-button:hover {
+  background: var(--mila-accent);
+  color: var(--mila-primary);
+}

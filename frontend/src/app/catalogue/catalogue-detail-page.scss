@@ -94,6 +94,10 @@
   color: #f5efe8;
 }
 
+.production-note {
+  text-align: left;
+}
+
 .fact-period {
   display: block;
   margin-top: 4px;
@@ -116,88 +120,6 @@
 .detail-image,
 .detail-heading {
   min-width: 0;
-}
-
-.detail-image {
-  display: grid;
-  align-content: start;
-  gap: 12px;
-}
-
-.detail-image-frame {
-  position: relative;
-  display: flex;
-  width: 100%;
-  aspect-ratio: 620 / 343;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-radius: 16px;
-  background: #f3ead8;
-}
-
-.detail-image-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.detail-image-frame img.studio-illustration {
-  object-fit: cover;
-}
-
-.detail-image-frame:has(> img:not(.studio-illustration)) {
-  aspect-ratio: auto;
-}
-
-.detail-image-frame img:not(.studio-illustration) {
-  height: auto;
-}
-
-.detail-image-frame img.inset-illustration {
-  transform: scale(1.1);
-}
-
-.detail-image-frame:focus-within {
-  --catalogue-image-action-opacity: 1;
-}
-
-.catalogue-image-viewer {
-  --photo-viewer-backdrop: rgb(25 36 49 / 96%);
-  --photo-viewer-controls-background: #f5efe8;
-  --photo-viewer-controls-border: #d3d6da;
-  --photo-viewer-controls-color: #192431;
-  --photo-viewer-muted-color: #f5efe8;
-  --photo-viewer-error-color: #f5efe8;
-}
-
-.detail-image-favourite {
-  position: absolute;
-  z-index: 2;
-  right: 12px;
-  bottom: 12px;
-  display: block;
-  width: 44px;
-  height: 44px;
-}
-
-.detail-image-caption {
-  --smc-muted: #d3d6da;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  min-width: 0;
-  gap: 6px 10px;
-  color: #d3d6da;
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-
-.catalogue-image-credit {
-  flex-basis: 100%;
-  color: inherit;
-  font-size: inherit;
 }
 
 .record-maker-heading {
@@ -229,6 +151,10 @@
 
 .detail-heading {
   padding: var(--ov-space-4);
+}
+
+.detail-actions:empty {
+  display: none;
 }
 
 .detail-actions {
@@ -514,6 +440,17 @@ a:not(.button-link):hover {
 
   .exchange-section {
     width: calc(100% - 64px);
+  }
+}
+
+@media (width > 900px) {
+  .detail-heading {
+    padding-top: 0;
+  }
+  .record-maker {
+    display: block;
+    width: fit-content;
+    text-box: trim-start cap alphabetic;
   }
 }
 

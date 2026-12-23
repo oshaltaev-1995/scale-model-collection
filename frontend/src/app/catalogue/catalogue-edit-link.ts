@@ -2,7 +2,7 @@ import { Component, computed, inject, input, LOCALE_ID } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../core/auth.service';
-import { WorkspaceScope } from '../core/workspace-scope';
+import { canAdministerSite } from '../core/catalogue-access';
 
 @Component({
   selector: 'app-catalogue-edit-link',
@@ -72,12 +72,9 @@ export class CatalogueEditLink {
   readonly inline = input(false);
   readonly identity = input.required<string>();
   private readonly auth = inject(AuthService);
-  private readonly workspace = inject(WorkspaceScope);
   private readonly router = inject(Router);
   private readonly locale = inject(LOCALE_ID);
-  protected readonly allowed = computed(
-    () => !this.workspace.demo && !!this.auth.user()?.is_owner_admin,
-  );
+  protected readonly allowed = computed(() => canAdministerSite(this.auth.user()));
   readonly logoGroup = input('');
 
   protected accessibleLabel(): string {

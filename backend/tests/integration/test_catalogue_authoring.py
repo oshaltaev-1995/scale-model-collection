@@ -111,8 +111,10 @@ async def test_owner_archive_filter_is_paged_scoped_and_preserves_unfiltered_rea
 
 
 @pytest.mark.integration
-async def test_owner_authoring_is_versioned_audited_and_publication_is_explicit(
+@pytest.mark.parametrize("as_owner", [True, False], ids=["owner", "site-admin"])
+async def test_admin_authoring_is_versioned_audited_and_publication_is_explicit(
     catalogue_context: tuple[AsyncClient, Database, Settings],  # noqa: F811
+    as_owner: bool,
 ) -> None:
     client, database, settings = catalogue_context
     headers = await _register_verify_login(
@@ -124,7 +126,8 @@ async def test_owner_authoring_is_versioned_audited_and_publication_is_explicit(
         )
         assert owner is not None
         owner_id = owner.id
-        owner.is_owner_admin = True
+        owner.is_owner_admin = as_owner
+        owner.is_site_admin = not as_owner
 
     created = await client.post(
         "/api/v1/catalogue/authoring/manufacturers",

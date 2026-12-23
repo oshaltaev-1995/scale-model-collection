@@ -6,7 +6,7 @@
   >Skip to main content</a
 >
 
-@if (!demoActive() && !pwa.online()) {
+@if (!pwa.online()) {
   <aside class="network-status offline" role="status">
     @if (release.personalCollectionsEnabled) {
       <span i18n="@@offlineStatusMessage">
@@ -189,7 +189,7 @@
       ariaCurrentWhenActive="page"
       (click)="mobile && closeMobileMenu(false)"
       ><span class="nav-icon" aria-hidden="true"></span
-      ><span i18n="@@navTransfers">Import & export</span></a
+      ><span i18n="@@navTransfers">Export and backups</span></a
     >
     <a
       data-nav-icon="profile"
@@ -228,7 +228,7 @@
         ><span i18n="@@navModeration">Moderation</span></a
       >
     }
-    @if (auth.user()?.is_owner_admin) {
+    @if (canAdministerSite(auth.user())) {
       <a
         data-nav-icon="admin"
         routerLink="/admin"
@@ -242,9 +242,7 @@
   </div>
 </ng-template>
 
-@if (demoActive() && release.legacyWorkspaceEnabled) {
-  <main id="main-content" tabindex="-1"><router-outlet /></main>
-} @else if (publicDesign()) {
+@if (publicDesign()) {
   <app-public-shell
     ><main id="main-content" class="mila-main" tabindex="-1"><router-outlet /></main
   ></app-public-shell>

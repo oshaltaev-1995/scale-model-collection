@@ -1,6 +1,8 @@
 <section class="manufacturer-group-page">
   <nav class="breadcrumbs" aria-label="Breadcrumbs" i18n-aria-label="@@breadcrumbsLabel">
-    <a [routerLink]="workspace.path('/catalogue')" i18n="@@catalogueBrowseTitle">Catalogue</a>
+    <a routerLink="/catalogue" [queryParams]="shelfQuery()" i18n="@@catalogueBrowseTitle"
+      >Catalogue</a
+    >
   </nav>
   @if (loading()) {
     <p class="page-status" role="status" i18n="@@catalogueNavigationLoading">Loading Catalogue…</p>
@@ -21,7 +23,11 @@
         [identity]="current.key"
         [inline]="true"
       />
-      <p class="section-count">{{ modelCount(current.item_count) }}</p>
+      <app-catalogue-count
+        class="section-count"
+        [total]="current.item_count"
+        [scopeKey]="current.key"
+      />
     </app-catalogue-section-header>
     <section class="group-manufacturers" aria-labelledby="group-manufacturers-title">
       <div class="catalogue-list-heading">
@@ -37,8 +43,12 @@
       </div>
       <a
         class="all-models-link"
-        [routerLink]="workspace.path('/catalogue/search')"
-        [queryParams]="{ maker: groupKey(), addToCollection: selectedCollection() }"
+        routerLink="/catalogue/search"
+        [queryParams]="{
+          maker: groupKey(),
+          shelf: shelfQuery().shelf,
+          addToCollection: selectedCollection(),
+        }"
         i18n="@@catalogueOwnershipAll"
         >All models</a
       >
@@ -47,10 +57,11 @@
           <li>
             <app-catalogue-edit-link kind="manufacturers" [identity]="manufacturer.id" />
             <a
-              [routerLink]="workspace.link('/catalogue/manufacturers', manufacturer.id)"
+              [routerLink]="['/catalogue/manufacturers', manufacturer.id]"
               [queryParams]="{
                 fromGroup: groupKey(),
                 groupPage: page() > 1 ? page() : null,
+                shelf: shelfQuery().shelf,
                 addToCollection: selectedCollection(),
               }"
             >
@@ -61,7 +72,12 @@
               </span>
               <span class="manufacturer-copy">
                 <strong>{{ manufacturerName(manufacturer) }}</strong>
-                <small>{{ modelCount(manufacturer.item_count ?? 0) }}</small>
+                <small
+                  ><app-catalogue-count
+                    class="maker-count"
+                    [total]="manufacturer.item_count ?? 0"
+                    [scopeKey]="'manufacturer:' + manufacturer.id"
+                /></small>
               </span>
             </a>
           </li>

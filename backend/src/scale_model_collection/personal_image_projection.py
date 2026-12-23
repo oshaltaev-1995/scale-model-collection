@@ -17,7 +17,9 @@ from pydantic import BaseModel, Field
 from sqlalchemy import and_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from scale_model_collection.catalogue_executions import public_selected_colours
 from scale_model_collection.catalogue_media import approved_primary_rows
+from scale_model_collection.catalogue_selection import saved_selection
 from scale_model_collection.config import Settings
 from scale_model_collection.models import CatalogueItem, CollectionItem, Media, MediaDerivative
 from scale_model_collection.storage import ObjectStorage, ReadGrant, StorageError
@@ -91,7 +93,7 @@ async def owner_image_projections(
     *,
     owner_user_id: UUID,
     items: list[CollectionItem],
-    derivative_kind: Literal["thumbnail", "detail"] = "thumbnail",
+    derivative_kind: Literal["thumbnail", "gallery", "detail"] = "thumbnail",
 ) -> dict[UUID, OwnerImageProjectionResponse]:
     """Resolve bounded owner display images for an already-paged item set.
 
@@ -135,7 +137,8 @@ async def owner_image_projections(
 
     selected_personal: dict[UUID, tuple[Media, MediaDerivative | None]] = {}
     summaries: dict[UUID, OwnerPersonalMediaSummaryResponse] = {}
-    catalogue_item_ids: list[UUID] = []
+    base_by_copy: dict[UUID, UUID] = {}
+    exact_by_copy: dict[UUID, tuple[UUID, UUID, UUID]] = {}
     for item in items:
         item_rows = media_by_item.get(item.id, [])
         ready_rows = [row for row in item_rows if row[0].processing_status == "ready"]
@@ -145,7 +148,16 @@ async def owner_image_projections(
         if selected is not None:
             selected_personal[item.id] = selected
         elif item.catalogue_item_id is not None:
-            catalogue_item_ids.append(item.catalogue_item_id)
+            choice = saved_selection(item)
+            if choice and choice.image_colour_id and choice.media_id:
+                exact_by_copy[item.id] = (
+                    item.catalogue_item_id,
+                    choice.image_colour_id,
+                    choice.media_id,
+                )
+            elif not choice or not choice.execution_id:
+                base_by_copy[item.id] = item.catalogue_item_id
+            # An execution with no approved artwork intentionally has no catalogue cover.
 
         summaries[item.id] = OwnerPersonalMediaSummaryResponse(
             ready_count=len(ready_rows),
@@ -173,13 +185,27 @@ async def owner_image_projections(
     )
     catalogue_rows = await approved_primary_rows(
         session,
-        list(
-            dict.fromkeys(
-                item_id for item_id in catalogue_item_ids if item_id not in deleted_catalogue_ids
-            )
-        ),
+        list(set(base_by_copy.values()) - deleted_catalogue_ids),
         derivative_kind=derivative_kind,
     )
+    catalogue_by_copy = {
+        copy_id: catalogue_rows[base_id]
+        for copy_id, base_id in base_by_copy.items()
+        if base_id in catalogue_rows
+    }
+    colours = await public_selected_colours(
+        session, {c for _, c, _ in exact_by_copy.values()}, derivative_kind
+    )
+    for copy_id, (base_id, colour_id, media_id) in exact_by_copy.items():
+        child = colours.get(colour_id)
+        if (
+            child
+            and child.colour.catalogue_item_id == base_id
+            and child.media
+            and child.media.id == media_id
+            and child.derivative
+        ):
+            catalogue_by_copy[copy_id] = (child.media, child.derivative)
 
     grant_requests: set[tuple[str, UUID, str]] = set()
     for item in items:
@@ -190,7 +216,7 @@ async def owner_image_projections(
             continue
         if item.catalogue_item_id is None:
             continue
-        catalogue = catalogue_rows.get(item.catalogue_item_id)
+        catalogue = catalogue_by_copy.get(item.id)
         if catalogue is not None:
             media, derivative = catalogue
             grant_requests.add(("catalogue", media.id, derivative.storage_key))
@@ -242,11 +268,7 @@ async def owner_image_projections(
             )
             continue
 
-        catalogue = (
-            catalogue_rows.get(item.catalogue_item_id)
-            if item.catalogue_item_id is not None
-            else None
-        )
+        catalogue = catalogue_by_copy.get(item.id)
         if catalogue is not None:
             media, derivative = catalogue
             grant = grants.get(("catalogue", media.id, derivative.storage_key))

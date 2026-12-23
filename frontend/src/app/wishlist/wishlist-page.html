@@ -27,7 +27,7 @@
             <article class="wishlist-card">
               <a
                 class="card-open-link"
-                [routerLink]="workspace.link('/catalogue/items', item.catalogue_item_id!)"
+                [routerLink]="['/catalogue/items', item.catalogue_item_id!]"
                 [attr.aria-label]="displayName(item)"
                 ><span class="sr-only">{{ displayName(item) }}</span></a
               >

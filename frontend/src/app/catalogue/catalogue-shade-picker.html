@@ -1,0 +1,63 @@
+<div class="families" role="group" [attr.aria-labelledby]="labelId()">
+  @for (family of families(); track family.label) {
+    @let grouped = family.shades.length > 1;
+    @let label = grouped ? family.label : family.shades[0].name;
+    @let chosen = family === active();
+    <button
+      type="button"
+      class="tone"
+      [attr.aria-label]="label"
+      [title]="label"
+      [attr.aria-pressed]="chosen"
+      [attr.aria-haspopup]="grouped ? 'dialog' : null"
+      (click)="choose(family, dialog)"
+    >
+      <span
+        class="sample"
+        [class.two-tone]="!grouped && family.shades[0].colour_key === 'white-blue'"
+        [style.background-color]="chosen ? activeShade()?.colour_hex : family.shades[0].colour_hex"
+      >
+        @if (grouped && !chosen) {
+          <span [style.background-color]="family.shades[1].colour_hex"></span>
+        } @else if (accent(family.shades[0].colour_key); as second) {
+          <span [style.background-color]="second"></span>
+        }
+      </span>
+    </button>
+  }
+</div>
+<dialog
+  #dialog
+  [attr.aria-labelledby]="labelId() + '-family'"
+  (close)="opened.set(null)"
+  closedby="any"
+>
+  <div class="picker">
+    <div class="picker-heading">
+      <h3 [id]="labelId() + '-family'">{{ opened()?.label }}</h3>
+      <button
+        type="button"
+        class="close"
+        (click)="dialog.close()"
+        aria-label="Close"
+        i18n-aria-label="@@guideClose"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+      </button>
+    </div>
+    @for (shade of opened()?.shades; track shade.id) {
+      <button
+        type="button"
+        class="shade"
+        [attr.aria-pressed]="shade.id === selected()"
+        (click)="selectShade(shade, dialog)"
+      >
+        <span class="sample" [style.background-color]="shade.colour_hex"></span>
+        {{ shade.name }}
+        @if (shade.id === selected()) {
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6" /></svg>
+        }
+      </button>
+    }
+  </div>
+</dialog>

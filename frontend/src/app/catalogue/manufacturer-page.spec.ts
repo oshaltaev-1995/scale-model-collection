@@ -130,10 +130,11 @@ describe('CatalogueManufacturerPage', () => {
       }),
     );
     listItems.mockClear();
-    query.next(convertToParamMap({}));
+    query.next(convertToParamMap({ shelf: 'duplicates', page: '9' }));
     fixture.detectChanges();
 
     expect(navigate).toHaveBeenCalledWith(['/catalogue/sections', 'saratov-lineage'], {
+      queryParams: { shelf: 'duplicates' },
       replaceUrl: true,
     });
     expect(listItems).not.toHaveBeenCalled();
@@ -204,6 +205,7 @@ describe('CatalogueManufacturerPage', () => {
         ).toEqual(['UAZ-469', 'UAZ-452V']);
       } else {
         expect(navigate).toHaveBeenCalledWith(['/catalogue/sections', 'saratov-lineage'], {
+          queryParams: {},
           replaceUrl: true,
         });
         expect(listItems).not.toHaveBeenCalled();
@@ -394,7 +396,7 @@ describe('CatalogueManufacturerPage', () => {
       of({ manufacturer, series: [series, ...expandedSeries], item_count: 641 }),
     );
     listItems.mockClear();
-    query.next(convertToParamMap({ q: 'old maker search', page: '4' }));
+    query.next(convertToParamMap({ q: 'old maker search', page: '4', shelf: 'archive' }));
     fixture.detectChanges();
     const element = fixture.nativeElement as HTMLElement;
     const cards = [...element.querySelectorAll<HTMLAnchorElement>('.taxonomy-cards a')];
@@ -406,6 +408,7 @@ describe('CatalogueManufacturerPage', () => {
     for (const expected of expandedSeries) {
       const card = cards.find((value) => value.textContent?.includes(expected.name));
       expect(card).toBeDefined();
+      expect(new URL(card!.href).search).toBe('?shelf=archive');
       expect(card?.querySelector('img')?.src).toBe(expected.logo_url);
       expect(card?.textContent).toContain(String(expected.item_count));
     }

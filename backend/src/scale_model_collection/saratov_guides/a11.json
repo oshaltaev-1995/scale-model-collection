@@ -1,0 +1,1085 @@
+{
+  "item_id": "ab201d06-1a4d-4232-9360-4e37ef4a3646",
+  "number": "A11",
+  "civilian_execution_id": "d1021617-4bd0-56e9-89aa-c9c47f90ba1e",
+  "description": {
+    "ru": "У «двойки» много общего с седаном, но отличать выпуски удобнее сзади. Посмотрите, как закреплено стекло пятой двери, а затем переверните машинку и найдите винт.\n\nКапот тоже подсказывает возраст, хотя один и тот же способ крепления применяли дважды. Здесь особенно выручает сочетание нескольких признаков.\n\nУже в 2004 году встречалась «двойка» с надписью «Аэрофлот». Когда нанесли рисунок и к какой партии относился этот универсал, пока неизвестно.",
+    "en": "The estate shares much with the saloon. Start at the rear window and tailgate, then locate the screw underneath.\n\nOne bonnet fastening appeared twice, so combine several clues before dating the car.\n\nAn estate with Aeroflot lettering was recorded by 2004. The date of the lettering and the production batch remain uncertain."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "production_ref": "transfer",
+      "period": "1976–1982/83",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Крепление капота и заднее стекло",
+        "en": "Bonnet clips and rear glass"
+      },
+      "text": {
+        "ru": "С осени 1976 года, когда начался серийный выпуск «двойки», на универсалы параллельно ставили чёрные и серебристые металлические днища. Обе отделки сохранились и в 1977 году. У ранних машин салон бывает белым или серым.\n\nПоначалу капот держался на трёх зажимах. Около 1978–1979 годов их стало два, а затем завод вернулся к трём. К этому времени уже выпускали «Ралли-сервис» с тампопечатью. Из более поздних машин известен кирпично-красный универсал с белым салоном и коробкой за сентябрь 1981 года.",
+        "en": "From the start of series production in autumn 1976 the factory fitted black and silver metal bases side by side on the 2102. Both finishes continued in 1977. Early interiors can be white or grey.\n\nThe bonnet initially had three clips. Around 1978–79 the number fell to two and then returned to three. By then the factory was printing Rally Service markings on the body. A later brick-red estate with a white interior has a September 1981 box."
+      }
+    },
+    {
+      "key": "late",
+      "production_ref": "radon",
+      "period": "1983–1986/87",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "А11 рядом с MADE IN USSR",
+        "en": "A11 beside MADE IN USSR"
+      },
+      "text": {
+        "ru": "К номеру добавилась английская надпись. Сравните стекло задней двери и её ручку с ранней машинкой. Эти небольшие детали менялись даже при одинаковом оформлении кузова.",
+        "en": "The number gained an English country mark. Compare the rear glass and handle with an early car. Both changed even when the paint scheme stayed the same."
+      }
+    },
+    {
+      "key": "post",
+      "production_ref": "radon",
+      "period": "1986–1987",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Винт виден снизу",
+        "en": "Screw visible underneath"
+      },
+      "text": {
+        "ru": "У переходной «двойки» номер уходит, а винт теперь виден со стороны днища. Посмотрите заодно на крепление остекления, чтобы отличить её от следующей серии.",
+        "en": "The number disappears and the screw is visible from below. Check the glazing attachment to separate it from subsequent runs."
+      }
+    },
+    {
+      "key": "plain",
+      "production_ref": "radon-agat",
+      "period": "1987–1996/97",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "Юбилейные и спортивные рисунки",
+        "en": "Anniversary and sporting designs"
+      },
+      "text": {
+        "ru": "У первых «двоек» без номера ещё встречается тёплый блеск старой гальваники, хотя эмблему на решётке и боковые указатели поворота уже перестали подкрашивать. Позже отделка стала светлее. На длинных бортах хорошо видны различия в печати у юбилейных машин к 400-летию Саратова и у «Ралли-сервиса».\n\nВ начале девяностых на крыше всё чаще появлялась багажная сетка. Примерно в 1996–1997 годах часть универсалов получила необычный синий салон.",
+        "en": "The first unnumbered estates can still have warm plating even after the grille badge and side indicators lost their paint. Later trim is paler. The long sides show the different printed designs used on Saratov anniversary and Rally Service cars.\n\nRoof racks became more common in the early nineties. Around 1996–97 some estates acquired an unusual blue interior."
+      }
+    },
+    {
+      "key": "reissue",
+      "production_ref": "reissue",
+      "period": "≈1997–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Колёса и багажники",
+        "en": "Wheels and roof racks"
+      },
+      "text": {
+        "ru": "В начале двухтысячных передний бампер получил имитацию номерного знака. На свету хорошо заметно, насколько светлее стал хром по сравнению с ранними А11. Колёса и багажники у поздних выпусков встречаются разные, причём съёмную сетку легко переставить с другого универсала.",
+        "en": "In the early 2000s a moulded number plate appeared on the front bumper. In daylight the chrome looks noticeably paler than on an early A11. Wheels and roof racks vary, and a removable rack can easily have come from another estate."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "e46c4f3a-7eaa-51b4-a58d-122e575b6eab",
+      "generation": "late",
+      "colour_id": "179318e2-b0b6-52ae-95d3-ff8396bf2159",
+      "colour_key": "green",
+      "evidence": "Фестиваль 1985"
+    },
+    {
+      "execution_id": "e0a0224d-bf7f-5338-9b76-3ce97a91c8b2",
+      "generation": "early",
+      "colour_id": "038c81ca-d80f-5a80-a28c-efc54f3d0ac1",
+      "colour_key": "cream",
+      "evidence": "Олимпиада 1978–1980"
+    },
+    {
+      "execution_id": "e0a0224d-bf7f-5338-9b76-3ce97a91c8b2",
+      "generation": "early",
+      "colour_id": "fdc812a8-ae95-57ee-9dc0-dfe169122d72",
+      "colour_key": "gray-white",
+      "evidence": "Олимпиада 1978–1980"
+    },
+    {
+      "execution_id": "2f508c2a-918f-5a35-9f4c-08c380e065a4",
+      "generation": "plain",
+      "colour_id": "be62d75a-6c59-586d-8854-bbc770784cf1",
+      "colour_key": "blue",
+      "evidence": "400 лет Саратова, 1989–1991"
+    },
+    {
+      "execution_id": "2f508c2a-918f-5a35-9f4c-08c380e065a4",
+      "generation": "plain",
+      "colour_id": "dad42f45-7dce-5840-a85a-26f93f625cbd",
+      "colour_key": "red",
+      "evidence": "400 лет Саратова, 1989–1991"
+    },
+    {
+      "execution_id": "d1021617-4bd0-56e9-89aa-c9c47f90ba1e",
+      "generation": "early",
+      "colour_id": "d2442766-1485-54bc-8856-a529d358197b",
+      "colour_key": "blue",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a11 · early · blue mustard brick-red"
+    },
+    {
+      "execution_id": "d1021617-4bd0-56e9-89aa-c9c47f90ba1e",
+      "generation": "early",
+      "colour_id": "8aa4ee83-f9a8-53cf-89a0-6bb46438676d",
+      "colour_key": "mustard",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a11 · early · blue mustard brick-red"
+    },
+    {
+      "execution_id": "d1021617-4bd0-56e9-89aa-c9c47f90ba1e",
+      "generation": "early",
+      "colour_id": "7d9713d7-8eb9-52f0-b735-99b0ae848c9c",
+      "colour_key": "brick-red",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a11 · early · blue mustard brick-red"
+    },
+    {
+      "execution_id": "d1021617-4bd0-56e9-89aa-c9c47f90ba1e",
+      "generation": "late",
+      "colour_id": "6aa00b06-53ef-5012-8102-d014b4771e21",
+      "colour_key": "red",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a11 · late · red"
+    },
+    {
+      "execution_id": "d1021617-4bd0-56e9-89aa-c9c47f90ba1e",
+      "generation": "plain",
+      "colour_id": "82c7532b-87c7-5cf4-bf95-cf2e6929d1cc",
+      "colour_key": "white",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a11 · plain · white"
+    },
+    {
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "generation": "plain",
+      "colour_id": "312e6859-f47f-532a-b506-3f2223df1c2a",
+      "colour_key": "ivory",
+      "evidence": "Реестр исполнений 14.12 и справочник 1.19"
+    },
+    {
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "generation": "plain",
+      "colour_id": "cf173264-e865-5cdc-a856-2bf9ca95bf9c",
+      "colour_key": "light-blue",
+      "evidence": "Реестр исполнений 14.12 и справочник 1.19"
+    },
+    {
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "colour_id": "cf173264-e865-5cdc-a856-2bf9ca95bf9c",
+      "colour_key": "light-blue",
+      "generation": "early",
+      "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · А11 около 1978"
+    },
+    {
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "colour_id": "cf173264-e865-5cdc-a856-2bf9ca95bf9c",
+      "colour_key": "light-blue",
+      "generation": "late",
+      "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · поздний голубой"
+    },
+    {
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "colour_id": "cf173264-e865-5cdc-a856-2bf9ca95bf9c",
+      "colour_key": "light-blue",
+      "generation": "post",
+      "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · поздний голубой"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "a4559504-b9b8-5aae-ad92-242b7a183fd1",
+      "colour_id": "c1ee7467-ae4a-5091-afd6-153b85126c06",
+      "colour_key": "khaki",
+      "evidence": "05Г, фото 0110"
+    },
+    {
+      "generation": "late",
+      "execution_id": "e46c4f3a-7eaa-51b4-a58d-122e575b6eab",
+      "colour_id": "46f6585d-cdef-5b92-9fcd-c079f94eb841",
+      "colour_key": "light-blue",
+      "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · фестиваль, Лады"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "4a67702d-32d5-59d8-b8c9-e07151ead131",
+      "colour_id": "07299b5d-a1af-587f-b353-40758c9b8077",
+      "colour_key": "white",
+      "evidence": "05Г, фото 0108"
+    },
+    {
+      "generation": "early",
+      "execution_id": "e0a0224d-bf7f-5338-9b76-3ce97a91c8b2",
+      "colour_id": "5585b03e-ce8c-516c-84f5-58d732aa747f",
+      "colour_key": "white",
+      "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · белая серия"
+    },
+    {
+      "generation": "early",
+      "execution_id": "e0a0224d-bf7f-5338-9b76-3ce97a91c8b2",
+      "colour_id": "ee0fc9cc-7b7c-5f31-adae-4a5980963808",
+      "colour_key": "ivory",
+      "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · белая серия"
+    },
+    {
+      "generation": "early",
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "colour_id": "8a32f428-f902-50b5-8925-da3e74d2e16d",
+      "colour_key": "white",
+      "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · А11 около 1978"
+    },
+    {
+      "generation": "early",
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "colour_id": "e7b73573-d704-52ea-9c53-e7bfcd78f308",
+      "colour_key": "yellow",
+      "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · А11 около 1978"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "dbb05686-81de-53f3-9b6b-26d203194d3c",
+      "colour_id": "30d94e28-315a-5881-8f6c-196ab90746c4",
+      "colour_key": "yellow",
+      "evidence": "05Г, 0108/0110"
+    },
+    {
+      "generation": "late",
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "colour_id": "e7b73573-d704-52ea-9c53-e7bfcd78f308",
+      "colour_key": "yellow",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · №83 · A11 numbered and shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "post",
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "colour_id": "e7b73573-d704-52ea-9c53-e7bfcd78f308",
+      "colour_key": "yellow",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · №83 · A11 numbered and shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "colour_id": "e7b73573-d704-52ea-9c53-e7bfcd78f308",
+      "colour_key": "yellow",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · №83 · A11 numbered and shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "late",
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "colour_id": "8a32f428-f902-50b5-8925-da3e74d2e16d",
+      "colour_key": "white",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · №83 · A11 numbered and shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "post",
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "colour_id": "8a32f428-f902-50b5-8925-da3e74d2e16d",
+      "colour_key": "white",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · №83 · A11 numbered and shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "colour_id": "8a32f428-f902-50b5-8925-da3e74d2e16d",
+      "colour_key": "white",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · №83 · A11 numbered and shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "early",
+      "execution_id": "a0763b00-b480-599c-9a69-14ff2f481963",
+      "colour_id": "63a3e86a-8cbd-5aa6-9f1d-9235b1852d96",
+      "colour_key": "yellow",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №24 (F) · F1; U8 · IMG_0270.jpeg · owner photo"
+    },
+    {
+      "generation": "early",
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "colour_id": "efdcfcbb-3fe0-5ff9-b4ec-c70550b8167e",
+      "colour_key": "mint",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · №83 · A11 numbered and shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "late",
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "colour_id": "efdcfcbb-3fe0-5ff9-b4ec-c70550b8167e",
+      "colour_key": "mint",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · №83 · A11 numbered and shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "post",
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "colour_id": "efdcfcbb-3fe0-5ff9-b4ec-c70550b8167e",
+      "colour_key": "mint",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · №83 · A11 numbered and shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "colour_id": "efdcfcbb-3fe0-5ff9-b4ec-c70550b8167e",
+      "colour_key": "mint",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · №83 · A11 numbered and shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "dbb05686-81de-53f3-9b6b-26d203194d3c",
+      "colour_id": "d09aa436-2eca-5e21-9c2e-267d361a6440",
+      "colour_key": "white",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №85 (E) · U7; RV5; RV6; RV8 · shared series palette · Russia 43"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "2f508c2a-918f-5a35-9f4c-08c380e065a4",
+      "colour_id": "271e693d-29a0-5b16-ab16-b9cb3989bba4",
+      "colour_key": "light-blue",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №77 (F) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_light_blue_blue_red"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "2f508c2a-918f-5a35-9f4c-08c380e065a4",
+      "colour_id": "c76ba921-e6d8-504e-8182-8f001891b336",
+      "colour_key": "green",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №77 (F) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_green_white"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "2f508c2a-918f-5a35-9f4c-08c380e065a4",
+      "colour_id": "4610960b-4cc3-54f2-bd1f-f233f0458c9d",
+      "colour_key": "beige",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №77 (F) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_beige_blue_red"
+    },
+    {
+      "generation": "early",
+      "execution_id": "413791b9-d400-550c-b4a3-d313b9d68a00",
+      "colour_id": "12387100-eac5-5968-8495-cb45d8a8cb62",
+      "colour_key": "blue",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №23 (F) · F1; B4 · generation palette · candidate"
+    },
+    {
+      "generation": "early",
+      "execution_id": "413791b9-d400-550c-b4a3-d313b9d68a00",
+      "colour_id": "9621cc7a-6130-5473-810b-7fe6d01e9ea0",
+      "colour_key": "brick-red",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №23 (F) · F1; B4 · generation palette · candidate"
+    },
+    {
+      "generation": "early",
+      "execution_id": "413791b9-d400-550c-b4a3-d313b9d68a00",
+      "colour_id": "fab32c74-dc52-503d-9dc4-1cc9091d2102",
+      "colour_key": "mustard",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №23 (F) · F1; B4 · generation palette · candidate"
+    },
+    {
+      "generation": "early",
+      "execution_id": "a0763b00-b480-599c-9a69-14ff2f481963",
+      "colour_id": "64ab41fb-2246-5786-8c75-f0b3e0fa1022",
+      "colour_key": "blue",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №24 (F) · F1; U8 · generation palette · candidate"
+    },
+    {
+      "generation": "early",
+      "execution_id": "a0763b00-b480-599c-9a69-14ff2f481963",
+      "colour_id": "2e39b598-226d-5394-b4cd-9ca83f2520bf",
+      "colour_key": "brick-red",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №24 (F) · F1; U8 · generation palette · candidate"
+    },
+    {
+      "generation": "early",
+      "execution_id": "a0763b00-b480-599c-9a69-14ff2f481963",
+      "colour_id": "7d26693f-07c1-5dc9-a412-309a11bd1832",
+      "colour_key": "mustard",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №24 (F) · F1; U8 · generation palette · candidate"
+    },
+    {
+      "generation": "post",
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "colour_id": "d97250a4-a1d7-548b-858c-56ce63401ddd",
+      "colour_key": "light-gray",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "colour_id": "d97250a4-a1d7-548b-858c-56ce63401ddd",
+      "colour_key": "light-gray",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "post",
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "colour_id": "a667c157-d146-5b8f-9663-eb3818fcc1fe",
+      "colour_key": "light-brown",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "colour_id": "a667c157-d146-5b8f-9663-eb3818fcc1fe",
+      "colour_key": "light-brown",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "post",
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "colour_id": "c7bed402-46c7-5126-9e2f-c2251587a5bd",
+      "colour_key": "ochre",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "colour_id": "c7bed402-46c7-5126-9e2f-c2251587a5bd",
+      "colour_key": "ochre",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "post",
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "colour_id": "e4c20f48-3c3a-5351-9f6e-0001f4fdb7e4",
+      "colour_key": "beige",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "colour_id": "e4c20f48-3c3a-5351-9f6e-0001f4fdb7e4",
+      "colour_key": "beige",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "dbb05686-81de-53f3-9b6b-26d203194d3c",
+      "colour_id": "cadb11cd-9cde-56e5-9fd5-fadfcad9bc98",
+      "colour_key": "light-blue",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №85 (E) · U7; RV5; RV6; RV8 · shared series palette · Russia 43"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "dbb05686-81de-53f3-9b6b-26d203194d3c",
+      "colour_id": "63bed54e-de74-5971-93d7-1b0a84f4fb71",
+      "colour_key": "mint",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №85 (E) · U7; RV5; RV6; RV8 · shared series palette · Russia 43"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "dbb05686-81de-53f3-9b6b-26d203194d3c",
+      "colour_id": "8e4c2126-455a-54d9-9dcf-646e0a6b12d3",
+      "colour_key": "light-gray",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №85 (E) · U7; RV5; RV6; RV8 · shared series palette · Russia 43"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "dbb05686-81de-53f3-9b6b-26d203194d3c",
+      "colour_id": "69564aa7-23ae-524f-8990-bda982857c9e",
+      "colour_key": "light-brown",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №85 (E) · U7; RV5; RV6; RV8 · shared series palette · Russia 43"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "dbb05686-81de-53f3-9b6b-26d203194d3c",
+      "colour_id": "88f26d73-a705-5705-8da6-d9b7818b93e4",
+      "colour_key": "ochre",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №85 (E) · U7; RV5; RV6; RV8 · shared series palette · Russia 43"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "dbb05686-81de-53f3-9b6b-26d203194d3c",
+      "colour_id": "2d2aaca5-ce61-5a05-8ba2-06e3ab8db98a",
+      "colour_key": "beige",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №85 (E) · U7; RV5; RV6; RV8 · shared series palette · Russia 43"
+    }
+  ],
+  "options": [
+    {
+      "id": "e46c4f3a-7eaa-51b4-a58d-122e575b6eab",
+      "generations": [
+        "late"
+      ],
+      "shades": [
+        {
+          "key": "light-blue",
+          "name": {
+            "ru": "Голубой",
+            "en": "Light blue"
+          },
+          "hex": "#88AFC4",
+          "generations": [
+            "late"
+          ],
+          "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · фестиваль, Лады"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A11"
+    },
+    {
+      "id": "e0a0224d-bf7f-5338-9b76-3ce97a91c8b2",
+      "generations": [
+        "early"
+      ],
+      "shades": [
+        {
+          "key": "white",
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "hex": "#F7F7F4",
+          "generations": [
+            "early"
+          ],
+          "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · белая серия"
+        },
+        {
+          "key": "ivory",
+          "name": {
+            "ru": "Слоновая кость",
+            "en": "Ivory"
+          },
+          "hex": "#F2E8CF",
+          "generations": [
+            "early"
+          ],
+          "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · белая серия"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A11",
+      "note": {
+        "ru": "Тампопечать, 1978–1980 годы.",
+        "en": "Pad print, 1978–80."
+      }
+    },
+    {
+      "id": "30933a9c-efff-5d95-9914-b5b26a42fc38",
+      "generations": [
+        "early",
+        "late",
+        "post",
+        "plain"
+      ],
+      "shades": [
+        {
+          "key": "white",
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "hex": "#FFFFFF",
+          "generations": [
+            "early",
+            "late",
+            "post",
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · №83 · A11 numbered and shared series palette · Rally Service USSR"
+        },
+        {
+          "key": "yellow",
+          "name": {
+            "ru": "Жёлтый",
+            "en": "Yellow"
+          },
+          "hex": "#E5C554",
+          "generations": [
+            "early",
+            "late",
+            "post",
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · №83 · A11 numbered and shared series palette · Rally Service USSR"
+        },
+        {
+          "key": "mint",
+          "name": {
+            "ru": "Мятный",
+            "en": "Mint green"
+          },
+          "hex": "#A8C7B3",
+          "generations": [
+            "early",
+            "late",
+            "post",
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · №83 · A11 numbered and shared series palette · Rally Service USSR"
+        },
+        {
+          "key": "light-gray",
+          "name": {
+            "ru": "Светло-серый",
+            "en": "Light grey"
+          },
+          "hex": "#BFC3C0",
+          "generations": [
+            "post",
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · shared series palette · Rally Service USSR"
+        },
+        {
+          "key": "light-brown",
+          "name": {
+            "ru": "Карамельный",
+            "en": "Caramel brown"
+          },
+          "hex": "#A48161",
+          "generations": [
+            "post",
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · shared series palette · Rally Service USSR"
+        },
+        {
+          "key": "ochre",
+          "name": {
+            "ru": "Охра",
+            "en": "Ochre"
+          },
+          "hex": "#B88B38",
+          "generations": [
+            "post",
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · shared series palette · Rally Service USSR"
+        },
+        {
+          "key": "beige",
+          "name": {
+            "ru": "Бежевый",
+            "en": "Beige"
+          },
+          "hex": "#C6B18B",
+          "generations": [
+            "post",
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №84 (E) · U7; RV3; RV7; RV8 · shared series palette · Rally Service USSR"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A11 · K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · ранний тамп, поздние А11 в реестре иллюстраций",
+      "note": {
+        "ru": "Около 1978 года на универсале появились надписи Rally Service и AVTOEXPORT. В конце 1980-х палитра расширилась. Годы появления отдельных оттенков пока известны приблизительно.",
+        "en": "Rally Service and AVTOEXPORT lettering appeared on the estate around 1978. The palette expanded in the late 1980s. Dates for individual shades are approximate."
+      },
+      "name": {
+        "ru": "Ралли-сервис / Автоэкспорт СССР",
+        "en": "Rally Service / Avtoexport USSR"
+      }
+    },
+    {
+      "id": "2f508c2a-918f-5a35-9f4c-08c380e065a4",
+      "generations": [
+        "plain"
+      ],
+      "shades": [
+        {
+          "key": "light-blue",
+          "name": {
+            "ru": "Голубой · синий венок, красный герб",
+            "en": "Light blue · blue wreath, red arms"
+          },
+          "hex": "#86B3D5",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №77 (F) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_light_blue_blue_red"
+        },
+        {
+          "key": "green",
+          "name": {
+            "ru": "Зелёный · белые эмблемы",
+            "en": "Green · white emblems"
+          },
+          "hex": "#527F58",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №77 (F) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_green_white"
+        },
+        {
+          "key": "beige",
+          "name": {
+            "ru": "Кофейно-бежевый · синий венок, красный герб",
+            "en": "Coffee beige · blue wreath, red arms"
+          },
+          "hex": "#C6B18B",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №77 (F) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_beige_blue_red"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A11",
+      "note": {
+        "ru": "К юбилею Саратова на капоте печатали венок с числом 400, а на передних дверях — городской герб.",
+        "en": "The anniversary design paired a wreath around the number 400 on the bonnet with the city arms on the front doors."
+      },
+      "colour_labels": {
+        "be62d75a-6c59-586d-8854-bbc770784cf1": {
+          "ru": "Синий · белые эмблемы",
+          "en": "Blue · white emblems"
+        },
+        "dad42f45-7dce-5840-a85a-26f93f625cbd": {
+          "ru": "Красный · белые эмблемы",
+          "en": "Red · white emblems"
+        }
+      }
+    },
+    {
+      "id": "d1021617-4bd0-56e9-89aa-c9c47f90ba1e",
+      "generations": [
+        "early",
+        "late",
+        "post",
+        "plain",
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "menthol",
+          "name": {
+            "ru": "Ментол",
+            "en": "Menthol"
+          },
+          "hex": "#9BC7BF",
+          "generations": [],
+          "evidence": "COL-OBS-028 · S02 · без даты"
+        },
+        {
+          "key": "lime-green",
+          "name": {
+            "ru": "Салатовый",
+            "en": "Lime green"
+          },
+          "hex": "#B8C872",
+          "generations": [],
+          "evidence": "COL-OBS-029 · S02 · без даты"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A11"
+    },
+    {
+      "id": "4a67702d-32d5-59d8-b8c9-e07151ead131",
+      "generations": [
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "white",
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "hex": "#FFFFFF",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "05Г, фото 0108"
+        }
+      ],
+      "evidence": "Справочник 1.19 · a11 · ГАИ с флагом России",
+      "name": {
+        "ru": "ГАИ с флагом России",
+        "en": "Traffic police with Russian flag"
+      },
+      "previous_id": "guide-patrol"
+    },
+    {
+      "id": "a4559504-b9b8-5aae-ad92-242b7a183fd1",
+      "generations": [
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "khaki",
+          "name": {
+            "ru": "Хаки",
+            "en": "Khaki"
+          },
+          "hex": "#8C8B67",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "05Г, фото 0110"
+        }
+      ],
+      "evidence": "Справочник 1.19 · a11 · ВАИ",
+      "name": {
+        "ru": "ВАИ",
+        "en": "Military traffic police"
+      },
+      "previous_id": "guide-military"
+    },
+    {
+      "id": "dbb05686-81de-53f3-9b6b-26d203194d3c",
+      "generations": [
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "yellow",
+          "name": {
+            "ru": "Жёлтый",
+            "en": "Yellow"
+          },
+          "hex": "#E5C554",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №85 (E) · U7; RV5; RV6; RV8 · shared series palette · Russia 43"
+        },
+        {
+          "key": "light-blue",
+          "name": {
+            "ru": "Голубой",
+            "en": "Light blue"
+          },
+          "hex": "#86B3D5",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №85 (E) · U7; RV5; RV6; RV8 · shared series palette · Russia 43"
+        },
+        {
+          "key": "mint",
+          "name": {
+            "ru": "Мятный",
+            "en": "Mint green"
+          },
+          "hex": "#A8C7B3",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №85 (E) · U7; RV5; RV6; RV8 · shared series palette · Russia 43"
+        },
+        {
+          "key": "white",
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "hex": "#FFFFFF",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №85 (E) · U7; RV5; RV6; RV8 · shared series palette · Russia 43"
+        },
+        {
+          "key": "light-gray",
+          "name": {
+            "ru": "Светло-серый",
+            "en": "Light grey"
+          },
+          "hex": "#BFC3C0",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №85 (E) · U7; RV5; RV6; RV8 · shared series palette · Russia 43"
+        },
+        {
+          "key": "light-brown",
+          "name": {
+            "ru": "Карамельный",
+            "en": "Caramel brown"
+          },
+          "hex": "#A48161",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №85 (E) · U7; RV5; RV6; RV8 · shared series palette · Russia 43"
+        },
+        {
+          "key": "ochre",
+          "name": {
+            "ru": "Охра",
+            "en": "Ochre"
+          },
+          "hex": "#B88B38",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №85 (E) · U7; RV5; RV6; RV8 · shared series palette · Russia 43"
+        },
+        {
+          "key": "beige",
+          "name": {
+            "ru": "Бежевый",
+            "en": "Beige"
+          },
+          "hex": "#C6B18B",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №85 (E) · U7; RV5; RV6; RV8 · shared series palette · Russia 43"
+        }
+      ],
+      "evidence": "Справочник 1.19 · a11 · Ралли-спорт 43",
+      "name": {
+        "ru": "Ралли-спорт №43",
+        "en": "Rally Sport No. 43"
+      },
+      "previous_id": "guide-sport",
+      "note": {
+        "ru": "У поздней версии на передних дверях белый номер 43 на красном поле, а на задних крыльях — надпись «Россия». Показана общая палитра серии.",
+        "en": "The later design has a white 43 on red front door panels and the word «Россия» on the rear wings. The palette covers the series as a whole."
+      }
+    },
+    {
+      "id": "413791b9-d400-550c-b4a3-d313b9d68a00",
+      "generations": [
+        "early"
+      ],
+      "shades": [
+        {
+          "key": "blue",
+          "name": {
+            "ru": "Синий",
+            "en": "Blue"
+          },
+          "hex": "#356A9F",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №23 (F) · F1; B4 · generation palette · candidate"
+        },
+        {
+          "key": "brick-red",
+          "name": {
+            "ru": "Кирпично-красный",
+            "en": "Brick red"
+          },
+          "hex": "#AD5140",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №23 (F) · F1; B4 · generation palette · candidate"
+        },
+        {
+          "key": "mustard",
+          "name": {
+            "ru": "Горчичный",
+            "en": "Mustard"
+          },
+          "hex": "#B79A3E",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №23 (F) · F1; B4 · generation palette · candidate"
+        }
+      ],
+      "evidence": "S01, 1978–1980",
+      "name": {
+        "ru": "Олимпиада-80, мишка",
+        "en": "Moscow 1980, bear"
+      },
+      "note": {
+        "ru": "В отличие от белой олимпийской серии, для Мишки брали кузова разных цветов. Сам рисунок встречается красный и чёрный. Оттенки кузова подобраны по гражданским моделям тех лет.",
+        "en": "Unlike the white Olympic series, cars with Misha came in a range of body colours. The bear was printed in red or black. The palette uses contemporary civilian shades as a guide."
+      },
+      "previous_id": "guide-bear"
+    },
+    {
+      "id": "a0763b00-b480-599c-9a69-14ff2f481963",
+      "generations": [
+        "early"
+      ],
+      "shades": [
+        {
+          "key": "yellow",
+          "name": {
+            "ru": "Жёлтый",
+            "en": "Yellow"
+          },
+          "hex": "#E5C554",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №24 (F) · F1; U8 · IMG_0270.jpeg · owner photo"
+        },
+        {
+          "key": "blue",
+          "name": {
+            "ru": "Синий",
+            "en": "Blue"
+          },
+          "hex": "#356A9F",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №24 (F) · F1; U8 · generation palette · candidate"
+        },
+        {
+          "key": "brick-red",
+          "name": {
+            "ru": "Кирпично-красный",
+            "en": "Brick red"
+          },
+          "hex": "#AD5140",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №24 (F) · F1; U8 · generation palette · candidate"
+        },
+        {
+          "key": "mustard",
+          "name": {
+            "ru": "Горчичный",
+            "en": "Mustard"
+          },
+          "hex": "#B79A3E",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №24 (F) · F1; U8 · generation palette · candidate"
+        }
+      ],
+      "evidence": "S01, около 1977–1979, дилерское оформление",
+      "name": {
+        "ru": "Дилерское LADA",
+        "en": "LADA dealer edition"
+      },
+      "note": {
+        "ru": "На жёлтой «двушке» красную надпись LADA нанесли на лобовое стекло, а ладью — на переднее крыло. На других дилерских машинах конца 1970-х встречается и синяя печать. Остальные цвета кузова показаны по гражданской палитре.",
+        "en": "The yellow estate has red LADA lettering on the windscreen and the Lada emblem on the front wing. Other dealer models of the late 1970s also carried blue prints. The remaining body colours follow the civilian range."
+      },
+      "previous_id": "guide-lada"
+    },
+    {
+      "id": "8f7fd07e-9544-56ed-a229-40c6fbcaf96f",
+      "generations": [],
+      "shades": [
+        {
+          "key": "blue",
+          "name": {
+            "ru": "Синий · тёмно-синяя тамповка",
+            "en": "Blue · dark blue print"
+          },
+          "hex": "#305195",
+          "generations": [],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №25 (E) · AE1 · observed · Ritmonexx 3670"
+        }
+      ],
+      "evidence": "K26-10, куплен в 2004 · v1.19, поколение не установлено",
+      "name": {
+        "ru": "Аэрофлот",
+        "en": "Aeroflot"
+      },
+      "note": {
+        "ru": "На синей «двушке» надпись «Аэрофлот» на дверях и крылатые эмблемы на капоте и задних крыльях напечатаны более тёмной синей краской.",
+        "en": "On the blue estate, the Aeroflot lettering across the doors and winged emblems on the bonnet and rear wings are printed in darker blue."
+      },
+      "previous_id": "guide-aeroflot"
+    }
+  ]
+}

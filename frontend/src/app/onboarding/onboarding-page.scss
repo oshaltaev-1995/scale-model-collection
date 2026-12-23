@@ -405,8 +405,8 @@ h1 {
 .path-grid {
   display: grid;
   gap: var(--ov-space-5);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: var(--ov-space-7);
+  max-width: 32rem;
+  margin: var(--ov-space-7) auto 0;
 }
 .path-card {
   background: var(--smc-surface-raised);

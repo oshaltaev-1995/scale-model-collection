@@ -5,7 +5,7 @@ from decimal import Decimal
 from typing import Annotated, Any, Literal, cast
 from uuid import UUID
 
-from fastapi import APIRouter, HTTPException, Query, Request, status
+from fastapi import APIRouter, HTTPException, Query, Request, Response, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from sqlalchemy import (
     delete,
@@ -16,24 +16,44 @@ from sqlalchemy import (
 )
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import load_only
 from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
+from scale_model_collection.catalogue_display_names import requested_locale
+from scale_model_collection.catalogue_guides import generation_factory
 from scale_model_collection.catalogue_matching import clear_catalogue_match_dismissal
 from scale_model_collection.catalogue_merges import resolve_catalogue_item
-from scale_model_collection.collection_domain import next_collection_slug
+from scale_model_collection.catalogue_presentation_groups import (
+    PUBLIC_MANUFACTURER_GROUP_SARATOV,
+    saratov_copy_ids,
+)
+from scale_model_collection.catalogue_selection import (
+    CatalogueChoice,
+    CatalogueSelection,
+    InvalidChoice,
+    resolve_choice,
+    saved_selection,
+)
+from scale_model_collection.collection_domain import LIFECYCLE_FOR_DISPOSITION, next_collection_slug
+from scale_model_collection.config import Settings
 from scale_model_collection.models import (
     Acquisition,
     CatalogueItem,
+    CatalogueManufacturer,
     CharacteristicDefinition,
     Collection,
     CollectionCategory,
     CollectionItem,
+    Disposition,
+    DispositionKind,
     ExportJob,
     HoldingRole,
     ImportJob,
     ItemCharacteristicValue,
     LifecycleStatus,
+    Media,
+    MediaStatus,
     PackagingRecord,
     User,
 )
@@ -59,6 +79,7 @@ from scale_model_collection.personal_item_values import (
     validated_characteristic_value,
 )
 from scale_model_collection.security import utcnow
+from scale_model_collection.shelf_query import section_rows
 from scale_model_collection.storage import ObjectStorage
 from scale_model_collection.tag_domain import TAG_FILTER_MAX_COUNT
 
@@ -252,7 +273,55 @@ class CharacteristicDefinitionResponse(BaseModel):
     is_active: bool
 
 
+class AcquisitionWrite(StrictRequest):
+    acquisition_type: Literal["purchase", "gift", "exchange", "inheritance", "other"]
+    date: HistoricalDate | None = None
+    seller_name: str | None = Field(default=None, max_length=200)
+    source: str | None = Field(default=None, max_length=300)
+    price: MoneyAmount | None = None
+    currency: str | None = Field(default=None, min_length=3, max_length=3)
+    notes: str | None = Field(default=None, max_length=50_000)
+
+    @field_validator("seller_name", "source", "currency", "notes")
+    @classmethod
+    def clean_strings(cls, value: str | None) -> str | None:
+        return _clean_optional(value)
+
+    @model_validator(mode="after")
+    def validate_money(self) -> AcquisitionWrite:
+        self.currency = validate_amount_currency(self.price, self.currency)
+        return self
+
+
+class AcquisitionResponse(AcquisitionWrite):
+    id: UUID
+    collection_item_id: UUID
+
+
+class Departure(StrictRequest):
+    kind: DispositionKind = DispositionKind.OTHER
+    date: HistoricalDate = Field(default_factory=lambda: HistoricalDate(precision="unknown"))
+    amount: MoneyAmount | None = None
+    currency: str | None = Field(default=None, min_length=3, max_length=3)
+
+    @model_validator(mode="after")
+    def check_amount(self) -> Departure:
+        self.currency = validate_amount_currency(self.amount, self.currency)
+        if self.amount is not None and self.kind != DispositionKind.SALE:
+            raise ValueError("only a sale has proceeds")
+        return self
+
+
+class CopyHistory(StrictRequest):
+    acquisition: AcquisitionWrite | None = None
+    packaging: str | None = Field(default=None, max_length=50_000)
+    departure: Departure | None = None
+
+    _trim = field_validator("packaging")(_clean_optional)
+
+
 class ItemWriteFields(StrictRequest):
+    copy_history: CopyHistory | None = None
     name: str | None = Field(default=None, min_length=1, max_length=240)
     vehicle_type: str | None = Field(default=None, max_length=100)
     prototype_brand: str | None = Field(default=None, max_length=160)
@@ -296,9 +365,21 @@ class ItemWriteFields(StrictRequest):
         return value.upper() if value is not None else None
 
 
+ShelfSection = Literal["collection", "duplicates", "archive"]
+
+
+class ShelfTransfer(StrictRequest):
+    departure: Departure | None = None
+    target: ShelfSection
+    expected_updated_at: datetime
+    undo_disposition: bool = False
+
+
 class ItemCreate(ItemWriteFields):
+    shelf_section: ShelfSection = "collection"
     name: str = Field(min_length=1, max_length=240)
     catalogue_item_id: UUID | None = None
+    catalogue_selection: CatalogueChoice | None = None
 
     @field_validator("name")
     @classmethod
@@ -307,6 +388,8 @@ class ItemCreate(ItemWriteFields):
 
 
 class ItemUpdate(ItemWriteFields):
+    expected_updated_at: datetime | None = None
+
     @model_validator(mode="after")
     def reject_null_name(self) -> ItemUpdate:
         if "name" in self.model_fields_set and self.name is None:
@@ -315,9 +398,15 @@ class ItemUpdate(ItemWriteFields):
 
 
 class ItemResponse(BaseModel):
+    copy_history: CopyHistory | None = Field(default=None, exclude_if=lambda v: v is None)
     id: UUID
     collection_id: UUID
     catalogue_item_id: UUID | None
+    catalogue_selection: CatalogueSelection | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+    catalogue_factory: str | None = Field(default=None, exclude_if=lambda value: value is None)
+    catalogue_section_key: str | None = Field(default=None, exclude_if=lambda value: value is None)
     catalogue_link_state: Literal["deleted"] | None = None
     name: str
     lifecycle_status: str
@@ -370,31 +459,6 @@ class HoldingRoleWrite(StrictRequest):
 
 class CatalogueLinkWrite(StrictRequest):
     catalogue_item_id: UUID | None
-
-
-class AcquisitionWrite(StrictRequest):
-    acquisition_type: Literal["purchase", "gift", "exchange", "inheritance", "other"]
-    date: HistoricalDate | None = None
-    seller_name: str | None = Field(default=None, max_length=200)
-    source: str | None = Field(default=None, max_length=300)
-    price: MoneyAmount | None = None
-    currency: str | None = Field(default=None, min_length=3, max_length=3)
-    notes: str | None = Field(default=None, max_length=50_000)
-
-    @field_validator("seller_name", "source", "currency", "notes")
-    @classmethod
-    def clean_strings(cls, value: str | None) -> str | None:
-        return _clean_optional(value)
-
-    @model_validator(mode="after")
-    def validate_money(self) -> AcquisitionWrite:
-        self.currency = validate_amount_currency(self.price, self.currency)
-        return self
-
-
-class AcquisitionResponse(AcquisitionWrite):
-    id: UUID
-    collection_item_id: UUID
 
 
 class PackagingWrite(StrictRequest):
@@ -503,6 +567,9 @@ def _item_response(
     item: CollectionItem,
     *,
     image_projection: OwnerImageProjectionResponse | None = None,
+    saratov_ids: set[UUID],
+    settings: Settings,
+    locale: str,
     include_legacy_thumbnail: bool = False,
 ) -> ItemResponse:
     projection = image_projection or empty_owner_image_projection()
@@ -513,10 +580,19 @@ def _item_response(
         and projection.display_image.is_primary is True
         else None
     )
+    selection = saved_selection(item)
+    section = PUBLIC_MANUFACTURER_GROUP_SARATOV if item.id in saratov_ids else None
     return ItemResponse(
         id=item.id,
         collection_id=item.collection_id,
         catalogue_item_id=item.catalogue_item_id,
+        catalogue_selection=selection,
+        catalogue_section_key=section,
+        catalogue_factory=(
+            generation_factory(settings, selection.item_id, selection.generation_key, locale)
+            if section and selection and selection.generation_key
+            else None
+        ),
         catalogue_link_state=projection.catalogue_link_state,
         name=item.name,
         lifecycle_status=item.lifecycle_status,
@@ -581,11 +657,17 @@ async def _owner_item_response(
         items=[item],
         derivative_kind=derivative_kind,
     )
-    return _item_response(
+    result = _item_response(
         item,
         image_projection=projections[item.id],
+        settings=request.app.state.settings,
+        locale=requested_locale(request),
+        saratov_ids=await saratov_copy_ids(session, [item]),
         include_legacy_thumbnail=include_legacy_thumbnail,
     )
+
+    result.copy_history = await _read_history(session, item)
+    return result
 
 
 async def _owned_collection(
@@ -1106,6 +1188,23 @@ async def _apply_item_fields(
     owner_user_id: UUID,
 ) -> None:
     values = payload.model_dump(exclude_unset=True)
+    values.pop("expected_updated_at", None)
+    values.pop("catalogue_selection", None)
+    values.pop("shelf_section", None)
+    values.pop("copy_history", None)
+    if item.catalogue_selection and any(
+        field in values and values[field] != getattr(item, field)
+        for field in ("colour", "colour_hex")
+    ):
+        # A manually repainted copy keeps its generation and execution, not the old artwork.
+        values.setdefault("colour_hex", None)
+        item.catalogue_selection = {
+            **item.catalogue_selection,
+            "colour_id": None,
+            "colour": None,
+            "image_colour_id": None,
+            "media_id": None,
+        }
     has_production = "production_date" in payload.model_fields_set
     if has_production:
         values.pop("production_date", None)
@@ -1120,6 +1219,136 @@ async def _apply_item_fields(
     if has_production:
         for key, value in _date_values(payload.production_date, "production").items():
             setattr(item, key, value)
+
+
+async def _check_departure_date(
+    session: AsyncSession, item: CollectionItem, left: HistoricalDate
+) -> None:
+    last_day = left.end or left.start
+    if last_day:
+        acquired = await session.scalar(
+            select(Acquisition.date_start).where(
+                Acquisition.owner_user_id == item.owner_user_id,
+                Acquisition.collection_item_id == item.id,
+            )
+        )
+        if acquired and acquired > last_day:
+            raise auth_error("INVALID_SHELF_DATES", status.HTTP_422_UNPROCESSABLE_CONTENT)
+
+
+async def _check_acquisition_date(
+    session: AsyncSession, item: CollectionItem, acquired: HistoricalDate | None
+) -> None:
+    if acquired and acquired.start and item.lifecycle_status != LifecycleStatus.OWNED:
+        active = await _active_departure(session, item)
+        last_day = (active.occurred_end or active.occurred_start) if active else None
+        if last_day and acquired.start > last_day:
+            raise auth_error("INVALID_SHELF_DATES", status.HTTP_422_UNPROCESSABLE_CONTENT)
+
+
+async def _place_on_shelf(
+    session: AsyncSession,
+    request: Request,
+    item: CollectionItem,
+    target: ShelfSection,
+    *,
+    undo_disposition: bool = False,
+    departure_data: Departure | None = None,
+) -> None:
+    """Change one locked physical copy atomically, retaining its media and history."""
+
+    def record(action: str, disposition: Disposition | None = None) -> None:
+        audit(
+            session,
+            action=action,
+            target_user_id=item.owner_user_id,
+            actor_user_id=item.owner_user_id,
+            request_id=_request_id(request),
+            resource_type="disposition" if disposition else "collection_item",
+            resource_id=disposition.id if disposition else item.id,
+        )
+
+    if target == "archive":
+        previous = None
+        if item.lifecycle_status != LifecycleStatus.OWNED:
+            if departure_data is None:
+                return
+            previous = await _active_departure(session, item, lock=True)
+            if previous is None:
+                raise auth_error("DISPOSITION_NOT_ACTIVE", status.HTTP_409_CONFLICT)
+            previous.voided_at = utcnow()
+            previous.void_reason = "Corrected by the owner"
+            await session.flush()
+            record("disposition.voided", previous)
+        data = departure_data or Departure()
+        await _check_departure_date(session, item, data.date)
+        departure = Disposition(
+            collection_item_id=item.id,
+            owner_user_id=item.owner_user_id,
+            kind=data.kind,
+            amount=data.amount,
+            currency=data.currency,
+            prior_holding_role=previous.prior_holding_role if previous else item.holding_role,
+            correction_of_id=previous.id if previous else None,
+            channel=previous.channel if previous else None,
+            counterparty=previous.counterparty if previous else None,
+            notes=previous.notes if previous else None,
+            **_date_values(data.date, "occurred"),
+        )
+        session.add(departure)
+        item.lifecycle_status = LIFECYCLE_FOR_DISPOSITION[data.kind]
+        item.updated_at = utcnow()
+        if not previous:
+            item.archived_at = utcnow()
+        await session.flush()
+        record("disposition.created", departure)
+        if not previous:
+            record("item.archived")
+        return
+
+    if departure_data is not None:
+        raise auth_error("INVALID_SHELF", status.HTTP_422_UNPROCESSABLE_CONTENT)
+    if item.lifecycle_status != LifecycleStatus.OWNED:
+        if not undo_disposition:
+            raise auth_error("DISPOSITION_CONFIRMATION_REQUIRED", status.HTTP_409_CONFLICT)
+        active = await _active_departure(session, item, lock=True)
+        if active is None:
+            raise auth_error("DISPOSITION_NOT_ACTIVE", status.HTTP_409_CONFLICT)
+        active.voided_at = utcnow()
+        active.void_reason = "Returned from the archive by the owner"
+        item.lifecycle_status = LifecycleStatus.OWNED
+        item.archived_at = None
+        item.holding_role = active.prior_holding_role
+        record("disposition.voided", active)
+
+    role = HoldingRole.DUPLICATE if target == "duplicates" else HoldingRole.COLLECTION
+    if item.holding_role != role:
+        item.holding_role = role
+        record("item.holding_role_changed")
+
+
+@router.post("/items/{item_id}/shelf", response_model=ItemResponse)
+async def transfer_shelf_item(
+    item_id: UUID,
+    payload: ShelfTransfer,
+    request: Request,
+    auth: UnsafeAuth,
+    session: DBSession,
+) -> ItemResponse:
+    async with session.begin():
+        item = await _owned_item(session, auth.user.id, item_id, lock=True)
+        await _owned_collection(session, auth.user.id, item.collection_id, active_required=True)
+        if item.updated_at != payload.expected_updated_at:
+            raise auth_error("ITEM_CHANGED", status.HTTP_409_CONFLICT)
+        await _place_on_shelf(
+            session,
+            request,
+            item,
+            payload.target,
+            undo_disposition=payload.undo_disposition,
+            departure_data=payload.departure,
+        )
+    return await _owner_item_response(request, session, auth.user.id, item)
 
 
 @router.post(
@@ -1138,16 +1367,18 @@ async def create_item(
         await _owned_collection(
             session, auth.user.id, collection_id, lock=True, active_required=True
         )
+        catalogue_item = None
         if payload.catalogue_item_id is not None:
-            catalogue_item = await session.scalar(
-                select(CatalogueItem)
-                .where(
-                    CatalogueItem.id == payload.catalogue_item_id,
-                    CatalogueItem.editorial_state == "published",
-                    CatalogueItem.merged_into_id.is_(None),
-                )
-                .with_for_update(read=True)
+            query = select(CatalogueItem).where(
+                CatalogueItem.id == payload.catalogue_item_id,
+                CatalogueItem.editorial_state == "published",
+                CatalogueItem.merged_into_id.is_(None),
             )
+            if payload.catalogue_selection is not None:
+                query = query.join(CatalogueManufacturer).where(
+                    CatalogueManufacturer.editorial_state == "published"
+                )
+            catalogue_item = await session.scalar(query.with_for_update(read=True))
             if catalogue_item is None:
                 raise auth_error("CATALOGUE_ITEM_NOT_FOUND", status.HTTP_404_NOT_FOUND)
         item = CollectionItem(
@@ -1158,8 +1389,27 @@ async def create_item(
             holding_role=HoldingRole.COLLECTION,
             catalogue_item_id=payload.catalogue_item_id,
         )
-        session.add(item)
         await _apply_item_fields(session, item, payload, auth.user.id)
+        if payload.catalogue_selection is not None:
+            try:
+                if catalogue_item is None:
+                    raise InvalidChoice
+                selection, colour_hex = await resolve_choice(
+                    session, request.app.state.settings, catalogue_item, payload.catalogue_selection
+                )
+            except InvalidChoice as exc:
+                raise auth_error(
+                    "INVALID_CATALOGUE_SELECTION", status.HTTP_422_UNPROCESSABLE_CONTENT
+                ) from exc
+            item.catalogue_selection = selection.model_dump(mode="json")
+            locale = requested_locale(request, auth.user.preferred_locale or "en")
+            item.colour = (
+                (selection.colour.ru if locale == "ru" else selection.colour.en)[:100]
+                if selection.colour
+                else None
+            )
+            item.colour_hex = colour_hex.upper() if colour_hex else None
+        session.add(item)
         await session.flush()
         audit(
             session,
@@ -1169,6 +1419,14 @@ async def create_item(
             resource_id=item.id,
             request_id=_request_id(request),
             actor_user_id=auth.user.id,
+        )
+        await _write_history(session, request, item, payload.copy_history)
+        await _place_on_shelf(
+            session,
+            request,
+            item,
+            payload.shelf_section,
+            departure_data=payload.copy_history.departure if payload.copy_history else None,
         )
     return await _owner_item_response(request, session, auth.user.id, item)
 
@@ -1275,10 +1533,14 @@ async def list_items(
         items=items,
         derivative_kind="thumbnail",
     )
+    saratov_ids = await saratov_copy_ids(session, items)
     return ItemPage(
         items=[
             _item_response(
                 item,
+                saratov_ids=saratov_ids,
+                settings=request.app.state.settings,
+                locale=requested_locale(request),
                 image_projection=projections[item.id],
                 include_legacy_thumbnail=True,
             )
@@ -1301,17 +1563,12 @@ async def get_item(
     image_kind: Literal["thumbnail", "detail"] = "detail",
 ) -> ItemResponse:
     item = await _owned_item(session, auth.user.id, item_id)
-    projections = await owner_image_projections(
+    return await _owner_item_response(
+        request,
         session,
-        cast(ObjectStorage, request.app.state.storage),
-        request.app.state.settings,
-        owner_user_id=auth.user.id,
-        items=[item],
-        derivative_kind=image_kind,
-    )
-    return _item_response(
+        auth.user.id,
         item,
-        image_projection=projections[item.id],
+        derivative_kind=image_kind,
         include_legacy_thumbnail=image_kind == "thumbnail",
     )
 
@@ -1339,6 +1596,8 @@ async def set_item_catalogue_link(
                 item=item,
                 catalogue_item_id=resolved_catalogue_item_id,
             )
+        if item.catalogue_item_id != resolved_catalogue_item_id:
+            item.catalogue_selection = None
         item.catalogue_item_id = resolved_catalogue_item_id
         audit(
             session,
@@ -1364,7 +1623,19 @@ async def update_item(
 ) -> ItemResponse:
     async with session.begin():
         item = await _owned_item(session, auth.user.id, item_id, lock=True)
+        if (
+            payload.expected_updated_at is not None
+            and payload.expected_updated_at != item.updated_at
+        ):
+            raise auth_error("ITEM_CHANGED", status.HTTP_409_CONFLICT)
         await _apply_item_fields(session, item, payload, auth.user.id)
+        await _write_history(session, request, item, payload.copy_history)
+        if payload.copy_history and payload.copy_history.departure:
+            if item.lifecycle_status == LifecycleStatus.OWNED:
+                raise auth_error("INVALID_SHELF", status.HTTP_422_UNPROCESSABLE_CONTENT)
+            await _place_on_shelf(
+                session, request, item, "archive", departure_data=payload.copy_history.departure
+            )
     return await _owner_item_response(request, session, auth.user.id, item)
 
 
@@ -1432,33 +1703,10 @@ async def put_acquisition(
     item_id: UUID, payload: AcquisitionWrite, auth: UnsafeAuth, session: DBSession
 ) -> AcquisitionResponse:
     async with session.begin():
-        await _owned_item(session, auth.user.id, item_id, lock=True)
-        row = (
-            await session.execute(
-                select(Acquisition)
-                .where(
-                    Acquisition.collection_item_id == item_id,
-                    Acquisition.owner_user_id == auth.user.id,
-                )
-                .with_for_update()
-            )
-        ).scalar_one_or_none()
-        values: dict[str, object | None] = {
-            "acquisition_type": payload.acquisition_type,
-            "seller_name": payload.seller_name,
-            "source": payload.source,
-            "price": payload.price,
-            "currency": payload.currency,
-            "notes": payload.notes,
-            **_date_values(payload.date, "date"),
-        }
-        if row is None:
-            row = Acquisition(collection_item_id=item_id, owner_user_id=auth.user.id, **values)
-            session.add(row)
-        else:
-            for key, value in values.items():
-                setattr(row, key, value)
-        await session.flush()
+        item = await _owned_item(session, auth.user.id, item_id, lock=True)
+        await _check_acquisition_date(session, item, payload.date)
+        row = await _save_acquisition(session, auth.user.id, item_id, payload)
+        item.updated_at = utcnow()
     return _acquisition_response(row)
 
 
@@ -1740,4 +1988,224 @@ async def put_characteristic_values(
     return [
         CharacteristicValueResponse(definition_id=row.definition_id, value=row.value_json)
         for row in rows
+    ]
+
+
+async def _save_acquisition(
+    session: AsyncSession, owner: UUID, item_id: UUID, payload: AcquisitionWrite
+) -> Acquisition:
+    row = (
+        await session.execute(
+            select(Acquisition)
+            .where(
+                Acquisition.collection_item_id == item_id,
+                Acquisition.owner_user_id == owner,
+            )
+            .with_for_update()
+        )
+    ).scalar_one_or_none()
+    values: dict[str, object | None] = {
+        "acquisition_type": payload.acquisition_type,
+        "seller_name": payload.seller_name,
+        "source": payload.source,
+        "price": payload.price,
+        "currency": payload.currency,
+        "notes": payload.notes,
+        **_date_values(payload.date, "date"),
+    }
+    if row is None:
+        row = Acquisition(collection_item_id=item_id, owner_user_id=owner, **values)
+        session.add(row)
+    else:
+        for key, value in values.items():
+            setattr(row, key, value)
+    await session.flush()
+    return row
+
+
+async def _active_departure(
+    session: AsyncSession, item: CollectionItem, *, lock: bool = False
+) -> Disposition | None:
+    query = select(Disposition).where(
+        Disposition.collection_item_id == item.id,
+        Disposition.owner_user_id == item.owner_user_id,
+        Disposition.voided_at.is_(None),
+    )
+    return (await session.execute(query.with_for_update() if lock else query)).scalar_one_or_none()
+
+
+def _departure(row: Disposition | None) -> Departure | None:
+    if row is None:
+        return None
+    return Departure(
+        kind=DispositionKind(row.kind),
+        date=_date_from_columns(row, "occurred") or HistoricalDate(precision="unknown"),
+        amount=row.amount,
+        currency=row.currency,
+    )
+
+
+async def _read_history(session: AsyncSession, item: CollectionItem) -> CopyHistory | None:
+    acquisition = await session.scalar(
+        select(Acquisition).where(
+            Acquisition.collection_item_id == item.id,
+            Acquisition.owner_user_id == item.owner_user_id,
+        )
+    )
+    package = next(
+        (
+            r
+            for r in await _packaging_rows(session, item.owner_user_id, item.id)
+            if r.voided_at is None
+        ),
+        None,
+    )
+    departure = (
+        None
+        if item.lifecycle_status == LifecycleStatus.OWNED
+        else await _active_departure(session, item)
+    )
+    if not (acquisition or package or departure):
+        return None
+    return CopyHistory(
+        acquisition=_acquisition_response(acquisition) if acquisition else None,
+        packaging=package.description if package else None,
+        departure=_departure(departure),
+    )
+
+
+async def _write_history(
+    session: AsyncSession, request: Request, item: CollectionItem, data: CopyHistory | None
+) -> None:
+    if not data:
+        return
+    owner = item.owner_user_id
+    if data.acquisition:
+        if not data.departure:
+            await _check_acquisition_date(session, item, data.acquisition.date)
+        await _save_acquisition(session, owner, item.id, data.acquisition)
+    if "packaging" in data.model_fields_set:
+        row = next(
+            (r for r in await _packaging_rows(session, owner, item.id) if r.voided_at is None), None
+        )
+        if row or data.packaging:
+            action = "packaging.corrected" if row else "packaging.created"
+            if row is None:
+                row = PackagingRecord(
+                    owner_user_id=owner,
+                    collection_item_id=item.id,
+                    presence="unknown",
+                    kind="unknown",
+                    condition="unknown",
+                )
+                session.add(row)
+            row.description = data.packaging
+            await session.flush()
+            audit(
+                session,
+                action=action,
+                target_user_id=owner,
+                actor_user_id=owner,
+                request_id=_request_id(request),
+                resource_type="packaging_record",
+                resource_id=row.id,
+            )
+    item.updated_at = utcnow()
+
+
+class LedgerEntry(BaseModel):
+    id: UUID
+    name: str
+    manufacturer: str | None
+    section: ShelfSection
+    pending_photos: bool
+    acquisition_type: str | None
+    date: HistoricalDate | None
+    price: Decimal | None
+    currency: str | None
+    departure: Departure | None
+
+
+@router.get("/search/shelf/history", response_model=list[LedgerEntry])
+async def shelf_history(
+    request: Request, response: Response, auth: CurrentAuth, session: DBSession
+) -> list[LedgerEntry]:
+    """One row per physical copy, independent of filters. No seller, notes or media grants."""
+    response.headers["Cache-Control"] = "private, no-store"
+    owner = auth.user.id
+    rows = section_rows(owner, None, requested_locale(request, auth.user.preferred_locale or "en"))
+    query = (
+        select(
+            CollectionItem.id,
+            CollectionItem.name,
+            CollectionItem.lifecycle_status,
+            CollectionItem.holding_role,
+            rows.c.manufacturer,
+            select(Media.id)
+            .where(
+                Media.owner_user_id == owner,
+                Media.collection_item_id == CollectionItem.id,
+                Media.deleted_at.is_(None),
+                Media.processing_status.in_(
+                    [MediaStatus.AWAITING_UPLOAD, MediaStatus.QUARANTINED, MediaStatus.PROCESSING]
+                ),
+            )
+            .exists(),
+            Acquisition,
+            Disposition,
+        )
+        .select_from(CollectionItem)
+        .join(rows, rows.c.id == CollectionItem.id)
+        .options(
+            load_only(
+                Acquisition.acquisition_type,
+                Acquisition.date_start,
+                Acquisition.date_end,
+                Acquisition.date_precision,
+                Acquisition.date_display_text,
+                Acquisition.price,
+                Acquisition.currency,
+            ),
+            load_only(
+                Disposition.kind,
+                Disposition.occurred_start,
+                Disposition.occurred_end,
+                Disposition.occurred_precision,
+                Disposition.occurred_display_text,
+                Disposition.amount,
+                Disposition.currency,
+            ),
+        )
+        .outerjoin(
+            Acquisition,
+            (Acquisition.collection_item_id == CollectionItem.id)
+            & (Acquisition.owner_user_id == owner),
+        )
+        .outerjoin(
+            Disposition,
+            (Disposition.collection_item_id == CollectionItem.id)
+            & (Disposition.owner_user_id == owner)
+            & Disposition.voided_at.is_(None),
+        )
+        .where(CollectionItem.owner_user_id == owner)
+        .order_by(CollectionItem.id)
+    )
+    return [
+        LedgerEntry(
+            id=identity,
+            name=name,
+            manufacturer=maker,
+            pending_photos=pending,
+            section="archive"
+            if lifecycle != LifecycleStatus.OWNED
+            else ("duplicates" if role == HoldingRole.DUPLICATE else "collection"),
+            acquisition_type=a.acquisition_type if a else None,
+            date=_date_from_columns(a, "date") if a else None,
+            price=a.price if a else None,
+            currency=a.currency if a else None,
+            departure=_departure(d),
+        )
+        for identity, name, lifecycle, role, maker, pending, a, d in (
+            await session.execute(query)
+        ).tuples()
     ]

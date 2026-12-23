@@ -1,0 +1,130 @@
+@let v = draft();
+@let hasAcquisition = !!(read(v.acquired) || v.price.trim() || v.source.trim());
+<fieldset [disabled]="disabled()">
+  @if (!onlyDeparture()) {
+    <details [open]="expanded()">
+      <summary i18n="@@ledgerDetails">Acquisition and packaging</summary>
+      <div class="fields">
+        <label
+          ><span i18n="@@ledgerMethod">Acquired by</span>
+          <select
+            [ngModel]="v.method || (hasAcquisition ? 'purchase' : '')"
+            (ngModelChange)="v.method = $event"
+            [ngModelOptions]="opts"
+          >
+            <option
+              value=""
+              [disabled]="!!previous()?.acquisition || hasAcquisition"
+              i18n="@@ledgerUnspecified"
+            >
+              Not specified
+            </option>
+            @for (pair of methods; track pair[0]) {
+              <option [value]="pair[0]">{{ pair[1] }}</option>
+            }
+          </select></label
+        >
+        <app-history-date
+          class="wide"
+          label="Date acquired"
+          i18n-label="@@ledgerAcquired"
+          [draft]="v.acquired"
+        />
+        <div class="money">
+          <label>
+            @if (!v.method || v.method === 'purchase') {
+              <span i18n="@@ledgerPrice">Purchase price</span>
+            } @else {
+              <span i18n="@@ledgerValue">Value</span>
+            }
+            <input
+              type="text"
+              inputmode="decimal"
+              placeholder="0,00"
+              [(ngModel)]="v.price"
+              [ngModelOptions]="opts"
+          /></label>
+          <label
+            ><span i18n="@@ledgerCurrency">Currency</span
+            ><input
+              type="text"
+              maxlength="3"
+              class="code"
+              [(ngModel)]="v.currency"
+              [ngModelOptions]="opts"
+          /></label>
+        </div>
+        <label class="wide"
+          ><span i18n="@@ledgerSource">Where or from whom</span
+          ><input
+            type="text"
+            maxlength="300"
+            [(ngModel)]="v.source"
+            [ngModelOptions]="opts"
+            placeholder="Shop, auction or seller"
+            i18n-placeholder="@@ledgerShop"
+        /></label>
+        <label class="wide"
+          ><span i18n="@@ledgerPackaging">Packaging</span
+          ><textarea
+            rows="2"
+            maxlength="50000"
+            [(ngModel)]="v.packaging"
+            [ngModelOptions]="opts"
+            placeholder="Original box, insert, no box…"
+            i18n-placeholder="@@ledgerBox"
+          ></textarea>
+        </label>
+      </div>
+    </details>
+  }
+  @if (archive()) {
+    <div class="fields exit">
+      <label
+        ><span i18n="@@ledgerDeparture">Departure</span
+        ><select [(ngModel)]="v.kind" [ngModelOptions]="opts">
+          @for (pair of departures; track pair[0]) {
+            <option [value]="pair[0]">{{ pair[1] }}</option>
+          }
+        </select></label
+      >
+      <app-history-date
+        class="wide"
+        label="Date of departure"
+        i18n-label="@@ledgerLeft"
+        [draft]="v.left"
+      />
+      @if (v.kind === 'sale') {
+        <div class="money">
+          <label
+            ><span i18n="@@ledgerSalePrice">Sale price</span
+            ><input
+              type="text"
+              inputmode="decimal"
+              placeholder="0,00"
+              [(ngModel)]="v.proceeds"
+              [ngModelOptions]="opts"
+          /></label>
+          <label
+            ><span i18n="@@ledgerCurrency">Currency</span
+            ><input
+              type="text"
+              maxlength="3"
+              class="code"
+              [(ngModel)]="v.saleCurrency"
+              [ngModelOptions]="opts"
+          /></label>
+        </div>
+      }
+    </div>
+  }
+  @if (
+    read(v.acquired) !== undefined &&
+    (!archive() || read(v.left) !== undefined) &&
+    !valid(v, archive(), onlyDeparture())
+  ) {
+    <p role="alert" i18n="@@ledgerInvalid">
+      Check the dates, non-negative amounts and three-letter currency codes.
+    </p>
+  }
+</fieldset>

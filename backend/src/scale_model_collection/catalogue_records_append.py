@@ -24,8 +24,11 @@ from scale_model_collection.catalogue_domain import normalize_catalogue_name
 from scale_model_collection.catalogue_ingestion import NormalizedCatalogueCandidate, sha256_json
 from scale_model_collection.catalogue_selective_append import (
     ACTOR_FIELDS,
+    APPEND_SOURCE_REVISIONS,
     AppendObject,
     AppendPlan,
+    AppendSourceRevision,
+    AppendTargetRevision,
     SelectiveAppendError,
     StrictModel,
     _install_reserved_objects,
@@ -101,8 +104,8 @@ class ReviewedRecordIdentity(StrictModel):
 
 class RecordsAppendBundle(StrictModel):
     schema_version: Literal["technopark-bauer-records-append-v1"]
-    source_revision: Literal["20261213_0086"]
-    target_revision: Literal["20261117_0080", "20261213_0086"]
+    source_revision: AppendSourceRevision
+    target_revision: AppendTargetRevision
     root_review_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     approved_record_scope_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     existing_maker: ExistingMakerBridge
@@ -834,7 +837,8 @@ async def ensure_source_record_brands(
     if (
         not expected_database.endswith("_test")
         or await session.scalar(text("SELECT current_database()")) != expected_database
-        or await session.scalar(text("SELECT version_num FROM alembic_version")) != "20261213_0086"
+        or await session.scalar(text("SELECT version_num FROM alembic_version"))
+        not in APPEND_SOURCE_REVISIONS
         or not re.fullmatch("[0-9a-f]{64}", root_review_sha256)
         or len(names) != len(set(names))
         or not set(names) <= APPROVED_NEW_BRANDS

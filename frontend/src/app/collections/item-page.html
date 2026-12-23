@@ -1,6 +1,6 @@
 <section class="item-workspace" [attr.aria-busy]="loading() || saving()">
   <a
-    [routerLink]="workspace.path('/collections')"
+    routerLink="/collections"
     [queryParams]="collectionListReturnQuery()"
     class="back"
     i18n="@@backCollections"
@@ -46,16 +46,14 @@
             </button>
             <a
               class="button-link continue-action"
-              [routerLink]="workspace.path('/collections')"
+              routerLink="/collections"
               [queryParams]="collectionReturnQuery({ collectionId: current.collection_id })"
               i18n="@@continueAction"
               >Continue</a
             >
           </div>
         } @else if (!recentlyAdded()) {
-          <a [routerLink]="workspace.path('/catalogue')" i18n="@@browseCatalogue"
-            >Browse Catalogue</a
-          >
+          <a routerLink="/catalogue" i18n="@@browseCatalogue">Browse Catalogue</a>
         }
       </section>
     }
@@ -165,13 +163,9 @@
               i18n-aria-label="@@emptyMediaAccessibleLabel"
             >
               <span class="no-photo-icon" aria-hidden="true"></span>
-              @if (workspace.demo) {
-                <strong i18n="@@demoItemNoImage">No illustration for this item</strong>
-              } @else {
-                <strong i18n="@@emptyMediaTitle">Make this item yours</strong>
-                <span i18n="@@emptyMediaDescription">Add a photo of your collection item.</span>
-              }
-              @if (!workspace.demo && !current.deleted_at && !editing()) {
+              <strong i18n="@@emptyMediaTitle">Make this item yours</strong>
+              <span i18n="@@emptyMediaDescription">Add a photo of your collection item.</span>
+              @if (!current.deleted_at && !editing()) {
                 <button
                   class="primary"
                   type="button"
@@ -211,7 +205,7 @@
                   </small>
                 }
               </div>
-              @if (!workspace.demo && !current.deleted_at && !editing()) {
+              @if (!current.deleted_at && !editing()) {
                 <button
                   class="prototype-add-photo"
                   type="button"
@@ -269,7 +263,7 @@
                 }
               </button>
             }
-            @if (!workspace.demo && !current.deleted_at && !editing()) {
+            @if (!current.deleted_at && !editing()) {
               <button
                 class="hero-thumbnail hero-add-photo"
                 type="button"
@@ -366,35 +360,31 @@
                       Remove model
                     </button>
                   }
-                  @if (!workspace.demo) {
+                  <button
+                    type="button"
+                    (click)="openCustomEvent($event.currentTarget)"
+                    [disabled]="historyActionPending()"
+                    i18n="@@addEventAction"
+                  >
+                    Add event
+                  </button>
+                  @if (current.lifecycle_status === 'owned') {
                     <button
                       type="button"
-                      (click)="openCustomEvent($event.currentTarget)"
-                      [disabled]="historyActionPending()"
-                      i18n="@@addEventAction"
+                      (click)="move()"
+                      [disabled]="holdingRolePending()"
+                      [attr.aria-busy]="holdingRolePending()"
                     >
-                      Add event
+                      {{ moveLabel() }}
                     </button>
-                  }
-                  @if (current.lifecycle_status === 'owned') {
-                    @if (!workspace.demo) {
-                      <button
-                        type="button"
-                        (click)="move()"
-                        [disabled]="holdingRolePending()"
-                        [attr.aria-busy]="holdingRolePending()"
-                      >
-                        {{ moveLabel() }}
-                      </button>
-                      <button
-                        type="button"
-                        (click)="openValuation($event.currentTarget)"
-                        [disabled]="historyActionPending()"
-                        i18n="@@addValuation"
-                      >
-                        Add valuation
-                      </button>
-                    }
+                    <button
+                      type="button"
+                      (click)="openValuation($event.currentTarget)"
+                      [disabled]="historyActionPending()"
+                      i18n="@@addValuation"
+                    >
+                      Add valuation
+                    </button>
                   } @else if (current.archived_at) {
                     <button
                       type="button"
@@ -531,7 +521,7 @@
               <dt i18n="@@collectionContext">Collection</dt>
               <dd>
                 <a
-                  [routerLink]="workspace.path('/collections')"
+                  routerLink="/collections"
                   [queryParams]="{
                     collectionId: collection.id,
                     section: collectionSection(current),
@@ -589,7 +579,7 @@
             </p>
           }
         }
-        @if (!workspace.demo && !current.deleted_at) {
+        @if (!current.deleted_at) {
           <details
             class="visibility-control"
             [open]="visibilityDetailsOpen()"
@@ -694,7 +684,7 @@
             </div>
           </details>
         }
-        @if (!workspace.demo && capabilities.messagingExchangeEnabled() && !current.deleted_at) {
+        @if (capabilities.messagingExchangeEnabled() && !current.deleted_at) {
           <section
             class="exchange-control"
             aria-labelledby="item-exchange-heading"
@@ -847,7 +837,7 @@
             <span class="catalogue-no-image" aria-hidden="true">◇</span>
           }
           <p>
-            <a [routerLink]="workspace.link('/catalogue/items', reference.id)">{{
+            <a [routerLink]="['/catalogue/items', reference.id]">{{
               catalogueReferenceLabel(reference)
             }}</a>
           </p>
@@ -992,7 +982,7 @@
                 </li>
               }
             </ul>
-          } @else if (!workspace.demo) {
+          } @else {
             <p class="hint" i18n="@@catalogueNoSuggestions">No reliable suggestions found.</p>
           }
         }
@@ -1001,15 +991,9 @@
         !current.archived_at && !current.deleted_at && !catalogueLoading() && catalogueSearchOpen()
       ) {
         <form class="catalogue-search" (ngSubmit)="searchCatalogue()">
-          @if (workspace.demo) {
-            <label for="catalogue-search" i18n="@@itemDemoCatalogueSearch"
-              >Search the demo catalogue</label
-            >
-          } @else {
-            <label for="catalogue-search" i18n="@@catalogueManualSearchLabel"
-              >Search Catalogue manually</label
-            >
-          }
+          <label for="catalogue-search" i18n="@@catalogueManualSearchLabel"
+            >Search Catalogue manually</label
+          >
           <span class="catalogue-search-row">
             <input
               id="catalogue-search"
@@ -1047,10 +1031,6 @@
           @if (catalogueSearchResults().length) {
             <p role="status" i18n="@@itemCatalogueSearchResultProgress">
               Showing {{ catalogueSearchResults().length }} of {{ resultPage.total }} results
-            </p>
-          } @else if (workspace.demo) {
-            <p role="status" i18n="@@itemDemoCatalogueEmpty">
-              This model may be outside the demo catalogue. You can leave it unlinked.
             </p>
           } @else {
             <p role="status" i18n="@@catalogueSearchEmpty">
@@ -2060,7 +2040,7 @@
             <button type="button" (click)="retryHistory()" i18n="@@retry">Retry</button>
           </div>
         </section>
-      } @else if (!workspace.demo && !timeline().length) {
+      } @else if (!timeline().length) {
         <section class="collector-section history-state">
           <p class="empty-state" i18n="@@historyEmpty">
             No history has been recorded for this item yet.
@@ -2401,7 +2381,7 @@
           </div>
         </details>
       }
-      @if (!workspace.demo && photoManagement()) {
+      @if (photoManagement()) {
         <div class="photo-management-backdrop" [attr.inert]="unsavedDialogOpen() ? '' : null">
           <section
             appDialogFocus
@@ -2498,7 +2478,7 @@
                 </button>
               </div>
             }
-            <label class="upload-button" [class.disabled]="uploading() || activeMediaCount() >= 10"
+            <label class="upload-button" [class.disabled]="uploading() || activeMediaCount() >= 5"
               ><span>
                 @if (uploading()) {
                   <span i18n="@@mediaUploading">Uploading…</span>
@@ -2509,14 +2489,14 @@
                 type="file"
                 multiple
                 accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
-                [disabled]="uploading() || activeMediaCount() >= 10"
+                [disabled]="uploading() || activeMediaCount() >= 5"
                 (change)="uploadFiles($event)" /></label
             ><small i18n="@@mediaLimits"
-              >JPEG, PNG, WebP, HEIC or HEIF · up to 20 MiB · 10 photos</small
+              >JPEG, PNG, WebP, HEIC or HEIF · up to 20 MiB · 5 photos</small
             >
-            @if (activeMediaCount() >= 10) {
+            @if (activeMediaCount() >= 5) {
               <p class="operation-status media-feedback" role="status" i18n="@@mediaLimitReached">
-                An item can have at most 10 active photos.
+                An item can have at most 5 active photos.
               </p>
             }
             @if (!mediaLoading() && !mediaLoadError() && media().length === 0) {
@@ -2935,22 +2915,19 @@
             <div class="stack-form" [attr.aria-busy]="historyActionPending()">
               @if (removeStep() === 'choice') {
                 <p i18n="@@removeItemQuestion">What happened to this model?</p>
-                @if (!workspace.demo) {
-                  <button
-                    class="primary"
-                    type="button"
-                    data-dialog-initial-focus
-                    data-remove-outcome-choice
-                    (click)="chooseRemovalOutcome()"
-                    i18n="@@removeNoLongerOwned"
-                  >
-                    I no longer own this model
-                  </button>
-                }
+                <button
+                  class="primary"
+                  type="button"
+                  data-dialog-initial-focus
+                  data-remove-outcome-choice
+                  (click)="chooseRemovalOutcome()"
+                  i18n="@@removeNoLongerOwned"
+                >
+                  I no longer own this model
+                </button>
                 <button
                   type="button"
                   data-remove-mistake-choice
-                  [attr.data-dialog-initial-focus]="workspace.demo ? '' : null"
                   (click)="chooseMistakenEntry()"
                   i18n="@@removeAddedByMistake"
                 >
@@ -3128,7 +3105,7 @@
     <div class="load-failure" role="alert">
       <strong>{{ error() }}</strong
       ><a
-        [routerLink]="workspace.path('/collections')"
+        routerLink="/collections"
         [queryParams]="collectionReturnQuery()"
         i18n="@@returnToCollections"
         >Return to collections</a

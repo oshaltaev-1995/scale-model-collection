@@ -8,7 +8,7 @@ from uuid import uuid4
 import pytest
 
 from scale_model_collection.config import Settings
-from scale_model_collection.portable_restore import RestoreRejected, inspect_archive
+from scale_model_collection.portable_restore import RestoreRejected, _portable_file, inspect_archive
 
 
 def _portable_zip(*, extra: dict[str, bytes] | None = None) -> bytes:
@@ -141,3 +141,28 @@ def test_rejects_account_data_and_incomplete_photo_archive(tmp_path: Path) -> No
     if incomplete.exists():
         with pytest.raises(RestoreRejected, match="RESTORE_MANIFEST_MISSING"):
             inspect_archive(incomplete, Settings())
+
+
+def test_web_download_and_standalone_backup_restore_identically(tmp_path: Path) -> None:
+    raw = _portable_zip()
+    settings = Settings()
+    path = tmp_path / "web.zip"
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr("report.pdf", b"report")
+        archive.writestr("collection.pdf", b"collection")
+        archive.writestr("backup.zip", raw)
+    inner = _portable_file(path, settings)
+    assert inner.read_bytes() == raw
+    assert _portable_file(inner, settings) == inner
+    assert inspect_archive(inner, settings).sha256 == hashlib.sha256(raw).digest()
+
+
+@pytest.mark.parametrize("bad_member", ["other.zip", "../collection.pdf", "folder/file.pdf"])
+def test_web_download_rejects_unexpected_members(tmp_path: Path, bad_member: str) -> None:
+    path = tmp_path / "web.zip"
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr("report.pdf", b"report")
+        archive.writestr(bad_member, b"unexpected")
+        archive.writestr("backup.zip", _portable_zip())
+    with pytest.raises(RestoreRejected, match="RESTORE_ARCHIVE_INVALID"):
+        _portable_file(path, Settings())

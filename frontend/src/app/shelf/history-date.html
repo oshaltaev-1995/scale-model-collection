@@ -1,0 +1,94 @@
+@let d = draft();
+<fieldset>
+  <legend>{{ label() }}</legend>
+  <div class="date-row">
+    <select
+      class="precision"
+      aria-label="Date precision"
+      i18n-aria-label="@@ledgerPrecision"
+      [ngModel]="d.mode"
+      [ngModelOptions]="opts"
+      (ngModelChange)="change(d, $event)"
+    >
+      @if (
+        d.original &&
+        d.original.precision !== 'year' &&
+        d.original.precision !== 'month' &&
+        d.original.precision !== 'exact_day'
+      ) {
+        <option value="original" i18n="@@ledgerOriginal">As recorded</option>
+      }
+      <option value="exact_day" i18n="@@ledgerDay">Exact date</option>
+      <option value="month" i18n="@@ledgerMonthYear">Month and year</option>
+      <option value="year" i18n="@@ledgerOnlyYear">Year only</option>
+    </select>
+    <div class="parts">
+      @if (d.mode === 'original') {
+        <span>{{ format.historicalDate(d.original ?? null) }}</span>
+      } @else if (d.mode === 'exact_day') {
+        <input
+          type="date"
+          #day
+          [attr.aria-label]="label()"
+          [value]="d.day"
+          (input)="setDay(d, day)"
+          max="9999-12-31"
+        />
+      } @else {
+        @if (d.mode === 'month') {
+          <select
+            aria-label="Month"
+            i18n-aria-label="@@ledgerMonth"
+            [(ngModel)]="d.month"
+            [ngModelOptions]="opts"
+          >
+            <option value="" i18n="@@ledgerMonth">Month</option>
+            @for (m of months; track m.id) {
+              <option [value]="m.id">{{ m.title }}</option>
+            }
+          </select>
+        }
+        <input
+          class="year"
+          type="text"
+          inputmode="numeric"
+          maxlength="4"
+          autocomplete="off"
+          aria-label="Year"
+          i18n-aria-label="@@ledgerYear"
+          placeholder="Year"
+          i18n-placeholder="@@ledgerYear"
+          [(ngModel)]="d.year"
+          [ngModelOptions]="opts"
+        />
+      }
+      @if (
+        d.mode === 'original' ||
+        d.incomplete ||
+        (d.mode !== 'exact_day' && (d.year || (d.mode === 'month' && d.month)))
+      ) {
+        <button
+          type="button"
+          aria-label="Clear date"
+          i18n-aria-label="@@ledgerClearDate"
+          (click)="clear(d)"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="M3 3l10 10M13 3L3 13"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      }
+    </div>
+  </div>
+  @if (read(d) === undefined) {
+    <small role="alert" i18n="@@ledgerIncomplete"
+      >Complete the date, change its precision or clear it.</small
+    >
+  }
+</fieldset>

@@ -1,0 +1,132 @@
+{
+  "item_id": "f41ada15-7af8-454f-a6d9-445ae3b0ce2a",
+  "number": "A25",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "Патрульный РАФ унаследовал часть деталей пассажирского. На первых машинках можно встретить его индекс А18. Начните с полосы на борту и переднего бампера. Дальше стоит посмотреть, чем покрыто основание.",
+    "en": "The patrol RAF inherited passenger van parts, sometimes even the A18 mark. Start with the side stripe and front bumper, then examine the base finish."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "period": "≈1983",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Белое дно и декаль",
+        "en": "White base and transfer"
+      },
+      "text": {
+        "ru": "У ранних машин блестит передний бампер, а снизу видна белая краска. Рисунок на борту нанесён декалью. Точная дата начала серии остаётся открытой.",
+        "en": "Early vans have a bright bumper, white-painted base and transfer markings. The start date remains approximate."
+      }
+    },
+    {
+      "key": "transition",
+      "period": "1983–1984",
+      "label": {
+        "ru": "Переходные",
+        "en": "Transitional releases"
+      },
+      "clue": {
+        "ru": "Смена покрытий",
+        "en": "Changing finishes"
+      },
+      "text": {
+        "ru": "Бампер стал чёрным, основание получило хромированное покрытие, а надписи начали печатать. Эти перемены шли не одновременно. На машинах 1983–1984 годов осмотрите край полосы у двери. У переводной картинки иногда видна прозрачная плёнка, при тампопечати краска ложится прямо на кузов.",
+        "en": "Black bumpers, plated bases and printed markings arrived in separate steps. On 1983–84 examples inspect the edge of the stripe at the door. A decal may show a clear film at the edge, while pad printing applies the paint directly to the body."
+      }
+    },
+    {
+      "key": "late",
+      "production_ref": "serial",
+      "period": "1984–1986/87",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Тампопечать и А25",
+        "en": "Pad print and A25"
+      },
+      "text": {
+        "ru": "На днище ищите А25 и MADE IN USSR. Известен такой патрульный микроавтобус с коробкой за октябрь 1986 года.",
+        "en": "Look for A25 with MADE IN USSR. One such patrol van is recorded with an October 1986 box."
+      }
+    },
+    {
+      "key": "post",
+      "production_ref": "serial",
+      "period": "1986/87–1988",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Металлический низ без А25",
+        "en": "Metal base without A25"
+      },
+      "text": {
+        "ru": "У первых безномерных машин под покрытием ещё металл. Посмотрите на кромку у колеса и сравните крепление оси с номерной версией.",
+        "en": "The first unnumbered vans still have metal under the finish. Inspect a wheel opening and compare axle fixings."
+      }
+    },
+    {
+      "key": "plain",
+      "production_ref": "marks",
+      "period": "1988–2012",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "Пластмассовое основание",
+        "en": "Plastic base"
+      },
+      "text": {
+        "ru": "Дальше основание стало пластмассовым. Чтобы отделить позднесоветскую патрульную машину от российской, прочтите надписи на бортах и сравните колёса.",
+        "en": "Plastic followed. Distinguish Soviet and Russian patrol vans by reading the side markings and comparing wheels."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "75e3ec15-f643-5d52-b82b-846837e50a24",
+      "generation": "early",
+      "colour_id": "8d743b08-10ac-594b-bebc-cb0bdc49db33",
+      "colour_key": "yellow",
+      "evidence": "Реестр исполнений 14.12 и справочник 1.19"
+    },
+    {
+      "execution_id": "7027a1e3-24e9-5f9d-bff3-35043b2cd51f",
+      "generation": "post",
+      "colour_id": "4a1529c0-c073-52a2-b117-dde47228ecb2",
+      "colour_key": "yellow",
+      "evidence": "Реестр исполнений 14.12 и справочник 1.19"
+    }
+  ],
+  "options": [
+    {
+      "id": "75e3ec15-f643-5d52-b82b-846837e50a24",
+      "generations": [
+        "early",
+        "transition"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · A25"
+    },
+    {
+      "id": "7027a1e3-24e9-5f9d-bff3-35043b2cd51f",
+      "generations": [
+        "transition",
+        "late",
+        "post",
+        "plain"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · A25"
+    }
+  ]
+}

@@ -68,7 +68,7 @@
     }
   </section>
 
-  @if (canManageCatalogue(auth.user())) {
+  @if (canAdministerSite(auth.user())) {
     <section class="panel review-queue" aria-labelledby="review-queue-title">
       <h2 id="review-queue-title" i18n="@@contributionReviewQueueTitle">Review queue</h2>
       @if (!reviewQueue().length) {

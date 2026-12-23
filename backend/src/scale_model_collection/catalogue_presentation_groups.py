@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import Select, and_, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql.elements import ColumnElement
 
@@ -28,6 +28,7 @@ from scale_model_collection.models import (
 from scale_model_collection.models import (
     CataloguePresentationGroupManufacturer as DBCataloguePresentationGroupManufacturer,
 )
+from scale_model_collection.models import CollectionItem
 
 SARATOV_HISTORICAL_LINEAGE_V1 = "saratov-historical-lineage-v1"
 PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI = "deagostini"
@@ -135,6 +136,147 @@ CATALOGUE_PRESENTATION_GROUPS = MappingProxyType(
 )
 
 
+def saratov_label(locale: str) -> str:
+    return "Саратовская линия" if locale == "ru" else "Saratov line"
+
+
+def saratov_description(locale: str) -> str:
+    if locale == "ru":
+        return (
+            "Первые модели выпускал «Тантал» в Саратове. В Марксе линию продолжили "
+            "«Радон», «Агат», «Агат-М» и «Моссар», входящий в группу «Инкотекс»."
+        )
+    return (
+        "Tantal made the first models in Saratov. Production continued in the town of Marks "
+        "at Radon, Agat, Agat-M and Mossar, a member of the Incotex group."
+    )
+
+
+def public_saratov_item_ids() -> Select[tuple[UUID]]:
+    """Only explicit published membership counts, including additions after the initial cohort."""
+    return (
+        select(DBCatalogueItem.id)
+        .join(DBCatalogueManufacturer)
+        .join(DBCataloguePresentationGroupItem)
+        .join(DBCataloguePresentationGroup)
+        .where(
+            DBCatalogueItem.editorial_state == "published",
+            DBCatalogueItem.merged_into_id.is_(None),
+            DBCatalogueManufacturer.editorial_state == "published",
+            DBCataloguePresentationGroup.editorial_state == "published",
+            DBCataloguePresentationGroup.key == SARATOV_HISTORICAL_LINEAGE.key,
+        )
+        .correlate(None)
+    )
+
+
+# Hand-entered copies have no catalogue ID. A factory name alone is ambiguous.
+# Limit this display hint to known factories and an exact published family name.
+_SARATOV_FACTORIES = (
+    "тантал",
+    "по «тантал»",
+    'по "тантал"',
+    "tantal",
+    "tantal production association",
+    "радон",
+    "radon",
+    "агат",
+    "agat",
+    "агат-м",
+    "agat-m",
+    "моссар",
+    "mossar",
+    "инкотекс",
+    "incotex",
+    "саратовская линия",
+    "saratov line",
+)
+
+
+def saratov_copy_predicate() -> ColumnElement[bool]:
+    label = CollectionItem.model_manufacturer
+    linked = (
+        public_saratov_item_ids()
+        .where(
+            DBCatalogueItem.id == CollectionItem.catalogue_item_id,
+            or_(
+                label.is_(None),
+                label.in_(("", saratov_label("en"), saratov_label("ru"))),
+                label == DBCatalogueManufacturer.name,
+                label == DBCatalogueManufacturer.display_name_en,
+                label == DBCatalogueManufacturer.display_name_ru,
+            ),
+        )
+        .correlate(CollectionItem)
+    )
+    name = func.lower(func.btrim(CollectionItem.name))
+    manual = (
+        public_saratov_item_ids()
+        .where(
+            or_(
+                *(
+                    name == func.lower(func.btrim(col))
+                    for col in (
+                        DBCatalogueItem.name,
+                        DBCatalogueItem.display_name_ru,
+                        DBCatalogueItem.display_name_en,
+                    )
+                )
+            )
+        )
+        .correlate(CollectionItem)
+    )
+    return or_(
+        linked.exists(),
+        and_(
+            CollectionItem.catalogue_item_id.is_(None),
+            or_(CollectionItem.scale.is_(None), CollectionItem.scale.in_(("", "1:43"))),
+            func.lower(func.btrim(label)).in_(_SARATOV_FACTORIES),
+            manual.exists(),
+        ),
+    )
+
+
+async def saratov_copy_ids(session: AsyncSession, copies: list[CollectionItem]) -> set[UUID]:
+    """Evaluate the same display rule for an already owner-scoped batch."""
+    if not copies:
+        return set()
+    return set(
+        await session.scalars(
+            select(CollectionItem.id).where(
+                CollectionItem.owner_user_id == copies[0].owner_user_id,
+                CollectionItem.id.in_([item.id for item in copies]),
+                saratov_copy_predicate(),
+            )
+        )
+    )
+
+
+async def saratov_snapshot_labels(
+    session: AsyncSession, item_ids: set[UUID]
+) -> dict[UUID, set[str | None]]:
+    """Recognise default snapshots in either language without rewriting private fields."""
+    if not item_ids:
+        return {}
+    rows = await session.execute(
+        select(DBCatalogueItem.id, DBCatalogueManufacturer)
+        .join(DBCatalogueManufacturer)
+        .where(DBCatalogueItem.id.in_(item_ids), DBCatalogueItem.id.in_(public_saratov_item_ids()))
+    )
+    return {
+        item_id: {
+            None,
+            "",
+            maker.name,
+            maker.display_name_ru,
+            maker.display_name_en,
+            saratov_label("ru"),
+            saratov_label("en"),
+        }
+        for item_id, maker in rows.tuples()
+    }
+
+
 async def public_navigation_groups(session: AsyncSession) -> list[DBCataloguePresentationGroup]:
     return list(
         (
@@ -173,18 +315,7 @@ async def public_manufacturer_group_predicate(
     if group_key == PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM:
         return DBCatalogueManufacturer.normalized_name == "наш автопром"
     if group_key == PUBLIC_MANUFACTURER_GROUP_SARATOV:
-        return DBCatalogueItem.id.in_(
-            select(DBCataloguePresentationGroupItem.catalogue_item_id)
-            .join(
-                DBCataloguePresentationGroup,
-                DBCataloguePresentationGroup.id
-                == DBCataloguePresentationGroupItem.presentation_group_id,
-            )
-            .where(
-                DBCataloguePresentationGroup.key == SARATOV_HISTORICAL_LINEAGE.key,
-                DBCataloguePresentationGroup.editorial_state == "published",
-            )
-        )
+        return DBCatalogueItem.id.in_(public_saratov_item_ids())
     from scale_model_collection.catalogue_manufacturer_scope import maker_scope_predicate
 
     maker_ids = list(

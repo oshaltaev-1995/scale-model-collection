@@ -50,6 +50,98 @@
           <context context-type="linenumber">13,17</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="siteReviewLink" datatype="html">
+        <source>Review catalogue</source>
+        <target state="final">Проверка каталога</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/admin-page.html</context>
+          <context context-type="linenumber">29,30</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+          <context context-type="linenumber">49,52</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+          <context context-type="linenumber">220,223</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteOwner" datatype="html">
+        <source>Owner</source>
+        <target state="final">Владелец</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/admin-page.html</context>
+          <context context-type="linenumber">85,86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteAdministrator" datatype="html">
+        <source>Site administrator</source>
+        <target state="final">Администратор сайта</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/admin-page.html</context>
+          <context context-type="linenumber">87,88</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/admin-page.html</context>
+          <context context-type="linenumber">125,126</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteOwnerNote" datatype="html">
+        <source>The owner has full access to the catalogue and accounts, including administrator appointments.</source>
+        <target state="final">У владельца есть все права на каталог и учётные записи. Только он назначает и снимает администраторов.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/admin-page.html</context>
+          <context context-type="linenumber">119,120</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteRoleVerified" datatype="html">
+        <source>Choose an active account with a verified email address.</source>
+        <target state="final">Для назначения администратора нужна активная учётная запись с подтверждённой почтой.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/admin-page.html</context>
+          <context context-type="linenumber">128,129</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/admin.service.ts</context>
+          <context context-type="linenumber">130</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteAdminNote" datatype="html">
+        <source>Manages the catalogue and user accounts. Only the owner can appoint administrators.</source>
+        <target state="final">Управляет каталогом и учётными записями. Назначать администраторов может только владелец.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/admin-page.html</context>
+          <context context-type="linenumber">130,132</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteRoleProtected" datatype="html">
+        <source>Only the owner can manage site administrators.</source>
+        <target state="final">Управлять учётными записями администраторов может только владелец.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/admin-page.html</context>
+          <context context-type="linenumber">133,135</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/admin.service.ts</context>
+          <context context-type="linenumber">129</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteGrant" datatype="html">
+        <source>Give <x id="PH" equiv-text="user.email"/> access to the catalogue and user accounts?</source>
+        <target state="final">Назначить <x id="PH" equiv-text="user.email"/> администратором сайта с доступом к каталогу и учётным записям?</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/admin-page.ts</context>
+          <context context-type="linenumber">198</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteRevoke" datatype="html">
+        <source>Remove site administrator access for <x id="PH" equiv-text="user.email"/>?</source>
+        <target state="final">Снять права администратора сайта у <x id="PH" equiv-text="user.email"/>?</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/admin-page.ts</context>
+          <context context-type="linenumber">199</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="adminUsersTitle" datatype="html">
         <source>Users</source>
         <target state="final">Пользователи</target>
@@ -152,22 +244,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/admin-page.html</context>
           <context context-type="linenumber">94,96</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="adminCatalogueReviewer" datatype="html">
-        <source>Catalogue reviewer</source>
-        <target state="final">Ревьюер каталога</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/admin/admin-page.html</context>
-          <context context-type="linenumber">102,104</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="adminCommunityModerator" datatype="html">
-        <source>Community moderator</source>
-        <target state="final">Модератор сообщества</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/admin/admin-page.html</context>
-          <context context-type="linenumber">110,112</context>
         </context-group>
       </trans-unit>
       <trans-unit id="adminSaveCapabilities" datatype="html">
@@ -1891,7 +1967,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="navTransfers" datatype="html">
-        <source>Import &amp; export</source>
+        <source>Export and backups</source>
         <target state="final">Импорт и экспорт</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
@@ -10668,8 +10744,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="archivedCollectionHelp" datatype="html">
-        <source> Items and history remain available. Restore this collection before adding new items, importing, or converting Favourites entries into it. </source>
-        <target state="final">Модели и история остаются доступными. Восстановите коллекцию перед добавлением моделей, импортом или преобразованием записей избранного.</target>
+        <source> Items and history remain available. Restore this collection before adding new items or moving models from Favourites. </source>
+        <target state="final">Модели и история остаются доступными. Восстановите коллекцию, чтобы добавлять новые модели или переносить их из избранного.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
           <context context-type="linenumber">439,441</context>
@@ -14628,16 +14704,16 @@
         </context-group>
       </trans-unit>
       <trans-unit id="mediaLimits" datatype="html">
-        <source>JPEG, PNG, WebP, HEIC or HEIF · up to 20 MiB · 10 photos</source>
-        <target state="final">JPEG, PNG, WebP, HEIC или HEIF · до 20 МиБ · 10 фотографий</target>
+        <source>JPEG, PNG, WebP, HEIC or HEIF · up to 20 MiB · 5 photos</source>
+        <target state="final">JPEG, PNG, WebP, HEIC или HEIF · до 20 МиБ · 5 фотографий</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">2151,2153</context>
         </context-group>
       </trans-unit>
       <trans-unit id="mediaLimitReached" datatype="html">
-        <source> An item can have at most 10 active photos. </source>
-        <target state="final">У модели может быть не более 10 активных фотографий.</target>
+        <source> An item can have at most 5 active photos. </source>
+        <target state="final">У модели может быть не более 5 активных фотографий.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">2155,2156</context>
@@ -18467,7 +18543,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="homeFirstItemBody" datatype="html">
-        <source> Add one model now, or bring in an existing Excel or CSV list through the private import. </source>
+        <source>Add your first model. You can fill in the details later.</source>
         <target state="final">Добавьте одну модель сейчас или перенесите готовый список Excel или CSV через приватный импорт.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/daily/home-page.html</context>
@@ -24495,7 +24571,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="transferTitle" datatype="html">
-        <source>Import &amp; export</source>
+        <source>Export and backups</source>
         <target state="final">Импорт и экспорт</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
@@ -24503,7 +24579,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="aboutImportExport" datatype="html">
-        <source>About import and export</source>
+        <source>About exports and backups</source>
         <target state="final">Об импорте и экспорте</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
@@ -24511,7 +24587,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="transferPrivacy" datatype="html">
-        <source> Import sources and generated archives stay private. Similar rows are never deduplicated. </source>
+        <source>Only you can download your exports and restore your backups.</source>
         <target state="final"> Источники импорта и созданные архивы остаются приватными. Похожие строки никогда не объединяются автоматически. </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
@@ -24519,7 +24595,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="transferTabs" datatype="html">
-        <source>Import and export</source>
+        <source>Export and backups</source>
         <target state="final">Импорт и экспорт</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
@@ -27591,7 +27667,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="unknownTransferError" datatype="html">
-        <source>Import or export could not be completed.</source>
+        <source>Export or restore could not be completed.</source>
         <target state="final">Не удалось выполнить импорт или экспорт.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.ts</context>
@@ -34304,8 +34380,8 @@
         <target>Проверьте подготовленные изображения перед использованием в каталоге.</target>
       </trans-unit>
       <trans-unit id="r7ReviewAuthoritySummary" datatype="html">
-        <source> Reviewers can recommend a decision. Only the authorized Owner can approve or reject an image. </source>
-        <target>Проверяющие дают рекомендации. Одобрить или отклонить изображение может только уполномоченный владелец.</target>
+        <source> Administrators can leave a recommendation. Only the designated owner can approve or reject an image. </source>
+        <target>Администраторы могут оставить рекомендацию. Одобрить или отклонить изображение может только назначенный владелец.</target>
       </trans-unit>
       <trans-unit id="openRegistrationTitle" datatype="html">
         <source>Open testing</source>
@@ -34850,6 +34926,76 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/ui/public-shell.html</context>
           <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reportError" datatype="html">
+        <source>Report an error</source>
+        <target state="final">Сообщить об ошибке</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reportTitle" datatype="html">
+        <source>Help us make the catalogue more accurate</source>
+        <target state="final">Помогите нам сделать каталог точнее</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/catalogue-report-dialog.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reportModelHint" datatype="html">
+        <source>Tell us what needs correcting. We'll include the model and page link in your email.</source>
+        <target state="final">Напишите, что стоит исправить. Название модели и ссылку на страницу мы добавим в письмо.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/catalogue-report-dialog.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reportHint" datatype="html">
+        <source>Tell us what needs correcting. If it's about a model, please include its name and manufacturer.</source>
+        <target state="final">Напишите, что стоит исправить. Если речь о модели, укажите её название и производителя.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/catalogue-report-dialog.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reportSource" datatype="html">
+        <source>If you can, attach a photo or include a link to your source.</source>
+        <target state="final">По возможности приложите фото или добавьте ссылку на источник.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/catalogue-report-dialog.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reportCopyAddress" datatype="html">
+        <source>Copy email address</source>
+        <target state="final">Скопировать адрес почты</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/catalogue-report-dialog.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reportCopied" datatype="html">
+        <source>Email address copied</source>
+        <target state="final">Адрес скопирован</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/catalogue-report-dialog.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reportManual" datatype="html">
+        <source>Please copy the address manually.</source>
+        <target state="final">Скопируйте адрес вручную.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/catalogue-report-dialog.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reportWrite" datatype="html">
+        <source>Write an email</source>
+        <target state="final">Написать письмо</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/catalogue-report-dialog.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reportSubject" datatype="html">
+        <source>Catalogue error</source>
+        <target state="final">Ошибка в каталоге</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/catalogue-report.ts</context>
         </context-group>
       </trans-unit>
       <trans-unit id="milaContacts" datatype="html">
@@ -35929,6 +36075,2410 @@
       <trans-unit id="catalogueChooseModelColour" datatype="html">
         <source>Choose a model colour</source>
         <target>Выберите цвет модели</target>
+      </trans-unit>
+      <trans-unit id="catalogueGeneration" datatype="html">
+        <source>Generation</source>
+        <target state="final">Поколение</target>
+      </trans-unit>
+      <trans-unit id="guideGreens" datatype="html">
+        <source>Greens</source>
+        <target state="final">Зелёные</target>
+      </trans-unit>
+      <trans-unit id="guideBlues" datatype="html">
+        <source>Blues and turquoise</source>
+        <target state="final">Синие и бирюзовые</target>
+      </trans-unit>
+      <trans-unit id="guideReds" datatype="html">
+        <source>Reds</source>
+        <target state="final">Красные</target>
+      </trans-unit>
+      <trans-unit id="guideYellows" datatype="html">
+        <source>Yellows and oranges</source>
+        <target state="final">Жёлтые и оранжевые</target>
+      </trans-unit>
+      <trans-unit id="guideWhites" datatype="html">
+        <source>Whites and beige</source>
+        <target state="final">Белые и бежевые</target>
+      </trans-unit>
+      <trans-unit id="guideGreys" datatype="html">
+        <source>Greys and black</source>
+        <target state="final">Серые и чёрные</target>
+      </trans-unit>
+      <trans-unit id="guideClose" datatype="html">
+        <source>Close</source>
+        <target state="final">Закрыть</target>
+      </trans-unit>
+      <trans-unit id="guideLink" datatype="html">
+        <source>Model identification guide</source>
+        <target state="final">Как определить выпуск модели</target>
+      </trans-unit>
+      <trans-unit id="guideAll" datatype="html">
+        <source>All generations</source>
+        <target state="final">Все поколения</target>
+      </trans-unit>
+      <trans-unit id="guidePending" datatype="html">
+        <source>No executions have been confirmed for this period yet.</source>
+        <target state="final">Для этого периода пока нет подтверждённых исполнений.</target>
+      </trans-unit>
+      <trans-unit id="guideUndated" datatype="html">
+        <source>The generation of this version is still uncertain.</source>
+        <target state="final">Поколение этого варианта пока не установлено.</target>
+      </trans-unit>
+      <trans-unit id="guideUnavailable" datatype="html">
+        <source>This guide is unavailable.</source>
+        <target state="final">Справка для этой модели пока недоступна.</target>
+      </trans-unit>
+      <trans-unit id="guideLoading" datatype="html">
+        <source>Loading the guide…</source>
+        <target state="final">Загружаем справку…</target>
+      </trans-unit>
+      <trans-unit id="guideBack" datatype="html">
+        <source>Back to model</source>
+        <target state="final">К карточке модели</target>
+      </trans-unit>
+      <trans-unit id="guideHeading" datatype="html">
+        <source>Model identification guide</source>
+        <target state="final">Как определить выпуск модели</target>
+      </trans-unit>
+      <trans-unit id="guideGenerations" datatype="html">
+        <source>Generations</source>
+        <target state="final">Поколения</target>
+      </trans-unit>
+      <trans-unit id="guideAbout" datatype="html">
+        <source>About the model</source>
+        <target state="final">О модели</target>
+      </trans-unit>
+      <trans-unit id="guideEdit" datatype="html">
+        <source>Edit model description</source>
+        <target state="final">Редактировать описание модели</target>
+      </trans-unit>
+      <trans-unit id="guideSaved" datatype="html">
+        <source>Description saved.</source>
+        <target state="final">Описание сохранено.</target>
+      </trans-unit>
+      <trans-unit id="guideChanges" datatype="html">
+        <source>How the model changed</source>
+        <target state="final">Как менялась модель</target>
+      </trans-unit>
+      <trans-unit id="guideCivilian" datatype="html">
+        <source>Civilian</source>
+        <target state="final">Гражданское</target>
+      </trans-unit>
+      <trans-unit id="guideAllShades" datatype="html">
+        <source>See colours across all generations</source>
+        <target state="final">Показать цвета всех поколений</target>
+      </trans-unit>
+      <trans-unit id="guideUnassigned" datatype="html">
+        <source>We have colours for this execution, but their dates are still uncertain.</source>
+        <target state="final">Для этого поколения цвета пока не уточнены.</target>
+      </trans-unit>
+      <trans-unit id="guideReportedColour" datatype="html">
+        <source>The swatch is an approximation based on a description. No illustration is available yet.</source>
+        <target state="final">Оттенок показан приблизительно, по описанию. Иллюстрации пока нет.</target>
+      </trans-unit>
+      <trans-unit id="guideBrowns" datatype="html">
+        <source>Browns</source>
+        <target state="final">Коричневые</target>
+      </trans-unit>
+      <trans-unit id="guidePurples" datatype="html">
+        <source>Violets and lilacs</source>
+        <target state="final">Фиолетовые и сиреневые</target>
+      </trans-unit>
+      <trans-unit id="guideArtCaption" datatype="html">
+        <source>The illustration shows the colour. Production details may vary.</source>
+        <target state="final">Иллюстрация показывает окраску. Детали выпуска могут отличаться.</target>
+      </trans-unit>
+      <trans-unit id="shelfClose" datatype="html">
+        <source>Close</source>
+        <target state="final">Закрыть</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/garage-action.html</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/garage-action.html</context>
+          <context context-type="linenumber">56,57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfTitle" datatype="html">
+        <source>My collection</source>
+        <target state="final">Моя коллекция</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/garage-action.html</context>
+          <context context-type="linenumber">32,33</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">4,6</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">2,3</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+          <context context-type="linenumber">101,102</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+          <context context-type="linenumber">205,207</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfGuest" datatype="html">
+        <source>Sign in or create an account to add models to your collection.</source>
+        <target state="final">Войдите или зарегистрируйтесь, чтобы добавлять модели в коллекцию.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/garage-action.html</context>
+          <context context-type="linenumber">33,34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfLogin" datatype="html">
+        <source>Sign in</source>
+        <target state="final">Войти</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/garage-action.html</context>
+          <context context-type="linenumber">40,43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfRegister" datatype="html">
+        <source>Register</source>
+        <target state="final">Регистрация</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/garage-action.html</context>
+          <context context-type="linenumber">47,50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfLoading" datatype="html">
+        <source>Loading collection…</source>
+        <target state="final">Загружаем коллекцию…</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/garage-action.html</context>
+          <context context-type="linenumber">51,52</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">7,8</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">20,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfStaleChoice" datatype="html">
+        <source> This version has changed. Refresh the catalogue and choose the model again. </source>
+        <target state="final">Этот вариант изменился. Обновите страницу каталога и выберите модель ещё раз.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/garage-action.html</context>
+          <context context-type="linenumber">54,56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfActionFailed" datatype="html">
+        <source> Could not update your collection. Check your connection and try again. </source>
+        <target state="final">Не удалось обновить коллекцию. Проверьте соединение и попробуйте ещё раз.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/garage-action.html</context>
+          <context context-type="linenumber">59,61</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfAdded" datatype="html">
+        <source>Added to your collection</source>
+        <target state="final">Модель в коллекции</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/garage-action.html</context>
+          <context context-type="linenumber">63,64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfOpenCopy" datatype="html">
+        <source>View my model</source>
+        <target state="final">Открыть мою модель</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/garage-action.html</context>
+          <context context-type="linenumber">70,72</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/garage-action.html</context>
+          <context context-type="linenumber">99,102</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfContinue" datatype="html">
+        <source> Continue browsing </source>
+        <target state="final">Продолжить просмотр</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/garage-action.html</context>
+          <context context-type="linenumber">73,75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfAlready" datatype="html">
+        <source>You already have this model. Add another copy?</source>
+        <target state="final">У вас уже есть такая модель. Добавить ещё один экземпляр?</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/garage-action.html</context>
+          <context context-type="linenumber">91,93</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfSaving" datatype="html">
+        <source>Saving…</source>
+        <target state="final">Сохраняем…</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/garage-action.html</context>
+          <context context-type="linenumber">104,105</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">113,115</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfAnother" datatype="html">
+        <source>Add another copy</source>
+        <target state="final">Добавить ещё один</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/garage-action.html</context>
+          <context context-type="linenumber">106,108</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfAdd" datatype="html">
+        <source>Add to my collection</source>
+        <target state="final">Добавить в коллекцию</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/garage-action.html</context>
+          <context context-type="linenumber">108,110</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/garage-action.ts</context>
+          <context context-type="linenumber">112</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfOwned" datatype="html">
+        <source>In my collection</source>
+        <target state="final">В моей коллекции</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/garage-action.ts</context>
+          <context context-type="linenumber">111</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfEdit" datatype="html">
+        <source>Edit model</source>
+        <target state="final">Редактировать модель</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">13,14</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">203,204</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfNew" datatype="html">
+        <source>Add a model</source>
+        <target state="final">Добавить модель</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">15,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfAddPhoto" datatype="html">
+        <source>Add a photo</source>
+        <target state="final">Добавить фото</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">51,53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfCancel" datatype="html">
+        <source> Cancel </source>
+        <target state="final">Отмена</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">74,75</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">185,186</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">189,191</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">302,304</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfYear" datatype="html">
+        <source>Year of manufacture</source>
+        <target state="final">Год выпуска модели</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">158,159</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfSave" datatype="html">
+        <source> Save model </source>
+        <target state="final">Сохранить модель</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">176,177</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfDetails" datatype="html">
+        <source>Model details</source>
+        <target state="final">Об этой модели</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">197,198</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfGeneration" datatype="html">
+        <source>Generation</source>
+        <target state="final">Поколение</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">217,218</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfProductionDate" datatype="html">
+        <source>Production date</source>
+        <target state="final">Дата выпуска модели</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">249,250</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfGoCatalogue" datatype="html">
+        <source>View in catalogue</source>
+        <target state="final">Открыть в каталоге</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">261,263</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfConfirmRemoval" datatype="html">
+        <source>Added by mistake?</source>
+        <target state="final">Добавили по ошибке?</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">288,290</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfRemoveHint" datatype="html">
+        <source> This copy and its photos will move to the trash. Your other models and the catalogue will stay unchanged. </source>
+        <target state="final">Этот экземпляр вместе с фотографиями попадёт в корзину. Остальные модели и каталог останутся без изменений.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">291,294</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfRemoveConfirm" datatype="html">
+        <source> Remove </source>
+        <target state="final">Убрать</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">311,314</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfName" datatype="html">
+        <source>Model name</source>
+        <target state="final">Название модели</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.ts</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfManufacturer" datatype="html">
+        <source>Model manufacturer</source>
+        <target state="final">Производитель модели</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfSeries" datatype="html">
+        <source>Series</source>
+        <target state="final">Серия</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfScale" datatype="html">
+        <source>Scale</source>
+        <target state="final">Масштаб</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfColour" datatype="html">
+        <source>Colour</source>
+        <target state="final">Цвет</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfModelNumber" datatype="html">
+        <source>Model number</source>
+        <target state="final">Номер модели</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfArticle" datatype="html">
+        <source>Article number</source>
+        <target state="final">Артикул</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.ts</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfIssue" datatype="html">
+        <source>Issue number</source>
+        <target state="final">Номер выпуска</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfType" datatype="html">
+        <source>Vehicle type</source>
+        <target state="final">Тип транспорта</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfBrand" datatype="html">
+        <source>Prototype make</source>
+        <target state="final">Марка автомобиля</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfPrototype" datatype="html">
+        <source>Prototype model</source>
+        <target state="final">Модель автомобиля</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.ts</context>
+          <context context-type="linenumber">42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfDescription" datatype="html">
+        <source>Description</source>
+        <target state="final">Описание</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.ts</context>
+          <context context-type="linenumber">43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfNotes" datatype="html">
+        <source>Private notes</source>
+        <target state="final">Личные заметки</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.ts</context>
+          <context context-type="linenumber">44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfMissing" datatype="html">
+        <source>This model is not available in your collection.</source>
+        <target state="final">Этой модели нет в вашей коллекции.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.ts</context>
+          <context context-type="linenumber">191</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfGalleryFailed" datatype="html">
+        <source>Could not load the other photos.</source>
+        <target state="final">Не удалось загрузить остальные фотографии.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.ts</context>
+          <context context-type="linenumber">203</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfInvalidPhoto" datatype="html">
+        <source>Choose a JPEG, PNG, WebP or HEIC photo.</source>
+        <target state="final">Выберите фотографию в формате JPEG, PNG, WebP или HEIC.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.ts</context>
+          <context context-type="linenumber">269</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfYearError" datatype="html">
+        <source>Enter a four-digit year.</source>
+        <target state="final">Укажите год четырьмя цифрами.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.ts</context>
+          <context context-type="linenumber">295</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfNameRequired" datatype="html">
+        <source>Enter the model name.</source>
+        <target state="final">Укажите название модели.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.ts</context>
+          <context context-type="linenumber">300</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfPartial" datatype="html">
+        <source>Your model is saved. The photo could not be uploaded. Try again or choose another file.</source>
+        <target state="final">Модель сохранена. Фото загрузить не удалось. Попробуйте ещё раз или выберите другой файл.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.ts</context>
+          <context context-type="linenumber">339</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfConcurrentEdit" datatype="html">
+        <source>This model changed elsewhere. Your edits have not been saved. Copy your changes and reload the page.</source>
+        <target state="final">Эту карточку уже изменили. Ваши правки не сохранены. Скопируйте их и обновите страницу.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.ts</context>
+          <context context-type="linenumber">304</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfSaveError" datatype="html">
+        <source>Could not save your model. Please check the fields and try again.</source>
+        <target state="final">Не удалось сохранить модель. Проверьте поля и попробуйте ещё раз.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.ts</context>
+          <context context-type="linenumber">340</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfRemoveError" datatype="html">
+        <source>Could not remove this model. Reload the page and try again.</source>
+        <target state="final">Не удалось убрать модель. Обновите страницу и попробуйте ещё раз.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.ts</context>
+          <context context-type="linenumber">361</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfIntro" datatype="html">
+        <source>Bring your models together, one at a time.</source>
+        <target state="final">Соберите любимые модели на одной полке.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">3,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfSearch" datatype="html">
+        <source>Find in catalogue</source>
+        <target state="final">Найти в каталоге</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">10,12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfOwn" datatype="html">
+        <source>Add your own</source>
+        <target state="final">Добавить свою</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">14,16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfLoadError" datatype="html">
+        <source>Could not load your collection.</source>
+        <target state="final">Не удалось загрузить коллекцию.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">23,24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfEmptyTitle" datatype="html">
+        <source>Your first model</source>
+        <target state="final">Ваша первая модель</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">29,30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfEmptyHelp" datatype="html">
+        <source> Choose the garage icon on a catalogue model, or add your own model with a photo. </source>
+        <target state="final">Нажмите на гараж в карточке каталога или добавьте свою модель с фотографией.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">31,33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfModels" datatype="html">
+        <source>My models</source>
+        <target state="final">Мои модели</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfView" datatype="html">
+        <source>View</source>
+        <target state="final">Вид коллекции</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfGrid" datatype="html">
+        <source>Grid</source>
+        <target state="final">Плитка</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfList" datatype="html">
+        <source>List</source>
+        <target state="final">Список</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfUnknown" datatype="html">
+        <source>Manufacturer not specified</source>
+        <target state="final">Производитель не указан</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">73,75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfAddedDuplicate" datatype="html">
+        <source>Added to duplicates</source>
+        <target state="final">Модель в дублях</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/garage-action.html</context>
+          <context context-type="linenumber">66,68</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfAddedArchive" datatype="html">
+        <source>Added to archive</source>
+        <target state="final">Модель в архиве</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/garage-action.html</context>
+          <context context-type="linenumber">69,71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfToArchive" datatype="html">
+        <source>Add to archive</source>
+        <target state="final">Добавить в архив</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/garage-action.html</context>
+          <context context-type="linenumber">119,120</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfToDuplicates" datatype="html">
+        <source>Add to duplicates</source>
+        <target state="final">Добавить в дубли</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/garage-action.html</context>
+          <context context-type="linenumber">121,122</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfDestination" datatype="html">
+        <source>Destination</source>
+        <target state="final">Куда добавить</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">126,127</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-sections.ts</context>
+          <context context-type="linenumber">70</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfMove" datatype="html">
+        <source>Move</source>
+        <target state="final">Переместить</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">290,291</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">351,353</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfTrash" datatype="html">
+        <source>Move to trash</source>
+        <target state="final">Переместить в корзину</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">298,299</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">299,300</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfMoveWhere" datatype="html">
+        <source>Where should this model go?</source>
+        <target state="final">Куда переместить модель?</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">323,324</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfUndoHint" datatype="html">
+        <source>This will cancel the recorded departure. Its history will be kept.</source>
+        <target state="final">При возврате модели запись о выбытии будет отменена и останется в истории.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">327,328</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfMoveError" datatype="html">
+        <source>Could not move this model. Refresh the page and try again.</source>
+        <target state="final">Не удалось переместить модель. Обновите страницу и попробуйте ещё раз.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.ts</context>
+          <context context-type="linenumber">377</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfDuplicatesIntro" datatype="html">
+        <source>Keep extra copies together for a future swap or gift.</source>
+        <target state="final">Здесь можно собрать модели для обмена или подарка.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">5,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfArchiveIntro" datatype="html">
+        <source>Remember the models that were once part of your collection.</source>
+        <target state="final">Модели, которые когда-то были в вашей коллекции.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">8,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfSections" datatype="html">
+        <source>Collection sections</source>
+        <target state="final">Разделы коллекции</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfNoDuplicates" datatype="html">
+        <source>No duplicates yet</source>
+        <target state="final">Пока нет дублей</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">57,59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfNoArchive" datatype="html">
+        <source>Your archive is empty</source>
+        <target state="final">В архиве пока пусто</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">60,62</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfEmptyMove" datatype="html">
+        <source> Add a model here or open one in your collection and choose “Move”. </source>
+        <target state="final">Добавьте модель здесь или откройте её в коллекции и нажмите «Переместить».</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">73,75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfExport" datatype="html">
+        <source>Export PDF</source>
+        <target state="final">Экспорт в PDF</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-pdf.ts</context>
+          <context context-type="linenumber">12,13</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-pdf.ts</context>
+          <context context-type="linenumber">13,14</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-pdf.ts</context>
+          <context context-type="linenumber">36,37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfLayout" datatype="html">
+        <source>Page layout</source>
+        <target state="final">Вид страницы</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-pdf.ts</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfExportError" datatype="html">
+        <source> Could not prepare the PDF. Refresh the page and try again. </source>
+        <target state="final">Не удалось подготовить PDF. Обновите страницу и попробуйте ещё раз.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-pdf.ts</context>
+          <context context-type="linenumber">61,64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfPreparing" datatype="html">
+        <source>Preparing PDF…</source>
+        <target state="final">Готовим PDF…</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-pdf.ts</context>
+          <context context-type="linenumber">66</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfMissingImages" datatype="html">
+        <source>Photos unavailable in the PDF</source>
+        <target state="final">В PDF не удалось загрузить часть фотографий</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-pdf.ts</context>
+          <context context-type="linenumber">71,72</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfDownload" datatype="html">
+        <source> Download PDF </source>
+        <target state="final">Скачать PDF</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-pdf.ts</context>
+          <context context-type="linenumber">89,91</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfCollection" datatype="html">
+        <source>Collection</source>
+        <target state="final">Коллекция</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-sections.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfDuplicates" datatype="html">
+        <source>Duplicates</source>
+        <target state="final">Дубли</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-sections.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfArchive" datatype="html">
+        <source>Archive</source>
+        <target state="final">Архив</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-sections.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueFactory" datatype="html">
+        <source>Factory</source>
+        <target state="final">Завод-изготовитель</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-detail-page.html</context>
+          <context context-type="linenumber">233</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueFactoryNote" datatype="html">
+        <source>Production history</source>
+        <target state="final">История производства</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-detail-page.html</context>
+          <context context-type="linenumber">239</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueModelLine" datatype="html">
+        <source>Model line</source>
+        <target state="final">Линия моделей</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-detail-page.html</context>
+          <context context-type="linenumber">224</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfTrashTitle" datatype="html">
+        <source>Trash</source>
+        <target state="final">Корзина</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-sections.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfTrashIntro" datatype="html">
+        <source> You have 30 days to return a model and its photos to their original section. </source>
+        <target state="final">В течение 30 дней модель и её фотографии можно вернуть в прежний раздел.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">6,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfDeleted" datatype="html">
+        <source>Deleted models</source>
+        <target state="final">Удалённые модели</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">143,144</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfRecoverUntil" datatype="html">
+        <source>Available until</source>
+        <target state="final">Хранится до</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-trash.ts</context>
+          <context context-type="linenumber">37,38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="trashPurgeDone" datatype="html">
+        <source>Model removed from the trash.</source>
+        <target state="final">Модель удалена из корзины.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">88,89</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="trashPurgeFailed" datatype="html">
+        <source>Could not confirm deletion. Check the trash before trying again.</source>
+        <target state="final">Не удалось подтвердить удаление. Проверьте корзину перед повторной попыткой.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">90,92</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="trashDeleteNow" datatype="html">
+        <source>Delete now</source>
+        <target state="final">Удалить сразу</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-trash.ts</context>
+          <context context-type="linenumber">60,61</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="trashPurgeTitle" datatype="html">
+        <source>Delete permanently?</source>
+        <target state="final">Удалить навсегда?</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-trash.ts</context>
+          <context context-type="linenumber">69,70</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="trashPurgeHint" datatype="html">
+        <source>This copy and its photos will be deleted. You won’t be able to restore them from the trash.</source>
+        <target state="final">Этот экземпляр и его фотографии будут удалены. Вернуть их из корзины уже не получится.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-trash.ts</context>
+          <context context-type="linenumber">71,72</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="trashPurgeConfirm" datatype="html">
+        <source>Delete permanently</source>
+        <target state="final">Удалить навсегда</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-trash.ts</context>
+          <context context-type="linenumber">74,76</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfRestoreAction" datatype="html">
+        <source>Restore</source>
+        <target state="final">Восстановить</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-trash.ts</context>
+          <context context-type="linenumber">52,53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfRestored" datatype="html">
+        <source>Model restored.</source>
+        <target state="final">Модель восстановлена.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">79,81</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfRestoreError" datatype="html">
+        <source> Could not restore this model. Check the trash and try again. </source>
+        <target state="final">Не удалось вернуть модель. Проверьте содержимое корзины и попробуйте ещё раз.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">89,92</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfNoMatches" datatype="html">
+        <source>No matching models</source>
+        <target state="final">Модели не найдены</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">101,103</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfTrashEmpty" datatype="html">
+        <source>Trash is empty</source>
+        <target state="final">Корзина пуста</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-page.html</context>
+          <context context-type="linenumber">117,119</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="guideTrimTitle" datatype="html">
+        <source>Saratov finishes · Chrome, silver paint and bare plastic</source>
+        <target state="final">Саратовская линия · Хром, серебрянка и пластик</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-guide-page.html</context>
+          <context context-type="linenumber">137,139</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="guideTrimEarly" datatype="html">
+        <source> The easiest way to see the difference is to compare the same part on two cars in daylight. On numbered and early post-numbered models, the original electroplating usually has a warm, slightly yellow tint and a deep reflection. Some unnumbered cars retain this finish, while others have a cooler silver shine. </source>
+        <target state="final">Разницу проще всего увидеть при дневном свете, если поставить две машинки рядом и сравнить одну и ту же деталь. У номерных и первых постномерных выпусков гальваническое покрытие обычно даёт глубокий, чуть тёплый блеск. На неномерных машинах рядом с этой отделкой встречается и более светлый, серебристый хром.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-guide-page.html</context>
+          <context context-type="linenumber">141,144</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="guideTrimPaint" datatype="html">
+        <source> From the early 1990s through about 1997–98, finishes varied between batches. Around 1996 silver paint and plain, uncoated plastic were both common alternatives to plating. Paint gives a softer reflection. On bare parts you can see the colour and texture of the plastic itself. </source>
+        <target state="final">С начала девяностых и примерно до 1997–1998 годов отделка заметно различалась от партии к партии. Особенно хорошо это видно на машинках середины десятилетия, в том числе 1996 года. Вместо хрома на них встречается серебристая краска — серебрянка. Она мягче отражает свет. Иногда детали оставляли вовсе без покрытия, и тогда видны цвет и фактура самого пластика.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-guide-page.html</context>
+          <context context-type="linenumber">147,150</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="guideTrimLate" datatype="html">
+        <source> Around the turn of the millennium many plated parts returned with a lighter, thinner finish. The change came at different times for different models and even for different parts of the same car. A bumper and a base can have different finishes straight from the factory. </source>
+        <target state="final">На рубеже тысячелетий на многие детали вернулся хром, теперь более светлый и тонкий. У каждой модели перемены шли в своё время. Даже на одной машинке бамперы могли сохранить прежний блеск, когда на днище хромированных деталей уже не осталось.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-guide-page.html</context>
+          <context context-type="linenumber">153,155</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueRunProgress" datatype="html">
+        <source>Series progress</source>
+        <target state="final">Прогресс комплектования серии</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-count.ts</context>
+          <context context-type="linenumber">65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueRunComplete" datatype="html">
+        <source>Series complete</source>
+        <target state="final">Серия собрана</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-count.ts</context>
+          <context context-type="linenumber">62,64</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/series-page.html</context>
+          <context context-type="linenumber">121,122</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueRunShowAll" datatype="html">
+        <source>Show all issues</source>
+        <target state="final">Все выпуски</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-count.ts</context>
+          <context context-type="linenumber">69,71</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/series-page.html</context>
+          <context context-type="linenumber">122,123</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueRunMissing" datatype="html">
+        <source>What’s missing</source>
+        <target state="final">Чего не хватает</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-count.ts</context>
+          <context context-type="linenumber">71,73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueShelfCount" datatype="html">
+        <source>In my collection: <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ count }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> <x id="INTERPOLATION_1" equiv-text="{{ countNoun(count, &apos;model&apos;) }}"/></source>
+        <target state="final">В коллекции: <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ count }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> <x id="INTERPOLATION_1" equiv-text="{{ countNoun(count, &apos;model&apos;) }}"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-count.ts</context>
+          <context context-type="linenumber">122,123</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueRunCount" datatype="html">
+        <source>In my collection: <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ count }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ total() }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></source>
+        <target state="final">В коллекции: <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ count }}"/> из <x id="INTERPOLATION_1" equiv-text="{{ total() }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-count.ts</context>
+          <context context-type="linenumber">81,82</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfLocalPreview" datatype="html">
+        <source>Preview available after upload</source>
+        <target state="final">Фотографию можно будет увидеть после загрузки</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.html</context>
+          <context context-type="linenumber">21,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfNoPreview" datatype="html">
+        <source>Preview unavailable</source>
+        <target state="final">Не удалось показать фотографию</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.html</context>
+          <context context-type="linenumber">23,25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfProcessingPhoto" datatype="html">
+        <source>Processing photo…</source>
+        <target state="final">Обрабатываем фото…</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.html</context>
+          <context context-type="linenumber">25,27</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.html</context>
+          <context context-type="linenumber">234,237</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfManagePhotos" datatype="html">
+        <source>Manage photos</source>
+        <target state="final">Управлять фото</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.html</context>
+          <context context-type="linenumber">43,46</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.html</context>
+          <context context-type="linenumber">147,148</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.html</context>
+          <context context-type="linenumber">148,149</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfPhotosTitle" datatype="html">
+        <source>Photos</source>
+        <target state="final">Фотографии</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.html</context>
+          <context context-type="linenumber">65,66</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfPhotosDone" datatype="html">
+        <source> Done </source>
+        <target state="final">Готово</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.html</context>
+          <context context-type="linenumber">80,81</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfPhotoCover" datatype="html">
+        <source>Cover photo</source>
+        <target state="final">Главное фото</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.html</context>
+          <context context-type="linenumber">117,119</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.html</context>
+          <context context-type="linenumber">180,182</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfMakeCover" datatype="html">
+        <source>Set as cover</source>
+        <target state="final">Сделать главным</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.html</context>
+          <context context-type="linenumber">182,184</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfRemovePhoto" datatype="html">
+        <source>Remove photo</source>
+        <target state="final">Убрать фото</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.html</context>
+          <context context-type="linenumber">191,192</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.html</context>
+          <context context-type="linenumber">192,193</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfPhotosSave" datatype="html">
+        <source> Save photos </source>
+        <target state="final">Сохранить фото</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.html</context>
+          <context context-type="linenumber">211,213</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfPhotosHint" datatype="html">
+        <source>Up to five photos, 20 MiB each. JPEG, PNG, WebP or HEIC.</source>
+        <target state="final">До пяти фотографий по 20 МБ каждая. JPEG, PNG, WebP или HEIC.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.html</context>
+          <context context-type="linenumber">227,230</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfPhotoUpload" datatype="html">
+        <source>Uploading photos</source>
+        <target state="final">Загружаем фото</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.html</context>
+          <context context-type="linenumber">231</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfGalleryRetry" datatype="html">
+        <source> Try again </source>
+        <target state="final">Попробовать снова</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.html</context>
+          <context context-type="linenumber">247,251</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfPhotoDeleteTitle" datatype="html">
+        <source>Delete this photo?</source>
+        <target state="final">Удалить фотографию?</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.html</context>
+          <context context-type="linenumber">256,257</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfPhotoDeleteHint" datatype="html">
+        <source> This permanently deletes the photo. The model stays in your collection. </source>
+        <target state="final">Фотографию нельзя будет восстановить. Модель останется в коллекции.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.html</context>
+          <context context-type="linenumber">263,265</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfDeleteAction" datatype="html">
+        <source> Delete photo </source>
+        <target state="final">Удалить фото</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.html</context>
+          <context context-type="linenumber">282,285</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfOrderFailed" datatype="html">
+        <source>Could not save the photo order. Try moving the photo again.</source>
+        <target state="final">Не удалось сохранить порядок фотографий. Попробуйте переместить снимок ещё раз.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.ts</context>
+          <context context-type="linenumber">225</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfFiveMax" datatype="html">
+        <source>Choose fewer files. Each model can have up to five photos.</source>
+        <target state="final">Выберите меньше файлов. У каждой модели может быть до пяти фотографий.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.ts</context>
+          <context context-type="linenumber">306</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfPhotoTooLarge" datatype="html">
+        <source>Each photo must be 20 MiB or smaller.</source>
+        <target state="final">Размер каждого файла не должен превышать 20 МБ.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.ts</context>
+          <context context-type="linenumber">315</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfCoverFailed" datatype="html">
+        <source>Photo saved. Choose the cover again.</source>
+        <target state="final">Фото загружено. Выберите главное фото ещё раз.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.ts</context>
+          <context context-type="linenumber">384</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfGalleryChangeFailed" datatype="html">
+        <source>Could not update the photos. Try again.</source>
+        <target state="final">Не удалось обновить фотографии. Попробуйте ещё раз.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.ts</context>
+          <context context-type="linenumber">456</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfMovePhotoLeft" datatype="html">
+        <source>Move photo left</source>
+        <target state="final">Переместить фото влево</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-photo-order.ts</context>
+          <context context-type="linenumber">11,13</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-photo-order.ts</context>
+          <context context-type="linenumber">12,13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfMovePhotoRight" datatype="html">
+        <source>Move photo right</source>
+        <target state="final">Переместить фото вправо</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-photo-order.ts</context>
+          <context context-type="linenumber">23,25</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-photo-order.ts</context>
+          <context context-type="linenumber">24,25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerDetails" datatype="html">
+        <source>Acquisition and packaging</source>
+        <target state="final">Приобретение и упаковка</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.html</context>
+          <context context-type="linenumber">6,7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerMethod" datatype="html">
+        <source>Acquired by</source>
+        <target state="final">Способ приобретения</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.html</context>
+          <context context-type="linenumber">9,11</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">225,226</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerUnspecified" datatype="html">
+        <source> Not specified </source>
+        <target state="final">Не указан</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.html</context>
+          <context context-type="linenumber">20,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerAcquired" datatype="html">
+        <source>Date acquired</source>
+        <target state="final">Дата приобретения</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.html</context>
+          <context context-type="linenumber">29,30</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">230,231</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerPrice" datatype="html">
+        <source>Purchase price</source>
+        <target state="final">Цена покупки</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.html</context>
+          <context context-type="linenumber">36,37</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">237,238</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerValue" datatype="html">
+        <source>Value</source>
+        <target state="final">Стоимость</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.html</context>
+          <context context-type="linenumber">38,40</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">239,240</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerCurrency" datatype="html">
+        <source>Currency</source>
+        <target state="final">Валюта</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.html</context>
+          <context context-type="linenumber">48,50</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.html</context>
+          <context context-type="linenumber">109,111</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerSource" datatype="html">
+        <source>Where or from whom</source>
+        <target state="final">Где или у кого приобрели</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.html</context>
+          <context context-type="linenumber">58,60</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">246,247</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerShop" datatype="html">
+        <source>Shop, auction or seller</source>
+        <target state="final">Магазин, аукцион, продавец</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.html</context>
+          <context context-type="linenumber">64,65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerPackaging" datatype="html">
+        <source>Packaging</source>
+        <target state="final">Упаковка</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.html</context>
+          <context context-type="linenumber">68,70</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">253,254</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerBox" datatype="html">
+        <source>Original box, insert, no box…</source>
+        <target state="final">Родная коробка, вкладыш, без коробки…</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.html</context>
+          <context context-type="linenumber">74,75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerDeparture" datatype="html">
+        <source>Departure</source>
+        <target state="final">Выбытие</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.html</context>
+          <context context-type="linenumber">84,85</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">259,260</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerLeft" datatype="html">
+        <source>Date of departure</source>
+        <target state="final">Дата выбытия</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.html</context>
+          <context context-type="linenumber">93,94</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">264,265</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerSalePrice" datatype="html">
+        <source>Sale price</source>
+        <target state="final">Цена продажи</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.html</context>
+          <context context-type="linenumber">100,102</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-model-page.html</context>
+          <context context-type="linenumber">270,271</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerInvalid" datatype="html">
+        <source> Check the dates, non-negative amounts and three-letter currency codes. </source>
+        <target state="final">Проверьте порядок дат, суммы и трёхбуквенные коды валют. Суммы должны быть не меньше нуля.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.html</context>
+          <context context-type="linenumber">127,130</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerPurchase" datatype="html">
+        <source>Purchase</source>
+        <target state="final">Покупка</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.ts</context>
+          <context context-type="linenumber">12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerGift" datatype="html">
+        <source>Gift</source>
+        <target state="final">Подарок</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerExchange" datatype="html">
+        <source>Exchange</source>
+        <target state="final">Обмен</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerInheritance" datatype="html">
+        <source>Inheritance</source>
+        <target state="final">Наследство</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.ts</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerOther" datatype="html">
+        <source>Other</source>
+        <target state="final">Другое</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerArchived" datatype="html">
+        <source>Archived</source>
+        <target state="final">В архиве</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.ts</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerSale" datatype="html">
+        <source>Sale</source>
+        <target state="final">Продажа</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerGiven" datatype="html">
+        <source>Given away</source>
+        <target state="final">Подарено</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.ts</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerLost" datatype="html">
+        <source>Lost</source>
+        <target state="final">Утрата</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerDisposed" datatype="html">
+        <source>Written off</source>
+        <target state="final">Списание</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/copy-history.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerPrecision" datatype="html">
+        <source>Date precision</source>
+        <target state="final">Точность даты</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/history-date.html</context>
+          <context context-type="linenumber">7,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerOriginal" datatype="html">
+        <source>As recorded</source>
+        <target state="final">Как записано</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/history-date.html</context>
+          <context context-type="linenumber">19,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerDay" datatype="html">
+        <source>Exact date</source>
+        <target state="final">Точная дата</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/history-date.html</context>
+          <context context-type="linenumber">21,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerMonthYear" datatype="html">
+        <source>Month and year</source>
+        <target state="final">Месяц и год</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/history-date.html</context>
+          <context context-type="linenumber">22,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerOnlyYear" datatype="html">
+        <source>Year only</source>
+        <target state="final">Только год</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/history-date.html</context>
+          <context context-type="linenumber">23,25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerMonth" datatype="html">
+        <source>Month</source>
+        <target state="final">Месяц</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/history-date.html</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/history-date.html</context>
+          <context context-type="linenumber">45,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerYear" datatype="html">
+        <source>Year</source>
+        <target state="final">Год</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/history-date.html</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/history-date.html</context>
+          <context context-type="linenumber">60</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerClearDate" datatype="html">
+        <source>Clear date</source>
+        <target state="final">Очистить дату</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/history-date.html</context>
+          <context context-type="linenumber">72,73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerIncomplete" datatype="html">
+        <source>Complete the date, change its precision or clear it.</source>
+        <target state="final">Дополните дату, измените точность или очистите поле.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/history-date.html</context>
+          <context context-type="linenumber">91,95</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerHighlights" datatype="html">
+        <source>Period summary</source>
+        <target state="final">Итоги за период</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-preview.html</context>
+          <context context-type="linenumber">3,4</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-summary.ts</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerChange" datatype="html">
+        <source>Acquisitions minus departures</source>
+        <target state="final">Разница между поступлениями и выбытиями</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-preview.html</context>
+          <context context-type="linenumber">30,31</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-summary.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerEmpty" datatype="html">
+        <source>No transactions recorded for this period.</source>
+        <target state="final">За этот период нет записей о приобретении или выбытии.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-preview.html</context>
+          <context context-type="linenumber">35,37</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-summary.ts</context>
+          <context context-type="linenumber">109</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerPreview" datatype="html">
+        <source>The first 30 rows are shown. Download the PDF for the full list.</source>
+        <target state="final">Показаны первые 30 строк. Полный список доступен в PDF.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-preview.html</context>
+          <context context-type="linenumber">68,71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerLeaders" datatype="html">
+        <source>Acquisitions by manufacturer</source>
+        <target state="final">Поступления по производителям</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-summary.ts</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerMoreCurrencies" datatype="html">
+        <source>Three most used currencies shown. All currencies are listed on the next page.</source>
+        <target state="final">Здесь показаны три самые частые валюты. Все валюты — на следующей странице.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-summary.ts</context>
+          <context context-type="linenumber">73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerNoMoney" datatype="html">
+        <source>No purchase or sale amounts recorded for this period.</source>
+        <target state="final">За этот период суммы покупок и продаж не указаны.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-summary.ts</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerNoEntries" datatype="html">
+        <source>No acquisitions recorded for this period.</source>
+        <target state="final">За этот период поступлений не было.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-summary.ts</context>
+          <context context-type="linenumber">110</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerTitle" datatype="html">
+        <source>Collection analytics</source>
+        <target state="final">Аналитика коллекции</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerAll" datatype="html">
+        <source>All time</source>
+        <target state="final">Всё время</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerIn" datatype="html">
+        <source>Acquired</source>
+        <target state="final">Поступило</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerBought" datatype="html">
+        <source>Purchased</source>
+        <target state="final">Куплено</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerOut" datatype="html">
+        <source>Departures</source>
+        <target state="final">Выбыло</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerSold" datatype="html">
+        <source>Sold</source>
+        <target state="final">Продано</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerSpent" datatype="html">
+        <source>Spent</source>
+        <target state="final">Потрачено</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerIncome" datatype="html">
+        <source>Sale proceeds</source>
+        <target state="final">Выручка</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerUndated" datatype="html">
+        <source>No single period</source>
+        <target state="final">Без точного периода</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerNow" datatype="html">
+        <source>Today</source>
+        <target state="final">Сейчас</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerOpening" datatype="html">
+        <source>Start of</source>
+        <target state="final">На начало</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerNetCopies" datatype="html">
+        <source>Acquired − departed</source>
+        <target state="final">Поступило − выбыло</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerClosing" datatype="html">
+        <source>End of</source>
+        <target state="final">На конец</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">60</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerCopies" datatype="html">
+        <source>Models including duplicates</source>
+        <target state="final">Модели с учётом дублей</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerBounds" datatype="html">
+        <source>Incomplete dates give a range of possible counts. The change uses only events in this period.</source>
+        <target state="final">При неполных датах показан диапазон. Разница рассчитана по операциям за период.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">66</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerFuture" datatype="html">
+        <source>Counts for future dates are unavailable.</source>
+        <target state="final">Для будущих дат количество моделей пока неизвестно.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">72</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerNotRecorded" datatype="html">
+        <source>Copies without acquisition details</source>
+        <target state="final">Экземпляры без данных о приобретении</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerExcluded" datatype="html">
+        <source>Undated events excluded</source>
+        <target state="final">Не учтено операций без даты</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">80</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerIncluded" datatype="html">
+        <source>Undated events included</source>
+        <target state="final">В том числе событий без даты</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">81</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerPartial" datatype="html">
+        <source>Events spanning the date boundary excluded</source>
+        <target state="final">Не вошли в итог из-за неполной даты на границе периода</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">87</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerMissing" datatype="html">
+        <source>Purchases or sales without a price</source>
+        <target state="final">Покупки и продажи без цены</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">91</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerMoney" datatype="html">
+        <source>Cash flow</source>
+        <target state="final">Расходы и выручка</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">96</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerNet" datatype="html">
+        <source>Net spending</source>
+        <target state="final">Расходы за вычетом выручки</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">97</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerOtherMakers" datatype="html">
+        <source>Other manufacturers</source>
+        <target state="final">Другие производители</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">113</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerMonthUnknown" datatype="html">
+        <source>Month unknown</source>
+        <target state="final">Месяц неизвестен</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">124</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerTime" datatype="html">
+        <source>Activity over time</source>
+        <target state="final">Поступления и выбытия по периодам</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">147</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerPeriod" datatype="html">
+        <source>Period</source>
+        <target state="final">Период</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">148</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-reports.html</context>
+          <context context-type="linenumber">71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerMakers" datatype="html">
+        <source>By manufacturer</source>
+        <target state="final">Операции по производителям</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">153</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerMaker" datatype="html">
+        <source>Manufacturer</source>
+        <target state="final">Производитель</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">154</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">161</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerStock" datatype="html">
+        <source>Current holdings by manufacturer</source>
+        <target state="final">Состав коллекции по производителям на сегодня</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">159</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerRecords" datatype="html">
+        <source>Transaction history</source>
+        <target state="final">История операций</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">177</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerDate" datatype="html">
+        <source>Date</source>
+        <target state="final">Дата</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">179</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerModel" datatype="html">
+        <source>Model</source>
+        <target state="final">Модель</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">180</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerAction" datatype="html">
+        <source>Event</source>
+        <target state="final">Операция</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">181</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerAmount" datatype="html">
+        <source>Amount</source>
+        <target state="final">Сумма</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/report-view.ts</context>
+          <context context-type="linenumber">182</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerPreparing" datatype="html">
+        <source>Preparing the backup and original photos…</source>
+        <target state="final">Собираем данные и оригиналы фотографий…</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-backup.ts</context>
+          <context context-type="linenumber">48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerZipping" datatype="html">
+        <source>Adding the reports to the ZIP…</source>
+        <target state="final">Добавляем отчёты в ZIP…</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-backup.ts</context>
+          <context context-type="linenumber">70</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerAwaiting" datatype="html">
+        <source>Photo upload incomplete</source>
+        <target state="final">Загрузка фото не завершена</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.html</context>
+          <context context-type="linenumber">23,24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerInterrupted" datatype="html">
+        <source>If the upload was interrupted, remove this entry and add the photo again.</source>
+        <target state="final">Если загрузка прервалась, удалите эту запись в менеджере фото и добавьте снимок заново.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-gallery.html</context>
+          <context context-type="linenumber">237,239</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerBackupHelp" datatype="html">
+        <source> PDFs for each non-empty shelf and an all-time report. The enclosed backup.zip contains all your data and originals of processed photos, including items in the trash. </source>
+        <target state="final">В ZIP войдут PDF каждой непустой полки и отчёт за всё время. Внутри backup.zip будут ваши данные и оригиналы обработанных фотографий, включая экземпляры в корзине.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-reports.html</context>
+          <context context-type="linenumber">46,49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerPending" datatype="html">
+        <source>Photos still uploading or processing may be missing from the ZIP. Check these models before downloading.</source>
+        <target state="final">Загрузка или обработка фото ещё не завершена. Эти снимки могут не попасть в ZIP. Проверьте карточки перед скачиванием.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-reports.html</context>
+          <context context-type="linenumber">52,55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerWarning" datatype="html">
+        <source> This archive contains private information. Keep it in a safe place. </source>
+        <target state="final">В архиве есть личные сведения. Храните его в надёжном месте.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-reports.html</context>
+          <context context-type="linenumber">65,68</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerScope" datatype="html">
+        <source> All shelves, including duplicates and the archive. Trash is excluded. </source>
+        <target state="final">По всем полкам, включая дубли и архив. Корзина не учитывается.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-reports.html</context>
+          <context context-type="linenumber">69,71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerFrom" datatype="html">
+        <source>From</source>
+        <target state="final">С</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-reports.html</context>
+          <context context-type="linenumber">86,88</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerTo" datatype="html">
+        <source>Through</source>
+        <target state="final">По</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-reports.html</context>
+          <context context-type="linenumber">95,96</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerDates" datatype="html">
+        <source> Choose a valid date range starting in 1950 or later. </source>
+        <target state="final">Укажите период с 1950 года. Дата начала должна быть не позже даты окончания.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-reports.html</context>
+          <context context-type="linenumber">106,108</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerLoading" datatype="html">
+        <source>Loading history…</source>
+        <target state="final">Загружаем историю…</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-reports.html</context>
+          <context context-type="linenumber">112,114</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerError" datatype="html">
+        <source> Could not prepare your files. Check your connection and try again. </source>
+        <target state="final">Не удалось подготовить данные. Проверьте соединение и попробуйте ещё раз.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-reports.html</context>
+          <context context-type="linenumber">126,129</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerRetry" datatype="html">
+        <source> Try again </source>
+        <target state="final">Повторить</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-reports.html</context>
+          <context context-type="linenumber">143,145</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerDownloadZip" datatype="html">
+        <source>Download ZIP</source>
+        <target state="final">Скачать ZIP</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-reports.html</context>
+          <context context-type="linenumber">153,155</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerDownload" datatype="html">
+        <source>Download report PDF</source>
+        <target state="final">Скачать отчёт в PDF</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-reports.html</context>
+          <context context-type="linenumber">155,157</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipDownload" datatype="html">
+        <source>Download</source>
+        <target state="final">Скачать</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/backup-switch.ts</context>
+          <context context-type="linenumber">12,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipRestore" datatype="html">
+        <source>Restore</source>
+        <target state="final">Восстановить</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/backup-switch.ts</context>
+          <context context-type="linenumber">23,25</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.html</context>
+          <context context-type="linenumber">112,114</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipOther" datatype="html">
+        <source> Choose another ZIP </source>
+        <target state="final">Выбрать другой ZIP</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.html</context>
+          <context context-type="linenumber">15,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipDone" datatype="html">
+        <source>Backup restored</source>
+        <target state="final">Коллекция восстановлена</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.html</context>
+          <context context-type="linenumber">25,27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipItems" datatype="html">
+        <source>Models added</source>
+        <target state="final">Добавлено экземпляров</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.html</context>
+          <context context-type="linenumber">29,30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipPhotos" datatype="html">
+        <source>Photos</source>
+        <target state="final">Фотографии</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.html</context>
+          <context context-type="linenumber">33,34</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.html</context>
+          <context context-type="linenumber">72,73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipLinks" datatype="html">
+        <source> Some entries are no longer in the catalogue. Those models were restored without a link. </source>
+        <target state="final">Некоторых карточек уже нет в каталоге. Эти экземпляры восстановлены без привязки.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.html</context>
+          <context context-type="linenumber">39,42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipSkipped" datatype="html">
+        <source> Existing favourites were kept without creating duplicates. </source>
+        <target state="final">В избранном сохранили прежние записи без повторов.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.html</context>
+          <context context-type="linenumber">44,47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipFinish" datatype="html">
+        <source> Done </source>
+        <target state="final">Готово</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.html</context>
+          <context context-type="linenumber">49,51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipReady" datatype="html">
+        <source>Backup verified</source>
+        <target state="final">Копия проверена</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.html</context>
+          <context context-type="linenumber">54,55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipCount" datatype="html">
+        <source>Models in the backup</source>
+        <target state="final">Экземпляров в копии</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.html</context>
+          <context context-type="linenumber">67,68</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipWishes" datatype="html">
+        <source>Favourites</source>
+        <target state="final">Избранное</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.html</context>
+          <context context-type="linenumber">77,78</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipPolicy" datatype="html">
+        <source> Models will be added to your shelves. Your current entries and privacy settings will stay as they are. </source>
+        <target state="final">Модели добавятся на соответствующие полки. Текущие записи и настройки приватности сохранятся.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.html</context>
+          <context context-type="linenumber">83,86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipOverlap" datatype="html">
+        <source>Already in this account</source>
+        <target state="final">Уже есть в вашем гараже</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.html</context>
+          <context context-type="linenumber">88,89</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipConfirmMore" datatype="html">
+        <source>Add all entries. I understand this may duplicate models and expenses.</source>
+        <target state="final">Добавить все записи. Я понимаю, что модели и расходы могут задвоиться.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.html</context>
+          <context context-type="linenumber">101,104</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipConfirm" datatype="html">
+        <source>Add the contents of this backup to my account.</source>
+        <target state="final">Добавить содержимое копии в мой аккаунт.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.html</context>
+          <context context-type="linenumber">104,107</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipHelp" datatype="html">
+        <source> Choose the ZIP downloaded from OMA VERSTAS. No need to unzip it. </source>
+        <target state="final">Выберите ZIP из OMA VERSTAS. Распаковывать его не нужно.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.html</context>
+          <context context-type="linenumber">118,120</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipPick" datatype="html">
+        <source>Choose ZIP</source>
+        <target state="final">Выбрать ZIP</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.html</context>
+          <context context-type="linenumber">124,126</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipNotice" datatype="html">
+        <source> We’ll upload and check the file first. Your collection will only change after you confirm. </source>
+        <target state="final">Сначала загрузим и проверим архив. Коллекция изменится только после вашего подтверждения.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.html</context>
+          <context context-type="linenumber">127,129</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipLast" datatype="html">
+        <source>Last restored</source>
+        <target state="final">Последнее восстановление</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.html</context>
+          <context context-type="linenumber">130</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipChecking" datatype="html">
+        <source>Checking the backup…</source>
+        <target state="final">Проверяем резервную копию…</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.ts</context>
+          <context context-type="linenumber">48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipApplying" datatype="html">
+        <source>Restoring models and photos…</source>
+        <target state="final">Восстанавливаем модели и фотографии…</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.ts</context>
+          <context context-type="linenumber">49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipInvalid" datatype="html">
+        <source>This file is not a valid OMA VERSTAS backup. Choose another ZIP.</source>
+        <target state="final">Не удалось прочитать резервную копию. Выберите другой ZIP, скачанный в OMA VERSTAS.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipRepeated" datatype="html">
+        <source>This backup has already been used in this account. No extra copies were added.</source>
+        <target state="final">Вы уже восстанавливали эту копию. Повторно модели не добавлены.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.ts</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipNetwork" datatype="html">
+        <source>Could not check the status. Reopen Restore to check before trying again.</source>
+        <target state="final">Не удалось проверить результат. Снова откройте «Восстановить» и проверьте статус операции.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.ts</context>
+          <context context-type="linenumber">52</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipUploading" datatype="html">
+        <source>Uploading the backup…</source>
+        <target state="final">Загружаем резервную копию…</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.ts</context>
+          <context context-type="linenumber">95</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipLarge" datatype="html">
+        <source>This file is too large to restore.</source>
+        <target state="final">Размер архива превышает допустимый.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.ts</context>
+          <context context-type="linenumber">100</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shelfZipExpired" datatype="html">
+        <source>The verification has expired. Select the file again.</source>
+        <target state="final">Срок проверки истёк. Выберите архив ещё раз.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-restore.ts</context>
+          <context context-type="linenumber">179</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerBackup" datatype="html">
+        <source>ZIP backup</source>
+        <target state="final">Резервная копия ZIP</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-reports.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerThis" datatype="html">
+        <source>This year</source>
+        <target state="final">Этот год</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-reports.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerLast" datatype="html">
+        <source>Last year</source>
+        <target state="final">Прошлый год</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-reports.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ledgerCustom" datatype="html">
+        <source>Custom dates</source>
+        <target state="final">Свои даты</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shelf/shelf-reports.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
       </trans-unit>
     </body>
   </file>

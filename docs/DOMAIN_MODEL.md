@@ -410,11 +410,17 @@ only its currently eligible image, otherwise a placeholder. Valid Item-local `ex
 foreign, withdrawn or unsupported combinations cannot authorize an image. Expiring image grants
 are refreshed without replacing the selected pair, and repeated failures show a retry placeholder
 with enlargement unavailable. The selector does not invent combinations or fall back to another
-colour. Other manufacturers retain the
-existing detail layout. Catalogue and personal Wishlist/Collection links still store their existing
-base references; browsing choices do not create or update personal items. Collection entry points
-remain closed for the current launch. Persisting a selected execution/colour when adding a physical
-item is explicit follow-up work and requires a separately compatible implementation.
+colour. Other manufacturers retain the existing detail layout.
+
+Browsing and Wishlist still use the base identity. On explicit creation from the catalogue,
+a private physical copy can also record a validated `catalogue_selection` snapshot. The optional
+generation, execution and colour labels are independent of the owner's description. Older copies
+remain unchanged. The owner shelf and detail view resolve the saved colour and media IDs against
+current evidence and review for the same base. A generation example does not set the body colour.
+If the selected execution lacks artwork or its saved approval becomes invalid, the owner can add a
+photo. A ready private photo always takes priority. Signed URLs and catalogue image bytes are
+never persisted on the copy. Changing paint manually clears the colour and artwork reference.
+Relinking clears the selection. Guide choices continue to require local or test preview mode.
 
 `CatalogueArticleCode` is unique within a namespace after Unicode trim/NFKC/casefold normalization;
 display script and punctuation are preserved without transliteration. `CatalogueArticleAssignment`
@@ -965,7 +971,7 @@ Rules:
 
 - supported desired inputs: JPEG, PNG, WebP, HEIC, and HEIF;
 - HEIC/HEIF ships only with a maintained decoder that passes security/integration tests; otherwise the API gives a clear temporary rejection;
-- maximum input is 20 MiB, decoded image 50 megapixels, single dimension 12,000 px, and active photos per item 10;
+- maximum input is 20 MiB, decoded image 50 megapixels, single dimension 12,000 px, and active photos per item 5;
 - limits are enforced consistently at proxy, API, and worker boundaries where applicable;
 - processing is quarantined; bytes are decoded and re-encoded rather than trusted by extension;
 - the retained original is written from the exact in-memory byte buffer that passed decode and
@@ -975,7 +981,7 @@ Rules:
 - portable export uses original accepted photos;
 - canonical data stores internal keys, not permanent public URLs.
 - upload and read grants default to 5 minutes and 60 seconds respectively and are never persisted;
-- awaiting, quarantined, processing, and ready records count toward the race-safe 10-photo limit; failed, expired, and deleted records do not;
+- awaiting, quarantined, processing, and ready records count toward the race-safe 5-photo limit; failed, expired, and deleted records do not;
 - photo type is optional; `general` is a real stable type rather than a substitute for unclassified;
 - at most one active primary exists per item; deleting it promotes the first remaining ready photo by deterministic order;
 - photo deletion is immediately inactive with durable object cleanup and no separate recovery bin;

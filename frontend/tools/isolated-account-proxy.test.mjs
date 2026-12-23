@@ -40,6 +40,13 @@ test('account and catalogue reads and writes use the same isolated API', () => {
   for (const path of [
     '/api/v1/auth/login',
     '/api/v1/account/password',
+    '/api/v1/search/shelf?page=1',
+    '/api/v1/search/shelf/history',
+    '/api/v1/exports/id/download-grant',
+    '/api/v1/restores',
+    '/api/v1/restores/id/finalize',
+    '/api/v1/restores/id/apply',
+    '/api/v1/media/a/finalize',
     '/api/v1/wishlist?page=2',
     '/api/v1/legal/configuration',
     '/api/v1/catalogue/items',
@@ -61,6 +68,8 @@ test('account and catalogue reads and writes use the same isolated API', () => {
     '/api/v1/preview/media/opaque',
     '/api/v1/preview/logos/opaque',
     '/api/v1/accounts',
+    '/api/v1/imports',
+    '/api/v1/restores-extra',
     '//omaverstas.com/api/v1/account',
     '/api/v1/%61ccount/profile',
   ]) {

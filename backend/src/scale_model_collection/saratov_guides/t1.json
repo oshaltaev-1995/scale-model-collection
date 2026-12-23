@@ -1,0 +1,46 @@
+{
+  "item_id": "e91550cb-f7e5-4c61-ba46-5ad3111f0369",
+  "number": "Т-1",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "Трактор «Беларусь» в саратовской коллекции удобнее всего узнать по небольшой кабине и пропорциям колёс. На коробке можно встретить и экспортное оформление. Обозначение Т-1 относится к миниатюре. Точный индекс большого трактора по нему не определить.",
+    "en": "A small cab and wheel proportions help identify the Belarus. T-1 designates the miniature. It cannot establish the exact full-size tractor variant."
+  },
+  "generations": [
+    {
+      "key": "soviet",
+      "period": "1991",
+      "label": {
+        "ru": "Экспортная упаковка",
+        "en": "Export packaging"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "На коробке «Трактороэкспорт» читается штамп 16 февраля 1991 года. У этого трактора и капот, и кабина красно-оранжевые, а решётка, ступеньки и середины колёс чёрные. Дата относится к конкретному комплекту.",
+        "en": "A Traktoroexport box is stamped 16 February 1991. Its tractor has a red-orange bonnet and cab with black grille, steps and wheel centres. This date describes one set."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "bf7853c8-076b-512a-958b-fe5d8f12d28e",
+      "generation": "soviet",
+      "colour_id": "9ba4181a-21cf-53ae-a136-67072962fb74",
+      "colour_key": "red-orange",
+      "evidence": "Досье экземпляра 14.12"
+    }
+  ],
+  "options": [
+    {
+      "id": "bf7853c8-076b-512a-958b-fe5d8f12d28e",
+      "generations": [
+        "soviet"
+      ],
+      "shades": [],
+      "evidence": "Досье экземпляра 14.12 · Трактор «Беларусь» (Т-1)"
+    }
+  ]
+}

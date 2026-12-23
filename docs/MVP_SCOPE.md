@@ -80,7 +80,7 @@ MVP quality means:
 
 - desired inputs JPEG, PNG, WebP, HEIC, and HEIF;
 - HEIC/HEIF only with a maintained decoder and passing security/integration tests; otherwise clear temporary rejection;
-- 20 MiB maximum input, 50 MP decoded maximum, 12,000 px maximum dimension, 10 active photos per item;
+- 20 MiB maximum input, 50 MP decoded maximum, 12,000 px maximum dimension, 5 active photos per item;
 - quarantined validation/decode/re-encode pipeline;
 - EXIF orientation normalisation and metadata-stripped derivatives;
 - retained private original plus thumbnail, gallery, and item-detail derivatives;

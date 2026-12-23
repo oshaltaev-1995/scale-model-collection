@@ -1,0 +1,116 @@
+{
+  "item_id": "2d9578ce-ec5f-441a-8920-baadc2fd9bfb",
+  "number": "",
+  "civilian_execution_id": "4c89c5f9-8b9c-57a1-a454-b00f2ea95b32",
+  "description": {
+    "ru": "У Lada 112 пятая дверь поднимается вместе с задним стеклом. На миниатюре проследите линию проёма от крыши к фонарям. Так даже без надписи можно отличить силуэт хетчбэка от седана 2110.\n\nК 2007 году уже встречалось и пожарное исполнение. Помимо надписей на кузове, у таких машин важны рисунок колёс и вкладыш из заводской коробки.",
+    "en": "On the full-size Lada 112 the tailgate includes the rear glass. Follow the outline from roof to lamps on the miniature to distinguish it from the 2110 saloon.\n\nA fire-service version was around by 2007. Its wheel design and the original box insert help date the car alongside the body markings."
+  },
+  "generations": [
+    {
+      "key": "initial",
+      "period": "≈2002–2004",
+      "label": {
+        "ru": "Ранние выпуски",
+        "en": "First releases"
+      },
+      "clue": {
+        "ru": "Прозрачный бокс",
+        "en": "Clear display case"
+      },
+      "text": {
+        "ru": "Раннюю пятидверную модель можно встретить в отдельном прозрачном боксе. На подставке иногда сохраняются название предприятия и штамп, по которым удаётся уточнить дату выпуска.",
+        "en": "An early five-door version is known in an individual clear case. The maker’s name and a date stamp on the plinth can help identify the release."
+      }
+    },
+    {
+      "key": "reissue",
+      "production_ref": "reissue",
+      "period": "≈2004–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Позднее оформление",
+        "en": "Later presentation"
+      },
+      "text": {
+        "ru": "В поздней линейке встречается серебристая упаковка. Часть обозначений на самих моделях исчезла, поэтому сверяйте форму задней двери с названием на вкладыше.",
+        "en": "Silver packaging occurs in the later range. Some markings disappeared, so match the hatch to the insert."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "reissue",
+      "execution_id": "4c89c5f9-8b9c-57a1-a454-b00f2ea95b32",
+      "colour_id": "2a3248c0-ab51-5fb7-b680-0e2ccba4ea86",
+      "colour_key": "lilac",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №64 (E) · L5; L6; L7 · observed"
+    }
+  ],
+  "options": [
+    {
+      "id": "4c89c5f9-8b9c-57a1-a454-b00f2ea95b32",
+      "generations": [
+        "initial",
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "lilac",
+          "name": {
+            "ru": "Сиреневый",
+            "en": "Lilac"
+          },
+          "hex": "#AFA0C2",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №64 (E) · L5; L6; L7 · observed"
+        },
+        {
+          "key": "graphite-metallic",
+          "name": {
+            "ru": "Графитовый металлик",
+            "en": "Graphite metallic"
+          },
+          "hex": "#85888A",
+          "generations": [],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №64 (E) · L5; L6; L7 · observed"
+        },
+        {
+          "key": "raspberry-metallic",
+          "name": {
+            "ru": "Малиновый металлик",
+            "en": "Raspberry metallic"
+          },
+          "hex": "#AA4665",
+          "generations": [],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №64 (E) · L5; L6; L7 · observed"
+        }
+      ],
+      "evidence": "Обычное исполнение базовой модели · ВАЗ-2112 / Lada 112",
+      "name": {
+        "ru": "Гражданское",
+        "en": "Civilian"
+      },
+      "note": {
+        "ru": "Сиреневая машина встречается в каталогах 2011 года. Графитовый и малиновый металлики пока не удалось привязать к конкретному выпуску.",
+        "en": "A lilac car appears in 2011 catalogues. Graphite and raspberry metallic finishes have yet to be dated."
+      },
+      "previous_id": "guide-civilian"
+    },
+    {
+      "id": "guide-fire",
+      "generations": [],
+      "shades": [],
+      "evidence": "K26-10, куплен в 2007, также K26-09, 1273 · v1.19, поколение не установлено",
+      "name": {
+        "ru": "Пожарное",
+        "en": "Fire service"
+      }
+    }
+  ]
+}

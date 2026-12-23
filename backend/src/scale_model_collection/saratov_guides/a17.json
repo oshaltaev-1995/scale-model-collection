@@ -1,0 +1,155 @@
+{
+  "item_id": "5073811c-2749-4c38-ab59-7e6561868966",
+  "number": "A17",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "У патрульной «копейки» своя история, хотя начиналась она с обычного основания А9. Если видите такой номер на жёлтой машине, не торопитесь считать её переделкой. Сравните маячок и крепление капота, затем рассмотрите герб на дверях.\n\nНа одной бежевой патрульной машине видны ведомственный знак и синий маячок. По фотографии сложно понять, когда она вышла. Для датировки нужен вид снизу.",
+    "en": "The patrol Zhiguli began with an ordinary A9 base. A yellow car with that number may well be original. Compare the beacon, bonnet fastenings and door crest.\n\nOne beige patrol car has a blue beacon and a badge. A photograph of the underside would help date it."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "period": "≈1977–1982",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "От А9 к А17",
+        "en": "From A9 to A17"
+      },
+      "text": {
+        "ru": "На первых машинах встречается А9, затем появляется собственный А17. Под капотом три зажима, около 1978–1979 годов их становится два, затем снова три. На крыше стоит «капля».",
+        "en": "A9 preceded the car’s own A17. Three bonnet clips briefly gave way to two around 1978–79. A teardrop beacon sits on the roof."
+      }
+    },
+    {
+      "key": "late",
+      "production_ref": "serial",
+      "period": "1983–1986/87",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Герб и надпись на днище",
+        "en": "Crest and base lettering"
+      },
+      "text": {
+        "ru": "У поздних номерных машин проверьте печать с обеих сторон. Известен экземпляр за май 1984 года без герба. Это мог быть пропуск при печати, поэтому выделять отдельную серию рано.",
+        "en": "Compare both sides of late numbered cars. A May 1984 car lacks a crest, possibly due to a printing omission."
+      }
+    },
+    {
+      "key": "post",
+      "production_ref": "serial",
+      "period": "1986–1987",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Винт снизу и форма маячка",
+        "en": "Lower screw and beacon shape"
+      },
+      "text": {
+        "ru": "Когда номер исчез, винт стали ставить снизу. Каплевидный фонарь уступал место цилиндрическому. Обе детали лучше проверять вместе.",
+        "en": "The screw came in from below as the number disappeared. A cylindrical light replaced the teardrop. Check both features together."
+      }
+    },
+    {
+      "key": "plain",
+      "period": "1987–1991",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "Бело-синяя схема",
+        "en": "White and blue livery"
+      },
+      "text": {
+        "ru": "К 1990 году относится белая машина с синей полосой. Сравните ширину полосы на дверях с её продолжением на крыльях и проверьте надписи.",
+        "en": "A white car with blue stripe is recorded in 1990. Follow the stripe from the doors onto the wings and compare the lettering."
+      }
+    },
+    {
+      "key": "russia",
+      "production_ref": "marks",
+      "period": "1992–2012",
+      "label": {
+        "ru": "Российские выпуски",
+        "en": "Russian releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Поздние надписи на бортах помогают отделить российские службы от советской милиции. Проверьте также маркировку страны на нижней части машины.",
+        "en": "Later side markings identify Russian services. Check the country mark underneath too."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "0cca4485-4fe4-5a83-bacd-a0d3a58418ec",
+      "generation": "plain",
+      "colour_id": "740747db-2ddd-5e09-ac1c-43dc8f68fb10",
+      "colour_key": "white-blue",
+      "evidence": "Реестр исполнений 14.12 и справочник 1.19"
+    },
+    {
+      "generation": "early",
+      "execution_id": "0cca4485-4fe4-5a83-bacd-a0d3a58418ec",
+      "colour_id": "08b774f4-92b4-5039-91cd-7478b4cb66ed",
+      "colour_key": "yellow-stripe",
+      "evidence": "А17, номерные ГАИ"
+    },
+    {
+      "generation": "late",
+      "execution_id": "0cca4485-4fe4-5a83-bacd-a0d3a58418ec",
+      "colour_id": "08b774f4-92b4-5039-91cd-7478b4cb66ed",
+      "colour_key": "yellow-stripe",
+      "evidence": "А17, номерные ГАИ"
+    }
+  ],
+  "options": [
+    {
+      "id": "0cca4485-4fe4-5a83-bacd-a0d3a58418ec",
+      "generations": [
+        "early",
+        "late",
+        "post",
+        "plain",
+        "russia"
+      ],
+      "shades": [
+        {
+          "key": "yellow-stripe",
+          "name": {
+            "ru": "Жёлтый с тёмной полосой",
+            "en": "Yellow with dark stripe"
+          },
+          "hex": "#E8BB25",
+          "generations": [
+            "early",
+            "late"
+          ],
+          "evidence": "А17, номерные ГАИ"
+        },
+        {
+          "key": "beige",
+          "name": {
+            "ru": "Бежевый",
+            "en": "Beige"
+          },
+          "hex": "#CAB99B",
+          "generations": [],
+          "evidence": "05Г, IMG_0111, патрульный ВАЗ-2101, штатность и номер не проверены"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A17"
+    }
+  ]
+}

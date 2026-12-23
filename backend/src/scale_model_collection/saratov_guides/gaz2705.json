@@ -1,0 +1,145 @@
+{
+  "item_id": "78076223-b06a-4464-bb43-9a223c9a3f93",
+  "number": "",
+  "civilian_execution_id": "22fd62cc-7538-59a0-a2af-a35ab294d93e",
+  "description": {
+    "ru": "Примета грузовой 2705 — глухой борт за кабиной. У похожего «Комби» там есть пассажирские окна. Даже крупная служебная надпись оставляет внизу и наверху достаточно места, чтобы сравнить рельеф панели. Такие фургоны пополнили саратовскую линейку в 2004 году. На фотографиях почтовых машин особенно хорошо видна разница между двумя кузовами.",
+    "en": "The cargo 2705 has a solid side behind the cab where a Kombi has passenger windows. Look above and below service lettering to trace the panel. The cargo van joined the range in 2004. Photographs of postal vehicles are especially useful for comparing the two bodies."
+  },
+  "generations": [
+    {
+      "key": "nose",
+      "production_ref": "reissue",
+      "period": "2004+",
+      "label": {
+        "ru": "Чёрная решётка",
+        "en": "Black grille"
+      },
+      "clue": {
+        "ru": "Прямоугольные фары, тёмная облицовка",
+        "en": "Rectangular headlamps and dark trim"
+      },
+      "text": {
+        "ru": "Сравните синий гражданский фургон с почтовым. Вместо окон вдоль бортов у обоих выштампованы глухие панели. На почтовом виден герб, а вдоль борта фургона прокуратуры проходит малиновая полоса. У оранжевой машины газовой службы описание и фотография расходятся по форме фар.",
+        "en": "Compare the blue civilian and postal vans. Both have recessed panels instead of side windows. The postal van carries a coat of arms, while the prosecutor’s van has a crimson stripe. For the orange gas emergency van, the shop description and photograph disagree about the lights."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "52530cb1-5324-5824-a57b-e0ba85427505",
+      "generation": "nose",
+      "colour_id": "7d321392-e1ad-576c-8374-44399c71a9ab",
+      "colour_key": "documented-colour",
+      "evidence": "Досье «ГАЗели» 04.12, контур модели и карточка каталога · ГАЗ-2705 «ГАЗель» фургон"
+    },
+    {
+      "generation": "nose",
+      "execution_id": "22fd62cc-7538-59a0-a2af-a35ab294d93e",
+      "colour_id": "735e1279-c4ce-5328-8876-53d77aa12b6f",
+      "colour_key": "blue",
+      "evidence": "HomeRailway 1371, фото 81317. Синий глухой фургон с чёрной решёткой."
+    },
+    {
+      "generation": "nose",
+      "execution_id": "fec16199-86d6-5a83-b37d-1fe58e4dc490",
+      "colour_id": "88479362-8112-5ae0-a258-fc948392c3c6",
+      "colour_key": "blue",
+      "evidence": "HomeRailway 1389, фото 81309 и 81309_1. Глухой бок, отдельно от Комби 1395."
+    }
+  ],
+  "options": [
+    {
+      "id": "52530cb1-5324-5824-a57b-e0ba85427505",
+      "generations": [
+        "nose"
+      ],
+      "shades": [],
+      "evidence": "Досье «ГАЗели» 04.12, контур модели и карточка каталога · ГАЗ-2705 «ГАЗель» фургон"
+    },
+    {
+      "id": "22fd62cc-7538-59a0-a2af-a35ab294d93e",
+      "generations": [
+        "nose"
+      ],
+      "shades": [
+        {
+          "key": "blue",
+          "name": {
+            "ru": "Синий",
+            "en": "Blue"
+          },
+          "hex": "#305195",
+          "generations": [
+            "nose"
+          ],
+          "evidence": "HomeRailway 1371, фото 81317. Синий глухой фургон с чёрной решёткой."
+        },
+        {
+          "key": "burgundy",
+          "name": {
+            "ru": "Бордовый",
+            "en": "Burgundy"
+          },
+          "hex": "#672F3C",
+          "generations": [],
+          "evidence": "Торговые сведения из дополнения 20.12, бордовый фургон. Форма передка не проверена."
+        }
+      ],
+      "evidence": "Обычное исполнение базовой модели · ГАЗ-2705 «ГАЗель» фургон",
+      "name": {
+        "ru": "Гражданское",
+        "en": "Civilian"
+      },
+      "previous_id": "guide-civilian"
+    },
+    {
+      "id": "fec16199-86d6-5a83-b37d-1fe58e4dc490",
+      "name": {
+        "ru": "Почта России",
+        "en": "Russian Post"
+      },
+      "generations": [
+        "nose"
+      ],
+      "shades": [
+        {
+          "key": "blue",
+          "name": {
+            "ru": "Синий",
+            "en": "Blue"
+          },
+          "hex": "#305195",
+          "generations": [
+            "nose"
+          ],
+          "evidence": "HomeRailway 1389, фото 81309 и 81309_1. Глухой бок, отдельно от Комби 1395."
+        }
+      ],
+      "evidence": "HomeRailway 1389, фото 81309 и 81309_1. Глухой бок, отдельно от Комби 1395.",
+      "previous_id": "guide-post"
+    },
+    {
+      "id": "58a81203-7ee3-5935-b70a-b43b48b1e040",
+      "name": {
+        "ru": "Аварийная газовая служба",
+        "en": "Gas emergency service"
+      },
+      "generations": [],
+      "shades": [
+        {
+          "key": "orange-red",
+          "name": {
+            "ru": "Оранжевый с красной полосой",
+            "en": "Orange with a red stripe"
+          },
+          "hex": "#EF8A27",
+          "generations": [],
+          "evidence": "HomeRailway 13931. Описание указывает косые фары, фото 81314 показывает прямоугольные."
+        }
+      ],
+      "evidence": "HomeRailway 13931. Описание указывает косые фары, фото 81314 показывает прямоугольные.",
+      "previous_id": "guide-gas"
+    }
+  ]
+}

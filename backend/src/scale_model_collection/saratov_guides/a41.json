@@ -1,0 +1,129 @@
+{
+  "item_id": "cd88b9a4-8ac6-4f35-a850-faccb92958a7",
+  "number": "A41",
+  "civilian_execution_id": "dbc16549-3941-5834-86a0-38413b0cb14a",
+  "description": {
+    "ru": "У двух ранних «буханок» коробки могут быть почти одинаковыми, а колёса и руль — от разных семейств. Первые саратовские машины получили детали «Волги» 3102. Затем сборку продолжили в Ульяновске.\n\nВнимательно посмотрите на крышу. Антенну для модели проектировали, но её серийную установку не подтвердили. На сохранившейся машине она могла появиться позже.",
+    "en": "Two early vans can have similar boxes yet different tyres and steering wheels. The first Saratov vans used Volga 3102 parts before production continued in Ulyanovsk.\n\nA roof antenna was designed but series fitting is unconfirmed. One on a surviving van may be a later addition."
+  },
+  "generations": [
+    {
+      "key": "tantal",
+      "production_ref": "tantal",
+      "period": "12.1986 / 02.1987",
+      "label": {
+        "ru": "«Тантал»",
+        "en": "Tantal"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Первые две партии относят к декабрю 1986-го и февралю 1987-го. У декабрьских машин проверьте шины и руль от 3102, а также плоский обжим концов осей. Описан характерный светло-зелёный кузов. Шины, руль и оси могли меняться в разное время. Для уверенной датировки сохраните снимок штампа на клапане коробки вместе с фотографиями самой машины.",
+        "en": "The first batches date to December 1986 and February 1987. Check December vans for 3102 tyres and steering wheel and flattened axle ends. A pale green body is recorded. Tyres, steering wheels and axles could change at different times. Keep a photograph of the stamped box flap with the pictures of the model to help date it."
+      }
+    },
+    {
+      "key": "ulyanovsk",
+      "production_ref": "uaz",
+      "period": "1987–≈1991",
+      "label": {
+        "ru": "Ульяновские номерные",
+        "en": "Ulyanovsk numbered"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Ульяновские машины получили собственные шины и руль. Номер А41 сохранился. Разницу часто видно и на клапане коробки, где предприятия ставили разные штампы.",
+        "en": "Ulyanovsk vans gained their own tyres and steering wheel while retaining A41. Compare factory stamps on the box flap."
+      }
+    },
+    {
+      "key": "transition",
+      "period": "≈1992–1996",
+      "label": {
+        "ru": "Переходные",
+        "en": "Transitional releases"
+      },
+      "clue": {
+        "ru": "Российская надпись",
+        "en": "Russian lettering"
+      },
+      "text": {
+        "ru": "Номер ушёл, появились российские надписи. Известны и чистые металлические основания. О сроках появления пластмассового днища сведения расходятся.",
+        "en": "Russian lettering replaced A41. Blank metal bases also occur. Sources differ on when plastic arrived."
+      }
+    },
+    {
+      "key": "reissue",
+      "period": "≈1995/96–2005",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Двери и материал кузова",
+        "en": "Doors and body material"
+      },
+      "text": {
+        "ru": "Во второй половине девяностых менялось покрытие деталей. Около 2001 года появились неподвижные двери. Перед сравнением проверьте, из чего сделан сам кузов. Около 2006 года появились похожие УАЗы с цифрами 01. Это уже новая система обозначений. По ней нельзя продолжать историю индекса А41.",
+        "en": "Plating changed in the late nineties. Fixed doors appeared around 2001. Check the shell material before comparing vans. Similar UAZs marked 01 appeared around 2006 under a new numbering system independent of A41."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "dbc16549-3941-5834-86a0-38413b0cb14a",
+      "generation": "ulyanovsk",
+      "colour_id": "8e3f2597-83e3-5821-857c-bf7f929fdbe5",
+      "colour_key": "beige",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a41 · ulyanovsk · beige"
+    },
+    {
+      "generation": "tantal",
+      "execution_id": "dbc16549-3941-5834-86a0-38413b0cb14a",
+      "colour_id": "9ce7fea6-e2b3-5f78-a0f6-fb32c80415c6",
+      "colour_key": "light-green",
+      "evidence": "U4, декабрь 1986, условный тон"
+    }
+  ],
+  "options": [
+    {
+      "id": "dbc16549-3941-5834-86a0-38413b0cb14a",
+      "generations": [
+        "tantal",
+        "ulyanovsk",
+        "transition",
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "light-green",
+          "name": {
+            "ru": "Светло-зелёный",
+            "en": "Light green"
+          },
+          "hex": "#A6BA8B",
+          "generations": [
+            "tantal"
+          ],
+          "evidence": "U4, декабрь 1986, условный тон"
+        },
+        {
+          "key": "dark-light-blue",
+          "name": {
+            "ru": "Тёмно-голубой",
+            "en": "Deep sky blue"
+          },
+          "hex": "#5687A9",
+          "generations": [],
+          "evidence": "COL-OBS-066 · S02 · без даты"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A41"
+    }
+  ]
+}

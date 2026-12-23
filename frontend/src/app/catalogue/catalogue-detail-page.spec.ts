@@ -11,6 +11,7 @@ import {
   CataloguePrimaryImage,
   CatalogueService,
 } from '../core/catalogue.service';
+import { CatalogueReportContext } from '../core/catalogue-report';
 import { AuthService } from '../core/auth.service';
 import { ReleaseFeatures } from '../core/release-features';
 import { CollectionService } from '../core/collection.service';
@@ -203,6 +204,214 @@ describe('CatalogueDetailPage', () => {
     radio.dispatchEvent(new Event('change', { bubbles: true }));
     fixture.detectChanges();
   }
+
+  it('keeps the civilian option without dated artwork and can reopen its whole palette', async () => {
+    const item = saratovRecord();
+    const [standard] = executionFixtures();
+    item.guide = {
+      number: 'A9',
+      civilian_execution_id: standard.id,
+      description: 'Guide',
+      generations: [
+        { key: 'post', period: '1986–1987', label: 'Post', clue: 'Screw', text: 'Story' },
+      ],
+      options: [
+        { id: standard.id, name: null, generations: ['post'], shades: [] },
+        { id: 'retired', name: null, generations: ['post'], shades: [] },
+        { id: 'guide-rack', name: 'Roof rack', generations: [], shades: [] },
+      ],
+    };
+    await configure(item, undefined, of(executionPage([standard])), { generation: 'post' });
+    const root = await render();
+    expect(root.querySelector('#catalogue-generation')).not.toBeNull();
+    expect(root.textContent).not.toContain('Screw');
+    const select = root.querySelector<HTMLSelectElement>('#catalogue-execution')!;
+    expect(Array.from(select.options, (o) => o.value)).toEqual(['', standard.id]);
+    chooseExecution(standard.id);
+    expect(root.querySelector('.tone')).toBeNull();
+    root.querySelector<HTMLButtonElement>('.all-shades')!.click();
+    await render();
+    expect(queryParams.value.get('generation')).toBeNull();
+    expect(queryParams.value.get('execution')).toBe(standard.id);
+    expect(root.querySelector('.tone')).not.toBeNull();
+    expect(Array.from(select.options, (o) => o.value)).toEqual(['', standard.id, 'guide-rack']);
+    chooseExecution('guide-rack');
+    expect(root.textContent).toContain('generation of this version is still uncertain');
+    expect(root.querySelector('.comparison')).toBeNull();
+  });
+
+  it('shows a reported shade without assigning the base illustration to it', async () => {
+    const item = saratovRecord();
+    const [standard] = executionFixtures();
+    item.guide = {
+      number: 'A9',
+      civilian_execution_id: standard.id,
+      description: 'Guide',
+      generations: [
+        { key: 'post', period: '1986–1987', label: 'Post', clue: 'Screw', text: 'Story' },
+      ],
+      options: [
+        {
+          id: standard.id,
+          name: null,
+          generations: ['post'],
+          shades: [
+            { key: 'light-blue', name: 'Light blue', hex: '#acddee', generations: ['post'] },
+          ],
+        },
+      ],
+    };
+    await configure(item, undefined, of(executionPage([standard])), {
+      generation: 'post',
+      execution: standard.id,
+      colour: 'guide-light-blue',
+    });
+    const root = await render();
+    expect(root.querySelector('.colour-current')?.textContent).toContain('Light blue');
+    expect(root.querySelector('.detail-image-frame > img')).toBeNull();
+    expect(root.textContent).toContain('approximation');
+    expect(root.querySelector('.comparison')).toBeNull();
+    expect(root.querySelectorAll('app-catalogue-shade-picker')).toHaveLength(1);
+    expect(root.querySelector('app-catalogue-execution-selector .tone')).not.toBeNull();
+    expect(queryParams.value.get('colour')).toBe('guide-light-blue');
+    expect(root.querySelector('.colour-current')?.textContent).toContain('Light blue');
+  });
+
+  it('opens the newly illustrated colour from a guide execution link saved before publication', async () => {
+    const item = saratovRecord();
+    const [standard] = executionFixtures();
+    item.guide = {
+      number: 'A9',
+      civilian_execution_id: standard.id,
+      description: 'Guide',
+      generations: [
+        { key: 'post', period: '1986–1987', label: 'Post', clue: 'Screw', text: 'Story' },
+      ],
+      options: [
+        {
+          id: standard.id,
+          previous_id: 'guide-standard',
+          name: null,
+          generations: ['post'],
+          shades: [{ key: 'red', name: 'Red', hex: '#b34040', generations: ['post'] }],
+        },
+      ],
+    };
+    standard.colours[0].generations = ['post'];
+    await configure(item, undefined, of(executionPage([standard])), {
+      generation: 'post',
+      execution: 'guide-standard',
+      colour: 'guide-red',
+    });
+    const root = await render();
+    expect(queryParams.value.get('execution')).toBe(standard.id);
+    expect(queryParams.value.get('colour')).toBe('red');
+    expect(root.querySelector('.detail-image-frame img')?.getAttribute('src')).toBe(
+      '/standard-red.webp',
+    );
+  });
+
+  it('reports the live public selection without copying arbitrary query parameters or stale models', async () => {
+    const item = saratovRecord();
+    item.name = 'A & B #12 + 4%';
+    item.manufacturer = { ...item.manufacturer, display_name: 'Maker & Co.' };
+    await configure(item, undefined, of(executionPage(executionFixtures())), {
+      execution: 'taxi',
+      colour: 'white-taxi',
+    });
+    await render();
+    const context = TestBed.inject(CatalogueReportContext);
+    const path = '/catalogue/items/' + item.id;
+    const route = path + '?return=private&execution=forged&colour=unknown#sensitive';
+    const draft = () => new URL(context.draft(route, 'ru').href);
+    expect(draft().searchParams.get('subject')).toBe(
+      'Catalogue error — A & B #12 + 4%, Saratov line',
+    );
+    expect(draft().searchParams.get('body')).toContain('execution=taxi&colour=white-taxi');
+    chooseExecution('standard');
+    chooseColour('red');
+    const message = draft().searchParams.get('body')!;
+    expect(message).toContain('Standard · Red');
+    expect(message).toContain(
+      'https://omaverstas.com/ru' + path + '?execution=standard&colour=red',
+    );
+    expect(message).not.toMatch(/sensitive|private|forged|unknown|taxi/u);
+    expect(getItem).toHaveBeenCalledTimes(1);
+    expect(context.draft('/catalogue/items/different', 'en').model).toBe('');
+    fixture.destroy();
+    expect(context.draft(route, 'en').model).toBe('');
+  });
+
+  it('only offers attested executions and colours for the selected generation', async () => {
+    const item = saratovRecord();
+    item.guide = {
+      number: 'A1',
+      civilian_execution_id: 'standard',
+      description: 'Guide',
+      generations: ['early', 'late', 'reissue'].map((key) => ({
+        key,
+        factory: key === 'late' ? 'Radon, Marks' : null,
+        production_note: key === 'reissue' ? 'Check the Agat or Incotex box' : null,
+        period: '1980',
+        label: key,
+        clue: key,
+        text: key,
+      })),
+    };
+    const [standard, taxi] = executionFixtures();
+    standard.colours[0].generations = ['early'];
+    taxi.colours[0].generations = ['late'];
+    await configure(item, undefined, of(executionPage([taxi, standard])), {
+      generation: 'early',
+      execution: 'taxi',
+      colour: 'white-taxi',
+      return: 'kept',
+    });
+    const root = await render();
+    const generation = root.querySelector<HTMLSelectElement>('#catalogue-generation')!;
+    const select = root.querySelector<HTMLSelectElement>('#catalogue-execution')!;
+    expect(root.querySelector('.guide-link')?.getAttribute('href')).toContain(
+      '/catalogue/items/catalogue-a/guide',
+    );
+    expect(generation.value).toBe('early');
+    expect(queryParams.value.get('execution')).toBeNull();
+    expect(queryParams.value.get('colour')).toBeNull();
+    expect(Array.from(select.options, (o) => o.value)).toEqual(['', 'standard']);
+    chooseExecution('standard');
+    expect(queryParams.value.get('colour')).toBe('red');
+    expect(root.querySelectorAll('.tone')).toHaveLength(1);
+    expect(root.querySelector('.detail-image-frame > img')?.getAttribute('src')).toBe(
+      '/standard-red.webp',
+    );
+    generation.value = 'late';
+    generation.dispatchEvent(new Event('change'));
+    await render();
+    expect(queryParams.value.get('generation')).toBe('late');
+    expect(root.querySelector('[data-catalogue-fact=factory] td')?.textContent).toContain(
+      'Radon, Marks',
+    );
+    expect(queryParams.value.get('execution')).toBeNull();
+    expect(queryParams.value.get('colour')).toBeNull();
+    expect(Array.from(select.options, (o) => o.value)).toEqual(['', 'taxi']);
+    queryParams.next(convertToParamMap({ generation: 'reissue' }));
+    await render();
+    expect(root.querySelector('#catalogue-execution')).toBeNull();
+    expect(root.querySelector('[data-catalogue-fact=factory]')).toBeNull();
+    expect(root.querySelector('[data-catalogue-fact=production-note] td')?.textContent).toContain(
+      'Check the Agat',
+    );
+    expect(root.querySelector('.unconfirmed')).not.toBeNull();
+    queryParams.next(convertToParamMap({ execution: 'standard', colour: 'beige', return: 'kept' }));
+    await render();
+    expect(generation.value).toBe('');
+    expect(root.querySelector('[data-catalogue-fact=production-note]')).toBeNull();
+    expect(root.querySelector('.detail-image-frame > img')).toBeNull();
+    expect(root.textContent).toContain('still uncertain');
+    root.querySelector<HTMLButtonElement>('.clear-choice')!.click();
+    await render();
+    expect(queryParams.value.keys).toEqual(['return']);
+    expect(getExecutions).toHaveBeenCalledTimes(1);
+  });
 
   it.each(['ru', 'en'] as const)(
     'restores a direct %s execution/colour link and changes only its query without reloading the Item',
@@ -1350,9 +1559,9 @@ describe('CatalogueDetailPage', () => {
       expect(root.querySelector('.detail-section-title h2')?.textContent?.trim()).toBe(
         'Saratov line',
       );
-      expect(root.querySelector('.record-maker-heading')?.textContent?.trim()).toBe('Тантал');
+      expect(root.querySelector('.record-maker-heading')?.textContent?.trim()).toBe('Saratov line');
       expect(root.querySelector('[data-catalogue-fact=manufacturer] td')?.textContent?.trim()).toBe(
-        'Тантал',
+        'Saratov line',
       );
       expect(root.querySelector('.record-maker')?.getAttribute('href')).toBe(
         '/catalogue/sections/saratov-lineage',

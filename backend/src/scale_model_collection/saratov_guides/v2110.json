@@ -1,0 +1,185 @@
+{
+  "item_id": "ed4b6aef-7195-4c2c-b08e-70bbfee77205",
+  "number": "",
+  "civilian_execution_id": "9e36eb3e-e582-5d69-9eb4-db310e6190f1",
+  "description": {
+    "ru": "У «десятки» сохранившаяся подставка может рассказать почти столько же, сколько машинка. Ранние седаны «Аргона» продавались в собственной упаковке. Сравните крепление к подставке, крышу и имитацию двигателя.\n\nСеребристая «десятка» известна по крайней мере с 2004 года. Датировать конкретную машинку помогают отливка под капотом и маркировка днища.",
+    "en": "An original plinth is a valuable clue on the 2110. Early Argon saloons had distinct packaging. Compare the mountings, roof and engine representation.\n\nThe silver 2110 was around by 2004. The engine casting and the markings on the base can help narrow down the date of an individual car."
+  },
+  "generations": [
+    {
+      "key": "initial",
+      "production_ref": "argon",
+      "period": "04.1996+",
+      "label": {
+        "ru": "Первая форма",
+        "en": "First tooling"
+      },
+      "clue": {
+        "ru": "Люк и рамки боковых окон",
+        "en": "Sunroof and side window frames"
+      },
+      "text": {
+        "ru": "Начало выпуска «десятки» относят к апрелю 1996 года. На сохранившейся машинке этого года виден люк. Осмотрите рамки боковых окон и сравните крепления на подставке с вкладышем «Аргона». До какого времени собирали машины с такой крышей, пока неизвестно.",
+        "en": "Production is traced to April 1996. A surviving example from that year has a sunroof. Inspect the side window frames and compare the plinth mounts with the Argon insert. The last production date for the original roof is still unknown."
+      }
+    },
+    {
+      "key": "reissue",
+      "production_ref": "reissue",
+      "period": "2002+",
+      "label": {
+        "ru": "Новая форма",
+        "en": "Revised tooling"
+      },
+      "clue": {
+        "ru": "Крыша без люка, окна без рамок",
+        "en": "Plain roof and frameless windows"
+      },
+      "text": {
+        "ru": "В 2002 году появилась другая форма кузова. На крыше исчез люк, а у боковых окон пропали рамки. Если сохранилась серебристая коробка, прочитайте название модели и изготовителя. В такой упаковке продавались и другие машины.",
+        "en": "New tooling appeared in 2002. The roof lost its sunroof and the side windows lost their frames. If the silver box survives, read the model and maker names. Several cars shared this style of packaging."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "initial",
+      "execution_id": "7010ebcd-0db7-50b3-b495-7704a5c446b2",
+      "colour_id": "657e3efc-5fb1-5dfe-8521-ce0f354e01f1",
+      "colour_key": "burgundy",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №55 (E) · U2 · observed"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "32a60fbe-4127-5c0f-909a-b6102b30bc55",
+      "colour_id": "eda490fa-0a7d-53eb-9ba6-6e461608c79b",
+      "colour_key": "silver",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №56 (E) · L3; L4 · observed · 2011 trade colours, body attribution provisional"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "32a60fbe-4127-5c0f-909a-b6102b30bc55",
+      "colour_id": "9ca189bc-cfef-54bf-b882-79b4d1a5f60f",
+      "colour_key": "deep-cherry",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №56 (E) · L3; L4 · observed · 2011 trade colours, body attribution provisional"
+    }
+  ],
+  "options": [
+    {
+      "id": "9e36eb3e-e582-5d69-9eb4-db310e6190f1",
+      "generations": [
+        "initial",
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "silver",
+          "name": {
+            "ru": "Серебристый",
+            "en": "Silver"
+          },
+          "hex": "#B7BAC0",
+          "generations": [],
+          "evidence": "K26-10, куплен в 2004"
+        }
+      ],
+      "evidence": "Обычное исполнение базовой модели · ВАЗ-2110",
+      "name": {
+        "ru": "Гражданское",
+        "en": "Civilian"
+      },
+      "previous_id": "guide-civilian"
+    },
+    {
+      "id": "7010ebcd-0db7-50b3-b495-7704a5c446b2",
+      "generations": [
+        "initial"
+      ],
+      "shades": [
+        {
+          "key": "burgundy",
+          "name": {
+            "ru": "Тёмно-бордовый",
+            "en": "Dark burgundy"
+          },
+          "hex": "#672F3C",
+          "generations": [
+            "initial"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №55 (E) · U2 · observed"
+        }
+      ],
+      "evidence": "Справочник 1.19 · v2110 · С люком",
+      "name": {
+        "ru": "С люком",
+        "en": "Sunroof"
+      },
+      "previous_id": "guide-roof"
+    },
+    {
+      "id": "3bc475a8-ad5a-50f8-977d-9373c2563009",
+      "name": {
+        "ru": "ГАИ / милиция",
+        "en": "Traffic police / militia"
+      },
+      "generations": [],
+      "shades": [
+        {
+          "key": "yellow",
+          "name": {
+            "ru": "Жёлтый",
+            "en": "Yellow"
+          },
+          "hex": "#E5C554",
+          "generations": [],
+          "evidence": "HomeRailway, код 1264, карточка от 11.12.2010. Жёлтый с надписью «Милиция», крыша видна не полностью. Поколение не установлено."
+        }
+      ],
+      "evidence": "HomeRailway, код 1264, карточка от 11.12.2010. Жёлтый с надписью «Милиция», крыша видна не полностью. Поколение не установлено.",
+      "previous_id": "guide-gai"
+    },
+    {
+      "id": "32a60fbe-4127-5c0f-909a-b6102b30bc55",
+      "name": {
+        "ru": "Без люка и рамок окон",
+        "en": "No sunroof or window frames"
+      },
+      "generations": [
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "silver",
+          "name": {
+            "ru": "Серебристый",
+            "en": "Silver"
+          },
+          "hex": "#B7BAC0",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №56 (E) · L3; L4 · observed · 2011 trade colours, body attribution provisional"
+        },
+        {
+          "key": "deep-cherry",
+          "name": {
+            "ru": "Вишнёвый",
+            "en": "Cherry red"
+          },
+          "hex": "#762336",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №56 (E) · L3; L4 · observed · 2011 trade colours, body attribution provisional"
+        }
+      ],
+      "evidence": "ScaleForum, новая форма 2002 года. Конец сборки ранней формы не установлен.",
+      "note": {
+        "ru": "Серебристая и вишнёвая «десятки» встречаются в торговых каталогах 2011 года. Детали оконных рамок на этих машинах требуют уточнения.",
+        "en": "Silver and cherry red cars appear in 2011 trade catalogues. The window frame details on these cars remain uncertain."
+      },
+      "previous_id": "guide-plain-roof"
+    }
+  ]
+}

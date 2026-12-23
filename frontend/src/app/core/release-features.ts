@@ -7,6 +7,7 @@ import { NativeRuntimeService } from './native-runtime.service';
 export class ReleaseFeatures {
   private readonly native = inject(NativeRuntimeService);
 
+  /** Legacy multi-collection picker. The web shelf uses the default collection. */
   readonly personalCollectionsEnabled = this.native.isNative;
   readonly legacyWorkspaceEnabled = this.native.isNative;
   readonly socialEnabled = false;
@@ -76,7 +77,14 @@ function localReleaseUrl(value: string | null | undefined): ReleaseUrl | null {
 }
 
 function deferred(url: ReleaseUrl): boolean {
-  const [section, page] = url.segments;
+  const [section, page, id] = url.segments;
+  if (
+    section === 'collections' &&
+    (url.segments.length === 1 ||
+      (page === 'new' && url.segments.length === 2) ||
+      (page === 'models' && !!id && url.segments.length === 3))
+  )
+    return false;
   return (
     DEFERRED_ROOTS.has(section ?? '') ||
     (section === 'catalogue' &&

@@ -10,6 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { catalogueShelfQuery } from './catalogue-shelf-query';
 import {
   BehaviorSubject,
   catchError,
@@ -36,22 +37,25 @@ import {
   CatalogueService,
 } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
+import { canAdministerSite } from '../core/catalogue-access';
 import { CatalogueFilterOptionsService } from '../core/catalogue-filter-options.service';
 import { SearchablePickerOption } from '../ui/searchable-picker';
 import { CatalogueFilterToolbar } from './catalogue-filter-toolbar';
-import { catalogueModelCount } from '../core/localized-count';
 import { CatalogueCard } from './catalogue-card';
 import { CataloguePagination } from './catalogue-pagination';
 import { CatalogueSectionActions } from './catalogue-section-actions';
 import { CatalogueSectionHeader } from './catalogue-section-header';
 
-import { WorkspaceScope } from '../core/workspace-scope';
 import { ReleaseFeatures } from '../core/release-features';
 
 import { CatalogueEditLink } from './catalogue-edit-link';
 
+import { CatalogueCount, CatalogueHoldings } from './catalogue-count';
+
 @Component({
+  providers: [CatalogueHoldings],
   imports: [
+    CatalogueCount,
     CatalogueEditLink,
     CatalogueCard,
     CatalogueFilterToolbar,
@@ -65,12 +69,14 @@ import { CatalogueEditLink } from './catalogue-edit-link';
   templateUrl: './manufacturer-page.html',
 })
 export class CatalogueManufacturerPage implements OnInit, OnDestroy {
-  protected readonly workspace = inject(WorkspaceScope);
+  protected readonly canAdministerSite = canAdministerSite;
   protected readonly release = inject(ReleaseFeatures);
   private readonly api = inject(CatalogueService);
   private readonly filterOptions = inject(CatalogueFilterOptionsService);
   protected readonly auth = inject(AuthService);
+  protected readonly count = viewChild(CatalogueCount);
   private readonly route = inject(ActivatedRoute);
+  protected readonly shelfQuery = catalogueShelfQuery(this.route);
   private readonly router = inject(Router);
   private request?: Subscription;
   private authRequest?: Subscription;
@@ -103,7 +109,6 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
     const page = Math.min(this.seriesPage(), this.seriesPageCount());
     return this.manufacturer()?.series.slice((page - 1) * 12, page * 12) ?? [];
   });
-  protected readonly modelCount = catalogueModelCount;
   protected readonly brandOptions = signal<SearchablePickerOption[]>([]);
   protected readonly filtersLoading = signal(false);
   protected readonly filtersError = signal('');
@@ -136,10 +141,6 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.retryFilters();
-    if (this.workspace.demo) {
-      this.initializePage();
-      return;
-    }
     this.authRequest = this.auth.ensureInitialized().subscribe(() => this.initializePage());
   }
 
@@ -208,12 +209,10 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
                 switchMap((verifiedParent) => {
                   if (verifiedParent) return loadPage(of(verifiedParent));
                   return from(
-                    this.router.navigate(
-                      this.workspace.link('/catalogue/sections', publicSection),
-                      {
-                        replaceUrl: true,
-                      },
-                    ),
+                    this.router.navigate(['/catalogue/sections', publicSection], {
+                      queryParams: this.shelfQuery(),
+                      replaceUrl: true,
+                    }),
                   ).pipe(ignoreElements());
                 }),
               );
@@ -259,7 +258,7 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   protected creationReturnUrl(): string {
     return this.router.serializeUrl(
       this.router.createUrlTree(
-        this.workspace.link('/catalogue/manufacturers', this.manufacturer()?.manufacturer.id ?? ''),
+        ['/catalogue/manufacturers', this.manufacturer()?.manufacturer.id ?? ''],
         { queryParams: this.returnQuery() },
       ),
     );
@@ -269,7 +268,7 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
     key: string | undefined,
     manufacturerId: string,
   ): Observable<CatalogueManufacturerGroup | null> {
-    if (!key || this.workspace.demo) return of(null);
+    if (!key) return of(null);
     return this.api.listManufacturerGroups().pipe(
       switchMap(({ items }) => {
         const group = items.find(

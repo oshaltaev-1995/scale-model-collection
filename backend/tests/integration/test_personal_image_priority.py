@@ -1,6 +1,7 @@
 """R3B owner-private image priority and Catalogue fallback integration contracts."""
 
 from collections.abc import AsyncIterator
+from datetime import UTC, datetime, timedelta
 from typing import Any
 from uuid import UUID
 
@@ -29,6 +30,8 @@ from scale_model_collection.jobs import Worker
 from scale_model_collection.models import (
     CatalogueItem,
     CatalogueMediaDerivative,
+    Collection,
+    CollectionItem,
     Media,
     MediaDerivative,
     User,
@@ -344,6 +347,16 @@ async def test_owner_image_priority_processing_failure_delete_and_revocation(
     _assert_catalogue_projection(detail.json(), catalogue_media_id)
     assert search.json()["items"][0]["catalogue_item_id"] == str(catalogue_item_id)
 
+    shelf = await owner.get("/api/v1/search/shelf")
+    assert shelf.status_code == 200
+    assert shelf.headers["cache-control"] == "private, no-store"
+    assert shelf.json()["total"] == 1
+    card = shelf.json()["items"][0]
+    assert card["id"] == str(item_id)
+    assert card["manufacturer_id"]
+    assert card["display_image"]["source"] == "catalogue"
+    assert (await other.get("/api/v1/search/shelf")).json() == {"items": [], "total": 0}
+
     processing = await owner.post(
         f"/api/v1/items/{item_id}/media/upload-intent",
         headers=owner_headers,
@@ -374,6 +387,9 @@ async def test_owner_image_priority_processing_failure_delete_and_revocation(
     assert ordered["display_image"]["media_id"] == second_id
     assert ordered["display_image"]["content_kind"] == "personal_photo"
     assert ordered["display_image"]["is_primary"] is False
+    shelf_image = (await owner.get("/api/v1/search/shelf")).json()["items"][0]["display_image"]
+    assert shelf_image["source"] == "personal"
+    assert shelf_image["media_id"] == second_id
     assert ordered["primary_media_id"] is None
     assert ordered["primary_thumbnail_url"] is None
     assert ordered["personal_media_summary"] == {
@@ -860,3 +876,219 @@ async def test_one_missing_delivery_is_isolated_and_page_sql_is_bounded(
     _assert_catalogue_projection(healthy, catalogue_media_id)
     assert healthy["display_image"]["url"]
     storage.objects[thumbnail_key] = missing_body
+
+
+async def test_shelf_combines_active_collections_without_exposing_archived_or_private_notes(
+    r3b_catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, _, database, settings, storage = r3b_catalogue_media_context
+    path = "/api/v1/search/shelf"
+    assert (await owner.get(path)).status_code == 401
+    headers, _, owner_id, _ = await _authenticate(r3b_catalogue_media_context)
+    catalogue_id, _ = await _publish_catalogue_image(owner, database, settings, storage, headers)
+    _, original = await _create_physical_item(
+        owner, headers, name="Original", catalogue_item_id=catalogue_id
+    )
+    first = (await owner.get(path)).json()["items"][0]
+    now = datetime.now(UTC)
+    async with database.sessions.begin() as session:
+        legacy = Collection(owner_user_id=owner_id, name="Second", slug="second", is_default=False)
+        archived = Collection(
+            owner_user_id=owner_id, name="Old", slug="old", is_default=False, archived_at=now
+        )
+        session.add_all([legacy, archived])
+        await session.flush()
+        session.add_all(
+            [
+                CollectionItem(
+                    owner_user_id=owner_id,
+                    collection_id=legacy.id,
+                    name="Manual",
+                    model_manufacturer=first["manufacturer"],
+                    private_notes="Private description",
+                ),
+                CollectionItem(
+                    owner_user_id=owner_id,
+                    collection_id=legacy.id,
+                    name="Archived",
+                    lifecycle_status="sold",
+                    catalogue_item_id=catalogue_id,
+                    archived_at=now,
+                ),
+                CollectionItem(
+                    owner_user_id=owner_id,
+                    collection_id=archived.id,
+                    name="Hidden",
+                    catalogue_item_id=catalogue_id,
+                ),
+            ]
+        )
+    cards = (await owner.get(path)).json()
+    assert cards["total"] == 2
+    assert {row["name"] for row in cards["items"]} == {"Original", "Manual"}
+    assert all(row["manufacturer_id"] == first["manufacturer_id"] for row in cards["items"])
+    assert "Private description" not in str(cards)
+    copies = await owner.get(
+        f"/api/v1/catalogue/items/{catalogue_id}/owned-copies", params={"active_only": True}
+    )
+    assert [row["id"] for row in copies.json()["items"]] == [original]
+    pages = [
+        (await owner.get(path, params={"page_size": 1, "page": page})).json() for page in [1, 2]
+    ]
+    assert all(page["total"] == 2 for page in pages)
+    assert {page["items"][0]["id"] for page in pages} == {row["id"] for row in cards["items"]}
+
+
+async def test_garage_sections_keep_each_copy_private_and_restore_its_history(
+    r3b_catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, other, database, settings, storage = r3b_catalogue_media_context
+    headers, other_headers, _, _ = await _authenticate(r3b_catalogue_media_context)
+    collection_id, original = await _create_physical_item(
+        owner, headers, name="Same model", catalogue_item_id=None
+    )
+
+    async def create(section: str) -> dict[str, Any]:
+        response = await owner.post(
+            f"/api/v1/collections/{collection_id}/items",
+            headers=headers,
+            json={"name": "Same model", "shelf_section": section, "private_notes": "My copy"},
+        )
+        assert response.status_code == 201, response.text
+        return dict(response.json())
+
+    async def ids(section: str, client: AsyncClient = owner) -> list[str]:
+        data = (await client.get("/api/v1/search/shelf", params={"section": section})).json()
+        return [row["id"] for row in data["items"]]
+
+    duplicate = await create("duplicates")
+    former = await create("archive")
+    assert await ids("collection") == [original]
+    assert await ids("duplicates") == [duplicate["id"]]
+    assert await ids("archive") == [former["id"]]
+    assert await ids("archive", other) == []
+    path = f"/api/v1/items/{duplicate['id']}/shelf"
+    move = {"target": "archive", "expected_updated_at": duplicate["updated_at"]}
+    assert (await other.post(path, headers=other_headers, json=move)).status_code == 404
+    archived = await owner.post(path, headers=headers, json=move)
+    assert archived.status_code == 200 and archived.json()["archived_at"]
+    assert (await owner.post(path, headers=headers, json=move)).status_code == 409
+    assert await ids("duplicates") == []
+    assert set(await ids("archive")) == {former["id"], duplicate["id"]}
+    undo = {"target": "collection", "expected_updated_at": archived.json()["updated_at"]}
+    assert (await owner.post(path, headers=headers, json=undo)).status_code == 409
+    restored = await owner.post(path, headers=headers, json={**undo, "undo_disposition": True})
+    assert restored.status_code == 200 and restored.json()["private_notes"] == "My copy"
+    assert restored.json()["lifecycle_status"] == "owned"
+    assert set(await ids("collection")) == {original, duplicate["id"]}
+    assert await ids("archive") == [former["id"]]
+    moved = await owner.post(
+        path,
+        headers=headers,
+        json={"target": "duplicates", "expected_updated_at": restored.json()["updated_at"]},
+    )
+    assert moved.status_code == 200 and await ids("duplicates") == [duplicate["id"]]
+    history = (await owner.get(f"/api/v1/items/{duplicate['id']}/dispositions")).json()
+    assert len(history) == 1 and history[0]["voided_at"]
+    assert history[0]["kind"] == "other" and history[0]["prior_holding_role"] == "duplicate"
+    assert history[0]["date"]["precision"] == "unknown"
+    # Former sales from the original workspace remain visible without needing
+    # a second, explicit archival action or a change to the historic sale.
+    sale = await owner.post(
+        f"/api/v1/items/{original}/disposition",
+        headers=headers,
+        json={"kind": "sale", "date": {"precision": "unknown"}, "confirmed": True},
+    )
+    assert sale.status_code == 201
+    assert set(await ids("archive")) == {original, former["id"]}
+    assert await ids("collection") == []
+
+    # Owners can attach a photo and free text even on a directly archived model.
+    photo = await _upload_ready(
+        owner, database, settings, storage, headers, former["id"], "past.jpg"
+    )
+    edited = await owner.patch(
+        f"/api/v1/items/{former['id']}",
+        headers=headers,
+        json={"description": "Swapped for a blue one"},
+    )
+    assert edited.status_code == 200, edited.text
+    result = await owner.post(
+        f"/api/v1/items/{former['id']}/shelf",
+        headers=headers,
+        json={
+            "target": "duplicates",
+            "undo_disposition": True,
+            "expected_updated_at": edited.json()["updated_at"],
+        },
+    )
+    assert result.status_code == 200
+    assert result.json()["description"] == "Swapped for a blue one"
+    assert result.json()["display_image"]["media_id"] == photo
+    assert await ids("archive") == [original]
+
+    deleted, _ = await remove_item(owner, headers, former["id"], purpose="mistaken_entry")
+    assert deleted.status_code == 200
+    assert await ids("trash") == [former["id"]]
+    assert await ids("trash", other) == []
+    trash = (await owner.get("/api/v1/search/shelf", params={"section": "trash"})).json()
+    card = trash["items"][0]
+    assert card["recovery"]["purge_after"] == deleted.json()["purge_after"]
+    assert card["display_image"]["media_id"] == photo
+    command = restore_payload(card["recovery"])
+    restore_url = f"/api/v1/items/{former['id']}/restore"
+    assert (await other.post(restore_url, headers=other_headers, json=command)).status_code == 404
+    assert (await owner.post(restore_url, headers=headers, json=command)).status_code == 200
+    assert former["id"] in await ids("duplicates")
+    assert await ids("trash") == []
+    deleted, _ = await remove_item(owner, headers, former["id"], purpose="mistaken_entry")
+    assert deleted.status_code == 200
+    assert (await owner.post(restore_url, headers=headers, json=command)).status_code == 409
+    async with database.sessions.begin() as session:
+        copy = await session.get(CollectionItem, UUID(former["id"]))
+        assert copy and copy.deleted_at and copy.purge_after
+        copy.deleted_at -= timedelta(days=31)
+        copy.purge_after -= timedelta(days=31)
+    assert await ids("trash") == []
+
+
+async def test_shelf_filters_and_natural_order_apply_before_pagination(
+    r3b_catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, other, database, _, _ = r3b_catalogue_media_context
+    headers, _, owner_id, _ = await _authenticate(r3b_catalogue_media_context)
+    cid, _ = await _create_physical_item(owner, headers, name="Manual", catalogue_item_id=None)
+    async with database.sessions.begin() as session:
+        for name, issue, maker in [
+            ("M-408", "10", "Brand"),
+            ("M-434", "2", "Brand"),
+            ("Other", "3", "Other maker"),
+        ]:
+            session.add(
+                CollectionItem(
+                    owner_user_id=owner_id,
+                    collection_id=UUID(str(cid)),
+                    name=name,
+                    issue_number=issue,
+                    model_manufacturer=maker,
+                    colour="Blue",
+                )
+            )
+    path = "/api/v1/search/shelf"
+    params: dict[str, Any] = {
+        "page_size": 1,
+        "q": "Blue M-",
+        "sort": "article",
+        "manufacturer": "Brand",
+        "include_manufacturers": True,
+    }
+    result = (await owner.get(path, params=params)).json()
+    assert result["total"] == 2
+    assert result["items"][0]["name"] == "M-434"
+    assert "recovery" not in result["items"][0]
+    assert result["manufacturers"] == ["Brand", "Other maker"]
+    assert (await other.get(path, params=params)).json()["manufacturers"] == []
+    for change in ({"page": 2}, {"sort": "title"}, {"q": "408"}):
+        page = (await owner.get(path, params={**params, **change})).json()
+        assert page["items"][0]["name"] == "M-408"
+    assert (await owner.get(path, params={"q": "%"})).json()["total"] == 0

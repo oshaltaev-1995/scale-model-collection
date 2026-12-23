@@ -266,7 +266,7 @@ Phases 1–3 complete; S3 adapter contract ready (final provider may remain conf
 - private storage keys and short-lived grants;
 - quarantine → validate/decode/orient → re-encode derivatives → activate pipeline;
 - JPEG/PNG/WebP; conditional HEIC/HEIF decoder gate;
-- proxy/API/worker enforcement of 20 MiB, 50 MP, 12,000 px, and 10 active photos/item;
+- proxy/API/worker enforcement of 20 MiB, 50 MP, 12,000 px, and 5 active photos/item;
 - original retention plus thumbnail/gallery/detail derivatives;
 - explicit deletion and cleanup jobs;
 - private responsive upload/gallery/item-detail UX.

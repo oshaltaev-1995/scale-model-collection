@@ -1147,7 +1147,7 @@ class R7RightsEvidenceService:
         if (
             viewer is None
             or viewer.status != UserStatus.ACTIVE
-            or not (viewer.is_owner_admin or viewer.is_catalogue_reviewer)
+            or not viewer.can_administer_site
             or job is None
             or (viewer.is_owner_admin and viewer.id != job.authorized_owner_user_id)
         ):

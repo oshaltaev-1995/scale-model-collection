@@ -34,6 +34,11 @@ for (const locale of [
       await page.keyboard.press('Space');
       await expect(primary).not.toHaveAttribute('open');
       await expect(ownerSummary).toBeFocused();
+      const participant = page.locator('.user-card:not(.owner)');
+      await participant.locator('summary').click();
+      await expect(participant.locator('input[name=site-admin]')).toBeVisible();
+      await expect(participant.locator('input[type=checkbox]')).toHaveCount(2);
+      await expect(participant).not.toContainText(/moderator|модератор|ревьюер/i);
       const prefix = new URL(locale.origin).pathname;
       const links = page.locator('.management-actions');
       for (const path of [
@@ -42,6 +47,7 @@ for (const locale of [
         '/catalogue/manage?kind=series&create=1',
         '/catalogue/manage/items/new',
         '/admin/catalogue-archive',
+        '/catalogue/review',
       ]) {
         await expect(links.locator(`a[href="${prefix}${path}"]`)).toBeVisible();
       }
@@ -81,6 +87,43 @@ for (const { role, destination } of [
   );
 }
 
+test(
+  'a stale reviewer session cannot load either administrative workspace',
+  { tag: '@web-release' },
+  async ({ page }) => {
+    await mockAdmin(page, false);
+    await page.route('**/api/v1/auth/me', (route) =>
+      route.fulfill(
+        json({
+          id: userId,
+          email: 'retired@example.com',
+          status: 'active',
+          preferred_locale: 'en',
+          preferred_currency: 'EUR',
+          is_catalogue_reviewer: true,
+          is_site_admin: false,
+          is_owner_admin: false,
+        }),
+      ),
+    );
+    const reads: string[] = [];
+    page.on('request', (request) => {
+      const path = new URL(request.url()).pathname;
+      if (/^\/api\/v1\/(admin|catalogue\/(review|authoring))\//.test(path)) reads.push(path);
+    });
+    for (const suffix of ['/admin', '/catalogue/review', '/catalogue/manage/items/new']) {
+      await page.goto(englishOrigin + suffix);
+      await expect(page).toHaveURL(englishOrigin + '/');
+      await expect(page.locator('a[href$="/admin"]')).toHaveCount(0);
+      await expect(page.getByRole('link', { name: 'RU', exact: true })).toHaveAttribute(
+        'href',
+        '/ru/',
+      );
+    }
+    expect(reads).toEqual([]);
+  },
+);
+
 async function mockAdmin(page: Page, owner: boolean): Promise<void> {
   await page
     .context()
@@ -96,8 +139,7 @@ async function mockAdmin(page: Page, owner: boolean): Promise<void> {
         status: 'active',
         default_collection_id: '99000000-0000-4000-8000-000000000003',
         default_collection_name: 'Owner collection',
-        is_catalogue_reviewer: owner,
-        is_community_moderator: owner,
+        is_site_admin: false,
         is_owner_admin: owner,
         closed_alpha_participant: true,
       }),
@@ -143,8 +185,7 @@ function adminUser(id: string, email: string, owner: boolean) {
     email_verified_at: '2026-10-18T10:00:00Z',
     is_owner_admin: owner,
     closed_alpha_participant: owner,
-    is_catalogue_reviewer: owner,
-    is_community_moderator: owner,
+    is_site_admin: false,
     created_at: '2026-10-18T09:00:00Z',
     deleted_at: null,
   };

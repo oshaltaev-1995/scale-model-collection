@@ -1,9 +1,21 @@
-import { access, readFile } from 'node:fs/promises';
+import { access, readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const project = resolve(import.meta.dirname, '..');
-const pwa = resolve(project, 'dist/scale-model-collection/browser');
-const native = resolve(project, 'dist/scale-model-collection-native/browser');
+const dist = resolve(project, process.argv[2] ?? 'dist');
+const pwa = resolve(dist, 'scale-model-collection/browser');
+const native = resolve(dist, 'scale-model-collection-native/browser');
+const staffPages = [
+  'admin-page',
+  'catalogue-archive-page',
+  'catalogue-item-workspace-page',
+  'catalogue-manage-page',
+  'catalogue-logo-page',
+  'duplicate-review-page',
+  'media-review-page',
+  'media-page',
+  'moderation-page',
+];
 
 await access(resolve(pwa, 'en/ngsw.json'));
 await access(resolve(pwa, 'ru/ngsw.json'));
@@ -11,6 +23,15 @@ await access(resolve(native, 'en/index.html'));
 await access(resolve(native, 'ru/index.html'));
 
 for (const locale of ['en', 'ru']) {
+  // The production configurations both use named chunks. Keep a positive web control.
+  const webFiles = await readdir(resolve(pwa, locale));
+  const nativeFiles = await readdir(resolve(native, locale));
+  for (const page of staffPages) {
+    const matches = (file) => file.startsWith(page + '-') && file.endsWith('.js');
+    if (!webFiles.some(matches) || nativeFiles.some(matches)) {
+      throw new Error(`Unexpected ${locale} administrative chunk boundary for ${page}.`);
+    }
+  }
   const nativeIndex = await readFile(resolve(native, locale, 'index.html'), 'utf8');
   if (!nativeIndex.includes('native-entry.js')) {
     throw new Error(`Native ${locale} bundle is missing the custom-protocol entry shim.`);

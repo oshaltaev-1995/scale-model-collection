@@ -5,6 +5,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map, Subscription } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
+import { canAdministerSite } from '../core/catalogue-access';
 import {
   AuthoringItemPage,
   AuthoringRecord,
@@ -34,7 +35,7 @@ export class CatalogueArchivePage implements OnInit, OnDestroy {
   private restoreRequest?: Subscription;
   private generation = 0;
 
-  protected readonly isOwner = computed(() => Boolean(this.auth.user()?.is_owner_admin));
+  protected readonly isOwner = computed(() => canAdministerSite(this.auth.user()));
   protected readonly kind = signal<CatalogueAuthoringKind>('manufacturers');
   protected readonly records = signal<AuthoringRecord[]>([]);
   protected readonly total = signal(0);

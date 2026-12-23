@@ -201,6 +201,9 @@ def test_actual_previous_head_path_and_unknown_revision_fail_closed() -> None:
         "20261211_0084_account_self_service.py",
         "20261213_0085_catalogue_logo_clear.py",
         "20261213_0086_catalogue_logo_activation_clear_snapshot.py",
+        "20261221_0087_collection_catalogue_selection.py",
+        "20261222_0088_site_admin.py",
+        "20261223_0089_review_authority.py",
     ]
     with pytest.raises(DeploySafetyError, match="unknown"):
         migration_path(scripts, current_revision="unknown_revision", target_revision=target)

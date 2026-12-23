@@ -98,6 +98,7 @@ class Settings(BaseSettings):
     debug: bool = False
     log_level: str = "INFO"
     log_json: bool | None = None
+    saratov_guide_preview: bool = False
     messaging_exchange_enabled: bool = False
     community_network_enabled: bool = False
     closed_alpha_enforced: bool = False
@@ -166,7 +167,10 @@ class Settings(BaseSettings):
     media_max_input_bytes: int = Field(default=20 * 1024 * 1024, ge=1)
     media_max_pixels: int = Field(default=50_000_000, ge=1)
     media_max_dimension: int = Field(default=12_000, ge=1)
+    # The existing setting is also used by catalogue submissions. Private shelves
+    # have a separate ceiling so a legacy value of 10 cannot raise their quota.
     media_max_photos_per_item: int = Field(default=10, ge=1, le=100)
+    personal_photos_per_item: int = Field(default=5, ge=1, le=5)
     media_heif_enabled: bool = True
     # Phase 6 quarantined XLSX import and portable export boundaries.
     import_max_input_bytes: int = Field(default=20 * 1024 * 1024, ge=1)

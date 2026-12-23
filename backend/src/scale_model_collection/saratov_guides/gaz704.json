@@ -1,0 +1,66 @@
+{
+  "item_id": "b10e86e1-4b17-41d5-9343-e4ec3d14dc8f",
+  "number": "",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "У маленького ГАЗ-704 один и тот же кузов выглядит по-разному с крышкой и без неё. Если прицеп достался открытым, осмотрите верхнюю кромку бортов. Съёмная деталь могла храниться отдельно.",
+    "en": "The GAZ-704 looks quite different with its cover off. Inspect the top of the sides on an open trailer. The removable part may have been stored separately."
+  },
+  "generations": [
+    {
+      "key": "trailer",
+      "period": "",
+      "label": {
+        "ru": "Бортовой прицеп",
+        "en": "Drop-side trailer"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У прицепа цвета хаки встречается плоская чёрная крышка. Известны также открытые экземпляры кремового цвета. Сравните сам кузов, дышло и посадку крышки, прежде чем разделять их по выпускам.",
+        "en": "A khaki trailer has a flat black cover. Open cream examples are also documented. Compare the bed, drawbar and cover fit before distinguishing runs."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "7dcaf2c6-996b-5173-8067-1374dd459c33",
+      "generation": "trailer",
+      "colour_id": "958fd95e-8f45-552d-90b8-0e321d86e970",
+      "colour_key": "khaki",
+      "evidence": "Досье экземпляра 14.12"
+    },
+    {
+      "generation": "trailer",
+      "execution_id": "7dcaf2c6-996b-5173-8067-1374dd459c33",
+      "colour_id": "0cbae353-6998-5f75-9c24-1b82dcdfa8d3",
+      "colour_key": "cream",
+      "evidence": "Досье ГАЗ-704, фото открытого прицепа без крышки"
+    }
+  ],
+  "options": [
+    {
+      "id": "7dcaf2c6-996b-5173-8067-1374dd459c33",
+      "generations": [
+        "trailer"
+      ],
+      "shades": [
+        {
+          "key": "cream",
+          "name": {
+            "ru": "Кремовый",
+            "en": "Cream"
+          },
+          "hex": "#EDDDB7",
+          "generations": [
+            "trailer"
+          ],
+          "evidence": "Досье ГАЗ-704, фото открытого прицепа без крышки"
+        }
+      ],
+      "evidence": "Досье экземпляра 14.12 · Прицеп ГАЗ-704"
+    }
+  ]
+}

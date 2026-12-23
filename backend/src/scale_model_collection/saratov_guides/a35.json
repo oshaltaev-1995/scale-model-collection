@@ -1,0 +1,105 @@
+{
+  "item_id": "893ca037-b9cd-47cd-bab9-9ab96851b6fe",
+  "number": "A35",
+  "civilian_execution_id": "bd1a4541-4fa5-5cc4-be53-f60a3646341a",
+  "description": {
+    "ru": "У ландоле задняя часть кузова устроена иначе, чем у открытого дубль-фаэтона. Сравните пассажирское отделение и форму верха. Съёмный капот у этих машин мог быть общим, поэтому цифры внутри него порой сбивают с толку.",
+    "en": "Compare the rear passenger compartment and top with the open double phaeton. The cars could share a removable bonnet, so markings inside it can mislead."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "period": "≈1982–1983",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Зазор между крылом и подножкой",
+        "en": "Gap between wing and step"
+      },
+      "text": {
+        "ru": "На ранней модели передние крылья внизу ещё не соединены с подножками. Ищите два боковых фонаря, под капотом двигатель, а снизу глушитель.",
+        "en": "Early front wings are separate from the steps below. Look for two side lamps, an engine and a silencer."
+      }
+    },
+    {
+      "key": "late",
+      "period": "1983–1986",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Фары, руль и маркировка",
+        "en": "Lamps, steering wheel and mark"
+      },
+      "text": {
+        "ru": "Мотор и фонари ещё на месте. На основании появляется MADE IN USSR. Сравните форму фар и отделку руля у двух номерных машин.",
+        "en": "The engine and lamps remain as MADE IN USSR appears. Compare headlights and steering wheel finish."
+      }
+    },
+    {
+      "key": "transition",
+      "period": "1986–1988",
+      "label": {
+        "ru": "Переходные",
+        "en": "Transitional releases"
+      },
+      "clue": {
+        "ru": "Постепенное упрощение",
+        "en": "Gradual simplification"
+      },
+      "text": {
+        "ru": "Сначала осмотрите моторный отсек, потом задний и боковые фонари и замочки ящиков. Эти детали исчезали по очереди. Номер сохранялся примерно до 1988 года.",
+        "en": "Check the engine bay, rear and side lamps and box catches. They disappeared in steps. The number survived until about 1988."
+      }
+    },
+    {
+      "key": "plain",
+      "production_ref": "marks",
+      "period": "1988–2012",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "Поздняя оптика и отделка",
+        "en": "Later lights and trim"
+      },
+      "text": {
+        "ru": "На позднем ландоле различия лучше видны по фарам и покрытию мелких деталей. Для российской машины полезно сохранить фирменную коробку с артикулом.",
+        "en": "Later lamps and small fittings vary in finish. Keep the maker’s box and article with a Russian example."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "bd1a4541-4fa5-5cc4-be53-f60a3646341a",
+      "generation": "late",
+      "colour_id": "2d3e193c-54df-5ec7-8be8-e956a3a089dd",
+      "colour_key": "light-blue",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a35 · late · light-blue"
+    },
+    {
+      "execution_id": "bd1a4541-4fa5-5cc4-be53-f60a3646341a",
+      "generation": "transition",
+      "colour_id": "c2976e1b-2e28-58af-b5ec-768b9d64a614",
+      "colour_key": "green",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a35 · transition · green"
+    }
+  ],
+  "options": [
+    {
+      "id": "bd1a4541-4fa5-5cc4-be53-f60a3646341a",
+      "generations": [
+        "early",
+        "late",
+        "transition",
+        "plain"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · A35"
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "item_id": "93ef9c89-1ff8-42a2-8fad-07849a91ccc1",
+  "number": "A38",
+  "civilian_execution_id": "ecc42a8b-47c1-5692-988c-d96133cd905c",
+  "description": {
+    "ru": "У этой «Волги» короткая номерная история и длинный список исключений. Снизу вместо А38 порой виден овал, а в нём под косым светом проступают остатки цифр. Затем посмотрите на подвеску. Упругие стержни исчезли ещё на части номерных машин.\n\nЕсть и подсказка, которую видно, не переворачивая машинку. Сравните две зелёные «Волги» 1989 года. У мартовской белая приборная панель и гладкий капот, у июльской панель уже чёрная, а на капоте есть риска. Эти две машины помогают увидеть перемену, хотя точный день смены формы неизвестен.",
+    "en": "The 3102 wore its A38 number briefly. Raking light can reveal traces of digits in an oval. Inspect the suspension too. Some numbered cars already lacked spring rods.\n\nTwo green cars illustrate a change in 1989. A March car has a white dashboard and smooth bonnet. By July another has a black dashboard and a bonnet line. They bracket a change without dating the tooling precisely."
+  },
+  "generations": [
+    {
+      "key": "numbered",
+      "period": "≈1986",
+      "label": {
+        "ru": "Номерные",
+        "en": "Numbered"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У первых А38 в металлическом основании есть отверстия и опоры для пружинящих стержней. Встречаются треугольные и круглые опоры. Известны и номерные днища без подвески. Сравнивайте рельеф, шрифт и фактуру площадки при боковом свете, ничего не соскабливая.",
+        "en": "Early metal bases have holes and supports for spring rods. Triangular and round supports occur, as do numbered bases without springs. Inspect relief, lettering and surface in side light without scraping."
+      }
+    },
+    {
+      "key": "post",
+      "period": "1986–≈1988",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Овал на месте А38",
+        "en": "Oval in place of A38"
+      },
+      "text": {
+        "ru": "Номер убрали из формы. На его месте осталась овальная площадка, иногда с едва заметным следом прежней надписи. Переход относят к 1986–1988 годам. Точнее датировать машину по числу отверстий трудно. Помогают колёса и остатки опор под тяги. Смена этих деталей могла опережать смену надписи.",
+        "en": "An oval replaced the number in the mould. Faint traces may survive. Accounts place the change between 1986 and 1988. Hole counts alone cannot settle it. On 1986–88 cars also check the wheels and the supports for the suspension rods. Those details sometimes changed before the lettering did."
+      }
+    },
+    {
+      "key": "plain",
+      "period": "≈1988–1991",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "Риски на капоте и багажнике",
+        "en": "Bonnet and boot lines"
+      },
+      "text": {
+        "ru": "К июлю 1989 года уже встречаются капоты с риской. В апреле 1990-го описана алая машина с рисками, в сентябре серая с серебристым днищем. Отдельно запишите цвет панели и сидений. У похожих кузовов они бывали разными. На раллийной «Волге» сначала проверьте днище. Ориентир для появления таких машин — рубеж 1987 и 1988 годов. По одному рисунку на кузове установить год выпуска трудно.",
+        "en": "Bonnet lines are documented by July 1989. A scarlet April 1990 car has lines and a grey September car has a silver base. Note dashboard and seat colours separately. Check the base of a rally Volga first. These cars appear to date from around 1987–88 onwards. The graphics alone rarely establish the year."
+      }
+    },
+    {
+      "key": "russia",
+      "period": "1992–2012",
+      "label": {
+        "ru": "Российские выпуски",
+        "en": "Russian releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "На голубой машине ГАЗа за февраль 1992 года видны две точки на капоте. В те же годы продолжали встречаться риски. Сверяйте вкладыш и основание, особенно у юбилейных и служебных машин.",
+        "en": "A February 1992 GAZ car shows two bonnet dots. Lines also continued. Check the insert and base, especially on commemorative and service cars."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "ecc42a8b-47c1-5692-988c-d96133cd905c",
+      "generation": "plain",
+      "colour_id": "3771685b-81d0-59e0-94bd-45346f4e5a54",
+      "colour_key": "white",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a38 · plain · white"
+    },
+    {
+      "execution_id": "ecc42a8b-47c1-5692-988c-d96133cd905c",
+      "generation": "russia",
+      "colour_id": "638eab3a-5b32-536c-aa71-60b06ebca816",
+      "colour_key": "light-blue",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a38 · russia · light-blue"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "37722fe9-e143-5106-bfb4-db48e64da68a",
+      "colour_id": "1b60969d-dda6-58a8-a73f-18b17180d0c7",
+      "colour_key": "white-stripe",
+      "evidence": "05Г, 0109"
+    },
+    {
+      "generation": "numbered",
+      "execution_id": "ecc42a8b-47c1-5692-988c-d96133cd905c",
+      "colour_id": "f1dbb8a2-d042-5760-bd49-817f2536654b",
+      "colour_key": "green",
+      "evidence": "N3, А38"
+    },
+    {
+      "generation": "numbered",
+      "execution_id": "ecc42a8b-47c1-5692-988c-d96133cd905c",
+      "colour_id": "caa1cbe9-3094-5f11-8c10-ea0a7a2a6b05",
+      "colour_key": "blue",
+      "evidence": "N3, А38"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "ecc42a8b-47c1-5692-988c-d96133cd905c",
+      "colour_id": "0562a034-4aec-5d1e-9b66-fb855644df27",
+      "colour_key": "scarlet",
+      "evidence": "TG1, IV и IX.1990"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "ecc42a8b-47c1-5692-988c-d96133cd905c",
+      "colour_id": "1d117a2a-cb22-55a8-89af-e802451c8ff9",
+      "colour_key": "gray",
+      "evidence": "TG1, IV и IX.1990"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "ec6f8c61-8a52-5681-b0e9-1712b9123fe4",
+      "colour_id": "1ebd3c98-f770-51f8-9c53-b81a8b02c316",
+      "colour_key": "white-stripe",
+      "evidence": "05Г, 0109 · Схема сверена с фотографией модели из поставки 22.12.2026."
+    },
+    {
+      "generation": "russia",
+      "execution_id": "9bd99726-89e8-5bfa-a505-fa28817cb6b4",
+      "colour_id": "88a3124c-61b0-50e3-8419-80354d23a2fe",
+      "colour_key": "yellow",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №48 (E) · AE2 · observed · Homerailway 13604"
+    }
+  ],
+  "options": [
+    {
+      "id": "ecc42a8b-47c1-5692-988c-d96133cd905c",
+      "generations": [
+        "numbered",
+        "post",
+        "plain",
+        "russia"
+      ],
+      "shades": [
+        {
+          "key": "green",
+          "name": {
+            "ru": "Зелёный",
+            "en": "Green"
+          },
+          "hex": "#558151",
+          "generations": [
+            "numbered"
+          ],
+          "evidence": "N3, А38"
+        },
+        {
+          "key": "blue",
+          "name": {
+            "ru": "Синий",
+            "en": "Blue"
+          },
+          "hex": "#305195",
+          "generations": [
+            "numbered"
+          ],
+          "evidence": "N3, А38"
+        },
+        {
+          "key": "scarlet",
+          "name": {
+            "ru": "Алый",
+            "en": "Scarlet"
+          },
+          "hex": "#D24938",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "TG1, IV и IX.1990"
+        },
+        {
+          "key": "gray",
+          "name": {
+            "ru": "Серый",
+            "en": "Grey"
+          },
+          "hex": "#85888A",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "TG1, IV и IX.1990"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A38"
+    },
+    {
+      "id": "9bd99726-89e8-5bfa-a505-fa28817cb6b4",
+      "generations": [
+        "russia"
+      ],
+      "shades": [
+        {
+          "key": "yellow",
+          "name": {
+            "ru": "Жёлтый с красными капотом, багажником и полосой",
+            "en": "Yellow with red bonnet, boot lid and stripe"
+          },
+          "hex": "#E5C554",
+          "generations": [
+            "russia"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №48 (E) · AE2 · observed · Homerailway 13604"
+        }
+      ],
+      "evidence": "Справочник 1.19 · a38 · Аэрофлот",
+      "name": {
+        "ru": "Аэрофлот",
+        "en": "Aeroflot"
+      },
+      "note": {
+        "ru": "У жёлтой «Волги» красные капот и крышка багажника. По бортам на уровне дверных ручек проходит красная полоса с жёлтой надписью «Аэрофлот». На крыше нет табло.",
+        "en": "The yellow Volga has a red bonnet and boot lid. A red stripe at door-handle height carries yellow Aeroflot lettering. The roof has no sign."
+      },
+      "previous_id": "guide-aeroflot"
+    },
+    {
+      "id": "ec6f8c61-8a52-5681-b0e9-1712b9123fe4",
+      "generations": [
+        "russia"
+      ],
+      "shades": [
+        {
+          "key": "white-stripe",
+          "name": {
+            "ru": "Белый с синими панелями",
+            "en": "White with blue panels"
+          },
+          "hex": "#E8EDF2",
+          "generations": [
+            "russia"
+          ],
+          "evidence": "05Г, 0109 · Схема сверена с фотографией модели из поставки 22.12.2026."
+        }
+      ],
+      "evidence": "Справочник 1.19 · a38 · Полиция",
+      "name": {
+        "ru": "Полиция",
+        "en": "Police"
+      },
+      "previous_id": "guide-police"
+    },
+    {
+      "id": "37722fe9-e143-5106-bfb4-db48e64da68a",
+      "generations": [
+        "russia"
+      ],
+      "shades": [
+        {
+          "key": "white-stripe",
+          "name": {
+            "ru": "Белый с синей полосой",
+            "en": "White with blue stripe"
+          },
+          "hex": "#E8EDF2",
+          "generations": [
+            "russia"
+          ],
+          "evidence": "05Г, 0109"
+        }
+      ],
+      "evidence": "Справочник 1.19 · a38 · ГАИ / милиция",
+      "name": {
+        "ru": "ГАИ / милиция",
+        "en": "Traffic police"
+      },
+      "previous_id": "guide-gai"
+    },
+    {
+      "id": "a15e3b40-d58f-5be1-8689-b0317aafb105",
+      "name": {
+        "ru": "ВАИ",
+        "en": "Military traffic inspectorate"
+      },
+      "generations": [],
+      "shades": [
+        {
+          "key": "olive-white",
+          "name": {
+            "ru": "Оливковый с белой полосой",
+            "en": "Olive with a white stripe"
+          },
+          "hex": "#74744D",
+          "generations": [],
+          "evidence": "HomeRailway, код 1353, карточка от 11.12.2010. Оливковый кузов, белая полоса и синий маячок. Поколение не установлено."
+        }
+      ],
+      "evidence": "HomeRailway, код 1353, карточка от 11.12.2010. Оливковый кузов, белая полоса и синий маячок. Поколение не установлено.",
+      "previous_id": "guide-vai"
+    },
+    {
+      "id": "d4dcee36-92eb-5c14-ac8f-c81bfd41977c",
+      "name": {
+        "ru": "Ралли, тамповка",
+        "en": "Rally, pad print"
+      },
+      "generations": [
+        "plain",
+        "russia"
+      ],
+      "shades": [
+        {
+          "key": "beige",
+          "name": {
+            "ru": "Бежевый · №43",
+            "en": "Beige · No. 43"
+          },
+          "hex": "#C6B18B",
+          "generations": [],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №49 (E) · R4 · observed"
+        }
+      ],
+      "evidence": "Уточнение владельца 22.12.2026 · датировка начала ориентировочная",
+      "note": {
+        "ru": "Бежевую «Волгу» со стартовым номером 43 пока не удалось точно датировать. Расположение и детали рисунка на иллюстрации условны.",
+        "en": "The production year of the beige Volga with race number 43 remains uncertain. The illustration approximates the design and placement of the markings."
+      },
+      "previous_id": "guide-rally"
+    }
+  ]
+}

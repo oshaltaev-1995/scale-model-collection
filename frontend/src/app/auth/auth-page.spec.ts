@@ -217,25 +217,27 @@ describe('AuthPage mode-specific submission', () => {
     },
   );
 
-  it('preserves an internal return destination between auth pages without copying token or session parameters', async () => {
-    const destination = '/catalogue/search?q=GAZ&page=2';
-    const fixture = await render('login', 'private-verification-token', true, false, destination);
-    const root = fixture.nativeElement as HTMLElement;
-    for (const selector of [
-      '.auth-switch a[routerLink="/register"]',
-      '.auth-links a[routerLink="/forgot-password"]',
-    ]) {
-      const href = root.querySelector(selector)?.getAttribute('href');
-      expect(href).toContain(encodeURIComponent(destination));
-      expect(href).not.toContain('private-verification-token');
-      expect(href).not.toContain('session=');
-    }
-    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
-    fill(fixture, '#email', 'collector@example.com');
-    fill(fixture, '#password', 'correct horse battery staple');
-    submit(fixture);
-    expect(navigate).toHaveBeenCalledExactlyOnceWith(destination);
-  });
+  it.each(['/catalogue/search?q=GAZ&page=2', '/collections?view=list', '/collections/new'])(
+    'preserves %s between auth pages without copying token or session parameters',
+    async (destination) => {
+      const fixture = await render('login', 'private-verification-token', true, false, destination);
+      const root = fixture.nativeElement as HTMLElement;
+      for (const selector of [
+        '.auth-switch a[routerLink="/register"]',
+        '.auth-links a[routerLink="/forgot-password"]',
+      ]) {
+        const href = root.querySelector(selector)?.getAttribute('href');
+        expect(href).toContain(encodeURIComponent(destination));
+        expect(href).not.toContain('private-verification-token');
+        expect(href).not.toContain('session=');
+      }
+      const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+      fill(fixture, '#email', 'collector@example.com');
+      fill(fixture, '#password', 'correct horse battery staple');
+      submit(fixture);
+      expect(navigate).toHaveBeenCalledExactlyOnceWith(destination);
+    },
+  );
 
   it('omits an external return destination from auth links and uses the public Home fallback', async () => {
     const fixture = await render('login', '', false, false, '//external.invalid');
@@ -251,7 +253,7 @@ describe('AuthPage mode-specific submission', () => {
   });
 
   it.each([
-    '/collections?addToCollection=garage',
+    '/collections/local',
     '/items/item-a',
     '/home',
     '/demo',

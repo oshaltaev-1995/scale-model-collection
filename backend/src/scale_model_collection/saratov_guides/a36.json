@@ -1,0 +1,98 @@
+{
+  "item_id": "e231f01b-7312-4ccd-b19f-1d64d4ba7dcd",
+  "number": "A36",
+  "civilian_execution_id": "9d1ed51e-9eae-5789-b123-c03a55fff927",
+  "description": {
+    "ru": "Открытый салон дубль-фаэтона позволяет рассмотреть оба ряда сидений сразу. А вот номер внутри капота иногда обещает совсем другую машину. На А36 встречался капот с А35, общий с ландоле. Проверяйте форму всего кузова.",
+    "en": "Both rows of seats are visible in the open double phaeton. An A35 bonnet shared with the landaulet can appear on an A36. Check the whole body."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "period": "≈1982–1983",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Двигатель и боковые фонари",
+        "en": "Engine and side lamps"
+      },
+      "text": {
+        "ru": "У ранней машины загляните под капот и осмотрите фонари по бокам. Их отделка и устройство рамы помогают узнать первый выпуск.",
+        "en": "Check beneath the bonnet and along the sides. Lamp finish and frame construction help identify an early car."
+      }
+    },
+    {
+      "key": "late",
+      "period": "1983–1986/87",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Номерные с разной комплектацией",
+        "en": "Numbered variants"
+      },
+      "text": {
+        "ru": "Появилась надпись MADE IN USSR. При этом известна и номерная машина без мотора с чёрным салоном в коробке 1987 года. Один пропавший мотор ещё не доказывает утрату при игре.",
+        "en": "MADE IN USSR appeared. A numbered example with black seats and no engine comes in a 1987 box. An absent engine need not be play damage."
+      }
+    },
+    {
+      "key": "plain",
+      "period": "≈1987–1991",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "Упрощённая рама",
+        "en": "Simpler frame"
+      },
+      "text": {
+        "ru": "Снизу исчез глушитель, сбоку стало меньше фонарей. Обратите внимание на руль и ручки дверей, которые тоже успели измениться.",
+        "en": "The silencer disappeared and fewer side lamps remained. Check the revised steering wheel and handles too."
+      }
+    },
+    {
+      "key": "russia",
+      "production_ref": "marks",
+      "period": "1992–2012",
+      "label": {
+        "ru": "Российские выпуски",
+        "en": "Russian releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "На позднем дубль-фаэтоне хорошо заметны новые сочетания цвета кузова и сидений. Уточнить выпуск помогают поверхность пластика и покрытие фар.",
+        "en": "Later cars have new body and seat pairings. Examine plastic texture and lamp finish."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "9d1ed51e-9eae-5789-b123-c03a55fff927",
+      "generation": "plain",
+      "colour_id": "e6c92dd0-7f5a-5f1a-a188-3f49eaf79246",
+      "colour_key": "blue",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a36 · plain · blue"
+    }
+  ],
+  "options": [
+    {
+      "id": "9d1ed51e-9eae-5789-b123-c03a55fff927",
+      "generations": [
+        "early",
+        "late",
+        "plain",
+        "russia"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · A36"
+    }
+  ]
+}

@@ -58,3 +58,17 @@ def test_effective_capability_requires_live_account_and_dependency_is_forbidden(
     user.status = UserStatus.ACTIVE
     user.deleted_at = datetime.now().astimezone()
     assert can_moderate_community(user) is False
+
+
+@pytest.mark.parametrize("role", ["is_owner_admin", "is_site_admin"])
+def test_site_authority_requires_a_live_account_and_ignores_legacy_flags(role: str) -> None:
+    user = _user(reviewer=True, moderator=True)
+    assert not user.can_administer_site
+    setattr(user, role, True)
+    user.is_catalogue_reviewer = False
+    assert user.can_administer_site
+    user.status = UserStatus.DISABLED
+    assert not user.can_administer_site
+    user.status = UserStatus.ACTIVE
+    user.deleted_at = datetime(2026, 12, 23)
+    assert not user.can_administer_site

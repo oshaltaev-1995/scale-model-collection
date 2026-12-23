@@ -11,9 +11,8 @@ export interface AdminUser {
   status: 'pending_verification' | 'active' | 'disabled';
   email_verified_at: string | null;
   is_owner_admin: boolean;
+  is_site_admin?: boolean;
   closed_alpha_participant: boolean;
-  is_catalogue_reviewer: boolean;
-  is_community_moderator: boolean;
   created_at: string;
   deleted_at: string | null;
 }
@@ -26,10 +25,9 @@ export interface AdminUserPage {
 }
 
 export interface DelegatedRoles {
+  is_site_admin?: boolean;
   user_id: string;
   closed_alpha_participant: boolean;
-  is_catalogue_reviewer: boolean;
-  is_community_moderator: boolean;
 }
 
 export interface AdminInvitation {
@@ -124,6 +122,8 @@ export class AdminService {
         ? error.error.detail.code
         : '';
     const messages: Record<string, string> = {
+      ADMIN_SITE_ROLE_PROTECTED: $localize`:@@siteRoleProtected:Only the owner can manage site administrators.`,
+      ADMIN_ACTIVE_VERIFIED_REQUIRED: $localize`:@@siteRoleVerified:Choose an active account with a verified email address.`,
       ADMIN_FORBIDDEN: $localize`:@@adminErrorForbidden:Owner/Admin access is required.`,
       ADMIN_INVITATION_ACCEPTED: $localize`:@@adminErrorInvitationAccepted:An accepted invitation cannot be changed.`,
       ADMIN_INVITATION_ACCOUNT_EXISTS: $localize`:@@adminErrorAccountExists:That email already belongs to an account.`,

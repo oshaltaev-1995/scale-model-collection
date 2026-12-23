@@ -42,7 +42,10 @@ async def export_reviewed_media_append(
         raise SelectiveAppendError("MEDIA_APPEND_EXPORT_CONSISTENT_SNAPSHOT_REQUIRED")
     if await session.scalar(text("SHOW transaction_read_only")) != "on":
         raise SelectiveAppendError("MEDIA_APPEND_EXPORT_READ_ONLY_TRANSACTION_REQUIRED")
-    if await session.scalar(text("SELECT version_num FROM alembic_version")) != "20261213_0086":
+    if (
+        await session.scalar(text("SELECT version_num FROM alembic_version"))
+        != scope.source_revision
+    ):
         raise SelectiveAppendError("MEDIA_APPEND_EXPORT_SOURCE_SCHEMA_CHANGED")
     expected_new_media_sha256_by_item = scope.accepted_master_sha256_by_item
     if set(expected_new_media_sha256_by_item) & set(preserved_source_media_by_item):

@@ -17,7 +17,6 @@ import { finalize, of, Subscription, switchMap } from 'rxjs';
 import { CataloguePagination } from '../catalogue/catalogue-pagination';
 import { CataloguePrimaryImage } from '../core/catalogue.service';
 import { CollectionService, WishlistItem } from '../core/collection.service';
-import { WorkspaceScope } from '../core/workspace-scope';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { WishlistDialog } from './wishlist-dialog';
@@ -35,7 +34,6 @@ import { WishlistDialog } from './wishlist-dialog';
   templateUrl: './wishlist-page.html',
 })
 export class WishlistPage implements OnInit, OnDestroy {
-  protected readonly workspace = inject(WorkspaceScope);
   private readonly api = inject(CollectionService);
   private readonly injector = inject(Injector);
   private readonly savedModelsHeading = viewChild<ElementRef<HTMLElement>>('savedModelsHeading');

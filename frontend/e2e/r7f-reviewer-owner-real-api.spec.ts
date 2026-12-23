@@ -52,7 +52,7 @@ test('protected queue is cross-browser, keyboard accessible and has zero axe vio
     await setTheme(context, 'light');
     await login(context, fixture.reviewer.email);
     const page = await context.newPage();
-    await page.goto(`${englishOrigin}/catalogue/media-review?view=r7&r7_state=all`);
+    await page.goto(`${englishOrigin}/catalogue/review?view=r7&r7_state=all`);
     await expect(
       page.getByRole('heading', { level: 1, name: 'Prepared candidates' }),
     ).toBeVisible();
@@ -193,7 +193,7 @@ test('role matrix denies Guest, ordinary collector and Reviewer Owner-mutations'
     );
     expect(denied.status()).toBe(403);
     const reviewerPage = await reviewer.newPage();
-    await reviewerPage.goto(englishOrigin + '/catalogue/media-review?view=images');
+    await reviewerPage.goto(englishOrigin + '/catalogue/review?view=images');
     await expect(reviewerPage.getByRole('heading', { name: 'Catalogue images' })).toBeVisible();
     await expect(reviewerPage.getByRole('link', { name: 'My submissions' })).toHaveCount(0);
     await reviewerPage.goto(englishOrigin + '/catalogue/media');
@@ -234,7 +234,7 @@ test('Owner inspects a staged candidate while the existing public image stays un
 
     const page = await context.newPage();
     await page.goto(
-      `${englishOrigin}/catalogue/media-review?view=r7&r7_candidate=${candidate.registration_id}`,
+      `${englishOrigin}/catalogue/review?view=r7&r7_candidate=${candidate.registration_id}`,
     );
     await expect(page.locator('.owner-panel')).toBeVisible();
     await expect(page.locator('.recommendation-panel')).toHaveCount(0);
@@ -292,7 +292,7 @@ test('Reviewer recommendations remain advisory and Owner explicitly approves or 
     await page.locator('details.history summary').click();
     await expect(page.getByText('Exact candidate and model details checked.')).toBeVisible();
     await page.goto(
-      `${russianOrigin}/catalogue/media-review?view=r7&r7_candidate=${fixture.candidates.reject.registration_id}`,
+      `${russianOrigin}/catalogue/review?view=r7&r7_candidate=${fixture.candidates.reject.registration_id}`,
     );
     await page
       .locator('textarea[name="r7ReviewReason"]')
@@ -350,7 +350,7 @@ test('tampered actual object fails closed with a visible changed-evidence blocke
 
     const page = await context.newPage();
     await page.goto(
-      `${russianOrigin}/catalogue/media-review?view=r7&r7_candidate=${candidate.registration_id}`,
+      `${russianOrigin}/catalogue/review?view=r7&r7_candidate=${candidate.registration_id}`,
     );
     const blocker = page.locator('.review-detail .message.warning');
     await expect(blocker).toBeVisible();
@@ -394,7 +394,7 @@ test('rejected candidate remains readable after terminal parent and ordinary wor
 
     const page = await context.newPage();
     await page.goto(
-      `${englishOrigin}/catalogue/media-review?view=r7&r7_candidate=${candidate.registration_id}`,
+      `${englishOrigin}/catalogue/review?view=r7&r7_candidate=${candidate.registration_id}`,
     );
     await expect(page.getByRole('heading', { level: 3, name: 'Owner decision' })).toBeVisible();
     await expect(page.getByText('Rejected by Owner')).toBeVisible();
@@ -472,7 +472,7 @@ async function recommend(
   reason: string,
 ): Promise<void> {
   await page.goto(
-    `${englishOrigin}/catalogue/media-review?view=r7&r7_candidate=${candidate.registration_id}`,
+    `${englishOrigin}/catalogue/review?view=r7&r7_candidate=${candidate.registration_id}`,
   );
   await expect(page.locator('#r7-review-detail-heading')).toBeVisible();
   await page.locator('textarea[name="r7ReviewReason"]').fill(reason);
@@ -495,7 +495,7 @@ async function ownerDecision(
     await login(context, candidate.owner_email);
     const page = await context.newPage();
     await page.goto(
-      `${origin}/catalogue/media-review?view=r7&r7_candidate=${candidate.registration_id}`,
+      `${origin}/catalogue/review?view=r7&r7_candidate=${candidate.registration_id}`,
     );
     await expect(page.locator('.owner-panel')).toBeVisible();
     await expect(page.locator('.recommendation-panel')).toHaveCount(0);

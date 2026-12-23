@@ -356,9 +356,7 @@
       <div class="empty ui-empty-state">
         @if (!hasMeaningfulCollection() && !appliedQuery && !appliedTagIds.length) {
           <h2 i18n="@@homeFirstItemTitle">Your collection is ready for its first item</h2>
-          <p i18n="@@homeFirstItemBody">
-            Add one model now, or bring in an existing Excel or CSV list through the private import.
-          </p>
+          <p i18n="@@homeFirstItemBody">Add your first model. You can fill in the details later.</p>
           <div class="empty-actions">
             <a
               class="primary"
@@ -366,12 +364,6 @@
               [queryParams]="{ quickAdd: 1, gettingStarted: 1 }"
               i18n="@@addFirstItem"
               >Add an item</a
-            >
-            <a
-              routerLink="/transfers"
-              [queryParams]="{ gettingStarted: 1 }"
-              i18n="@@importExistingCollection"
-              >Import existing collection</a
             >
           </div>
         } @else {

@@ -104,7 +104,7 @@ async def _authenticated_users(
                 )
             )
         }
-        users["reviewer@example.com"].is_catalogue_reviewer = True
+        users["reviewer@example.com"].is_site_admin = True
         users["reviewer@example.com"].is_owner_admin = True
         users["contributor@example.com"].is_owner_admin = True
         contributor_id = users["contributor@example.com"].id
@@ -716,7 +716,7 @@ async def test_stale_rejection_withdrawal_and_self_review_are_safe(
     async with database.sessions() as session, session.begin():
         user = await session.get(User, contributor_id)
         assert user is not None
-        user.is_catalogue_reviewer = True
+        user.is_site_admin = True
     forbidden = await contributor.post(
         f"/api/v1/catalogue-contribution-reviews/{self_review.json()['id']}/approve",
         headers=contributor_headers,

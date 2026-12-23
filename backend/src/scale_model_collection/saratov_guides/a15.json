@@ -1,0 +1,306 @@
+{
+  "item_id": "3a09931a-9b95-44d8-8494-bedf32a4c0e4",
+  "number": "A15",
+  "civilian_execution_id": "38734a3d-cfd3-56c9-bc65-3b85c712b942",
+  "description": {
+    "ru": "Чёрные «Чайки» кажутся одинаковыми, пока не заглянешь в салон. У одной сиденья чёрные, у другой болотного оттенка, у третьей свет сквозит через светлый капрон. Эти различия рассказывают о комплектации, а возраст лучше уточнять по основанию.\n\nОтдельно выпускали «Чайку» с работающими фарами. У неё в багажнике было место для батарейки. Иногда оставшиеся кузова шли и на обычные машинки.",
+    "en": "Black Chaikas look much alike until you compare the seats. Some are black or swamp green, others made of translucent nylon. Look underneath to narrow down the date.\n\nA separate version had working lights and a battery in the boot. Spare shells were sometimes used for ordinary cars."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "period": "≈1978–1982",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Хромированные металлические детали",
+        "en": "Chrome-plated metal parts"
+      },
+      "text": {
+        "ru": "Посмотрите на посадку блестящих вставок и металлическое основание. На упаковке обычной «Чайки» встречается артикул 100Д. Для олимпийского выпуска существовала своя маркировка 100-ОЛ.",
+        "en": "Check how the bright inserts fit into the metal base. The ordinary car used 100Д, the Olympic version 100-ОЛ."
+      }
+    },
+    {
+      "key": "late",
+      "period": "1983–1986",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "А15 и MADE IN USSR",
+        "en": "A15 and MADE IN USSR"
+      },
+      "text": {
+        "ru": "К номеру добавилось название страны по-английски. Загляните под бамперы и проверьте покрытие металла там, где оно лучше сохранилось.",
+        "en": "The country mark joined the number. Look beneath the bumpers for plating sheltered from wear."
+      }
+    },
+    {
+      "key": "post",
+      "period": "1986–1988",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Хромированный низ без номера",
+        "en": "Unnumbered plated base"
+      },
+      "text": {
+        "ru": "Номер убрали раньше, чем отказались от хромированного металлического низа. Поэтому блестящее основание без А15 вполне возможно.",
+        "en": "The number disappeared before plated metal bases did. A shiny base without A15 fits this interval."
+      }
+    },
+    {
+      "key": "plain",
+      "period": "1988–1991",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "Пластмассовое основание",
+        "en": "Plastic base"
+      },
+      "text": {
+        "ru": "Низ стал пластмассовым. К 1989 году относится необычная бежевая «Чайка». Чтобы отличить старую окраску от перекраски, сравните защищённые края проёмов.",
+        "en": "Plastic bases arrived. An unusual beige Chaika is recorded in 1989. Check sheltered edges of openings for signs of repainting."
+      }
+    },
+    {
+      "key": "russia",
+      "period": "1992–2012",
+      "label": {
+        "ru": "Российские выпуски",
+        "en": "Russian releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "На поздних «Чайках» менялись гальваническое покрытие и пластик. Обратите внимание на пол багажника. Следы электрической версии сами по себе ещё не обещают работающих фар.",
+        "en": "Plating and plastics changed. Examine the boot floor. Traces of the electric tooling alone do not guarantee working lights."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "f29c5731-d932-5022-a8b4-4aad43285097",
+      "generation": "early",
+      "colour_id": "95311889-886d-5435-9a18-a212d9d91854",
+      "colour_key": "black",
+      "evidence": "Олимпиада 1978–1980"
+    },
+    {
+      "execution_id": "38734a3d-cfd3-56c9-bc65-3b85c712b942",
+      "generation": "plain",
+      "colour_id": "4c2087cc-7e80-5b22-b5ed-59bc6bfe5f04",
+      "colour_key": "beige",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a15 · plain · beige"
+    },
+    {
+      "execution_id": "38734a3d-cfd3-56c9-bc65-3b85c712b942",
+      "generation": "early",
+      "colour_id": "1f81ae9a-507f-553c-aa3b-83a8251f89f8",
+      "colour_key": "black",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a15 · early late post plain russia · black"
+    },
+    {
+      "execution_id": "38734a3d-cfd3-56c9-bc65-3b85c712b942",
+      "generation": "late",
+      "colour_id": "1f81ae9a-507f-553c-aa3b-83a8251f89f8",
+      "colour_key": "black",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a15 · early late post plain russia · black"
+    },
+    {
+      "execution_id": "38734a3d-cfd3-56c9-bc65-3b85c712b942",
+      "generation": "post",
+      "colour_id": "1f81ae9a-507f-553c-aa3b-83a8251f89f8",
+      "colour_key": "black",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a15 · early late post plain russia · black"
+    },
+    {
+      "execution_id": "38734a3d-cfd3-56c9-bc65-3b85c712b942",
+      "generation": "plain",
+      "colour_id": "1f81ae9a-507f-553c-aa3b-83a8251f89f8",
+      "colour_key": "black",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a15 · early late post plain russia · black"
+    },
+    {
+      "execution_id": "38734a3d-cfd3-56c9-bc65-3b85c712b942",
+      "generation": "russia",
+      "colour_id": "1f81ae9a-507f-553c-aa3b-83a8251f89f8",
+      "colour_key": "black",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a15 · early late post plain russia · black"
+    },
+    {
+      "generation": "early",
+      "execution_id": "dbf1cdca-34a0-5851-b278-c419be2b4ccd",
+      "colour_id": "609d89eb-18df-548f-b26c-ec8c4f874741",
+      "colour_key": "black",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №32 (F) · CH1; U1 · family · A15 body"
+    },
+    {
+      "generation": "early",
+      "execution_id": "026baddf-61c1-5718-8485-9aaa456f7e51",
+      "colour_id": "750f86e0-791b-5362-ada1-ca28f13583bb",
+      "colour_key": "black",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №33 (F) · CH1; CH2 · family · A15 body"
+    },
+    {
+      "generation": "early",
+      "execution_id": "e464932e-295e-5ffc-8a90-21c00cdeb4fd",
+      "colour_id": "4ecfe949-3db9-549c-91a4-735114353486",
+      "colour_key": "black",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №34 (F) · CH1; U1 · family · A15 body"
+    },
+    {
+      "generation": "late",
+      "execution_id": "e464932e-295e-5ffc-8a90-21c00cdeb4fd",
+      "colour_id": "4ecfe949-3db9-549c-91a4-735114353486",
+      "colour_key": "black",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №34 (F) · CH1; U1 · family · A15 body"
+    }
+  ],
+  "options": [
+    {
+      "id": "f29c5731-d932-5022-a8b4-4aad43285097",
+      "generations": [
+        "early"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · A15",
+      "note": {
+        "ru": "Тампопечать, 1978–1980 годы.",
+        "en": "Pad print, 1978–80."
+      }
+    },
+    {
+      "id": "38734a3d-cfd3-56c9-bc65-3b85c712b942",
+      "generations": [
+        "early",
+        "late",
+        "post",
+        "plain",
+        "russia"
+      ],
+      "shades": [
+        {
+          "key": "white",
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "hex": "#FFFFFF",
+          "generations": [],
+          "evidence": "08В, после 1989, точное поколение неизвестно"
+        },
+        {
+          "key": "red",
+          "name": {
+            "ru": "Красный",
+            "en": "Red"
+          },
+          "hex": "#AB3B38",
+          "generations": [],
+          "evidence": "08В, после 1989, точное поколение неизвестно"
+        },
+        {
+          "key": "lilac",
+          "name": {
+            "ru": "Сиреневый",
+            "en": "Lilac"
+          },
+          "hex": "#AFA0C2",
+          "generations": [],
+          "evidence": "08В, после 1989, точное поколение неизвестно"
+        },
+        {
+          "key": "ivory",
+          "name": {
+            "ru": "Слоновая кость",
+            "en": "Ivory"
+          },
+          "hex": "#F1E6CA",
+          "generations": [],
+          "evidence": "COL-OBS-112 · S17 · без даты"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A15"
+    },
+    {
+      "id": "dbf1cdca-34a0-5851-b278-c419be2b4ccd",
+      "generations": [
+        "early"
+      ],
+      "shades": [
+        {
+          "key": "black",
+          "name": {
+            "ru": "Чёрный",
+            "en": "Black"
+          },
+          "hex": "#222222",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №32 (F) · CH1; U1 · family · A15 body"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A15"
+    },
+    {
+      "id": "026baddf-61c1-5718-8485-9aaa456f7e51",
+      "generations": [
+        "early"
+      ],
+      "shades": [
+        {
+          "key": "black",
+          "name": {
+            "ru": "Чёрный",
+            "en": "Black"
+          },
+          "hex": "#222222",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №33 (F) · CH1; CH2 · family · A15 body"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A15",
+      "note": {
+        "ru": "У чёрной «Чайки» с салоном болотного цвета известен экземпляр за февраль 1980 года. Когда именно появился такой салон, пока неясно.",
+        "en": "A black Chaika with a swamp-green interior is known from February 1980. The introduction date of this interior remains uncertain."
+      }
+    },
+    {
+      "id": "e464932e-295e-5ffc-8a90-21c00cdeb4fd",
+      "generations": [
+        "early",
+        "late"
+      ],
+      "shades": [
+        {
+          "key": "black",
+          "name": {
+            "ru": "Чёрный",
+            "en": "Black"
+          },
+          "hex": "#222222",
+          "generations": [
+            "early",
+            "late"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №34 (F) · CH1; U1 · family · A15 body"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A15"
+    }
+  ]
+}

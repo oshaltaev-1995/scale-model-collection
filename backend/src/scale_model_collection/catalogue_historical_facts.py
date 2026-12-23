@@ -20,7 +20,7 @@ from scale_model_collection.catalogue_ingestion import (
     _period_values,
 )
 from scale_model_collection.catalogue_manufacturer_scope import production_is_evidenced
-from scale_model_collection.catalogue_presentation_groups import SARATOV_HISTORICAL_LINEAGE
+from scale_model_collection.catalogue_presentation_groups import public_saratov_item_ids
 from scale_model_collection.catalogue_reviewed_sources import public_reviewed_sources
 from scale_model_collection.catalogue_search import normalize_catalogue_search_text
 from scale_model_collection.models import (
@@ -28,8 +28,6 @@ from scale_model_collection.models import (
     CatalogueArticleCode,
     CatalogueItem,
     CatalogueManufacturer,
-    CataloguePresentationGroup,
-    CataloguePresentationGroupItem,
     CatalogueProductionAssignment,
     CatalogueSourceRecord,
     CatalogueVariant,
@@ -156,19 +154,7 @@ def _article_is_evidenced(
 async def public_saratov_facts(
     session: AsyncSession, item_ids: set[UUID] | None = None
 ) -> SaratovFacts:
-    statement = (
-        select(CatalogueItem.id)
-        .join(CatalogueManufacturer)
-        .join(CataloguePresentationGroupItem)
-        .join(CataloguePresentationGroup)
-        .where(
-            CatalogueItem.editorial_state == "published",
-            CatalogueItem.merged_into_id.is_(None),
-            CatalogueManufacturer.editorial_state == "published",
-            CataloguePresentationGroup.editorial_state == "published",
-            CataloguePresentationGroup.key == SARATOV_HISTORICAL_LINEAGE.key,
-        )
-    )
+    statement = public_saratov_item_ids()
     if item_ids is not None:
         statement = statement.where(CatalogueItem.id.in_(item_ids))
     ids = set(await session.scalars(statement))

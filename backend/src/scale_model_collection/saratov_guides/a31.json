@@ -1,0 +1,111 @@
+{
+  "item_id": "c547338c-e9aa-46a8-a7e4-4756af4518ab",
+  "number": "A31",
+  "civilian_execution_id": "3059b2dd-4fe9-572a-9b73-d9fc5e81ee08",
+  "description": {
+    "ru": "Короткий правительственный ЗИЛ менялся даже там, где обычно ничего не ищут. Посмотрите на крышу, затем поднимите капот. Сочетание антенны, петель и надписи на днище важнее одного лишь А31.",
+    "en": "Inspect the short government ZIL from the roof down. The antenna, bonnet hinges and underside together tell more than A31 alone."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "period": "≈1982–1983",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Механизм капота",
+        "en": "Bonnet mechanism"
+      },
+      "text": {
+        "ru": "У первой серии сравните петли и номер основания. Описан опытный капот, открывавшийся в другую сторону. Данных о продаже таких машин пока нет.",
+        "en": "Check the hinges and base number. A reverse-opening experimental bonnet is reported without evidence of retail sales."
+      }
+    },
+    {
+      "key": "late",
+      "production_ref": "serial",
+      "period": "1983–1987",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Антенна и А31",
+        "en": "Antenna and A31"
+      },
+      "text": {
+        "ru": "У номерного выпуска есть антенна и надпись MADE IN USSR. Один из ориентиров для сравнения — комплект за ноябрь 1986 года.",
+        "en": "Numbered cars have an antenna and MADE IN USSR. A November 1986 set provides a comparison."
+      }
+    },
+    {
+      "key": "post",
+      "production_ref": "serial",
+      "period": "≈1988–1991",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Без антенны и номера",
+        "en": "No antenna or number"
+      },
+      "text": {
+        "ru": "К концу восьмидесятых крыша лишилась антенны, а основание номера. Проверьте место посадки антенны, чтобы исключить обычную поломку.",
+        "en": "The antenna and number disappeared. Inspect the mounting point to rule out simple breakage."
+      }
+    },
+    {
+      "key": "russia",
+      "production_ref": "marks",
+      "period": "1992–2012",
+      "label": {
+        "ru": "Российские выпуски",
+        "en": "Russian releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Около 1992 года вновь встречались номерные основания под кузовом без антенны. Дальше менялись пластик салона и качество покрытия бамперов.",
+        "en": "Around 1992 some antenna-free cars again had numbered bases. Cabin plastics and bumper plating changed later."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "3059b2dd-4fe9-572a-9b73-d9fc5e81ee08",
+      "generation": "post",
+      "colour_id": "1973a5bd-c05a-54db-9e11-e89f4a756134",
+      "colour_key": "gray",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a31 · post · gray"
+    }
+  ],
+  "options": [
+    {
+      "id": "3059b2dd-4fe9-572a-9b73-d9fc5e81ee08",
+      "generations": [
+        "early",
+        "late",
+        "post",
+        "russia"
+      ],
+      "shades": [
+        {
+          "key": "black",
+          "name": {
+            "ru": "Чёрный",
+            "en": "Black"
+          },
+          "hex": "#222222",
+          "generations": [],
+          "evidence": "COL-OBS-056 · S02 · без даты"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A31"
+    }
+  ]
+}

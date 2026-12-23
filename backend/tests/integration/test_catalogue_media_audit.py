@@ -589,7 +589,7 @@ async def test_exact_candidate_facts_public_preview_history_and_reviewer_boundar
         reviewer_user = await session.get(User, reviewer_id)
         assert reviewer_user is not None
         reviewer_user.is_owner_admin = False
-        reviewer_user.is_catalogue_reviewer = True
+        reviewer_user.is_site_admin = True
     reviewer_audit = await reviewer.get(
         "/api/v1/catalogue/review/media/audit",
         headers=reviewer_headers,
@@ -602,7 +602,7 @@ async def test_exact_candidate_facts_public_preview_history_and_reviewer_boundar
     async with database.sessions.begin() as session:
         reviewer_user = await session.get(User, reviewer_id)
         assert reviewer_user is not None
-        reviewer_user.is_catalogue_reviewer = False
+        reviewer_user.is_site_admin = False
     assert (
         await reviewer.get("/api/v1/catalogue/review/media/audit", headers=reviewer_headers)
     ).status_code == 403

@@ -49,8 +49,6 @@ import { CollectionShowcaseSettings, ShowcaseItemAction } from './collection-sho
 type NavigatorScope =
   { mode: 'selected'; collectionIds: string[] } | { mode: 'all'; collectionIds: [] };
 
-import { WorkspaceScope } from '../core/workspace-scope';
-
 @Component({
   imports: [
     CollectionShowcaseSettings,
@@ -65,7 +63,6 @@ import { WorkspaceScope } from '../core/workspace-scope';
   templateUrl: './collections-page.html',
 })
 export class CollectionsPage implements OnInit, OnDestroy {
-  protected readonly workspace = inject(WorkspaceScope);
   @ViewChild('newCollectionNameInput')
   private newCollectionNameInput?: ElementRef<HTMLInputElement>;
   @ViewChild('filterPanel')
@@ -122,7 +119,6 @@ export class CollectionsPage implements OnInit, OnDestroy {
   protected readonly scopeCollectionIds = signal<string[]>([]);
   protected readonly scopeRecoveryRequired = signal(false);
   protected readonly scopeChooserOpen = signal(false);
-  protected readonly demoOptionsOpen = signal(false);
   protected scopeDraftMode: 'selected' | 'all' = 'selected';
   protected scopeDraftCollectionIds: string[] = [];
   protected scopeSearch = '';
@@ -477,7 +473,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
 
   private initializeReturnContext(hasCanonicalState: boolean): void {
     const requested = this.route.snapshot.queryParamMap.get('returnContext');
-    const userId = this.workspace.collectorId(this.auth.user()?.id) ?? '';
+    const userId = this.auth.user()?.id ?? '';
     const restored = requested && userId ? this.returnContexts.read(requested, userId) : null;
     const key = this.returnContexts.createKey();
     this.returnContextKey.set(key);
@@ -889,7 +885,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
     )
       return;
     const url = this.router.serializeUrl(
-      this.router.createUrlTree(this.workspace.link('/collections'), {
+      this.router.createUrlTree(['/collections'], {
         queryParams: this.navigatorQueryParams(),
       }),
     );
@@ -1015,7 +1011,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
 
   protected rememberItemReturn(itemId: string): void {
     const key = this.returnContextKey();
-    const userId = this.workspace.collectorId(this.auth.user()?.id) ?? '';
+    const userId = this.auth.user()?.id ?? '';
     if (!key || !userId) return;
     this.returnContexts.save(key, {
       version: 2,
@@ -1078,7 +1074,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
 
   protected openRemove(item: CollectionItem): void {
     this.rememberItemReturn(item.id);
-    void this.router.navigate(this.workspace.link('/items', item.id), {
+    void this.router.navigate(['/items', item.id], {
       queryParams: { ...(this.itemReturnQuery() ?? {}), remove: '1' },
     });
   }
@@ -1478,7 +1474,6 @@ export class CollectionsPage implements OnInit, OnDestroy {
   }
 
   private readShowcaseIntent(params: ParamMap): void {
-    if (this.workspace.demo) return;
     const setting = params.get('settings');
     this.openingShowcase = setting === 'showcase';
     this.showcaseItemAction.set(setting === 'visibility' || setting === 'photos' ? setting : null);
@@ -1486,13 +1481,13 @@ export class CollectionsPage implements OnInit, OnDestroy {
   }
 
   private openRequestedShowcase(): void {
-    if (!this.openingShowcase || !this.selectedId() || this.workspace.demo) return;
+    if (!this.openingShowcase || !this.selectedId()) return;
     this.openingShowcase = false;
     this.openShowcaseSettings(true);
   }
 
   protected openShowcaseSettings(focus = true): void {
-    if (!this.selectedId() || this.workspace.demo) return;
+    if (!this.selectedId()) return;
     this.resetCollectionDraft(this.selected());
     this.showcaseItemAction.set(null);
     this.showSettings.set(true);
@@ -2272,11 +2267,11 @@ export class CollectionsPage implements OnInit, OnDestroy {
           this.quickAddCatalogueId.set(null);
           this.quickAddError.set('');
           this.showQuickAdd.set(false);
-          const firstRun = !this.workspace.demo && this.gettingStarted();
+          const firstRun = this.gettingStarted();
           const userId = this.auth.user()?.id;
           if (firstRun && userId) this.onboarding.complete(userId, 'manual');
           this.rememberItemReturn(item.id);
-          void this.router.navigate(this.workspace.link('/items', item.id), {
+          void this.router.navigate(['/items', item.id], {
             queryParams: {
               added: 1,
               ...(firstRun ? { firstSuccess: 1 } : {}),

@@ -29,7 +29,7 @@ async function expectNoSeriousAxeViolations(page: Page): Promise<void> {
       const timing = animation.effect?.getComputedTiming();
       return timing !== undefined && Number.isFinite(Number(timing.endTime));
     });
-    await Promise.all(finiteAnimations.map((animation) => animation.finished.catch(() => {})));
+    await Promise.all(finiteAnimations.map((animation) => animation.finished.catch(() => undefined)));
     await new Promise<void>((resolve) => {
       requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
     });
@@ -81,7 +81,7 @@ test.describe('P2.13 bounded accessibility smoke', () => {
   for (const surface of [
     { name: 'Collections', path: '/collections', heading: 'My Collection' },
     { name: 'Item', path: `/items/${p213ItemId}`, heading: 'Accessible collector model' },
-    { name: 'Transfers', path: '/transfers', heading: 'Import & export' },
+    { name: 'Transfers', path: '/transfers', heading: 'Export and backups' },
     { name: 'Analytics', path: '/analytics', heading: 'Analytics' },
   ]) {
     test(`${surface.name} has no serious or critical axe violations`, async ({ page }) => {

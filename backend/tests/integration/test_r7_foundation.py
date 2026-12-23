@@ -142,7 +142,7 @@ async def _owner_and_item(database: Database) -> tuple[UUID, UUID]:
             text(
                 "INSERT INTO users (id, default_collection_id, email, password_hash, "
                 "preferred_locale, preferred_currency, status, is_owner_admin, "
-                "is_catalogue_reviewer) VALUES "
+                "is_site_admin) VALUES "
                 "(:owner, :collection, :email, 'hash', 'en', 'EUR', 'active', true, true)"
             ),
             {

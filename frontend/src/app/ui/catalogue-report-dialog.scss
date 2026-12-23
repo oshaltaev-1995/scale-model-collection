@@ -1,0 +1,83 @@
+@use '../shelf/controls';
+@include controls.dialog;
+@include controls.controls;
+
+.shelf-dialog {
+  width: min(516px, calc(100vw - 32px));
+  text-wrap: pretty;
+
+  h2 {
+    margin: 4px auto 18px;
+    text-wrap: balance;
+    outline: none;
+    box-shadow: none;
+  }
+  p {
+    color: #526273;
+    text-wrap: balance;
+    margin: 10px 0;
+  }
+  svg {
+    display: block;
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  button svg {
+    margin: auto;
+  }
+  .shelf-button:focus-visible {
+    outline-color: #243447;
+  }
+}
+.model {
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+  margin-bottom: 16px;
+  border-block: 1px solid #d3d5d8;
+  color: #243447;
+  span {
+    font-size: 15px;
+  }
+}
+.contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  font-weight: 600;
+  color: #243447;
+
+  span {
+    user-select: all;
+  }
+}
+.copy {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  background: transparent;
+  color: inherit;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  &:hover {
+    color: var(--mila-accent);
+  }
+}
+.status {
+  font-size: 14px;
+  min-height: 21px;
+  margin: -4px 0 6px;
+  color: #526273;
+}
+@media (max-width: 380px) {
+  .contact {
+    font-size: 15px;
+  }
+}

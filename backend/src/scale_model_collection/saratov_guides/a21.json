@@ -1,0 +1,112 @@
+{
+  "item_id": "260d118c-4fbb-443f-8488-a24228521e8e",
+  "number": "A21",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "Два олимпийских РАФа могли ехать на одни Игры с разными задачами. Один сопровождал эстафету огня, другой предназначался для судей. Загляните в салон и посмотрите на специальное оборудование. Оно поможет узнать версию, даже когда часть рисунка утрачена.",
+    "en": "Two Olympic vans served different purposes. One carried the flame, the other the judges. The interior and special equipment can identify the version even if some artwork is lost."
+  },
+  "generations": [
+    {
+      "key": "olympic",
+      "production_ref": "tantal",
+      "period": "1980",
+      "label": {
+        "ru": "Олимпийский выпуск",
+        "en": "Olympic release"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Сравните оборудование салона и декали. На пороге встречаются машинки и с точкой, и без неё. Одна эта отметка не разделяет огонь и судейский вариант.",
+        "en": "Compare cabin fittings and decals. Vans exist with or without a sill dot, so the dot cannot distinguish the two roles."
+      }
+    },
+    {
+      "key": "extra",
+      "period": "≈1980–1989",
+      "label": {
+        "ru": "Дополнительные партии",
+        "en": "Further batches"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "При изготовлении деталей использовали две формы. Различия в литых обозначениях когда-то вызывали сомнения, но поздние свидетельства допускают дополнительные заводские партии. Их объём пока неизвестен.",
+        "en": "Two moulds produced different part markings. Later testimony supports further factory batches, though their size is unknown."
+      }
+    },
+    {
+      "key": "return",
+      "production_ref": "radon-agat",
+      "period": "≈1990–1999",
+      "label": {
+        "ru": "Повторный выпуск",
+        "en": "Later run"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У более поздних машинок рисунок печатали прямо на кузове, а часть оборудования упростили. На основании всё ещё может стоять А21. Проверьте печать и салон, даже если коробка выглядит олимпийской.",
+        "en": "Later vans use direct printing and simpler equipment. Some still carry A21. Check the artwork and cabin even with an Olympic box."
+      }
+    }
+  ],
+  "bindings": [],
+  "options": [
+    {
+      "id": "guide-flame",
+      "generations": [
+        "olympic"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · a21 · Перевозка олимпийского огня",
+      "name": {
+        "ru": "Перевозка олимпийского огня",
+        "en": "Olympic flame transport"
+      }
+    },
+    {
+      "id": "guide-judges",
+      "generations": [
+        "olympic"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · a21 · Судейский",
+      "name": {
+        "ru": "Судейский",
+        "en": "Judges’ van"
+      }
+    },
+    {
+      "id": "guide-factory",
+      "generations": [
+        "extra"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · a21 · Дополнительный олимпийский выпуск",
+      "name": {
+        "ru": "Дополнительный олимпийский выпуск",
+        "en": "Additional Olympic issue"
+      }
+    },
+    {
+      "id": "guide-print",
+      "generations": [
+        "return"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · a21 · Олимпийская тампопечать",
+      "name": {
+        "ru": "Олимпийская тампопечать",
+        "en": "Olympic pad print"
+      }
+    }
+  ]
+}

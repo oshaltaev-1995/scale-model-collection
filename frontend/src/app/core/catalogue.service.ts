@@ -101,7 +101,35 @@ export interface CataloguePrimaryImage {
 
 export type CatalogueExecutionImage = Omit<CataloguePrimaryImage, 'view_type'>;
 
+export interface CatalogueGeneration {
+  factory?: string | null;
+  production_note?: string | null;
+  example_colour_id?: string | null;
+  example_caption?: string | null;
+  key: string;
+  period: string;
+  label: string;
+  clue: string;
+  text: string;
+}
+
+export interface CatalogueGuide {
+  civilian_execution_id: string | null;
+  options?: {
+    id: string;
+    previous_id?: string;
+    name: string | null;
+    generations: string[];
+    note?: string | null;
+    shades: { key: string; name: string; hex: string; generations: string[] }[];
+  }[];
+  number: string;
+  description: string;
+  generations: CatalogueGeneration[];
+}
+
 export interface CatalogueExecutionColour {
+  generations?: string[];
   id: string;
   execution_id: string;
   colour_key: string;
@@ -154,6 +182,7 @@ export interface CatalogueExecutionPage {
 }
 
 export interface CatalogueItemReference {
+  guide?: CatalogueGuide;
   id: string;
   manufacturer: CatalogueManufacturer;
   brand: CatalogueBrand | null;
@@ -240,9 +269,15 @@ export interface CatalogueItemQuery {
   scaleId?: string;
   presentationGroup?: string;
   sort?: 'catalogue' | 'title' | 'article' | 'newest';
-  ownership?: 'all' | 'owned' | 'missing';
+  ownership?: 'all' | 'owned' | 'missing' | 'missing_from_collection';
   page?: number;
   pageSize?: number;
+}
+
+export interface CatalogueCollectionCounts {
+  groups: Record<string, number>;
+  manufacturers: Record<string, number>;
+  series: Record<string, number>;
 }
 
 export interface CatalogueProgress {
@@ -262,6 +297,19 @@ export interface CatalogueProgress {
 }
 
 export const SARATOV_HISTORICAL_LINEAGE_GROUP = 'saratov-historical-lineage-v1';
+
+export function saratovLabel(): string {
+  return $localize`:@@cataloguePublicMakerSaratov:Saratov line`;
+}
+
+// Only the published item membership identifies the line. A factory name alone
+// cannot distinguish a Saratov family from a separate factory release.
+export function catalogueMakerLabel(item: CatalogueItemReference): string {
+  const section = item.catalogue_section?.key;
+  return section === 'saratov-lineage' || section === SARATOV_HISTORICAL_LINEAGE_GROUP
+    ? saratovLabel()
+    : item.manufacturer.display_name || item.manufacturer.name;
+}
 
 export type CatalogueEvidenceStatus =
   'verified' | 'strong' | 'supported' | 'uncertain' | 'conflicting' | 'unsupported';
@@ -353,6 +401,10 @@ export class CatalogueService {
     );
   }
 
+  collectionCounts(): Observable<CatalogueCollectionCounts> {
+    return this.http.get<CatalogueCollectionCounts>(`${this.apiBase}/catalogue/collection-counts`);
+  }
+
   getSeriesProgress(id: string): Observable<CatalogueProgress> {
     return this.http.get<CatalogueProgress>(
       `${this.apiBase}/catalogue/series/${encodeURIComponent(id)}/progress`,
@@ -380,10 +432,10 @@ export class CatalogueService {
     );
   }
 
-  listOwnedCopies(id: string, page: number): Observable<OwnedCatalogueCopies> {
+  listOwnedCopies(id: string, page: number, activeOnly = false): Observable<OwnedCatalogueCopies> {
     return this.http.get<OwnedCatalogueCopies>(
       `${this.apiBase}/catalogue/items/${encodeURIComponent(id)}/owned-copies`,
-      { params: { page } },
+      { params: { page, ...(activeOnly ? { active_only: true } : {}) } },
     );
   }
 

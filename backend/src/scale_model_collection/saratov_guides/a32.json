@@ -1,0 +1,112 @@
+{
+  "item_id": "008b4200-ca9d-43d6-b213-3ba8bf4bb1fc",
+  "number": "A32",
+  "civilian_execution_id": "00e15935-3516-5641-887f-0a044a27eeb8",
+  "description": {
+    "ru": "У закрытых «Руссо-Балтов» легко спутать два лимузина. Сначала сравните очертания крыши и дверных проёмов с берлином А37. Затем проверьте капот, ручки и маленький задний фонарь. Они расскажут о времени выпуска А32.",
+    "en": "Compare the roof and door openings with the A37 Berlin before dating this limousine. Inspect the bonnet, handles and small rear lamp next."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "period": "≈1979–1982/83",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Съёмный капот",
+        "en": "Removable bonnet"
+      },
+      "text": {
+        "ru": "У ранних лимузинов капот снимался. Сравните стёкла фар и фонари. Точный год, когда такие модели регулярно появились в продаже, ещё уточняется.",
+        "en": "Early bonnets lift off. Compare headlight lenses and lamps. The first regular retail year remains uncertain."
+      }
+    },
+    {
+      "key": "late",
+      "period": "1983–1986",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Сквозные ручки и задний фонарь",
+        "en": "Open handles and tail lamp"
+      },
+      "text": {
+        "ru": "Известен зелёный лимузин со съёмным капотом, задним фонарём и отверстиями в ручках. Коробка к нему подобрана позднее, поэтому год по ней определить нельзя.",
+        "en": "A green car has a removable bonnet, tail lamp and pierced handles. Its replacement box cannot establish a date."
+      }
+    },
+    {
+      "key": "transition",
+      "period": "≈1986–1991",
+      "label": {
+        "ru": "Переходные",
+        "en": "Transitional releases"
+      },
+      "clue": {
+        "ru": "Упрощение фурнитуры",
+        "en": "Simplified fittings"
+      },
+      "text": {
+        "ru": "Отверстия на ручках исчезали постепенно, вместе с ними уходили съёмные детали и задний фонарь. Сверьте обе стороны кузова, прежде чем записать деталь в утраченные.",
+        "en": "Pierced handles, removable parts and rear lamps disappeared gradually. Compare both sides before assuming something is missing."
+      }
+    },
+    {
+      "key": "russia",
+      "production_ref": "marks",
+      "period": "1992–2012",
+      "label": {
+        "ru": "Поздний лимузин",
+        "en": "Later limousine"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У поздних машин проверьте покрытие фонарей и пластик сидений. У А32 часто встречается чёрный салон. Точный артикул лучше сверять с родным вкладышем.",
+        "en": "Inspect the lamp finish and seat plastic. Black interiors are common. Check the article against the original insert."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "00e15935-3516-5641-887f-0a044a27eeb8",
+      "generation": "late",
+      "colour_id": "4a40af79-220e-545b-8e26-53a7f65c6a46",
+      "colour_key": "blue",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a32 · late · blue green"
+    },
+    {
+      "execution_id": "00e15935-3516-5641-887f-0a044a27eeb8",
+      "generation": "late",
+      "colour_id": "19f9f480-f832-55c0-bf87-37501ae9412e",
+      "colour_key": "green",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a32 · late · blue green"
+    },
+    {
+      "execution_id": "00e15935-3516-5641-887f-0a044a27eeb8",
+      "generation": "transition",
+      "colour_id": "9598d198-ed2a-5428-a574-6a885035a56b",
+      "colour_key": "light-blue",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a32 · transition · light-blue"
+    }
+  ],
+  "options": [
+    {
+      "id": "00e15935-3516-5641-887f-0a044a27eeb8",
+      "generations": [
+        "early",
+        "late",
+        "transition",
+        "russia"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · A32"
+    }
+  ]
+}

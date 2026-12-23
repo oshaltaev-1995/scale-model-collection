@@ -1,0 +1,46 @@
+{
+  "item_id": "07a12767-1efe-4e71-8995-c86e579c0fed",
+  "number": "",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "У «Днепра-2» обратите внимание на почти квадратную фару и цилиндры, выступающие по сторонам двигателя. Справа закреплена коляска. Эти подробности помогают узнать миниатюру опытного мотоцикла среди других «Днепров».",
+    "en": "Look for the nearly square headlight, opposed cylinders and right-hand sidecar. These details help distinguish the experimental Dnepr-2 from other motorcycles."
+  },
+  "generations": [
+    {
+      "key": "sidecar",
+      "period": "",
+      "label": {
+        "ru": "Мотоцикл с коляской",
+        "en": "Sidecar motorcycle"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У синего металлика сравните стык коляски с рамой и форму передка. Узлы обычных серийных мотоциклов могли выглядеть иначе. Чтобы уточнить год изготовления миниатюры, пригодится фотография родной коробки со штампом.",
+        "en": "On the metallic blue example compare the sidecar attachment and nose. A stamped original box would help establish the date of the miniature."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "8da43c22-688b-55d9-9aef-19fd581c8006",
+      "generation": "sidecar",
+      "colour_id": "bb9d9608-62de-54f1-9956-fd758a9c5a43",
+      "colour_key": "metallic-blue",
+      "evidence": "Досье экземпляра 14.12"
+    }
+  ],
+  "options": [
+    {
+      "id": "8da43c22-688b-55d9-9aef-19fd581c8006",
+      "generations": [
+        "sidecar"
+      ],
+      "shades": [],
+      "evidence": "Досье экземпляра 14.12 · Днепр-2"
+    }
+  ]
+}

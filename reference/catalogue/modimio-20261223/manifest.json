@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-23",
+  "scope": "local",
+  "content_kind": "prototype_illustration",
+  "entries": [
+    {
+      "source": "https://avtobusy.modimio.ru/store/legendarnye-gruzoviki-sssr-12/legendarnye-gruzoviki-sssr-129-agv-3m-670614",
+      "local_item_id": "04cb1d5d-b005-483b-be17-f0018fc81a8e",
+      "file": "LG129.png",
+      "sha256": "eb3ece246d9c4b20b82b639d526b8f9ad6e36dd1fcf577c743e983da64463b31",
+      "catalogue": {
+        "name": "AGV-3M",
+        "display_name_en": "AGV-3M",
+        "display_name_ru": "АГВ-3М",
+        "article_number": "LG129",
+        "issue_number": "129",
+        "prototype_model": "AGV-3M",
+        "series_id": "2940a219-4f1c-42ab-8fd0-815a42cb4b98",
+        "brand_id": "5098eaf4-e780-4ebb-8fe9-3f659f30db0a",
+        "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "release_date": "2026-12-09",
+        "aliases": [
+          "Военная химчистка",
+          "The mobile dry cleaner"
+        ]
+      }
+    },
+    {
+      "source": "https://modimio.ru/store/nashi-avtobusy-13/nashi-avtobusy-86-yaa-2-670608",
+      "local_item_id": "c126ad62-2f74-4a32-a2de-46c6ca35e8ab",
+      "file": "NA086.png",
+      "sha256": "4931b0bf61e01a7489ac7cb07caa06abbf382487b70e3a18d2d6f3099526a133",
+      "catalogue": {
+        "name": "YaA-2",
+        "display_name_en": "YaA-2",
+        "display_name_ru": "ЯА-2",
+        "article_number": "NA086",
+        "issue_number": "86",
+        "prototype_model": "YaA-2",
+        "series_id": "99973169-b81c-4725-b5df-1fae30f020c9",
+        "brand_id": null,
+        "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "release_date": "2026-12-09",
+        "aliases": [
+          "Сказочный богатырь",
+          "A fairytale giant"
+        ]
+      }
+    },
+    {
+      "source": "https://avtobusy.modimio.ru/store/nashi-avtobusy-13/nashi-avtobusy-specvypusk-20-kavz-32784-670607",
+      "local_item_id": "d87094b5-6c4d-4a58-bee9-5a6c93029785",
+      "file": "SNA20.png",
+      "sha256": "8fc3267c6e230c52af0c27eedcac46b4d3b4693d5b8bb1ecd0ed615c3607eef1",
+      "catalogue": {
+        "name": "KAvZ-32784",
+        "display_name_en": "KAvZ-32784",
+        "display_name_ru": "КАвЗ-32784",
+        "article_number": "SNA20",
+        "issue_number": "20",
+        "prototype_model": "KAvZ-32784",
+        "series_id": "b872d0fc-a711-4597-8a95-e192fbdf8525",
+        "brand_id": null,
+        "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+        "scale_id": "88ea0fcf-d443-4247-8a78-26f20e11fbf4",
+        "release_date": "2026-12-09",
+        "aliases": [
+          "Гость из будущего",
+          "A visitor from the future"
+        ]
+      }
+    }
+  ]
+}

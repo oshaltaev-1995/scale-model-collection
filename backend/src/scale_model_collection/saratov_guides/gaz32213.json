@@ -1,0 +1,158 @@
+{
+  "item_id": "bc50596f-17b9-46da-9b8a-6f39e8ccde1d",
+  "number": "",
+  "civilian_execution_id": "guide-civilian",
+  "description": {
+    "ru": "В 2002 году «Агат» выпустил пассажирскую «ГАЗель». С неё и бронеавтомобиля «Бастион» началась история семейства, которое в Саратове выпускали до 2012 года. Две жёлтые маршрутки легко принять за один выпуск. Поверните их передком к себе и сравните фары, а затем решётку между ними.",
+    "en": "Agat introduced the minibus in 2002 alongside the Bastion armoured van. The Saratov GAZelle range remained in production until 2012. Two yellow minibuses can look identical in profile. Turn them towards you and compare the headlights, then the grille between them."
+  },
+  "generations": [
+    {
+      "key": "nose",
+      "production_ref": "reissue",
+      "period": "2002+",
+      "label": {
+        "ru": "Чёрная решётка",
+        "en": "Black grille"
+      },
+      "clue": {
+        "ru": "Прямоугольные фары, тёмная облицовка",
+        "en": "Rectangular headlamps and dark trim"
+      },
+      "text": {
+        "ru": "У ранней жёлтой маршрутки решётка почти сливается с бампером. Такой передок есть и у белой машины технического контроля ГИБДД. Милицейские микроавтобусы известны с 2004 года. На синей полосе встречаются разные надписи, поэтому прочитайте их целиком.",
+        "en": "On the early yellow route taxi the grille almost blends into the bumper. The white traffic inspection van has the same front. Militia minibuses are recorded from 2004. Read the full lettering on the blue stripe to identify the service."
+      }
+    },
+    {
+      "key": "chrome",
+      "production_ref": "reissue",
+      "period": "≈2004+",
+      "label": {
+        "ru": "Хромированная решётка",
+        "en": "Chrome grille"
+      },
+      "clue": {
+        "ru": "Прямоугольные фары, блестящая облицовка",
+        "en": "Rectangular headlamps and bright trim"
+      },
+      "text": {
+        "ru": "Фары сохранили прямоугольную форму, а решётка заблестела. Дату появления такой детали у микроавтобусов ещё уточняют. В продаже встречалась белая маршрутка с указанием на апрель 2004 года, но без читаемого штампа по ней трудно датировать всю серию.",
+        "en": "The lights kept their rectangular shape while the grille gained a bright finish. A white taxi was advertised as dating from April 2004. Without a legible stamp it cannot tell us exactly when the new trim appeared."
+      }
+    },
+    {
+      "key": "facelift",
+      "production_ref": "reissue",
+      "period": "≈2006–2012",
+      "label": {
+        "ru": "Косые фары",
+        "en": "Swept-back headlamps"
+      },
+      "clue": {
+        "ru": "Наружные углы фар подняты к крыльям",
+        "en": "The outer corners of the lights sweep up towards the wings"
+      },
+      "text": {
+        "ru": "Примерно в 2006 году у саратовской «ГАЗели» изменился передок. На жёлтой маршрутке хорошо видно, как фары заходят на крылья. Ещё в 2011 году можно было купить и машину со старой чёрной решёткой. Год покупки здесь мало помогает в датировке.",
+        "en": "Around 2006 the Saratov miniature gained a new front. The yellow taxi shows how the lights wrap into the wings. Minibuses with the old black grille were still on sale in 2011, so a purchase date is a poor guide to the tooling."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "003eacb4-c28d-5deb-9481-fad0d15503f8",
+      "generation": "nose",
+      "colour_id": "40be4010-fce9-5e26-8f8a-4f000b824c32",
+      "colour_key": "documented-colour",
+      "evidence": "Досье «ГАЗели» 04.12, контур модели и карточка каталога · ГАЗ-32213 «ГАЗель»"
+    },
+    {
+      "execution_id": "a85b890a-7f1e-5afb-a8ac-40aec15e1a09",
+      "generation": "nose",
+      "colour_id": "9e7b2fed-43ce-5423-8019-20a4cfe1a7c4",
+      "colour_key": "documented-colour",
+      "evidence": "Досье «ГАЗели» 04.12, контур модели и карточка каталога · ГАЗ-32213 «ГАЗель»"
+    },
+    {
+      "execution_id": "e62ba9c0-ac4d-5291-ac3b-ead9eaf2ccee",
+      "generation": "facelift",
+      "colour_id": "86de8cc0-34c6-50e6-a828-bc34ed65c48a",
+      "colour_key": "documented-colour",
+      "evidence": "Досье «ГАЗели» 04.12, контур модели и карточка каталога · ГАЗ-32213 «ГАЗель»"
+    }
+  ],
+  "options": [
+    {
+      "id": "003eacb4-c28d-5deb-9481-fad0d15503f8",
+      "generations": [
+        "nose"
+      ],
+      "shades": [],
+      "evidence": "Досье «ГАЗели» 04.12, контур модели и карточка каталога · ГАЗ-32213 «ГАЗель»"
+    },
+    {
+      "id": "a85b890a-7f1e-5afb-a8ac-40aec15e1a09",
+      "generations": [
+        "nose"
+      ],
+      "shades": [
+        {
+          "key": "white",
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "hex": "#FFFFFF",
+          "generations": [],
+          "evidence": "Мешок, М.1373, белая маршрутка, заявлена 04.2004. Штамп и вид решётки требуют проверки."
+        }
+      ],
+      "evidence": "Досье «ГАЗели» 04.12, контур модели и карточка каталога · ГАЗ-32213 «ГАЗель»"
+    },
+    {
+      "id": "e62ba9c0-ac4d-5291-ac3b-ead9eaf2ccee",
+      "generations": [
+        "facelift"
+      ],
+      "shades": [],
+      "evidence": "Досье «ГАЗели» 04.12, контур модели и карточка каталога · ГАЗ-32213 «ГАЗель»"
+    },
+    {
+      "id": "guide-civilian",
+      "generations": [
+        "nose",
+        "chrome",
+        "facelift"
+      ],
+      "shades": [],
+      "evidence": "Обычное исполнение базовой модели · ГАЗ-32213 «ГАЗель»",
+      "name": {
+        "ru": "Гражданское",
+        "en": "Civilian"
+      }
+    },
+    {
+      "id": "6567d875-4f9f-54c1-82f1-622023b3a673",
+      "name": {
+        "ru": "Милиция, дежурная часть ГИБДД",
+        "en": "Militia, traffic police duty unit"
+      },
+      "generations": [],
+      "shades": [
+        {
+          "key": "white-service",
+          "name": {
+            "ru": "Белый с синей полосой",
+            "en": "White with a blue stripe"
+          },
+          "hex": "#F4F2E9",
+          "generations": [],
+          "evidence": "HomeRailway 1394, вид сбоку, 82068. Дата появления исполнения в хронологии не определяет решётку."
+        }
+      ],
+      "evidence": "HomeRailway 1394, вид сбоку, 82068. Дата появления исполнения в хронологии не определяет решётку.",
+      "previous_id": "guide-militia"
+    }
+  ]
+}

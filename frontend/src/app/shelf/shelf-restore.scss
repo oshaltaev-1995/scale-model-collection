@@ -1,0 +1,126 @@
+@use 'controls';
+@include controls.controls;
+:host {
+  display: block;
+  min-width: 0;
+}
+p {
+  margin: 14px 0 0;
+}
+.intro {
+  margin: 0 auto 18px;
+  max-width: 365px;
+}
+svg {
+  width: 38px;
+  height: 38px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.pick,
+.state,
+.verified {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+}
+.pick {
+  width: 100%;
+  border-radius: 17px;
+  padding: 22px 10px;
+  font:
+    600 17px/1.35 'IBM Plex Sans Variable',
+    sans-serif;
+  color: #243447;
+  box-shadow: none;
+  background: transparent;
+  border: 1px dashed #7e8d9b;
+  cursor: pointer;
+  &:hover,
+  &:focus-visible {
+    color: #a8393c;
+    border-color: currentColor;
+  }
+}
+.hint,
+.file {
+  color: #526170;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.state {
+  padding: 8px 0;
+}
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #bdc3ca;
+  border-top-color: #a8393c;
+  border-radius: 50%;
+  animation: turn 1.1s linear infinite;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+dl {
+  margin: 14px 0;
+  font-size: 16px;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid #cdd1d5;
+}
+dt {
+  color: #526170;
+}
+dd {
+  font-weight: 600;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.overlap {
+  color: #922d31;
+  font-size: 16px;
+}
+.confirm {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  text-align: left;
+  font-size: 16px;
+  margin: 18px 0 0;
+  cursor: pointer;
+}
+.confirm input {
+  margin: 2px 0 0;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  accent-color: #243447;
+}
+.shelf-actions {
+  margin-top: 20px;
+}
+@media (max-width: 500px) {
+  .shelf-button {
+    width: 100%;
+  }
+}

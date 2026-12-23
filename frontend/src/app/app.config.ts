@@ -29,7 +29,7 @@ export const appConfig: ApplicationConfig = {
       ...(nativeRuntimeAvailable() ? [withHashLocation()] : []),
     ),
     provideServiceWorker('ngsw-worker.js', {
-      enabled: !isDevMode(),
+      enabled: !isDevMode() && !nativeRuntimeAvailable(),
       registrationStrategy: 'registerWhenStable:30000',
     }),
     { provide: API_BASE_URL, useValue: '/api/v1' },

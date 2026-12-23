@@ -30,6 +30,7 @@ import {
 } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
+import { canAdministerSite } from '../core/catalogue-access';
 import { PendingLocaleNavigationService } from '../core/pending-locale-navigation.service';
 import {
   authoringDisplayName,
@@ -142,7 +143,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly locale = inject(LOCALE_ID);
 
-  protected readonly isOwner = computed(() => Boolean(this.auth.user()?.is_owner_admin));
+  protected readonly isOwner = computed(() => canAdministerSite(this.auth.user()));
   protected readonly loading = signal(true);
   protected readonly busy = signal(false);
   protected readonly error = signal('');

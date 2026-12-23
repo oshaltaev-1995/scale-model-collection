@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
+import { catalogueShelfQuery } from './catalogue-shelf-query';
 import {
   catchError,
   EMPTY,
@@ -14,13 +15,17 @@ import {
 } from 'rxjs';
 
 import {
+  catalogueMakerLabel,
   CatalogueItemReference,
   CatalogueExecution,
   CatalogueHistoricalPeriod,
   CatalogueService,
   SARATOV_HISTORICAL_LINEAGE_GROUP,
 } from '../core/catalogue.service';
+import { CatalogueReportContext } from '../core/catalogue-report';
+import { guidedExecutions } from './catalogue-guided-executions';
 import { AuthService } from '../core/auth.service';
+import { canAdministerSite } from '../core/catalogue-access';
 import { conditionLabel } from '../core/condition-label';
 import {
   ExchangeService,
@@ -33,14 +38,15 @@ import { ExchangeMessageDialog } from '../messages/exchange-message-dialog';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 import { CatalogueImageActions } from '../ui/catalogue-image-actions';
 import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
+import { GarageAction } from '../shelf/garage-action';
 import { CatalogueCollectActions } from './catalogue-collect-actions';
 import { CatalogueExecutionSelector } from './catalogue-execution-selector';
 
-import { WorkspaceScope } from '../core/workspace-scope';
 import { ReleaseFeatures } from '../core/release-features';
 
 @Component({
   imports: [
+    GarageAction,
     CatalogueCollectActions,
     CatalogueExecutionSelector,
     CatalogueImageActions,
@@ -51,11 +57,12 @@ import { ReleaseFeatures } from '../core/release-features';
     RouterLink,
   ],
   selector: 'app-catalogue-detail-page',
-  styleUrl: './catalogue-detail-page.scss',
+  styleUrls: ['./catalogue-detail-page.scss', './catalogue-detail-image.scss'],
   templateUrl: './catalogue-detail-page.html',
 })
 export class CatalogueDetailPage implements OnInit, OnDestroy {
-  protected readonly workspace = inject(WorkspaceScope);
+  protected readonly canAdministerSite = canAdministerSite;
+  protected readonly catalogueMakerLabel = catalogueMakerLabel;
   protected readonly release = inject(ReleaseFeatures);
   protected readonly conditionLabel = conditionLabel;
   // The Progress VAZ-2101 illustration includes a cream border in the source image.
@@ -66,6 +73,7 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   private readonly profiles = inject(PublicProfileService);
   protected readonly capabilities = inject(RuntimeCapabilityService);
   private readonly route = inject(ActivatedRoute);
+  protected readonly shelfQuery = catalogueShelfQuery(this.route);
   private readonly router = inject(Router);
   private routeSubscription?: Subscription;
   private querySubscription?: Subscription;
@@ -88,12 +96,44 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   protected readonly executions = signal<CatalogueExecution[]>([]);
   protected readonly executionsLoading = signal(false);
   protected readonly executionsFailed = signal(false);
+  protected readonly selectedGenerationKey = signal('');
+  protected readonly selectedGeneration = computed(() =>
+    this.item()?.guide?.generations.find((row) => row.key === this.selectedGenerationKey()),
+  );
+  protected readonly guideChoices = computed(() => {
+    const item = this.item();
+    return item?.guide && !this.executionsFailed()
+      ? guidedExecutions(item.id, item.guide, this.executions())
+      : this.executions();
+  });
+  protected readonly availableExecutions = computed(() => {
+    const stage = this.selectedGeneration();
+    const rows = this.guideChoices();
+    if (!stage) return rows;
+    const options = this.item()?.guide?.options ?? [];
+    return rows.flatMap((row) => {
+      const colours = row.colours.filter((colour) => colour.generations?.includes(stage.key));
+      const available = options.some(
+        (option) => option.id === row.id && option.generations.includes(stage.key),
+      );
+      return available || colours.length ? [{ ...row, colours }] : [];
+    });
+  });
+  protected readonly hasMoreColours = computed(() => {
+    const row = this.selectedExecution();
+    return (
+      !!row &&
+      this.guideChoices().some(
+        (full) => full.id === row.id && full.colours.length > row.colours.length,
+      )
+    );
+  });
   protected readonly selectedExecutionId = signal('');
   protected readonly selectedColourId = signal('');
   protected readonly imageUnavailable = signal(false);
   protected readonly imageRefreshing = signal(false);
   protected readonly selectedExecution = computed(
-    () => this.executions().find((row) => row.id === this.selectedExecutionId()) ?? null,
+    () => this.availableExecutions().find((row) => row.id === this.selectedExecutionId()) ?? null,
   );
   protected readonly selectedColour = computed(
     () =>
@@ -108,11 +148,26 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
       : (this.item()?.trade_articles ?? []),
   );
   protected readonly executionPeriods = computed(() => this.selectedExecution()?.periods ?? []);
-  protected readonly displayedImage = computed(() =>
-    this.selectedExecutionId()
-      ? (this.selectedColour()?.image ?? null)
-      : (this.item()?.primary_image ?? null),
-  );
+  protected readonly generationExample = computed(() => {
+    const id = this.selectedGeneration()?.example_colour_id;
+    const civilian = this.item()?.guide?.civilian_execution_id;
+    if (
+      !id ||
+      this.selectedColourId() ||
+      (this.selectedExecutionId() && this.selectedExecutionId() !== civilian)
+    )
+      return null;
+    return (
+      this.executions()
+        .find((row) => row.id === civilian)
+        ?.colours.find((colour) => colour.id === id)?.image ?? null
+    );
+  });
+  protected readonly displayedImage = computed(() => {
+    if (this.generationExample()) return this.generationExample();
+    if (this.selectedExecutionId()) return this.selectedColour()?.image ?? null;
+    return this.item()?.primary_image ?? null;
+  });
   protected readonly displayedImageAlt = computed(() => {
     const execution = this.selectedExecution();
     const colour = this.selectedColour();
@@ -130,6 +185,7 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
     const execution = this.selectedExecution();
     const caption = [
       record.name,
+      this.generationExample() ? this.selectedGeneration()?.example_caption : null,
       execution?.name || execution?.designation,
       this.selectedColour()?.name,
       image.attribution_required ? image.public_attribution : null,
@@ -151,16 +207,21 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   protected readonly ownHandle = signal<string | null>(null);
   protected readonly exchangeComposeOffer = signal<PublicExchangeOffer | null>(null);
 
+  constructor() {
+    inject(CatalogueReportContext).register(() => ({
+      item: this.item(),
+      generation: this.selectedGeneration(),
+      execution: this.selectedExecution(),
+      colour: this.selectedColour(),
+    }));
+  }
+
   ngOnInit(): void {
-    if (this.workspace.demo) {
-      this.initializePage();
-      return;
-    }
     this.authRequest = this.auth.ensureInitialized().subscribe(() => this.initializePage());
   }
 
   private initializePage(): void {
-    if (this.release.exchangeEnabled && !this.workspace.demo && this.auth.user()) {
+    if (this.release.exchangeEnabled && this.auth.user()) {
       this.ownProfileRequest = this.profiles
         .getOwn()
         .pipe(catchError(() => of(null)))
@@ -207,18 +268,15 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
 
   protected publicSectionName(record: CatalogueItemReference): string {
     return this.publicSectionKey(record) === 'saratov-lineage'
-      ? $localize`:@@cataloguePublicMakerSaratov:Saratov line`
+      ? catalogueMakerLabel(record)
       : (record.catalogue_section?.display_name ?? '');
   }
 
   protected manufacturerLink(record: CatalogueItemReference): (string | number)[] {
     if (this.publicSectionKey(record) === 'saratov-lineage') {
-      return this.workspace.link('/catalogue/sections', 'saratov-lineage');
+      return ['/catalogue/sections', 'saratov-lineage'];
     }
-    return this.workspace.link(
-      '/catalogue/manufacturers',
-      record.manufacturer.public_slug || record.manufacturer.id,
-    );
+    return ['/catalogue/manufacturers', record.manufacturer.public_slug || record.manufacturer.id];
   }
 
   protected sectionTitle(record: CatalogueItemReference): string {
@@ -257,8 +315,23 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
     else this.imageViewerOpen.set(true);
   }
 
+  protected selectGeneration(key: string): void {
+    if (key && !this.item()?.guide?.generations.some((row) => row.key === key)) return;
+    if (key === this.selectedGenerationKey()) return;
+    this.resetImageState();
+    this.selectedGenerationKey.set(key);
+    const execution = this.selectedExecution();
+    if (!execution) this.selectedExecutionId.set('');
+    this.automaticColourAllowed = true;
+    if (!this.selectedColour()) {
+      this.selectedColourId.set(execution?.colours.length === 1 ? execution.colours[0].id : '');
+    }
+    this.writeSelectionUrl(false);
+    this.refreshExpiredImage();
+  }
+
   protected selectExecution(id: string): void {
-    if (id && !this.executions().some((row) => row.id === id)) return;
+    if (id && !this.availableExecutions().some((row) => row.id === id)) return;
     if (id === this.selectedExecutionId()) return;
     this.resetImageState();
     this.baseViewRequested = !id;
@@ -281,6 +354,7 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   protected clearExecutionSelection(): void {
     this.resetImageState();
     this.baseViewRequested = true;
+    this.selectedGenerationKey.set('');
     this.selectedExecutionId.set('');
     this.selectedColourId.set('');
     this.writeSelectionUrl(false);
@@ -290,19 +364,43 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   private restoreExecutionSelection(): void {
     if (!this.executionsResolved) return;
     const query = this.selectionQuery ?? this.route.snapshot.queryParamMap;
+    const requested = this.item()?.guide ? (query?.get('generation') ?? '') : '';
+    const invalidGeneration =
+      !!this.item()?.guide &&
+      ((query?.getAll('generation').length ?? 0) > 1 ||
+        (!!requested && !this.item()?.guide?.generations.some((row) => row.key === requested)));
+    const generationKey = invalidGeneration ? '' : requested;
+    const generationChanged = generationKey !== this.selectedGenerationKey();
+    this.selectedGenerationKey.set(generationKey);
     const executionId = query?.get('execution') ?? '';
     const colourId = query?.get('colour') ?? '';
     const duplicate =
       (query?.getAll('execution').length ?? 0) > 1 || (query?.getAll('colour').length ?? 0) > 1;
-    let execution = this.executions().find((row) => row.id === executionId);
-    const invalid = duplicate || (executionId && !execution) || (colourId && !execution);
+    const previousOption = this.item()?.guide?.options?.find(
+      (option) => option.previous_id === executionId,
+    );
+    let execution = this.availableExecutions().find(
+      (row) => row.id === executionId || row.id === previousOption?.id,
+    );
+    const invalid =
+      invalidGeneration || duplicate || (executionId && !execution) || (colourId && !execution);
     if (invalid) {
       execution = undefined;
       this.baseViewRequested = true;
-    } else if (!executionId && !this.baseViewRequested && this.executions().length === 1) {
+    } else if (
+      !this.item()?.guide &&
+      !executionId &&
+      !this.baseViewRequested &&
+      this.executions().length === 1
+    ) {
       execution = this.executions()[0];
     }
-    const colour = invalid ? undefined : execution?.colours.find((row) => row.id === colourId);
+    const guideShade = this.item()
+      ?.guide?.options?.find((option) => option.id === execution?.id)
+      ?.shades.find((shade) => colourId === 'guide-' + shade.key);
+    const colour = invalid
+      ? undefined
+      : execution?.colours.find((row) => row.id === colourId || row.colour_key === guideShade?.key);
     if (invalid || (colourId && !colour)) this.automaticColourAllowed = false;
     const selectedColour =
       colour ??
@@ -311,27 +409,32 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
         : undefined);
     const nextExecution = execution?.id ?? '';
     const nextColour = selectedColour?.id ?? '';
-    if (nextExecution !== this.selectedExecutionId() || nextColour !== this.selectedColourId()) {
+    if (
+      generationChanged ||
+      nextExecution !== this.selectedExecutionId() ||
+      nextColour !== this.selectedColourId()
+    ) {
       this.resetImageState();
       this.selectedExecutionId.set(nextExecution);
       this.selectedColourId.set(nextColour);
     }
-    if (duplicate || executionId !== nextExecution || colourId !== nextColour) {
+    if (
+      invalidGeneration ||
+      duplicate ||
+      executionId !== nextExecution ||
+      colourId !== nextColour
+    ) {
       this.writeSelectionUrl(true);
     }
     this.refreshExpiredImage();
   }
 
   private writeSelectionUrl(replaceUrl: boolean): void {
-    if (
-      this.workspace.demo ||
-      !this.item() ||
-      this.publicSectionKey(this.item()!) !== 'saratov-lineage'
-    )
-      return;
+    if (!this.item() || this.publicSectionKey(this.item()!) !== 'saratov-lineage') return;
     void this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {
+        ...(this.item()?.guide ? { generation: this.selectedGenerationKey() || null } : {}),
         execution: this.selectedExecutionId() || null,
         colour: this.selectedColourId() || null,
       },
@@ -408,7 +511,7 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
       this.imageRefreshing.set(false);
       this.imageUnavailable.set(true);
     };
-    if (executionId) {
+    if (executionId || this.generationExample()) {
       this.imageRequest = this.executionRows(record).subscribe({
         next: (rows) => {
           if (!current()) return;
@@ -485,6 +588,7 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
     this.executions.set([]);
     this.executionsLoading.set(false);
     this.executionsFailed.set(false);
+    this.selectedGenerationKey.set('');
     this.selectedExecutionId.set('');
     this.selectedColourId.set('');
     this.error.set('');
@@ -502,12 +606,9 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
         next: (item) => {
           if (generation !== this.requestGeneration) return;
           if (item.merged_into_id && item.merged_into_id !== item.id) {
-            void this.router.navigate(
-              this.workspace.link('/catalogue/items', item.merged_into_id),
-              {
-                replaceUrl: true,
-              },
-            );
+            void this.router.navigate(['/catalogue/items', item.merged_into_id], {
+              replaceUrl: true,
+            });
             return;
           }
           this.item.set(item);
@@ -594,7 +695,7 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   }
 
   private loadOffers(id: string, generation: number, append: boolean): void {
-    if (!this.release.exchangeEnabled || this.workspace.demo || !this.auth.user()) return;
+    if (!this.release.exchangeEnabled || !this.auth.user()) return;
     this.offersRequest?.unsubscribe();
     const cursor = append ? (this.offersCursor() ?? undefined) : undefined;
     if (append) {

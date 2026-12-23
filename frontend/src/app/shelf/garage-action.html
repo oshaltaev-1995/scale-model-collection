@@ -1,0 +1,141 @@
+<button
+  type="button"
+  class="garage-toggle"
+  [class.on-image]="detail()"
+  [class.owned]="owned()"
+  [disabled]="resolving()"
+  [attr.aria-label]="label()"
+  [title]="label()"
+  aria-haspopup="dialog"
+  (click)="open()"
+>
+  <app-garage-icon [filled]="owned()" />
+</button>
+<dialog
+  #panel
+  class="shelf-dialog"
+  [attr.aria-label]="label()"
+  (cancel)="busy() ? $event.preventDefault() : close()"
+>
+  <button
+    class="close-dialog"
+    type="button"
+    (click)="close()"
+    [disabled]="busy()"
+    aria-label="Close"
+    i18n-aria-label="@@shelfClose"
+  >
+    ×
+  </button>
+  <app-garage-icon [filled]="owned()" />
+  @if (!auth.user()) {
+    <h2 i18n="@@shelfTitle">My collection</h2>
+    <p i18n="@@shelfGuest">Sign in or create an account to add models to your collection.</p>
+    <div class="shelf-actions">
+      <a
+        class="shelf-button accent"
+        routerLink="/login"
+        [queryParams]="{ returnUrl: router.url }"
+        i18n="@@shelfLogin"
+        >Sign in</a
+      >
+      <a
+        class="shelf-button outline"
+        routerLink="/register"
+        [queryParams]="{ returnUrl: router.url }"
+        i18n="@@shelfRegister"
+        >Register</a
+      >
+    </div>
+  } @else if (checking()) {
+    <p role="status" i18n="@@shelfLoading">Loading collection…</p>
+  } @else if (staleChoice()) {
+    <p role="alert" class="shelf-error" i18n="@@shelfStaleChoice">
+      This version has changed. Refresh the catalogue and choose the model again.
+    </p>
+    <button class="shelf-button" (click)="close()" i18n="@@shelfClose">Close</button>
+  } @else if (failed()) {
+    <p role="alert" class="shelf-error" i18n="@@shelfActionFailed">
+      Could not update your collection. Check your connection and try again.
+    </p>
+    <button class="shelf-button" (click)="checkCopies()" i18n="@@retryAction">Retry</button>
+  } @else if (saved()) {
+    <h2 role="status">
+      @switch (destination()) {
+        @case ('duplicates') {
+          <span i18n="@@shelfAddedDuplicate">Added to duplicates</span>
+        }
+        @case ('archive') {
+          <span i18n="@@shelfAddedArchive">Added to archive</span>
+        }
+        @default {
+          <span i18n="@@shelfAdded">Added to your collection</span>
+        }
+      }
+    </h2>
+    <p>{{ item().name }}</p>
+    <div class="shelf-actions">
+      <a
+        class="shelf-button accent"
+        [routerLink]="['/collections/models', saved()]"
+        i18n="@@shelfOpenCopy"
+        >View my model</a
+      >
+      <button class="shelf-button outline" (click)="close()" i18n="@@shelfContinue">
+        Continue browsing
+      </button>
+    </div>
+  } @else {
+    <h2>{{ item().name }}</h2>
+    <p>
+      {{ catalogueMakerLabel(item()) }}
+      @if (generation()) {
+        · {{ generation()?.label }}
+      }
+      @if (execution()?.name) {
+        · {{ execution()?.name }}
+      }
+      @if (colour()) {
+        · {{ colour()?.name }}
+      }
+    </p>
+    @if (copies().length) {
+      <p i18n="@@shelfAlready">You already have this model. Add another copy?</p>
+    }
+    <app-shelf-picker [(value)]="destination" [disabled]="busy()" />
+    <app-copy-history
+      [draft]="details"
+      [expanded]="retryingAdd()"
+      [archive]="destination() === 'archive'"
+      [disabled]="busy()"
+    />
+    <div class="shelf-actions">
+      @if (copies()[0]; as copy) {
+        <a
+          class="shelf-button"
+          [routerLink]="['/collections/models', copy.id]"
+          i18n="@@shelfOpenCopy"
+          >View my model</a
+        >
+      }
+      <button
+        type="button"
+        class="shelf-button accent"
+        (click)="add()"
+        [disabled]="busy() || !validHistory(details, destination() === 'archive')"
+      >
+        @if (busy()) {
+          <span i18n="@@shelfSaving">Saving…</span>
+        } @else if (destination() === 'archive') {
+          <span i18n="@@shelfToArchive">Add to archive</span>
+        } @else if (destination() === 'duplicates') {
+          <span i18n="@@shelfToDuplicates">Add to duplicates</span>
+        } @else if (copies().length) {
+          <span i18n="@@shelfAnother">Add another copy</span>
+        } @else {
+          <span i18n="@@shelfAdd">Add to my collection</span>
+        }
+      </button>
+    </div>
+  }
+</dialog>

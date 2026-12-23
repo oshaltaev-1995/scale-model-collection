@@ -19,8 +19,6 @@ describe('AdminPage', () => {
     email_verified_at: '2026-10-18T10:00:00Z',
     is_owner_admin: true,
     closed_alpha_participant: true,
-    is_catalogue_reviewer: true,
-    is_community_moderator: true,
     created_at: '2026-10-18T09:00:00Z',
     deleted_at: null,
   };
@@ -29,8 +27,6 @@ describe('AdminPage', () => {
     id: 'participant-id',
     email: 'participant@example.com',
     is_owner_admin: false,
-    is_catalogue_reviewer: false,
-    is_community_moderator: false,
   };
   const admin = {
     listUsers: vi.fn(() => of({ users: [owner, participant], page: 1, page_size: 25, total: 2 })),
@@ -44,8 +40,6 @@ describe('AdminPage', () => {
       of({
         user_id: participant.id,
         closed_alpha_participant: true,
-        is_catalogue_reviewer: true,
-        is_community_moderator: true,
       }),
     ),
     updateStatus: vi.fn(() => of({ ...participant, status: 'disabled' as const })),
@@ -77,7 +71,7 @@ describe('AdminPage', () => {
     const text = fixture.nativeElement.textContent as string;
     expect(text).toContain('owner@example.com');
     expect(text).toContain('participant@example.com');
-    expect(text).toContain('Owner/Admin');
+    expect(text).toContain('The owner has full access');
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('h1')?.textContent?.trim()).toBe('Management');
     expect(root.querySelector('a[href="/catalogue/media-review"]')).toBeNull();
@@ -87,7 +81,76 @@ describe('AdminPage', () => {
     expect(ownerCard?.querySelector<HTMLFieldSetElement>('fieldset')?.disabled).toBe(true);
     expect(text).toContain('No invitations yet.');
     expect(text).not.toContain('Community moderator');
-    expect(root.querySelectorAll('.user-card:not(.owner) input[type=checkbox]')).toHaveLength(2);
+    expect(root.querySelectorAll('.user-card:not(.owner) input[type=checkbox]')).toHaveLength(1);
+  });
+
+  it('paginates the submitted search and protects a role draft before changing pages', async () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const search = root.querySelector<HTMLInputElement>('#admin-user-search')!;
+    search.value = 'example.com';
+    search.dispatchEvent(new Event('input'));
+    admin.listUsers.mockReturnValueOnce(
+      of({
+        users: [{ ...participant }],
+        page: 1,
+        total: 26,
+        page_size: 25,
+      }),
+    );
+    root.querySelector<HTMLButtonElement>('.search-form button')!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const next = root.querySelector<HTMLButtonElement>('.user-pages button:last-child')!;
+    root.querySelector<HTMLInputElement>('.user-card input')!.click();
+    fixture.detectChanges();
+    next.click();
+    fixture.detectChanges();
+    expect(root.querySelector('[role=alertdialog]')).not.toBeNull();
+    root.querySelector<HTMLButtonElement>('[role=alertdialog] .primary')!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(admin.listUsers).toHaveBeenCalledTimes(2);
+    search.value = 'unsubmitted';
+    search.dispatchEvent(new Event('input'));
+    next.click();
+    fixture.detectChanges();
+    root.querySelector<HTMLButtonElement>('[role=alertdialog] .danger-outline')!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(admin.listUsers).toHaveBeenLastCalledWith('example.com', 2);
+    expect(admin.updateRoles).not.toHaveBeenCalled();
+  });
+
+  it('only submits an administrator appointment after the owner confirms the account', async () => {
+    const auth = TestBed.inject(AuthService);
+    const actor = vi
+      .spyOn(auth, 'user')
+      .mockReturnValue({ id: owner.id, is_owner_admin: true } as ReturnType<typeof auth.user>);
+    const confirm = vi.spyOn(globalThis, 'confirm').mockReturnValue(false);
+    try {
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const root = fixture.nativeElement as HTMLElement;
+      const checkbox = root.querySelector<HTMLInputElement>('[name=site-admin]')!;
+      checkbox.click();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const save = root.querySelector<HTMLButtonElement>(
+        '.user-card:not(.owner) .card-actions .primary',
+      )!;
+      save.click();
+      expect(confirm).toHaveBeenCalledWith(expect.stringContaining(participant.email));
+      expect(admin.updateRoles).not.toHaveBeenCalled();
+      confirm.mockReturnValue(true);
+      save.click();
+      expect(admin.updateRoles).toHaveBeenCalledWith(
+        participant.id,
+        expect.objectContaining({ is_site_admin: true }),
+      );
+    } finally {
+      confirm.mockRestore();
+      actor.mockRestore();
+    }
   });
 
   it('opens the public catalogue and contextual creation routes from Management', () => {
@@ -98,11 +161,12 @@ describe('AdminPage', () => {
       ['New manufacturer', '/catalogue/manage?kind=manufacturers&create=1'],
       ['New series', '/catalogue/manage?kind=series&create=1'],
       ['New model', '/catalogue/manage/items/new'],
+      ['Review catalogue', '/catalogue/review'],
       ['Catalogue archive', '/admin/catalogue-archive'],
     ]);
   });
 
-  it('saves the three delegated capabilities independently only in an explicitly enabled future fixture', async () => {
+  it('does not offer moderator roles even when social navigation is enabled', async () => {
     release.socialEnabled = true;
     fixture.destroy();
     fixture = TestBed.createComponent(AdminPage);
@@ -113,13 +177,13 @@ describe('AdminPage', () => {
     participantCard.querySelector('summary')?.click();
     fixture.detectChanges();
     const checkboxes = participantCard.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
+    expect(checkboxes).toHaveLength(1);
+    expect(participantCard.textContent).not.toMatch(/moderator/i);
     checkboxes.forEach((checkbox) => checkbox.click());
     fixture.detectChanges();
     participantCard.querySelector<HTMLButtonElement>('button')?.click();
     expect(admin.updateRoles).toHaveBeenCalledWith(participant.id, {
       closed_alpha_participant: false,
-      is_catalogue_reviewer: true,
-      is_community_moderator: true,
     });
   });
 
@@ -142,7 +206,7 @@ describe('AdminPage', () => {
         '.user-card:not(.owner)',
       )!;
       const checkboxes = card.querySelectorAll<HTMLInputElement>('input[type=checkbox]');
-      expect(checkboxes).toHaveLength(2);
+      expect(checkboxes).toHaveLength(1);
       expect(card.textContent).not.toContain('Community moderator');
       checkboxes.forEach((checkbox) => checkbox.click());
       fixture.detectChanges();
@@ -150,12 +214,11 @@ describe('AdminPage', () => {
       card.querySelector<HTMLButtonElement>('.primary')!.click();
       expect(admin.updateRoles).toHaveBeenCalledExactlyOnceWith(participant.id, {
         closed_alpha_participant: false,
-        is_catalogue_reviewer: true,
       });
       const user = (fixture.componentInstance as unknown as { users(): AdminUser[] })
         .users()
         .find((row) => row.id === participant.id)!;
-      expect(user.is_community_moderator).toBe(moderator);
+      expect(user).toHaveProperty('is_community_moderator', moderator);
     },
   );
 
@@ -306,8 +369,8 @@ describe('AdminPage', () => {
     const root = fixture.nativeElement as HTMLElement;
     const navigation = TestBed.inject(PendingLocaleNavigationService);
     const card = root.querySelector<HTMLElement>('.user-card:not(.owner)')!;
-    const reviewer = card.querySelectorAll<HTMLInputElement>('input[type=checkbox]')[1];
-    reviewer.click();
+    const participation = card.querySelectorAll<HTMLInputElement>('input[type=checkbox]')[0];
+    participation.click();
     fixture.detectChanges();
     await fixture.whenStable();
     const decision = navigation.request();
@@ -318,7 +381,7 @@ describe('AdminPage', () => {
     root.querySelector<HTMLButtonElement>('[role=alertdialog] .primary')!.click();
     fixture.detectChanges();
     expect(await decision).toBe(false);
-    expect(reviewer.checked).toBe(true);
+    expect(participation.checked).toBe(false);
     expect(root.querySelector('.admin-page')?.hasAttribute('inert')).toBe(false);
     card.querySelector<HTMLButtonElement>('.primary')!.click();
     fixture.detectChanges();
@@ -334,7 +397,7 @@ describe('AdminPage', () => {
       users(): AdminUser[];
       search: string;
     };
-    component.users()[1].is_community_moderator = !component.users()[1].is_community_moderator;
+    Object.assign(component.users()[1], { is_community_moderator: true });
     component.search = 'collector filter';
     const navigation = TestBed.inject(PendingLocaleNavigationService);
     expect(navigation.request()).toBe(true);
@@ -348,7 +411,7 @@ describe('AdminPage', () => {
     const root = fixture.nativeElement as HTMLElement;
     admin.updateRoles.mockReturnValueOnce(throwError(() => new Error('offline')));
     const card = root.querySelector<HTMLElement>('.user-card:not(.owner)')!;
-    card.querySelectorAll<HTMLInputElement>('input[type=checkbox]')[1].click();
+    card.querySelectorAll<HTMLInputElement>('input[type=checkbox]')[0].click();
     fixture.detectChanges();
     await fixture.whenStable();
     card.querySelector<HTMLButtonElement>('.primary')!.click();
@@ -361,7 +424,7 @@ describe('AdminPage', () => {
     fixture.detectChanges();
     root.querySelector<HTMLButtonElement>('[role=alertdialog] .primary')!.click();
     expect(await decision).toBe(false);
-    expect(card.querySelectorAll<HTMLInputElement>('input[type=checkbox]')[1].checked).toBe(true);
+    expect(card.querySelectorAll<HTMLInputElement>('input[type=checkbox]')[0].checked).toBe(false);
     expect(admin.updateRoles).toHaveBeenCalledTimes(1);
   });
 
@@ -391,19 +454,17 @@ describe('AdminPage', () => {
     const response = new Subject<{
       user_id: string;
       closed_alpha_participant: boolean;
-      is_catalogue_reviewer: boolean;
-      is_community_moderator: boolean;
     }>();
     admin.updateRoles.mockReturnValueOnce(response);
     const root = fixture.nativeElement as HTMLElement;
     const card = root.querySelector<HTMLElement>('.user-card:not(.owner)')!;
-    const reviewer = card.querySelectorAll<HTMLInputElement>('input[type=checkbox]')[1];
-    reviewer.click();
+    const participation = card.querySelectorAll<HTMLInputElement>('input[type=checkbox]')[0];
+    participation.click();
     fixture.detectChanges();
     await fixture.whenStable();
     card.querySelector<HTMLButtonElement>('.primary')!.click();
     fixture.detectChanges();
-    reviewer.click();
+    participation.click();
     fixture.detectChanges();
     await fixture.whenStable();
     const navigation = TestBed.inject(PendingLocaleNavigationService);
@@ -414,9 +475,7 @@ describe('AdminPage', () => {
     ).toBe(true);
     response.next({
       user_id: participant.id,
-      closed_alpha_participant: true,
-      is_catalogue_reviewer: true,
-      is_community_moderator: false,
+      closed_alpha_participant: false,
     });
     response.complete();
     fixture.detectChanges();
@@ -425,7 +484,7 @@ describe('AdminPage', () => {
     const reload = new Event('beforeunload', { cancelable: true });
     window.dispatchEvent(reload);
     expect(reload.defaultPrevented).toBe(true);
-    expect(reviewer.checked).toBe(false);
+    expect(participation.checked).toBe(true);
   });
   it('clears only a successfully submitted invitation and preserves a failed draft', async () => {
     const root = fixture.nativeElement as HTMLElement;

@@ -238,7 +238,12 @@ async def _assert_owner_current(
     session: AsyncSession, intent: CatalogueMediaQuickPublishIntent
 ) -> User:
     owner = await session.get(User, intent.owner_user_id)
-    if owner is None or owner.status != "active" or not owner.is_owner_admin:
+    if (
+        owner is None
+        or owner.status != "active"
+        or owner.deleted_at is not None
+        or not owner.can_administer_site
+    ):
         raise QuickPublishError("CATALOGUE_QUICK_PUBLISH_OWNER_AUTHORITY_REVOKED")
     return owner
 

@@ -1,0 +1,200 @@
+@if (loading()) {
+  <p class="state" role="status" i18n="@@guideLoading">Loading the guide…</p>
+} @else if (item(); as model) {
+  @if (model.guide; as guide) {
+    <article>
+      <header class="guide-hero">
+        <div class="wrap">
+          <a
+            class="back"
+            [routerLink]="['/catalogue/items', model.id]"
+            queryParamsHandling="preserve"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+            <span i18n="@@guideBack">Back to model</span>
+          </a>
+          <div class="intro">
+            <div>
+              <p class="series">
+                <span i18n="@@cataloguePublicMakerSaratov">Saratov line</span>
+                @if (guide.number) {
+                  <span aria-hidden="true">/</span> {{ guide.number }}
+                }
+              </p>
+              <h1>{{ model.name }}</h1>
+              <p class="lead" i18n="@@guideHeading">Model identification guide</p>
+            </div>
+            @if (model.primary_image; as image) {
+              @if (!imageFailed()) {
+                <figure>
+                  <img
+                    [src]="image.url"
+                    [alt]="image.alt_text"
+                    [width]="image.width"
+                    [height]="image.height"
+                    (error)="imageFailed.set(true)"
+                  />
+                  <figcaption>
+                    <span i18n="@@catalogueModelExampleImage">Example image of the model.</span>
+                    @if (image.attribution_required) {
+                      {{ image.public_attribution }}
+                    }
+                  </figcaption>
+                </figure>
+              }
+            }
+          </div>
+        </div>
+      </header>
+      <div class="wrap reading">
+        <nav aria-label="Generations" i18n-aria-label="@@guideGenerations">
+          <h2 i18n="@@guideGenerations">Generations</h2>
+          <div class="contents">
+            @for (stage of guide.generations; track stage.key) {
+              <button
+                type="button"
+                class="chapter"
+                [class.chosen]="stage.key === selectedKey()"
+                [attr.aria-current]="stage.key === selectedKey() ? 'location' : null"
+                (click)="jump(stage.key, sections.children[$index])"
+              >
+                <span>{{ stage.label }}</span>
+                @if (stage.period) {
+                  <small>{{ stage.period }}</small>
+                }
+              </button>
+            }
+          </div>
+        </nav>
+        <div class="story">
+          <div class="heading">
+            <h2 id="story-heading" i18n="@@guideAbout">About the model</h2>
+            @if (mayEdit() && !editRecord()) {
+              <button
+                #pencil
+                type="button"
+                class="pencil"
+                (click)="edit()"
+                [disabled]="busy()"
+                aria-label="Edit model description"
+                title="Edit model description"
+                i18n-title="@@guideEdit"
+                i18n-aria-label="@@guideEdit"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m14 5 5 5M4 20l5-1L20 8a2 2 0 0 0-5-5L4 14z" />
+                </svg>
+              </button>
+            }
+          </div>
+          @if (editRecord() && mayEdit()) {
+            <form (submit)="$event.preventDefault(); save()">
+              <textarea
+                #editor
+                aria-labelledby="story-heading"
+                [value]="draft()"
+                (input)="draft.set(editor.value)"
+                [readOnly]="busy()"
+                rows="15"
+                required
+              ></textarea>
+              <div class="actions">
+                <button
+                  class="save"
+                  type="submit"
+                  [disabled]="busy() || !dirty() || !draft().trim()"
+                  i18n="@@saveAction"
+                >
+                  Save
+                </button>
+                <button
+                  class="cancel"
+                  type="button"
+                  (click)="cancel()"
+                  [disabled]="busy()"
+                  i18n="@@cancelAction"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          } @else {
+            @if (saved()) {
+              <div class="saved" role="status" i18n="@@guideSaved">Description saved.</div>
+            }
+            @for (paragraph of guide.description.split('\n\n'); track $index) {
+              <p class="prose">{{ paragraph }}</p>
+            }
+          }
+          @if (error()) {
+            <p role="alert">{{ error() }}</p>
+          }
+          <h2 class="timeline" i18n="@@guideChanges">How the model changed</h2>
+          <details class="finish-guide">
+            <summary>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+              <span i18n="@@guideTrimTitle"
+                >Saratov finishes · Chrome, silver paint and bare plastic</span
+              >
+            </summary>
+            <p i18n="@@guideTrimEarly">
+              The easiest way to see the difference is to compare the same part on two cars in
+              daylight. On numbered and early post-numbered models, the original electroplating
+              usually has a warm, slightly yellow tint and a deep reflection. Some unnumbered cars
+              retain this finish, while others have a cooler silver shine.
+            </p>
+            <p i18n="@@guideTrimPaint">
+              From the early 1990s through about 1997–98, finishes varied between batches. Around
+              1996 silver paint and plain, uncoated plastic were both common alternatives to
+              plating. Paint gives a softer reflection. On bare parts you can see the colour and
+              texture of the plastic itself.
+            </p>
+            <p i18n="@@guideTrimLate">
+              Around the turn of the millennium many plated parts returned with a lighter, thinner
+              finish. The change came at different times for different models and even for different
+              parts of the same car. A bumper and a base can have different finishes straight from
+              the factory.
+            </p>
+          </details>
+          <div #sections>
+            @for (stage of guide.generations; track stage.key) {
+              <section tabindex="-1" [class.chosen]="stage.key === selectedKey()">
+                @if (stage.period) {
+                  <p class="date">{{ stage.period }}</p>
+                }
+                <h3>{{ stage.label }}</h3>
+                @for (paragraph of stage.text.split('\n\n'); track $index) {
+                  <p>{{ paragraph }}</p>
+                }
+              </section>
+            }
+          </div>
+          <a
+            class="back"
+            [routerLink]="['/catalogue/items', model.id]"
+            queryParamsHandling="preserve"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+            <span i18n="@@guideBack">Back to model</span>
+          </a>
+        </div>
+      </div>
+    </article>
+    <app-editor-unsaved-changes [state]="leave" [busy]="busy()" />
+  } @else {
+    <div class="state">
+      <p i18n="@@guideUnavailable">This guide is unavailable.</p>
+      <a
+        [routerLink]="['/catalogue/items', model.id]"
+        queryParamsHandling="preserve"
+        i18n="@@guideBack"
+        >Back to model</a
+      >
+    </div>
+  }
+} @else {
+  <div class="state" role="alert">
+    <p>{{ error() }}</p>
+    <a routerLink="/catalogue" i18n="@@catalogueBrowseAction">Browse Catalogue</a>
+  </div>
+}

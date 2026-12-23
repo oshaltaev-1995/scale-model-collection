@@ -1,0 +1,46 @@
+{
+  "item_id": "fd6617e1-2012-4e9d-a2b0-25427d09a306",
+  "number": "",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "Полевую кухню проще узнать сверху. По сторонам видны две большие крышки котлов, а между ними дымовая труба. Вид сбоку пригодится для проверки дышла и колёс.",
+    "en": "The field kitchen is easiest to recognise from above. Two large kettle lids flank the chimney. A side view shows the drawbar and wheels."
+  },
+  "generations": [
+    {
+      "key": "kitchen",
+      "period": "",
+      "label": {
+        "ru": "Двухкотловая кухня",
+        "en": "Two-kettle kitchen"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У известной миниатюры цвета хаки короткая труба, открытое дышло и белые диски. На музейных фотографиях настоящих кухонь труба бывает намного выше. Её высота на прототипе ещё не говорит о потере детали у модели.",
+        "en": "The khaki miniature has a short chimney, open drawbar and white wheel centres. Full-size museum kitchens can have taller chimneys. The difference alone does not mean a part is missing."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "01d6017b-1b34-55c2-9d0e-1e37d07bcaf0",
+      "generation": "kitchen",
+      "colour_id": "8bb42c6b-8862-51ce-9398-6e5d5f8087c5",
+      "colour_key": "khaki",
+      "evidence": "Досье экземпляра 14.12"
+    }
+  ],
+  "options": [
+    {
+      "id": "01d6017b-1b34-55c2-9d0e-1e37d07bcaf0",
+      "generations": [
+        "kitchen"
+      ],
+      "shades": [],
+      "evidence": "Досье экземпляра 14.12 · Полевая кухня КП-2-48"
+    }
+  ]
+}

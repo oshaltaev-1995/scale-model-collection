@@ -68,7 +68,7 @@ async function mockFirstRun(
     if (path.endsWith('/tags')) return route.fulfill(json([]));
     if (path.endsWith('/search/items'))
       return route.fulfill(json({ items: [], page: 1, page_size: 12, total: items }));
-    if (path.endsWith('/imports') || path.endsWith('/exports')) return route.fulfill(json([]));
+    if (path.endsWith('/exports')) return route.fulfill(json([]));
     if (path.includes('/categories') || path.includes('/characteristics'))
       return route.fulfill(json([]));
     if (path.includes('/collections/') && path.endsWith('/items'))
@@ -124,7 +124,7 @@ test.describe('first-run experience', () => {
     await expect(page.getByRole('heading', { name: 'Home' })).toBeVisible();
   });
 
-  test('capability-aware steps and both working start paths stay honest', async ({ page }) => {
+  test('capability-aware steps lead to manual entry', async ({ page }) => {
     await mockFirstRun(page, { community: true, exchange: false });
     await page.goto(`${origin}/getting-started`);
     const onboarding = page.locator('.onboarding');
@@ -133,15 +133,7 @@ test.describe('first-run experience', () => {
 
     await advanceToStart(page);
     await page.getByRole('button', { name: 'Start your collection' }).click();
-    await expect(page.getByRole('link', { name: /Upload an existing collection/u })).toBeVisible();
-    await page.getByRole('link', { name: /Upload an existing collection/u }).click();
-    await expect(page).toHaveURL(/\/transfers\?gettingStarted=1$/u);
-    await expect(page.getByRole('heading', { name: 'Import a model list' })).toBeVisible();
-    await expect(page.getByText(/CSV or TXT in UTF-8.*Maximum file size 20 MiB\./u)).toBeVisible();
-
-    await page.goto(`${origin}/getting-started`);
-    await advanceToStart(page);
-    await page.getByRole('button', { name: 'Start your collection' }).click();
+    await expect(page.locator('a[href*="/transfers"]')).toHaveCount(0);
     await page.getByRole('link', { name: /Create a collection from scratch/u }).click();
     await expect(page).toHaveURL((url) => {
       return (

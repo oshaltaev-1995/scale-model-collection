@@ -1,0 +1,103 @@
+{
+  "item_id": "0ab27105-e9b2-4142-8db1-8954a8aacf5b",
+  "number": "",
+  "civilian_execution_id": "c7599bf2-6369-5667-a79f-3d7d86d2db9e",
+  "description": {
+    "ru": "Привычный профиль «Нивы» обманчив. Поверните машинку задней частью к себе и сравните проём багажника и фонари с ранней 2121. Именно здесь проще всего узнать обновлённый кузов «Тайги».",
+    "en": "The Niva profile changed little. Turn the model around and compare rear lights and tailgate opening with the earlier 2121 to identify the revised Taiga."
+  },
+  "generations": [
+    {
+      "key": "initial",
+      "period": "≈1993–1995",
+      "label": {
+        "ru": "Ранние выпуски",
+        "en": "First releases"
+      },
+      "clue": {
+        "ru": "Механизм поворота колёс",
+        "en": "Steering mechanism"
+      },
+      "text": {
+        "ru": "Год появления первых машин пока спорный. У раннего варианта осмотрите механизм поворота передних колёс и рычаги в салоне.",
+        "en": "The introduction year remains disputed. Check the early steering mechanism and cabin levers."
+      }
+    },
+    {
+      "key": "middle",
+      "period": "≈1996–1999",
+      "label": {
+        "ru": "Изменения салона",
+        "en": "Revised interior"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У следующей версии менялись рычаги и детали салона. К концу десятилетия появились родственные грузовые и открытые кузова. Здесь собраны закрытые трёхдверные машины.",
+        "en": "Levers and cabin fittings changed. Related pickups and open cars appeared by the end of the decade. This entry covers the closed three-door body."
+      }
+    },
+    {
+      "key": "reissue",
+      "production_ref": "reissue",
+      "period": "≈2000–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Отделка и основание",
+        "en": "Trim and base"
+      },
+      "text": {
+        "ru": "У поздних «Нив» сопоставьте покрытие бамперов, низ и маркировку. Надпись «Тайга» на упаковке полезно проверить по самой форме кузова.",
+        "en": "Compare bumper finish, base and markings. Check a Taiga box against the actual body."
+      }
+    }
+  ],
+  "bindings": [],
+  "options": [
+    {
+      "id": "c7599bf2-6369-5667-a79f-3d7d86d2db9e",
+      "generations": [
+        "initial",
+        "middle",
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "metallic-green",
+          "name": {
+            "ru": "Зелёный металлик",
+            "en": "Metallic green"
+          },
+          "hex": "#497956",
+          "generations": [],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №66 (E) · N1; N2 · observed · Niva family, undated"
+        },
+        {
+          "key": "dark-gray-metallic",
+          "name": {
+            "ru": "Тёмно-серый металлик",
+            "en": "Dark grey metallic"
+          },
+          "hex": "#85888A",
+          "generations": [],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №66 (E) · N1; N2 · observed · Niva family, undated"
+        }
+      ],
+      "evidence": "Обычное исполнение базовой модели · ВАЗ-21213 Нива / Тайга",
+      "name": {
+        "ru": "Гражданское",
+        "en": "Civilian"
+      },
+      "note": {
+        "ru": "Оба металлика известны по семейству «Нивы». Годы выпуска закрытых машин в этих цветах пока не установлены.",
+        "en": "Both metallic finishes are known in the Niva range. Dates for the closed-body cars in these colours remain uncertain."
+      },
+      "previous_id": "guide-civilian"
+    }
+  ]
+}

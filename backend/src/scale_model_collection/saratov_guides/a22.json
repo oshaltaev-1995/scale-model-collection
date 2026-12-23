@@ -1,0 +1,152 @@
+{
+  "item_id": "ae41602b-2597-4701-a7b4-d299d8d7e6b9",
+  "number": "A22",
+  "civilian_execution_id": "213da126-f659-5180-8dbb-913c4b5d6ef4",
+  "description": {
+    "ru": "С первого саратовского «Руссо-Балта» началась целая коллекция старинных автомобилей. У открытого торпедо стоит заглянуть за заднее сиденье. На ящике встречается надпись, которая исчезла задолго до номера А22.\n\nУ машин середины восьмидесятых сравните ручки дверей с основанием. Короткие ручки могли оказаться на номерной модели. Старые детали расходовались вперемешку с новыми.",
+    "en": "Saratov’s first Russo-Balt launched a series of vintage cars. Look at the box behind the rear seat of this open tourer. Its inscription disappeared long before A22 did.\n\nShort handles can coexist with a numbered base. Old and new parts overlapped in the mid-eighties."
+  },
+  "generations": [
+    {
+      "key": "initial",
+      "period": "1978–1980",
+      "label": {
+        "ru": "Ранние выпуски",
+        "en": "First releases"
+      },
+      "clue": {
+        "ru": "Надпись на заднем ящике",
+        "en": "Inscription on the rear box"
+      },
+      "text": {
+        "ru": "У раннего торпедо сиденья часто красные или коричневые. На ящике читается «Сделано в СССР». У некоторых тентов есть заднее стекло.",
+        "en": "Early seats are often red or brown. The box bears a Russian country mark and some hoods have a rear window."
+      }
+    },
+    {
+      "key": "early",
+      "period": "1980–1982/83",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Светлые капроновые сиденья",
+        "en": "Pale nylon seats"
+      },
+      "text": {
+        "ru": "Около 1980–1981 годов появились белые полупрозрачные сиденья. Надпись на ящике исчезла. К 1982–1983 годам страну стали указывать по-английски на основании.",
+        "en": "Translucent white seats appeared around 1980–81. The box lost its inscription and an English country mark appeared underneath around 1982–83."
+      }
+    },
+    {
+      "key": "late",
+      "production_ref": "serial",
+      "period": "1983–1986/87",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Длина ручек и А22",
+        "en": "Handle length and A22"
+      },
+      "text": {
+        "ru": "Чаще у номерной машины длинные ручки. Но известен и экземпляр с короткими ручками и коробкой за июнь 1986 года. Именно поэтому полезно смотреть сразу и на двери, и на дно.",
+        "en": "Most numbered cars have long handles. A short-handled example comes with a June 1986 box. Inspect the doors and base together."
+      }
+    },
+    {
+      "key": "post",
+      "production_ref": "serial",
+      "period": "1986/87–1991",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Рельеф тента",
+        "en": "Hood texture"
+      },
+      "text": {
+        "ru": "Когда номер исчезал, гладкую поверхность тента сменяла рельефная. Сочетания менялись постепенно. Особенно интересны машины с длинными ручками без номера, которым ещё нужна проверка.",
+        "en": "A textured hood replaced the smooth one as the number disappeared. Unnumbered cars with long handles still need corroboration."
+      }
+    },
+    {
+      "key": "russia",
+      "production_ref": "marks",
+      "period": "1992–2012",
+      "label": {
+        "ru": "Российские выпуски",
+        "en": "Russian releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "На позднем торпедо сравните пластик сидений и блеск мелкой фурнитуры. Старые коробки снова попадались в продаже, поэтому по одной упаковке возраст не определить.",
+        "en": "Compare seat plastic and fittings. Old packaging resurfaced, so the box alone cannot date a late tourer."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "213da126-f659-5180-8dbb-913c4b5d6ef4",
+      "generation": "post",
+      "colour_id": "ae846938-a4c9-5631-ae1b-78259ea6a2e1",
+      "colour_key": "red",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a22 · post · red lime-green"
+    },
+    {
+      "execution_id": "213da126-f659-5180-8dbb-913c4b5d6ef4",
+      "generation": "post",
+      "colour_id": "6a814bfc-6257-56cb-9361-af378cd14416",
+      "colour_key": "lime-green",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a22 · post · red lime-green"
+    },
+    {
+      "execution_id": "213da126-f659-5180-8dbb-913c4b5d6ef4",
+      "generation": "early",
+      "colour_id": "da3cfbd8-8527-589c-ab04-ca0e0250c244",
+      "colour_key": "yellow",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a22 · early · yellow"
+    }
+  ],
+  "options": [
+    {
+      "id": "213da126-f659-5180-8dbb-913c4b5d6ef4",
+      "generations": [
+        "initial",
+        "early",
+        "late",
+        "post",
+        "russia"
+      ],
+      "shades": [
+        {
+          "key": "mint",
+          "name": {
+            "ru": "Мятный",
+            "en": "Mint"
+          },
+          "hex": "#A8C7B3",
+          "generations": [],
+          "evidence": "COL-OBS-067 · S02 · без даты"
+        },
+        {
+          "key": "cypress",
+          "name": {
+            "ru": "Кипарис",
+            "en": "Cypress"
+          },
+          "hex": "#394B38",
+          "generations": [],
+          "evidence": "COL-OBS-086 · S09 · без даты"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A22"
+    }
+  ]
+}

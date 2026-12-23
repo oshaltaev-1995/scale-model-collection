@@ -499,7 +499,7 @@ async def test_role_repair_is_explicit_independent_and_audited(
 ) -> None:
     database, _ = recovery_context
     user = await _user(database, email="roles@example.com")
-    for role in ("catalogue_reviewer", "community_moderator"):
+    for role in ("closed_alpha_participant", "community_moderator"):
         async with database.sessions.begin() as session:
             await change_role(
                 session,
@@ -519,10 +519,10 @@ async def test_role_repair_is_explicit_independent_and_audited(
             )
         ).all()
     assert current is not None
-    assert current.is_catalogue_reviewer and current.is_community_moderator
+    assert current.closed_alpha_participant and current.is_community_moderator
     assert len(events) == 2
     assert {event.action for event in events} == {
-        "operator.role.catalogue_reviewer_granted",
+        "operator.role.closed_alpha_participant_granted",
         "operator.role.community_moderator_granted",
     }
 
@@ -566,7 +566,7 @@ async def test_owner_assignment_is_verified_explicit_atomic_and_audited(
     assert current is not None and event is not None
     assert current.is_owner_admin
     assert current.closed_alpha_participant
-    assert current.is_catalogue_reviewer
+    assert not current.is_catalogue_reviewer
     assert current.is_community_moderator
 
 

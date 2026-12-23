@@ -1,0 +1,140 @@
+{
+  "item_id": "8e131fde-2401-4a1d-9f90-365809992471",
+  "number": "A24",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "На коробке медицинской «Волги» и на самой машинке обозначения могут расходиться. Посмотрите сквозь окна заднего отделения, затем на фонарь и на двери. Когда все три детали на виду, опознать санитарный универсал гораздо проще.",
+    "en": "A medical Volga and its box can carry different designations. Look through the rear windows, then check the beacon and door markings to identify the ambulance."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "period": "1980–1982",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Декали и «капля»",
+        "en": "Transfers and teardrop light"
+      },
+      "text": {
+        "ru": "На ранних машинах полосу переводили с плёнки. Известны два рисунка такой полосы. Цифр «03» на дверях обычно ещё нет, а сверху стоит каплевидный фонарь.",
+        "en": "Two transfer stripe designs are known. Usually the doors lack 03 and a teardrop light sits above."
+      }
+    },
+    {
+      "key": "transition",
+      "period": "1982–1983",
+      "label": {
+        "ru": "Переходные",
+        "en": "Transitional releases"
+      },
+      "clue": {
+        "ru": "Начало прямой печати",
+        "en": "First direct printing"
+      },
+      "text": {
+        "ru": "Печатный рисунок появился раньше, чем окончательно сменился маячок. На двух машинах с похожими полосами фонари могут отличаться длиной и формой.",
+        "en": "Direct printing arrived before the change of beacon was complete. Similar stripes can accompany different lights."
+      }
+    },
+    {
+      "key": "late",
+      "production_ref": "serial",
+      "period": "1983–1986/87",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Номер и поздний фонарь",
+        "en": "Number and later light"
+      },
+      "text": {
+        "ru": "Сопоставьте печатную полосу с маркировкой А24 и MADE IN USSR. Теперь особенно важна форма фонаря и его положение на крыше.",
+        "en": "Compare the printed stripe with A24 and MADE IN USSR. Check the light’s shape and roof position."
+      }
+    },
+    {
+      "key": "post",
+      "production_ref": "serial",
+      "period": "1986/87–1991",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Изменение опор дверей",
+        "en": "New door supports"
+      },
+      "text": {
+        "ru": "Индекс убрали, а дверные оси ещё могли опираться на днище. Позднее их перенесли внутрь салона. Загляните под открытую дверь, чтобы увидеть разницу.",
+        "en": "Door pivots could still rest on the base after the number disappeared. Later supports moved inside."
+      }
+    },
+    {
+      "key": "russia",
+      "production_ref": "marks",
+      "period": "1992–2012",
+      "label": {
+        "ru": "Российские медицинские машины",
+        "en": "Russian ambulances"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Сравните оборудование салона, колёса и надписи. Более поздние реанимобили имели собственное оснащение, и по одному красному кресту приписывать их к ранним А24 нельзя. О жёлтой санитарной «Волге» пока мало сведений. Для её опознания пригодится снимок, где одновременно видны надпись на борту и оборудование на крыше.",
+        "en": "Check equipment, wheels and lettering. Later intensive care vehicles had their own fittings. A red cross alone cannot establish an early A24. The yellow Volga ambulance is poorly documented. A view showing both the side markings and the roof fittings would help identify it."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "c3228ff3-5225-57b8-9d76-0bb0f2546668",
+      "generation": "early",
+      "colour_id": "d65025ae-627e-5b59-b3da-f4932a5069e9",
+      "colour_key": "white",
+      "evidence": "Реестр исполнений 14.12 и справочник 1.19"
+    }
+  ],
+  "options": [
+    {
+      "id": "c3228ff3-5225-57b8-9d76-0bb0f2546668",
+      "generations": [
+        "early"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · A24"
+    },
+    {
+      "id": "b1d39202-1a28-5d5f-b0c1-75e804eb10dd",
+      "generations": [
+        "transition",
+        "late",
+        "post",
+        "russia"
+      ],
+      "shades": [
+        {
+          "key": "white-red",
+          "name": {
+            "ru": "Белый с красными полосами",
+            "en": "White with red stripes"
+          },
+          "hex": "#FFFFFF",
+          "generations": [],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №43 (E) · U2 · observed"
+        }
+      ],
+      "evidence": "Справочник 1.19 · a24 · Скорая помощь, тампопечать",
+      "name": {
+        "ru": "Скорая помощь, тампопечать",
+        "en": "Ambulance, pad print"
+      },
+      "previous_id": "guide-print"
+    }
+  ]
+}

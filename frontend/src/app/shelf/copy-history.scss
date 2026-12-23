@@ -1,0 +1,87 @@
+@use 'history-fields';
+:host {
+  display: block;
+  min-width: 0;
+  container-type: inline-size;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  min-width: 0;
+  color: #243447;
+  font:
+    400 16px/1.4 'IBM Plex Sans Variable',
+    sans-serif;
+}
+details,
+.exit {
+  border-top: 1px solid #bdc3ca;
+  padding-top: 16px;
+}
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 650;
+  cursor: pointer;
+  min-height: 36px;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: '';
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  width: 9px;
+  height: 9px;
+  margin: 0 6px 5px 12px;
+}
+details[open] summary::after {
+  transform: rotate(225deg);
+  margin-bottom: -4px;
+}
+summary:hover,
+p {
+  color: #a8393c;
+}
+.fields,
+.money {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 12px;
+}
+.wide {
+  grid-column: 1/-1;
+}
+.money {
+  grid-template-columns: minmax(0, 1fr) 92px;
+  margin: 0;
+}
+label {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: 6px;
+}
+span {
+  font-size: 15px;
+  font-weight: 600;
+}
+.code {
+  text-transform: uppercase;
+}
+
+@container (min-width:510px) {
+  .fields:has(.money) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+  .fields .money {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

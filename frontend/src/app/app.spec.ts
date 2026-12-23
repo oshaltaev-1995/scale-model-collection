@@ -427,7 +427,6 @@ describe('App', () => {
       expect(root.querySelector('.app-sidebar')).toBeNull();
       expect(root.querySelector('.mobile-header')).toBeNull();
       for (const legacy of [
-        '/collections',
         '/collections/local',
         '/transfers',
         '/analytics',
@@ -488,7 +487,7 @@ describe('App', () => {
     expect(fixture.nativeElement.querySelector('a[routerlink="/messages"]')).toBeNull();
   });
 
-  it('keeps the public Catalogue navigation for every role and exposes Management only to Owner', async () => {
+  it('only routes site administrators and owners to Management', async () => {
     user.set({
       id: 'collector-a',
       email: 'collector@example.test',
@@ -507,12 +506,18 @@ describe('App', () => {
       { is_catalogue_reviewer: false, is_owner_admin: false },
       { is_catalogue_reviewer: true, is_owner_admin: false },
       { is_catalogue_reviewer: false, is_owner_admin: true },
+      { is_catalogue_reviewer: false, is_owner_admin: false, is_site_admin: true },
     ]) {
       user.set({ ...user()!, ...role });
       fixture.detectChanges();
       expect(root.querySelector('.main-navigation a[routerlink="/catalogue"]')).not.toBeNull();
       expect(root.querySelector('.app-sidebar')).toBeNull();
-      expect(Boolean(root.querySelector('.management-link'))).toBe(role.is_owner_admin);
+      expect(Boolean(root.querySelector('.management-link[routerlink="/admin"]'))).toBe(
+        Boolean(role.is_owner_admin || role.is_site_admin),
+      );
+      expect(Boolean(root.querySelector('.management-link[routerlink="/catalogue/review"]'))).toBe(
+        false,
+      );
       expect(root.querySelector('a[routerlink="/catalogue/contributions"]')).toBeNull();
     }
   });
@@ -578,7 +583,9 @@ describe('App', () => {
     expect(root.querySelector('#mila-public-navigation')).not.toBeNull();
     expect(root.querySelector('#mobile-navigation')).toBeNull();
     expect(root.querySelector('.mila-header')?.hasAttribute('inert')).toBe(true);
-    expect(root.querySelector('#mila-public-navigation a[routerlink="/collections"]')).toBeNull();
+    expect(
+      root.querySelector('#mila-public-navigation a[routerlink="/collections"]'),
+    ).not.toBeNull();
     root
       .querySelector<HTMLElement>('#mila-public-navigation')!
       .dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));

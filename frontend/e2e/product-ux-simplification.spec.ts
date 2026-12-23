@@ -627,9 +627,6 @@ async function mockAuthenticatedWorkspace(page: Page, localeOrigin = englishOrig
       body: JSON.stringify(item),
     });
   });
-  await page.route('**/api/v1/imports**', (route) =>
-    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
-  );
   await page.route('**/api/v1/exports**', (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
   );
@@ -905,7 +902,7 @@ test('Collector Cabinet major routes remain coherent across desktop and mobile',
   await capture(page, 'account-1440.png');
 
   await page.goto(`${englishOrigin}/transfers`);
-  await expect(page.getByRole('heading', { name: 'Import & export' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Export and backups' })).toBeVisible();
   await capture(page, 'import-export-1440.png');
 
   await page.setViewportSize({ width: 412, height: 915 });

@@ -1,0 +1,173 @@
+{
+  "item_id": "b0297de1-2219-49c3-a95e-ba1206d7bf24",
+  "number": "A40",
+  "civilian_execution_id": "977d0ec6-5f46-51e5-b346-8bbde6f25470",
+  "description": {
+    "ru": "«Семёрку» легко найти по решётке радиатора, а вот коробку она порой делила с «пятёркой». Прочтите артикул и загляните под кузов. У гражданской 2107 встречается 275Д, на номерном основании — А40.\n\nСравните крышу двух патрульных машин. На одной стоят два отдельных синих маячка, на другой — общая двухцветная балка. Точная дата первого варианта остаётся открытой.",
+    "en": "The grille identifies a 2107, though its box could be shared with the 2105. Look for article 275Д on a civilian car and A40 on a numbered base.\n\nCompare the roofs of the patrol cars. One has two separate blue beacons, the other a single two-colour light bar. The first version still needs a date."
+  },
+  "generations": [
+    {
+      "key": "numbered",
+      "period": "1984–1988",
+      "label": {
+        "ru": "Номерные",
+        "en": "Numbered"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Выпуск начался в 1984 году. Номер сохранялся почти до конца 1988-го. Осмотрите решётку и край бампера, затем сравните их с формой основания.",
+        "en": "Production began in 1984. The number lasted until nearly the end of 1988. Compare grille and bumper lip with the base."
+      }
+    },
+    {
+      "key": "plain",
+      "period": "≈1988–1991",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "Возвращение длинной кромки",
+        "en": "Long lip returns"
+      },
+      "text": {
+        "ru": "Около 1988 года нижнюю кромку бампера укоротили, но к началу девяностых длинная кромка вернулась. Особенно интересна «семёрка» с коробкой за май 1991 года. Номера на днище уже нет, исчезли и хромированные детали снизу, а на бамперах с длинной кромкой сохранился тёплый блеск старой гальваники.",
+        "en": "The lower bumper lip was shortened around 1988, but the long lip returned in the early nineties. On a car with a May 1991 box, both the number and the plated fittings have gone from the base. Its long-lipped bumpers still have the warm sheen of the older plating."
+      }
+    },
+    {
+      "key": "russia",
+      "period": "1992–1999",
+      "label": {
+        "ru": "Российские выпуски",
+        "en": "Russian releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Пластик и блестящее покрытие менялись. У машины с багажником проверьте маркировку собственной коробки. Похожие аксессуары выпускали и для 2105.",
+        "en": "Plastics and plating changed. Check the original box of a rack car, since similar fittings existed for the 2105."
+      }
+    },
+    {
+      "key": "reissue",
+      "production_ref": "reissue",
+      "period": "≈2000–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Колёса и металлик",
+        "en": "Wheels and metallic paint"
+      },
+      "text": {
+        "ru": "В двухтысячные годы у «семёрки» снова короткая кромка бампера, а на днище вернулись блестящие детали. Светлый хром на них хорошо виден у зелёной машины 2012 года с окраской металлик.",
+        "en": "In the 2000s the short bumper lip returned along with plated fittings on the base. The lighter chrome is especially clear on a metallic green example from 2012."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "977d0ec6-5f46-51e5-b346-8bbde6f25470",
+      "generation": "numbered",
+      "colour_id": "3d9724b8-4680-5e6a-b44e-5fe93fe1a190",
+      "colour_key": "green",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a40 · numbered · green"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "4fc8c1ea-32b8-5b16-a225-394453be9483",
+      "colour_id": "68fd3f65-2845-5708-9325-b30fbeb75234",
+      "colour_key": "white-stripe",
+      "evidence": "05Г, 0108 · Схема сверена с фотографией модели из поставки 22.12.2026."
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "977d0ec6-5f46-51e5-b346-8bbde6f25470",
+      "colour_id": "e62956f3-0e5f-5e02-a3e3-f51c460b5bd5",
+      "colour_key": "metallic-green",
+      "evidence": "PO, 2012"
+    }
+  ],
+  "options": [
+    {
+      "id": "977d0ec6-5f46-51e5-b346-8bbde6f25470",
+      "generations": [
+        "numbered",
+        "plain",
+        "russia",
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "metallic-green",
+          "name": {
+            "ru": "Зелёный металлик",
+            "en": "Metallic green"
+          },
+          "hex": "#497956",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "PO, 2012"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A40"
+    },
+    {
+      "id": "4fc8c1ea-32b8-5b16-a225-394453be9483",
+      "generations": [
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "white-stripe",
+          "name": {
+            "ru": "Белый с синими панелями",
+            "en": "White with blue panels"
+          },
+          "hex": "#E8EDF2",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "05Г, 0108 · Схема сверена с фотографией модели из поставки 22.12.2026."
+        }
+      ],
+      "evidence": "Справочник 1.19 · a40 · ГАИ с флагом России",
+      "name": {
+        "ru": "ГАИ с флагом России",
+        "en": "Traffic police with Russian flag"
+      },
+      "previous_id": "guide-patrol"
+    },
+    {
+      "id": "3e8f155c-9215-51c1-81af-52c0aca3520c",
+      "generations": [],
+      "shades": [
+        {
+          "key": "white",
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "hex": "#FFFFFF",
+          "generations": [],
+          "evidence": "05Г, IMG_0111, заявление продавца без подтверждения даты"
+        }
+      ],
+      "evidence": "05Г, IMG_0111, без точной даты · v1.19, поколение не установлено",
+      "name": {
+        "ru": "ГАИ с двумя синими маячками",
+        "en": "Traffic police, two blue beacons"
+      },
+      "previous_id": "guide-twin"
+    }
+  ]
+}

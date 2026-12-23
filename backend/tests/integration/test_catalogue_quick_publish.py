@@ -128,7 +128,12 @@ async def _finalize_quick(
 
 async def _run_one_worker(database: object, settings: object, storage: object) -> None:
     worker = Worker(database.sessions, settings, NullEmail(), storage)  # type: ignore[attr-defined,arg-type]
-    assert await worker.run_once() is True
+    # A follow-up job can have a run_after slightly ahead of the DB clock.
+    for _ in range(100):
+        if await worker.run_once():
+            return
+        await asyncio.sleep(0.05)
+    pytest.fail("No runnable worker job within five seconds")
 
 
 async def _run_until_intent_status(
@@ -161,13 +166,21 @@ async def _run_until_intent_status(
     raise AssertionError(f"quick-publish intent {intent_id} did not reach {sorted(expected)}")
 
 
+@pytest.mark.parametrize("as_owner", [True, False], ids=["owner", "site-admin"])
 async def test_standard_candidate_stays_deferred_but_quick_publish_completes_durably(
     catalogue_media_context: object,
+    as_owner: bool,
 ) -> None:
     client, _reviewer, database, settings, storage = catalogue_media_context  # type: ignore[misc]
     owner_headers, _reviewer_headers, owner_id, _reviewer_id = await _authenticate(
         catalogue_media_context  # type: ignore[arg-type]
     )
+    if not as_owner:
+        async with database.sessions.begin() as session:
+            admin = await session.get(User, owner_id)
+            assert admin is not None
+            admin.is_owner_admin = False
+            admin.is_site_admin = True
     standard_item_id = await _catalogue_item(database, "Deferred candidate")
     standard = await _submit(
         client,

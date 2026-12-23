@@ -1,0 +1,221 @@
+{
+  "item_id": "79c236b7-f960-49a2-9412-0902d0efab02",
+  "number": "",
+  "civilian_execution_id": "b63ebcb9-8b52-5c27-a7e9-be97408fd1e9",
+  "description": {
+    "ru": "Поставьте 2141 задними фонарями к свету. У самых ранних машин свет проходит сквозь цветной пластик. Позднее на том же месте появились непрозрачные детали. Затем посмотрите на крышу и на надписи снизу.\n\nПолицейское исполнение встречалось уже в 2005 году. На таких машинах особенно хорошо видны крепления оборудования на крыше и надписи на дверях.",
+    "en": "Hold the rear lights up to the light. The earliest lenses transmit light, later parts are opaque. Next inspect the roof and the underside lettering.\n\nA police version was around by 2005. The roof equipment mounts and door lettering are particularly useful clues on these cars."
+  },
+  "generations": [
+    {
+      "key": "initial",
+      "period": "≈1990–1991",
+      "label": {
+        "ru": "Ранние выпуски",
+        "en": "First releases"
+      },
+      "clue": {
+        "ru": "Прозрачные задние фонари",
+        "en": "Transparent tail lamps"
+      },
+      "text": {
+        "ru": "У раннего «Москвича» сравните прозрачные фонари с оформлением передка и колёсами. Для ориентира известна светло-серая машина за апрель 1991 года. У голубого экземпляра в коробке 1990 года днище и салон коричневые. Такую комбинацию легко упустить, если смотреть только на кузов.",
+        "en": "Compare transparent lamps with the nose and wheels. A light grey car is recorded in April 1991. A light blue car in a box dated 1990 has a brown interior and base. Both are easy to miss from above."
+      }
+    },
+    {
+      "key": "transition",
+      "period": "≈1991–1996",
+      "label": {
+        "ru": "Переходные",
+        "en": "Transitional releases"
+      },
+      "clue": {
+        "ru": "Глухие фонари и сетка",
+        "en": "Opaque lamps and basket"
+      },
+      "text": {
+        "ru": "Появились непрозрачные фонари и машины с багажной сеткой. Маркировка страны тоже менялась, поэтому ранние и поздние признаки могут соседствовать.",
+        "en": "Opaque lights and roof baskets appeared. Country marks changed too, with overlapping combinations."
+      }
+    },
+    {
+      "key": "middle",
+      "period": "≈1997–2005",
+      "label": {
+        "ru": "Сувенирные выпуски",
+        "en": "Commemorative releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "На бортах появились новые рисунки, в том числе к 850-летию Москвы. У патрульной версии с электрикой стоит проверить источник питания и проводку.",
+        "en": "New artwork includes Moscow’s 850th anniversary. Inspect the power source and wiring on electric patrol cars."
+      }
+    },
+    {
+      "key": "reissue",
+      "production_ref": "reissue",
+      "period": "≈2006–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Поздние колёса",
+        "en": "Later wheels"
+      },
+      "text": {
+        "ru": "У последних партий сравните рисунок колёс и блестящее покрытие деталей. На заказной машине сохраните вкладыш с именем производителя.",
+        "en": "Compare wheel pattern and plating. On commissioned cars retain the maker’s insert."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "b63ebcb9-8b52-5c27-a7e9-be97408fd1e9",
+      "generation": "initial",
+      "colour_id": "d8d19e1c-f5ed-5553-9c6e-873e0511d0b4",
+      "colour_key": "light-gray",
+      "evidence": "Справочник 1.19 и реестр наблюдений · m2141 · initial · light-gray"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "b63ebcb9-8b52-5c27-a7e9-be97408fd1e9",
+      "colour_id": "f2441af9-54ef-53e1-bf57-16e64c80e2ec",
+      "colour_key": "light-beige",
+      "evidence": "Y1, 1991, проверить пару"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "b63ebcb9-8b52-5c27-a7e9-be97408fd1e9",
+      "colour_id": "db961a58-b1a9-54ad-bff6-ab7a928abc29",
+      "colour_key": "light-blue",
+      "evidence": "U19, голубой экземпляр с коричневым салоном, коробка 1990 года"
+    }
+  ],
+  "options": [
+    {
+      "id": "b63ebcb9-8b52-5c27-a7e9-be97408fd1e9",
+      "generations": [
+        "initial",
+        "transition",
+        "middle",
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "light-beige",
+          "name": {
+            "ru": "Светло-бежевый",
+            "en": "Light beige"
+          },
+          "hex": "#E8D5B4",
+          "generations": [
+            "initial"
+          ],
+          "evidence": "Y1, 1991, проверить пару"
+        },
+        {
+          "key": "light-blue",
+          "name": {
+            "ru": "Голубой",
+            "en": "Light blue"
+          },
+          "hex": "#86B3D5",
+          "generations": [
+            "initial"
+          ],
+          "evidence": "U19, голубой экземпляр с коричневым салоном, коробка 1990 года"
+        }
+      ],
+      "evidence": "Справочник 1.19 · Москвич-2141"
+    },
+    {
+      "id": "guide-rack",
+      "generations": [
+        "transition"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · m2141 · С багажной сеткой",
+      "name": {
+        "ru": "С багажной сеткой",
+        "en": "Roof basket"
+      }
+    },
+    {
+      "id": "guide-jubilee",
+      "generations": [
+        "middle"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · m2141 · 850 лет Москве",
+      "name": {
+        "ru": "850 лет Москве",
+        "en": "Moscow 850th anniversary"
+      }
+    },
+    {
+      "id": "guide-gai",
+      "generations": [
+        "middle"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · m2141 · ГАИ с электрикой",
+      "name": {
+        "ru": "ГАИ с электрикой",
+        "en": "Traffic police with lights"
+      }
+    },
+    {
+      "id": "guide-police",
+      "generations": [],
+      "shades": [],
+      "evidence": "K26-10, куплен в 2005 · v1.19, поколение не установлено",
+      "name": {
+        "ru": "Полиция России",
+        "en": "Russian police"
+      }
+    },
+    {
+      "id": "384abc65-fba5-5764-8de8-a6444444097f",
+      "name": {
+        "ru": "Пожарная «Москва, 15»",
+        "en": "Moscow fire brigade, unit 15"
+      },
+      "generations": [],
+      "shades": [
+        {
+          "key": "red",
+          "name": {
+            "ru": "Красный",
+            "en": "Red"
+          },
+          "hex": "#AB3B38",
+          "generations": [],
+          "evidence": "HomeRailway, код 1159, карточка от 11.12.2010. Красный кузов с белыми надписями. Бортовой номер 15. Поколение не установлено."
+        }
+      ],
+      "evidence": "HomeRailway, код 1159, карточка от 11.12.2010. Красный кузов с белыми надписями. Бортовой номер 15. Поколение не установлено.",
+      "previous_id": "guide-fire"
+    },
+    {
+      "id": "guide-rally",
+      "name": {
+        "ru": "Ралли",
+        "en": "Rally"
+      },
+      "generations": [
+        "transition"
+      ],
+      "shades": [],
+      "evidence": "ScaleForum, t=1312 · экземпляр 1993",
+      "note": {
+        "ru": "Коллекционеры описывают экземпляр 1993 года.",
+        "en": "Collectors report an example from 1993."
+      }
+    }
+  ]
+}

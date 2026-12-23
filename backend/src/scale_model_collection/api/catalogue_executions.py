@@ -15,6 +15,11 @@ from scale_model_collection.api.catalogue_historical_facts import (
 from scale_model_collection.auth import DBSession, OptionalAuth, auth_error
 from scale_model_collection.catalogue_display_names import requested_locale
 from scale_model_collection.catalogue_executions import ExecutionReviewError, public_execution_rows
+from scale_model_collection.catalogue_guides import (
+    colour_generations,
+    guide_colour_label,
+    pilot_for_item,
+)
 from scale_model_collection.catalogue_historical_facts import HistoricalFacts, public_saratov_facts
 from scale_model_collection.config import Settings
 from scale_model_collection.storage import ObjectStorage, StorageError
@@ -52,6 +57,7 @@ class CatalogueColourVariantResponse(BaseModel):
     name_en: str | None
     colour_hex: str | None
     image: ExecutionImageResponse | None
+    generations: list[str] = Field(default_factory=list, exclude_if=lambda value: not value)
 
 
 class CatalogueExecutionResponse(BaseModel):
@@ -109,6 +115,8 @@ async def list_catalogue_executions(
     except ExecutionReviewError as exc:
         raise auth_error(str(exc), status.HTTP_404_NOT_FOUND) from exc
     historical = await public_saratov_facts(session, {catalogue_item_id})
+    guide = pilot_for_item(settings, catalogue_item_id)
+    labels = {o.id: o.name for o in guide.options if o.name} if guide else {}
     result = []
     for row in rows:
         execution = row.execution
@@ -116,7 +124,10 @@ async def list_catalogue_executions(
         for child in row.colours:
             colour = child.colour
             image = None
-            name = _localized(colour.name_ru, colour.name_en, locale) or colour.name_ru
+            label = guide_colour_label(settings, catalogue_item_id, execution.id, colour.id)
+            name_ru = label.ru if label else colour.name_ru
+            name_en = label.en if label else colour.name_en
+            name = _localized(name_ru, name_en, locale) or name_ru
             if child.media is not None and child.derivative is not None:
                 media, derivative = child.media, child.derivative
                 try:
@@ -146,13 +157,19 @@ async def list_catalogue_executions(
                     execution_id=execution.id,
                     colour_key=colour.colour_key,
                     name=name,
-                    name_ru=colour.name_ru,
-                    name_en=colour.name_en,
+                    name_ru=name_ru,
+                    name_en=name_en,
                     colour_hex=colour.colour_hex,
                     image=image,
+                    generations=colour_generations(
+                        settings, catalogue_item_id, execution.id, colour.id, colour.colour_key
+                    ),
                 )
             )
         facts = historical.executions.get(execution.id, HistoricalFacts())
+        execution_label = labels.get(str(execution.id))
+        title_ru = execution_label.ru if execution_label else execution.display_name_ru
+        title_en = execution_label.en if execution_label else execution.display_name_en
         result.append(
             CatalogueExecutionResponse(
                 model_numbers=[
@@ -166,14 +183,9 @@ async def list_catalogue_executions(
                 catalogue_item_id=execution.catalogue_item_id,
                 designation=execution.designation,
                 execution_type=execution.execution_type,
-                name=_localized(
-                    execution.display_name_ru,
-                    execution.display_name_en,
-                    locale,
-                    execution.designation,
-                ),
-                name_ru=execution.display_name_ru,
-                name_en=execution.display_name_en,
+                name=_localized(title_ru, title_en, locale, execution.designation),
+                name_ru=title_ru,
+                name_en=title_en,
                 livery=_localized(execution.livery_ru, execution.livery_en, locale),
                 modification=_localized(
                     execution.modification_ru, execution.modification_en, locale

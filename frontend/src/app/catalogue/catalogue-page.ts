@@ -13,6 +13,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, NavigationStart, Router, RouterLink } from '@angular/router';
+import { catalogueShelfQuery } from './catalogue-shelf-query';
 import { catchError, finalize, forkJoin, of, Subscription } from 'rxjs';
 
 import {
@@ -25,7 +26,7 @@ import {
   SARATOV_HISTORICAL_LINEAGE_GROUP,
 } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
-import { catalogueModelCount } from '../core/localized-count';
+import { canAdministerSite } from '../core/catalogue-access';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
 import { CatalogueCard } from './catalogue-card';
 import { CatalogueFilterToolbar } from './catalogue-filter-toolbar';
@@ -34,13 +35,16 @@ import { CataloguePagination } from './catalogue-pagination';
 import { CatalogueSectionActions } from './catalogue-section-actions';
 import { CatalogueSectionHeader } from './catalogue-section-header';
 
-import { WorkspaceScope } from '../core/workspace-scope';
 import { ReleaseFeatures } from '../core/release-features';
 
 import { CatalogueEditLink } from './catalogue-edit-link';
 
+import { CatalogueCount, CatalogueHoldings } from './catalogue-count';
+
 @Component({
+  providers: [CatalogueHoldings],
   imports: [
+    CatalogueCount,
     CatalogueEditLink,
     CatalogueCard,
     CatalogueFilterToolbar,
@@ -56,11 +60,13 @@ import { CatalogueEditLink } from './catalogue-edit-link';
   templateUrl: './catalogue-page.html',
 })
 export class CataloguePage implements OnInit, OnDestroy {
-  protected readonly workspace = inject(WorkspaceScope);
+  protected readonly canAdministerSite = canAdministerSite;
   protected readonly release = inject(ReleaseFeatures);
   private readonly api = inject(CatalogueService);
   protected readonly auth = inject(AuthService);
+  protected readonly count = viewChild(CatalogueCount);
   private readonly route = inject(ActivatedRoute);
+  protected readonly shelfQuery = catalogueShelfQuery(this.route);
   private readonly router = inject(Router);
   private readonly initialNavigationTrigger = this.router.currentNavigation()?.trigger;
   private readonly destroyRef = inject(DestroyRef);
@@ -109,15 +115,15 @@ export class CataloguePage implements OnInit, OnDestroy {
       page * this.cataloguePageSize,
     );
   });
-  protected readonly modelCount = catalogueModelCount;
   protected readonly saratovGroupKey = SARATOV_HISTORICAL_LINEAGE_GROUP;
   protected readonly sectionKey = catalogueSectionKey(this.route.snapshot.data?.['sectionKey']);
+  protected readonly sectionGroup = computed(() =>
+    this.manufacturerGroups().find((group) => group.key === this.sectionKey),
+  );
   protected readonly section = computed(() => {
     const key = this.sectionKey;
     if (!key) return null;
-    return this.describeGroup(
-      this.manufacturerGroups().find((group) => group.key === key) ?? { key, item_count: 0 },
-    );
+    return this.describeGroup(this.sectionGroup() ?? { key, item_count: 0 });
   });
 
   protected search = '';
@@ -161,10 +167,6 @@ export class CataloguePage implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    if (this.workspace.demo) {
-      this.initializePage();
-      return;
-    }
     this.authSubscription = this.auth.ensureInitialized().subscribe(() => this.initializePage());
   }
 
@@ -198,7 +200,7 @@ export class CataloguePage implements OnInit, OnDestroy {
       const requestedOwnership = params.get('ownership');
       this.ownership =
         this.release.personalCollectionsEnabled &&
-        (this.workspace.demo || this.auth.user()) &&
+        this.auth.user() &&
         (requestedOwnership === 'owned' || requestedOwnership === 'missing')
           ? requestedOwnership
           : 'all';
@@ -216,7 +218,6 @@ export class CataloguePage implements OnInit, OnDestroy {
       this.modelBrowserVisible.set(
         Boolean(
           this.sectionKey ||
-          this.workspace.demo ||
           this.searchPage ||
           this.hasFilters() ||
           params.get('page') ||
@@ -240,18 +241,27 @@ export class CataloguePage implements OnInit, OnDestroy {
     this.itemsRequest?.unsubscribe();
   }
 
+  private collectionParams() {
+    const params = this.route.snapshot.queryParamMap;
+    return {
+      ...this.shelfQuery(),
+      addToCollection: this.release.personalCollectionsEnabled
+        ? params.get('addToCollection')
+        : null,
+    };
+  }
+
   protected applyFilters(): void {
     const requestedSection = this.sectionKey ?? catalogueSectionKey(this.manufacturerGroup);
-    const section =
-      this.workspace.demo || requestedSection === 'soviet-factory-models' ? null : requestedSection;
+    const section = requestedSection === 'soviet-factory-models' ? null : requestedSection;
     void this.router.navigate(
       section
         ? ['/catalogue/sections', section]
-        : this.workspace.link(
+        : [
             this.searchPage || this.manufacturerGroup === 'soviet-factory-models'
               ? '/catalogue/search'
               : '/catalogue',
-          ),
+          ],
       {
         queryParams: {
           q: this.search.trim() || null,
@@ -267,15 +277,14 @@ export class CataloguePage implements OnInit, OnDestroy {
               ? this.ownership
               : null,
           page: null,
-          addToCollection: this.release.personalCollectionsEnabled
-            ? this.route.snapshot.queryParamMap.get('addToCollection')
-            : null,
+          ...this.collectionParams(),
         },
       },
     );
   }
 
   protected refreshAfterCollectionChange(): void {
+    this.count()?.refresh();
     if (this.release.personalCollectionsEnabled && this.ownership !== 'all') this.loadItems();
   }
 
@@ -292,12 +301,10 @@ export class CataloguePage implements OnInit, OnDestroy {
     void this.router.navigate(
       this.sectionKey
         ? ['/catalogue/sections', this.sectionKey]
-        : this.workspace.link(this.searchPage ? '/catalogue/search' : '/catalogue'),
+        : [this.searchPage ? '/catalogue/search' : '/catalogue'],
       {
         queryParams: {
-          addToCollection: this.release.personalCollectionsEnabled
-            ? this.route.snapshot.queryParamMap.get('addToCollection')
-            : null,
+          ...this.collectionParams(),
         },
       },
     );
@@ -372,19 +379,14 @@ export class CataloguePage implements OnInit, OnDestroy {
     return ['/catalogue'];
   }
 
-  protected catalogueSectionQuery(group: CatalogueManufacturerGroup): {
-    maker: string | null;
-    addToCollection: string | null;
-  } {
+  protected catalogueSectionQuery(group: CatalogueManufacturerGroup) {
     const dedicated =
       catalogueSectionKey(group.key) ||
       group.key.startsWith('manufacturer:') ||
       group.landing_manufacturer_id;
     return {
       maker: dedicated ? null : group.key,
-      addToCollection: this.release.personalCollectionsEnabled
-        ? this.route.snapshot.queryParamMap.get('addToCollection')
-        : null,
+      ...this.collectionParams(),
     };
   }
 

@@ -26,7 +26,7 @@ export function usesIsolatedAccountApi(requestUrl) {
     path.split('/').some((part) => part === '.' || part === '..')
   )
     return false;
-  return /^\/api\/v1\/(?:auth|account|wishlist|collections|items|legal|notifications|moderation|catalogue|admin|owner-admin|local-admin-storage)(?:\/|$)/u.test(
+  return /^\/api\/v1\/(?:auth|account|exports|restores|wishlist|collections|items|search\/shelf|media|legal|notifications|moderation|catalogue|admin|owner-admin|local-admin-storage)(?:\/|$)/u.test(
     path,
   );
 }

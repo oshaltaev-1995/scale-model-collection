@@ -269,15 +269,22 @@ async def _run_until_media_ready(
     database: Database, settings: Settings, storage: MemoryStorage, media_id: str
 ) -> None:
     worker = Worker(database.sessions, settings, NullEmail(), storage)
-    for _ in range(5):
-        await worker.run_once()
+    # Catalogue fixtures also queue mail and publication jobs. Wait for this
+    # specific upload, not a fixed number of unrelated worker turns.
+    loop = asyncio.get_running_loop()
+    deadline = loop.time() + 10
+    while True:
+        worked = await worker.run_once()
         async with database.sessions() as session:
             state = await session.scalar(
                 select(Media.processing_status).where(Media.id == media_id)
             )
         if state == "ready":
             return
-    raise AssertionError("media did not become ready")
+        if state not in {"quarantined", "processing"} or loop.time() >= deadline:
+            raise AssertionError(f"media did not become ready (status={state!r})")
+        if not worked:
+            await asyncio.sleep(0.05)
 
 
 async def _upload_ready(
@@ -327,6 +334,10 @@ async def test_private_upload_processing_gallery_tenant_and_delete(
     )
     assert intent.status_code == 201, intent.text
     media_id = intent.json()["media"]["id"]
+    ledger_path = "/api/v1/search/shelf/history"
+    pending = await client.get(ledger_path)
+    assert pending.json()[0]["pending_photos"] is True
+    assert "phone-photo.jpg" not in pending.text
     original = _jpeg()
     storage.objects[storage.upload_keys[-1]] = original
     first_finalize = await client.post(f"/api/v1/media/{media_id}/finalize", headers=headers)
@@ -346,6 +357,7 @@ async def test_private_upload_processing_gallery_tenant_and_delete(
     gallery = (await client.get(f"/api/v1/items/{item_id}/media")).json()
     assert len(gallery) == 1
     assert gallery[0]["processing_status"] == "ready"
+    assert (await client.get(ledger_path)).json()[0]["pending_photos"] is False
     assert gallery[0]["is_primary"] is True
     assert {row["kind"] for row in gallery[0]["derivatives"]} == {
         "thumbnail",
@@ -696,10 +708,13 @@ async def test_photo_quota_is_race_safe_and_invalid_bytes_never_activate(
                 headers=headers,
                 json={"filename": f"photo-{index}.png", "media_type": "image/png"},
             )
-            for index in range(11)
+            for index in range(6)
         )
     )
-    assert sorted(response.status_code for response in responses) == [201] * 10 + [409]
+    assert sorted(response.status_code for response in responses) == [201] * 5 + [409]
+    assert settings.media_max_photos_per_item == 10
+    denied = next(response for response in responses if response.status_code == 409)
+    assert "MEDIA_PHOTO_LIMIT_REACHED" in denied.text
 
     expiring = next(response for response in responses if response.status_code == 201)
     expiring_id = expiring.json()["media"]["id"]
@@ -1125,8 +1140,8 @@ async def test_real_s3_presigned_post_head_get_and_delete_contract(
         s3_manage_bucket=True,
     )
     storage = S3ObjectStorage(settings)
-    await storage.check_readiness(timeout_seconds=2)
     await storage.ensure_bucket(allowed_origin=ORIGIN)
+    await storage.check_readiness(timeout_seconds=2)
     cors = await storage._call("get_bucket_cors", Bucket=bucket)  # noqa: SLF001
     assert cors["CORSRules"] == [
         {

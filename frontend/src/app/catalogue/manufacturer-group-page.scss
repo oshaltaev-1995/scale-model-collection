@@ -101,7 +101,7 @@ h2 {
 
 .manufacturer-grid a {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(192px, 48%);
   gap: 20px;
   height: 100%;
   min-height: 176px;
@@ -119,7 +119,7 @@ h2 {
 
 .manufacturer-logo {
   display: grid;
-  width: 200px;
+  width: 100%;
   height: 144px;
   min-width: 0;
   min-height: 0;
@@ -179,9 +179,6 @@ button:focus-visible {
     gap: 16px;
     text-align: center;
   }
-  .manufacturer-logo {
-    width: 100%;
-  }
 }
 
 @media (width <= 1000px) {
@@ -190,7 +187,7 @@ button:focus-visible {
     padding-inline: 56px;
   }
   .group-manufacturers {
-    padding: 40px 56px 48px;
+    padding: 40px clamp(26px, 50vw - 240px, 56px) 48px;
   }
   h2 {
     font-size: 36px;
@@ -204,8 +201,6 @@ button:focus-visible {
     text-align: center;
   }
   .manufacturer-logo {
-    width: 100%;
-    height: 144px;
     padding: 12px;
   }
 }
@@ -230,8 +225,6 @@ button:focus-visible {
     text-align: center;
   }
   .manufacturer-logo {
-    width: 100%;
-    height: 144px;
     padding: 16px;
   }
 }

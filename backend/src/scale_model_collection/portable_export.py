@@ -20,6 +20,11 @@ from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from scale_model_collection.account_data_export import generate_account_data_export
+from scale_model_collection.catalogue_presentation_groups import (
+    saratov_copy_ids,
+    saratov_label,
+    saratov_snapshot_labels,
+)
 from scale_model_collection.config import Settings
 from scale_model_collection.models import (
     Acquisition,
@@ -154,6 +159,11 @@ async def _snapshot(
                         .where(
                             CollectionItem.owner_user_id == owner_user_id,
                             CollectionItem.collection_id.in_(collection_ids),
+                            # Include recoverable trash, never a copy awaiting final cleanup.
+                            (
+                                CollectionItem.purge_after.is_(None)
+                                | (CollectionItem.purge_after > snapshot_at)
+                            ),
                         )
                         .order_by(CollectionItem.created_at, CollectionItem.id)
                     )
@@ -439,6 +449,18 @@ async def _snapshot(
             if job.scope == "all":
                 tables["Wishlist"] = [_row(value) for value in wishlist]
                 tables["PrivacySettings"] = [{"wishlist_visibility": owner.wishlist_visibility}]
+            if job.output_kind == "readable_xlsx":
+                # Display labels belong only in the readable workbook. The portable
+                # archive must retain exact personal snapshots and factory identities.
+                saratov_ids = await saratov_copy_ids(session, items)
+                linked = {i.catalogue_item_id for i in wishlist if i.catalogue_item_id}
+                labels = await saratov_snapshot_labels(session, linked)
+                for copy, data in zip(items, tables["CollectionItems"], strict=True):
+                    if copy.id in saratov_ids:
+                        data["model_manufacturer"] = saratov_label(job.locale)
+                for wish, data in zip(wishlist, tables.get("Wishlist", []), strict=True):
+                    if wish.catalogue_item_id in labels:
+                        data["manufacturer"] = saratov_label(job.locale)
             return (
                 tables,
                 media_manifest,

@@ -1,0 +1,391 @@
+<div class="model-page">
+  <a class="back" routerLink="/collections" [queryParams]="returnParams()"
+    ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg
+    ><span>{{ titles[section()] }}</span></a
+  >
+  @if (loading()) {
+    <p role="status" i18n="@@shelfLoading">Loading collection…</p>
+  } @else if (editing() || item()) {
+    <form (ngSubmit)="save()" #record="ngForm">
+      <h1>
+        @if (editing()) {
+          @if (item()) {
+            <span i18n="@@shelfEdit">Edit model</span>
+          } @else {
+            <span i18n="@@shelfNew">Add a model</span>
+          }
+        } @else {
+          {{ item()?.name }}
+        }
+      </h1>
+      <div class="columns">
+        <div class="photo">
+          <app-shelf-gallery
+            [item]="item()"
+            [editing]="editing()"
+            [busy]="busy()"
+            (updated)="item.set($event)"
+            (working)="busy.set($event)"
+            (savePhotos)="save()"
+            (resetMessage)="error.set('')"
+          />
+          @if (busy() && !pendingPhotos()) {
+            <p role="status" i18n="@@shelfSaving">Saving…</p>
+          }
+          @if (error()) {
+            <p role="alert" class="shelf-error">{{ error() }}</p>
+          }
+        </div>
+        @if (editing()) {
+          <fieldset [disabled]="busy()">
+            @if (!item()) {
+              <div class="full">
+                <span i18n="@@shelfDestination">Destination</span>
+                <app-shelf-picker [(value)]="destination" [disabled]="busy()" />
+              </div>
+            }
+            @for (field of fields; track field[0]) {
+              <label
+                for="shelf-{{ field[0] }}"
+                [class.full]="field[0] === 'name' || field[2] > 500"
+              >
+                <span
+                  >{{ field[1] }}
+                  @if (field[0] === 'name') {
+                    <b aria-hidden="true">*</b>
+                  }
+                </span>
+                @if (field[2] > 500) {
+                  <textarea
+                    id="shelf-{{ field[0] }}"
+                    [name]="field[0]"
+                    [(ngModel)]="form[field[0]]"
+                    [maxlength]="field[2]"
+                    rows="3"
+                  ></textarea>
+                } @else {
+                  <input
+                    id="shelf-{{ field[0] }}"
+                    [name]="field[0]"
+                    [(ngModel)]="form[field[0]]"
+                    [maxlength]="field[2]"
+                    [required]="field[0] === 'name'"
+                  />
+                }
+              </label>
+              @if (
+                field[0] === 'vehicle_type' &&
+                (!item()?.production_date || item()?.production_date?.precision === 'year')
+              ) {
+                <label
+                  ><span i18n="@@shelfYear">Year of manufacture</span>
+                  <input
+                    name="year"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="4"
+                    [(ngModel)]="form.year"
+                  />
+                </label>
+              }
+            }
+            <app-copy-history
+              class="full"
+              [draft]="details"
+              [previous]="item()?.copy_history"
+              [expanded]="true"
+              [archive]="(item() ? section() : destination()) === 'archive'"
+              [disabled]="busy()"
+            />
+            <div class="shelf-actions full">
+              <button
+                class="shelf-button accent"
+                type="submit"
+                [disabled]="
+                  !form.name.trim() ||
+                  busy() ||
+                  !validHistory(details, (item() ? section() : destination()) === 'archive')
+                "
+                i18n="@@shelfSave"
+              >
+                Save model
+              </button>
+              @if (item()) {
+                <button
+                  class="shelf-button outline"
+                  type="button"
+                  (click)="cancel()"
+                  i18n="@@shelfCancel"
+                >
+                  Cancel
+                </button>
+              } @else {
+                <a
+                  class="shelf-button outline"
+                  routerLink="/collections"
+                  [queryParams]="returnParams()"
+                  i18n="@@shelfCancel"
+                  >Cancel</a
+                >
+              }
+            </div>
+          </fieldset>
+        } @else if (item(); as row) {
+          <section class="info">
+            <div class="info-top">
+              <h2 i18n="@@shelfDetails">Model details</h2>
+              <button
+                type="button"
+                class="pencil"
+                (click)="edit()"
+                [disabled]="busy() || pendingPhotos()"
+                aria-label="Edit model"
+                i18n-aria-label="@@shelfEdit"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4" />
+                </svg>
+              </button>
+            </div>
+            <dl>
+              @for (field of fields; track field[0]) {
+                @if (field[0] === 'colour') {
+                  @if (row.catalogue_selection; as choice) {
+                    @if (choice.generation; as generation) {
+                      <div>
+                        <dt i18n="@@shelfGeneration">Generation</dt>
+                        <dd class="generation">
+                          <span>{{ generation[language] }}</span>
+                          @if (choice.period) {
+                            <span class="period">{{ choice.period }}</span>
+                          }
+                        </dd>
+                      </div>
+                    }
+                    @if (row.catalogue_factory; as factory) {
+                      <div>
+                        <dt i18n="@@catalogueFactory">Factory</dt>
+                        <dd>{{ factory }}</dd>
+                      </div>
+                    }
+                    @if (choice.execution; as execution) {
+                      <div>
+                        <dt i18n="@@catalogueExecutionLabel">Execution</dt>
+                        <dd>{{ execution[language] }}</dd>
+                      </div>
+                    }
+                  }
+                }
+                @if (fieldValue(row, field[0])) {
+                  <div [class.long]="field[2] > 500">
+                    @if (
+                      field[0] === 'model_number' &&
+                      row.catalogue_selection?.family_number === row.model_number
+                    ) {
+                      <dt i18n="@@catalogueFactFamilyModelNumber">Model number (family)</dt>
+                    } @else if (
+                      field[0] === 'model_manufacturer' &&
+                      row.catalogue_section_key === 'saratov-lineage'
+                    ) {
+                      <dt i18n="@@catalogueModelLine">Model line</dt>
+                    } @else {
+                      <dt>{{ field[1] }}</dt>
+                    }
+                    <dd>
+                      {{
+                        field[0] === 'colour'
+                          ? (row.catalogue_selection?.colour?.[language] ?? row.colour)
+                          : fieldValue(row, field[0])
+                      }}
+                    </dd>
+                  </div>
+                  @if (
+                    field[0] === 'model_manufacturer' &&
+                    !row.catalogue_item_id &&
+                    row.catalogue_section_key === 'saratov-lineage' &&
+                    row.model_manufacturer &&
+                    row.model_manufacturer !== fieldValue(row, field[0])
+                  ) {
+                    <div>
+                      <dt i18n="@@catalogueFactory">Factory</dt>
+                      <dd>{{ row.model_manufacturer }}</dd>
+                    </div>
+                  }
+                }
+              }
+              @if (row.production_date) {
+                <div>
+                  <dt i18n="@@shelfProductionDate">Production date</dt>
+                  <dd>{{ display.historicalDate(row.production_date) }}</dd>
+                </div>
+              }
+              @if (row.copy_history; as h) {
+                @if (h.acquisition; as a) {
+                  <div>
+                    <dt i18n="@@ledgerMethod">Acquired by</dt>
+                    <dd>{{ methods[a.acquisition_type] }}</dd>
+                  </div>
+                  @if (a.date?.start || a.date?.display_text) {
+                    <div>
+                      <dt i18n="@@ledgerAcquired">Date acquired</dt>
+                      <dd>{{ display.historicalDate(a.date) }}</dd>
+                    </div>
+                  }
+                  @if (a.price !== null) {
+                    <div>
+                      @if (a.acquisition_type === 'purchase') {
+                        <dt i18n="@@ledgerPrice">Purchase price</dt>
+                      } @else {
+                        <dt i18n="@@ledgerValue">Value</dt>
+                      }
+                      <dd>{{ display.money(a.price, a.currency) }}</dd>
+                    </div>
+                  }
+                  @if (a.source || a.seller_name) {
+                    <div>
+                      <dt i18n="@@ledgerSource">Where or from whom</dt>
+                      <dd>{{ a.source }} {{ a.seller_name }}</dd>
+                    </div>
+                  }
+                }
+                @if (h.packaging) {
+                  <div>
+                    <dt i18n="@@ledgerPackaging">Packaging</dt>
+                    <dd>{{ h.packaging }}</dd>
+                  </div>
+                }
+                @if (h.departure; as d) {
+                  <div>
+                    <dt i18n="@@ledgerDeparture">Departure</dt>
+                    <dd>{{ departures[d.kind] }}</dd>
+                  </div>
+                  @if (d.date.start || d.date.display_text) {
+                    <div>
+                      <dt i18n="@@ledgerLeft">Date of departure</dt>
+                      <dd>{{ display.historicalDate(d.date) }}</dd>
+                    </div>
+                  }
+                  @if (d.amount !== null) {
+                    <div>
+                      <dt i18n="@@ledgerSalePrice">Sale price</dt>
+                      <dd>{{ display.money(d.amount, d.currency) }}</dd>
+                    </div>
+                  }
+                }
+              }
+            </dl>
+            <div class="shelf-actions">
+              @if (row.catalogue_item_id && !row.catalogue_link_state) {
+                <a
+                  class="shelf-button"
+                  [routerLink]="['/catalogue/items', row.catalogue_item_id]"
+                  [queryParams]="catalogueParams()"
+                  i18n="@@shelfGoCatalogue"
+                  >View in catalogue</a
+                >
+              }
+              <button
+                type="button"
+                class="shelf-button outline move-model"
+                (click)="openMove(moveDialog)"
+                [disabled]="busy() || pendingPhotos()"
+                aria-haspopup="dialog"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 7h17m-5-5 5 5-5 5M21 17H4m5 5-5-5 5-5" />
+                </svg>
+                <span i18n="@@shelfMove">Move</span>
+              </button>
+              @if (section() !== 'archive' || row.archived_at) {
+                <button
+                  class="remove-model"
+                  type="button"
+                  (click)="removeDialog.showModal()"
+                  [disabled]="busy() || pendingPhotos()"
+                  aria-label="Move to trash"
+                  title="Move to trash"
+                  i18n-aria-label="@@shelfTrash"
+                  i18n-title="@@shelfTrash"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 6h18M9 6V3h6v3M5 6l1 14q0 1 1 1h10q1 0 1-1l1-14M10 10v7m4-7v7" />
+                  </svg>
+                </button>
+              }
+            </div>
+          </section>
+        }
+      </div>
+    </form>
+  } @else {
+    <p class="shelf-error" role="alert">{{ error() }}</p>
+  }
+</div>
+<dialog
+  #moveDialog
+  class="shelf-dialog"
+  aria-labelledby="move-title"
+  (cancel)="busy() && $event.preventDefault()"
+>
+  <h2 id="move-title" i18n="@@shelfMoveWhere">Where should this model go?</h2>
+  <p>{{ item()?.name }}</p>
+  <app-shelf-picker [(value)]="destination" [exclude]="section()" [disabled]="busy()" />
+  @if (section() === 'archive') {
+    <p i18n="@@shelfUndoHint">This will cancel the recorded departure. Its history will be kept.</p>
+  } @else if (destination() === 'archive') {
+    <app-copy-history [draft]="exit" [onlyDeparture]="true" [archive]="true" [disabled]="busy()" />
+  }
+  <div class="shelf-actions">
+    <button
+      class="shelf-button outline"
+      type="button"
+      [disabled]="busy()"
+      (click)="moveDialog.close()"
+      i18n="@@shelfCancel"
+    >
+      Cancel
+    </button>
+    <button
+      class="shelf-button accent"
+      type="button"
+      [disabled]="busy() || !validHistory(exit, destination() === 'archive', true)"
+      (click)="move(moveDialog)"
+    >
+      <span i18n="@@shelfMove">Move</span>
+    </button>
+  </div>
+</dialog>
+<dialog
+  #removeDialog
+  class="shelf-dialog"
+  aria-labelledby="remove-title"
+  (cancel)="busy() && $event.preventDefault()"
+>
+  <h2 id="remove-title" i18n="@@shelfConfirmRemoval">Added by mistake?</h2>
+  <p>{{ item()?.name }}</p>
+  <p i18n="@@shelfRemoveHint">
+    This copy and its photos will move to the trash. Your other models and the catalogue will stay
+    unchanged.
+  </p>
+  <div class="shelf-actions">
+    <button
+      type="button"
+      class="shelf-button outline"
+      [disabled]="busy()"
+      (click)="removeDialog.close()"
+      i18n="@@shelfCancel"
+    >
+      Cancel
+    </button>
+    <button
+      type="button"
+      class="shelf-button accent"
+      [disabled]="busy()"
+      (click)="remove()"
+      i18n="@@shelfRemoveConfirm"
+    >
+      Remove
+    </button>
+  </div>
+</dialog>
+<app-editor-unsaved-changes [state]="leave" />

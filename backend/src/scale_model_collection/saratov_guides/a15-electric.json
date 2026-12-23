@@ -1,0 +1,46 @@
+{
+  "item_id": "f03f1fbc-69ad-4ace-8166-5b9f8b613b7f",
+  "number": "A15",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "Саратовская модель ГАЗ-13 «Чайка» с работающими фарами.",
+    "en": "Saratov GAZ-13 Chaika scale model with working headlights."
+  },
+  "generations": [
+    {
+      "key": "electric",
+      "period": "≈1980–1982",
+      "label": {
+        "ru": "С работающими огнями",
+        "en": "Working lights"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У этой «Чайки» знакомство лучше начать с багажника. В нём предусмотрено место для батарейки, от которой загорались передние и задние огни. Для электрического исполнения пришлось изменить и кузов, и салон.\n\nЧасть оставшихся кузовов затем попала в обычную серию. Чтобы узнать настоящую электрическую «Чайку», осмотрите контакты и проводку. Одна лишь выемка под батарейку ещё не даёт ответа.\n\nНа вкладыше ищите артикул 169Д и цену 19 рублей 50 копеек. Семейный номер остался А15. Позднее старые коробки использовали повторно, поэтому даже точная надпись на упаковке требует сверки с самой машинкой.",
+        "en": "Start in the boot. A battery powered the front and rear lights, requiring changes to both body and interior.\n\nSome leftover shells entered ordinary production. Check contacts and wiring as well as the battery recess.\n\nLook for 169Д and a price of 19 roubles 50 kopecks. The family retained A15. Boxes were reused, so check the car inside too."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "c0ab8b50-74a8-5363-bf21-8ee675a69aea",
+      "generation": "electric",
+      "colour_id": "c40e4ca3-b919-525c-9a8c-36337bc0fdd4",
+      "colour_key": "black",
+      "evidence": "Досье экземпляра 14.12"
+    }
+  ],
+  "options": [
+    {
+      "id": "c0ab8b50-74a8-5363-bf21-8ee675a69aea",
+      "generations": [
+        "electric"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · A15"
+    }
+  ]
+}

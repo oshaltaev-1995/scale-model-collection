@@ -5,6 +5,7 @@ import { of } from 'rxjs';
 import { vi } from 'vitest';
 
 import { AuthService, AuthUser } from '../core/auth.service';
+import { CatalogueReportContext } from '../core/catalogue-report';
 import { LocaleService } from '../core/locale.service';
 import { CatalogueNavigationService } from './catalogue-navigation.service';
 import { PublicShell } from './public-shell';
@@ -20,7 +21,7 @@ describe('PublicShell catalogue navigation', () => {
   const series = vi.fn();
   const viewer = signal<Pick<
     AuthUser,
-    'is_owner_admin' | 'is_catalogue_reviewer' | 'is_community_moderator'
+    'is_owner_admin' | 'is_site_admin' | 'is_catalogue_reviewer' | 'is_community_moderator'
   > | null>(null);
 
   beforeEach(async () => {
@@ -59,6 +60,51 @@ describe('PublicShell catalogue navigation', () => {
     vi.useRealTimers();
   });
 
+  it('offers guest reports next to Contacts and closes the dialog on navigation', async () => {
+    const trigger = root.querySelector<HTMLButtonElement>('.footer-information .report-error')!;
+    expect(trigger.previousElementSibling?.textContent?.trim()).toBe('Contacts');
+    const original = Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, 'showModal');
+    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
+      configurable: true,
+      value(this: HTMLDialogElement) {
+        this.open = true;
+      },
+    });
+    try {
+      await router.navigateByUrl('/catalogue/search?q=personal&return=secret#token');
+      trigger.click();
+      fixture.detectChanges();
+      const dialog = root.querySelector<HTMLDialogElement>('dialog[open]')!;
+      expect(dialog.querySelector('h2')?.textContent).toContain(
+        'Help us make the catalogue more accurate',
+      );
+      const mail = new URL(dialog.querySelector('a')!.href);
+      expect(mail.protocol).toBe('mailto:');
+      expect(mail.pathname).toBe('support@omaverstas.com');
+      expect(mail.searchParams.get('body')?.trim()).toBe(
+        'https://omaverstas.com/en/catalogue/search',
+      );
+      await router.navigateByUrl('/account');
+      fixture.detectChanges();
+      expect(root.querySelector('app-catalogue-report-dialog')).toBeNull();
+    } finally {
+      if (original) Object.defineProperty(HTMLDialogElement.prototype, 'showModal', original);
+      else Reflect.deleteProperty(HTMLDialogElement.prototype, 'showModal');
+    }
+  });
+
+  it.each([
+    '/collections/items/mine',
+    '/reset-password?token=secret',
+    '/catalogue/manage/items/hidden',
+    '/wishlist',
+    '/account',
+  ])('omits private context for %s', (route) => {
+    const draft = TestBed.inject(CatalogueReportContext).draft(route, 'en');
+    expect(draft.model).toBe('');
+    expect(draft.href).toBe('mailto:support@omaverstas.com?subject=Catalogue%20error');
+  });
+
   async function openCatalogue(): Promise<HTMLButtonElement> {
     const trigger = root.querySelector<HTMLButtonElement>('.catalogue-disclosure')!;
     trigger.focus();
@@ -86,24 +132,34 @@ describe('PublicShell catalogue navigation', () => {
     expect(root.querySelector('#mila-public-navigation a[href="/admin"]')).toBeNull();
   });
 
-  it('exposes Management only to the owner and closes the mobile drawer on navigation', async () => {
-    viewer.set({ is_owner_admin: true, is_catalogue_reviewer: true });
+  it('ignores obsolete catalogue grants in old sessions', () => {
+    viewer.set({ is_catalogue_reviewer: true });
     fixture.detectChanges();
-    expect(root.querySelector('.main-navigation a[href="/admin"]')?.textContent?.trim()).toBe(
-      'Management',
-    );
-    root.querySelector<HTMLButtonElement>('.menu-toggle')!.click();
-    fixture.detectChanges();
-    await fixture.whenStable();
-    root.querySelector<HTMLAnchorElement>('#mila-public-navigation a[href="/admin"]')!.click();
-    fixture.detectChanges();
-    await fixture.whenStable();
-    expect(router.url).toBe('/admin');
-    expect(root.querySelector('#mila-public-navigation')).toBeNull();
-    viewer.set({ is_owner_admin: false, is_catalogue_reviewer: true });
-    fixture.detectChanges();
+    expect(root.querySelector('.main-navigation a[href="/catalogue/review"]')).toBeNull();
     expect(root.querySelector('.main-navigation a[href="/admin"]')).toBeNull();
   });
+
+  it.each([true, false])(
+    'exposes Management to both administrators and closes the mobile drawer (owner %s)',
+    async (owner) => {
+      viewer.set({ is_owner_admin: owner, is_site_admin: !owner, is_catalogue_reviewer: false });
+      fixture.detectChanges();
+      expect(root.querySelector('.main-navigation a[href="/admin"]')?.textContent?.trim()).toBe(
+        'Management',
+      );
+      root.querySelector<HTMLButtonElement>('.menu-toggle')!.click();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      root.querySelector<HTMLAnchorElement>('#mila-public-navigation a[href="/admin"]')!.click();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(router.url).toBe('/admin');
+      expect(root.querySelector('#mila-public-navigation')).toBeNull();
+      viewer.set({ is_owner_admin: false, is_catalogue_reviewer: true });
+      fixture.detectChanges();
+      expect(root.querySelector('.main-navigation a[href="/admin"]')).toBeNull();
+    },
+  );
 
   it('loads the menu lazily and supports keyboard focus, Shift+Tab and Escape without a route change', async () => {
     expect(menu).not.toHaveBeenCalled();
@@ -253,7 +309,6 @@ describe('PublicShell catalogue navigation', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     for (const path of [
-      '/collections',
       '/collections/local',
       '/items/item-a',
       '/analytics',
@@ -273,6 +328,7 @@ describe('PublicShell catalogue navigation', () => {
     ])
       expect(root.querySelector(`a[href="${path}"]`)).toBeNull();
     expect(root.querySelector('.utility-navigation a[href="/wishlist"]')).not.toBeNull();
+    expect(root.querySelector('.utility-navigation a[href="/collections"]')).not.toBeNull();
     expect(root.querySelector('.main-navigation a[href="/catalogue"]')).not.toBeNull();
   });
 });

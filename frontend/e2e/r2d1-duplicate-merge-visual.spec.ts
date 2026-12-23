@@ -155,7 +155,7 @@ async function mockApplication(page: Page, scenario: Scenario): Promise<void> {
         default_collection_id: '72d10000-0000-4000-8000-000000000010',
         default_collection_name: 'R2D1 isolated collection',
         is_owner_admin: scenario.role === 'owner',
-        is_catalogue_reviewer: scenario.role === 'reviewer',
+        is_site_admin: scenario.role === 'reviewer',
         is_community_moderator: false,
       }),
     ),

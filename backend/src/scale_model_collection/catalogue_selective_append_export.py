@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import hashlib
-from typing import Any, Literal
+from typing import Any
 from uuid import UUID
 
 from sqlalchemy import select, text
@@ -13,7 +13,9 @@ from sqlalchemy.sql.elements import ColumnElement
 from scale_model_collection.catalogue_media_review import public_rows_from_cohort_publications
 from scale_model_collection.catalogue_selective_append import (
     ACTOR_FIELDS,
+    APPEND_SOURCE_REVISIONS,
     TABLE_ORDER,
+    AppendTargetRevision,
     SelectiveAppendBundle,
     SelectiveAppendError,
     _reflect,
@@ -40,7 +42,7 @@ async def export_avd_bundle(
     expected_media_sha256_by_item: dict[UUID, str],
     expected_logo_sha256: str,
     storage: Any,
-    target_revision: Literal["20261117_0080", "20261213_0086"] = "20261117_0080",
+    target_revision: AppendTargetRevision = "20261117_0080",
 ) -> tuple[SelectiveAppendBundle, dict[str, bytes]]:
     """Export only the caller's frozen exact identities; never discover or create scope."""
     if await session.scalar(text("SHOW transaction_isolation")) not in {
@@ -50,7 +52,8 @@ async def export_avd_bundle(
         raise SelectiveAppendError("APPEND_EXPORT_CONSISTENT_SNAPSHOT_REQUIRED")
     if await session.scalar(text("SHOW transaction_read_only")) != "on":
         raise SelectiveAppendError("APPEND_EXPORT_READ_ONLY_TRANSACTION_REQUIRED")
-    if await session.scalar(text("SELECT version_num FROM alembic_version")) != "20261213_0086":
+    source_revision = await session.scalar(text("SELECT version_num FROM alembic_version"))
+    if source_revision not in APPEND_SOURCE_REVISIONS:
         raise SelectiveAppendError("APPEND_EXPORT_SOURCE_SCHEMA_CHANGED")
     metadata = await _reflect(session, list(TABLE_ORDER))
     ids = list(sku_to_item_id.values())
@@ -197,7 +200,7 @@ async def export_avd_bundle(
                 row["review_metadata_json"] = metadata_json
     payload = {
         "schema_version": "avd-selective-append-v1",
-        "source_revision": "20261213_0086",
+        "source_revision": source_revision,
         "target_revision": target_revision,
         "root_review_sha256": root_review_sha256,
         "manufacturer_id": str(manufacturer_id),

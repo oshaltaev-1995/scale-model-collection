@@ -1,0 +1,159 @@
+{
+  "item_id": "cbffb2b6-feed-4a0a-8eca-b218b0460dca",
+  "number": "A7",
+  "civilian_execution_id": "24be36ed-966e-53ec-abd1-a05ff4b4e9fb",
+  "description": {
+    "ru": "У 403-го два детства. Первую серию выпускали всего несколько лет. Когда модель вернулась в девяностые, её силуэт почти не изменился, зато двери уже не открывались.\n\nСначала осмотрите зазор у двери. Если створка отдельная, загляните в багажник и посмотрите, как устроены петли. Так можно различить даже соседние годы первой серии.",
+    "en": "The 403 had two lives. Its first run lasted only a few years. When it returned in the nineties the outline was much the same, but the doors were fixed.\n\nCheck the door seams, then look inside the boot. The floor and hinges help separate even consecutive years of the first run."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "production_ref": "transfer",
+      "period": "1976–1978",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Открывающиеся двери",
+        "en": "Opening doors"
+      },
+      "text": {
+        "ru": "У первых машинок чаще всего чёрное днище, хотя известны охристые и синие в цвет кузова. В 1977 году в багажнике появился пол и изменились петли. К 1978 году первая серия подошла к концу.",
+        "en": "Most early bases are black, though ochre and blue ones match the body. A boot floor and new hinges arrived in 1977. The first run ended in 1978."
+      }
+    },
+    {
+      "key": "return",
+      "production_ref": "radon-agat",
+      "period": "≈1994–1999",
+      "label": {
+        "ru": "Возвращение в серию",
+        "en": "Return to production"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У возобновлённого 403-го рамки дверей стали частью металлического кузова. Линия по контуру двери осталась. Прежде чем пробовать её открыть, посмотрите на стойки изнутри.",
+        "en": "The door frames became integral to the metal body. The outline remained, so look inside at the pillars before trying to open a door."
+      }
+    },
+    {
+      "key": "reissue",
+      "production_ref": "reissue",
+      "period": "≈2000–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Упрощённая отделка",
+        "en": "Simpler trim"
+      },
+      "text": {
+        "ru": "У более поздних машин сравните отделку бамперов, колёса и пластик салона. Изменения шли постепенно, и один только цвет кузова мало говорит о времени сборки.",
+        "en": "Compare bumper finish, wheels and cabin plastic. The changes were gradual and body colour alone tells little about assembly dates."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "24be36ed-966e-53ec-abd1-a05ff4b4e9fb",
+      "generation": "early",
+      "colour_id": "dd1a2b07-b834-5d4b-9ab5-71bced44d2b3",
+      "colour_key": "blue",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a7 · early · blue red"
+    },
+    {
+      "execution_id": "24be36ed-966e-53ec-abd1-a05ff4b4e9fb",
+      "generation": "early",
+      "colour_id": "b0e516b8-a9cc-5b76-99b8-13a9aedd33d8",
+      "colour_key": "red",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a7 · early · blue red"
+    },
+    {
+      "generation": "early",
+      "execution_id": "24be36ed-966e-53ec-abd1-a05ff4b4e9fb",
+      "colour_id": "b634578e-130e-512b-af23-6f181acad6eb",
+      "colour_key": "ochre",
+      "evidence": "Реестр цветов, IV.1976"
+    },
+    {
+      "generation": "early",
+      "execution_id": "24be36ed-966e-53ec-abd1-a05ff4b4e9fb",
+      "colour_id": "6654545b-aea2-53f3-bc3d-ac5090f080bf",
+      "colour_key": "canary",
+      "evidence": "S08, ранний без пола багажника"
+    }
+  ],
+  "options": [
+    {
+      "id": "24be36ed-966e-53ec-abd1-a05ff4b4e9fb",
+      "generations": [
+        "early",
+        "return",
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "ochre",
+          "name": {
+            "ru": "Охра",
+            "en": "Ochre"
+          },
+          "hex": "#B38D4A",
+          "generations": [
+            "early"
+          ],
+          "evidence": "Реестр цветов, IV.1976"
+        },
+        {
+          "key": "canary",
+          "name": {
+            "ru": "Канареечный",
+            "en": "Canary"
+          },
+          "hex": "#EED95A",
+          "generations": [
+            "early"
+          ],
+          "evidence": "S08, ранний без пола багажника"
+        },
+        {
+          "key": "corrida",
+          "name": {
+            "ru": "Коррида",
+            "en": "Corrida red"
+          },
+          "hex": "#B9543D",
+          "generations": [],
+          "evidence": "COL-OBS-038 · S02 · без даты"
+        },
+        {
+          "key": "lilac",
+          "name": {
+            "ru": "Сиреневый",
+            "en": "Lilac"
+          },
+          "hex": "#AFA0C2",
+          "generations": [],
+          "evidence": "COL-OBS-143 · S29 · без даты"
+        },
+        {
+          "key": "scarlet",
+          "name": {
+            "ru": "Алый",
+            "en": "Scarlet"
+          },
+          "hex": "#D24938",
+          "generations": [],
+          "evidence": "COL-OBS-144 · S29 · без даты"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A7"
+    }
+  ]
+}

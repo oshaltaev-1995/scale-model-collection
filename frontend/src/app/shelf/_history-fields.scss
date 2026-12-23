@@ -1,0 +1,28 @@
+input,
+select,
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #85919e;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font: inherit;
+  color: #192431;
+  background: transparent;
+  min-height: 46px;
+  resize: vertical;
+}
+:is(input, textarea, select, summary, button):focus-visible {
+  outline: 2px solid #a8393c;
+  outline-offset: 2px;
+}
+select {
+  appearance: none;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23243447' stroke-linecap='round' stroke-width='1.5'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+  background-position: right 10px center;
+  background-size: 16px;
+  background-repeat: no-repeat;
+}

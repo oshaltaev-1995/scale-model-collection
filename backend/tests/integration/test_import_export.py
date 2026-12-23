@@ -23,6 +23,7 @@ from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import func, select, text, update
 from sqlalchemy.ext.asyncio import AsyncSessionTransaction
 from tests.destructive_safety import isolated_database_url, isolated_s3_bucket
+from tests.legacy_import_fixture import router as historical_imports
 
 from scale_model_collection import portable_restore as portable_restore_module
 from scale_model_collection.catalogue_domain import CatalogueMutationService
@@ -38,7 +39,6 @@ from scale_model_collection.jobs import Worker
 from scale_model_collection.models import (
     Acquisition,
     BackgroundJob,
-    CatalogueItem,
     CharacteristicDefinition,
     Collection,
     CollectionCategory,
@@ -216,6 +216,7 @@ async def phase6_context(
     if isinstance(storage, TrackingS3Storage):
         await storage.ensure_bucket(allowed_origin=ORIGIN)
     app = create_app(settings=settings, database=database, storage=storage)
+    app.include_router(historical_imports)
     async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as client:
         yield client, database, settings, storage
     if isinstance(storage, TrackingS3Storage):
@@ -557,7 +558,7 @@ async def _prepare_deleted_portable_restore(
         assert owner_id is not None
         source_key = f"originals/{owner_id}/{source_media_id}/original"
         await storage.put(key=source_key, body=source_body, content_type="image/jpeg")
-        deleted_at = datetime(2023, 2, 1, tzinfo=UTC)
+        deleted_at = utcnow() - timedelta(days=10)
         session.add(
             CollectionItem(
                 id=source_item_id,
@@ -2194,6 +2195,46 @@ async def test_portable_v13_legacy_item_without_issue_number_restores_null(
 
 
 @pytest.mark.integration
+async def test_backup_skips_final_deletions_before_cleanup(
+    phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, storage = phase6_context
+    headers = await _register_login(client, database, settings, "backup-trash@example.com")
+    collection_id = UUID((await client.get("/api/v1/collections")).json()[0]["id"])
+    async with database.sessions.begin() as session:
+        owner_id = await session.scalar(
+            select(Collection.owner_user_id).where(Collection.id == collection_id)
+        )
+        now = utcnow()
+        for name, deadline in (("recoverable", now + timedelta(days=29)), ("purged", now)):
+            session.add(
+                CollectionItem(
+                    owner_user_id=owner_id,
+                    collection_id=collection_id,
+                    name=name,
+                    lifecycle_status="owned",
+                    holding_role="collection",
+                    visibility="private",
+                    deleted_at=now - timedelta(days=1),
+                    purge_after=deadline,
+                    deletion_generation_id=uuid4(),
+                )
+            )
+
+    result = await client.post("/api/v1/exports", headers=headers, json={"scope": "all"})
+    assert result.status_code == 201
+    job_id = result.json()["id"]
+    assert (
+        await _run_until(database, settings, storage, ExportJob, job_id, {"ready", "failed"})
+        == "ready"
+    )
+    archive_bytes = storage.objects[f"exports/{owner_id}/{job_id}/collection-export.zip"]
+    with zipfile.ZipFile(BytesIO(archive_bytes)) as archive:
+        tables = json.loads(archive.read("data.json"))["tables"]
+    assert [row["name"] for row in tables["CollectionItems"]] == ["recoverable"]
+
+
+@pytest.mark.integration
 async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isolation(
     phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
 ) -> None:
@@ -2207,9 +2248,19 @@ async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isol
         owner_id = await session.scalar(
             select(Collection.owner_user_id).where(Collection.id == default_collection_id)
         )
-        catalogue_id = await session.scalar(
-            select(CatalogueItem.id).order_by(CatalogueItem.id).limit(1)
-        )
+        catalogue = CatalogueMutationService(session)
+        maker = await catalogue.create_manufacturer(f"Backup maker {uuid4().hex}")
+        model = await catalogue.create_item(manufacturer_id=maker.id, name="Exported model")
+        catalogue_id = model.id
+        selection = {
+            "item_id": str(catalogue_id),
+            "generation_key": "numbered",
+            "generation": {"ru": "Номерные", "en": "Numbered"},
+            "execution_id": "guide-civilian",
+            "execution": {"ru": "Гражданское", "en": "Civilian"},
+            "colour_id": "guide-blue",
+            "colour": {"ru": "Синий", "en": "Blue"},
+        }
         assert owner_id is not None
         session.add(
             Collection(
@@ -2245,6 +2296,7 @@ async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isol
                 owner_user_id=owner_id,
                 collection_id=source_collection_id,
                 catalogue_item_id=catalogue_id if index == 0 else None,
+                catalogue_selection=selection if index == 0 else None,
                 name="Duplicate physical model" if index < 2 else f"Round-trip item {index}",
                 lifecycle_status="sold" if index == 21 else "owned",
                 holding_role="duplicate" if index == 1 else "collection",
@@ -2257,8 +2309,8 @@ async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isol
             session.add(item)
             items.append(item)
         await session.flush()
-        old_deleted_at = datetime(2024, 1, 1, tzinfo=UTC)
-        old_purge_after = datetime(2024, 1, 31, tzinfo=UTC)
+        old_deleted_at = utcnow() - timedelta(days=10)
+        old_purge_after = old_deleted_at + timedelta(days=30)
         source_owned_generation = uuid4()
         source_terminal_generation = uuid4()
         items[20].deleted_at = old_deleted_at
@@ -2393,6 +2445,9 @@ async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isol
         if row["collection_id"] == str(source_collection_id)
     ]
     assert len(source_items) == 22
+    assert [row["catalogue_selection"] for row in source_items if row["catalogue_item_id"]] == [
+        selection
+    ]
     assert (
         next(row for row in source_items if row["private_notes"] == "private-0")["issue_number"]
         == "007"
@@ -2421,6 +2476,10 @@ async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isol
     )
     preview = (await client.get(f"/api/v1/restores/{restore_id}")).json()
     assert preview["preview"]["counts"]["CollectionItems"] == 22
+    assert preview["preview"]["existing_items"] == 22
+    assert preview["preview"]["already_restored"] is False
+    assert preview["preview"]["sections"]["trash"] == 2
+    assert sum(preview["preview"]["sections"].values()) == 22
     assert preview["preview"]["photos"] == 2
     assert preview["preview"]["publication_policy"] == "new_private_collections"
     apply = await client.post(
@@ -2452,6 +2511,34 @@ async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isol
         )
     ).json()["status"] == "completed"
 
+    # Re-uploading the web bundle must not recreate rows already restored from its inner ZIP.
+    package = BytesIO()
+    with zipfile.ZipFile(package, "w") as outer:
+        outer.writestr("backup.zip", archive_bytes)
+        outer.writestr("report.pdf", b"view only")
+    again = await client.post("/api/v1/restores", headers=headers, json={"filename": "web.zip"})
+    second = again.json()["job"]["id"]
+    storage.objects[again.json()["upload"]["fields"]["key"]] = package.getvalue()
+    assert (
+        await client.post(f"/api/v1/restores/{second}/finalize", headers=headers)
+    ).status_code == 200
+    assert (
+        await _run_until(
+            database, settings, storage, PortableRestoreJob, second, {"ready_to_apply", "failed"}
+        )
+        == "ready_to_apply"
+    )
+    repeated = (await client.get(f"/api/v1/restores/{second}")).json()
+    assert repeated["preview"]["already_restored"] is True
+    assert repeated["source_sha256"] == preview["source_sha256"]
+    rejected = await client.post(
+        f"/api/v1/restores/{second}/apply",
+        headers=headers,
+        json={"source_sha256": repeated["source_sha256"]},
+    )
+    assert rejected.status_code == 409
+    assert rejected.json()["detail"]["code"] == "RESTORE_ALREADY_APPLIED"
+
     restored_collection_ids = [UUID(value) for value in completed["result"]["collection_ids"]]
     async with database.sessions() as session:
         restored_collections = list(
@@ -2482,6 +2569,14 @@ async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isol
             .all()
         )
         assert len(restored_items) == 22
+        assert [item.catalogue_selection for item in restored_items if item.catalogue_item_id] == [
+            selection
+        ]
+        assert all(
+            item.catalogue_selection is None
+            for item in restored_items
+            if not item.catalogue_item_id
+        )
         assert sum(item.name == "Duplicate physical model" for item in restored_items) == 2
         assert next(
             item for item in restored_items if item.private_notes == "private-0"
@@ -2505,7 +2600,7 @@ async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isol
         ):
             assert restored_deleted.deleted_at is not None
             assert restored_deleted.purge_after is not None
-            assert restored_deleted.deleted_at > old_purge_after
+            assert restored_deleted.deleted_at > old_deleted_at
             assert restored_deleted.purge_after - restored_deleted.deleted_at == timedelta(days=30)
             assert restored_deleted.deletion_generation_id is not None
             assert restored_deleted.deletion_generation_id != source_generation
@@ -2670,8 +2765,8 @@ async def test_portable_apply_commit_boundary_is_atomic_and_retry_preserves_dele
     source_item_id = uuid4()
     source_media_id = uuid4()
     source_body = _jpeg("purple")
-    old_deleted_at = datetime(2023, 1, 1, tzinfo=UTC)
-    old_purge_after = datetime(2023, 1, 31, tzinfo=UTC)
+    old_deleted_at = utcnow() - timedelta(days=10)
+    old_purge_after = old_deleted_at + timedelta(days=30)
     async with database.sessions.begin() as session:
         owner_id = await session.scalar(
             select(Collection.owner_user_id).where(Collection.id == source_collection_id)
@@ -2802,7 +2897,7 @@ async def test_portable_apply_commit_boundary_is_atomic_and_retry_preserves_dele
         restored_item = restored_items[0]
         assert restored_item.id != source_item_id
         assert restored_item.deleted_at is not None
-        assert restored_item.deleted_at > old_purge_after
+        assert restored_item.deleted_at > old_deleted_at
         assert restored_item.purge_after == restored_item.deleted_at + timedelta(days=30)
         assert restored_item.deletion_generation_id is not None
         purge_jobs = list(

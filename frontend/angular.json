@@ -73,6 +73,12 @@
               "namedChunks": true
             },
             "native": {
+              "fileReplacements": [
+                {
+                  "replace": "src/app/staff.routes.ts",
+                  "with": "src/app/staff.routes.native.ts"
+                }
+              ],
               "outputPath": "dist/scale-model-collection-native",
               "serviceWorker": false,
               "sourceMap": false

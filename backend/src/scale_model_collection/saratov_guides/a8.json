@@ -1,0 +1,432 @@
+{
+  "item_id": "a349bb9a-6491-406f-b91e-a7ffb6778fd2",
+  "number": "A8",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "Основой патрульной модели с индексом А8 был «Москвич-412». Известны и ошибочно выпущенные 408-е с индексом А8. Увидев на патрульной машинке днище «Москвич-408» с номером А1, учтите, что его переставили с другой модели. Заводского выпуска ГАИ под номером А1 не было.\n\nПоверните патрульный «Москвич» багажником к себе. Три буквы «ГАИ» выдают историю выпуска лучше, чем привычное сочетание жёлтого и синего. Сначала их переводили на кузов с подложки, потом стали печатать прямо на краске.\n\nГраницы между вариантами условны. У машинок с одинаковым рисунком могут различаться винт, крепление капота и маячок. Поэтому первые выпуски удобнее сравнивать в порядке смены деталей.",
+    "en": "The A8 patrol car was based on the Moskvich-412. Some Moskvich-408s also left the factory with the A8 index by mistake. If a patrol car has a Moskvich-408 base marked A1, the base came from another model. The factory never issued an A1 patrol car.\n\nTurn the patrol car around. The three letters on the boot tell more than the familiar yellow and blue. Transfers came first, followed by direct printing.\n\nIdentical graphics can accompany different screws, bonnet fittings and beacons. The earliest versions are best arranged by the order of these changes."
+  },
+  "generations": [
+    {
+      "key": "stripe",
+      "period": "№ 1",
+      "label": {
+        "ru": "Крашеная полоса",
+        "en": "Painted stripe"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Боковую полосу наносили краской, а герб и тонкие буквы на багажнике переводили отдельно. Овала вокруг букв ещё нет. Встречаются два ранних типа капота.",
+        "en": "The stripe was painted. The crest and slim letters were transfers, with no oval around the letters. Two early bonnet types occur."
+      }
+    },
+    {
+      "key": "oval",
+      "period": "№ 2",
+      "label": {
+        "ru": "Декаль с овалом",
+        "en": "Oval transfer"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Теперь и полоса переводная. На багажнике у букв появилась овальная рамка. При боковом освещении иногда виден прозрачный край плёнки.",
+        "en": "The stripe became a transfer too. An oval surrounds the lettering. Side lighting may reveal a transparent film edge."
+      }
+    },
+    {
+      "key": "bold",
+      "period": "№ 3",
+      "label": {
+        "ru": "Жирный шрифт",
+        "en": "Bold lettering"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У первых машин с тампопечатью буквы заметно толще, а рамка снова исчезла. У известного экземпляра 1977 года ещё раннее положение винта. Точный тип капота для всей партии пока не установлен.",
+        "en": "The first pad-printed letters are thicker and lose the oval. A reported 1977 car retains the early screw position. Its bonnet need not represent the whole batch."
+      }
+    },
+    {
+      "key": "screw",
+      "period": "№ 4",
+      "label": {
+        "ru": "Печатный овал",
+        "en": "Printed oval"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Рамка вернулась, теперь её печатали вместе с буквами. На этой стадии винт смещён к передней оси, а капот уже третьего типа. В семействе винт начали переносить ещё весной 1977 года.",
+        "en": "The frame returned as part of the print. Look for a screw near the front axle and the third bonnet type. The family began moving the screw in spring 1977."
+      }
+    },
+    {
+      "key": "drop",
+      "period": "№ 5a",
+      "label": {
+        "ru": "Номерные с «каплей»",
+        "en": "Numbered with teardrop beacon"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Рисунок на багажнике сохранился, зато появился капот последнего типа. На днище ещё читается А8. Известна машинка с каплевидным фонарём и коробкой за июль 1983 года.",
+        "en": "The boot artwork continued with the final bonnet type and an A8 base. A teardrop beacon is recorded with a July 1983 box."
+      }
+    },
+    {
+      "key": "cup",
+      "period": "№ 5b",
+      "label": {
+        "ru": "Номерные со «стаканом»",
+        "en": "Numbered with cylindrical beacon"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У фонаря появились прямые стенки. Коллекционеры называют такой маячок «стаканом». Его точную дату появления ещё предстоит установить, поэтому проверьте и номер снизу.",
+        "en": "The beacon acquired straight sides. Its introduction date is uncertain, so check that the base still carries the number."
+      }
+    },
+    {
+      "key": "post",
+      "period": "№ 6",
+      "label": {
+        "ru": "Без номера А8",
+        "en": "Without A8"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Поздние патрульные машины выпускали на базе «Москвича-412». Даже когда с днища исчез номер А8, их по-прежнему можно было узнать по надписям на кузове и маячку на крыше. Самый распространённый цвет у машин без номера А8 — жёлтый. Встречаются и белые, серые и оранжевые экземпляры.\n\nКак и у гражданского седана, у патрульного «Москвича» встречаются три решётки. Чаще ставили прямоугольные фары, но бывают и две или четыре круглые. У поздних машин круглые стёкла гладкие, а между прямоугольными фарами уже нет толстой поперечной полосы. Поэтому для определения выпуска так важны ещё и маячок с рисунком на кузове.",
+        "en": "Later patrol cars were based on the Moskvich-412. Even after the A8 number disappeared from the base, the body markings and roof beacon made these cars easy to recognise. Yellow was the most common colour on cars without the A8 number. White, grey and orange examples also exist.\n\nThe patrol car shared the civilian saloon’s three grilles. Rectangular lamps were most common, but pairs or sets of four round lamps also occur. Later round lenses are smooth and later rectangular lamps lack the heavy bar between them. The beacon and body markings help narrow down the release."
+      }
+    },
+    {
+      "key": "russia",
+      "production_ref": "marks",
+      "period": "№ 7",
+      "label": {
+        "ru": "Российские выпуски",
+        "en": "Russian releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "В 1990-е годы патрульные «Москвичи-412» по-прежнему выпускали в привычной жёлтой окраске. Встречаются и белые, серые и оранжевые машины. На дверях сохранился герб СССР, а на крыше — синий цилиндрический маячок, который коллекционеры называют «стаканом». Оба признака знакомы по постномерным «Москвичам», поэтому по одному лишь гербу отличить российский выпуск от советского нельзя.",
+        "en": "In the 1990s the Moskvich-412 patrol car still came in its familiar yellow, as well as white, grey and orange. The Soviet emblem on the doors and the blue cylindrical roof beacon, known to collectors as the “cup”, carried over from the post-numbered cars. The emblem alone therefore cannot distinguish a Russian release from a Soviet one."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "44bfc72b-1f0b-557e-82f6-17a78def4833",
+      "generation": "cup",
+      "colour_id": "202bd5da-80e4-5843-8e46-75eb5317a992",
+      "colour_key": "yellow",
+      "evidence": "А8 · схема U1, варианты 5б, 1–4"
+    },
+    {
+      "execution_id": "6d4e1ac7-bb44-5380-b1e0-516e9c47236f",
+      "generation": "stripe",
+      "colour_id": "6529fede-4984-53b3-83ee-e1030402efab",
+      "colour_key": "yellow",
+      "evidence": "А8 · схема U1, варианты 5б, 1–4"
+    },
+    {
+      "execution_id": "6023bfd9-450c-5852-90ba-d084e9a10dea",
+      "generation": "oval",
+      "colour_id": "78cf7de5-aa63-5f4e-a1a5-2e1273eb53a2",
+      "colour_key": "yellow",
+      "evidence": "А8 · схема U1, варианты 5б, 1–4"
+    },
+    {
+      "execution_id": "003487ba-de1f-54ca-8b2b-0462da4efff9",
+      "generation": "bold",
+      "colour_id": "36557746-2d93-5330-a973-9ca91cc94f60",
+      "colour_key": "yellow",
+      "evidence": "А8 · схема U1, варианты 5б, 1–4"
+    },
+    {
+      "execution_id": "f9cfdf86-696c-5606-85f5-2f44efd7edc8",
+      "generation": "screw",
+      "colour_id": "befa03a3-db62-5cd1-be39-026a30748368",
+      "colour_key": "yellow",
+      "evidence": "А8 · схема U1, варианты 5б, 1–4"
+    },
+    {
+      "generation": "post",
+      "execution_id": "6ccfd70e-f5f3-5357-ae40-62d002d726ed",
+      "colour_id": "0246a8e0-0100-5d89-81c9-c550ca38d3fc",
+      "colour_key": "yellow",
+      "evidence": "Уточнение владельца каталога от 21.12.2026, основной цвет патрульных 412-х без номера А8."
+    },
+    {
+      "generation": "post",
+      "execution_id": "6ccfd70e-f5f3-5357-ae40-62d002d726ed",
+      "colour_id": "5a0bee68-10ad-55fc-acb9-4c102c4bc0cb",
+      "colour_key": "white",
+      "evidence": "08Б, белый без А8"
+    },
+    {
+      "generation": "post",
+      "execution_id": "6ccfd70e-f5f3-5357-ae40-62d002d726ed",
+      "colour_id": "3d394564-255c-5a84-a4f4-a4d1c64ddea1",
+      "colour_key": "gray",
+      "evidence": "Уточнение владельца каталога от 21.12.2026, поздние патрульные Москвичи-412. Точный год по цвету не определяется."
+    },
+    {
+      "generation": "post",
+      "execution_id": "6ccfd70e-f5f3-5357-ae40-62d002d726ed",
+      "colour_id": "fd768a17-d50b-54d8-9356-97faf0cc412f",
+      "colour_key": "orange",
+      "evidence": "Уточнение владельца каталога от 21.12.2026, поздние патрульные Москвичи-412. Точный год по цвету не определяется."
+    },
+    {
+      "generation": "drop",
+      "execution_id": "7416c499-c2f1-5481-8b88-ceed142f8a18",
+      "colour_id": "094393f4-426e-5eed-9dd5-2ad0e9ba4b6a",
+      "colour_key": "yellow-stripe",
+      "evidence": "U1, 5а"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "28ef5f90-6141-5c7c-bd0c-a5a7a2d69d11",
+      "colour_id": "aca5773c-5ddd-50ac-9780-0a6e4d01ba23",
+      "colour_key": "white",
+      "evidence": "U1, российские А8. Уточнение владельца каталога 22.12.2026: герб СССР и цилиндрический маячок сохранились. Согласована общая иллюстрация с постномерным выпуском того же цвета."
+    },
+    {
+      "generation": "russia",
+      "execution_id": "28ef5f90-6141-5c7c-bd0c-a5a7a2d69d11",
+      "colour_id": "4509c800-a3a8-57f5-b1a5-1686d97e0bc6",
+      "colour_key": "gray",
+      "evidence": "U1, российские А8. Уточнение владельца каталога 22.12.2026: герб СССР и цилиндрический маячок сохранились. Согласована общая иллюстрация с постномерным выпуском того же цвета."
+    },
+    {
+      "generation": "russia",
+      "execution_id": "28ef5f90-6141-5c7c-bd0c-a5a7a2d69d11",
+      "colour_id": "20504289-6718-51a2-8f19-ecc354737090",
+      "colour_key": "yellow",
+      "evidence": "U1, российские А8. Уточнение владельца каталога 22.12.2026: герб СССР и цилиндрический маячок сохранились. Согласована общая иллюстрация с постномерным выпуском того же цвета."
+    },
+    {
+      "generation": "russia",
+      "execution_id": "28ef5f90-6141-5c7c-bd0c-a5a7a2d69d11",
+      "colour_id": "3364dd35-8a92-5b3f-a22e-4cd293554c92",
+      "colour_key": "orange",
+      "evidence": "U1, российские А8. Уточнение владельца каталога 22.12.2026: герб СССР и цилиндрический маячок сохранились. Согласована общая иллюстрация с постномерным выпуском того же цвета."
+    }
+  ],
+  "options": [
+    {
+      "id": "44bfc72b-1f0b-557e-82f6-17a78def4833",
+      "generations": [
+        "cup"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · A8"
+    },
+    {
+      "id": "6d4e1ac7-bb44-5380-b1e0-516e9c47236f",
+      "generations": [
+        "stripe"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · A8"
+    },
+    {
+      "id": "6023bfd9-450c-5852-90ba-d084e9a10dea",
+      "generations": [
+        "oval"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · A8"
+    },
+    {
+      "id": "003487ba-de1f-54ca-8b2b-0462da4efff9",
+      "generations": [
+        "bold"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · A8"
+    },
+    {
+      "id": "f9cfdf86-696c-5606-85f5-2f44efd7edc8",
+      "generations": [
+        "screw"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · A8"
+    },
+    {
+      "id": "7416c499-c2f1-5481-8b88-ceed142f8a18",
+      "generations": [
+        "drop"
+      ],
+      "shades": [
+        {
+          "key": "yellow-stripe",
+          "name": {
+            "ru": "Жёлтый с тёмной полосой",
+            "en": "Yellow with dark stripe"
+          },
+          "hex": "#E8BB25",
+          "generations": [
+            "drop"
+          ],
+          "evidence": "U1, 5а"
+        }
+      ],
+      "evidence": "Справочник 1.19 · a8 · ГАИ с каплевидным маячком",
+      "name": {
+        "ru": "ГАИ с каплевидным маячком",
+        "en": "Traffic police, teardrop beacon"
+      },
+      "previous_id": "guide-drop"
+    },
+    {
+      "id": "6ccfd70e-f5f3-5357-ae40-62d002d726ed",
+      "generations": [
+        "post"
+      ],
+      "shades": [
+        {
+          "key": "yellow",
+          "name": {
+            "ru": "Жёлтый",
+            "en": "Yellow"
+          },
+          "hex": "#E5C554",
+          "generations": [
+            "post"
+          ],
+          "evidence": "Уточнение владельца каталога от 21.12.2026, основной цвет патрульных 412-х без номера А8."
+        },
+        {
+          "key": "white",
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "hex": "#FFFFFF",
+          "generations": [
+            "post"
+          ],
+          "evidence": "08Б, белый без А8"
+        },
+        {
+          "key": "gray",
+          "name": {
+            "ru": "Серый",
+            "en": "Grey"
+          },
+          "hex": "#85888A",
+          "generations": [
+            "post"
+          ],
+          "evidence": "Уточнение владельца каталога от 21.12.2026, поздние патрульные Москвичи-412. Точный год по цвету не определяется."
+        },
+        {
+          "key": "orange",
+          "name": {
+            "ru": "Оранжевый",
+            "en": "Orange"
+          },
+          "hex": "#D58B43",
+          "generations": [
+            "post"
+          ],
+          "evidence": "Уточнение владельца каталога от 21.12.2026, поздние патрульные Москвичи-412. Точный год по цвету не определяется."
+        }
+      ],
+      "evidence": "Справочник 1.19 · a8 · ГАИ без номера А8",
+      "name": {
+        "ru": "ГАИ без номера А8",
+        "en": "Traffic police without A8"
+      },
+      "previous_id": "guide-unnumbered"
+    },
+    {
+      "id": "28ef5f90-6141-5c7c-bd0c-a5a7a2d69d11",
+      "generations": [
+        "russia"
+      ],
+      "shades": [
+        {
+          "key": "white",
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "hex": "#FFFFFF",
+          "generations": [
+            "russia"
+          ],
+          "evidence": "U1, российские А8. Уточнение владельца каталога 22.12.2026: герб СССР и цилиндрический маячок сохранились. Согласована общая иллюстрация с постномерным выпуском того же цвета."
+        },
+        {
+          "key": "gray",
+          "name": {
+            "ru": "Серый",
+            "en": "Grey"
+          },
+          "hex": "#85888A",
+          "generations": [
+            "russia"
+          ],
+          "evidence": "U1, российские А8. Уточнение владельца каталога 22.12.2026: герб СССР и цилиндрический маячок сохранились. Согласована общая иллюстрация с постномерным выпуском того же цвета."
+        },
+        {
+          "key": "yellow",
+          "name": {
+            "ru": "Жёлтый",
+            "en": "Yellow"
+          },
+          "hex": "#E5C554",
+          "generations": [
+            "russia"
+          ],
+          "evidence": "U1, российские А8. Уточнение владельца каталога 22.12.2026: герб СССР и цилиндрический маячок сохранились. Согласована общая иллюстрация с постномерным выпуском того же цвета."
+        },
+        {
+          "key": "orange",
+          "name": {
+            "ru": "Оранжевый",
+            "en": "Orange"
+          },
+          "hex": "#D58B43",
+          "generations": [
+            "russia"
+          ],
+          "evidence": "U1, российские А8. Уточнение владельца каталога 22.12.2026: герб СССР и цилиндрический маячок сохранились. Согласована общая иллюстрация с постномерным выпуском того же цвета."
+        }
+      ],
+      "evidence": "Справочник 1.19 · a8 · Милиция",
+      "name": {
+        "ru": "Милиция",
+        "en": "Police"
+      },
+      "previous_id": "guide-police"
+    }
+  ]
+}

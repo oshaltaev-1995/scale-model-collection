@@ -1,0 +1,150 @@
+{
+  "item_id": "fd4d4632-062c-4d33-b85f-172013d6d452",
+  "number": "A26",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "А26 знаком коллекционерам по патрульной «Волге». Однако у самой ранней «Волги» под кузовом могло остаться А14, а надпись А26 встречалась даже на медицинском РАФе. Начните с формы машины и служебного оборудования.",
+    "en": "A26 belongs to the patrol Volga. Early examples can carry A14 and some RAF ambulances even bear A26. Start with the body and service equipment."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "period": "≈1981–1982/83",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Маячок-капля и А14",
+        "en": "Teardrop light and A14"
+      },
+      "text": {
+        "ru": "Ранние машины долго сохраняли основание седана. Ищите каплевидный сигнал и дно без MADE IN USSR. Точный момент перехода на А26 пока неизвестен.",
+        "en": "Early cars retained the saloon base. Look for a teardrop and no English country mark. The exact change to A26 is uncertain."
+      }
+    },
+    {
+      "key": "late",
+      "period": "1983–1986/87",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Две надписи на днище",
+        "en": "Bilingual base"
+      },
+      "text": {
+        "ru": "Название страны теперь читается на двух языках. Сравните форму фонаря и крепление дверей. Эти детали помогают разобраться в переходных партиях.",
+        "en": "The base now names the country in two languages. Compare the beacon and door pivots on intermediate batches."
+      }
+    },
+    {
+      "key": "post",
+      "period": "1986/87–1991",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Пол багажника",
+        "en": "Boot floor"
+      },
+      "text": {
+        "ru": "Откройте багажник. Вместо запаски появляется пол, а дверные оси постепенно переходят на внутренние опоры. Индекс в это время исчезает. Смену маячка на патрульной «Волге» относят примерно к 1986–1987 годам. Для проверки посмотрите, как его основание прилегает к крыше, и сопоставьте с креплением дверей этой же машины.",
+        "en": "Open the boot. A floor replaces the spare, door pivots move to interior supports and the index disappears. Collectors place the patrol Volga’s beacon change around 1986–87. Examine how its base sits on the roof and compare the door mountings on the same car."
+      }
+    },
+    {
+      "key": "russia",
+      "period": "1992–2012",
+      "label": {
+        "ru": "Российские службы",
+        "en": "Russian services"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "На поздних машинах изменились надписи, колёса и отделка. Читайте текст на дверях целиком. Одной знакомой полосы мало для определения службы.",
+        "en": "Later cars have new legends, wheels and trim. Read the doors in full to identify the service."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "b4c9f733-3de9-5f66-bded-d97769370aff",
+      "generation": "post",
+      "colour_id": "dd630690-8a42-5f21-bf2d-cc6d6ac59b42",
+      "colour_key": "orange",
+      "evidence": "Реестр исполнений 14.12 и справочник 1.19"
+    },
+    {
+      "execution_id": "b4c9f733-3de9-5f66-bded-d97769370aff",
+      "generation": "post",
+      "colour_id": "a83b2b27-826d-5a8f-828e-a7f36fb86ec1",
+      "colour_key": "yellow",
+      "evidence": "Реестр исполнений 14.12 и справочник 1.19"
+    },
+    {
+      "execution_id": "b4c9f733-3de9-5f66-bded-d97769370aff",
+      "generation": "russia",
+      "colour_id": "dd630690-8a42-5f21-bf2d-cc6d6ac59b42",
+      "colour_key": "orange",
+      "evidence": "08Б, I.1993"
+    },
+    {
+      "generation": "post",
+      "execution_id": "b4c9f733-3de9-5f66-bded-d97769370aff",
+      "colour_id": "4d0ddcbb-306b-53a6-9a11-385e036de5a0",
+      "colour_key": "gray-stripe",
+      "evidence": "08Б, коробка IX.1991"
+    },
+    {
+      "generation": "early",
+      "execution_id": "b4c9f733-3de9-5f66-bded-d97769370aff",
+      "colour_id": "029973b0-4ab6-5c20-b090-1136c050ca8f",
+      "colour_key": "canary",
+      "evidence": "P26, ранняя канареечная Волга ГАИ, проверить фотографию и пару с коробкой"
+    }
+  ],
+  "options": [
+    {
+      "id": "b4c9f733-3de9-5f66-bded-d97769370aff",
+      "generations": [
+        "early",
+        "late",
+        "post",
+        "russia"
+      ],
+      "shades": [
+        {
+          "key": "gray-stripe",
+          "name": {
+            "ru": "Серый с синей полосой",
+            "en": "Grey with blue stripe"
+          },
+          "hex": "#AAAFAE",
+          "generations": [
+            "post"
+          ],
+          "evidence": "08Б, коробка IX.1991"
+        },
+        {
+          "key": "canary",
+          "name": {
+            "ru": "Канареечный",
+            "en": "Canary"
+          },
+          "hex": "#EED95A",
+          "generations": [
+            "early"
+          ],
+          "evidence": "P26, ранняя канареечная Волга ГАИ, проверить фотографию и пару с коробкой"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A26"
+    }
+  ]
+}

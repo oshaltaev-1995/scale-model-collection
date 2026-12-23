@@ -1,0 +1,250 @@
+{
+  "item_id": "8cf75bb9-476f-4d5f-9c5b-99dd58ccb985",
+  "number": "A39",
+  "civilian_execution_id": "29680167-a144-5ab5-a6e9-eef779b48d1e",
+  "description": {
+    "ru": "У «пятёрки» попробуйте заглянуть под передний бампер. За ним могут скрываться маленькие литые упоры. Их появление помогает выстроить машины в ряд, хотя точный год изменения ещё неизвестен.\n\nДля обычной машины, версии с багажником и раллийной существовали три разных артикула — 249Д, 309Д и 308Д соответственно.",
+    "en": "Look behind the front bumper for small cast stops. They help order the cars even though the changeover date is uncertain.\n\nThe standard, rack and rally cars used separate articles 249Д, 309Д and 308Д respectively."
+  },
+  "generations": [
+    {
+      "key": "numbered",
+      "period": "1983–1986/87",
+      "label": {
+        "ru": "Номерные",
+        "en": "Numbered"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У первых «пятёрок» под передним бампером ещё нет литых упоров. Две красные машины сохранились с коробками за август 1984 года. Известна и коробка за апрель 1985-го. Когда именно в отливке под фарами появились упоры, по этим датам установить пока нельзя.",
+        "en": "The first cars have no cast stops under the front bumper. Two red examples survive with August 1984 boxes. An April 1985 box is also known. The dates alone cannot establish when the stops first appeared beneath the headlights."
+      }
+    },
+    {
+      "key": "transition",
+      "period": "1987–≈1988",
+      "label": {
+        "ru": "Переходные",
+        "en": "Transitional releases"
+      },
+      "clue": {
+        "ru": "Длинная и короткая кромка",
+        "en": "Long and short lips"
+      },
+      "text": {
+        "ru": "Номер на «пятёрке» продержался дольше, чем на многих соседях по серии. Примерно в 1988 году кромку бампера укоротили. Смена бампера и исчезновение номера могли разойтись во времени.",
+        "en": "A39 lasted longer than many other numbers. The bumper lip shortened around 1988, independently of number deletion."
+      }
+    },
+    {
+      "key": "plain",
+      "period": "≈1988–1991",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "Покрытие днища",
+        "en": "Base finish"
+      },
+      "text": {
+        "ru": "На «пятёрке» 1988 года с короткой нижней кромкой бампера ещё можно увидеть старую гальванику и блестящие детали на днище. К декабрю 1989 года относится коробка раллийной машины с артикулом 308Д.\n\nНа рубеже 1990 и 1991 годов часть машин собрали без хромированных деталей на днище. Тогда же на неномерных «пятёрках» снова стала встречаться длинная кромка бампера, знакомая по ранним выпускам.",
+        "en": "A 1988 car with a short bumper lip still has the old plating and bright parts on its base. A rally edition with article code 308Д survives with a December 1989 box.\n\nAround 1990–91 some cars left the factory without plated parts on the base. The long bumper lip familiar from early cars also reappeared on unnumbered examples."
+      }
+    },
+    {
+      "key": "russia",
+      "period": "1992–1999",
+      "label": {
+        "ru": "Российские выпуски",
+        "en": "Russian releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "На основании появляется «Россия». У некоторых машин этого времени на крыше багажная сетка. Её выпускали и раньше, поэтому проверьте ещё маркировку и фактуру коробки.",
+        "en": "Russian lettering appears underneath. Some cars carry roof baskets, which also existed earlier. Check the base and box texture."
+      }
+    },
+    {
+      "key": "reissue",
+      "production_ref": "reissue",
+      "period": "≈2000–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Новая печать",
+        "en": "Later printing"
+      },
+      "text": {
+        "ru": "У поздних «пятёрок» кромка чаще короткая. Изменились и рисунки на кузове. Чёрная глянцевая окраска встречается у обычной гражданской машины.\n\nНа днище снова появились блестящие детали. Их светлое покрытие хорошо отличается от тёплого оттенка первых «пятёрок».",
+        "en": "Later cars often have short lips and new graphics. Gloss black is recorded on an ordinary civilian car.\n\nPlated parts returned to the base. Their pale finish contrasts with the warmer tint on early cars."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "29680167-a144-5ab5-a6e9-eef779b48d1e",
+      "generation": "numbered",
+      "colour_id": "467ceda1-81d1-5787-a6c9-f613236a1199",
+      "colour_key": "turquoise",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a39 · numbered · turquoise red"
+    },
+    {
+      "execution_id": "29680167-a144-5ab5-a6e9-eef779b48d1e",
+      "generation": "numbered",
+      "colour_id": "6e148ace-5568-57a0-b487-2ed70031cba1",
+      "colour_key": "red",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a39 · numbered · turquoise red"
+    },
+    {
+      "execution_id": "29680167-a144-5ab5-a6e9-eef779b48d1e",
+      "generation": "transition",
+      "colour_id": "33f7f1b9-2f89-5aa9-8f8e-b2ead50efb13",
+      "colour_key": "burgundy",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a39 · transition · burgundy"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "29680167-a144-5ab5-a6e9-eef779b48d1e",
+      "colour_id": "451904fe-5a8c-55db-825d-106c43eef8c0",
+      "colour_key": "black",
+      "evidence": "05Г, 0110"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "fe4a0f3e-5846-5898-b445-e4fc0cd9c366",
+      "colour_id": "f2c46ece-9e19-5ec0-936a-0a22375c09f0",
+      "colour_key": "black-blue",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №51 (E) · R5; R6; R7 · observed · Ritmonexx 4135"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "fe4a0f3e-5846-5898-b445-e4fc0cd9c366",
+      "colour_id": "1f19e43f-ee88-58c7-8375-42e4c70b6bda",
+      "colour_key": "black-white",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №51 (E) · R5; R6; R7 · observed · Model-car.ru А39 №43"
+    }
+  ],
+  "options": [
+    {
+      "id": "29680167-a144-5ab5-a6e9-eef779b48d1e",
+      "generations": [
+        "numbered",
+        "transition",
+        "plain",
+        "russia",
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "black",
+          "name": {
+            "ru": "Чёрный",
+            "en": "Black"
+          },
+          "hex": "#222222",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "05Г, 0110"
+        },
+        {
+          "key": "yellow",
+          "name": {
+            "ru": "Жёлтый",
+            "en": "Yellow"
+          },
+          "hex": "#E5C554",
+          "generations": [],
+          "evidence": "COL-OBS-031 · S02 · без даты"
+        },
+        {
+          "key": "light-grass",
+          "name": {
+            "ru": "Светло-травяной",
+            "en": "Light grass green"
+          },
+          "hex": "#94AD62",
+          "generations": [],
+          "evidence": "COL-OBS-079 · S06 · без даты"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A39"
+    },
+    {
+      "id": "guide-rack",
+      "generations": [
+        "russia"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · a39 · С багажником",
+      "name": {
+        "ru": "С багажником",
+        "en": "Roof rack"
+      }
+    },
+    {
+      "id": "fe4a0f3e-5846-5898-b445-e4fc0cd9c366",
+      "generations": [
+        "transition",
+        "plain",
+        "russia",
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "black-blue",
+          "name": {
+            "ru": "Чёрно-синий · №43",
+            "en": "Black and blue · No. 43"
+          },
+          "hex": "#222222",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №51 (E) · R5; R6; R7 · observed · Ritmonexx 4135"
+        },
+        {
+          "key": "black-white",
+          "name": {
+            "ru": "Чёрно-белый · №43",
+            "en": "Black and white · No. 43"
+          },
+          "hex": "#222222",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №51 (E) · R5; R6; R7 · observed · Model-car.ru А39 №43"
+        },
+        {
+          "key": "red-yellow",
+          "name": {
+            "ru": "Красно-жёлтый",
+            "en": "Red and yellow"
+          },
+          "hex": "#AB3B38",
+          "generations": [],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №51 (E) · R5; R6; R7 · observed"
+        }
+      ],
+      "evidence": "OBS-0108, OBS-0166, артикул 308Д, коробка XII.1989 · Уточнение владельца 22.12.2026 · AutoModels ВАЗ-2105 Инкотекс",
+      "name": {
+        "ru": "Ралли",
+        "en": "Rally"
+      },
+      "note": {
+        "ru": "У двух поздних «пятёрок» с номером 43 чёрные крыша и крылья. Двери, капот и крышку багажника красили в синий или белый. Когда появилась красно-жёлтая версия, пока неизвестно. Расположение и детали рисунка на иллюстрации условны.",
+        "en": "Two later versions carrying number 43 have a black roof and wings. The doors, bonnet and boot lid are blue or white. The date of the red and yellow version remains uncertain. The illustration approximates the design and placement of the markings."
+      },
+      "previous_id": "guide-rally"
+    }
+  ]
+}

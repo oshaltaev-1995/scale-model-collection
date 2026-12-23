@@ -1,0 +1,232 @@
+"""Owner-scoped garage projection. Resolve shelf labels before filtering and paging."""
+
+from dataclasses import dataclass
+from typing import Any, Literal
+from uuid import UUID
+
+from sqlalchemy import Numeric, and_, case, cast, func, or_, select, union_all
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.sql.selectable import Subquery
+
+from scale_model_collection.catalogue_presentation_groups import (
+    saratov_copy_predicate,
+    saratov_label,
+)
+from scale_model_collection.models import (
+    CatalogueItem,
+    CatalogueManufacturer,
+    CatalogueScale,
+    Collection,
+    CollectionItem,
+    LifecycleStatus,
+)
+from scale_model_collection.security import utcnow
+
+ShelfView = Literal["collection", "duplicates", "archive", "trash"]
+ShelfOrder = Literal["catalogue", "title", "article"]
+
+
+@dataclass(frozen=True, slots=True)
+class ShelfRow:
+    item: CollectionItem
+    manufacturer: str | None
+    manufacturer_id: UUID | None
+    saratov: bool
+    catalogue_id: UUID | None
+    scale: str | None
+    issue_number: str | None
+
+
+def _maker_aliases() -> Subquery:
+    """Only turn free text into a link when one published maker matches."""
+    maker = CatalogueManufacturer
+    names = union_all(
+        *(
+            select(func.lower(func.btrim(label)).label("name"), maker.id).where(
+                maker.editorial_state == "published", label.is_not(None)
+            )
+            for label in (maker.name, maker.display_name_ru, maker.display_name_en)
+        )
+    ).subquery()
+    unique = (
+        select(names.c.name)
+        .group_by(names.c.name)
+        .having(func.count(names.c.id.distinct()) == 1)
+        .subquery()
+    )
+    return (
+        select(names.c.name, names.c.id)
+        .join(unique, unique.c.name == names.c.name)
+        .distinct()
+        .subquery()
+    )
+
+
+def section_rows(owner: UUID, section: ShelfView | None, locale: str) -> Subquery:
+    copy, ref, maker = CollectionItem, CatalogueItem, CatalogueManufacturer
+    aliases = _maker_aliases()
+    raw = func.nullif(func.btrim(copy.model_manufacturer), "")
+    public = (
+        select(
+            ref.id,
+            ref.manufacturer_id,
+            ref.display_order,
+            ref.article_number,
+            ref.issue_number,
+            CatalogueScale.display_name.label("scale"),
+        )
+        .join(maker, maker.id == ref.manufacturer_id)
+        .outerjoin(CatalogueScale, CatalogueScale.id == ref.scale_id)
+        .where(
+            ref.editorial_state == "published",
+            ref.merged_into_id.is_(None),
+            maker.editorial_state == "published",
+        )
+    ).subquery()
+    display = maker.display_name_ru if locale == "ru" else maker.display_name_en
+    use_maker = and_(
+        maker.id.is_not(None),
+        or_(
+            copy.catalogue_item_id.is_(None),
+            raw.is_(None),
+            raw == maker.name,
+            raw == maker.display_name_ru,
+            raw == maker.display_name_en,
+        ),
+    )
+    base = (
+        select(
+            copy.id,
+            public.c.id.label("catalogue_id"),
+            saratov_copy_predicate().label("saratov"),
+            case(
+                (use_maker, func.coalesce(func.nullif(func.btrim(display), ""), maker.name)),
+                else_=raw,
+            ).label("maker"),
+            case((use_maker, maker.id)).label("maker_id"),
+            func.coalesce(copy.scale, public.c.scale).label("scale"),
+            func.coalesce(copy.issue_number, public.c.issue_number).label("issue"),
+            func.coalesce(
+                copy.article_number,
+                public.c.article_number,
+                copy.issue_number,
+                public.c.issue_number,
+                copy.model_number,
+            ).label("number"),
+            public.c.display_order,
+        )
+        .select_from(copy)
+        .join(Collection, Collection.id == copy.collection_id)
+        .outerjoin(public, public.c.id == copy.catalogue_item_id)
+        .outerjoin(
+            aliases, and_(copy.catalogue_item_id.is_(None), aliases.c.name == func.lower(raw))
+        )
+        .outerjoin(maker, maker.id == func.coalesce(public.c.manufacturer_id, aliases.c.id))
+        .where(
+            copy.owner_user_id == owner,
+            Collection.owner_user_id == owner,
+            Collection.archived_at.is_(None),
+        )
+    )
+    if section is None:
+        base = base.where(copy.deleted_at.is_(None))
+    elif section == "trash":
+        base = base.where(copy.deleted_at.is_not(None), copy.purge_after > utcnow())
+    elif section == "archive":
+        base = base.where(copy.deleted_at.is_(None), copy.lifecycle_status != LifecycleStatus.OWNED)
+    else:
+        base = base.where(
+            copy.deleted_at.is_(None),
+            copy.archived_at.is_(None),
+            copy.lifecycle_status == LifecycleStatus.OWNED,
+            copy.holding_role == ("duplicate" if section == "duplicates" else "collection"),
+        )
+    rows = base.subquery()
+    # Match the grouping seen on the shelf, including across page boundaries.
+    # Only the display label is normalized. The owner's original text is untouched.
+    label = case((rows.c.saratov, saratov_label(locale)), else_=rows.c.maker)
+    cleaned = func.nullif(func.btrim(func.regexp_replace(label, "[[:space:]]+", " ", "g")), "")
+    manufacturer = func.min(cleaned).over(partition_by=func.lower(cleaned))
+    return select(rows, manufacturer.label("manufacturer")).subquery()
+
+
+async def query_shelf(
+    session: AsyncSession,
+    owner: UUID,
+    *,
+    section: ShelfView,
+    locale: str,
+    page: int,
+    page_size: int,
+    q: str,
+    manufacturer: str,
+    sort: ShelfOrder,
+    include_manufacturers: bool,
+    missing_manufacturer: bool = False,
+) -> tuple[list[ShelfRow], int, list[str] | None, bool | None]:
+    rows = section_rows(owner, section, locale)
+    r = rows.c
+    makers = None
+    has_missing = None
+    if include_manufacturers:
+        labels = (
+            await session.scalars(select(r.manufacturer).distinct().order_by(r.manufacturer))
+        ).all()
+        has_missing = None in labels
+        makers = [name for name in labels if name is not None]
+    copy = CollectionItem
+    query = (
+        select(copy, r.manufacturer, r.maker_id, r.saratov, r.catalogue_id, r.scale, r.issue)
+        .join(rows, rows.c.id == copy.id)
+        .where(copy.owner_user_id == owner)
+    )
+    if missing_manufacturer:
+        query = query.where(r.manufacturer.is_(None))
+    elif manufacturer.strip():
+        query = query.where(
+            func.lower(r.manufacturer) == func.lower(" ".join(manufacturer.split()))
+        )
+    # Search literal words (including % and _) in visible and owner-supplied model fields.
+    if q.strip():
+        values = func.concat_ws(
+            " ",
+            copy.name,
+            copy.prototype_brand,
+            copy.prototype_model,
+            copy.model_manufacturer,
+            r.manufacturer,
+            copy.model_number,
+            copy.article_number,
+            r.number,
+            r.issue,
+            copy.series,
+            r.scale,
+            copy.colour,
+            copy.description,
+            copy.catalogue_selection["family_number"].astext,
+            *(
+                copy.catalogue_selection[key][locale].astext
+                for key in ("generation", "execution", "colour")
+            ),
+        )
+        for word in dict.fromkeys(q.split()):
+            query = query.where(values.icontains(word, autoescape=True))
+    total = int(await session.scalar(select(func.count()).select_from(query.subquery())) or 0)
+    order: list[Any] = [func.lower(r.manufacturer).nulls_last()]
+    if sort == "article":
+        # Owner-entered article numbers can exceed a 32-bit catalogue integer.
+        order.extend(
+            [
+                func.lower(func.regexp_replace(r.number, r"[0-9].*$", "")).nulls_last(),
+                cast(func.substring(r.number, r"([0-9]+)"), Numeric).nulls_last(),
+                func.lower(r.number),
+            ]
+        )
+    elif sort == "catalogue":
+        order.append(copy.deleted_at.desc() if section == "trash" else r.display_order.nulls_last())
+    result = await session.execute(
+        query.order_by(*order, func.lower(copy.name), copy.id)
+        .offset((page - 1) * page_size)
+        .limit(page_size)
+    )
+    return [ShelfRow(*row) for row in result.tuples()], total, makers, has_missing

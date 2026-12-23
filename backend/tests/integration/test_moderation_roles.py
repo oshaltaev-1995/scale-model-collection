@@ -50,7 +50,7 @@ async def test_self_capability_is_private_live_and_independent_from_public_profi
         user.is_catalogue_reviewer = True
     reviewer_only = await client.get("/api/v1/moderation/capabilities")
     assert reviewer_only.json() == {"can_moderate_community": False}
-    assert (await client.get("/api/v1/auth/me")).json()["is_catalogue_reviewer"] is True
+    assert "is_catalogue_reviewer" not in (await client.get("/api/v1/auth/me")).json()
 
     async with database.sessions() as session, session.begin():
         user = (

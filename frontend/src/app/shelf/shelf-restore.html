@@ -1,0 +1,132 @@
+<input #picker hidden type="file" accept=".zip,application/zip" (change)="select(picker)" />
+@if (progress()) {
+  <div class="state" role="status">
+    <span class="spinner" aria-hidden="true"></span>
+    <strong>{{ progress() }}</strong>
+    <span class="file">{{ filename() }}</span>
+  </div>
+} @else if (error()) {
+  <p role="alert" class="shelf-error">{{ error() }}</p>
+  <div class="shelf-actions">
+    <button class="shelf-button outline" type="button" (click)="dismiss.emit()" i18n="@@shelfClose">
+      Close
+    </button>
+    <button class="shelf-button" type="button" (click)="picker.click()" i18n="@@shelfZipOther">
+      Choose another ZIP
+    </button>
+  </div>
+} @else if (job(); as row) {
+  @if (row.status === 'completed') {
+    <div role="status" class="state">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="13" />
+        <path d="m10 16 4 4 8-8" />
+      </svg>
+      <strong i18n="@@shelfZipDone">Backup restored</strong>
+    </div>
+    <dl>
+      <div>
+        <dt i18n="@@shelfZipItems">Models added</dt>
+        <dd>{{ row.result.items_created }}</dd>
+      </div>
+      <div>
+        <dt i18n="@@shelfZipPhotos">Photos</dt>
+        <dd>{{ row.result.photos_restored }}</dd>
+      </div>
+    </dl>
+    @if (noLinks()) {
+      <p class="hint" i18n="@@shelfZipLinks">
+        Some entries are no longer in the catalogue. Those models were restored without a link.
+      </p>
+    }
+    @if (skippedWishes()) {
+      <p class="hint" i18n="@@shelfZipSkipped">
+        Existing favourites were kept without creating duplicates.
+      </p>
+    }
+    <div class="shelf-actions">
+      <button type="button" class="shelf-button" (click)="dismiss.emit()" i18n="@@shelfZipFinish">
+        Done
+      </button>
+    </div>
+  } @else if (row.status === 'ready_to_apply') {
+    <div class="verified" role="status">
+      <strong i18n="@@shelfZipReady">Backup verified</strong>
+      <span class="file">{{ filename() }}</span>
+    </div>
+    <dl>
+      @if (row.preview.sections; as counts) {
+        @for (section of sections; track section) {
+          <div>
+            <dt>{{ labels[section] }}</dt>
+            <dd>{{ counts[section] }}</dd>
+          </div>
+        }
+      } @else {
+        <div>
+          <dt i18n="@@shelfZipCount">Models in the backup</dt>
+          <dd>{{ row.preview.counts?.['CollectionItems'] }}</dd>
+        </div>
+      }
+      <div>
+        <dt i18n="@@shelfZipPhotos">Photos</dt>
+        <dd>{{ row.preview.photos }}</dd>
+      </div>
+      @if (row.preview.counts?.['Wishlist']) {
+        <div>
+          <dt i18n="@@shelfZipWishes">Favourites</dt>
+          <dd>{{ row.preview.counts?.['Wishlist'] }}</dd>
+        </div>
+      }
+    </dl>
+    <p class="hint" i18n="@@shelfZipPolicy">
+      Models will be added to your shelves. Your current entries and privacy settings will stay as
+      they are.
+    </p>
+    @if (overlap()) {
+      <p class="overlap" role="alert">
+        <span i18n="@@shelfZipOverlap">Already in this account</span> ·
+        <strong>{{ overlap() }}</strong>
+      </p>
+    }
+    <label class="confirm">
+      <input
+        #accept
+        type="checkbox"
+        [checked]="confirmed()"
+        (change)="confirmed.set(accept.checked)"
+      />
+      @if (warn()) {
+        <span i18n="@@shelfZipConfirmMore"
+          >Add all entries. I understand this may duplicate models and expenses.</span
+        >
+      } @else {
+        <span i18n="@@shelfZipConfirm">Add the contents of this backup to my account.</span>
+      }
+    </label>
+    <div class="shelf-actions">
+      <button type="button" class="shelf-button outline" (click)="reset()" i18n="@@shelfCancel">
+        Cancel
+      </button>
+      <button type="button" class="shelf-button" [disabled]="!confirmed()" (click)="apply()">
+        <span i18n="@@shelfZipRestore">Restore</span>
+      </button>
+    </div>
+  }
+} @else {
+  <p class="intro" i18n="@@shelfZipHelp">
+    Choose the ZIP downloaded from OMA VERSTAS. No need to unzip it.
+  </p>
+  <button type="button" class="pick" (click)="picker.click()">
+    <svg viewBox="0 0 36 36" aria-hidden="true">
+      <path d="M8 16V5a1 1 0 0 1 1-1h12l7 7v5M21 4v8h7M18 29V16m-5 5 5-5 5 5M7 25v6h22v-6" />
+    </svg>
+    <span i18n="@@shelfZipPick">Choose ZIP</span>
+  </button>
+  <p class="hint" i18n="@@shelfZipNotice">
+    We’ll upload and check the file first. Your collection will only change after you confirm.
+  </p>
+  @if (lastRestore()) {
+    <p class="hint"><span i18n="@@shelfZipLast">Last restored</span> · {{ lastRestore() }}</p>
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "item_id": "8bda3b30-b1ad-44dd-8489-fb0968468ffa",
+  "number": "A18",
+  "civilian_execution_id": "1ecb15c7-1e23-5871-9615-0c33b9bb1392",
+  "description": {
+    "ru": "У первого пассажирского РАФа есть крошечная примета на пороге. Поставьте микроавтобус боком к свету и найдите точку или короткую линию. Теперь сравните передний бампер с днищем. Со временем блеск словно перешёл с одной детали на другую.\n\nУ обычного микроавтобуса и версии с полосой различались и артикулы. На вкладыше гражданской машины ищите 133Д, у полосатой встречается 134Д.",
+    "en": "Light the sill from the side to find a dot or a line. Compare bumper and base. Over time the shiny finish seemed to move from one to the other.\n\nThe plain passenger van used article 133Д. A striped version can carry 134Д."
+  },
+  "generations": [
+    {
+      "key": "initial",
+      "period": "≈1979–1980",
+      "label": {
+        "ru": "Ранние выпуски",
+        "en": "First releases"
+      },
+      "clue": {
+        "ru": "Белое дно и блестящий бампер",
+        "en": "White base and bright bumper"
+      },
+      "text": {
+        "ru": "У первых микроавтобусов низ красили белым, а бампер хромировали. На пороге машины 1980 года можно увидеть точку. Позднее на её месте появилась черта.",
+        "en": "The first vans have white-painted bases and plated bumpers. A dot on a 1980 sill later became a line."
+      }
+    },
+    {
+      "key": "early",
+      "period": "1981–1982",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Чёрный передний бампер",
+        "en": "Black front bumper"
+      },
+      "text": {
+        "ru": "Теперь спереди виден чёрный пластик, а снизу блестит металлическое основание. У полосатого РАФа присмотритесь к краю декали.",
+        "en": "Black plastic appeared up front and plated metal underneath. On striped vans inspect the edge of the transfer."
+      }
+    },
+    {
+      "key": "late",
+      "production_ref": "serial",
+      "period": "1983–1986/87",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "А18 со страной выпуска",
+        "en": "A18 with country mark"
+      },
+      "text": {
+        "ru": "Рядом с индексом ищите MADE IN USSR. Сравните остекление и бампер с ранним вариантом. Служебные РАФы в это время получали собственные индексы.",
+        "en": "Look for MADE IN USSR beside A18. Compare glazing and bumper. Several service vans now had their own numbers."
+      }
+    },
+    {
+      "key": "post",
+      "production_ref": "serial",
+      "period": "1986–1988",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Металл без номера",
+        "en": "Unnumbered metal base"
+      },
+      "text": {
+        "ru": "Индекс исчезает, но металлическая деталь остаётся. Убедитесь, что блестит само покрытие основания, и проверьте крепления осей.",
+        "en": "The index disappears while the metal base remains. Inspect the finish and axle attachments."
+      }
+    },
+    {
+      "key": "plain",
+      "period": "1988–1991",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "Переход на пластик",
+        "en": "Change to plastic"
+      },
+      "text": {
+        "ru": "Если низ пластмассовый, перед вами уже следующая конструкция. Старый рисунок на бортах мог сохраниться после замены материала.",
+        "en": "Plastic underneath identifies the revised construction. Older side artwork could survive the material change."
+      }
+    },
+    {
+      "key": "russia",
+      "production_ref": "marks",
+      "period": "1992–2012",
+      "label": {
+        "ru": "Российские выпуски",
+        "en": "Russian releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "В поздних партиях менялись колёса и отделка салона. Сверяйте рисунок дисков с пластиком кузовных деталей и названием предприятия на упаковке.",
+        "en": "Wheel patterns and interior finishes varied. Compare these with the body fittings and maker on the box."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "1ecb15c7-1e23-5871-9615-0c33b9bb1392",
+      "generation": "late",
+      "colour_id": "38522751-56ae-53ae-9ddb-d4ca8e08a963",
+      "colour_key": "burgundy",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a18 · late · burgundy"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "909178ce-de01-563d-8884-c5a962c0e3de",
+      "colour_id": "cca745af-b26b-50bb-878f-7d4b998b9751",
+      "colour_key": "cream",
+      "evidence": "05Г, 0110"
+    },
+    {
+      "generation": "post",
+      "execution_id": "46716650-7534-5b05-8d3b-e6f0487fd913",
+      "colour_id": "c950e5b5-e2a4-54d5-bc17-84a7055925e2",
+      "colour_key": "orange",
+      "evidence": "U12, около 1986–87"
+    }
+  ],
+  "options": [
+    {
+      "id": "1ecb15c7-1e23-5871-9615-0c33b9bb1392",
+      "generations": [
+        "initial",
+        "early",
+        "late",
+        "post",
+        "plain",
+        "russia"
+      ],
+      "shades": [
+        {
+          "key": "dark-grass",
+          "name": {
+            "ru": "Тёмно-травянистый",
+            "en": "Dark grass green"
+          },
+          "hex": "#3D592E",
+          "generations": [],
+          "evidence": "COL-OBS-059 · S02 · без даты"
+        },
+        {
+          "key": "mint-green",
+          "name": {
+            "ru": "Мятно-зелёный",
+            "en": "Mint green"
+          },
+          "hex": "#89B29B",
+          "generations": [],
+          "evidence": "COL-OBS-061 · S02 · без даты"
+        },
+        {
+          "key": "swamp",
+          "name": {
+            "ru": "Болотный",
+            "en": "Swamp green"
+          },
+          "hex": "#676C47",
+          "generations": [],
+          "evidence": "COL-OBS-062 · S02 · без даты"
+        },
+        {
+          "key": "scarlet",
+          "name": {
+            "ru": "Алый",
+            "en": "Scarlet"
+          },
+          "hex": "#D24938",
+          "generations": [],
+          "evidence": "COL-OBS-063 · S02 · без даты"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A18"
+    },
+    {
+      "id": "guide-stripe",
+      "generations": [
+        "initial",
+        "early"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · a18 · С декальной полосой",
+      "name": {
+        "ru": "С декальной полосой",
+        "en": "Side stripe, transfer"
+      }
+    },
+    {
+      "id": "909178ce-de01-563d-8884-c5a962c0e3de",
+      "generations": [
+        "russia"
+      ],
+      "shades": [
+        {
+          "key": "cream",
+          "name": {
+            "ru": "Кремовый",
+            "en": "Cream"
+          },
+          "hex": "#EDDDB7",
+          "generations": [
+            "russia"
+          ],
+          "evidence": "05Г, 0110"
+        }
+      ],
+      "evidence": "Справочник 1.19 · a18 · «Хлеб»",
+      "name": {
+        "ru": "«Хлеб»",
+        "en": "Bread delivery"
+      },
+      "previous_id": "guide-bread"
+    },
+    {
+      "id": "guide-route",
+      "generations": [
+        "russia"
+      ],
+      "shades": [],
+      "evidence": "OBS-0134, 1992",
+      "name": {
+        "ru": "Маршрутное такси",
+        "en": "Route taxi"
+      }
+    },
+    {
+      "id": "guide-command",
+      "generations": [
+        "russia"
+      ],
+      "shades": [],
+      "evidence": "OBS-0135, 1996",
+      "name": {
+        "ru": "Военная комендатура",
+        "en": "Military commandant"
+      }
+    },
+    {
+      "id": "46716650-7534-5b05-8d3b-e6f0487fd913",
+      "generations": [
+        "post"
+      ],
+      "shades": [
+        {
+          "key": "orange",
+          "name": {
+            "ru": "Оранжевый",
+            "en": "Orange"
+          },
+          "hex": "#D58B43",
+          "generations": [
+            "post"
+          ],
+          "evidence": "U12, около 1986–87"
+        }
+      ],
+      "evidence": "U12, U11, 1986–1987, проверить маркировку",
+      "name": {
+        "ru": "Экспортное исполнение",
+        "en": "Export finish"
+      },
+      "previous_id": "guide-export"
+    }
+  ]
+}

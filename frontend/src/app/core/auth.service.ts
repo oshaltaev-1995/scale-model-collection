@@ -14,9 +14,11 @@ export interface AuthUser {
   status: string;
   default_collection_id: string;
   default_collection_name: string;
-  is_catalogue_reviewer: boolean;
+  /** Older cached sessions can contain this inert field. */
+  is_catalogue_reviewer?: boolean;
   is_community_moderator?: boolean;
   is_owner_admin?: boolean;
+  is_site_admin?: boolean;
   closed_alpha_participant?: boolean;
 }
 

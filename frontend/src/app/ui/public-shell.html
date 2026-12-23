@@ -35,7 +35,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </button>
     </span>
-    @if (auth.user()?.is_owner_admin) {
+    @if (canAdministerSite(auth.user())) {
       <a
         class="management-link"
         routerLink="/admin"
@@ -94,6 +94,14 @@
         />
       </svg>
     </a>
+    <a
+      routerLink="/collections"
+      routerLinkActive="current-shelf"
+      ariaCurrentWhenActive="page"
+      aria-label="My collection"
+      i18n-aria-label="@@shelfTitle"
+      ><app-garage-icon
+    /></a>
     <a
       class="utility-account"
       [routerLink]="auth.user() ? '/account' : '/login'"
@@ -194,6 +202,7 @@
         Catalogue
       </button>
       <a routerLink="/wishlist" (click)="closeMobileMenu()" i18n="@@navWishlist">Favourites</a>
+      <a routerLink="/collections" (click)="closeMobileMenu()" i18n="@@shelfTitle">My collection</a>
       <button
         class="mobile-search"
         type="button"
@@ -202,7 +211,7 @@
       >
         Search catalogue
       </button>
-      @if (auth.user()?.is_owner_admin) {
+      @if (canAdministerSite(auth.user())) {
         <a routerLink="/admin" (click)="closeMobileMenu()" i18n="@@managementTitle">Management</a>
       }
       <a
@@ -243,6 +252,15 @@
     i18n-aria-label="@@milaInformationNavigation"
   >
     <a routerLink="/contacts" i18n="@@milaContacts">Contacts</a>
+    <button
+      type="button"
+      class="report-error"
+      aria-haspopup="dialog"
+      (click)="reportOpen.set(true)"
+      i18n="@@reportError"
+    >
+      Report an error
+    </button>
     <a routerLink="/terms" i18n="@@termsLink">Terms of Use</a>
     <a routerLink="/privacy-policy" i18n="@@privacyPolicyTitle">Personal Data Processing Policy</a>
   </nav>
@@ -250,3 +268,6 @@
     © 2026. Designed and developed by Oleg Shaltaev and Mila Shaltaeva.
   </p>
 </footer>
+@if (reportOpen()) {
+  <app-catalogue-report-dialog (dismiss)="reportOpen.set(false)" />
+}

@@ -206,3 +206,41 @@ checksum-valid ZIP export passed.
 
 No production access, deployment, migration, backup, Selectel gate, GitHub Actions, push, merge,
 TestFlight, App Store operation or feature-flag change is authorized or performed by this follow-up.
+
+## 22 December 2026 — Web baseline for the next desktop client
+
+Use the current RU/EN catalogue, model pages and personal collection as the design and behaviour
+reference for the desktop port. Keep the existing local store and portable ZIP compatibility as
+migration constraints. The earlier macOS acceptance results above apply to the earlier build.
+
+### What was verified
+
+- Localized production web and native frontend builds passed the output isolation check. The
+  shared routes still emit an admin page chunk in both native locales. The output check covers
+  web worker separation only.
+- In WebKit with the native runtime marker and no application API, a new local item persisted
+  across reload and an RU to EN language switch. Native startup no longer requests the PWA
+  service worker. This check used the built browser assets. A new Tauri application and installer
+  were not built or tested.
+- The native route still opens the earlier local collection at `/collections/local`. The new web
+  shelf depends on the authenticated server for collection data, reporting and restoration.
+
+### Source boundary on 23 December 2026
+
+The `native` configuration now replaces the web staff route module before bundling. Both
+locales pass the updated output check against the web production build. Administrative
+screens, review, archive, publishing and moderation pages are excluded. This supersedes
+the earlier observation about the admin chunk. Shared catalogue services are still used.
+No packaged application or installer was produced for this checkpoint.
+
+### Acceptance criteria for a desktop release
+
+1. Compose a desktop route tree without account administration, review or publishing code. Check
+   the emitted chunks and navigation in both locales.
+2. Connect the new shelf to local storage and an offline catalogue snapshot. Preserve existing
+   item identities, custom models, selected catalogue variants, photographs and collection states.
+3. Exercise upgrades from an existing local store and portable ZIP v1.3 round trips. Check five
+   photos with custom order and cover, partial dates, separate currencies and archive sales.
+   Document and address any missing fields before relying on a backup for migration.
+4. Verify search, progress, PDF output, analytics, ZIP restoration and persistence after a full
+   close and reopen in the packaged Tauri application with networking disabled.

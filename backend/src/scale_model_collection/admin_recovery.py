@@ -45,7 +45,6 @@ OPERATOR_MAX_LENGTH = 64
 _OPERATOR_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.@-]{0,63}\Z")
 
 RecoveryRole = Literal[
-    "catalogue_reviewer",
     "community_moderator",
     "closed_alpha_participant",
     "owner_admin",
@@ -135,7 +134,6 @@ async def inspect_account(session: AsyncSession, *, selector: UserSelector) -> d
         "email_verified": user.email_verified_at is not None,
         "id": str(user.id),
         "roles": {
-            "catalogue_reviewer": user.is_catalogue_reviewer,
             "community_moderator": user.is_community_moderator,
             "closed_alpha_participant": user.closed_alpha_participant,
             "owner_admin": user.is_owner_admin,
@@ -551,7 +549,6 @@ async def change_role(
     if role == "owner_admin" and grant and user.email_verified_at is None:
         raise RecoveryRefusedError("Owner/Admin requires an email-verified account")
     attribute = {
-        "catalogue_reviewer": "is_catalogue_reviewer",
         "community_moderator": "is_community_moderator",
         "closed_alpha_participant": "closed_alpha_participant",
         "owner_admin": "is_owner_admin",
@@ -578,22 +575,18 @@ async def change_role(
         return _mutation_result(action=action, target_id=user.id, dry_run=True, audit_id=None)
     require_confirmation(supplied=confirmation, target_id=user.id, action=action)
     before_roles: dict[str, object] = {
-        "catalogue_reviewer": user.is_catalogue_reviewer,
         "community_moderator": user.is_community_moderator,
         "closed_alpha_participant": user.closed_alpha_participant,
         "owner_admin": user.is_owner_admin,
     }
     setattr(user, attribute, grant)
     if role == "owner_admin" and grant:
-        user.is_catalogue_reviewer = True
         user.is_community_moderator = True
         user.closed_alpha_participant = True
     elif role == "owner_admin":
-        user.is_catalogue_reviewer = False
         user.is_community_moderator = False
         user.closed_alpha_participant = False
     after_roles: dict[str, object] = {
-        "catalogue_reviewer": user.is_catalogue_reviewer,
         "community_moderator": user.is_community_moderator,
         "closed_alpha_participant": user.closed_alpha_participant,
         "owner_admin": user.is_owner_admin,
@@ -762,7 +755,6 @@ def _parser() -> argparse.ArgumentParser:
         role.add_argument(
             "--role",
             choices=(
-                "catalogue_reviewer",
                 "community_moderator",
                 "closed_alpha_participant",
                 "owner_admin",

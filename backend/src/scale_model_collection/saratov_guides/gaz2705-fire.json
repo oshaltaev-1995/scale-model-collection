@@ -1,0 +1,64 @@
+{
+  "item_id": "aba7a438-cdbe-454b-bc53-528c1405120c",
+  "number": "",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "На борту этой пожарной машины ищите два ориентира — название города и число 15. Затем посмотрите на металл за кабиной. Сплошная боковина отличает московский фургон от похожего пожарного «Комби».",
+    "en": "Look for the city name and 15 on this fire van. The solid side behind the cab distinguishes it from the related fire Kombi."
+  },
+  "generations": [
+    {
+      "key": "nose",
+      "period": "",
+      "label": {
+        "ru": "Чёрная решётка",
+        "en": "Black grille"
+      },
+      "clue": {
+        "ru": "Прямоугольные фары, глухие боковины",
+        "en": "Rectangular lights and solid side panels"
+      },
+      "text": {
+        "ru": "К прямоугольным фарам и тёмной решётке добавляется оформление «Москва, 15». Сравнивая машинки, проверьте, где цифры стоят относительно двери и как закреплены сигналы на крыше. Встречается и «Комби» с тем же номером части и окном за кабиной. У микроавтобуса «01» окон ещё больше, а фары уже косые.",
+        "en": "Rectangular headlights and a dark grille accompany Moscow 15 markings. Compare the numbers relative to the door and the roof light mounts. A crew van with the same unit number has a window behind the cab. The 01 passenger minibus has still more windows and swept-back lights."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "nose",
+      "execution_id": "0ca8f178-4479-5b96-826e-56570313a7b3",
+      "colour_id": "534e4a2f-3ec2-5607-819b-074980e27934",
+      "colour_key": "red-white",
+      "evidence": "Ritmonexx 9074 и досье 04.12, ранний глухой фургон. Не переносить дату страницы Комби 13781."
+    }
+  ],
+  "options": [
+    {
+      "id": "0ca8f178-4479-5b96-826e-56570313a7b3",
+      "generations": [
+        "nose"
+      ],
+      "shades": [
+        {
+          "key": "red-white",
+          "name": {
+            "ru": "Красный с белой полосой",
+            "en": "Red with a white stripe"
+          },
+          "hex": "#C82A2D",
+          "generations": [
+            "nose"
+          ],
+          "evidence": "Ritmonexx 9074 и досье 04.12, ранний глухой фургон. Не переносить дату страницы Комби 13781."
+        }
+      ],
+      "evidence": "Досье «ГАЗели» 04.12, контур модели и карточка каталога · ГАЗ-2705 «ГАЗель», пожарный фургон «Москва, 15», ранняя облицовка",
+      "name": {
+        "ru": "Пожарная «Москва, 15»",
+        "en": "Fire service, Moscow 15"
+      },
+      "previous_id": "guide-moscow"
+    }
+  ]
+}

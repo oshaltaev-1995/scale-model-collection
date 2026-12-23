@@ -1,4 +1,4 @@
-"""Owner-only edits to persisted Catalogue presentation-group membership."""
+"""Site administrator edits to persisted Catalogue presentation-group membership."""
 
 from typing import Annotated, cast
 from uuid import UUID
@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import Table, bindparam, delete, func, select, update
 from sqlalchemy.sql.selectable import Subquery
 
-from scale_model_collection.api.owner_admin_auth import OwnerAdminAuth, OwnerAdminUnsafeAuth
+from scale_model_collection.api.owner_admin_auth import SiteAdminAuth, SiteAdminUnsafeAuth
 from scale_model_collection.auth import DBSession, audit, auth_error
 from scale_model_collection.catalogue_content_revisions import publish_scope_revision
 from scale_model_collection.catalogue_display_names import (
@@ -113,7 +113,7 @@ async def _editable_item(session: DBSession, item_id: UUID) -> CatalogueItem:
 
 @router.get("", response_model=list[GroupResponse])
 async def list_groups(
-    _auth: OwnerAdminAuth, session: DBSession, item_id: UUID | None = None
+    _auth: SiteAdminAuth, session: DBSession, item_id: UUID | None = None
 ) -> list[GroupResponse]:
     members = _editable_members()
     counted = (
@@ -147,7 +147,7 @@ async def list_groups(
 async def list_group_members(
     key: str,
     request: Request,
-    auth: OwnerAdminAuth,
+    auth: SiteAdminAuth,
     session: DBSession,
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 24,
@@ -240,7 +240,7 @@ async def change_group_member(
     key: str,
     item: CatalogueItem,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     expected_version: int | None = None,
     position: int | None = None,
     remove: bool = False,
@@ -332,7 +332,7 @@ async def place_group_member(
     item_id: UUID,
     payload: GroupMemberPlacement,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
 ) -> GroupResponse:
     async with session.begin():
@@ -353,7 +353,7 @@ async def remove_group_member(
     item_id: UUID,
     expected_lock_version: Annotated[int, Query(ge=1)],
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
 ) -> GroupResponse:
     async with session.begin():

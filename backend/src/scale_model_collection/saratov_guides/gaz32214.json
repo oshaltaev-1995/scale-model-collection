@@ -1,0 +1,143 @@
+{
+  "item_id": "cf0a1f7e-f491-4acb-879c-e2e7893be652",
+  "number": "",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "У саратовской скорой через окна видны перегородка и неподвижные носилки. Часть медицинского оборудования знакома коллекционерам по РАФу. В хронике выпуска обозначение ГАЗ-32214 встречается уже в 2003 году, а машина скорой помощи с оборудованным салоном отдельно упомянута в 2004-м. Чем отличалась первая запись, ещё предстоит выяснить.",
+    "en": "Look through the side windows to see the partition and the fixed stretcher. Some of the medical equipment was adapted from the RAF ambulance. The GAZ-32214 designation appears in a 2003 chronology, with a separate entry in 2004 for the fitted ambulance. What the earlier entry represented is still unclear."
+  },
+  "generations": [
+    {
+      "key": "nose",
+      "production_ref": "reissue",
+      "period": "2004+",
+      "label": {
+        "ru": "Чёрная решётка",
+        "en": "Black grille"
+      },
+      "clue": {
+        "ru": "Прямоугольные фары, тёмная облицовка",
+        "en": "Rectangular headlamps and dark trim"
+      },
+      "text": {
+        "ru": "У белой скорой с красной полосой и чёрной решёткой осмотрите крышу и окна медицинского отсека. У одних машин сохранились прожектор и боковой светильник, у других части оборудования нет. Прежде чем датировать такую машинку, проверьте места крепления и следы ремонта.",
+        "en": "On the white ambulance with a red stripe and black grille, inspect the roof and the side windows. Some examples have a searchlight and a side lamp. Where fittings are missing, check the mounting points for signs of repair before dating the model."
+      }
+    },
+    {
+      "key": "chrome",
+      "production_ref": "reissue",
+      "period": "≈2004+",
+      "label": {
+        "ru": "Хромированная решётка",
+        "en": "Chrome grille"
+      },
+      "clue": {
+        "ru": "Прямоугольные фары, блестящая облицовка",
+        "en": "Rectangular headlamps and bright trim"
+      },
+      "text": {
+        "ru": "Решётка стала хромированной при прежних прямоугольных фарах. Весной 2011 года покупатели ещё встречали в продаже обе ранние версии и даже старую облицовку в паре с более новым бампером. Цвет поворотников и дисков сам по себе год выпуска не выдаёт.",
+        "en": "The bright grille still sits between rectangular lights. In spring 2011 buyers reported both early grilles on sale, even spotting the older trim with a newer bumper. The colour of the indicators or wheels alone cannot establish a year."
+      }
+    },
+    {
+      "key": "facelift",
+      "production_ref": "reissue",
+      "period": "≈2006–2012",
+      "label": {
+        "ru": "Косые фары",
+        "en": "Swept-back headlamps"
+      },
+      "clue": {
+        "ru": "Наружные углы фар подняты к крыльям",
+        "en": "The outer corners of the lights sweep up towards the wings"
+      },
+      "text": {
+        "ru": "На поздней скорой внешние углы фар поднялись. Кроме привычных белых машин с красной полосой появились жёлтые. У экземпляра на фотографии из торгового каталога августа 2012 года видны красный крест на борту и цифры «03» на капоте.",
+        "en": "Later ambulances have upswept headlights. Yellow examples joined the familiar white ones with a red stripe. A shop photograph from August 2012 shows a yellow ambulance with a red cross on the side and the emergency number 03 on the bonnet."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "6ad9eeae-1f85-53bd-a998-b3ef5b17a621",
+      "generation": "facelift",
+      "colour_id": "bfebeefb-44ed-5b5e-8188-896ac88f81ed",
+      "colour_key": "documented-colour",
+      "evidence": "Досье «ГАЗели» 04.12, контур модели и карточка каталога · ГАЗ-32214 «ГАЗель» Скорая медицинская помощь"
+    },
+    {
+      "generation": "facelift",
+      "execution_id": "6ad9eeae-1f85-53bd-a998-b3ef5b17a621",
+      "colour_id": "2d057a77-e898-5664-8539-e377beda1407",
+      "colour_key": "yellow-red",
+      "evidence": "HomeRailway 1369, фото 82972. Видны косые фары, 03 и красная полоса. Страница от 08.08.2012."
+    },
+    {
+      "generation": "nose",
+      "execution_id": "d43af295-96ef-5f25-a842-7bd34d36f694",
+      "colour_id": "b320cdad-054d-535f-8548-54f215de698a",
+      "colour_key": "white-red",
+      "evidence": "Обзор Сергика Моделиста, 2022. Два разобранных ГАЗ-32214 с прямоугольными фарами."
+    },
+    {
+      "generation": "chrome",
+      "execution_id": "d43af295-96ef-5f25-a842-7bd34d36f694",
+      "colour_id": "b320cdad-054d-535f-8548-54f215de698a",
+      "colour_key": "white-red",
+      "evidence": "Обзор Сергика Моделиста, 2022. Два разобранных ГАЗ-32214 с прямоугольными фарами."
+    }
+  ],
+  "options": [
+    {
+      "id": "6ad9eeae-1f85-53bd-a998-b3ef5b17a621",
+      "generations": [
+        "facelift"
+      ],
+      "shades": [
+        {
+          "key": "yellow-red",
+          "name": {
+            "ru": "Жёлтый с красной полосой",
+            "en": "Yellow with a red stripe"
+          },
+          "hex": "#F8B919",
+          "generations": [
+            "facelift"
+          ],
+          "evidence": "HomeRailway 1369, фото 82972. Видны косые фары, 03 и красная полоса. Страница от 08.08.2012."
+        }
+      ],
+      "evidence": "Досье «ГАЗели» 04.12, контур модели и карточка каталога · ГАЗ-32214 «ГАЗель» Скорая медицинская помощь"
+    },
+    {
+      "id": "d43af295-96ef-5f25-a842-7bd34d36f694",
+      "generations": [
+        "nose",
+        "chrome"
+      ],
+      "shades": [
+        {
+          "key": "white-red",
+          "name": {
+            "ru": "Белый с красной полосой",
+            "en": "White with a red stripe"
+          },
+          "hex": "#F4F2E9",
+          "generations": [
+            "nose",
+            "chrome"
+          ],
+          "evidence": "Обзор Сергика Моделиста, 2022. Два разобранных ГАЗ-32214 с прямоугольными фарами."
+        }
+      ],
+      "evidence": "Досье «ГАЗели» 04.12, контур модели и карточка каталога · ГАЗ-32214 «ГАЗель» Скорая медицинская помощь",
+      "name": {
+        "ru": "Скорая помощь, ранняя облицовка",
+        "en": "Ambulance, early front"
+      },
+      "previous_id": "guide-ambulance"
+    }
+  ]
+}

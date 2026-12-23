@@ -52,7 +52,8 @@ describe('R7ReviewPanel', () => {
     expect(root.textContent).toContain(
       'Check prepared images before they are used in the Catalogue.',
     );
-    expect(root.textContent).toContain('Only the authorized Owner can approve or reject an image.');
+    expect(root.textContent).toContain('Administrators can leave a recommendation.');
+    expect(root.textContent).toContain('Only the designated owner can approve or reject an image.');
     expect(root.textContent).not.toContain('prepared through the R7 workflow');
     expect(root.querySelector('a')?.getAttribute('href')).toBe(
       '/catalogue/media-review?view=images',

@@ -1,0 +1,160 @@
+{
+  "item_id": "35a52b22-fb6e-4836-bc1f-23981cc677cb",
+  "number": "",
+  "civilian_execution_id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+  "description": {
+    "ru": "У «Бизона» за кабиной начинается грузовая площадка. За знакомым передком «Нивы» скрывается удлинённое основание. Разглядеть разницу легче всего сбоку, если совместить передние колёса двух машинок.",
+    "en": "A pickup bed sits behind the familiar Niva nose on an extended base. Line up the front wheels with a standard Niva to compare the profiles."
+  },
+  "generations": [
+    {
+      "key": "pickup",
+      "production_ref": "reissue",
+      "period": "≈1998–2012",
+      "label": {
+        "ru": "Грузовой выпуск",
+        "en": "Pickup release"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Посмотрите, как состыкованы кабина, грузовая часть и рама. У аккуратной частной переделки силуэт может совпасть с заводским, поэтому важны и рельеф отливки, и надписи на ней. Первый штамп коробки пока не установлен.",
+        "en": "Inspect the cab, bed and frame joints. A conversion can reproduce the silhouette. Casting detail and markings help verify origin. The earliest box stamp is still unknown."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "pickup",
+      "execution_id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+      "colour_id": "21436a23-75ee-5344-9ddc-0689840e6321",
+      "colour_key": "red-tilt-green",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №67 (E) · BZ1; BZ2 · Ritmonexx · 5306"
+    },
+    {
+      "generation": "pickup",
+      "execution_id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+      "colour_id": "f566416d-621b-51c5-ae41-46e5839d6f27",
+      "colour_key": "red-tilt-blue",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №67 (E) · BZ1; BZ2 · Ritmonexx · 5310"
+    },
+    {
+      "generation": "pickup",
+      "execution_id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+      "colour_id": "24dad151-1bd2-5211-af04-a1b98500f757",
+      "colour_key": "deep-cherry-tilt-green",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №67 (E) · BZ1; BZ2 · Ritmonexx · 5308"
+    },
+    {
+      "generation": "pickup",
+      "execution_id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+      "colour_id": "bb8ba690-8040-5316-bedc-1add50c6f64f",
+      "colour_key": "deep-cherry-tilt-blue",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №67 (E) · BZ1; BZ2 · Ritmonexx · 5311"
+    },
+    {
+      "generation": "pickup",
+      "execution_id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+      "colour_id": "dbba3047-de29-54d8-b10e-25f16a82a5f8",
+      "colour_key": "green-tilt-blue",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №67 (E) · BZ1; BZ2 · Ritmonexx · 5307"
+    },
+    {
+      "generation": "pickup",
+      "execution_id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+      "colour_id": "b12edd8f-1eab-5e0a-a899-e100b7fca9ee",
+      "colour_key": "blue-tilt-green",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №67 (E) · BZ1; BZ2 · Ritmonexx · 5312"
+    }
+  ],
+  "options": [
+    {
+      "id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+      "generations": [
+        "pickup"
+      ],
+      "shades": [
+        {
+          "key": "red-tilt-green",
+          "name": {
+            "ru": "Красная кабина, зелёный тент",
+            "en": "Red cab, green canopy"
+          },
+          "hex": "#AB3B38",
+          "generations": [
+            "pickup"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №67 (E) · BZ1; BZ2 · Ritmonexx · 5306"
+        },
+        {
+          "key": "red-tilt-blue",
+          "name": {
+            "ru": "Красная кабина, синий тент",
+            "en": "Red cab, blue canopy"
+          },
+          "hex": "#AB3B38",
+          "generations": [
+            "pickup"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №67 (E) · BZ1; BZ2 · Ritmonexx · 5310"
+        },
+        {
+          "key": "deep-cherry-tilt-green",
+          "name": {
+            "ru": "Вишнёвая кабина, зелёный тент",
+            "en": "Cherry red cab, green canopy"
+          },
+          "hex": "#762336",
+          "generations": [
+            "pickup"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №67 (E) · BZ1; BZ2 · Ritmonexx · 5308"
+        },
+        {
+          "key": "deep-cherry-tilt-blue",
+          "name": {
+            "ru": "Вишнёвая кабина, синий тент",
+            "en": "Cherry red cab, blue canopy"
+          },
+          "hex": "#762336",
+          "generations": [
+            "pickup"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №67 (E) · BZ1; BZ2 · Ritmonexx · 5311"
+        },
+        {
+          "key": "green-tilt-blue",
+          "name": {
+            "ru": "Зелёная кабина, синий тент",
+            "en": "Green cab, blue canopy"
+          },
+          "hex": "#527F58",
+          "generations": [
+            "pickup"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №67 (E) · BZ1; BZ2 · Ritmonexx · 5307"
+        },
+        {
+          "key": "blue-tilt-green",
+          "name": {
+            "ru": "Синяя кабина, зелёный тент",
+            "en": "Blue cab, green canopy"
+          },
+          "hex": "#305195",
+          "generations": [
+            "pickup"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №67 (E) · BZ1; BZ2 · Ritmonexx · 5312"
+        }
+      ],
+      "evidence": "Обычное исполнение базовой модели · ФВК-2302 «Бизон»",
+      "name": {
+        "ru": "Гражданское",
+        "en": "Civilian"
+      },
+      "previous_id": "guide-civilian"
+    }
+  ]
+}

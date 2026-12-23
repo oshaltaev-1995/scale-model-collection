@@ -23,7 +23,8 @@
   font-size: inherit;
   font-weight: inherit;
 }
-select {
+select,
+.compact-choice {
   appearance: none;
   box-sizing: border-box;
   width: 100%;
@@ -124,7 +125,7 @@ select {
   color: #d3d6da;
 }
 :host .execution-status button,
-:host .execution-heading button.clear-choice {
+:host button.clear-choice {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
@@ -141,20 +142,114 @@ select {
   cursor: pointer;
   text-decoration: none;
 }
-:host .execution-heading button.clear-choice {
+:host button.clear-choice {
   border-color: transparent;
   padding-inline: 8px;
   font-size: 14px;
 }
 :host .execution-status button:hover,
-:host .execution-heading button.clear-choice:hover {
+:host button.all-shades:hover {
   border-color: #d3d6da;
   background: rgb(245 239 232 / 8%);
   color: #f5efe8;
 }
 select:focus-visible,
 :host .execution-status button:focus-visible,
-:host .execution-heading button.clear-choice:focus-visible {
+:host button.clear-choice:focus-visible {
   outline: 3px solid #f5efe8;
   outline-offset: 3px;
+}
+
+.generation-label {
+  display: flex;
+  align-items: center;
+}
+.guide-link {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  text-decoration: none;
+  color: #f5efe8;
+}
+.guide-link span {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border: 1.6px solid currentColor;
+  border-radius: 50%;
+  font:
+    italic 700 14px/1 Georgia,
+    serif;
+}
+.guide-link:hover {
+  color: #d64d50;
+  text-decoration: none;
+}
+.secondary {
+  margin-top: 8px;
+}
+.unconfirmed {
+  color: #d3d6da;
+  font-size: 16px;
+  line-height: 1.45;
+  margin: 0;
+}
+:host select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+:host .execution-heading:has(.generation-label) + .execution-select,
+:host .secondary + .execution-select {
+  margin-top: 0;
+}
+
+.compact-choice {
+  display: none;
+}
+// Native selects cannot wrap a long period or execution name on small screens.
+@media (width <= 440px) {
+  .compact-choice {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  .compact-choice span {
+    display: block;
+    font-size: 14px;
+    color: #d3d6da;
+  }
+  .compact-choice + select {
+    // WebKit can include the hidden native label in the page’s scroll width.
+    overflow: hidden;
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    opacity: 0;
+  }
+  .compact-choice:has(+ select:focus-visible) {
+    outline: 3px solid #f5efe8;
+    outline-offset: 3px;
+  }
+}
+
+:host button.all-shades {
+  margin-top: 6px;
+  box-shadow: none;
+  border-color: #d3d6da;
+  padding-inline: 16px;
+}
+
+:host .execution-heading button.clear-choice {
+  border: none;
+  padding-inline: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: #f5efe8;
+}
+:host .execution-heading button.clear-choice:is(:hover, :focus-visible) {
+  color: var(--detail-maker-on-navy, #d64d50);
+  background: transparent;
+  box-shadow: none;
 }

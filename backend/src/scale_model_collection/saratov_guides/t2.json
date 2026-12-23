@@ -1,0 +1,46 @@
+{
+  "item_id": "f4403b2f-917a-4aa3-ab0f-c1ff6d036dac",
+  "number": "Т-2",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "Разверните бульдозер кормой к себе. За гусеницами виден рыхлитель с одним зубом по центру. Вместе с подвижным отвалом он даёт хорошую подсказку для проверки комплектности. На самой миниатюре ищите обозначение Т-2.",
+    "en": "Look behind the tracks for a ripper with a single central tooth. Together with the moving blade it helps check completeness. Look underneath for T-2."
+  },
+  "generations": [
+    {
+      "key": "soviet",
+      "period": "",
+      "label": {
+        "ru": "Советский выпуск",
+        "en": "Soviet release"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "На осмотренном основании читаются Т-2 и Made in USSR. У оранжевой машины отвал и рыхлитель чёрные. Индекс настоящего бульдозера пока не установлен однозначно.",
+        "en": "A documented base reads T-2 and Made in USSR. The orange model has a black blade and ripper. The exact full-size designation is still uncertain."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "732ec93e-207a-5a6b-8346-9054dd746b4b",
+      "generation": "soviet",
+      "colour_id": "c67a2747-bc3c-5e8b-a7cf-48e8b9e1e97c",
+      "colour_key": "orange-black",
+      "evidence": "Досье экземпляра 14.12"
+    }
+  ],
+  "options": [
+    {
+      "id": "732ec93e-207a-5a6b-8346-9054dd746b4b",
+      "generations": [
+        "soviet"
+      ],
+      "shades": [],
+      "evidence": "Досье экземпляра 14.12 · Бульдозер (Т-2)"
+    }
+  ]
+}

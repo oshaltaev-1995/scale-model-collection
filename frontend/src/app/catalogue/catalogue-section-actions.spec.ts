@@ -3,7 +3,6 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
 import { AuthService } from '../core/auth.service';
-import { DEMO_WORKSPACE } from '../core/workspace-scope';
 import { CatalogueSectionActions } from './catalogue-section-actions';
 
 describe('CatalogueSectionActions', () => {
@@ -13,11 +12,7 @@ describe('CatalogueSectionActions', () => {
     viewer.set({ is_owner_admin: true });
     TestBed.configureTestingModule({
       imports: [CatalogueSectionActions],
-      providers: [
-        provideRouter([]),
-        { provide: AuthService, useValue: { user: viewer } },
-        { provide: DEMO_WORKSPACE, useValue: false },
-      ],
+      providers: [provideRouter([]), { provide: AuthService, useValue: { user: viewer } }],
     });
   });
   afterEach(() => TestBed.resetTestingModule());
@@ -73,12 +68,4 @@ describe('CatalogueSectionActions', () => {
       expect(fixture.nativeElement.querySelector('a')).toBeNull();
     },
   );
-
-  it('does not expose creation in the demo workspace even for an Owner', () => {
-    TestBed.overrideProvider(DEMO_WORKSPACE, { useValue: true });
-    const fixture = TestBed.createComponent(CatalogueSectionActions);
-    fixture.componentRef.setInput('returnUrl', '/catalogue');
-    fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('a')).toBeNull();
-  });
 });

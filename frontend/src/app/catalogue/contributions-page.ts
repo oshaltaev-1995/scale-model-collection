@@ -9,7 +9,7 @@ import {
   CatalogueContributionService,
 } from '../core/catalogue-contribution.service';
 import { AuthService } from '../core/auth.service';
-import { canManageCatalogue } from '../core/catalogue-access';
+import { canAdministerSite } from '../core/catalogue-access';
 import { InfoDisclosure } from '../ui/info-disclosure';
 
 @Component({
@@ -28,7 +28,7 @@ export class ContributionsPage implements OnInit {
   protected readonly actionPendingId = signal('');
   protected readonly error = signal('');
   protected readonly reviewNotes = signal<Record<string, string>>({});
-  protected readonly canManageCatalogue = canManageCatalogue;
+  protected readonly canAdministerSite = canAdministerSite;
 
   ngOnInit(): void {
     this.load();
@@ -44,7 +44,7 @@ export class ContributionsPage implements OnInit {
         next: (result) => this.contributions.set(result.items),
         error: (error) => this.error.set(this.api.errorMessage(error)),
       });
-    if (canManageCatalogue(this.auth.user())) {
+    if (canAdministerSite(this.auth.user())) {
       this.api.listPending().subscribe({
         next: (result) => this.reviewQueue.set(result.items),
         error: (error) => this.error.set(this.api.errorMessage(error)),

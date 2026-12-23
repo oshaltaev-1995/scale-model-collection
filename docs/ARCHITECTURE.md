@@ -221,9 +221,9 @@ P3.4 added one dedicated `CatalogueContribution` aggregate rather than coupling 
 to trusted bulk ingestion. ADR-R1-001 closes new ordinary-user and Reviewer submissions: the create
 route is Owner/Admin-only as a compatibility path, while normal administrative creation uses the
 canonical authoring API. Historical contributor reads and pending withdrawal remain owner-scoped.
-Reviewer queue inspection and rejection require the server-side `User.is_catalogue_reviewer`
-capability; frontend visibility is never authorization. Approval into canonical data requires
-Owner/Admin.
+The authorisation check for the catalogue review queue is `User.can_administer_site`.
+Historical reviewer flags have no effect. Operations reserved for the owner retain their own
+server-side checks.
 
 Typed request schemas remain bounded persisted JSON plus a correction snapshot. Owner approval
 opens one transaction, locks the proposal and target, revalidates the stored payload, checks an exact
@@ -449,7 +449,7 @@ Initial indexes should cover owner with collection/lifecycle/holding/archive/sta
 
 Desired inputs are JPEG, PNG, WebP, HEIC, and HEIF. HEIC/HEIF is enabled only with a maintained decoder that passes security/integration tests; otherwise it is temporarily rejected with a clear message.
 
-Limits are 20 MiB input, 50 megapixels decoded, 12,000 px per dimension, and 10 active photos/item. Proxy, API, and worker enforce compatible limits.
+Limits are 20 MiB input, 50 megapixels decoded, 12,000 px per dimension, and 5 active photos/item. Proxy, API, and worker enforce compatible limits.
 
 ```text
 authorised upload intent
@@ -948,9 +948,8 @@ PublicProfile. See `PLATFORM_P6_6_REPORTING.md`.
 
 ## 18.21 Community moderation authorization boundary (Platform P6.7)
 
-The additive `users.is_community_moderator` flag follows the repository's existing narrow
-capability pattern while remaining fully independent from `is_catalogue_reviewer`. One policy
-derives effective authority from the stored flag plus current active/non-deleted account state;
+Community moderation is separate from catalogue review. The community policy allows an
+active, non-deleted owner or an account with the dedicated community safety flag.
 PublicProfile presence or lifecycle never participates. The reusable authenticated dependency is
 the only authorization boundary future P6.8 community-moderation endpoints may consume.
 

@@ -1,0 +1,341 @@
+{
+  "item_id": "9cc721b6-4a92-4ed4-a1e8-959cd5a69fca",
+  "number": "",
+  "civilian_execution_id": "guide-civilian",
+  "description": {
+    "ru": "Через длинный ряд окон пассажирской «ГАЗели» хорошо видны сиденья. У «Комби» часть боковых окон уступает место глухим панелям. Здесь для сравнения собраны служебные микроавтобусы семейства. По одной фотографии борта часто трудно отличить ГАЗ-3221 от ГАЗ-32213. Точный индекс подскажут основание и коробка. Годы рядом с типом решётки показывают, когда такой передок появился в семействе.",
+    "en": "Rows of seats are visible through the long run of side windows. The crew van has solid panels towards the rear. This guide groups service minibuses in the family for comparison. A side view alone rarely distinguishes a GAZ-3221 from a GAZ-32213. Look for the precise designation on the box or base. The dates refer to the first appearance of each front across the family."
+  },
+  "generations": [
+    {
+      "key": "black",
+      "production_ref": "reissue",
+      "period": "2002+",
+      "label": {
+        "ru": "Чёрная решётка",
+        "en": "Black grille"
+      },
+      "clue": {
+        "ru": "Прямоугольные фары, тёмная облицовка",
+        "en": "Rectangular headlamps and dark trim"
+      },
+      "text": {
+        "ru": "У белого микроавтобуса ФСБ России встречается и чёрная решётка. На голубой машине судебных приставов за передней дверью виден целый ряд окон. Если окна заканчиваются сразу за вторым рядом сидений, перед вами «Комби» с похожей надписью.",
+        "en": "The white FSB minibus can have a black grille. On the light blue bailiffs’ vehicle look for the full row of windows behind the cab. If the windows stop after the second row of seats, you have a crew van in similar markings."
+      }
+    },
+    {
+      "key": "nose",
+      "production_ref": "reissue",
+      "period": "≈2004+",
+      "label": {
+        "ru": "Хромированная решётка",
+        "en": "Chrome grille"
+      },
+      "clue": {
+        "ru": "Прямоугольные фары, блестящая облицовка",
+        "en": "Rectangular headlamps and bright trim"
+      },
+      "text": {
+        "ru": "Хром хорошо виден между прямоугольными фарами. Сравните белые машины ФСБ и полиции с памятным выпуском ко Дню космонавтики. На последнем рядом с дверью помещён портрет Гагарина, а на капоте написано «50 лет».",
+        "en": "Bright trim stands out between the rectangular headlights. Compare the white FSB and police vehicles with the Cosmonautics Day edition. It carries a portrait of Yuri Gagarin on the door and a 50th anniversary inscription on the bonnet."
+      }
+    },
+    {
+      "key": "facelift",
+      "production_ref": "reissue",
+      "period": "≈2006–2012",
+      "label": {
+        "ru": "Косые фары",
+        "en": "Swept-back headlamps"
+      },
+      "clue": {
+        "ru": "Наружные углы фар подняты к крыльям",
+        "en": "The outer corners of the lights sweep up towards the wings"
+      },
+      "text": {
+        "ru": "Косые фары видны на сером патрульном микроавтобусе ДПС и на красной пожарной машине «01» с белой полосой. У машин МЧС и налоговой полиции фотографии в торговом архиве расходятся с подписями. Чтобы уточнить их выпуск, нужен снимок передка и борта одного экземпляра.",
+        "en": "Swept-back lights can be seen on the grey traffic patrol bus and the red 01 fire minibus with a white stripe. For the emergency ministry and tax police, archive captions disagree with the photographs. A front and side view of the same example would help settle the question."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "26fab3fc-d0af-5908-8d9f-ca36926358a8",
+      "generation": "nose",
+      "colour_id": "1a6388cc-1063-5d50-b9b9-4cf42bdbbacd",
+      "colour_key": "documented-colour",
+      "evidence": "Досье «ГАЗели» 04.12, контур модели и карточка каталога · ГАЗ-3221 «ГАЗель»"
+    },
+    {
+      "generation": "facelift",
+      "execution_id": "8cc596c7-9b43-573f-be41-75be046030a3",
+      "colour_id": "d2284cae-9267-5ba5-8fda-f8f35885b684",
+      "colour_key": "grey-service",
+      "evidence": "HomeRailway 13701, 83108. Сравнение по остеклению пассажирского семейства, точный индекс кузова не указан."
+    },
+    {
+      "generation": "nose",
+      "execution_id": "aec37fc0-2cef-5ed5-8ebe-4166eafb1b98",
+      "colour_id": "f40ba4ea-78c3-505b-8acc-b3ffa3a41776",
+      "colour_key": "white-anniversary",
+      "evidence": "HomeRailway 1391, 80966 и 80966_1. Сравнение по остеклению пассажирского семейства, точный индекс кузова не указан."
+    },
+    {
+      "generation": "nose",
+      "execution_id": "75790397-95b9-5b83-8a07-709c0e1174f3",
+      "colour_id": "207af8b2-6771-5ba7-9f02-9506380713bd",
+      "colour_key": "white-service",
+      "evidence": "HomeRailway 13941, 82881. Сравнение по остеклению пассажирского семейства, точный индекс кузова не указан."
+    },
+    {
+      "generation": "black",
+      "execution_id": "e409b4cf-5ceb-52c1-860f-bac54e27551b",
+      "colour_id": "7e7d2824-0fa0-5c09-b258-6f44650b7f6d",
+      "colour_key": "light-blue",
+      "evidence": "HomeRailway 1386, 81311. Сравнение по остеклению пассажирского семейства, точный индекс кузова не указан."
+    },
+    {
+      "generation": "black",
+      "execution_id": "82013246-ff3e-567b-b427-564bdc5ba59a",
+      "colour_id": "eec606e6-471f-546e-b3f3-2c7dc390d230",
+      "colour_key": "white",
+      "evidence": "HomeRailway 1392, 81315. Сравнение по остеклению пассажирского семейства, точный индекс кузова не указан."
+    },
+    {
+      "generation": "facelift",
+      "execution_id": "63e3a669-f0ed-542b-b8f0-43a64e3042db",
+      "colour_id": "4dea5f1f-1438-53a7-9cd8-fd688d1606de",
+      "colour_key": "red-white",
+      "evidence": "HomeRailway 13761, 82884. Сравнение по остеклению пассажирского семейства, точный индекс кузова не указан."
+    }
+  ],
+  "options": [
+    {
+      "id": "26fab3fc-d0af-5908-8d9f-ca36926358a8",
+      "generations": [
+        "nose"
+      ],
+      "shades": [],
+      "evidence": "Досье «ГАЗели» 04.12, контур модели и карточка каталога · ГАЗ-3221 «ГАЗель»"
+    },
+    {
+      "id": "guide-civilian",
+      "generations": [
+        "black",
+        "nose",
+        "facelift"
+      ],
+      "shades": [],
+      "evidence": "Обычное исполнение базовой модели · ГАЗ-3221 «ГАЗель»",
+      "name": {
+        "ru": "Гражданское",
+        "en": "Civilian"
+      }
+    },
+    {
+      "id": "82013246-ff3e-567b-b427-564bdc5ba59a",
+      "name": {
+        "ru": "ФСБ России, чёрная решётка",
+        "en": "FSB, black grille"
+      },
+      "generations": [
+        "black"
+      ],
+      "shades": [
+        {
+          "key": "white",
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "hex": "#FFFFFF",
+          "generations": [
+            "black"
+          ],
+          "evidence": "HomeRailway 1392, 81315. Сравнение по остеклению пассажирского семейства, точный индекс кузова не указан."
+        }
+      ],
+      "evidence": "HomeRailway 1392, 81315. Сравнение по остеклению пассажирского семейства, точный индекс кузова не указан.",
+      "previous_id": "guide-fsb-black"
+    },
+    {
+      "id": "e409b4cf-5ceb-52c1-860f-bac54e27551b",
+      "name": {
+        "ru": "Служба судебных приставов",
+        "en": "Bailiff service"
+      },
+      "generations": [
+        "black"
+      ],
+      "shades": [
+        {
+          "key": "light-blue",
+          "name": {
+            "ru": "Голубой",
+            "en": "Light blue"
+          },
+          "hex": "#86B3D5",
+          "generations": [
+            "black"
+          ],
+          "evidence": "HomeRailway 1386, 81311. Сравнение по остеклению пассажирского семейства, точный индекс кузова не указан."
+        }
+      ],
+      "evidence": "HomeRailway 1386, 81311. Сравнение по остеклению пассажирского семейства, точный индекс кузова не указан.",
+      "previous_id": "guide-bailiffs"
+    },
+    {
+      "id": "aec37fc0-2cef-5ed5-8ebe-4166eafb1b98",
+      "name": {
+        "ru": "День космонавтики, 50 лет",
+        "en": "Cosmonautics Day, 50th anniversary"
+      },
+      "generations": [
+        "nose"
+      ],
+      "shades": [
+        {
+          "key": "white-anniversary",
+          "name": {
+            "ru": "Белый с портретом Гагарина",
+            "en": "White with a portrait of Gagarin"
+          },
+          "hex": "#F4F2E9",
+          "generations": [
+            "nose"
+          ],
+          "evidence": "HomeRailway 1391, 80966 и 80966_1. Сравнение по остеклению пассажирского семейства, точный индекс кузова не указан."
+        }
+      ],
+      "evidence": "HomeRailway 1391, 80966 и 80966_1. Сравнение по остеклению пассажирского семейства, точный индекс кузова не указан.",
+      "previous_id": "guide-space"
+    },
+    {
+      "id": "75790397-95b9-5b83-8a07-709c0e1174f3",
+      "name": {
+        "ru": "Полиция, дежурная часть",
+        "en": "Police duty unit"
+      },
+      "generations": [
+        "nose"
+      ],
+      "shades": [
+        {
+          "key": "white-service",
+          "name": {
+            "ru": "Белый с синей полосой",
+            "en": "White with a blue stripe"
+          },
+          "hex": "#F4F2E9",
+          "generations": [
+            "nose"
+          ],
+          "evidence": "HomeRailway 13941, 82881. Сравнение по остеклению пассажирского семейства, точный индекс кузова не указан."
+        }
+      ],
+      "evidence": "HomeRailway 13941, 82881. Сравнение по остеклению пассажирского семейства, точный индекс кузова не указан.",
+      "previous_id": "guide-police"
+    },
+    {
+      "id": "8cc596c7-9b43-573f-be41-75be046030a3",
+      "name": {
+        "ru": "ДПС, милиция",
+        "en": "Militia, traffic patrol"
+      },
+      "generations": [
+        "facelift"
+      ],
+      "shades": [
+        {
+          "key": "grey-service",
+          "name": {
+            "ru": "Серый с синей полосой",
+            "en": "Grey with a blue stripe"
+          },
+          "hex": "#B6B6AA",
+          "generations": [
+            "facelift"
+          ],
+          "evidence": "HomeRailway 13701, 83108. Сравнение по остеклению пассажирского семейства, точный индекс кузова не указан."
+        }
+      ],
+      "evidence": "HomeRailway 13701, 83108. Сравнение по остеклению пассажирского семейства, точный индекс кузова не указан.",
+      "previous_id": "guide-dps"
+    },
+    {
+      "id": "63e3a669-f0ed-542b-b8f0-43a64e3042db",
+      "name": {
+        "ru": "Пожарная «01»",
+        "en": "Fire service 01"
+      },
+      "generations": [
+        "facelift"
+      ],
+      "shades": [
+        {
+          "key": "red-white",
+          "name": {
+            "ru": "Красный с белой полосой",
+            "en": "Red with a white stripe"
+          },
+          "hex": "#C82A2D",
+          "generations": [
+            "facelift"
+          ],
+          "evidence": "HomeRailway 13761, 82884. Сравнение по остеклению пассажирского семейства, точный индекс кузова не указан."
+        }
+      ],
+      "evidence": "HomeRailway 13761, 82884. Сравнение по остеклению пассажирского семейства, точный индекс кузова не указан.",
+      "note": {
+        "ru": "У пожарной машины с надписью «01» остеклён весь пассажирский салон, а на капоте проходят две белые полосы.",
+        "en": "The fire bus marked 01 has full passenger glazing and two white stripes on its bonnet."
+      },
+      "previous_id": "guide-fire"
+    },
+    {
+      "id": "76b83d0e-07d3-5305-b20f-e03c8bdfd29b",
+      "name": {
+        "ru": "МЧС, оперативная группа",
+        "en": "Emergency response unit"
+      },
+      "generations": [],
+      "shades": [
+        {
+          "key": "white-emergency",
+          "name": {
+            "ru": "Белый с синими и оранжевыми полосами",
+            "en": "White with blue and orange stripes"
+          },
+          "hex": "#F4F2E9",
+          "generations": [],
+          "evidence": "HomeRailway 1368, 81307. В тексте старые фары, на фото косые. Сравнение по остеклению пассажирского семейства, точный индекс кузова не указан."
+        }
+      ],
+      "evidence": "HomeRailway 1368, 81307. В тексте старые фары, на фото косые. Сравнение по остеклению пассажирского семейства, точный индекс кузова не указан.",
+      "previous_id": "guide-rescue"
+    },
+    {
+      "id": "f3e7c2cc-3c9b-5a59-8840-f3033a7caa6b",
+      "name": {
+        "ru": "Налоговая полиция",
+        "en": "Tax police"
+      },
+      "generations": [],
+      "shades": [
+        {
+          "key": "white-service",
+          "name": {
+            "ru": "Белый с синей полосой",
+            "en": "White with a blue stripe"
+          },
+          "hex": "#F4F2E9",
+          "generations": [],
+          "evidence": "HomeRailway 1367, 83109. Описание и фото расходятся по фарам и надписям. Сравнение по остеклению пассажирского семейства, точный индекс кузова не указан."
+        }
+      ],
+      "evidence": "HomeRailway 1367, 83109. Описание и фото расходятся по фарам и надписям. Сравнение по остеклению пассажирского семейства, точный индекс кузова не указан.",
+      "previous_id": "guide-tax"
+    }
+  ]
+}

@@ -2,9 +2,10 @@ import { inject } from '@angular/core';
 import { CanActivateFn, CanDeactivateFn, CanMatchFn, Router, Routes } from '@angular/router';
 import { catchError, map, of, switchMap } from 'rxjs';
 
+import { staffRoutes } from './staff.routes';
 import { AuthPage } from './auth/auth-page';
 import { AuthService } from './core/auth.service';
-import { canManageCatalogue } from './core/catalogue-access';
+import { canAdministerSite } from './core/catalogue-access';
 import {
   CATALOGUE_SECTION_KEYS,
   catalogueSectionKey,
@@ -50,7 +51,7 @@ export const catalogueManagerGuard: CanActivateFn = () => {
     .ensureInitialized()
     .pipe(
       map((user) =>
-        canManageCatalogue(user) ? true : router.createUrlTree(user ? ['/'] : ['/login']),
+        canAdministerSite(user) ? true : router.createUrlTree(user ? ['/'] : ['/login']),
       ),
     );
 };
@@ -101,7 +102,7 @@ export const catalogueItemWorkspaceGuard: CanActivateFn = () => {
   const router = inject(Router);
   return auth.ensureInitialized().pipe(
     map((user) => {
-      const allowed = Boolean(user?.is_owner_admin);
+      const allowed = canAdministerSite(user);
       return allowed ? true : router.createUrlTree(user ? ['/'] : ['/login']);
     }),
   );
@@ -114,7 +115,7 @@ export const ownerAdminGuard: CanActivateFn = () => {
     .ensureInitialized()
     .pipe(
       map((user) =>
-        user?.is_owner_admin ? true : router.createUrlTree(user ? ['/'] : ['/login']),
+        canAdministerSite(user) ? true : router.createUrlTree(user ? ['/'] : ['/login']),
       ),
     );
 };
@@ -181,7 +182,10 @@ const configuredRoutes: Routes = [
   },
   {
     path: 'demo',
-    loadChildren: () => import('./demo/demo.routes').then((module) => module.demoRoutes),
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: '/' },
+      { path: '**', redirectTo: '/unavailable' },
+    ],
   },
   { path: 'login', component: AuthPage, canActivate: [guestOnlyGuard], data: { mode: 'login' } },
   {
@@ -331,23 +335,15 @@ const configuredRoutes: Routes = [
     loadComponent: () =>
       import('./notifications/notifications-page').then((module) => module.NotificationsPage),
   },
-  {
-    path: 'moderation',
-    canActivate: [communityModeratorGuard],
-    loadComponent: () =>
-      import('./moderation/moderation-page').then((module) => module.ModerationPage),
-  },
-  {
-    path: 'admin/catalogue-archive',
-    canActivate: [ownerAdminGuard],
-    loadComponent: () =>
-      import('./catalogue/catalogue-archive-page').then((module) => module.CatalogueArchivePage),
-  },
-  {
-    path: 'admin',
-    canActivate: [ownerAdminGuard],
-    loadComponent: () => import('./admin/admin-page').then((module) => module.AdminPage),
-  },
+  ...staffRoutes({
+    communityModeratorGuard,
+    ownerAdminGuard,
+    pendingChangesGuard,
+    catalogueEditorPendingChangesGuard,
+    catalogueItemWorkspaceGuard,
+    authenticatedGuard,
+    catalogueManagerGuard,
+  }),
   {
     path: 's/:token',
     loadComponent: () =>
@@ -386,7 +382,28 @@ const configuredRoutes: Routes = [
     component: LocalCollectionsPage,
   },
   {
+    path: 'collections/new',
+    canActivate: [authenticatedGuard],
+    canDeactivate: [pendingChangesGuard],
+    loadComponent: () => import('./shelf/shelf-model-page').then((m) => m.ShelfModelPage),
+  },
+  {
+    path: 'collections/models/:itemId',
+    canActivate: [authenticatedGuard],
+    canDeactivate: [pendingChangesGuard],
+    loadComponent: () => import('./shelf/shelf-model-page').then((m) => m.ShelfModelPage),
+  },
+  {
     path: 'collections',
+    pathMatch: 'full',
+    canMatch: [() => !inject(ReleaseFeatures).legacyWorkspaceEnabled],
+    canActivate: [authenticatedGuard],
+    loadComponent: () => import('./shelf/shelf-page').then((m) => m.ShelfPage),
+  },
+  {
+    path: 'collections',
+    pathMatch: 'full',
+    canMatch: [() => inject(ReleaseFeatures).legacyWorkspaceEnabled],
     loadComponent: () =>
       import('./collections/collections-page').then((module) => module.CollectionsPage),
   },
@@ -430,6 +447,12 @@ const configuredRoutes: Routes = [
       import('./catalogue/catalogue-page').then((module) => module.CataloguePage),
   },
   {
+    path: 'catalogue/items/:catalogueItemId/guide',
+    canDeactivate: [catalogueEditorPendingChangesGuard],
+    loadComponent: () =>
+      import('./catalogue/catalogue-guide-page').then((module) => module.CatalogueGuidePage),
+  },
+  {
     path: 'catalogue/items/:catalogueItemId',
     loadComponent: () =>
       import('./catalogue/catalogue-detail-page').then((module) => module.CatalogueDetailPage),
@@ -445,56 +468,6 @@ const configuredRoutes: Routes = [
       import('./catalogue/series-page').then((module) => module.CatalogueSeriesPage),
   },
   {
-    path: 'catalogue/manage/items/:catalogueItemId',
-    canActivate: [catalogueItemWorkspaceGuard],
-    canDeactivate: [catalogueEditorPendingChangesGuard],
-    runGuardsAndResolvers: 'paramsOrQueryParamsChange',
-    loadComponent: () =>
-      import('./catalogue/catalogue-item-workspace-page').then(
-        (module) => module.CatalogueItemWorkspacePage,
-      ),
-  },
-  {
-    path: 'catalogue/manage',
-    canActivate: [ownerAdminGuard],
-    canDeactivate: [catalogueEditorPendingChangesGuard],
-    runGuardsAndResolvers: 'paramsOrQueryParamsChange',
-    loadComponent: () =>
-      import('./catalogue/catalogue-manage-page').then((module) => module.CatalogueManagePage),
-  },
-  {
-    path: 'catalogue/logos',
-    canActivate: [ownerAdminGuard],
-    canDeactivate: [catalogueEditorPendingChangesGuard],
-    runGuardsAndResolvers: 'paramsOrQueryParamsChange',
-    loadComponent: () =>
-      import('./catalogue/catalogue-logo-page').then((module) => module.CatalogueLogoPage),
-  },
-  {
-    path: 'catalogue/contributions',
-    canActivate: [authenticatedGuard],
-    loadComponent: () =>
-      import('./catalogue/contributions-page').then((module) => module.ContributionsPage),
-  },
-  {
-    path: 'catalogue/media',
-    canActivate: [ownerAdminGuard],
-    loadComponent: () =>
-      import('./catalogue/media-page').then((module) => module.CatalogueMediaPage),
-  },
-  {
-    path: 'catalogue/media-review',
-    canActivate: [catalogueManagerGuard],
-    loadComponent: () =>
-      import('./catalogue/media-review-page').then((module) => module.CatalogueMediaReviewPage),
-  },
-  {
-    path: 'catalogue/duplicates',
-    canActivate: [catalogueManagerGuard],
-    loadComponent: () =>
-      import('./catalogue/duplicate-review-page').then((module) => module.DuplicateReviewPage),
-  },
-  {
     path: 'items/:itemId',
     canDeactivate: [pendingChangesGuard],
     loadComponent: () => import('./collections/item-page').then((module) => module.ItemPage),
@@ -506,7 +479,6 @@ const configuredRoutes: Routes = [
   },
   // Preserve a useful destination for old links beneath deferred sections too.
   ...[
-    'demo',
     'getting-started',
     'collections',
     'items',

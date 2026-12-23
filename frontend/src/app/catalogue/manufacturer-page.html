@@ -3,13 +3,16 @@
     <nav class="breadcrumbs" aria-label="Breadcrumbs" i18n-aria-label="@@breadcrumbsLabel">
       <ol>
         <li>
-          <a [routerLink]="workspace.path('/catalogue')" i18n="@@catalogueBrowseTitle">Catalogue</a>
+          <a routerLink="/catalogue" [queryParams]="shelfQuery()" i18n="@@catalogueBrowseTitle"
+            >Catalogue</a
+          >
         </li>
         <li>
           <a
-            [routerLink]="workspace.link('/catalogue/sections', group.key)"
+            [routerLink]="['/catalogue/sections', group.key]"
             [queryParams]="{
               page: parentGroupPage() > 1 ? parentGroupPage() : null,
+              shelf: shelfQuery().shelf,
               addToCollection: selectedCollection(),
             }"
             >{{ group.display_name || group.name || group.key }}</a
@@ -42,9 +45,13 @@
           This manufacturer's models will appear as the Catalogue grows.
         </p>
       } @else {
-        <p class="section-count">{{ modelCount(detail.item_count) }}</p>
+        <app-catalogue-count
+          class="section-count"
+          [total]="detail.item_count"
+          [scopeKey]="'manufacturer:' + detail.manufacturer.id"
+        />
       }
-      @if (!workspace.demo && auth.user()?.is_owner_admin) {
+      @if (canAdministerSite(auth.user())) {
         <app-catalogue-edit-link
           headingAction
           kind="manufacturers"
@@ -64,7 +71,7 @@
           >
             Series
           </h2>
-          @if (!workspace.demo && auth.user()?.is_owner_admin) {
+          @if (canAdministerSite(auth.user())) {
             <div class="list-heading-actions">
               <app-catalogue-section-actions
                 action="series"
@@ -83,8 +90,9 @@
             <li>
               <app-catalogue-edit-link kind="series" [identity]="series.id" />
               <a
-                [routerLink]="workspace.link('/catalogue/series', series.public_slug || series.id)"
+                [routerLink]="['/catalogue/series', series.public_slug || series.id]"
                 [queryParams]="{
+                  shelf: shelfQuery().shelf,
                   addToCollection: selectedCollection(),
                   fromGroup: parentGroup()?.key || null,
                   groupPage: parentGroup() && parentGroupPage() > 1 ? parentGroupPage() : null,
@@ -104,7 +112,12 @@
                   }
                 </span>
                 <strong>{{ series.display_name || series.name }}</strong>
-                <small>{{ modelCount(series.item_count ?? 0) }}</small>
+                <small
+                  ><app-catalogue-count
+                    class="series-count"
+                    [total]="series.item_count ?? 0"
+                    [series]="series"
+                /></small>
               </a>
             </li>
           }
@@ -120,7 +133,7 @@
       !detail.series.length &&
       (!detail.manufacturer.is_catalogue_placeholder ||
         detail.item_count ||
-        (!workspace.demo && auth.user()?.is_owner_admin))
+        canAdministerSite(auth.user()))
     ) {
       <section class="model-browser" aria-labelledby="maker-records-title">
         <div class="catalogue-list-heading has-grouped-actions">
@@ -132,7 +145,7 @@
           >
             Models
           </h2>
-          @if (!workspace.demo && auth.user()?.is_owner_admin) {
+          @if (canAdministerSite(auth.user())) {
             <div class="list-heading-actions">
               <app-catalogue-section-actions
                 action="series"
@@ -166,7 +179,13 @@
         />
         <ul class="item-grid">
           @for (item of items(); track item.id) {
-            <li><app-catalogue-card [item]="item" [query]="itemsQuery()" /></li>
+            <li>
+              <app-catalogue-card
+                [item]="item"
+                [query]="itemsQuery()"
+                (created)="count()?.refresh()"
+              />
+            </li>
           } @empty {
             <li class="empty">
               @if (filteredResults()) {

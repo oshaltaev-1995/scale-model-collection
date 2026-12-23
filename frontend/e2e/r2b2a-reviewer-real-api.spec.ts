@@ -16,7 +16,7 @@ test.skip(
   'requires the guarded R2B.2A isolated real-API fixture',
 );
 
-test('real Reviewer session can inspect Catalogue media but server and UI deny mutations', async ({
+test('legacy review flag cannot load catalogue evidence or authorize mutations', async ({
   browser,
 }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
@@ -25,7 +25,7 @@ test('real Reviewer session can inspect Catalogue media but server and UI deny m
     const me = await context.request.get(`${gatewayOrigin}/api/v1/auth/me`);
     expect(me.status()).toBe(200);
     expect(await me.json()).toMatchObject({
-      is_catalogue_reviewer: true,
+      is_site_admin: false,
       is_owner_admin: false,
     });
 
@@ -50,25 +50,15 @@ test('real Reviewer session can inspect Catalogue media but server and UI deny m
     expect(publication.status()).toBe(403);
 
     const page = await context.newPage();
-    await page.goto(
-      `${englishOrigin}/catalogue/media-review?maker=${makerId}&series=${seriesId}&item=${itemId}`,
-    );
-    await expect(
-      page.getByRole('heading', { level: 1, name: 'Illustration review' }),
-    ).toBeVisible();
-    await expect(page.getByRole('heading', { level: 2, name: itemName })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Upload a candidate image' })).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Mark suitable' })).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Require replacement' })).toHaveCount(0);
-    await expect(page.getByRole('button', { name: /Publish complete cohort/u })).toHaveCount(0);
-    await expectNoOverflow(page);
-
-    await page.goto(
-      `${russianOrigin}/catalogue/media-review?maker=${makerId}&series=${seriesId}&item=${itemId}`,
-    );
-    await expect(page.getByRole('heading', { level: 2, name: itemName })).toBeVisible();
-    await expect(page.getByRole('button', { name: /Отметить как подходящую/u })).toHaveCount(0);
-    await expectNoOverflow(page);
+    for (const origin of [englishOrigin, russianOrigin]) {
+      await page.goto(
+        `${origin}/catalogue/review?maker=${makerId}&series=${seriesId}&item=${itemId}`,
+      );
+      await expect(page).toHaveURL(origin + '/');
+      await expect(page.getByRole('heading', { name: itemName })).toHaveCount(0);
+      await expect(page.locator('app-catalogue-media-review-page')).toHaveCount(0);
+      await expectNoOverflow(page);
+    }
   } finally {
     await context.close();
   }

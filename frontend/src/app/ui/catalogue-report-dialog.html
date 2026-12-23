@@ -1,0 +1,73 @@
+<dialog
+  #panel
+  class="shelf-dialog"
+  closedby="any"
+  aria-labelledby="report-title"
+  aria-describedby="report-hint"
+  (close)="dismiss.emit()"
+>
+  <button
+    type="button"
+    class="close-dialog"
+    aria-label="Close"
+    i18n-aria-label="@@closeDialog"
+    (click)="panel.close()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+  </button>
+  <h2 id="report-title" tabindex="-1" autofocus i18n="@@reportTitle">
+    Help us make the catalogue more accurate
+  </h2>
+  @if (draft.model) {
+    <div class="model">
+      <strong>{{ draft.model }}</strong>
+      @if (draft.variant) {
+        <span>{{ draft.variant }}</span>
+      }
+    </div>
+    <p id="report-hint" i18n="@@reportModelHint">
+      Tell us what needs correcting. We'll include the model and page link in your email.
+    </p>
+  } @else {
+    <p id="report-hint" i18n="@@reportHint">
+      Tell us what needs correcting. If it's about a model, please include its name and
+      manufacturer.
+    </p>
+  }
+  <p i18n="@@reportSource">If you can, attach a photo or include a link to your source.</p>
+  <div class="contact">
+    <span #addressText>{{ address }}</span>
+    <button
+      class="copy"
+      type="button"
+      aria-label="Copy email address"
+      title="Copy email address"
+      i18n-aria-label="@@reportCopyAddress"
+      i18n-title="@@reportCopyAddress"
+      (click)="copyAddress(addressText)"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        @if (copyStatus() === 'copied') {
+          <path d="m4 12 5 5L20 6" />
+        } @else {
+          <rect x="8" y="8" width="13" height="13" rx="2" />
+          <path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2" />
+        }
+      </svg>
+    </button>
+  </div>
+  <div role="status" class="status">
+    @if (copyStatus() === 'copied') {
+      <span i18n="@@reportCopied">Email address copied</span>
+    } @else if (copyStatus() === 'manual') {
+      <span i18n="@@reportManual">Please copy the address manually.</span>
+    }
+  </div>
+  <a class="shelf-button accent" [href]="draft.href">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2" y="4" width="20" height="16" rx="3" />
+      <path d="m3 6 9 7 9-7" />
+    </svg>
+    <span i18n="@@reportWrite">Write an email</span>
+  </a>
+</dialog>

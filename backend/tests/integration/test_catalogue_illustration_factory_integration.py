@@ -807,7 +807,7 @@ async def test_assistant_campaign_review_is_auditable_resumable_and_excludes_com
         await connection.execute(
             text(
                 "INSERT INTO users (id, default_collection_id, email, password_hash, "
-                "preferred_locale, preferred_currency, status, is_catalogue_reviewer, "
+                "preferred_locale, preferred_currency, status, is_site_admin, "
                 "is_owner_admin) VALUES "
                 "(:submitter, :submitter_collection, 'campaign-submit@example.test', 'hash', "
                 "'en', 'EUR', 'active', false, false), "

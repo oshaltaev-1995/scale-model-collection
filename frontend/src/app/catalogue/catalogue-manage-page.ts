@@ -17,6 +17,7 @@ import { finalize, Subscription } from 'rxjs';
 
 import { AccountApiService } from '../account/account-api.service';
 import { AuthService } from '../core/auth.service';
+import { canAdministerSite } from '../core/catalogue-access';
 import { PendingLocaleNavigationService } from '../core/pending-locale-navigation.service';
 import { CatalogueService } from '../core/catalogue.service';
 import {
@@ -76,7 +77,7 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
   protected readonly logoTargetLoading = signal(false);
   protected readonly logoTargetFailed = signal(false);
   private groupLoadVersion = 0;
-  protected readonly isOwner = computed(() => Boolean(this.auth.user()?.is_owner_admin));
+  protected readonly isOwner = computed(() => canAdministerSite(this.auth.user()));
   protected readonly kind = signal<EditorKind>('manufacturers');
   protected readonly selected = signal<AuthoringRecord | null>(null);
   protected readonly manufacturers = signal<AuthoringRecord[]>([]);

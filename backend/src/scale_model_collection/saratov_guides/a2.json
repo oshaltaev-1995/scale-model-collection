@@ -1,0 +1,1155 @@
+{
+  "item_id": "3aed2932-abcf-4024-9c92-7ea9457eac96",
+  "number": "A2",
+  "civilian_execution_id": "c812dd8e-c425-5331-8bd2-b09b03f20a94",
+  "description": {
+    "ru": "На днище раннего 412-го можно прочитать «MOSKVITCH 412», а рядом с обозначением масштаба — «71 А1». В объявлениях эти знаки часто переставляют местами и пишут «А1 71». Если привычный номер 412-го — А2, откуда взялась единица?\n\nПервым из двух седанов в Саратове освоили 412-й. Затем появился 408-й, и на его днище тоже встречается «71 А1». На ранних рисованных коробках можно увидеть непривычную пару — «412 А1» и «408 А2». Лишь в 1975 году за 408-м закрепился индекс А1, а за 412-м — А2. Цифры «71» сохранились и на машинках, собранных позже 1971 года.\n\nЧтобы разобраться, какой у вас выпуск, откройте капот. Посмотрите, соединён ли двигатель с решёткой, а затем найдите стык решётки и бампера. Два этих признака помогут прочитать историю машинки даже точнее, чем знакомые цифры на днище.",
+    "en": "An early car may have MOSKVITCH 412 cast into the base and 71 A1 beside the scale. Sellers often reverse the order and call it an “A1 71” base. If the familiar number for the 412 is A2, where did the 1 come from?\n\nThe 412 was the first of the two saloons to enter production in Saratov. The 408 followed, and its base can also read 71 A1. Early illustrated boxes can carry the unexpected pairing of 412 A1 and 408 A2. Only in 1975 did A1 settle on the 408 and A2 on the 412. The digits 71 also appear on cars assembled after 1971.\n\nLift the bonnet and see whether the engine and grille are cast together. Then look for a joint between the grille and the bumper. These two details can tell you more about the release than the digits on the base."
+  },
+  "generations": [
+    {
+      "key": "cast",
+      "production_ref": "tantal",
+      "period": "≈1972–1973",
+      "label": {
+        "ru": "Цельнолитые",
+        "en": "One-piece casting"
+      },
+      "clue": {
+        "ru": "Общая отливка передка и мотора. Днище с артикулом или «71 А1»",
+        "en": "Engine and front cast together. Product code or 71 A1 on the base"
+      },
+      "text": {
+        "ru": "К 1971 году относят разработку и первые образцы 412-го. Небольшие партии машинок с общей передней отливкой появились примерно в 1972–1973 годах. Откройте капот. Двигатель, решётка и передний бампер здесь составляют одну деталь. Именно её имеют в виду коллекционеры, когда называют такой «Москвич» цельнолитым. Блеск металла на передке имитировали серебристой краской. Присмотритесь также к точёным дискам и простому рельефу днища. На ранних пластмассовых днищах указывали артикул и цену. Примерно с 1973 года на таком основании встречается и надпись «1/43 71 А1».",
+        "en": "Development and the first samples are generally dated to 1971. Small batches with a one-piece front assembly followed around 1972–73. Lift the bonnet to see how the engine, grille and front bumper form a single casting. This is the part collectors mean when they call the model a one-piece Moskvich. Silver paint picked out the trim. Turned wheel discs and a simple base casting offer further clues. Early plastic bases carried a product code and a price. The marking “1/43 71 А1” is also recorded on this type of base from about 1973."
+      }
+    },
+    {
+      "key": "first",
+      "production_ref": "tantal",
+      "period": "≈1973–1975",
+      "label": {
+        "ru": "Цельномордые",
+        "en": "One-piece front"
+      },
+      "clue": {
+        "ru": "Мотор отдельно. На днище встречается «71 А1»",
+        "en": "Separate engine. Some bases carry 71 A1"
+      },
+      "text": {
+        "ru": "У этой версии решётка и передний бампер ещё отлиты вместе, а двигатель уже отдельный. На бамперах нет клыков. У 412-го с прямоугольными фарами и таким передком тоже встречается «1/43 71 А1». Приглядитесь к надписи с названием машины и к участку за задним мостом. У части ранних оснований там есть отверстие. Определить материал серебристого днища по фотографии бывает трудно. Пластмасса с блестящим покрытием на снимке очень похожа на металл.",
+        "en": "On this version the grille and front bumper still form one piece, but the engine is separate. The bumpers have no overriders. A rectangular-headlamp 412 with this front can also be marked “1/43 71 А1”. Check the model name and look behind the rear axle. Some early bases have a hole there. Collectors disagree about the material of silver-coloured bases. Plated plastic can look very much like metal in a photograph."
+      }
+    },
+    {
+      "key": "transition",
+      "production_ref": "transfer",
+      "period": "1975–1976",
+      "label": {
+        "ru": "Переходные (артикульный период)",
+        "en": "Transitional (article-code period)"
+      },
+      "clue": {
+        "ru": "Раздельные бампер и решётка, гладкая корма",
+        "en": "Separate bumper and grille, smooth rear"
+      },
+      "text": {
+        "ru": "В 1975–1976 годах между решёткой и бампером уже виден стык. У бамперов появились клыки, а задняя панель осталась гладкой. Под капотом проверьте крепёжную пластину. Первые переходные машины ещё ездили на точёных колёсах, затем появились унифицированные диски. На днище можно встретить и старое «71 А1», и А2, и артикул с ценой. «Артикульным» коллекционеры называют основание с такой маркировкой. На машине того же периода вполне может стоять номерное днище.",
+        "en": "In 1975–76 a joint separates the grille from the bumper. The bumpers have overriders, but the rear panel is still smooth. Check for the retaining plate under the bonnet. Early examples kept their turned wheels before standard discs took over. The base may carry the old 71 A1, the newer A2 or a product code with a price. The term “article code” describes the marking on the base. Numbered bases also occur in this period."
+      }
+    },
+    {
+      "key": "early",
+      "production_ref": "transfer",
+      "period": "1976–1982/83",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Ребро под крышкой багажника",
+        "en": "A ridge below the boot lid"
+      },
+      "text": {
+        "ru": "В первой половине 1976 года корма получила поперечное ребро. На рубеже 1976 и 1977 годов винт сместился к передней оси. У многих машин следующего выпуска капот обжат в двух местах, позднее точек крепления снова стало три. Под номером А2 пока нет MADE IN USSR. В 1976 году появились такси и машины медслужбы с переводными картинками. У «Медслужбы» поищите кресты на стёклах. На такси к концу того же года уже встречалась тампопечать. Примерно на рубеже 1976 и 1977 годов на кузов стали наносить кресты и новую надпись «Медпомощь».\n\nНа 412-й ставили те же три решётки, что и на 408-й. Чаще встречаются прямоугольные фары, реже — две или четыре круглые. У двух седанов с одинаковыми фарами под капотами могут оказаться разные двигатели.",
+        "en": "A ridge appeared in the first half of 1976. Around the turn of 1977 the screw moved towards the front axle. Many subsequent bonnets have two crimps, followed by a return to three. A2 still appears without MADE IN USSR. Taxi and medical cars appeared with decals in 1976. Look for crosses on the windows of the early medical cars. By the end of that year some taxis had printed markings. Around the turn of 1977, crosses and the new medical aid lettering began to appear directly on the body.\n\nThe 412 shared all three grilles with the 408. Rectangular lamps were the most common, with two or four round lights as alternatives. Two saloons with identical headlights can have different engines under their bonnets."
+      }
+    },
+    {
+      "key": "late",
+      "production_ref": "radon",
+      "period": "1983–1986/87",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Две надписи на основании",
+        "en": "Two inscriptions on the base"
+      },
+      "text": {
+        "ru": "К 1983 году на днище рядом с А2 появилась надпись MADE IN USSR. У бордово-вишнёвого седана с такой маркировкой сохранилась коробка за ноябрь того же года. На решётках с круглыми фарами в эти годы постепенно исчезал сетчатый рисунок стёкол. Эта перемена коснулась и двухфарного, и четырёхфарного варианта.",
+        "en": "By 1983 the A2 number shared the base with MADE IN USSR. A dark cherry saloon survives with a November 1983 box. Around this time the fine mesh gradually disappeared from the round lenses on both the two- and four-lamp grilles."
+      }
+    },
+    {
+      "key": "post",
+      "production_ref": "radon",
+      "period": "1986–1987",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Снятый индекс и прежняя оснастка",
+        "en": "Earlier tooling without the index"
+      },
+      "text": {
+        "ru": "На первых днищах без А2 ещё читается MADE IN USSR. Примерно с 1987 года исчезла красная краска на эмблеме АЗЛК, а клыки обоих бамперов стали узкими, ромбовидными. При этом тёплый блеск прежней гальваники сохранялся ещё несколько лет.",
+        "en": "MADE IN USSR remained on the first bases without A2. Around 1987 the AZLK emblem lost its red paint and both bumpers acquired narrow diamond-shaped overriders. The warm sheen of the earlier plating lasted several more years."
+      }
+    },
+    {
+      "key": "plain",
+      "production_ref": "radon-agat",
+      "period": "1987–1996/97",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "Более узкий мотор, новая облицовка",
+        "en": "Narrower engine and revised grille"
+      },
+      "text": {
+        "ru": "Около 1987–1988 годов ширина блока двигателя уменьшилась, на нём появились патрубки. К концу десятилетия изменилась и самая распространённая решётка. Прямоугольные фары уменьшились, углубления в них стали мельче, а широкая горизонтальная полоса посередине исчезла.\n\nВ те годы на крыше «Москвича» появилась багажная сетка, а к 400-летию Саратова вышли машины с юбилейным рисунком. В девяностые отделка решётки и бамперов заметно различалась. Наряду со светлым серебристым хромом встречались серебрянка и пластик без покрытия.",
+        "en": "Around 1987–88 the engine block became narrower and gained moulded pipework. By the end of the decade the most common grille had changed too. Its rectangular lights grew smaller and shallower, and the wide horizontal centre bar disappeared.\n\nRoof racks appeared around this time, followed by cars marking Saratov’s 400th anniversary. During the nineties finishes varied from pale silver plating to silver paint and bare plastic."
+      }
+    },
+    {
+      "key": "reissue",
+      "production_ref": "reissue",
+      "period": "≈1997–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Поздняя печать и упаковка",
+        "en": "Later printing and packaging"
+      },
+      "text": {
+        "ru": "У поздней машинки посмотрите, как нанесены надписи на дверях, затем сравните винт, салон и имя предприятия на коробке. Встречается синий почтовый 412-й с белой диагональю на борту. Сама по себе эта полоса не даёт точного года.",
+        "en": "Inspect the lettering on the doors, then the screw, interior and maker on the box. One blue postal car has a white diagonal stripe. The stripe alone cannot establish the year."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "19cf0ecb-d8b5-5a8e-be2b-a58c269f07a8",
+      "generation": "late",
+      "colour_id": "1093577a-0eaa-5d95-b7b0-6b2c4e1d4b17",
+      "colour_key": "light-blue",
+      "evidence": "Фестиваль 1985"
+    },
+    {
+      "execution_id": "c37b80b0-7242-5df3-a5f6-dc2826d48385",
+      "generation": "early",
+      "colour_id": "b16ef1f5-e67d-543b-9998-f5c9cb568fc5",
+      "colour_key": "white",
+      "evidence": "Олимпиада 1978–1980"
+    },
+    {
+      "execution_id": "dd5fc65e-a644-584e-9e91-0d9fa8c4a41d",
+      "generation": "plain",
+      "colour_id": "3fa8ff46-f419-5e9a-86ff-7056df9d046c",
+      "colour_key": "green",
+      "evidence": "Реестр иллюстраций, 1989–1991"
+    },
+    {
+      "execution_id": "fac86bd4-fb3c-5101-99a0-17ddc819ce8e",
+      "generation": "plain",
+      "colour_id": "7137dc24-d749-5cc3-8da5-c36bb9bdf2e0",
+      "colour_key": "blue",
+      "evidence": "400 лет Саратова, 1989–1991"
+    },
+    {
+      "execution_id": "c812dd8e-c425-5331-8bd2-b09b03f20a94",
+      "generation": "early",
+      "colour_id": "7f04658a-ae7f-5625-8fcd-83c1d4c59341",
+      "colour_key": "green",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a2 · early · green yellow bottle-green violet orange ochre"
+    },
+    {
+      "execution_id": "c812dd8e-c425-5331-8bd2-b09b03f20a94",
+      "generation": "early",
+      "colour_id": "8a987649-e165-5abc-86f0-913fecd2728c",
+      "colour_key": "yellow",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a2 · early · green yellow bottle-green violet orange ochre"
+    },
+    {
+      "execution_id": "c812dd8e-c425-5331-8bd2-b09b03f20a94",
+      "generation": "early",
+      "colour_id": "4a750afa-e249-5be5-a913-3d45f14a6138",
+      "colour_key": "bottle-green",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a2 · early · green yellow bottle-green violet orange ochre"
+    },
+    {
+      "execution_id": "c812dd8e-c425-5331-8bd2-b09b03f20a94",
+      "generation": "early",
+      "colour_id": "ac4df142-ff13-5d3d-a78b-2cf0847f33a2",
+      "colour_key": "violet",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a2 · early · green yellow bottle-green violet orange ochre"
+    },
+    {
+      "execution_id": "c812dd8e-c425-5331-8bd2-b09b03f20a94",
+      "generation": "early",
+      "colour_id": "3efeb231-f80f-5d9f-b27e-1e35e37d14c5",
+      "colour_key": "orange",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a2 · early · green yellow bottle-green violet orange ochre"
+    },
+    {
+      "execution_id": "c812dd8e-c425-5331-8bd2-b09b03f20a94",
+      "generation": "early",
+      "colour_id": "38e50a9a-a13d-5c76-924a-38a5f3a833de",
+      "colour_key": "ochre",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a2 · early · green yellow bottle-green violet orange ochre"
+    },
+    {
+      "execution_id": "ebe81ce7-6266-548d-bbaf-faccda73da14",
+      "generation": "early",
+      "colour_id": "91f724ca-b542-5124-8ffc-53b39200d4e2",
+      "colour_key": "mint",
+      "evidence": "Реестр исполнений 14.12 и справочник 1.19"
+    },
+    {
+      "execution_id": "ebe81ce7-6266-548d-bbaf-faccda73da14",
+      "generation": "early",
+      "colour_id": "7ef2ef3c-6361-5ef6-a734-8f26b6c41ac4",
+      "colour_key": "white",
+      "evidence": "Реестр исполнений 14.12 и справочник 1.19"
+    },
+    {
+      "execution_id": "ebe81ce7-6266-548d-bbaf-faccda73da14",
+      "generation": "late",
+      "colour_id": "8e74efbc-cb92-5d63-b0da-bfab7629403b",
+      "colour_key": "cream",
+      "evidence": "Реестр исполнений 14.12 и справочник 1.19"
+    },
+    {
+      "execution_id": "7ecd9758-99b8-5eb2-88e2-7b61f6940627",
+      "generation": "plain",
+      "colour_id": "032b9e03-6bf0-58d5-ab1c-aab734c81b90",
+      "colour_key": "light-blue",
+      "evidence": "Реестр исполнений 14.12 и справочник 1.19"
+    },
+    {
+      "execution_id": "7ecd9758-99b8-5eb2-88e2-7b61f6940627",
+      "generation": "plain",
+      "colour_id": "7e2d1c86-c8fd-5473-a44f-c0ffcf251905",
+      "colour_key": "light-gray",
+      "evidence": "Реестр исполнений 14.12 и справочник 1.19"
+    },
+    {
+      "execution_id": "7ecd9758-99b8-5eb2-88e2-7b61f6940627",
+      "colour_id": "032b9e03-6bf0-58d5-ab1c-aab734c81b90",
+      "colour_key": "light-blue",
+      "generation": "late",
+      "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · 1983 и последующие советские варианты"
+    },
+    {
+      "execution_id": "ebe81ce7-6266-548d-bbaf-faccda73da14",
+      "colour_id": "da7b99ec-6043-52b6-ae94-fa30758d79b0",
+      "colour_key": "light-blue",
+      "generation": "late",
+      "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · типично для 1980-х"
+    },
+    {
+      "execution_id": "ebe81ce7-6266-548d-bbaf-faccda73da14",
+      "colour_id": "da7b99ec-6043-52b6-ae94-fa30758d79b0",
+      "colour_key": "light-blue",
+      "generation": "post",
+      "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · типично для 1980-х"
+    },
+    {
+      "execution_id": "ebe81ce7-6266-548d-bbaf-faccda73da14",
+      "colour_id": "da7b99ec-6043-52b6-ae94-fa30758d79b0",
+      "colour_key": "light-blue",
+      "generation": "plain",
+      "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · типично для 1980-х"
+    },
+    {
+      "generation": "late",
+      "execution_id": "19cf0ecb-d8b5-5a8e-be2b-a58c269f07a8",
+      "colour_id": "4527f34b-0e4c-5e5a-8dae-2a27cc41afc2",
+      "colour_key": "light-green",
+      "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · фестиваль, Москвичи"
+    },
+    {
+      "generation": "late",
+      "execution_id": "19cf0ecb-d8b5-5a8e-be2b-a58c269f07a8",
+      "colour_id": "e03ba3c6-eced-5d58-9a03-7fc41bf8e61f",
+      "colour_key": "green",
+      "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · фестиваль, Москвичи"
+    },
+    {
+      "generation": "late",
+      "execution_id": "c812dd8e-c425-5331-8bd2-b09b03f20a94",
+      "colour_id": "50e9aef1-f733-5e36-945d-9ebbef15d9a8",
+      "colour_key": "deep-cherry",
+      "evidence": "Y2, XI.1983"
+    },
+    {
+      "generation": "transition",
+      "execution_id": "40034e20-0742-5e7f-a923-f5aea64793f1",
+      "colour_id": "5dccfbaf-637f-5086-8353-6dfa5c734817",
+      "colour_key": "white",
+      "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526"
+    },
+    {
+      "generation": "early",
+      "execution_id": "40034e20-0742-5e7f-a923-f5aea64793f1",
+      "colour_id": "5dccfbaf-637f-5086-8353-6dfa5c734817",
+      "colour_key": "white",
+      "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526"
+    },
+    {
+      "generation": "early",
+      "execution_id": "c37b80b0-7242-5df3-a5f6-dc2826d48385",
+      "colour_id": "1a5bb1d4-60af-5725-b2b0-7fa58520a938",
+      "colour_key": "ivory",
+      "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · белая серия"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "da1c558a-c340-5525-bccd-c7985bd3ac88",
+      "colour_id": "9dc6bdf6-17bc-599d-9d9e-415a67e8977c",
+      "colour_key": "blue",
+      "evidence": "05Г, кадр 0107"
+    },
+    {
+      "generation": "early",
+      "execution_id": "7ecd9758-99b8-5eb2-88e2-7b61f6940627",
+      "colour_id": "462d7d8d-7dd6-5d50-894f-0350873bb2b2",
+      "colour_key": "white",
+      "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · белый А2, P26 А1 1981"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ef0e5035-61a2-5924-a031-a007db5f55c5",
+      "colour_id": "35abc73c-6970-5f21-81df-17c42b1c80a1",
+      "colour_key": "red",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №7 (E) · F1; B1 · observed · auction photograph · Vitber 86092"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "fac86bd4-fb3c-5101-99a0-17ddc819ce8e",
+      "colour_id": "82e07466-5af5-58b5-9640-1e6a82116296",
+      "colour_key": "light-blue",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №72 (E) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_light_blue_blue_red"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "fac86bd4-fb3c-5101-99a0-17ddc819ce8e",
+      "colour_id": "34b83779-9296-5682-8871-b1664c275f9c",
+      "colour_key": "green",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №72 (E) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_green_white"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "fac86bd4-fb3c-5101-99a0-17ddc819ce8e",
+      "colour_id": "afce5001-b28f-5861-bceb-85be1f9d938e",
+      "colour_key": "red",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №72 (E) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_red_white"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "fac86bd4-fb3c-5101-99a0-17ddc819ce8e",
+      "colour_id": "b473e913-ea1f-5e24-ae88-09d5740e9505",
+      "colour_key": "beige",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №72 (E) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_beige_blue_red"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "db7d27f2-3ad0-53c4-bba1-6b83ed3d5e44",
+      "colour_id": "0e28b55c-2c98-5f92-8979-073b7ab2c042",
+      "colour_key": "blue",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №72 (E) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_blue_white · compatible rack"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "db7d27f2-3ad0-53c4-bba1-6b83ed3d5e44",
+      "colour_id": "65154fab-de68-5ef0-b367-6c00ed7fc2d6",
+      "colour_key": "light-blue",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №72 (E) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_light_blue_blue_red · compatible rack"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "db7d27f2-3ad0-53c4-bba1-6b83ed3d5e44",
+      "colour_id": "d0cd4501-fa74-5881-aaae-0c9e9f6ec8fe",
+      "colour_key": "green",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №72 (E) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_green_white · compatible rack"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "db7d27f2-3ad0-53c4-bba1-6b83ed3d5e44",
+      "colour_id": "aa57b76c-2512-5d8b-8470-983bb119158c",
+      "colour_key": "red",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №72 (E) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_red_white · compatible rack"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "db7d27f2-3ad0-53c4-bba1-6b83ed3d5e44",
+      "colour_id": "5faaca39-93dc-5372-bd3d-2d6895918c6b",
+      "colour_key": "beige",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №72 (E) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_beige_blue_red · compatible rack"
+    },
+    {
+      "generation": "early",
+      "execution_id": "09601ca4-e809-573c-825e-6d1a2edf680f",
+      "colour_id": "f7dea913-9bed-5f93-9d44-f9bf23973e7e",
+      "colour_key": "bottle-green",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №5 (F) · F1; U1 · generation palette · candidate"
+    },
+    {
+      "generation": "early",
+      "execution_id": "09601ca4-e809-573c-825e-6d1a2edf680f",
+      "colour_id": "082dca51-6fb9-5998-90fd-19e7f64c22d8",
+      "colour_key": "green",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №5 (F) · F1; U1 · generation palette · candidate"
+    },
+    {
+      "generation": "early",
+      "execution_id": "09601ca4-e809-573c-825e-6d1a2edf680f",
+      "colour_id": "9f58f170-66b0-52e0-886a-187ce234dd36",
+      "colour_key": "ochre",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №5 (F) · F1; U1 · generation palette · candidate"
+    },
+    {
+      "generation": "early",
+      "execution_id": "09601ca4-e809-573c-825e-6d1a2edf680f",
+      "colour_id": "8c2f5c84-e325-5787-a14f-ffbdb85704b3",
+      "colour_key": "orange",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №5 (F) · F1; U1 · generation palette · candidate"
+    },
+    {
+      "generation": "early",
+      "execution_id": "09601ca4-e809-573c-825e-6d1a2edf680f",
+      "colour_id": "f6bde411-e6ed-50bf-ab26-cf0922ec6045",
+      "colour_key": "violet",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №5 (F) · F1; U1 · generation palette · candidate"
+    },
+    {
+      "generation": "early",
+      "execution_id": "09601ca4-e809-573c-825e-6d1a2edf680f",
+      "colour_id": "1317ff33-792e-55cd-ae6e-642d75d306c0",
+      "colour_key": "yellow",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №5 (F) · F1; U1 · generation palette · candidate"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ef0e5035-61a2-5924-a031-a007db5f55c5",
+      "colour_id": "de43411d-4f5f-5703-ac86-630fc09568fe",
+      "colour_key": "bottle-green",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №7 (E) · F1; B1 · generation palette · candidate"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ef0e5035-61a2-5924-a031-a007db5f55c5",
+      "colour_id": "361df992-4ccb-5955-81b6-6717b32c26b5",
+      "colour_key": "green",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №7 (E) · F1; B1 · generation palette · candidate"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ef0e5035-61a2-5924-a031-a007db5f55c5",
+      "colour_id": "ff9cb424-b530-5763-85f5-bd106e1cb440",
+      "colour_key": "ochre",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №7 (E) · F1; B1 · generation palette · candidate"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ef0e5035-61a2-5924-a031-a007db5f55c5",
+      "colour_id": "cfb9d0cc-8543-587a-92be-0bf995056bd6",
+      "colour_key": "orange",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №7 (E) · F1; B1 · generation palette · candidate"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ef0e5035-61a2-5924-a031-a007db5f55c5",
+      "colour_id": "e3876126-ffcd-555a-9bbe-809a0895dca8",
+      "colour_key": "violet",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №7 (E) · F1; B1 · generation palette · candidate"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ef0e5035-61a2-5924-a031-a007db5f55c5",
+      "colour_id": "4c90ab17-00b7-5f40-b4de-0cae46cb0af0",
+      "colour_key": "yellow",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №7 (E) · F1; B1 · generation palette · candidate"
+    },
+    {
+      "generation": "late",
+      "execution_id": "ae0c3e83-6ce2-5665-b0b9-d16d65c6ad54",
+      "colour_id": "7b6db26a-82b6-560f-84da-b56baf5b54d3",
+      "colour_key": "light-blue",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №6 (F) · F1 · family · festival emblem"
+    },
+    {
+      "generation": "late",
+      "execution_id": "ae0c3e83-6ce2-5665-b0b9-d16d65c6ad54",
+      "colour_id": "1d570f97-084b-54bd-83ec-3e751ba5718c",
+      "colour_key": "light-green",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №6 (F) · F1 · family · festival emblem"
+    },
+    {
+      "generation": "late",
+      "execution_id": "ae0c3e83-6ce2-5665-b0b9-d16d65c6ad54",
+      "colour_id": "60ad3a16-8869-5551-bef5-29a3f6d98bfe",
+      "colour_key": "green",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №6 (F) · F1 · family · festival emblem"
+    }
+  ],
+  "options": [
+    {
+      "id": "19cf0ecb-d8b5-5a8e-be2b-a58c269f07a8",
+      "generations": [
+        "late"
+      ],
+      "shades": [
+        {
+          "key": "light-green",
+          "name": {
+            "ru": "Светло-зелёный",
+            "en": "Light green"
+          },
+          "hex": "#A5BD89",
+          "generations": [
+            "late"
+          ],
+          "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · фестиваль, Москвичи"
+        },
+        {
+          "key": "green",
+          "name": {
+            "ru": "Зелёный",
+            "en": "Green"
+          },
+          "hex": "#436750",
+          "generations": [
+            "late"
+          ],
+          "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · фестиваль, Москвичи"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A2"
+    },
+    {
+      "id": "ebe81ce7-6266-548d-bbaf-faccda73da14",
+      "generations": [
+        "early",
+        "late",
+        "post",
+        "plain",
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "light-green",
+          "name": {
+            "ru": "Светло-зелёный",
+            "en": "Light green"
+          },
+          "hex": "#A5BD89",
+          "generations": [],
+          "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · без точной даты"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A2 · Уточнение владельца 22.12.2026 · K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526",
+      "note": {
+        "ru": "С рубежа 1976–1977 годов. Кресты и надпись «Медпомощь» печатали на кузове.",
+        "en": "From around 1976–77. The crosses and lettering were printed on the body."
+      }
+    },
+    {
+      "id": "c37b80b0-7242-5df3-a5f6-dc2826d48385",
+      "generations": [
+        "early"
+      ],
+      "shades": [
+        {
+          "key": "ivory",
+          "name": {
+            "ru": "Слоновая кость",
+            "en": "Ivory"
+          },
+          "hex": "#F2E8CF",
+          "generations": [
+            "early"
+          ],
+          "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · белая серия"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A2",
+      "note": {
+        "ru": "Тампопечать, 1978–1980 годы.",
+        "en": "Pad print, 1978–80."
+      }
+    },
+    {
+      "id": "dd5fc65e-a644-584e-9e91-0d9fa8c4a41d",
+      "generations": [
+        "plain"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · A2"
+    },
+    {
+      "id": "fac86bd4-fb3c-5101-99a0-17ddc819ce8e",
+      "generations": [
+        "plain"
+      ],
+      "shades": [
+        {
+          "key": "light-blue",
+          "name": {
+            "ru": "Голубой · синий венок, красный герб",
+            "en": "Light blue · blue wreath, red arms"
+          },
+          "hex": "#86B3D5",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №72 (E) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_light_blue_blue_red"
+        },
+        {
+          "key": "green",
+          "name": {
+            "ru": "Зелёный · белые эмблемы",
+            "en": "Green · white emblems"
+          },
+          "hex": "#527F58",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №72 (E) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_green_white"
+        },
+        {
+          "key": "red",
+          "name": {
+            "ru": "Красный · белые эмблемы",
+            "en": "Red · white emblems"
+          },
+          "hex": "#AB3B38",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №72 (E) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_red_white"
+        },
+        {
+          "key": "beige",
+          "name": {
+            "ru": "Кофейно-бежевый · синий венок, красный герб",
+            "en": "Coffee beige · blue wreath, red arms"
+          },
+          "hex": "#C6B18B",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №72 (E) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_beige_blue_red"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A2",
+      "note": {
+        "ru": "К юбилею Саратова на капоте печатали венок с числом 400, а на передних дверях — городской герб.",
+        "en": "The anniversary design paired a wreath around the number 400 on the bonnet with the city arms on the front doors."
+      },
+      "colour_labels": {
+        "7137dc24-d749-5cc3-8da5-c36bb9bdf2e0": {
+          "ru": "Синий · белые эмблемы",
+          "en": "Blue · white emblems"
+        }
+      }
+    },
+    {
+      "id": "c812dd8e-c425-5331-8bd2-b09b03f20a94",
+      "generations": [
+        "cast",
+        "first",
+        "transition",
+        "early",
+        "late",
+        "post",
+        "plain",
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "deep-cherry",
+          "name": {
+            "ru": "Бордово-вишнёвый",
+            "en": "Deep cherry"
+          },
+          "hex": "#762336",
+          "generations": [
+            "late"
+          ],
+          "evidence": "Y2, XI.1983"
+        },
+        {
+          "key": "white",
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "hex": "#FFFFFF",
+          "generations": [],
+          "evidence": "COL-OBS-042 · S02 · без даты"
+        },
+        {
+          "key": "raspberry",
+          "name": {
+            "ru": "Малиновый",
+            "en": "Raspberry"
+          },
+          "hex": "#AA4665",
+          "generations": [],
+          "evidence": "COL-OBS-146 · S31 · без даты"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A2"
+    },
+    {
+      "id": "7ecd9758-99b8-5eb2-88e2-7b61f6940627",
+      "generations": [
+        "early",
+        "late",
+        "post",
+        "plain",
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "white",
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "hex": "#F7F7F4",
+          "generations": [
+            "early"
+          ],
+          "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · белый А2, P26 А1 1981"
+        },
+        {
+          "key": "light-green",
+          "name": {
+            "ru": "Светло-зелёный",
+            "en": "Light green"
+          },
+          "hex": "#A5BD89",
+          "generations": [],
+          "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · без привязки к поколению"
+        },
+        {
+          "key": "green",
+          "name": {
+            "ru": "Зелёный",
+            "en": "Green"
+          },
+          "hex": "#436750",
+          "generations": [],
+          "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · без привязки к поколению"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A2 · Уточнение владельца 22.12.2026 · K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526",
+      "note": {
+        "ru": "Тампопечать появилась во второй половине 1976 года.",
+        "en": "Pad printing appeared in the second half of 1976."
+      }
+    },
+    {
+      "id": "09601ca4-e809-573c-825e-6d1a2edf680f",
+      "generations": [
+        "transition",
+        "early"
+      ],
+      "shades": [
+        {
+          "key": "bottle-green",
+          "name": {
+            "ru": "Бутылочный",
+            "en": "Bottle green"
+          },
+          "hex": "#365646",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №5 (F) · F1; U1 · generation palette · candidate"
+        },
+        {
+          "key": "green",
+          "name": {
+            "ru": "Зелёный",
+            "en": "Green"
+          },
+          "hex": "#527F58",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №5 (F) · F1; U1 · generation palette · candidate"
+        },
+        {
+          "key": "ochre",
+          "name": {
+            "ru": "Охра",
+            "en": "Ochre"
+          },
+          "hex": "#B88B38",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №5 (F) · F1; U1 · generation palette · candidate"
+        },
+        {
+          "key": "orange",
+          "name": {
+            "ru": "Оранжевый",
+            "en": "Orange"
+          },
+          "hex": "#DE782D",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №5 (F) · F1; U1 · generation palette · candidate"
+        },
+        {
+          "key": "violet",
+          "name": {
+            "ru": "Фиолетовый",
+            "en": "Violet"
+          },
+          "hex": "#826794",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №5 (F) · F1; U1 · generation palette · candidate"
+        },
+        {
+          "key": "yellow",
+          "name": {
+            "ru": "Жёлтый",
+            "en": "Yellow"
+          },
+          "hex": "#E4C74C",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №5 (F) · F1; U1 · generation palette · candidate"
+        }
+      ],
+      "evidence": "Справочник 1.19 · a2 · Такси, декаль · Уточнение владельца 22.12.2026 · K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · 1976, граница поколений",
+      "name": {
+        "ru": "Такси, декаль",
+        "en": "Taxi, transfer"
+      },
+      "note": {
+        "ru": "В 1976 году шашечки переводили на кузова обычных серийных цветов. Чаще встречаются чёрные шашечки, реже — белые. Палитра показывает возможные цвета такси по гражданским выпускам тех лет.",
+        "en": "In 1976, chequered decals went on cars in regular production colours. Most checks were black, some white. The shades shown are possible matches from the civilian range of the time."
+      },
+      "previous_id": "guide-taxi-decal"
+    },
+    {
+      "id": "40034e20-0742-5e7f-a923-f5aea64793f1",
+      "generations": [
+        "transition",
+        "early"
+      ],
+      "shades": [
+        {
+          "key": "white",
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "hex": "#F7F7F4",
+          "generations": [
+            "transition",
+            "early"
+          ],
+          "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526"
+        }
+      ],
+      "evidence": "Справочник 1.19 · a2 · Медпомощь, декаль · Уточнение владельца 22.12.2026 · K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · 1976, граница поколений",
+      "name": {
+        "ru": "Медслужба, декаль",
+        "en": "Medical service, decal"
+      },
+      "note": {
+        "ru": "Около 1976 года. Ищите кресты на стёклах, иногда и на дверях.",
+        "en": "Around 1976. Look for crosses on the windows and sometimes on the doors."
+      },
+      "previous_id": "guide-medical-decal"
+    },
+    {
+      "id": "da1c558a-c340-5525-bccd-c7985bd3ac88",
+      "generations": [
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "blue",
+          "name": {
+            "ru": "Синий",
+            "en": "Blue"
+          },
+          "hex": "#305195",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "05Г, кадр 0107"
+        }
+      ],
+      "evidence": "Справочник 1.19 · a2 · Почта России",
+      "name": {
+        "ru": "Почта России",
+        "en": "Russian Post"
+      },
+      "previous_id": "guide-mail"
+    },
+    {
+      "id": "ae0c3e83-6ce2-5665-b0b9-d16d65c6ad54",
+      "generations": [
+        "late"
+      ],
+      "shades": [
+        {
+          "key": "light-blue",
+          "name": {
+            "ru": "Голубой",
+            "en": "Light blue"
+          },
+          "hex": "#86B3D5",
+          "generations": [
+            "late"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №6 (F) · F1 · family · festival emblem"
+        },
+        {
+          "key": "light-green",
+          "name": {
+            "ru": "Светло-зелёный",
+            "en": "Light green"
+          },
+          "hex": "#A5BD89",
+          "generations": [
+            "late"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №6 (F) · F1 · family · festival emblem"
+        },
+        {
+          "key": "green",
+          "name": {
+            "ru": "Зелёный",
+            "en": "Green"
+          },
+          "hex": "#527F58",
+          "generations": [
+            "late"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №6 (F) · F1 · family · festival emblem"
+        }
+      ],
+      "evidence": "S01, OBS-0036–0041",
+      "name": {
+        "ru": "ВФМС-1985, эмблема на капоте",
+        "en": "1985 festival, bonnet emblem"
+      },
+      "note": {
+        "ru": "На капоте — эмблема московского фестиваля 1985 года, на бортах — надпись по-английски. У «Москвичей» этой серии встречаются голубые, светло-зелёные и зелёные кузова. Рисунок на иллюстрации передан приблизительно.",
+        "en": "The 1985 Moscow festival emblem appeared on the bonnet, with English lettering on the sides. Light blue, light green and green are known across the Moskvich series. The illustration approximates the print."
+      },
+      "previous_id": "guide-emblem"
+    },
+    {
+      "id": "ef0e5035-61a2-5924-a031-a007db5f55c5",
+      "generations": [
+        "early"
+      ],
+      "shades": [
+        {
+          "key": "red",
+          "name": {
+            "ru": "Красный · чёрный Мишка",
+            "en": "Red · black Misha"
+          },
+          "hex": "#AB3B38",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №7 (E) · F1; B1 · observed · auction photograph · Vitber 86092"
+        },
+        {
+          "key": "bottle-green",
+          "name": {
+            "ru": "Бутылочный",
+            "en": "Bottle green"
+          },
+          "hex": "#365646",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №7 (E) · F1; B1 · generation palette · candidate"
+        },
+        {
+          "key": "green",
+          "name": {
+            "ru": "Зелёный",
+            "en": "Green"
+          },
+          "hex": "#527F58",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №7 (E) · F1; B1 · generation palette · candidate"
+        },
+        {
+          "key": "ochre",
+          "name": {
+            "ru": "Охра",
+            "en": "Ochre"
+          },
+          "hex": "#B88B38",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №7 (E) · F1; B1 · generation palette · candidate"
+        },
+        {
+          "key": "orange",
+          "name": {
+            "ru": "Оранжевый",
+            "en": "Orange"
+          },
+          "hex": "#DE782D",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №7 (E) · F1; B1 · generation palette · candidate"
+        },
+        {
+          "key": "violet",
+          "name": {
+            "ru": "Фиолетовый",
+            "en": "Violet"
+          },
+          "hex": "#826794",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №7 (E) · F1; B1 · generation palette · candidate"
+        },
+        {
+          "key": "yellow",
+          "name": {
+            "ru": "Жёлтый",
+            "en": "Yellow"
+          },
+          "hex": "#E4C74C",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №7 (E) · F1; B1 · generation palette · candidate"
+        }
+      ],
+      "evidence": "S01, 1978–1980",
+      "name": {
+        "ru": "Олимпиада-80, мишка",
+        "en": "Moscow 1980, bear"
+      },
+      "note": {
+        "ru": "На красном «Москвиче» чёрный Мишка смещён к краю капота. В серии встречается и красная печать. Другие цвета кузова подобраны по гражданской палитре тех лет.",
+        "en": "On the red Moskvich, the black Misha print sits to one side of the bonnet. Red prints also exist in the series. Other body colours follow the contemporary civilian palette."
+      },
+      "previous_id": "guide-bear"
+    },
+    {
+      "id": "db7d27f2-3ad0-53c4-bba1-6b83ed3d5e44",
+      "name": {
+        "ru": "400 лет Саратову, с багажной сеткой",
+        "en": "Saratov 400th anniversary, roof basket"
+      },
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №72 (E) · F1; U3; U4; U5; U6",
+      "generations": [
+        "plain"
+      ],
+      "shades": [
+        {
+          "key": "blue",
+          "name": {
+            "ru": "Синий · белые эмблемы",
+            "en": "Blue · white emblems"
+          },
+          "hex": "#305195",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №72 (E) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_blue_white · compatible rack"
+        },
+        {
+          "key": "light-blue",
+          "name": {
+            "ru": "Голубой · синий венок, красный герб",
+            "en": "Light blue · blue wreath, red arms"
+          },
+          "hex": "#86B3D5",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №72 (E) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_light_blue_blue_red · compatible rack"
+        },
+        {
+          "key": "green",
+          "name": {
+            "ru": "Зелёный · белые эмблемы",
+            "en": "Green · white emblems"
+          },
+          "hex": "#527F58",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №72 (E) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_green_white · compatible rack"
+        },
+        {
+          "key": "red",
+          "name": {
+            "ru": "Красный · белые эмблемы",
+            "en": "Red · white emblems"
+          },
+          "hex": "#AB3B38",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №72 (E) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_red_white · compatible rack"
+        },
+        {
+          "key": "beige",
+          "name": {
+            "ru": "Кофейно-бежевый · синий венок, красный герб",
+            "en": "Coffee beige · blue wreath, red arms"
+          },
+          "hex": "#C6B18B",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №72 (E) · F1; U3; U4; U5; U6 · owner confirmed · saratov400_beige_blue_red · compatible rack"
+        }
+      ],
+      "note": {
+        "ru": "К юбилею Саратова на капоте печатали венок с числом 400, а на передних дверях — городской герб.",
+        "en": "The anniversary design paired a wreath around the number 400 on the bonnet with the city arms on the front doors."
+      },
+      "previous_id": "guide-saratov-rack"
+    }
+  ]
+}

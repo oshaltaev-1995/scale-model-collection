@@ -400,21 +400,25 @@ async def test_owner_can_delegate_only_narrow_roles_without_self_escalation(
             )
         )
 
+    for obsolete_field in ("is_catalogue_reviewer", "is_community_moderator"):
+        rejected = await client.patch(
+            f"/api/v1/admin/users/{target_id}/roles",
+            headers=headers,
+            json={obsolete_field: True, "closed_alpha_participant": True},
+        )
+        assert rejected.status_code == 422
     updated = await client.patch(
         f"/api/v1/admin/users/{target_id}/roles",
         headers=headers,
         json={
             "closed_alpha_participant": True,
-            "is_catalogue_reviewer": True,
-            "is_community_moderator": True,
         },
     )
     assert updated.status_code == 200
     assert updated.json() == {
         "user_id": str(target_id),
+        "is_site_admin": False,
         "closed_alpha_participant": True,
-        "is_catalogue_reviewer": True,
-        "is_community_moderator": True,
     }
     async with database.sessions() as session:
         event = await session.scalar(
@@ -513,12 +517,10 @@ async def test_owner_admin_panel_api_is_audited_and_protects_accounts(
         headers=headers,
         json={
             "closed_alpha_participant": True,
-            "is_catalogue_reviewer": True,
-            "is_community_moderator": True,
         },
     )
     assert roles.status_code == 200
-    assert roles.json()["is_catalogue_reviewer"] is True
+    assert "is_catalogue_reviewer" not in roles.json()
 
     disabled = await client.patch(
         f"/api/v1/admin/users/{target_id}/status",
@@ -587,3 +589,86 @@ async def test_owner_admin_panel_api_is_audited_and_protects_accounts(
         owner.is_catalogue_reviewer = True
         owner.is_community_moderator = True
     assert (await client.get("/api/v1/admin/users")).status_code == 403
+
+
+@pytest.mark.integration
+async def test_site_administration_is_delegated_by_owner_only(
+    alpha_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = alpha_context
+    email = "delegating-owner@example.com"
+    await _invite(database, settings, email)
+    headers = await _register_verify_login(client, database, settings, email=email)
+    ids = [uuid4() for _ in range(3)]
+    async with database.sessions.begin() as session:
+        actor = await session.scalar(select(User).where(User.email == email))
+        assert actor is not None
+        actor.is_owner_admin = True
+        actor_id = actor.id
+        for index, uid in enumerate(ids):
+            cid = uuid4()
+            session.add(
+                User(
+                    id=uid,
+                    default_collection_id=cid,
+                    email=f"role-{index}@example.com",
+                    password_hash="fixture",
+                    email_verified_at=utcnow() if index < 2 else None,
+                    status=UserStatus.ACTIVE if index < 2 else UserStatus.PENDING_VERIFICATION,
+                )
+            )
+            await session.flush()
+            session.add(
+                Collection(
+                    id=cid, owner_user_id=uid, name="Test", slug=f"fixture-{index}", is_default=True
+                )
+            )
+
+    users = "/api/v1/admin/users"
+    catalogue = "/api/v1/catalogue/authoring/overview"
+
+    async def patch(target: object, **changes: str | bool) -> int:
+        action = "status" if "status" in changes else "roles"
+        res = await client.patch(f"{users}/{target}/{action}", headers=headers, json=changes)
+        return res.status_code
+
+    assert (await client.get(catalogue)).status_code == 200
+    assert (await client.get(users, params={"q": "%"})).json()["total"] == 0
+    assert (await client.get(users, params={"q": "ROLE-", "page_size": 2, "page": 2})).json()[
+        "total"
+    ] == 3
+    assert await patch(ids[2], is_site_admin=True) == 409
+    assert await patch(ids[0], is_site_admin=True) == 200
+    assert (await client.get(f"{users}/{ids[0]}")).json()["is_site_admin"] is True
+    assert await patch(ids[0], is_site_admin=False) == 200
+    assert await patch(ids[0], is_site_admin=True) == 200
+    async with database.sessions.begin() as session:
+        actor = await session.get(User, actor_id)
+        holder = await session.get(User, ids[2])
+        assert actor and holder
+        actor.is_site_admin, actor.is_owner_admin = True, False
+        holder.is_owner_admin = True
+    assert (await client.get(catalogue)).status_code == 200
+    assert (await client.get(users)).status_code == 200
+    assert await patch(ids[1], is_catalogue_reviewer=True) == 422
+    assert await patch(ids[1], is_community_moderator=True) == 422
+    assert await patch(ids[1], closed_alpha_participant=True) == 200
+    assert await patch(ids[1], is_site_admin=True, closed_alpha_participant=False) == 403
+    assert await patch(ids[1], is_owner_admin=True) == 422
+    assert await patch(actor_id, is_site_admin=True) == 403
+    for protected in (ids[0], ids[2]):
+        assert await patch(protected, is_site_admin=False) == 403
+        assert await patch(protected, closed_alpha_participant=True) == 403
+        assert await patch(protected, status="disabled") == 403
+    assert (await client.get(f"{users}/{ids[1]}")).json()["closed_alpha_participant"] is True
+    assert await patch(ids[1], status="disabled") == 200
+    assert await patch(ids[1], status="active") == 200
+    async with database.sessions.begin() as session:
+        actor = await session.get(User, actor_id)
+        assert actor
+        actor.is_site_admin = False
+        actor.is_catalogue_reviewer = True
+    assert (await client.get(users)).status_code == 403
+    assert (await client.get(catalogue)).status_code == 403
+    assert (await client.get("/api/v1/catalogue/review/r7-candidates")).status_code == 403
+    assert await patch(ids[1], closed_alpha_participant=False) == 403

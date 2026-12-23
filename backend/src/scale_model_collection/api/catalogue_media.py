@@ -17,7 +17,7 @@ from sqlalchemy.sql.elements import ColumnElement
 from scale_model_collection.api.catalogue_review_auth import (
     ReviewerAuth,
 )
-from scale_model_collection.api.owner_admin_auth import OwnerAdminUnsafeAuth
+from scale_model_collection.api.owner_admin_auth import SiteAdminUnsafeAuth
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
 from scale_model_collection.catalogue_display_names import (
     catalogue_item_display_name,
@@ -684,7 +684,9 @@ async def _assert_illustration_candidate_actionable(
         owner_upload = bool(
             row.submitter_user_id
             and await session.scalar(
-                select(User.is_owner_admin).where(User.id == row.submitter_user_id)
+                select(User.is_owner_admin | User.is_site_admin).where(
+                    User.id == row.submitter_user_id
+                )
             )
         )
         if owner_upload:
@@ -807,7 +809,7 @@ async def create_catalogue_media_upload_intent(
     session: DBSession,
     storage: Storage,
 ) -> CatalogueMediaUploadIntentResponse:
-    if not auth.user.is_owner_admin:
+    if not auth.user.can_administer_site:
         raise auth_error("CATALOGUE_MEDIA_USER_UPLOAD_DISABLED", status.HTTP_403_FORBIDDEN)
     settings = _settings(request)
     if payload.media_type in {"image/heic", "image/heif"} and not settings.media_heif_enabled:
@@ -970,7 +972,7 @@ async def finalize_catalogue_media(
     session: DBSession,
     storage: Storage,
 ) -> CatalogueMediaSubmissionResponse:
-    if not auth.user.is_owner_admin:
+    if not auth.user.can_administer_site:
         raise auth_error("CATALOGUE_MEDIA_USER_UPLOAD_DISABLED", status.HTTP_403_FORBIDDEN)
     settings = _settings(request)
     try:
@@ -1380,7 +1382,7 @@ async def recheck_catalogue_media(
     media_id: UUID,
     payload: ReviewFingerprintRequest,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> CatalogueMediaSubmissionResponse:
@@ -1420,7 +1422,7 @@ async def approve_catalogue_media(
     media_id: UUID,
     payload: ReviewReasonRequest,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> CatalogueMediaSubmissionResponse:
@@ -1510,7 +1512,7 @@ async def reject_catalogue_media(
     media_id: UUID,
     payload: ReviewReasonRequest,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> CatalogueMediaSubmissionResponse:
@@ -1596,7 +1598,7 @@ async def catalogue_illustration_action(
     media_id: UUID,
     payload: IllustrationAlternativeRequest,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> CatalogueMediaSubmissionResponse:
@@ -1692,7 +1694,7 @@ async def hide_catalogue_media(
     media_id: UUID,
     payload: ModerationReasonRequest,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> CatalogueMediaSubmissionResponse:
@@ -1735,7 +1737,7 @@ async def hide_catalogue_media(
 async def unhide_catalogue_media(
     media_id: UUID,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> CatalogueMediaSubmissionResponse:
@@ -1775,7 +1777,7 @@ async def unhide_catalogue_media(
 async def make_catalogue_media_primary(
     media_id: UUID,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> CatalogueMediaSubmissionResponse:
@@ -1810,7 +1812,7 @@ async def make_catalogue_media_primary(
 async def select_catalogue_media_candidate(
     media_id: UUID,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> CatalogueMediaSubmissionResponse:

@@ -1,0 +1,227 @@
+{
+  "item_id": "ee5b337b-31d9-4624-ba45-e6627e65f5ec",
+  "number": "A23",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "Служебный универсал встречал самолёты и в миниатюре сохранил своё особое оформление. Присмотритесь к краю полосы на борту. На ранней машине рисунок переводили с плёнки, позднее печатали прямо на кузове.\n\nУ эскорта появился собственный индекс А23, хотя на первых машинах вполне могло стоять А13. Встречаются и комплекты с вкладышем Горьковского автозавода. Сохраните его вместе с моделью.",
+    "en": "The airport escort retained its distinctive markings in miniature. Early stripes were transfers. Later ones were printed on the body.\n\nEarly cars can carry A13 before the separate A23 mark. Some sets have a Gorky factory insert worth keeping with the model."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "period": "≈1980–1982",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Переводная полоса",
+        "en": "Transfer stripe"
+      },
+      "text": {
+        "ru": "На машине с декалью ищите белое или серебристое основание А13 без английской надписи. Когда именно эскорт получил своё днище, пока неясно.",
+        "en": "Look for a white or silver A13 base without English lettering under a decal car. The precise change to A23 is uncertain."
+      }
+    },
+    {
+      "key": "late",
+      "period": "1982–1986/87",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Печать на кузове",
+        "en": "Direct printing"
+      },
+      "text": {
+        "ru": "На смену декали пришла тампопечать. В это же время менялись дворники и появилась английская надпись снизу. У переходной машины изменения могли сочетаться по-разному.",
+        "en": "Pad printing arrived around the time the wipers and base inscription changed. Intermediate combinations occur."
+      }
+    },
+    {
+      "key": "post",
+      "period": "1986/87–1991",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Дверные оси",
+        "en": "Door pivots"
+      },
+      "text": {
+        "ru": "На универсалах этого времени встречаются основания с отверстиями под оси дверей и без них. У эскорта проверьте, где заканчивается каждая ось, даже если индекс уже исчез.",
+        "en": "Estate bases of this period come with or without door pivot holes. Follow the pivots even if the number has gone."
+      }
+    },
+    {
+      "key": "russia",
+      "period": "1992–2012",
+      "label": {
+        "ru": "Поздний эскорт",
+        "en": "Later escort"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У машин из разных комплектов сравните диски, материал днища и точный текст на вкладыше. У выпуска ГАЗа встречается артикул СГО-876Д.",
+        "en": "Compare rims, base material and insert wording. A GAZ set carries article СГО-876Д."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "43fad9c7-9fd6-5011-bed1-d75dbbe19044",
+      "generation": "post",
+      "colour_id": "76215da5-b9b9-5509-9f3e-e190508f7988",
+      "colour_key": "orange",
+      "evidence": "Реестр исполнений 14.12 и справочник 1.19"
+    },
+    {
+      "generation": "post",
+      "execution_id": "30da0db2-3ce2-58cd-8b1d-db10f6354769",
+      "colour_id": "e3d183d6-caed-50b8-9fad-2ca5591ad99d",
+      "colour_key": "white-stripe",
+      "evidence": "Уточнение владельца каталога от 22.12.2026."
+    },
+    {
+      "generation": "russia",
+      "execution_id": "30da0db2-3ce2-58cd-8b1d-db10f6354769",
+      "colour_id": "e3d183d6-caed-50b8-9fad-2ca5591ad99d",
+      "colour_key": "white-stripe",
+      "evidence": "Уточнение владельца каталога от 22.12.2026."
+    },
+    {
+      "generation": "post",
+      "execution_id": "d4211004-471b-5a83-a1ae-0bcb7676a2b1",
+      "colour_id": "a37b88d6-dec5-57a8-9c7c-666a44891bc7",
+      "colour_key": "light-blue",
+      "evidence": "Уточнение владельца каталога от 22.12.2026."
+    },
+    {
+      "generation": "russia",
+      "execution_id": "d4211004-471b-5a83-a1ae-0bcb7676a2b1",
+      "colour_id": "a37b88d6-dec5-57a8-9c7c-666a44891bc7",
+      "colour_key": "light-blue",
+      "evidence": "Уточнение владельца каталога от 22.12.2026."
+    },
+    {
+      "generation": "post",
+      "execution_id": "30da0db2-3ce2-58cd-8b1d-db10f6354769",
+      "colour_id": "4d5e6819-5bd4-517e-bb0a-3e0e87e2d02e",
+      "colour_key": "white-red",
+      "evidence": "Уточнение владельца каталога от 22.12.2026."
+    },
+    {
+      "generation": "russia",
+      "execution_id": "30da0db2-3ce2-58cd-8b1d-db10f6354769",
+      "colour_id": "4d5e6819-5bd4-517e-bb0a-3e0e87e2d02e",
+      "colour_key": "white-red",
+      "evidence": "Уточнение владельца каталога от 22.12.2026."
+    }
+  ],
+  "options": [
+    {
+      "id": "43fad9c7-9fd6-5011-bed1-d75dbbe19044",
+      "generations": [
+        "late",
+        "post",
+        "russia"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · A23"
+    },
+    {
+      "id": "guide-decal",
+      "generations": [
+        "early"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · a23 · Эскорт, декаль",
+      "name": {
+        "ru": "Эскорт, декаль",
+        "en": "Escort, transfer"
+      }
+    },
+    {
+      "id": "30da0db2-3ce2-58cd-8b1d-db10f6354769",
+      "generations": [
+        "post",
+        "russia"
+      ],
+      "shades": [
+        {
+          "key": "white-stripe",
+          "name": {
+            "ru": "Белый с синими крышей, капотом и полосой",
+            "en": "White with blue roof, bonnet and stripe"
+          },
+          "hex": "#E8EDF2",
+          "generations": [
+            "post",
+            "russia"
+          ],
+          "evidence": "Уточнение владельца каталога от 22.12.2026."
+        },
+        {
+          "key": "white-red",
+          "name": {
+            "ru": "Белый с красными крышей, капотом и полосой",
+            "en": "White with red roof, bonnet and stripe"
+          },
+          "hex": "#F3EEE3",
+          "generations": [
+            "post",
+            "russia"
+          ],
+          "evidence": "Уточнение владельца каталога от 22.12.2026."
+        }
+      ],
+      "evidence": "Справочник 1.19 · a23 · Эскорт с табло",
+      "name": {
+        "ru": "Эскорт с табло",
+        "en": "Escort with roof sign"
+      },
+      "note": {
+        "ru": "В 1991–1992 годах белые «Эскорты» выпускали с синими или красными крышей, капотом и тамповкой.",
+        "en": "In 1991–92, white Escorts came with blue or red roofs, bonnets and pad-printed markings."
+      },
+      "previous_id": "guide-board"
+    },
+    {
+      "id": "d4211004-471b-5a83-a1ae-0bcb7676a2b1",
+      "name": {
+        "ru": "Эскорт, тамповка",
+        "en": "Escort, pad print"
+      },
+      "generations": [
+        "post",
+        "russia"
+      ],
+      "shades": [
+        {
+          "key": "light-blue",
+          "name": {
+            "ru": "Голубой",
+            "en": "Light blue"
+          },
+          "hex": "#86B3D5",
+          "generations": [
+            "post",
+            "russia"
+          ],
+          "evidence": "Уточнение владельца каталога от 22.12.2026."
+        }
+      ],
+      "note": {
+        "ru": "Голубая тамповка появилась примерно в 1987–1988 годах. У первых машин диск и колпак были раздельными. Голубой и оранжевый варианты выпускали параллельно до окончания производства.",
+        "en": "Light blue pad-printed cars appeared around 1987–88. The earliest had separate wheel rims and hubcaps. Light blue and orange cars continued side by side through the end of production."
+      },
+      "evidence": "Уточнение владельца каталога от 22.12.2026.",
+      "previous_id": "guide-tampo"
+    }
+  ]
+}

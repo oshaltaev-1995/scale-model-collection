@@ -1390,3 +1390,214 @@ async def test_r3d_single_collection_navigator_contract(
     )
     assert cleared.status_code == 200
     assert cleared.json()["issue_number"] is None
+
+
+async def test_private_shelf_history_moves_and_corrections(
+    phase2_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase2_context
+    path = "/api/v1/search/shelf/history"
+    assert (await client.get(path)).status_code == 401
+    headers = await _register_verify_login(client, database, settings, email="ledger@example.com")
+    cid = (await client.get("/api/v1/collections")).json()[0]["id"]
+    payload = {
+        "name": "M426",
+        "model_manufacturer": "Studio",
+        "copy_history": {
+            "acquisition": {
+                "acquisition_type": "purchase",
+                "source": "private seller",
+                "price": "25.60",
+                "currency": "rub",
+                "date": {"precision": "exact_day", "start": "1975-07-14"},
+            },
+            "packaging": "First box",
+        },
+    }
+    created = await client.post(f"/api/v1/collections/{cid}/items", headers=headers, json=payload)
+    assert created.status_code == 201, created.text
+    item = created.json()
+    assert item["copy_history"]["packaging"] == "First box"
+    url = "/api/v1/items/" + item["id"]
+    sale = {
+        "kind": "sale",
+        "date": {"precision": "exact_day", "start": "2025-01-02"},
+        "amount": "240",
+        "currency": "EUR",
+    }
+
+    async def move(target: str, **values: Any) -> dict[str, Any]:
+        response = await client.post(
+            url + "/shelf",
+            headers=headers,
+            json={"target": target, "expected_updated_at": item["updated_at"], **values},
+        )
+        assert response.status_code == 200, response.text
+        return dict(response.json())
+
+    item = await move("duplicates")
+    item = await move("archive", departure=sale)
+    assert item["lifecycle_status"] == "sold"
+    res = await client.get(path)
+    assert "private seller" not in res.text and "no-store" in res.headers["cache-control"]
+    assert len(res.json()) == 1 and res.json()[0]["date"]["start"] == "1975-07-14"
+    assert res.json()[0]["currency"] == "RUB" and res.json()[0]["section"] == "archive"
+    bad = await client.patch(
+        url, headers=headers, json={"copy_history": {"departure": {**sale, "kind": "gift"}}}
+    )
+    assert bad.status_code == 422
+    invalid_date = await client.patch(
+        url,
+        headers=headers,
+        json={
+            "name": "rollback",
+            "copy_history": {
+                "packaging": "rollback",
+                "departure": {**sale, "date": {"precision": "exact_day", "start": "1960-12-01"}},
+            },
+        },
+    )
+    assert invalid_date.status_code == 422
+    unchanged = (await client.get(url)).json()
+    assert unchanged["name"] == "M426" and unchanged["copy_history"]["packaging"] == "First box"
+    assert unchanged["copy_history"]["departure"]["date"]["start"] == "2025-01-02"
+    corrected = await client.patch(
+        url,
+        headers=headers,
+        json={"copy_history": {"departure": {**sale, "amount": "260"}, "packaging": "New box"}},
+    )
+    assert corrected.status_code == 200, corrected.text
+    item = corrected.json()
+    assert item["copy_history"]["acquisition"]["source"] == "private seller"
+    assert Decimal((await client.get(path)).json()[0]["departure"]["amount"]) == 260
+    item = await move("collection", undo_disposition=True)
+    assert (await client.get(path)).json()[0]["departure"] is None
+    async with AsyncClient(
+        transport=ASGITransport(app=create_app(settings, database)), base_url=ORIGIN
+    ) as other:
+        foreign = await _register_verify_login(
+            other, database, settings, email="foreign@example.com"
+        )
+        assert (await other.get(path)).json() == []
+        assert (await other.get(url)).status_code == 404
+        assert (
+            await other.patch(url, headers=foreign, json={"copy_history": {"packaging": "foreign"}})
+        ).status_code == 404
+    assert (await client.get(url)).json()["copy_history"]["packaging"] == "New box"
+
+
+async def test_shelf_calendar_precision_survives_edits_and_rejects_impossible_sale(
+    phase2_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase2_context
+    headers = await _register_verify_login(client, database, settings, email="years@example.com")
+    cid = (await client.get("/api/v1/collections")).json()[0]["id"]
+    year = {"precision": "year", "start": "1976-01-01", "end": "1976-12-31", "display_text": None}
+    month = {**year, "precision": "month", "start": "1976-02-01", "end": "1976-02-29"}
+    purchase = {"acquisition_type": "purchase", "date": year, "price": "12.5", "currency": "SUR"}
+    sale = {"kind": "sale", "date": month, "amount": "18", "currency": "SUR"}
+    result = await client.post(
+        f"/api/v1/collections/{cid}/items",
+        headers=headers,
+        json={
+            "name": "M426",
+            "shelf_section": "archive",
+            "copy_history": {"acquisition": purchase, "departure": sale},
+        },
+    )
+    assert result.status_code == 201
+    url = "/api/v1/items/" + result.json()["id"]
+    path = "/api/v1/search/shelf/history"
+    event = (await client.get(path)).json()[0]
+    assert event["date"] == year
+    assert event["departure"]["date"] == month
+
+    for invalid in (
+        {**month, "end": "1976-02-28"},
+        {**year, "end": "1976-12-30"},
+        {**month, "start": "1976-03-01", "end": "1976-03-31"},
+    ):
+        rejected = await client.patch(
+            url,
+            headers=headers,
+            json={"copy_history": {"acquisition": {**purchase, "date": invalid}}},
+        )
+        assert rejected.status_code == 422
+        assert (await client.get(path)).json() == [event]
+
+    corrected = await client.patch(
+        url,
+        headers=headers,
+        json={"copy_history": {"acquisition": {**purchase, "date": month, "price": "15"}}},
+    )
+    assert corrected.status_code == 200
+    assert (await client.get(url)).json()["copy_history"]["acquisition"]["date"] == month
+    assert (await client.get(path)).json()[0]["date"] == month
+
+
+async def test_manual_mixed_shelf_filters_and_versioned_edits(
+    phase2_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase2_context
+    headers = await _register_verify_login(
+        client, database, settings, email="manual-mix@example.com"
+    )
+    cid = (await client.get("/api/v1/collections")).json()[0]["id"]
+    copies = []
+    for maker in (None, "  ", "North   Wind", "north wind"):
+        result = await client.post(
+            f"/api/v1/collections/{cid}/items",
+            headers=headers,
+            json={"name": "M426", "model_manufacturer": maker},
+        )
+        assert result.status_code == 201
+        copies.append(result.json())
+    shelf = "/api/v1/search/shelf"
+    filtered = (
+        await client.get(
+            shelf,
+            params={
+                "include_manufacturers": True,
+                "missing_manufacturer": True,
+                "page_size": 1,
+            },
+        )
+    ).json()
+    assert filtered["total"] == 2 and len(filtered["items"]) == 1
+    assert filtered["has_missing_manufacturer"] and filtered["items"][0]["manufacturer"] is None
+    assert len(filtered["manufacturers"]) == 1
+    result = await client.get(shelf, params={"manufacturer": "NORTH    WIND"})
+    assert result.json()["total"] == 2
+    assert len((await client.get(shelf + "/history")).json()) == 4
+    url = "/api/v1/items/" + copies[0]["id"]
+    version = copies[0]["updated_at"]
+    purchase = {
+        "acquisition_type": "purchase",
+        "price": "25",
+        "currency": "RUB",
+        "date": {"precision": "exact_day", "start": "2025-12-29"},
+    }
+    body = {"copy_history": {"acquisition": purchase}, "expected_updated_at": version}
+    assert (await client.patch(url, headers=headers, json=body)).status_code == 200
+    stale = await client.patch(url, headers=headers, json={**body, "name": "Stale"})
+    assert stale.status_code == 409
+    assert (await client.get(url)).json()["name"] == "M426"
+    disposition = {
+        "kind": "sale",
+        "confirmed": True,
+        "date": {"precision": "exact_day", "start": "2025-12-28"},
+    }
+    assert (
+        await client.post(url + "/disposition", headers=headers, json=disposition)
+    ).status_code == 422
+    disposition["date"] = {"precision": "exact_day", "start": "2025-12-30"}
+    assert (
+        await client.post(url + "/disposition", headers=headers, json=disposition)
+    ).status_code == 201
+    purchase["date"] = {"precision": "exact_day", "start": "2025-12-31"}
+    assert (
+        await client.put(url + "/acquisition", headers=headers, json=purchase)
+    ).status_code == 422
+    history = (await client.get(shelf + "/history")).json()
+    row = next(r for r in history if r["id"] == copies[0]["id"])
+    assert row["section"] == "archive" and row["date"]["start"] == "2025-12-29"

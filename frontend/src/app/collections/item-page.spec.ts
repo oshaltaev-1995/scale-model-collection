@@ -3768,7 +3768,7 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
   });
 
   it('blocks upload at the authoritative active-photo quota and announces the limit', async () => {
-    const full = Array.from({ length: 10 }, (_, index) => ({
+    const full = Array.from({ length: 5 }, (_, index) => ({
       ...media[0],
       id: `media-${index}`,
       sort_order: index,
@@ -3782,7 +3782,7 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
       (fixture.nativeElement.querySelector('input[type="file"]') as HTMLInputElement).disabled,
     ).toBe(true);
     expect(fixture.nativeElement.querySelector('[role="dialog"]').textContent).toContain(
-      'at most 10 active photos',
+      'at most 5 active photos',
     );
   });
 

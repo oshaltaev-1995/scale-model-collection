@@ -1,0 +1,63 @@
+@use 'history-fields';
+:host {
+  display: block;
+  min-width: 0;
+  // Both full-width date rows use the parent form as their query container.
+  // Nesting another one can collapse the fieldset when the archive fields open.
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+legend {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  padding: 0;
+}
+.date-row {
+  display: grid;
+  grid-template-columns: minmax(155px, 33%) minmax(0, 1fr);
+  gap: 10px;
+}
+.parts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.parts span {
+  overflow-wrap: anywhere;
+  flex: 1;
+}
+button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 42px;
+  border: 0;
+  background: none;
+  color: #526170;
+  padding: 0;
+  box-shadow: none;
+}
+button:hover,
+small {
+  color: #a8393c;
+}
+small {
+  display: block;
+  margin-top: 6px;
+}
+select + .year {
+  flex: 0 0 74px;
+}
+@container (max-width:425px) {
+  .date-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+}

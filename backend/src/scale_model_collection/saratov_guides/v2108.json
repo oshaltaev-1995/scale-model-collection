@@ -1,0 +1,137 @@
+{
+  "item_id": "ba387050-31a8-4cfc-8cfa-e0f47f8bb36f",
+  "number": "",
+  "civilian_execution_id": "ea4760b1-0d3f-518c-a6a2-aa293b2e9c96",
+  "description": {
+    "ru": "На ранней «восьмёрке» можно узнать колёса от старших «Жигулей». Посмотрите на рисунок дисков и узкую резину, затем на стык переднего крыла и облицовки. Эти детали лучше всего показывают, как у семейства «Самара» появилась собственная оснастка.",
+    "en": "Early cars borrowed wheels from older Zhigulis. Compare the narrow tyres and rim pattern, then the joint between wing and nose, as the Samara family acquired its own tooling."
+  },
+  "generations": [
+    {
+      "key": "initial",
+      "period": "≈1989–1991",
+      "label": {
+        "ru": "Ранние выпуски",
+        "en": "First releases"
+      },
+      "clue": {
+        "ru": "Короткое крыло",
+        "en": "Short wing"
+      },
+      "text": {
+        "ru": "У первых машин короткое крыло и колёса семейства 2105 и 2107. Встречаются чёрные и коричневые основания с отлитыми заодно бамперами. Даже советская надпись на коричневой детали не даёт точного года.",
+        "en": "Short wings accompany 2105 and 2107 wheels. Black and brown bases have integral bumpers. A Soviet mark on brown plastic alone cannot give a year."
+      }
+    },
+    {
+      "key": "transition",
+      "period": "1992–1994",
+      "label": {
+        "ru": "Переходные",
+        "en": "Transitional releases"
+      },
+      "clue": {
+        "ru": "Собственные диски «Самары»",
+        "en": "Samara wheel design"
+      },
+      "text": {
+        "ru": "Примерно в 1993 году на «Самарах» появляются собственные диски. Сравните их рисунок с надписью на днище. Старые колёса ещё могли попасть на новый кузов.",
+        "en": "Distinctive Samara rims appeared around 1993. Compare them with the base lettering as older wheels could still be fitted."
+      }
+    },
+    {
+      "key": "middle",
+      "period": "≈1995–1997",
+      "label": {
+        "ru": "Обновление оснастки",
+        "en": "Revised tooling"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "В середине девяностых менялись колёса и рисунки на кузове. Если продавец называет крыло длинным, посмотрите на сам стык с передком. Для серийной 2108 такой вариант ещё требует подтверждения.",
+        "en": "Wheels and graphics changed. Check claims of long wings at the nose joint. Regular production of that version remains unconfirmed."
+      }
+    },
+    {
+      "key": "reissue",
+      "production_ref": "reissue",
+      "period": "≈1998–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Поздний хетчбэк",
+        "en": "Later hatchback"
+      },
+      "text": {
+        "ru": "На поздней трёхдверной машине проверьте рисунок шин, форму крыла и крепление прицепного устройства. Если встретится пикап или кабриолет, начните с осмотра задней части и маркировки. Чтобы установить происхождение открытого кузова, пригодится заводская упаковка.",
+        "en": "On a late three-door car check the tyre tread, wing shape and tow hitch mounting. For a pickup or convertible, inspect the rear bodywork and markings first. Original packaging would help establish the origin of the open body."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "ea4760b1-0d3f-518c-a6a2-aa293b2e9c96",
+      "generation": "initial",
+      "colour_id": "6f48289a-96de-539e-bc12-5ef3ff5a3dee",
+      "colour_key": "green",
+      "evidence": "Справочник 1.19 и реестр наблюдений · v2108 · initial · green"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "ea4760b1-0d3f-518c-a6a2-aa293b2e9c96",
+      "colour_id": "bdfeea30-5e1a-51f7-a0ff-9d40d95ac032",
+      "colour_key": "turquoise",
+      "evidence": "Y1, II и V.1991, проверить пару"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "ea4760b1-0d3f-518c-a6a2-aa293b2e9c96",
+      "colour_id": "82297e8b-3bec-54dc-9065-527f1a859a27",
+      "colour_key": "light-blue",
+      "evidence": "Y1, II и V.1991, проверить пару"
+    }
+  ],
+  "options": [
+    {
+      "id": "ea4760b1-0d3f-518c-a6a2-aa293b2e9c96",
+      "generations": [
+        "initial",
+        "transition",
+        "middle",
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "turquoise",
+          "name": {
+            "ru": "Бирюзовый",
+            "en": "Turquoise"
+          },
+          "hex": "#5D9D9C",
+          "generations": [
+            "initial"
+          ],
+          "evidence": "Y1, II и V.1991, проверить пару"
+        },
+        {
+          "key": "light-blue",
+          "name": {
+            "ru": "Голубой",
+            "en": "Light blue"
+          },
+          "hex": "#86B3D5",
+          "generations": [
+            "initial"
+          ],
+          "evidence": "Y1, II и V.1991, проверить пару"
+        }
+      ],
+      "evidence": "Справочник 1.19 · ВАЗ-2108"
+    }
+  ]
+}

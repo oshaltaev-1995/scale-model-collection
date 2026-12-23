@@ -11,30 +11,36 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { GarageIcon } from './garage-icon';
 import { NgTemplateOutlet } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { AuthService } from '../core/auth.service';
+import { canAdministerSite } from '../core/catalogue-access';
 import { AppLocale, LocaleService } from '../core/locale.service';
 import { DialogFocusDirective } from './dialog-focus.directive';
+import { CatalogueReportDialog } from './catalogue-report-dialog';
 import { CatalogueSearchDialog } from './catalogue-search-dialog';
 import { CatalogueMegaMenu } from './catalogue-mega-menu';
 
 @Component({
   selector: 'app-public-shell',
   imports: [
+    GarageIcon,
     RouterLink,
     RouterLinkActive,
     NgTemplateOutlet,
     DialogFocusDirective,
+    CatalogueReportDialog,
     CatalogueSearchDialog,
     CatalogueMegaMenu,
   ],
   templateUrl: './public-shell.html',
-  styleUrl: './public-shell.scss',
+  styleUrls: ['./public-shell.scss', './public-footer.scss'],
 })
 export class PublicShell implements OnDestroy {
+  protected readonly canAdministerSite = canAdministerSite;
   private readonly router = inject(Router);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
@@ -43,7 +49,8 @@ export class PublicShell implements OnDestroy {
   private readonly catalogueTrigger = viewChild<ElementRef<HTMLButtonElement>>('catalogueTrigger');
   private readonly catalogueZone = viewChild<ElementRef<HTMLElement>>('catalogueZone');
   private readonly cataloguePanel = viewChild<ElementRef<HTMLElement>>('cataloguePanel');
-  private readonly routeUrl = signal(this.router.url);
+  // The initial URL and a redirect home can both be '/'. Refresh links after either.
+  private readonly navigationId = signal(0);
   private hoverTimer?: ReturnType<typeof setTimeout>;
   private closeTimer?: ReturnType<typeof setTimeout>;
   private hoverPreview = false;
@@ -53,19 +60,21 @@ export class PublicShell implements OnDestroy {
   protected readonly locale = inject(LocaleService);
   protected readonly menuOpen = signal(false);
   protected readonly searchOpen = signal(false);
+  protected readonly reportOpen = signal(false);
   protected readonly catalogueOpen = signal(false);
   protected readonly mobileCatalogueOpen = signal(false);
   protected readonly panelTop = signal(105);
   protected readonly overlayOpen = computed(() => this.menuOpen() || this.searchOpen());
   protected readonly localeLinks = computed(() => {
-    this.routeUrl();
+    this.navigationId();
     return { en: this.locale.url('en'), ru: this.locale.url('ru') };
   });
 
   constructor() {
     this.router.events.pipe(takeUntilDestroyed(inject(DestroyRef))).subscribe((event) => {
       if (event instanceof NavigationEnd) {
-        this.routeUrl.set(event.urlAfterRedirects);
+        this.navigationId.set(event.id);
+        this.reportOpen.set(false);
         this.closeMobileMenu();
         this.searchFromMobileMenu = false;
         this.searchOpen.set(false);

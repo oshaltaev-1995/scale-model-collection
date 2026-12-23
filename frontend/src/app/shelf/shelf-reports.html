@@ -1,0 +1,176 @@
+<button
+  type="button"
+  class="tool"
+  [attr.aria-label]="title"
+  [title]="title"
+  aria-haspopup="dialog"
+  (click)="open(panel, false)"
+>
+  <svg viewBox="0 0 28 28" aria-hidden="true">
+    <path d="M3 24h22M5 20v-6h4v6m3 0V9h4v11m3 0V4h4v16" />
+  </svg>
+</button>
+<button
+  type="button"
+  class="tool"
+  [attr.aria-label]="backupTitle"
+  [title]="backupTitle"
+  aria-haspopup="dialog"
+  (click)="open(panel, true)"
+>
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path
+      d="M7 14V4a1 1 0 0 1 1-1h11l6 6v5M19 3v7h6M7 26v2a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-2M6 16h6l-6 7h6m4-7v7m5 0v-7h3a2 2 0 0 1 0 4h-3"
+    />
+  </svg>
+</button>
+<dialog
+  #panel
+  class="shelf-dialog"
+  [class.compact]="backup()"
+  aria-labelledby="report-title"
+  (close)="closed()"
+>
+  <button
+    class="close-dialog"
+    type="button"
+    (click)="panel.close()"
+    aria-label="Close"
+    i18n-aria-label="@@shelfClose"
+  >
+    ×
+  </button>
+  <h2 id="report-title">{{ backup() ? backupTitle : title }}</h2>
+  @if (backup() && !restored()) {
+    <app-backup-switch [(restoring)]="restoring" [busy]="!!working()" />
+  }
+  @if (restoring()) {
+    <app-shelf-restore
+      [hasItems]="rows() === null || !!rows()?.length"
+      (completed)="restored.set(true)"
+      (dismiss)="panel.close()"
+    />
+  } @else {
+    @if (backup()) {
+      <p i18n="@@ledgerBackupHelp">
+        PDFs for each non-empty shelf and an all-time report. The enclosed backup.zip contains all
+        your data and originals of processed photos, including items in the trash.
+      </p>
+      @if (pendingPhotos().length) {
+        <div class="pending" role="status">
+          <span i18n="@@ledgerPending"
+            >Photos still uploading or processing may be missing from the ZIP. Check these models
+            before downloading.</span
+          >
+          @for (row of pendingPhotos(); track row.id) {
+            <a
+              [routerLink]="['/collections/models', row.id]"
+              [queryParams]="{ section: row.section }"
+              >{{ row.name }}</a
+            >
+          }
+        </div>
+      }
+      <p class="notice" i18n="@@ledgerWarning">
+        This archive contains private information. Keep it in a safe place.
+      </p>
+    } @else {
+      <p class="subtitle" i18n="@@ledgerScope">
+        All shelves, including duplicates and the archive. Trash is excluded.
+      </p>
+      <div class="periods" role="group" aria-label="Period" i18n-aria-label="@@ledgerPeriod">
+        @for (label of presets; track label) {
+          <button
+            type="button"
+            [disabled]="!!working()"
+            [attr.aria-pressed]="selected() === $index"
+            (click)="choose($index)"
+          >
+            {{ label }}
+          </button>
+        }
+      </div>
+      @if (selected() === 3) {
+        <div class="range">
+          <label
+            ><span i18n="@@ledgerFrom">From</span
+            ><input
+              type="date"
+              min="1950-01-01"
+              max="9999-12-31"
+              [disabled]="!!working()"
+              [(ngModel)]="from"
+          /></label>
+          <label
+            ><span i18n="@@ledgerTo">Through</span
+            ><input
+              type="date"
+              min="1950-01-01"
+              max="9999-12-31"
+              [disabled]="!!working()"
+              [(ngModel)]="to"
+          /></label>
+        </div>
+        @if (invalid()) {
+          <p role="alert" class="shelf-error" i18n="@@ledgerDates">
+            Choose a valid date range starting in 1950 or later.
+          </p>
+        }
+      }
+    }
+    @if (!rows() && !failed()) {
+      <p role="status" i18n="@@ledgerLoading">Loading history…</p>
+    }
+    @if (view(); as report) {
+      @if (!backup()) {
+        <app-report-preview [view]="report" />
+      }
+      <div class="stock">
+        @for (part of report.stock; track part) {
+          <span>{{ part }}</span>
+        }
+      </div>
+    }
+    @if (failed()) {
+      <p role="alert" class="shelf-error" i18n="@@ledgerError">
+        Could not prepare your files. Check your connection and try again.
+      </p>
+    }
+    @if (working()) {
+      <p role="status">{{ working() }}</p>
+    }
+    <div class="shelf-actions">
+      <button
+        type="button"
+        class="shelf-button outline"
+        (click)="panel.close()"
+        i18n="@@shelfCancel"
+      >
+        Cancel
+      </button>
+      @if (failed() && !rows()) {
+        <button
+          type="button"
+          class="shelf-button"
+          (click)="open(panel, backup())"
+          i18n="@@ledgerRetry"
+        >
+          Try again
+        </button>
+      } @else {
+        <button
+          type="button"
+          class="shelf-button"
+          [disabled]="!view() || !!working()"
+          (click)="download(panel)"
+        >
+          @if (backup()) {
+            <span i18n="@@ledgerDownloadZip">Download ZIP</span>
+          } @else {
+            <span i18n="@@ledgerDownload">Download report PDF</span>
+          }
+        </button>
+      }
+    </div>
+  }
+</dialog>

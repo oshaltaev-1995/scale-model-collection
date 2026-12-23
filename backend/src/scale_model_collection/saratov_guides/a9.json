@@ -1,0 +1,1008 @@
+{
+  "civilian_execution_id": "b6814612-249c-5261-bb96-1c97d592148f",
+  "item_id": "aaedbab6-7533-4d26-827d-7312c9e98d43",
+  "number": "A9",
+  "description": {
+    "ru": "У двух почти одинаковых «копеек» под капотом может скрываться важное отличие. Откройте капот и сосчитайте точки крепления. Если их две, перед вами, вероятно, короткий выпуск конца 1970-х. С тремя всё интереснее. Так делали и до него, и после.\n\nСерийное производство саратовского ВАЗ-2101 обычно отсчитывают с 1976 года, хотя встречается и более ранняя датировка. У первых машинок винт вкручивали со стороны моторного отсека. Впоследствии направление изменили. Поверните машинку днищем вверх и сопоставьте положение головки винта с надписями на основании.\n\nДля олимпийских «Жигулей» важен рисунок. На белых моделях встречается красная башня на дверях, а на красной машинке с Мишкой силуэт талисмана нанесён на капот. У фестивального выпуска 1985 года там же появилась Катя. Эти детали помогают узнать серию, даже если коробка потерялась.\n\nС патрульными машинами будьте внимательны. На ранние ВАЗ-2101 ГАИ иногда ставили днище с номером А9. У самой патрульной модели есть отдельный индекс А17. Сверьте маяк и оформление кузова, прежде чем отнести её к гражданской линии.",
+    "en": "Two almost identical Ladas can hide a telling difference under the bonnet. Open it and count the fixing points. Two usually point to a short run in the late 1970s. Three are trickier. The factory used them both before and after that run.\n\nSeries production of the Saratov VAZ-2101 is usually dated to 1976, although some accounts suggest an earlier start. On the first cars the screw went in from the engine bay. Its direction later changed. Turn the car over and compare the position of the screw head with the lettering on the base.\n\nLook at the artwork on Olympic editions. White cars can have a red tower on the doors, while the red car with Misha carries the mascot on the bonnet. Katya took that spot on the 1985 festival edition. These details can identify a series even when its box has gone missing.\n\nTake care with patrol cars. Early VAZ-2101 traffic police models sometimes used a base marked A9. The patrol model has its own number, A17. Check the beacon and body graphics before identifying a car as a civilian release."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "production_ref": "transfer",
+      "period": "1976–1982/83",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Три крепления капота, затем два и снова три",
+        "en": "Three bonnet fixings, then two, then three again"
+      },
+      "text": {
+        "ru": "В 1976 году на «копейки» параллельно ставили чёрные и серебристые металлические днища. Оба варианта встречаются и в 1977-м. В салоне у ранних машин пластик белый или серый.\n\nПоначалу капот держался на трёх зажимах. В 1978–1979 годах их на время стало два, а затем завод вернулся к трём. К этому периоду относится синяя «копейка» с белым салоном и коробкой за сентябрь 1978 года. Английской надписи о стране выпуска на основании тогда ещё не было.",
+        "en": "In 1976 the factory fitted black and silver metal bases side by side on the 2101. Both finishes continued in 1977. Early interiors were white or grey.\n\nAt first three clips held the bonnet. The factory briefly used two around 1978–79 before reverting to three. A blue saloon with a white interior and a September 1978 box dates from this period. The base still had no English country-of-origin mark."
+      }
+    },
+    {
+      "key": "late",
+      "production_ref": "radon",
+      "period": "1983–1986/87",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Индекс А9 и двуязычная маркировка",
+        "en": "A9 and bilingual markings"
+      },
+      "text": {
+        "ru": "На основании вместе с номером А9 теперь читается MADE IN USSR. Чтобы узнать переходную машинку, проверьте, с какой стороны установлен винт. Подкраска эмблемы и передних указателей поворота может различаться даже у близких выпусков.",
+        "en": "The base now carries both A9 and MADE IN USSR. Check which way the screw was fitted to spot a transitional car. Paint on the badge and front indicators can vary even between neighbouring batches."
+      }
+    },
+    {
+      "key": "post",
+      "production_ref": "radon",
+      "period": "1986–1987",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Винт снизу, исчезают индекс и подкраска",
+        "en": "Screw underneath, index and painted details phased out"
+      },
+      "text": {
+        "ru": "Переверните «копейку». На основании уже нет А9, а головка винта видна снизу. В те же годы постепенно перестали подкрашивать эмблему и поворотники. Сверяйте эти признаки вместе, особенно если коробка общая для 2101 и 2102. Голубую гражданскую машинку продавец датирует 1987 годом. Она встречается в двух объявлениях одного продавца, и принадлежность коробки пока не проверена.",
+        "en": "Turn the car over. The A9 marking has gone and the screw head is visible underneath. The factory also gradually stopped picking out the badge and indicators in paint. Compare these features together, especially with packaging shared by the 2101 and 2102. A seller dates a light blue civilian car to 1987. Both listings come from that seller and the box has yet to be matched to the car."
+      }
+    },
+    {
+      "key": "plain",
+      "production_ref": "radon-agat",
+      "period": "1987–1996/97",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "От юбилейной серии до новых деталей",
+        "en": "Anniversary graphics and changing fittings"
+      },
+      "text": {
+        "ru": "Голубую юбилейную «копейку» рубежа 1980-х и 1990-х легко узнать по рисунку к 400-летию Саратова на капоте. Примерно с 1992 года встречается багажная сетка. Осмотрите её опоры и места крепления на крыше. У российских выпусков менялись также дворники и зеркало, а иногда ставили колёса от «Москвича».\n\nУ неномерных «копеек» эмблему ВАЗа и боковые указатели поворота уже часто оставляли без подкраски. На первых таких машинах ещё заметен тёплый блеск старой гальваники. Позже на решётках встречается и более светлая серебристая отделка.",
+        "en": "The bonnet design celebrating Saratov’s 400th anniversary identifies a light blue edition from around 1990. Roof baskets are recorded from about 1992. Inspect the feet and mounting points. Russian releases also show changes to the wipers and mirror, sometimes even wearing Moskvich wheels.\n\nUnnumbered 2101s often have an unpainted VAZ badge and side indicators. Early examples retain the warm sheen of the old plating. A paler silver finish also occurs on later grilles."
+      }
+    },
+    {
+      "key": "reissue",
+      "production_ref": "reissue",
+      "period": "≈1997–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Поздняя отделка и упаковка",
+        "en": "Later trim and packaging"
+      },
+      "text": {
+        "ru": "В начале двухтысячных у «копейки» на переднем бампере появилась имитация номерного знака. Блестящее покрытие стало светлее, чем у ранних машин. В эти годы «Жигули» продавались в том числе в серебристых фирменных коробках. Синие экспортные коробки встречались ещё в девяностые.",
+        "en": "In the early 2000s the front bumper gained a moulded number plate. The bright trim was paler than on earlier cars. Silver company boxes were in use by then, while blue export boxes had still been around in the nineties."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "early",
+      "execution_id": "b6814612-249c-5261-bb96-1c97d592148f",
+      "colour_id": "9c7e6a51-000b-56f9-b1ce-1288adc1beab",
+      "colour_key": "yellow",
+      "evidence": "1978-06"
+    },
+    {
+      "generation": "early",
+      "execution_id": "db43a33c-4374-5be2-a5cb-85c6e3d4b8d5",
+      "colour_id": "54ebc975-1f62-5e61-a31f-98e5002ebb8c",
+      "colour_key": "red",
+      "evidence": "Olympic series 1978–80"
+    },
+    {
+      "generation": "early",
+      "execution_id": "beb2131c-dbcf-57d2-8654-e70e3643a851",
+      "colour_id": "32003bc9-6d96-5d08-9769-37474dcdfce2",
+      "colour_key": "white",
+      "evidence": "Olympic series 1978–80"
+    },
+    {
+      "generation": "late",
+      "execution_id": "744237ab-91b4-5a5d-855e-9d2b6b4960ae",
+      "colour_id": "b45f6916-c7f4-57bf-9905-105e85e02252",
+      "colour_key": "turquoise",
+      "evidence": "Katya, Moscow 1985"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "6b1e12d6-f034-5185-ad35-e5d326e2991e",
+      "colour_id": "910a5c70-4259-5fd9-8831-58e839c64e1b",
+      "colour_key": "light-blue",
+      "evidence": "Saratov 400th anniversary, c. 1989–91"
+    },
+    {
+      "execution_id": "b6814612-249c-5261-bb96-1c97d592148f",
+      "generation": "early",
+      "colour_id": "19769f97-7382-5740-904d-1bf663b6f870",
+      "colour_key": "blue",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a9 · early · blue"
+    },
+    {
+      "generation": "late",
+      "execution_id": "744237ab-91b4-5a5d-855e-9d2b6b4960ae",
+      "colour_id": "d506a1fb-ccfc-53d8-83cd-acdd4529aba6",
+      "colour_key": "light-blue",
+      "evidence": "OBS-0198, ВФМС"
+    },
+    {
+      "generation": "late",
+      "execution_id": "744237ab-91b4-5a5d-855e-9d2b6b4960ae",
+      "colour_id": "2e6db21d-5a58-5e50-8302-f7d6609835d6",
+      "colour_key": "green",
+      "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · фестиваль, Лады"
+    },
+    {
+      "generation": "post",
+      "execution_id": "b6814612-249c-5261-bb96-1c97d592148f",
+      "colour_id": "49bef1b4-01f9-5979-9ac2-155b0327dd39",
+      "colour_key": "light-blue",
+      "evidence": "Голубая гражданская, заявлен 1987. AutoHobbi и Мешок, один продавец. Рабочая привязка, комплектность не установлена."
+    },
+    {
+      "generation": "early",
+      "execution_id": "beb2131c-dbcf-57d2-8654-e70e3643a851",
+      "colour_id": "683e44c6-6407-5a85-bdb4-baf76592b472",
+      "colour_key": "ivory",
+      "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · белая серия"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "81b4a352-c685-5048-93c2-ef8f7c02b516",
+      "colour_id": "e83f8ccd-a8c8-573d-aca1-87c5b16268c2",
+      "colour_key": "white",
+      "evidence": "05Г, РОСТО"
+    },
+    {
+      "generation": "early",
+      "execution_id": "5c0ae503-bed0-51ee-ac00-d3283c1a6151",
+      "colour_id": "e4f646b2-8434-53e7-a8ab-657901eb6d36",
+      "colour_key": "yellow",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №21 (F) · F1; U8 · IMG_0270.jpeg · owner matched A9 decoration, illustrative body colour"
+    },
+    {
+      "generation": "post",
+      "execution_id": "e2aea6f3-4daf-576a-9279-7c7e378dcaed",
+      "colour_id": "c518bb11-57c1-5c88-91fb-171730179553",
+      "colour_key": "light-brown",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "e2aea6f3-4daf-576a-9279-7c7e378dcaed",
+      "colour_id": "c518bb11-57c1-5c88-91fb-171730179553",
+      "colour_key": "light-brown",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "de283948-cead-50ae-a072-1c42e754443a",
+      "colour_id": "60449757-741a-51cf-bc47-11fe217379ee",
+      "colour_key": "light-blue",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №82 (E) · U7; RV4 · shared series palette · Russia 43"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "6b1e12d6-f034-5185-ad35-e5d326e2991e",
+      "colour_id": "06c98d6f-28da-5074-b0f8-2d2a955dd928",
+      "colour_key": "blue",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №76 (F) · F1; U3; U4; U5; U6; J7 · owner confirmed · saratov400_blue_white"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "6b1e12d6-f034-5185-ad35-e5d326e2991e",
+      "colour_id": "6b6d72f9-2c0d-54c2-a9c5-7a60da9bfe89",
+      "colour_key": "green",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №76 (F) · F1; U3; U4; U5; U6; J7 · owner confirmed · saratov400_green_white"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "6b1e12d6-f034-5185-ad35-e5d326e2991e",
+      "colour_id": "d6d42e87-709b-56d2-9359-ba39504ace97",
+      "colour_key": "red",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №76 (F) · F1; U3; U4; U5; U6; J7 · owner confirmed · saratov400_red_white"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "6b1e12d6-f034-5185-ad35-e5d326e2991e",
+      "colour_id": "31acab2d-00a6-5ce1-90e2-72185d115a08",
+      "colour_key": "beige",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №76 (F) · F1; U3; U4; U5; U6; J7 · owner confirmed · saratov400_beige_blue_red"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "8cabf965-abf0-5998-b26b-d5de336638f5",
+      "colour_id": "984c0f91-2e8c-5026-ac4a-b83e2ec74e2a",
+      "colour_key": "blue",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №76 (F) · F1; U3; U4; U5; U6; J7 · owner confirmed · saratov400_blue_white · compatible rack"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "8cabf965-abf0-5998-b26b-d5de336638f5",
+      "colour_id": "820a61cf-ab8f-5687-adaa-c9ac0a26587b",
+      "colour_key": "light-blue",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №76 (F) · F1; U3; U4; U5; U6; J7 · owner confirmed · saratov400_light_blue_blue_red · compatible rack"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "8cabf965-abf0-5998-b26b-d5de336638f5",
+      "colour_id": "d7ee3390-e03c-54d7-9448-5b8e1bb03734",
+      "colour_key": "green",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №76 (F) · F1; U3; U4; U5; U6; J7 · owner confirmed · saratov400_green_white · compatible rack"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "8cabf965-abf0-5998-b26b-d5de336638f5",
+      "colour_id": "11521143-dea4-5e78-90c7-171aa5648991",
+      "colour_key": "red",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №76 (F) · F1; U3; U4; U5; U6; J7 · owner confirmed · saratov400_red_white · compatible rack"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "8cabf965-abf0-5998-b26b-d5de336638f5",
+      "colour_id": "9089396e-ff7d-593f-aeca-8941b42df1ea",
+      "colour_key": "beige",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №76 (F) · F1; U3; U4; U5; U6; J7 · owner confirmed · saratov400_beige_blue_red · compatible rack"
+    },
+    {
+      "generation": "early",
+      "execution_id": "5c0ae503-bed0-51ee-ac00-d3283c1a6151",
+      "colour_id": "8010b9d7-3412-5b1f-97e5-adaf2b538876",
+      "colour_key": "blue",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №21 (F) · F1; U8 · generation palette · candidate"
+    },
+    {
+      "generation": "post",
+      "execution_id": "e2aea6f3-4daf-576a-9279-7c7e378dcaed",
+      "colour_id": "80a82ff8-0216-5d85-84f7-d9a33479a852",
+      "colour_key": "yellow",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "e2aea6f3-4daf-576a-9279-7c7e378dcaed",
+      "colour_id": "80a82ff8-0216-5d85-84f7-d9a33479a852",
+      "colour_key": "yellow",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "post",
+      "execution_id": "e2aea6f3-4daf-576a-9279-7c7e378dcaed",
+      "colour_id": "3c732795-461c-532c-a0dc-b05b34806347",
+      "colour_key": "light-blue",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "e2aea6f3-4daf-576a-9279-7c7e378dcaed",
+      "colour_id": "3c732795-461c-532c-a0dc-b05b34806347",
+      "colour_key": "light-blue",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "post",
+      "execution_id": "e2aea6f3-4daf-576a-9279-7c7e378dcaed",
+      "colour_id": "a273bc8e-a935-58ab-bbe5-6c2b998f8050",
+      "colour_key": "mint",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "e2aea6f3-4daf-576a-9279-7c7e378dcaed",
+      "colour_id": "a273bc8e-a935-58ab-bbe5-6c2b998f8050",
+      "colour_key": "mint",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "post",
+      "execution_id": "e2aea6f3-4daf-576a-9279-7c7e378dcaed",
+      "colour_id": "30c5337e-f43a-5061-91b4-65ada5cee7c9",
+      "colour_key": "white",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "e2aea6f3-4daf-576a-9279-7c7e378dcaed",
+      "colour_id": "30c5337e-f43a-5061-91b4-65ada5cee7c9",
+      "colour_key": "white",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "post",
+      "execution_id": "e2aea6f3-4daf-576a-9279-7c7e378dcaed",
+      "colour_id": "2f9c829d-e502-57e0-8775-707bf237ba2e",
+      "colour_key": "light-gray",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "e2aea6f3-4daf-576a-9279-7c7e378dcaed",
+      "colour_id": "2f9c829d-e502-57e0-8775-707bf237ba2e",
+      "colour_key": "light-gray",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "post",
+      "execution_id": "e2aea6f3-4daf-576a-9279-7c7e378dcaed",
+      "colour_id": "5c37e01f-aa16-5802-a18c-751d87c7dcbe",
+      "colour_key": "ochre",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "e2aea6f3-4daf-576a-9279-7c7e378dcaed",
+      "colour_id": "5c37e01f-aa16-5802-a18c-751d87c7dcbe",
+      "colour_key": "ochre",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "post",
+      "execution_id": "e2aea6f3-4daf-576a-9279-7c7e378dcaed",
+      "colour_id": "2b6173ba-d465-58fa-b6c9-cee50173fc3a",
+      "colour_key": "beige",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "e2aea6f3-4daf-576a-9279-7c7e378dcaed",
+      "colour_id": "2b6173ba-d465-58fa-b6c9-cee50173fc3a",
+      "colour_key": "beige",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "de283948-cead-50ae-a072-1c42e754443a",
+      "colour_id": "e15c4ade-f20b-5ac5-887b-75f8c495a05e",
+      "colour_key": "yellow",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №82 (E) · U7; RV4 · shared series palette · Russia 43"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "de283948-cead-50ae-a072-1c42e754443a",
+      "colour_id": "305c6ed4-c8dd-5283-96ac-18d6711286a2",
+      "colour_key": "mint",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №82 (E) · U7; RV4 · shared series palette · Russia 43"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "de283948-cead-50ae-a072-1c42e754443a",
+      "colour_id": "bf812960-d411-57be-a7c6-bd574407f299",
+      "colour_key": "white",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №82 (E) · U7; RV4 · shared series palette · Russia 43"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "de283948-cead-50ae-a072-1c42e754443a",
+      "colour_id": "66d44550-ee63-5034-a682-f917502b9039",
+      "colour_key": "light-gray",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №82 (E) · U7; RV4 · shared series palette · Russia 43"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "de283948-cead-50ae-a072-1c42e754443a",
+      "colour_id": "677c11cf-b34f-5506-aef6-735dbbfdd200",
+      "colour_key": "light-brown",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №82 (E) · U7; RV4 · shared series palette · Russia 43"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "de283948-cead-50ae-a072-1c42e754443a",
+      "colour_id": "98a84bb2-bb3e-5dbe-9c71-15ae19c01341",
+      "colour_key": "ochre",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №82 (E) · U7; RV4 · shared series palette · Russia 43"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "de283948-cead-50ae-a072-1c42e754443a",
+      "colour_id": "669f1fb7-b67c-5483-a9ff-7cdc7da039b5",
+      "colour_key": "beige",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №82 (E) · U7; RV4 · shared series palette · Russia 43"
+    }
+  ],
+  "options": [
+    {
+      "id": "744237ab-91b4-5a5d-855e-9d2b6b4960ae",
+      "generations": [
+        "late"
+      ],
+      "shades": [
+        {
+          "key": "light-blue",
+          "name": {
+            "ru": "Голубой",
+            "en": "Light blue"
+          },
+          "hex": "#86B3D5",
+          "generations": [
+            "late"
+          ],
+          "evidence": "OBS-0198, ВФМС"
+        },
+        {
+          "key": "green",
+          "name": {
+            "ru": "Зелёный",
+            "en": "Green"
+          },
+          "hex": "#436750",
+          "generations": [
+            "late"
+          ],
+          "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · фестиваль, Лады"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A9"
+    },
+    {
+      "id": "45706d63-f64f-5514-9dc0-a42951d8aa4f",
+      "generations": [
+        "early",
+        "late"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · A9"
+    },
+    {
+      "id": "db43a33c-4374-5be2-a5cb-85c6e3d4b8d5",
+      "generations": [
+        "early"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · A9",
+      "note": {
+        "ru": "Тампопечать, 1978–1980 годы.",
+        "en": "Pad print, 1978–80."
+      }
+    },
+    {
+      "id": "beb2131c-dbcf-57d2-8654-e70e3643a851",
+      "generations": [
+        "early"
+      ],
+      "shades": [
+        {
+          "key": "ivory",
+          "name": {
+            "ru": "Слоновая кость",
+            "en": "Ivory"
+          },
+          "hex": "#F2E8CF",
+          "generations": [
+            "early"
+          ],
+          "evidence": "K26-02 · ukrmodels.org.ua/viewtopic.php?p=15526 · белая серия"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A9",
+      "note": {
+        "ru": "Тампопечать, 1978–1980 годы.",
+        "en": "Pad print, 1978–80."
+      }
+    },
+    {
+      "id": "6b1e12d6-f034-5185-ad35-e5d326e2991e",
+      "generations": [
+        "plain"
+      ],
+      "shades": [
+        {
+          "key": "blue",
+          "name": {
+            "ru": "Синий · белые эмблемы",
+            "en": "Blue · white emblems"
+          },
+          "hex": "#305195",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №76 (F) · F1; U3; U4; U5; U6; J7 · owner confirmed · saratov400_blue_white"
+        },
+        {
+          "key": "green",
+          "name": {
+            "ru": "Зелёный · белые эмблемы",
+            "en": "Green · white emblems"
+          },
+          "hex": "#527F58",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №76 (F) · F1; U3; U4; U5; U6; J7 · owner confirmed · saratov400_green_white"
+        },
+        {
+          "key": "red",
+          "name": {
+            "ru": "Красный · белые эмблемы",
+            "en": "Red · white emblems"
+          },
+          "hex": "#AB3B38",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №76 (F) · F1; U3; U4; U5; U6; J7 · owner confirmed · saratov400_red_white"
+        },
+        {
+          "key": "beige",
+          "name": {
+            "ru": "Кофейно-бежевый · синий венок, красный герб",
+            "en": "Coffee beige · blue wreath, red arms"
+          },
+          "hex": "#C6B18B",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №76 (F) · F1; U3; U4; U5; U6; J7 · owner confirmed · saratov400_beige_blue_red"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A9",
+      "note": {
+        "ru": "К юбилею Саратова на капоте печатали венок с числом 400, а на передних дверях — городской герб.",
+        "en": "The anniversary design paired a wreath around the number 400 on the bonnet with the city arms on the front doors."
+      },
+      "colour_labels": {
+        "910a5c70-4259-5fd9-8831-58e839c64e1b": {
+          "ru": "Голубой · синий венок, красный герб",
+          "en": "Light blue · blue wreath, red arms"
+        }
+      }
+    },
+    {
+      "id": "b6814612-249c-5261-bb96-1c97d592148f",
+      "generations": [
+        "early",
+        "late",
+        "post",
+        "plain",
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "light-blue",
+          "name": {
+            "ru": "Голубой",
+            "en": "Light blue"
+          },
+          "hex": "#86B3D5",
+          "generations": [
+            "post"
+          ],
+          "evidence": "Голубая гражданская, заявлен 1987. AutoHobbi и Мешок, один продавец. Рабочая привязка, комплектность не установлена."
+        },
+        {
+          "key": "bright-yellow",
+          "name": {
+            "ru": "Ярко-жёлтый",
+            "en": "Bright yellow"
+          },
+          "hex": "#ECCC48",
+          "generations": [],
+          "evidence": "COL-OBS-027 · S02 · без даты"
+        },
+        {
+          "key": "turquoise",
+          "name": {
+            "ru": "Бирюзовый",
+            "en": "Turquoise"
+          },
+          "hex": "#5D9D9C",
+          "generations": [],
+          "evidence": "Объявление с коробкой, штамп не прочитан. Только гражданское исполнение без привязки к периоду."
+        }
+      ],
+      "evidence": "Справочник 1.19 · A9"
+    },
+    {
+      "id": "guide-rack",
+      "generations": [
+        "plain"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · a9 · С багажной сеткой",
+      "name": {
+        "ru": "С багажной сеткой",
+        "en": "Roof basket"
+      }
+    },
+    {
+      "id": "81b4a352-c685-5048-93c2-ef8f7c02b516",
+      "generations": [
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "white",
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "hex": "#FFFFFF",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "05Г, РОСТО"
+        }
+      ],
+      "evidence": "Справочник 1.19 · a9 · Учебное РОСТО",
+      "name": {
+        "ru": "Учебное РОСТО",
+        "en": "ROSTO driving school"
+      },
+      "previous_id": "guide-training"
+    },
+    {
+      "id": "5c0ae503-bed0-51ee-ac00-d3283c1a6151",
+      "generations": [
+        "early"
+      ],
+      "shades": [
+        {
+          "key": "yellow",
+          "name": {
+            "ru": "Жёлтый",
+            "en": "Yellow"
+          },
+          "hex": "#E5C554",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №21 (F) · F1; U8 · IMG_0270.jpeg · owner matched A9 decoration, illustrative body colour"
+        },
+        {
+          "key": "blue",
+          "name": {
+            "ru": "Синий",
+            "en": "Blue"
+          },
+          "hex": "#356A9F",
+          "generations": [
+            "early"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №21 (F) · F1; U8 · generation palette · candidate"
+        }
+      ],
+      "evidence": "S01, около 1977–1979, дилерское оформление",
+      "name": {
+        "ru": "Дилерское LADA",
+        "en": "LADA dealer edition"
+      },
+      "note": {
+        "ru": "На дилерских «копейках» конца 1970-х встречаются красные и синие фирменные надписи. Цвета кузова взяты из гражданской палитры. Расположение красной тамповки на иллюстрации показано по образцу ВАЗ-2102.",
+        "en": "Late 1970s dealer saloons carried red or blue branding. The body colours follow the civilian range. The red print on this illustration follows the layout seen on the VAZ-2102."
+      },
+      "previous_id": "guide-lada"
+    },
+    {
+      "id": "8cabf965-abf0-5998-b26b-d5de336638f5",
+      "name": {
+        "ru": "400 лет Саратову, с багажной сеткой",
+        "en": "Saratov 400th anniversary, roof basket"
+      },
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №76 (F) · F1; U3; U4; U5; U6; J7",
+      "generations": [
+        "plain"
+      ],
+      "shades": [
+        {
+          "key": "blue",
+          "name": {
+            "ru": "Синий · белые эмблемы",
+            "en": "Blue · white emblems"
+          },
+          "hex": "#305195",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №76 (F) · F1; U3; U4; U5; U6; J7 · owner confirmed · saratov400_blue_white · compatible rack"
+        },
+        {
+          "key": "light-blue",
+          "name": {
+            "ru": "Голубой · синий венок, красный герб",
+            "en": "Light blue · blue wreath, red arms"
+          },
+          "hex": "#86B3D5",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №76 (F) · F1; U3; U4; U5; U6; J7 · owner confirmed · saratov400_light_blue_blue_red · compatible rack"
+        },
+        {
+          "key": "green",
+          "name": {
+            "ru": "Зелёный · белые эмблемы",
+            "en": "Green · white emblems"
+          },
+          "hex": "#527F58",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №76 (F) · F1; U3; U4; U5; U6; J7 · owner confirmed · saratov400_green_white · compatible rack"
+        },
+        {
+          "key": "red",
+          "name": {
+            "ru": "Красный · белые эмблемы",
+            "en": "Red · white emblems"
+          },
+          "hex": "#AB3B38",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №76 (F) · F1; U3; U4; U5; U6; J7 · owner confirmed · saratov400_red_white · compatible rack"
+        },
+        {
+          "key": "beige",
+          "name": {
+            "ru": "Кофейно-бежевый · синий венок, красный герб",
+            "en": "Coffee beige · blue wreath, red arms"
+          },
+          "hex": "#C6B18B",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №76 (F) · F1; U3; U4; U5; U6; J7 · owner confirmed · saratov400_beige_blue_red · compatible rack"
+        }
+      ],
+      "note": {
+        "ru": "К юбилею Саратова на капоте печатали венок с числом 400, а на передних дверях — городской герб.",
+        "en": "The anniversary design paired a wreath around the number 400 on the bonnet with the city arms on the front doors."
+      },
+      "previous_id": "guide-saratov-rack"
+    },
+    {
+      "id": "e2aea6f3-4daf-576a-9279-7c7e378dcaed",
+      "name": {
+        "ru": "Ралли-сервис / Автоэкспорт СССР",
+        "en": "Rally Service / Avtoexport USSR"
+      },
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7",
+      "generations": [
+        "post",
+        "plain"
+      ],
+      "shades": [
+        {
+          "key": "yellow",
+          "name": {
+            "ru": "Жёлтый",
+            "en": "Yellow"
+          },
+          "hex": "#E5C554",
+          "generations": [
+            "post",
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+        },
+        {
+          "key": "light-blue",
+          "name": {
+            "ru": "Голубой",
+            "en": "Light blue"
+          },
+          "hex": "#86B3D5",
+          "generations": [
+            "post",
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+        },
+        {
+          "key": "mint",
+          "name": {
+            "ru": "Мятный",
+            "en": "Mint green"
+          },
+          "hex": "#A8C7B3",
+          "generations": [
+            "post",
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+        },
+        {
+          "key": "white",
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "hex": "#FFFFFF",
+          "generations": [
+            "post",
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+        },
+        {
+          "key": "light-gray",
+          "name": {
+            "ru": "Светло-серый",
+            "en": "Light grey"
+          },
+          "hex": "#BFC3C0",
+          "generations": [
+            "post",
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+        },
+        {
+          "key": "light-brown",
+          "name": {
+            "ru": "Карамельный",
+            "en": "Caramel brown"
+          },
+          "hex": "#A48161",
+          "generations": [
+            "post",
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+        },
+        {
+          "key": "ochre",
+          "name": {
+            "ru": "Охра",
+            "en": "Ochre"
+          },
+          "hex": "#B88B38",
+          "generations": [
+            "post",
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+        },
+        {
+          "key": "beige",
+          "name": {
+            "ru": "Бежевый",
+            "en": "Beige"
+          },
+          "hex": "#C6B18B",
+          "generations": [
+            "post",
+            "plain"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №81 (E) · U7 · shared series palette · Rally Service USSR"
+        }
+      ],
+      "note": {
+        "ru": "У «копейки» с надписями Rally Service и USSR встречаются серые и карамельные кузова. Цвета серии показаны вместе. Точная дата первых постномерных машин пока неизвестна.",
+        "en": "Grey and caramel cars carry the Rally Service and USSR lettering. The palette covers the series as a whole. The date of the first post-numbered saloons remains uncertain."
+      },
+      "previous_id": "guide-rally-service"
+    },
+    {
+      "id": "de283948-cead-50ae-a072-1c42e754443a",
+      "name": {
+        "ru": "Ралли-спорт №43",
+        "en": "Rally Sport No. 43"
+      },
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №82 (E) · U7; RV4",
+      "generations": [
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "yellow",
+          "name": {
+            "ru": "Жёлтый",
+            "en": "Yellow"
+          },
+          "hex": "#E5C554",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №82 (E) · U7; RV4 · shared series palette · Russia 43"
+        },
+        {
+          "key": "light-blue",
+          "name": {
+            "ru": "Голубой",
+            "en": "Light blue"
+          },
+          "hex": "#86B3D5",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №82 (E) · U7; RV4 · shared series palette · Russia 43"
+        },
+        {
+          "key": "mint",
+          "name": {
+            "ru": "Мятный",
+            "en": "Mint green"
+          },
+          "hex": "#A8C7B3",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №82 (E) · U7; RV4 · shared series palette · Russia 43"
+        },
+        {
+          "key": "white",
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "hex": "#FFFFFF",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №82 (E) · U7; RV4 · shared series palette · Russia 43"
+        },
+        {
+          "key": "light-gray",
+          "name": {
+            "ru": "Светло-серый",
+            "en": "Light grey"
+          },
+          "hex": "#BFC3C0",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №82 (E) · U7; RV4 · shared series palette · Russia 43"
+        },
+        {
+          "key": "light-brown",
+          "name": {
+            "ru": "Карамельный",
+            "en": "Caramel brown"
+          },
+          "hex": "#A48161",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №82 (E) · U7; RV4 · shared series palette · Russia 43"
+        },
+        {
+          "key": "ochre",
+          "name": {
+            "ru": "Охра",
+            "en": "Ochre"
+          },
+          "hex": "#B88B38",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №82 (E) · U7; RV4 · shared series palette · Russia 43"
+        },
+        {
+          "key": "beige",
+          "name": {
+            "ru": "Бежевый",
+            "en": "Beige"
+          },
+          "hex": "#C6B18B",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №82 (E) · U7; RV4 · shared series palette · Russia 43"
+        }
+      ],
+      "note": {
+        "ru": "У поздней версии на передних дверях белый номер 43 на красном поле, а на задних крыльях — надпись «Россия». Показана общая палитра серии.",
+        "en": "The later design has a white 43 on red front door panels and the word «Россия» on the rear wings. The palette covers the series as a whole."
+      },
+      "previous_id": "guide-sport"
+    }
+  ]
+}

@@ -15,6 +15,7 @@ import { BehaviorSubject, filter, firstValueFrom, of, Subject, throwError } from
 import { vi } from 'vitest';
 
 import {
+  CatalogueManufacturerGroupPage,
   CatalogueOverview,
   CatalogueItemPage,
   CatalogueItemQuery,
@@ -1014,6 +1015,22 @@ describe('Catalogue section routes', () => {
         },
       ],
     });
+  });
+
+  it('waits for the section total before showing a catalogue count to guests', async () => {
+    const pending = new Subject<CatalogueManufacturerGroupPage>();
+    vi.spyOn(TestBed.inject(CatalogueService), 'listManufacturerGroups').mockReturnValue(pending);
+    const harness = await RouterTestingHarness.create('/catalogue/sections/saratov-lineage');
+    const root = harness.routeNativeElement!;
+    expect(root.querySelector('h1')?.textContent).toContain('Saratov line');
+    expect(root.querySelector('.section-count')).toBeNull();
+    pending.next({ items: groups, total: groups.length });
+    pending.complete();
+    harness.detectChanges();
+    expect(root.querySelector('.section-count')?.textContent).toContain(
+      'In the Catalogue: 52 models',
+    );
+    expect(root.querySelector('.section-count .owned')).toBeNull();
   });
 
   it('keeps the dedicated search route separate from the manufacturer index, including an empty query', async () => {

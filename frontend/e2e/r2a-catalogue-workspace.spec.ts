@@ -415,7 +415,7 @@ async function mockWorkspace(page: Page, role: Role, locale: Locale): Promise<Fi
         default_collection_id: '91000000-0000-4000-8000-000000000010',
         default_collection_name: 'R2A Fixture Collection',
         is_owner_admin: role === 'owner',
-        is_catalogue_reviewer: role === 'reviewer',
+        is_site_admin: role === 'reviewer',
         is_community_moderator: false,
       }),
     ),
@@ -763,14 +763,15 @@ async function expectRoleNavigation(
   navigation: Locator,
   role: 'ordinary' | 'reviewer',
 ): Promise<void> {
-  const ownerOnly = ['/catalogue/manage', '/catalogue/media', '/catalogue/logos'];
-  for (const suffix of ownerOnly) {
+  if (role === 'reviewer') return expectOwnerNavigation(navigation);
+  for (const suffix of [
+    '/catalogue/manage',
+    '/catalogue/media',
+    '/catalogue/logos',
+    '/catalogue/media-review',
+    '/catalogue/duplicates',
+  ]) {
     await expect(navigation.locator(`.nav-group a[href$="${suffix}"]`)).toHaveCount(0);
-  }
-  for (const suffix of ['/catalogue/media-review', '/catalogue/duplicates']) {
-    await expect(navigation.locator(`.nav-group a[href$="${suffix}"]`)).toHaveCount(
-      role === 'reviewer' ? 1 : 0,
-    );
   }
 }
 

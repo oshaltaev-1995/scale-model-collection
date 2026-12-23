@@ -7,15 +7,32 @@
     <p i18n="@@catalogueExecutionsUnavailable">We couldn't load the available executions.</p>
     <button type="button" (click)="retried.emit()" i18n="@@retryAction">Retry</button>
   </div>
-} @else if (executions().length) {
+} @else if (guide() || executions().length) {
   <section
     class="execution-choices"
     aria-label="Model execution and colour"
     i18n-aria-label="@@catalogueExecutionChoices"
   >
     <div class="execution-heading">
-      <label for="catalogue-execution" i18n="@@catalogueExecutionLabel">Execution</label>
-      @if (selectedExecution()) {
+      @if (guide()) {
+        <div class="generation-label">
+          <label for="catalogue-generation" i18n="@@catalogueGeneration">Generation</label>
+          <a
+            class="guide-link"
+            [routerLink]="['/catalogue/items', itemId(), 'guide']"
+            queryParamsHandling="preserve"
+            aria-label="Model identification guide"
+            title="Model identification guide"
+            i18n-title="@@guideLink"
+            i18n-aria-label="@@guideLink"
+          >
+            <span aria-hidden="true">i</span>
+          </a>
+        </div>
+      } @else {
+        <label for="catalogue-execution" i18n="@@catalogueExecutionLabel">Execution</label>
+      }
+      @if (selectedExecution() || generation()) {
         <button
           class="clear-choice"
           type="button"
@@ -26,23 +43,64 @@
         </button>
       }
     </div>
-    <div class="execution-select">
-      <select #executionSelect id="catalogue-execution" (change)="selectExecution($event)">
-        <option value="" [selected]="!selectedExecutionId()" i18n="@@catalogueChooseExecution">
-          Choose an execution
-        </option>
-        @for (execution of executions(); track execution.id) {
-          <option [value]="execution.id" [selected]="selectedExecutionId() === execution.id">
-            {{ executionName(execution) }}
-          </option>
+    @if (guide(); as guideData) {
+      <div class="execution-select">
+        @if (generation(); as selectedStage) {
+          <span class="compact-choice" aria-hidden="true">
+            {{ selectedStage.label }} <span>{{ selectedStage.period }}</span>
+          </span>
         }
-      </select>
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
-    </div>
+        <select
+          #generationSelect
+          id="catalogue-generation"
+          (change)="generationChanged.emit(generationSelect.value)"
+        >
+          <option value="" [selected]="!generation()" i18n="@@guideAll">All generations</option>
+          @for (stage of guideData.generations; track stage.key) {
+            <option [value]="stage.key" [selected]="generation()?.key === stage.key">
+              {{ stage.label }}{{ stage.period ? ' · ' + stage.period : '' }}
+            </option>
+          }
+        </select>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </div>
+      <div class="execution-heading secondary">
+        <label for="catalogue-execution" i18n="@@catalogueExecutionLabel">Execution</label>
+      </div>
+    }
+    @if (executions().length) {
+      <div class="execution-select">
+        @if (guide() && selectedExecution(); as choice) {
+          <span class="compact-choice" aria-hidden="true">{{ executionName(choice) }}</span>
+        }
+        <select #executionSelect id="catalogue-execution" (change)="selectExecution($event)">
+          <option value="" [selected]="!selectedExecutionId()" i18n="@@catalogueChooseExecution">
+            Choose an execution
+          </option>
+          @for (execution of executions(); track execution.id) {
+            <option [value]="execution.id" [selected]="selectedExecutionId() === execution.id">
+              {{ executionName(execution) }}
+            </option>
+          }
+        </select>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </div>
+    } @else {
+      <p class="unconfirmed" role="status" i18n="@@guidePending">
+        No executions have been confirmed for this period yet.
+      </p>
+    }
     @if (selectedDetails(); as details) {
       <p class="execution-details">{{ details }}</p>
     }
     @if (selectedExecution(); as execution) {
+      @if (undatedExecution()) {
+        <p class="execution-details" i18n="@@guideUndated">
+          The generation of this version is still uncertain.
+        </p>
+      }
       <div class="colour-heading">
         <span id="catalogue-colour-label" i18n="@@catalogueColourLabel">Colour</span>
         <span class="colour-current" aria-live="polite">
@@ -54,7 +112,28 @@
           }
         </span>
       </div>
-      @if (execution.colours.length) {
+      @if (guide() && execution.colours.length) {
+        <app-catalogue-shade-picker
+          [colours]="execution.colours"
+          [selected]="selectedColourId()"
+          (changed)="colourChanged.emit($event)"
+        />
+        @if (selectedColour()?.id?.startsWith('guide-')) {
+          <p class="execution-details" i18n="@@guideReportedColour">
+            The swatch is an approximation based on a description. No illustration is available yet.
+          </p>
+        }
+        @if (
+          !generation() &&
+          !undatedExecution() &&
+          selectedColour() &&
+          !selectedColour()?.generations?.length
+        ) {
+          <p class="execution-details" i18n="@@guideUndated">
+            The generation of this version is still uncertain.
+          </p>
+        }
+      } @else if (execution.colours.length) {
         <div class="colour-choices" role="radiogroup" aria-labelledby="catalogue-colour-label">
           @for (colour of execution.colours; track colour.id) {
             <label class="colour-choice" [title]="colour.name">
@@ -75,10 +154,24 @@
             </label>
           }
         </div>
+      } @else if (hasMoreColours()) {
+        <p class="colour-empty" i18n="@@guideUnassigned">
+          We have colours for this execution, but their dates are still uncertain.
+        </p>
       } @else {
         <p class="colour-empty" i18n="@@catalogueExecutionColoursEmpty">
           Colours for this execution have not been added yet.
         </p>
+      }
+      @if (hasMoreColours()) {
+        <button
+          type="button"
+          class="clear-choice all-shades"
+          (click)="generationChanged.emit('')"
+          i18n="@@guideAllShades"
+        >
+          See colours across all generations
+        </button>
       }
     }
   </section>

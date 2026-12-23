@@ -26,6 +26,7 @@
         >New series</a
       >
       <a routerLink="/catalogue/manage/items/new" i18n="@@managementNewModel">New model</a>
+      <a routerLink="/catalogue/review" i18n="@@siteReviewLink">Review catalogue</a>
       <a routerLink="/admin/catalogue-archive" i18n="@@catalogueArchiveTitle">Catalogue archive</a>
     </div>
   </section>
@@ -54,9 +55,15 @@
             type="search"
             [(ngModel)]="search"
             maxlength="320"
+            [readOnly]="loading()"
             autocomplete="off"
           />
-          <button class="primary" type="submit" [disabled]="loading()" i18n="@@adminSearchButton">
+          <button
+            class="primary"
+            type="submit"
+            [disabled]="loading() || busy()"
+            i18n="@@adminSearchButton"
+          >
             Search
           </button>
         </div>
@@ -77,7 +84,14 @@
         @for (user of users(); track user.id) {
           <details class="user-card" [class.owner]="user.is_owner_admin">
             <summary>
-              <strong class="record-label">{{ user.email }}</strong>
+              <span class="record-label">
+                <strong>{{ user.email }}</strong>
+                @if (user.is_owner_admin) {
+                  <small i18n="@@siteOwner">Owner</small>
+                } @else if (siteAdminGranted(user)) {
+                  <small i18n="@@siteAdministrator">Site administrator</small>
+                }
+              </span>
               <span class="status" [attr.data-status]="user.status">{{
                 statusLabel(user.status)
               }}</span>
@@ -102,37 +116,52 @@
                 </div>
               </dl>
 
-              <fieldset [disabled]="user.is_owner_admin || user.id === auth.user()?.id">
+              <fieldset [disabled]="accountProtected(user)">
                 <legend i18n="@@adminCapabilities">Capabilities</legend>
                 @if (user.is_owner_admin) {
-                  <p class="owner-note" i18n="@@adminOwnerProtected">
-                    Owner/Admin · protected host-managed capability
+                  <p class="owner-note" i18n="@@siteOwnerNote">
+                    The owner has full access to the catalogue and accounts, including administrator
+                    appointments.
                   </p>
-                }
-                <label>
-                  <input
-                    type="checkbox"
-                    [(ngModel)]="user.closed_alpha_participant"
-                    [ngModelOptions]="{ standalone: true }"
-                  />
-                  <span i18n="@@adminAlphaParticipant">Closed Alpha participant</span>
-                </label>
-                <label>
-                  <input
-                    type="checkbox"
-                    [(ngModel)]="user.is_catalogue_reviewer"
-                    [ngModelOptions]="{ standalone: true }"
-                  />
-                  <span i18n="@@adminCatalogueReviewer">Catalogue reviewer</span>
-                </label>
-                @if (release.socialEnabled) {
+                } @else if (auth.user()?.is_owner_admin) {
                   <label>
                     <input
                       type="checkbox"
-                      [(ngModel)]="user.is_community_moderator"
+                      name="site-admin"
+                      [(ngModel)]="user.is_site_admin"
+                      [disabled]="
+                        !siteAdminGranted(user) &&
+                        (user.status !== 'active' || !user.email_verified_at)
+                      "
                       [ngModelOptions]="{ standalone: true }"
                     />
-                    <span i18n="@@adminCommunityModerator">Community moderator</span>
+                    <span i18n="@@siteAdministrator">Site administrator</span>
+                  </label>
+                  @if (
+                    !siteAdminGranted(user) && (user.status !== 'active' || !user.email_verified_at)
+                  ) {
+                    <p class="owner-note" i18n="@@siteRoleVerified">
+                      Choose an active account with a verified email address.
+                    </p>
+                  } @else {
+                    <p class="owner-note" i18n="@@siteAdminNote">
+                      Manages the catalogue and user accounts. Only the owner can appoint
+                      administrators.
+                    </p>
+                  }
+                } @else if (user.is_site_admin) {
+                  <p class="owner-note" i18n="@@siteRoleProtected">
+                    Only the owner can manage site administrators.
+                  </p>
+                }
+                @if (!user.is_owner_admin) {
+                  <label>
+                    <input
+                      type="checkbox"
+                      [(ngModel)]="user.closed_alpha_participant"
+                      [ngModelOptions]="{ standalone: true }"
+                    />
+                    <span i18n="@@adminAlphaParticipant">Closed Alpha participant</span>
                   </label>
                 }
               </fieldset>
@@ -142,11 +171,7 @@
                   class="primary"
                   type="button"
                   (click)="saveRoles(user)"
-                  [disabled]="
-                    pendingUserId() === user.id ||
-                    user.is_owner_admin ||
-                    user.id === auth.user()?.id
-                  "
+                  [disabled]="busy() || accountProtected(user) || !rolesChanged(user)"
                   i18n="@@adminSaveCapabilities"
                 >
                   Save capabilities
@@ -157,9 +182,9 @@
                   type="button"
                   (click)="toggleStatus(user)"
                   [disabled]="
-                    pendingUserId() === user.id ||
-                    user.is_owner_admin ||
-                    user.id === auth.user()?.id ||
+                    busy() ||
+                    rolesChanged(user) ||
+                    accountProtected(user) ||
                     (user.status === 'pending_verification' && !user.email_verified_at)
                   "
                 >
@@ -173,6 +198,27 @@
             </div>
           </details>
         }
+      </div>
+    }
+    @if (userPageCount() > 1 || userPage() > 1) {
+      <div class="user-pages" role="group" aria-labelledby="admin-users-heading">
+        <button
+          type="button"
+          (click)="changeUserPage(userPage() - 1)"
+          [disabled]="loading() || busy() || userPage() <= 1"
+          i18n="@@previous"
+        >
+          Previous
+        </button>
+        <span aria-live="polite">{{ userPage() }} / {{ userPageCount() }}</span>
+        <button
+          type="button"
+          (click)="changeUserPage(userPage() + 1)"
+          [disabled]="loading() || busy() || userPage() >= userPageCount()"
+          i18n="@@next"
+        >
+          Next
+        </button>
       </div>
     }
   </section>

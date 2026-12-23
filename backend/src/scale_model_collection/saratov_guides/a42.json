@@ -1,0 +1,128 @@
+{
+  "item_id": "20db1c3f-a635-4aaf-9d60-bf2c1adad322",
+  "number": "A42",
+  "civilian_execution_id": "4dc81e18-3212-5c58-a54f-13918841c538",
+  "description": {
+    "ru": "У длинного ЗИЛа есть примета на крыше. На номерных машинах антенна бывает неподвижной или откидной. Чтобы не повредить тонкую деталь, сначала рассмотрите её основание.\n\nВ обозначениях этой машины встречаются и ЗИЛ-115, и ЗИЛ-4104. Короткий ЗИЛ-117 с индексом А31 имеет собственную историю.",
+    "en": "Numbered long ZILs can carry a fixed or folding antenna. Inspect the fitting before moving it.\n\nBoth ZIL-115 and ZIL-4104 names occur. The shorter A31 ZIL-117 has a separate history."
+  },
+  "generations": [
+    {
+      "key": "numbered",
+      "period": "1985–≈1988",
+      "label": {
+        "ru": "Номерные",
+        "en": "Numbered"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Проверьте сочетание антенны, номера А42 и надписи MADE IN USSR. У откидной антенны особенно полезно рассмотреть основание сбоку.",
+        "en": "Match the antenna with A42 and MADE IN USSR. Inspect a folding antenna mount from the side."
+      }
+    },
+    {
+      "key": "post",
+      "period": "≈1988–1991",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Гладкая крыша",
+        "en": "Plain roof"
+      },
+      "text": {
+        "ru": "С крыши уходит антенна, снизу исчезает номер. Сравните место прежнего крепления с номерным кузовом, чтобы распознать повреждение.",
+        "en": "The antenna and number disappear. Compare the old mounting point with a numbered car to spot damage."
+      }
+    },
+    {
+      "key": "russia",
+      "period": "1992–1999",
+      "label": {
+        "ru": "Российские выпуски",
+        "en": "Russian releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Серый или синий пластик встречается в позднем оснащении. Загляните в салон и проверьте, к какой именно детали относится оттенок.",
+        "en": "Later fittings can use grey or blue plastic. Check which interior part carries the colour."
+      }
+    },
+    {
+      "key": "reissue",
+      "production_ref": "reissue",
+      "period": "≈2000–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Дополнительная деталировка",
+        "en": "Additional detail"
+      },
+      "text": {
+        "ru": "Примерно в 2004 году появилась более подробно проработанная версия. Сравните её оснащение с обычным ЗИЛом. Свадебный декор и заказные надписи требуют отдельной проверки.",
+        "en": "A more detailed version appeared around 2004. Compare its fittings with the standard car. Wedding accessories and custom logos need separate checks."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "numbered",
+      "execution_id": "4dc81e18-3212-5c58-a54f-13918841c538",
+      "colour_id": "7aee6134-03a1-5c1a-855c-df8a81db44eb",
+      "colour_key": "black",
+      "evidence": "COL-OBS-055 · S02 · без даты · А42, §377"
+    }
+  ],
+  "options": [
+    {
+      "id": "4dc81e18-3212-5c58-a54f-13918841c538",
+      "generations": [
+        "numbered",
+        "post",
+        "russia",
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "black",
+          "name": {
+            "ru": "Чёрный",
+            "en": "Black"
+          },
+          "hex": "#222222",
+          "generations": [
+            "numbered"
+          ],
+          "evidence": "COL-OBS-055 · S02 · без даты · А42, §377"
+        }
+      ],
+      "evidence": "Обычное исполнение базовой модели · ЗИЛ-115 (ЗИЛ-4104)",
+      "name": {
+        "ru": "Гражданское",
+        "en": "Civilian"
+      },
+      "previous_id": "guide-civilian"
+    },
+    {
+      "id": "guide-wedding",
+      "generations": [
+        "reissue"
+      ],
+      "shades": [],
+      "evidence": "WED, WED2, поздняя ветвь",
+      "name": {
+        "ru": "Свадебное",
+        "en": "Wedding car"
+      }
+    }
+  ]
+}

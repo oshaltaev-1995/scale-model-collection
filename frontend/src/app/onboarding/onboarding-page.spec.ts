@@ -71,7 +71,7 @@ describe('OnboardingPage', () => {
     ]);
   });
 
-  it('uses semantic step context and reveals real import/manual destinations only after the CTA', () => {
+  it('uses semantic step context and reveals the manual destination only after the CTA', () => {
     page.stepIndex.set(page.steps().length - 1);
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('Start your collection');
@@ -82,9 +82,9 @@ describe('OnboardingPage', () => {
     const links = [...fixture.nativeElement.querySelectorAll('.path-card')].map(
       (link: HTMLAnchorElement) => link.getAttribute('href'),
     );
-    expect(links).toContain('/transfers?gettingStarted=1');
+    expect(links).toHaveLength(1);
     expect(links).toContain('/collections?quickAdd=1&gettingStarted=1');
-    expect(fixture.nativeElement.textContent).toContain('review every result');
+    expect(fixture.nativeElement.textContent).not.toContain('Open private import');
   });
 
   it('renders the prepared transparent scenes for steps two through five', () => {

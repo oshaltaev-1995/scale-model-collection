@@ -1,0 +1,135 @@
+@mixin controls {
+  .shelf-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 48px;
+    padding: 10px 24px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: #f5efe8;
+    background: #243447;
+    box-shadow: 0 2px 4px #19243130;
+    text-decoration: none;
+    font:
+      600 16px/1.35 'IBM Plex Sans Variable',
+      sans-serif;
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      border-color 0.15s;
+    &.light {
+      color: #192431;
+      background: #f5efe8;
+    }
+    &.accent {
+      background: #a8393c;
+    }
+    &.outline {
+      background: transparent;
+      color: inherit;
+      border-color: currentColor;
+    }
+    &:hover:not(:disabled) {
+      background: #a8393c;
+      color: #fff;
+      border-color: #a8393c;
+      text-decoration: none;
+    }
+    &.accent:hover:not(:disabled) {
+      background: #8c2c31;
+      border-color: #8c2c31;
+    }
+    &:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+    svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+  .shelf-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  :is(a, button, input, textarea, select):focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  .shelf-error {
+    color: #922d31;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+}
+@mixin dialog {
+  .shelf-dialog {
+    box-sizing: border-box;
+    width: min(470px, calc(100vw - 32px));
+    margin: auto;
+    padding: 40px 30px 32px;
+    border: 0;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 12px 48px #101c2970;
+    background: #f5efe8;
+    color: #192431;
+    font:
+      400 17px/1.45 'IBM Plex Sans Variable',
+      sans-serif;
+    overflow-wrap: anywhere;
+    max-height: calc(100dvh - 32px);
+    &::backdrop {
+      background: #101c29a6;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font:
+        400 28px/1.2 'Russo One',
+        sans-serif;
+      text-transform: none;
+      color: #192431;
+    }
+    p {
+      margin: 6px 0 16px;
+    }
+    .shelf-actions {
+      margin-top: 22px;
+    }
+    .close-dialog {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: transparent;
+      color: #243447;
+      padding: 0;
+      box-shadow: none;
+      font: 400 28px/1 sans-serif;
+    }
+    .close-dialog:hover {
+      color: #a8393c;
+    }
+    @media (max-width: 500px) {
+      padding: 42px 18px 24px;
+      h2 {
+        font-size: 23px;
+      }
+      .shelf-button {
+        width: 100%;
+      }
+    }
+  }
+}

@@ -97,7 +97,7 @@ async function mockReviewWorkspace(page: Page, owner = true): Promise<ReturnType
         default_collection_id: '20000000-0000-4000-8000-000000000013',
         default_collection_name: 'My Collection',
         is_owner_admin: owner,
-        is_catalogue_reviewer: true,
+        is_site_admin: !owner,
         is_community_moderator: false,
       }),
     ),
@@ -259,7 +259,7 @@ test('ordinary users cannot open the Owner/Admin Catalogue upload route', async 
         default_collection_id: null,
         default_collection_name: null,
         is_owner_admin: false,
-        is_catalogue_reviewer: false,
+        is_site_admin: false,
       }),
     ),
   );
@@ -307,7 +307,7 @@ test('owner reviews a 24-release series grid and exact release detail across vie
     }
   });
   await page.setViewportSize({ width: 1440, height: 1100 });
-  await page.goto(`${englishOrigin}/catalogue/media-review?maker=${makerId}&series=${seriesId}`);
+  await page.goto(`${englishOrigin}/catalogue/review?maker=${makerId}&series=${seriesId}`);
   await expect(page.getByRole('heading', { name: 'Review queue' })).toBeVisible();
   await expect(page.locator('.review-card')).toHaveCount(24);
   await expect(page.locator('.review-card [data-state="no_image"]')).toBeVisible();
@@ -332,7 +332,7 @@ test('owner reviews a 24-release series grid and exact release detail across vie
   await expectCardTabOrder();
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(`${russianOrigin}/catalogue/media-review?maker=${makerId}&series=${seriesId}`);
+  await page.goto(`${russianOrigin}/catalogue/review?maker=${makerId}&series=${seriesId}`);
   await expect(page.getByRole('heading', { name: 'Очередь проверки' })).toBeVisible();
   await expect(page.locator('.review-card')).toHaveCount(24);
   await expect(page.getByText('Выбранная серия')).toBeVisible();
@@ -347,7 +347,7 @@ test('owner reviews a 24-release series grid and exact release detail across vie
   await capturePhase4(page, 'catalogue-illustration-grid-ru-dark-mobile.png');
 });
 
-test('Catalogue Reviewer inspection remains read-only across narrow and tablet layouts', async ({
+test('Owner-only image decisions remain read-only for a site administrator across narrow and tablet layouts', async ({
   page,
 }) => {
   const items = await mockReviewWorkspace(page, false);
@@ -358,7 +358,7 @@ test('Catalogue Reviewer inspection remains read-only across narrow and tablet l
   });
 
   await page.setViewportSize({ width: 320, height: 760 });
-  await page.goto(`${englishOrigin}/catalogue/media-review?maker=${makerId}&series=${seriesId}`);
+  await page.goto(`${englishOrigin}/catalogue/review?maker=${makerId}&series=${seriesId}`);
   await page.locator(`#review-item-${items[0]?.id}`).click();
   await expect(page.getByRole('heading', { name: items[0]?.name })).toBeVisible();
   await expect(page.getByText('Alternative media')).toBeVisible();
@@ -384,7 +384,7 @@ test('Catalogue Reviewer inspection remains read-only across narrow and tablet l
   await page.evaluate(() => localStorage.setItem('oma-verstas.theme', 'dark'));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(
-    `${russianOrigin}/catalogue/media-review?maker=${makerId}&series=${seriesId}&item=${items[0]?.id}`,
+    `${russianOrigin}/catalogue/review?maker=${makerId}&series=${seriesId}&item=${items[0]?.id}`,
   );
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(page.getByText('Другие медиа')).toBeVisible();

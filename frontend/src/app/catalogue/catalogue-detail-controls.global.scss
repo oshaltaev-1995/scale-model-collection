@@ -17,7 +17,9 @@ app-catalogue-detail-page {
   }
 
   .button-link,
-  button:not(.wishlist-action):not(.detail-image-zoom) {
+  button:not(.wishlist-action):not(.detail-image-zoom):not(
+      :where(app-garage-action *, app-catalogue-shade-picker *)
+    ) {
     display: inline-flex;
     min-height: 44px;
     align-items: center;
@@ -34,7 +36,9 @@ app-catalogue-detail-page {
   }
 
   .button-link:hover,
-  button:not(.wishlist-action):not(.detail-image-zoom):hover {
+  button:not(.wishlist-action):not(.detail-image-zoom):not(
+      :where(app-garage-action *, app-catalogue-shade-picker *)
+    ):hover {
     border-color: #852d30;
     background: #852d30;
     color: #f5efe8;

@@ -13,7 +13,7 @@ Alembic revision `20260823_0004_phase4_private_media.py` follows Phase 3 without
 - `media`: tenant and item ownership, server-generated quarantine/original keys, safe filename metadata, declared/detected media type, byte and decoded dimensions, processing state/error code, optional photo type, deterministic ordering, primary flag, upload expiry, and deletion/object-cleanup timestamps;
 - `media_derivatives`: one row per `thumbnail`, `gallery`, or `detail` derivative with an internal key, WebP type, byte size, and dimensions.
 
-Image bytes are never stored in PostgreSQL. Composite ownership constraints keep media on its owner's item. Internal object keys are unique. A partial unique index enforces at most one non-deleted primary photo per item; primary selection and deterministic promotion lock the item aggregate. The 10-photo check uses the same item lock, making concurrent upload intents serial and race-safe.
+Image bytes are never stored in PostgreSQL. Composite ownership constraints keep media on its owner's item. Internal object keys are unique. A partial unique index enforces at most one non-deleted primary photo per item; primary selection and deterministic promotion lock the item aggregate. The 5-photo check uses the same item lock, making concurrent upload intents serial and race-safe.
 
 `photo_type` is optional (`NULL` means unclassified). Stable non-null codes are `general`, `front`, `rear`, `side`, `bottom`, `interior`, `packaging`, `marking`, `defect`, and `other`.
 
@@ -48,7 +48,7 @@ The server generates `quarantine/{owner_id}/{media_id}/upload`; user filenames n
 
 Finalisation is safe to retry: it creates one idempotent `process_media` job and returns the current state after the first transition. Image work never runs in the API request or FastAPI background tasks.
 
-Quota-counting states are `awaiting_upload`, `quarantined`, `processing`, and `ready`. `failed`, expired, and deleted rows do not consume the 10-photo quota.
+Quota-counting states are `awaiting_upload`, `quarantined`, `processing`, and `ready`. `failed`, expired, and deleted rows do not consume the 5-photo quota. The private upload ceiling is five per physical item. Previously saved photos remain readable, selectable, removable and exportable even if the item is already over this limit. Catalogue media uses its own quota and does not occupy a private slot.
 
 ## State Machine and Durable Jobs
 
@@ -107,7 +107,7 @@ The API authorises by application media/item IDs, obtains keys only from trusted
 
 Tenant-scoped endpoints support list, upload intent, finalise, read grant, set primary, reorder, optional type update, and delete. Setting primary clears the prior primary atomically. Deleting the primary promotes the first remaining ready photo by `(sort_order, created_at, id)`; no ready remainder means no primary. Reorder requires exactly the current active media ID set and writes deterministic integer positions under the item lock.
 
-An item-media response is bounded to 50 rows and orders all quota-counting rows before retained failure messages, so all possible active photos remain visible while an unbounded failure history cannot expand one response. Reordering covers only the at-most-10 active rows; failed rows can be removed/retried independently.
+An item-media response is bounded to 50 rows and orders all quota-counting rows before retained failure messages, so all possible active photos remain visible while an unbounded failure history cannot expand one response. Reordering covers only the active rows, including older collections above the current upload limit; failed rows can be removed/retried independently.
 
 Photo deletion has no invented recovery bin. It hides the media immediately, promotes primary if necessary, and enqueues remote cleanup; retrying the delete is a successful no-op for the owner. Remote cleanup is retryable/idempotent.
 

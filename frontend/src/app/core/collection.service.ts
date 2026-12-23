@@ -132,7 +132,54 @@ export interface OwnerImageProjection {
   personal_media_summary: OwnerPersonalMediaSummary;
 }
 
+export interface CatalogueChoice {
+  generation_key?: string | null;
+  execution_id?: string | null;
+  colour_id?: string | null;
+  media_id?: string | null;
+}
+
+interface ChoiceLabel {
+  ru: string;
+  en: string;
+}
+
+export interface CatalogueSelection extends CatalogueChoice {
+  family_number?: string | null;
+  generation: ChoiceLabel | null;
+  period: string | null;
+  execution: ChoiceLabel | null;
+  colour: ChoiceLabel | null;
+}
+
+export interface ShelfDeparture {
+  kind: DispositionType;
+  date: HistoricalDate;
+  amount: string | null;
+  currency: string | null;
+}
+export interface CopyHistory {
+  acquisition?: AcquisitionInput | null;
+  packaging?: string | null;
+  departure?: ShelfDeparture | null;
+}
+export interface LedgerEntry {
+  pending_photos?: boolean;
+  id: string;
+  name: string;
+  manufacturer: string | null;
+  section: ShelfSection;
+  acquisition_type: AcquisitionType | null;
+  date: HistoricalDate | null;
+  price: string | null;
+  currency: string | null;
+  departure: ShelfDeparture | null;
+}
 export interface CollectionItem extends OwnerImageProjection {
+  copy_history?: CopyHistory;
+  catalogue_factory?: string | null;
+  catalogue_section_key?: string | null;
+  catalogue_selection?: CatalogueSelection | null;
   id: string;
   collection_id: string;
   catalogue_item_id: string | null;
@@ -259,6 +306,37 @@ export interface UploadIntent {
     expires_at: string;
     maximum_bytes: number;
   };
+}
+
+export type ShelfSection = 'collection' | 'duplicates' | 'archive';
+
+export type ShelfView = ShelfSection | 'trash';
+export interface ShelfFilters {
+  missingManufacturer?: boolean;
+  q: string;
+  manufacturer: string;
+  sort: 'catalogue' | 'title' | 'article';
+}
+export interface ShelfPageResult {
+  has_missing_manufacturer?: boolean;
+  items: ShelfCard[];
+  total: number;
+  manufacturers?: string[];
+}
+export interface ShelfCard {
+  recovery?: { deleted_at: string; purge_after: string; deletion_generation_id: string | null };
+  catalogue_section_key?: string | null;
+  catalogue_selection?: CatalogueSelection | null;
+  id: string;
+  catalogue_item_id: string | null;
+  name: string;
+  manufacturer: string | null;
+  manufacturer_id: string | null;
+  scale: string | null;
+  issue_number: string | null;
+  model_number: string | null;
+  colour: string | null;
+  display_image: OwnerDisplayImage | null;
 }
 
 export interface ItemPage {
@@ -731,6 +809,58 @@ export class CollectionService {
     return this.http.get<ItemPage>(`${this.apiBase}/search/items`, { params });
   }
 
+  shelf(
+    page: number,
+    pageSize: number,
+    section: ShelfView = 'collection',
+    filters?: ShelfFilters,
+    includeManufacturers = false,
+  ): Observable<ShelfPageResult> {
+    let params = new HttpParams()
+      .set('page', page)
+      .set('page_size', pageSize)
+      .set('section', section);
+    if (filters?.q) params = params.set('q', filters.q);
+    if (filters?.missingManufacturer) params = params.set('missing_manufacturer', true);
+    else if (filters?.manufacturer) params = params.set('manufacturer', filters.manufacturer);
+    if (filters && filters.sort !== 'catalogue') params = params.set('sort', filters.sort);
+    if (includeManufacturers) params = params.set('include_manufacturers', true);
+    return this.http.get<ShelfPageResult>(`${this.apiBase}/search/shelf`, { params });
+  }
+
+  shelfHistory() {
+    return this.http.get<LedgerEntry[]>(this.apiBase + '/search/shelf/history');
+  }
+
+  transferShelfItem(
+    row: CollectionItem,
+    target: ShelfSection,
+    departure?: ShelfDeparture | null,
+  ): Observable<CollectionItem> {
+    return this.http.post<CollectionItem>(`${this.apiBase}/items/${row.id}/shelf`, {
+      target,
+      expected_updated_at: row.updated_at,
+      departure,
+      undo_disposition: row.lifecycle_status !== 'owned',
+    });
+  }
+
+  createPersonalModel(
+    collectionId: string,
+    fields: Partial<ItemUpdateInput> & {
+      name: string;
+      catalogue_item_id?: string;
+      catalogue_selection?: CatalogueChoice;
+      shelf_section?: ShelfSection;
+      copy_history?: CopyHistory;
+    },
+  ): Observable<CollectionItem> {
+    return this.http.post<CollectionItem>(
+      `${this.apiBase}/collections/${collectionId}/items`,
+      fields,
+    );
+  }
+
   createItem(
     collectionId: string,
     name: string,
@@ -791,7 +921,11 @@ export class CollectionService {
     return this.http.put<TagSummary[]>(`${this.apiBase}/items/${itemId}/tags`, input);
   }
 
-  updateItem(id: string, input: Partial<CollectionItem>): Observable<CollectionItem> {
+  updateItem(
+    id: string,
+    input: Partial<CollectionItem>,
+    expectedUpdatedAt?: string,
+  ): Observable<CollectionItem> {
     const allowed = [
       'name',
       'vehicle_type',
@@ -811,7 +945,12 @@ export class CollectionService {
       'description',
       'private_notes',
     ] as const;
-    const safe: Partial<ItemUpdateInput> = {};
+    const safe: Partial<ItemUpdateInput> & {
+      copy_history?: CopyHistory;
+      expected_updated_at?: string;
+    } = {};
+    if (expectedUpdatedAt) safe.expected_updated_at = expectedUpdatedAt;
+    if (input.copy_history) safe.copy_history = input.copy_history;
     for (const key of allowed) {
       if (key in input) safe[key] = input[key] as never;
     }
@@ -999,7 +1138,19 @@ export class CollectionService {
     });
   }
 
-  restoreItem(item: CollectionItem): Observable<CollectionItem> {
+  purgeItem(
+    item: Pick<CollectionItem, 'id' | 'deleted_at' | 'deletion_generation_id'>,
+  ): Observable<void> {
+    return this.http.post<void>(`${this.apiBase}/items/${item.id}/purge`, {
+      confirmed: true,
+      deletion_generation_id: item.deletion_generation_id,
+      expected_deleted_at: item.deleted_at,
+    });
+  }
+
+  restoreItem(
+    item: Pick<CollectionItem, 'id' | 'deleted_at' | 'deletion_generation_id'>,
+  ): Observable<CollectionItem> {
     return this.http.post<CollectionItem>(`${this.apiBase}/items/${item.id}/restore`, {
       confirmed: true,
       deletion_generation_id: item.deletion_generation_id,

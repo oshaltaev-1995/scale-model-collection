@@ -1,0 +1,454 @@
+{
+  "item_id": "bda9fc22-47f8-46c2-b592-976b3276321a",
+  "number": "A20",
+  "civilian_execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+  "description": {
+    "ru": "Откройте капот «Нивы» и посмотрите на запаску. Сначала её делали иначе, чем на знакомых поздних машинках. Даже у двух одинаково окрашенных «Нив» под капотом может оказаться разная оснастка.\n\nМашину продавали отдельно и вместе со «Скифом». В первом случае на коробке встречается 139Д, во втором стоит поискать 167Д и проверить, как уложен прицеп.",
+    "en": "Open the bonnet and inspect the spare wheel. Identically painted Nivas can have very different fittings underneath.\n\nThe car was sold alone as 139Д or with a Skif trailer as 167Д. Check how the trailer fits into its box."
+  },
+  "generations": [
+    {
+      "key": "initial",
+      "period": "1980–≈06.1981",
+      "label": {
+        "ru": "Ранние выпуски",
+        "en": "First releases"
+      },
+      "clue": {
+        "ru": "Зеркала-конверты и тяги",
+        "en": "Envelope mirrors and links"
+      },
+      "text": {
+        "ru": "На первых машинах ищите металлические тяги, гайки у дворников и зеркала, напоминающие конверт. Под капотом виден распределитель зажигания, углы основания ещё округлые. У жёлтой «Нивы» за май 1981 года сохранились ранние детали. Вставки в её коробке уже меняли.",
+        "en": "Look for metal links, wiper nuts and envelope-shaped mirrors. The distributor is visible under the bonnet and the base corners are rounded. A yellow example from May 1981 retains the early fittings. Its box inserts were replaced."
+      }
+    },
+    {
+      "key": "early",
+      "period": "1981–1983",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Отверстие в запаске",
+        "en": "Pierced spare wheel"
+      },
+      "text": {
+        "ru": "К концу 1981 года под запаской появилась чашка, а в самом колесе — отверстие. Но и позже на «Нивы» ставили прежние детали. У зелёной машины с ранними признаками сохранилась коробка со штампом мая 1983 года.\n\nУ красной «Нивы» с прицепом «Скиф» на коробке стоит июль того же года. Принадлежала ли эта коробка именно такому комплекту, пока неизвестно.",
+        "en": "By late 1981 a cup had appeared beneath the spare wheel and the wheel itself had gained a hole. Earlier fittings remained in use. A green car with early features has a box stamped May 1983.\n\nA red Niva and Skif trailer have been pictured with a July box from the same year. Whether the set originally came in that box remains uncertain."
+      }
+    },
+    {
+      "key": "late",
+      "production_ref": "serial",
+      "period": "1984–1985",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Более угловатое днище",
+        "en": "Squarer base"
+      },
+      "text": {
+        "ru": "Сравните очертания днища у колёсных арок с ранней машинкой. Углы стали заметно прямее, а А20 ещё можно прочесть.",
+        "en": "Compare the base near the wheel arches with an early car. Corners are squarer and A20 is still legible."
+      }
+    },
+    {
+      "key": "post",
+      "production_ref": "serial",
+      "period": "1986–1987",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Короткие зеркала и хром",
+        "en": "Short mirrors and chrome"
+      },
+      "text": {
+        "ru": "Длинные ножки зеркал укорачивали, а снизу ещё встречался хромированный металл без номера. Проверьте обе стороны машины, поскольку зеркала часто меняли.",
+        "en": "Mirror stalks shortened while some unnumbered bases were still plated metal. Compare both mirrors as replacements are common."
+      }
+    },
+    {
+      "key": "plain",
+      "period": "1988–1991",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "От чёрного металла к пластику",
+        "en": "Black metal to plastic"
+      },
+      "text": {
+        "ru": "Сначала основание стало чёрным, затем появились пластмассовые отливки. По одному виду снизу их легко спутать. Посмотрите на край детали у оси.",
+        "en": "Black bases preceded plastic castings. Inspect an edge by the axle to distinguish materials."
+      }
+    },
+    {
+      "key": "russia",
+      "production_ref": "marks",
+      "period": "1992–2012",
+      "label": {
+        "ru": "Российские выпуски",
+        "en": "Russian releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У поздних машин сравните колёса и зеркала, затем прочтите надпись на основании. Удлинённые и обновлённые версии «Нивы» требуют отдельной проверки кузова.",
+        "en": "Compare wheels and mirrors and read the base inscription. Check the shell separately for revised Niva derivatives."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "generation": "plain",
+      "colour_id": "5d29f666-209e-564c-8265-413343897f5c",
+      "colour_key": "light-blue",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a20 · plain · light-blue"
+    },
+    {
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "generation": "early",
+      "colour_id": "ffa17909-8245-55bc-8cb0-67594f293fb2",
+      "colour_key": "white",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a20 · early · white"
+    },
+    {
+      "execution_id": "ef2cf60d-9523-56b0-a60a-84fd691b1b40",
+      "generation": "plain",
+      "colour_id": "b5581cb9-daef-5996-9623-4571b188d941",
+      "colour_key": "light-blue",
+      "evidence": "Реестр исполнений 14.12 и справочник 1.19"
+    },
+    {
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "generation": "post",
+      "colour_id": "5d29f666-209e-564c-8265-413343897f5c",
+      "colour_key": "light-blue",
+      "evidence": "P26, 1987"
+    },
+    {
+      "execution_id": "ef2cf60d-9523-56b0-a60a-84fd691b1b40",
+      "generation": "post",
+      "colour_id": "2e1dd790-ed07-5fd3-a949-eef173875d92",
+      "colour_key": "green",
+      "evidence": "Реестр иллюстраций 09.12 и справочник 1.19"
+    },
+    {
+      "generation": "early",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "cbece2b5-02c4-5def-b7d4-c024271d9ae4",
+      "colour_key": "green",
+      "evidence": "U11, номерные без разделения на подтипы, P26 · Y1, V.1983"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "074ff531-02b2-5028-9395-63c21baba944",
+      "colour_key": "yellow",
+      "evidence": "U11, номерные без разделения на подтипы, P26 · U11, V.1981"
+    },
+    {
+      "generation": "early",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "3129ffea-2b00-5b7a-8229-e74dad894af0",
+      "colour_key": "milk-white",
+      "evidence": "Реестр цветов, V и VI.1983"
+    },
+    {
+      "generation": "early",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "ff3ad1a0-64b8-5cf2-9093-1f8da97f14f7",
+      "colour_key": "cold-white",
+      "evidence": "Реестр цветов, V и VI.1983"
+    },
+    {
+      "generation": "late",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "5c88824f-fa94-5d82-96b5-cefbcc526cad",
+      "colour_key": "gray-white",
+      "evidence": "Реестр цветов, XI.1985"
+    },
+    {
+      "generation": "late",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "f970721e-ad65-501d-8160-4db6f31b743e",
+      "colour_key": "light-gray",
+      "evidence": "Y1, декабрь 1985"
+    },
+    {
+      "generation": "late",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "f55a439c-a412-51d7-8f59-8fe1d858e534",
+      "colour_key": "grass",
+      "evidence": "U11, поздние номерные и постномерные"
+    },
+    {
+      "generation": "post",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "f55a439c-a412-51d7-8f59-8fe1d858e534",
+      "colour_key": "grass",
+      "evidence": "U11, поздние номерные и постномерные"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ef2cf60d-9523-56b0-a60a-84fd691b1b40",
+      "colour_id": "e4aa4c3e-61b0-515e-ac6a-827bd7a5dab7",
+      "colour_key": "red",
+      "evidence": "Yokozuna, июль 1983 по коробке. Владелец оговаривает, что упаковка может быть подобрана."
+    },
+    {
+      "generation": "post",
+      "execution_id": "f1474cf2-b557-5167-a6d2-4cbe76420da6",
+      "colour_id": "4790b67f-acac-5064-9e50-6203180347bd",
+      "colour_key": "orange",
+      "evidence": "U11, около 1986"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "8de6a20f-a548-56d4-8d96-46508f3c4646",
+      "colour_id": "7daa22ac-8571-58ec-926b-e4b42cfdfa29",
+      "colour_key": "sand-stripe",
+      "evidence": "Справочник, раздел 08Б, IMG_0207. Песочная окраска, тёмная полоса, герб СССР, маячок и громкоговоритель. Днище на снимке не видно."
+    }
+  ],
+  "options": [
+    {
+      "id": "ef2cf60d-9523-56b0-a60a-84fd691b1b40",
+      "generations": [
+        "early",
+        "post",
+        "plain"
+      ],
+      "shades": [
+        {
+          "key": "yellow",
+          "name": {
+            "ru": "Жёлтый",
+            "en": "Yellow"
+          },
+          "hex": "#E5C554",
+          "generations": [],
+          "evidence": "U11, 1981, смена оснастки"
+        },
+        {
+          "key": "red",
+          "name": {
+            "ru": "Красный",
+            "en": "Red"
+          },
+          "hex": "#AB3B38",
+          "generations": [
+            "early"
+          ],
+          "evidence": "Yokozuna, июль 1983 по коробке. Владелец оговаривает, что упаковка может быть подобрана."
+        }
+      ],
+      "evidence": "Справочник 1.19 · A20"
+    },
+    {
+      "id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "generations": [
+        "initial",
+        "early",
+        "late",
+        "post",
+        "plain",
+        "russia"
+      ],
+      "shades": [
+        {
+          "key": "red",
+          "name": {
+            "ru": "Красный",
+            "en": "Red"
+          },
+          "hex": "#AB3B38",
+          "generations": [],
+          "evidence": "U11, номерные без разделения на подтипы, P26"
+        },
+        {
+          "key": "blue",
+          "name": {
+            "ru": "Синий",
+            "en": "Blue"
+          },
+          "hex": "#305195",
+          "generations": [],
+          "evidence": "U11, номерные без разделения на подтипы, P26"
+        },
+        {
+          "key": "green",
+          "name": {
+            "ru": "Зелёный",
+            "en": "Green"
+          },
+          "hex": "#558151",
+          "generations": [
+            "early"
+          ],
+          "evidence": "U11, номерные без разделения на подтипы, P26 · Y1, V.1983"
+        },
+        {
+          "key": "yellow",
+          "name": {
+            "ru": "Жёлтый",
+            "en": "Yellow"
+          },
+          "hex": "#E5C554",
+          "generations": [
+            "initial"
+          ],
+          "evidence": "U11, номерные без разделения на подтипы, P26 · U11, V.1981"
+        },
+        {
+          "key": "ivory",
+          "name": {
+            "ru": "Слоновая кость",
+            "en": "Ivory"
+          },
+          "hex": "#F1E6CA",
+          "generations": [],
+          "evidence": "U11, номерные без разделения на подтипы, P26"
+        },
+        {
+          "key": "emerald",
+          "name": {
+            "ru": "Изумруд",
+            "en": "Emerald"
+          },
+          "hex": "#3C805F",
+          "generations": [],
+          "evidence": "U11, номерные без разделения на подтипы, P26"
+        },
+        {
+          "key": "milk-white",
+          "name": {
+            "ru": "Молочно-белый",
+            "en": "Milk white"
+          },
+          "hex": "#F1EDE0",
+          "generations": [
+            "early"
+          ],
+          "evidence": "Реестр цветов, V и VI.1983"
+        },
+        {
+          "key": "cold-white",
+          "name": {
+            "ru": "Холодный белый",
+            "en": "Cool white"
+          },
+          "hex": "#F1F4F7",
+          "generations": [
+            "early"
+          ],
+          "evidence": "Реестр цветов, V и VI.1983"
+        },
+        {
+          "key": "gray-white",
+          "name": {
+            "ru": "Бело-серый",
+            "en": "Grey-white"
+          },
+          "hex": "#DADBD6",
+          "generations": [
+            "late"
+          ],
+          "evidence": "Реестр цветов, XI.1985"
+        },
+        {
+          "key": "light-gray",
+          "name": {
+            "ru": "Светло-серый",
+            "en": "Light grey"
+          },
+          "hex": "#BDC0C1",
+          "generations": [
+            "late"
+          ],
+          "evidence": "Y1, декабрь 1985"
+        },
+        {
+          "key": "grass",
+          "name": {
+            "ru": "Травяной",
+            "en": "Grass green"
+          },
+          "hex": "#6D914D",
+          "generations": [
+            "late",
+            "post"
+          ],
+          "evidence": "U11, поздние номерные и постномерные"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A20"
+    },
+    {
+      "id": "8de6a20f-a548-56d4-8d96-46508f3c4646",
+      "generations": [
+        "plain"
+      ],
+      "shades": [
+        {
+          "key": "sand-stripe",
+          "name": {
+            "ru": "Песочный с тёмной полосой",
+            "en": "Sand with dark stripe"
+          },
+          "hex": "#DBC087",
+          "generations": [
+            "plain"
+          ],
+          "evidence": "Справочник, раздел 08Б, IMG_0207. Песочная окраска, тёмная полоса, герб СССР, маячок и громкоговоритель. Днище на снимке не видно."
+        }
+      ],
+      "evidence": "Справочник 1.19 · a20 · Милиция СССР",
+      "name": {
+        "ru": "Милиция СССР",
+        "en": "Soviet police"
+      },
+      "note": {
+        "ru": "На песочной «Ниве» с тёмной полосой рядом с синим маячком стоит хромированный громкоговоритель. По одному лишь гербу СССР на дверях нельзя определить год выпуска модели.",
+        "en": "The sand-coloured Niva with a dark stripe has a chrome loudspeaker beside its blue beacon. The Soviet emblem on the doors alone does not date the model."
+      },
+      "previous_id": "guide-militia"
+    },
+    {
+      "id": "f1474cf2-b557-5167-a6d2-4cbe76420da6",
+      "generations": [
+        "post"
+      ],
+      "shades": [
+        {
+          "key": "orange",
+          "name": {
+            "ru": "Оранжевый",
+            "en": "Orange"
+          },
+          "hex": "#D58B43",
+          "generations": [
+            "post"
+          ],
+          "evidence": "U11, около 1986"
+        }
+      ],
+      "evidence": "U12, U11, 1986–1987, проверить маркировку",
+      "name": {
+        "ru": "Экспортное исполнение",
+        "en": "Export finish"
+      },
+      "previous_id": "guide-export"
+    }
+  ]
+}

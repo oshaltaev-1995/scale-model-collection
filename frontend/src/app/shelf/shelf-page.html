@@ -1,0 +1,269 @@
+<header class="shelf-hero" [attr.data-section]="section()">
+  <h1>{{ titles[section()] }}</h1>
+  @switch (section()) {
+    @case ('trash') {
+      <p i18n="@@shelfTrashIntro">
+        You have 30 days to return a model and its photos to their original section.
+      </p>
+    }
+    @case ('duplicates') {
+      <p i18n="@@shelfDuplicatesIntro">Keep extra copies together for a future swap or gift.</p>
+    }
+    @case ('archive') {
+      <p i18n="@@shelfArchiveIntro">Remember the models that were once part of your collection.</p>
+    }
+    @default {
+      <p i18n="@@shelfIntro">Bring your models together, one at a time.</p>
+    }
+  }
+  @if (section() !== 'trash') {
+    <div class="shelf-actions">
+      <a
+        class="shelf-button light"
+        routerLink="/catalogue/search"
+        [queryParams]="{ shelf: target(), focusSearch: true }"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10" cy="10" r="7" />
+          <path d="m15 15 7 7" />
+        </svg>
+        <span i18n="@@shelfSearch">Find in catalogue</span>
+      </a>
+      <a class="shelf-button accent" routerLink="/collections/new" [queryParams]="location()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18" /></svg>
+        <span i18n="@@shelfOwn">Add your own</span>
+      </a>
+    </div>
+  }
+</header>
+<section class="shelves" id="models" aria-labelledby="model-title">
+  <nav class="tabs" aria-label="Collection sections" i18n-aria-label="@@shelfSections">
+    @for (key of sections; track key) {
+      <a
+        routerLink="/collections"
+        [queryParams]="{ section: key === 'collection' ? null : key, view: list() ? 'list' : null }"
+        [attr.aria-current]="section() === key ? 'page' : null"
+      >
+        <app-section-icon [section]="key" /><span>{{ labels[key] }}</span>
+      </a>
+    }
+  </nav>
+  @let currentSection = section();
+  <app-catalogue-filter-toolbar
+    idPrefix="shelf"
+    [scopedSearch]="true"
+    [search]="search"
+    (searchChange)="search = $event"
+    [hasManufacturerFilter]="true"
+    [sort]="sort"
+    (sortChange)="sort = $event; applyFilters()"
+    [activeFilters]="filtered() || !!search || !!manufacturer || sort !== 'catalogue'"
+    [expanded]="expanded"
+    (expandedChange)="expanded = $event"
+    (submitted)="applyFilters()"
+    (cleared)="clearFilters()"
+  >
+    <app-searchable-picker
+      catalogueManufacturerFilter
+      label="Model manufacturer"
+      i18n-label="@@catalogueModelManufacturerFilter"
+      placeholder="All manufacturers"
+      i18n-placeholder="@@catalogueAllManufacturers"
+      [options]="manufacturerOptions()"
+      [value]="manufacturer"
+      (valueChange)="manufacturer = $event; applyFilters()"
+    />
+  </app-catalogue-filter-toolbar>
+  @if (restored(); as copy) {
+    <p role="status" class="restored">
+      <span i18n="@@shelfRestored">Model restored.</span>
+      <a
+        [routerLink]="['/collections/models', copy.id]"
+        [queryParams]="{ section: copy.section === 'collection' ? null : copy.section }"
+        >{{ copy.name }}</a
+      >
+    </p>
+  }
+  @if (purgeStatus() === 'done') {
+    <p role="status" class="restored" i18n="@@trashPurgeDone">Model removed from the trash.</p>
+  } @else if (purgeStatus() === 'failed') {
+    <p role="alert" class="shelf-error" i18n="@@trashPurgeFailed">Could not confirm deletion. Check the trash before trying again.</p>
+  }
+  @if (restoreFailed()) {
+    <p role="alert" class="shelf-error" i18n="@@shelfRestoreError">
+      Could not restore this model. Check the trash and try again.
+    </p>
+  }
+  @if (loading()) {
+    <p role="status" i18n="@@shelfLoading">Loading collection…</p>
+  } @else if (failed()) {
+    <div role="alert" class="shelf-error">
+      <p i18n="@@shelfLoadError">Could not load your collection.</p>
+      <button class="shelf-button" (click)="load()" i18n="@@retryAction">Retry</button>
+    </div>
+  } @else if (!total() && filtered()) {
+    <div class="empty">
+      <h2 id="model-title" i18n="@@shelfNoMatches">No matching models</h2>
+      <button
+        type="button"
+        class="shelf-button outline"
+        (click)="clearFilters()"
+        i18n="@@catalogueClearFilters"
+      >
+        Clear filters
+      </button>
+    </div>
+  } @else if (!total()) {
+    <div class="empty">
+      <app-section-icon [section]="section()" />
+      <h2 id="model-title">
+        @switch (section()) {
+          @case ('trash') {
+            <span i18n="@@shelfTrashEmpty">Trash is empty</span>
+          }
+          @case ('duplicates') {
+            <span i18n="@@shelfNoDuplicates">No duplicates yet</span>
+          }
+          @case ('archive') {
+            <span i18n="@@shelfNoArchive">Your archive is empty</span>
+          }
+          @default {
+            <span i18n="@@shelfEmptyTitle">Your first model</span>
+          }
+        }
+      </h2>
+      @if (section() === 'collection') {
+        <p i18n="@@shelfEmptyHelp">
+          Choose the garage icon on a catalogue model, or add your own model with a photo.
+        </p>
+      } @else if (currentSection !== 'trash') {
+        <p i18n="@@shelfEmptyMove">
+          Add a model here or open one in your collection and choose “Move”.
+        </p>
+      }
+      @if (currentSection !== 'trash') {
+        <app-shelf-reports (collectionChanged)="load()" />
+      }
+    </div>
+  } @else {
+    @if (currentSection === 'trash') {
+      <h2 id="model-title" class="deleted">
+        <span i18n="@@shelfDeleted">Deleted models</span> ({{ total() }})
+      </h2>
+      <app-shelf-trash [rows]="rows()" [busy]="restoring()" (restore)="restore($event)" (purge)="purge($event)" />
+    } @else {
+      <div class="summary">
+        <h2 id="model-title"><span i18n="@@shelfModels">My models</span> ({{ total() }})</h2>
+        <div class="tools">
+          <app-shelf-pdf
+            [section]="currentSection"
+            [filters]="filters()"
+            [total]="total()"
+            [list]="list()"
+          />
+          <app-shelf-reports (collectionChanged)="load()" />
+          <div class="switch" role="group" aria-label="View" i18n-aria-label="@@shelfView">
+            <button
+              type="button"
+              aria-label="Grid"
+              i18n-aria-label="@@shelfGrid"
+              [attr.aria-pressed]="!list()"
+              (click)="choose(false)"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              aria-label="List"
+              i18n-aria-label="@@shelfList"
+              [attr.aria-pressed]="list()"
+              (click)="choose(true)"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      @for (group of shelves(); track group.name) {
+        <section class="maker">
+          <h3>
+            @if (group.sectionKey) {
+              <a
+                [routerLink]="['/catalogue/sections', group.sectionKey]"
+                [queryParams]="{ shelf: target() }"
+                >{{ group.name }}</a
+              >
+            } @else if (group.id) {
+              <a
+                [routerLink]="['/catalogue/manufacturers', group.id]"
+                [queryParams]="{ shelf: target() }"
+                >{{ group.name }}</a
+              >
+            } @else if (group.name) {
+              <a
+                routerLink="/catalogue/search"
+                [queryParams]="{ q: group.name, shelf: target() }"
+                >{{ group.name }}</a
+              >
+            } @else {
+              <span i18n="@@shelfUnknown">Manufacturer not specified</span>
+            }
+            @if (pageCount() === 1) {
+              <small>({{ group.items.length }})</small>
+            }
+          </h3>
+          <ul [class.list]="list()">
+            @for (row of group.items; track row.id) {
+              <li>
+                <a
+                  class="model"
+                  [routerLink]="['/collections/models', row.id]"
+                  [queryParams]="modelParams()"
+                >
+                  <div class="art">
+                    @if (row.display_image?.url) {
+                      <img
+                        [src]="row.display_image?.url"
+                        alt=""
+                        (error)="imageFailed(row)"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    } @else {
+                      <app-section-icon section="collection" />
+                    }
+                  </div>
+                  <div class="body">
+                    <h4>{{ row.name }}</h4>
+                    @if (variant(row); as version) {
+                      <span>{{ version }}</span>
+                    }
+                    @if (metadata(row); as meta) {
+                      <span>{{ meta }}</span>
+                    }
+                    @if (row.display_image?.attribution_required) {
+                      <small>{{ row.display_image?.public_attribution }}</small>
+                    }
+                  </div>
+                  @if (list()) {
+                    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m9 5 7 7-7 7" />
+                    </svg>
+                  }
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    }
+    <app-catalogue-pagination [page]="page()" [pageCount]="pageCount()" (pageChange)="go($event)" />
+  }
+</section>

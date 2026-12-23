@@ -1,0 +1,60 @@
+{
+  "item_id": "cfe445d8-a363-4d3f-b363-08e891fec263",
+  "number": "A10",
+  "civilian_execution_id": "guide-civilian",
+  "description": {
+    "ru": "Ижевский 412-й выпускали недолго, во второй половине семидесятых. Его легко спутать с московским седаном, особенно если на днище стоит непривычный номер.\n\nВ саратовском семействе 408 и 412 встречаются решётки с прямоугольными фарами, с двумя круглыми и с четырьмя. Одна лишь форма фар не доказывает, что перед вами именно ижевская модель. Важно и то, как отлит двигатель под капотом и где проходит крепёжный винт.",
+    "en": "The Izhevsk 412 had a short run in the second half of the seventies. It is easily mistaken for the Moscow saloon, particularly when the base carries an unexpected number.\n\nThe Saratov 408 and 412 family used grilles with rectangular lamps, two round lamps or four round lamps. The headlights alone cannot establish that a car is the Izhevsk version. The engine casting and the position of the fixing screw matter too."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "production_ref": "transfer",
+      "period": "≈1976–1977",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Раннее положение винта",
+        "en": "Original screw position"
+      },
+      "text": {
+        "ru": "Помимо А10, известны обозначения 10А, А2 и А8. На раннем днище ещё нет английской надписи о стране производства. Проверьте, где проходит винт относительно передней оси.",
+        "en": "Marks include 10A, A2 and A8 as well as A10. Early bases lack the English country mark. Check the screw against the front axle."
+      }
+    },
+    {
+      "key": "last",
+      "period": "1977–1978/79",
+      "label": {
+        "ru": "Последние номерные",
+        "en": "Final numbered run"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Винт сдвинулся к оси, а крепление капота изменилось. Вскоре выпуск этой версии прекратился. Если на машинке стоят более поздние детали, стоит проверить, откуда они взялись.",
+        "en": "The screw moved towards the axle and the bonnet fitting changed. Production ended soon after. Check the origin of any later parts."
+      }
+    }
+  ],
+  "bindings": [],
+  "options": [
+    {
+      "id": "guide-civilian",
+      "generations": [
+        "early",
+        "last"
+      ],
+      "shades": [],
+      "evidence": "Обычное исполнение базовой модели · Иж-Москвич-412",
+      "name": {
+        "ru": "Гражданское",
+        "en": "Civilian"
+      }
+    }
+  ]
+}

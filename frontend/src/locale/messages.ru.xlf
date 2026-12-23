@@ -38480,6 +38480,58 @@
           <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="appShelfLead" datatype="html">
+        <source>Your collection at home and on the go.</source>
+        <target state="final">Ваша коллекция дома и в дороге.</target>
+      </trans-unit>
+      <trans-unit id="appsDesktopPreparing" datatype="html">
+        <source>Coming to macOS and Windows</source>
+        <target state="final">Готовим версию для macOS и Windows</target>
+      </trans-unit>
+      <trans-unit id="appsDesktopCopy" datatype="html">
+        <source>Browse the catalogue, add photos and prepare reports offline. Your collection and photos will stay on your computer.</source>
+        <target state="final">В приложении можно будет искать модели в каталоге, добавлять фотографии и составлять отчёты без интернета. Коллекция и снимки останутся на вашем компьютере.</target>
+      </trans-unit>
+      <trans-unit id="appsPlannedPrice" datatype="html">
+        <source>₽499</source>
+        <target state="final">499 ₽</target>
+      </trans-unit>
+      <trans-unit id="appsLifetime" datatype="html">
+        <source>Planned one-time price for both platforms.</source>
+        <target state="final">Планируемая цена за обе версии. Разовая покупка.</target>
+      </trans-unit>
+      <trans-unit id="appsDownloadWin" datatype="html">
+        <source>Download for Windows</source>
+        <target state="final">Скачать для Windows</target>
+      </trans-unit>
+      <trans-unit id="appsBrowserTitle" datatype="html">
+        <source>In your browser</source>
+        <target state="final">В браузере</target>
+      </trans-unit>
+      <trans-unit id="appsBrowserCopy" datatype="html">
+        <source>Browse the catalogue for free. Sign in to save favourite models and find them on any device.</source>
+        <target state="final">Изучайте каталог бесплатно. Войдите в аккаунт, чтобы сохранять модели в избранное и открывать их с любого устройства.</target>
+      </trans-unit>
+      <trans-unit id="appsExploreCatalogue" datatype="html">
+        <source>Explore the catalogue</source>
+        <target state="final">Перейти в каталог</target>
+      </trans-unit>
+      <trans-unit id="appsPhoneTitle" datatype="html">
+        <source>iPhone and Android</source>
+        <target state="final">iPhone и Android</target>
+      </trans-unit>
+      <trans-unit id="appsPhoneCopy" datatype="html">
+        <source>iPhone and Android apps are planned. Until then, open the catalogue on your phone to check an issue number or compare colours.</source>
+        <target state="final">Планируем выпустить приложения для iPhone и Android. А пока откройте каталог на телефоне, чтобы сверить номер выпуска или сравнить цвета.</target>
+      </trans-unit>
+      <trans-unit id="appsWhereTitle" datatype="html">
+        <source>Moving your collection</source>
+        <target state="final">Как перенести коллекцию</target>
+      </trans-unit>
+      <trans-unit id="appsWhereCopy" datatype="html">
+        <source>The desktop library will not sync automatically with the website. You will be able to move your records and original photos to another computer using a ZIP backup.</source>
+        <target state="final">Коллекция на компьютере не будет синхронизироваться с сайтом автоматически. Записи и оригиналы фотографий можно будет перенести на другой компьютер с помощью резервной копии в ZIP.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -434,7 +434,6 @@ describe('App', () => {
         '/privacy',
         '/messages',
         '/feed',
-        '/apps',
       ])
         expect(root.querySelector(`a[routerlink="${legacy}"]`)).toBeNull();
       expect(

@@ -33976,6 +33976,45 @@
           <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="appShelfLead" datatype="html">
+        <source>Your collection at home and on the go.</source>
+      </trans-unit>
+      <trans-unit id="appsDesktopPreparing" datatype="html">
+        <source>Coming to macOS and Windows</source>
+      </trans-unit>
+      <trans-unit id="appsDesktopCopy" datatype="html">
+        <source>Browse the catalogue, add photos and prepare reports offline. Your collection and photos will stay on your computer.</source>
+      </trans-unit>
+      <trans-unit id="appsPlannedPrice" datatype="html">
+        <source>₽499</source>
+      </trans-unit>
+      <trans-unit id="appsLifetime" datatype="html">
+        <source>Planned one-time price for both platforms.</source>
+      </trans-unit>
+      <trans-unit id="appsDownloadWin" datatype="html">
+        <source>Download for Windows</source>
+      </trans-unit>
+      <trans-unit id="appsBrowserTitle" datatype="html">
+        <source>In your browser</source>
+      </trans-unit>
+      <trans-unit id="appsBrowserCopy" datatype="html">
+        <source>Browse the catalogue for free. Sign in to save favourite models and find them on any device.</source>
+      </trans-unit>
+      <trans-unit id="appsExploreCatalogue" datatype="html">
+        <source>Explore the catalogue</source>
+      </trans-unit>
+      <trans-unit id="appsPhoneTitle" datatype="html">
+        <source>iPhone and Android</source>
+      </trans-unit>
+      <trans-unit id="appsPhoneCopy" datatype="html">
+        <source>iPhone and Android apps are planned. Until then, open the catalogue on your phone to check an issue number or compare colours.</source>
+      </trans-unit>
+      <trans-unit id="appsWhereTitle" datatype="html">
+        <source>Moving your collection</source>
+      </trans-unit>
+      <trans-unit id="appsWhereCopy" datatype="html">
+        <source>The desktop library will not sync automatically with the website. You will be able to move your records and original photos to another computer using a ZIP backup.</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

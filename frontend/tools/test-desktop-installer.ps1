@@ -85,13 +85,38 @@ function Find-Widget([string]$kind, [string]$pattern) {
 function Use-Widget([string]$kind, [string]$pattern) {
   $control = Find-Widget $kind $pattern
   Write-Host "Invoking $kind $($control.Current.Name)"
-  $control.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()
+  $action = $null
+  if ($control.TryGetCurrentPattern([Windows.Automation.InvokePattern]::Pattern, [ref]$action)) {
+    $action.Invoke()
+  } else {
+    $control.GetCurrentPattern([Windows.Automation.TogglePattern]::Pattern).Toggle()
+  }
   Start-Sleep -Milliseconds 1000
 }
 function Set-Field([string]$pattern, [string]$value) {
   $control = Find-Widget Edit $pattern
   $control.GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern).SetValue($value)
   Start-Sleep -Milliseconds 600
+}
+function Choose-Standard {
+  $box = Find-Widget ComboBox 'Execution'
+  $expand = $box.GetCurrentPattern([Windows.Automation.ExpandCollapsePattern]::Pattern)
+  $expand.Expand()
+  Start-Sleep -Milliseconds 600
+  $items = $window.FindAll($scope, [Windows.Automation.Condition]::TrueCondition)
+  $option = $items | Where-Object { $_.Current.Name -eq 'Standard' } | Select-Object -First 1
+  if (!$option) {
+    $items | Select-Object -First 55 | ForEach-Object { Write-Host "$($_.Current.ControlType.ProgrammaticName) $($_.Current.Name)" }
+    throw 'Missing standard execution'
+  }
+  $select = $null
+  if ($option.TryGetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern, [ref]$select)) {
+    $select.Select()
+  } else {
+    $option.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()
+  }
+  Start-Sleep 1
+  if ($expand.Current.ExpandCollapseState -eq 'Expanded') { $expand.Collapse() }
 }
 function Test-Controls([string]$mode) {
   $name = 'Гараж 1975'
@@ -106,6 +131,7 @@ function Test-Controls([string]$mode) {
     Set-Field 'Search' 'Saratov GAZ-24 Volga'
     Use-Widget Button '^Search$'
     Use-Widget Hyperlink 'GAZ-24 Volga'
+    Choose-Standard
     Use-Widget Button '^White$'
     Use-Widget Button '^Add to Favourites$'
     Use-Widget Button '^Add to my collection$'
@@ -114,6 +140,7 @@ function Test-Controls([string]$mode) {
     Write-Output 'Catalogue model saved.'
   } else {
     $null = Find-Widget Hyperlink $name
+    Write-Output 'Manual model present after reopening the app.'
     Use-Widget Hyperlink 'GAZ-24 Volga'
     $null = Find-Widget Text '^White$'
     Use-Widget Hyperlink '^Favourites$'
@@ -154,7 +181,14 @@ function Test-Library([string]$mode) {
     }
     if ($firstInstallFailed) { throw 'Application launches, but the initial silent installation failed' }
     Write-Output 'Verified per-user installation, executable hash, application window, WebView2 and desktop navigation.'
-    Test-Controls $mode
+    try {
+      Test-Controls $mode
+    } catch {
+      $window.FindAll($scope, [Windows.Automation.Condition]::TrueCondition) |
+        Where-Object { $_.Current.Name } | Select-Object -First 42 |
+        ForEach-Object { Write-Host "$($_.Current.ControlType.ProgrammaticName) $($_.Current.Name)" }
+      throw
+    }
   } finally {
     if (!$app.HasExited) {
       $app.CloseMainWindow() | Out-Null

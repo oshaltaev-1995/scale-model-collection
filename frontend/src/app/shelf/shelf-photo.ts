@@ -36,6 +36,9 @@ export async function uploadPersonalPhoto(
   const type = photoType(file);
   if (!type || !file.size || file.size > photoBytes) throw new Error('Invalid image');
   signal.throwIfAborted();
+  if ('saveLocalPhoto' in api && typeof api.saveLocalPhoto === 'function') {
+    return api.saveLocalPhoto(itemId, file);
+  }
   if (!draft.uploadId) {
     const intent = await firstValueFrom(api.createUploadIntent(itemId, file.name, type, 'general'));
     const body = new FormData();

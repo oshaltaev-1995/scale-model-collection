@@ -1,0 +1,4 @@
+{
+  "version": "0.2.1",
+  "build": { "beforeBuildCommand": "npm run build:desktop" }
+}

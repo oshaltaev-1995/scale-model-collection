@@ -1,0 +1,42 @@
+:host {
+  display: block;
+}
+.mila-main {
+  place-items: normal;
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.recovery {
+  padding: 80px;
+  text-align: center;
+}
+.mila-header .current {
+  color: #e15f61;
+}
+@media (min-width: 900px) {
+  .mila-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    height: 105px;
+    padding: 0 clamp(26px, 3.8vw, 52px);
+  }
+  .mila-header .main-navigation,
+  .mila-header .utility-navigation,
+  .mila-header .languages {
+    display: flex;
+  }
+  .main-navigation,
+  .utility-navigation {
+    gap: clamp(16px, 2.1vw, 30px);
+  }
+  .utility-navigation {
+    justify-self: end;
+  }
+  .project-logo img {
+    width: 166px;
+    max-height: 95px;
+  }
+}

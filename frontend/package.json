@@ -7,6 +7,7 @@
     "start:container": "node tools/localized-dev-server.mjs",
     "build": "ng build --localize && node tools/write-localized-root.mjs",
     "build:native": "ng build --localize --configuration production,native && node tools/write-localized-root.mjs dist/scale-model-collection-native/browser",
+    "build:desktop": "ng build --localize --configuration production,native,desktop && node tools/write-localized-root.mjs dist/scale-model-collection-native/browser && node tools/install-desktop-catalogue.mjs",
     "fixture:native": "node tools/generate-native-acceptance-fixture.mjs",
     "check:native-output": "node tools/check-native-output-isolation.mjs",
     "check:social-metadata": "node tools/check-social-metadata.mjs",

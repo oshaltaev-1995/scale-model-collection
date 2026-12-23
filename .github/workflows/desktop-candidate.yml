@@ -6,6 +6,9 @@ on:
     paths:
       - '.github/workflows/desktop-candidate.yml'
       - 'frontend/src-tauri/tauri.windows.conf.json'
+      - 'frontend/src-tauri/tauri.desktop.conf.json'
+      - 'frontend/tools/install-desktop-catalogue.mjs'
+      - 'frontend/src/main.desktop.ts'
       - 'frontend/src/app/desktop/**'
 permissions:
   contents: read
@@ -22,13 +25,39 @@ jobs:
         shell: pwsh
         working-directory: frontend
     steps:
+      - name: Check that the private catalogue is available
+        id: catalogue
+        working-directory: .
+        env:
+          PACK_URL: ${{ secrets.OMA_DESKTOP_CATALOGUE_URL }}
+        run: |
+          if (!$env:PACK_URL) {
+            Write-Output "::notice::Set the temporary catalogue URL before starting a candidate build."
+            exit 0
+          }
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          $pack = "$env:RUNNER_TEMP/offline.zip"
+          $dest = "$env:RUNNER_TEMP/catalogue"
+          if (([uri]$env:PACK_URL).Scheme -ne 'https' -or ([uri]$env:PACK_URL).Host -ne 'release-assets.githubusercontent.com') { throw 'Unexpected asset source' }
+          try { Invoke-WebRequest -Uri $env:PACK_URL -OutFile $pack -MaximumRedirection 0 }
+          catch { throw 'The catalogue link is missing or expired.' }
+          if ((Get-FileHash $pack -Algorithm SHA256).Hash -ne '1455b0ce897bb9da2a5042836a138937502a48713b8967feda3d6ad582b71c79') { throw 'Unexpected desktop catalogue' }
+          New-Item -ItemType Directory -Path $dest | Out-Null
+          tar -xf $pack -C $dest
+          if ($LASTEXITCODE) { exit 1 }
+          "OMA_CATALOGUE_DIR=$dest" >> $env:GITHUB_ENV
+          "ready=true" >> $env:GITHUB_OUTPUT
       - uses: actions/checkout@v7
+        if: steps.catalogue.outputs.ready == 'true'
         with:
           persist-credentials: false
       - uses: actions/setup-node@v7
+        if: steps.catalogue.outputs.ready == 'true'
         with:
           node-version: 24.19.0
       - name: Install build tools
+        if: steps.catalogue.outputs.ready == 'true'
         run: |
           $rust = ((Select-String -Path src-tauri/rust-toolchain.toml -Pattern '^channel').Line).Split('"')[1]
           rustup toolchain install $rust --profile minimal --no-self-update
@@ -36,20 +65,49 @@ jobs:
           "RUSTUP_TOOLCHAIN=$rust" >> $env:GITHUB_ENV
           npm ci
       - name: Verify local storage and migration
-        run: npm test -- --include=src/app/core/desktop-library.spec.ts --include=src/app/core/local-collection.service.spec.ts --include=src/app/core/native-runtime.service.spec.ts
+        if: steps.catalogue.outputs.ready == 'true'
+        run: npm test -- --include=src/app/desktop/desktop.spec.ts --include=src/app/core/desktop-library.spec.ts --include=src/app/core/local-collection.service.spec.ts --include=src/app/core/native-runtime.service.spec.ts
       - name: Build offline x64 installer
-        run: npm run tauri -- build --ci --bundles nsis --target x86_64-pc-windows-msvc
+        if: steps.catalogue.outputs.ready == 'true'
+        run: npm run tauri -- build --ci --bundles nsis --target x86_64-pc-windows-msvc --config src-tauri/tauri.desktop.conf.json
       - name: Check installer and protect the test artifact
+        if: steps.catalogue.outputs.ready == 'true'
         env:
           RECIPIENT: ${{ vars.OMA_DESKTOP_TEST_RECIPIENT }}
         run: |
           $setup = @(Get-ChildItem 'src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe')
-          if ($setup.Count -ne 1 -or $setup[0].Length -lt 80MB) { throw 'Expected one installer including the offline WebView2 runtime' }
+          if ($setup.Count -ne 1 -or $setup[0].Name -notmatch '_0[.]2[.]1_x64-setup[.]exe$' -or $setup[0].Length -lt 400MB) { throw 'Expected one installer including the offline WebView2 runtime' }
           Get-FileHash -Algorithm SHA256 $setup[0].FullName | Format-List
           $env:RECIPIENT | Set-Content -Encoding ascii "$env:RUNNER_TEMP/recipient.pem"
           openssl cms -encrypt -binary -aes-256-cbc -in $setup[0].FullName -outform DER -out windows-x64.cms "$env:RUNNER_TEMP/recipient.pem"
           if ($LASTEXITCODE) { exit 1 }
+      - name: Install and launch the packaged app on a fresh Windows runner
+        if: steps.catalogue.outputs.ready == 'true'
+        run: |
+          $setup = Get-ChildItem 'src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe'
+          $target = "$env:RUNNER_TEMP/oma-test"
+          $install = Start-Process -FilePath $setup.FullName -ArgumentList "/S /D=$target" -PassThru -Wait
+          if ($install.ExitCode -ne 0) { throw 'Silent installation failed' }
+          $binary = Join-Path $target 'oma-verstas.exe'
+          if (!(Test-Path $binary)) { throw 'Desktop binary missing' }
+          $app = Start-Process -FilePath $binary -PassThru
+          try {
+            for ($i=0; $i -lt 60; $i++) {
+              Start-Sleep 1
+              $app.Refresh()
+              if ($app.HasExited) { throw 'The installed app exited early' }
+              if ($app.MainWindowHandle -ne 0 -and $app.Responding -and (Get-Process msedgewebview2 -ErrorAction SilentlyContinue)) { break }
+            }
+            if (!$app.MainWindowHandle -or !$app.Responding -or !(Get-Process msedgewebview2 -ErrorAction SilentlyContinue)) { throw 'Window or WebView2 unavailable' }
+            Start-Sleep 5
+            $app.Refresh()
+            if ($app.HasExited -or !$app.Responding) { throw 'Application stopped responding' }
+            Write-Output 'Installed app window and WebView2 are running.'
+          } finally {
+            if (!$app.HasExited) { $app.CloseMainWindow() | Out-Null }
+          }
       - uses: actions/upload-artifact@v7
+        if: always() && hashFiles('frontend/windows-x64.cms') != ''
         with:
           name: windows-x64-candidate
           path: frontend/windows-x64.cms

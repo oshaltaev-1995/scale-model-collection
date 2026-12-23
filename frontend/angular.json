@@ -72,6 +72,9 @@
               "outputHashing": "all",
               "namedChunks": true
             },
+            "desktop": {
+              "browser": "src/main.desktop.ts"
+            },
             "native": {
               "fileReplacements": [
                 {

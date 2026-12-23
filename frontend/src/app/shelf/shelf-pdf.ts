@@ -1,3 +1,4 @@
+import { NativeRuntimeService, desktopRuntimeAvailable } from '../core/native-runtime.service';
 import { Component, DestroyRef, LOCALE_ID, inject, input, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { CollectionService, ShelfFilters, ShelfSection } from '../core/collection.service';
@@ -108,6 +109,7 @@ export class ShelfPdf {
   protected readonly missing = signal(0);
   private readonly language = inject(LOCALE_ID).startsWith('ru') ? 'ru' : 'en';
   private readonly api = inject(CollectionService);
+  private readonly native = inject(NativeRuntimeService);
   private job?: AbortController;
   constructor() {
     inject(DestroyRef).onDestroy(() => this.cancel());
@@ -147,6 +149,13 @@ export class ShelfPdf {
         onProgress: (count) => this.progress.set(count),
       });
       job.signal.throwIfAborted();
+      if (desktopRuntimeAvailable()) {
+        if (await this.native.saveBlob(output.file, output.name)) {
+          this.missing.set(output.missing);
+          if (!output.missing) panel.close();
+        }
+        return;
+      }
       const url = URL.createObjectURL(output.file);
       const link = document.createElement('a');
       link.href = url;

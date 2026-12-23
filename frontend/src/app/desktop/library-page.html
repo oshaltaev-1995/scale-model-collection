@@ -1,0 +1,57 @@
+<a class="back" routerLink="/collections" i18n="@@shelfTitle">My collection</a>
+<h1 i18n="@@localStorageAndBackups">Storage &amp; backups</h1>
+<div class="panels">
+  <section>
+    <h2 i18n="@@localCollectionSummary">Local collection</h2>
+    @for (row of workspace.libraries(); track row.id; let i = $index) {
+      <button
+        class="library"
+        [disabled]="busy()"
+        [attr.aria-current]="row.id === workspace.active() ? 'true' : null"
+        (click)="open(row.id)"
+      >
+        <span>{{ i + 1 }}. {{ row.name }}</span
+        ><span aria-hidden="true">→</span>
+      </button>
+    }
+    <form (ngSubmit)="create()">
+      <label for="library-name" i18n="@@newLocalCollectionPlaceholder">New local collection</label>
+      <input id="library-name" name="name" [(ngModel)]="name" maxlength="160" />
+      <button [disabled]="busy() || !name.trim()" i18n="@@createCollection">
+        Create collection
+      </button>
+    </form>
+  </section>
+  <section>
+    <h2 i18n="@@ledgerBackup">ZIP backup</h2>
+    @for (row of workspace.libraries(); track row.id) {
+      @if (row.id === workspace.active()) {
+        <p>{{ row.name }}</p>
+      }
+    }
+    <button [disabled]="busy()" (click)="export()" i18n="@@exportPortableBackup">
+      Export Portable ZIP
+    </button>
+    <h3 i18n="@@restorePortableLocally">Restore Portable ZIP on this device</h3>
+    <p i18n="@@restorePortableLocallyHelp">
+      A restore creates new local collections with new local IDs. Existing local collections are
+      never replaced and duplicate physical models remain separate.
+    </p>
+    <button [disabled]="busy()" (click)="choose()" class="outline" i18n="@@choosePortableZip">
+      Choose Portable ZIP
+    </button>
+    @if (preview(); as value) {
+      <p role="status">
+        {{ value.names.join(', ') }} · {{ value.items }}
+        <span i18n="@@localItemsCountLabel">items</span> · {{ value.photos }}
+        <span i18n="@@localPhotosCountLabel">photos</span>
+      </p>
+      <button [disabled]="busy()" (click)="restore()" i18n="@@confirmLocalRestore">
+        Create these local collections
+      </button>
+    }
+  </section>
+</div>
+@if (error()) {
+  <p role="alert" i18n="@@shelfLoadError">Could not load your collection.</p>
+}

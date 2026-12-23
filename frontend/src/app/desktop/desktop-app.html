@@ -1,0 +1,68 @@
+<header class="mila-header">
+  <nav class="main-navigation" aria-label="Main navigation" i18n-aria-label="@@milaMainNavigation">
+    <a routerLink="/collections" routerLinkActive="current" i18n="@@navGroupCollection"
+      >Collection</a
+    >
+    <a routerLink="/catalogue" routerLinkActive="current" i18n="@@navCatalogueBrowse">Catalogue</a>
+  </nav>
+  <a class="project-logo" routerLink="/collections" aria-label="OMA VERSTAS">
+    <img src="brand/oma-verstas-primary-monochrome-light.svg" width="166" height="95" alt="" />
+  </a>
+  <nav class="utility-navigation">
+    <a
+      routerLink="/catalogue/search"
+      aria-label="Search catalogue"
+      i18n-aria-label="@@milaSearchCatalogue"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 7 7" />
+      </svg>
+    </a>
+    <a
+      routerLink="/wishlist"
+      routerLinkActive="current"
+      aria-label="Favourites"
+      i18n-aria-label="@@navWishlist"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"
+        />
+      </svg>
+    </a>
+    <a
+      routerLink="/library"
+      routerLinkActive="current"
+      title="Storage &amp; backups"
+      i18n-title="@@localStorageAndBackups"
+      aria-label="Storage &amp; backups"
+      i18n-aria-label="@@localStorageAndBackups"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h8l2 3h10v12H2zM2 10h20" /></svg>
+    </a>
+    <div class="languages" role="group" aria-label="Language" i18n-aria-label="@@languageLabel">
+      @for (language of ['en', 'ru']; track language) {
+        <a
+          [href]="locale.url(language === 'ru' ? 'ru' : 'en')"
+          [lang]="language"
+          [attr.aria-current]="locale.current === language ? 'true' : null"
+          (click)="locale.switch($event, language === 'ru' ? 'ru' : 'en', false)"
+          >{{ language === 'ru' ? 'RU' : 'EN' }}</a
+        >
+      }
+    </div>
+  </nav>
+</header>
+<main id="main-content" class="mila-main">
+  @if (workspace.ready()) {
+    <router-outlet />
+  } @else if (workspace.failed()) {
+    <section class="recovery" role="alert">
+      <p i18n="@@shelfLoadError">Could not load your collection.</p>
+      <button type="button" (click)="workspace.start()" i18n="@@retryAction">Retry</button>
+    </section>
+  } @else {
+    <p class="recovery" role="status" i18n="@@shelfLoading">Loading collection…</p>
+  }
+</main>

@@ -1,3 +1,5 @@
+import { NativeRuntimeService, desktopRuntimeAvailable } from '../core/native-runtime.service';
+import { Router } from '@angular/router';
 import { Component, computed, inject, signal, output, DestroyRef, LOCALE_ID } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -21,6 +23,8 @@ import { ReportPreview } from './report-preview';
 })
 export class ShelfReports {
   private readonly api = inject(CollectionService);
+  private readonly native = inject(NativeRuntimeService);
+  private readonly router = inject(Router);
   private readonly transfers = inject(TransferService);
   private readonly display = inject(DisplayFormatService);
   private readonly language = inject(LOCALE_ID).startsWith('ru') ? 'ru' : 'en';
@@ -87,6 +91,10 @@ export class ShelfReports {
     this.rows.set(null);
   }
   protected async open(panel: HTMLDialogElement, backup: boolean) {
+    if (backup && desktopRuntimeAvailable()) {
+      await this.router.navigateByUrl('/library');
+      return;
+    }
     this.close();
     this.backup.set(backup);
     this.choose(0);
@@ -129,6 +137,10 @@ export class ShelfReports {
         filename = 'Oma-Verstas-' + localDay() + '.zip';
       }
       signal.throwIfAborted();
+      if (desktopRuntimeAvailable()) {
+        if (await this.native.saveBlob(file, filename)) panel.close();
+        return;
+      }
       const link = document.createElement('a');
       const url = URL.createObjectURL(file);
       link.href = url;

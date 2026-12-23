@@ -497,6 +497,7 @@ const configuredRoutes: Routes = [
     'moderation',
     's',
     'u',
+    'apps',
     'catalogue/contributions',
     'catalogue/media',
     'catalogue/media-review',

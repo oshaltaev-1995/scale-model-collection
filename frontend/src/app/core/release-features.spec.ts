@@ -50,6 +50,7 @@ describe('release navigation', () => {
     '/moderation',
     '/s/share-token',
     '/u/collector/collections/shelf',
+    '/apps',
     '/catalogue/contributions',
     '/catalogue/media',
     '/catalogue/media-review',

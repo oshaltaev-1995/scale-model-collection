@@ -35,6 +35,7 @@ const DEFERRED_ROOTS = new Set([
   'moderation',
   's',
   'u',
+  'apps',
 ]);
 const DEFERRED_CATALOGUE_PAGES = new Set(['contributions', 'media', 'media-review', 'duplicates']);
 const LOCAL_ORIGIN = 'https://release-navigation.invalid';

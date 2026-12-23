@@ -611,6 +611,7 @@ const DEFERRED_DESTINATIONS = [
   '/u/collector',
   '/u/collector/collections/garage',
   '/u/collector/items/item-a',
+  '/apps',
   '/catalogue/contributions',
   '/catalogue/media',
   '/catalogue/media-review',

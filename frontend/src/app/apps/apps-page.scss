@@ -1,205 +1,265 @@
-@use '../ui/mila-hero';
-@include mila-hero.banner('apps-hero', 'mila-catalogue-hero');
 :host {
   display: block;
-  background: #f5efe8;
-  color: #192431;
-  font:
-    400 18px/1.5 'IBM Plex Sans Variable',
-    sans-serif;
+  width: min(100%, 76rem);
 }
-.apps-body {
-  width: min(100%, 1440px);
-  padding: 64px 62px 80px;
-  margin: auto;
+
+.apps-page {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2.4rem);
 }
-h2,
-h3,
-strong {
-  font:
-    400 32px/1.16 'Russo One',
-    sans-serif;
+
+.apps-hero,
+.platform-card,
+.web-card,
+.storage-section,
+.backup-note {
+  background: var(--smc-surface-raised);
+  border: 1px solid var(--smc-border);
+  border-radius: var(--ov-radius-xl);
+  box-shadow: var(--smc-shadow-raised);
+}
+
+.apps-hero {
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      color-mix(in srgb, var(--smc-accent) 18%, transparent),
+      transparent 24rem
+    ),
+    var(--smc-surface-raised);
+  min-height: 19rem;
+  overflow: hidden;
+  padding: clamp(1.5rem, 5vw, 4rem);
+}
+
+.hero-copy {
+  max-width: 58rem;
+}
+
+.hero-mark {
+  display: block;
+  height: 5rem;
+  margin-bottom: 1.1rem;
+  object-fit: contain;
+  object-position: left center;
+  width: 7.5rem;
+}
+
+.eyebrow,
+.status {
+  color: var(--smc-accent-strong);
+  font-size: var(--ov-text-xs);
+  font-weight: var(--ov-weight-bold);
+  letter-spacing: 0.12em;
+  margin: 0 0 0.55rem;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-family: var(--ov-font-editorial);
+  font-size: clamp(2.5rem, 6vw, 4.7rem);
+  letter-spacing: -0.045em;
+  line-height: 1.02;
   margin: 0;
 }
-p {
-  margin: 14px 0 0;
-}
-.desktop,
-.other-apps {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  gap: clamp(32px, 5vw, 84px);
-}
-.label {
-  font-size: 18px;
-  font-weight: 700;
-  color: #a8393c;
-  margin: 0 0 14px;
-}
-.desktop h2 {
-  font-size: clamp(32px, 3.55vw, 52px);
-}
-.offer {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  margin-top: 26px;
-}
-.offer strong {
-  white-space: nowrap;
-  font-size: clamp(38px, 4vw, 56px);
-  color: #a8393c;
-}
-.offer span {
-  max-width: 245px;
-  line-height: 1.35;
-  font-weight: 500;
-}
-.laptop {
-  width: 100%;
-  margin: auto;
-  filter: drop-shadow(0 8px 6px rgb(25 36 49/16%));
-}
-.screen {
-  width: 90%;
-  aspect-ratio: 16/10;
-  display: grid;
-  place-items: center;
-  margin: auto;
-  border: clamp(7px, 1vw, 15px) solid #192431;
-  border-radius: 4% 4% 0 0;
-  background:
-    linear-gradient(rgb(25 36 49 / 30%), rgb(25 36 49 / 64%)),
-    url('../../../public/images/mila-collection-hero.webp') center / cover;
-}
-.screen img {
-  width: 43%;
-  height: auto;
-}
-.laptop::after {
-  content: '';
+
+h1 span {
   display: block;
-  width: 100%;
-  height: clamp(9px, 1.3vw, 18px);
-  background: #243447;
-  border-radius: 3px 3px 22px 22px;
-  border-top: 3px solid #536274;
 }
-.other-apps {
-  margin-top: 62px;
-  padding: 48px 0;
-  align-items: start;
-  border-block: 1px solid #bdc5cc;
+
+.lead {
+  color: var(--smc-text-secondary);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  line-height: 1.65;
+  margin: 1.1rem 0 0;
+  max-width: 43rem;
 }
-.other-apps section {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
+
+.platform-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-svg {
-  width: 44px;
-  flex-shrink: 0;
-  stroke: #a8393c;
-  fill: none;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+
+.platform-card {
+  display: grid;
+  gap: 1rem;
+  grid-template-rows: auto auto auto 1fr auto;
+  padding: clamp(1.35rem, 3vw, 2rem);
 }
-.other-apps h2 {
-  margin-top: 4px;
+
+.platform-icon {
+  background: #fcfaf1;
+  border: 1px solid color-mix(in srgb, var(--smc-accent-strong) 25%, transparent);
+  border-radius: var(--ov-radius-md);
+  display: block;
+  height: 4.5rem;
+  object-fit: contain;
+  object-position: left center;
+  padding: 0.55rem;
+  width: 4.5rem;
 }
-.action {
-  display: inline-flex;
+
+.platform-heading h2,
+.web-card h2,
+.storage-section h2,
+.storage-section h3 {
+  line-height: 1.2;
+  margin: 0;
+}
+
+.platform-heading h2,
+.web-card h2,
+.storage-section h2 {
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+}
+
+.platform-card > p,
+.web-card p,
+.storage-section p,
+.storage-section li,
+.backup-note span {
+  color: var(--smc-text-secondary);
+  line-height: 1.6;
+}
+
+.platform-card > p,
+.web-card p,
+.storage-section p {
+  margin: 0;
+}
+
+.platform-card ul,
+.storage-section ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding-inline-start: 1.2rem;
+}
+
+.availability {
   align-items: center;
-  background: #243447;
-  color: #f5efe8;
-  border-radius: 32px;
+  align-self: end;
+  background: var(--smc-surface-subtle);
+  border: 1px dashed var(--smc-border-strong);
+  border-radius: var(--ov-radius-md);
+  display: flex;
+  font-weight: var(--ov-weight-semibold);
+  min-height: var(--ov-control-height);
+  padding: 0.7rem 0.9rem;
+}
+
+.platform-action {
+  align-items: center;
+  border: 1px solid var(--smc-border-strong);
+  border-radius: var(--ov-radius-sm);
+  color: var(--smc-text);
+  display: inline-flex;
+  font-weight: var(--ov-weight-semibold);
+  justify-content: center;
+  min-height: var(--ov-control-height);
+  padding: 0.7rem 1rem;
   text-decoration: none;
-  padding: 10px 24px;
-  min-height: 48px;
-  margin-top: 22px;
-  font-size: 16px;
-  font-weight: 700;
-  box-shadow: 0 2px 4px #19243130;
 }
-.action:hover {
-  background: #a8393c;
+
+.platform-action.primary {
+  background: var(--smc-primary);
+  border-color: var(--smc-primary);
+  color: var(--smc-text-inverse);
 }
-.note {
-  text-align: center;
-  margin: 48px auto 0;
-  max-width: 760px;
+
+.platform-action:hover {
+  border-color: var(--smc-accent-strong);
+  text-decoration: none;
 }
-h3 {
-  font-size: 25px;
+
+.web-card {
+  align-items: center;
+  background:
+    linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--smc-accent-soft) 48%, transparent),
+      transparent 48%
+    ),
+    var(--smc-surface-raised);
+  border-color: color-mix(in srgb, var(--smc-accent) 34%, var(--smc-border));
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  padding: clamp(1.35rem, 3vw, 2rem);
 }
-.note p,
-.other-apps p {
-  color: #536274;
+
+.install-note {
+  font-size: var(--ov-text-sm);
+  margin-top: 0.6rem !important;
+  max-width: 62rem;
 }
-@media (width <= 920px) {
-  .apps-body {
-    padding: 48px 36px;
+
+.storage-section {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.35rem, 3vw, 2rem);
+}
+
+.storage-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.storage-grid article {
+  background: var(--smc-surface-subtle);
+  border: 1px solid var(--smc-border);
+  border-radius: var(--ov-radius-lg);
+  padding: 1.25rem;
+}
+
+.storage-grid h3 {
+  margin-bottom: 0.7rem;
+}
+
+.sync-note {
+  border-inline-start: 0.25rem solid var(--smc-accent-strong);
+  padding-inline-start: 1rem;
+}
+
+.backup-note {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.25rem 1.5rem;
+}
+
+@media (max-width: 56rem) {
+  .web-card {
+    align-items: start;
+    grid-template-columns: auto minmax(0, 1fr);
   }
-  .desktop,
-  .other-apps {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .desktop {
-    text-align: center;
-  }
-  .laptop {
-    max-width: 530px;
-  }
-  .copy {
-    max-width: 580px;
-    margin: auto;
-  }
-  .offer {
-    justify-content: center;
-    text-align: left;
-  }
-  .other-apps {
-    margin-top: 42px;
-    padding: 38px 0;
-  }
-  .note {
-    margin-top: 34px;
+
+  .web-card .platform-action {
+    grid-column: 1 / -1;
   }
 }
-@media (width <= 540px) {
-  :host {
-    font-size: 16px;
+
+@media (max-width: 42rem) {
+  .platform-grid,
+  .storage-grid {
+    grid-template-columns: 1fr;
   }
-  .apps-body {
-    padding: 36px 22px 48px;
+
+  .apps-hero {
+    min-height: 0;
   }
-  .apps-hero h1 {
-    font-size: clamp(31px, 9vw, 40px);
+
+  .web-card {
+    grid-template-columns: 1fr;
   }
-  .other-apps h2 {
-    font-size: 24px;
+
+  .platform-icon {
+    height: 4rem;
+    width: 4rem;
   }
-  .other-apps section {
-    gap: 12px;
-  }
-  .label {
-    font-size: 16px;
-  }
-  .desktop h2 {
-    font-size: 29px;
-  }
-  svg {
-    width: 32px;
-  }
-  .offer {
-    gap: 12px;
-  }
-  .offer span {
-    font-size: 15px;
-  }
-  .note h3 {
-    font-size: 22px;
+
+  h1 {
+    font-size: clamp(2.35rem, 12vw, 3.3rem);
   }
 }

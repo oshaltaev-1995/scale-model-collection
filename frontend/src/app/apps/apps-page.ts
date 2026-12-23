@@ -22,11 +22,11 @@ export class AppsPage implements OnInit, OnDestroy {
   ngOnInit(): void {
     const isRussian = this.locale.current === 'ru';
     const title = isRussian
-      ? 'Приложения OMA VERSTAS — macOS, Windows, iPhone и Android'
-      : 'OMA VERSTAS apps — macOS, Windows, iPhone and Android';
+      ? 'Приложения OMA VERSTAS — macOS, iPhone и Web'
+      : 'OMA VERSTAS apps — macOS, iPhone and Web';
     const description = isRussian
-      ? 'Бесплатный веб-каталог и анонс приложения для macOS и Windows. Ведите коллекцию без интернета. Одна покупка для обеих платформ.'
-      : 'Explore the free web catalogue and upcoming offline apps for macOS and Windows. One purchase covers both platforms.';
+      ? 'OMA VERSTAS на компьютере, iPhone и в браузере: локальные коллекции, работа без сети и переносимые резервные копии.'
+      : 'Use OMA VERSTAS on a computer, iPhone or in a browser with on-device collections, offline access and portable backups.';
     const canonical = `https://omaverstas.com/${this.locale.current}/apps`;
     const image = 'https://omaverstas.com/brand/oma-verstas-social-preview.png';
 

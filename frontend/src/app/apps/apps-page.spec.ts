@@ -22,30 +22,32 @@ describe('AppsPage', () => {
     document.head.querySelector('link[rel="canonical"]')?.remove();
   });
 
-  it('announces one desktop purchase with no payment or installer links', () => {
+  it('presents every client without rendering unverified native download links', () => {
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.textContent).toContain('macOS and Windows');
-    expect(root.textContent).toContain('iPhone and Android');
-    expect(root.textContent).toContain('₽499');
-    expect(root.textContent).toContain('one-time price');
-    expect(root.querySelectorAll('a,button')).toHaveLength(1);
-    expect(root.querySelector('a')?.getAttribute('href')).toBe('/catalogue');
+    expect(root.textContent).toContain('OMA VERSTAS for macOS');
+    expect(root.textContent).toContain('OMA VERSTAS for iPhone');
+    expect(root.textContent).toContain('OMA VERSTAS in your browser');
+    expect(root.querySelectorAll('.platform-card a')).toHaveLength(0);
+    expect(root.querySelectorAll('.availability')).toHaveLength(2);
+    expect(root.querySelector('a[href="/login"]')?.textContent).toContain('Open web version');
+    expect(
+      [...root.querySelectorAll('section')]
+        .find((section) => section.querySelector('h2'))
+        ?.querySelector('h2')?.textContent,
+    ).toContain('OMA VERSTAS in your browser');
     expect(APP_PLATFORM_RELEASES.macos.publicUrl).toBeNull();
-    expect(APP_PLATFORM_RELEASES.windows.publicUrl).toBeNull();
     expect(APP_PLATFORM_RELEASES.ios.publicUrl).toBeNull();
   });
 
-  it('explains the local storage and manual transfer boundary', () => {
+  it('states the storage boundary and automatic-sync limitation', () => {
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
-    expect(text).toContain('photos will stay on your computer');
-    expect(text).toContain('will not sync automatically');
-    expect(text).toContain('ZIP backup');
+    expect(text).toContain('Data and photos stay on the device.');
+    expect(text).toContain('do not yet synchronize automatically');
+    expect(text).toContain('Portable ZIP');
   });
 
   it('sets localized runtime metadata and a canonical public URL', () => {
-    expect(TestBed.inject(Title).getTitle()).toBe(
-      'OMA VERSTAS apps — macOS, Windows, iPhone and Android',
-    );
+    expect(TestBed.inject(Title).getTitle()).toBe('OMA VERSTAS apps — macOS, iPhone and Web');
     expect(TestBed.inject(Meta).getTag("property='og:image'")?.content).toBe(
       'https://omaverstas.com/brand/oma-verstas-social-preview.png',
     );

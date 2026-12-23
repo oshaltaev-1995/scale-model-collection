@@ -11,7 +11,6 @@ export interface AppPlatformRelease {
  */
 export const APP_PLATFORM_RELEASES = {
   macos: { status: 'testing', publicUrl: null },
-  windows: { status: 'testing', publicUrl: null },
   ios: { status: 'testing', publicUrl: null },
   web: { status: 'available', publicUrl: '/login' },
-} as const satisfies Record<'macos' | 'windows' | 'ios' | 'web', AppPlatformRelease>;
+} as const satisfies Record<'macos' | 'ios' | 'web', AppPlatformRelease>;

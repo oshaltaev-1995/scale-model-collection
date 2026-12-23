@@ -264,6 +264,7 @@ describe('PublicShell catalogue navigation', () => {
       '/feed',
       '/messages',
       '/notifications',
+      '/apps',
       '/demo',
       '/catalogue/logos',
       '/catalogue/media',

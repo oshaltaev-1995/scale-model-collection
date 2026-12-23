@@ -74,9 +74,12 @@ $listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 0)
 $listener.Start()
 $env:OMA_TEST_PORT = $listener.LocalEndpoint.Port
 $listener.Stop()
-$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "--force-renderer-accessibility --remote-debugging-address=127.0.0.1 --remote-debugging-port=$env:OMA_TEST_PORT"
+$testEnv = @{
+  WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "--remote-debugging-port=$($env:OMA_TEST_PORT) --force-renderer-accessibility"
+  WEBVIEW2_USER_DATA_FOLDER = (Join-Path $env:RUNNER_TEMP 'oma-test-webview')
+}
 function Test-Library([string]$mode) {
-  $app = Start-Process -FilePath $binary -PassThru
+  $app = Start-Process -FilePath $binary -PassThru -Environment $testEnv
   try {
     for ($i=0; $i -lt 60; $i++) {
       Start-Sleep 1
@@ -107,6 +110,14 @@ function Test-Library([string]$mode) {
     }
     if ($firstInstallFailed) { throw 'Application launches, but the initial silent installation failed' }
     Write-Output 'Verified per-user installation, executable hash, application window, WebView2 and desktop navigation.'
+    $session = Get-NetTCPConnection -LocalPort $env:OMA_TEST_PORT -State Listen -ErrorAction SilentlyContinue
+    if (!$session) {
+      Write-Output "WebView test flag present: $($webview.CommandLine.Contains('--remote-debugging-port='))"
+      throw 'The test WebView did not expose a loopback connection for Playwright'
+    }
+    if ($session.LocalAddress -contains '127.0.0.1') { $env:OMA_TEST_ADDRESS = '127.0.0.1' }
+    elseif ($session.LocalAddress -contains '::1') { $env:OMA_TEST_ADDRESS = '[::1]' }
+    else { throw 'Expected a loopback-only browser connection' }
     node ./tools/test-desktop-library.mjs $mode
     if ($LASTEXITCODE) { throw "Library check failed: $mode" }
   } finally {

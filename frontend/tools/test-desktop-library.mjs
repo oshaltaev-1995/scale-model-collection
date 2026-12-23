@@ -11,7 +11,9 @@ assert.match(OMA_TEST_PORT, /^\d+$/u);
 const snapshot = join(RUNNER_TEMP, 'oma-test-model.json');
 const mode = process.argv[2];
 assert.ok(['create', 'verify'].includes(mode));
-const browser = await chromium.connectOverCDP('http://127.0.0.1:' + OMA_TEST_PORT, {
+const host = process.env.OMA_TEST_ADDRESS;
+assert.ok(['127.0.0.1', '[::1]'].includes(host));
+const browser = await chromium.connectOverCDP('http://' + host + ':' + OMA_TEST_PORT, {
   timeout: 15000,
 });
 try {

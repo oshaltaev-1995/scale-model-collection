@@ -103,12 +103,7 @@ function Choose-Standard {
   $expand = $box.GetCurrentPattern([Windows.Automation.ExpandCollapsePattern]::Pattern)
   $expand.Expand()
   Start-Sleep -Milliseconds 600
-  $items = $window.FindAll($scope, [Windows.Automation.Condition]::TrueCondition)
-  $option = $items | Where-Object { $_.Current.Name -eq 'Standard' } | Select-Object -First 1
-  if (!$option) {
-    $items | Select-Object -First 55 | ForEach-Object { Write-Host "$($_.Current.ControlType.ProgrammaticName) $($_.Current.Name)" }
-    throw 'Missing standard execution'
-  }
+  $option = Find-Widget ListItem '^(Civilian|Standard)$'
   $select = $null
   if ($option.TryGetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern, [ref]$select)) {
     $select.Select()
@@ -118,6 +113,41 @@ function Choose-Standard {
   Start-Sleep 1
   if ($expand.Current.ExpandCollapseState -eq 'Expanded') { $expand.Collapse() }
 }
+function Add-TestPhotos {
+  $fixtures = Join-Path $env:RUNNER_TEMP 'Гараж 1975'
+  New-Item -ItemType Directory -Path $fixtures | Out-Null
+  $images = 'collection', 'duplicates', 'favourites', 'catalogue', 'archive'
+  $paths = for ($index=0; $index -lt $images.Count; $index++) {
+    $target = Join-Path $fixtures "car-$($index+1).webp"
+    Copy-Item "public/images/mila-$($images[$index])-hero.webp" $target
+    '"' + $target + '"'
+  }
+  Use-Widget Button '^Manage photos$'
+  Use-Widget Button '^Add a photo$'
+  # The file chooser is a native top-level dialog, outside the WebView.
+  $rootWindow = [Windows.Automation.AutomationElement]::RootElement
+  $chooserClass = [Windows.Automation.PropertyCondition]::new(
+    [Windows.Automation.AutomationElement]::ClassNameProperty, '#32770')
+  for ($i=0; $i -lt 20; $i++) {
+    $dialogs = @($rootWindow.FindAll([Windows.Automation.TreeScope]::Children, $chooserClass)) +
+      @($window.FindAll($scope, $chooserClass))
+    $picker = $dialogs | Where-Object { $_.Current.Name -eq 'Open' } | Select-Object -First 1
+    if ($picker) { break }
+    Start-Sleep -Milliseconds 400
+  }
+  if (!$picker) { throw 'No native file chooser found for the gallery' }
+  $window = $picker
+  Set-Field 'File name' ($paths -join ' ')
+  Use-Widget Button '^Open$'
+}
+function Test-Photos {
+  foreach ($index in 1..5) {
+    $null = Find-Widget Button "^car-$index\.webp"
+  }
+  $null = Find-Widget Image '^car-4[.]webp$'
+  Write-Output 'Verified five photos and cover number four.'
+}
+
 function Test-Controls([string]$mode) {
   $name = 'Гараж 1975'
   if ($mode -eq 'create') {
@@ -138,14 +168,25 @@ function Test-Controls([string]$mode) {
     Use-Widget Button '^Add to my collection$'
     $null = Find-Widget Hyperlink '^View my model$'
     Write-Output 'Catalogue model saved.'
-  } else {
+  } elseif ($mode -eq 'verify') {
     $null = Find-Widget Hyperlink $name
     Write-Output 'Manual model present after reopening the app.'
     Use-Widget Hyperlink 'GAZ-24 Volga'
     $null = Find-Widget Text '^White$'
     Use-Widget Hyperlink '^Favourites$'
     $null = Find-Widget Hyperlink 'GAZ-24 Volga'
-    Write-Output 'Verified manual model and white Volga after restart.'
+    Write-Output 'Verified manual model, white Volga and favourites after restart.'
+    Use-Widget Hyperlink '^Collection$'
+    Use-Widget Hyperlink $name
+    Add-TestPhotos
+    Use-Widget Button '^car-4[.]webp'
+    Use-Widget Button '^Set as cover$'
+    Use-Widget Button '^Save photos$'
+    $null = Find-Widget Button 'Move to trash'
+    Write-Output 'Saved five photos in the native gallery.'
+  } else {
+    Use-Widget Hyperlink $name
+    Test-Photos
   }
 }
 
@@ -199,3 +240,5 @@ function Test-Library([string]$mode) {
 Test-Library 'create'
 Start-Sleep 3
 Test-Library 'verify'
+Start-Sleep 3
+Test-Library 'gallery'

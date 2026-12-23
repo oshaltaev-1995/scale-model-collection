@@ -129,43 +129,39 @@ function Add-TestPhotos {
   }
   Use-Widget Button '^Manage photos$'
   Use-Widget Button '^Add a photo$'
-  # The file chooser is a native top-level dialog, outside the WebView.
-  $rootWindow = [Windows.Automation.AutomationElement]::RootElement
-  $chooserClass = [Windows.Automation.PropertyCondition]::new(
-    [Windows.Automation.AutomationElement]::ClassNameProperty, '#32770')
-  for ($i=0; $i -lt 20; $i++) {
-    $dialogs = @($rootWindow.FindAll([Windows.Automation.TreeScope]::Children, $chooserClass)) +
-      @($window.FindAll($scope, $chooserClass))
-    $picker = $dialogs | Where-Object { $_.Current.Name -eq 'Open' } | Select-Object -First 1
-    if ($picker) { break }
-    Start-Sleep -Milliseconds 400
-  }
-  if (!$picker) { throw 'No native file chooser found for the gallery' }
-  # Native dialogs expose stable control IDs even when an access key is part of the name.
+  # Limit the native file chooser interaction to our own application window.
+  $picker = Find-Widget Window '^Open$'
   $controls = $picker.FindAll($scope, [Windows.Automation.Condition]::TrueCondition)
-  $fields = @($controls | Where-Object {
-    $_.Current.AutomationId -in '1148','1001' -or
-      ($_.Current.ControlType -in [Windows.Automation.ControlType]::Edit,[Windows.Automation.ControlType]::ComboBox -and
-       $_.Current.Name.Replace('&', '') -match 'File name')
-  })
-  $open = $controls | Where-Object {
-    $_.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and
-      ($_.Current.AutomationId -eq '1' -or $_.Current.Name -match '^&?Open$')
+  $field = $controls | Where-Object {
+    $_.Current.AutomationId -eq '1148' -and $_.Current.ClassName -eq 'Edit'
   } | Select-Object -First 1
-  $value = $null
-  foreach ($field in $fields) {
-    if ($field.TryGetCurrentPattern([Windows.Automation.ValuePattern]::Pattern, [ref]$value) -and !$value.Current.IsReadOnly) { break }
-    $value = $null
-  }
-  if (!$value -or !$open) {
-    $controls | Select-Object -Last 25 | ForEach-Object {
-      Write-Host "$($_.Current.ControlType.ProgrammaticName) $($_.Current.AutomationId) $($_.Current.Name)"
+  $open = $controls | Where-Object {
+    $_.Current.AutomationId -eq '1' -and $_.Current.Name -eq 'Open'
+  } | Select-Object -First 1
+  if (!$field.Current.NativeWindowHandle -or !$open.Current.NativeWindowHandle) {
+    $controls | Where-Object { $_.Current.AutomationId -eq '1148' } | ForEach-Object {
+      Write-Host "$($_.Current.ClassName) $($_.Current.AutomationId) $($_.Current.NativeWindowHandle)"
     }
     throw 'Missing filename field or Open button'
   }
-  $value.SetValue(($paths -join ' '))
-  Start-Sleep -Milliseconds 400
-  $open.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()
+  # On Server the common dialog exposes these HWNDs as generic panes, without Value/Invoke.
+  Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+public static class GalleryPicker {
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+  private static extern IntPtr SendMessage(IntPtr control, uint message, IntPtr param, string text);
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+  private static extern bool PostMessage(IntPtr control, uint message, IntPtr param, IntPtr data);
+  public static void Choose(IntPtr field, IntPtr open, string files) {
+    const uint WM_SETTEXT = 0x000C, BM_CLICK = 0x00F5;
+    if (SendMessage(field, WM_SETTEXT, IntPtr.Zero, files) == IntPtr.Zero ||
+        !PostMessage(open, BM_CLICK, IntPtr.Zero, IntPtr.Zero))
+      throw new InvalidOperationException("The file chooser rejected the test selection.");
+  }
+}
+'@
+  [GalleryPicker]::Choose($field.Current.NativeWindowHandle, $open.Current.NativeWindowHandle, ($paths -join ' '))
   Start-Sleep 2
 }
 function Test-Photos {

@@ -141,9 +141,32 @@ function Add-TestPhotos {
     Start-Sleep -Milliseconds 400
   }
   if (!$picker) { throw 'No native file chooser found for the gallery' }
-  $window = $picker
-  Set-Field 'File name' ($paths -join ' ')
-  Use-Widget Button '^Open$'
+  # Native dialogs expose stable control IDs even when an access key is part of the name.
+  $controls = $picker.FindAll($scope, [Windows.Automation.Condition]::TrueCondition)
+  $fields = @($controls | Where-Object {
+    $_.Current.AutomationId -in '1148','1001' -or
+      ($_.Current.ControlType -in [Windows.Automation.ControlType]::Edit,[Windows.Automation.ControlType]::ComboBox -and
+       $_.Current.Name.Replace('&', '') -match 'File name')
+  })
+  $open = $controls | Where-Object {
+    $_.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and
+      ($_.Current.AutomationId -eq '1' -or $_.Current.Name -match '^&?Open$')
+  } | Select-Object -First 1
+  $value = $null
+  foreach ($field in $fields) {
+    if ($field.TryGetCurrentPattern([Windows.Automation.ValuePattern]::Pattern, [ref]$value) -and !$value.Current.IsReadOnly) { break }
+    $value = $null
+  }
+  if (!$value -or !$open) {
+    $controls | Select-Object -Last 25 | ForEach-Object {
+      Write-Host "$($_.Current.ControlType.ProgrammaticName) $($_.Current.AutomationId) $($_.Current.Name)"
+    }
+    throw 'Missing filename field or Open button'
+  }
+  $value.SetValue(($paths -join ' '))
+  Start-Sleep -Milliseconds 400
+  $open.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()
+  Start-Sleep 2
 }
 function Test-Photos {
   foreach ($index in 1..5) {
@@ -228,9 +251,12 @@ function Test-Library([string]$mode) {
     }
     if ($firstInstallFailed) { throw 'Application launches, but the initial silent installation failed' }
     Write-Output 'Verified per-user installation, executable hash, application window, WebView2 and desktop navigation.'
+    $checked = $false
     try {
       Test-Controls $mode
+      $checked = $true
     } catch {
+      Write-Host "Failed interaction: $($_.Exception.Message)"
       $window.FindAll($scope, [Windows.Automation.Condition]::TrueCondition) |
         Where-Object { $_.Current.Name } | Select-Object -First 42 |
         ForEach-Object { Write-Host "$($_.Current.ControlType.ProgrammaticName) $($_.Current.Name)" }
@@ -239,7 +265,7 @@ function Test-Library([string]$mode) {
   } finally {
     if (!$app.HasExited) {
       $app.CloseMainWindow() | Out-Null
-      if (!$app.WaitForExit(15000)) { throw 'Application did not close normally' }
+      if (!$app.WaitForExit(15000) -and $checked) { throw 'Application did not close normally' }
     }
   }
 }

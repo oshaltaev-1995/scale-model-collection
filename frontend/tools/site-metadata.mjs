@@ -17,12 +17,12 @@ export const publicSiteMetadata = {
       imageAlt: 'OMA VERSTAS — scale model car catalogue',
     },
     apps: {
-      title: 'OMA VERSTAS apps — macOS, iPhone and Web',
+      title: 'OMA VERSTAS apps — macOS, Windows, iPhone and Android',
       description:
-        'Use OMA VERSTAS on a computer, iPhone or in a browser with on-device collections, offline access and portable backups.',
+        'Explore the free web catalogue and upcoming offline apps for macOS and Windows. One purchase covers both platforms.',
       path: '/en/apps',
       locale: 'en_US',
-      imageAlt: 'OMA VERSTAS apps for macOS, iPhone and the web',
+      imageAlt: 'OMA VERSTAS apps for macOS, Windows, iPhone and Android',
     },
   },
   ru: {
@@ -43,12 +43,12 @@ export const publicSiteMetadata = {
       imageAlt: 'OMA VERSTAS — каталог масштабных моделей автомобилей',
     },
     apps: {
-      title: 'Приложения OMA VERSTAS — macOS, iPhone и Web',
+      title: 'Приложения OMA VERSTAS — macOS, Windows, iPhone и Android',
       description:
-        'OMA VERSTAS на компьютере, iPhone и в браузере: локальные коллекции, работа без сети и переносимые резервные копии.',
+        'Бесплатный веб-каталог и анонс приложения для macOS и Windows. Ведите коллекцию без интернета. Одна покупка для обеих платформ.',
       path: '/ru/apps',
       locale: 'ru_RU',
-      imageAlt: 'Приложения OMA VERSTAS для macOS, iPhone и браузера',
+      imageAlt: 'Приложения OMA VERSTAS для macOS, Windows, iPhone и Android',
     },
   },
 };

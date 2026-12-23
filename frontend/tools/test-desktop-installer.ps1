@@ -88,8 +88,13 @@ function Use-Widget([string]$kind, [string]$pattern) {
   $action = $null
   if ($control.TryGetCurrentPattern([Windows.Automation.InvokePattern]::Pattern, [ref]$action)) {
     $action.Invoke()
+  } elseif ($control.TryGetCurrentPattern([Windows.Automation.TogglePattern]::Pattern, [ref]$action)) {
+    $action.Toggle()
+  } elseif ($control.TryGetCurrentPattern([Windows.Automation.ExpandCollapsePattern]::Pattern, [ref]$action)) {
+    $action.Expand()
   } else {
-    $control.GetCurrentPattern([Windows.Automation.TogglePattern]::Pattern).Toggle()
+    $control.GetSupportedPatterns() | ForEach-Object { Write-Host $_.ProgrammaticName }
+    throw "No action available on $kind $pattern"
   }
   Start-Sleep -Milliseconds 1000
 }
@@ -163,6 +168,7 @@ function Test-Controls([string]$mode) {
     Use-Widget Hyperlink 'GAZ-24 Volga'
     Choose-Standard
     Use-Widget Button '^White$'
+    $null = Find-Widget Image 'GAZ-24 Volga.*Civilian.*White'
     Use-Widget Button '^Add to Favourites$'
     Use-Widget Button '^Add to my collection$'
     Use-Widget Button '^Add to my collection$'

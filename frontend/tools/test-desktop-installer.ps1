@@ -66,38 +66,56 @@ if (!$binary) {
   $binary = $payload[0].FullName
 }
 Write-Output "Launching verified binary: $binary"
-$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--force-renderer-accessibility'
-$app = Start-Process -FilePath $binary -PassThru
-try {
-  for ($i=0; $i -lt 60; $i++) {
-    Start-Sleep 1
+if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted') {
+  throw 'Only run the interactive library test in an isolated hosted VM'
+}
+# Use a loopback-only Playwright connection for this test process and its WebView.
+$listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 0)
+$listener.Start()
+$env:OMA_TEST_PORT = $listener.LocalEndpoint.Port
+$listener.Stop()
+$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "--force-renderer-accessibility --remote-debugging-address=127.0.0.1 --remote-debugging-port=$env:OMA_TEST_PORT"
+function Test-Library([string]$mode) {
+  $app = Start-Process -FilePath $binary -PassThru
+  try {
+    for ($i=0; $i -lt 60; $i++) {
+      Start-Sleep 1
+      $app.Refresh()
+      if ($app.HasExited) { throw "Early exit: $($app.ExitCode)" }
+      if ($app.MainWindowHandle -ne 0 -and $app.Responding) {
+        $webview = Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe' AND ParentProcessId=$($app.Id)"
+        if ($webview) { break }
+      }
+    }
+    if (!$webview) { throw 'Window or WebView2 unavailable' }
+    Start-Sleep 5
     $app.Refresh()
-    if ($app.HasExited) { throw "Early exit: $($app.ExitCode)" }
-    if ($app.MainWindowHandle -ne 0 -and $app.Responding) {
-      $webview = Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe' AND ParentProcessId=$($app.Id)"
-      if ($webview) { break }
+    if ($app.HasExited -or !$app.Responding) { throw 'Application stopped responding' }
+    Write-Output "Window and WebView2 running: $($app.MainWindowTitle)"
+    Add-Type -AssemblyName UIAutomationClient
+    $window = [Windows.Automation.AutomationElement]::FromHandle($app.MainWindowHandle)
+    $scope = [Windows.Automation.TreeScope]::Descendants
+    for ($i=0; $i -lt 12; $i++) {
+      $elements = $window.FindAll($scope, [Windows.Automation.Condition]::TrueCondition)
+      $labels = @($elements | ForEach-Object { $_.Current.Name } | Where-Object { $_ })
+      if ($labels -match 'Catalogue|Каталог') { break }
+      Start-Sleep 1
+    }
+    $labels | Select-Object -First 12
+    if (!($labels -match 'Catalogue|Каталог') -or !($labels -match 'Collection|Коллекци')) {
+      throw 'The catalogue and collection controls were not rendered'
+    }
+    if ($firstInstallFailed) { throw 'Application launches, but the initial silent installation failed' }
+    Write-Output 'Verified per-user installation, executable hash, application window, WebView2 and desktop navigation.'
+    node ./tools/test-desktop-library.mjs $mode
+    if ($LASTEXITCODE) { throw "Library check failed: $mode" }
+  } finally {
+    if (!$app.HasExited) {
+      $app.CloseMainWindow() | Out-Null
+      if (!$app.WaitForExit(15000)) { throw 'Application did not close normally' }
     }
   }
-  if (!$webview) { throw 'Window or WebView2 unavailable' }
-  Start-Sleep 5
-  $app.Refresh()
-  if ($app.HasExited -or !$app.Responding) { throw 'Application stopped responding' }
-  Write-Output "Window and WebView2 running: $($app.MainWindowTitle)"
-  Add-Type -AssemblyName UIAutomationClient
-  $window = [Windows.Automation.AutomationElement]::FromHandle($app.MainWindowHandle)
-  $scope = [Windows.Automation.TreeScope]::Descendants
-  for ($i=0; $i -lt 12; $i++) {
-    $elements = $window.FindAll($scope, [Windows.Automation.Condition]::TrueCondition)
-    $labels = @($elements | ForEach-Object { $_.Current.Name } | Where-Object { $_ })
-    if ($labels -match 'Catalogue|Каталог') { break }
-    Start-Sleep 1
-  }
-  $labels | Select-Object -First 12
-  if (!($labels -match 'Catalogue|Каталог') -or !($labels -match 'Collection|Коллекци')) {
-    throw 'The catalogue and collection controls were not rendered'
-  }
-  if ($firstInstallFailed) { throw 'Application launches, but the initial silent installation failed' }
-  Write-Output 'Verified per-user installation, executable hash, application window, WebView2 and desktop navigation.'
-} finally {
-  if (!$app.HasExited) { $app.CloseMainWindow() | Out-Null }
 }
+Test-Library 'create'
+Start-Sleep 3
+Test-Library 'verify'

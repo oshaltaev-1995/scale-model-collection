@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { strFromU8, strToU8, unzipSync, Zip, ZipPassThrough } from 'fflate';
 
-const DATABASE_NAME = 'oma-verstas-local';
-const DATABASE_VERSION = 1;
+import { openDesktopLibrary, openLibrary } from './desktop-library';
+import { desktopRuntimeAvailable } from './native-runtime.service';
 const MAX_ARCHIVE_BYTES = 512 * 1024 * 1024;
 const MAX_EXPANDED_BYTES = 2 * 1024 * 1024 * 1024;
 const MAX_ARCHIVE_MEMBERS = 20_000;
@@ -293,7 +293,7 @@ export class LocalCollectionService {
     if (!root) throw new Error('LOCAL_PHOTO_MISSING');
     try {
       const handle = await root.getFileHandle(photo.id);
-      return handle.getFile();
+      return await handle.getFile();
     } catch {
       throw new Error('LOCAL_PHOTO_MISSING');
     }
@@ -401,6 +401,7 @@ export class LocalCollectionService {
           notes: String(source['private_notes'] ?? source['description'] ?? ''),
           catalogueItemId: catalogueId,
           catalogueReference: catalogueId ? catalogue.get(catalogueId) : undefined,
+          characteristics: localCharacteristics(source['oma_local_characteristics']),
           portableRecords: related,
           portableSource: source,
         });
@@ -493,7 +494,10 @@ export class LocalCollectionService {
         id: item.id,
         collection_id: collection.id,
         catalogue_item_id: item.catalogueItemId,
-        category_id: null,
+        category_id: item.portableSource?.['category_id'] ?? null,
+        ...(Object.keys(item.characteristics ?? {}).length
+          ? { oma_local_characteristics: item.characteristics }
+          : {}),
         name: item.name,
         model_manufacturer: item.modelManufacturer || null,
         issue_number: item.issueNumber || null,
@@ -601,28 +605,12 @@ export class LocalCollectionService {
 
   private async open(): Promise<IDBDatabase> {
     if (!this.database) {
-      this.database = new Promise((resolve, reject) => {
-        const request = indexedDB.open(DATABASE_NAME, DATABASE_VERSION);
-        request.onupgradeneeded = () => {
-          const database = request.result;
-          if (!database.objectStoreNames.contains('collections')) {
-            database.createObjectStore('collections', { keyPath: 'id' });
-          }
-          if (!database.objectStoreNames.contains('items')) {
-            const store = database.createObjectStore('items', { keyPath: 'id' });
-            store.createIndex('collectionId', 'collectionId');
-          }
-          if (!database.objectStoreNames.contains('photos')) {
-            const store = database.createObjectStore('photos', { keyPath: 'id' });
-            store.createIndex('itemId', 'itemId');
-          }
-        };
-        request.onerror = () => reject(request.error);
-        request.onblocked = () => reject(new Error('LOCAL_DATABASE_BLOCKED'));
-        request.onsuccess = () => {
-          request.result.onversionchange = () => request.result.close();
-          resolve(request.result);
-        };
+      const connection = desktopRuntimeAvailable()
+        ? openDesktopLibrary((row) => this.photoBlob(row))
+        : openLibrary();
+      this.database = connection.catch((error) => {
+        this.database = undefined;
+        throw error;
       });
     }
     return this.database;
@@ -819,6 +807,13 @@ async function inspectArchive(file: File): Promise<PortableArchive> {
   }
   validateRelationships(tables as Record<string, JsonRecord[]>, manifest);
   return { manifest, data, files, sourceSha256: await sha256(source) };
+}
+
+function localCharacteristics(raw: unknown): Record<string, string> {
+  if (!isRecord(raw)) return {};
+  return Object.fromEntries(
+    Object.entries(raw).filter((entry): entry is [string, string] => typeof entry[1] === 'string'),
+  );
 }
 
 function validateRelationships(tables: Record<string, JsonRecord[]>, manifest: JsonRecord): void {

@@ -1,0 +1,58 @@
+name: Desktop candidate
+on:
+  workflow_dispatch:
+  push:
+    branches: ['codex/**']
+    paths:
+      - '.github/workflows/desktop-candidate.yml'
+      - 'frontend/src-tauri/tauri.windows.conf.json'
+      - 'frontend/src/app/desktop/**'
+permissions:
+  contents: read
+concurrency:
+  group: desktop-candidate-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows:
+    if: vars.OMA_DESKTOP_TEST_RECIPIENT != ''
+    runs-on: windows-2025
+    timeout-minutes: 50
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.19.0
+      - name: Install build tools
+        run: |
+          $rust = ((Select-String -Path src-tauri/rust-toolchain.toml -Pattern '^channel').Line).Split('"')[1]
+          rustup toolchain install $rust --profile minimal --no-self-update
+          if ($LASTEXITCODE) { exit 1 }
+          "RUSTUP_TOOLCHAIN=$rust" >> $env:GITHUB_ENV
+          npm ci
+      - name: Verify local storage and migration
+        run: npm test -- --include=src/app/core/desktop-library.spec.ts --include=src/app/core/local-collection.service.spec.ts --include=src/app/core/native-runtime.service.spec.ts
+      - name: Build offline x64 installer
+        run: npm run tauri -- build --ci --bundles nsis --target x86_64-pc-windows-msvc
+      - name: Check installer and protect the test artifact
+        env:
+          RECIPIENT: ${{ vars.OMA_DESKTOP_TEST_RECIPIENT }}
+        run: |
+          $setup = @(Get-ChildItem 'src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe')
+          if ($setup.Count -ne 1 -or $setup[0].Length -lt 80MB) { throw 'Expected one installer including the offline WebView2 runtime' }
+          Get-FileHash -Algorithm SHA256 $setup[0].FullName | Format-List
+          $env:RECIPIENT | Set-Content -Encoding ascii "$env:RUNNER_TEMP/recipient.pem"
+          openssl cms -encrypt -binary -aes-256-cbc -in $setup[0].FullName -outform DER -out windows-x64.cms "$env:RUNNER_TEMP/recipient.pem"
+          if ($LASTEXITCODE) { exit 1 }
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows-x64-candidate
+          path: frontend/windows-x64.cms
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2

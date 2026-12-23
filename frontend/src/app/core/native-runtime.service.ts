@@ -53,7 +53,9 @@ export class NativeRuntimeService {
     const bindings = await this.loadBindings();
     const path = await bindings.save({
       defaultPath: suggestedName,
-      filters: [{ name: 'Portable ZIP', extensions: ['zip'] }],
+      filters: suggestedName.toLowerCase().endsWith('.pdf')
+        ? [{ name: 'PDF', extensions: ['pdf'] }]
+        : [{ name: 'Portable ZIP', extensions: ['zip'] }],
     });
     if (!path) return false;
     await bindings.writeFile(path, new Uint8Array(await blob.arrayBuffer()));
@@ -83,6 +85,10 @@ export class NativeRuntimeService {
 
 export function nativeRuntimeAvailable(): boolean {
   return typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+}
+
+export function desktopRuntimeAvailable(): boolean {
+  return nativeRuntimeAvailable() && !iosNativeRuntime() && !/Android/u.test(navigator.userAgent);
 }
 
 function iosNativeRuntime(): boolean {

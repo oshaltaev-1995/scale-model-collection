@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import assert from 'node:assert/strict';
 
@@ -41,6 +41,12 @@ function check(value) {
   }
 }
 for (const lang of ['ru', 'en']) {
+  // A PDF signature in a bundled script can override its JavaScript content type in Tauri.
+  const chunks = resolve(destination, '..', lang);
+  for (const script of (await readdir(chunks)).filter((name) => name.endsWith('.js'))) {
+    const data = await readFile(resolve(chunks, script));
+    assert(!data.includes('%PDF-'), 'PDF signature in ' + script);
+  }
   const file = lang + '.json';
   const bytes = await readFile(resolve(dir, file));
   assert.equal(hash(bytes), manifest.languages[lang]);

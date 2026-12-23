@@ -38,7 +38,9 @@ export function imagePdf(pages: Blob[], w: number, h: number) {
     offsets.push(length);
     put(`${offsets.length - 1} 0 obj\n`, ...data, '\nendobj\n');
   }
-  put('%PDF-1.4\n%âãÏÓ\n');
+  // Tauri sniffs the first bytes of JavaScript assets for binary formats.
+  // Emit the magic bytes at runtime so WebKit receives this module as JavaScript.
+  put(Uint8Array.of(0x25, 0x50, 0x44, 0x46), '-1.4\n%âãÏÓ\n');
   object('<< /Type /Catalog /Pages 2 0 R >>');
   object(
     `<< /Type /Pages /Count ${pages.length} /Kids [${pages.map((_, i) => pageRef(i)).join(' ')}] >>`,

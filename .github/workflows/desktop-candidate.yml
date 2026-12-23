@@ -76,7 +76,7 @@ jobs:
           RECIPIENT: ${{ vars.OMA_DESKTOP_TEST_RECIPIENT }}
         run: |
           $setup = @(Get-ChildItem 'src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe')
-          if ($setup.Count -ne 1 -or $setup[0].Name -notmatch '_0[.]2[.]1_x64-setup[.]exe$' -or $setup[0].Length -lt 400MB) { throw 'Expected one installer including the offline WebView2 runtime' }
+          if ($setup.Count -ne 1 -or $setup[0].Name -notmatch '_0[.]2[.]2_x64-setup[.]exe$' -or $setup[0].Length -lt 400MB) { throw 'Expected one installer including the offline WebView2 runtime' }
           Get-FileHash -Algorithm SHA256 $setup[0].FullName | Format-List
           $env:RECIPIENT | Set-Content -Encoding ascii "$env:RUNNER_TEMP/recipient.pem"
           openssl cms -encrypt -binary -aes-256-cbc -in $setup[0].FullName -outform DER -out windows-x64.cms "$env:RUNNER_TEMP/recipient.pem"

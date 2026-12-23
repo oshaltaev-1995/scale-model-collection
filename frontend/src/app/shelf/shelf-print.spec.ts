@@ -15,6 +15,7 @@ describe('A4 collection snapshots', () => {
       reader.readAsArrayBuffer(pdf);
     });
     const text = String.fromCharCode(...new Uint8Array(data));
+    expect(text.startsWith('%PDF-1.4\n')).toBe(true);
     expect(text.match(/\/MediaBox \[0 0 595\.2756 841\.8898\]/g)).toHaveLength(2);
     expect(text).toContain('/Kids [3 0 R 6 0 R]');
     const index = Number(/startxref\n(\d+)/.exec(text)?.[1]);

@@ -9,7 +9,6 @@ on:
       - 'frontend/src-tauri/tauri.desktop.conf.json'
       - 'frontend/tools/install-desktop-catalogue.mjs'
       - 'frontend/tools/test-desktop-installer.ps1'
-      - 'frontend/tools/test-desktop-library.mjs'
       - 'frontend/src/main.desktop.ts'
       - 'frontend/src/app/desktop/**'
 permissions:
@@ -68,12 +67,9 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/setup-node@v7
-        if: steps.catalogue.outputs.ready == 'true' || steps.catalogue.outputs.installer == 'true'
+        if: steps.catalogue.outputs.ready == 'true'
         with:
           node-version: 24.19.0
-      - name: Install locked test dependencies for an existing installer
-        if: steps.catalogue.outputs.installer == 'true'
-        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Install build tools
         if: steps.catalogue.outputs.ready == 'true'
         run: |

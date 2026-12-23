@@ -69,17 +69,61 @@ Write-Output "Launching verified binary: $binary"
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted') {
   throw 'Only run the interactive library test in an isolated hosted VM'
 }
-# Use a loopback-only Playwright connection for this test process and its WebView.
-$listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 0)
-$listener.Start()
-$env:OMA_TEST_PORT = $listener.LocalEndpoint.Port
-$listener.Stop()
-$testEnv = @{
-  WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "--remote-debugging-port=$($env:OMA_TEST_PORT) --force-renderer-accessibility"
-  WEBVIEW2_USER_DATA_FOLDER = (Join-Path $env:RUNNER_TEMP 'oma-test-webview')
+function Find-Widget([string]$kind, [string]$pattern) {
+  $type = [Windows.Automation.ControlType]::$kind
+  $condition = [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ControlTypeProperty, $type)
+  for ($i=0; $i -lt 24; $i++) {
+    $controls = $window.FindAll($scope, $condition)
+    foreach ($control in $controls) {
+      if ($control.Current.IsEnabled -and ([string]$control.Current.Name).Trim() -match $pattern) { return $control }
+    }
+    Start-Sleep -Milliseconds 400
+  }
+  $controls | Select-Object -First 12 | ForEach-Object { Write-Host "$kind $($_.Current.Name)" }
+  throw "Missing $kind $pattern"
 }
+function Use-Widget([string]$kind, [string]$pattern) {
+  $control = Find-Widget $kind $pattern
+  Write-Host "Invoking $kind $($control.Current.Name)"
+  $control.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()
+  Start-Sleep -Milliseconds 1000
+}
+function Set-Field([string]$pattern, [string]$value) {
+  $control = Find-Widget Edit $pattern
+  $control.GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern).SetValue($value)
+  Start-Sleep -Milliseconds 600
+}
+function Test-Controls([string]$mode) {
+  $name = 'Гараж 1975'
+  if ($mode -eq 'create') {
+    Use-Widget Hyperlink '^Add your own$'
+    Set-Field '^Model name' $name
+    Use-Widget Button '^Save model$'
+    $null = Find-Widget Button 'Move to trash'
+    Write-Output 'Manual model saved.'
+    Use-Widget Hyperlink '^Collection$'
+    Use-Widget Hyperlink '^Find in catalogue$'
+    Set-Field 'Search' 'Saratov GAZ-24 Volga'
+    Use-Widget Button '^Search$'
+    Use-Widget Hyperlink 'GAZ-24 Volga'
+    Use-Widget Button '^White$'
+    Use-Widget Button '^Add to Favourites$'
+    Use-Widget Button '^Add to my collection$'
+    Use-Widget Button '^Add to my collection$'
+    $null = Find-Widget Hyperlink '^View my model$'
+    Write-Output 'Catalogue model saved.'
+  } else {
+    $null = Find-Widget Hyperlink $name
+    Use-Widget Hyperlink 'GAZ-24 Volga'
+    $null = Find-Widget Text '^White$'
+    Use-Widget Hyperlink '^Favourites$'
+    $null = Find-Widget Hyperlink 'GAZ-24 Volga'
+    Write-Output 'Verified manual model and white Volga after restart.'
+  }
+}
+
 function Test-Library([string]$mode) {
-  $app = Start-Process -FilePath $binary -PassThru -Environment $testEnv
+  $app = Start-Process -FilePath $binary -PassThru
   try {
     for ($i=0; $i -lt 60; $i++) {
       Start-Sleep 1
@@ -110,16 +154,7 @@ function Test-Library([string]$mode) {
     }
     if ($firstInstallFailed) { throw 'Application launches, but the initial silent installation failed' }
     Write-Output 'Verified per-user installation, executable hash, application window, WebView2 and desktop navigation.'
-    $session = Get-NetTCPConnection -LocalPort $env:OMA_TEST_PORT -State Listen -ErrorAction SilentlyContinue
-    if (!$session) {
-      Write-Output "WebView test flag present: $($webview.CommandLine.Contains('--remote-debugging-port='))"
-      throw 'The test WebView did not expose a loopback connection for Playwright'
-    }
-    if ($session.LocalAddress -contains '127.0.0.1') { $env:OMA_TEST_ADDRESS = '127.0.0.1' }
-    elseif ($session.LocalAddress -contains '::1') { $env:OMA_TEST_ADDRESS = '[::1]' }
-    else { throw 'Expected a loopback-only browser connection' }
-    node ./tools/test-desktop-library.mjs $mode
-    if ($LASTEXITCODE) { throw "Library check failed: $mode" }
+    Test-Controls $mode
   } finally {
     if (!$app.HasExited) {
       $app.CloseMainWindow() | Out-Null

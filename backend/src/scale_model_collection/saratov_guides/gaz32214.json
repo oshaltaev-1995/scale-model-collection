@@ -3,8 +3,8 @@
   "number": "",
   "civilian_execution_id": null,
   "description": {
-    "ru": "У саратовской скорой через окна видны перегородка и неподвижные носилки. Часть медицинского оборудования знакома коллекционерам по РАФу. В хронике выпуска обозначение ГАЗ-32214 встречается уже в 2003 году, а машина скорой помощи с оборудованным салоном отдельно упомянута в 2004-м. Чем отличалась первая запись, ещё предстоит выяснить.",
-    "en": "Look through the side windows to see the partition and the fixed stretcher. Some of the medical equipment was adapted from the RAF ambulance. The GAZ-32214 designation appears in a 2003 chronology, with a separate entry in 2004 for the fitted ambulance. What the earlier entry represented is still unclear."
+    "ru": "У саратовской «скорой» через боковые окна видны перегородка и неподвижные носилки. Часть медицинского оборудования знакома по санитарному РАФу. У самой «ГАЗели» за годы выпуска несколько раз менялись решётка и форма фар.",
+    "en": "The side windows of the Saratov ambulance reveal a partition and a fixed stretcher. Some of the medical equipment is familiar from the RAF ambulance. The grille and headlamp shape changed several times during the GAZelle’s production run."
   },
   "generations": [
     {
@@ -37,8 +37,8 @@
         "en": "Rectangular headlamps and bright trim"
       },
       "text": {
-        "ru": "Решётка стала хромированной при прежних прямоугольных фарах. Весной 2011 года покупатели ещё встречали в продаже обе ранние версии и даже старую облицовку в паре с более новым бампером. Цвет поворотников и дисков сам по себе год выпуска не выдаёт.",
-        "en": "The bright grille still sits between rectangular lights. In spring 2011 buyers reported both early grilles on sale, even spotting the older trim with a newer bumper. The colour of the indicators or wheels alone cannot establish a year."
+        "ru": "При прежних прямоугольных фарах решётка стала хромированной. Встречается и сочетание ранней облицовки с более поздним бампером.",
+        "en": "The grille gained a chrome finish while the headlamps remained rectangular. Some cars combine the earlier grille with a later bumper."
       }
     },
     {
@@ -54,8 +54,8 @@
         "en": "The outer corners of the lights sweep up towards the wings"
       },
       "text": {
-        "ru": "На поздней скорой внешние углы фар поднялись. Кроме привычных белых машин с красной полосой появились жёлтые. У экземпляра на фотографии из торгового каталога августа 2012 года видны красный крест на борту и цифры «03» на капоте.",
-        "en": "Later ambulances have upswept headlights. Yellow examples joined the familiar white ones with a red stripe. A shop photograph from August 2012 shows a yellow ambulance with a red cross on the side and the emergency number 03 on the bonnet."
+        "ru": "У поздних «скорых» внешние углы фар приподняты. Наряду с привычными белыми машинами с красной полосой выпускали и жёлтые. Среди вариантов оформления — красный крест на борту и цифры «03» на капоте.",
+        "en": "Later ambulances have upswept headlamps. Yellow vehicles joined the familiar white ones with a red stripe. Markings include a red cross on the side and 03 on the bonnet."
       }
     }
   ],

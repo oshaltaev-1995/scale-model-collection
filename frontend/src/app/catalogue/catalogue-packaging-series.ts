@@ -69,7 +69,6 @@ interface Variant {
   label: Text;
   key: string;
   frontOnly?: boolean;
-  backOnly?: boolean;
   back?: string;
 }
 interface Chapter {
@@ -101,8 +100,8 @@ const rainbow = chapter(
   late,
   ['«Радуга»', 'The “Rainbow” box'],
   [
-    'У окна три цветные полосы поворачивают под прямым углом и огибают надпись MOSKVITCH. На обороте летний пейзаж соседствует с зимним. В одной и той же «Радуге» продавали разные кузова. На клапанах часто встречаются два артикула — 51Д у обычных моделей и 96Д у машин с тамповкой.',
-    'Three stripes turn around the window and frame MOSKVITCH. Summer and winter scenes share the back. This carton held several body styles. The flaps often carry 51Д for a standard car or 96Д for a pad-printed one.',
+    'Цветные полосы огибают окно и надпись MOSKVITCH. На обороте соседствуют зимний и летний пейзажи. В «Радугу» укладывали и седаны, и универсалы, и фургоны. На клапане у обычных моделей встречается артикул 51Д, у машин с тампопечатью — 96Д.',
+    'Coloured stripes frame the window and the MOSKVITCH name. Winter and summer scenes share the back. The Rainbow carton housed saloons, estates and vans. Flaps often carry 51Д for standard models and 96Д for pad-printed ones.',
   ],
   box('rainbow'),
 );
@@ -110,8 +109,8 @@ const games = chapter(
   ['Около 1978–1981 годов', 'Around 1978–1981'],
   ['К московской Олимпиаде', 'The Moscow Olympics'],
   [
-    'У оранжево-белой коробки вдоль окна идёт чёрная полоса с надписью «Автомобили СССР». На торце видна эмблема Игр. Этот рисунок встречается на упаковке разных машин, а олимпийский выпуск выдают эмблема на кузове и артикул на клапане.',
-    'A black band below the window reads “Автомобили СССР”. The Games emblem is on the end. Several cars shared the orange and white carton. The marking on the body and the product code on the flap help identify an Olympic edition.',
+    'За окном оранжево-белой коробки виден жёлтый вкладыш. Под окном на чёрной полосе напечатано «Автомобили СССР», на торце — эмблема московской Олимпиады. В таких коробках продавали и седаны, и универсалы.',
+    'A yellow insert shows through the window of the orange and white carton. A black band below the window reads “Автомобили СССР”, and the Moscow Olympics emblem appears on the end. Saloons and estates shared this design.',
   ],
   box('olympic'),
 );
@@ -135,8 +134,8 @@ const ladaNeo = chapter(
   ['С весны 1977 года', 'From spring 1977'],
   ['Голубая NOVOEXPORT', 'The blue NOVOEXPORT carton'],
   [
-    'Под окном голубой коробки тянется красная полоса с белыми буквами. На обороте седан и универсал впервые оказались рядом, каждый со своей подписью. Для обеих машин хватало одной коробки. Остатки этого тиража попадались ещё в девяностые.',
-    'A red band with white lettering runs under the window. The saloon and estate appear side by side, each with its own caption. The carton served both models. Old stock was still turning up in the 1990s.',
+    'Седан и универсал получили общую голубую коробку. На обороте под каждой фотографией стоит свой индекс, а под окном белыми буквами на красной полосе напечатано NOVOEXPORT.',
+    'The saloon and estate came to share a blue box. Each photograph on the back has its own model number. White NOVOEXPORT lettering fills the red band below the window.',
   ],
   box('lada-neo'),
 );
@@ -163,8 +162,8 @@ const volgaEarly = chapter(
   ['Около 1978–1979 годов', 'Around 1978–1979'],
   ['Первые «Волги»', 'Early Volga boxes'],
   [
-    'У ранней красной коробки под окном крупно напечатано NOVOEXPORT. На обороте на двух осенних фотографиях видны сразу оба кузова — синий седан и оранжевый универсал.',
-    'The early red box has NOVOEXPORT in large letters below the window. Two autumn photographs on the back show a blue saloon and an orange estate.',
+    'Под окном ранней красной коробки крупно напечатано NOVOEXPORT. На обороте две осенние фотографии — с синим седаном и оранжевым универсалом. Такую коробку использовали для обеих «Волг».',
+    'The red carton has large NOVOEXPORT lettering beneath the window. Two autumn photographs on the back show a blue saloon and an orange estate. Both Volgas shared this design.',
   ],
   box('volga-neo'),
 );
@@ -172,18 +171,18 @@ const volga = chapter(
   ['Конец 1970-х — начало 1990-х', 'Late 1970s – early 1990s'],
   ['Золотая и белая «Волга»', 'Gold and white Volga lettering'],
   [
-    'На чёрной полосе под окном название «Волга» сначала тиснили золотом. На обороте рядом с фотографией оставалась надпись «ГАЗ-24». В середине восьмидесятых появился вариант с белыми буквами и без этой подписи. Старые коробки ещё встречались в 1987 году.',
-    'The name on the black band was initially stamped in gold, with “ГАЗ-24” beside the photograph on the back. White lettering and a back without the caption followed. The gold version was still in use in 1987.',
+    'Сначала слово «Волга» на чёрной полосе под окном тиснили золотом. На обороте рядом с фотографией седана стояло «ГАЗ-24». Во второй половине восьмидесятых появились коробки с белыми буквами под окном и без индекса на обороте. Некоторое время оба варианта выпускали параллельно.',
+    'The Volga name was originally stamped in gold on the black band below the window, with ГАЗ-24 beside the saloon on the back. In the second half of the 1980s a version appeared with white lettering and no number on the reverse. Both designs were in use for a time.',
   ],
   box('volga', ['Золотая надпись', 'Gold lettering']),
   box('volga-white', ['Белая надпись', 'White lettering']),
 );
 const volgaRu = chapter(
-  ['С начала девяностых', 'From the early 1990s'],
+  ['1990-е годы', '1990s'],
   ['«Автомобили России»', '“Cars of Russia”'],
   [
-    'У российской коробки сохранилась знакомая красная рамка. Изменилось то, что под окном. Место названия «Волга» на чёрной полосе заняла надпись «Автомобили России».',
-    'The familiar red surround remained, but the black band under the window now read “Автомобили России” in place of the Volga name.',
+    'В девяностые на чёрной полосе под окном вместо «Волги» ненадолго появилась надпись «Автомобили России». Красная рамка осталась прежней. Вскоре «Волги» стали упаковывать в универсальные белые коробки «Агата».',
+    'For a short time in the 1990s, “Автомобили России” replaced the Volga name on the black band below the window. The familiar red surround remained. Volgas then moved to Agat’s standard white cartons.',
   ],
   front('volga-ru'),
 );
@@ -218,8 +217,8 @@ const rbBrown = chapter(
   ['Разные годы', 'Various years'],
   ['Бордовая RUSSO•BALT', 'The burgundy RUSSO•BALT carton'],
   [
-    'У бордового варианта под окном справа уместилась английская надпись COLLECTION SCALE MODEL OF CARS. Золотые буквы отбрасывают длинную тень. Похожая коричневая упаковка встречалась вновь уже в двухтысячных, так что по цвету картона год выпуска определить трудно.',
-    'Small English lettering fills the lower right corner. The gold letters cast long shadows. Similar brown cartons returned in the 2000s, so colour alone is a poor guide to age.',
+    'У бордовой коробки под окном справа стоит английская надпись COLLECTION SCALE MODEL OF CARS. От красной коробки её отличают и длинные тени золотистых букв RUSSO•BALT.',
+    'On the burgundy box the words COLLECTION SCALE MODEL OF CARS appear below the window on the right. The long shadows cast by the gold RUSSO•BALT letters also distinguish it from the red version.',
   ],
   front('rb-brown'),
 );
@@ -270,7 +269,6 @@ function gazelle(body: Text): Chapter {
     artCaption: ['Перечень моделей', 'Model list'],
   };
 }
-const artOnly = (key: string, label: Text): Variant => ({ key, label, backOnly: true });
 
 const histories: Record<Key, Chapter[]> = {
   a3: [
@@ -376,10 +374,10 @@ const histories: Record<Key, Chapter[]> = {
       '1976–1978',
       ['Две патрульные коробки', 'Two patrol cartons'],
       [
-        'На первом рисунке над жёлтым седаном крупно написано «Патрульная». В 1978 году появилась жёлтая коробка с синей полосой PATROL CAR. На ней хорошо видны маячок и герб на двери. В девяностые старую патрульную упаковку использовали ещё раз.',
-        'The first design reads “Патрульная” above a yellow saloon. A yellow box with a blue PATROL CAR band followed in 1978. The picture shows the beacon and door crest. Old patrol cartons returned in the 1990s.',
+        'У первой патрульной коробки красный и синий торцы со знаком «Новоэкспорта». Под окном слева стоит А8, рядом — «Автомобили СССР». На обороте над жёлтым седаном с синим маячком напечатано «Патрульная». В 1978 году появилась жёлтая коробка с надписью PATROL CAR на синей полосе.',
+        'The first patrol carton has one red end and one blue end, both with the Novoexport emblem. Below the window, А8 sits to the left of “Автомобили СССР”. On the back, “Патрульная” appears above a yellow saloon with a blue beacon. A yellow box with PATROL CAR on a blue band appeared in 1978.',
       ],
-      artOnly('patrol-ru', ['Патрульная', 'Патрульная']),
+      box('patrol-ru', ['Патрульная', 'Патрульная']),
       box('patrol-en', ['Patrol Car', 'Patrol Car']),
     ),
     {
@@ -395,8 +393,8 @@ const histories: Record<Key, Chapter[]> = {
       early,
       ['Декаль «ИЖ»', 'The ИЖ transfer'],
       [
-        'Для ижевской модели приспособили коробку обычного 412-го с зимней дорогой. К печатному оформлению добавляли небольшую переводную надпись «ИЖ». Сам индекс А10 отлит на днище машинки.',
-        'The Izhevsk car used the winter-road carton from the standard 412. A small ИЖ transfer was added to the printed design. The A10 number appears on the base of the model.',
+        'Для ижевского 412-го использовали коробку с тем же зимним пейзажем, что и для московского. Поверх печатного рисунка наносили переводную надпись «ИЖ».',
+        'The Izhevsk 412 used the same winter-road carton as its Moscow counterpart, with an ИЖ transfer applied over the printed design.',
       ],
     ),
     neo,
@@ -405,8 +403,8 @@ const histories: Record<Key, Chapter[]> = {
     {
       ...neo,
       body: [
-        'Когда в 1977 году появился «Комби», у саратовского семейства уже была общая красная коробка. На её торце среди других названий встречается «ИЖ-1500». Так пятидверный «Комби» можно узнать по упаковке, хотя на обороте изображена совсем другая машина.',
-        'When the Kombi arrived in 1977 the family already shared a red carton. “ИЖ-1500” appears in the list on the end even though the picture on the back shows a different car.',
+        'С 1977 года «Комби» упаковывали в общую красную коробку NOVOEXPORT. На обороте изображён седан, а обозначение пятидверной модели «ИЖ-1500» можно найти в перечне на торце.',
+        'From 1977 the Kombi came in the shared red NOVOEXPORT box. A saloon appears on the back, with the five-door ИЖ-1500 listed on the end panel.',
       ],
     },
     rainbow,
@@ -415,8 +413,8 @@ const histories: Record<Key, Chapter[]> = {
     {
       ...rainbow,
       body: [
-        'Пикап вышел, когда в ходу уже была «Радуга». На коробке он входит в общий перечень «Москвичей». На клапанах встречается знакомый по легковым машинам артикул 51Д. У части пикапов начала восьмидесятых есть и собственный штамп 98Д. Последнюю восьмёрку на слабом оттиске легко принять за шестёрку.',
-        'The pickup arrived when Rainbow cartons were already in use. It appears on the list alongside the passenger cars and sometimes shares their 51Д code. Some early 1980s pickups have a separate 98Д stamp. A faint 8 can look like a 6.',
+        'Пикап появился, когда разные «Москвичи» уже делили одну «Радугу». Его название добавили в общий перечень на коробке. Наряду с артикулом 51Д на клапанах встречается собственный артикул пикапа — 98Д.',
+        'The pickup joined the list on the Rainbow carton already shared by several Moskviches. The flaps can carry either the common 51Д or the pickup’s own 98Д code.',
       ],
     },
   ],
@@ -425,8 +423,8 @@ const histories: Record<Key, Chapter[]> = {
       ['Конец 1980-х годов', 'Late 1980s'],
       ['На коробке раньше, чем внутри', 'On the box before it was inside'],
       [
-        'Красный 2141-й появился на рисунке раньше, чем готовая миниатюра поступила в продажу. Пока её ждали, в такие коробки укладывали в том числе 408-е и 412-е. Коллекционеры прозвали коробку «с терминатором» из-за водителя в тёмных очках.',
-        'The red 2141 appeared in print before the miniature went on sale. The 408 and 412 were among the cars sold in the meantime in this carton, nicknamed the Terminator after the driver in sunglasses.',
+        'Красный «Москвич-2141» появился на коробке ещё до выхода самой миниатюры. В такие коробки поначалу укладывали и прежние седаны — 408-й и 412-й.',
+        'A red Moskvich 2141 appeared on the carton before the miniature went on sale. Early boxes with this design also held the older 408 and 412 saloons.',
       ],
       box('late'),
     ),
@@ -434,8 +432,8 @@ const histories: Record<Key, Chapter[]> = {
       ['Серийные выпуски', 'Production models'],
       ['От «Радуги» до «Агата»', 'From Rainbow to Agat'],
       [
-        'Сам пятидверный «Москвич» встречается и в коробке MOSKVITCH с цветными полосами. У более позднего «Агата» под окном появились название предприятия и полное обозначение «Москвич-2141».',
-        'The five-door car itself can be found in the striped MOSKVITCH box. Later Agat packaging gives both the maker and the full Москвич-2141 designation below the window.',
+        'Пятидверный «Москвич» выпускали и в «Радуге» с цветными полосами вокруг надписи MOSKVITCH. Затем её сменила универсальная белая коробка «Агата». На более поздних коробках под окном печатали полное название модели — «Москвич-2141».',
+        'The five-door Moskvich also came in the Rainbow box with coloured stripes around MOSKVITCH. Agat’s standard white carton followed. Later cartons carried the full Moskvich 2141 name below the window.',
       ],
       box('rainbow', ['Радуга', 'Rainbow']),
       front('silver-2141', ['Агат', 'Agat']),
@@ -459,8 +457,8 @@ const histories: Record<Key, Chapter[]> = {
       early,
       ['Своя коробка для универсала', 'A box for the estate'],
       [
-        'У «двушки» на торце вместо 2101 стоит 2102. На оранжево-красной коробке под окном светлыми буквами набрано NOVOEXPORT, а справа от надписи виден знак экспортного объединения. В такой коробке сохранилась и машинка цвета охры.',
-        'The estate carries 2102 on the end. On the orange-red carton pale NOVOEXPORT lettering runs below the window, with the export emblem to the right. An ochre estate survives in this design.',
+        'На обороте красной коробки А11 рядом с эмблемой ВАЗа нарисован красный универсал. Над ним — «ЛАДА-2102». Под окном напечатано NOVOEXPORT, справа от надписи — знак экспортного объединения.',
+        'The back of the red А11 box shows a red estate beside the VAZ badge, with “ЛАДА-2102” above it. The exporter’s emblem sits to the right of NOVOEXPORT below the window.',
       ],
       box('lada02'),
     ),
@@ -504,8 +502,8 @@ const histories: Record<Key, Chapter[]> = {
     {
       ...volgaEarly,
       body: [
-        'У оливкового универсала сохранилась коробка за март 1979 года. На обороте он делит место с седаном, а под окном крупными буквами напечатано NOVOEXPORT. Вскоре здесь появилось название самой машины.',
-        'An olive estate survives with a carton dated March 1979. The reverse shows both body styles, while NOVOEXPORT fills the band under the window. The car’s own name would soon take its place.',
+        'Первые универсалы ГАЗ-24-02 упаковывали в красную коробку с надписью NOVOEXPORT под окном. На обороте рядом с оранжевым универсалом изображён синий седан. Позже место экспортной надписи заняло название «Волга».',
+        'Early GAZ-24-02 estates came in a red carton with NOVOEXPORT below the window. On the back an orange estate appears beside a blue saloon. The Volga name later replaced the export lettering.',
       ],
     },
     volga,
@@ -524,10 +522,10 @@ const histories: Record<Key, Chapter[]> = {
     ),
     chapter(
       ['1980-е годы', '1980s'],
-      ['Что скрывает синяя коробка', 'What the blue box held'],
+      ['Синяя коробка', 'The blue carton'],
       [
-        'Синюю коробку с цветной окантовкой окна придумали для электрифицированной «Чайки». Позднее в неё попадали и обычные ГАЗ-13. Известен такой комплект 1987 года с пластмассовым днищем.',
-        'The striped blue box was designed for the electric Chaika but later also held regular cars. One such 1987 example has a plastic base.',
+        'Синюю коробку с цветной окантовкой окна сначала выпускали для модели с работающими фарами. Позже в неё укладывали и обычные ГАЗ-13 с артикулом 100Д.',
+        'The blue carton with coloured stripes around the window was designed for the model with working lights. It later housed standard GAZ-13s with product code 100Д as well.',
       ],
       box('chaika-blue'),
     ),
@@ -537,17 +535,17 @@ const histories: Record<Key, Chapter[]> = {
       ['Начало 1980-х годов', 'Early 1980s'],
       ['«Чайка» с подсветкой', 'The light-up Chaika'],
       [
-        'У синей коробки окно обведено белой, голубой и золотистой полосами. На обороте такие же полосы тянутся за чёрным автомобилем. Самая важная деталь здесь — мелкое слово «электрифицированная» под названием «Чайка».',
-        'White, blue and gold lines frame the window and trail behind the black car on the back. The small word “электрифицированная” under Чайка identifies the electric version.',
+        'На синей коробке белая, голубая и золотистая полосы огибают окно и продолжаются на обороте за чёрным автомобилем. Под названием «Чайка» мелко напечатано «электрифицированная».',
+        'White, blue and gold stripes frame the window of the blue carton and trail behind a black car on the back. Small lettering below Чайка reads “электрифицированная”.',
       ],
       box('chaika-blue'),
     ),
     chapter(
       ['Вторая половина 1980-х', 'Late 1980s'],
-      ['Второй срок коробки', 'A second life for the box'],
+      ['Одна коробка для двух версий', 'One carton for two versions'],
       [
-        'В сохранившейся коробке со штампом «II 89» указан артикул 100Д и цена 9 рублей 40 копеек. К этому времени старую упаковку уже использовали для обычных «Чаек». У самой модели с подсветкой сохранились контакты и проводка.',
-        'A surviving carton stamped “II 89” carries code 100Д and a price of 9 roubles 40 kopecks. By then the design was also used for regular cars. The light-up model has electrical contacts and wiring.',
+        'Позже в синие коробки укладывали и обычные «Чайки». Разобраться в комплектации помогают артикулы на вкладышах. У модели с работающими фарами это 169Д, у обычной — 100Д.',
+        'The blue carton later housed standard Chaikas as well. The inserts distinguish the versions. Code 169Д identifies the car with working lights and 100Д the standard model.',
       ],
     ),
   ],
@@ -576,9 +574,10 @@ const histories: Record<Key, Chapter[]> = {
       ['Конец 1970-х — начало 1980-х', 'Late 1970s – early 1980s'],
       ['Широкая коробка с ложементом', 'The wide tray box'],
       [
-        'Ранний РАФ стоял в глубоком формованном ложементе. На коробке даже объясняли, как освободить машинку. У обычного микроавтобуса встречается артикул 133Д. У РАФа с переводной полосой сохранилась коробка за октябрь 1980 года со штампом 134Д и ценой 6 рублей 50 копеек.',
-        'Early minibuses sat in a deep moulded tray. The carton explained how to remove the model. A standard bus can carry code 133Д. One with a transfer stripe survives in an October 1980 carton marked 134Д and priced at 6 roubles 50 kopecks.',
+        'Ранние РАФ-2203 укладывали в глубокий светлый ложемент, который коллекционеры называют «корытом». Под окном широкой коробки идёт надпись «Latvija · Латвия». На коробке печатали инструкцию, как вынуть микроавтобус. Обычной модели соответствовал артикул 133Д, а на упаковке версии с переводной полосой встречается 134Д.',
+        'Early RAF-2203 minibuses sat in a deep, pale moulded tray. The wide box bore the words “Latvija · Латвия” below the window and included instructions for removing the model. Standard versions carried code 133Д, while cartons for the version with a transfer stripe can bear 134Д.',
       ],
+      front('raf-tray'),
     ),
     raf,
   ],
@@ -588,9 +587,10 @@ const histories: Record<Key, Chapter[]> = {
       ['1980 год и последующие выпуски', '1980 and later releases'],
       ['Олимпийский РАФ', 'The Olympic RAF'],
       [
-        'На коробке олимпийского РАФа рядом с артикулом 134Д-ОЛ можно встретить цену 8 рублей 50 копеек. Внутри микроавтобус стоял в формованном ложементе. В описании Игр менялось время глагола. В одних экземплярах микроавтобусы ещё «будут обеспечивать» работу Олимпиады, в других уже «обеспечивали». Когда именно сменился текст, пока неясно.',
-        'The Olympic RAF carton can carry code 134Д-ОЛ and a price of 8 roubles 50 kopecks. Inside, the vehicle sat in a moulded tray. Two versions describe the minibuses’ work at the Games, one in the future tense and the other in the past. The date of the change remains uncertain.',
+        'Олимпийский РАФ выпускали в той же широкой коробке с ложементом, что и ранний РАФ-2203. У олимпийской версии свой артикул — 134Д-ОЛ. В одном варианте текста на коробке о работе РАФов на Играх говорится в будущем времени, в другом — в прошедшем.',
+        'The Olympic RAF shared the early RAF-2203’s wide box and moulded tray, but had its own product code, 134Д-ОЛ. Two versions of the text describe the work of the RAF minibuses at the Games, one in the future tense and the other in the past.',
       ],
+      front('raf-tray'),
     ),
   ],
   a22: [
@@ -660,8 +660,8 @@ const histories: Record<Key, Chapter[]> = {
       ['Советские выпуски', 'Soviet production'],
       ['Готовая машина и набор', 'Built model and kit'],
       [
-        'На коробках готового «Эскорта» встречается артикул 143Д, на наборах для сборки — 149Д. Выпускал «Эскорт» и Горьковский автозавод. В его голубой коробке сохранился бумажный вкладыш с артикулом СГО-876Д.',
-        'The assembled Escort carries code 143Д and the kit 149Д. The Gorky factory also made an Escort. A surviving paper slip in its blue box gives code СГО-876Д.',
+        'У готового саратовского «Эскорта» на коробке стоит артикул 143Д, у набора для самостоятельной сборки — 149Д. Горьковский автозавод выпускал свой вариант с обозначением СГО-876Д на вкладыше.',
+        'The ready-built Saratov Escort carried code 143Д and the kit 149Д. The Gorky factory used СГО-876Д on the insert for its version.',
       ],
     ),
   ],
@@ -687,8 +687,8 @@ const histories: Record<Key, Chapter[]> = {
     {
       ...volga,
       body: [
-        'На коробке за ноябрь 1981 года у патрульной «Волги» есть прорези под колёса. Встречается и длинный вкладыш со штампом 120Д. Этот артикул ставили также на другие седаны с печатью на кузове, поэтому важны и рисунок на дверях, и оборудование на крыше.',
-        'A November 1981 patrol Volga box has wheel slots. A long card insert can carry code 120Д, also used on other printed saloons. Door markings and roof equipment help distinguish the patrol car.',
+        'Патрульную «Волгу» укладывали в красную коробку с прорезями под колёса. На длинном вкладыше встречается штамп 120Д. Такой артикул был и у других седанов с тампопечатью.',
+        'The patrol Volga came in a red carton with slots for the wheels. A long insert can carry the 120Д stamp, a code shared with other pad-printed saloons.',
       ],
     },
   ],
@@ -728,8 +728,8 @@ const histories: Record<Key, Chapter[]> = {
       ['Со второй половины 1980-х годов', 'From the second half of the 1980s'],
       ['«Волга» из Саратова и из Горького', 'Volgas from Saratov and Gorky'],
       [
-        'Саратовский ГАЗ-3102 встречается в красной коробке «Волга» с белыми буквами на чёрной полосе. Такой же рисунок знаком по ГАЗ-24. Уточнить происхождение комплекта помогает артикул 310Д на клапане. У горьковской модели был свой вкладыш СГО-1015Д и отдельная жёлто-красная коробка «Сувенир».',
-        'The 3102 can come in a carton that looks just like the GAZ-24 box, with the same black band and two body styles on the back. Saratov examples carry code 310Д. The Gorky version has its own СГО-1015Д slip and a separate yellow and red souvenir design.',
+        'Саратовский ГАЗ-3102 упаковывали в том числе в знакомую по ГАЗ-24 красную коробку с белой надписью «Волга» на чёрной полосе. На клапане у 3102-го стоит артикул 310Д. У горьковской модели была своя жёлто-красная коробка «Сувенир» с вкладышем СГО-1015Д.',
+        'One carton used for the Saratov GAZ-3102 was the red GAZ-24 box with the Volga name in white on a black band. The flap for the 3102 carried code 310Д. The Gorky version had a yellow and red Souvenir box with a СГО-1015Д insert.',
       ],
       box('volga-white'),
     ),
@@ -752,8 +752,8 @@ const histories: Record<Key, Chapter[]> = {
       ['С конца 1986 года', 'From late 1986'],
       ['Звезда на торце', 'A star on the end'],
       [
-        'У зелёной коробки красная звезда на торце переходит в диагональные полосы у окна. На обороте изображён красный микроавтобус. Сохранилась коробка «Тантала» со штампом за декабрь 1986 года. У других выпусков на похожем картоне встречается этикетка УАЗа.',
-        'The red star on the end of the green carton leads into diagonal bands by the window. A red minibus appears on the back. A surviving Tantal box is stamped December 1986. Similar cartons can have a UAZ label.',
+        'От красной звезды на торце зелёной коробки к окну идут диагональные полосы. На обороте изображён красный микроавтобус. На клапанах встречаются штампы «Тантала» и этикетки Ульяновского автозавода.',
+        'Diagonal stripes run from the red star on the end of the green carton to the window. A red minibus appears on the back. The flaps can carry a Tantal stamp or a label from the Ulyanovsk factory.',
       ],
       box('uaz452'),
     ),
@@ -763,8 +763,8 @@ const histories: Record<Key, Chapter[]> = {
       ['С конца 1980-х годов', 'From the late 1980s'],
       ['Автомобиль с гравюры', 'An engraved motor car'],
       [
-        'Спереди у ГАЗ-А синяя рамка и чёрная полоса с красными буквами. На обороте между двумя красными полями помещён чёрно-белый рисунок открытого автомобиля. Одна из ранних известных коробок датирована февралём 1989 года.',
-        'The front of the GAZ-A carton has a blue surround and red lettering on black. A monochrome picture of the open car sits between two red panels on the back. One early example is dated February 1989.',
+        'У коробки ГАЗ-А синяя рамка и чёрная полоса с красными буквами под окном. На обороте между двумя красными полями помещён чёрно-белый рисунок открытого автомобиля.',
+        'The GAZ-A carton has a blue surround and a black band with red lettering under the window. A black-and-white drawing of the open car sits between two red panels on the back.',
       ],
       box('gaza'),
     ),
@@ -773,8 +773,8 @@ const histories: Record<Key, Chapter[]> = {
     {
       ...vaz57,
       body: [
-        '«Пятёрка» и «семёрка» делили одну синюю коробку с надписью «Жигули». С оборота на нас смотрят два красных седана. Под фотографиями ещё стоят оба индекса, VAZ-2105 и VAZ-2107. У одной из первых «пятёрок» на клапане сохранилась дата — август 1984 года.',
-        'The two saloons shared a blue box marked Жигули. On the back each red car still has its own caption, VAZ-2105 or VAZ-2107. The flap on one early 2105 box is dated August 1984.',
+        '«Пятёрка» и «семёрка» делили одну синюю коробку с надписью «Жигули». На обороте поместили фотографии двух красных седанов. Под каждым снимком напечатали индекс машины — VAZ-2105 или VAZ-2107.',
+        'The 2105 and 2107 shared a blue Zhiguli carton. Two red saloons appeared on the back, with VAZ-2105 and VAZ-2107 printed below the respective photographs.',
       ],
     },
     vazRu,
@@ -817,8 +817,8 @@ const histories: Record<Key, Chapter[]> = {
       ['1990-е годы', '1990s'],
       ['«Самара» с багажником', 'The Samara saloon'],
       [
-        'У седана 21099 за задним стеклом видна короткая крышка багажника. По ней его легко отличить в окне общей синей коробки ВАЗ от похожей спереди «девятки». К концу десятилетия встречаются и модели на подставке. Какая упаковка была у самых первых седанов, пока неизвестно.',
-        'A short boot lid behind the rear glass distinguishes the 21099 from the five-door Samara in the shared blue VAZ box. Some late 1990s examples sit on display bases. The very first carton has yet to be identified.',
+        'В окне общей синей коробки ВАЗ хорошо видна короткая крышка багажника. По ней седан 21099 легко отличить от пятидверной «девятки». К концу девяностых появились и модели на подставке.',
+        'The short boot lid visible through the window of the shared blue VAZ carton distinguishes the 21099 saloon from the five-door 2109. By the late 1990s some examples came on display bases.',
       ],
       box('lada-ru'),
     ),
@@ -828,16 +828,16 @@ const histories: Record<Key, Chapter[]> = {
       ['Со второй половины 1990-х годов', 'From the late 1990s'],
       ['«Десятка» на подставке', 'The 2110 on a plinth'],
       [
-        'У ранних ВАЗ-2110 «Аргона» под колёсами появилась отдельная подставка. Вместе с ней в коробку вкладывали листок с данными модели. До этого несколько разных ВАЗов годами делили синюю коробку с двумя красными седанами.',
-        'The early Argon 2110 sat on its own plinth and came with a model-specific insert. Several earlier VAZ models had shared a blue carton showing two red saloons for years.',
+        'Ранние ВАЗ-2110 «Аргона» ставили на отдельную подставку. В коробку вместе с машиной вкладывали листок с данными модели.',
+        'Early Argon VAZ-2110s came on individual display bases. A slip with the model details accompanied the car in the box.',
       ],
     ),
     chapter(
       ['2000-е годы', '2000s'],
       ['Серебристая коробка', 'The silver carton'],
       [
-        'У «Агата» название ВАЗ-2110 вынесли под окно. Даже когда коробки стоят вплотную друг к другу, индекс виден в правом нижнем углу.',
-        'Agat placed the VAZ-2110 designation under the window. It remains visible at the bottom right even when the boxes stand side by side.',
+        'На коробке «Агата» в правом нижнем углу под окном напечатан индекс ВАЗ-2110.',
+        'On the Agat carton, VAZ-2110 is printed at the lower right below the window.',
       ],
       front('silver-2110'),
     ),
@@ -847,8 +847,8 @@ const histories: Record<Key, Chapter[]> = {
       ['2000-е — начало 2010-х', '2000s – early 2010s'],
       ['От прозрачного бокса к рифлёному картону', 'From a clear case to corrugated card'],
       [
-        'Для ВАЗ-2112 начала двухтысячных упоминают прозрачный бокс. Точные годы его выпуска пока неизвестны. Сохранились и более поздние «двенадцатые» в коробках «Инкотекса» из рифлёного картона.',
-        'Early five-door 2112s are reported in clear cases. The exact years of use are still uncertain. Later examples survive in corrugated Incotex cartons.',
+        'В начале двухтысячных ВАЗ-2112 встречался в прозрачном боксе. Позднее «Инкотекс» выпускал «двенадцатую» в коробке из рифлёного картона.',
+        'The VAZ-2112 could be found in a clear display case in the early 2000s. Incotex later supplied the model in a corrugated carton.',
       ],
     ),
   ],
@@ -857,8 +857,8 @@ const histories: Record<Key, Chapter[]> = {
       russia,
       ['Два поколения «Нивы»', 'Two generations of Niva'],
       [
-        'На знакомой зелёной коробке напечатано LADA 2121. У «Тайги» в индексе на одну цифру больше — 21213. Даже без вкладыша её выдаёт задняя дверь, которая опускается почти до бампера. Первую коробку с полным обозначением 21213 ещё предстоит датировать.',
-        'The familiar green box reads LADA 2121. The Taiga carries an extra digit, 21213. Even without its insert, the tailgate reaching almost to the bumper identifies the later car. The earliest carton bearing the full 21213 number is still undated.',
+        'На зелёной коробке ранней «Нивы» стоит обозначение LADA 2121. У «Тайги» индекс длиннее на одну цифру — 21213. Через окно её легко узнать по задней двери, которая опускается почти до бампера.',
+        'The green box of the original Niva reads LADA 2121. The Taiga adds a digit to the model number, 21213. Its tailgate reaches almost to the bumper and is visible through the window.',
       ],
     ),
   ],
@@ -867,8 +867,8 @@ const histories: Record<Key, Chapter[]> = {
       ['С конца 1990-х годов', 'From the late 1990s'],
       ['«Бизон» под тентом', 'Under the Bizon’s canvas top'],
       [
-        'Пикап на базе «Нивы» встречается под двумя названиями — «Нива-Бизон» и ФВК-2302. За кабиной виден грузовой кузов с тентом, который нередко отличается по цвету от самой кабины. Каким был первый заводской вкладыш «Бизона», пока неизвестно.',
-        'The pickup appears under both Niva and its own name, Bizon. Its full designation is FVK-2302. The cargo bed directly behind the cab often has a contrasting canvas top. The first factory insert has yet to be identified.',
+        'Пикап известен под названиями «Нива-Бизон» и ФВК-2302. Цвет тента нередко отличается от цвета кабины. Как выглядел вкладыш первых выпусков, пока неизвестно.',
+        'The pickup is known as both Niva-Bizon and FVK-2302. The canvas cover often differs in colour from the cab. The design of the earliest insert is still unknown.',
       ],
     ),
   ],
@@ -877,8 +877,8 @@ const histories: Record<Key, Chapter[]> = {
       ['Комплектация', 'Set contents'],
       ['Полевая кухня за УАЗом', 'The field kitchen behind a UAZ'],
       [
-        'Под общим названием «УАЗ с прицепом» встречаются разные комплекты. Иногда за автомобилем стоит полевая кухня. Её выдают крышки котлов и дымовая труба. У грузового ГАЗ-704 на том же месте обычный кузов с бортами. Отдельная заводская коробка с обозначением КП-2-48 пока неизвестна.',
-        'The description “UAZ with trailer” may also refer to a field kitchen. Boiler lids and a chimney distinguish it from the plain cargo bed of a GAZ-704. A dedicated factory carton marked КП-2-48 has yet to be documented.',
+        'В длинной коробке «УАЗ с прицепом» за автомобилем могла стоять полевая кухня. Через окно у неё видны крышки котлов и дымовая труба. В другом варианте комплекта это место занимает бортовой прицеп ГАЗ-704.',
+        'The long UAZ with Trailer carton could hold a field kitchen behind the vehicle. The pot lids and chimney are visible through the window. Another version of the set has a GAZ-704 dropside trailer in the same space.',
       ],
     ),
   ],
@@ -907,8 +907,8 @@ const histories: Record<Key, Chapter[]> = {
         ['Советские выпуски', 'Soviet production'],
         ['«Беларусь» и «Трактороэкспорт»', 'Belarus and Traktoroexport'],
         [
-          'В узком чёрном обрамлении окна видны высокие задние колёса трактора. Над окном напечатано MTZ-82, сверху — Belarus. Почти весь чёрный оборот отдан названию TRAKTOROEXPORT. На одной из таких коробок уцелел штамп от 16 февраля 1991 года.',
-          'Tall rear wheels fill the black-edged window. MTZ-82 appears above it and Belarus on top. TRAKTOROEXPORT fills the black reverse. One surviving carton bears a stamp dated 16 February 1991.',
+          'На чёрной рамке над окном напечатано MTZ-82, на верхней грани — Belarus. Почти весь оборот занимает надпись TRAKTOROEXPORT.',
+          'MTZ-82 appears on the black surround above the window, with Belarus on top. The TRAKTOROEXPORT name fills most of the back panel.',
         ],
         box('tractor'),
       ),
@@ -940,8 +940,8 @@ const histories: Record<Key, Chapter[]> = {
   ],
   'gaz2705-fire': [
     gazelle([
-      'На борту пожарного фургона читается «Москва, 15». На общей коробке поздних «ГАЗелей» такой строки нет. В перечень попал сам фургон 2705, без номера пожарной части. По этому перечню нельзя установить, как упаковывали первые машины со старой облицовкой.',
-      'The fire van carries “Москва, 15” on its side. The later family carton lists the underlying 2705 van without a fire station number. This list leaves the original packaging of the early grille version an open question.',
+      'На поздней общей коробке «ГАЗелей» в списке моделей указан фургон ГАЗ-2705. Надпись «Москва, 15» есть только на борту самой пожарной машины.',
+      'The later shared GAZelle carton lists the GAZ-2705 van. The fire station marking “Москва, 15” appears only on the side of the vehicle.',
     ]),
   ],
   gaz3221: [
@@ -970,14 +970,48 @@ const histories: Record<Key, Chapter[]> = {
   ],
 };
 
-export function lineEditions(id: string | undefined, russian: boolean): BoxEdition[] | undefined {
+export const moskvichLate: Text = [
+  'В девяностые рисунок «Радуги» сохранили, но печатали его уже на более шероховатом картоне. Следующей упаковкой для «Москвичей» стала универсальная белая коробка «Агата».',
+  'In the 1990s the Rainbow artwork was printed on rougher card. Agat’s standard white carton was the next box used for the Moskvich range.',
+];
+const zhiguliLate: Text = [
+  'В девяностые на смену цветным коробкам «Жигулей» пришла универсальная белая коробка «Агата».',
+  'In the 1990s Agat’s standard white carton replaced the colourful Zhiguli boxes.',
+];
+const rafLate: Text = [
+  'В девяностые привычную коробку с разноцветными полосами и крупными буквами RAF сменила универсальная белая коробка «Агата».',
+  'In the 1990s Agat’s standard white carton replaced the striped box with the large RAF lettering.',
+];
+// Only editions still in production during the change of packaging share this closing.
+const laterBoxes: Partial<Record<Key, Text>> = {
+  a3: moskvichLate,
+  a4: moskvichLate,
+  a5: moskvichLate,
+  a6: moskvichLate,
+  a8: moskvichLate,
+  a12: moskvichLate,
+  a19: moskvichLate,
+  a9: zhiguliLate,
+  a11: zhiguliLate,
+  a17: zhiguliLate,
+  a39: zhiguliLate,
+  a40: zhiguliLate,
+  a18: rafLate,
+  a25: rafLate,
+  a27: rafLate,
+  a15: [
+    'В девяностые вместо цветных коробок с названием «Чайка» для ГАЗ-13 стали использовать универсальные белые коробки «Агата».',
+    'In the 1990s Agat’s standard white cartons replaced the colourful GAZ-13 boxes bearing the Chaika name.',
+  ],
+};
+export function linePackaging(id: string | undefined, russian: boolean) {
   const key = (Object.keys(saratovPackagingIds) as Key[]).find(
     (k) => saratovPackagingIds[k] === id,
   );
   if (!key) return undefined;
   const lang = russian ? 0 : 1;
   const prefix = 'assets/saratov/packaging/';
-  return histories[key].map((x) => ({
+  const editions: BoxEdition[] = histories[key].map((x) => ({
     period: typeof x.period === 'string' ? x.period : x.period[lang],
     title: x.title[lang],
     text: x.body[lang],
@@ -986,7 +1020,8 @@ export function lineEditions(id: string | undefined, russian: boolean): BoxEditi
     variants: x.pictures.map((v) => ({
       label: v.label[lang],
       art: v.frontOnly ? '' : prefix + (v.back ?? v.key) + '-art.webp',
-      window: v.backOnly ? '' : prefix + v.key + '-window.webp',
+      window: prefix + v.key + '-window.webp',
     })),
   }));
+  return { editions, closing: laterBoxes[key]?.[lang] ?? '' };
 }

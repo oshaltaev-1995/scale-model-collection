@@ -134,7 +134,7 @@ describe('CatalogueGuidePage', () => {
       const en = packagingFor(id, false)!;
       expect(ru.editions.length).toBeGreaterThan(0);
       expect(ru.editions.length).toBe(en.editions.length);
-      expect(ru.closing).toBe('');
+      expect(Boolean(ru.closing)).toBe(Boolean(en.closing));
       ru.editions.forEach((box, i) => {
         const other = en.editions[i];
         expect(box.text).not.toEqual(other.text);
@@ -167,23 +167,66 @@ describe('CatalogueGuidePage', () => {
     expect(images().slice(4)).toEqual(before.slice(4));
   });
 
-  it('uses only the documented patrol side and resets the side when changing designs', () => {
+  it('keeps the intermediate red Russian carton with the two Volgas in both locales', () => {
+    const ids = {
+      ...saratovPackagingIds,
+      a1: 'b5cab3c2-412e-460e-accf-e8378aa629f2',
+      a2: '3aed2932-abcf-4024-9c92-7ea9457eac96',
+    };
+    for (const [key, id] of Object.entries(ids)) {
+      for (const ru of [true, false]) {
+        const { editions, closing } = packagingFor(id, ru)!;
+        const text = [...editions.map((e) => e.title + ' ' + e.text), closing].join(' ');
+        const volga = key === 'a13' || key === 'a14';
+        expect(/Автомобили России|Cars of Russia/.test(text)).toBe(volga);
+        expect(
+          editions.some((e) => e.variants.some((v) => v.window.endsWith('volga-ru-window.webp'))),
+        ).toBe(volga);
+        if (
+          ['a1', 'a2', 'a3', 'a9', 'a11', 'a15', 'a18', 'a25', 'a27', 'a39', 'a40'].includes(key)
+        ) {
+          expect(closing).toMatch(
+            ru ? /бел[а-я]+ коробк[а-я]* «Агата»/ : /Agat’s standard white carton/,
+          );
+        }
+        if (key === 'a1') expect(text).not.toMatch(/[АA]10|январ[еёя]м? 1977|January 1977/);
+      }
+    }
+  });
+
+  it('keeps the selected side in view when comparing the two patrol designs', () => {
     const { root, click } = render({ id: saratovPackagingIds.a8 });
     const block = root.querySelector('#packaging section')!;
-    expect(block.querySelectorAll('img')).toHaveLength(1);
+    expect(block.querySelectorAll('img')).toHaveLength(2);
     expect(block.querySelector('.active img')?.getAttribute('src')).toContain('patrol-ru-art');
-    expect(block.querySelector('.switch')).toBeNull();
-    click('.options button:last-child');
     click('.switch button:last-child');
+    expect(block.querySelector('.active img')?.getAttribute('src')).toContain('patrol-ru-window');
+    click('.options button:last-child');
     expect(block.querySelector('.active img')?.getAttribute('src')).toContain('patrol-en-window');
+    click('.switch button:first-child');
+    expect(block.querySelector('.active img')?.getAttribute('src')).toContain('patrol-en-art');
     click('.options button:first-child');
     expect(block.querySelector('.active img')?.getAttribute('src')).toContain('patrol-ru-art');
   });
 
+  it('shares the wide RAF tray window and keeps the later carton with the 2203', () => {
+    const early = packagingFor(saratovPackagingIds.a18, true)!;
+    const olympic = packagingFor(saratovPackagingIds.a21, true)!;
+    for (const page of [early, olympic]) {
+      expect(page.editions[0].variants[0]).toMatchObject({
+        art: '',
+        window: 'assets/saratov/packaging/raf-tray-window.webp',
+      });
+    }
+    expect(early.editions[1].variants[0].art).toContain('raf-art');
+    expect(olympic.editions).toHaveLength(1);
+    expect(olympic.editions[0].text).toContain('134Д-ОЛ');
+  });
+
   it('renders a text-only history without a gallery or a Moskvich conclusion', () => {
-    const { root } = render({ id: saratovPackagingIds.a21 });
+    const { root } = render({ id: saratovPackagingIds.bizon });
     const block = root.querySelector('#packaging')!;
-    expect(block.textContent).toContain('134Д-ОЛ');
+    expect(block.textContent).toContain('ФВК-2302');
     expect(block.querySelector('.note, .pair, .switch, img')).toBeNull();
     expect(block.textContent).not.toContain('Радуг');
   });

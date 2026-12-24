@@ -3,8 +3,8 @@
   "number": "A17",
   "civilian_execution_id": null,
   "description": {
-    "ru": "У патрульной «копейки» своя история, хотя начиналась она с обычного основания А9. Если видите такой номер на жёлтой машине, не торопитесь считать её переделкой. Сравните маячок и крепление капота, затем рассмотрите герб на дверях.\n\nНа одной бежевой патрульной машине видны ведомственный знак и синий маячок. По фотографии сложно понять, когда она вышла. Для датировки нужен вид снизу.",
-    "en": "The patrol Zhiguli began with an ordinary A9 base. A yellow car with that number may well be original. Compare the beacon, bonnet fastenings and door crest.\n\nOne beige patrol car has a blue beacon and a badge. A photograph of the underside would help date it."
+    "ru": "Первые патрульные «Жигули» собирали на обычном днище А9. Поэтому у ранней жёлтой «копейки» ГАИ вполне может стоять индекс гражданской модели. Различия между выпусками видны по креплению капота, форме маячка и рисунку на дверях.",
+    "en": "The first patrol Zhigulis used the standard A9 base. An early yellow traffic police car can therefore carry the civilian model number. Bonnet fastenings, beacon shape and door markings help distinguish successive releases."
   },
   "generations": [
     {
@@ -36,8 +36,8 @@
         "en": "Crest and base lettering"
       },
       "text": {
-        "ru": "У поздних номерных машин проверьте печать с обеих сторон. Известен экземпляр за май 1984 года без герба. Это мог быть пропуск при печати, поэтому выделять отдельную серию рано.",
-        "en": "Compare both sides of late numbered cars. A May 1984 car lacks a crest, possibly due to a printing omission."
+        "ru": "У поздних номерных «копеек» герб на дверях наносили тампопечатью. Пропуск герба на одной из сторон мог возникнуть при печати.",
+        "en": "Late numbered cars had pad-printed door emblems. An emblem missing from one side may be a printing omission."
       }
     },
     {

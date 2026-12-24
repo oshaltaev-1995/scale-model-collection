@@ -3,8 +3,8 @@
   "number": "",
   "civilian_execution_id": "9e36eb3e-e582-5d69-9eb4-db310e6190f1",
   "description": {
-    "ru": "У «десятки» сохранившаяся подставка может рассказать почти столько же, сколько машинка. Ранние седаны «Аргона» продавались в собственной упаковке. Сравните крепление к подставке, крышу и имитацию двигателя.\n\nСеребристая «десятка» известна по крайней мере с 2004 года. Датировать конкретную машинку помогают отливка под капотом и маркировка днища.",
-    "en": "An original plinth is a valuable clue on the 2110. Early Argon saloons had distinct packaging. Compare the mountings, roof and engine representation.\n\nThe silver 2110 was around by 2004. The engine casting and the markings on the base can help narrow down the date of an individual car."
+    "ru": "У саратовской «десятки» от выпуска к выпуску менялись крыша и имитация двигателя под капотом. Уточнить возраст модели помогают маркировка днища и крепление к подставке.",
+    "en": "The roof and engine moulding varied between releases of the Saratov 2110. The base markings and display mounts help date the car."
   },
   "generations": [
     {
@@ -20,8 +20,8 @@
         "en": "Sunroof and side window frames"
       },
       "text": {
-        "ru": "Начало выпуска «десятки» относят к апрелю 1996 года. На сохранившейся машинке этого года виден люк. Осмотрите рамки боковых окон и сравните крепления на подставке с вкладышем «Аргона». До какого времени собирали машины с такой крышей, пока неизвестно.",
-        "en": "Production is traced to April 1996. A surviving example from that year has a sunroof. Inspect the side window frames and compare the plinth mounts with the Argon insert. The last production date for the original roof is still unknown."
+        "ru": "Выпуск «десятки» относят к весне 1996 года. На крыше ранних машин встречается люк. Седаны «Аргона» комплектовали подставкой и вкладышем.",
+        "en": "Production of the 2110 is generally dated to spring 1996. Early cars can have a sunroof. Argon saloons came with a stand and an insert."
       }
     },
     {
@@ -37,8 +37,8 @@
         "en": "Plain roof and frameless windows"
       },
       "text": {
-        "ru": "В 2002 году появилась другая форма кузова. На крыше исчез люк, а у боковых окон пропали рамки. Если сохранилась серебристая коробка, прочитайте название модели и изготовителя. В такой упаковке продавались и другие машины.",
-        "en": "New tooling appeared in 2002. The roof lost its sunroof and the side windows lost their frames. If the silver box survives, read the model and maker names. Several cars shared this style of packaging."
+        "ru": "В 2002 году изменилась отливка кузова. Крыша стала гладкой, без люка, а у боковых окон исчезли рамки.",
+        "en": "The body casting changed in 2002. The roof became smooth as the sunroof disappeared, and the side windows lost their frames."
       }
     }
   ],

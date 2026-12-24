@@ -3,8 +3,8 @@
   "number": "",
   "civilian_execution_id": "22fd62cc-7538-59a0-a2af-a35ab294d93e",
   "description": {
-    "ru": "Примета грузовой 2705 — глухой борт за кабиной. У похожего «Комби» там есть пассажирские окна. Даже крупная служебная надпись оставляет внизу и наверху достаточно места, чтобы сравнить рельеф панели. Такие фургоны пополнили саратовскую линейку в 2004 году. На фотографиях почтовых машин особенно хорошо видна разница между двумя кузовами.",
-    "en": "The cargo 2705 has a solid side behind the cab where a Kombi has passenger windows. Look above and below service lettering to trace the panel. The cargo van joined the range in 2004. Photographs of postal vehicles are especially useful for comparing the two bodies."
+    "ru": "Саратовский ГАЗ-2705 появился в 2004 году. У грузового фургона за кабиной глухие боковины, а у «Комби» на том же месте пассажирские окна. Даже под крупной почтовой эмблемой хорошо виден рельеф сплошной панели.",
+    "en": "The Saratov GAZ-2705 appeared in 2004. The van has solid sides behind the cab where the Kombi has passenger windows. The panel outline remains visible even beneath the large postal emblem."
   },
   "generations": [
     {
@@ -20,8 +20,8 @@
         "en": "Rectangular headlamps and dark trim"
       },
       "text": {
-        "ru": "Сравните синий гражданский фургон с почтовым. Вместо окон вдоль бортов у обоих выштампованы глухие панели. На почтовом виден герб, а вдоль борта фургона прокуратуры проходит малиновая полоса. У оранжевой машины газовой службы описание и фотография расходятся по форме фар.",
-        "en": "Compare the blue civilian and postal vans. Both have recessed panels instead of side windows. The postal van carries a coat of arms, while the prosecutor’s van has a crimson stripe. For the orange gas emergency van, the shop description and photograph disagree about the lights."
+        "ru": "У гражданского и почтового фургонов вместо боковых окон отлиты глухие панели. Почтовую машину легко узнать по гербу, а фургон прокуратуры — по малиновой полосе вдоль борта.",
+        "en": "Both civilian and postal vans have solid panels in place of side windows. The postal van carries a coat of arms. A crimson stripe runs along the side of the prosecutor’s office van."
       }
     }
   ],

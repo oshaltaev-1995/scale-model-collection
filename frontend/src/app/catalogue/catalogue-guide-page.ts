@@ -20,10 +20,12 @@ import { AuthoringRecord, CatalogueAuthoringService } from '../core/catalogue-au
 import { CatalogueReportContext } from '../core/catalogue-report';
 import { CatalogueItemReference, CatalogueService } from '../core/catalogue.service';
 import { EditorLeaveState, EditorUnsavedChangesDialog } from '../ui/editor-unsaved-changes';
+import { CataloguePackaging } from './catalogue-packaging';
+import { packagingFor } from './catalogue-packaging-data';
 
 @Component({
   selector: 'app-catalogue-guide-page',
-  imports: [RouterLink, EditorUnsavedChangesDialog],
+  imports: [RouterLink, EditorUnsavedChangesDialog, CataloguePackaging],
   templateUrl: './catalogue-guide-page.html',
   styleUrl: './catalogue-guide-page.scss',
 })
@@ -40,6 +42,10 @@ export class CatalogueGuidePage implements OnDestroy {
 
   protected readonly mayEdit = computed(() => canAdministerSite(this.auth.user()));
   protected readonly item = signal<CatalogueItemReference | null>(null);
+  protected readonly packaging = computed(() =>
+    packagingFor(this.item()?.id, this.field === 'description_ru'),
+  );
+  private readonly packagingSection = viewChild('packagingSection', { read: ElementRef });
   protected readonly loading = signal(true);
   protected readonly error = signal('');
   protected readonly selectedKey = signal('');
@@ -84,6 +90,9 @@ export class CatalogueGuidePage implements OnDestroy {
       )
       .subscribe((item) => {
         this.item.set(item);
+        if (this.packaging() && this.route.snapshot.fragment === 'packaging') {
+          this.selectedKey.set('packaging');
+        }
         this.loading.set(false);
       });
   }
@@ -105,6 +114,11 @@ export class CatalogueGuidePage implements OnDestroy {
       execution: { id: option.id, name: option.name, designation: null },
       colour: shade || savedColour ? { id: colourId, name: shade?.name ?? '' } : null,
     };
+  }
+
+  protected jumpToPackaging(): void {
+    const section = this.packagingSection();
+    if (section) this.jump('packaging', section.nativeElement);
   }
 
   protected jump(key: string, section: Element): void {

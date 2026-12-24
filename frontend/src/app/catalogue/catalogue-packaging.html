@@ -1,0 +1,108 @@
+@let copy = guide();
+<h2 id="packaging-title">{{ copy.title }}</h2>
+<p class="note">{{ copy.note }}</p>
+
+@for (box of copy.editions; track box) {
+  @let faces = views(box);
+  @let turned = sides().has(box);
+  <section>
+    <p class="period">{{ box.period }}</p>
+    <h3>{{ box.title }}</h3>
+    <p>{{ box.text }}</p>
+    @if (box.variants.length > 1) {
+      <div class="options" role="group" [attr.aria-label]="copy.variantLabel">
+        @for (variant of box.variants; track variant.art) {
+          <button
+            type="button"
+            [attr.aria-pressed]="colour() === $index"
+            (click)="colour.set($index)"
+          >
+            {{ variant.label }}
+          </button>
+        }
+      </div>
+    }
+    <div #pair class="pair" (touchstart)="begin($event)" (touchend)="swipe($event, box)">
+      @for (face of faces; track $index) {
+        <button
+          type="button"
+          class="view"
+          [class.active]="turned === $last"
+          [attr.aria-label]="copy.enlarge + ' · ' + face.label + ' · ' + face.caption"
+          aria-haspopup="dialog"
+          (click)="open(viewer, pair, box, $last)"
+        >
+          <img
+            [src]="face.src"
+            width="1536"
+            height="1024"
+            loading="lazy"
+            decoding="async"
+            [alt]="face.label + ' · ' + face.caption"
+          />
+          <svg class="zoom" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6M7 10h6m-3-3v6" />
+          </svg>
+          <span>{{ face.caption }}</span>
+        </button>
+      }
+    </div>
+    <div class="switch" role="group" [attr.aria-label]="copy.turn">
+      @for (face of faces; track $index) {
+        <button type="button" [attr.aria-pressed]="turned === $last" (click)="showSide(box, $last)">
+          {{ face.caption }}
+        </button>
+      }
+    </div>
+  </section>
+}
+<section>
+  <h3>{{ copy.closingTitle }}</h3>
+  <p>{{ copy.closing }}</p>
+</section>
+<dialog #viewer closedby="any" [attr.aria-label]="enlarged()?.title" (close)="restoreFocus()">
+  <div class="lightbox">
+    <button class="close" type="button" [attr.aria-label]="copy.close" (click)="viewer.close()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+    </button>
+    @if (current(); as face) {
+      <div class="pan" #panel>
+        <button
+          type="button"
+          class="detail"
+          [class.zoomed]="zoomed()"
+          [attr.aria-label]="zoomed() ? copy.reduce : copy.enlarge"
+          (click)="zoom(panel, $event)"
+          (touchstart)="begin($event)"
+          (touchend)="!zoomed() && swipe($event, enlarged()!)"
+        >
+          <img
+            [src]="face.src"
+            width="1536"
+            height="1024"
+            [alt]="face.label + ' · ' + face.caption"
+          />
+          <svg class="zoom" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6M7 10h6" />
+            @if (!zoomed()) {
+              <path d="M10 7v6" />
+            }
+          </svg>
+        </button>
+      </div>
+      <div class="legend">
+        <div aria-live="polite">
+          {{ face.label }}<small>{{ face.caption }}</small>
+        </div>
+        <button type="button" class="turn" (click)="turn(enlarged()!)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 11a9 9 0 0 1 16-5l2 3m0-6v6h-6M21 13a9 9 0 0 1-16 5l-2-3m0 6v-6h6" />
+          </svg>
+          {{ copy.turn }}
+        </button>
+      </div>
+    }
+  </div>
+</dialog>

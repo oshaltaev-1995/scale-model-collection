@@ -47,8 +47,12 @@
         </div>
       </header>
       <div class="wrap reading">
-        <nav aria-label="Generations" i18n-aria-label="@@guideGenerations">
-          <h2 i18n="@@guideGenerations">Generations</h2>
+        <nav aria-labelledby="guide-contents">
+          @if (packaging(); as boxes) {
+            <h2 id="guide-contents">{{ boxes.contents }}</h2>
+          } @else {
+            <h2 id="guide-contents" i18n="@@guideGenerations">Generations</h2>
+          }
           <div class="contents">
             @for (stage of guide.generations; track stage.key) {
               <button
@@ -62,6 +66,17 @@
                 @if (stage.period) {
                   <small>{{ stage.period }}</small>
                 }
+              </button>
+            }
+            @if (packaging(); as boxes) {
+              <button
+                type="button"
+                class="chapter"
+                [class.chosen]="selectedKey() === 'packaging'"
+                [attr.aria-current]="selectedKey() === 'packaging' ? 'location' : null"
+                (click)="jumpToPackaging()"
+              >
+                {{ boxes.title }}
               </button>
             }
           </div>
@@ -169,6 +184,16 @@
               </section>
             }
           </div>
+          @if (packaging(); as boxes) {
+            <app-catalogue-packaging
+              #packagingSection
+              id="packaging"
+              tabindex="-1"
+              role="region"
+              aria-labelledby="packaging-title"
+              [guide]="boxes"
+            />
+          }
           <a
             class="back"
             [routerLink]="['/catalogue/items', model.id]"

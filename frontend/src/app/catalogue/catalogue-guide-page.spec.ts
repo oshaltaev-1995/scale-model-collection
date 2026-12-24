@@ -10,9 +10,9 @@ import { CatalogueService } from '../core/catalogue.service';
 import { CatalogueGuidePage } from './catalogue-guide-page';
 
 describe('CatalogueGuidePage', () => {
-  function render({ admin = false, locale = 'ru' } = {}) {
+  function render({ admin = false, locale = 'ru', id = 'm408' } = {}) {
     const record = {
-      id: 'm408',
+      id,
       name: 'Moskvich',
       editorial_state: 'published',
       lock_version: 12,
@@ -75,10 +75,53 @@ describe('CatalogueGuidePage', () => {
 
   it('has no writing controls for a regular visitor', () => {
     const { root, authoring } = render();
+    expect(root.querySelector('#packaging')).toBeNull();
     expect(root.querySelector('.pencil')).toBeNull();
     expect(root.querySelector<HTMLDetailsElement>('.finish-guide')?.open).toBe(false);
     expect(root.querySelector('.finish-guide')?.textContent).toContain('silver paint');
     expect(authoring.get).not.toHaveBeenCalled();
+  });
+
+  it('switches both winter views without changing another box or the model', () => {
+    const { root, click, authoring } = render({ id: 'b5cab3c2-412e-460e-accf-e8378aa629f2' });
+    const chapter = root.querySelector('#packaging')!;
+    expect(chapter.querySelector('h2')?.textContent).toBe('Упаковка');
+    expect(root.querySelector('.chapter:last-child')?.textContent?.trim()).toBe('Упаковка');
+    const views = () =>
+      Array.from(chapter.querySelectorAll('img'), (el) => el.getAttribute('src')?.split('/').pop());
+    const prior = views();
+    expect(prior).toHaveLength(16);
+    expect(prior.slice(0, 6)).toEqual([
+      'early-408-art.webp',
+      'early-408-window.webp',
+      'six-art.webp',
+      'six-408-window.webp',
+      '408-yellow-art.webp',
+      '408-yellow-window.webp',
+    ]);
+    click('.options button:nth-child(2)');
+    const expected = [...prior];
+    expected.splice(4, 2, '408-orange-art.webp', '408-orange-window.webp');
+    expect(views()).toEqual(expected);
+    click('.options button:last-child');
+    expect(views().slice(4, 6)).toEqual(['408-red-art.webp', '408-red-window.webp']);
+    expect(authoring.update).not.toHaveBeenCalled();
+  });
+
+  it('uses the 412 markings and shares later artwork in English', () => {
+    const { root, click } = render({ locale: 'en', id: '3aed2932-abcf-4024-9c92-7ea9457eac96' });
+    const chapter = root.querySelector('#packaging')!;
+    expect(chapter.querySelector('h2')?.textContent).toBe('Packaging');
+    expect(chapter.querySelector('.options')).toBeNull();
+    expect(chapter.querySelector('img[src$="six-412-window.webp"]')).toBeTruthy();
+    expect(chapter.querySelector('img[src$="412-red-art.webp"]')).toBeTruthy();
+    expect(chapter.querySelector('img[src$="rainbow-art.webp"]')).toBeTruthy();
+    expect(chapter.querySelector('img[src*="408-"]')).toBeNull();
+    click('.switch button:last-child');
+    expect(chapter.querySelector('.view.active img')?.getAttribute('src')).toContain(
+      'early-412-window.webp',
+    );
+    expect(chapter.querySelectorAll('.view.active:last-child')).toHaveLength(1);
   });
 
   it.each(['ru', 'en'])('edits only the current %s description with the latest lock', (locale) => {

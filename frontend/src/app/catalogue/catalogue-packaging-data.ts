@@ -1,4 +1,10 @@
-import { linePackaging, moskvichLate } from './catalogue-packaging-series';
+import {
+  elers,
+  jubilee,
+  linePackaging,
+  localizeBox,
+  moskvichLate,
+} from './catalogue-packaging-series';
 
 // The early printed A numbers differ from the later catalogue numbers.
 // Bind by catalogue identity so that patrol and Izhevsk editions remain separate.
@@ -102,12 +108,13 @@ export function packagingFor(itemId: string | undefined, russian: boolean) {
       period: t('С весны 1977 года', 'From spring 1977'),
       title: t('Красная коробка NOVOEXPORT', 'The red NOVOEXPORT box'),
       text: t(
-        'Слева на обороте коробки по дороге едет «Москвич», а справа девушка держит его миниатюру на ладони. Под окном появилась крупная надпись NOVOEXPORT. Обычным моделям соответствовал артикул 51Д, машинам с тампопечатью — 96Д. В 1977 году выпускали и юбилейную коробку к 60-летию Октябрьской революции.',
-        'On the back, a Moskvich on the road appears alongside a woman holding its miniature. NOVOEXPORT runs below the window. Standard cars carried code 51Д and pad-printed versions 96Д. A commemorative carton marked the sixtieth anniversary of the October Revolution in 1977.',
+        'Под окном рядом со знаком «Новоэкспорта» крупно напечатано NOVOEXPORT. На обороте слева — красный универсал и семья на берегу, справа — женщина за столом с миниатюрами. На клапане обычной модели ставили артикул 51Д, у машин с тампопечатью — 96Д.',
+        'The Novoexport emblem and name run below the window. On the back, a family stands by a red estate at the water’s edge. The second photograph shows a woman at a table covered with miniature cars. Standard models carried code 51Д on the flap, pad-printed versions 96Д.',
       ),
       variants: [pair('novoexport')],
       windowCaption,
     },
+    localizeBox(jubilee, russian),
     {
       period: t('Около 1978–1981 годов', 'Around 1978–1981'),
       title: t('Олимпийская коробка', 'The Olympic box'),
@@ -138,6 +145,7 @@ export function packagingFor(itemId: string | undefined, russian: boolean) {
       variants: [pair('rainbow')],
       windowCaption,
     },
+    localizeBox(elers, russian),
     {
       period: '1987–1989',
       title: t('«Москвич-2141» на коробке', 'The 2141 on the box'),

@@ -92,7 +92,7 @@ describe('CatalogueGuidePage', () => {
     const views = () =>
       Array.from(chapter.querySelectorAll('img'), (el) => el.getAttribute('src')?.split('/').pop());
     const prior = views();
-    expect(prior).toHaveLength(16);
+    expect(prior).toHaveLength(19);
     expect(prior.slice(0, 6)).toEqual([
       'early-408-art.webp',
       'early-408-window.webp',
@@ -123,7 +123,10 @@ describe('CatalogueGuidePage', () => {
     expect(chapter.querySelector('.view.active img')?.getAttribute('src')).toContain(
       'early-412-window.webp',
     );
-    expect(chapter.querySelectorAll('.view.active:last-child')).toHaveLength(1);
+    expect(chapter.querySelectorAll('.pair:not(.single) .view.active:last-child')).toHaveLength(1);
+    expect(
+      chapter.querySelector('.pair.single .view.active img[src$="elers-window.webp"]'),
+    ).toBeTruthy();
   });
 
   it('covers both languages for every additional Saratov guide with the same illustrations', () => {
@@ -209,16 +212,41 @@ describe('CatalogueGuidePage', () => {
     expect(block.querySelector('.active img')?.getAttribute('src')).toContain('patrol-ru-art');
   });
 
+  it('keeps the ELERS blister off the Volga pages despite the printed name', () => {
+    const ids = {
+      ...saratovPackagingIds,
+      a1: 'b5cab3c2-412e-460e-accf-e8378aa629f2',
+      a2: '3aed2932-abcf-4024-9c92-7ea9457eac96',
+    };
+    for (const [key, id] of Object.entries(ids)) {
+      for (const ru of [true, false]) {
+        const { editions } = packagingFor(id, ru)!;
+        const boxes = editions.flatMap((e) => e.variants);
+        const blister = boxes.filter((v) => v.window.endsWith('elers-window.webp'));
+        const shared = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a8', 'a9', 'a11'].includes(key);
+        expect(blister).toHaveLength(shared ? 1 : 0);
+        if (shared) expect(blister[0].art).toBe('');
+        const anniversary = boxes.find((v) => v.art.endsWith('jubilee-art.webp'));
+        expect(Boolean(anniversary)).toBe(shared || key === 'a10');
+        if (anniversary) expect(anniversary.window).toContain('jubilee-window');
+      }
+    }
+  });
+
   it('shares the wide RAF tray window and keeps the later carton with the 2203', () => {
     const early = packagingFor(saratovPackagingIds.a18, true)!;
     const olympic = packagingFor(saratovPackagingIds.a21, true)!;
     for (const page of [early, olympic]) {
       expect(page.editions[0].variants[0]).toMatchObject({
-        art: '',
+        art: 'assets/saratov/packaging/raf-tray-art.webp',
         window: 'assets/saratov/packaging/raf-tray-window.webp',
       });
     }
-    expect(early.editions[1].variants[0].art).toContain('raf-art');
+    expect(early.editions[1].variants[0].window).toContain('raf-bottom-window');
+    expect(early.editions[1].windowCaption).toContain('Основание');
+    expect(early.editions[2].variants[0].art).toContain('raf-art');
+    expect(olympic.editions[0].text).toContain('будут обеспечивать');
+    expect(olympic.editions[0].text).not.toContain('обеспечивали');
     expect(olympic.editions).toHaveLength(1);
     expect(olympic.editions[0].text).toContain('134Д-ОЛ');
   });

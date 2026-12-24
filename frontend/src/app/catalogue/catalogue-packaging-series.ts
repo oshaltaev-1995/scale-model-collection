@@ -91,11 +91,32 @@ const neo = chapter(
   ['С весны 1977 года', 'From spring 1977'],
   ['Красная коробка NOVOEXPORT', 'The red NOVOEXPORT box'],
   [
-    'С одной стороны под окном крупно напечатано NOVOEXPORT, с другой девушка держит миниатюру на ладони. На торце перечислены сразу несколько «Москвичей». Какой из них лежал внутри, подсказывают штамп на клапане и вкладыш.',
-    'A list of Moskviches fills one end panel. Next to a photo of the full-size car, a woman holds a miniature in her palm. The flap and insert identify the particular release.',
+    'На обороте две фотографии. Слева — красный универсал у реки, справа — женщина в платье с кружевным воротником за столом с моделями. На торцах перечислены разные «Москвичи» и «Ижи». Какую модель упаковали в коробку, подсказывает штамп на клапане.',
+    'Two photographs fill the back. A red estate by the river is on the left. On the right, a woman in a lace-collared dress sits at a table covered with model cars. The ends list several Moskvich and Izh models. A stamp on the flap identifies the one inside.',
   ],
   box('novoexport'),
 );
+export const jubilee = chapter(
+  '1977–1978',
+  ['60 лет Октябрьской революции', '60 years since the October Revolution'],
+  [
+    'На одном торце юбилейной коробки стоит 1917, на другом — 1977. Под окном на оранжевом фоне напечатано «Автомобили СССР». На обороте рядом со старинным открытым автомобилем нарисованы «Победа» и красные «Жигули».',
+    'The anniversary carton has 1917 on one end and 1977 on the other. The orange panel below the window reads “Автомобили СССР”. On the back, an early open car appears alongside a Pobeda and a red Zhiguli.',
+  ],
+  box('jubilee'),
+);
+export const elers: Chapter = {
+  ...chapter(
+    ['1982 и 1988–1989 годы', '1982 and 1988–1989'],
+    ['Экспортный блистер ELERS', 'The ELERS export blister'],
+    [
+      'У блистера голубая картонная основа с тремя прорезями для подвеса. Под крупной надписью LADA · ELITE VOLGA модель закрепляли в прозрачном футляре. В такой упаковке выпускали «Москвичи» и «Жигули».',
+      'The blue backing card has three hanging slots. A clear plastic case held the model below the large LADA · ELITE VOLGA lettering. This packaging was used for Moskvich and Zhiguli models.',
+    ],
+    front('elers'),
+  ),
+  caption: ['Блистер со стороны футляра', 'Front of the blister pack'],
+};
 const rainbow = chapter(
   late,
   ['«Радуга»', 'The “Rainbow” box'],
@@ -287,8 +308,10 @@ const histories: Record<Key, Chapter[]> = {
       box('426-purple', ['Фиолетовая', 'Purple']),
     ),
     neo,
+    jubilee,
     games,
     rainbow,
+    elers,
   ],
   a4: [
     punched('427', [
@@ -305,16 +328,16 @@ const histories: Record<Key, Chapter[]> = {
       box('427'),
     ),
     neo,
+    jubilee,
     games,
     rainbow,
-    chapter(
-      ['1980-е годы', '1980s'],
-      ['Экспортный «Аэрофлот»', 'Aeroflot for export'],
-      [
-        'У 427-го «Аэрофлот» известна ещё одна упаковка. В экспортном блистере Moskvich Elite весь бок универсала виден сквозь прозрачный пластик. Обычная «Радуга» в это время тоже оставалась в продаже.',
-        'An Aeroflot 427 also survives in a Moskvich Elite blister. Its clear cover shows the whole side of the estate. The Rainbow carton remained in use alongside it.',
+    {
+      ...elers,
+      body: [
+        'В прозрачном футляре на голубом картоне встречаются универсалы «Аэрофлот» и «Ралли-сервис». Над футляром крупно напечатано LADA · ELITE VOLGA, а в левом верхнем углу — ELERS.',
+        'Both Aeroflot and Rally Service estates have been seen in clear cases on blue cards. The large lettering above the case reads LADA · ELITE VOLGA, with ELERS in the upper left corner.',
       ],
-    ),
+    },
   ],
   a5: [
     punched('433', [
@@ -332,7 +355,9 @@ const histories: Record<Key, Chapter[]> = {
       box('433-red', ['Красная', 'Red']),
     ),
     neo,
+    jubilee,
     rainbow,
+    elers,
   ],
   a6: [
     punched('434', [
@@ -349,7 +374,9 @@ const histories: Record<Key, Chapter[]> = {
       box('434'),
     ),
     neo,
+    jubilee,
     rainbow,
+    elers,
   ],
   a7: [
     chapter(
@@ -380,6 +407,7 @@ const histories: Record<Key, Chapter[]> = {
       box('patrol-ru', ['Патрульная', 'Патрульная']),
       box('patrol-en', ['Patrol Car', 'Patrol Car']),
     ),
+    jubilee,
     {
       ...rainbow,
       body: [
@@ -387,6 +415,7 @@ const histories: Record<Key, Chapter[]> = {
         'From 1979 the yellow patrol car also came in a Rainbow carton. The police car disappeared from the illustration. The 96Д stamp was shared with several other pad-printed releases.',
       ],
     },
+    elers,
   ],
   a10: [
     chapter(
@@ -398,13 +427,14 @@ const histories: Record<Key, Chapter[]> = {
       ],
     ),
     neo,
+    jubilee,
   ],
   a12: [
     {
       ...neo,
       body: [
-        'С 1977 года «Комби» упаковывали в общую красную коробку NOVOEXPORT. На обороте изображён седан, а обозначение пятидверной модели «ИЖ-1500» можно найти в перечне на торце.',
-        'From 1977 the Kombi came in the shared red NOVOEXPORT box. A saloon appears on the back, with the five-door ИЖ-1500 listed on the end panel.',
+        'С 1977 года «Комби» упаковывали в общую красную коробку NOVOEXPORT. На обороте снят красный универсал. Сам «Комби» обозначен на торце в две строки — IZh-1500 и COMBI.',
+        'From 1977 the Kombi came in the shared red NOVOEXPORT box. A red estate appears on the back. The Kombi is listed on the end panel across two lines as IZh-1500 and COMBI.',
       ],
     },
     rainbow,
@@ -450,7 +480,9 @@ const histories: Record<Key, Chapter[]> = {
       box('lada01'),
     ),
     ladaNeo,
+    jubilee,
     lada,
+    elers,
   ],
   a11: [
     chapter(
@@ -463,7 +495,9 @@ const histories: Record<Key, Chapter[]> = {
       box('lada02'),
     ),
     ladaNeo,
+    jubilee,
     lada,
+    elers,
   ],
   a17: [
     chapter(
@@ -574,11 +608,23 @@ const histories: Record<Key, Chapter[]> = {
       ['Конец 1970-х — начало 1980-х', 'Late 1970s – early 1980s'],
       ['Широкая коробка с ложементом', 'The wide tray box'],
       [
-        'Ранние РАФ-2203 укладывали в глубокий светлый ложемент, который коллекционеры называют «корытом». Под окном широкой коробки идёт надпись «Latvija · Латвия». На коробке печатали инструкцию, как вынуть микроавтобус. Обычной модели соответствовал артикул 133Д, а на упаковке версии с переводной полосой встречается 134Д.',
-        'Early RAF-2203 minibuses sat in a deep, pale moulded tray. The wide box bore the words “Latvija · Латвия” below the window and included instructions for removing the model. Standard versions carried code 133Д, while cartons for the version with a transfer stripe can bear 134Д.',
+        'Ранние РАФ-2203 укладывали в глубокий светлый ложемент, который коллекционеры называют «корытом». Под окном идёт надпись «Latvija · Латвия», а на обороте жёлтый микроавтобус едет по лесной дороге. Обычной модели соответствовал артикул 133Д, версии с переводной полосой — 134Д.',
+        'Early RAF-2203 minibuses sat in a deep, pale moulded tray. “Latvija · Латвия” runs below the window. The back shows a yellow minibus on a forest road. The standard version carried code 133Д and the version with a transfer stripe 134Д.',
       ],
-      front('raf-tray'),
+      box('raf-tray'),
     ),
+    {
+      ...chapter(
+        ['Около 1980 года', 'Around 1980'],
+        ['Текст на основании', 'The text on the underside'],
+        [
+          'На зелёном основании коробки сохранился рассказ о работе РАФов на Олимпиаде в Москве. Раннюю печать можно отличить по словам «будут обеспечивать», позднюю — по слову «обеспечивали».',
+          'The green underside describes the role of RAF minibuses at the Moscow Olympics. Early printings use “будут обеспечивать” (will serve). Later ones say “обеспечивали” (served).',
+        ],
+        front('raf-bottom'),
+      ),
+      caption: ['Основание поздней коробки', 'Underside of the later printing'],
+    },
     raf,
   ],
 
@@ -587,10 +633,10 @@ const histories: Record<Key, Chapter[]> = {
       ['1980 год и последующие выпуски', '1980 and later releases'],
       ['Олимпийский РАФ', 'The Olympic RAF'],
       [
-        'Олимпийский РАФ выпускали в той же широкой коробке с ложементом, что и ранний РАФ-2203. У олимпийской версии свой артикул — 134Д-ОЛ. В одном варианте текста на коробке о работе РАФов на Играх говорится в будущем времени, в другом — в прошедшем.',
-        'The Olympic RAF shared the early RAF-2203’s wide box and moulded tray, but had its own product code, 134Д-ОЛ. Two versions of the text describe the work of the RAF minibuses at the Games, one in the future tense and the other in the past.',
+        'Для олимпийского РАФ-2907 использовали ранний вариант широкой коробки. На зелёном основании о работе микроавтобусов на Играх сказано в будущем времени — «будут обеспечивать». На клапане стоит артикул 134Д-ОЛ. Внутри — белый ложемент со схемой снятия модели.',
+        'The Olympic RAF-2907 came in the early version of the wide box. The text on the green underside describes the minibuses’ work at the Games in the future tense, “будут обеспечивать” (will serve). The flap carries code 134Д-ОЛ. The white tray has a diagram showing how to release the model.',
       ],
-      front('raf-tray'),
+      box('raf-tray'),
     ),
   ],
   a22: [
@@ -1010,8 +1056,14 @@ export function linePackaging(id: string | undefined, russian: boolean) {
   );
   if (!key) return undefined;
   const lang = russian ? 0 : 1;
+  const editions = histories[key].map((x) => localizeBox(x, russian));
+  return { editions, closing: laterBoxes[key]?.[lang] ?? '' };
+}
+
+export function localizeBox(x: Chapter, russian: boolean): BoxEdition {
+  const lang = russian ? 0 : 1;
   const prefix = 'assets/saratov/packaging/';
-  const editions: BoxEdition[] = histories[key].map((x) => ({
+  return {
     period: typeof x.period === 'string' ? x.period : x.period[lang],
     title: x.title[lang],
     text: x.body[lang],
@@ -1022,6 +1074,5 @@ export function linePackaging(id: string | undefined, russian: boolean) {
       art: v.frontOnly ? '' : prefix + (v.back ?? v.key) + '-art.webp',
       window: prefix + v.key + '-window.webp',
     })),
-  }));
-  return { editions, closing: laterBoxes[key]?.[lang] ?? '' };
+  };
 }

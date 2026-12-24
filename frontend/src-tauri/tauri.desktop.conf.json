@@ -1,4 +1,13 @@
 {
-  "version": "0.2.2",
-  "build": { "beforeBuildCommand": "npm run build:desktop" }
+  "version": "0.3.0",
+  "build": {
+    "beforeBuildCommand": "npm run build:desktop"
+  },
+  "app": {
+    "security": {
+      "csp": {
+        "connect-src": "'self' ipc: http://ipc.localhost https://omaverstas.com/desktop-catalogue/v1/"
+      }
+    }
+  }
 }

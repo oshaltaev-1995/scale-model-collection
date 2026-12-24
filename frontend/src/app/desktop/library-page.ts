@@ -1,3 +1,5 @@
+import { CatalogueChannel } from './catalogue-channel';
+import { DesktopCatalogue } from './catalogue';
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -20,6 +22,13 @@ export class LibraryPage {
   protected readonly preview = signal<LocalRestorePreview | null>(null);
   protected name = '';
   private file?: File;
+  protected readonly updates = inject(CatalogueChannel);
+  protected readonly reload = () => window.location.reload();
+  constructor() {
+    void inject(DesktopCatalogue)
+      .pack()
+      .catch(() => this.updates.phase.set('failed'));
+  }
   private async run(task: () => Promise<void>) {
     if (this.busy()) return;
     this.busy.set(true);

@@ -1,3 +1,4 @@
+import { CatalogueChannel } from './catalogue-channel';
 import { Injectable, LOCALE_ID, inject } from '@angular/core';
 import { defer } from 'rxjs';
 import {
@@ -71,31 +72,16 @@ export function belongs(p: Pack, r: CatalogueItemReference, key: string) {
   if (key === 'soviet-factory-models') return p.factories.some((f) => f.id === r.manufacturer.id);
   return p.groups.find((g) => g.key === key)?.landing_manufacturer_id === r.manufacturer.id;
 }
-async function loadPack(lang: string) {
-  const base = new URL('../offline/', document.baseURI);
-  const read = async (name: string) => {
-    const response = await fetch(new URL(name, base), { credentials: 'omit' });
-    if (!response.ok) throw Error('DESKTOP_CATALOGUE_MISSING');
-    return response.arrayBuffer();
-  };
-  const parse = (b: ArrayBuffer) => JSON.parse(new TextDecoder().decode(b));
-  const meta = parse(await read('manifest.json'));
-  const bytes = await read(lang + '.json');
-  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
-  if (
-    meta.version !== 1 ||
-    Array.from(hash, (b) => b.toString(16).padStart(2, '0')).join('') !== meta.languages[lang]
-  )
-    throw Error('DESKTOP_CATALOGUE_INTEGRITY');
-  const data: Pack = parse(bytes);
+async function loadPack(lang: 'en' | 'ru', channel: CatalogueChannel) {
+  const data: Pack = await channel.load(lang);
   const byId = new Map(data.items.map((r) => [r.id, r]));
-  if (byId.size !== meta.items || data.items.length !== meta.items)
-    throw Error('DESKTOP_CATALOGUE_COUNT');
+  if (!byId.size || byId.size !== data.items.length) throw Error('DESKTOP_CATALOGUE_COUNT');
   const terms = new Map(data.items.map((r) => [r.id, index(r, data.executions[r.id] ?? [])]));
   return { ...data, byId, terms };
 }
 @Injectable()
 export class DesktopCatalogue {
+  private readonly channel = inject(CatalogueChannel);
   private readonly workspace = inject(DesktopWorkspace);
   private readonly language = inject(LOCALE_ID).startsWith('ru') ? 'ru' : 'en';
   private readonly compare = new Intl.Collator(this.language, {
@@ -104,7 +90,7 @@ export class DesktopCatalogue {
   }).compare;
   private load?: ReturnType<typeof loadPack>;
   pack() {
-    return (this.load ??= loadPack(this.language).catch((error) => {
+    return (this.load ??= loadPack(this.language, this.channel).catch((error) => {
       this.load = undefined;
       throw error;
     }));

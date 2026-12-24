@@ -38480,6 +38480,82 @@
           <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="offlineTitle" datatype="html">
+        <source>Offline catalogue</source>
+        <target state="final">Офлайн-каталог</target>
+      </trans-unit>
+      <trans-unit id="offlineEdition" datatype="html">
+        <source>Current edition</source>
+        <target state="final">Текущая версия</target>
+      </trans-unit>
+      <trans-unit id="offlineModels" datatype="html">
+        <source>Models</source>
+        <target state="final">Моделей</target>
+      </trans-unit>
+      <trans-unit id="offlineHelp" datatype="html">
+        <source>Download new models and illustrations from OMA VERSTAS. Your collections and photos stay on this device.</source>
+        <target state="final">Загружайте новые модели и иллюстрации с сайта OMA VERSTAS. Ваши коллекции и фотографии остаются на устройстве.</target>
+      </trans-unit>
+      <trans-unit id="offlineChecking" datatype="html">
+        <source>Checking for updates…</source>
+        <target state="final">Проверяем обновления…</target>
+      </trans-unit>
+      <trans-unit id="offlineLatest" datatype="html">
+        <source>Your catalogue is up to date.</source>
+        <target state="final">У вас последняя версия каталога.</target>
+      </trans-unit>
+      <trans-unit id="offlineNew" datatype="html">
+        <source>New edition</source>
+        <target state="final">Новая версия</target>
+      </trans-unit>
+      <trans-unit id="offlineEntries" datatype="html">
+        <source>catalogue entries</source>
+        <target state="final">записей в каталоге</target>
+      </trans-unit>
+      <trans-unit id="offlineMb" datatype="html">
+        <source>MB</source>
+        <target state="final">МБ</target>
+      </trans-unit>
+      <trans-unit id="offlineCheckingFiles" datatype="html">
+        <source>Downloading and verifying files…</source>
+        <target state="final">Загружаем и проверяем файлы…</target>
+      </trans-unit>
+      <trans-unit id="offlineReady" datatype="html">
+        <source>The catalogue is ready. Reload the app to use it.</source>
+        <target state="final">Каталог готов. Перезагрузите приложение, чтобы открыть его.</target>
+      </trans-unit>
+      <trans-unit id="offlineUnavailable" datatype="html">
+        <source>The update service is unavailable. You can keep using your current catalogue.</source>
+        <target state="final">Сервис обновлений сейчас недоступен. Можно продолжать работу с текущим каталогом.</target>
+      </trans-unit>
+      <trans-unit id="offlineFailed" datatype="html">
+        <source>The update could not be verified or saved. The previous edition is still available.</source>
+        <target state="final">Не удалось проверить или сохранить обновление. Прежняя версия каталога доступна.</target>
+      </trans-unit>
+      <trans-unit id="offlineFallback" datatype="html">
+        <source>The saved update could not be read. An earlier edition has been opened.</source>
+        <target state="final">Не удалось прочитать обновление. Открыта предыдущая версия каталога.</target>
+      </trans-unit>
+      <trans-unit id="offlineReload" datatype="html">
+        <source>Reload app</source>
+        <target state="final">Перезагрузить приложение</target>
+      </trans-unit>
+      <trans-unit id="offlineDownload" datatype="html">
+        <source>Download update</source>
+        <target state="final">Скачать обновление</target>
+      </trans-unit>
+      <trans-unit id="offlineCancel" datatype="html">
+        <source>Cancel</source>
+        <target state="final">Отмена</target>
+      </trans-unit>
+      <trans-unit id="offlineCheck" datatype="html">
+        <source>Check for updates</source>
+        <target state="final">Проверить обновления</target>
+      </trans-unit>
+      <trans-unit id="offlineBundled" datatype="html">
+        <source>Use built-in catalogue</source>
+        <target state="final">Вернуться к встроенному каталогу</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

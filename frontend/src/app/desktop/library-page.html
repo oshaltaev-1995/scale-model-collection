@@ -26,12 +26,16 @@
     <h2 i18n="@@ledgerBackup">ZIP backup</h2>
     @for (row of workspace.libraries(); track row.id) {
       @if (row.id === workspace.active()) {
-        <p>{{ row.name }}</p>
+        <button
+          [disabled]="busy()"
+          [attr.title]="row.name"
+          (click)="export()"
+          i18n="@@exportPortableBackup"
+        >
+          Export Portable ZIP
+        </button>
       }
     }
-    <button [disabled]="busy()" (click)="export()" i18n="@@exportPortableBackup">
-      Export Portable ZIP
-    </button>
     <h3 i18n="@@restorePortableLocally">Restore Portable ZIP on this device</h3>
     <p i18n="@@restorePortableLocallyHelp">
       A restore creates new local collections with new local IDs. Existing local collections are
@@ -55,3 +59,97 @@
 @if (error()) {
   <p role="alert" i18n="@@shelfLoadError">Could not load your collection.</p>
 }
+<section class="catalogue-update" aria-labelledby="offline-title">
+  <div>
+    <h2 id="offline-title" i18n="@@offlineTitle">Offline catalogue</h2>
+    @if (updates.current(); as current) {
+      <p class="edition">
+        <span i18n="@@offlineEdition">Current edition</span> · {{ current.revision }} ·
+        <span i18n="@@offlineModels">Models</span> {{ current.items }}
+      </p>
+    }
+    <p i18n="@@offlineHelp">
+      Download new models and illustrations from OMA VERSTAS. Your collections and photos stay on
+      this device.
+    </p>
+    <div aria-live="polite">
+      @switch (updates.phase()) {
+        @case ('checking') {
+          <p i18n="@@offlineChecking">Checking for updates…</p>
+        }
+        @case ('current') {
+          <p i18n="@@offlineLatest">Your catalogue is up to date.</p>
+        }
+        @case ('available') {
+          @if (updates.plan(); as plan) {
+            <strong
+              ><span i18n="@@offlineNew">New edition</span> · {{ plan.edition.revision }} ·
+              {{ plan.edition.items }} <span i18n="@@offlineEntries">catalogue entries</span> ·
+              {{ (plan.bytes / 1048576).toFixed(1) }} <span i18n="@@offlineMb">MB</span></strong
+            >
+          }
+        }
+        @case ('downloading') {
+          <p i18n="@@offlineCheckingFiles">Downloading and verifying files…</p>
+          <progress
+            [max]="updates.plan()?.files?.length ?? 1"
+            [value]="updates.progress()"
+            aria-labelledby="offline-title"
+          ></progress>
+        }
+        @case ('ready') {
+          <p i18n="@@offlineReady">The catalogue is ready. Reload the app to use it.</p>
+        }
+        @case ('offline') {
+          <p i18n="@@offlineUnavailable">
+            The update service is unavailable. You can keep using your current catalogue.
+          </p>
+        }
+        @case ('failed') {
+          <p role="alert" i18n="@@offlineFailed">
+            The update could not be verified or saved. The previous edition is still available.
+          </p>
+        }
+        @case ('fallback') {
+          <p role="alert" i18n="@@offlineFallback">
+            The saved update could not be read. An earlier edition has been opened.
+          </p>
+        }
+      }
+    </div>
+  </div>
+  <div class="update-actions">
+    @switch (updates.phase()) {
+      @case ('ready') {
+        <button type="button" [disabled]="busy()" (click)="reload()" i18n="@@offlineReload">
+          Reload app
+        </button>
+      }
+      @case ('available') {
+        <button type="button" (click)="updates.install()" i18n="@@offlineDownload">
+          Download update
+        </button>
+      }
+      @case ('checking') {
+        <button type="button" class="outline" (click)="updates.cancel()" i18n="@@offlineCancel">
+          Cancel
+        </button>
+      }
+      @case ('downloading') {
+        <button type="button" class="outline" (click)="updates.cancel()" i18n="@@offlineCancel">
+          Cancel
+        </button>
+      }
+      @default {
+        <button type="button" (click)="updates.check()" i18n="@@offlineCheck">
+          Check for updates
+        </button>
+        @if (updates.custom()) {
+          <button type="button" class="outline" (click)="updates.reset()" i18n="@@offlineBundled">
+            Use built-in catalogue
+          </button>
+        }
+      }
+    }
+  </div>
+</section>

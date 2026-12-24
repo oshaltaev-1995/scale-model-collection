@@ -33976,6 +33976,63 @@
           <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="offlineTitle" datatype="html">
+        <source>Offline catalogue</source>
+      </trans-unit>
+      <trans-unit id="offlineEdition" datatype="html">
+        <source>Current edition</source>
+      </trans-unit>
+      <trans-unit id="offlineModels" datatype="html">
+        <source>Models</source>
+      </trans-unit>
+      <trans-unit id="offlineHelp" datatype="html">
+        <source>Download new models and illustrations from OMA VERSTAS. Your collections and photos stay on this device.</source>
+      </trans-unit>
+      <trans-unit id="offlineChecking" datatype="html">
+        <source>Checking for updates…</source>
+      </trans-unit>
+      <trans-unit id="offlineLatest" datatype="html">
+        <source>Your catalogue is up to date.</source>
+      </trans-unit>
+      <trans-unit id="offlineNew" datatype="html">
+        <source>New edition</source>
+      </trans-unit>
+      <trans-unit id="offlineEntries" datatype="html">
+        <source>catalogue entries</source>
+      </trans-unit>
+      <trans-unit id="offlineMb" datatype="html">
+        <source>MB</source>
+      </trans-unit>
+      <trans-unit id="offlineCheckingFiles" datatype="html">
+        <source>Downloading and verifying files…</source>
+      </trans-unit>
+      <trans-unit id="offlineReady" datatype="html">
+        <source>The catalogue is ready. Reload the app to use it.</source>
+      </trans-unit>
+      <trans-unit id="offlineUnavailable" datatype="html">
+        <source>The update service is unavailable. You can keep using your current catalogue.</source>
+      </trans-unit>
+      <trans-unit id="offlineFailed" datatype="html">
+        <source>The update could not be verified or saved. The previous edition is still available.</source>
+      </trans-unit>
+      <trans-unit id="offlineFallback" datatype="html">
+        <source>The saved update could not be read. An earlier edition has been opened.</source>
+      </trans-unit>
+      <trans-unit id="offlineReload" datatype="html">
+        <source>Reload app</source>
+      </trans-unit>
+      <trans-unit id="offlineDownload" datatype="html">
+        <source>Download update</source>
+      </trans-unit>
+      <trans-unit id="offlineCancel" datatype="html">
+        <source>Cancel</source>
+      </trans-unit>
+      <trans-unit id="offlineCheck" datatype="html">
+        <source>Check for updates</source>
+      </trans-unit>
+      <trans-unit id="offlineBundled" datatype="html">
+        <source>Use built-in catalogue</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

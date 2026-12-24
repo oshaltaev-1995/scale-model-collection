@@ -12,7 +12,7 @@ import { BoxEdition, Packaging } from './catalogue-packaging-data';
 })
 export class CataloguePackaging {
   readonly guide = input.required<Packaging>();
-  protected readonly colour = signal(0);
+  private readonly choices = signal<ReadonlyMap<BoxEdition, number>>(new Map());
   protected readonly sides = signal<ReadonlySet<BoxEdition>>(new Set());
   protected readonly enlarged = signal<BoxEdition | null>(null);
   protected readonly zoomed = signal(false);
@@ -23,16 +23,28 @@ export class CataloguePackaging {
   private start?: { x: number; y: number };
   private sourcePair?: HTMLElement;
 
+  protected choice(box: BoxEdition) {
+    return this.choices().get(box) ?? 0;
+  }
+
+  protected choose(box: BoxEdition, index: number) {
+    this.choices.update((previous) => new Map(previous).set(box, index));
+    // Keep the window in view when comparing two colours on a phone.
+    if (this.views(box).length < 2) this.showSide(box, false);
+  }
+
   protected views(box: BoxEdition) {
-    const pair = box.variants[this.colour()] ?? box.variants[0];
+    const pair = box.variants[this.choice(box)] ?? box.variants[0];
+    if (!pair) return [];
     const label = box.title + (pair.label ? ' · ' + pair.label : '');
     return [
-      { src: pair.art, caption: this.guide().artCaption, label },
+      { src: pair.art, caption: box.artCaption ?? this.guide().artCaption, label },
       { src: pair.window, caption: box.windowCaption, label },
-    ];
+    ].filter((face) => !!face.src);
   }
 
   protected showSide(box: BoxEdition, windowSide: boolean) {
+    if (windowSide && this.views(box).length < 2) return;
     const next = new Set(this.sides());
     if (windowSide) next.add(box);
     else next.delete(box);
@@ -62,6 +74,7 @@ export class CataloguePackaging {
   }
 
   protected turn(box: BoxEdition) {
+    if (this.views(box).length < 2) return;
     this.zoomed.set(false);
     this.showSide(box, !this.sides().has(box));
   }

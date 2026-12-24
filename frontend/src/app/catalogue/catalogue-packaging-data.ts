@@ -1,3 +1,5 @@
+import { lineEditions } from './catalogue-packaging-series';
+
 // The early printed A numbers differ from the later catalogue numbers.
 // Bind by catalogue identity so that patrol and Izhevsk editions remain separate.
 const moskvich408 = 'b5cab3c2-412e-460e-accf-e8378aa629f2';
@@ -8,11 +10,13 @@ export interface BoxEdition {
   period: string;
   text: string;
   variants: { art: string; window: string; label: string }[];
+  artCaption?: string;
   windowCaption: string;
 }
 
 export function packagingFor(itemId: string | undefined, russian: boolean) {
-  if (itemId !== moskvich408 && itemId !== moskvich412) return null;
+  const extra = lineEditions(itemId, russian);
+  if (!extra && itemId !== moskvich408 && itemId !== moskvich412) return null;
   const is408 = itemId === moskvich408;
   const model = is408 ? '408' : '412';
   const t = (ru: string, en: string) => (russian ? ru : en);
@@ -22,7 +26,7 @@ export function packagingFor(itemId: string | undefined, russian: boolean) {
     label,
   });
   const windowCaption = t('Сторона с окном', 'Window side');
-  const editions: BoxEdition[] = [
+  const editions: BoxEdition[] = extra ?? [
     {
       period: t('Около 1973–1975 годов', 'Around 1973–1975'),
       title: is408
@@ -63,12 +67,12 @@ export function packagingFor(itemId: string | undefined, russian: boolean) {
       title: t('Зимняя дорога', 'The winter road'),
       text: is408
         ? t(
-            'В 1976 году у 408-го снова появилась своя коробка. Красный автомобиль среди берёз уступил место синему седану на заснеженном повороте. Вдали за дорожным знаком видны заводские трубы. У этого рисунка встречаются жёлтая, морковная и красная рамки. На торце во всю высоту напечатано «408».',
-            'The 408 got its own box again in 1976. A blue saloon rounding a snowy bend took the place of the red car among the birches. Factory chimneys rise behind the road sign. The same scene appears in yellow, carrot orange and red borders, with a large 408 on the end flap.',
+            'В 1976 году у 408-го снова появилась своя коробка. Красный автомобиль среди берёз уступил место синему седану на заснеженном повороте. Вдали за дорожным знаком видны заводские трубы. У этого рисунка встречаются жёлтая, морковная и красная рамки. Под окном белые буквы «Автомобили СССР» заключены в тонкую рамку. На торце во всю высоту напечатано «408».',
+            'The 408 got its own box again in 1976. A blue saloon rounding a snowy bend took the place of the red car among the birches. Factory chimneys rise behind the road sign. The same scene appears in yellow, carrot orange and red borders. A thin white outline frames the lettering below the window. A large 408 fills the end panel.',
           )
         : t(
-            'Синий седан на снежном повороте знаком и по упаковке 408-го. У красной коробки 412-го тот же дорожный знак слева, те же трубы за рекой. Различить их проще всего по крупным цифрам на торце. Номер повторяется и в рамке над зимним пейзажем. У ижевского варианта А10 эти цифры иногда закрывали переводной надписью «ИЖ».',
-            'The blue saloon rounding a snowy bend also appears on the 408 box. The red 412 box has the same road sign on the left and the same chimneys across the river. The large numerals on the end flap are the easiest way to tell them apart. The number also appears above the winter scene. On some boxes for the Izhevsk A10, an “ИЖ” transfer covers these numerals.',
+            'Синий седан на снежном повороте знаком и по упаковке 408-го. У красной коробки 412-го тот же дорожный знак слева, те же трубы за рекой. Под окном тоже белая надпись в тонкой рамке. Проще всего отличить коробки по крупным цифрам на торце. Номер повторяется и в рамке над зимним пейзажем. У ижевского варианта А10 эти цифры иногда закрывали переводной надписью «ИЖ».',
+            'The blue saloon rounding a snowy bend also appears on the 408 box. The red 412 box has the same road sign on the left and the same chimneys across the river. It shares the white lettering in a thin frame under the window. The large numerals on the end flap are the easiest way to tell them apart. The number also appears above the winter scene. On some boxes for the Izhevsk A10, an “ИЖ” transfer covers these numerals.',
           ),
       variants: is408
         ? [
@@ -149,18 +153,22 @@ export function packagingFor(itemId: string | undefined, russian: boolean) {
     title: t('Упаковка', 'Packaging'),
     contents: t('Содержание', 'Contents'),
     reduce: t('Уменьшить', 'Zoom out'),
-    note: t(
-      'Коробки воссозданы по фотографиям. Периоды указаны приблизительно. Штамп на клапане помогает датировать коробку. Саму машинку могли собрать раньше.',
-      'The illustrations are reconstructions based on photographs. Dates indicate when each design was in use. A stamp on the flap dates the box itself.',
-    ),
+    note: !editions.some((e) => e.variants.length)
+      ? ''
+      : t(
+          'Коробки на иллюстрациях воссозданы по фотографиям. Даты приблизительны. Штамп на клапане датирует упаковку, а саму модель могли собрать раньше.',
+          'The illustrations are reconstructions based on photographs. Dates indicate when each design was in use. A stamp on the flap dates the box itself.',
+        ),
     editions,
     closingTitle: t('Поздние коробки', 'Later boxes'),
-    closing: t(
-      'В девяностые «Радугу» ещё можно было встретить с прежним рисунком, но уже на другом картоне. Позже появились коробки с надписью «Автомобили России», а у «Агата» — простые белые. На этих выпусках особенно интересны клапаны. Там сохранились название предприятия, артикул и порой точная дата упаковки.',
-      'The Rainbow design survived into the 1990s on different card stock. Boxes marked “Cars of Russia” followed, as did plain white boxes from Agat. The end flaps on these later boxes can preserve the maker’s name, the product code and sometimes the exact packing date.',
-    ),
+    closing: extra
+      ? ''
+      : t(
+          'В девяностые «Радугу» ещё можно было встретить с прежним рисунком, но уже на другом картоне. Позже появились коробки с надписью «Автомобили России», а у «Агата» — простые белые. На этих выпусках особенно интересны клапаны. Там сохранились название предприятия, артикул и порой точная дата упаковки.',
+          'The Rainbow design survived into the 1990s on different card stock. Boxes marked “Cars of Russia” followed, as did plain white boxes from Agat. The end flaps on these later boxes can preserve the maker’s name, the product code and sometimes the exact packing date.',
+        ),
     artCaption: t('Сторона с рисунком', 'Illustrated side'),
-    variantLabel: t('Цвет коробки', 'Box colour'),
+    variantLabel: extra ? t('Вариант коробки', 'Box design') : t('Цвет коробки', 'Box colour'),
     enlarge: t('Увеличить', 'Enlarge'),
     close: t('Закрыть', 'Close'),
     turn: t('Повернуть коробку', 'Turn the box'),

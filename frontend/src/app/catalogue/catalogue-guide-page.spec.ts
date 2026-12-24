@@ -8,6 +8,8 @@ import { AuthService } from '../core/auth.service';
 import { CatalogueAuthoringService } from '../core/catalogue-authoring.service';
 import { CatalogueService } from '../core/catalogue.service';
 import { CatalogueGuidePage } from './catalogue-guide-page';
+import { packagingFor } from './catalogue-packaging-data';
+import { saratovPackagingIds } from './catalogue-packaging-series';
 
 describe('CatalogueGuidePage', () => {
   function render({ admin = false, locale = 'ru', id = 'm408' } = {}) {
@@ -122,6 +124,68 @@ describe('CatalogueGuidePage', () => {
       'early-412-window.webp',
     );
     expect(chapter.querySelectorAll('.view.active:last-child')).toHaveLength(1);
+  });
+
+  it('covers both languages for every additional Saratov guide with the same illustrations', () => {
+    const ids = Object.values(saratovPackagingIds);
+    expect(new Set(ids).size).toBe(59);
+    for (const id of ids) {
+      const ru = packagingFor(id, true)!;
+      const en = packagingFor(id, false)!;
+      expect(ru.editions.length).toBeGreaterThan(0);
+      expect(ru.editions.length).toBe(en.editions.length);
+      expect(ru.closing).toBe('');
+      ru.editions.forEach((box, i) => {
+        const other = en.editions[i];
+        expect(box.text).not.toEqual(other.text);
+        expect(box.variants.length).toEqual(other.variants.length);
+        box.variants.forEach(({ window, art }, j) => {
+          expect(window || art).toMatch(/^assets\/saratov\/packaging\/[\w-]+\.webp$/);
+          expect(other.variants[j]).toMatchObject({ window, art });
+        });
+      });
+    }
+    expect(packagingFor(undefined, true)).toBeNull();
+  });
+
+  it('keeps the correct punch mark when changing the 433 carton', () => {
+    const { root, click } = render({ id: saratovPackagingIds.a5 });
+    const images = () =>
+      Array.from(root.querySelectorAll('#packaging section img'), (image) =>
+        image.getAttribute('src')?.split('/').pop(),
+      );
+    const last = root.querySelector<HTMLButtonElement>('.options button:last-child')!;
+    const before = images();
+    click('#packaging section:nth-of-type(2) .switch button:last-child');
+    click('.options button:last-child');
+    expect(last.getAttribute('aria-pressed')).toBe('true');
+    expect(
+      root.querySelector('#packaging section:nth-of-type(2) .active img')?.getAttribute('src'),
+    ).toContain('433-red-window');
+    expect(images().slice(0, 2)).toEqual(['six-art.webp', 'six-433-window.webp']);
+    expect(images().slice(2, 4)).not.toEqual(before.slice(2, 4));
+    expect(images().slice(4)).toEqual(before.slice(4));
+  });
+
+  it('uses only the documented patrol side and resets the side when changing designs', () => {
+    const { root, click } = render({ id: saratovPackagingIds.a8 });
+    const block = root.querySelector('#packaging section')!;
+    expect(block.querySelectorAll('img')).toHaveLength(1);
+    expect(block.querySelector('.active img')?.getAttribute('src')).toContain('patrol-ru-art');
+    expect(block.querySelector('.switch')).toBeNull();
+    click('.options button:last-child');
+    click('.switch button:last-child');
+    expect(block.querySelector('.active img')?.getAttribute('src')).toContain('patrol-en-window');
+    click('.options button:first-child');
+    expect(block.querySelector('.active img')?.getAttribute('src')).toContain('patrol-ru-art');
+  });
+
+  it('renders a text-only history without a gallery or a Moskvich conclusion', () => {
+    const { root } = render({ id: saratovPackagingIds.a21 });
+    const block = root.querySelector('#packaging')!;
+    expect(block.textContent).toContain('134Д-ОЛ');
+    expect(block.querySelector('.note, .pair, .switch, img')).toBeNull();
+    expect(block.textContent).not.toContain('Радуг');
   });
 
   it.each(['ru', 'en'])('edits only the current %s description with the latest lock', (locale) => {

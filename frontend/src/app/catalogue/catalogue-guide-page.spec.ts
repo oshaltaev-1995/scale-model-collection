@@ -242,13 +242,81 @@ describe('CatalogueGuidePage', () => {
         window: 'assets/saratov/packaging/raf-tray-window.webp',
       });
     }
-    expect(early.editions[1].variants[0].window).toContain('raf-bottom-window');
+    expect(early.editions[1].variants.map((v) => v.window.split('/').pop())).toEqual([
+      'raf-bottom-early-window.webp',
+      'raf-bottom-window.webp',
+    ]);
     expect(early.editions[1].windowCaption).toContain('Основание');
     expect(early.editions[2].variants[0].art).toContain('raf-art');
-    expect(olympic.editions[0].text).toContain('будут обеспечивать');
-    expect(olympic.editions[0].text).not.toContain('обеспечивали');
-    expect(olympic.editions).toHaveLength(1);
+    expect(olympic.editions[1].text).toContain('будут обеспечивать');
+    expect(olympic.editions[1].variants).toHaveLength(1);
+    expect(olympic.editions[1].variants[0].window).toBe(early.editions[1].variants[0].window);
+    expect(olympic.editions).toHaveLength(2);
+    for (const russian of [true, false]) {
+      const content = JSON.stringify(packagingFor(saratovPackagingIds.a21, russian));
+      expect(content).not.toMatch(
+        /обеспечивали|raf-bottom-window|сентябр|September|09[./-](19)?80/i,
+      );
+    }
     expect(olympic.editions[0].text).toContain('134Д-ОЛ');
+  });
+
+  it('opens the 2110 guide with the marbled box and keeps both silver fronts separate', () => {
+    for (const russian of [true, false]) {
+      const { editions } = packagingFor(saratovPackagingIds.v2110, russian)!;
+      expect(editions[0].variants[0].art).toContain('marble-2110-art.webp');
+      expect(editions[0].variants[0].window).toContain('marble-2110-window.webp');
+      expect(editions[1].variants.map((v) => v.window.split('/').pop())).toEqual([
+        'silver-2110-window.webp',
+        'dealer-2110-window.webp',
+      ]);
+      expect(editions[1].variants.every((v) => !v.art && v.label)).toBe(true);
+    }
+  });
+
+  it('keeps the two Russo-Balt lists with their respective body styles', () => {
+    for (const key of ['a22', 'a32', 'a35', 'a36', 'a37'] as const) {
+      const triple = ['a22', 'a32', 'a37'].includes(key);
+      const data = packagingFor(saratovPackagingIds[key], true)!;
+      const files = data.editions
+        .flatMap((e) => e.variants.flatMap((v) => [v.art, v.window]))
+        .join(' ');
+      expect(files).toContain(triple ? 'rb-blue-list-window' : 'rb-brown-list-window');
+      expect(files).not.toContain(triple ? 'rb-brown' : 'rb-blue');
+      if (!triple) expect(files).toContain('rb-brown-ru-art');
+      if (key === 'a32') expect(data.editions[1].text).toMatch(/С24\/40.*С24\/35/);
+    }
+  });
+
+  it('switches the country on the brown carton without replacing its window', () => {
+    const { root, click } = render({ id: saratovPackagingIds.a35 });
+    const src = () =>
+      Array.from(root.querySelectorAll('#packaging section:first-of-type img'), (img) =>
+        img.getAttribute('src')?.split('/').pop(),
+      );
+    expect(src()).toEqual(['rb-brown-art.webp', 'rb-brown-window.webp']);
+    click('.options button:last-child');
+    expect(src()).toEqual(['rb-brown-ru-art.webp', 'rb-brown-window.webp']);
+  });
+
+  it('shows both Russian colours on the civilian Volgas and slotted inserts on the service cars', () => {
+    for (const key of ['a13', 'a14', 'a24', 'a26'] as const) {
+      const editions = packagingFor(saratovPackagingIds[key], true)!.editions;
+      const section = editions.find((e) =>
+        e.variants.some((v) => v.window.endsWith('volga-ru-window.webp')),
+      );
+      if (key === 'a13' || key === 'a14') {
+        expect(section?.variants.map((v) => v.label)).toEqual(['Красная', 'Синяя']);
+        expect(section?.variants.every((v) => v.art && v.window)).toBe(true);
+      } else {
+        expect(section).toBeUndefined();
+        expect(editions.flatMap((e) => e.variants.map((v) => v.window.split('/').pop()))).toEqual([
+          'volga-slots-window.webp',
+          'volga-slots-white-window.webp',
+          'volga-slots-russia-window.webp',
+        ]);
+      }
+    }
   });
 
   it('renders a text-only history without a gallery or a Moskvich conclusion', () => {

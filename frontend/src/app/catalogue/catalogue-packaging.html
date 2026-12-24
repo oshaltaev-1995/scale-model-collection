@@ -13,7 +13,7 @@
     <p>{{ box.text }}</p>
     @if (box.variants.length > 1) {
       <div class="options" role="group" [attr.aria-label]="copy.variantLabel">
-        @for (variant of box.variants; track variant.window || variant.art) {
+        @for (variant of box.variants; track variant) {
           <button
             type="button"
             [attr.aria-pressed]="choice(box) === $index"

@@ -183,29 +183,41 @@ const volgaEarly = chapter(
   ['Около 1978–1979 годов', 'Around 1978–1979'],
   ['Первые «Волги»', 'Early Volga boxes'],
   [
-    'Под окном ранней красной коробки крупно напечатано NOVOEXPORT. На обороте две осенние фотографии — с синим седаном и оранжевым универсалом. Такую коробку использовали для обеих «Волг».',
-    'The red carton has large NOVOEXPORT lettering beneath the window. Two autumn photographs on the back show a blue saloon and an orange estate. Both Volgas shared this design.',
+    'Под окном ранней красной коробки крупно напечатано NOVOEXPORT. На обороте две осенние фотографии — с синим универсалом и оранжевым седаном. Такую коробку использовали для обеих «Волг».',
+    'The red carton has large NOVOEXPORT lettering beneath the window. Two autumn photographs on the back show a blue estate and an orange saloon. Both Volgas shared this design.',
   ],
   box('volga-neo'),
 );
 const volga = chapter(
-  ['Конец 1970-х — начало 1990-х', 'Late 1970s – early 1990s'],
-  ['Золотая и белая «Волга»', 'Gold and white Volga lettering'],
+  ['С конца 1970-х годов', 'From the late 1970s'],
+  ['«Волга» на чёрной полосе', 'The Volga name on a black band'],
   [
-    'Сначала слово «Волга» на чёрной полосе под окном тиснили золотом. На обороте рядом с фотографией седана стояло «ГАЗ-24». Во второй половине восьмидесятых появились коробки с белыми буквами под окном и без индекса на обороте. Некоторое время оба варианта выпускали параллельно.',
-    'The Volga name was originally stamped in gold on the black band below the window, with ГАЗ-24 beside the saloon on the back. In the second half of the 1980s a version appeared with white lettering and no number on the reverse. Both designs were in use for a time.',
+    'У ранней коробки чёрная полоса под окном обведена золотом. На обороте под фотографией универсала напечатано GAZ-24-02, над седаном — GAZ-24. Рядом стоят номера А13 и А14. В середине 1980-х золотая отделка, индексы и номера стали исчезать, а фотографии остались прежними.',
+    'A gold line edges the black band on the early box. The back reads GAZ-24-02 below the estate and GAZ-24 above the saloon, with the numbers A13 and A14. From the mid-1980s the gold trim, model names and numbers began to disappear. The two photographs stayed.',
   ],
-  box('volga', ['Золотая надпись', 'Gold lettering']),
-  box('volga-white', ['Белая надпись', 'White lettering']),
+  box('volga', ['С золотой отделкой', 'Gold trim']),
+  box('volga-white', ['Без отделки', 'Plain']),
+);
+const volgaSlots = chapter(
+  ['С начала 1980-х годов', 'From the early 1980s'],
+  ['Вкладыш с прорезями', 'The slotted insert'],
+  [
+    'В картонном вкладыше сделали четыре прорези под колёса. Такой вкладыш встречается и в коробках с золотой отделкой, и в более поздних без неё. У российских выпусков сверху вместо MADE IN U.S.S.R. появилась надпись «Сделано в России».',
+    'Four slots in the cardboard insert held the wheels in place. Both the gold-trimmed and later plain cartons came with this insert. Russian printings replaced MADE IN U.S.S.R. on the top with «Сделано в России».',
+  ],
+  box('volga-slots', ['С золотой отделкой', 'Gold trim'], 'volga'),
+  box('volga-slots-white', ['Без отделки', 'Plain'], 'volga-white'),
+  box('volga-slots-russia', ['Сделано в России', 'Made in Russia'], 'volga-white'),
 );
 const volgaRu = chapter(
-  ['1990-е годы', '1990s'],
+  ['Около 1993–1994 годов', 'Around 1993–1994'],
   ['«Автомобили России»', '“Cars of Russia”'],
   [
-    'В девяностые на чёрной полосе под окном вместо «Волги» ненадолго появилась надпись «Автомобили России». Красная рамка осталась прежней. Вскоре «Волги» стали упаковывать в универсальные белые коробки «Агата».',
-    'For a short time in the 1990s, “Автомобили России” replaced the Volga name on the black band below the window. The familiar red surround remained. Volgas then moved to Agat’s standard white cartons.',
+    'У этой коробки два цвета — красный и синий. Под окном написано «Автомобили России». Вместо эмблемы ГАЗа на торце перечислены VOLGA, LADA и MOSKVICH. На обороте три фотографии в белых рамках, средняя лежит наискосок.',
+    'The box came in red and blue. “Автомобили России” runs below the window. VOLGA, LADA and MOSKVICH replace the GAZ emblem on the end panel. The middle of three white-bordered photographs on the back is set at an angle.',
   ],
-  front('volga-ru'),
+  box('volga-ru', ['Красная', 'Red']),
+  box('volga-ru-blue', ['Синяя', 'Blue']),
 );
 const raf = chapter(
   ['1980-е годы', '1980s'],
@@ -216,33 +228,58 @@ const raf = chapter(
   ],
   box('raf'),
 );
-const rbBlue = chapter(
-  ['1980-е годы', '1980s'],
-  ['Синяя коробка «Руссо-Балт»', 'The blue Russo-Balt carton'],
-  [
-    'Огромная золотистая «Р» поднимается почти на всю высоту коробки. Справа от названия в три строки набрано «Модель автомобиля. Масштаб 1:43». На обороте несколько старинных автомобилей, как на раскрытых страницах альбома. Эту коробку использовали для разных кузовов.',
-    'A tall gold Р takes up almost the full height of the front. Russian lettering on the right gives the scale. The pictures on the back look like the open pages of an album. This design served several body styles.',
-  ],
-  box('rb-blue'),
-);
 const rbRed = chapter(
-  ['Советские выпуски', 'Soviet production'],
-  ['Красная RUSSO•BALT', 'The red RUSSO•BALT carton'],
+  ['Ранние выпуски', 'Early releases'],
+  ['Красная коробка с портретом', 'The red portrait box'],
   [
-    'У красной коробки справа от окна вертикально набрано Metal. Внизу видны масштаб и MADE IN U.S.S.R. На обороте рядом с автомобилем помещён овальный портрет дамы в шляпе.',
-    'Metal runs vertically beside the window. The scale and MADE IN U.S.S.R. are printed below. An oval portrait of a lady in a hat appears next to the car on the back.',
+    'Слева на обороте девушка рассматривает миниатюру. Справа под лентой с названием Русско-Балтийского завода изображён автомобиль с поднятым тентом. На рисунке стоит С24/40, а под ним латиницей напечатано RUSSOBALT S24/40.',
+    'On the back, a young woman examines a miniature. Beside her, a car with its hood raised sits beneath a scroll bearing the factory name. The illustration carries the Cyrillic С24/40, repeated below in Latin letters as RUSSOBALT S24/40.',
   ],
   box('rb-red'),
 );
-const rbBrown = chapter(
-  ['Разные годы', 'Various years'],
-  ['Бордовая RUSSO•BALT', 'The burgundy RUSSO•BALT carton'],
+const rbBlue = chapter(
+  ['Советские выпуски', 'Soviet production'],
+  ['Синяя коробка на три кузова', 'The blue box for three body styles'],
   [
-    'У бордовой коробки под окном справа стоит английская надпись COLLECTION SCALE MODEL OF CARS. От красной коробки её отличают и длинные тени золотистых букв RUSSO•BALT.',
-    'On the burgundy box the words COLLECTION SCALE MODEL OF CARS appear below the window on the right. The long shadows cast by the gold RUSSO•BALT letters also distinguish it from the red version.',
+    'Вдоль окна тянется золотистая буква «Р». За ней виден чёрно-белый снимок заводского цеха. На обороте три рисунка перекрывают друг друга, словно страницы альбома.',
+    'A tall gold Cyrillic Р runs up the side of the window. A black-and-white factory scene is visible inside. Three drawings overlap like album pages on the back.',
   ],
-  front('rb-brown'),
+  box('rb-blue'),
 );
+const rbBlueList: Chapter = {
+  ...chapter(
+    ['Маркировка', 'Markings'],
+    ['Цифры над рисунками', 'Numbers above the drawings'],
+    [
+      'На основании расшифрованы номера рисунков. Под первым номером идёт «Торпедо», под вторым — «Лимузин-Берлин», под третьим — «Лимузин». Рядом с каждым кузовом указан год выпуска настоящего автомобиля.',
+      'The underside identifies each drawing. The Torpedo is number 1, the Limousine Berlin number 2 and the Limousine number 3. The years refer to the full-size cars.',
+    ],
+    front('rb-blue-list'),
+  ),
+  caption: ['Перечень трёх кузовов', 'List of three body styles'],
+};
+const rbBrown = chapter(
+  ['Советские и российские выпуски', 'Soviet and Russian production'],
+  ['Коричневая коробка на два кузова', 'The brown box for two body styles'],
+  [
+    'На обороте открытый «Дубль-фаэтон» уезжает влево, а на переднем плане виден «Ландоле» с шофёром. Названия кузовов вписаны в ленты. В левом верхнем углу у советской коробки стоит MADE IN USSR, у российской — «Сделано в России».',
+    'The open Double Phaeton drives away on the left. A chauffeur sits at the wheel of the Landaulet in the foreground. Scrolls give the body names. The upper left corner reads MADE IN USSR on the Soviet printing and «Сделано в России» on the Russian one.',
+  ],
+  box('rb-brown', ['СССР', 'USSR']),
+  box('rb-brown', ['Россия', 'Russia'], 'rb-brown-ru'),
+);
+const rbBrownList: Chapter = {
+  ...chapter(
+    ['Маркировка', 'Markings'],
+    ['Два варианта С24/30', 'Two versions of the S24/30'],
+    [
+      'Первым в списке на основании стоит «Ландоле» 1910 года, вторым — «Дубль-фаэтон» 1909 года. В последней строке упомянут Русско-Балтийский завод в Риге.',
+      'The underside lists the 1910 Landaulet first and the 1909 Double Phaeton second. The last line names the place where the cars were built, the Russo-Baltic Works in Riga.',
+    ],
+    front('rb-brown-list'),
+  ),
+  caption: ['Перечень двух кузовов', 'List of two body styles'],
+};
 const vaz57 = chapter(
   ['С середины 1980-х годов', 'From the mid-1980s'],
   ['Две красные машины', 'Two red cars'],
@@ -383,8 +420,8 @@ const histories: Record<Key, Chapter[]> = {
       early,
       ['Зелёная коробка А7', 'The green A7 carton'],
       [
-        'В 1976 году у 403-го появилась собственная тёмно-зелёная коробка. Красный седан на рисунке едет влево. В углу отдельно выделен номер А7, а на торце почти всю высоту занимают цифры «403».',
-        'The 403 first had its own dark green box in 1976. A red saloon travels to the left. A7 appears in the corner, and the number 403 fills almost the entire end panel.',
+        'У «Москвича-403» была своя зелёная коробка. Под окном на красной полосе написано «Автомобили СССР». На обороте седан едет вдоль телеграфной линии. Над рисунком слева стоит А7, а на торцах крупно напечатан номер 403.',
+        'The Moskvich 403 came in a green box of its own. A red strip below the window reads “Автомобили СССР”. On the back, the saloon passes a line of telegraph poles. A7 appears above the drawing on the left, and large 403 numerals fill the ends.',
       ],
       box('403'),
     ),
@@ -536,8 +573,8 @@ const histories: Record<Key, Chapter[]> = {
     {
       ...volgaEarly,
       body: [
-        'Первые универсалы ГАЗ-24-02 упаковывали в красную коробку с надписью NOVOEXPORT под окном. На обороте рядом с оранжевым универсалом изображён синий седан. Позже место экспортной надписи заняло название «Волга».',
-        'Early GAZ-24-02 estates came in a red carton with NOVOEXPORT below the window. On the back an orange estate appears beside a blue saloon. The Volga name later replaced the export lettering.',
+        'Первые универсалы ГАЗ-24-02 упаковывали в красную коробку с надписью NOVOEXPORT под окном. На обороте слева изображён синий универсал, справа — оранжевый седан. Позже место экспортной надписи заняло название «Волга».',
+        'Early GAZ-24-02 estates came in a red carton with NOVOEXPORT below the window. The back shows a blue estate on the left and an orange saloon on the right. The Volga name later replaced the export lettering.',
       ],
     },
     volga,
@@ -618,78 +655,74 @@ const histories: Record<Key, Chapter[]> = {
         ['Около 1980 года', 'Around 1980'],
         ['Текст на основании', 'The text on the underside'],
         [
-          'На зелёном основании коробки сохранился рассказ о работе РАФов на Олимпиаде в Москве. Раннюю печать можно отличить по словам «будут обеспечивать», позднюю — по слову «обеспечивали».',
-          'The green underside describes the role of RAF minibuses at the Moscow Olympics. Early printings use “будут обеспечивать” (will serve). Later ones say “обеспечивали” (served).',
+          'Две версии широкой коробки легко различить по глаголам. На ранней микроавтобусы «будут обеспечивать» Игры, а специальный РАФ «доставит» олимпийский огонь в Москву. На поздней уже напечатано «обеспечивали» и «доставил».',
+          'Two verbs distinguish the printings. The early text says the minibuses “будут обеспечивать” (will serve) the Games and a special RAF “доставит” (will deliver) the Olympic flame. The later text uses the past tense, “обеспечивали” and “доставил”.',
         ],
-        front('raf-bottom'),
+        front('raf-bottom-early', ['Ранняя', 'Early']),
+        front('raf-bottom', ['Поздняя', 'Later']),
       ),
-      caption: ['Основание поздней коробки', 'Underside of the later printing'],
+      caption: ['Основание коробки', 'Underside of the box'],
     },
     raf,
   ],
 
   a21: [
     chapter(
-      ['1980 год и последующие выпуски', '1980 and later releases'],
+      ['1980 год', '1980'],
       ['Олимпийский РАФ', 'The Olympic RAF'],
       [
-        'Для олимпийского РАФ-2907 использовали ранний вариант широкой коробки. На зелёном основании о работе микроавтобусов на Играх сказано в будущем времени — «будут обеспечивать». На клапане стоит артикул 134Д-ОЛ. Внутри — белый ложемент со схемой снятия модели.',
-        'The Olympic RAF-2907 came in the early version of the wide box. The text on the green underside describes the minibuses’ work at the Games in the future tense, “будут обеспечивать” (will serve). The flap carries code 134Д-ОЛ. The white tray has a diagram showing how to release the model.',
+        'РАФ-2907 укладывали в такую же широкую коробку, как ранний РАФ-2203. На клапане стоит артикул 134Д-ОЛ. На белом ложементе показано, как снять с него модель.',
+        'The RAF-2907 shared the wide carton of the early RAF-2203. The flap bears code 134Д-ОЛ. A diagram on the white tray shows how to release the model.',
       ],
       box('raf-tray'),
     ),
-  ],
-  a22: [
     {
-      ...rbRed,
-      body: [
-        'Для открытого «Торпедо» сначала выпускали собственную коробку. У раннего RUSSO•BALT высокая золотистая R идёт вдоль окна, справа напечатано Metal. Оформление с портретом дамы встречается и у других кузовов.',
-        'The open Torpedo began with its own packaging. A tall gold R borders the window, with Metal on the right. The design featuring a portrait of a lady was also used for other bodies.',
-      ],
+      ...chapter(
+        ['Ранняя печать', 'Early printing'],
+        ['«Будут обеспечивать»', 'Before the Games'],
+        [
+          'На зелёном основании об Олимпиаде говорят в будущем времени. Микроавтобусы «будут обеспечивать» Игры, а специально оборудованный РАФ «доставит в Москву олимпийский огонь».',
+          'The green underside describes the Games in the future tense. The minibuses “будут обеспечивать” (will serve) the Games and a specially equipped RAF will carry the Olympic flame to Moscow.',
+        ],
+        front('raf-bottom-early'),
+      ),
+      caption: ['Основание ранней коробки', 'Underside of the early box'],
     },
-    rbBlue,
-    rbBrown,
   ],
+  a22: [rbRed, rbBlue, rbBlueList],
   a32: [
-    {
-      ...rbBlue,
-      body: [
-        'Высокая крыша лимузина почти касается верхнего края окна. На синей коробке под ним написано только «Руссо-Балт». Среди нескольких машин на обороте есть и закрытый автомобиль, но определить кузов по одному этому рисунку нельзя.',
-        'The limousine roof nearly touches the upper edge of the window. The blue carton names only the Russo-Balt family. A closed car appears among the vehicles on the back, although the illustration was shared by several bodies.',
-      ],
-    },
-    rbBrown,
-  ],
-  a35: [
-    {
-      ...rbBlue,
-      body: [
-        'Сквозь длинное окно хорошо видно, где у «Ландоле» кончается жёсткая крыша и начинается складной верх над задним сиденьем. На общей синей коробке название кузова под окном не печатали.',
-        'The long window shows where the Landaulet’s fixed roof gives way to a folding section over the rear seat. The shared blue carton has no body-style name below the window.',
-      ],
-    },
-    rbBrown,
-  ],
-  a36: [
-    {
-      ...rbRed,
-      body: [
-        'В широком окне красной коробки хорошо видны оба ряда сидений «Дубль-фаэтона». Справа напечатано Metal, а масштаб уместился в маленьком светлом прямоугольнике. На другой стороне — портрет дамы и старинный автомобиль.',
-        'The red carton shows both rows of seats of the Double Phaeton through its broad window. Metal appears vertically beside it and the scale sits in a small pale panel. A portrait and an early motor car fill the back.',
-      ],
-    },
     rbBlue,
+    {
+      ...rbBlueList,
+      body: [
+        '«Лимузин» на рисунке справа идёт под номером 3. На основании ему соответствует автомобиль 1912 года, построенный по специальному заказу. На коробке у всех трёх кузовов указан индекс С24/40. В каталоге у А32 — С24/35.',
+        'The Limousine on the right is number 3. The underside describes a car built to special order in 1912. The box lists all three bodies as С24/40, while the catalogue identifies the A32 as С24/35.',
+      ],
+    },
+  ],
+  a35: [rbBrown, rbBrownList],
+  a36: [
+    chapter(
+      ['Раннее оформление', 'Early design'],
+      ['Красная RUSSOBALT', 'The red RUSSOBALT box'],
+      [
+        'У красной коробки справа от окна вертикально набрано Metal. Внизу рядом с золотистыми буквами RUSSOBALT напечатаны масштаб 1:43 и надпись MADE IN U.S.S.R.',
+        'On the red box, Metal runs vertically beside the window. The 1:43 scale and MADE IN U.S.S.R. appear next to the gold RUSSOBALT lettering.',
+      ],
+      front('rb-red'),
+    ),
     rbBrown,
+    rbBrownList,
   ],
   a37: [
+    rbBlue,
     {
-      ...rbBlue,
+      ...rbBlueList,
       body: [
-        'Для «Лимузина-Берлин» использовали и общую синюю коробку. Сама машина видна сбоку, а по рисункам на обороте можно сравнить открытые и закрытые кузова семейства. На торце у таких коробок бывает и экспортная этикетка.',
-        'The Limousine Berlin also used the common blue carton. Its window shows the car in profile, while the illustrations compare open and closed bodies. An export label sometimes survives on the end.',
+        '«Лимузин-Берлин» на обороте подписан цифрой 2. На основании ему отведена средняя колонка. Там указан 1913 год и отмечена особенность кузова — внутреннее управление.',
+        'Drawing 2 shows the Limousine Berlin. The middle column on the underside dates the full-size car to 1913 and notes that the driver sat inside the enclosed body.',
       ],
     },
-    rbBrown,
   ],
   a23: [
     chapter(
@@ -713,10 +746,10 @@ const histories: Record<Key, Chapter[]> = {
   ],
   a24: [
     {
-      ...volga,
+      ...volgaSlots,
       body: [
-        'У медицинского универсала знакомая красная коробка с надписью «Волга». Заметная деталь внутри — прорези под колёса, которые удерживали машину на месте. У «Скорой помощи» свой артикул 168Д. На упаковке встречаются оба обозначения универсала — 24-02 и 24-03.',
-        'The ambulance estate used the familiar red Volga carton. Slots in the insert held its wheels in place. The ambulance has code 168Д. Both 24-02 and 24-03 appear in packaging descriptions.',
+        'У «Скорой помощи» свой артикул 168Д. Через окно в красной коробке видны четыре прорези, в которые садятся колёса. На ранних коробках чёрная полоса обведена золотом. Позже окантовка исчезла, а на российских выпусках сверху появилось «Сделано в России».',
+        'The ambulance carries code 168Д. The window reveals four slots for the wheels in the cardboard insert. The early black band had a gold border. Later boxes lost the border, and Russian printings added «Сделано в России» on top.',
       ],
     },
   ],
@@ -731,10 +764,10 @@ const histories: Record<Key, Chapter[]> = {
   ],
   a26: [
     {
-      ...volga,
+      ...volgaSlots,
       body: [
-        'Патрульную «Волгу» укладывали в красную коробку с прорезями под колёса. На длинном вкладыше встречается штамп 120Д. Такой артикул был и у других седанов с тампопечатью.',
-        'The patrol Volga came in a red carton with slots for the wheels. A long insert can carry the 120Д stamp, a code shared with other pad-printed saloons.',
+        'У патрульной «Волги» под каждым колесом своя прорезь во вкладыше. На длинном вкладыше встречается штамп 120Д. Этот артикул был и у других седанов с тампопечатью. Коробки различаются золотой окантовкой под окном и надписью о стране выпуска сверху.',
+        'Each wheel of the patrol Volga sits in its own slot. The long insert can carry the 120Д stamp, a code shared with other pad-printed saloons. Look for the gold border below the window and the country of origin on top to distinguish the printings.',
       ],
     },
   ],
@@ -871,21 +904,23 @@ const histories: Record<Key, Chapter[]> = {
   ],
   v2110: [
     chapter(
-      ['Со второй половины 1990-х годов', 'From the late 1990s'],
-      ['«Десятка» на подставке', 'The 2110 on a plinth'],
+      ['Первые выпуски', 'First releases'],
+      ['Коричневая коробка под мрамор', 'Brown marbled carton'],
       [
-        'Ранние ВАЗ-2110 «Аргона» ставили на отдельную подставку. В коробку вместе с машиной вкладывали листок с данными модели.',
-        'Early Argon VAZ-2110s came on individual display bases. A slip with the model details accompanied the car in the box.',
+        'У первых «десяток» коробка глянцевая, с коричневыми разводами под мрамор. Под окном — синяя эмблема с ладьёй. На обороте в золотистой рамке помещена фотография серебристо-голубого ВАЗ-2110.',
+        'The first 2110s came in glossy brown cartons with a marbled finish. A blue oval with the Lada sailing boat sits below the window. A gold border frames a photograph of a silver-blue VAZ-2110 on the back.',
       ],
+      box('marble-2110'),
     ),
     chapter(
-      ['2000-е годы', '2000s'],
-      ['Серебристая коробка', 'The silver carton'],
+      ['Поздние выпуски', 'Later releases'],
+      ['Две серебристые коробки', 'Two silver cartons'],
       [
-        'На коробке «Агата» в правом нижнем углу под окном напечатан индекс ВАЗ-2110.',
-        'On the Agat carton, VAZ-2110 is printed at the lower right below the window.',
+        'На обеих коробках окно обведено синим. У «Агата» слева внизу стоят логотипы завода и Экономбанка. У дилерской коробки справа — ладья и надпись LADA, а под окном указана Международная ассоциация дилеров АО «АвтоВАЗ».',
+        'Both cartons have blue window surrounds. The Agat and Econombank logos appear at the bottom left on the factory carton. The dealer version has the sailing boat and LADA at the bottom right, with the name of the international association of AvtoVAZ dealers below the window.',
       ],
-      front('silver-2110'),
+      front('silver-2110', ['Агат и Экономбанк', 'Agat and Econombank']),
+      front('dealer-2110', ['Дилерская LADA', 'LADA dealer carton']),
     ),
   ],
   v2112: [

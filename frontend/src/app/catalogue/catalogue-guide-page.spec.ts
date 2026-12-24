@@ -8,11 +8,23 @@ import { AuthService } from '../core/auth.service';
 import { CatalogueAuthoringService } from '../core/catalogue-authoring.service';
 import { CatalogueService } from '../core/catalogue.service';
 import { CatalogueGuidePage } from './catalogue-guide-page';
-import { packagingFor } from './catalogue-packaging-data';
+import { Packaging, packagingFor } from './catalogue-packaging-data';
 import { saratovPackagingIds } from './catalogue-packaging-series';
 
 describe('CatalogueGuidePage', () => {
-  function render({ admin = false, locale = 'ru', id = 'm408' } = {}) {
+  function render({
+    admin = false,
+    locale = 'ru',
+    id = 'm408',
+    offlineGuide = false,
+    packaging,
+  }: {
+    admin?: boolean;
+    locale?: string;
+    id?: string;
+    offlineGuide?: boolean;
+    packaging?: Packaging;
+  } = {}) {
     const record = {
       id,
       name: 'Moskvich',
@@ -42,7 +54,7 @@ describe('CatalogueGuidePage', () => {
           useValue: {
             paramMap: of(convertToParamMap({ catalogueItemId: record.id })),
             queryParamMap: of(convertToParamMap({})),
-            snapshot: {},
+            snapshot: { data: { offlineGuide } },
           },
         },
         {
@@ -52,6 +64,7 @@ describe('CatalogueGuidePage', () => {
               of({
                 id: record.id,
                 name: record.name,
+                packaging,
                 guide: { number: 'A1', description: 'Default', generations: [] },
               }),
           },
@@ -74,6 +87,20 @@ describe('CatalogueGuidePage', () => {
     }
     return { fixture, root, record, authoring, click, fill };
   }
+
+  it('shows the downloaded edition even on a model not known to the web bundle', () => {
+    const packaging = packagingFor('b5cab3c2-412e-460e-accf-e8378aa629f2', false)!;
+    packaging.title = 'Updated packaging';
+    const { root } = render({ offlineGuide: true, packaging, id: 'new-model' });
+    expect(root.querySelector('#packaging-title')?.textContent).toBe('Updated packaging');
+    expect(root.querySelector('.pencil')).toBeNull();
+  });
+
+  it('does not request web images when the installed catalogue predates packaging', () => {
+    const { root } = render({ offlineGuide: true, id: 'b5cab3c2-412e-460e-accf-e8378aa629f2' });
+    expect(root.querySelector('.guide-hero')).not.toBeNull();
+    expect(root.querySelector('app-catalogue-packaging')).toBeNull();
+  });
 
   it('has no writing controls for a regular visitor', () => {
     const { root, authoring } = render();

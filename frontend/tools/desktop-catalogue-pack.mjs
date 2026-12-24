@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import assert from 'node:assert/strict';
+import { addPackaging } from './desktop-packaging.mjs';
 export async function inspectPack(dir) {
   const hash = (data) => createHash('sha256').update(data).digest('hex');
   const manifest = JSON.parse(await readFile(resolve(dir, 'manifest.json'), 'utf8'));
@@ -67,8 +68,17 @@ export async function inspectPack(dir) {
     ].sort();
     if (inventory) assert.deepEqual(binding, inventory);
     inventory = binding;
-    documents.set(file, bytes);
+    documents.set(file, p);
   }
   assert.equal(names.size, manifest.assets);
-  return { manifest, names, documents, hash };
+  const extra = await addPackaging(documents, manifest, hash);
+  for (const name of extra.keys()) names.add(name);
+  manifest.assets = names.size;
+  for (const [file, doc] of documents) {
+    const bytes = Buffer.from(JSON.stringify(doc));
+    documents.set(file, bytes);
+    manifest.languages[file.slice(0, 2)] = hash(bytes);
+  }
+  const readAsset = async (name) => extra.get(name) ?? readFile(resolve(dir, name));
+  return { manifest, names, documents, hash, readAsset };
 }

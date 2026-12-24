@@ -16,7 +16,7 @@ assert(!resolve(keyPath).startsWith(resolve(dir) + '/'));
 const key = createPrivateKey(await readFile(keyPath));
 const pub = createPublicKey({ key: catalogueKey, format: 'jwk' });
 assert(createPublicKey(key).equals(pub), 'Wrong catalogue signing key');
-const { manifest, names, documents, hash } = await inspectPack(source);
+const { manifest, names, documents, hash, readAsset } = await inspectPack(source);
 // The first channel release must also cover the reference installation.
 // Refuse a partial preview database or a drop in coverage without a separate review.
 assert(
@@ -45,9 +45,16 @@ if (prior) {
     ),
   );
   const previous = JSON.parse(envelope.payload);
-  for (const field of ['items', 'covers', 'illustratedColours']) {
+  for (const field of [
+    'items',
+    'covers',
+    'illustratedColours',
+    'guides',
+    'packagingGuides',
+    'packagingImages',
+  ]) {
     assert(
-      manifest[field] >= previous[field],
+      manifest[field] >= (previous[field] ?? 0),
       'Review reduction of ' + field + ' before publication',
     );
   }
@@ -70,7 +77,7 @@ async function put(name, bytes) {
   }
   assert.equal(hash(await readFile(target)), name.split('.')[0]);
 }
-for (const name of [...names].sort()) await put(name, await readFile(resolve(source, name)));
+for (const name of [...names].sort()) await put(name, await readAsset(name));
 for (const lang of ['ru', 'en'])
   await put(manifest.languages[lang] + '.json', documents.get(lang + '.json'));
 assert(

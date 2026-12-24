@@ -45,6 +45,12 @@ const routes: Routes = [
         : catalogue,
   })),
   {
+    path: 'catalogue/items/:catalogueItemId/guide',
+    data: { offlineGuide: true },
+    loadComponent: () =>
+      import('./app/catalogue/catalogue-guide-page').then((m) => m.CatalogueGuidePage),
+  },
+  {
     path: 'catalogue/items/:catalogueItemId',
     loadComponent: () =>
       import('./app/catalogue/catalogue-detail-page').then((m) => m.CatalogueDetailPage),

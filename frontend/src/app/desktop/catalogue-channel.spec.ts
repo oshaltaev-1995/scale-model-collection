@@ -46,6 +46,55 @@ describe('Offline catalogue editions', () => {
       }),
     ).toThrow();
   });
+  it('checks one-sided, shared and text-only packaging against the signed inventory', () => {
+    const boxName = 'f'.repeat(64) + '.webp';
+    const window = { url: '../offline/' + boxName };
+    const release = {
+      ...edition,
+      packagingGuides: 1,
+      packagingImages: 1,
+      sizes: { ...edition.sizes, [boxName]: 12 },
+    };
+    const chapter = { title: 'Box', period: '', text: '', windowCaption: 'Front', variants: [] };
+    const pack = (variants: unknown[], guide: object | null = {}) =>
+      data({
+        items: [
+          {
+            ...item,
+            guide,
+            packaging: {
+              title: 'Packaging',
+              contents: '',
+              note: '',
+              reduce: '',
+              closing: '',
+              closingTitle: '',
+              artCaption: '',
+              variantLabel: '',
+              enlarge: '',
+              close: '',
+              turn: '',
+              editions: [chapter, { ...chapter, variants }],
+            },
+          },
+        ],
+      });
+    const pair = { label: '', art: null, window };
+    const checked = inspectDocument(pack([pair, pair]), release);
+    expect(checked.images).toEqual(new Set([name, boxName]));
+    expect(checked.bindings).not.toBe(inspectDocument(pack([pair]), release).bindings);
+    expect(() => inspectDocument(pack([pair], null), release)).toThrow();
+    expect(() => inspectDocument(data({}), release)).toThrow();
+    for (const invalid of [
+      null,
+      window.url,
+      {},
+      { url: 'https://example.org/a.webp' },
+      { url: '../offline/' + '0'.repeat(64) + '.webp' },
+    ]) {
+      expect(() => inspectDocument(pack([{ ...pair, window: invalid }]), release)).toThrow();
+    }
+  });
   it('rejects unsigned releases', async () => {
     await expect(
       verifyEdition({ payload: JSON.stringify(edition), signature: '' }),

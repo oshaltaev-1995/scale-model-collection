@@ -21,7 +21,7 @@ import { CatalogueReportContext } from '../core/catalogue-report';
 import { CatalogueItemReference, CatalogueService } from '../core/catalogue.service';
 import { EditorLeaveState, EditorUnsavedChangesDialog } from '../ui/editor-unsaved-changes';
 import { CataloguePackaging } from './catalogue-packaging';
-import { packagingFor } from './catalogue-packaging-data';
+import { Packaging, packagingFor } from './catalogue-packaging-data';
 
 @Component({
   selector: 'app-catalogue-guide-page',
@@ -41,9 +41,13 @@ export class CatalogueGuidePage implements OnDestroy {
   private readonly pencil = viewChild<ElementRef<HTMLButtonElement>>('pencil');
 
   protected readonly mayEdit = computed(() => canAdministerSite(this.auth.user()));
-  protected readonly item = signal<CatalogueItemReference | null>(null);
+  protected readonly item = signal<(CatalogueItemReference & { packaging?: Packaging }) | null>(
+    null,
+  );
   protected readonly packaging = computed(() =>
-    packagingFor(this.item()?.id, this.field === 'description_ru'),
+    this.route.snapshot.data?.['offlineGuide']
+      ? (this.item()?.packaging ?? null)
+      : packagingFor(this.item()?.id, this.field === 'description_ru'),
   );
   private readonly packagingSection = viewChild('packagingSection', { read: ElementRef });
   protected readonly loading = signal(true);

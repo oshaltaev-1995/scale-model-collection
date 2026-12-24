@@ -15,6 +15,8 @@ interface Edition {
   serial: number;
   revision: string;
   items: number;
+  packagingGuides?: number;
+  packagingImages?: number;
   languages: Record<Lang, string>;
   sizes: Record<string, number>;
 }
@@ -72,10 +74,37 @@ export async function verifyEdition(
   return e;
 }
 
+// The signed v1 document stores all images as { url }. The gallery expects plain
+// URLs and an empty string for a missing face. Resolve blobs before projecting it.
+function galleryDocument(data: ArrayBuffer, urls?: Map<string, string>) {
+  return JSON.parse(new TextDecoder().decode(data), (key, value) => {
+    if ((key === 'url' || key === 'logo_url') && typeof value === 'string') {
+      return urls?.get(value.slice(prefix.length)) ?? value;
+    }
+    if (key === 'packaging' && value) {
+      for (const box of value.editions) {
+        for (const pair of box.variants) {
+          pair.art = pair.art?.url ?? '';
+          pair.window = pair.window?.url ?? '';
+        }
+      }
+    }
+    return value;
+  });
+}
+
 export function inspectDocument(data: ArrayBuffer, edition: Edition) {
   const doc = parse(data);
   const ids = new Set<string>();
   const images = new Set<string>();
+  const bindings: string[] = [];
+  const faces = new Set<string>();
+  const face = (image: { url: string } | null) => {
+    if (image === null) return '';
+    ensure(typeof image?.url === 'string' && image.url.length);
+    faces.add(image.url);
+    return image.url;
+  };
   const walk = (value: unknown) => {
     if (!value || typeof value !== 'object') return;
     for (const [key, x] of Object.entries(value)) {
@@ -104,7 +133,41 @@ export function inspectDocument(data: ArrayBuffer, edition: Edition) {
         !ids.has(item.id),
     );
     ids.add(item.id);
+    if (item.packaging != null) {
+      const guide = item.packaging;
+      ensure(item.guide && Array.isArray(guide.editions) && guide.editions.length);
+      for (const key of [
+        'title',
+        'contents',
+        'reduce',
+        'note',
+        'closingTitle',
+        'closing',
+        'artCaption',
+        'variantLabel',
+        'enlarge',
+        'close',
+        'turn',
+      ]) {
+        ensure(typeof guide[key] === 'string');
+      }
+      const boxes = [];
+      for (const box of guide.editions) {
+        ensure(Array.isArray(box.variants));
+        for (const key of ['title', 'period', 'text', 'windowCaption'])
+          ensure(typeof box[key] === 'string');
+        const pairs = [];
+        for (const pair of box.variants) {
+          ensure(typeof pair.label === 'string' && (pair.art || pair.window));
+          pairs.push([face(pair.art), face(pair.window)]);
+        }
+        boxes.push(pairs);
+      }
+      bindings.push(JSON.stringify([item.id, boxes]));
+    }
   }
+  ensure(bindings.length === (edition.packagingGuides ?? 0));
+  ensure(faces.size === (edition.packagingImages ?? 0));
   for (const [id, rows] of Object.entries(doc.executions)) {
     ensure(ids.has(id) && Array.isArray(rows));
     for (const row of rows) {
@@ -113,7 +176,11 @@ export function inspectDocument(data: ArrayBuffer, edition: Edition) {
     }
   }
   walk(doc);
-  return { ids: Array.from(ids).sort().join(','), images };
+  return {
+    ids: Array.from(ids).sort().join(','),
+    images,
+    bindings: JSON.stringify(bindings.sort()),
+  };
 }
 
 function request<T>(value: IDBRequest<T>): Promise<T> {
@@ -180,6 +247,8 @@ export class CatalogueChannel {
   private bundled?: Promise<{
     revision: string;
     items: number;
+    packagingGuides?: number;
+    packagingImages?: number;
     languages: Record<Lang, string>;
     files: string[];
   }>;
@@ -230,7 +299,7 @@ export class CatalogueChannel {
     ensure(res.ok && (await digest(bytes)) === meta.languages[lang]);
     this.current.set(meta);
     this.custom.set(false);
-    return parse(bytes);
+    return galleryDocument(bytes);
   }
   async load(lang: Lang) {
     const meta = await this.local();
@@ -241,7 +310,7 @@ export class CatalogueChannel {
         if (!signed) continue;
         try {
           const e = await verifyEdition(signed);
-          if (e.revision < meta.revision) break;
+          if (e.revision < meta.revision || !coversBundledGuides(e, meta)) continue;
           const bytes = await this.get<ArrayBuffer>(e.languages[lang] + '.json');
           ensure(bytes && (await digest(bytes)) === e.languages[lang]);
           const { images } = inspectDocument(bytes, e);
@@ -258,11 +327,7 @@ export class CatalogueChannel {
           }
           this.current.set(e);
           this.custom.set(true);
-          return JSON.parse(new TextDecoder().decode(bytes), (k, v) =>
-            (k === 'url' || k === 'logo_url') && typeof v === 'string'
-              ? (this.urls.get(v.slice(prefix.length)) ?? v)
-              : v,
-          );
+          return galleryDocument(bytes, this.urls);
         } catch {
           this.phase.set('fallback');
         }
@@ -285,7 +350,11 @@ export class CatalogueChannel {
       );
       const e = await verifyEdition(envelope);
       const state = await this.state();
-      if (e.revision < local.revision || e.serial < (state.highest ?? 0))
+      if (
+        e.revision < local.revision ||
+        !coversBundledGuides(e, local) ||
+        e.serial < (state.highest ?? 0)
+      )
         throw Error('CATALOGUE_ROLLBACK');
       if (
         (state.active?.payload === envelope.payload && this.custom()) ||
@@ -360,9 +429,13 @@ export class CatalogueChannel {
       let first: string | undefined;
       const required = new Set<string>();
       for (const lang of languages) {
-        const { ids, images } = inspectDocument(await fetchOne(e.languages[lang] + '.json'), e);
-        ensure(!first || first === ids);
-        first = ids;
+        const { ids, images, bindings } = inspectDocument(
+          await fetchOne(e.languages[lang] + '.json'),
+          e,
+        );
+        const inventory = JSON.stringify([ids, bindings]);
+        ensure(!first || first === inventory);
+        first = inventory;
         for (const name of images) required.add(name);
       }
       const queue = files.filter((name) => pattern.test(name));
@@ -395,6 +468,15 @@ export class CatalogueChannel {
       this.phase.set('failed');
     }
   }
+}
+function coversBundledGuides(
+  edition: Edition,
+  local: Pick<Edition, 'packagingGuides' | 'packagingImages'>,
+) {
+  return (
+    (edition.packagingGuides ?? 0) >= (local.packagingGuides ?? 0) &&
+    (edition.packagingImages ?? 0) >= (local.packagingImages ?? 0)
+  );
 }
 function requestOpen() {
   return new Promise<IDBDatabase>((resolve, reject) => {

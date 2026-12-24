@@ -1,10 +1,12 @@
 import { DatePipe } from '@angular/common';
 import {
+  afterNextRender,
   Component,
   DestroyRef,
   ElementRef,
   HostListener,
   inject,
+  Injector,
   OnInit,
   signal,
   ViewChild,
@@ -16,6 +18,7 @@ import { finalize, forkJoin, fromEvent } from 'rxjs';
 
 import { DiscussionReportReason } from '../core/discussion-report.service';
 import { conditionLabel } from '../core/condition-label';
+import { MessageAttempt } from '../core/message-attempt';
 import {
   DirectConversation,
   DirectMessage,
@@ -38,9 +41,15 @@ export class MessagesPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly injector = inject(Injector);
+  private refreshAfterOlder = false;
   private requestVersion = 0;
   private inboxRequestVersion = 0;
-  private pendingClientMessageId: string | null = null;
+  private readonly messageAttempt = new MessageAttempt();
+  private refreshVersion = 0;
+  protected readonly refreshing = signal(false);
+  protected readonly blocking = signal(false);
+  protected readonly historyError = signal('');
 
   @ViewChild('messageHistory') private messageHistory?: ElementRef<HTMLElement>;
 
@@ -69,7 +78,9 @@ export class MessagesPage implements OnInit {
   protected reportDetails = '';
 
   ngOnInit(): void {
+    const poll = window.setInterval(() => this.refreshVisible(), 20_000);
     this.destroyRef.onDestroy(() => {
+      window.clearInterval(poll);
       this.requestVersion += 1;
       this.inboxRequestVersion += 1;
     });
@@ -96,12 +107,15 @@ export class MessagesPage implements OnInit {
     });
   }
 
-  protected loadInbox(cursor?: string): void {
+  protected loadInbox(cursor?: string, quiet = false): void {
     const append = Boolean(cursor);
     const version = append ? this.inboxRequestVersion : ++this.inboxRequestVersion;
     if (append) this.inboxMoreLoading.set(true);
-    else this.inboxLoading.set(true);
-    this.inboxError.set('');
+    else {
+      this.inboxMoreLoading.set(false);
+      if (!quiet) this.inboxLoading.set(true);
+    }
+    if (!quiet) this.inboxError.set('');
     this.messaging
       .listInbox(cursor)
       .pipe(
@@ -115,14 +129,26 @@ export class MessagesPage implements OnInit {
       .subscribe({
         next: (result) => {
           if (version !== this.inboxRequestVersion) return;
+          this.inboxError.set('');
+          const current = this.conversation();
+          const page = result.conversations.map((row) =>
+            row.id === current?.id && current.last_read_sequence > row.last_read_sequence
+              ? {
+                  ...row,
+                  last_read_sequence: current.last_read_sequence,
+                  unread: row.last_incoming_sequence > current.last_read_sequence,
+                }
+              : row,
+          );
+          const seen = new Set(page.map((row) => row.id));
           this.inbox.update((rows) =>
-            append ? [...rows, ...result.conversations] : result.conversations,
+            append ? [...rows.filter((row) => !seen.has(row.id)), ...page] : page,
           );
           this.nextCursor.set(result.next_cursor);
           if (!append) this.messaging.loadUnreadCount();
         },
         error: (error) => {
-          if (version === this.inboxRequestVersion) {
+          if (!quiet && version === this.inboxRequestVersion) {
             this.inboxError.set(this.messaging.errorMessage(error));
           }
         },
@@ -134,7 +160,102 @@ export class MessagesPage implements OnInit {
     if (cursor && !this.inboxMoreLoading()) this.loadInbox(cursor);
   }
 
+  protected refresh(): void {
+    this.loadInbox();
+    this.refreshHistory(true);
+  }
+
+  @HostListener('window:focus')
+  @HostListener('window:online')
+  @HostListener('document:visibilitychange')
+  protected refreshVisible(): void {
+    if (
+      document.hidden ||
+      this.conversationLoading() ||
+      this.reportMessage() ||
+      this.sending() ||
+      this.blocking() ||
+      this.refreshing() ||
+      this.olderLoading()
+    )
+      return;
+    // Keep an expanded inbox and the reader's place in older history intact.
+    if (!this.inboxLoading() && !this.inboxMoreLoading() && this.inbox().length <= 20) {
+      this.loadInbox(undefined, true);
+    }
+    if (this.atLatest()) this.refreshHistory(false);
+  }
+
+  private atLatest(): boolean {
+    const pane = this.messageHistory?.nativeElement;
+    return !!pane && pane.scrollHeight - pane.clientHeight - pane.scrollTop < 48;
+  }
+
+  private cancelRefresh(): void {
+    this.refreshVersion += 1;
+    this.refreshing.set(false);
+  }
+
+  private refreshHistory(explicit: boolean): void {
+    const current = this.conversation();
+    if (!current || this.blocking()) return;
+    if (this.olderLoading()) {
+      if (explicit) this.refreshAfterOlder = true;
+      return;
+    }
+    const version = this.requestVersion;
+    const refresh = ++this.refreshVersion;
+    this.refreshing.set(true);
+    forkJoin({
+      conversation: this.messaging.getConversation(current.id),
+      history: this.messaging.getMessages(current.id),
+    })
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => {
+          if (refresh === this.refreshVersion) this.refreshing.set(false);
+        }),
+      )
+      .subscribe({
+        next: ({ conversation, history }) => {
+          if (refresh !== this.refreshVersion || version !== this.requestVersion) return;
+          const follow = this.atLatest();
+          if (!explicit && (!follow || document.hidden || this.reportMessage())) return;
+          const recent = [...history.messages].reverse();
+          const first = recent[0]?.sequence;
+          // A busy conversation can move by more than a page between two reads.
+          // Never join disjoint pages and silently skip the messages in the gap.
+          const previous = this.messages();
+          const contiguous = first !== undefined && first <= (previous.at(-1)?.sequence ?? 0) + 1;
+          const older = contiguous ? previous.filter((row) => row.sequence < first) : [];
+          if (!older.length) this.nextBeforeSequence.set(history.next_before_sequence);
+          this.historyError.set('');
+          this.messages.set([...older, ...recent]);
+          this.conversation.set(conversation);
+          const known = new Set(previous.map((m) => m.id));
+          const changed = recent.filter((m) => !known.has(m.id));
+          this.loadReportState(changed, version);
+          if (explicit || follow) {
+            if (changed.length || !follow) this.scrollToLatest(conversation);
+            else this.markConversationRead(conversation, version);
+          }
+        },
+        error: (error) => {
+          if (version !== this.requestVersion || refresh !== this.refreshVersion) return;
+          if (error?.status === 403 || error?.status === 404) {
+            this.clearConversation();
+            this.conversationError.set(this.messaging.errorMessage(error));
+            this.loadInbox();
+          } else if (explicit) this.historyError.set(this.messaging.errorMessage(error));
+        },
+      });
+  }
+
   protected openConversation(conversationId: string): void {
+    if (conversationId === this.conversation()?.id) {
+      this.refresh();
+      return;
+    }
     void this.router.navigate(['/messages', conversationId], { queryParamsHandling: 'preserve' });
   }
 
@@ -148,9 +269,10 @@ export class MessagesPage implements OnInit {
     const viewport = this.messageHistory?.nativeElement;
     if (!conversation || !before || !viewport || this.olderLoading()) return;
     const version = this.requestVersion;
+    this.cancelRefresh();
     const previousHeight = viewport.scrollHeight;
     this.olderLoading.set(true);
-    this.conversationError.set('');
+    this.historyError.set('');
     this.messaging
       .getMessages(conversation.id, before)
       .pipe(
@@ -158,23 +280,32 @@ export class MessagesPage implements OnInit {
         finalize(() => {
           if (version === this.requestVersion && this.conversation()?.id === conversation.id) {
             this.olderLoading.set(false);
+            if (this.refreshAfterOlder) {
+              this.refreshAfterOlder = false;
+              this.refreshHistory(true);
+            }
           }
         }),
       )
       .subscribe({
         next: (result) => {
-          if (this.conversation()?.id !== conversation.id) return;
+          if (version !== this.requestVersion || this.conversation()?.id !== conversation.id)
+            return;
           this.messages.update((rows) => [...[...result.messages].reverse(), ...rows]);
           this.nextBeforeSequence.set(result.next_before_sequence);
-          this.loadReportState(result.messages, version, true);
-          queueMicrotask(() => {
-            const current = this.messageHistory?.nativeElement;
-            if (current) current.scrollTop += current.scrollHeight - previousHeight;
-          });
+          this.loadReportState(result.messages, version);
+          afterNextRender(
+            () => {
+              const current = this.messageHistory?.nativeElement;
+              if (version === this.requestVersion && current === viewport)
+                current.scrollTop += current.scrollHeight - previousHeight;
+            },
+            { injector: this.injector },
+          );
         },
         error: (error) => {
-          if (this.conversation()?.id === conversation.id) {
-            this.conversationError.set(this.messaging.errorMessage(error));
+          if (version === this.requestVersion && this.conversation()?.id === conversation.id) {
+            this.historyError.set(this.messaging.errorMessage(error));
           }
         },
       });
@@ -186,14 +317,15 @@ export class MessagesPage implements OnInit {
     if (
       !conversation ||
       !conversation.send_available ||
+      this.blocking() ||
       !body ||
       body.length > 4000 ||
       this.sending()
     ) {
       return;
     }
-    const clientMessageId = this.pendingClientMessageId ?? crypto.randomUUID();
-    this.pendingClientMessageId = clientMessageId;
+    const clientMessageId = this.messageAttempt.idFor(conversation.id, body);
+    this.cancelRefresh();
     this.sending.set(true);
     this.sendError.set('');
     const version = this.requestVersion;
@@ -211,10 +343,15 @@ export class MessagesPage implements OnInit {
         next: (message) => {
           if (version !== this.requestVersion || this.conversation()?.id !== conversation.id)
             return;
-          this.pendingClientMessageId = null;
-          this.messaging.loadUnreadCount();
+          this.messageAttempt.clear();
           this.loadInbox();
           this.draft = '';
+          const previous = this.messages().at(-1)?.sequence ?? 0;
+          if (message.sequence > previous + 1) {
+            this.refreshHistory(true);
+            return;
+          }
+          if (message.sequence <= previous) return;
           if (!this.messages().some((row) => row.id === message.id)) {
             this.messages.update((rows) => [...rows, message]);
           }
@@ -223,13 +360,11 @@ export class MessagesPage implements OnInit {
               ? { ...current, last_sequence: message.sequence, last_message_at: message.created_at }
               : current,
           );
-          queueMicrotask(() => this.scrollToLatest());
+          this.scrollToLatest();
         },
         error: (error) => {
-          if (this.conversation()?.id === conversation.id) {
+          if (version === this.requestVersion && this.conversation()?.id === conversation.id) {
             this.sendError.set(this.messaging.errorMessage(error));
-          } else {
-            this.pendingClientMessageId = null;
           }
         },
       });
@@ -237,7 +372,7 @@ export class MessagesPage implements OnInit {
 
   protected toggleBlock(): void {
     const conversation = this.conversation();
-    if (!conversation) return;
+    if (!conversation || this.blocking() || this.sending()) return;
     if (
       !conversation.viewer_blocked_other &&
       !globalThis.confirm(
@@ -246,32 +381,43 @@ export class MessagesPage implements OnInit {
     ) {
       return;
     }
+    const version = this.requestVersion;
+    this.cancelRefresh();
+    this.blocking.set(true);
     this.actionError.set('');
     this.actionNotice.set('');
     const request = conversation.viewer_blocked_other
       ? this.messaging.unblockOther(conversation.id)
       : this.messaging.blockOther(conversation.id);
-    request.subscribe({
-      next: (state) => {
-        if (this.conversation()?.id !== conversation.id) return;
-        this.conversation.update((current) => (current ? { ...current, ...state } : current));
-        this.inbox.update((rows) =>
-          rows.map((row) => (row.id === conversation.id ? { ...row, ...state } : row)),
-        );
-        this.actionNotice.set(
-          state.viewer_blocked_other
-            ? $localize`:@@messagingBlockedNotice:You blocked this collector for direct messaging.`
-            : state.send_available
-              ? $localize`:@@messagingUnblockedNotice:You unblocked this collector. You can send messages again.`
-              : $localize`:@@messagingUnblockedUnavailableNotice:You unblocked this collector, but messaging is still unavailable.`,
-        );
-      },
-      error: (error) => {
-        if (this.conversation()?.id === conversation.id) {
-          this.actionError.set(this.messaging.errorMessage(error));
-        }
-      },
-    });
+    request
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => {
+          if (version === this.requestVersion) this.blocking.set(false);
+        }),
+      )
+      .subscribe({
+        next: (state) => {
+          if (version !== this.requestVersion || this.conversation()?.id !== conversation.id)
+            return;
+          this.conversation.update((current) => (current ? { ...current, ...state } : current));
+          this.inbox.update((rows) =>
+            rows.map((row) => (row.id === conversation.id ? { ...row, ...state } : row)),
+          );
+          this.actionNotice.set(
+            state.viewer_blocked_other
+              ? $localize`:@@messagingBlockedNotice:You blocked this collector for direct messaging.`
+              : state.send_available
+                ? $localize`:@@messagingUnblockedNotice:You unblocked this collector. You can send messages again.`
+                : $localize`:@@messagingUnblockedUnavailableNotice:You unblocked this collector, but messaging is still unavailable.`,
+          );
+        },
+        error: (error) => {
+          if (version === this.requestVersion && this.conversation()?.id === conversation.id) {
+            this.actionError.set(this.messaging.errorMessage(error));
+          }
+        },
+      });
   }
 
   protected openReport(message: DirectMessage): void {
@@ -294,6 +440,7 @@ export class MessagesPage implements OnInit {
   }
 
   protected submitReport(): void {
+    const version = this.requestVersion;
     const message = this.reportMessage();
     const conversationId = this.conversation()?.id;
     const details = this.reportDetails.trim();
@@ -302,10 +449,15 @@ export class MessagesPage implements OnInit {
     this.reportError.set('');
     this.messaging
       .reportMessage(message.id, this.reportReason, details || null)
-      .pipe(finalize(() => this.reporting.set(false)))
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => {
+          if (version === this.requestVersion) this.reporting.set(false);
+        }),
+      )
       .subscribe({
         next: (result) => {
-          if (this.conversation()?.id !== conversationId) return;
+          if (version !== this.requestVersion || this.conversation()?.id !== conversationId) return;
           this.reportedMessageIds.update((ids) => new Set(ids).add(result.message_id));
           this.reportMessage.set(null);
           this.actionNotice.set(
@@ -315,7 +467,7 @@ export class MessagesPage implements OnInit {
           );
         },
         error: (error) => {
-          if (this.conversation()?.id === conversationId) {
+          if (version === this.requestVersion && this.conversation()?.id === conversationId) {
             this.reportError.set(this.messaging.errorMessage(error));
           }
         },
@@ -344,8 +496,16 @@ export class MessagesPage implements OnInit {
 
   private loadConversation(conversationId: string): void {
     const version = ++this.requestVersion;
+    this.refreshAfterOlder = false;
     this.sending.set(false);
-    this.pendingClientMessageId = null;
+    this.messageAttempt.clear();
+    this.cancelRefresh();
+    this.blocking.set(false);
+    this.reporting.set(false);
+    this.olderLoading.set(false);
+    this.historyError.set('');
+    this.nextBeforeSequence.set(null);
+    this.conversation.set(null);
     this.conversationLoading.set(true);
     this.conversationError.set('');
     this.actionError.set('');
@@ -359,7 +519,10 @@ export class MessagesPage implements OnInit {
       conversation: this.messaging.getConversation(conversationId),
       history: this.messaging.getMessages(conversationId),
     })
-      .pipe(finalize(() => version === this.requestVersion && this.conversationLoading.set(false)))
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => version === this.requestVersion && this.conversationLoading.set(false)),
+      )
       .subscribe({
         next: ({ conversation, history }) => {
           if (version !== this.requestVersion) return;
@@ -368,8 +531,7 @@ export class MessagesPage implements OnInit {
           this.messages.set(chronological);
           this.nextBeforeSequence.set(history.next_before_sequence);
           this.loadReportState(chronological, version);
-          this.markConversationRead(conversation, version);
-          queueMicrotask(() => this.scrollToLatest());
+          this.scrollToLatest(conversation);
         },
         error: (error) => {
           if (version === this.requestVersion) {
@@ -380,43 +542,66 @@ export class MessagesPage implements OnInit {
       });
   }
 
-  private loadReportState(messages: DirectMessage[], version: number, merge = false): void {
+  private loadReportState(messages: DirectMessage[], version: number): void {
     const ids = messages
       .filter((message) => message.sender === 'other' && message.state === 'available')
       .map((message) => message.id);
     if (!ids.length) return;
-    this.messaging.reportState(ids).subscribe({
-      next: (state) => {
-        if (version === this.requestVersion) {
-          this.reportedMessageIds.update((current) =>
-            merge
-              ? new Set([...current, ...state.reported_message_ids])
-              : new Set(state.reported_message_ids),
-          );
-        }
-      },
-    });
+    this.messaging
+      .reportState(ids)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (state) => {
+          if (version === this.requestVersion) {
+            this.reportedMessageIds.update(
+              (current) => new Set([...current, ...state.reported_message_ids]),
+            );
+          }
+        },
+        error: () => {
+          /* An explicit report remains idempotent when its prior state is unavailable. */
+        },
+      });
   }
 
   private markConversationRead(conversation: DirectConversation, version: number): void {
-    if (!conversation.unread) return;
-    this.messaging.markRead(conversation.id, conversation.last_sequence).subscribe({
-      next: (state) => {
-        if (version !== this.requestVersion) return;
-        this.conversation.update((current) => (current ? { ...current, ...state } : current));
-        this.inbox.update((rows) =>
-          rows.map((row) =>
-            row.id === conversation.id
-              ? { ...row, ...state, last_read_sequence: state.last_read_sequence }
-              : row,
-          ),
-        );
-      },
-    });
+    const displayed = this.messages().at(-1)?.sequence;
+    if (!conversation.unread || !displayed || document.hidden) return;
+    // History and thread metadata are separate responses. Only acknowledge loaded messages.
+    const through = Math.min(displayed, conversation.last_sequence);
+    if (through <= conversation.last_read_sequence) return;
+    this.messaging
+      .markRead(conversation.id, through)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (state) => {
+          if (version !== this.requestVersion) return;
+          const apply = <T extends DirectConversation>(row: T): T => {
+            if (row.id !== conversation.id) return row;
+            const last_read_sequence = Math.max(row.last_read_sequence, state.last_read_sequence);
+            const last_incoming_sequence = Math.max(
+              row.last_incoming_sequence,
+              state.last_incoming_sequence,
+            );
+            return {
+              ...row,
+              last_read_sequence,
+              last_incoming_sequence,
+              unread: last_incoming_sequence > last_read_sequence,
+            };
+          };
+          this.conversation.update((current) => current && apply(current));
+          this.inbox.update((rows) => rows.map(apply));
+        },
+        error: () => {
+          /* Keep unread state until a visible refresh can acknowledge it. */
+        },
+      });
   }
 
   private clearConversation(): void {
     this.requestVersion += 1;
+    this.refreshAfterOlder = false;
     this.conversation.set(null);
     this.messages.set([]);
     this.conversationError.set('');
@@ -426,17 +611,24 @@ export class MessagesPage implements OnInit {
     this.reporting.set(false);
     this.reportMessage.set(null);
     this.draft = '';
-    this.pendingClientMessageId = null;
+    this.messageAttempt.clear();
+    this.cancelRefresh();
+    this.historyError.set('');
+    this.blocking.set(false);
   }
 
-  private scrollToLatest(): void {
-    const viewport = this.messageHistory?.nativeElement;
-    if (viewport) {
-      requestAnimationFrame(() => {
-        if (this.messageHistory?.nativeElement === viewport) {
-          viewport.scrollTop = viewport.scrollHeight;
-        }
-      });
-    }
+  private scrollToLatest(acknowledge?: DirectConversation): void {
+    const version = this.requestVersion;
+    // The history element only exists after Angular renders the selected thread.
+    afterNextRender(
+      () => {
+        if (version !== this.requestVersion) return;
+        const viewport = this.messageHistory?.nativeElement;
+        if (!viewport) return;
+        viewport.scrollTop = viewport.scrollHeight;
+        if (acknowledge) this.markConversationRead(acknowledge, version);
+      },
+      { injector: this.injector },
+    );
   }
 }

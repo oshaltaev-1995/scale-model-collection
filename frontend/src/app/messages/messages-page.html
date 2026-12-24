@@ -14,7 +14,13 @@
     <aside class="inbox-pane" aria-labelledby="inbox-heading">
       <div class="pane-heading">
         <h2 id="inbox-heading" i18n="@@messagesInboxHeading">Inbox</h2>
-        <button type="button" class="text-action" (click)="loadInbox()" i18n="@@refreshAction">
+        <button
+          type="button"
+          class="text-action"
+          (click)="refresh()"
+          [disabled]="refreshing() || sending()"
+          i18n="@@refreshAction"
+        >
           Refresh
         </button>
       </div>
@@ -109,14 +115,25 @@
         </div>
       } @else if (conversation(); as current) {
         <header class="conversation-header">
-          <button
-            type="button"
-            class="mobile-back"
-            (click)="backToInbox()"
-            i18n="@@messagesBackToInbox"
-          >
-            Back to inbox
-          </button>
+          <div class="mobile-back">
+            <button
+              type="button"
+              class="text-action"
+              (click)="backToInbox()"
+              i18n="@@messagesBackToInbox"
+            >
+              Back to inbox
+            </button>
+            <button
+              type="button"
+              class="text-action"
+              (click)="refresh()"
+              [disabled]="refreshing() || sending()"
+              i18n="@@refreshAction"
+            >
+              Refresh
+            </button>
+          </div>
           <div class="conversation-identity">
             <div>
               <h2 id="conversation-heading">{{ participantLabel(current.other_participant) }}</h2>
@@ -132,7 +149,9 @@
             </div>
             <button
               type="button"
+              class="text-action"
               [class.danger]="!current.viewer_blocked_other"
+              [disabled]="blocking() || sending()"
               (click)="toggleBlock()"
             >
               @if (current.viewer_blocked_other) {
@@ -144,6 +163,9 @@
           </div>
           @if (actionError()) {
             <p class="inline-message error" role="alert">{{ actionError() }}</p>
+          }
+          @if (historyError()) {
+            <p class="inline-message error" role="alert">{{ historyError() }}</p>
           }
           @if (actionNotice()) {
             <p class="inline-message success" role="status" aria-live="polite">
@@ -277,7 +299,7 @@
                       } @else {
                         <button
                           type="button"
-                          class="report-action"
+                          class="report-action text-action"
                           (click)="openReport(message)"
                           i18n="@@messagesReportAction"
                         >
@@ -309,7 +331,7 @@
             <button
               class="primary"
               type="submit"
-              [disabled]="!current.send_available || !draft.trim() || sending()"
+              [disabled]="!current.send_available || !draft.trim() || sending() || blocking()"
             >
               @if (sending()) {
                 <span i18n="@@messagesSending">Sending…</span>

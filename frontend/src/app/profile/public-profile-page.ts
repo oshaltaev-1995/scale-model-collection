@@ -22,6 +22,7 @@ import { CommunityPost, CommunityService } from '../core/community.service';
 import { FollowService, FollowState } from '../core/follow.service';
 import { localizedCountNoun } from '../core/localized-count';
 import { ExchangeService, PublicExchangeOffer } from '../core/exchange.service';
+import { MessageAttempt } from '../core/message-attempt';
 import { ConversationLookupResponse, MessagingService } from '../core/messaging.service';
 import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import {
@@ -88,7 +89,7 @@ export class PublicProfilePage implements OnInit {
   protected readonly messageError = signal('');
   protected readonly messageLookup = signal<ConversationLookupResponse | null>(null);
   protected messageDraft = '';
-  private pendingClientMessageId: string | null = null;
+  private readonly messageAttempt = new MessageAttempt();
   private exchangeRequest?: Subscription;
   private requestGeneration = 0;
 
@@ -152,7 +153,7 @@ export class PublicProfilePage implements OnInit {
           this.messageSending.set(false);
           this.messageDialogOpen.set(false);
           this.messageDraft = '';
-          this.pendingClientMessageId = null;
+          this.messageAttempt.clear();
           this.messageReturnKey = '';
         }),
         switchMap(([path, query]) => {
@@ -466,8 +467,7 @@ export class PublicProfilePage implements OnInit {
     const profile = this.profile();
     const body = this.messageDraft.trim();
     if (!profile || !body || body.length > 4000 || this.messageSending()) return;
-    const clientMessageId = this.pendingClientMessageId ?? crypto.randomUUID();
-    this.pendingClientMessageId = clientMessageId;
+    const clientMessageId = this.messageAttempt.idFor(profile.handle, body);
     this.messageSending.set(true);
     this.messageError.set('');
     const generation = this.requestGeneration;
@@ -494,7 +494,7 @@ export class PublicProfilePage implements OnInit {
             accountId !== this.accountId
           )
             return;
-          this.pendingClientMessageId = null;
+          this.messageAttempt.clear();
           this.messageDraft = '';
           this.messageDialogOpen.set(false);
           this.messaging.loadUnreadCount();

@@ -1,5 +1,6 @@
 import {
   Component,
+  DestroyRef,
   EventEmitter,
   HostListener,
   inject,
@@ -7,11 +8,13 @@ import {
   Output,
   signal,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 
 import { PublicExchangeOffer } from '../core/exchange.service';
+import { MessageAttempt } from '../core/message-attempt';
 import { conditionLabel } from '../core/condition-label';
 import { MessagingService } from '../core/messaging.service';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
@@ -26,7 +29,8 @@ export class ExchangeMessageDialog {
   protected readonly conditionLabel = conditionLabel;
   private readonly messaging = inject(MessagingService);
   private readonly router = inject(Router);
-  private pendingClientMessageId: string | null = null;
+  private readonly messageAttempt = new MessageAttempt();
+  private readonly destroyRef = inject(DestroyRef);
 
   @Input({ required: true }) offer!: PublicExchangeOffer;
   @Output() readonly closed = new EventEmitter<void>();
@@ -42,8 +46,7 @@ export class ExchangeMessageDialog {
   protected send(): void {
     const body = this.draft.trim();
     if (!body || body.length > 4000 || this.sending()) return;
-    const clientMessageId = this.pendingClientMessageId ?? crypto.randomUUID();
-    this.pendingClientMessageId = clientMessageId;
+    const clientMessageId = this.messageAttempt.idFor(this.offer.offer_id, body);
     this.sending.set(true);
     this.error.set('');
     this.messaging
@@ -51,10 +54,13 @@ export class ExchangeMessageDialog {
         kind: 'exchange_offer',
         offer_id: this.offer.offer_id,
       })
-      .pipe(finalize(() => this.sending.set(false)))
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.sending.set(false)),
+      )
       .subscribe({
         next: (result) => {
-          this.pendingClientMessageId = null;
+          this.messageAttempt.clear();
           this.messaging.loadUnreadCount();
           this.closed.emit();
           void this.router.navigate(['/messages', result.conversation.id]);

@@ -1,4 +1,4 @@
-<main class="public-item-page">
+<section class="public-item-page">
   @if (preview(); as collectionId) {
     <a
       class="preview-return"
@@ -715,4 +715,4 @@
   @if (!preview() && capabilities.messagingExchangeEnabled() && exchangeComposeOffer(); as offer) {
     <app-exchange-message-dialog [offer]="offer" (closed)="exchangeComposeOffer.set(null)" />
   }
-</main>
+</section>

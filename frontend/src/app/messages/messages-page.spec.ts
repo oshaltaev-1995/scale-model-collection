@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
-import { of, throwError } from 'rxjs';
+import { BehaviorSubject, of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { AuthService } from '../core/auth.service';
@@ -19,6 +19,40 @@ describe('MessagesPage', () => {
     expect(service['markRead']).toHaveBeenCalledWith(conversation.id, 2);
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Collector Forty Three');
     expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('<script>');
+  });
+
+  it('scrolls the newly rendered history to the newest message before acknowledging it', async () => {
+    const height = vi.spyOn(Element.prototype, 'scrollHeight', 'get').mockReturnValue(1200);
+    try {
+      const { fixture } = await render();
+      expect(fixture.nativeElement.querySelector('.message-history').scrollTop).toBe(1200);
+    } finally {
+      height.mockRestore();
+    }
+  });
+
+  it('leaves a hidden tab unread until it becomes visible', async () => {
+    const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true);
+    try {
+      const { fixture, service } = await render();
+      expect(service['markRead']).not.toHaveBeenCalled();
+      fixture.componentInstance['refreshVisible']();
+      expect(service['getMessages']).toHaveBeenCalledTimes(1);
+      hidden.mockReturnValue(false);
+      fixture.componentInstance['refreshVisible']();
+      expect(service['markRead']).toHaveBeenCalledWith(conversation.id, 2);
+    } finally {
+      hidden.mockRestore();
+    }
+  });
+
+  it('keeps new arrivals reachable after a gap larger than a page', async () => {
+    const { fixture, service } = await render();
+    const current = { ...latestMessage, sequence: 100, id: 'm100' };
+    service['getMessages'].mockReturnValue(of({ messages: [current], next_before_sequence: 100 }));
+    fixture.componentInstance['refresh']();
+    expect(fixture.componentInstance['messages']()).toEqual([current]);
+    expect(fixture.componentInstance['nextBeforeSequence']()).toBe(100);
   });
 
   it('reuses one client message id after a failed send and clears the draft after success', async () => {
@@ -176,24 +210,147 @@ describe('MessagesPage', () => {
     confirm.mockRestore();
   });
 
+  it('gives edited retries a new id and ignores double submits', async () => {
+    const pending = new Subject();
+    const sendMessage = vi
+      .fn()
+      .mockReturnValueOnce(throwError(() => new Error()))
+      .mockReturnValue(pending);
+    const { fixture } = await render({ sendMessage });
+    const page = fixture.componentInstance;
+    page['draft'] = 'First';
+    page['send']();
+    expect(page['draft']).toBe('First');
+    page['draft'] = 'Edited';
+    page['send']();
+    page['send']();
+    expect(sendMessage).toHaveBeenCalledTimes(2);
+    expect(sendMessage.mock.calls[0][2]).not.toBe(sendMessage.mock.calls[1][2]);
+    pending.next({ ...latestMessage, sequence: 3, id: 'm3', body: 'Edited' });
+    pending.complete();
+    expect(page['draft']).toBe('');
+    expect(page['messages']().at(-1)?.body).toBe('Edited');
+  });
+
+  it('refreshes the selected row without clearing a draft or acknowledging unseen messages', async () => {
+    const { fixture, service } = await render();
+    const page = fixture.componentInstance;
+    page['draft'] = 'Still typing';
+    const reply = { ...olderMessage, sequence: 3, id: 'm3', body: 'Incoming' };
+    service['getConversation'].mockReturnValue(
+      of({ ...conversation, last_sequence: 4, last_incoming_sequence: 4 }),
+    );
+    service['getMessages'].mockReturnValue(
+      of({ messages: [reply, latestMessage], next_before_sequence: 2 }),
+    );
+    service['markRead'].mockReturnValue(
+      of({ last_read_sequence: 3, last_incoming_sequence: 4, unread: true }),
+    );
+    (fixture.nativeElement.querySelector('.conversation-row') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(service['markRead']).toHaveBeenLastCalledWith(conversation.id, 3);
+    expect(page['messages']().map((m) => m.sequence)).toEqual([1, 2, 3]);
+    expect(page['draft']).toBe('Still typing');
+    expect(page['conversation']()?.unread).toBe(true);
+    expect(page['inbox']()[0].unread).toBe(true);
+  });
+
+  it('keeps the active row read when an older inbox request arrives late', async () => {
+    const delayed = new Subject();
+    const { fixture } = await render({ listInbox: vi.fn(() => delayed) });
+    delayed.next({
+      conversations: [{ ...conversation, latest_message: latestMessage }],
+      next_cursor: null,
+    });
+    delayed.complete();
+    expect(fixture.componentInstance['inbox']()[0].unread).toBe(false);
+  });
+
+  it('keeps a failed history page retryable without losing the open chat or draft', async () => {
+    const getMessages = vi
+      .fn()
+      .mockReturnValueOnce(of({ messages: [latestMessage], next_before_sequence: 2 }))
+      .mockReturnValueOnce(throwError(() => new Error()))
+      .mockReturnValueOnce(of({ messages: [olderMessage], next_before_sequence: null }));
+    const { fixture } = await render({ getMessages });
+    const page = fixture.componentInstance;
+    page['draft'] = 'Draft';
+    page['loadOlder']();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.load-older')).toBeTruthy();
+    expect(page['historyError']()).toBeTruthy();
+    expect(page['messages']()).toEqual([latestMessage]);
+    page['loadOlder']();
+    expect(page['messages']()).toEqual([olderMessage, latestMessage]);
+    expect(page['historyError']()).toBe('');
+    expect(page['draft']).toBe('Draft');
+  });
+
+  it('ignores a failed older page after leaving and returning to the same conversation', async () => {
+    const late = new Subject();
+    const latest = of({ messages: [latestMessage], next_before_sequence: 2 });
+    const getMessages = vi
+      .fn()
+      .mockReturnValueOnce(latest)
+      .mockReturnValueOnce(late)
+      .mockReturnValue(latest);
+    const params = new BehaviorSubject(convertToParamMap({ conversationId: conversation.id }));
+    const { fixture } = await render(
+      { getMessages, getConversation: vi.fn((id: string) => of({ ...conversation, id })) },
+      params,
+    );
+    const page = fixture.componentInstance;
+    page['loadOlder']();
+    expect(page['olderLoading']()).toBe(true);
+    params.next(convertToParamMap({ conversationId: 'second' }));
+    expect(page['olderLoading']()).toBe(false);
+    params.next(convertToParamMap({ conversationId: conversation.id }));
+    late.error(new Error());
+    expect(page['historyError']()).toBe('');
+    expect(page['conversationError']()).toBe('');
+    expect(page['conversation']()?.id).toBe(conversation.id);
+  });
+
+  it('keeps a submitted report when a stale lookup completes', async () => {
+    const delayed = new Subject();
+    const { fixture } = await render({ reportState: vi.fn(() => delayed) });
+    const page = fixture.componentInstance;
+    page['openReport'](page['messages']()[0]);
+    page['submitReport']();
+    delayed.next({ reported_message_ids: [] });
+    delayed.complete();
+    expect(page['reportedMessageIds']().has(olderMessage.id)).toBe(true);
+  });
+
   it('preserves an available source context while moving between inbox and conversation', async () => {
-    const { fixture } = await render();
+    const { fixture } = await render({
+      listInbox: vi.fn(() =>
+        of({
+          conversations: [{ ...conversation, id: 'second', latest_message: latestMessage }],
+          next_cursor: null,
+        }),
+      ),
+    });
     const router = TestBed.inject(Router);
     const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
 
     (fixture.nativeElement.querySelector('.conversation-row') as HTMLButtonElement).click();
-    expect(navigate).toHaveBeenLastCalledWith(['/messages', conversation.id], {
+    expect(navigate).toHaveBeenLastCalledWith(['/messages', 'second'], {
       queryParamsHandling: 'preserve',
     });
 
-    (fixture.nativeElement.querySelector('.mobile-back') as HTMLButtonElement).click();
+    (fixture.nativeElement.querySelector('.mobile-back button') as HTMLButtonElement).click();
     expect(navigate).toHaveBeenLastCalledWith(['/messages'], {
       queryParamsHandling: 'preserve',
     });
   });
 });
 
-async function render(overrides: Record<string, unknown> = {}): Promise<{
+async function render(
+  overrides: Record<string, unknown> = {},
+  paramMap = of(convertToParamMap({ conversationId: conversation.id })),
+): Promise<{
   fixture: ComponentFixture<MessagesPage>;
   service: Record<string, ReturnType<typeof vi.fn>>;
 }> {
@@ -228,7 +385,7 @@ async function render(overrides: Record<string, unknown> = {}): Promise<{
       { provide: AuthService, useValue: { user: () => ({ id: 'viewer-a' }) } },
       {
         provide: ActivatedRoute,
-        useValue: { paramMap: of(convertToParamMap({ conversationId: conversation.id })) },
+        useValue: { paramMap },
       },
       { provide: MessagingService, useValue: service },
     ],

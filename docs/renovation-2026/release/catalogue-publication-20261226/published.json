@@ -1,0 +1,827 @@
+[
+  {
+    "kind": "manufacturer",
+    "id": "19043478-ff2a-4595-9348-971be67aab60",
+    "name": "ALF",
+    "ru": "В 1995 году николаевская мастерская ALF выпустила свою первую модель — БТР-40. Для кузовов мастера применяли гальванопластику, а для деталей шасси — смолу. В серии 1:43 есть и пожарные ЗИЛы, и пикапы «Таврия».",
+    "en": "The ALF workshop in Mykolaiv made its first model, a BTR-40, in 1995. Its builders used electroformed copper for bodies and resin for chassis parts. The 1:43 range includes ZiL fire engines and Tavria pickups.",
+    "sources": [
+      "https://lmccforum.lviv.ua/viewtopic.php?t=450",
+      "https://www.mini-koleso.ru/alf/",
+      "https://modellux.kiev.ua/en/brands/ALF"
+    ],
+    "note": "Львовский клуб описывает первую модель и технику изготовления. Николаев и малые серии подтверждает «Мини-колесо». Способ изготовления не обобщён на весь ассортимент."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "72d9d433-e3bc-45ae-89d2-da89c7a0bc1d",
+    "name": "AVD Models",
+    "ru": "Костромская марка «Автомобиль в деталях» выпускает наборы для сборки грузовиков, автобусов и спецтехники в масштабе 1:43. В 2017 году к ним добавились грузовики в масштабе 1:72, в том числе ЗИЛ-130.",
+    "en": "AVD Models of Kostroma makes 1:43 kits of trucks, buses and special-purpose vehicles. In 2017 it added a range of 1:72 truck kits, including the ZIL-130.",
+    "sources": [
+      "https://www.liveinternet.ru/users/auto404/post423843269/",
+      "https://www.modelcarsheritage.ru/model/avd-models-avtomobili-v-detalyah-9.php",
+      "https://modelist.com.ua/ru/products/sbornaya-model-gruzovika-zil-130-avd-models-1315-143"
+    ],
+    "note": "2017 год относится к масштабу 1:72."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "a7d1aa6b-a7c5-4cd4-92ad-d41f78c5e778",
+    "name": "Агат",
+    "ru": "Во второй половине 1990-х завод «Агат» в Марксе Саратовской области продолжил выпуск миниатюр «Радона». До 2007 года здесь делали модели в масштабе 1:43, в том числе микроавтобусы и пожарные фургоны «ГАЗель».",
+    "en": "In the late 1990s, Agat took over Radon’s model line in Marks, Saratov Region. The factory made 1:43 models until 2007, including GAZelle minibuses and fire service vans.",
+    "sources": [
+      "https://uknb.net/caseagat",
+      "https://mossarincotex.forumbb.ru/viewtopic.php?id=3",
+      "https://marksianin.ru/news/chelovek_kotoryj_sozdal_mossar/2026-02-08-4255",
+      "https://index43su.narod.ru/scale43history/scalehist43index.htm"
+    ],
+    "note": "История предприятия подтверждает преемственность и смену владельца в 2007 году. Начало работы под маркой «Агат» датируется приблизительно. Примеры ГАЗ-3221 и пожарного ГАЗ-2705 взяты из карточек. Счётчики относятся уже к «Моссару»."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "3c2cd934-4486-4b19-9872-a8f2f1eaaadd",
+    "name": "Аргон",
+    "ru": "Во второй половине 1990-х у завода «Агат» в городе Марксе появилось подразделение «Аргон». Его раннюю модель ВАЗ-2110 в масштабе 1:43 можно узнать по люку в крыше и тампопечати на двигателе.",
+    "en": "Argon began as a division of Agat in the town of Marks in the late 1990s. A sunroof and printed markings on the engine distinguish its early 1:43 VAZ-2110 from later versions.",
+    "sources": [
+      "https://mossarincotex.forumbb.ru/viewtopic.php?id=110",
+      "https://mossarincotex.forumbb.ru/viewtopic.php?id=3",
+      "https://meshok.net/item/363826491_%D0%A2%D0%90%D0%9D%D0%A2%D0%90%D0%9B_%D0%9B%D0%98%D0%A2%D0%90%D0%9D_%D0%92%D0%90%D0%97_2110_%D0%B1%D0%BE%D1%80%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%A7%D0%A3%D0%9C%D0%90_%D0%BA%D0%BE%D1%80%D0%BE%D0%B1%D0%BA%D0%B0_%D0%90%D0%A0%D0%93%D0%9E%D0%9D_08"
+    ],
+    "note": "По материалам коллекционеров, «Аргон» возник около 1996–1997 годов. Ранний ВАЗ-2110 описан под обозначением «ВАЗ 110». Точные даты выпуска и отдельный ассортимент предприятия не установлены. Электротехнический завод в Ртищеве — тёзка."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "836e1ee5-7942-44e9-b348-dfece17459c9",
+    "name": "Автоистория (АИСТ)",
+    "ru": "В сентябре 2012 года «Автоистория» выпустила ЗИЛ-157К в масштабе 1:43. Для своих грузовиков и спецтехники марка использует готовые пресс-формы. В моделях меньше отдельных деталей, поэтому их проще собирать.",
+    "en": "Avtoistoria released its first 1:43 ZIL-157K in September 2012. The brand uses existing tooling and fewer parts to simplify assembly of its trucks and special-purpose vehicles.",
+    "sources": [
+      "https://mkm-143.ru/wp-content/uploads/2019/11/%D0%90%D0%9C%D0%9E-%D0%97%D0%98%D0%A1-%D0%97%D0%98%D0%9B-%D0%9A%D0%B8%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9-%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4-%D1%87%D0%B0%D1%81%D1%82%D1%8C-1.pdf#page=56",
+      "https://www.youtube.com/watch?v=cQdATWCv3E4"
+    ],
+    "note": "Описание марки и технологии в справочнике МКМ."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "3bdf62d3-544c-426c-ad0d-54b6f76978d7",
+    "name": "Bauer",
+    "ru": "В середине 2000-х Bauer поставляла в Россию модели Cararama китайской фирмы Hongwell. Для собственной серии Autobahn компания заказывала в Китае копии отечественных легковых машин и грузовиков в масштабе 1:43.",
+    "en": "In the mid-2000s, Bauer distributed Hongwell’s Cararama models in Russia. For its own Autobahn range, the company commissioned Chinese factories to make 1:43 replicas of Russian cars and trucks.",
+    "sources": [
+      "https://modelcars.mbeck.ch/model.php?herst=Autobahn&info=herst&lang=e&mode=search",
+      "https://www.gruzovikpress.ru/article/2964/"
+    ],
+    "note": "Коллекция Даниэля Бека описывает роль Bauer и Hongwell. «Грузовик Пресс» в 2007 году рассказывает о выходе российских машин обеих марок."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "d6698452-4ee4-4005-a7e8-30b6a4e5a5b0",
+    "name": "Classicbus",
+    "ru": "В 2010 году Classicbus начал выпуск автобусов в масштабе 1:43 с семейства ПАЗ-672. Позже появились сочленённые городские «Икарусы» и междугородные Ikarus 250.58 в окраске «Интуриста» и «Совтрансавто».",
+    "en": "Classicbus began making 1:43 buses in 2010 with the PAZ-672 family. Articulated city buses followed, along with Ikarus 250.58 coaches in Intourist and Sovtransavto liveries.",
+    "sources": [
+      "https://model-car.ru/catalog/builders/classicbus/",
+      "https://www.youtube.com/watch?v=-YlQJ7wck60",
+      "https://www.youtube.com/watch?v=aJUGS9aZBTA"
+    ],
+    "note": "Варианты окраски сверены с карточками каталога."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "0bd0d63e-01fa-410c-99df-693d95d4b06e",
+    "name": "Компаньон",
+    "ru": "В 1992 году краснодарский «Компаньон» превратил саратовскую модель трактора МТЗ-82 в экскаватор с подвижным ковшом. В 1995 году появился собственный автобус «Кубань», а позже — автобусы КАвЗ и грузовики ГАЗ-3307 в масштабе 1:43.",
+    "en": "In 1992, Krasnodar’s Companion converted a Saratov-made MTZ-82 tractor model into an excavator with a working bucket. Its own Kuban bus followed in 1995, then KAvZ buses and GAZ-3307 trucks in 1:43 scale.",
+    "sources": [
+      "https://www.gruzovikpress.ru/article/2957-kompanon-iz-krasnodara-proizvoditel-nedorogih-masshtabnyh-modeley-avtomobiley-na-bezrybe/"
+    ],
+    "note": "«Грузовик Пресс», № 7 за 2007 год, ретроспектива с датами первых конверсий, автобусов и грузовиков."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+    "name": "DeAgostini",
+    "ru": "В 1901 году Джованни Де Агостини основал в Риме географический институт. С 2004 года издательство выпускает в России журнальные коллекции. В «Автолегендах» к каждому номеру прилагалась модель автомобиля в масштабе 1:43.",
+    "en": "Giovanni De Agostini founded a geographical institute in Rome in 1901. Its Russian publishing arm has produced magazine partworks since 2004. Each issue of Auto Legends came with a 1:43 model car.",
+    "sources": [
+      "https://www.deagostini.ru/about_us",
+      "https://www.deagostini.com/it/chi-siamo",
+      "https://cars.deagostini.ru/ussr-grafik"
+    ],
+    "note": "Российский и итальянский сайты издательства подтверждают историю, график «Автолегенд» показывает формат коллекции."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+    "name": "DiP Models",
+    "ru": "В 2009 году DiP Models представила в России две модели грузовиков ЗИС. Со временем в ассортименте появились и автобусы семейства 651 в масштабе 1:43, в том числе калужский штабной автобус.",
+    "en": "DiP Models introduced two ZIS truck models in Russia in 2009. The 1:43 range later grew to include buses of the 651 family, among them a mobile command post from Kaluga.",
+    "sources": [
+      "https://www.mini-koleso.ru/dip_models/",
+      "https://forum.dipmodels.com/viewtopic.php?f=6&t=934"
+    ],
+    "note": "Ранние ЗИС и юбилей марки. Версия 651 по каталогу."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "893e1b23-fb19-4f8c-9853-cfc2681fe67a",
+    "name": "Досуг",
+    "ru": "В 1990-х московская мастерская «Досуг» переделывала серийные модели в масштабе 1:43. «Волги» и «Москвичи» снабжали лодкой на крыше и двухосным прицепом-дачей, а из «Нивы» делали кабриолет или пикап «Бизон».",
+    "en": "In the 1990s, the Dosug workshop in Moscow customised mass-produced 1:43 models. Its Volgas and Moskviches came with a boat on the roof and a twin-axle caravan. The Niva became a convertible or a Bizon pickup.",
+    "sources": [
+      "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/dosug_masterskaya_1990_e_gg_/",
+      "https://modellux.kiev.ua/en/blog/novinki-modelej-sssr-v-magazine-modellux",
+      "https://modellux.kiev.ua/en/brands/firma-dosug",
+      "https://www.scaleforum.ru/showthread.php?t=9122"
+    ],
+    "note": "Город указан по архиву проекта DOSUG-PILOT-20261128, источники F00 и F01. Датировка по каталогу AutoHobbi. Варианты сверены с карточками, изготовитель базовой модели не установлен."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "4f9986d6-379d-44f9-bdf1-d9ef28e7b8c3",
+    "name": "Двигатель (Ленинград)",
+    "ru": "Ленинградский завод «Двигатель» выпускал морские мины и торпеды. В конце 1970-х здесь выпустили миниатюру микроавтобуса РАФ-977ДМ, а в 1982 году — копию полуторки ГАЗ-АА. Вслед за ней вышли трёхосный ГАЗ-ААА и полугусеничный ГАЗ-60.",
+    "en": "Leningrad’s Dvigatel plant made naval mines and torpedoes. It introduced a model of the RAF-977DM minibus in the late 1970s and the GAZ-AA truck in 1982. The three-axle GAZ-AAA and the GAZ-60 half-track followed.",
+    "sources": [
+      "https://www.npspb.spb-i.ru/catalog/heavy_energy_and_transp_engineering/dvigatel_zavod/",
+      "https://www.gidropribor.ru/press/SMI_o_Concern/910-tseh-zavoda-dvigatel-otmechaet-yubiley.html",
+      "https://index43su.narod.ru/scale43history/scalehist43index.htm",
+      "https://43forum.ru/masshtabnye-modeli-otechestvennoj-tekhniki-v-masshtabe-1-43/3471-spisok-drivera?start=10",
+      "https://smodels.kz/catalog/see_model.php?id=2302"
+    ],
+    "note": "Для РАФ источники дают ориентировочно 1978 год. 1982 год относится к миниатюре ГАЗ-АА. Состав линейки сверен с декабрьским отчётом по «Двигателю»."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "326bba57-9a0b-41dc-b1df-e3e55907bc8f",
+    "name": "Элекон (АРЕК)",
+    "ru": "Казанский «Элекон» специализировался на электрических разъёмах. В конце 1970-х по просьбе КамАЗа завод взялся за сувенирные копии его грузовиков в масштабе 1:43. Позже к ним добавились ЗИЛ-131 и «Уралы».",
+    "en": "Kazan’s Elecon specialised in electrical connectors. In the late 1970s, KamAZ asked the plant to make 1:43 models of its trucks as promotional gifts. Elecon later added the ZIL-131 and Ural trucks to the range.",
+    "sources": [
+      "https://m.business-gazeta.ru/article/321505",
+      "https://index43su.narod.ru/scale43history/scalehist43index.htm",
+      "https://www.gruzovikpress.ru/article/18209-amo-f-15-seriynaya-miniatyura-obzor-masshtabnyh-modeley-amo-f-15/"
+    ],
+    "note": "Конец 1970-х — начало работы над сувенирными КамАЗами, без утверждения о дате первой массовой партии. Обзор «Грузовик Пресс» дополнительно подтверждает выпуск АМО-Ф-15."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "96c44123-4381-4e57-90c7-d30952afbde0",
+    "name": "Электромаш (Херсон)",
+    "ru": "Херсонский «Электромаш» выпускал стартеры и генераторы. В 1987–1997 годах завод делал пластмассовый УАЗ-469 в масштабе 1:43. У второй версии, появившейся в 1988 году, в решётке радиатора 11 прорезей вместо 13.",
+    "en": "Elektromash in Kherson made starter motors and generators. From 1987 to 1997 the plant also produced a plastic 1:43 UAZ-469. The second version, introduced in 1988, had 11 grille slots instead of 13.",
+    "sources": [
+      "https://esu.com.ua/article-17750",
+      "https://lmccforum.lviv.ua/viewtopic.php?t=318",
+      "https://ussr143.ru/articles",
+      "https://index43su.narod.ru/scale43history/scalehist43index.htm"
+    ],
+    "note": "Основная продукция подтверждена Энциклопедией современной Украины. Даты относятся к миниатюре УАЗ-469, признак решётки — ко второму исполнению, представленному в каталоге."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "341af179-ae8e-42fe-8385-0d87dab124c6",
+    "name": "Электроприбор",
+    "ru": "Завод «Электроприбор» в Каменце-Подольском выпускал дисковые накопители для ЭВМ. С 1980-х по 2001 год здесь делали ЗИЛы в масштабе 1:43. Кроме трёх самосвалов, в серию вошёл тягач ЗИЛ-130В1 с бортовым полуприцепом или муковозом.",
+    "en": "Elektropribor in Kamianets-Podilskyi made computer disk drives. From the 1980s until 2001 it also produced 1:43 ZIL trucks. The range included three tippers and a ZIL-130V1 tractor with either a dropside trailer or a flour tanker.",
+    "sources": [
+      "https://www.monetnik.ru/obuchenie/brand/zavod-elektropribor-podolsk/",
+      "https://www.lmccforum.lviv.ua/viewtopic.php?t=322",
+      "https://index43su.narod.ru/scale43history/scalehist43index.htm"
+    ],
+    "note": "Выпуск завершился в 2001 году. Более поздние продажи со склада не продлевают этот срок. Пять карточек соответствуют трём самосвалам и двум комплектам тягача."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "e7b7a035-61ca-4e09-8903-4f4d6e81bd51",
+    "name": "ФиНоКо",
+    "ru": "В 1994 году омские мастера сделали свой первый автобус — ПАЗ-672. В 2000 году из первых двух букв фамилий Фисуна, Новикова и Кобрица сложилось название «ФиНоКо». В мастерской выпускали автобусы и троллейбусы в масштабе 1:43.",
+    "en": "A PAZ-672 was the first bus built by this Omsk team in 1994. In 2000, Fisun, Novikov and Kobrits combined the first two letters of their surnames to form the name FiNoKo. The workshop made buses and trolleybuses in 1:43 scale.",
+    "sources": [
+      "https://ssgals36.wixsite.com/sovscalemodels/finoko",
+      "https://gruzovikpress.ru/article/2967-v-odnoy-chastnoy-kollektsii/",
+      "https://karopka.ru/work/019d46e2-2d13-72d2-b703-d6b6bbdb320b"
+    ],
+    "note": "Хроника SovScaleModels разделяет дебют автобуса и появление бренда. Город и модели дополнительно проверены по «Грузовик Пресс» и публикации о сборке ЛАЗ-699Р."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "77b11b5e-db2b-4a6f-9a8e-73cd880700ee",
+    "name": "ГАЗ",
+    "ru": "В Горьком, нынешнем Нижнем Новгороде, ГАЗ выпускал легковые и грузовые автомобили. В 1985–1989 годах завод делал и «Чайку» ГАЗ-14 в масштабе 1:43, а к концу десятилетия освоил миниатюрную «Волгу» ГАЗ-3102.",
+    "en": "GAZ built cars and trucks in Gorky, now Nizhny Novgorod. From 1985 to 1989 the plant also made a 1:43 GAZ-14 Chaika, adding a miniature GAZ-3102 Volga in the late 1980s.",
+    "sources": [
+      "https://index43su.narod.ru/scale43history/scalehist43index.htm"
+    ],
+    "note": "Периоды выпуска относятся к заводским миниатюрам."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "b3660f79-39ec-4bbd-b450-deddb777ac65",
+    "name": "ICV Models",
+    "ru": "В конце 2000-х петербургская мастерская ICV начинала с переделок моделей IST. Позже мастера стали сами отливать кузова и детали. Среди работ в масштабе 1:43 — милицейские «Волги» из советских фильмов.",
+    "en": "In the late 2000s, the St Petersburg workshop ICV started out converting IST models. It later began casting its own bodies and parts. Its 1:43 range includes replicas of Volga police cars from Soviet films.",
+    "sources": [
+      "https://ssgals36.wixsite.com/sovscalemodels/icv",
+      "https://lmccforum.lviv.ua/viewtopic.php?t=162",
+      "https://bechet.su/icv/"
+    ],
+    "note": "Источники дают 2008 и 2009 годы, поэтому указан конец десятилетия. Оба описывают работу с IST, а каталог подтверждает киноавтомобили."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "36be965d-6008-5df4-9d2c-872123272b57",
+    "name": "IST Models",
+    "ru": "В 2007 году компания PCT запустила серию IST Models о машинах Восточной Европы в масштабе 1:43. Среди них румынский пожарный ARO M59 и восточногерманский AWZ P70 с кузовами купе и универсал.",
+    "en": "In 2007 PCT launched IST Models, a 1:43 range devoted to Eastern European cars. It includes a Romanian ARO M59 fire engine and East Germany’s AWZ P70 in both coupé and estate versions.",
+    "sources": [
+      "https://modelcars.mbeck.ch/model.php?herst=IST+Models&info=herst&lang=e&mode=search",
+      "https://www.youtube.com/watch?v=7eYUoMPnwOs"
+    ],
+    "note": "PCT — Premium & Collectibles Trading. Примеры по каталогу."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "d5feefa5-97be-4b19-b330-735c578d6aef",
+    "name": "Костромской электромеханический завод (КЭМЗ)",
+    "ru": "Костромской электромеханический завод возглавлял объединение по выпуску накопителей для ЭВМ. В 1982–1993 годах здесь и в Загорске собирали самосвал МАЗ-503А в масштабе 1:43. Отливки для обоих заводов делали в Загорске.",
+    "en": "The Kostroma Electromechanical Plant headed a group of computer storage manufacturers. From 1982 to 1993, the Kostroma and Zagorsk plants assembled 1:43 MAZ-503A tippers. Zagorsk supplied the castings for both.",
+    "sources": [
+      "https://kosarchive.ru/upload/Lichnyj_sostav_fondy_OGKU_GAKO_01.07.2023.pdf#page=120",
+      "https://unomag.ru/ussr251-1-minskiy-503-samosval-goluboy-zheltyy",
+      "https://index43su.narod.ru/scale43history/scalehist43index.htm"
+    ],
+    "note": "1982–1993 — общий период для двух предприятий. Упаковка экземпляра в каталоге подтверждает костромскую сборку, отливки общие с ЗЭМЗ."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "cfc2e979-c4ef-4722-bd8a-662935675a20",
+    "name": "Киммерия",
+    "ru": "История херсонской «Киммерии» началась в 1992 году с мастерской Technoexclusive. Кузова для моделей 1:43 мастера получали методом гальванопластики. Среди работ — автокраны на шасси КрАЗ и паровой грузовик НАМИ-012.",
+    "en": "Kimmeria traces its roots to Technoexclusive, a workshop founded in Kherson in 1992. Its builders used electroforming to make 1:43 vehicle bodies. Their subjects include KrAZ truck cranes and the NAMI-012 steam lorry.",
+    "sources": [
+      "https://bechet.su/statty/kimmeriya/",
+      "https://formula143.org/brands/kimmeria/"
+    ],
+    "note": "Два обзора относят истоки мастерской к 1992 году, дата относится к предшественнику марки. Примеры сверены с опубликованными карточками."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "6bebc258-124e-4b5a-af88-3a6351ea5a06",
+    "name": "Киевская фабрика игрушек им. Ватутина",
+    "ru": "Фабрика имени Ватутина в Киеве делала механические игрушки и отливала модели в итальянских формах. В 1980–1987 годах она выпускала и свою «Волгу» ГАЗ-М-2401 в масштабе 1:43. У ранних «Волг» откидывались спинки передних сидений.",
+    "en": "Kyiv’s Vatutin factory made mechanical toys and cast model cars using Italian moulds. From 1980 to 1987 it produced its own 1:43 GAZ-M-2401 Volga. Early versions had folding front seat backs.",
+    "sources": [
+      "https://www.lmccforum.lviv.ua/viewtopic.php?p=47455",
+      "https://index43su.narod.ru/scale43history/scalehist43index.htm"
+    ],
+    "note": "Период и откидные спинки подтверждены обзором вариантов «Волги». Для неё оснастку создали на месте. Итальянские формы применяли для других машин."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "82bd4087-1b86-408c-989a-ee4ff9cfbecb",
+    "name": "ЛОМО / ЛОМО-АВМ",
+    "ru": "Ленинградское оптико-механическое объединение выпускало фотоаппараты и кинопроекторы. Осенью 1991 года здесь собрали первые сто пожарных машин ПМЗ-1 в масштабе 1:43. В 1996 году дело продолжила петербургская фирма «ЛОМО-АВМ».",
+    "en": "Leningrad’s LOMO made cameras and film projectors. In autumn 1991 the plant assembled its first hundred 1:43 PMZ-1 fire engines. In 1996 a new company, LOMO-AVM, took up model production at the St Petersburg site.",
+    "sources": [
+      "https://index43su.narod.ru/scale43history/scalehist43index.htm",
+      "https://mkm-143.ru/wp-content/uploads/2020/07/%D0%90%D0%9C%D0%9E-%D0%97%D0%98%D0%A1-%D0%97%D0%98%D0%9B_1.5._15.07.20.pdf#page=46",
+      "https://gruzovikpress.ru/article/2965-novinki-modelnogo-ryada-vesna-2008/"
+    ],
+    "note": "1991 год относится к опытной партии ПМЗ-1. Предприятие «ЛОМО-АВМ» организовано в 1996 году на территории ЛОМО."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+    "name": "MODIMIO",
+    "ru": "Костромское издательство MODIMIO выпускает журналы с масштабными моделями техники. В 2018 году вышли «Наши танки», а в 2019-м к ним добавились две серии в масштабе 1:43 — «Легендарные грузовики СССР» и «Наши автобусы».",
+    "en": "Based in Kostroma, MODIMIO publishes magazines with scale models. Its Our Tanks series appeared in 2018. Two 1:43 collections devoted to trucks and buses followed in 2019.",
+    "sources": [
+      "https://search.rsl.ru/ru/record/07000457667",
+      "https://modimio.ru/upload/icms/files/catalog_files/%D0%B2%D1%8B%D0%BF%D1%83%D1%81%D0%BA%203.pdf#page=2",
+      "https://modimio.ru/collections",
+      "https://modimio.ru/store/legendarnye_gruzoviki_sssr/74000-legendarnye_gruzoviki_sssr_1_ac_40_131_137",
+      "https://modimio.ru/news/100__?page=28&per-page=1"
+    ],
+    "note": "Место издания подтверждает запись РГБ. В выходных данных «Наших танков» есть 2018 год, даты первых выпусков автомобильных серий подтверждает издатель."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "c7faf5bf-5a97-448a-86dd-f7e091d804dc",
+    "name": "Миниклассик",
+    "ru": "Первые модели мастерской «Миниклассик» появились в начале 1990-х. На шасси ЗИС-6 мастера воссоздали автокран АК-3 и боевую машину БМ-13 «Катюша». Помимо грузовиков ЗИС и Studebaker, мастерская выпускала фигурки в масштабе 1:43.",
+    "en": "MiniClassic’s first models appeared in the early 1990s. The workshop used the ZiS-6 chassis for both an AK-3 crane and a BM-13 Katyusha rocket launcher. It also made 1:43 figures to go with its ZiS and Studebaker trucks.",
+    "sources": [
+      "https://model-car.ru/catalog/builders/miniklassik/?PAGEN_1=2",
+      "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/miniklassik_1_43/"
+    ],
+    "note": "Период первых моделей указан по обзору Model-Car, названия АК-3 и БМ-13 сверены с карточками. Город мастерской надёжно не установлен."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "bbaa2381-8bd2-4cae-b0e9-248d758e2a68",
+    "name": "Миниград",
+    "ru": "В 1990-х петербургская мастерская «Миниград» выпускала модели в масштабе 1:43. Мастера переделывали грузовики «Элекона» в спецтехнику. Трактор К-700 «Кировец» у них можно встретить с плугом, отвалом или снегоочистителем.",
+    "en": "The St Petersburg workshop MiniGrad was making 1:43 models in the 1990s. Its builders converted Elecon trucks into specialist vehicles. Their K-700 Kirovets tractor came with a plough, a dozer blade or a snow blower.",
+    "sources": [
+      "https://www.gruzovikpress.ru/article/23011-masshtabnye-modeli-ruchnoy-raboty-studii-spbm-voennye-kopii-v-mirnyh-tselyah/",
+      "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/minigrad_1_43/",
+      "https://www.modelcarsheritage.ru/model/minigrad.php",
+      "https://model-car.ru/catalog/builders/minigrad/"
+    ],
+    "note": "«Грузовик Пресс» подтверждает город и переделки «Элекона». Период датирован по сохранившимся моделям, без утверждения о годе основания. Исполнения К-700 есть в местном каталоге."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "590714d5-2e5b-45be-b2f5-4a65e12bfd8c",
+    "name": "ModelPro",
+    "ru": "В 2018 году появилась марка ModelPro. Она специализируется на опытных и мелкосерийных грузовиках и автобусах в масштабе 1:43. Многие модели отливают из смолы, а некоторые выпускают со следами эксплуатации.",
+    "en": "ModelPro appeared in 2018 and specialises in 1:43 replicas of prototype and limited-production trucks and buses. Many of the models are cast in resin, and some come with a weathered finish.",
+    "sources": [
+      "https://model-car.ru/catalog/builders/modelpro/",
+      "https://bechet.su/modelpro/",
+      "https://ru.wikipedia.org/wiki/%D0%97%D0%98%D0%9B-133"
+    ],
+    "note": "Смола указана для части моделей. Пример со следами эксплуатации — 133ГЯ."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "6c235d88-d6af-45c6-80f3-45a7130db5a7",
+    "name": "Наши Грузовики",
+    "ru": "В сентябре 2017 года под номером TR1001 вышел бортовой «Урал-4320» с тентом. Так началась серия готовых моделей «Наши грузовики» в масштабе 1:43. Среди машин с индексом TR есть и хлебные фургоны, и пожарные автоцистерны.",
+    "en": "A canvas-covered Ural-4320, numbered TR1001, launched the Nashi Gruzoviki range in September 2017. The ready-built 1:43 models with TR codes include bread vans and fire tankers.",
+    "sources": [
+      "https://moyakollektsiya.ru/manufacturers/nashi-gruzoviki/"
+    ],
+    "note": "Выпуск TR1001. Варианты пожарных машин сверены с каталогом."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "714fc65d-3b48-49fd-8eb8-e01c71bcbf27",
+    "name": "Прогресс (Москва)",
+    "ru": "В 1966 году московский завод металлических игрушек № 1 получил название «Прогресс». В начале 1970-х здесь появились миниатюры ВАЗ-2101 и ЗАЗ-966. В 1983 году завод выпустил набор для сборки грузовика АМО-Ф-15.",
+    "en": "In 1966 Moscow’s Metal Toy Factory No. 1 took the name Progress. It introduced models of the VAZ-2101 and ZAZ-966 in the early 1970s, followed by an AMO-F-15 truck kit in 1983.",
+    "sources": [
+      "https://index43su.narod.ru/scale43history/scalehist43index.htm",
+      "https://www.modelcars.mbeck.ch/model.php?herst=Progress&info=herst&lang=e&mode=search",
+      "https://www.gruzovikpress.ru/article/18209-amo-f-15-seriynaya-miniatyura-obzor-masshtabnyh-modeley-amo-f-15/"
+    ],
+    "note": "Дата переименования — 1966 год. Первые «Жигули» датируют 1972 или 1973 годом, поэтому указан период. Дата выпуска набора АМО указана по истории завода."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "f4e9b9f8-5516-44b1-a555-d6871144e88b",
+    "name": "Рославльский автоагрегатный завод (РААЗ)",
+    "ru": "Рославльский автоагрегатный завод в Смоленской области выпускал тормозную аппаратуру для грузовиков и автобусов. В 1985–1994 годах здесь делали копию АМО-Ф-15 в масштабе 1:43 с жёсткой крышей кабины, как у машины образца 1927 года.",
+    "en": "The Roslavl plant in Smolensk Region made brake components for trucks and buses. From 1985 to 1994 it also produced a 1:43 AMO-F-15 with the rigid cab roof of the 1927 truck.",
+    "sources": [
+      "https://www.zil-component.com/company/istoriya-raaz/",
+      "https://roslavl-okrug.ru/about/calendar-famous-date/znamenatelnye-daty/prikazom-ministerstva-avtomobilnoy-promyshlennosti-zavody-avtozapchast-i-tormoznoy-apparatury-byli-o/",
+      "https://lmccforum.lviv.ua/viewtopic.php?t=325",
+      "https://www.gruzovikpress.ru/article/18209-amo-f-15-seriynaya-miniatyura-obzor-masshtabnyh-modeley-amo-f-15/"
+    ],
+    "note": "1927 год относится к прототипу. Для копии АМО второй серии указан период 1985 — середина 1994 года. Жёсткая крыша подтверждена карточкой модели."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "bb2676d6-a14d-4533-a0e8-ef7eb9ae2a5a",
+    "name": "Радон",
+    "ru": "Филиал саратовского «Тантала» в Марксе выпускал аппаратуру связи и мебельную фурнитуру. В декабре 1975 года здесь начали собирать миниатюры фургона «Москвич-434» в масштабе 1:43. В августе 1976-го завод получил имя «Радон».",
+    "en": "Tantal’s branch in Marks made communications equipment and furniture fittings. In December 1975 it began assembling 1:43 models of the Moskvich-434 van. The plant took the name Radon in August 1976.",
+    "sources": [
+      "https://bibliomarks.edusite.ru/p36aa1.html",
+      "https://sarinform.ru/news/2013/10/11/100076",
+      "https://ic-info.ru/proizvoditeli/4518/"
+    ],
+    "note": "Летопись города Маркса различает пуск производства миниатюр 1 декабря 1975 года и присвоение филиалу имени «Радон» в августе 1976-го."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "d2834a93-768a-47eb-8a15-bc3b5aaf70fa",
+    "name": "Русская миниатюра",
+    "ru": "В 1990-х екатеринбургская «Русская миниатюра» выпускала модели УАЗ-452Д и ГАЗ-66 в масштабе 1:43. На шасси ГАЗ-66 ставили бортовую платформу, топливную или пожарную цистерну. В 2007 году модель ГАЗ-66 вновь выпустил саратовский «Тантал».",
+    "en": "In the 1990s, Russian Miniature of Yekaterinburg produced the UAZ-452D and GAZ-66 in 1:43 scale. The GAZ-66 came as a dropside truck, a fuel tanker or a fire engine. In 2007, Tantal in Saratov revived the GAZ-66 model.",
+    "sources": [
+      "https://gruzovikpress.ru/article/2974-novinki-modelnogo-rynka-osen-2007/",
+      "https://autohobbi.com/catalog/modeli_rossii_i_sssr/russkaya_miniatyura_1990_e_gg_1_43/",
+      "https://lmccforum.lviv.ua/viewtopic.php?t=1143"
+    ],
+    "note": "Историю ГАЗ-66 описывает «Грузовик Пресс» осенью 2007 года. Для 1990-х указан период, поскольку точные даты начала выпусков в каталогах различаются."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "06e08179-3f21-4227-85b6-64bb3c590e08",
+    "name": "Советский Автобус (СОВА)",
+    "ru": "В 2012 году «Советский автобус» представил металлическую модель ЛиАЗ-677М в масштабе 1:43. В коллекцию вошли городские и междугородные автобусы, в том числе сочленённый Ikarus 180 и туристический Ikarus 250.59.",
+    "en": "Soviet Bus introduced a 1:43 die-cast LiAZ-677M in 2012. The range covers city buses and long-distance coaches, including the articulated Ikarus 180 and the Ikarus 250.59 touring coach.",
+    "sources": [
+      "https://www.mini-koleso.ru/Sovetsky_Avtobus_SOVA/?sidx=name",
+      "https://bechet.su/sovetskij_avtobus_sova/"
+    ],
+    "note": "Варианты Ikarus по каталогу."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "ee4b3eef-4dd1-42ec-9fa4-ba553d59003e",
+    "name": "СарЛаб",
+    "ru": "Саратовскую лабораторию минимоделей основали летом 1991 года. Здесь вручную собирали небольшие партии спецтехники в масштабе 1:43. Среди первых работ — пожарная линейка «Руссо-Балт» с расчётом и пожарный фургон АМО-Ф-15.",
+    "en": "The Saratov Laboratory of Miniatures was founded in the summer of 1991. It built specialist vehicles by hand in small batches at 1:43 scale. Early releases included a Russo-Balt fire engine with its crew and an AMO-F-15 fire van.",
+    "sources": [
+      "https://www.mini-koleso.ru/sarlab/",
+      "https://www.avbar.strana.de/sarlabcat1.html"
+    ],
+    "note": "«Мини-колесо» приводит сезон и год основания. Каталог AVBar составлен при участии лаборатории, две первые позиции обозначены SL001 и SL002."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+    "name": "Советские ремейки",
+    "ru": "В конце 1970-х и в 1980-е годы советские заводы выпускали миниатюры по итальянским пресс-формам Politoys и Mebetoys. В Москве такие копии зарубежных автомобилей делали «Прогресс» и АТЭ-1.",
+    "en": "In the late 1970s and the 1980s, Soviet factories made model cars using Italian tooling from Politoys and Mebetoys. In Moscow, Progress and ATE-1 both produced miniatures of foreign cars.",
+    "sources": [
+      "https://www.autopilot.ru/doc/7399813",
+      "https://www.gamas43.com/Progress/Progress.htm",
+      "https://mossarincotex.forumbb.ru/viewtopic.php?id=35"
+    ],
+    "note": "Тематическая группа разных изготовителей. Московские заводы и итальянские фирмы приведены как примеры. Годы относятся к выпуску в СССР."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "0268042b-96f1-4b37-9dae-681535d84003",
+    "name": "Start Scale Models (SSM)",
+    "ru": "В 2012 году Start Scale Models начала с грузовика ЗИЛ-157К в масштабе 1:43. Для работы над копиями марка использует трёхмерное сканирование машин. Среди моделей есть пожарные автоцистерны и мусоровозы.",
+    "en": "Start Scale Models made its debut in 2012 with a 1:43 ZIL-157K truck. The company uses 3D scans of full-size vehicles to design its replicas, which include fire tankers and refuse trucks.",
+    "sources": [
+      "https://www.gruzovikpress.ru/article/17833-masshtabnaya-model-zil-157k-ot-ssm-bestseller-dlya-kollektsionerov/",
+      "https://www.gruzovikpress.ru/article/24433-masshtabnye-modeli-kompaniy-ssm-perebor/",
+      "https://startscalemodels.eu/"
+    ],
+    "note": "Профильный журнал о дебюте и сайт марки о технологии."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "aa2e7ebf-29d3-48ed-840c-447a08c579ba",
+    "name": "ПО «Тантал»",
+    "ru": "Саратовский «Тантал» выпускал радиолампы и СВЧ-генераторы. В начале 1970-х завод открыл серию в масштабе 1:43 миниатюрами «Москвича-408» и «Москвича-412». Позже эти модели получили номера А1 и А2.",
+    "en": "Saratov’s Tantal plant made radio valves and microwave generators. Its 1:43 series began in the early 1970s with the Moskvich-408 and Moskvich-412. The two models later received catalogue numbers A1 and A2.",
+    "sources": [
+      "https://www.gruzovikpress.ru/article/24115-produktsiya-saratovskogo-zavoda-tantal-pervyh-vypuskov-stariy-saratov/",
+      "https://bibliomarks.edusite.ru/p36aa1.html",
+      "https://index43su.narod.ru/scale43history/scalehist43index.htm",
+      "https://ukrmodels.org.ua/viewtopic.php?p=22710"
+    ],
+    "note": "Речь о начале автомобильной серии 1:43. Номера А1 и А2 появились позже первых миниатюр, что согласуется с декабрьской сверкой «Саратова»."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "c3cac1d9-86c5-4620-a5a0-d87fc82f6661",
+    "name": "Технопарк",
+    "ru": "Под маркой «Технопарк» компания «Симбат» выпускает игровые модели автомобилей и городского транспорта. Уже в 2013 году в серии были металлические такси, пожарные машины и трамваи со светом и звуком.",
+    "en": "Simbat’s Technopark line features toy cars and public transport. By 2013 its die-cast vehicles included taxis, fire engines and trams with lights and sound.",
+    "sources": [
+      "https://rdt-info.ru/simbat-toyz-zapustil-pervuyu-reklamnuyu-kampaniyu-svoego-brenda-dlya-malchikov-tehnopark.html",
+      "https://www.tutsyk.ru/catalog/brendy/tekhnopark/"
+    ],
+    "note": "2013 год подтверждает ассортимент на тот момент. Год основания неизвестен."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "94dbeed7-1eb1-4b4e-9f52-69535dace5a8",
+    "name": "УАЗ",
+    "ru": "Ульяновский автозавод выпускал внедорожники и микроавтобусы. В 1986–1991 годах здесь делали УАЗ-469 в масштабе 1:43, а ещё раньше освоили миниатюрную «буханку» УАЗ-452В. Модели красили той же краской, что и автомобили.",
+    "en": "The Ulyanovsk plant built off-road vehicles and minibuses. It made a 1:43 UAZ-469 from 1986 to 1991, having already introduced a miniature UAZ-452V minibus. The models used the same paint as the full-size vehicles.",
+    "sources": [
+      "https://index43su.narod.ru/scale43history/scalehist43index.htm"
+    ],
+    "note": "Даты по заводским копиям УАЗа."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "2d9951dc-5355-4cd6-9242-a45379c79ccb",
+    "name": "Ultra Models",
+    "ru": "В 2012 году Ultra Models дебютировала с тёмно-зелёной моделью городского автобуса ЛАЗ-695. Марка выпускала советскую технику в масштабе 1:43, от грузовиков ЗИЛ-130 до двухэтажных троллейбусов ЯТБ-3.",
+    "en": "Ultra Models made its debut in 2012 with a dark green LAZ-695 city bus. The brand produced Soviet vehicles in 1:43 scale, ranging from ZiL-130 trucks to YaTB-3 double-decker trolleybuses.",
+    "sources": [
+      "https://rudiecast.wordpress.com/2012/12/08/%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%B9-%D0%B7%D0%B5%D0%BB%D1%91%D0%BD%D1%8B%D0%B9-%D0%BB%D0%B0%D0%B7-695-%D0%BE%D1%82-ultra-models/",
+      "https://rudiecast.blogspot.com/2013/11/2012.html",
+      "https://model-car.ru/catalog/builders/ultra_models/"
+    ],
+    "note": "Дебютный автобус и цвет подтверждены обзором декабря 2012 года. Источники по-разному трактуют связь марки с НАП, юридическая аффилированность не заявлена."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "040596c4-a10c-43c5-82b8-71d4a60ad344",
+    "name": "Vector Models",
+    "ru": "В августе 1991 года в Херсоне мастера Vector Models получили первую медную оболочку методом гальванопластики. Главное направление мастерской — автобусы и троллейбусы в масштабе 1:43. В её ассортименте есть и аэродромные трапы на шасси ГАЗ.",
+    "en": "In August 1991, the Vector Models team in Kherson made its first electroformed copper body. The workshop specialises in 1:43 buses and trolleybuses. Its range also includes airport passenger stairs mounted on GAZ trucks.",
+    "sources": [
+      "https://vectormodels.com.ua/index.php/nemnogo-o-nas",
+      "https://www.mini-koleso.ru/vectormodels/?sidx=date&sord=a"
+    ],
+    "note": "Официальная история Vector Models описывает первую гальваническую копию и специализацию. В местной базе есть АГТА-51."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "0cbd4e34-f2d7-4578-928d-7b622bc43f23",
+    "name": "Вега",
+    "ru": "Уманский завод «Вега» входил в киевское объединение «Арсенал» и выпускал фотоаппараты «Киев-30». С 1986 года здесь делали пластиковые грузовики ЗИЛ и прицепы в масштабе 1:43. Среди вариантов ЗИЛ-4331 — бортовой грузовик и автоцистерна.",
+    "en": "The Vega plant in Uman was part of Kyiv’s Arsenal group and made Kiev-30 cameras. In 1986 it began producing plastic ZiL trucks and trailers in 1:43 scale. The ZiL-4331 range included a dropside truck and a tanker.",
+    "sources": [
+      "https://index43su.narod.ru/scale43history/scalehist43index.htm",
+      "https://modellux.kiev.ua/en/catalog/vega-plant",
+      "https://rus-camera.com/products/kyev-30/"
+    ],
+    "note": "Обзор истории производства для 1986 года указывает ранний индекс ЗИЛ-169Г. Дата относится к началу выпуска моделей ЗИЛ и прицепов в целом. Варианты ЗИЛ-4331 сверены с карточками."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "ce100109-0c0e-4379-aa5b-fc12c6130c21",
+    "name": "Наш Автопром",
+    "ru": "В апреле 2010 года в России появились первые модели «Нашего автопрома» в масштабе 1:43. Для марки их выпускали Hongwell и PCT. Среди советских машин есть грузовик ЗИС-5 и фаэтон ГАЗ-11-40 в двух вариантах — открытый и с тентом.",
+    "en": "Nash Avtoprom’s first 1:43 models appeared in Russia in April 2010, made by Hongwell and PCT. The range includes the Soviet ZIS-5 truck and the GAZ-11-40 phaeton in open and soft-top versions.",
+    "sources": [
+      "https://carmodel.su/category/poisk-po-katyegoriyam/nash-avtoprom-nap/",
+      "https://www.mini-koleso.ru/catalog/33/16/"
+    ],
+    "note": "Варианты фаэтона и ЗИС-5 по каталогу."
+  },
+  {
+    "kind": "series",
+    "id": "9247bf3c-4983-4377-9e6b-b305c685d627",
+    "name": "Автолегенды СССР",
+    "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+    "navigation_only": false,
+    "ru": "В феврале 2009 года с первым номером «Автолегенд СССР» вышел «Москвич-407» в масштабе 1:43. В 2014 году к юбилейному 150-му выпуску подготовили белый универсал ГАЗ-24-12 «Волга».",
+    "en": "The first issue of Auto Legends of the USSR came with a 1:43 Moskvich-407 in February 2009. In 2014, the GAZ-24-12 Volga station wagon marked the series’ 150th issue.",
+    "sources": [
+      "https://volumes.ru/autolegends-ussr/",
+      "https://cars.deagostini.ru/ussr-grafik",
+      "https://avtomix143.ru/shop/folder/avtolegendy-sssr-taksi"
+    ],
+    "note": "Основная нумерация до №150 включительно. В каталоге здесь же три отдельных выпуска «Такси». №151 продолжает нумерацию под расширенным названием."
+  },
+  {
+    "kind": "series",
+    "id": "91697757-c5b4-5114-a000-862b113d3a41",
+    "name": "Autolegendy SSSR and Socialist Countries",
+    "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+    "navigation_only": false,
+    "ru": "В декабре 2014 года с номера 151 к советским автомобилям в «Автолегендах» добавились модели из других соцстран. Первыми вышли восточногерманский Trabant P601 и польский FSO Polonez. В 2021 году серию завершил УАЗ «Патриот».",
+    "en": "In December 2014, issue 151 expanded Auto Legends beyond the USSR. East Germany’s Trabant P601 and Poland’s FSO Polonez were the first additions. The run ended with the UAZ Patriot in 2021.",
+    "sources": [
+      "https://volumes.ru/autolegends-ussr/",
+      "https://cars.deagostini.ru/ussr-grafik",
+      "https://rudiecast.wordpress.com/2017/04/05/grafik-avtolegendy-diecast43/"
+    ],
+    "note": "Графики подтверждают продолжение основной нумерации с №151 по №283. В исторических источниках и на коробках встречаются разные варианты написания Trabant P601."
+  },
+  {
+    "kind": "series",
+    "id": "56ba47cd-f38e-55f7-9665-6c4697f38e99",
+    "name": "Autolegendy SSSR — Sport Special",
+    "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+    "navigation_only": false,
+    "ru": "В 2017 году «Победа-Спорт» открыла серию из девяти спецвыпусков об автоспорте. Среди гоночных машин в масштабе 1:43 есть «Нива» с ралли «Париж — Дакар» и «Москвич-403» с ралли Монте-Карло.",
+    "en": "The Pobeda Sport opened a nine-issue motorsport series in 2017. The 1:43 models include a Niva from the Paris–Dakar Rally and a Moskvich-403 from the Monte Carlo Rally.",
+    "sources": [
+      "https://rusneb.ru/catalog/000199_000009_009562719/",
+      "https://avtomix143.ru/shop/folder/avtolegendy-sssr-specialnyj-vypusk-sport",
+      "https://rudiecast.wordpress.com/2017/11/21/gaz-m20v-pobeda-sport-roadster/",
+      "https://model-car.ru/catalog/series/deagostini/utsenka_moskvich_403_ralli_monte_karlo_avtosport_sssr_9/"
+    ],
+    "note": "Первый год подтверждает НЭБ. Состав и выпуск №9 подтверждены каталогами. Год завершения не указан из-за расхождения в датах."
+  },
+  {
+    "kind": "series",
+    "id": "73c1e8fc-e246-534d-b355-94f11ceef29c",
+    "name": "Autolegendy SSSR — Militia SSSR",
+    "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+    "navigation_only": false,
+    "ru": "С 2019 по 2021 год вышло 11 спецвыпусков о машинах милиции. Серию открыла патрульная «Волга» ГАЗ-24, а завершил «Москвич-2142R5» в окраске московской ГАИ.",
+    "en": "Eleven issues explored police vehicles between 2019 and 2021. The series began with a GAZ-24 Volga patrol car and closed with a Moskvich Knyaz Vladimir in Moscow traffic police colours.",
+    "sources": [
+      "https://moyakollektsiya.ru/series/militsiya-sssr/",
+      "https://moyakollektsiya.ru/model/moskvich-2142r5-knyaz-vladimir-gai-moskvy-deagostini-alm11-avtolegendy-sssr-speczvypusk-milicziya-sssr-%E2%84%96-11-143/",
+      "https://avtomix143.ru/shop/folder/avtolegendy-sssr-miliciya"
+    ],
+    "note": "Включены и поздние машины российской милиции. №1 и №11 проверены по каталогам."
+  },
+  {
+    "kind": "series",
+    "id": "c3226fef-4772-5210-a351-192f2f7f24b6",
+    "name": "Autolegendy SSSR — Specials",
+    "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+    "navigation_only": false,
+    "ru": "В 2017–2019 годах у «Автолегенд» вышли четыре отдельных спецвыпуска. В них представили рейсовый ПАЗ-672М, курортный автобус ЦАРМ, грузовик «Уайт-АМО» и бронеавтомобиль «Тигр».",
+    "en": "Four standalone Auto Legends specials appeared between 2017 and 2019. They featured a PAZ-672M bus, a TsARM sightseeing bus, a White-AMO truck and a Tigr armoured vehicle.",
+    "sources": [
+      "https://www.toybytoy.com/toy_cars/Autolegends-of-USSR-Buses",
+      "https://rudiecast.wordpress.com/2017/04/05/grafik-avtolegendy-diecast43/",
+      "https://azovmodels.com.ua/ru/avtolegendy-sssr.spetsvypusk-4-kurortnyy-avtobus-tsarm-kavz/",
+      "https://www.youtube.com/watch?v=Jgpz1OMZLOg"
+    ],
+    "note": "Состав соответствует четырём спецвыпускам в каталоге. В карточке ПАЗ-672М стоит 10.10.2007, а в графиках ToyByToy и Diecast43 указано 09.10.2017. Дату карточки не меняли."
+  },
+  {
+    "kind": "series",
+    "id": "cbc4c49c-28d8-4b74-8c13-aa57633ce4bb",
+    "name": "Автолегенды СССР. Грузовики",
+    "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+    "navigation_only": false,
+    "ru": "В 2017 году грузовую серию «Автолегенд» открыл самосвал КрАЗ-256Б1. За ним вышли автоцистерны, автокраны и пожарные машины в масштабе 1:43. В 2019 году серию завершил МАЗ-516Б под номером 55.",
+    "en": "The KrAZ-256B1 dump truck launched the series in 2017. Tankers, mobile cranes and fire engines followed, all in 1:43 scale. The MAZ-516B closed the run in 2019 with issue 55.",
+    "sources": [
+      "https://moyakollektsiya.ru/series/avtolegendy-sssr-grovel/",
+      "https://rudiecast.wordpress.com/2017/04/05/grafik-avtolegendy-diecast43/"
+    ],
+    "note": "Даты и нумерация относятся к 55 основным номерам грузовой серии."
+  },
+  {
+    "kind": "series",
+    "id": "7244ab28-1462-5965-9302-acdee28e1f7f",
+    "name": "Autolegendy SSSR — UAZ in Service",
+    "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+    "navigation_only": false,
+    "ru": "Восемь спецвыпусков 2021–2024 годов знакомят с редкими версиями машин Ульяновского автозавода. Среди них экспортный УАЗ Martorelli, опытный УАЗ-450 и комендантский УАЗ-469К.",
+    "en": "Eight special issues from 2021 to 2024 explored unusual vehicles from the Ulyanovsk plant. They included an export UAZ Martorelli, a UAZ-450 prototype and a UAZ-469K military commandant’s vehicle.",
+    "sources": [
+      "https://moyakollektsiya.ru/series/avtolegendy-sssr-uaz-na-sluzhbe/",
+      "https://www.deagostini.ru/product/zhurnal-avtolegendy-cccr-special-nyj-vypusk-uaz-na-sluzhbe-8/"
+    ],
+    "note": "Восемь номеров, включая варианты УАЗ «Эльбрус» внутри №2. Последний выпуск проверен на сайте издателя."
+  },
+  {
+    "kind": "series",
+    "id": "e852564d-fb53-4e64-a41c-43e808315426",
+    "name": "Автолегенды. Новая эпоха",
+    "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+    "navigation_only": false,
+    "ru": "В 2021–2023 годах «Автолегенды» посвятили 39 выпусков российским автомобилям постсоветской эпохи. Первыми в масштабе 1:43 вышли седаны Lada Vesta и Aurus Senat, а последним стал пикап ВИС-2346.",
+    "en": "From 2021 to 2023, Auto Legends devoted 39 issues to cars built in post-Soviet Russia. The Lada Vesta and Aurus Senat saloons were the first 1:43 models, and the VIS-2346 pickup was the last.",
+    "sources": [
+      "https://auto.deagostini.ru/grafik",
+      "https://www.deagostini.ru/product/zhurnal-avtolegendy-1-lada-vesta/"
+    ],
+    "note": "Годы, число выпусков, первый, второй и последний номера сверены с графиком издательства."
+  },
+  {
+    "kind": "series",
+    "id": "a4261dab-2b7b-42e2-a6c2-1cd6b58daa03",
+    "name": "Autobahn",
+    "manufacturer_id": "3bdf62d3-544c-426c-ad0d-54b6f76978d7",
+    "navigation_only": false,
+    "ru": "В 2006 году Bauer запустила серию Autobahn для российского рынка. В масштабе 1:43 выпустили «Жигули» и УАЗ Hunter, а также несколько версий грузовиков ЗИЛ и КамАЗ.",
+    "en": "Bauer launched the Autobahn range for Russia in 2006. The 1:43 line brought together familiar sights on Russian roads, from Zhiguli cars and UAZ Hunters to ZIL and KamAZ trucks.",
+    "sources": [
+      "https://modelcars.mbeck.ch/model.php?herst=Autobahn&info=herst&lang=e&mode=search",
+      "https://www.gruzovikpress.ru/article/2964/"
+    ],
+    "note": "Год запуска указан у Даниэля Бека. Грузовики описаны в «Грузовик Пресс», марки сверены с карточками каталога."
+  },
+  {
+    "kind": "series",
+    "id": "82b271f6-deb9-4075-b5a3-5dca54f1c886",
+    "name": "Cararama",
+    "manufacturer_id": "3bdf62d3-544c-426c-ad0d-54b6f76978d7",
+    "navigation_only": false,
+    "ru": "К 2007 году в серии Cararama китайской фирмы Hongwell появились две российские модели в масштабе 1:43. Lada Kalina вышла в том числе в версии такси, а Chevrolet Niva — в окраске пожарной службы.",
+    "en": "By 2007, Hongwell’s Cararama line featured two Russian cars in 1:43 scale. The Lada Kalina came in a taxi livery, while one version of the Chevrolet Niva wore fire service markings.",
+    "sources": [
+      "https://www.gruzovikpress.ru/article/2964/",
+      "https://www.autohobbi.com/catalog/modeli_rossii_i_sssr/cararama_1_43_otechestvennye/",
+      "https://modelcars.mbeck.ch/model.php?herst=Autobahn&info=herst&lang=e&mode=search"
+    ],
+    "note": "«Грузовик Пресс» упоминает обе модели в 2007 году. Варианты окраски подтверждаются каталогами. Дата относится к российским моделям, без привязки к основанию бренда."
+  },
+  {
+    "kind": "series",
+    "id": "2940a219-4f1c-42ab-8fd0-815a42cb4b98",
+    "name": "Легендарные грузовики СССР",
+    "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+    "navigation_only": false,
+    "ru": "В сентябре 2019 года «Легендарные грузовики СССР» открыла пожарная автоцистерна на шасси ЗИЛ-131. Следом вышел самосвал ЗИЛ-ММЗ-4502. В масштабе 1:43 издательство воспроизводит и редкую аэродромную технику.",
+    "en": "A fire engine on a ZIL-131 chassis launched Legendary Trucks of the USSR in September 2019. A ZIL-MMZ-4502 dump truck followed. The 1:43 range also covers rare airfield vehicles.",
+    "sources": [
+      "https://gruzoviki.modimio.ru/",
+      "https://modimio.ru/store/legendarnye_gruzoviki_sssr/74000-legendarnye_gruzoviki_sssr_1_ac_40_131_137"
+    ],
+    "note": "Дата и шасси первой модели проверены по карточке издателя. Другие примеры соответствуют составу серии."
+  },
+  {
+    "kind": "series",
+    "id": "99973169-b81c-4725-b5df-1fae30f020c9",
+    "name": "Наши автобусы",
+    "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+    "navigation_only": false,
+    "ru": "В конце 2019 года с первым номером «Наших автобусов» вышел львовский ЛАЗ-695Н в масштабе 1:43. В коллекции можно сравнить городской Ikarus 260 с междугородным Ikarus 250.59.",
+    "en": "Our Buses debuted in late 2019 with a 1:43 LAZ-695N from Lviv. The series puts city buses and long-distance coaches side by side, including the Ikarus 260 and the Ikarus 250.59.",
+    "sources": [
+      "https://avtobusy.modimio.ru/",
+      "https://modimio.ru/news/100__?page=28&per-page=1",
+      "https://model-car.ru/catalog/series/modimio_collections/our_buses/"
+    ],
+    "note": "Первый выпуск датирован по сообщению издателя. Оба варианта Ikarus сверены с каталогом."
+  },
+  {
+    "kind": "series",
+    "id": "b872d0fc-a711-4597-8a95-e192fbdf8525",
+    "name": "Наши автобусы — спецвыпуски",
+    "manufacturer_id": "c33e5546-201e-4808-8ee1-4b2fa31f0876",
+    "navigation_only": false,
+    "ru": "В 2021 году у «Наших автобусов» появились спецвыпуски с отдельной нумерацией. В первом показали санитарный ЛАЗ-695Б, а во втором — пожарный автомобиль газодымозащитной службы АГ-12 на базе ПАЗ-3205.",
+    "en": "Our Buses introduced separately numbered specials in 2021. The first featured a LAZ-695B ambulance bus. The second showed how a PAZ-3205 became an AG-12 support vehicle for fire crews working in smoke.",
+    "sources": [
+      "https://avtobusy.modimio.ru/",
+      "https://avtobusy.modimio.ru/store/nashi-avtobusy-13/nashi-avtobusy-specvypusk-1-laz695b-sanitarnyy-82685",
+      "https://avtobusy.modimio.ru/schedule",
+      "https://tanki.modimio.ru/store/nashi-avtobusy-13/nashi-avtobusy-specvypusk-2-ag123205-84901"
+    ],
+    "note": "Год и состав первых двух спецвыпусков проверены по издательскому каталогу."
+  },
+  {
+    "kind": "series",
+    "id": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+    "name": "Автомобиль на службе",
+    "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+    "navigation_only": false,
+    "ru": "В 2011–2014 годах в серии «Автомобиль на службе» вышло 80 номеров. Первой моделью стала карета скорой помощи ГАЗ-12Б, последней — поливомоечная машина КО-003. Нашлось место даже передвижному клубу «Кубанец».",
+    "en": "Service Vehicles ran for 80 issues from 2011 to 2014. It opened with a GAZ-12B ambulance and ended with a KO-003 street washer. The range even included a Kubanets mobile community centre.",
+    "sources": [
+      "https://rudiecast.wordpress.com/2017/04/05/ans-grafik/",
+      "https://moyakollektsiya.ru/series/avtomobil-na-sluzhbe/",
+      "https://www.toybytoy.com/toy_cars/Car-service-list-of-numbers-photo"
+    ],
+    "note": "Сроки и нумерация основной серии, в том числе №1, №55 и №80, сверены с графиками."
+  },
+  {
+    "kind": "series",
+    "id": "e259db9a-93eb-4019-95d3-d084618362bd",
+    "name": "Советские ремейки",
+    "manufacturer_id": "03b4e264-e382-4da3-88c6-d8c62f3ba9e9",
+    "navigation_only": true,
+    "ru": "Одну и ту же Maserati Mistral в масштабе 1:43 можно встретить в двух материалах. В 1978 году московский завод «Прогресс» начал выпускать её из пластмассы. На АТЭ-1 кузов этой модели отливали из металла.",
+    "en": "The 1:43 Maserati Mistral illustrates how Soviet factories adapted an Italian design. In 1978, Moscow’s Progress plant began making a plastic version. ATE-1 cast the body in metal.",
+    "sources": [
+      "https://www.gamas43.com/Progress/Progress.htm",
+      "https://mossarincotex.forumbb.ru/viewtopic.php?id=35",
+      "https://www.mpdiecast.net/models/soviet.html",
+      "https://cars-repaer.ru/stati/neus95.html"
+    ],
+    "note": "Начало выпуска «Прогрессом» в 1978 году приведено по GAMAS43. Сравнение материалов относится к Maserati Mistral."
+  },
+  {
+    "kind": "series",
+    "id": "b39b47e8-658c-5487-87c6-9ca780b71962",
+    "name": "Autolegendy SSSR — Best",
+    "manufacturer_id": "b9f200e2-d4dd-4b82-801b-09b131384cfc",
+    "navigation_only": false,
+    "ru": "В 2014 году DeAgostini начала переиздавать избранные «Автолегенды СССР» со своей нумерацией. Первой вышла двухцветная «Победа» М-20В, а в 2019 году под номером 148 серию завершил санитарный ГАЗ-55.",
+    "en": "In 2014, DeAgostini began reissuing selected Auto Legends of the USSR models with a fresh numbering sequence. The two-tone M-20V Pobeda came first. The GAZ-55 ambulance closed the series in 2019 with issue 148.",
+    "sources": [
+      "https://cars.deagostini.ru/ussr-best-grafik",
+      "https://www.toybytoy.com/toy_cars/Autolegend_USSR_Best",
+      "https://car43.su/grafik_avtolegendi_best.html"
+    ],
+    "note": "Самостоятельное переиздание со своей нумерацией. Состав проверен по графику издателя и коллекционеров."
+  },
+  {
+    "kind": "group",
+    "id": "53ab2cd4-13b0-4d97-b94c-32e0ab184f4c",
+    "name": "saratov-historical-lineage-v1",
+    "ru": "В начале 1970-х саратовский «Тантал» начал выпускать «Москвичи» в масштабе 1:43. В Марксе линию продолжили «Радон», «Агат», «Агат-М» и «Моссар» из группы «Инкотекс».",
+    "en": "In the early 1970s Tantal began making 1:43 Moskvich cars in Saratov. Production continued in the town of Marks at Radon, Agat, Agat-M and Mossar, part of the Incotex group.",
+    "sources": [
+      "https://www.gruzovikpress.ru/article/24115-produktsiya-saratovskogo-zavoda-tantal-pervyh-vypuskov-stariy-saratov/",
+      "https://bibliomarks.edusite.ru/p36aa1.html",
+      "https://index43su.narod.ru/scale43history/scalehist43index.htm"
+    ],
+    "note": "Публичное название и текст собирательного раздела задаёт saratov_description. Карточки изготовителей сохраняют отдельные тексты."
+  },
+  {
+    "kind": "group",
+    "id": "5e5d586f-aecf-5650-a8b4-770bfa81f76c",
+    "name": "soviet-factory-models",
+    "ru": "В 1970–1980-х годах миниатюры в масштабе 1:43 выпускали и автозаводы, и предприятия приборостроения. В Горьком делали «Чайки» и «Волги», а в Казани на заводе электрических разъёмов — грузовики КамАЗ.",
+    "en": "In the 1970s and 1980s, both car plants and instrument makers produced 1:43 miniatures. Gorky made Chaika and Volga cars, while an electrical connector factory in Kazan built KamAZ trucks.",
+    "sources": [
+      "https://index43su.narod.ru/scale43history/scalehist43index.htm",
+      "https://m.business-gazeta.ru/article/321505"
+    ],
+    "note": "Общий раздел заводских моделей. Примеры ГАЗа и «Элекона»."
+  },
+  {
+    "kind": "manufacturer",
+    "id": "bd3a6c3a-bbf4-4876-8b6c-3a68b871ea4f",
+    "name": "Mossar",
+    "ru": "В 2007 году «Инкотекс» приобрёл завод «Агат» в Марксе Саратовской области. На его базе «Моссар» продолжил выпуск миниатюр в масштабе 1:43. Здесь также делают электросчётчики «Меркурий».",
+    "en": "In 2007 Incotex acquired the Agat factory in Marks in the Saratov region. Mossar continued making 1:43 miniatures at the site, which also produces Mercury electricity meters.",
+    "sources": [
+      "https://saratovregion.ucoz.ru/marks/industry/mossar.htm",
+      "https://www.incotexcom.ru/files/em/certificate/merkuriy-150m-trts-sertifikat-00308-23-do-2026-08-08-mossar.pdf#page=1",
+      "https://bechet.su/agat_tantal_radon_mossar/"
+    ]
+  }
+]

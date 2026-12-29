@@ -319,6 +319,18 @@ h4 {
     border-bottom-color: currentColor;
   }
 }
+// Keep the full-width divider and group the four links on tablet-sized app windows.
+@media (min-width: 541px) and (min-height: 481px) {
+  :host-context(.oma-handheld) .shelves .tabs {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 clamp(24px, 4vw, 48px);
+
+    a {
+      padding-inline: 8px;
+    }
+  }
+}
 .art app-section-icon {
   font-size: 36px;
 }

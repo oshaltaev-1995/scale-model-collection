@@ -155,7 +155,7 @@ export class NavigationScrollService {
 
   private stickyHeaderOffset(): [number, number] {
     const headers = this.document.querySelectorAll<HTMLElement>(
-      '.mobile-header, .native-site-header',
+      '.mobile-header, .native-site-header, .phone-bar',
     );
     for (const header of headers) {
       const height = header.getBoundingClientRect().height;

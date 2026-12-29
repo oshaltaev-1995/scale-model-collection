@@ -1,0 +1,868 @@
+diff --git a/frontend/src/app/shelf/shelf-gallery.spec.ts b/frontend/src/app/shelf/shelf-gallery.spec.ts
+--- a/frontend/src/app/shelf/shelf-gallery.spec.ts
++++ b/frontend/src/app/shelf/shelf-gallery.spec.ts
+@@ -305,11 +305,17 @@
+         return row;
+       },
+     });
+-    vi.stubGlobal('URL', { createObjectURL: () => 'blob:broken', revokeObjectURL: vi.fn() });
++    vi.stubGlobal('URL', {
++      createObjectURL: (file: File) => 'blob:' + file.name,
++      revokeObjectURL: vi.fn(),
++    });
+     vi.stubGlobal(
+       'Image',
+       class {
+-        decode = vi.fn().mockRejectedValue(new Error('Corrupt image'));
++        src = '';
++        async decode() {
++          if (this.src === 'blob:broken.png') throw new Error('Corrupt image');
++        }
+       },
+     );
+     const input = el.querySelector('input')!;
+diff --git a/frontend/src/app/shelf/shelf-photo.spec.ts b/frontend/src/app/shelf/shelf-photo.spec.ts
+--- a/frontend/src/app/shelf/shelf-photo.spec.ts
++++ b/frontend/src/app/shelf/shelf-photo.spec.ts
+@@ -50,16 +50,19 @@
+       },
+     );
+     const upload = () => uploadPersonalPhoto(api, 'item', draft, controller.signal);
+-    return { file, upload, saveLocalPhoto, decode, revokeObjectURL, controller };
++    return { draft, file, upload, saveLocalPhoto, decode, revokeObjectURL, controller };
+   }
+
+-  it.each(['jpeg', 'png', 'webp'])('decodes %s before committing a replacement', async (type) => {
+-    const { file, upload, saveLocalPhoto, decode, revokeObjectURL } = local(type, 'original');
+-    await expect(upload()).resolves.toMatchObject({ id: 'saved' });
+-    expect(decode).toHaveBeenCalledBefore(saveLocalPhoto);
+-    expect(saveLocalPhoto).toHaveBeenCalledExactlyOnceWith('item', file, 'original');
+-    expect(revokeObjectURL).toHaveBeenCalledExactlyOnceWith('blob:test');
+-  });
++  it.each(['jpeg', 'png', 'webp', 'heic', 'heif'])(
++    'decodes %s before committing a replacement',
++    async (type) => {
++      const { file, upload, saveLocalPhoto, decode, revokeObjectURL } = local(type, 'original');
++      await expect(upload()).resolves.toMatchObject({ id: 'saved' });
++      expect(decode).toHaveBeenCalledBefore(saveLocalPhoto);
++      expect(saveLocalPhoto).toHaveBeenCalledExactlyOnceWith('item', file, 'original');
++      expect(revokeObjectURL).toHaveBeenCalledExactlyOnceWith('blob:test');
++    },
++  );
+
+   it.each([undefined, 'original'])('never writes a damaged photo over %s', async (replacesId) => {
+     const { upload, saveLocalPhoto, decode, revokeObjectURL } = local('png', replacesId);
+@@ -78,12 +81,64 @@
+     expect(revokeObjectURL).toHaveBeenCalledExactlyOnceWith('blob:test');
+   });
+
+-  it.each(['heic', 'heif'])('allows %s without a WebView decoder', async (type) => {
++  function heifContainer(brand: string) {
++    const box = (type: string, value: string) =>
++      String.fromCharCode(0, 0, 0, value.length + 8) + type + value;
++    return new TextEncoder().encode(
++      box('ftyp', brand + '0000mif1') + box('meta', '00000000pitm') + box('mdat', 'image'),
++    );
++  }
++
++  it.each(['heic', 'heif'])('allows a new %s original without a WebView decoder', async (type) => {
+     const { file, upload, saveLocalPhoto, decode, revokeObjectURL } = local(type);
++    const bytes = heifContainer('heic');
++    Object.defineProperty(file, 'arrayBuffer', { value: async () => bytes.buffer });
++    decode.mockRejectedValueOnce(new Error('No decoder'));
+     await upload();
+     expect(saveLocalPhoto).toHaveBeenCalledExactlyOnceWith('item', file, undefined);
+-    expect(decode).not.toHaveBeenCalled();
+-    expect(revokeObjectURL).not.toHaveBeenCalled();
++    expect(revokeObjectURL).toHaveBeenCalledExactlyOnceWith('blob:test');
++  });
++
++  it.each(['heic', 'heif'])(
++    'never overwrites the original with an undecodable %s',
++    async (type) => {
++      const { file, upload, saveLocalPhoto, decode } = local(type, 'original');
++      const read = vi.fn(async () => heifContainer('heic').buffer);
++      Object.defineProperty(file, 'arrayBuffer', { value: read });
++      decode.mockRejectedValueOnce(new Error('Decode failed'));
++      await expect(upload()).rejects.toMatchObject({ draftId: 'draft' });
++      expect(saveLocalPhoto).not.toHaveBeenCalled();
++      expect(read).not.toHaveBeenCalled();
++    },
++  );
++
++  it('rejects empty or truncated HEIC containers even when adding a new photo', async () => {
++    const bytes = heifContainer('heic');
++    for (const length of [0, 4, 10, 20, bytes.length - 1]) {
++      const { file, upload, saveLocalPhoto, decode } = local('heic');
++      Object.defineProperty(file, 'arrayBuffer', {
++        value: async () => bytes.slice(0, length).buffer,
++      });
++      decode.mockRejectedValueOnce(new Error('Decode failed'));
++      await expect(upload()).rejects.toMatchObject({ draftId: 'draft' });
++      expect(saveLocalPhoto).not.toHaveBeenCalled();
++    }
++  });
++
++  it('preserves selected bytes and filename with a missing MIME type', async () => {
++    const { draft, upload, saveLocalPhoto } = local('png');
++    draft.file = new File(['test'], 'IMG_1428.PNG', { lastModified: 42 });
++    await upload();
++    expect(saveLocalPhoto).toHaveBeenCalledExactlyOnceWith(
++      'item',
++      expect.objectContaining({
++        name: 'IMG_1428.PNG',
++        type: 'image/png',
++        size: 4,
++        lastModified: 42,
++      }),
++      undefined,
++    );
+   });
+ });
+
+diff --git a/frontend/src/app/shelf/shelf-photo.ts b/frontend/src/app/shelf/shelf-photo.ts
+--- a/frontend/src/app/shelf/shelf-photo.ts
++++ b/frontend/src/app/shelf/shelf-photo.ts
+@@ -35,6 +35,45 @@
+   }
+ }
+
++// Some WebViews lack HEIF support. For a new original only, allow storage
++// without a preview if the ISO BMFF container has intact top-level boxes.
++// This checks boundaries and required data, not the compressed image stream.
++async function hasHeifContainer(file: File): Promise<boolean> {
++  const view = new DataView(await file.arrayBuffer());
++  const tag = (at: number) =>
++    String.fromCharCode(
++      view.getUint8(at),
++      view.getUint8(at + 1),
++      view.getUint8(at + 2),
++      view.getUint8(at + 3),
++    );
++  let brand = false;
++  let metadata = false;
++  let data = false;
++  for (let at = 0; at < view.byteLength;) {
++    const remaining = view.byteLength - at;
++    if (remaining < 8) return false;
++    const type = tag(at + 4);
++    let size = view.getUint32(at) || remaining;
++    const header = size === 1 ? 16 : 8;
++    if (header === 16) {
++      // The upload limit is 20 MiB, so an extended size must fit in 32 bits.
++      if (remaining < 16 || view.getUint32(at + 8) !== 0) return false;
++      size = view.getUint32(at + 12);
++    }
++    if (size < header || size > remaining) return false;
++    if (type === 'ftyp') {
++      if (size < header + 8 || size % 4) return false;
++      for (let i = at + header; i < at + size && !brand; i += 4) {
++        if (i !== at + header + 4) brand = /^(?:hei[cfmsx]|hev[cx]|mif1|msf1)$/.test(tag(i));
++      }
++    } else if (type === 'meta' && size >= header + 12) metadata = true;
++    else if (type === 'mdat' && size > header) data = true;
++    at += size;
++  }
++  return brand && metadata && data;
++}
++
+ export async function uploadPersonalPhoto(
+   api: CollectionService,
+   itemId: string,
+@@ -46,26 +85,33 @@
+   if (!type || !file.size || file.size > photoBytes) throw new Error('Invalid image');
+   signal.throwIfAborted();
+   if ('saveLocalPhoto' in api && typeof api.saveLocalPhoto === 'function') {
+-    // Local replacements overwrite the original immediately. HEIC/HEIF can be
+-    // valid even when the WebView has no decoder for them.
+-    if (type === 'image/jpeg' || type === 'image/png' || type === 'image/webp') {
+-      const image = new Image();
+-      const url = URL.createObjectURL(file);
+-      const stop = () => image.removeAttribute('src');
+-      signal.addEventListener('abort', stop, { once: true });
+-      try {
+-        image.src = url;
+-        await image.decode();
+-      } catch {
++    // A file picker can provide a recognised extension without a MIME type.
++    // The local library needs the MIME type for both storage and later display.
++    const local = file.type
++      ? file
++      : new File([file], file.name, { type, lastModified: file.lastModified });
++    const image = new Image();
++    const url = URL.createObjectURL(local);
++    const stop = () => image.removeAttribute('src');
++    signal.addEventListener('abort', stop, { once: true });
++    try {
++      image.src = url;
++      await image.decode();
++    } catch {
++      signal.throwIfAborted();
++      // Replacements are destructive. A container check alone must never
++      // authorise overwriting the original when the WebView cannot decode it.
++      const heif = type === 'image/heic' || type === 'image/heif';
++      if (draft.replacesId || !heif || !(await hasHeifContainer(local))) {
+         signal.throwIfAborted();
+         throw new InvalidPhotoError(draft.id);
+-      } finally {
+-        signal.removeEventListener('abort', stop);
+-        URL.revokeObjectURL(url);
+       }
+-      signal.throwIfAborted();
++    } finally {
++      signal.removeEventListener('abort', stop);
++      URL.revokeObjectURL(url);
+     }
+-    return api.saveLocalPhoto(itemId, file, draft.replacesId);
++    signal.throwIfAborted();
++    return api.saveLocalPhoto(itemId, local, draft.replacesId);
+   }
+   const resuming = !!draft.uploadId;
+   if (!draft.uploadId) {
+diff --git a/frontend/src/app/desktop/library-page.html b/frontend/src/app/desktop/library-page.html
+--- a/frontend/src/app/desktop/library-page.html
++++ b/frontend/src/app/desktop/library-page.html
+@@ -40,18 +40,26 @@
+           Export Portable ZIP
+         </button>
+         @if (shareReady()) {
+-          <p role="status" i18n="@@phoneSaveReady">
+-            Your backup is ready. Choose where to save it.
+-          </p>
+-          <button
+-            type="button"
+-            class="phone-share"
+-            [disabled]="busy()"
+-            (click)="share()"
+-            i18n="@@phoneShare"
++          <div
++            #zipResult
++            class="zip-result"
++            tabindex="-1"
++            role="group"
++            aria-labelledby="share-status"
+           >
+-            Save backup
+-          </button>
++            <p id="share-status" role="status" i18n="@@phoneSaveReady">
++              Your backup is ready. Choose where to save it.
++            </p>
++            <button
++              type="button"
++              class="phone-share"
++              [disabled]="busy()"
++              (click)="share()"
++              i18n="@@phoneShare"
++            >
++              Save backup
++            </button>
++          </div>
+         }
+       }
+     }
+@@ -64,24 +72,37 @@
+       Choose Portable ZIP
+     </button>
+     @if (preview(); as value) {
+-      <p role="status">
+-        {{ value.names.join(', ') }}<br />
+-        <span i18n="@@collectionsCountLabel">Collections</span>&nbsp;{{ value.collections }} ·
+-        <span i18n="@@localItemsCountLabel">Models</span>&nbsp;{{ value.items }} ·
+-        <span i18n="@@localPhotosCountLabel">Photos</span>&nbsp;{{ value.photos }}
+-      </p>
+-      <button [disabled]="busy()" (click)="restore()" i18n="@@confirmLocalRestore">
+-        Create these local collections
+-      </button>
++      <div
++        #zipResult
++        class="zip-result"
++        [attr.tabindex]="mobile ? -1 : null"
++        role="group"
++        aria-labelledby="restore-status"
++      >
++        <p role="status" id="restore-status">
++          <span class="zip-names">{{ value.names.join(', ') }}</span>
++          @if (!mobile) {
++            <br />
++          }
++          <span i18n="@@collectionsCountLabel">Collections</span>&nbsp;{{ value.collections }} ·
++          <span i18n="@@localItemsCountLabel">Models</span>&nbsp;{{ value.items }} ·
++          <span i18n="@@localPhotosCountLabel">Photos</span>&nbsp;{{ value.photos }}
++        </p>
++        <button [disabled]="busy()" (click)="restore()" i18n="@@confirmLocalRestore">
++          Create these local collections
++        </button>
++      </div>
+     }
+   </section>
+ </div>
+ @if (error() === 'backup') {
+-  <p role="alert" i18n="@@shelfZipInvalid">
++  <p #failure [attr.tabindex]="mobile ? -1 : null" role="alert" i18n="@@shelfZipInvalid">
+     This file is not a valid OMA VERSTAS backup. Choose another ZIP.
+   </p>
+ } @else if (error()) {
+-  <p role="alert" i18n="@@shelfLoadError">Could not load your collection.</p>
++  <p #failure [attr.tabindex]="mobile ? -1 : null" role="alert" i18n="@@shelfLoadError">
++    Could not load your collection.
++  </p>
+ }
+ <section class="catalogue-update" aria-labelledby="offline-title">
+   <div>
+diff --git a/frontend/src/app/desktop/library-page.spec.ts b/frontend/src/app/desktop/library-page.spec.ts
+--- a/frontend/src/app/desktop/library-page.spec.ts
++++ b/frontend/src/app/desktop/library-page.spec.ts
+@@ -9,13 +9,26 @@
+
+ describe('Library project link', () => {
+   function render(mobile = false) {
++    const file = new File(['backup'], 'backup.zip');
++    const pickPortableZip = vi
++      .fn<NativeRuntimeService['pickPortableZip']>()
++      .mockResolvedValue({ path: file.name, file });
++    const saveBlob = vi.fn<NativeRuntimeService['saveBlob']>().mockResolvedValue(false);
++    const inspectPortableZip = vi
++      .fn()
++      .mockResolvedValue({ names: ['Garage'], collections: 1, items: 1, photos: 1 });
++    const workspace = {
++      libraries: () => [{ id: 'one', name: 'Garage' }],
++      active: () => 'one',
++      storage: { inspectPortableZip, exportPortableZip: async () => file },
++    };
+     const openExternal = vi.fn<NativeRuntimeService['openExternal']>().mockResolvedValue(true);
+     TestBed.configureTestingModule({
+       providers: [
+         provideRouter([]),
+         { provide: MOBILE_WORKSPACE, useValue: mobile },
+-        { provide: NativeRuntimeService, useValue: { openExternal } },
+-        { provide: DesktopWorkspace, useValue: { libraries: () => [] } },
++        { provide: NativeRuntimeService, useValue: { openExternal, pickPortableZip, saveBlob } },
++        { provide: DesktopWorkspace, useValue: workspace },
+         { provide: DesktopCatalogue, useValue: { pack: async () => ({}) } },
+       ],
+     });
+@@ -23,7 +36,7 @@
+     fixture.detectChanges();
+     const page: HTMLElement = fixture.nativeElement;
+     const link = page.querySelector<HTMLAnchorElement>('a[href="https://t.me/omaverstas"]');
+-    return { fixture, page, link, openExternal };
++    return { fixture, page, link, openExternal, pickPortableZip, saveBlob, inspectPortableZip };
+   }
+
+   it.each([true, false])(
+@@ -58,6 +71,68 @@
+     expect(page.querySelector('[role="alert"]')).toBeNull();
+   });
+
++  it('focuses the mobile ZIP error, then the successful preview, and clears it on cancellation', async () => {
++    const { fixture, page, pickPortableZip, inspectPortableZip } = render(true);
++    const choose = page.querySelector<HTMLButtonElement>('.panels button.outline')!;
++    inspectPortableZip.mockRejectedValueOnce(new Error('LOCAL_RESTORE_FORMAT'));
++    choose.click();
++    await fixture.whenStable();
++    expect(document.activeElement).toBe(page.querySelector('[role="alert"]'));
++    choose.click();
++    await fixture.whenStable();
++    expect(page.querySelector('[role="alert"]')).toBeNull();
++    expect(document.activeElement).toBe(page.querySelector('.zip-result'));
++    expect(document.activeElement?.textContent).toContain('Garage');
++    pickPortableZip.mockResolvedValueOnce(null);
++    choose.click();
++    await fixture.whenStable();
++    expect(page.querySelector('.zip-result')).toBeNull();
++  });
++
++  it('replaces a pending import with one save action, allows retry, then drops the focus target', async () => {
++    const { fixture, page, saveBlob } = render(true);
++    page.querySelector<HTMLButtonElement>('.panels button.outline')!.click();
++    await fixture.whenStable();
++    page.querySelector<HTMLButtonElement>('.panels button[title]')!.click();
++    await fixture.whenStable();
++    const save = page.querySelector<HTMLButtonElement>('.phone-share')!;
++    expect(page.querySelectorAll('.zip-result')).toHaveLength(1);
++    expect(document.activeElement).toBe(save.closest('.zip-result'));
++    save.click();
++    await fixture.whenStable();
++    expect(save.isConnected).toBe(true);
++    saveBlob.mockResolvedValueOnce(true);
++    save.click();
++    await fixture.whenStable();
++    expect(page.querySelector('.zip-result')).toBeNull();
++    expect(saveBlob).toHaveBeenCalledTimes(2);
++  });
++
++  it('uses the local calendar day in the ZIP name just after midnight', async () => {
++    vi.useFakeTimers({ toFake: ['Date'] });
++    try {
++      vi.setSystemTime(new Date(2026, 11, 30, 0, 15));
++      const { fixture, page, saveBlob } = render(true);
++      page.querySelector<HTMLButtonElement>('.panels button[title]')!.click();
++      await fixture.whenStable();
++      page.querySelector<HTMLButtonElement>('.phone-share')!.click();
++      await fixture.whenStable();
++      expect(saveBlob).toHaveBeenCalledWith(expect.any(Blob), 'OMA-Verstas-2026-12-30.zip');
++    } finally {
++      vi.useRealTimers();
++    }
++  });
++
++  it('keeps focus on desktop while previewing a ZIP', async () => {
++    const { fixture, page } = render();
++    const choose = page.querySelector<HTMLButtonElement>('.panels button.outline')!;
++    choose.focus();
++    choose.click();
++    await fixture.whenStable();
++    expect(page.querySelector('.zip-result')).toBeTruthy();
++    expect(document.activeElement).toBe(choose);
++  });
++
+   it('leaves the mobile channel link to the settings page', () => {
+     expect(render(true).link).toBeNull();
+   });
+diff --git a/frontend/src/app/desktop/library-page.ts b/frontend/src/app/desktop/library-page.ts
+--- a/frontend/src/app/desktop/library-page.ts
++++ b/frontend/src/app/desktop/library-page.ts
+@@ -1,8 +1,9 @@
++import { localDay } from '../shelf/copy-history';
+ import { MOBILE_WORKSPACE } from '../mobile/mobile-mode';
+ import { InfoDisclosure } from '../ui/info-disclosure';
+ import { CatalogueChannel } from './catalogue-channel';
+ import { DesktopCatalogue } from './catalogue';
+-import { Component, inject, signal } from '@angular/core';
++import { afterRenderEffect, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+ import { Router, RouterLink } from '@angular/router';
+ import { FormsModule } from '@angular/forms';
+ import { DesktopWorkspace } from './workspace';
+@@ -42,7 +43,7 @@
+     });
+   }
+   private fileName() {
+-    return 'OMA-Verstas-' + new Date().toISOString().slice(0, 10) + '.zip';
++    return 'OMA-Verstas-' + localDay() + '.zip';
+   }
+
+   private readonly db = this.workspace.storage;
+@@ -52,10 +53,21 @@
+   protected readonly error = signal<'backup' | 'collection' | null>(null);
+   protected readonly preview = signal<LocalRestorePreview | null>(null);
+   protected name = '';
++  private readonly zipResult = viewChild<ElementRef<HTMLElement>>('zipResult');
++  private readonly failure = viewChild<ElementRef<HTMLElement>>('failure');
+   private file?: File;
+   protected readonly updates = inject(CatalogueChannel);
+   protected readonly reload = () => window.location.reload();
+   constructor() {
++    if (this.mobile) {
++      // ZIP results appear below the button and can be covered by the fixed tab bar.
++      afterRenderEffect(() => {
++        if (this.busy()) return;
++        const result = (this.failure() ?? this.zipResult())?.nativeElement;
++        result?.focus({ preventScroll: true });
++        result?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
++      });
++    }
+     void inject(DesktopCatalogue)
+       .pack()
+       .catch(() => this.updates.phase.set('failed'));
+@@ -97,9 +109,14 @@
+       await this.open(library.id);
+     });
+   }
++  private clearTransfer() {
++    this.shareReady.set(null);
++    this.preview.set(null);
++    this.file = undefined;
++  }
+   protected export() {
+     return this.run(async () => {
+-      this.shareReady.set(null);
++      if (this.mobile) this.clearTransfer();
+       const blob = await this.db.exportPortableZip(this.workspace.active());
+       await this.db.inspectPortableZip(new File([blob], 'backup.zip'));
+       // A slow export can exhaust the activation required by the iOS share sheet.
+@@ -109,9 +126,7 @@
+   }
+   protected choose() {
+     return this.run(async () => {
+-      this.shareReady.set(null);
+-      this.preview.set(null);
+-      this.file = undefined;
++      this.clearTransfer();
+       const selected = await this.native.pickPortableZip();
+       this.file = selected?.file;
+       if (this.file) this.preview.set(await this.db.inspectPortableZip(this.file));
+diff --git a/frontend/src/app/mobile/mobile-account.html b/frontend/src/app/mobile/mobile-account.html
+--- a/frontend/src/app/mobile/mobile-account.html
++++ b/frontend/src/app/mobile/mobile-account.html
+@@ -44,12 +44,12 @@
+       </button>
+     </details>
+     @if (error() === 'offline') {
+-      <p role="alert" i18n="@@phoneAccountOffline">
++      <p appRevealNotice role="alert" i18n="@@phoneAccountOffline">
+         Connect to the internet to open your account. You can still use the local collection
+         offline.
+       </p>
+     } @else if (error()) {
+-      <p role="alert" i18n="@@phoneAccountFailed">Could not open your account. Please try again.</p>
++      <p appRevealNotice role="alert" i18n="@@phoneAccountFailed">Could not open your account. Please try again.</p>
+     }
+   </section>
+   <section>
+diff --git a/frontend/src/app/mobile/mobile-account.ts b/frontend/src/app/mobile/mobile-account.ts
+--- a/frontend/src/app/mobile/mobile-account.ts
++++ b/frontend/src/app/mobile/mobile-account.ts
+@@ -4,9 +4,10 @@
+ import { LocaleService } from '../core/locale.service';
+
+ type Destination = 'account' | 'recover' | 'delete';
++import { RevealNotice } from './reveal-notice';
+
+ @Component({
+-  imports: [RouterLink],
++  imports: [RouterLink, RevealNotice],
+   templateUrl: './mobile-account.html',
+   styleUrl: './mobile-account.scss',
+ })
+diff --git a/frontend/src/app/mobile/settings-page.html b/frontend/src/app/mobile/settings-page.html
+--- a/frontend/src/app/mobile/settings-page.html
++++ b/frontend/src/app/mobile/settings-page.html
+@@ -34,7 +34,7 @@
+       } @else if (persistent() === true) {
+         <p i18n="@@phonePersistent">Persistent storage is enabled.</p>
+       } @else if (persistent() === null) {
+-        <p role="status" i18n="@@phoneNoPersistence">
++        <p appRevealNotice role="status" i18n="@@phoneNoPersistence">
+           Persistent storage is unavailable. Keep a ZIP backup outside the app.
+         </p>
+       }
+@@ -105,7 +105,7 @@
+         ><span aria-hidden="true">↗</span>
+       </button>
+       @if (mailFailed()) {
+-        <p role="alert" i18n="@@phoneMailFailed">
++        <p appRevealNotice role="alert" i18n="@@phoneMailFailed">
+           Could not open Mail. You can copy the address above.
+         </p>
+       }
+@@ -130,7 +130,7 @@
+       <span aria-hidden="true">↗</span>
+     </button>
+     @if (failed()) {
+-      <p role="alert" i18n="@@phoneLinkError">Could not open the link. Try again.</p>
++      <p appRevealNotice role="alert" i18n="@@phoneLinkError">Could not open the link. Try again.</p>
+     }
+   </section>
+ </section>
+diff --git a/frontend/src/app/mobile/settings-page.ts b/frontend/src/app/mobile/settings-page.ts
+--- a/frontend/src/app/mobile/settings-page.ts
++++ b/frontend/src/app/mobile/settings-page.ts
+@@ -6,9 +6,10 @@
+ import { NativeRuntimeService } from '../core/native-runtime.service';
+ import { TELEGRAM_CHANNEL_HANDLE, TELEGRAM_CHANNEL_URL } from '../core/project-links';
+ import { DesktopWorkspace } from '../desktop/workspace';
++import { RevealNotice } from './reveal-notice';
+
+ @Component({
+-  imports: [RouterLink],
++  imports: [RouterLink, RevealNotice],
+   templateUrl: './settings-page.html',
+ })
+ export class MobileSettings {
+diff --git a/frontend/src/app/shelf/shelf-gallery.html b/frontend/src/app/shelf/shelf-gallery.html
+--- a/frontend/src/app/shelf/shelf-gallery.html
++++ b/frontend/src/app/shelf/shelf-gallery.html
+@@ -27,11 +27,11 @@
+     <app-catalogue-image-actions [expanded]="viewer()" (zoomed)="viewer.set(true)" />
+   } @else if (active(); as current) {
+     <div class="fallback">
+-      @if (current.local) {
++      @if (current.local && !error()) {
+         <span i18n="@@shelfLocalPreview">Preview available after upload</span>
+       } @else if (current.awaiting) {
+         <span i18n="@@ledgerAwaiting">Photo upload incomplete</span>
+-      } @else if (current.ready) {
++      } @else if (current.ready || current.local) {
+         <span i18n="@@shelfNoPreview">Preview unavailable</span>
+       } @else {
+         <span i18n="@@shelfProcessingPhoto">Processing photo…</span>
+@@ -39,7 +39,7 @@
+       <small>{{ current.alt }}</small>
+     </div>
+   } @else {
+-    <button class="add first" type="button" [disabled]="!canManage()" (click)="upload.click()">
++    <button class="add first" type="button" [disabled]="!canManage()" (click)="pickPhoto(upload)">
+       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" /></svg>
+       <span i18n="@@shelfAddPhoto">Add a photo</span>
+     </button>
+@@ -61,7 +61,7 @@
+ </div>
+ @if (!active() && main() && item()?.display_image?.source === 'catalogue') {
+   <div class="catalogue-actions">
+-    <button type="button" class="personal" [disabled]="!canManage()" (click)="upload.click()">
++    <button type="button" class="personal" [disabled]="!canManage()" (click)="pickPhoto(upload)">
+       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" /></svg>
+       <span i18n="@@shelfAddOwnPhotos">Add my photos</span>
+     </button>
+@@ -174,7 +174,7 @@
+           type="button"
+           class="add"
+           [disabled]="!canManage()"
+-          (click)="upload.click()"
++          (click)="pickPhoto(upload)"
+           aria-label="Add a photo"
+           title="Add a photo"
+           i18n-aria-label="@@shelfAddPhoto"
+@@ -233,7 +233,7 @@
+             type="button"
+             class="replace"
+             [disabled]="!canManage()"
+-            (click)="replacement.click()"
++            (click)="pickPhoto(replacement)"
+           >
+             <svg viewBox="0 0 24 24" aria-hidden="true">
+               <path d="M20 10a8 8 0 0 0-14-3L3 10m0-6v6h6M4 14a8 8 0 0 0 14 3l3-3m0 6v-6h-6" />
+@@ -354,6 +354,57 @@
+     </button>
+   </div>
+ </dialog>
++@if (androidPicker) {
++  <!-- Wry opens the system camera only for a single capture input accepting image/*. -->
++  <input
++    hidden
++    #camera
++    type="file"
++    accept="image/*"
++    capture="environment"
++    [disabled]="!canManage() || (!replacingPhoto && atLimit())"
++    (change)="choose(camera, replacingPhoto)"
++  />
++  <dialog #photoSource class="photo-source" aria-labelledby="photo-source-title">
++    <h3 id="photo-source-title">
++      @if (replacingPhoto) {
++        <span i18n="@@shelfReplacePhoto">Replace photo</span>
++      } @else {
++        <span i18n="@@shelfAddPhoto">Add a photo</span>
++      }
++    </h3>
++    <div class="save-row">
++      <button
++        type="button"
++        class="save take-photo"
++        [disabled]="!canManage()"
++        (click)="photoSource.close(); camera.click()"
++      >
++        <svg viewBox="0 0 24 24" aria-hidden="true">
++          <path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" />
++          <circle cx="12" cy="13" r="4" />
++        </svg>
++        <span i18n="@@shelfTakePhoto">Take a photo</span>
++      </button>
++      <button
++        type="button"
++        class="cancel choose-file"
++        [disabled]="!canManage()"
++        (click)="photoSource.close(); (replacingPhoto ? replacement : upload).click()"
++      >
++        <svg viewBox="0 0 24 24" aria-hidden="true">
++          <rect x="3" y="3" width="18" height="18" rx="3" />
++          <circle cx="9" cy="9" r="2" />
++          <path d="m3 17 4-4 3 3 5-6 6 6" />
++        </svg>
++        <span i18n="@@shelfPhotoFiles">Choose from device</span>
++      </button>
++      <button type="button" class="link" (click)="photoSource.close()" i18n="@@shelfCancel">
++        Cancel
++      </button>
++    </div>
++  </dialog>
++}
+ @if (viewer()) {
+   <app-photo-viewer
+     [images]="large()"
+diff --git a/frontend/src/app/shelf/shelf-gallery.scss b/frontend/src/app/shelf/shelf-gallery.scss
+--- a/frontend/src/app/shelf/shelf-gallery.scss
++++ b/frontend/src/app/shelf/shelf-gallery.scss
+@@ -273,6 +273,14 @@
+ dialog::backdrop {
+   background: #101c29a6;
+ }
++.photo-source .save-row {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr);
++  margin-top: 20px;
++}
++.photo-source svg {
++  flex-shrink: 0;
++}
+ dialog img {
+   width: min(100%, 150px);
+   aspect-ratio: 3/2;
+diff --git a/frontend/src/app/shelf/shelf-gallery.ts b/frontend/src/app/shelf/shelf-gallery.ts
+--- a/frontend/src/app/shelf/shelf-gallery.ts
++++ b/frontend/src/app/shelf/shelf-gallery.ts
+@@ -12,6 +12,7 @@
+ } from '@angular/core';
+ import { firstValueFrom } from 'rxjs';
+ import { CollectionItem, CollectionService, ItemMedia } from '../core/collection.service';
++import { nativeRuntimeAvailable } from '../core/native-runtime.service';
+ import { CatalogueImageActions } from '../ui/catalogue-image-actions';
+ import { PhotoFrame, PhotoPositions } from '../ui/photo-frame';
+ import { InfoDisclosure } from '../ui/info-disclosure';
+@@ -61,6 +62,10 @@
+   protected readonly managerOpen = signal(false);
+   protected readonly manage = computed(() => this.editing() || this.managerOpen());
+   protected readonly viewer = signal(false);
++  protected readonly androidPicker =
++    nativeRuntimeAvailable() && /Android/u.test(navigator.userAgent);
++  protected replacingPhoto = false;
++  private readonly photoSource = viewChild<ElementRef<HTMLDialogElement>>('photoSource');
+   protected readonly error = signal('');
+   readonly progress = signal('');
+   protected readonly loading = signal(false);
+@@ -317,6 +322,17 @@
+     this.broken.set(false);
+   }
+
++  protected pickPhoto(input: HTMLInputElement) {
++    if (!this.canManage() || input.disabled) return;
++    const dialog = this.photoSource()?.nativeElement;
++    if (!dialog) {
++      input.click();
++      return;
++    }
++    this.replacingPhoto = !input.multiple;
++    dialog.showModal();
++  }
++
+   protected choose(input: HTMLInputElement, replace = false) {
+     const files = Array.from(input.files ?? []);
+     input.value = '';
+diff --git a/frontend/src/locale/messages.ru.xlf b/frontend/src/locale/messages.ru.xlf
+--- a/frontend/src/locale/messages.ru.xlf
++++ b/frontend/src/locale/messages.ru.xlf
+@@ -36521,6 +36521,18 @@
+           <context context-type="linenumber">15,17</context>
+         </context-group>
+       </trans-unit>
++      <trans-unit id="shelfReplacePhoto" datatype="html">
++        <source>Replace photo</source>
++        <target state="final">Заменить фото</target>
++      </trans-unit>
++      <trans-unit id="shelfTakePhoto" datatype="html">
++        <source>Take a photo</source>
++        <target state="final">Сделать фото</target>
++      </trans-unit>
++      <trans-unit id="shelfPhotoFiles" datatype="html">
++        <source>Choose from device</source>
++        <target state="final">Выбрать на устройстве</target>
++      </trans-unit>
+       <trans-unit id="shelfAddPhoto" datatype="html">
+         <source>Add a photo</source>
+         <target state="final">Добавить фото</target>
+diff --git a/frontend/src/locale/messages.xlf b/frontend/src/locale/messages.xlf
+--- a/frontend/src/locale/messages.xlf
++++ b/frontend/src/locale/messages.xlf
+@@ -32251,6 +32251,15 @@
+           <context context-type="linenumber">15,17</context>
+         </context-group>
+       </trans-unit>
++      <trans-unit id="shelfReplacePhoto" datatype="html">
++        <source>Replace photo</source>
++      </trans-unit>
++      <trans-unit id="shelfTakePhoto" datatype="html">
++        <source>Take a photo</source>
++      </trans-unit>
++      <trans-unit id="shelfPhotoFiles" datatype="html">
++        <source>Choose from device</source>
++      </trans-unit>
+       <trans-unit id="shelfAddPhoto" datatype="html">
+         <source>Add a photo</source>
+         <context-group purpose="location">
+diff --git a/frontend/tools/pack-android.mjs b/frontend/tools/pack-android.mjs
+--- a/frontend/tools/pack-android.mjs
++++ b/frontend/tools/pack-android.mjs
+@@ -60,6 +60,25 @@
+     manifest,
+     /<provider\b[^>]*android:name="androidx[.]core[.]content[.]FileProvider"[^>]*android:exported="false"/,
+   );
++  assert(manifest.includes('android:authorities="${applicationId}.fileprovider"'));
++  assert.match(manifest, /android:grantUriPermissions="true"/);
++  assert.match(manifest, /android:resource="@xml\/file_paths"/);
++  // Wry calls resolveActivity before starting an external camera app.
++  // Declare visibility for that intent only, without direct CAMERA access.
++  const capture = '<intent><action android:name="android.media.action.IMAGE_CAPTURE" /></intent>';
++  const queries = manifest.match(/<queries\b[^>]*>[\s\S]*?<\/queries>/)?.[0];
++  const staged = queries
++    ? queries.includes('android.media.action.IMAGE_CAPTURE')
++      ? manifest
++      : manifest.replace('</queries>', '    ' + capture + '\n    </queries>')
++    : manifest.replace(
++        '<application',
++        '<queries>\n        ' + capture + '\n    </queries>\n\n    <application',
++      );
++  assert.match(
++    staged,
++    /<queries\b[\s\S]*android[.]media[.]action[.]IMAGE_CAPTURE[\s\S]*<\/queries>/,
++  );
+   const resources = join(main, 'res');
+   await syncIcons(icons, resources, false);
+   for (const file of ['mipmap-anydpi-v26/ic_launcher.xml', 'values/ic_launcher_background.xml']) {
+@@ -100,6 +119,7 @@
+   );
+   assert(scoped.includes('path="Pictures/"') && !scoped.includes('path="."'), 'Review ' + paths);
+   if (xml !== scoped) await writeFile(paths, scoped);
++  if (staged !== manifest) await writeFile(join(main, 'AndroidManifest.xml'), staged);
+   console.log('Android launcher, day/night colours and camera provider ready.');
+ }
+
+diff --git a/frontend/tools/pack-android.test.mjs b/frontend/tools/pack-android.test.mjs
+--- a/frontend/tools/pack-android.test.mjs
++++ b/frontend/tools/pack-android.test.mjs
+@@ -22,7 +22,10 @@
+   const template = `<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+     <uses-permission android:name="android.permission.INTERNET"/>
+     <application android:icon="@mipmap/ic_launcher" android:usesCleartextTraffic="\${usesCleartextTraffic}">
+-      <provider android:name="androidx.core.content.FileProvider" android:exported="false"/>
++      <provider android:name="androidx.core.content.FileProvider" android:exported="false"
++                android:authorities="\${applicationId}.fileprovider" android:grantUriPermissions="true">
++        <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths"/>
++      </provider>
+     </application></manifest>`;
+   await writeFile(manifest, template);
+   const paths = join(res, 'xml/file_paths.xml');
+@@ -38,8 +41,25 @@
+   }
+   const run = () => execFileSync(process.execPath, [script, '--stage'], { stdio: 'pipe' });
+   run();
++  const staged = await readFile(manifest, 'utf8');
++  assert.match(
++    staged,
++    /<queries>\s*<intent><action android:name="android.media.action.IMAGE_CAPTURE" \/><\/intent>\s*<\/queries>/,
++  );
++  assert(!staged.includes('android.permission.CAMERA'));
+   run();
+-  assert.equal(await readFile(manifest, 'utf8'), template);
++  assert.equal(await readFile(manifest, 'utf8'), staged);
++  await writeFile(
++    manifest,
++    template.replace(
++      '<application',
++      '<queries><package android:name="org.example" /></queries><application',
++    ),
++  );
++  run();
++  const merged = await readFile(manifest, 'utf8');
++  assert.equal(merged.match(/<queries>/g)?.length, 1);
++  assert(merged.includes('org.example') && merged.includes('android.media.action.IMAGE_CAPTURE'));
+   assert.match(await readFile(join(res, 'values-night/themes.xml'), 'utf8'), /#192431/);
+   assert.match(await readFile(join(res, 'values/themes.xml'), 'utf8'), /#f5efe8/);
+   assert.equal(
+diff --git a/frontend/src/app/mobile/mobile.global.scss b/frontend/src/app/mobile/mobile.global.scss
+--- a/frontend/src/app/mobile/mobile.global.scss
++++ b/frontend/src/app/mobile/mobile.global.scss
+@@ -1,3 +1,4 @@
++@use 'tablet';
+ @use 'phone-dark';
+ @use 'catalogue-dark';
+ @use 'shelf-dark';

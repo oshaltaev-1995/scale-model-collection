@@ -1,0 +1,195 @@
+// The fixed bars frame the visible surface in the offline app.
+html.oma-handheld main.phone-main {
+  .model-page.editor .mila-editor-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    color: var(--phone-red);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  app-shelf-page .shelves .maker h3 a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: -7px 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .zip-result {
+    scroll-margin-block: 8px;
+  }
+
+  .zip-result .zip-names {
+    display: block;
+    max-height: min(28dvh, 12rem);
+    overflow: auto;
+    overflow-wrap: anywhere;
+  }
+
+  :has(> .panels) {
+    max-width: 1032px;
+
+    > .back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      gap: 8px;
+    }
+
+    .phone-remove input {
+      max-width: 32rem;
+      display: block;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .reading {
+      grid-template-columns: clamp(195px, 25vw, 245px) minmax(0, 745px);
+      gap: clamp(24px, 4vw, 48px);
+      justify-content: center;
+      padding-block: 32px 48px;
+      > nav {
+        top: calc(var(--phone-top) + 16px);
+        max-height: calc(100dvh - var(--phone-top) - var(--phone-bottom) - 32px);
+      }
+    }
+  }
+
+  @media (min-width: 801px) {
+    .model-page .photo {
+      top: calc(var(--phone-top) + 16px);
+    }
+  }
+}
+
+// A narrow Split View window keeps the compact layout.
+@media (min-width: 700px) and (min-height: 481px) {
+  html.oma-handheld {
+    nav.phone-tabs {
+      grid-template-columns: repeat(4, minmax(0, 172px));
+      justify-content: center;
+    }
+
+    dialog.phone-menu {
+      margin: auto;
+      border-radius: 22px;
+      max-height: calc(100dvh - var(--phone-top) - var(--phone-bottom));
+    }
+
+    main.phone-main {
+      .phone-settings {
+        max-width: 736px;
+      }
+
+      .phone-settings.phone-account button.account-open {
+        width: min(100%, 22rem);
+      }
+
+      .taxonomy-header {
+        min-height: 0;
+        padding: 18px 32px 26px;
+      }
+
+      .taxonomy-header-copy {
+        gap: 12px;
+      }
+
+      .taxonomy-description {
+        text-align: center;
+        font-size: 16px;
+      }
+
+      .taxonomy-title h1,
+      .detail-section-title h2 {
+        font-size: clamp(32px, 4vw, 46px);
+        text-wrap: balance;
+      }
+
+      .taxonomy-page :is(.maker-series, .series-records, .model-browser) {
+        padding-block: 28px 40px;
+      }
+
+      .taxonomy-page h2,
+      .catalogue-list-heading h2 {
+        font-size: clamp(24px, 3vw, 32px);
+        margin-bottom: 24px;
+      }
+
+      .detail-section-header.has-record {
+        min-height: clamp(152px, 18vw, 200px);
+        padding-block: 16px;
+      }
+
+      .detail-section-title {
+        padding-block: 12px 24px;
+      }
+
+      .detail-header {
+        padding-block: 28px;
+      }
+
+      .detail-main .detail-columns {
+        padding-block: 28px;
+      }
+
+      .detail-main .facts {
+        padding: clamp(24px, 3vw, 32px);
+        h2 {
+          font-size: 26px;
+        }
+        table,
+        thead th {
+          font-size: 18px;
+        }
+        th,
+        td {
+          padding: 12px;
+        }
+        tbody tr {
+          height: 52px;
+        }
+      }
+
+      .record-maker {
+        font-size: clamp(22px, 2.5vw, 28px);
+      }
+
+      .detail-heading h1,
+      .model-page:not(.editor) h1 {
+        font-size: clamp(28px, 3.6vw, 40px);
+        text-wrap: balance;
+      }
+
+      app-shelf-page .shelves {
+        max-width: 1032px;
+        .summary {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 12px 28px;
+          .tools {
+            position: static;
+          }
+        }
+      }
+
+      .model-page:not(.editor) {
+        max-width: 1204px;
+        padding-block: 16px 44px;
+      }
+
+      .model-actions .shelf-button:only-child {
+        flex: 0 1 16rem;
+      }
+    }
+  }
+}
+
+@media (min-width: 801px) and (max-height: 820px) {
+  html.oma-handheld main.phone-main .model-page .photo {
+    position: static;
+  }
+}

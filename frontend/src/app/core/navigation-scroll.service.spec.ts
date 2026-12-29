@@ -76,30 +76,33 @@ describe('NavigationScrollService', () => {
     expect(viewport.scrollToPosition).toHaveBeenCalledExactlyOnceWith([0, 0]);
   });
 
-  it('keeps fragment targets below a visible sticky app header and resets the offset', () => {
-    const header = documentRef.createElement('header');
-    header.className = 'mobile-header';
-    header.dataset['navigationScrollTest'] = 'true';
-    header.getBoundingClientRect = vi.fn(() => ({
-      bottom: 68,
-      height: 68,
-      left: 0,
-      right: 390,
-      top: 0,
-      width: 390,
-      x: 0,
-      y: 0,
-      toJSON: () => ({}),
-    }));
-    documentRef.body.append(header);
-    service.start();
+  it.each(['mobile-header', 'native-site-header', 'phone-bar'])(
+    'keeps fragment targets below .%s and resets the offset',
+    (headerClass) => {
+      const header = documentRef.createElement('header');
+      header.className = headerClass;
+      header.dataset['navigationScrollTest'] = 'true';
+      header.getBoundingClientRect = vi.fn(() => ({
+        bottom: 68,
+        height: 68,
+        left: 0,
+        right: 390,
+        top: 0,
+        width: 390,
+        x: 0,
+        y: 0,
+        toJSON: () => ({}),
+      }));
+      documentRef.body.append(header);
+      service.start();
 
-    const offset = viewport.setOffset.mock.calls[0]?.[0] as () => [number, number];
-    expect(offset()).toEqual([0, 80]);
+      const offset = viewport.setOffset.mock.calls[0]?.[0] as () => [number, number];
+      expect(offset()).toEqual([0, 80]);
 
-    service.stop();
-    expect(viewport.setOffset).toHaveBeenLastCalledWith([0, 0]);
-  });
+      service.stop();
+      expect(viewport.setOffset).toHaveBeenLastCalledWith([0, 0]);
+    },
+  );
 
   it('preserves query-only navigation for native hash-location logical URLs', () => {
     router.url = '#/collections/local?view=cards#photos';

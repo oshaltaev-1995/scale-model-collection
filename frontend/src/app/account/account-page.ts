@@ -1,5 +1,6 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, ViewportScroller } from '@angular/common';
 import {
+  afterRenderEffect,
   Component,
   computed,
   DestroyRef,
@@ -143,6 +144,12 @@ export class AccountPage implements OnInit {
   protected readonly confirmPasswordLabel = $localize`:@@accountConfirmNewPassword:Confirm new password`;
 
   constructor() {
+    const viewport = inject(ViewportScroller);
+    // The short receipt replaces a long form. Keep it visible when the browser retains scroll.
+    afterRenderEffect(() => {
+      if (this.deletionReceipt()) viewport.scrollToAnchor('deletion-requested-title');
+    });
+
     this.destroyRef.onDestroy(() => {
       this.localeGuard.destroy();
       this.leaveState.destroy();

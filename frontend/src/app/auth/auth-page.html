@@ -223,14 +223,22 @@
         </a>
       </div>
     } @else if (!accountDisabled()) {
-      <form [formGroup]="form" (ngSubmit)="submit()">
+      <form
+        #entryForm
+        [formGroup]="form"
+        (change)="syncCredentials(entryForm)"
+        (ngSubmit)="submit(entryForm)"
+      >
         @if (mode === 'login' || mode === 'register' || mode === 'forgot') {
           <label for="email" i18n="@@emailLabel">Email</label>
           <input
             #signInTarget
             id="email"
+            name="email"
             type="email"
-            autocomplete="email"
+            [attr.autocomplete]="mode === 'login' ? 'username' : 'email'"
+            autocapitalize="none"
+            spellcheck="false"
             [formControl]="form.controls.email"
             [attr.aria-invalid]="
               form.controls.email.touched && form.controls.email.invalid ? 'true' : null
@@ -256,10 +264,29 @@
             i18n-label="@@passwordLabel"
             [control]="form.controls.password"
             [autocomplete]="mode === 'login' ? 'current-password' : 'new-password'"
+            [maxLength]="null"
+            [invalid]="passwordInvalid"
+            [describedBy]="mode !== 'login' || passwordInvalid ? 'auth-password-hint' : null"
           />
-          @if (mode !== 'login' && !verificationFinished()) {
-            <p class="hint" i18n="@@passwordHint">
-              15–128 characters; no forced symbol or uppercase rules.
+          @if (mode !== 'login') {
+            <p
+              id="auth-password-hint"
+              class="hint"
+              [class.field-error]="passwordInvalid"
+              aria-live="polite"
+            >
+              <span i18n="@@errorPasswordLength">Use 15 to 128 characters.</span>
+              @if (form.controls.password.getError('remaining'); as remaining) {
+                <span i18n="@@authAddMoreCharacters">Add {{ remaining }} more.</span>
+              }
+            </p>
+          } @else if (passwordInvalid) {
+            <p id="auth-password-hint" class="field-error" role="alert">
+              @if (form.controls.password.hasError('tooLong')) {
+                <span i18n="@@authPasswordMaximum">Use at most 128 characters.</span>
+              } @else {
+                <span i18n="@@authPasswordRequired">Enter your password.</span>
+              }
             </p>
           }
         }
@@ -273,6 +300,12 @@
               id="accept-terms"
               type="checkbox"
               [formControl]="form.controls.acceptTerms"
+              [attr.aria-invalid]="
+                consentMissing && form.controls.acceptTerms.invalid ? 'true' : null
+              "
+              [attr.aria-describedby]="
+                consentMissing && form.controls.acceptTerms.invalid ? 'auth-consent-error' : null
+              "
               required
             />
             <span i18n="@@registrationTermsAcceptance">
@@ -284,6 +317,14 @@
               id="acknowledge-privacy"
               type="checkbox"
               [formControl]="form.controls.acknowledgePrivacy"
+              [attr.aria-invalid]="
+                consentMissing && form.controls.acknowledgePrivacy.invalid ? 'true' : null
+              "
+              [attr.aria-describedby]="
+                consentMissing && form.controls.acknowledgePrivacy.invalid
+                  ? 'auth-consent-error'
+                  : null
+              "
               required
             />
             <span i18n="@@registrationPrivacyAcknowledgement">
@@ -291,6 +332,16 @@
               {{ privacyPolicyVersion }}). Publishing my profile requires separate consent.
             </span>
           </label>
+          @if (consentMissing) {
+            <p
+              id="auth-consent-error"
+              class="field-error"
+              role="alert"
+              i18n="@@authBothChecksRequired"
+            >
+              Both checkboxes are required to create an account.
+            </p>
+          }
         }
 
         @if (error()) {
@@ -300,7 +351,10 @@
           <p class="message success" role="status">{{ success() }}</p>
         }
 
-        <button type="submit" [disabled]="busy() || !canSubmit()">
+        <button
+          type="submit"
+          [disabled]="busy() || (mode !== 'login' && mode !== 'register' && !canSubmit())"
+        >
           @switch (mode) {
             @case ('register') {
               <span i18n="@@registerAction">Create account</span>

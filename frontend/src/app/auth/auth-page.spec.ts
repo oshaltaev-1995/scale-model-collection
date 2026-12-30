@@ -210,7 +210,9 @@ describe('AuthPage mode-specific submission', () => {
       expect(root.querySelector('.auth-switch a[aria-current="page"]')?.getAttribute('href')).toBe(
         `/${mode}`,
       );
-      expect(root.querySelector('#email')?.getAttribute('autocomplete')).toBe('email');
+      expect(root.querySelector('#email')?.getAttribute('autocomplete')).toBe(
+        mode === 'login' ? 'username' : 'email',
+      );
       expect(root.querySelector('#password')?.getAttribute('autocomplete')).toBe(
         mode === 'login' ? 'current-password' : 'new-password',
       );
@@ -290,11 +292,11 @@ describe('AuthPage mode-specific submission', () => {
     expect(fixture.nativeElement.querySelector('[role="status"]')).toBeNull();
     expect(fixture.nativeElement.querySelector('#locale')).toBeNull();
     expect(fixture.nativeElement.querySelector('#currency')).toBeNull();
-    expect(submitButton(fixture).disabled).toBe(true);
+    expect(submitButton(fixture).disabled).toBe(false);
 
     fill(fixture, '#email', 'collector@example.com');
     fill(fixture, '#password', 'correct horse battery staple');
-    expect(submitButton(fixture).disabled).toBe(true);
+    expect(submitButton(fixture).disabled).toBe(false);
 
     const terms = fixture.nativeElement.querySelector('#accept-terms') as HTMLInputElement;
     const privacy = fixture.nativeElement.querySelector('#acknowledge-privacy') as HTMLInputElement;
@@ -304,12 +306,16 @@ describe('AuthPage mode-specific submission', () => {
     expect(privacy.required).toBe(true);
     terms.click();
     fixture.detectChanges();
-    expect(submitButton(fixture).disabled).toBe(true);
+    expect(submitButton(fixture).disabled).toBe(false);
     submit(fixture);
     expect(register).not.toHaveBeenCalled();
+    expect(privacy.getAttribute('aria-invalid')).toBe('true');
+    expect(document.activeElement).toBe(privacy);
+    expect(fixture.nativeElement.querySelector('#auth-consent-error')).not.toBeNull();
     privacy.click();
     fixture.detectChanges();
     expect(submitButton(fixture).disabled).toBe(false);
+    expect(fixture.nativeElement.querySelector('#auth-consent-error')).toBeNull();
     expect(fixture.nativeElement.querySelector('a[href="/terms"]')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('a[href="/privacy-policy"]')).not.toBeNull();
 
@@ -365,7 +371,7 @@ describe('AuthPage mode-specific submission', () => {
     expect(root.querySelector<HTMLInputElement>('#password')?.value).toBe('');
     expect(root.querySelector<HTMLInputElement>('#email')?.value).toBe('');
     expect(root.querySelector('.access-restricted')).toBeNull();
-    expect(submitButton(fixture).disabled).toBe(true);
+    expect(submitButton(fixture).disabled).toBe(false);
   });
 
   it('keeps ordinary sign-in failures on the login form', async () => {
@@ -386,15 +392,124 @@ describe('AuthPage mode-specific submission', () => {
     expect(fixture.nativeElement.querySelector('.access-restricted')).toBeNull();
   });
 
-  it('requires complete valid credentials for login', async () => {
+  it('focuses and explains invalid login fields without making a request', async () => {
     const fixture = await render('login');
+    const login = TestBed.inject(AuthService).login;
+    const root = fixture.nativeElement as HTMLElement;
     fill(fixture, '#email', 'not-an-email');
-    fill(fixture, '#password', 'correct horse battery staple');
-    expect(submitButton(fixture).disabled).toBe(true);
-
+    submit(fixture);
+    expect(document.activeElement).toBe(root.querySelector('#email'));
+    expect(root.querySelector('#auth-email-error')).not.toBeNull();
     fill(fixture, '#email', 'collector@example.com');
+    submit(fixture);
+    expect(document.activeElement).toBe(root.querySelector('#password'));
+    expect(root.querySelector('#auth-password-hint')?.textContent).toContain(
+      'Enter your password.',
+    );
+    expect(root.querySelector('#password')?.getAttribute('aria-describedby')).toBe(
+      'auth-password-hint',
+    );
+    fill(fixture, '#password', 'X'.repeat(129));
+    submit(fixture);
+    expect(root.querySelector('#auth-password-hint')?.textContent).toContain('128');
+    expect(login).not.toHaveBeenCalled();
+    fill(fixture, '#password', '12345678');
+    expect(root.querySelector('#auth-password-hint')).toBeNull();
+    expect(root.querySelector('#password')?.getAttribute('aria-invalid')).toBeNull();
     expect(submitButton(fixture).disabled).toBe(false);
   });
+
+  it.each(['a', '12345678', '  test  ', 'a'.repeat(128)])(
+    'submits an existing password unchanged, independent of registration length rules',
+    async (password) => {
+      const fixture = await render('login');
+      const login = vi
+        .mocked(TestBed.inject(AuthService).login)
+        .mockReturnValue(new Subject<AuthUser>());
+      fill(fixture, '#email', 'collector@example.test');
+      fill(fixture, '#password', password);
+      submit(fixture);
+      submit(fixture);
+      expect(login).toHaveBeenCalledExactlyOnceWith('collector@example.test', password);
+      expect(submitButton(fixture).disabled).toBe(true);
+    },
+  );
+
+  it.each(['login', 'register'] as const)(
+    'reads silent browser autofill before validating %s',
+    async (mode) => {
+      const fixture = await render(mode);
+      const root = fixture.nativeElement as HTMLElement;
+      const auth = TestBed.inject(AuthService);
+      const register = vi.spyOn(auth, 'register');
+      const login = vi.mocked(auth.login).mockReturnValue(new Subject<AuthUser>());
+      if (mode === 'register') {
+        root.querySelector<HTMLInputElement>('#accept-terms')!.click();
+        root.querySelector<HTMLInputElement>('#acknowledge-privacy')!.click();
+      }
+      root.querySelector<HTMLInputElement>('#email')!.value = 'collector@example.test';
+      const password = 'new filled password';
+      root.querySelector<HTMLInputElement>('#password')!.value = password;
+      submit(fixture);
+      if (mode === 'register') {
+        expect(register).toHaveBeenCalledExactlyOnceWith(
+          expect.objectContaining({
+            email: 'collector@example.test',
+            password,
+            accept_terms: true,
+            acknowledge_privacy_policy: true,
+          }),
+        );
+      } else {
+        expect(login).toHaveBeenCalledExactlyOnceWith('collector@example.test', password);
+      }
+    },
+  );
+
+  it('does not send stale values after a password manager clears the field silently', async () => {
+    const fixture = await render('login');
+    fill(fixture, '#email', 'collector@example.test');
+    fill(fixture, '#password', 'an existing password');
+    fixture.nativeElement.querySelector('#password').value = '';
+    submit(fixture);
+    expect(TestBed.inject(AuthService).login).not.toHaveBeenCalled();
+    expect(fixture.nativeElement.querySelector('#password').getAttribute('aria-invalid')).toBe(
+      'true',
+    );
+  });
+
+  it.each([true, false])(
+    'counts new password characters and rechecks both consents with invitation mode %s',
+    async (invite) => {
+      const fixture = await render('register', '', false, invite);
+      const register = vi.spyOn(TestBed.inject(AuthService), 'register');
+      const root = fixture.nativeElement as HTMLElement;
+      const terms = root.querySelector<HTMLInputElement>('#accept-terms')!;
+      const privacy = root.querySelector<HTMLInputElement>('#acknowledge-privacy')!;
+      const hint = root.querySelector('#auth-password-hint')!;
+      fill(fixture, '#email', 'collector@example.test');
+      fill(fixture, '#password', 'a'.repeat(12));
+      terms.click();
+      privacy.click();
+      submit(fixture);
+      expect(hint.textContent).toContain('Add 3 more.');
+      expect(document.activeElement).toBe(root.querySelector('#password'));
+      expect(hint.classList).toContain('field-error');
+      expect(register).not.toHaveBeenCalled();
+      fill(fixture, '#password', 'a'.repeat(12) + '🚗' + 'e\u0301');
+      expect(hint.textContent).toContain('Add 1 more.');
+      fill(fixture, '#password', 'a'.repeat(12) + '🚗' + 'e\u0301Z');
+      expect(hint.textContent).not.toContain('more');
+      expect(hint.classList).not.toContain('field-error');
+      terms.click();
+      submit(fixture);
+      expect(document.activeElement).toBe(terms);
+      expect(register).not.toHaveBeenCalled();
+      terms.click();
+      submit(fixture);
+      expect(register).toHaveBeenCalledOnce();
+    },
+  );
 
   it.each([
     ['login', '#email', 'auth-email-error'],
@@ -536,9 +651,12 @@ describe('AuthPage mode-specific submission', () => {
       fixture.nativeElement.querySelector('#accept-terms').click();
       fixture.nativeElement.querySelector('#acknowledge-privacy').click();
       fixture.detectChanges();
-      expect(submitButton(fixture).disabled).toBe(true);
+      expect(submitButton(fixture).disabled).toBe(false);
       submit(fixture);
       expect(register).not.toHaveBeenCalled();
+      expect(fixture.nativeElement.querySelector('#password').getAttribute('aria-invalid')).toBe(
+        'true',
+      );
     },
   );
 

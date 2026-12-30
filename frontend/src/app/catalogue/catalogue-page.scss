@@ -87,6 +87,9 @@
   gap: 24px;
   padding: 56px 62px 64px;
 }
+.catalogue-description {
+  display: none;
+}
 .catalogue-overview,
 .catalogue-model-browser {
   width: min(100%, 1440px);
@@ -377,6 +380,17 @@ summary:focus-visible {
   }
   .catalogue-logo {
     padding: 16px;
+  }
+  .catalogue-description {
+    display: -webkit-box;
+    margin-top: 6px;
+    color: #d3d6da;
+    font-size: 15px;
+    line-height: 1.4;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
   }
   .catalogue-results-heading h2 {
     font-size: 32px;

@@ -142,7 +142,11 @@ describe('PublicShell catalogue navigation', () => {
     ['catalogue reviewer', { is_owner_admin: false, is_catalogue_reviewer: true }],
     [
       'community moderator',
-      { is_owner_admin: false, is_catalogue_reviewer: false, is_community_moderator: true },
+      {
+        is_owner_admin: false,
+        is_catalogue_reviewer: false,
+        is_community_moderator: true,
+      },
     ],
   ] as const)('does not expose Management to a %s in either navigation', async (_label, user) => {
     viewer.set(user);
@@ -164,7 +168,11 @@ describe('PublicShell catalogue navigation', () => {
   it.each([true, false])(
     'exposes Management to both administrators and closes the mobile drawer (owner %s)',
     async (owner) => {
-      viewer.set({ is_owner_admin: owner, is_site_admin: !owner, is_catalogue_reviewer: false });
+      viewer.set({
+        is_owner_admin: owner,
+        is_site_admin: !owner,
+        is_catalogue_reviewer: false,
+      });
       fixture.detectChanges();
       expect(root.querySelector('.main-navigation a[href="/admin"]')?.textContent?.trim()).toBe(
         'Management',
@@ -192,7 +200,11 @@ describe('PublicShell catalogue navigation', () => {
     expect(trigger.getAttribute('aria-expanded')).toBe('true');
     expect(document.activeElement).toBe(first);
     first.dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true }),
+      new KeyboardEvent('keydown', {
+        key: 'Tab',
+        shiftKey: true,
+        bubbles: true,
+      }),
     );
     expect(document.activeElement).toBe(trigger);
     trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
@@ -291,6 +303,49 @@ describe('PublicShell catalogue navigation', () => {
     fixture.detectChanges();
     expect(root.querySelector('a[lang="ru"]')?.getAttribute('href')).toBe('/ru' + next);
     expect(root.querySelector('a[lang="en"]')?.getAttribute('href')).toBe('/en' + next);
+  });
+
+  it('opens the two language links with the globe, and dismisses on outside click and Escape', () => {
+    const trigger = root.querySelector<HTMLButtonElement>('.language-toggle')!;
+    const expanded = () => trigger.getAttribute('aria-expanded');
+    expect(expanded()).toBe('false');
+    trigger.click();
+    fixture.detectChanges();
+    expect(expanded()).toBe('true');
+    const choices = root.querySelectorAll<HTMLAnchorElement>('#header-languages a');
+    expect(Array.from(choices, (a) => a.textContent?.trim())).toEqual(['EN', 'RU']);
+    choices[0].focus();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    expect(expanded()).toBe('false');
+    expect(document.activeElement).toBe(trigger);
+    trigger.click();
+    fixture.detectChanges();
+    document.body.click();
+    fixture.detectChanges();
+    expect(expanded()).toBe('false');
+    trigger.click();
+    fixture.detectChanges();
+    choices[1].addEventListener('click', (event) => event.preventDefault(), { once: true });
+    choices[1].click();
+    fixture.detectChanges();
+    expect(TestBed.inject(LocaleService).switch).toHaveBeenCalledWith(
+      expect.anything(),
+      'ru',
+      false,
+    );
+    expect(expanded()).toBe('false');
+  });
+
+  it('keeps guest login next to the globe with no duplicate account in the drawer', () => {
+    expect(root.querySelector('.utility-account')?.getAttribute('href')).toBe('/login');
+    root.querySelector<HTMLButtonElement>('.menu-toggle')!.click();
+    fixture.detectChanges();
+    expect(
+      root.querySelector(
+        '.mobile-navigation a[href="/login"], .mobile-navigation a[href="/account"]',
+      ),
+    ).toBeNull();
   });
 
   it.each(['en', 'ru'])(

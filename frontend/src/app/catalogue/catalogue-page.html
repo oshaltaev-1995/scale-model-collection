@@ -108,6 +108,9 @@
                         [scopeKey]="catalogue.key"
                     /></small>
                   }
+                  @if (catalogue.description?.trim(); as description) {
+                    <span class="catalogue-description">{{ description }}</span>
+                  }
                 </span>
               </a>
             </li>

@@ -135,6 +135,7 @@ describe('CataloguePage', () => {
                     id: 'new-maker',
                     name: 'New Maker',
                     display_name: 'New Maker',
+                    description: '  A range of scale models.  ',
                     item_count: 3,
                     series_count: 0,
                     created_at: '',
@@ -144,6 +145,7 @@ describe('CataloguePage', () => {
                     id: 'ist-models',
                     name: 'IST Models',
                     display_name: 'IST Models',
+                    description: '   ',
                     item_count: 0,
                     series_count: 0,
                     is_catalogue_placeholder: true,
@@ -178,6 +180,7 @@ describe('CataloguePage', () => {
                     key: 'deagostini',
                     item_count: 485,
                     landing_manufacturer_id: 'deagostini-id',
+                    description: 'A publisher of collector series.',
                     logo_url: '/catalogue-logos/deagostini.webp',
                   },
                   { key: 'nash-avtoprom', item_count: 505 },
@@ -913,6 +916,23 @@ describe('CataloguePage', () => {
     expect(listItems).toHaveBeenLastCalledWith(
       expect.objectContaining({ manufacturerGroup: 'deagostini', sort: 'article' }),
     );
+  });
+
+  it('previews localised manufacturer and section descriptions inside the existing card link', () => {
+    queryParams.next(convertToParamMap({}));
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const descriptions = root.querySelectorAll('.catalogue-overview-grid a .catalogue-description');
+    expect(Array.from(descriptions, (node) => node.textContent)).toEqual([
+      'A publisher of collector series.',
+      'A range of scale models.',
+    ]);
+    expect(descriptions[1].closest('a')?.getAttribute('href')).toBe(
+      '/catalogue/manufacturers/new-maker',
+    );
+    expect(
+      root.querySelector('.coming-soon')?.parentElement?.querySelector('.catalogue-description'),
+    ).toBeNull();
   });
 
   it('links public sections and manufacturers to their dedicated pages', () => {

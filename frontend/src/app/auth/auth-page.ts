@@ -12,7 +12,13 @@ import {
   viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  ValidatorFn,
+  Validators,
+} from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, finalize, of, switchMap, take, timeout } from 'rxjs';
 
@@ -25,6 +31,16 @@ import { AccountPasswordField } from '../account/password-field';
 import { EditorLeaveState, EditorUnsavedChangesDialog } from '../ui/editor-unsaved-changes';
 
 type AuthMode = 'login' | 'register' | 'verify' | 'forgot' | 'reset';
+
+// New passwords follow the API's NFC code-point count. An existing password
+// is sent exactly as entered and has no minimum beyond being nonempty.
+function passwordLength(signIn: boolean): ValidatorFn {
+  return ({ value }: { value: string }) => {
+    const length = Array.from(signIn ? value : value.normalize('NFC')).length;
+    if (length > 128) return { tooLong: true };
+    return !signIn && length > 0 && length < 15 ? { remaining: 15 - length } : null;
+  };
+}
 
 @Component({
   imports: [AccountPasswordField, EditorUnsavedChangesDialog, ReactiveFormsModule, RouterLink],
@@ -71,7 +87,7 @@ export class AuthPage implements OnInit {
     }),
     password: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.minLength(15), Validators.maxLength(128)],
+      validators: [Validators.required, passwordLength(this.mode === 'login')],
     }),
     token: new FormControl(this.route.snapshot.queryParamMap.get('token') ?? '', {
       nonNullable: true,
@@ -149,8 +165,52 @@ export class AuthPage implements OnInit {
     }
   }
 
-  protected submit(): void {
-    if (this.busy() || !this.canSubmit()) return;
+  protected get passwordInvalid(): boolean {
+    const password = this.form.controls.password;
+    return password.touched && password.invalid;
+  }
+
+  protected get consentMissing(): boolean {
+    const { acceptTerms, acknowledgePrivacy } = this.form.controls;
+    return (
+      (acceptTerms.touched && acceptTerms.invalid) ||
+      (acknowledgePrivacy.touched && acknowledgePrivacy.invalid)
+    );
+  }
+
+  // Autofill and restored pages can change native inputs without sending
+  // Angular an input event. Read only the fields of the current form.
+  protected syncCredentials(form: HTMLFormElement): void {
+    if (this.mode !== 'login' && this.mode !== 'register') return;
+    for (const key of ['email', 'password'] as const) {
+      const field = form.elements.namedItem(key);
+      const control = this.form.controls[key];
+      if (field instanceof HTMLInputElement && field.value !== control.value) {
+        control.setValue(field.value, { emitModelToViewChange: false });
+        control.markAsDirty();
+      }
+    }
+  }
+
+  protected submit(entryForm?: HTMLFormElement): void {
+    if (this.busy()) return;
+    if (entryForm) this.syncCredentials(entryForm);
+    if (!this.canSubmit()) {
+      if (entryForm && (this.mode === 'login' || this.mode === 'register')) {
+        this.error.set('');
+        this.form.markAllAsTouched();
+        const fields = this.form.controls;
+        const id = fields.email.invalid
+          ? 'email'
+          : fields.password.invalid
+            ? 'password'
+            : fields.acceptTerms.invalid
+              ? 'accept-terms'
+              : 'acknowledge-privacy';
+        entryForm.querySelector<HTMLInputElement>('#' + id)?.focus();
+      }
+      return;
+    }
     this.error.set('');
     this.success.set('');
     this.loginNeedsVerification.set(false);

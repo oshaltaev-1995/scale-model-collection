@@ -3386,6 +3386,22 @@
           <context context-type="linenumber">82,84</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="authAddMoreCharacters" datatype="html">
+        <source>Add <x id="INTERPOLATION" equiv-text="{{ remaining }}"/> more.</source>
+        <target state="final">Добавьте ещё <x id="INTERPOLATION" equiv-text="{{ remaining }}"/>.</target>
+      </trans-unit>
+      <trans-unit id="authPasswordMaximum" datatype="html">
+        <source>Use at most 128 characters.</source>
+        <target state="final">Введите не больше 128 символов.</target>
+      </trans-unit>
+      <trans-unit id="authPasswordRequired" datatype="html">
+        <source>Enter your password.</source>
+        <target state="final">Введите пароль.</target>
+      </trans-unit>
+      <trans-unit id="authBothChecksRequired" datatype="html">
+        <source>Both checkboxes are required to create an account.</source>
+        <target state="final">Для регистрации поставьте обе галочки.</target>
+      </trans-unit>
       <trans-unit id="passwordHint" datatype="html">
         <source> 15–128 characters; no forced symbol or uppercase rules. </source>
         <target state="final">15–128 символов; без обязательных спецсимволов и заглавных букв.</target>
@@ -35948,8 +35964,8 @@
         <target>Изменения изображения не сохранены.</target>
       </trans-unit>
       <trans-unit id="discoveryCatalogueTagline" datatype="html">
-        <source>Your models. Your diecast world.</source>
-        <target>Ваши модели. Ваш мир миниатюр.</target>
+        <source>Your models. Your diecast world.</source>
+        <target>Ваши модели. Ваш мир миниатюр.</target>
       </trans-unit>
       <trans-unit id="discoveryCatalogueDescription" datatype="html">
         <source>An independent catalogue of Soviet vehicle scale models from different manufacturers. We bring together models, series and variations in one place, making it easy to discover new releases and save models to your favourites.</source>

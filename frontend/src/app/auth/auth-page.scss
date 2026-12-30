@@ -216,6 +216,12 @@ input:focus-visible {
   line-height: 1.5;
 }
 
+#auth-password-hint span + span {
+  margin-inline-start: 0.3em;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
 .legal-check {
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr);

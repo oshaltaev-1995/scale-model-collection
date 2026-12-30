@@ -57,6 +57,17 @@ export class PublicShell implements OnDestroy {
   private mobilePreviousOverflow: string | null = null;
   private searchFromMobileMenu = false;
   protected readonly auth = inject(AuthService);
+  private readonly languageZone = viewChild<ElementRef<HTMLElement>>('languageZone');
+  private readonly languageTrigger = viewChild<ElementRef<HTMLButtonElement>>('languageTrigger');
+  protected readonly languageOpen = signal(false);
+
+  @HostListener('document:click', ['$event.target'])
+  @HostListener('document:focusin', ['$event.target'])
+  protected closeOutside(target: EventTarget | null) {
+    if (!(target instanceof Node)) return;
+    if (!this.languageZone()?.nativeElement.contains(target)) this.languageOpen.set(false);
+  }
+
   protected readonly locale = inject(LocaleService);
   protected readonly menuOpen = signal(false);
   protected readonly searchOpen = signal(false);
@@ -73,6 +84,7 @@ export class PublicShell implements OnDestroy {
   constructor() {
     this.router.events.pipe(takeUntilDestroyed(inject(DestroyRef))).subscribe((event) => {
       if (event instanceof NavigationEnd) {
+        this.languageOpen.set(false);
         this.navigationId.set(event.id);
         this.reportOpen.set(false);
         this.closeMobileMenu();
@@ -207,6 +219,13 @@ export class PublicShell implements OnDestroy {
 
   @HostListener('document:keydown.escape', ['$event'])
   protected escapeCatalogue(event: Event): void {
+    if (event.defaultPrevented) return;
+    if (this.languageOpen()) {
+      event.preventDefault();
+      this.languageOpen.set(false);
+      this.languageTrigger()?.nativeElement.focus();
+      return;
+    }
     if (!this.catalogueOpen()) return;
     event.preventDefault();
     this.closeCatalogue(true);
@@ -214,6 +233,7 @@ export class PublicShell implements OnDestroy {
 
   @HostListener('window:resize')
   protected viewportChanged(): void {
+    this.languageOpen.set(false);
     this.measureHeader();
     if (matchMedia('(max-width: 980px)').matches) this.closeCatalogue();
     else if (this.menuOpen()) this.closeMobileMenu();
@@ -268,6 +288,10 @@ export class PublicShell implements OnDestroy {
   }
 
   protected changeLocale(event: Event, locale: AppLocale): void {
+    if (this.languageOpen()) {
+      this.languageOpen.set(false);
+      this.languageTrigger()?.nativeElement.focus({ preventScroll: true });
+    }
     this.locale.switch(event, locale, Boolean(this.auth.user()));
   }
 }

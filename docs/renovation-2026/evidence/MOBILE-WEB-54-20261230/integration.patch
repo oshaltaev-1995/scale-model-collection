@@ -1,0 +1,1297 @@
+diff --git a/frontend/src/app/ui/public-shell.html b/frontend/src/app/ui/public-shell.html
+--- a/frontend/src/app/ui/public-shell.html
++++ b/frontend/src/app/ui/public-shell.html
+@@ -186,20 +186,34 @@
+         </svg>
+       </a>
+     }
+-    <ng-container [ngTemplateOutlet]="languageLinks" />
++    <div #languageZone class="language-zone">
++      <button
++        #languageTrigger
++        type="button"
++        class="language-toggle"
++        aria-label="Language"
++        i18n-aria-label="@@languageLabel"
++        aria-controls="header-languages"
++        [attr.aria-expanded]="languageOpen()"
++        (click)="languageOpen.set(!languageOpen())"
++      >
++        <svg viewBox="0 0 24 24" aria-hidden="true">
++          <circle cx="12" cy="12" r="10" />
++          <ellipse cx="12" cy="12" rx="4.3" ry="10" />
++          <path d="M2.6 8.5h18.8m-18.8 7h18.8" />
++        </svg>
++      </button>
++      <ng-container [ngTemplateOutlet]="languageLinks" />
++    </div>
+   </nav>
+ </header>
+-<ng-template #socialLinks let-mobile="mobile">
++<ng-template #socialLinks>
+   <button type="button" (click)="openMyProfile()">
+     <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+       <circle cx="12" cy="7" r="4" />
+       <path d="M4 21v-2a8 7 0 0 1 16 0v2Z" />
+     </svg>
+-    @if (mobile) {
+-      <span i18n="@@communityOpenProfile">Open profile</span>
+-    } @else {
+-      <span i18n="@@circleMyProfile">My profile</span>
+-    }
++    <span i18n="@@circleMyProfile">My profile</span>
+   </button>
+   <a routerLink="/community" [queryParams]="{ compose: 1 }" class="write-post">
+     <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+@@ -234,9 +248,6 @@
+     </svg>
+     <span i18n="@@circleSettings">Settings</span>
+   </a>
+-  @if (mobile) {
+-    <ng-container [ngTemplateOutlet]="mobileManagement" />
+-  }
+   @if (moderation.canModerate()) {
+     <a routerLink="/moderation">
+       <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+@@ -270,21 +281,6 @@
+     >
+   }
+ </ng-template>
+-<ng-template #mobileManagement>
+-  @if (canAdministerSite(auth.user())) {
+-    <a routerLink="/admin" (click)="closeMobileMenu()">
+-      @if (mobileProfileOpen()) {
+-        <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+-          <rect x="3" y="3" width="7" height="7" rx="1" />
+-          <rect x="14" y="3" width="7" height="7" rx="1" />
+-          <rect x="3" y="14" width="7" height="7" rx="1" />
+-          <rect x="14" y="14" width="7" height="7" rx="1" />
+-        </svg>
+-      }
+-      <span i18n="@@managementTitle">Management</span>
+-    </a>
+-  }
+-</ng-template>
+ <ng-template #mobileSearch>
+   <button class="mobile-search" type="button" (click)="openSearch(true)" aria-haspopup="dialog">
+     @if (social()) {
+@@ -297,7 +293,13 @@
+   </button>
+ </ng-template>
+ <ng-template #languageLinks>
+-  <div class="languages" role="group" aria-label="Language" i18n-aria-label="@@languageLabel">
++  <div
++    id="header-languages"
++    class="languages"
++    role="group"
++    aria-label="Language"
++    i18n-aria-label="@@languageLabel"
++  >
+     <a
+       [href]="localeLinks().en"
+       lang="en"
+@@ -356,7 +358,7 @@
+     >
+       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
+     </button>
+-    @if (mobileCatalogueOpen() || (mobileProfileOpen() && social())) {
++    @if (mobileCatalogueOpen()) {
+       <button
+         type="button"
+         class="mobile-catalogue-back"
+@@ -367,15 +369,8 @@
+       >
+         Back to menu
+       </button>
+-      @if (mobileProfileOpen() && social()) {
+-        <ng-container
+-          [ngTemplateOutlet]="socialLinks"
+-          [ngTemplateOutletContext]="{ mobile: true }"
+-        />
+-      } @else {
+-        <ng-container [ngTemplateOutlet]="mobileSearch" />
+-        <app-catalogue-mega-menu (dismissed)="closeMobileMenu()" />
+-      }
++      <ng-container [ngTemplateOutlet]="mobileSearch" />
++      <app-catalogue-mega-menu (dismissed)="closeMobileMenu()" />
+     } @else {
+       <a routerLink="/" (click)="closeMobileMenu()" i18n="@@milaNavHome">Home</a>
+       <button
+@@ -401,21 +396,9 @@
+             }
+           </a>
+         }
+-        <button type="button" class="mobile-profile-trigger" (click)="showMobileProfile()">
+-          <span i18n="@@circleMyProfile">My profile</span>
+-          @if (notifications.unreadCount(); as count) {
+-            <span class="sr-only" i18n="@@circleNotifications">Notifications</span>
+-            <b>{{ count }}</b>
+-          }
+-        </button>
+-      } @else {
+-        <ng-container [ngTemplateOutlet]="mobileManagement" />
+-        <a
+-          [routerLink]="auth.user() ? '/account' : '/login'"
+-          (click)="closeMobileMenu()"
+-          i18n="@@navAccount"
+-          >Account</a
+-        >
++      }
++      @if (canAdministerSite(auth.user())) {
++        <a routerLink="/admin" (click)="closeMobileMenu()" i18n="@@managementTitle">Management</a>
+       }
+       <div class="mobile-menu-footer">
+         <a routerLink="/support-project" (click)="closeMobileMenu()" i18n="@@milaSupportProject"
+diff --git a/frontend/src/app/ui/public-shell.ts b/frontend/src/app/ui/public-shell.ts
+--- a/frontend/src/app/ui/public-shell.ts
++++ b/frontend/src/app/ui/public-shell.ts
+@@ -96,11 +96,9 @@
+   );
+   protected readonly menuUnread = computed(() => {
+     if (!this.social()) return null;
+-    const descriptions = [];
+-    if (this.capabilities.messagingExchangeEnabled() && this.messaging.unreadConversationCount())
+-      descriptions.push('messages-unread');
+-    if (this.notifications.unreadCount()) descriptions.push('notifications-unread');
+-    return descriptions.join(' ') || null;
++    return this.capabilities.messagingExchangeEnabled() && this.messaging.unreadConversationCount()
++      ? 'messages-unread'
++      : null;
+   });
+   protected readonly searchScope = computed(() => {
+     this.navigationId();
+@@ -143,7 +141,6 @@
+     const viewer = this.auth.user();
+     if (!viewer || this.signingOut()) return;
+     const request = new SignOutNavigation(viewer.id);
+-    const mobile = this.mobileProfileOpen();
+     // Let an editor's leave dialog receive focus, including behind the mobile drawer.
+     if (this.router.routerState.snapshot.root.firstChild?.routeConfig?.canDeactivate?.length) {
+       this.closeMobileMenu();
+@@ -160,12 +157,7 @@
+     }
+     if (!request.failed || this.auth.user()?.id !== viewer.id) return;
+     this.logoutError.set(true);
+-    if (mobile) {
+-      if (!this.menuOpen()) this.openMobileMenu();
+-      this.mobileProfileOpen.set(true);
+-    } else {
+-      this.profileOpen.set(true);
+-    }
++    this.profileOpen.set(true);
+     afterNextRender(
+       () => {
+         this.host.querySelector<HTMLElement>('.sign-out')?.focus({ preventScroll: true });
+@@ -174,19 +166,24 @@
+       { injector: this.injector },
+     );
+   }
++  private readonly languageZone = viewChild<ElementRef<HTMLElement>>('languageZone');
++  private readonly languageTrigger = viewChild<ElementRef<HTMLButtonElement>>('languageTrigger');
++  protected readonly languageOpen = signal(false);
++
+   @HostListener('document:click', ['$event.target'])
+   @HostListener('document:focusin', ['$event.target'])
+-  onProfileOutside(target: EventTarget | null) {
+-    if (target instanceof Node && !this.profileZone()?.nativeElement.contains(target))
+-      this.profileOpen.set(false);
+-  }
++  protected closeOutside(target: EventTarget | null) {
++    if (!(target instanceof Node)) return;
++    if (!this.languageZone()?.nativeElement.contains(target)) this.languageOpen.set(false);
++    if (!this.profileZone()?.nativeElement.contains(target)) this.profileOpen.set(false);
++  }
++
+   protected readonly locale = inject(LocaleService);
+   protected readonly menuOpen = signal(false);
+   protected readonly searchOpen = signal(false);
+   protected readonly reportOpen = signal(false);
+   protected readonly catalogueOpen = signal(false);
+   protected readonly mobileCatalogueOpen = signal(false);
+-  protected readonly mobileProfileOpen = signal(false);
+   protected readonly panelTop = signal(105);
+   protected readonly overlayOpen = computed(() => this.menuOpen() || this.searchOpen());
+   protected readonly localeLinks = computed(() => {
+@@ -201,9 +198,11 @@
+         event.code === NavigationSkippedCode.IgnoredSameUrlNavigation
+       ) {
+         this.profileOpen.set(false);
++        this.languageOpen.set(false);
+         this.closeMobileMenu();
+       }
+       if (event instanceof NavigationEnd) {
++        this.languageOpen.set(false);
+         this.logoutError.set(false);
+         this.profileOpen.set(false);
+         this.navigationId.set(event.id);
+@@ -250,7 +249,6 @@
+
+   protected closeMobileMenu(): void {
+     this.menuOpen.set(false);
+-    this.mobileProfileOpen.set(false);
+     this.mobileCatalogueOpen.set(false);
+     this.restoreMobileScroll();
+   }
+@@ -262,17 +260,8 @@
+     });
+   }
+
+-  protected showMobileProfile(): void {
+-    this.mobileProfileOpen.set(true);
+-    afterNextRender(() => this.host.querySelector<HTMLElement>('.mobile-catalogue-back')?.focus(), {
+-      injector: this.injector,
+-    });
+-  }
+   protected showMobileLinks(): void {
+-    const trigger = this.mobileProfileOpen()
+-      ? '.mobile-profile-trigger'
+-      : '.mobile-catalogue-trigger';
+-    this.mobileProfileOpen.set(false);
++    const trigger = '.mobile-catalogue-trigger';
+     this.mobileCatalogueOpen.set(false);
+     afterNextRender(() => this.host.querySelector<HTMLElement>(trigger)?.focus(), {
+       injector: this.injector,
+@@ -349,6 +338,12 @@
+   @HostListener('document:keydown.escape', ['$event'])
+   protected escapeNavigation(event: Event): void {
+     if (event.defaultPrevented) return;
++    if (this.languageOpen()) {
++      event.preventDefault();
++      this.languageOpen.set(false);
++      this.languageTrigger()?.nativeElement.focus();
++      return;
++    }
+     if (this.menuOpen()) {
+       event.preventDefault();
+       this.closeMobileMenu();
+@@ -367,6 +362,7 @@
+
+   @HostListener('window:resize')
+   protected viewportChanged(): void {
++    this.languageOpen.set(false);
+     this.measureHeader();
+     if (matchMedia('(max-width: 980px)').matches) {
+       this.closeCatalogue();
+@@ -423,6 +419,10 @@
+   }
+
+   protected changeLocale(event: Event, locale: AppLocale): void {
++    if (this.languageOpen()) {
++      this.languageOpen.set(false);
++      this.languageTrigger()?.nativeElement.focus({ preventScroll: true });
++    }
+     this.locale.switch(event, locale, Boolean(this.auth.user()));
+   }
+ }
+diff --git a/frontend/src/app/ui/public-shell.spec.ts b/frontend/src/app/ui/public-shell.spec.ts
+--- a/frontend/src/app/ui/public-shell.spec.ts
++++ b/frontend/src/app/ui/public-shell.spec.ts
+@@ -305,22 +305,20 @@
+     expect(root.querySelector('.sign-out-error')).toBeNull();
+   });
+
+-  it('closes the mobile drawer on Escape even when the pending sign-out button loses focus', async () => {
++  it('closes the account menu on Escape even when the pending sign-out button loses focus', async () => {
+     viewer.set({ is_owner_admin: true });
+     communityEnabled.set(true);
+     fixture.detectChanges();
+     vi.spyOn(router, 'navigate').mockResolvedValue(false);
+-    root.querySelector<HTMLButtonElement>('.menu-toggle')!.click();
+-    fixture.detectChanges();
+-    root.querySelector<HTMLButtonElement>('.mobile-profile-trigger')!.click();
+-    fixture.detectChanges();
+-    const exit = root.querySelector<HTMLButtonElement>('.mobile-navigation .sign-out')!;
++    root.querySelector<HTMLButtonElement>('.user-zone > button')!.click();
++    fixture.detectChanges();
++    const exit = root.querySelector<HTMLButtonElement>('.user-menu .sign-out')!;
+     exit.click();
+     fixture.detectChanges();
+     expect(exit.disabled).toBe(true);
+     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+     fixture.detectChanges();
+-    expect(root.querySelector('.mobile-navigation')).toBeNull();
++    expect(root.querySelector('.user-menu')).toBeNull();
+     await fixture.whenStable();
+   });
+
+@@ -334,9 +332,9 @@
+       expect(menu.querySelectorAll('.unread-dot')).toHaveLength(ids ? 1 : 0);
+       for (const id of ids?.split(' ') ?? []) expect(root.querySelector('#' + id)).not.toBeNull();
+     };
+-    check('notifications-unread');
++    check(null);
+     messagesEnabled.set(true);
+-    check('messages-unread notifications-unread');
++    check('messages-unread');
+     unreadNotifications.set(0);
+     check('messages-unread');
+     messagesEnabled.set(false);
+@@ -412,7 +410,7 @@
+     },
+   );
+
+-  it('keeps seven community destinations, nested actions and their unread counts reachable', async () => {
++  it('keeps inbox and management in the drawer, with notifications under the profile icon', async () => {
+     communityEnabled.set(true);
+     messagesEnabled.set(true);
+     viewer.set({ is_owner_admin: true });
+@@ -432,37 +430,39 @@
+       'My collection',
+       'Feed',
+       'Messages3',
+-      'My profileNotifications5',
++      'Management',
+     ]);
+-    expect(drawer.querySelector('.mobile-search, a[href="/admin"], .write-post')).toBeNull();
++    expect(drawer.querySelector('.mobile-search, .mobile-profile-trigger, .write-post')).toBeNull();
+     expect(drawer.querySelector('.languages')).toBeNull();
+     expect(root.querySelectorAll('.mila-header .languages a')).toHaveLength(2);
+     expect(drawer.querySelector('a[href="/support-project"]')).not.toBeNull();
+     await click('.mobile-catalogue-trigger');
+     expect(drawer.querySelector('.mobile-search')).not.toBeNull();
+     await click('.mobile-catalogue-back');
+-    await click('.mobile-profile-trigger');
+-    expect(document.activeElement).toBe(drawer.querySelector('.mobile-catalogue-back'));
+-    expect(drawer.querySelector('a[href="/notifications"] b')?.textContent).toBe('5');
+-    expect(drawer.querySelectorAll('svg.profile-icon[aria-hidden="true"]')).toHaveLength(8);
+-    for (const path of [
+-      '/community?compose=1',
+-      '/saved?kind=all',
+-      '/account',
+-      '/moderation',
+-      '/admin',
+-    ]) {
+-      expect(drawer.querySelector(`a[href="${path}"]`)).not.toBeNull();
++    expect(drawer.querySelector('a[href="/admin"]')).not.toBeNull();
++    await click('.close-menu');
++    await click('.user-zone > button');
++    const account = root.querySelector<HTMLElement>('.user-menu')!;
++    expect(account.querySelector('a[href="/notifications"] b')?.textContent).toBe('5');
++    expect(account.querySelectorAll('svg.profile-icon[aria-hidden="true"]')).toHaveLength(7);
++    for (const path of ['/community?compose=1', '/saved?kind=all', '/account', '/moderation']) {
++      expect(account.querySelector(`a[href="${path}"]`)).not.toBeNull();
+     }
+-    expect(drawer.textContent).toContain('Sign out');
+-    await click('.mobile-catalogue-back');
+-    expect(document.activeElement).toBe(drawer.querySelector('.mobile-profile-trigger'));
++    expect(account.textContent).toContain('Sign out');
++    await click('.language-toggle');
++    expect(root.querySelector('.user-menu')).toBeNull();
++    await click('.user-zone > button');
++    expect(root.querySelector('.language-toggle')?.getAttribute('aria-expanded')).toBe('false');
+     messagesEnabled.set(false);
+     viewer.set({ is_owner_admin: false });
+     fixture.detectChanges();
+-    expect(drawer.querySelector('a[href="/messages"]')).toBeNull();
+-    await click('.mobile-profile-trigger');
+-    expect(drawer.querySelector('a[href="/admin"], a[href="/moderation"]')).toBeNull();
++    expect(root.querySelector('.user-menu a[href="/moderation"]')).toBeNull();
++    await click('.menu-toggle');
++    expect(
++      root.querySelector(
++        '.mobile-navigation a[href="/admin"], .mobile-navigation a[href="/messages"]',
++      ),
++    ).toBeNull();
+   });
+
+   it('returns keyboard focus to the profile button on Escape and closes on same-page navigation', async () => {
+@@ -535,6 +535,49 @@
+     fixture.detectChanges();
+     expect(root.querySelector('a[lang="ru"]')?.getAttribute('href')).toBe('/ru' + next);
+     expect(root.querySelector('a[lang="en"]')?.getAttribute('href')).toBe('/en' + next);
++  });
++
++  it('opens the two language links with the globe, and dismisses on outside click and Escape', () => {
++    const trigger = root.querySelector<HTMLButtonElement>('.language-toggle')!;
++    const expanded = () => trigger.getAttribute('aria-expanded');
++    expect(expanded()).toBe('false');
++    trigger.click();
++    fixture.detectChanges();
++    expect(expanded()).toBe('true');
++    const choices = root.querySelectorAll<HTMLAnchorElement>('#header-languages a');
++    expect(Array.from(choices, (a) => a.textContent?.trim())).toEqual(['EN', 'RU']);
++    choices[0].focus();
++    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
++    fixture.detectChanges();
++    expect(expanded()).toBe('false');
++    expect(document.activeElement).toBe(trigger);
++    trigger.click();
++    fixture.detectChanges();
++    document.body.click();
++    fixture.detectChanges();
++    expect(expanded()).toBe('false');
++    trigger.click();
++    fixture.detectChanges();
++    choices[1].addEventListener('click', (event) => event.preventDefault(), { once: true });
++    choices[1].click();
++    fixture.detectChanges();
++    expect(TestBed.inject(LocaleService).switch).toHaveBeenCalledWith(
++      expect.anything(),
++      'ru',
++      false,
++    );
++    expect(expanded()).toBe('false');
++  });
++
++  it('keeps guest login next to the globe with no duplicate account in the drawer', () => {
++    expect(root.querySelector('.utility-account')?.getAttribute('href')).toBe('/login');
++    root.querySelector<HTMLButtonElement>('.menu-toggle')!.click();
++    fixture.detectChanges();
++    expect(
++      root.querySelector(
++        '.mobile-navigation a[href="/login"], .mobile-navigation a[href="/account"]',
++      ),
++    ).toBeNull();
+   });
+
+   it.each(['en', 'ru'])(
+diff --git a/frontend/src/app/ui/public-community-header.scss b/frontend/src/app/ui/public-community-header.scss
+--- a/frontend/src/app/ui/public-community-header.scss
++++ b/frontend/src/app/ui/public-community-header.scss
+@@ -78,8 +78,7 @@
+   border-top: 1px solid #e1ddd6;
+   border-radius: 0 0 10px 10px;
+ }
+-.user-menu svg.profile-icon,
+-.mobile-navigation svg.profile-icon {
++.user-menu svg.profile-icon {
+   width: 19px;
+   height: 19px;
+   flex: 0 0 19px;
+@@ -104,20 +103,3 @@
+     500 15px/1.4 'IBM Plex Sans Variable',
+     sans-serif;
+ }
+-.mobile-navigation.with-community {
+-  > :is(a, button):has(> .profile-icon) {
+-    width: min(100%, 300px);
+-    align-self: center;
+-    justify-content: flex-start;
+-    gap: 12px;
+-    text-align: left;
+-  }
+-  > button.sign-out:not(.close-menu),
+-  > button.sign-out:not(.close-menu):hover,
+-  .sign-out-error {
+-    color: #ff898b;
+-  }
+-  .sign-out-error {
+-    text-align: center;
+-  }
+-}
+diff --git a/frontend/src/app/ui/public-compact-header.scss b/frontend/src/app/ui/public-compact-header.scss
+--- a/frontend/src/app/ui/public-compact-header.scss
++++ b/frontend/src/app/ui/public-compact-header.scss
+@@ -1,4 +1,7 @@
+ // Use the same three columns before and after login. The desktop app has its own header.
++.language-toggle {
++  display: none;
++}
+ @media (max-width: 980px) {
+   .mila-header {
+     --edge: clamp(8px, 3vw, 24px);
+@@ -13,8 +16,7 @@
+   }
+   .main-navigation,
+   .utility-divider,
+-  .utility-navigation > a,
+-  .user-zone {
++  .utility-navigation > a:not(.utility-account) {
+     display: none;
+   }
+   .mila-header .utility-navigation {
+@@ -22,6 +24,8 @@
+     justify-self: end;
+   }
+   .menu-toggle,
++  .mila-header .utility-account,
++  .mila-header .language-toggle,
+   .mila-header .utility-search {
+     display: grid;
+     place-items: center;
+@@ -64,7 +68,8 @@
+   }
+   .project-logo {
+     justify-self: center;
+-    width: clamp(104px, 30vw, 120px);
++    // Reserve both 44px targets, their gap and an 8px buffer on each side.
++    width: min(clamp(104px, 30vw, 120px), calc(100vw - 192px - 2 * (var(--edge) + var(--spacing))));
+     min-height: 44px;
+   }
+   // Frame just the car and sun in the original SVG. Keep the hover mask in register.
+@@ -81,32 +86,54 @@
+     mask-size: 100% auto;
+     mask-position: center 25%;
+   }
+-  .mila-header .languages {
+-    gap: 0;
+-    padding: 0;
+-    background: transparent;
+-    border: 0;
++  .language-zone {
+     position: relative;
+-    &::before {
+-      content: '';
+-      position: absolute;
+-      inset: 3px;
+-      background: rgb(255 255 255 / 6%);
+-      border: 1px solid rgb(245 239 232 / 30%);
+-      border-radius: 99px;
+-      pointer-events: none;
+-    }
+-    a {
+-      position: relative;
+-      padding: 0;
+-      min-width: 44px;
+-      min-height: 44px;
+-      border: 6px solid transparent;
+-      background-clip: padding-box;
+-      font-size: 13px;
++  }
++  .mila-header
++    :is(.menu-toggle, .utility-account, .utility-search, .language-toggle):is(
++      :active,
++      [aria-expanded='true']
++    ) {
++    color: #da5458;
++  }
++  @media (hover: hover) {
++    .mila-header :is(.menu-toggle, .utility-account, .utility-search, .language-toggle):hover {
++      color: #da5458;
+     }
+   }
+-  .mobile-navigation:not(.with-community) {
++  .mila-header .languages {
++    position: absolute;
++    top: 100%;
++    right: 0;
++    display: none;
++    padding: 2px;
++    background: #fbf8f4;
++    color: var(--mila-secondary);
++    border: 1px solid #e1ddd6;
++    border-radius: 16px;
++    box-shadow: 0 12px 32px rgb(25 36 49 / 18%);
++    a {
++      min-width: 48px;
++      min-height: 44px;
++      border-radius: 12px;
++      outline-color: currentColor;
++    }
++    a[aria-current='true'] {
++      color: var(--mila-accent);
++      background: var(--mila-primary);
++    }
++  }
++  .language-toggle[aria-expanded='true'] + .languages {
++    display: flex;
++  }
++  .user-menu {
++    top: calc(100% + 10px);
++    right: calc(-44px - var(--spacing));
++    width: min(276px, 100vw - 2 * var(--edge));
++    min-width: 0;
++    max-height: calc(100dvh - 84px);
++  }
++  .mobile-navigation:not(.with-community) .mobile-navigation:not(.with-community) {
+     gap: clamp(4px, 1.2dvh, 14px);
+     padding: 64px clamp(16px, 6vw, 28px) max(20px, env(safe-area-inset-bottom));
+     font-size: clamp(18px, 5.1vw, 22px);
+diff --git a/frontend/src/app/discovery/home-page.scss b/frontend/src/app/discovery/home-page.scss
+--- a/frontend/src/app/discovery/home-page.scss
++++ b/frontend/src/app/discovery/home-page.scss
+@@ -312,35 +312,52 @@
+
+ @media (width <= 600px) {
+   .discovery-hero {
+-    min-height: 690px;
+-    align-content: center;
+-    padding-block: 40px;
++    min-height: auto;
++    padding-block: 40px calc(26vw + 28px);
+   }
+
+   .hero-cars {
+-    display: none;
++    // Anchor the entire row below the CTA, including in short viewports.
++    top: auto;
++    aspect-ratio: 3 / 2;
++  }
++
++  .hero-cars img {
++    object-position: center;
++  }
++
++  .hero-cars::after {
++    background: linear-gradient(
++      var(--discovery-secondary),
++      rgb(36 52 71 / 80%) 34%,
++      rgb(36 52 71 / 13%) 62%
++    );
+   }
+
+   .hero-copy {
+-    width: min(calc(100% - 48px), 350px);
+-    gap: 25px;
++    width: min(calc(100% - 40px), 390px);
++    gap: clamp(16px, 5.2vw, 20px);
+   }
+
+   h1 {
+-    font-size: clamp(32px, 11.5vw, 48px);
++    font-size: clamp(32px, 12vw, 52px);
+     line-height: 1.1;
+   }
+
+   .hero-tagline {
+-    font-size: 28px;
++    font-size: clamp(20px, 5.75vw, 24px);
++    line-height: 1.3;
++    max-width: 13em;
++    text-wrap: balance;
+   }
+
+   .hero-description {
+-    max-width: 322px;
+-    font-size: 18px;
+-    line-height: 1.35;
++    max-width: 340px;
++    font-size: clamp(16px, 4.5vw, 17px);
++    line-height: 1.4;
+     text-align: center;
+     hyphens: none;
++    text-wrap: pretty;
+   }
+
+   .hero-support {
+diff --git a/frontend/src/app/discovery/home-page.html b/frontend/src/app/discovery/home-page.html
+--- a/frontend/src/app/discovery/home-page.html
++++ b/frontend/src/app/discovery/home-page.html
+@@ -3,7 +3,7 @@
+     <div class="hero-copy">
+       <h1 id="discovery-title" i18n="@@applicationBrand">OMA VERSTAS</h1>
+       <p class="hero-tagline" i18n="@@discoveryCatalogueTagline">
+-        Your models. Your diecast world.
++        Your models. Your diecast world.
+       </p>
+       <p class="hero-description" i18n="@@discoveryCatalogueDescription">
+         An independent catalogue of Soviet vehicle scale models from different manufacturers. We
+diff --git a/frontend/src/app/catalogue/catalogue-page.html b/frontend/src/app/catalogue/catalogue-page.html
+--- a/frontend/src/app/catalogue/catalogue-page.html
++++ b/frontend/src/app/catalogue/catalogue-page.html
+@@ -117,6 +117,9 @@
+                         [total]="catalogue.item_count"
+                         [scopeKey]="catalogue.key"
+                     /></small>
++                  }
++                  @if (catalogue.description?.trim(); as description) {
++                    <span class="catalogue-description">{{ description }}</span>
+                   }
+                 </span>
+               </a>
+diff --git a/frontend/src/app/catalogue/catalogue-page.scss b/frontend/src/app/catalogue/catalogue-page.scss
+--- a/frontend/src/app/catalogue/catalogue-page.scss
++++ b/frontend/src/app/catalogue/catalogue-page.scss
+@@ -86,6 +86,9 @@
+   display: grid;
+   gap: 24px;
+   padding: 56px 62px 64px;
++}
++.catalogue-description {
++  display: none;
+ }
+ .catalogue-overview,
+ .catalogue-model-browser {
+@@ -376,6 +379,17 @@
+   .catalogue-logo {
+     padding: 16px;
+   }
++  .catalogue-description {
++    display: -webkit-box;
++    margin-top: 6px;
++    color: #d3d6da;
++    font-size: 15px;
++    line-height: 1.4;
++    overflow: hidden;
++    overflow-wrap: anywhere;
++    -webkit-box-orient: vertical;
++    -webkit-line-clamp: 3;
++  }
+   .catalogue-results-heading h2 {
+     font-size: 32px;
+   }
+diff --git a/frontend/src/app/catalogue/catalogue-page.spec.ts b/frontend/src/app/catalogue/catalogue-page.spec.ts
+--- a/frontend/src/app/catalogue/catalogue-page.spec.ts
++++ b/frontend/src/app/catalogue/catalogue-page.spec.ts
+@@ -135,6 +135,7 @@
+                     id: 'new-maker',
+                     name: 'New Maker',
+                     display_name: 'New Maker',
++                    description: '  A range of scale models.  ',
+                     item_count: 3,
+                     series_count: 0,
+                     created_at: '',
+@@ -144,6 +145,7 @@
+                     id: 'ist-models',
+                     name: 'IST Models',
+                     display_name: 'IST Models',
++                    description: '   ',
+                     item_count: 0,
+                     series_count: 0,
+                     is_catalogue_placeholder: true,
+@@ -178,6 +180,7 @@
+                     key: 'deagostini',
+                     item_count: 485,
+                     landing_manufacturer_id: 'deagostini-id',
++                    description: 'A publisher of collector series.',
+                     logo_url: '/catalogue-logos/deagostini.webp',
+                   },
+                   { key: 'nash-avtoprom', item_count: 505 },
+@@ -913,6 +916,23 @@
+     expect(listItems).toHaveBeenLastCalledWith(
+       expect.objectContaining({ manufacturerGroup: 'deagostini', sort: 'article' }),
+     );
++  });
++
++  it('previews localised manufacturer and section descriptions inside the existing card link', () => {
++    queryParams.next(convertToParamMap({}));
++    fixture.detectChanges();
++    const root = fixture.nativeElement as HTMLElement;
++    const descriptions = root.querySelectorAll('.catalogue-overview-grid a .catalogue-description');
++    expect(Array.from(descriptions, (node) => node.textContent)).toEqual([
++      'A publisher of collector series.',
++      'A range of scale models.',
++    ]);
++    expect(descriptions[1].closest('a')?.getAttribute('href')).toBe(
++      '/catalogue/manufacturers/new-maker',
++    );
++    expect(
++      root.querySelector('.coming-soon')?.parentElement?.querySelector('.catalogue-description'),
++    ).toBeNull();
+   });
+
+   it('links public sections and manufacturers to their dedicated pages', () => {
+diff --git a/frontend/src/app/auth/auth-page.html b/frontend/src/app/auth/auth-page.html
+--- a/frontend/src/app/auth/auth-page.html
++++ b/frontend/src/app/auth/auth-page.html
+@@ -226,14 +226,22 @@
+         </a>
+       </div>
+     } @else if (!accountDisabled()) {
+-      <form [formGroup]="form" (ngSubmit)="submit()">
++      <form
++        #entryForm
++        [formGroup]="form"
++        (change)="syncCredentials(entryForm)"
++        (ngSubmit)="submit(entryForm)"
++      >
+         @if (mode === 'login' || mode === 'register' || mode === 'forgot') {
+           <label for="email" i18n="@@emailLabel">Email</label>
+           <input
+             #signInTarget
+             id="email"
++            name="email"
+             type="email"
+-            autocomplete="email"
++            [attr.autocomplete]="mode === 'login' ? 'username' : 'email'"
++            autocapitalize="none"
++            spellcheck="false"
+             [formControl]="form.controls.email"
+             [attr.aria-invalid]="
+               form.controls.email.touched && form.controls.email.invalid ? 'true' : null
+@@ -259,10 +267,29 @@
+             i18n-label="@@passwordLabel"
+             [control]="form.controls.password"
+             [autocomplete]="mode === 'login' ? 'current-password' : 'new-password'"
++            [maxLength]="null"
++            [invalid]="passwordInvalid"
++            [describedBy]="mode !== 'login' || passwordInvalid ? 'auth-password-hint' : null"
+           />
+-          @if (mode !== 'login' && !verificationFinished()) {
+-            <p class="hint" i18n="@@passwordHint">
+-              15–128 characters; no forced symbol or uppercase rules.
++          @if (mode !== 'login') {
++            <p
++              id="auth-password-hint"
++              class="hint"
++              [class.field-error]="passwordInvalid"
++              aria-live="polite"
++            >
++              <span i18n="@@errorPasswordLength">Use 15 to 128 characters.</span>
++              @if (form.controls.password.getError('remaining'); as remaining) {
++                <span i18n="@@authAddMoreCharacters">Add {{ remaining }} more.</span>
++              }
++            </p>
++          } @else if (passwordInvalid) {
++            <p id="auth-password-hint" class="field-error" role="alert">
++              @if (form.controls.password.hasError('tooLong')) {
++                <span i18n="@@authPasswordMaximum">Use at most 128 characters.</span>
++              } @else {
++                <span i18n="@@authPasswordRequired">Enter your password.</span>
++              }
+             </p>
+           }
+         }
+@@ -276,6 +303,12 @@
+               id="accept-terms"
+               type="checkbox"
+               [formControl]="form.controls.acceptTerms"
++              [attr.aria-invalid]="
++                consentMissing && form.controls.acceptTerms.invalid ? 'true' : null
++              "
++              [attr.aria-describedby]="
++                consentMissing && form.controls.acceptTerms.invalid ? 'auth-consent-error' : null
++              "
+               required
+             />
+             <span i18n="@@registrationTermsAcceptance">
+@@ -287,6 +320,14 @@
+               id="acknowledge-privacy"
+               type="checkbox"
+               [formControl]="form.controls.acknowledgePrivacy"
++              [attr.aria-invalid]="
++                consentMissing && form.controls.acknowledgePrivacy.invalid ? 'true' : null
++              "
++              [attr.aria-describedby]="
++                consentMissing && form.controls.acknowledgePrivacy.invalid
++                  ? 'auth-consent-error'
++                  : null
++              "
+               required
+             />
+             <span i18n="@@registrationPrivacyAcknowledgement">
+@@ -294,6 +335,16 @@
+               {{ privacyPolicyVersion }}). Publishing my profile requires separate consent.
+             </span>
+           </label>
++          @if (consentMissing) {
++            <p
++              id="auth-consent-error"
++              class="field-error"
++              role="alert"
++              i18n="@@authBothChecksRequired"
++            >
++              Both checkboxes are required to create an account.
++            </p>
++          }
+         }
+
+         @if (error()) {
+@@ -303,7 +354,10 @@
+           <p class="message success" role="status">{{ success() }}</p>
+         }
+
+-        <button type="submit" [disabled]="busy() || !canSubmit()">
++        <button
++          type="submit"
++          [disabled]="busy() || (mode !== 'login' && mode !== 'register' && !canSubmit())"
++        >
+           @switch (mode) {
+             @case ('register') {
+               <span i18n="@@registerAction">Create account</span>
+diff --git a/frontend/src/app/auth/auth-page.ts b/frontend/src/app/auth/auth-page.ts
+--- a/frontend/src/app/auth/auth-page.ts
++++ b/frontend/src/app/auth/auth-page.ts
+@@ -12,7 +12,13 @@
+   viewChild,
+ } from '@angular/core';
+ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
++import {
++  FormControl,
++  FormGroup,
++  ReactiveFormsModule,
++  ValidatorFn,
++  Validators,
++} from '@angular/forms';
+ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+ import { catchError, finalize, of, switchMap, take, timeout } from 'rxjs';
+
+@@ -25,6 +31,16 @@
+ import { EditorLeaveState, EditorUnsavedChangesDialog } from '../ui/editor-unsaved-changes';
+
+ type AuthMode = 'login' | 'register' | 'verify' | 'forgot' | 'reset';
++
++// New passwords follow the API's NFC code-point count. An existing password
++// is sent exactly as entered and has no minimum beyond being nonempty.
++function passwordLength(signIn: boolean): ValidatorFn {
++  return ({ value }: { value: string }) => {
++    const length = Array.from(signIn ? value : value.normalize('NFC')).length;
++    if (length > 128) return { tooLong: true };
++    return !signIn && length > 0 && length < 15 ? { remaining: 15 - length } : null;
++  };
++}
+
+ @Component({
+   imports: [AccountPasswordField, EditorUnsavedChangesDialog, ReactiveFormsModule, RouterLink],
+@@ -73,7 +89,7 @@
+     }),
+     password: new FormControl('', {
+       nonNullable: true,
+-      validators: [Validators.required, Validators.minLength(15), Validators.maxLength(128)],
++      validators: [Validators.required, passwordLength(this.mode === 'login')],
+     }),
+     token: new FormControl(this.route.snapshot.queryParamMap.get('token') ?? '', {
+       nonNullable: true,
+@@ -151,8 +167,52 @@
+     }
+   }
+
+-  protected submit(): void {
+-    if (this.busy() || !this.canSubmit()) return;
++  protected get passwordInvalid(): boolean {
++    const password = this.form.controls.password;
++    return password.touched && password.invalid;
++  }
++
++  protected get consentMissing(): boolean {
++    const { acceptTerms, acknowledgePrivacy } = this.form.controls;
++    return (
++      (acceptTerms.touched && acceptTerms.invalid) ||
++      (acknowledgePrivacy.touched && acknowledgePrivacy.invalid)
++    );
++  }
++
++  // Autofill and restored pages can change native inputs without sending
++  // Angular an input event. Read only the fields of the current form.
++  protected syncCredentials(form: HTMLFormElement): void {
++    if (this.mode !== 'login' && this.mode !== 'register') return;
++    for (const key of ['email', 'password'] as const) {
++      const field = form.elements.namedItem(key);
++      const control = this.form.controls[key];
++      if (field instanceof HTMLInputElement && field.value !== control.value) {
++        control.setValue(field.value, { emitModelToViewChange: false });
++        control.markAsDirty();
++      }
++    }
++  }
++
++  protected submit(entryForm?: HTMLFormElement): void {
++    if (this.busy()) return;
++    if (entryForm) this.syncCredentials(entryForm);
++    if (!this.canSubmit()) {
++      if (entryForm && (this.mode === 'login' || this.mode === 'register')) {
++        this.error.set('');
++        this.form.markAllAsTouched();
++        const fields = this.form.controls;
++        const id = fields.email.invalid
++          ? 'email'
++          : fields.password.invalid
++            ? 'password'
++            : fields.acceptTerms.invalid
++              ? 'accept-terms'
++              : 'acknowledge-privacy';
++        entryForm.querySelector<HTMLInputElement>('#' + id)?.focus();
++      }
++      return;
++    }
+     this.error.set('');
+     this.success.set('');
+     this.loginNeedsVerification.set(false);
+diff --git a/frontend/src/app/auth/auth-page.spec.ts b/frontend/src/app/auth/auth-page.spec.ts
+--- a/frontend/src/app/auth/auth-page.spec.ts
++++ b/frontend/src/app/auth/auth-page.spec.ts
+@@ -210,7 +210,9 @@
+       expect(root.querySelector('.auth-switch a[aria-current="page"]')?.getAttribute('href')).toBe(
+         `/${mode}`,
+       );
+-      expect(root.querySelector('#email')?.getAttribute('autocomplete')).toBe('email');
++      expect(root.querySelector('#email')?.getAttribute('autocomplete')).toBe(
++        mode === 'login' ? 'username' : 'email',
++      );
+       expect(root.querySelector('#password')?.getAttribute('autocomplete')).toBe(
+         mode === 'login' ? 'current-password' : 'new-password',
+       );
+@@ -295,11 +297,11 @@
+     expect(fixture.nativeElement.querySelector('[role="status"]')).toBeNull();
+     expect(fixture.nativeElement.querySelector('#locale')).toBeNull();
+     expect(fixture.nativeElement.querySelector('#currency')).toBeNull();
+-    expect(submitButton(fixture).disabled).toBe(true);
++    expect(submitButton(fixture).disabled).toBe(false);
+
+     fill(fixture, '#email', 'collector@example.com');
+     fill(fixture, '#password', 'correct horse battery staple');
+-    expect(submitButton(fixture).disabled).toBe(true);
++    expect(submitButton(fixture).disabled).toBe(false);
+
+     const terms = fixture.nativeElement.querySelector('#accept-terms') as HTMLInputElement;
+     const privacy = fixture.nativeElement.querySelector('#acknowledge-privacy') as HTMLInputElement;
+@@ -309,12 +311,16 @@
+     expect(privacy.required).toBe(true);
+     terms.click();
+     fixture.detectChanges();
+-    expect(submitButton(fixture).disabled).toBe(true);
++    expect(submitButton(fixture).disabled).toBe(false);
+     submit(fixture);
+     expect(register).not.toHaveBeenCalled();
++    expect(privacy.getAttribute('aria-invalid')).toBe('true');
++    expect(document.activeElement).toBe(privacy);
++    expect(fixture.nativeElement.querySelector('#auth-consent-error')).not.toBeNull();
+     privacy.click();
+     fixture.detectChanges();
+     expect(submitButton(fixture).disabled).toBe(false);
++    expect(fixture.nativeElement.querySelector('#auth-consent-error')).toBeNull();
+     expect(fixture.nativeElement.querySelector('a[href="/terms"]')).not.toBeNull();
+     expect(fixture.nativeElement.querySelector('a[href="/privacy-policy"]')).not.toBeNull();
+
+@@ -370,7 +376,7 @@
+     expect(root.querySelector<HTMLInputElement>('#password')?.value).toBe('');
+     expect(root.querySelector<HTMLInputElement>('#email')?.value).toBe('');
+     expect(root.querySelector('.access-restricted')).toBeNull();
+-    expect(submitButton(fixture).disabled).toBe(true);
++    expect(submitButton(fixture).disabled).toBe(false);
+   });
+
+   it('keeps ordinary sign-in failures on the login form', async () => {
+@@ -391,15 +397,124 @@
+     expect(fixture.nativeElement.querySelector('.access-restricted')).toBeNull();
+   });
+
+-  it('requires complete valid credentials for login', async () => {
++  it('focuses and explains invalid login fields without making a request', async () => {
+     const fixture = await render('login');
++    const login = TestBed.inject(AuthService).login;
++    const root = fixture.nativeElement as HTMLElement;
+     fill(fixture, '#email', 'not-an-email');
+-    fill(fixture, '#password', 'correct horse battery staple');
+-    expect(submitButton(fixture).disabled).toBe(true);
+-
++    submit(fixture);
++    expect(document.activeElement).toBe(root.querySelector('#email'));
++    expect(root.querySelector('#auth-email-error')).not.toBeNull();
+     fill(fixture, '#email', 'collector@example.com');
++    submit(fixture);
++    expect(document.activeElement).toBe(root.querySelector('#password'));
++    expect(root.querySelector('#auth-password-hint')?.textContent).toContain(
++      'Enter your password.',
++    );
++    expect(root.querySelector('#password')?.getAttribute('aria-describedby')).toBe(
++      'auth-password-hint',
++    );
++    fill(fixture, '#password', 'X'.repeat(129));
++    submit(fixture);
++    expect(root.querySelector('#auth-password-hint')?.textContent).toContain('128');
++    expect(login).not.toHaveBeenCalled();
++    fill(fixture, '#password', '12345678');
++    expect(root.querySelector('#auth-password-hint')).toBeNull();
++    expect(root.querySelector('#password')?.getAttribute('aria-invalid')).toBeNull();
+     expect(submitButton(fixture).disabled).toBe(false);
+   });
++
++  it.each(['a', '12345678', '  test  ', 'a'.repeat(128)])(
++    'submits an existing password unchanged, independent of registration length rules',
++    async (password) => {
++      const fixture = await render('login');
++      const login = vi
++        .mocked(TestBed.inject(AuthService).login)
++        .mockReturnValue(new Subject<AuthUser>());
++      fill(fixture, '#email', 'collector@example.test');
++      fill(fixture, '#password', password);
++      submit(fixture);
++      submit(fixture);
++      expect(login).toHaveBeenCalledExactlyOnceWith('collector@example.test', password);
++      expect(submitButton(fixture).disabled).toBe(true);
++    },
++  );
++
++  it.each(['login', 'register'] as const)(
++    'reads silent browser autofill before validating %s',
++    async (mode) => {
++      const fixture = await render(mode);
++      const root = fixture.nativeElement as HTMLElement;
++      const auth = TestBed.inject(AuthService);
++      const register = vi.spyOn(auth, 'register');
++      const login = vi.mocked(auth.login).mockReturnValue(new Subject<AuthUser>());
++      if (mode === 'register') {
++        root.querySelector<HTMLInputElement>('#accept-terms')!.click();
++        root.querySelector<HTMLInputElement>('#acknowledge-privacy')!.click();
++      }
++      root.querySelector<HTMLInputElement>('#email')!.value = 'collector@example.test';
++      const password = 'new filled password';
++      root.querySelector<HTMLInputElement>('#password')!.value = password;
++      submit(fixture);
++      if (mode === 'register') {
++        expect(register).toHaveBeenCalledExactlyOnceWith(
++          expect.objectContaining({
++            email: 'collector@example.test',
++            password,
++            accept_terms: true,
++            acknowledge_privacy_policy: true,
++          }),
++        );
++      } else {
++        expect(login).toHaveBeenCalledExactlyOnceWith('collector@example.test', password);
++      }
++    },
++  );
++
++  it('does not send stale values after a password manager clears the field silently', async () => {
++    const fixture = await render('login');
++    fill(fixture, '#email', 'collector@example.test');
++    fill(fixture, '#password', 'an existing password');
++    fixture.nativeElement.querySelector('#password').value = '';
++    submit(fixture);
++    expect(TestBed.inject(AuthService).login).not.toHaveBeenCalled();
++    expect(fixture.nativeElement.querySelector('#password').getAttribute('aria-invalid')).toBe(
++      'true',
++    );
++  });
++
++  it.each([true, false])(
++    'counts new password characters and rechecks both consents with invitation mode %s',
++    async (invite) => {
++      const fixture = await render('register', '', false, invite);
++      const register = vi.spyOn(TestBed.inject(AuthService), 'register');
++      const root = fixture.nativeElement as HTMLElement;
++      const terms = root.querySelector<HTMLInputElement>('#accept-terms')!;
++      const privacy = root.querySelector<HTMLInputElement>('#acknowledge-privacy')!;
++      const hint = root.querySelector('#auth-password-hint')!;
++      fill(fixture, '#email', 'collector@example.test');
++      fill(fixture, '#password', 'a'.repeat(12));
++      terms.click();
++      privacy.click();
++      submit(fixture);
++      expect(hint.textContent).toContain('Add 3 more.');
++      expect(document.activeElement).toBe(root.querySelector('#password'));
++      expect(hint.classList).toContain('field-error');
++      expect(register).not.toHaveBeenCalled();
++      fill(fixture, '#password', 'a'.repeat(12) + '🚗' + 'e\u0301');
++      expect(hint.textContent).toContain('Add 1 more.');
++      fill(fixture, '#password', 'a'.repeat(12) + '🚗' + 'e\u0301Z');
++      expect(hint.textContent).not.toContain('more');
++      expect(hint.classList).not.toContain('field-error');
++      terms.click();
++      submit(fixture);
++      expect(document.activeElement).toBe(terms);
++      expect(register).not.toHaveBeenCalled();
++      terms.click();
++      submit(fixture);
++      expect(register).toHaveBeenCalledOnce();
++    },
++  );
+
+   it.each([
+     ['login', '#email', 'auth-email-error'],
+@@ -541,9 +656,12 @@
+       fixture.nativeElement.querySelector('#accept-terms').click();
+       fixture.nativeElement.querySelector('#acknowledge-privacy').click();
+       fixture.detectChanges();
+-      expect(submitButton(fixture).disabled).toBe(true);
++      expect(submitButton(fixture).disabled).toBe(false);
+       submit(fixture);
+       expect(register).not.toHaveBeenCalled();
++      expect(fixture.nativeElement.querySelector('#password').getAttribute('aria-invalid')).toBe(
++        'true',
++      );
+     },
+   );
+
+diff --git a/frontend/src/app/auth/auth-page.scss b/frontend/src/app/auth/auth-page.scss
+--- a/frontend/src/app/auth/auth-page.scss
++++ b/frontend/src/app/auth/auth-page.scss
+@@ -216,6 +216,12 @@
+   line-height: 1.5;
+ }
+
++#auth-password-hint span + span {
++  margin-inline-start: 0.3em;
++  white-space: nowrap;
++  font-weight: 600;
++}
++
+ .legal-check {
+   display: grid;
+   grid-template-columns: 20px minmax(0, 1fr);
+diff --git a/frontend/src/app/account/password-field.ts b/frontend/src/app/account/password-field.ts
+--- a/frontend/src/app/account/password-field.ts
++++ b/frontend/src/app/account/password-field.ts
+@@ -13,7 +13,10 @@
+         [type]="visible() ? 'text' : 'password'"
+         [formControl]="control"
+         [autocomplete]="autocomplete"
+-        maxlength="128"
++        [attr.name]="inputId"
++        [attr.maxlength]="maxLength"
++        [attr.aria-describedby]="describedBy"
++        [attr.aria-invalid]="invalid ? 'true' : null"
+         [readOnly]="readonly"
+       />
+       <button
+@@ -99,6 +102,9 @@
+   @Input({ required: true }) label = '';
+   @Input() autocomplete: 'current-password' | 'new-password' = 'current-password';
+   @Input() readonly = false;
++  @Input() maxLength: number | null = 128;
++  @Input() describedBy: string | null = null;
++  @Input() invalid = false;
+   protected readonly visible = signal(false);
+   protected readonly showLabel = $localize`:@@accountShowPassword:Show password`;
+   protected readonly hideLabel = $localize`:@@accountHidePassword:Hide password`;
+diff --git a/frontend/src/locale/messages.xlf b/frontend/src/locale/messages.xlf
+--- a/frontend/src/locale/messages.xlf
++++ b/frontend/src/locale/messages.xlf
+@@ -3309,6 +3309,18 @@
+           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+           <context context-type="linenumber">82,84</context>
+         </context-group>
++      </trans-unit>
++      <trans-unit id="authAddMoreCharacters" datatype="html">
++        <source>Add <x id="INTERPOLATION" equiv-text="{{ remaining }}"/> more.</source>
++      </trans-unit>
++      <trans-unit id="authPasswordMaximum" datatype="html">
++        <source>Use at most 128 characters.</source>
++      </trans-unit>
++      <trans-unit id="authPasswordRequired" datatype="html">
++        <source>Enter your password.</source>
++      </trans-unit>
++      <trans-unit id="authBothChecksRequired" datatype="html">
++        <source>Both checkboxes are required to create an account.</source>
+       </trans-unit>
+       <trans-unit id="passwordHint" datatype="html">
+         <source> 15–128 characters; no forced symbol or uppercase rules. </source>
+@@ -32031,7 +32043,7 @@
+         <source>Image changes are not saved.</source>
+       </trans-unit>
+       <trans-unit id="discoveryCatalogueTagline" datatype="html">
+-        <source>Your models. Your diecast world.</source>
++        <source>Your models. Your diecast world.</source>
+       </trans-unit>
+       <trans-unit id="discoveryCatalogueDescription" datatype="html">
+         <source>An independent catalogue of Soviet vehicle scale models from different manufacturers. We bring together models, series and variations in one place, making it easy to discover new releases and save models to your favourites.</source>
+diff --git a/frontend/src/locale/messages.ru.xlf b/frontend/src/locale/messages.ru.xlf
+--- a/frontend/src/locale/messages.ru.xlf
++++ b/frontend/src/locale/messages.ru.xlf
+@@ -3683,6 +3683,22 @@
+           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+           <context context-type="linenumber">82,84</context>
+         </context-group>
++      </trans-unit>
++      <trans-unit id="authAddMoreCharacters" datatype="html">
++        <source>Add <x id="INTERPOLATION" equiv-text="{{ remaining }}"/> more.</source>
++        <target state="final">Добавьте ещё <x id="INTERPOLATION" equiv-text="{{ remaining }}"/>.</target>
++      </trans-unit>
++      <trans-unit id="authPasswordMaximum" datatype="html">
++        <source>Use at most 128 characters.</source>
++        <target state="final">Введите не больше 128 символов.</target>
++      </trans-unit>
++      <trans-unit id="authPasswordRequired" datatype="html">
++        <source>Enter your password.</source>
++        <target state="final">Введите пароль.</target>
++      </trans-unit>
++      <trans-unit id="authBothChecksRequired" datatype="html">
++        <source>Both checkboxes are required to create an account.</source>
++        <target state="final">Для регистрации поставьте обе галочки.</target>
+       </trans-unit>
+       <trans-unit id="passwordHint" datatype="html">
+         <source> 15–128 characters; no forced symbol or uppercase rules. </source>
+@@ -36261,8 +36277,8 @@
+         <target>Изменения изображения не сохранены.</target>
+       </trans-unit>
+       <trans-unit id="discoveryCatalogueTagline" datatype="html">
+-        <source>Your models. Your diecast world.</source>
+-        <target>Ваши модели. Ваш мир миниатюр.</target>
++        <source>Your models. Your diecast world.</source>
++        <target>Ваши модели. Ваш мир миниатюр.</target>
+       </trans-unit>
+       <trans-unit id="discoveryCatalogueDescription" datatype="html">
+         <source>An independent catalogue of Soviet vehicle scale models from different manufacturers. We bring together models, series and variations in one place, making it easy to discover new releases and save models to your favourites.</source>

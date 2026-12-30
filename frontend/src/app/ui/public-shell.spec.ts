@@ -114,6 +114,28 @@ describe('PublicShell catalogue navigation', () => {
     return trigger;
   }
 
+  it.each([false, true])(
+    'shows labelled compact navigation for a signed-in visitor (%s)',
+    async (member) => {
+      viewer.set(member ? { is_owner_admin: false } : null);
+      fixture.detectChanges();
+      const button = root.querySelector<HTMLButtonElement>('.menu-toggle')!;
+      expect(button.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+      expect(root.querySelector('.project-logo')?.getAttribute('aria-label')).toBe(
+        'OMA VERSTAS home',
+      );
+      button.click();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const close = root.querySelector<HTMLButtonElement>('.mobile-navigation .close-menu')!;
+      expect(close.getAttribute('aria-label')).toBe('Close navigation');
+      expect(close.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+      close.click();
+      fixture.detectChanges();
+      expect(root.querySelector('.mobile-navigation')).toBeNull();
+    },
+  );
+
   it.each([
     ['guest', null],
     ['ordinary account', { is_owner_admin: false, is_catalogue_reviewer: false }],

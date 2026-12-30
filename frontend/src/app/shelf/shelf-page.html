@@ -230,6 +230,7 @@
                   <div class="art">
                     @if (row.display_image?.url) {
                       <img
+                        [appShelfCover]="row.display_image"
                         [src]="row.display_image?.url"
                         alt=""
                         (error)="imageFailed(row)"

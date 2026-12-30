@@ -187,7 +187,8 @@ h4 {
   }
   .art {
     width: 154px;
-    align-self: stretch;
+    flex-shrink: 0;
+    align-self: center;
     --garage-size: 38px;
   }
   .body {

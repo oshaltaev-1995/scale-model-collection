@@ -37,7 +37,7 @@ import { CatalogueMegaMenu } from './catalogue-mega-menu';
     CatalogueMegaMenu,
   ],
   templateUrl: './public-shell.html',
-  styleUrls: ['./public-shell.scss', './public-footer.scss'],
+  styleUrls: ['./public-shell.scss', './public-compact-header.scss', './public-footer.scss'],
 })
 export class PublicShell implements OnDestroy {
   protected readonly canAdministerSite = canAdministerSite;
@@ -215,7 +215,7 @@ export class PublicShell implements OnDestroy {
   @HostListener('window:resize')
   protected viewportChanged(): void {
     this.measureHeader();
-    if (matchMedia('(max-width: 600px)').matches) this.closeCatalogue();
+    if (matchMedia('(max-width: 980px)').matches) this.closeCatalogue();
     else if (this.menuOpen()) this.closeMobileMenu();
   }
 

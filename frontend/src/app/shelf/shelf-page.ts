@@ -15,6 +15,7 @@ import {
 } from './shelf-sections';
 import { CatalogueFilterToolbar } from '../catalogue/catalogue-filter-toolbar';
 import { SearchablePicker } from '../ui/searchable-picker';
+import { ShelfCover } from './shelf-cover';
 import { ShelfTrash } from './shelf-trash';
 import { ShelfPdf } from './shelf-pdf';
 
@@ -55,6 +56,7 @@ export function groupShelf(items: ShelfCard[]) {
     CatalogueFilterToolbar,
     SearchablePicker,
     ShelfTrash,
+    ShelfCover,
   ],
   templateUrl: './shelf-page.html',
   styleUrl: './shelf-page.scss',

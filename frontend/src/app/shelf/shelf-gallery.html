@@ -7,10 +7,16 @@
   (change)="choose(upload)"
   [disabled]="!canManage() || atLimit()"
 />
-<div class="image">
+<div
+  class="image"
+  [appPhotoFrame]="active()?.id ?? ''"
+  [frameEditable]="manage() && canManage()"
+  [class.framed]="!!active()"
+>
   @if (main()) {
     <img
       [src]="main()"
+      draggable="false"
       [alt]="active()?.alt || item()?.name || ''"
       (error)="refresh(active()?.id ?? 'catalogue')"
     />
@@ -102,7 +108,13 @@
           [attr.aria-describedby]="cover() === p.id ? 'main-photo-label' : null"
         >
           @if (p.thumb) {
-            <img [src]="p.thumb" draggable="false" alt="" (error)="refresh(p.id)" />
+            <img
+              [style.object-position]="frames.css(p.id)"
+              [src]="p.thumb"
+              draggable="false"
+              alt=""
+              (error)="refresh(p.id)"
+            />
           } @else {
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="3" y="4" width="18" height="16" rx="3" />

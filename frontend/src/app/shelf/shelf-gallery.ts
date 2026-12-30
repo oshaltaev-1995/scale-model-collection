@@ -13,6 +13,7 @@ import {
 import { firstValueFrom } from 'rxjs';
 import { CollectionItem, CollectionService, ItemMedia } from '../core/collection.service';
 import { CatalogueImageActions } from '../ui/catalogue-image-actions';
+import { PhotoFrame, PhotoPositions } from '../ui/photo-frame';
 import { GarageIcon } from '../ui/garage-icon';
 import { ShelfPhotoOrder } from './shelf-photo-order';
 import { PhotoViewer } from '../ui/photo-viewer';
@@ -34,7 +35,8 @@ function derivative(row: ItemMedia, kind: 'thumbnail' | 'detail') {
 
 @Component({
   selector: 'app-shelf-gallery',
-  imports: [CatalogueImageActions, GarageIcon, PhotoViewer, ShelfPhotoOrder],
+  providers: [PhotoPositions],
+  imports: [PhotoFrame, CatalogueImageActions, GarageIcon, PhotoViewer, ShelfPhotoOrder],
   templateUrl: './shelf-gallery.html',
   styleUrl: './shelf-gallery.scss',
 })
@@ -46,6 +48,7 @@ export class ShelfGallery implements OnInit {
   readonly updated = output<CollectionItem>();
   readonly savePhotos = output<void>();
   readonly resetMessage = output<void>();
+  protected readonly frames = inject(PhotoPositions);
   private readonly api = inject(CollectionService);
   private readonly destroy = inject(DestroyRef);
   private readonly abort = new AbortController();
@@ -357,6 +360,7 @@ export class ShelfGallery implements OnInit {
       for (const [index, d] of batch.entries()) {
         this.progress.set(index + 1 + ' / ' + batch.length);
         const row = await uploadPersonalPhoto(this.api, id, d, this.abort.signal);
+        this.frames.saved(d.id, row.id);
         const chosen = this.draftCover() === d.id;
         this.order.update((ids) => ids.map((key) => (key === d.id ? row.id : key)));
         this.discard(d);

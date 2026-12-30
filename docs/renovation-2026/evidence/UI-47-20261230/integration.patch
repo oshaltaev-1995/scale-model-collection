@@ -1,0 +1,678 @@
+diff --git a/frontend/src/app/shelf/shelf-page.ts b/frontend/src/app/shelf/shelf-page.ts
+--- a/frontend/src/app/shelf/shelf-page.ts
++++ b/frontend/src/app/shelf/shelf-page.ts
+@@ -16,6 +16,7 @@
+ } from './shelf-sections';
+ import { CatalogueFilterToolbar } from '../catalogue/catalogue-filter-toolbar';
+ import { SearchablePicker } from '../ui/searchable-picker';
++import { ShelfCover } from './shelf-cover';
+ import { ShelfTrash } from './shelf-trash';
+ import { ShelfPdf } from './shelf-pdf';
+
+@@ -56,6 +57,7 @@
+     CatalogueFilterToolbar,
+     SearchablePicker,
+     ShelfTrash,
++    ShelfCover,
+   ],
+   templateUrl: './shelf-page.html',
+   styleUrl: './shelf-page.scss',
+diff --git a/frontend/src/app/shelf/shelf-page.scss b/frontend/src/app/shelf/shelf-page.scss
+--- a/frontend/src/app/shelf/shelf-page.scss
++++ b/frontend/src/app/shelf/shelf-page.scss
+@@ -189,7 +189,8 @@
+   }
+   .art {
+     width: 154px;
+-    align-self: stretch;
++    flex-shrink: 0;
++    align-self: center;
+     --garage-size: 38px;
+   }
+   .body {
+diff --git a/frontend/src/app/shelf/shelf-page.html b/frontend/src/app/shelf/shelf-page.html
+--- a/frontend/src/app/shelf/shelf-page.html
++++ b/frontend/src/app/shelf/shelf-page.html
+@@ -228,6 +228,7 @@
+                   <div class="art">
+                     @if (row.display_image?.url) {
+                       <img
++                        [appShelfCover]="row.display_image"
+                         [src]="row.display_image?.url"
+                         alt=""
+                         (error)="imageFailed(row)"
+diff --git a/frontend/src/app/shelf/shelf-trash.ts b/frontend/src/app/shelf/shelf-trash.ts
+--- a/frontend/src/app/shelf/shelf-trash.ts
++++ b/frontend/src/app/shelf/shelf-trash.ts
+@@ -1,10 +1,11 @@
+ import { Component, LOCALE_ID, inject, input, output, signal } from '@angular/core';
+ import { ShelfCard } from '../core/collection.service';
++import { ShelfCover } from './shelf-cover';
+ import { SectionIcon } from './shelf-sections';
+
+ @Component({
+   selector: 'app-shelf-trash',
+-  imports: [SectionIcon],
++  imports: [SectionIcon, ShelfCover],
+   template: `
+     <ul>
+       @for (row of rows(); track row.id) {
+@@ -13,6 +14,7 @@
+             <div class="art">
+               @if (row.display_image?.url && !broken().has(row.id)) {
+                 <img
++                  [appShelfCover]="row.display_image"
+                   [src]="row.display_image?.url"
+                   alt=""
+                   (error)="hideImage(row.id)"
+diff --git a/frontend/src/app/shelf/shelf-cover.ts b/frontend/src/app/shelf/shelf-cover.ts
+new file mode 100644
+--- /dev/null
++++ b/frontend/src/app/shelf/shelf-cover.ts
+@@ -0,0 +1,21 @@
++import { Directive, computed, inject, input } from '@angular/core';
++import type { OwnerDisplayImage } from '../core/collection.service';
++import { PhotoPositions } from '../ui/photo-frame';
++
++/** Read the editor's framing without capturing gestures on links or changing catalogue art. */
++@Directive({
++  selector: 'img[appShelfCover]',
++  providers: [PhotoPositions],
++  host: {
++    '[style.object-fit]': "position() ? 'cover' : null",
++    '[style.object-position]': 'position()',
++  },
++})
++export class ShelfCover {
++  readonly appShelfCover = input.required<OwnerDisplayImage | null>();
++  private readonly frames = inject(PhotoPositions);
++  protected readonly position = computed(() => {
++    const photo = this.appShelfCover();
++    return photo?.source === 'personal' ? this.frames.css(photo.media_id) : null;
++  });
++}
+diff --git a/frontend/src/app/shelf/shelf-cover.spec.ts b/frontend/src/app/shelf/shelf-cover.spec.ts
+new file mode 100644
+--- /dev/null
++++ b/frontend/src/app/shelf/shelf-cover.spec.ts
+@@ -0,0 +1,55 @@
++import { Component, signal } from '@angular/core';
++import { TestBed } from '@angular/core/testing';
++import type { OwnerDisplayImage } from '../core/collection.service';
++import { PhotoPositions } from '../ui/photo-frame';
++import { ShelfCover } from './shelf-cover';
++
++const id = '45ca9a55-6fc8-4870-8191-203a28cc0c76';
++const key = 'oma.photoFrame.' + id;
++
++@Component({
++  imports: [ShelfCover],
++  template: '<img [appShelfCover]="image()" alt="" />',
++})
++class CoverTest {
++  readonly image = signal<OwnerDisplayImage | null>(null);
++}
++
++describe('Personal photo framing on the shelf', () => {
++  afterEach(() => {
++    localStorage.removeItem(key);
++    vi.restoreAllMocks();
++  });
++
++  it('reuses the saved draft framing and restores the default fit for catalogue art', () => {
++    const editor = new PhotoPositions();
++    editor.set('local-1', { x: 25, y: 80 });
++    editor.saved('local-1', id);
++    const fixture = TestBed.createComponent(CoverTest);
++    const img = fixture.nativeElement.querySelector('img') as HTMLImageElement;
++    const show = (source: OwnerDisplayImage['source'], media_id: string) => {
++      fixture.componentInstance.image.set({ source, media_id } as OwnerDisplayImage);
++      fixture.detectChanges();
++    };
++    show('personal', id);
++    expect(img.style.objectFit).toBe('cover');
++    expect(img.style.objectPosition).toBe('25% 80%');
++    show('personal', '03af7a6c-4ff9-4bab-9ea1-a7ea749d7fc2');
++    expect(img.style.objectPosition).toBe('50% 50%');
++    show('catalogue', id);
++    expect(img.style.objectFit).toBe('');
++    expect(img.style.objectPosition).toBe('');
++  });
++
++  it('still fills the frame if preferences cannot be read', () => {
++    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
++      throw new Error('Storage unavailable');
++    });
++    const fixture = TestBed.createComponent(CoverTest);
++    fixture.componentInstance.image.set({ source: 'personal', media_id: id } as OwnerDisplayImage);
++    fixture.detectChanges();
++    const img = fixture.nativeElement.querySelector('img') as HTMLImageElement;
++    expect(img.style.objectPosition).toBe('50% 50%');
++    expect(img.style.objectFit).toBe('cover');
++  });
++});
+diff --git a/frontend/src/app/mobile/mobile-app.html b/frontend/src/app/mobile/mobile-app.html
+--- a/frontend/src/app/mobile/mobile-app.html
++++ b/frontend/src/app/mobile/mobile-app.html
+@@ -26,15 +26,18 @@
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h7l3 3h10v12H2zM2 10h20" /></svg>
+   </a>
+ </header>
++<!-- Consume the backdrop click before closing so iOS cannot activate a link underneath.
++     The native dialog already handles Escape and contains a keyboard-accessible close button. -->
++<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+ <dialog
+   #menu
+   class="phone-menu"
+   aria-labelledby="phone-menu-title"
+-  (pointerdown)="$event.target === menu && menu.close()"
++  (click)="$event.target === menu && menu.close()"
+ >
+   <div>
+     <header>
+-      <h2 id="phone-menu-title" i18n="@@phoneMenu">Menu</h2>
++      <h2 id="phone-menu-title" tabindex="-1" autofocus i18n="@@phoneMenu">Menu</h2>
+       <button
+         type="button"
+         aria-label="Close"
+diff --git a/frontend/src/app/mobile/mobile.global.scss b/frontend/src/app/mobile/mobile.global.scss
+--- a/frontend/src/app/mobile/mobile.global.scss
++++ b/frontend/src/app/mobile/mobile.global.scss
+@@ -170,6 +170,34 @@
+       justify-content: space-between;
+       align-items: center;
+     }
++    #phone-menu-title:focus {
++      outline: none;
++      box-shadow: none;
++    }
++    header button {
++      position: relative;
++      border-radius: 50%;
++      margin-right: -6px;
++      &::before {
++        content: '';
++        position: absolute;
++        inset: 5px;
++        border: 1px solid color-mix(in srgb, currentColor 48%, transparent);
++        border-radius: 50%;
++        pointer-events: none;
++      }
++      &:focus-visible {
++        outline: 2px solid var(--phone-red);
++        outline-offset: -5px;
++        box-shadow: none;
++      }
++      &:focus-visible::before {
++        border-color: transparent;
++      }
++      &:active {
++        background: var(--phone-line);
++      }
++    }
+     p {
+       color: var(--phone-muted);
+       overflow-wrap: anywhere;
+diff --git a/frontend/src/app/ui/public-shell.ts b/frontend/src/app/ui/public-shell.ts
+--- a/frontend/src/app/ui/public-shell.ts
++++ b/frontend/src/app/ui/public-shell.ts
+@@ -50,7 +50,12 @@
+     CatalogueMegaMenu,
+   ],
+   templateUrl: './public-shell.html',
+-  styleUrls: ['./public-shell.scss', './public-community-header.scss', './public-footer.scss'],
++  styleUrls: [
++    './public-shell.scss',
++    './public-community-header.scss',
++    './public-compact-header.scss',
++    './public-footer.scss',
++  ],
+ })
+ export class PublicShell implements OnDestroy {
+   protected readonly canAdministerSite = canAdministerSite;
+@@ -89,6 +94,14 @@
+       !!this.auth.user() &&
+       this.capabilities.communityNetworkEnabled(),
+   );
++  protected readonly menuUnread = computed(() => {
++    if (!this.social()) return null;
++    const descriptions = [];
++    if (this.capabilities.messagingExchangeEnabled() && this.messaging.unreadConversationCount())
++      descriptions.push('messages-unread');
++    if (this.notifications.unreadCount()) descriptions.push('notifications-unread');
++    return descriptions.join(' ') || null;
++  });
+   protected readonly searchScope = computed(() => {
+     this.navigationId();
+     return this.social() ? headerSearchScope(this.router.url) : 'catalogue';
+@@ -355,9 +368,10 @@
+   @HostListener('window:resize')
+   protected viewportChanged(): void {
+     this.measureHeader();
+-    if (matchMedia(this.social() ? '(max-width: 980px)' : '(max-width: 600px)').matches)
++    if (matchMedia('(max-width: 980px)').matches) {
+       this.closeCatalogue();
+-    else if (this.menuOpen()) this.closeMobileMenu();
++      this.profileOpen.set(false);
++    } else if (this.menuOpen()) this.closeMobileMenu();
+   }
+
+   @HostListener('window:scroll')
+diff --git a/frontend/src/app/ui/public-shell.html b/frontend/src/app/ui/public-shell.html
+--- a/frontend/src/app/ui/public-shell.html
++++ b/frontend/src/app/ui/public-shell.html
+@@ -61,14 +61,11 @@
+     aria-haspopup="dialog"
+     [attr.aria-controls]="menuOpen() ? 'mila-public-navigation' : null"
+     [attr.aria-expanded]="menuOpen()"
+-  >
+-    @if (social()) {
+-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20" /></svg>
+-      @if (messaging.unreadConversationCount() && capabilities.messagingExchangeEnabled()) {
+-        <i class="unread-dot" aria-hidden="true"></i>
+-      }
+-    } @else {
+-      <img src="brand/mila-mobile-menu.svg" width="84" height="84" alt="" />
++    [attr.aria-describedby]="menuUnread()"
++  >
++    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" /></svg>
++    @if (menuUnread()) {
++      <i class="unread-dot" aria-hidden="true"></i>
+     }
+   </button>
+   <a
+@@ -357,7 +354,7 @@
+       aria-label="Close navigation"
+       i18n-aria-label="@@closeNavigation"
+     >
+-      ×
++      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
+     </button>
+     @if (mobileCatalogueOpen() || (mobileProfileOpen() && social())) {
+       <button
+@@ -376,9 +373,7 @@
+           [ngTemplateOutletContext]="{ mobile: true }"
+         />
+       } @else {
+-        @if (social()) {
+-          <ng-container [ngTemplateOutlet]="mobileSearch" />
+-        }
++        <ng-container [ngTemplateOutlet]="mobileSearch" />
+         <app-catalogue-mega-menu (dismissed)="closeMobileMenu()" />
+       }
+     } @else {
+@@ -414,7 +409,6 @@
+           }
+         </button>
+       } @else {
+-        <ng-container [ngTemplateOutlet]="mobileSearch" />
+         <ng-container [ngTemplateOutlet]="mobileManagement" />
+         <a
+           [routerLink]="auth.user() ? '/account' : '/login'"
+@@ -427,9 +421,6 @@
+         <a routerLink="/support-project" (click)="closeMobileMenu()" i18n="@@milaSupportProject"
+           >Support project</a
+         >
+-        @if (social()) {
+-          <ng-container [ngTemplateOutlet]="languageLinks" />
+-        }
+       </div>
+     }
+   </nav>
+diff --git a/frontend/src/app/ui/public-shell.spec.ts b/frontend/src/app/ui/public-shell.spec.ts
+--- a/frontend/src/app/ui/public-shell.spec.ts
++++ b/frontend/src/app/ui/public-shell.spec.ts
+@@ -150,6 +150,31 @@
+     return trigger;
+   }
+
++  it.each([false, true])(
++    'uses one menu symbol with or without community access (%s)',
++    async (member) => {
++      viewer.set(member ? { is_owner_admin: false } : null);
++      communityEnabled.set(member);
++      messagesEnabled.set(member);
++      fixture.detectChanges();
++      const button = root.querySelector<HTMLButtonElement>('.menu-toggle')!;
++      expect(button.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
++      expect(!!button.querySelector('.unread-dot')).toBe(member);
++      expect(root.querySelector('.project-logo')?.getAttribute('aria-label')).toBe(
++        'OMA VERSTAS home',
++      );
++      button.click();
++      fixture.detectChanges();
++      await fixture.whenStable();
++      const close = root.querySelector<HTMLButtonElement>('.mobile-navigation .close-menu')!;
++      expect(close.getAttribute('aria-label')).toBe('Close navigation');
++      expect(close.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
++      close.click();
++      fixture.detectChanges();
++      expect(root.querySelector('.mobile-navigation')).toBeNull();
++    },
++  );
++
+   it.each([
+     ['guest', null],
+     ['ordinary account', { is_owner_admin: false, is_catalogue_reviewer: false }],
+@@ -297,6 +322,40 @@
+     fixture.detectChanges();
+     expect(root.querySelector('.mobile-navigation')).toBeNull();
+     await fixture.whenStable();
++  });
++
++  it('describes one compact indicator and clears each source independently', () => {
++    viewer.set({ is_owner_admin: false });
++    communityEnabled.set(true);
++    const menu = root.querySelector<HTMLButtonElement>('.menu-toggle')!;
++    const check = (ids: string | null) => {
++      fixture.detectChanges();
++      expect(menu.getAttribute('aria-describedby')).toBe(ids);
++      expect(menu.querySelectorAll('.unread-dot')).toHaveLength(ids ? 1 : 0);
++      for (const id of ids?.split(' ') ?? []) expect(root.querySelector('#' + id)).not.toBeNull();
++    };
++    check('notifications-unread');
++    messagesEnabled.set(true);
++    check('messages-unread notifications-unread');
++    unreadNotifications.set(0);
++    check('messages-unread');
++    messagesEnabled.set(false);
++    check(null);
++    unreadNotifications.set(3);
++    viewer.set(null);
++    check(null);
++  });
++
++  it('closes the desktop account menu when switching to compact navigation', () => {
++    viewer.set({ is_owner_admin: false });
++    communityEnabled.set(true);
++    fixture.detectChanges();
++    root.querySelector<HTMLButtonElement>('.user-zone > button')!.click();
++    fixture.detectChanges();
++    expect(root.querySelector('.user-menu')).not.toBeNull();
++    window.dispatchEvent(new Event('resize'));
++    fixture.detectChanges();
++    expect(root.querySelector('.user-menu')).toBeNull();
+   });
+
+   it('separates community actions only for eligible users and clears the account dot independently', () => {
+@@ -376,7 +435,8 @@
+       'My profileNotifications5',
+     ]);
+     expect(drawer.querySelector('.mobile-search, a[href="/admin"], .write-post')).toBeNull();
+-    expect(drawer.querySelectorAll('.languages a')).toHaveLength(2);
++    expect(drawer.querySelector('.languages')).toBeNull();
++    expect(root.querySelectorAll('.mila-header .languages a')).toHaveLength(2);
+     expect(drawer.querySelector('a[href="/support-project"]')).not.toBeNull();
+     await click('.mobile-catalogue-trigger');
+     expect(drawer.querySelector('.mobile-search')).not.toBeNull();
+diff --git a/frontend/src/app/ui/public-shell.scss b/frontend/src/app/ui/public-shell.scss
+--- a/frontend/src/app/ui/public-shell.scss
++++ b/frontend/src/app/ui/public-shell.scss
+@@ -180,7 +180,13 @@
+   border: 0;
+   background: transparent;
+   color: inherit;
+-  font-size: 36px;
++  padding: 0;
++  display: grid;
++  place-items: center;
++  width: 44px;
++  height: 44px;
++  border-radius: 50%;
++  cursor: pointer;
+ }
+ .menu-scrim {
+   position: fixed;
+@@ -217,36 +223,7 @@
+   }
+ }
+ @media (max-width: 600px) {
+-  .mila-header {
+-    height: 154px;
+-    padding-inline: clamp(16px, 5vw, 30px);
+-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+-    gap: 8px;
+-  }
+-  .main-navigation,
+-  .utility-navigation > a,
+-  .utility-navigation .utility-search {
+-    display: none;
+-  }
+-  .menu-toggle {
+-    display: grid;
+-    width: 56px;
+-    height: 56px;
+-    border: 0;
+-    padding: 0;
+-    background: transparent;
+-    color: inherit;
+-    box-shadow: none;
+-  }
+-  .menu-toggle img {
+-    width: 100%;
+-    height: auto;
+-  }
+-  .project-logo {
+-    justify-self: center;
+-  }
+   .project-logo img {
+-    width: clamp(96px, 28vw, 132px);
+     height: auto;
+   }
+   .utility-navigation {
+diff --git a/frontend/src/app/ui/public-community-header.scss b/frontend/src/app/ui/public-community-header.scss
+--- a/frontend/src/app/ui/public-community-header.scss
++++ b/frontend/src/app/ui/public-community-header.scss
+@@ -121,70 +121,3 @@
+     text-align: center;
+   }
+ }
+-
+-@media (max-width: 980px) {
+-  .has-community.mila-header {
+-    height: 80px;
+-    padding: 0 clamp(8px, 2vw, 22px);
+-    gap: 0;
+-  }
+-  .utility-divider,
+-  .has-community .main-navigation,
+-  .has-community .utility-navigation > a.drawer-link,
+-  .has-community .languages {
+-    display: none;
+-  }
+-  .has-community :is(.menu-toggle, .utility-navigation > a, .utility-search) {
+-    display: grid;
+-    place-items: center;
+-    width: 44px;
+-    min-width: 44px;
+-    height: 44px;
+-    padding: 0;
+-    border: 0;
+-    background: none;
+-    color: inherit;
+-    box-shadow: none;
+-    cursor: pointer;
+-  }
+-  .has-community .menu-toggle {
+-    position: relative;
+-  }
+-  .has-community .utility-navigation {
+-    gap: 4px;
+-  }
+-  .has-community .project-logo img {
+-    width: clamp(88px, 23vw, 110px);
+-    height: auto;
+-  }
+-  .has-community .utility-navigation :focus-visible {
+-    outline-offset: -2px;
+-  }
+-  .has-community svg {
+-    width: 25px;
+-    height: 25px;
+-  }
+-  .has-community .user-menu {
+-    max-height: calc(100dvh - 88px);
+-    overflow-y: auto;
+-    right: 0;
+-    top: calc(100% + 6px);
+-  }
+-  .has-community :focus-visible {
+-    outline-offset: -2px;
+-  }
+-}
+-@media (max-width: 404px) {
+-  .has-community .utility-navigation > .utility-search {
+-    position: absolute;
+-    left: 52px;
+-  }
+-}
+-@media (max-width: 980px) and (max-height: 32rem) and (orientation: landscape) {
+-  .has-community.mila-header {
+-    height: 64px;
+-  }
+-  .has-community .project-logo img {
+-    width: 92px;
+-  }
+-}
+diff --git a/frontend/src/app/ui/public-compact-header.scss b/frontend/src/app/ui/public-compact-header.scss
+new file mode 100644
+--- /dev/null
++++ b/frontend/src/app/ui/public-compact-header.scss
+@@ -0,0 +1,137 @@
++// Use the same three columns before and after login. The desktop app has its own header.
++@media (max-width: 980px) {
++  .mila-header {
++    --edge: clamp(8px, 3vw, 24px);
++    --spacing: clamp(0px, 1vw - 3px, 6px);
++    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
++    height: 72px;
++    gap: 0;
++  }
++  .mila-header,
++  .mila-header.has-community {
++    padding-inline: var(--edge);
++  }
++  .main-navigation,
++  .utility-divider,
++  .utility-navigation > a,
++  .user-zone {
++    display: none;
++  }
++  .mila-header .utility-navigation {
++    gap: var(--spacing);
++    justify-self: end;
++  }
++  .menu-toggle,
++  .mila-header .utility-search {
++    display: grid;
++    place-items: center;
++    width: 44px;
++    min-width: 44px;
++    height: 44px;
++    border: 0;
++    padding: 0;
++    background: transparent;
++    color: inherit;
++    box-shadow: none;
++    cursor: pointer;
++  }
++  .menu-toggle {
++    position: relative;
++  }
++  .utility-navigation > .utility-search {
++    position: absolute;
++    inset-inline-start: calc(var(--edge) + 44px + var(--spacing));
++    top: calc(50% - 22px);
++  }
++  .mila-header :focus-visible,
++  .close-menu:focus-visible {
++    outline-offset: -3px;
++  }
++  .mila-header svg,
++  .close-menu svg {
++    width: 23px;
++    height: 23px;
++    stroke-linejoin: round;
++    stroke-linecap: round;
++    stroke-width: 1.75;
++  }
++  .close-menu::before {
++    content: '';
++    position: absolute;
++    inset: 5px;
++    border-radius: 50%;
++    border: 1px solid rgb(245 239 232 / 48%);
++  }
++  .project-logo {
++    justify-self: center;
++    width: clamp(104px, 30vw, 120px);
++    min-height: 44px;
++  }
++  // Frame just the car and sun in the original SVG. Keep the hover mask in register.
++  .mila-header .project-logo img,
++  .project-logo::after {
++    width: 100%;
++    aspect-ratio: 20 / 7;
++    height: auto;
++    object-fit: cover;
++    object-position: center 25%;
++  }
++  .project-logo::after {
++    inset-block: auto;
++    mask-size: 100% auto;
++    mask-position: center 25%;
++  }
++  .mila-header .languages {
++    gap: 0;
++    padding: 0;
++    background: transparent;
++    border: 0;
++    position: relative;
++    &::before {
++      content: '';
++      position: absolute;
++      inset: 3px;
++      background: rgb(255 255 255 / 6%);
++      border: 1px solid rgb(245 239 232 / 30%);
++      border-radius: 99px;
++      pointer-events: none;
++    }
++    a {
++      position: relative;
++      padding: 0;
++      min-width: 44px;
++      min-height: 44px;
++      border: 6px solid transparent;
++      background-clip: padding-box;
++      font-size: 13px;
++    }
++  }
++  .mobile-navigation:not(.with-community) {
++    gap: clamp(4px, 1.2dvh, 14px);
++    padding: 64px clamp(16px, 6vw, 28px) max(20px, env(safe-area-inset-bottom));
++    font-size: clamp(18px, 5.1vw, 22px);
++    > :is(a, button):not(.close-menu),
++    .mobile-menu-footer a {
++      display: flex;
++      align-items: center;
++      justify-content: center;
++      min-height: 44px;
++      flex-shrink: 0;
++      text-align: center;
++    }
++    .mobile-menu-footer {
++      margin-top: 14px;
++      padding-top: 16px;
++      border-top: 1px solid rgb(245 239 232 / 25%);
++      font:
++        600 16px/1.3 'IBM Plex Sans Variable',
++        sans-serif;
++      text-transform: none;
++    }
++  }
++}
++@media (max-width: 980px) and (max-height: 32rem) and (orientation: landscape) {
++  .mila-header {
++    height: 60px;
++  }
++}

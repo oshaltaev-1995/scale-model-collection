@@ -180,7 +180,13 @@ svg {
   border: 0;
   background: transparent;
   color: inherit;
-  font-size: 36px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
 }
 .menu-scrim {
   position: fixed;
@@ -217,36 +223,7 @@ svg {
   }
 }
 @media (max-width: 600px) {
-  .mila-header {
-    height: 154px;
-    padding-inline: clamp(16px, 5vw, 30px);
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    gap: 8px;
-  }
-  .main-navigation,
-  .utility-navigation > a,
-  .utility-navigation .utility-search {
-    display: none;
-  }
-  .menu-toggle {
-    display: grid;
-    width: 56px;
-    height: 56px;
-    border: 0;
-    padding: 0;
-    background: transparent;
-    color: inherit;
-    box-shadow: none;
-  }
-  .menu-toggle img {
-    width: 100%;
-    height: auto;
-  }
-  .project-logo {
-    justify-self: center;
-  }
   .project-logo img {
-    width: clamp(96px, 28vw, 132px);
     height: auto;
   }
   .utility-navigation {

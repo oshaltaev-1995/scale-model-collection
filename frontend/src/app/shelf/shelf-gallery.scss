@@ -24,6 +24,11 @@
 .image > img {
   object-fit: contain;
 }
+.image.framed > img {
+  object-fit: cover;
+  object-position: var(--frame-position, center);
+  user-select: none;
+}
 .image:hover,
 .image:focus-within {
   --catalogue-image-action-opacity: 1;

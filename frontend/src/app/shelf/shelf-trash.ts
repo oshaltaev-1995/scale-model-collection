@@ -1,10 +1,11 @@
 import { Component, LOCALE_ID, inject, input, output, signal } from '@angular/core';
 import { ShelfCard } from '../core/collection.service';
+import { ShelfCover } from './shelf-cover';
 import { SectionIcon } from './shelf-sections';
 
 @Component({
   selector: 'app-shelf-trash',
-  imports: [SectionIcon],
+  imports: [SectionIcon, ShelfCover],
   template: `
     <ul>
       @for (row of rows(); track row.id) {
@@ -13,6 +14,7 @@ import { SectionIcon } from './shelf-sections';
             <div class="art">
               @if (row.display_image?.url && !broken().has(row.id)) {
                 <img
+                  [appShelfCover]="row.display_image"
                   [src]="row.display_image?.url"
                   alt=""
                   (error)="hideImage(row.id)"

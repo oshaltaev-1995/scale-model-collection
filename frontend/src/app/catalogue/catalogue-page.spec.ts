@@ -338,8 +338,9 @@ describe('CataloguePage', () => {
     expect(disclosure.getAttribute('aria-label')).toBe('About Catalogue illustrations');
     disclosure.click();
     fixture.detectChanges();
-    expect(root.querySelector('.catalogue-model-browser .info-popover')?.textContent).toContain(
-      'generated illustrations',
+    const note = root.querySelector('.catalogue-model-browser .info-popover')?.textContent;
+    expect(note?.replace(/\s+/g, ' ').trim()).toBe(
+      'Catalogue illustrations are generated from photos of scale models. Some details may differ from your model.',
     );
   });
 

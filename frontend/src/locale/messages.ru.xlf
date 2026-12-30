@@ -3640,8 +3640,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationDisclosure" datatype="html">
-        <source> The Catalogue uses generated illustrations of vehicle prototypes. They may differ from a specific scale model. </source>
-        <target state="final">В каталоге используются сгенерированные изображения прототипов автомобилей. Они могут отличаться от конкретной масштабной модели</target>
+        <source> Catalogue illustrations are generated from photos of scale models. Some details may differ from your model. </source>
+        <target state="final">Иллюстрации в каталоге сгенерированы на основе фотографий масштабных моделей. Отдельные детали могут отличаться от вашего экземпляра.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-detail-page.html</context>
           <context context-type="linenumber">84,86</context>
@@ -5200,8 +5200,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaPrototypeIllustration" datatype="html">
-        <source> Prototype illustration </source>
-        <target state="final">Иллюстрация прототипа</target>
+        <source> Scale model illustration </source>
+        <target state="final">Иллюстрация масштабной модели</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">618,619</context>
@@ -9372,8 +9372,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaContentIllustration" datatype="html">
-        <source> Prepared prototype illustration </source>
-        <target state="final">Подготовленная иллюстрация прототипа</target>
+        <source> Prepared scale model illustration </source>
+        <target state="final">Подготовленная иллюстрация масштабной модели</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-page.html</context>
           <context context-type="linenumber">65,67</context>
@@ -12704,8 +12704,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="cataloguePrototypeIllustration" datatype="html">
-        <source>Prototype illustration</source>
-        <target state="final">Иллюстрация прототипа</target>
+        <source>Scale model illustration</source>
+        <target state="final">Иллюстрация масштабной модели</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">91,92</context>
@@ -13148,8 +13148,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="cataloguePrototypeExplanation" datatype="html">
-        <source>This is an illustration of the real vehicle prototype, not a photo of the physical scale model.</source>
-        <target state="final">Это иллюстрация реального автомобиля-прототипа, а не фотография физической масштабной модели.</target>
+        <source>This illustration was generated from photos of a scale model. Some details may differ from your model.</source>
+        <target state="final">Иллюстрация сгенерирована на основе фотографий масштабной модели. Отдельные детали могут отличаться от вашего экземпляра.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">665,666</context>
@@ -29035,8 +29035,8 @@
         <target state="final">Как получено изображение?</target>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceImageTypeHelp" datatype="html">
-        <source> Choose Photograph for an image made with a camera. Choose Illustration for a generated or digitally prepared prototype image. This choice does not claim that AI was used. </source>
-        <target state="final">Выберите «Фотография» для снимка, сделанного камерой. Выберите «Иллюстрация» для сгенерированного или подготовленного цифрового изображения прототипа. Сам по себе этот выбор не означает, что использовался ИИ.</target>
+        <source> Choose Photograph for an image made with a camera. Choose Illustration for a generated or digitally prepared image of a scale model. This choice does not claim that AI was used. </source>
+        <target state="final">Выберите «Фотография» для снимка, сделанного камерой. Выберите «Иллюстрация» для сгенерированного или подготовленного цифрового изображения масштабной модели. Сам по себе этот выбор не означает, что использовался ИИ.</target>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceImageTypeLabel" datatype="html">
         <source>Image type</source>

@@ -3284,7 +3284,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationDisclosure" datatype="html">
-        <source> The Catalogue uses generated illustrations of vehicle prototypes. They may differ from a specific scale model. </source>
+        <source> Catalogue illustrations are generated from photos of scale models. Some details may differ from your model. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-detail-page.html</context>
           <context context-type="linenumber">84,86</context>
@@ -4702,7 +4702,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaPrototypeIllustration" datatype="html">
-        <source> Prototype illustration </source>
+        <source> Scale model illustration </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-item-workspace-page.html</context>
           <context context-type="linenumber">618,619</context>
@@ -8435,7 +8435,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaContentIllustration" datatype="html">
-        <source> Prepared prototype illustration </source>
+        <source> Prepared scale model illustration </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-page.html</context>
           <context context-type="linenumber">65,67</context>
@@ -11454,7 +11454,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="cataloguePrototypeIllustration" datatype="html">
-        <source>Prototype illustration</source>
+        <source>Scale model illustration</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">91,92</context>
@@ -11851,7 +11851,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="cataloguePrototypeExplanation" datatype="html">
-        <source>This is an illustration of the real vehicle prototype, not a photo of the physical scale model.</source>
+        <source>This illustration was generated from photos of a scale model. Some details may differ from your model.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">665,666</context>
@@ -25919,7 +25919,7 @@
         <source>How was the image obtained?</source>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceImageTypeHelp" datatype="html">
-        <source> Choose Photograph for an image made with a camera. Choose Illustration for a generated or digitally prepared prototype image. This choice does not claim that AI was used. </source>
+        <source> Choose Photograph for an image made with a camera. Choose Illustration for a generated or digitally prepared image of a scale model. This choice does not claim that AI was used. </source>
       </trans-unit>
       <trans-unit id="catalogueWorkspaceImageTypeLabel" datatype="html">
         <source>Image type</source>
